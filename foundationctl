@@ -28,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
 
@@ -125,6 +126,15 @@ LM_EXECUTION_ENVIRONMENT = {
     "PYTHONNOUSERSITE": "1",
     "TZ": "UTC",
 }
+
+BUS_LOCK_TIMEOUT_SECONDS = 30.0
+BUS_LOCK_POLL_SECONDS = 0.05
+LM_BROKER_RELEASE_PATHS = (
+    "program/events",
+    "program/living_mind/work_registry.json",
+)
+LM_WORK_REGISTER_BATCH_MAX_RECORDS = 16
+LM_WORK_REGISTER_BATCH_MAX_BYTES = 1024 * 1024
 
 # Exact cutover for the committed-referee-report invariant. Earlier immutable
 # referee events predate report-first commits; event time alone cannot be used
@@ -596,9 +606,60 @@ def event_path_intro_commit_at(path_text: str, revision: str) -> str | None:
     return commits[-1] if commits else None
 
 
+@functools.lru_cache(maxsize=None)
+def event_intro_index_at(revision: str) -> dict[str, str]:
+    """Index oldest event additions reachable from one immutable revision.
+
+    Git emits commits newest-first.  Assigning a path each time it appears
+    therefore leaves its oldest reachable addition, exactly matching the
+    historical per-path lookup while replacing hundreds of Git processes with
+    one.
+    """
+    output = run_git(
+        "log",
+        revision,
+        "--no-renames",
+        "--diff-filter=A",
+        "--format=%H",
+        "--name-only",
+        "--",
+        "program/events",
+        check=False,
+    )
+    index: dict[str, str] = {}
+    current_commit: str | None = None
+    for raw_line in output.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if COMMIT_RE.fullmatch(line):
+            current_commit = line
+            continue
+        path = PurePosixPath(line)
+        if (
+            current_commit is not None
+            and not path.is_absolute()
+            and ".." not in path.parts
+            and len(path.parts) == 3
+            and path.parts[:2] == ("program", "events")
+            and path.suffix == ".json"
+        ):
+            index[path.as_posix()] = current_commit
+    return index
+
+
 def event_path_intro_commit(path_text: str) -> str | None:
     """Resolve event introduction at the current HEAD without stale cache reuse."""
-    return event_path_intro_commit_at(path_text, run_git("rev-parse", "HEAD"))
+    path = PurePosixPath(path_text)
+    if (
+        path.is_absolute()
+        or ".." in path.parts
+        or len(path.parts) != 3
+        or path.parts[:2] != ("program", "events")
+        or path.suffix != ".json"
+    ):
+        return None
+    return event_intro_index_at(run_git("rev-parse", "HEAD")).get(path.as_posix())
 
 
 def event_intro_commit(event: dict[str, Any]) -> str | None:
@@ -4991,16 +5052,11 @@ def living_mind_work_registry_validation_errors(
             for scope in write_scopes:
                 if not packet_scope_allows(scope, packet.get("write_scope", [])):
                     errors.append(f"{work_label}: write scope {scope!r} escapes packet {packet_id}")
-        for control_path in (
-            "program/events",
-            "program/living_mind/work_registry.json",
-        ):
-            if not any(
-                control_path == scope or control_path.startswith(scope + "/")
-                for scope in write_scopes
-            ):
+        for control_path in LM_BROKER_RELEASE_PATHS:
+            if control_path not in write_scopes:
                 errors.append(
-                    f"{work_label}: write scope must cover {control_path!r} for journaled queue submission"
+                    f"{work_label}: write scope must name exact broker path {control_path!r} "
+                    "for journaled queue submission"
                 )
         unknown_commands = sorted(set(work.get("allowed_command_ids", [])) - set(command_index))
         if unknown_commands:
@@ -6948,16 +7004,104 @@ def coord_home() -> Path:
     return git_common_dir() / "foundation-coordination-v1"
 
 
+def bus_lock_operation_name(operation: str | None = None) -> str:
+    if operation is not None:
+        value = operation
+    elif len(sys.argv) > 1:
+        value = sys.argv[1]
+    else:
+        value = "foundationctl"
+    return safe_name(value)[:128]
+
+
+def bus_lock_holder_summary(path: Path) -> str:
+    """Return bounded diagnostic text; holder bytes never grant authority."""
+    try:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 4096:
+            return "unavailable"
+        holder = json.loads(
+            path.read_text(encoding="utf-8"),
+            object_pairs_hook=reject_duplicate_json_keys,
+        )
+    except (OSError, json.JSONDecodeError, ValueError):
+        return "unavailable"
+    if not isinstance(holder, dict) or holder.get("diagnostic_only") is not True:
+        return "unavailable"
+    fields = {
+        key: holder.get(key)
+        for key in ("pid", "operation", "acquired_at", "worktree")
+    }
+    return json.dumps(fields, sort_keys=True, separators=(",", ":"))[:1024]
+
+
 @contextlib.contextmanager
-def bus_lock(home: Path):
+def bus_lock(
+    home: Path,
+    *,
+    timeout_seconds: float = BUS_LOCK_TIMEOUT_SECONDS,
+    poll_seconds: float = BUS_LOCK_POLL_SECONDS,
+    operation: str | None = None,
+):
+    """Acquire the local coordination lock without an unbounded blocking wait.
+
+    ``.lock-holder.json`` is deliberately diagnostic-only.  Authorization is
+    derived exclusively from the kernel-held flock and the validated session,
+    claim, and repository records.
+    """
+    if (
+        not isinstance(timeout_seconds, (int, float))
+        or isinstance(timeout_seconds, bool)
+        or not 0 <= timeout_seconds <= BUS_LOCK_TIMEOUT_SECONDS
+    ):
+        raise ProgramError(
+            f"bus-lock timeout must be in [0, {BUS_LOCK_TIMEOUT_SECONDS}] seconds"
+        )
+    if (
+        not isinstance(poll_seconds, (int, float))
+        or isinstance(poll_seconds, bool)
+        or not 0 < poll_seconds <= 1.0
+    ):
+        raise ProgramError("bus-lock poll interval must be in (0, 1] seconds")
     home.mkdir(parents=True, exist_ok=True)
     lock_path = home / ".lock"
+    holder_path = home / ".lock-holder.json"
+    deadline = time.monotonic() + float(timeout_seconds)
+    holder_nonce = hashlib.sha256(os.urandom(32)).hexdigest()
     with lock_path.open("a+", encoding="utf-8") as handle:
-        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        while True:
+            try:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError as exc:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise ProgramError(
+                        "coordination bus is busy after bounded wait; "
+                        f"diagnostic_holder={bus_lock_holder_summary(holder_path)}"
+                    ) from exc
+                time.sleep(min(float(poll_seconds), remaining))
+        holder = {
+            "schema_version": 1,
+            "diagnostic_only": True,
+            "nonce": holder_nonce,
+            "pid": os.getpid(),
+            "operation": bus_lock_operation_name(operation),
+            "acquired_at": iso_now(),
+            "worktree": str(ROOT),
+        }
+        atomic_write(holder_path, stable_json(holder))
         try:
             yield
         finally:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+            try:
+                try:
+                    current = read_json(holder_path) if holder_path.exists() else {}
+                except ProgramError:
+                    current = {}
+                if current.get("nonce") == holder_nonce:
+                    holder_path.unlink(missing_ok=True)
+            finally:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
 def session_files(home: Path) -> list[Path]:
@@ -7071,6 +7215,18 @@ def scopes_overlap(left: str, right: str) -> bool:
     if "*" in {left, right}:
         return True
     return left == right or left.startswith(right + "/") or right.startswith(left + "/")
+
+
+def living_mind_worker_write_scope(work: dict[str, Any]) -> list[str]:
+    """Project a worker's source lease from the immutable historical scope.
+
+    Work records continue to name the journal destinations required for a
+    brokered release.  Those two exact paths are owned by the broker, not by a
+    worker session, and are removed without rewriting historical records.
+    """
+    scopes = [checked_living_mind_scope(value) for value in work.get("write_scope", [])]
+    broker_paths = set(LM_BROKER_RELEASE_PATHS)
+    return [scope for scope in scopes if scope not in broker_paths]
 
 
 def packet_scope_allows(requested: str, allowed_patterns: list[str]) -> bool:
@@ -7421,11 +7577,79 @@ def session_owns_event_path(session: dict[str, Any], path_text: str) -> bool:
     return False
 
 
+def session_owns_broker_release_path(
+    session: dict[str, Any], path_text: str, *, home: Path | None = None
+) -> bool:
+    """Recognize only an exact, completed broker release postimage.
+
+    This does not expand the worker lease.  It lets the later session handoff
+    account for the registry byte written by ``lm-release`` when that byte and
+    its paired session-owned event are both bound in the completed operation
+    journal and still match the worktree exactly.
+    """
+    registry_path = LM_BROKER_RELEASE_PATHS[1]
+    if path_text != registry_path:
+        return False
+    home = coord_home() if home is None else home
+    operations = home / "operations"
+    if not operations.is_dir() or operations.is_symlink():
+        return False
+    for operation_path in sorted(operations.glob("*.json"), reverse=True):
+        if operation_path.is_symlink() or not operation_path.is_file():
+            continue
+        try:
+            operation = read_json(operation_path)
+        except ProgramError:
+            continue
+        if (
+            operation.get("schema_version") != 1
+            or operation.get("session_id") != session.get("id")
+            or operation.get("tool") != "lm-release"
+            or operation.get("state") != "complete"
+        ):
+            continue
+        response = operation.get("response", {})
+        event_path = response.get("event_path") if isinstance(response, dict) else None
+        if (
+            not isinstance(event_path, str)
+            or not event_path.startswith("program/events/")
+            or not event_path.endswith(".json")
+            or not session_owns_event_path(session, event_path)
+        ):
+            continue
+        recovery = operation.get("recovery", {})
+        writes = recovery.get("writes", []) if isinstance(recovery, dict) else []
+        repository_writes = {
+            row.get("path"): row
+            for row in writes
+            if isinstance(row, dict) and row.get("root") == "repository"
+        }
+        if set(repository_writes) != {registry_path, event_path}:
+            continue
+        matches = True
+        for bound_path, row in repository_writes.items():
+            target = ROOT / bound_path
+            try:
+                actual = current_recovery_sha(target)
+            except ProgramError:
+                matches = False
+                break
+            if actual != row.get("postimage_sha256"):
+                matches = False
+                break
+        if matches:
+            return True
+    return False
+
+
 def ensure_session_changes_covered(session: dict[str, Any]) -> None:
+    home = coord_home()
     outside = sorted(
         path
         for path in session_changed_paths(session)
-        if not session_covers(session, path) and not session_owns_event_path(session, path)
+        if not session_covers(session, path)
+        and not session_owns_event_path(session, path)
+        and not session_owns_broker_release_path(session, path, home=home)
     )
     if outside:
         raise ProgramError(
@@ -7724,6 +7948,8 @@ def living_mind_work_context(
             "registered_runs_require_trusted_supervisor": True,
             "promotion_requires_separate_lifecycle": True,
         },
+        "worker_write_scope": living_mind_worker_write_scope(work),
+        "broker_release_scope": list(LM_BROKER_RELEASE_PATHS),
         "work": work,
         "available_work_census": [
             {
@@ -7805,6 +8031,42 @@ def validate_work_claim(claim: Any, path: Path) -> dict[str, Any]:
         raise ProgramError(
             f"coordination bus corruption: active work claim lacks execution binding {path}"
         )
+    if claim.get("status") == "active" and (
+        "resource_class" not in claim or "worker_write_scope" not in claim
+    ):
+        raise ProgramError(
+            f"coordination bus corruption: active work claim lacks resource/scope binding {path}"
+        )
+    if "resource_class" in claim and (
+        not isinstance(claim.get("resource_class"), str)
+        or not re.fullmatch(r"[a-z][a-z0-9_-]+", claim["resource_class"])
+    ):
+        raise ProgramError(
+            f"coordination bus corruption: invalid work-claim resource class {path}"
+        )
+    if "worker_write_scope" in claim:
+        raw_worker_scope = claim.get("worker_write_scope")
+        if (
+            not isinstance(raw_worker_scope, list)
+            or len(raw_worker_scope) != len(set(raw_worker_scope))
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: invalid work-claim worker scope {path}"
+            )
+        try:
+            checked_worker_scope = [
+                checked_living_mind_scope(value) for value in raw_worker_scope
+            ]
+        except (ProgramError, TypeError) as exc:
+            raise ProgramError(
+                f"coordination bus corruption: invalid work-claim worker scope {path}"
+            ) from exc
+        if checked_worker_scope != raw_worker_scope or set(checked_worker_scope).intersection(
+            LM_BROKER_RELEASE_PATHS
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: invalid work-claim worker scope {path}"
+            )
     if "execution_id" in claim:
         try:
             validate_execution_id(claim["execution_id"])
@@ -7842,6 +8104,32 @@ def active_work_claims(home: Path, expire: bool = True) -> list[dict[str, Any]]:
         claim["_path"] = str(path)
         active.append(claim)
     return active
+
+
+def validate_active_work_claim_bindings(
+    claims: Iterable[dict[str, Any]], registry: dict[str, Any]
+) -> None:
+    """Reject live-claim resource/scope drift before any capacity decision."""
+    work_index = living_mind_work_index(registry)
+    for claim in claims:
+        work = work_index.get(claim.get("work_id"))
+        if work is None:
+            raise ProgramError(
+                f"coordination bus corruption: active claim names unknown work {claim.get('work_id')!r}"
+            )
+        comparisons = (
+            ("question_key", work.get("question_key")),
+            ("packet", work.get("packet_id")),
+            ("concurrency_group", work.get("concurrency_group")),
+            ("resource_class", work.get("resource_class")),
+            ("worker_write_scope", living_mind_worker_write_scope(work)),
+        )
+        drifted = [field for field, expected in comparisons if claim.get(field) != expected]
+        if drifted:
+            raise ProgramError(
+                "coordination bus corruption: active work claim binding drifted "
+                f"for {claim.get('id')}: {drifted}"
+            )
 
 
 def operation_record_path(home: Path, session_id: str, tool: str, key: str) -> Path:
@@ -8061,8 +8349,25 @@ def reconcile_living_mind_operation(
     role = recovery_session.get("role")
     if packet_record.get("roles", {}).get(role) != recovery_session.get("actor"):
         raise ProgramError("recovery session role assignment is no longer current")
+    broker_release_paths: set[str] = set()
+    if (
+        record.get("tool") == "lm-release"
+        and LM_BROKER_RELEASE_PATHS[1] in repository_paths
+    ):
+        response = recovery.get("response", {})
+        event_path = response.get("event_path") if isinstance(response, dict) else None
+        if isinstance(event_path, str):
+            broker_release_paths = {
+                LM_BROKER_RELEASE_PATHS[1],
+                event_path,
+            }
+        if set(repository_paths) != broker_release_paths:
+            raise ProgramError("broker release recovery path set is not exact")
     for required_path in repository_paths:
-        if not session_covers(recovery_session, required_path):
+        if (
+            required_path not in broker_release_paths
+            and not session_covers(recovery_session, required_path)
+        ):
             raise ProgramError(f"recovery session lease does not cover {required_path}")
     ensure_session_changes_covered(recovery_session)
     if action not in {"roll-forward", "roll-back"}:
@@ -8180,6 +8485,12 @@ def claim_living_mind_work(
     bundle = living_mind_work_context(work_id, context)
     if context_sha256 != bundle["context_sha256"]:
         raise ProgramError("context receipt does not match the current authoritative bundle")
+    worker_write_scope = living_mind_worker_write_scope(work)
+    resource_class = work.get("resource_class")
+    if not isinstance(resource_class, str) or resource_class not in registry.get(
+        "resource_limits", {}
+    ):
+        raise ProgramError("work item has no bounded resource_class")
     home = coord_home()
     request = {
         "work_id": work_id,
@@ -8198,11 +8509,12 @@ def claim_living_mind_work(
             session_id,
             work["packet_id"],
             set(work.get("claim_roles", [])),
-            required_paths=work.get("write_scope", []),
-            require_write=bool(work.get("write_scope")),
+            required_paths=worker_write_scope,
+            require_write=bool(worker_write_scope),
         )
         del session_path
         claims = active_work_claims(home)
+        validate_active_work_claim_bindings(claims, registry)
         if len(claims) >= registry["max_active_claims"]:
             raise ProgramError("Living Mind work-claim limit is full")
         group_claims = [
@@ -8210,6 +8522,11 @@ def claim_living_mind_work(
         ]
         if len(group_claims) >= registry["concurrency_limits"][work["concurrency_group"]]:
             raise ProgramError(f"concurrency group {work['concurrency_group']} is full")
+        resource_claims = [
+            row for row in claims if row.get("resource_class") == resource_class
+        ]
+        if len(resource_claims) >= registry["resource_limits"][resource_class]:
+            raise ProgramError(f"resource class {resource_class} is full")
         if any(row.get("question_key") == work["question_key"] for row in claims):
             raise ProgramError(f"question_key already claimed: {work['question_key']}")
         active_work_ids = {row.get("work_id") for row in claims}
@@ -8232,6 +8549,8 @@ def claim_living_mind_work(
             "model": session["model"],
             "packet": work["packet_id"],
             "concurrency_group": work["concurrency_group"],
+            "resource_class": resource_class,
+            "worker_write_scope": worker_write_scope,
             "authority_commit": bundle["authority"]["commit"],
             "authority_tree": bundle["authority"]["tree"],
             "registry_sha256": bundle["authority"]["work_registry_sha256"],
@@ -8418,6 +8737,184 @@ def register_living_mind_work(
         return response
 
 
+def register_living_mind_work_batch(
+    context: dict[str, Any],
+    claim_id: str,
+    session_id: str,
+    execution_id: str,
+    context_sha256: str,
+    records: list[dict[str, Any]],
+    idempotency_key: str,
+) -> dict[str, Any]:
+    """Atomically append a bounded same-packet work cohort.
+
+    The whole prospective registry and every per-record decision event validate
+    before one publish group is staged.  The registrar claim closes exactly
+    once, so a successful batch requires only one context restart.
+    """
+    if not isinstance(records, list) or not records:
+        raise ProgramError("work registration batch must be a nonempty JSON array")
+    if len(records) > LM_WORK_REGISTER_BATCH_MAX_RECORDS:
+        raise ProgramError(
+            f"work registration batch exceeds {LM_WORK_REGISTER_BATCH_MAX_RECORDS} records"
+        )
+    if any(not isinstance(record, dict) for record in records):
+        raise ProgramError("every work registration batch entry must be one JSON object")
+    canonical_bytes = stable_json(records).encode("utf-8")
+    if len(canonical_bytes) > LM_WORK_REGISTER_BATCH_MAX_BYTES:
+        raise ProgramError(
+            f"work registration batch exceeds {LM_WORK_REGISTER_BATCH_MAX_BYTES} bytes"
+        )
+    for record in records:
+        if len(stable_json(record).encode("utf-8")) > 256 * 1024:
+            raise ProgramError("one work registration exceeds the 256 KiB per-record limit")
+        if record.get("queue_state") in {"complete", "retired"}:
+            raise ProgramError("new work cannot be registered as complete or retired")
+    packet_ids = {record.get("packet_id") for record in records}
+    if len(packet_ids) != 1:
+        raise ProgramError("work registration batch must use exactly one packet")
+    packet_id = next(iter(packet_ids))
+    if not isinstance(packet_id, str) or packet_id not in context["packets"]:
+        raise ProgramError("work registration batch names an unknown packet")
+    home = coord_home()
+    request = {
+        "claim_id": claim_id,
+        "session_id": session_id,
+        "execution_id": execution_id,
+        "context_sha256": context_sha256,
+        "records": records,
+    }
+    with bus_lock(home):
+        prior = existing_idempotent_response(
+            home, session_id, "lm-register-batch", idempotency_key, request
+        )
+        if prior is not None:
+            return prior
+        claim_path, claim, registering_work, session = authorize_work_claim(
+            context, claim_id, session_id, execution_id
+        )
+        if claim.get("context_sha256") != context_sha256:
+            raise ProgramError("registration context receipt differs from the active claim")
+        if registering_work.get("work_type") != "infrastructure":
+            raise ProgramError("new work may be registered only from infrastructure work")
+        if registering_work.get("packet_id") != packet_id:
+            raise ProgramError("batch registration cannot cross packet authority")
+        _, session = authorize_session(
+            home,
+            session_id,
+            packet_id,
+            {"orchestrator", "integrator"},
+            required_paths=LM_BROKER_RELEASE_PATHS,
+            require_write=True,
+        )
+        prospective = copy.deepcopy(context["living_mind_work_registry"])
+        prospective.setdefault("work_items", []).extend(copy.deepcopy(records))
+        registry_errors = living_mind_work_registry_validation_errors(
+            prospective,
+            read_json(LM_WORK_REGISTRY_SCHEMA_PATH),
+            context["architecture"],
+            context["claims"],
+            context["packets"],
+            context["living_mind_evidence"],
+            context["proof_decls"],
+        )
+        if registry_errors:
+            raise ProgramError(
+                "work registration batch is invalid: "
+                + " | ".join(registry_errors[:12])
+            )
+        record_receipts: list[dict[str, Any]] = []
+        event_writes: list[tuple[Path, str]] = []
+        prospective_events = dict(context["events"])
+        for record in records:
+            record_digest = hashlib.sha256(
+                stable_json(record).encode("utf-8")
+            ).hexdigest()
+            event_path, event = build_durable_event(
+                packet_id,
+                session["actor"],
+                "decision",
+                {
+                    "session": session_id,
+                    "role": session["role"],
+                    "decision": "register_living_mind_work",
+                    "work_id": record.get("id"),
+                    "question_key": record.get("question_key"),
+                    "work_record_sha256": record_digest,
+                    "authority_commit": run_git("rev-parse", "HEAD"),
+                    "credit": False,
+                },
+            )
+            event_errors = schema_errors(
+                event, read_json(EVENT_SCHEMA_PATH), str(event_path.relative_to(ROOT))
+            )
+            validation_event = {**event, "_path": str(event_path.relative_to(ROOT))}
+            prospective_events[event["id"]] = validation_event
+            event_errors.extend(
+                living_mind_work_adjudication_binding_errors(
+                    validation_event,
+                    prospective_events,
+                    prospective,
+                )
+            )
+            if event_errors:
+                raise ProgramError(
+                    f"work registration event for {record.get('id')} is invalid: "
+                    + " | ".join(event_errors)
+                )
+            event_writes.append((event_path, stable_json(event)))
+            record_receipts.append(
+                {
+                    "work_id": record.get("id"),
+                    "question_key": record.get("question_key"),
+                    "work_record_sha256": record_digest,
+                    "event_id": event["id"],
+                    "event_path": str(event_path.relative_to(ROOT)),
+                    "credit": False,
+                }
+            )
+        closed_claim = dict(claim)
+        closed_claim["status"] = "complete"
+        closed_claim["summary"] = (
+            f"Registered {len(records)} work records atomically and invalidated "
+            "this authority context; restart required."
+        )
+        closed_claim["ended_at"] = iso_now()
+        response = {
+            "registered_count": len(records),
+            "records": record_receipts,
+            "credit": False,
+            "parent_claim_status": "complete",
+            "restart_required": True,
+        }
+        publish_writes = (
+            (LM_WORK_REGISTRY_PATH, stable_json(prospective)),
+            *event_writes,
+            (claim_path, stable_json(closed_claim)),
+        )
+        recovery = recovery_write_plan(home, publish_writes, response)
+        operation_path = begin_idempotent_operation(
+            home,
+            session_id,
+            "lm-register-batch",
+            idempotency_key,
+            request,
+            claim_id=claim_id,
+            packet=packet_id,
+            recovery=recovery,
+        )
+        try:
+            atomic_write_group(publish_writes)
+        except RecoveryRequiredError as exc:
+            mark_idempotent_operation_recovery_required(operation_path, str(exc))
+            raise
+        except BaseException as exc:
+            finish_idempotent_operation(operation_path, state="failed", error=str(exc))
+            raise
+        finish_idempotent_operation(operation_path, state="complete", response=response)
+        return response
+
+
 def authorize_work_claim(
     context: dict[str, Any], claim_id: str, session_id: str, execution_id: str
 ) -> tuple[Path, dict[str, Any], dict[str, Any], dict[str, Any]]:
@@ -8444,16 +8941,20 @@ def authorize_work_claim(
             ("question_key", "question_key"),
             ("packet", "packet_id"),
             ("concurrency_group", "concurrency_group"),
+            ("resource_class", "resource_class"),
         )
     ):
         raise ProgramError("work claim no longer matches the registry")
+    expected_worker_write_scope = living_mind_worker_write_scope(work)
+    if claim.get("worker_write_scope") != expected_worker_write_scope:
+        raise ProgramError("work claim worker scope no longer matches the registry")
     session_path, session = authorize_session(
         home,
         session_id,
         work["packet_id"],
         set(work.get("claim_roles", [])),
-        required_paths=work.get("write_scope", []),
-        require_write=bool(work.get("write_scope")),
+        required_paths=expected_worker_write_scope,
+        require_write=bool(expected_worker_write_scope),
     )
     del session_path
     if any(
@@ -8484,6 +8985,8 @@ def authorize_work_claim(
         or bundle.get("authority", {}).get("tree") != tree
         or bundle.get("authority", {}).get("work_registry_sha256") != claim["registry_sha256"]
         or bundle.get("work") != work
+        or bundle.get("worker_write_scope") != expected_worker_write_scope
+        or bundle.get("broker_release_scope") != list(LM_BROKER_RELEASE_PATHS)
     ):
         raise ProgramError("work context receipt no longer matches claim authority")
     unfinished = running_claim_operations(home, claim_id)
@@ -8933,7 +9436,7 @@ def apply_living_mind_patch(
                 f"self-hosting control paths: {reserved}"
             )
         for path_text in targets:
-            if not work_scope_allows(path_text, work.get("write_scope", [])):
+            if not work_scope_allows(path_text, living_mind_worker_write_scope(work)):
                 raise ProgramError(f"patch target escapes work write scope: {path_text}")
             if not session_covers(session, path_text):
                 raise ProgramError(f"patch target escapes session lease: {path_text}")
@@ -9577,6 +10080,44 @@ def cmd_lm_work_register(args: argparse.Namespace) -> int:
         args.execution_id,
         args.context_sha256,
         record,
+        args.idempotency_key,
+    )
+    print(stable_json(response), end="")
+    return 0
+
+
+def cmd_lm_work_register_batch(args: argparse.Namespace) -> int:
+    context = validated_living_mind_command_context()
+    if args.records_file == "-":
+        stream = getattr(sys.stdin, "buffer", sys.stdin)
+        raw_value = stream.read(LM_WORK_REGISTER_BATCH_MAX_BYTES + 1)
+        raw_bytes = raw_value.encode("utf-8") if isinstance(raw_value, str) else raw_value
+    else:
+        records_path_text = checked_living_mind_scope(args.records_file)
+        records_path = ROOT / records_path_text
+        if records_path.is_symlink() or not records_path.is_file():
+            raise ProgramError("work registration batch must be a regular Foundation file")
+        if records_path.stat().st_size > LM_WORK_REGISTER_BATCH_MAX_BYTES:
+            raise ProgramError(
+                f"work registration batch exceeds {LM_WORK_REGISTER_BATCH_MAX_BYTES} bytes"
+            )
+        raw_bytes = records_path.read_bytes()
+    if len(raw_bytes) > LM_WORK_REGISTER_BATCH_MAX_BYTES:
+        raise ProgramError(
+            f"work registration batch exceeds {LM_WORK_REGISTER_BATCH_MAX_BYTES} bytes"
+        )
+    try:
+        raw = raw_bytes.decode("utf-8")
+        records = json.loads(raw, object_pairs_hook=reject_duplicate_json_keys)
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        raise ProgramError(f"invalid work registration batch JSON: {exc}") from exc
+    response = register_living_mind_work_batch(
+        context,
+        args.claim,
+        args.session,
+        args.execution_id,
+        args.context_sha256,
+        records,
         args.idempotency_key,
     )
     print(stable_json(response), end="")
@@ -11343,6 +11884,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     lm_register.add_argument("--idempotency-key", required=True)
     lm_register.set_defaults(func=cmd_lm_work_register)
+
+    lm_register_batch = sub.add_parser(
+        "lm-work-register-batch",
+        help="atomically append up to sixteen same-packet work items",
+    )
+    lm_register_batch.add_argument("--claim", required=True)
+    lm_register_batch.add_argument("--session", required=True)
+    lm_register_batch.add_argument("--execution-id", required=True)
+    lm_register_batch.add_argument("--context-sha256", required=True)
+    lm_register_batch.add_argument(
+        "--records-file", default="-", help="Foundation-relative JSON array, or - for stdin"
+    )
+    lm_register_batch.add_argument("--idempotency-key", required=True)
+    lm_register_batch.set_defaults(func=cmd_lm_work_register_batch)
 
     lm_claim_status = sub.add_parser("lm-claim-status", help="show an active work claim and its session")
     lm_claim_status.add_argument("--claim", required=True)
