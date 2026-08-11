@@ -2866,6 +2866,98 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A versioned design-only v1.3 successor can preserve v1.1 and every v1.2 surface that passed fresh review while correcting the exact IEEE-754 signed-zero N2 fixture and making N2 failure classification total."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0012"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-RETENTION-CRITICAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0046",
+          "LMEV-0058",
+          "LMEV-0059",
+          "LMEV-0068"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.cue_conditioned_linear_addressing",
+            "justification": "The theorem remains context for an already-written orthonormal cue bank and does not establish the writer, hostile boundary, or N2 auxiliary contract.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ]
+      },
+      "forbidden_claims": [
+        "This amendment builds, qualifies, executes, validates, or integrates a K mechanism, or establishes retention, maintenance, criticality, sequence memory, routing, capacity, autonomy, a Living Mind rung, or any scientific result.",
+        "Any v1.1 scientific clause or any v1.2 surface passed by the fresh review may change under the signed-zero and verdict-totality repair.",
+        "Negative zero may be normalized away, tolerated, hidden from the operation trace, or treated as positive zero at the multiplication edge.",
+        "A builder may choose among multiple N2 invalidation tokens after observing a failure.",
+        "Any request, seed, cohort, runner, executable, OCI image, registered command, qualification, result, adapter change, evidence transition, or rung claim may be created or executed."
+      ],
+      "handoff_requirements": [
+        "Preserve K_WRITE_READ_LOCALIZATION_V1.md, its PASS review, K_WRITE_READ_LOCALIZATION_V1_2.md, and the v1.2 FATAL review byte-for-byte; introduce exactly one v1.3 design successor and a mechanical semantic-diff inventory limited to the two named E3 repairs.",
+        "Freeze the exact 64-product N2 word pattern implied by the carried H value codebook and positive-zero theta on V: 40 positive-zero and 24 negative-zero multiplication results in the carried loop order, while every addition result and all four final scores remain positive zero.",
+        "Give every N2 failure family one exact existing v1.1 invalidation token and state deterministic precedence for overlaps; no as-appropriate, implementation-selected, or post-result classification is permitted.",
+        "Obtain a genuinely fresh diff-focused contract review before registering LMWORK-0027 or materializing any seed, request, runner, executable, image, command cohort, qualification, or result."
+      ],
+      "id": "LMWORK-0026",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-RETENTION",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "RETENTION:K:DISJOINT_KEY_WRITE_READ_LOCALIZATION:EXECUTION_COMPATIBILITY_V1_3",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/AddressedBank.lean",
+        "experiments/lm_core/command_center/trusted_executor.py",
+        "experiments/lm_core/protocols/K_WRITE_READ_LOCALIZATION_V1.md",
+        "experiments/lm_core/protocols/K_WRITE_READ_LOCALIZATION_V1_2.md",
+        "experiments/lm_core/reviews/K_WRITE_READ_LOCALIZATION_V1_REVIEW_2026-08-11.md",
+        "experiments/lm_core/reviews/K_WRITE_READ_LOCALIZATION_V1_2_REVIEW_2026-08-11.md",
+        "foundationctl",
+        "program/living_mind/work_registry.json",
+        "program/living_mind/work_registry.schema.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The v1.1 or v1.2 predecessor bytes, their review bytes, or the v1.2 FATAL history differ from the exact canonical-main objects read by this work item.",
+        "The proposed v1.3 changes anything beyond the signed-zero multiplication-word fixture and total N2 failure-to-token mapping.",
+        "The signed-zero fixture is stated only as aggregate counts without an exact formula or exact loop-ordered expected-word vector independently derivable from carried codebook and theta bytes.",
+        "Any N2 failure or overlap can reach two tokens at the same precedence level or no token at all.",
+        "Any scientific or executable artifact is created, any seed is materialized, or any court boundary is relaxed."
+      ],
+      "target_slots": [
+        "LMADAPTER-RETENTION",
+        "LMRUNG-RETENTION-1"
+      ],
+      "title": "Repair K localization N2 signed-zero and verdict closure v1.3",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/K_WRITE_READ_LOCALIZATION_V1_3.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
