@@ -1,0 +1,15 @@
+tree 8256fb3e8d3a07dc13a4424124221f1aff5812e0
+parent a2725ebcd32f688d0523c29e5745a0a7207499ba
+author Michael <m.sharpe@project89.org> 1772853905 -0800
+committer Michael <m.sharpe@project89.org> 1772853905 -0800
+
+Enhance lattice theory experiments with new scripts and functions
+
+This commit introduces several new scripts and functions aimed at advancing the analysis and modeling of lattice theory within the coherence lattice framework. Key changes include:
+
+- Addition of `da1_vs_kbulk_direct.py` and `da1_vs_kscale_direct.py` for direct testing of da₁ against K_bulk and scaled K-field, respectively.
+- Implementation of `analyze_lt191_branch_families.py` for branch-aware analysis of LT-191 family segments, preserving branch identity during trajectory analysis.
+- New `191g_lt191_gauge_dressed_saddle.py` script for gauge-dressed electron-vortex saddle probe analysis.
+- Enhancements to existing scripts, including improved error handling and additional metrics for evaluating lattice dynamics.
+
+These updates aim to provide more robust tools for understanding the behavior of lattice systems and their associated dynamics, contributing to the ongoing development of the Living Lattice theory.

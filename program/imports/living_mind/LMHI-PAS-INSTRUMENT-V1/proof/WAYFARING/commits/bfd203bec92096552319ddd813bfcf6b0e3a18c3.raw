@@ -1,0 +1,41 @@
+tree 6b11f4f1d978e34177947f98b7a10e6c794b29d9
+parent 21465b886c1bf5e82bcb2c7aa281b0e0901e0a75
+author Michael <m.sharpe@project89.org> 1777085994 -0700
+committer Michael <m.sharpe@project89.org> 1777085994 -0700
+
+Gauge sector dashboard telemetry — cos_dressed / Wilson / plaquette count
+
+Adds gauge-specific live metrics to the dashboard so the alpha-paper
+gauge mechanism is observable in real-time during apr36+ runs.
+
+CHANGES:
+- parallel.rs: HighPerfLattice::gauge_enabled() / gauge_mean_cos_dressed()
+  / gauge_mean_wilson() / gauge_n_plaquettes() accessors. Gauge-disabled
+  lattices return baseline values (cos_dressed=1.0, wilson=3.0, plq=0).
+- train_metal.rs: per-step log line gains "GAUGE[cd=X.XXX wil=X.XX plq=N]"
+  suffix when gauge sector is enabled. Empty otherwise — backward compat
+  with apr-series log parsers.
+- portal/backend/app.py: _STEP_RE extended to capture optional GAUGE[...]
+  block. Three new fields parsed: gauge_cd (float), gauge_wil (float),
+  gauge_plq (int). Backward compatible — legacy logs without GAUGE block
+  still parse correctly.
+- portal/frontend/index.html: new GAUGE telemetry block in right sidebar
+  (below A9' PHASE). Hidden by default (display:none), shown only when
+  L.gauge_cd is present in live_step. Three rows: cos_dr, wilson, plaq.
+  Tooltips explain the alpha-paper physics meaning.
+
+VERIFIED ON apr36 LIVE:
+- /stats shows gauge_cd=1.000, gauge_wil=0.00, gauge_plq=0 (identity init)
+- Dashboard sidebar shows GAUGE block with green ON badge
+- GAUGE block hidden when viewing apr31-apr35 K-only runs (gauge fields absent)
+
+EXPECTED TRAJECTORY (when alpha-paper mechanism engages):
+- cos_dressed mean: starts at 1.0 (identity); drops on bonds with frame-
+  twist mismatch as gauge_clr_step drives V_ij off identity
+- Wilson plaquette mean: starts at 0.0 (no plaquettes yet); jumps to ~3.0
+  once L1 grows enough hexagonal cycles; drops below 3.0 as gauge
+  curvature engages (vortex line stabilization, alpha paper §5.5)
+- Plaquette count: rises with L1 growth; ceiling at startup-enumerated
+  plaquettes (refresh-on-spawn deferred to v2 — current MVP)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,52 @@
+tree 95bce38297ffb88f970525a1d48a6748f459ded9
+parent 8809934d9d34c4021b7599fa398e22957104eac2
+author Michael <m.sharpe@project89.org> 1779372680 -0700
+committer Michael <m.sharpe@project89.org> 1779372680 -0700
+
+v17.9 stacked ablation: all 4 single-flag candidates disabled at once
+
+v17.8 (aux losses disabled) ran 5000 steps and delivered another
+PARTIAL-CONTRIBUTOR finding:
+  - Final spike count 469/5000 = 9.38% (~22% reduction vs v17.4's 12%)
+  - Max grad_norm = 1,529,071 (1.5M) with second/third largest 1.5M and
+    1.4M — THREE near-catastrophic spikes
+  - Substrate finding: L1 reached CRITICAL state at step 2000 (no other
+    v17.x variant did this in 5K steps). NPD ema 4.14 at step 2000
+    (deepest of any variant). L1 returned to DISORDERED by step 4999.
+  - Aux losses were SUPPRESSING substrate organization
+
+Archived: lattice_engine/out/v17_8_no_aux_losses_step004999_archived/
+
+Full v17.x single-flag attribution chain summary (5 candidates ruled out):
+
+  Variant | Disabled         | Count vs v17.4 | Max grad_norm
+  --------|------------------|----------------|------------------
+  v17.4   | (baseline)       | ~12%           | typical 4-7K
+  v17.5   | K-patch SGD      | ~11% (-7%)     | 24K (+245%)
+  v17.6   | B_succ accum     | 9.72% (-19%)   | 98K (+1300%)
+  v17.7   | K_succ trajectory| 7.88% (-34%)   | 1.7M (+24000%)
+  v17.8   | aux L_coh+L_ent  | 9.38% (-22%)   | 1.5M × 3 (+21000%)
+
+Pattern: each ablation reduces spike count modestly (7-34%) but enables
+catastrophic isolated spikes (up to 24000× larger max). None drops the
+count below 5%. NO SINGLE DOMINANT TRIGGER exists.
+
+v17.9 = ALL FOUR ablations stacked simultaneously:
+  --flavor-b-kpatch-eta 0      (v17.5)
+  --bsucc-accumulator-lr 0     (v17.6)
+  --k-succ-eta 0               (v17.7)
+  --loss-gamma 0               (v17.8)
+  --entropy-floor 0            (v17.8)
+
+Hypothesis: if no single mechanism is the dominant trigger but they all
+compose to occasionally push K_total into a surge regime, disabling all
+four should produce:
+  (a) < 1% spike rate → DISTRIBUTED COMPOSITION confirmed
+  (b) catastrophic divergence → deeper underlying trigger (back-pressure,
+      Hebbian, gap monitor) unmasked
+  (c) modest 3-7% reduction → partial composition, next candidate needed
+
+Pre-registered v17.9 success: < 1% past step 2000. Failure: ≥ 5% or
+catastrophic divergence (PPL > 5× baseline).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

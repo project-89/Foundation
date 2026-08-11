@@ -1,0 +1,61 @@
+tree 865cf33bbc1107355868a27b88e36fbc823e2238
+parent 1b6be9d0ad56e892163a5e39d3344aaf1322d82a
+author Michael <m.sharpe@project89.org> 1778813753 -0700
+committer Michael <m.sharpe@project89.org> 1778813753 -0700
+
+LM-17 Phase 6: FAIL on win-rate criterion — confounded design diagnosed
+
+Pre-registered Phase 6 criterion: V4 win rate ≥ 0.55 (vs v9 baseline 0.450).
+
+Result:
+  V3 baseline (n=100): win rate 0.460  (46W / 54L)
+  V4 rebuilt  (n=100): win rate 0.450  (45W / 55L)
+  Delta: -0.010 (within noise)
+
+Paired analysis:
+  both arms win:  45
+  both arms lose: 54
+  V3 lost → V4 wins: 0
+  V3 won → V4 loses: 1
+  net swing to V4:  -1
+
+The architectural change is essentially invisible to win-rate. 45/54
+paired wins/losses identical between arms.
+
+## Why — confounded design
+
+The Phase 6 test confounded two variables:
+1. retrieval mechanism: V3 single-fp vs V4 conjunctive per-cluster
+2. archive contents:
+   - V3 arm uses v9's 9,980 entries built over 50K training steps with
+     full b_succ accumulation (NTP + Hebbian + LM-24)
+   - V4 arm uses 5,000 entries from rebuild_canonical_archive with
+     b_succ = one-hot at the answer's first BPE token
+
+The discrimination + retrieval-correctness probes show V4 retrieve routes
+correctly in isolation. What broke Phase 6: the b_succ payload of the
+retrieved entries. With v9's accumulated b_succ, aggregation produces
+meaningful mouth bias; with naive one-hot b_succ across 500 retrieved
+entries, conjunctive aggregation sums 500 random tokens → near-noise.
+
+Phase 6 measured "naive-rebuild b_succ vs accumulated-training b_succ"
+rather than "V4 retrieve vs V3 retrieve". V3-on-original-archive
+trivially won that comparison.
+
+## Three remediation options (see PHASE6_VERDICT.md)
+
+A. Full v10 co-train with V4 active throughout (~10 hr compute) — proper
+B. Smarter rebuild with BSuccSteering accumulation (~4-5 hr) — middle ground
+C. Accept architectural validation (probes pass) as sufficient short-term
+
+The mechanism is mathematically and empirically validated where it can be
+tested in isolation. The integration test is blocked on apples-to-apples
+archive comparison.
+
+What was NOT broken (all still PASS):
+- V4 schema, anatomy compute, per-cluster write, conjunctive retrieve
+- Discrimination probe (0.43 → 0.02, 19× improvement)
+- Retrieval correctness (top-1 0.99 on real production state)
+- Rebuild binary (5,000 entries written, V4-schema valid)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

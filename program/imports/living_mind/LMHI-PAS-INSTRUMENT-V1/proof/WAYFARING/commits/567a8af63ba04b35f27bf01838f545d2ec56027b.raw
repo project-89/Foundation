@@ -1,0 +1,40 @@
+tree 480b583d9bfdaca31d9b07db2f756bb672aaee1a
+parent 5d855a06f077911a294459d0bbc84330cdc8ed6d
+author Michael <m.sharpe@project89.org> 1777231442 -0700
+committer Michael <m.sharpe@project89.org> 1777231442 -0700
+
+L0 K_slow lock-in (Mechanism A applied to per-head L0 attention)
+
+Per directive: "We want the heads and the weights to form together and
+the weights to be able to rely on the basins etc the lattices are
+learning. They should be reflective of one another."
+
+L1 K_slow lock-in (apr48) protects validated L1 substrate K_slow from
+base decay. The same canonical principle applies to L0 per-head K_slow:
+once a head has been productive (per_head_ih sustained above target=0.5),
+its K_slow shouldn't decay back toward k_BKT just because a single step
+happens to dip below target. The basins L1 carves provide reliable
+scaffolding; L0 weights should be able to rely on them.
+
+Implementation (train_metal.rs L0 CLR step):
+  - Per-head I_H EMA (l0_ih_ema, alpha=0.05) tracked across training as
+    L0's c_elig analog. Initialized to 0.5 = target so freshly-spawned
+    heads aren't immediately protected.
+  - In the decay branch (error = ih − target < 0):
+      ih_ema_excess = max(0, l0_ih_ema − target)
+      sig = sigmoid((K_slow − τ_lock) / scale)
+      decay *= 1 − strength × ih_ema_excess × sig
+  - Only kicks in when K_slow > k_BKT AND ih_ema_excess > 0.
+  - Default strength=0 (off, backward compat).
+
+CLI: --l0-k-slow-lock STRENGTH (default 0)
+     --l0-k-slow-lock-threshold T (default 0.8)
+     --l0-k-slow-lock-scale S (default 0.2)
+     --l0-ih-ema-alpha A (default 0.05)
+
+apr48 launcher updated to enable at canonical defaults
+(--l0-k-slow-lock 0.9, threshold=0.8, scale=0.2).
+
+Tests: 289/289 lib green.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

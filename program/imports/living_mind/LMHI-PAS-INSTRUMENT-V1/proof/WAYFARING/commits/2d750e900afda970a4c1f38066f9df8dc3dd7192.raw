@@ -1,0 +1,24 @@
+tree a8ef99b031ce24b484d42fdff2e7977bdd340ea9
+parent ccb4fbe113055fda3170fe0f559da93a317deaf0
+author Michael <m.sharpe@project89.org> 1783440245 -0700
+committer Michael <m.sharpe@project89.org> 1783440245 -0700
+
+compression: gate run needs --log-topk for token IDs (susceptibility gate fix)
+
+First gate run (20260707_145154, 3 variants x 26 samples) completed but the
+harness emits compressed_top1_token_id / baseline_top1_token_id only under
+--log-topk, which stage 2 didn't set — so the variant-disagreement gate (the
+whole point) was uncomputable; the evaluator read None and reported a bogus
+100%. What the run DID show: on all six known knife-edge samples all three
+variants (incl. the offset-jitter variant) are wrong with near-identical CE
+(s19 2.6/2.6/2.6, s30 16.7/15.2/16.4) — the offset perturbation did not move
+them, hinting the knife-edge basin is a strong attractor for perturbations
+from any direction (top1_agree can't confirm same-vs-different wrong token
+without the IDs).
+
+Fix: LOG_TOPK knob threaded into stage 2 (default 0; gate run sets 5).
+Offset chart map regenerated for the clean 12-sample split (hard six + six
+g-sweep controls). Relaunch in flight.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

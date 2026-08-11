@@ -1,0 +1,23 @@
+tree eeda57bc4f89e57b57cfd7d861c36450736ca798
+parent e68252cde2256b188fccb9513b9054ca8dada10c
+author Michael <m.sharpe@project89.org> 1776553080 -0700
+committer Michael <m.sharpe@project89.org> 1776553080 -0700
+
+apr22 1M-step orchestrator: wait → eval → analyze → 6-run summary
+
+Mirror of the apr20/apr21 orchestrators for the 1M-step scaling run
+on the new compact Flash format.
+
+When apr22 (pid 59997) exits:
+  1. FREEZE/UNFREEZE stats with trigger breakdown
+  2. Evals at 10 milestone checkpoints (100K → 999999)
+  3. U correlation analysis (5000-step rolling window)
+  4. Qualitative generation bench — 10 diverse prompts on final ckpt,
+     saved to out/apr22_qualitative/samples.txt
+  5. Six-run side-by-side: apr17/18/19/20/21/22 freeze stats + Δ
+
+Polls every 5 min. Expected runtime: 35-50h at ~5-6 it/s.
+
+Output: out/apr22_1m_orchestration.log
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

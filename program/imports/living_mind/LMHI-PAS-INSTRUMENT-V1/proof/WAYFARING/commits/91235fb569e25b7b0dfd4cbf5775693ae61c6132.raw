@@ -1,0 +1,47 @@
+tree 3a36bdac8b791eb556fbc43e1251771e2011d5fd
+parent 51c814768a3fa43a65d90d2cc06bff7c0c6daade
+author Michael <m.sharpe@project89.org> 1777327580 -0700
+committer Michael <m.sharpe@project89.org> 1777327580 -0700
+
+Activation-aware MLP Phase 0.5/0.6/0.7: PPL sweep + recovery
+
+Closes the gating receipt that was queued 2026-04-16 and never run for 11 days.
+
+Phase 0.5 (raw substitution, SmolLM2-1.7B):
+  Knee between 40-60% sparsity. 40% +4.3% PPL; 60% +25%; 80% +184%.
+
+Phase 0.6 (clr-a9 attn-only recovery, SmolLM2-360M):
+  Healing 8-21%, decreasing with damage. Pre and post curves nearly parallel.
+  Diagnosis: clr-a9 designed for static weight perturbation; sparse-MLP
+  damage is per-token gating in d_ff manifold. Damage source out of reach.
+
+Phase 0.7 (clr-a9 attn+MLP recovery, SmolLM2-360M):
+  Healing 25-54%, 2.6-3x improvement vs Phase 0.6. Routing gradients to
+  damage source (gate/up/down_proj) more than doubles healing.
+
+  | sparsity | pre   | post 0.6 | post 0.7 | 0.7 PPL bump |
+  |----------|-------|----------|----------|--------------|
+  | 40%      | +0.13 | +0.11    | +0.06    | +6.4%        |
+  | 60%      | +0.40 | +0.36    | +0.27    | +31%         |
+  | 80%      | +1.73 | +1.59    | +1.30    | +267%        |
+
+Production verdict: 40% sparsity is shippable post-recovery (Q3_K_M-comparable
+quality cost), predicted ~1.18x MLP decode speedup. 60% needs further mechanism
+work (d_ff Casimir extension, paradigm-correct refinement). 80% closed.
+
+Phase 1 Metal kernel work for 40% sparsity is now justified.
+
+Files:
+  - coherence-lattice-compression/scripts/test_sparse_mlp_ppl_sweep.py (0.5)
+  - coherence-lattice-compression/scripts/test_sparse_mlp_ppl_with_recovery.py
+    (0.6/0.7, with --rec-targets flag)
+  - coherence-lattice-compression/MLP_PARADIGM_VIEW.md — channel-MoE paradigm
+    framing motivated by Phase 0.6 mechanism diagnosis. Argues gated MLP is
+    structurally a fine-grained soft MoE; conditional channel structure
+    lives in d_ff space (where current Casimir doesn't reach).
+  - audits/receipts/activation_aware_mlp/*.json — durable receipts of all
+    three phases (out/ gitignored)
+  - journal/theory/2026-04-27-activation-aware-mlp-ppl-sweep-with-recovery.md
+  - audits/STATUS.md updated to reflect 40% sparsity validation + Path A/B/C
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

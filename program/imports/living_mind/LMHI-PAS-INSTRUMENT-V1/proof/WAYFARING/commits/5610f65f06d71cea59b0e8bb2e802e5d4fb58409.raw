@@ -1,0 +1,23 @@
+tree bae731ad7717fe712fdea5adf53d0db517b1fb62
+parent 1195df34bb4265297193157dbd59b9a2da11e217
+author Michael <m.sharpe@project89.org> 1777309643 -0700
+committer Michael <m.sharpe@project89.org> 1777309643 -0700
+
+papers/beyond_baseline_recovery: first draft (7 pages)
+
+"Reproducible Beyond-Baseline Compression of Production Transformers via
+Coherent Re-equilibration: Receipts at 26B (MoE) and 31B (Dense)"
+
+Documents the v12 method and presents two cross-architecture receipts:
+- Gemma 4 26B-A4B-it: PPL 54.27 vs 275.67 baseline (5.08x improvement)
+- Gemma 4 31B-it: 4.1x compression at PPL parity (cross-architecture
+  generalization to dense models)
+
+Establishes the beyond-baseline pattern: clr-a9 recovery on perturbed
+manifold can land below uncompressed PPL on held-out data, not just
+preserve quality. References universal text manifold attractor +
+Casimir basis recovery.
+
+11-entry references.bib. paperNotes.bib for review-prep notes.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

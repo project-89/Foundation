@@ -1,0 +1,82 @@
+tree 35d20d14d26b805dd1565a60038c218aefd15fb8
+parent 502ac3402005b82d0ae808ac3745b175812950b8
+author Michael <m.sharpe@project89.org> 1777357210 -0700
+committer Michael <m.sharpe@project89.org> 1777357210 -0700
+
+living_mind: LivingLatticeMind blend (Living-Lattice → B_succ port, Day 4)
+
+Wire the canonical L1-derived B_succ generator. Wraps the K_Q
+aggregator (Day 1) and the phase-momentum projector (Day 3) under
+sigmoid-normalized blend weights, producing a single vocab-size
+logit-bias vector that **REPLACES `bsucc.get_accumulator()`** at the
+trainer's Flash store site — the load-bearing fix that closes apr53's
+Flavor B self-aggregation degeneracy at the data level.
+
+The chain now lands end-to-end:
+  GapMonitor (Day 2) → templated questions in QuestionStack
+    → K_Q aggregate (Day 1) varies across stores
+  L1 step → last_phase_delta varies across stores
+    → phase-momentum projection (Day 3) varies across stores
+  LivingLatticeMind blend → context-specific B_succ at every store
+  → flavor_b_bsucc_sgd LOO target produces non-zero gradient
+  → H10 prediction (dream-ΔPPL ≤ −0.05 / 50K sleep steps) testable
+
+`lattice_engine/src/living_mind.rs`:
+  - `LivingMindConfig`: kq_weight (0.3), mom_weight (0.5), hidden_d
+    (32), seed (42). Defaults match `exp95_living_lattice_bsucc.py`.
+  - `LivingLatticeMind::new(input_dim, vocab_size, cfg)`: constructs
+    the wrapped phase-momentum projector with Xavier-init weights.
+  - `generate_bsucc(&l1, vocab_size) -> Option<Vec<f32>>`:
+      • Channel 1: `l1.aggregate_kq_token_bias(vocab_size)`
+      • Channel 2: `phase_proj.project(l1.last_phase_delta())`
+      • Sigmoid + sum-normalize blend weights
+      • Output = w_kq · kq_aggregate + w_mom · phase_momentum
+      • Returns None when both channels are degenerate (early-training
+        before GapMonitor warmup or before first L1 step) → trainer
+        falls back to legacy `bsucc.get_accumulator()`.
+  - `effective_weights()` exposes post-sigmoid+normalize blend; default
+    init lands at ~(0.48, 0.52) with slight phase-momentum bias.
+  - `telemetry()` reports `(n_generated, n_nontrivial)` for the
+    trainer's periodic log.
+  - 7 unit tests, including the **load-bearing two-store closure
+    test**: simulates GapMonitor → K_Q + phase-momentum → blend over
+    two distinct L1 states, verifies the two stored B_succ vectors
+    differ at L2 > 1e-3 (the sufficient condition for LOO grad ≠ 0
+    in flavor_b_bsucc_sgd).
+
+`lattice_engine/src/lib.rs`:
+  - `pub mod living_mind;` after `pub mod phase_momentum;`.
+
+`lattice_engine/src/bin/train_metal.rs`:
+  - New TrainArgs: `living_mind` (default off), `living_mind_kq_weight`
+    (0.3), `living_mind_mom_weight` (0.5), `living_mind_hidden_d` (32),
+    `living_mind_seed` (42).
+  - Five new CLI flags: `--living-mind`, `--living-mind-kq-weight N`,
+    `--living-mind-mom-weight N`, `--living-mind-hidden-d N`,
+    `--living-mind-seed N`.
+  - Construction: `Option<LivingLatticeMind>` sized for L1's full
+    growth budget (input_dim = `l1.theta_a.len()`). One-time stdout
+    line at startup logging the effective blend weights.
+  - **Three-way preference at the Flash store site:**
+    1. `bsucc_bias` (actuator-supplied, when active) — preserves
+       existing semantics.
+    2. **LivingLatticeMind.generate_bsucc** — the canonical L1-derived
+       contextual B_succ. Used when enabled AND non-trivial.
+    3. Legacy `bsucc.get_accumulator()` fallback.
+  - New telemetry log line every 100 steps:
+    `[living_mind] generated=N nontrivial=K (P%) blend=(kq=X, mom=Y)`
+
+Tests: 346/346 lib tests pass (339 prior + 7 new living_mind). Build
+clean for `cargo build --release --features native-metal --bin
+train_metal`.
+
+Day 4 closes the implementation phase of the Living-Lattice → B_succ
+port. Day 5 (next): empirical validation against a healthy checkpoint
+with `--gap-monitor --living-mind --flavor-b`. Pass criteria:
+mean_grad_l2 > 0 from step 1; dream-ΔPPL ≤ −0.05 over 50K sleep steps
+(H10 from DRIVE_SYSTEM.md §9). If H10 passes, the language gap is
+closed and Phase 1 of `papers/current/hybrid_lm/infinite_context.md`
+("memory substrate integration") is empirically real — the always-on
+Pi-resident Living Mind has its consolidation channel.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

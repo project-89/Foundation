@@ -1,0 +1,38 @@
+tree 70a35b33b1e023b595bbb919e03a8a6f25ae2fbd
+parent a4fcad10f47acb143a630093d7b8531c3deb3483
+author Michael <m.sharpe@project89.org> 1778607086 -0700
+committer Michael <m.sharpe@project89.org> 1778607086 -0700
+
+feat+journal: flash_plan_apply_scale CLI + null-result diagnostic
+
+Two changes from the 2026-05-12 post-pretrain diagnostic session:
+
+1. generate_metal.rs: add `--flash-plan-apply-scale` CLI flag (default 1.0).
+   Allows runtime control of plan-bias amplification — previously hardcoded
+   to 1.0 inside FlashPlanExecutorConfig. Used by today's scale sweep
+   {1, 3, 10, 30} to test whether plan-bias contribution can override the
+   L0's strong learned next-token prior. Result: identical output across
+   all scales, confirming the bottleneck is the stored data (b_succ values
+   are generic accumulator state, not fact-specific) rather than the
+   injection magnitude.
+
+2. journal/theory/2026-05-12-null-result-canonical-pipeline-clean.md:
+   full diagnostic for the first clean canonical-pipeline probe at
+   production scale. Architectural finding: the mechanism is fully wired
+   and firing (3980 entries with canonical_fp loaded, retrieve_diag
+   returns top=7 self-match with p99=3.30 cross-similarity, 3 plans
+   inject per step). But the retrieved `b_succ` is the accumulator snapshot
+   at write time, not the canonical multi-horizon observed-token mass.
+   Fact-binding data lives in `b_succ_horizon` which bug #4 (now reverted)
+   dropped on every save.
+
+   Implications:
+   - Variant A SQuAD transfer (PID 61656, running) inherits the constraint
+     — every checkpoint save loses b_succ_horizon
+   - Two follow-on fixes required for the canonical claim to be testable:
+     (a) versioned compact format for b_succ_horizon round-trip
+     (b) inference-time canonical write path
+       (write_observed_token_horizon_canonical per-prompt-position)
+   - Neither is fatal; both are ~1-2 day scoped work
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

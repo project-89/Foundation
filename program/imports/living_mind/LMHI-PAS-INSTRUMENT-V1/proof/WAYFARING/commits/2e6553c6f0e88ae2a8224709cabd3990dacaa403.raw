@@ -1,0 +1,18 @@
+tree 7e0da939eceb4c32d33107ff3e52d7f39cabba1a
+parent 1d4f93aaaf9a074d9a5f7d6d2b11a8e937e2ff0f
+author Michael <m.sharpe@project89.org> 1784417266 -0700
+committer Michael <m.sharpe@project89.org> 1784417266 -0700
+
+noncorrectness axis: geometry NULL/redundant on identity, strategy, think-mode (GIT_ROADMAP Rank 2 closes)
+
+Pre-registered 4-axis test (model identity, strategy, think-vs-nothink, cross-
+problem robustness) reusing SoT-v2 band-profile machinery on the cached 360-
+generation set. All axes legible-but-redundant or null against
+perplexity+length confounds (Δ never exceeds the 0.05 complementarity bar;
+two axes get measurably worse when geometry is added). Extends the
+correctness-redundancy verdict (SoT/LOHE/dyn-K) to every non-correctness
+capability signal tested — trajectory geometry characterizes HOW nothing
+beyond what perplexity/length already reveal. Closes Rank 2; Rank 1 (KD
+baseline) remains the sole open cell.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

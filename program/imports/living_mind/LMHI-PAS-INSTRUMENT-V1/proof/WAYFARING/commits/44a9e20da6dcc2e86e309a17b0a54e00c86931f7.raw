@@ -1,0 +1,52 @@
+tree 298e44f88aa6372cda7b3fc20dfa0654f2e74e7e
+parent 7ac518cb7db749fdf4a4580a458f7ace66cf3eae
+author Michael <m.sharpe@project89.org> 1776409964 -0700
+committer Michael <m.sharpe@project89.org> 1776409964 -0700
+
+Phase 1.e.1: rewire FREEZE predicate to U_filtered (asymmetric)
+
+Replaces the legacy flash_quality > 1.0 freeze trigger with
+U_filtered < U_FREEZE (= 0.62). Empirically validated 2026-04-17:
+Pearson r = +0.990 between U.mean (1000-step window) and
+per-checkpoint Δ across the apr17 run. Low U ⇒ L1 routes ⇒ B_succ
+helps a lot ⇒ should freeze.
+
+Asymmetric design: only FREEZE rewired; UNFREEZE keeps the legacy
+(flash < 0.5 OR capital collapsed OR untrained heads) signals so
+any regression is one-sided and easy to attribute / roll back.
+
+Implementation
+--------------
+AdaptiveSleep gains:
+  - u_filtered: f32 (EMA over 1 A9' cycle, alpha = 2/141, clamped [0,1])
+  - u_observations: u32 (warmup counter)
+  - update_u(u: f32) method, called after U is computed in main loop
+
+Snapshot extended with both fields (serde defaults preserve resume
+compatibility from pre-1.e.1 checkpoints).
+
+Cold-start protocol:
+  - For first U_GATE_WARMUP_STEPS=5000 update_u observations,
+    fall back to legacy flash_quality > 1.0 (so freezes can still
+    fire while U EMA hasn't converged from default of 1.0).
+  - After 5000 observations, U gate takes over.
+  - Resume from a pre-1.e.1 checkpoint: u_observations = 0 →
+    legacy gate active for first 5K steps, U gate kicks in after.
+
+Constants (from apr17 distribution per U_AS_GATE_DESIGN.md §2.4):
+  U_FREEZE = 0.62          (just below late-training U.mean of 0.57)
+  U_GATE_WARMUP_STEPS = 5000
+
+Trigger annotation in the FREEZE log line indicates which gate
+fired (U or flash), so apr18 logs are self-documenting.
+
+JSONL snapshot adds u_filtered and u_observations.
+
+Launching apr18_u_freeze_gate (50K steps, same config as apr17
+for direct Δ comparison). Eval criterion per design:
+  - Δ at 49999 ≤ -0.13 (no worse than apr17 baseline)
+  - Mean frozen window ≥ 199 (apr17 baseline)
+  - % frozen time ≥ 31.3% (apr17 baseline)
+  Ideally: longer windows because U is less batch-noisy than flash.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

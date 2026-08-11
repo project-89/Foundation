@@ -1,0 +1,42 @@
+tree 29c97fc609377ee4ff542bed70d6448286914463
+parent e59edba1bbd45caa3e379fe2b17a55be2cbd4431
+author Michael <m.sharpe@project89.org> 1777169431 -0700
+committer Michael <m.sharpe@project89.org> 1777169431 -0700
+
+Dream-session experiment: Flavor A (eval/dream/eval) + Flavor C (interleaved sleep)
+
+Flavor A — One-shot eval-dream-eval protocol:
+  - MetalTrainer::eval_batch_loss(batch, seq_len): forward + cross-entropy
+    + reduce_mean, no backward, no step_count increment. Used for clean
+    pre/post-dream PPL measurement.
+  - --dream-session in train_metal short-circuits training: loads
+    checkpoint, samples N fixed eval batches, evals PPL_before, runs
+    M L1-only steps (no L0 forward, no token writes — d_int auto-modulate
+    enters sleep mode within idle_threshold steps, replay drive dominates),
+    evals PPL_after on the SAME batches, prints ΔPPL and dream telemetry
+    (cluster_count, replay activations, escape pulses).
+  - L1-only is ~1000× faster than L1+L0 — dream_l1_steps can be 1M+ in
+    minutes. Default 100K steps, 8 eval batches.
+  - CLI: --dream-session [--dream-l1-steps N] [--dream-eval-batches K]
+  - Launcher: scripts/dream_session_apr44.sh (defaults 100K/8 against
+    apr44 step_035000 checkpoint).
+
+Flavor C — Interleaved sleep cycles during normal training:
+  - Every `sleep_every` training steps, run `sleep_l1_steps` extra L1-only
+    steps with omega zeroed. d_int sleep mode activates within the idle
+    threshold, replay drive dominates briefly. Tests whether intermittent
+    dreams accelerate learning vs uninterrupted training.
+  - Per-cycle telemetry: [sleep] cycle @ step N — M L1 steps in T s
+    ({rate} L1 it/s) sleep=Y/N clusters=K replay_acts=A
+  - CLI: --sleep-every M --sleep-l1-steps N (both default 0 = disabled).
+
+HYPOTHESIS for Flavor A: ΔPPL ≈ 0 in current arch. There's no L1→L0
+weight bridge — pure-L1 evolution can't change L0 prediction quality
+unless something subtle is sticky (e.g. L1 K-state biases next-step
+A9' noise patterns). Non-zero result → trace what's transmitting.
+ΔPPL ≈ 0 → confirms need for Flavor B (sleep consolidation bridge,
+deferred for joint design).
+
+Tested: 282/282 lib tests green. Compiles with native-metal feature.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

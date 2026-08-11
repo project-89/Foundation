@@ -1,0 +1,65 @@
+tree 44e303bc3cf1e454b9d5f7fd22b080bab4f28ee7
+parent d1d7c61915d93fb7ab403c666d9e82f4c3221f64
+author Michael <m.sharpe@project89.org> 1777356886 -0700
+committer Michael <m.sharpe@project89.org> 1777356886 -0700
+
+phase_momentum: low-rank projector (Living-Lattice → B_succ port, Day 3)
+
+Add the canonical phase-momentum channel of the LivingLatticeMind
+blend (`exp95_living_lattice_bsucc.py::PhaseProjector`). Two-layer MLP
+projecting `Δθ = θ_curr − θ_prev` (already exposed via
+`HighPerfLattice::last_phase_delta`) into a vocab-size logit-bias
+vector:
+  hidden = relu(phase_delta @ W_in  + b_in)     // [hidden_d]
+  bias   =       hidden     @ W_out + b_out      // [vocab_size]
+
+Why low-rank: a naive direct projection `n_active × vocab_size` is
+~500 × 50K = 25M params per layer. Per the **fiber-bundle structure**
+identified in `UNIFIED_COHERENCE_PARADIGM.md` §4.4 (`d_total / d_eff
+≈ 2.5–2.8×`), the coupling manifold's routing dimension is much
+smaller than the embedding dim. A `hidden_d = 32` bottleneck (≈
+2 × d_total for typical d_eff in [5, 8]) preserves the structure-group
+operations the manifold already implements while reducing parameter
+count to ~1.6M (`500·32 + 32·50K = 16K + 1.6M`) — an 8× cut that
+fits in cache.
+
+v1 scope:
+  - Frozen Xavier-uniform random init (`bound = sqrt(6/(fan_in+fan_out))`).
+    Online learning deferred to a future ship.
+  - The signal value comes from the fact that distinct phase
+    trajectories produce distinct projections (`test_phase_momentum_
+    distinct_inputs_distinct_outputs`). That's enough to break apr53's
+    self-aggregation degeneracy on the phase channel — per-Flash-entry
+    B_succ stored across the trainer's archive varies with L1 state, and
+    `flavor_b_bsucc_sgd`'s LOO updates can refine these distinctions
+    over sleep windows even with frozen projector weights.
+  - L2-normalize the input phase delta before projection so gain
+    doesn't depend on L1's natural-frequency magnitude (test:
+    `test_phase_momentum_scale_invariance`).
+  - Inputs of any length accepted: shorter than `input_dim` → zero-
+    padded; longer → truncated. Lets growth-tracking L1 lattices pass
+    `last_phase_delta()` directly without bookkeeping.
+  - Calibration hooks present (`set_weights`) but not used in v1.
+    Future ships can ingest learned weights from a Phase-C-style
+    end-to-end run.
+
+Tests (7 new, all passing in `phase_momentum::tests::`):
+  - seed determinism (same seed → identical W; different → different)
+  - output shape + padding/truncation (any input length → vocab_size)
+  - **distinct inputs distinct outputs** — the load-bearing apr53
+    closure check on the phase channel
+  - identical inputs identical outputs (sanity)
+  - **scale invariance** — L2-normalization works (the projector's
+    output doesn't depend on L1's |Δθ| magnitude)
+  - param count math (~1.6M for shape 500×32×50K, ~8× cheaper than naive)
+  - `set_weights` shape enforcement
+
+339/339 lib tests pass (332 prior + 7 new). Build clean.
+
+Next ship (Day 4): `LivingLatticeMind`-equivalent struct that owns
+the K_Q aggregator (Day 1) + this projector + sigmoid-normalized blend
+(`kq_w`, `mom_w`). Single `generate_bsucc(&l1, &q_stack) -> Vec<f32>`
+method. Replaces `bsucc.get_accumulator()` at the trainer's Flash
+store site, finally closing apr53 end-to-end.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,14 @@
+tree b053198410cb3dbfbd9b5aa1e549811dede225f6
+parent e2450e26cd737c8fbb9780d6e23148d72b267971
+author Michael <m.sharpe@project89.org> 1786132845 -0700
+committer Michael <m.sharpe@project89.org> 1786132845 -0700
+
+thread: CORRECT the K_CARRIER chance value — 0.144 is the BLIND arm's accuracy, not chance (0.167)
+
+Reread from the artifact's own bytes: K_CARRIER_2026-07-22.md states 'Chance = 1/6 = 0.167'; 0.144 is
+R-K3 theta-snapshot accuracy, which sits BELOW chance and is verdicted BLIND. My row reported a null
+readout arm as the chance floor of the program's strongest carrier positive. Finding survives
+(0.755/0.731 >> 0.167); margin overstated, framing wrong.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VdQ4TQjv4m7wMrBxzJYwa4

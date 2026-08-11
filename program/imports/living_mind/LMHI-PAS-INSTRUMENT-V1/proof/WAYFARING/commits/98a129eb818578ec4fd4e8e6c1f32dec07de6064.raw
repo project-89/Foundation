@@ -1,0 +1,56 @@
+tree 50741980a73e2e7dff74bd6f885c258a96a556db
+parent bfd203bec92096552319ddd813bfcf6b0e3a18c3
+author Michael <m.sharpe@project89.org> 1777087569 -0700
+committer Michael <m.sharpe@project89.org> 1777087569 -0700
+
+Gauge sector v2: frame MC sweep + plaquette refresh + random frame init
+
+apr36-v1 demonstrated the gauge sector was running but stuck at the
+identity fixed point: cos_dressed=1.000 forever, plq=0 (initial
+graph too small for hexagons), no driving force for gauge dynamics.
+The MVP shipping (gauge_clr_step alone) was scaffolding-correct
+but not dynamically active.
+
+apr36-v2 adds the three missing pieces in one shipment:
+
+1. RANDOM FRAME INIT (config.frame_init_sigma=0.1, ~6° σ Rodrigues):
+   Breaks identity symmetry at startup. cos_dressed != 1.0 from step 0,
+   creating immediate matter-torque pressure for gauge_clr_step. Without
+   this, frames stay at identity and matter torque gradient is exactly
+   zero (genesis used identity init too but had Frame MC + Gauge MC
+   sweeps to break symmetry — we use random init as a cheaper alternative).
+
+2. FRAME MC SWEEP (every config.frame_mc_interval=10 steps):
+   Metropolis updates of R_i to lower-energy configurations via
+   frame_mc_sweep. This is what lets the SO(3) frame topology develop
+   over time, providing the structure that vortex line defects pin
+   against. Without this, frames stay near initial random — no
+   topological evolution.
+
+3. PLAQUETTE REFRESH ON SPAWN:
+   maybe_refresh_plaquettes() called at start of every gauge.step(),
+   re-enumerates hex plaquettes after each batch of config.plaq_refresh_per_spawns=8
+   spawns. Without this, growable lattices that started with N=8
+   nodes (no plaquettes) would never get plaquette-torque (channel 2
+   of gauge_clr_step) — only matter + Fiedler torques.
+
+Plus spawn hooks in parallel.rs::add_node:
+- on_node_spawn(new_node) — fires when L1 spawns a new node
+- on_edge_spawn(e_fwd / e_rev) — fires for each new directed edge
+
+These hooks update gauge.spawn_counter / spawns_since_plaq_refresh
+so the next maybe_refresh_plaquettes call knows when to re-enumerate.
+
+VERIFIED LIVE on apr36-v2:
+- Step 0: cos_dressed=0.999 (random frames at σ=0.1 give immediate ~1°
+  per-bond mismatch)
+- Step 25: cos_dressed=0.951 (frame MC + matter torque pulling frames
+  toward coherence-maximizing config)
+- Throughput unchanged: 3.9 it/s (gauge overhead negligible at small N)
+
+apr36-v1 archived as apr36_gauge_sector_v1_static.{log,dir} for comparison.
+
+K-only physics remains bit-for-bit unchanged when gauge=None: 25/25
+parallel tests + 3/3 living_step_fast tests + 255/255 lib tests pass.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

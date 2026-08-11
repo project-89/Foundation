@@ -1,0 +1,39 @@
+tree 7b171c3196a568f2636de9d69aa8f0da7e376694
+parent 99bf43f4dfa1c1619eff15e97c3419183079773b
+author Michael <m.sharpe@project89.org> 1777311749 -0700
+committer Michael <m.sharpe@project89.org> 1777311749 -0700
+
+audits: STATUS.md + corrections after pushback
+
+Fix two items the initial audit got wrong, and add a scannable
+unified-status companion.
+
+Corrections to master audit:
+1. Activation-aware MLP was characterized as "designed but not built".
+   Reality: Phase 0 LOCAL VALIDATION COMPLETE 2026-04-16. On Qwen3-8B
+   HF/MPS: 82% activation sparsity confirmed, 2x decode speedup measured
+   at 80% target sparsity (1.89 -> 3.76 t/s), exact-math invariant
+   verified at tau=0, per-layer tau range characterized. Reference
+   impl shipped (sparse_mlp_ref.py), bench/test scripts shipped,
+   activation-aware *factoring* shipped in production-adjacent paths
+   (asvd.py Q+O, bilinear_mlp.py, test_down_proj_factor.py). What's
+   NOT done: Metal kernel for runtime sparsity, GGUF per-layer-tau
+   metadata, Gemma 4 production benchmark.
+2. Layer-band-asymmetric was characterized as "untested with new
+   mechanism needed". Reality: per-layer rank-cap infrastructure
+   already exists (asvd.py:137 paradigm-informed per-layer rank
+   ceiling, q_rank_per_layer / o_rank_per_layer arrays in pipeline.py).
+   What's novel from today's crystallization finding is the
+   band-based prior (lower band L0-23 high cap, upper L24-30 low
+   cap). Implementation is small modifications to Stage 0c profile.
+
+STATUS.md is the scannable unified view: production state in 3
+lines, what's-validated table (15 mechanisms with receipts and
+production status), what's-open (12 items in 3 tiers), what's-closed
+(9 items, don't re-attempt), stale docs (6 items needing update),
+cross-cutting concerns (5 items).
+
+Read STATUS.md when starting a session and need quick context;
+read the master audit when scoping strategic decisions.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

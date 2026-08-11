@@ -1,0 +1,42 @@
+tree 200996ea524e49edd99dd60d34147f2ca0f556ae
+parent fd750adc61330b474c35fa39e8b9febb84b8703d
+author Michael <m.sharpe@project89.org> 1776901489 -0700
+committer Michael <m.sharpe@project89.org> 1776901489 -0700
+
+Hybrid ASVD improvement #3 MVP: cluster-aware head-group sharing
+
+New module clr_optimize/cluster_share.py implementing per-PLM-cluster
+shared-U factoring for attention Q/K/V projections. Heads in the same
+cluster share a single U_c: [d_model, r_c] read basis; per-cluster
+V_c: [r_c, n_c · d_head] carries the stacked per-head residuals.
+Savings scale with cluster size — heavier clusters compress more
+tightly for free.
+
+ClusterSharedLinear is a drop-in replacement for
+nn.Linear(d_model, n_heads · d_head), exposing .weight as a computed
+dense view so downstream anatomy scans and quantizers see a standard
+tensor. materialize_cluster_shared_attn_linear() is the calibration
+entry point — activation-weighted per-cluster SVD mirroring
+asvd.materialize_asvd_into_linear's balanced-sqrt factoring.
+
+SmolLM2-135M validation (scripts/test_cluster_share.py): all 30
+q_proj layers replaced with k=3 KMeans clusters at rank=86 each.
+Params on touched 9.95M → 5.94M (40.3% savings) at Δ_CE +0.043 on
+WikiText-2 eval, no recovery. Forward pass functionally correct,
+reconstruction preserves most trained attention-read structure.
+
+MVP scope — not yet production:
+  - KMeans clustering as proxy for plm_analysis.measure_head_iphase_local
+  - Q only (extension to K/V straightforward)
+  - Not wired into pipeline.py stage sequence
+  - Python-loop forward (fine for validation, needs batching for inference)
+
+Next step (production path): swap KMeans → real PLM clustering via
+plm_analysis, generalize to K/V, wire as pipeline stage between
+anatomy and ASVD, stack with Phase A Phase 3 ceiling on O proj + the
+remaining non-clustered weights.
+
+journal/theory/2026-04-22-cluster-share-mvp.md has full mechanism
+notes + what's NOT validated + forward path.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

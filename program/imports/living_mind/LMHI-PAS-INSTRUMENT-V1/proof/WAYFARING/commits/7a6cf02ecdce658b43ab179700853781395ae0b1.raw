@@ -1,0 +1,41 @@
+tree f28a8ef5db8b807328321a49970bcffa85124d22
+parent 8d9ed6a0823fd3689fce84a8476f64c6a6159e41
+author Michael <m.sharpe@project89.org> 1778653452 -0700
+committer Michael <m.sharpe@project89.org> 1778653452 -0700
+
+LM-25 trajectory back-pressure: implementation + minimal experiment
+
+Ships the within-trajectory integral force that L1 lacked — every Kuramoto
+substep gets a drift term β·ρ·sin(φ − θ) where (cos_ema, sin_ema) is a complex
+EMA over post-step phases. Mathematically the substrate analog of attention's
+growing-context bias.
+
+Mechanism (parallel.rs):
+- cos_ema/sin_ema fields + back_pressure_{enabled,alpha,beta}
+- set_back_pressure(enabled, α, β) resets accumulators on toggle
+- bp_drive added in kuramoto_with_pregenerated_noise (parallel + sequential
+  paths), via the angle-subtraction identity so we avoid atan2
+- Post-step EMA update inside step()
+- back_pressure_telemetry() returns (enabled, mean_ρ, α, β)
+
+CLI (generate_metal.rs):
+- --back-pressure-{enable,alpha,beta} flags; per-step log adds bp_rho=X.XXX
+- --force-continuation TEXT (new) — runs the full generation loop with L1
+  stepping, mouth, FlashPlan, bridge_tick active, but forces each next token
+  from the continuation and records per-token NLL. Required for LM-25 testing
+  because --score-continuation does a single forward pass with no L1 stepping
+  (back-pressure builds up over L1 steps, so it never fires in that mode).
+
+Harness (eval_gold_answer_ppl.py):
+- --force-mode + --ab-back-pressure paired-A/B mode + flash-plan + canonical-fp
+- Null control via --back-pressure-beta 0.0 catches Metal-kernel noise
+
+Minimal experiment (n=20, apr_q1_v6_squad_transfer_frozen_l0/step_200000,
+α=0.05 β=0.15): per-q gold improvement 18/20 (90%) vs shuf 14/20 (70%) →
++20 pp differential favoring LM-25's prediction. Absolute PPL deltas
+confounded by Metal-kernel non-determinism on sequences ≥ 9 tokens (longer
+sequences run-to-run vary ~5% PPL; 4-token sequences are bit-exact). Per-q
+sign-of-improvement signal survives null correction. Status:
+PROPOSED → UNDER_TEST in canon. Path to VALIDATED: co-train with BP enabled.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

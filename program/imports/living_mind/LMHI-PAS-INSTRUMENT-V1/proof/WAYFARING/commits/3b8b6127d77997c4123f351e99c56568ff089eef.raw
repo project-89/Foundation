@@ -1,0 +1,26 @@
+tree 104fc5f34f8665ea7e76b6b1fc467718082dbd59
+parent 34c6716ca33cca015ef458005be2c74766c8c8aa
+author Michael <m.sharpe@project89.org> 1778816876 -0700
+committer Michael <m.sharpe@project89.org> 1778816876 -0700
+
+LM-17 canon: promote mechanism to VALIDATED; retract prescriptive win-rate claim
+
+Per Phase 6 final verdict (results/lm_17/phase6/PHASE6_FINAL_VERDICT.md):
+
+VALIDATED (architectural):
+  - V4 schema, anatomy compute, per-cluster write, conjunctive retrieve
+  - Discrimination probe (19× improvement, 0.43 → 0.02)
+  - Retrieval correctness (top-1 0.99 on real v9 production state)
+  - 433 lib + 16 persistence tests pass
+
+RETRACTED (prescriptive):
+  - The claim that V4 alone fixes v9's win-rate ceiling (0.450).
+    Empirically: V4 at default apply-scale gives 0.460 (no change from V3).
+    V4 at apply-scale=50 gives 0.633 — but V3 at apply-scale=50 already
+    gives 0.600, so V4 adds only +0.033 above V3 at same scale.
+
+The actual production lever for v9-class win-rate at the bridge layer is
+--flash-plan-apply-scale, not the retrieval encoding. V4 contributes a
+small persistent multiplier on top of that.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,65 @@
+tree 8cbe99f05c202f897aa19e84515070da032d75be
+parent 55caabf70b5a2d8f53586c77ee0ab7c82bdc009a
+author Michael <m.sharpe@project89.org> 1776618362 -0700
+committer Michael <m.sharpe@project89.org> 1776618362 -0700
+
+Session compaction: full handoff doc, registry updates, paradigm sync
+
+Comprehensive compaction-point documentation capturing 2026-04-19 session
+work. A fresh session can load `context/2026-04-19-full-paradigm-handoff.md`
+to resume with full context.
+
+New artifacts:
+  context/2026-04-19-full-paradigm-handoff.md
+    Primary load-first document. 14 sections covering:
+    - TL;DR of where the paradigm stands now
+    - Load order (canon docs → crate docs → theorems → handoffs → journals)
+    - First principles (substrate, law, universal constants, metastable band)
+    - Living Mind architecture (L0/L1/Flash division of labor)
+    - Running state (processes, paused state, artifacts, commit chain)
+    - Code map (what lives where)
+    - Theory + math chain from canon to apr23
+    - Experimental findings (apr17-23, L1 stress test)
+    - Hypotheses with status for each
+    - What to do next (while apr23 runs; when apr23 finishes)
+    - Open questions
+    - Known failure modes
+    - Decisions log
+    - Minimal 9-file context load for fastest pickup
+
+  journal/theory/2026-04-19-session-summary-flash-compact-l1-scaling.md
+    Narrative session summary: what happened chronologically, what we
+    now know, what remains open, full commit chain for the day.
+
+Registry updates:
+  research_registry/CURRENT_STATE.md
+    New bullet for today's three shipped pieces (Flash compaction,
+    frozen-path opt, canonical L1 spawn policy). Pointer at the top
+    to the handoff doc. Timestamp bumped to 2026-04-19.
+
+  research_registry/experiment_registry.yaml
+    Four new entries:
+    - EXP-CH-103-FLASH-COMPACT (121.6x Flash compression, validated)
+    - EXP-CH-103-FROZEN-OPT (2.8x frozen speedup)
+    - EXP-CH-103-L1STRESS (L1 scaling stress test + canonical policy)
+    - EXP-CH-103-APR23 (live 1M-step run testing aggressive L1 spawn)
+
+Canon doc sync:
+  papers/current/UNIFIED_COHERENCE_PARADIGM.md §5
+  lattice_engine/docs/UNIFIED_COHERENCE_PARADIGM.md §5
+    Two new rows in the universal constants table:
+    - L1 metastable noise band (D_low/D_high per Prop 6.6', [PROVED])
+    - L1 growth safe regime (N ≤ 1024 preserves I_phase,
+      [EMPIRICALLY_SUPPORTED] by stress test)
+
+  papers/current/hybrid_lm/architecture/living_mind_v2_unified.md §4.1
+  lattice_engine/docs/LIVING_MIND_V2.md §4.1
+    Updated implementation-status with today's shipped items (race fix
+    shipped, U-signal freeze/unfreeze supersedes tangent-PR plan,
+    compact binary supersedes write-on-interval, frozen-path optimization
+    new, canonical L1 spawn policy new).
+
+apr23 continues running at PID 9304, will complete independently while
+session compacts.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

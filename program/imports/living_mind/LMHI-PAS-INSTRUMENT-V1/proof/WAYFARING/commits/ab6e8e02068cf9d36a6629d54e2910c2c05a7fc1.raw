@@ -1,0 +1,56 @@
+tree d5d588474e321e962c17a999236b00c813b1ce22
+parent 91235fb569e25b7b0dfd4cbf5775693ae61c6132
+author Michael <m.sharpe@project89.org> 1777334289 -0700
+committer Michael <m.sharpe@project89.org> 1777334289 -0700
+
+Phase 0.7 cloud validation: blocked by HF transformers version incompat
+
+Attempted validation of Phase 0.7 mechanism (clr-a9 attn+MLP recovery for
+sparse MLP damage) on Gemma 4 26B-A4B-it via cloud A100. SmolLM2-360M
+result was 40% sparsity at +6.4% PPL post-recovery; goal was to confirm
+this generalizes to production target.
+
+Outcome: blocked. The cloud VM (a2-highgpu-2g, 2x A100-40GB) had
+transformers 5.6.2 installed (from `pip install transformers>=4.51.0`).
+Fresh sanity check showed loaded model produces near-random output:
+  prompt: "The capital of France is"
+  loss = 11.93
+  top-5: 'is', 'a', 'it', 'the', 'true' (no 'Paris')
+
+baseline PPL on WikiText held-out came out at 11,251 — basically random.
+Sparse-MLP "improvements" were artifacts of broken baseline (rescuing
+broken behavior via gating). Recovery silently no-op'd at low sparsity
+in 2s (impossible — should be minutes) and overfit at 80%.
+
+Tried downgrading to transformers 4.51.3: tokenizer init crashes on
+'list has no .keys()' (Gemma 4 wasn't supported yet at that version).
+No clean version found in this debug window.
+
+Lesson: the v12 production pipeline pins the right transformers version
+implicitly via cached environment. The standalone test script needs the
+same pin to be reliable. Future cloud runs should match v12's exact
+transformers version (need to find it from the working v12 launcher logs).
+
+Updates committed:
+  - test_sparse_mlp_ppl_with_recovery.py:
+    - save_param_snapshot now CPU-bound + only-targets filter (avoids OOM
+      on multi-GPU 26B that the original full-clone caused)
+    - --device-map flag for multi-GPU (HF accelerate)
+    - --dtype flag for explicit precision control
+    - --force-wikitext flag bypasses load_calibration's instruct
+      auto-detection (which loaded "500 instruction pairs" giving
+      meaningless baseline PPL on Gemma 4 IT)
+  - launch_phase07_activation_aware_gemma4_26b.sh: cloud launcher
+  - audits/receipts/activation_aware_mlp/phase_0.7_gemma4_26b_BLOCKED_hf_version.json:
+    contaminated-but-archived receipt for honest record
+
+Strategic implications:
+- SmolLM2-360M Phase 0.7 result still stands as primary validation
+- Phase 1 Metal kernel for 40% sparsity remains justified by that receipt
+- Production-target validation deferred until transformers version pinned
+- Could alternatively validate on Qwen3-8B (smaller, fits single A100,
+  matches Phase 0 sparsity measurement substrate)
+
+Cost: ~$20-25 spent on the blocked cloud runs.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

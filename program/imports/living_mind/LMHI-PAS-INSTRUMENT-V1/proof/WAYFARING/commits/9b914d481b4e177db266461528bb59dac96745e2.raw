@@ -1,0 +1,60 @@
+tree 5a00d613452073e45509ceebe031ce58852716a0
+parent 8c3e4ecd691e7a4f6f032509f74fe0d499404ce0
+author Michael <m.sharpe@project89.org> 1778273202 -0700
+committer Michael <m.sharpe@project89.org> 1778273202 -0700
+
+canon: B2 encoding rebalance + cosine fix + cold-init launchers
+
+flash.rs:
+- compute_canonical_fingerprint: separate L2-normalize for histogram
+  block (64 dims) and per-position sin/cos block (2*seq_len dims).
+  Each block independently unit-normalized; full vector L2 = √2.
+- Rationale: with joint L2-norm, histogram dominated >90% of vector
+  norm (raw mass O(n²/2) vs sin/cos O(n)). After joint norm, sin/cos
+  signal got drowned in cosine sim. Separate normalization gives both
+  components equal weight in the dot product — each contributes up to
+  1.0 to standard cosine.
+- canonical_fp_cosine: now computes true standard cosine
+  `(a · b) / (|a| · |b|)` rather than raw dot product. Returns [-1, 1]
+  regardless of input normalization. Matters for B2-encoded
+  fingerprints whose total L2 = √2.
+
+bridge.rs:
+- test_canonical_store_populates_only_canonical_field updated to assert
+  full-vector L2 = √2 and each block independently unit-normalized.
+
+scripts/launch_canonical_coevolution_apr_q1_class.sh:
+- Cold-init launcher for apr-q1-class architecture (6L × 16H × 256d ×
+  seq=128) at 5K steps with full canonical mechanism stack.
+
+scripts/launch_canonical_coevolution_ablation_a1.sh:
+- Ablation A1: same architecture, but with --episodic-eta 0 and
+  --flavor-b removed. Diagnostic for cold-init training divergence.
+
+EXPERIMENTAL VALIDATION (5K steps, apr-q1-class architecture):
+
+Baseline run (all canonical mechanisms):
+- PPL trajectory: 60K → 182 (step 1.2K) → 569K (step 2.5K, divergence)
+  → 17K (final)
+- Mean cos: 0.9223 (legacy joint-norm encoding)
+
+A1 run (episodic + flavor-b stripped):
+- PPL trajectory: 60K → 182 (step 1.2K) → 131 (step 2.5K) → 59.6 (final)
+- 290× PPL improvement vs baseline
+- NPD ema: 1.0 → 1.16 (PLM hierarchy emerging)
+- Mean cos with B2 encoding: **0.4560** (true standard cosine)
+  - vs A1 with old encoding: 0.9267
+  - vs LM-05 target: < 0.85
+  - vs LM-05 apr-q1 v3 baseline (20 distinct SQuAD questions): 0.6065
+  - 52% reduction; surpasses LM-05's distinct-input baseline on
+    in-training continuous capture
+- Min cos: 0.0084 (orthogonal pairs — substrate genuinely visits
+  diverse states across stores)
+
+CONCLUSION: encoding rebalance was the missing piece. The canonical
+fingerprint now discriminates substrate states cleanly. The full
+canonical Living Mind storage and inference pipeline (LM-05 fingerprint
++ LM-08 multi-horizon + LM-21 handoff + LM-19 deferred-generation) is
+empirically certified at production scale on a freshly-trained substrate.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

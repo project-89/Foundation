@@ -1,0 +1,44 @@
+tree 8ce62606be58775361e60b5c934316394320305f
+parent 781e236fa5b95a930b56f1b4452270927f48de25
+author Michael <m.sharpe@project89.org> 1779332844 -0700
+committer Michael <m.sharpe@project89.org> 1779332844 -0700
+
+v17.7 spike-source diagnostic: --k-succ-eta 0
+
+v17.6 (B_succ accumulator disabled, --bsucc-accumulator-lr 0) ran 5000
+steps and delivered a PARTIAL-CONTRIBUTOR finding:
+  - Spike rate at step 5000: 486 spikes = ~9.72% (~19% reduction vs
+    v17.4's ~12%; not the < 1% PASS threshold)
+  - Largest spike: grad_norm 98,230 at step 4985 with L0.o_weight=98,128
+    dominating (returned to v17.2's L0.o_weight-dominant pattern after
+    v17.4/5's shift to L0.o_bias)
+  - L0.o_bias + embed + L0.ffn_up_w + L0.o_weight pattern persists
+
+B_succ accumulator is a partial contributor (~19% of spike count) but
+not the dominant trigger.
+Archived: lattice_engine/out/v17_6_no_bsucc_accum_step004999_archived/
+
+v17.7 = v17.4 + --k-succ-eta 0 tests the strongest remaining hypothesis:
+K_succ trajectory memory. K_succ writes K-updates inferred from observed
+token sequences (k_succ_eta=0.05, k_succ_decay=0.001, k_succ_bias=0.1).
+Operates on the SAME K-field that L0 attention forward reads but writes
+at different cadence than K-patch reinjection. If K_succ occasionally
+pushes K_fast into a forward-pass surge region, it would produce the
+observed L0.o_bias + L0.o_weight + middle-layer V/Q spike pattern.
+
+Three constraints from v17.4/5/6 chain that K_succ-hypothesis satisfies:
+  1. dlogits_l2 stable at 0.03 → trigger upstream of loss path. K_succ
+     writes K-field not logit bias. ✓
+  2. per_head_noise unchanged across noise interventions → noise not
+     trigger. K_succ writes K not noise. ✓
+  3. L0.o_bias + embed + L0.ffn_up_w + L0.o_weight dominant → middle-
+     layer attention surge backward. K_succ K-writes could produce surge. ✓
+
+Single config delta vs v17.4: --k-succ-eta 0 (was 0.05). All other flags
+identical including K-patch + B_succ accumulator re-enabled.
+
+Pre-registered v17.7 success: spike rate < 1% past step 2000 → K_succ
+IS the source. Failure: ≥ 5% → move to next candidate (episodic writes
+--episodic-eta 0, or auxiliary losses --loss-gamma 0).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

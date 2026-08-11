@@ -1,0 +1,60 @@
+tree a9ade77edcf036a52f38141b221d1f7306c1c564
+parent 26219062eba10dcdba55fe04cb915f421bf4546e
+author Michael <m.sharpe@project89.org> 1776615508 -0700
+committer Michael <m.sharpe@project89.org> 1776615508 -0700
+
+Canonical L1 spawn policy + apr23 launch (100× more aggressive growth)
+
+Prior apr22 L1 trigger (IH > 0.95 with 200-step cooldown) fired ~1 spawn
+per 25K steps. In 715K steps of apr22 training, L1 grew from 51 to 57
+nodes — 0.6% of the 10,000-node cap. Question: is that because L1
+didn't need more, or because the trigger is miscalibrated?
+
+Stress test (src/bin/l1_stress.rs, runs standalone Kuramoto + CLR +
+A9' with canon-derived D_low/D_high noise from Prop 6.6') answered:
+trigger was miscalibrated. Three findings:
+
+  1. Gradual growth up to N=1024 preserves I_phase ≥ 0.87.
+  2. Static initialization fails past N=256 — CLR needs time to tune K.
+  3. Over-consolidation collapse at spawn interval ≥ 500: I_phase AND
+     K_mean both drop. The CLR decay term pulls K down when there's no
+     coherence gradient to climb; next spawn hits under-coupled lattice.
+
+apr22's effective spawn interval of 25,000 is 50× past the collapse
+point in synthetic conditions. Real token drive probably kept apr22
+from fully collapsing, but its 57 L1 nodes likely have under-coupled
+K-fields relative to a more active spawn policy.
+
+New L1 spawn policy (train_metal.rs ~line 2186):
+  - Interval 20 steps until N=500 (burst-validated sweet spot)
+  - Interval 200 steps after target (maintenance mode)
+  - Hard cap 2000 (past 1024 I_phase declines in stress test)
+  - No stress trigger, no acceptance gate — lattice absorbs growth
+    gracefully up to 1024 per empirical data
+  - A9' noise (Prop 6.6' formula via spectral.rs::d_low_for_k)
+    already active, unchanged
+
+Immediate apr23 observation (step 50,650, 650 steps after resume):
+  - L1 grew from 51 → 83 nodes (32 new)
+  - I_phase held at 0.936
+  - Throughput 15-17 it/s (unchanged, L1 step cost scales with edges
+    not nodes)
+  - Compare apr22 same step range: L1 grew 51 → ~52, at IH > 0.95
+    only firing sporadically
+
+apr22 paused at step 715,275 — checkpoint preserved for future
+apples-to-apples comparison if needed.
+
+apr23 config:
+  - 1M steps from apr20/step_049999 (clean baseline, shared with apr22)
+  - --u-unfreeze (BKT-derived gate, same as apr22)
+  - combined_corpus.txt (same as apr22)
+  - New L1 spawn policy (differs from apr22)
+  - Pruner + orchestrator mirrored from apr22 with updated paths
+
+Docs:
+  - lattice_engine/docs/L1_SCALING_STRESS_TEST.md (raw test report)
+  - journal/theory/2026-04-19-l1-scaling-stress-test.md (analysis +
+    policy derivation)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,39 @@
+tree db5e332efa345c8660dd2a41d5955cc1ee7430dc
+parent bb9ab9ad5ada81ee2dadd2879c9e8bb908e2fd76
+author Michael <m.sharpe@project89.org> 1777180028 -0700
+committer Michael <m.sharpe@project89.org> 1777180028 -0700
+
+Canonical NOISE phase (D = D_high) — non-destructive A/B path validated
+
+Per audit follow-up: noise_setpoint_frac is a heuristic that violates
+the canonical claim. apr29_mechanism_search line 318:
+  "NOISE phase (D = D_high + noise_spike): destroy structure"
+Line 327 explicitly admits noise_setpoint=0.5 sits INSIDE the metastable
+band → never actually disrupts PLM structure.
+
+Implementation (non-destructive A/B):
+  - A9Config.canonical_noise_phase: bool (default false, backward compat)
+  - When true, NOISE phase D = D_high (canonical)
+  - When false, D = D_low + noise_setpoint_frac × (D_high − D_low) (legacy)
+  - ANNEAL phase ramp also matches NOISE start point either way
+  - Wired in both A9Controller::step and a9_step_inline (L1 inline path)
+  - CLI: --canonical-noise
+
+Probe sweep on lock-substrate (hierarchical SBM N=128, 30K steps):
+  baseline (legacy):     mean=10.70 var=6.71  CAG acc=20/9   (69% accept)
+  canonical-noise:       mean=12.22 var=5.84  CAG acc=10/19  (34% accept)
+  canon-all (+S1+S2):    mean=12.46 var=5.97  CAG acc=14/15  (48% accept)
+
+Canonical NOISE wins on EVERY metric:
+  +14% mean clusters (more multi-cluster structure)
+  -13% variance      (more stable trajectory)
+  -50% CAG accept    (gate correctly filters more aggressive restructurings)
+
+This is the canonical "destroy + rebuild" cycle finally working as the
+theory says. Legacy fractional NOISE just stirred within the metastable
+band — never gave CAG a chance to see real reorganization candidates.
+
+Tested: 282/282 lib tests green. apr46 should adopt --canonical-noise
+as the default-on flag for all future production runs.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

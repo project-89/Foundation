@@ -1,0 +1,16 @@
+tree a4b1120ed1230ebf3362d277bd836b37797f6b0a
+parent b41a079ba6849da2eb0bce1cb7d9d52c0fb0ccd7
+author Michael <m.sharpe@project89.org> 1784313897 -0700
+committer Michael <m.sharpe@project89.org> 1784313897 -0700
+
+lohe: RECEIVABILITY test — coupling RECEIVES dynamics (T1 AUC 0.99998 real-vs-shuffle) but stays REDUNDANT with perplexity (T3 gain +0.017/+0.049); capability-null
+
+Drive a Lohe/vector-Kuramoto lattice (N=128 unit-vec oscillators on S^767) with
+frozen-model embedding streams as tangent-projected external forcing; read the
+lattice's own order parameters. T1 structure PASS, T2 capability NULL (rho 0.30,
+n=5), T3 correctness REDUNDANT at both v3 primaries. Receivability = PARTIAL:
+substrate absorbs stream dynamics but correctness info stays perplexity-bound,
+matching the twice-proven passive redundancy. K quenched (labeled). n=359.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

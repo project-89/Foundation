@@ -1,0 +1,26 @@
+tree 20671e81341aa1d4d59ce9bdbe2a1c57bffa5379
+parent c0c1cc8986282dc90e1c2a9bfcc91f7ae4ed2c77
+author Michael <m.sharpe@project89.org> 1784394430 -0700
+committer Michael <m.sharpe@project89.org> 1784394430 -0700
+
+swap comparison: base26b vs v12 under fold — split verdict, not a clean swap
+
+Measures speed (fold-bench decode t/s, RR-absent path), quality
+(teacher-forced KL/top1 vs own stock + stock PPL), knowledge (25-probe
+chat battery under --fold-kv), and footprint for the plain public
+base-26B Q3_K_M quant vs the CLR-a9 v12 checkpoint.
+
+base26b is 14-32% faster under fold and cleaner on knowledge (2/25 vs
+4/25 veto, confirming the CLR-a9 attribution survives folding), but
+v12 has ~23-26x lower stock PPL and less fold-KL damage on held-out
+text -- CLR-a9 buys material general-LM quality despite the knowledge
+corruption. Recommendation: base26b for knowledge/long-tail demos,
+v12 for general-purpose conversation/writing demos.
+
+RR-absent path (base26b has no CLR rotation metadata) confirmed clean
+-- host_rr_row() no-ops to memcpy, no port bug. Found and worked around
+an unrelated llama-perplexity --kl-divergence-base bug: ctx(8192) x
+vocab(262144) = INT32_MAX+1 overflows the logit-dump buffer; routed
+around with ctx=8000 (flagged, not patched -- out of scope here).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

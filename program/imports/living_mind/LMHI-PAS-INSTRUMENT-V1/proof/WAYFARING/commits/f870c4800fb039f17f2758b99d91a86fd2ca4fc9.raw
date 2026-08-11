@@ -1,0 +1,43 @@
+tree 868bf88fffea4d0ac592fc17461d8399e392f53e
+parent b391629ccc3e77b2df289ecca711198a44dcde2a
+author Michael <m.sharpe@project89.org> 1776913728 -0700
+committer Michael <m.sharpe@project89.org> 1776913728 -0700
+
+Session 7 documentation: handoff + technical journal + signoff
+
+PARADIGM_HANDOFF_2026_04_22_session7.md — orientation map for next
+instance. Covers full canonical physics stack shipped this session
+(CONSOLIDATE=1.0 retroactive fix, α_inter LT-08 §v3, Metal kernel
+parallel reduction, fused CLR+Shannon, persistent edge buffers),
+apr28 live-run state at step 58K+, reading order across TIER 1-6
+(paradigm core / canon theorems / engineering docs / session journals
+/ live data / code surface), flagged open items (NPD_spec sustaining,
+CONSOLIDATE retroactive discovery, honest speedup picture), and
+ranked immediate-next actions.
+
+journal/theory/2026-04-22-session7-alpha-inter-and-metal-kernels.md
+— technical record of session 7's physics and engineering. Documents:
+- CONSOLIDATE=0.15 retroactive bug discovery in train_metal.rs
+- α_inter mechanism design, 7 unit tests, probe validation
+- Metal kernel parallel reduction, dispatch grid updates
+- Fused CLR+Shannon and persistent edge buffers (small impact)
+- apr28 trajectory step-by-step, comparison to apr26/apr27
+- Speedup audit honest readout (~10% vs estimated 30-40%)
+- Files shipped, commits, scripts for reproduction
+- Paradigm observables hit vs still open
+
+journal/2026-04-22-session7-signoff.md — personal reflection on the
+work. Five load-bearing takeaways plus sub-reflections on what the
+mechanism actually demonstrated, what the retroactive CONSOLIDATE
+discovery means for prior runs, and the transient-vs-steady-state
+measurement failure mode I should anticipate next time.
+
+Load-bearing claims in these docs:
+- apr23-apr27 all ran broken CONSOLIDATE (retroactive discovery)
+- apr28 is first canonical-physics run in this codebase
+- NPD_spec=2 reached at step 30K first-ever but not sustained
+- Mechanism working directionally, R_crit crossing is forcing-or-time question
+- ~10% measured Metal speedup (not 26% as initially reported)
+- Real bottleneck is attention Kuramoto CPU↔GPU roundtrip per layer
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

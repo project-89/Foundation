@@ -1,0 +1,24 @@
+tree ba5057392afa8ba1eee0aef38836d00ad49ecc20
+parent a116ea415e32d4d813dd77ba291e50a4771870b4
+author Michael <m.sharpe@project89.org> 1784570589 -0700
+committer Michael <m.sharpe@project89.org> 1784570589 -0700
+
+targeted-CLR: knowledge-protective KL anchor + 3-arm cloud pipeline
+
+Adds the protective objective (loss = recovery_CE + lambda*KL(base||repaired) on
+long-tail knowledge) to CLR-a9 repair:
+- clr_optimize/protective.py: build_protective_cache (uncompressed base greedy-
+  answers the corpus, caches top-k next-token dist) + protective_kl_backward
+  (sparse top-K-renormalized KL, second backward accumulates into param.grad).
+  KL(base||base)=0 verified; gradient reaches recovery target params.
+- shannon_recovery.py: protective_cache/lambda/micro_batch params; second
+  backward after the CE backward; periodic protKL logging.
+- full_pipeline_a100.py: --protective-* + --cal-text-file (share one cal corpus
+  across lambda arms so compression is byte-identical) + Stage 0c cache build.
+- ppl_one.py: single-model WikiText PPL (OOM-safe; same metric as v12's 54.27).
+- cloud/{launch_targeted_clr_gemma4_26b,targeted_clr_vm_driver}.sh: spot
+  a2-ultragpu-1g, 3 arms (0.5/2.0/0.0) shared compression, on-VM quantize,
+  f16+Q3_K_M -> gs://argos-434718-clr-artifacts/targeted_clr, VM-side shutdown
+  backstop + background auto-delete watcher.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

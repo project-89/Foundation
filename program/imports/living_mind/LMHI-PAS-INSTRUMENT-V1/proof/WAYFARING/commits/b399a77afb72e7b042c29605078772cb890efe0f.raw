@@ -1,0 +1,51 @@
+tree cbc148b548020d7ccd5d4e66fe023094a1407414
+parent de87558159dc497c208e43db1f6df83c835fb638
+author Michael <m.sharpe@project89.org> 1776387188 -0700
+committer Michael <m.sharpe@project89.org> 1776387188 -0700
+
+GPU Lloyd-Max + sparse MLP local validation (2x speedup on Qwen3-8B)
+
+1) kv.py _build_lloyd_max: move inner iteration to CUDA with
+   scatter_add_/bincount vectorized mean, early-exit on convergence,
+   reduce max iters 80 -> 30. Expected 100-500x speedup vs CPU for
+   head_dim-sized sample sets. Unblocks v10 pipeline which was stuck
+   ~50 min in CPU Lloyd-Max.
+
+2) sparse_mlp_ref.py (new): PyTorch reference for activation-aware
+   sparse gated MLP.
+   - SparseGatedMLP: threshold-based channel masking, mathematically
+     identical to dense at tau=0 (bit-for-bit). The kernel correctness
+     test is straightforward.
+   - SparseGatedMLPFast: decode-path gather-and-matmul-smaller. Real
+     compute savings when batch size == 1 and sparsity > ~50%.
+   - calibrate_tau_per_layer: picks per-layer tau for a target sparsity
+     percentile. Mandatory because per-layer activation distributions
+     vary by 10-100x.
+   - replace_mlp_with_sparse / restore_mlp: monkeypatch the model for
+     drop-in testing without reloading.
+
+3) test_sparse_mlp_local.py: local validation harness for M1 Max / MPS.
+   Measures sparsity curve, verifies exact math at tau=0, benchmarks
+   dense vs sparse decode.
+
+Local validation results on Qwen3-8B (fp16 MPS):
+- Exact math at tau=0: max_diff=0.0 (bit-identical) ✓
+- Per-layer sparsity range: 1-98% at tau=0.05 (huge variance,
+  per-layer calibration essential)
+- Decode benchmark: 1.89 tok/s dense -> 3.76 tok/s sparse (1.99x)
+  with mean tau=0.24 targeting 80% sparsity
+- tau=0.01 introduces 5.4% rel_diff in logits (comparable to Q3_K_M
+  quant noise) — need per-layer PPL-budgeted tau, not sparsity target
+
+Caveats for Metal kernel work:
+- Baseline measured on slow HF/MPS path (1.89 t/s). The 2x ratio
+  needs re-validating on the fast GGUF Q3_K_M path (~55 t/s) where
+  memory bandwidth is the bottleneck rather than MPS compute.
+- "Exact math" Phase 1A requires tau ≈ machine_epsilon (literal-zero
+  skipping only). Useful but modest speedup.
+- Real 2-3x speedup needs tolerant Phase 1B with calibrated tau per
+  layer and measured PPL budget.
+
+Journal: journal/theory/2026-04-16-sparse-mlp-local-validation.md
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

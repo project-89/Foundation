@@ -1,0 +1,39 @@
+tree 4dc8c59d0453d0bf4a6d3efc4a6dceda6c28d9c8
+parent 4b0aedbf956d8af7d0150ae6d4ed8b7928ccfe75
+author Michael <m.sharpe@project89.org> 1776923345 -0700
+committer Michael <m.sharpe@project89.org> 1776923345 -0700
+
+Dimensional correction: √d scaling on additive structural push for S^(d-1)
+
+Canonical LT-174 CLR was derived on S¹ (scalar-phase Kuramoto).
+Transformer attention head directions live on S^(d_model−1) with
+d_model ≈ 4096. Concentration-of-measure dilutes the cluster PAS
+observable that I_φ is built from: random unit vectors on S^(d-1) have
+mean-norm baseline 1/√d, so even well-aligned clusters show
+I_φ ~ 0.1–0.3 instead of the S¹ regime's 0.7–0.95.
+
+Result: the bare additive push η·λ·I_φ·S_h·ŵ·|g_h| is dimensionally
+suppressed by √d vs the S¹ canon scale. On Qwen3-8B (d=4096) the push
+magnitude landed at ~0.4% of gradient magnitude — a rounding error
+under Adam's adaptive stepping. v7's 0.3–2.9% between-batch heal and
+C_init=0 at Stage 11 are the observable symptoms.
+
+Fix: multiply the push by √d_eff, paralleling the BKT-transfer
+τ_death(d) = 0.96/√d that took the pruning threshold from not-working
+to 95–100% precision across 6 model families
+(coherence_guided_transformer_pruning/paper.tex §3).
+
+For Qwen3-8B d=4096: √d = 64×, canonical-scale push goes from ~0.4%
+to ~27% of gradient magnitude — now S¹-comparable and capable of
+actively strengthening bridges against ASVD's information-destructive
+factoring.
+
+New kwarg `structural_push_dim_correction: bool = True` on
+shannon_recovery. The push helper takes optional d_model; defaults to
+max(g.shape) which is usually d_model for attention projections.
+
+Credit: user-identified dimensional mismatch — "CLR in high dimensions
+is different. We found that with dead head BKT threshold. We had to
+move it to the right number of dimensions."
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

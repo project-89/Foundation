@@ -1,0 +1,21 @@
+tree 5e39ee1350e2574c6ffe49f4fe1f3325553e5964
+parent e68e0285f9ab39b241ce6568bfeeea6622763438
+author Michael <m.sharpe@project89.org> 1778452304 -0700
+committer Michael <m.sharpe@project89.org> 1778452304 -0700
+
+launchers: apply canonical LR flags to remaining production 25K launchers
+
+Adds --lr-warmup-steps 250 --lr-cosine-end-step 5000 to:
+  scripts/launch_apr_q1_v5_testdrive_defenses_off.sh
+  scripts/launch_apr_q1_v5_testdrive_r0bkt_canonical.sh
+
+Both run at --steps 25000 and would hit the same cold-init divergence at
+step ~2425 that was fixed in the parent commit. Aligning them now so they
+inherit the canonical schedule and pass the tripwire test.
+
+The two new diagnostic launchers from the regression hunt
+(launch_apr_q1_v5_no_a9_25k_diag.sh, launch_canonical_a9pp_25K_ablation.sh)
+are intentionally left without the LR flags — they reproduce the broken
+trajectory for diagnostic purposes.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

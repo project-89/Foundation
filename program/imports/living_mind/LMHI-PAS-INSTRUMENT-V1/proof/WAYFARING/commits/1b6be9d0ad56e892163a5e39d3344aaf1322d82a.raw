@@ -1,0 +1,45 @@
+tree b867a7fe621cdf44f952558852d87acf91887741
+parent 57e795e93af0c05b21922c7a36d1792bfc5ab5b5
+author Michael <m.sharpe@project89.org> 1778811475 -0700
+committer Michael <m.sharpe@project89.org> 1778811475 -0700
+
+LM-17 Phase 5: rebuild binary + V4 retrieve wired into generate_metal
+
+New `rebuild_canonical_archive` binary (`src/bin/`):
+- Reads checkpoint + anatomy.bin
+- Tokenizes a Q/A corpus (default `data/squad/train.txt`, format
+  matching the v9 training corpus)
+- Optional A9' warmup (default 100 inferences) to let the K-field
+  settle from checkpoint-load transient before storing entries
+- For each pair: forward through L0, build per-cluster fingerprints
+  via `Bridge::store_from_l0_canonical_per_cluster`, b_succ = one-hot
+  at the answer's first BPE token
+- Writes V4 bridge_snapshot.bin to `{checkpoint}/v4_rebuild/` plus
+  anatomy.bin copy for self-contained loading
+
+Validated on v9 step_249999:
+- 5000 SQuAD train pairs replayed in 217s (~23 it/s)
+- All 5000 stored successfully (0 tokenize/length/store failures)
+- Output snapshot 45 MB
+- lm17_v4_compat_probe confirms magic=LM_BR_V4, 5000 entries with
+  fingerprint_per_cluster=Some
+
+generate_metal wiring:
+- Bridge load switches from `restore_from_snapshot` to
+  `restore_from_compact` so V4 anatomy is attached on load
+- Canonical-mode retrieve path (the FlashPlan executor's retrieve
+  trigger) now checks `bridge.current_anatomy().is_some()` and routes
+  through `retrieve_bsucc_horizon_canonical_conjunctive` (Product
+  aggregator) when V4 is active; falls back to legacy single-fp
+  `retrieve_bsucc_horizon_canonical_with_indices` when no anatomy
+- Same composite pos+tilt weights apply on top of the conjunctive
+  fp score, so production composite retrieval semantics are preserved
+
+Smoke test passed: generate_metal loads V4 rebuild dir, auto-detects
+"V4 retrieve active", canonical-mode + flash-plan auto-enable when
+all entries have canonical_fp populated.
+
+Phase 6 (paired gold-PPL eval) starts next — V3 baseline run is
+currently in flight.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

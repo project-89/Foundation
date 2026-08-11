@@ -1,0 +1,31 @@
+tree 769d7d27587cc9cda8809b0503d2fce22bbe71a5
+parent eaa4878b556132beb683720d6f598f801701fd26
+author Michael <m.sharpe@project89.org> 1778197359 -0700
+committer Michael <m.sharpe@project89.org> 1778197359 -0700
+
+canon: LM-13 drive composition — aggregate PASS / substrate trajectory RETRACTED
+
+LM-13 ran the canonical Theorem C test (DRIVE_SYSTEM.md §3.6) on two
+simultaneously-active question drives.
+
+Aggregate-additivity test: PASS at residual 0.000000.
+aggregate_kq_token_bias produces EXACT linear sum across active
+questions. The algebraic core of Theorem C is empirically certified.
+
+Substrate-trajectory test: FAIL (nonlinear fraction 0.68 > 0.30
+threshold). Integrated trajectory under Kuramoto coupling exhibits
+strong nonlinear interaction between substrate's K_ij·sin(θ_j-θ_i)
+coupling and drive sin(θ*-θ). The combined trajectory does NOT
+superpose at any β_q × n_substeps regime where drive is observable
+above kuramoto-intrinsic dynamics.
+
+Diagnostic: Theorem C's claim is at the differential level (dθ/dt is
+additive in drives), not the integrated level. The integrated test was
+over-ambitious; it tests a stronger claim than the theorem states.
+
+Per pre-registered failure criterion + Rule 5 ("failure is data"):
+RETRACTED with full diagnostic. Successor LM-13b should be proposed
+with revised criteria scoped to algebraic-only additivity (already
+certified PASS) OR instrumentation to expose differential dθ/dt.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,36 @@
+tree 00cf9dd7e84e3c6f7f75bbcba6b51bec87372175
+parent a0cc190a7c5ce6fbf9526927545d040f3a3b2d92
+author Michael <m.sharpe@project89.org> 1779330383 -0700
+committer Michael <m.sharpe@project89.org> 1779330383 -0700
+
+v17.6 spike-source diagnostic: --bsucc-accumulator-lr 0
+
+v17.5 (K-patch SGD disabled) ran step 0 → 3775 (~26 min wall) and
+delivered a DOUBLE NEGATIVE on the K-patch hypothesis:
+  - Spike rate at step 3775: 414 spikes = ~11.0% (essentially unchanged
+    from v17.4's ~12% at step 4224)
+  - Largest spike observed: grad_norm 24,204 at step 2245 (vs v17.4
+    typical 4-7K — 3-6× WORSE in spike magnitude)
+  - L0.o_bias + L4/L5.v_weight pattern STILL dominant
+
+K-patch reinjection was DAMPENING spike magnitudes (periodically resetting
+L0 K_fast toward canonical bridge-stored values). Without K-patch, K_fast
+drifts further before regularization, producing larger isolated spikes.
+K-patch is NOT the spike-count trigger.
+Archived: lattice_engine/out/v17_5_no_kpatch_step0_archived/
+
+v17.6 = v17.4 + --bsucc-accumulator-lr 0 tests the next candidate:
+B_succ accumulator. Per-step accumulator with lr=0.05, update_every=10,
+max_norm=100, coh_gate=0.3 — feeds into logit bias path via Mouth
+projector. The accumulator update cadence (~every 10 steps) loosely
+matches the inter-spike clustering observed in v17.4/5 (3 spikes in 11
+steps at v17.5 step 2277-2288).
+
+Single config delta vs v17.4: --bsucc-accumulator-lr 0 (was 0.05).
+All other flags identical including K-patch RE-ENABLED.
+
+Pre-registered v17.6 success: spike rate < 1% past step 2000 → B_succ
+accumulator IS the source. Failure: ≥ 5% → move to next candidate
+(episodic writes, K_succ, or auxiliary losses).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

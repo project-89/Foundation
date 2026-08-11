@@ -1,0 +1,36 @@
+tree 7490d49a88989eb8c530f935d56b8348cf27be57
+parent f37047f63b078e9d146361b8f448a67ca6ef08a9
+author Michael <m.sharpe@project89.org> 1783377467 -0700
+committer Michael <m.sharpe@project89.org> 1783377467 -0700
+
+bench: BUILD GUIDE v3.3 — all 41 validation findings incorporated; MASTER_RESULTS corrections; INDEX refreshed
+
+Guide v3.3 (new canonical, bench_hardware_guide_v3.3.md; v2/v3.2 marked superseded):
+- Firmware Sec 9.1 rewritten: alive-gate DELETED (death emergent), explicit eta_K=0.16 /
+  eta_theta=0.005 with stability sizing (stiffest mode 2zK* vs 6.55 ms sample-hold),
+  per-bond beat_sign conjugation, LUT/CORDIC trig, S1e golden-vector acceptance.
+- Registers Sec 2.2: DIVIDED + R=4 (PFD 2.5 MHz, INT=366, FRAC mid-range) -> 610.65 Hz
+  comb step AND full 360-deg phase actuation; dev carrier 916.250 MHz (spur-safe);
+  hypothesis pump 954.269 MHz exact (2f=1908.54).
+- Goertzel window pinned to 4 comb periods (coherent sampling, -84 dB); ADC 4x15 ksps
+  baseline (MCP3204 3.3 V limit) with MCP3208 hedge; startup-recal + lock-detect policy.
+- NEW Sec 8.5 FORCE METROLOGY (sensor spec, 7-arm null battery, systematics budget
+  incl. convection/radiation-pressure/magnetics, sign policy), Sec 9.4 COUPLING MODE
+  (comb-collapsed drive, TDM interleave, 2f control arm), Sec 9.5 CALIBRATED NOISE
+  INJECTION (the Tier-2 actuator, rad^2/cycle axis, FDT intrinsic anchor).
+- Gates: T0.3b re-lock arm, T0.4/T0.5 derived cycle counts + K*(dtheta) table
+  (20/30/40 deg: 1.869/1.555/1.036), NEW T0.7 + T2.2b, T2.3 reworded, T2.4 -> Phase 3,
+  T3.1-T3.3 rewritten as pre-registered COINCIDENCE gate (independent sigma_c location
+  + K_bulk(sigma_c)=1.62 + intrinsic anchor + non-firmware sideband observable),
+  T3.7 dry-run-only, T4.7 structure-factor band + prereg governance. Risk register +
+  success criteria updated.
+
+MASTER_RESULTS: corrections banner (Sim 9 unsupported, repulsive-sign contradiction,
+COP artifact, detection-label errors, eta->eta_c); death-threshold row split into the
+two distinct constants (bond death 47.25 deg vs BKT-crossing 44.55 deg); V_vertex row
+fixed; stale doc paths updated.
+
+INDEX: v3.3 as CURRENT, program + validation review quick-linked, moved-guide paths
+fixed, v3.0-era design summary table replaced.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

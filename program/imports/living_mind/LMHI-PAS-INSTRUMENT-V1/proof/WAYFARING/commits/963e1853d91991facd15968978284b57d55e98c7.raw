@@ -1,0 +1,53 @@
+tree 2f95222f31c450136b19d6e5ca672fc8fb7403ac
+parent 8787d05a3c4b50574117b8133b97f154538de5b2
+author Michael <m.sharpe@project89.org> 1776461433 -0700
+committer Michael <m.sharpe@project89.org> 1776461433 -0700
+
+Living Mind Portal: full design doc + 5-tier staging plan
+
+Complete design document for the operator-dashboard vision of the
+Rust/Metal Living Mind. Five tiers shippable incrementally:
+
+Tier 1 (~1 day): Talkable Mind MVP
+  Chat endpoint + live stats + log tail.
+  Python FastAPI backend wrapping generate_metal; vanilla HTML/JS
+  frontend. Minimum viable "feel alive" — usable interaction with
+  the organism in a browser.
+
+Tier 2 (~3 days): Operator Control
+  + Flash archive browser, L0 heatmap (layer x head alive/dead
+  + K_slow + A9' phase), L1 unit-circle visualization, training
+  start/stop/resume, checkpoint manager with eval integration.
+
+Tier 3 (~1 week): Full Dashboard
+  + Real-time WebSocket streaming, time-series charts (PPL, U,
+  capital, frozen fraction), U-distribution histogram with BKT
+  thresholds marked, run comparison overlay, freeze/unfreeze
+  event log.
+
+Tier 4 (~1-2 weeks): Run Orchestrator
+  + Queue manager, YAML orchestration DSL, eval automation,
+  qualitative prompt library + human rating bench (fluency /
+  coherence / topicality / helpfulness).
+
+Tier 5 (~2-4 weeks): Distributed Portal
+  + Remote control, multi-organism view, Halo EEG bridge,
+  modality upload (image/audio/molecule), identity + persistence.
+
+Core design principle: "the portal is a window into the physics".
+Every UI element exposes a canon quantity (I_phase, coherence
+capital, flash_quality, U, spawn events). No metrics without a
+physics grounding.
+
+Also includes: complete API surface per tier, technology choices,
+data flow diagrams, risk analysis (subprocess latency → persistent
+generate_metal mode, GPU contention, Flash archive size paging),
+extensibility hooks for Phase 1.b trajectory training, Phase 1.f
+scope-limited backprop, Phase 2 modality absorption, Phase 3
+distributed organisms.
+
+Implementation currently DEFERRED: priority is training scale
+(apr21 500K run launched), portal wraps the mature organism once
+the scaling question is settled.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,39 @@
+tree 9850f01d70b1a04c7e952feaf65b96150d3c6d0e
+parent 1167b7e1ffb4505b4d339e250549f70991c98125
+author Michael <m.sharpe@project89.org> 1777064896 -0700
+committer Michael <m.sharpe@project89.org> 1777064896 -0700
+
+Per-run notes panel: hypotheses + changes + observations on dashboard
+
+Adds editable notes per training run. Each run gets a notes.md file
+in its output directory; the dashboard displays it inline at the top
+(below CURRENT RUN, above charts) and lets the operator edit/save
+without leaving the dashboard.
+
+Auto-seed from launcher script header: when a run's notes are first
+viewed and notes.md doesn't exist yet, the backend extracts the
+comment-block header from scripts/launch_<run>*.sh and serves that
+as initial content. This means the rich "WHAT CHANGED FROM <prev>",
+"WHY", "EXPECTED EFFECT", "FAILURE MODES" sections we already write
+into every launcher script automatically become the run's notes.
+
+Tested on apr34: 2296 bytes of canonical context auto-seeded from
+launch_apr34_a9_double_prime.sh (LT-A9'' derivation, prediction
+table, failure modes). Operator can edit freely; SAVE persists to
+notes.md alongside the checkpoints.
+
+CHANGES:
+- backend (app.py):
+  - REPO_ROOT path constant added
+  - GET /run/{name}/notes — returns notes.md or auto-seeded launcher
+    header if file doesn't exist (with seeded:true flag)
+  - POST /run/{name}/notes — writes notes.md with provided body
+  - _seed_notes_from_launcher() extracts # comment block from launcher
+- frontend (index.html):
+  - NOTES panel added between CURRENT RUN and CHARTS GRID
+  - EDIT/SAVE/CANCEL buttons; status badge shows saved/seeded/error
+  - Cmd-S / Ctrl-S to save while editing
+  - Refreshes on run-select change
+  - CSS: .notes-display, .notes-rendered, .notes-edit (mono, dark)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

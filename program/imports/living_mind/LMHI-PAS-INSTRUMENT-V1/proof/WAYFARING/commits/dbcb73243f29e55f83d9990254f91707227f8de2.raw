@@ -1,0 +1,35 @@
+tree 9b730473e81f5f4dde21c7e4ac9f58d692a41572
+parent 5d888f9cecf4abd717e21b4c5db03fc85ee835d0
+author Michael <m.sharpe@project89.org> 1778561668 -0700
+committer Michael <m.sharpe@project89.org> 1778561668 -0700
+
+docs: canonical-pipeline bug diagnostic + LM validation protocol amendment
+
+Three new artifacts capturing the 2026-05-11 audit findings:
+
+  - 00_LM_VALIDATION_PROTOCOL.md amended: save/load round-trip now
+    REQUIRED for any LM mechanism whose state is persisted. Closes the
+    failure class where mechanisms validate in-process but silently lose
+    state on the compact serializer. LM-05/06/08 entries should be
+    re-audited against the new criterion.
+
+  - 2026-05-11-compact-snapshot-drops-canonical-fingerprint.md:
+    full diagnostic chain for the 3-bug stack in the canonical-retrieval
+    pipeline (FlashEntryCompact field drop, bridge_tick gating, generate_metal
+    missing bridge restore). Documents which prior experiments were taken
+    under the broken pipeline and are now invalidated:
+      apr-q1 v3 F1=0.016 plateau (700K SQuAD frozen-L0)
+      apr-q1 v6 SQuAD transfer (PPL 1300 at step_5000)
+      In-context recall probe nulls
+
+  - 2026-05-11-mechanism-gate-audit.md: companion audit covering script-
+    layer gating bugs. Every consumer of generate_metal (eval_squad_qa.py,
+    Portal /chat, launch_measurement_a) was running legacy mode. Code-side
+    fix (auto-detect canonical) shipped alongside.
+
+  - training_state_schema_2026-05-11.md: empirically-captured schema from
+    real step_005000/training_state.json. Documents which top-level keys
+    persist vs drop on resume (5/13 keys are telemetry-only). Per-LM-XX
+    persistence map suggested as Tier 2 audit work.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,34 @@
+tree 1808ad4f81b8e3a8b2a9cf1d44eff01a4015d0df
+parent 2f82bc012dec6cb0b82dbb41d8c19947255f8877
+author Michael <m.sharpe@project89.org> 1778803477 -0700
+committer Michael <m.sharpe@project89.org> 1778803477 -0700
+
+LM-17 pre-Phase-3 ablation: single-head discrimination across corrected reps
+
+Ran lm17_discrimination_probe on v9 step_249999 at the current
+production canonical-fp source (L0, H0) plus each of the 5 corrected
+cluster reps (per the sklearn-validated anatomy in
+journal/theory/2026-05-14-lm17-phase-1-2-implementation-and-python-oracle-bug.md).
+
+| (Layer, Head) | Cluster | Norm Fiedler | Mean off-diag cos |
+|---|---|---|---|
+| Baseline (L0, H0) | C4 | low | 0.4324 |
+| (L5, H2) | C0 | 0.942 | 0.3889 (best) |
+| (L4, H1) | C1 | 0.807 | 0.7233 (POOR) |
+| (L2, H1) | C2 | 0.509 | 0.3914 |
+| (L7, H0) | C3 | 0.102 | 0.4360 |
+| (L0, H5) | C4 | 0.005 | 0.4308 |
+
+Best single corrected rep (L5, H2) at 0.3889 — better than baseline
+by 10% but still in the WEAK band. No single rep reaches the 0.25
+"single-head is enough" target. **Phase 3 conjunctive retrieval is
+justified** under the pre-registered criteria.
+
+Surprising finding: (L4, H1), the rep of the second-highest-Fiedler
+cluster, has the WORST single-head discrimination (0.7233 — most
+questions look near-identical). High Fiedler centrality does NOT
+correlate with discrimination on SQuAD. Phase 4 aggregator design
+should consider discrimination-weighted (not just Fiedler-weighted)
+per-cluster contributions.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

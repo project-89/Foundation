@@ -1,0 +1,32 @@
+tree 6eec8547e7b45224f045e75291b50415856916d6
+parent a0228bf513e7d1813ace37bb3552b81ad6c7c7d8
+author Michael <m.sharpe@project89.org> 1784446111 -0700
+committer Michael <m.sharpe@project89.org> 1784446111 -0700
+
+fold-kv: C4 prompt-side trigger — gate A (786ec590a) + design + full gate C
+
+llama.cpp fold-kv branch commit ffd043911 implements the prompt-side unfold
+trigger (fires on a question's own prefill queries so a matched span is
+resident before generation starts, closing the one-step-delayed decode-side
+trigger's structural gap). This commit adds the wayfaring-side record:
+
+- docs/FOLD_PROMPTSIDE_TRIGGER_2026-07-18.md: gate A verdict on 786ec590a
+  as-is (single-needle 9/9+9/9, control-KL net-positive, decode t/s
+  contention-noted not a hard fail), the design + two bugs found and fixed
+  before the mechanism worked (destructive per-position cap-churn, and a
+  reused gate harness's "-b 2048" silently defeating the tail heuristic),
+  the direct A/B on the flagship Ahab@16384_k3 instance (now byte-identical
+  to stock, 9/9), and the full gate C pass on both models (v12 + base26b):
+  multi-needle k=3/5@16384, single-needle regression, control-text KL,
+  decode t/s, and measured prefill overhead (+9-22% depending on ctx/model).
+  Reports the one residual honestly: base26b k=5 still drops one previously-
+  correct needle (Ahab) under 3-way competition even with the fix -- a
+  budget-exhaustion mode distinct from the churn bug that was fixed.
+- FOLD_RUNTIME_README.md: known-limits entry updated (mechanism #2 now
+  fixed, mechanism #3 residual named).
+- docs/analysis/fold_promptside_gate{A,C}_*.json{,l}: raw results.
+- scripts/analysis/fold_promptside_{multineedle_gate,control_kl}.py: the
+  gate C drivers (multineedle_gate patches fold_task_battery.py's run_bench
+  to drop the -b 2048 that defeats the prompt-side trigger's tail heuristic).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

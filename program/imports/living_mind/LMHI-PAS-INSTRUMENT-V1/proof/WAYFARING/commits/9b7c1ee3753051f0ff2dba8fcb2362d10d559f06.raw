@@ -1,0 +1,19 @@
+tree 3093f97ce1f4120b9554c85e25efb97a884244cb
+parent cfc330d864225b81b1ef929af0e67eba3a8b6c31
+author Michael <m.sharpe@project89.org> 1777270632 -0700
+committer Michael <m.sharpe@project89.org> 1777270632 -0700
+
+Session handoff: fold in Phase B v3 validation result
+
+Phase B v3 trajectory probe completed. Question persisted 12,269 focus
+events (vs v2's 17, v1's 6). Peak 12 clusters mid-dream, 0 escapes,
+NPD ema ceiling 5.00, NPD held briefly > 0 (2 at step 40K, 1 at 120K
+& 200K — first time across all probes). LT-22 monotonicity holds
+empirically. d_q sustains directed motion through 12K L1 steps with
+stable structure.
+
+The question-side primitive is validated and stable. Architectural
+priority shifts to Phase C (L0-side U(t) gating using NATIVE U gauge
+not embedding-derived) and Flavor B (L1→L0 bridge for ΔPPL signal).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,51 @@
+tree 943c8978b50813e9379a79e0e8d54ec4f937573e
+parent e67e8ee5e2071197e74a112071d02b4d0a63578b
+author Michael <m.sharpe@project89.org> 1778610036 -0700
+committer Michael <m.sharpe@project89.org> 1778610036 -0700
+
+fix: versioned BridgeSnapshotCompact — b_succ_horizon now round-trips (bug #4 proper)
+
+Bug #4 (LM-08 b_succ_horizon dropped on save/load) closed via magic-byte
+versioned format. Reverts the 2026-05-11 PM revert.
+
+Schema versioning via magic-byte dispatch:
+  - LM_BR_V3 (new, current): FlashEntryCompact includes
+    `b_succ_horizon: Option<Vec<SparseBias>>`. Round-trips through
+    bincode unchanged.
+  - LM_BR_V2 (legacy): existing files without b_succ_horizon.
+    Deserialized via FlashEntryCompactV2Serde + BridgeSnapshotCompactV2
+    helper structs, then upgraded to V3 in-memory with
+    b_succ_horizon=None per entry. Backward compat preserved.
+
+Reader (`BridgeSnapshotCompact::read_from`) peeks first 8 bytes:
+  - V3 magic → deserialize as Self
+  - V2 magic → deserialize as BridgeSnapshotCompactV2, call .into_v3()
+  - Otherwise → Ok(None) (caller falls back to legacy JSON)
+
+Writer (`write_to`) always emits V3.
+
+This avoids the 2026-05-11 PM failure: bincode is positional, so naive
+field addition breaks deserialization of pre-existing files with
+"expected N bytes, got 0". Magic-byte dispatch sidesteps that — the
+reader knows which schema to apply before reading the payload.
+
+Tests:
+  - b_succ_horizon_survives_compact_roundtrip: V3 preserves the horizon
+    family across save/load
+  - v2_snapshot_upgrades_to_v3_in_memory: V2 file loads cleanly with
+    b_succ_horizon defaulting to None on the upgraded entries
+  - canonical_fp_survives_compact_roundtrip + 8 other previously-passing
+    tests: still pass (no regression)
+
+Real-checkpoint compat verified against
+automath_v2_canonical_100k/step_100000 (V2 file from in-flight pretrain):
+loads 3980 entries, auto-detects canonical mode, retrievals functional.
+
+Implication for variant A: the apr_q1_v6 transfer run currently
+mid-flight (PID 61656) was launched with the pre-versioned binary, so
+its in-memory b_succ_horizon writes will still be lost on checkpoint
+save until a fresh binary is built and a new pretrain runs from
+scratch. But all FUTURE pretrains will preserve the horizon family
+end-to-end.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

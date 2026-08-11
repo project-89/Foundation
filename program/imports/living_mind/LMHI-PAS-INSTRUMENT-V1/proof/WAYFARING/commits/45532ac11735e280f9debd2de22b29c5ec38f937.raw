@@ -1,0 +1,20 @@
+tree 7fbf7c8120ddd61c71191ed75e5de3256031a15c
+parent 1990b9b5428e875b7c0a54c506870ce1591ef9be
+author Michael <m.sharpe@project89.org> 1780099644 -0700
+committer Michael <m.sharpe@project89.org> 1780099644 -0700
+
+Living Mind §12.3: record large-corpus + Experiment A verdicts (finding #3 refuted)
+
+- Large-corpus cross-check: (2) PEAK_SHIFTED (borderline) — 40× data ~halved the
+  regression (+0.131→+0.057) but did not eliminate it; peak unchanged at 110K.
+- Experiment A (deconfounded): (3) REG_INERT — projector weight decay does not
+  reduce the regression and monotonically degrades the peak. Finding #3 (uncapped
+  projector = overfitting locus) REFUTED by intervention; the projector uses its
+  capacity productively. --projector-weight-decay/-max-norm stay as default-off
+  infra, confirmed inert for this regression.
+- Triangulated: residual regression is distributed across the un-flagged plastic
+  surfaces (finding #1), not the projector → closes the "unregularized MLP"
+  hypothesis and elevates the input-grounding thesis (§12.7). Headline L0-listen
+  test proceeds with mouth as-is (WD=0).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

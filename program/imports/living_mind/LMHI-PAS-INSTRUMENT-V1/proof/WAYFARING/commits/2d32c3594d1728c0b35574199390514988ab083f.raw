@@ -1,0 +1,30 @@
+tree 96db4548972ac9fe32693153cfb0f4e96ada8b3b
+parent a4e168a4fc9f6e46c3728f8901ac6900d8f0f340
+author Michael <m.sharpe@project89.org> 1783626521 -0600
+committer Michael <m.sharpe@project89.org> 1783626521 -0600
+
+runtime: C3-L RUNG MEASURED — halves the hybrid's damaged-context KL for free; tiled worst case confirmed atoms-territory
+
+Diagonal second-moment (Laplace) bins: logit += (scale^2/2) q^T diag(Sigma) q,
+monoid merge preserved, --rung {floor,c3l,c3l-full} + --value-corr flags,
+8/8 tests green (moment-merge exactness, T<window bit-exactness, directional
+KL improvement on constructed two-cluster case).
+
+Gemma4-E2B natural text (floor -> c3l): equal-or-better everywhere; the
+damaged 4k context KL_med 1.018 -> 0.557, p90 15.0 -> 9.2; top1 +2-6pts at
+1k-4k; LATENCY FREE (folded still flat, still under full-KV at 8k).
+Full covariance and value-correction: NOT better than diagonal (c3l-full 4k
+worse) — ship diagonal only.
+
+Qwen3-0.6B tiled worst case: flat-to-WORSE (KL_med 9.6->10.1 etc) — the
+pre-registered prediction CONFIRMED: copy heads need the exact old key;
+moments cannot supply it; that tail is C4-Q (kernel-aware atoms) territory.
+Qwen 8k c3l NOT MEASURED (fp32 8k full-KV baseline no longer fits alongside
+ambient load; watchdog did its job 3x). Benches hardened: incremental JSON,
+post-prefill mps.empty_cache, --contexts flag.
+
+DECISION: diagonal C3-L justifies starting the llama.cpp port for the
+compressed 26B (hybrid family is the target; tiled-copy contexts are not).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

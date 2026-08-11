@@ -1,0 +1,44 @@
+tree fa06adec54973b88026b2c2f7ff47a4e1741cde2
+parent 162ff2d829db0041ce1045a60755a0967a9191bc
+author Michael <m.sharpe@project89.org> 1776371245 -0700
+committer Michael <m.sharpe@project89.org> 1776371245 -0700
+
+Design doc: activation-aware MLP kernel for llama.cpp fork
+
+Captures the biggest un-exploited axis in the compression stack: we measured
+82% MLP activation sparsity on Qwen3-8B (PowerInfer / Deja Vu / ProSparse
+confirm similar numbers on LLaMA, OPT). Static channel pruning at 20%
+exploits only the always-dead fraction; the other 62% is alive for SOME
+tokens and skippable at runtime.
+
+Four design options evaluated:
+  (A) Threshold-based: compute gate, skip up/down for inactive channels.
+      Exact math. ~55% MLP cost savings. Floor 1.3-1.5x decode speedup.
+  (B) Predictor-based: small MLP predicts active channels before gate.
+      PowerInfer-style. ~80% cost savings. 2-3x decode speedup.
+  (C) Structured reordering + streaming. Compounds with A/B.
+  (D) Top-K gate. Equivalent to A.
+
+Recommendation: Phase 1 = Option A on Metal (M1 Max target), ~1 week.
+Phase 2 = CUDA port. Phase 3 = predictor (PowerInfer).
+
+Target numbers on Gemma 4 26B-A4B Q3_K_M:
+  Baseline: 51.7 t/s decode (shipped today)
+  Phase 1 target: >=67 t/s (1.3x floor, exact math)
+  Phase 3 target: 100-130 t/s (2-3x, small quality trade)
+
+Integration points in llama.cpp/ggml fork identified: new op type
+GGML_OP_GATED_SPARSE_MLP, Metal kernel ggml_metal_mul_mat_gated_sparse,
+graph-builder substitution, --clr-sparse-mlp flag, runtime_hooks.json
+extension for per-layer tau values.
+
+Covers: measurement plan, risk register, success criteria per phase,
+open questions (prefill behavior, Q3_K_M block interaction, MoE per-expert
+activation patterns).
+
+Relationship to paradigm: activation sparsity is DYNAMIC fiber-bundle
+routing — the 18% active channels at each token are the local projection
+onto the coupling manifold. This is BKT tau_death measured at inference
+rather than at pruning time.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

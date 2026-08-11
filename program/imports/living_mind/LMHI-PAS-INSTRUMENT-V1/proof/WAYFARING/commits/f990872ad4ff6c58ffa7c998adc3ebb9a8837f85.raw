@@ -1,0 +1,43 @@
+tree 33a7842781c26ead0bceb2aa548c390699243a24
+parent 12050fa01250e280c2f276074f0ed408fcc0b1af
+author Michael <m.sharpe@project89.org> 1779376152 -0700
+committer Michael <m.sharpe@project89.org> 1779376152 -0700
+
+v17.11: LR fix + bkt-init-floor 1.3 (two-factor combined)
+
+v17.10 (LR fix alone) ran ~2400 steps before kill with 193 spikes
+(approaching v17.4-9 family rate ~8% post-warmup) BUT spike grad_norm
+dropped from typical 2400-98K to ~135 (~30× smaller) at the skip_count=100
+milestone. Plus L1 reached CRITICAL by step 1000 with NPD=4.13 — the
+deepest substrate organization observed at this step in any v17.x variant.
+
+Interpretation: LR-fix dramatically reduces spike SEVERITY but not COUNT.
+Two-factor hypothesis emerged:
+  (1) LR regression: amplifies severity (FIXED in v17.10)
+  (2) Marginal-K bistability: triggers count (UNFIXED in v17.10)
+
+May 10 journal's "BKT-init-floor fix made it worse — false trail" entry
+retracted --bkt-init-floor-factor 1.3 because spikes fired EARLIER with
+the floor. But that retraction was made WHILE LR-regression was still in
+play — Q/K was drifting at near-peak LR, so higher K_slow accelerated
+the drift-driven bistability crossing. **The retraction's premise was
+confounded by LR.**
+
+With LR now fixed (v17.10 shipped, --lr-cosine-end-step 5000), the
+bkt-init-floor fix may now work as originally intended: K_slow starts at
+1.3 × K_BKT = 0.827 (above bistable margin) AND Q/K drift is slow enough
+(cosine decay) that substrate locks heads firmly into non-bistable basins.
+
+Single config delta vs v17.10: --bkt-init-floor-factor 1.3 (was 1.0).
+All other flags identical: --lr-cosine-end-step 5000, --a9pp-canonical,
+--l0-clr, --canonical-noise, --topological-noise, etc.
+
+Pre-registered success: spike count < 10 total through step 5000 →
+BOTH factors confirmed, v17.x spike chain closes. Failure: > 300 → bkt-
+init-floor doesn't help with LR also fixed (May 10 retraction stands
+on its own terms; need different intervention path).
+
+Archived v17.10: lattice_engine/out/v17_10_lr_fix_step0_archived/
+v17.10 final at kill (~step 2400): 193 spikes (~8% rate, ~135 max grad)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

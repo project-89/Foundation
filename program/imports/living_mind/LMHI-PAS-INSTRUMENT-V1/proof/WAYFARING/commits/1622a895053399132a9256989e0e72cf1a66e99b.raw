@@ -1,0 +1,37 @@
+tree e2ffa6bb114fb1fd13bc64ce1e1d0cab62bc037a
+parent 1d01dcec62393eee3733ae8378592f75be33c8f2
+author Michael <m.sharpe@project89.org> 1777353658 -0700
+committer Michael <m.sharpe@project89.org> 1777353658 -0700
+
+audits/READING_ORDER.md — fresh-instance theoretical orientation
+
+Tier 0 (orient, 15 min): handoff + STATUS.md + MEMORY.md + audit
+Tier 1 (paradigm grounding, 1-2 hr): CORE_PHYSICS.md, MLP_PARADIGM_VIEW.md,
+    LT-01 (coherence_capital_product_theorem), LT-174
+    (shannon_sensitive_clr_theorem), gauge_dressed_coherence_capital,
+    a9 internal_degree + formal_closure + double_prime, alpha_complete,
+    + the 4 transformer-optimization paper drafts (clr_bkt_soc,
+    coherence_guided_transformer_pruning, fiber_bundle_compression,
+    beyond_baseline_recovery)
+Tier 2: Phase 1B kernel-specific (PHASE_1B_KERNEL_SPEC, ACTIVATION_AWARE_MLP_DESIGN,
+    Phase 0.5/0.6/0.7 journals, receipts)
+Tier 3: broader compression mechanism work (MODEL_REGISTRY,
+    DIMENSIONAL_REDUCTION_ROADMAP, full_pipeline_a100.py, shannon_recovery.py)
+Tier 4: deep paradigm dives (papers/current/lattice_theory/, agent_capsules)
+
+Plus task-specific reading guides ("I need to ship Phase 1B" vs "I need
+to compress a new model" vs "I'm debugging a recovery that isn't healing")
+that point to the right subset.
+
+Plus closed-as-negative section so a fresh instance doesn't propose
+Wilson-holonomy, GIT v3-v8 cross-arch transfer, MLP-intrinsic-rank-
+exceeds-d_model, or the band-size-6+sgd_momentum launcher recipe.
+
+Plus honest "what's NOT documented well yet" list: HF transformers
+version pinning, d_ff Casimir extension, channel cluster identification,
+n_tokens dispatch in ggml — known unknowns.
+
+Updated PARADIGM_HANDOFF_2026_04_27.md to point at READING_ORDER.md
+as the entry point for new instances.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

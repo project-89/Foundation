@@ -1,0 +1,20 @@
+tree 96d4777e125abf1ccbd9b510bbf63623bee7927b
+parent 7fa37a65db2d6da6fef8f5ada685f1b3d7edcc1e
+author Michael <m.sharpe@project89.org> 1784397019 -0700
+committer Michael <m.sharpe@project89.org> 1784397019 -0700
+
+lohe driven R2: REPLICATION CONFIRMED — seed-robust (5-seed CI lower>0.05) + confound-hardened positive at SmolLM2-1.7B, but single-primary
+
+Confirmation replication of the first positive T3 (LOHE_DRIVEN, 19953384). Addresses all
+four R1 weaknesses. Headline (SmolLM2-1.7B, BASE+FLOW, 5 seeds, 95% CI):
+  H60 (decoh controller, R=0.605) +0.148 CI[.120,.175] CONFIRMED; hardened +0.103 CONFIRMED
+  H80 (=R1's H, R=0.793)          +0.146 CI[.120,.171] CONFIRMED; hardened +0.123 CONFIRMED
+  F  (through-flow)               +0.086 CI[.069,.103] CONFIRMED; hardened +0.059 WEAKENED
+  E  (equilibrium control)        +0.050 FAILED (reproduces R1 +0.049, stays below bar)
+Q2 R-target: new decoherence controller hit R*=0.60 (hold_rms .035, fixing R1's .80 floor);
+  BASE+FLOW gain equal at R=0.60 vs 0.80, but FLOW-only stronger near criticality (+.131 vs +.084).
+Q3: core positive survives an 8-feature hardened confound -> not a perplexity artifact.
+Q4 breadth: absent/negative at Qwen2.5-0.5B and both Qwen3-0.6B -> 1.7B-specific (R1 weakness replicates).
+T1 PASS all arms; T2 null. n=359, ~2.3h.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

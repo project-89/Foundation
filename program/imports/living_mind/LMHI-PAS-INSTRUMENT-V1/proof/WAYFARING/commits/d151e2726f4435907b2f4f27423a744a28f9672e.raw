@@ -1,0 +1,33 @@
+tree 8c406f1b640afd77e2674f79d605eccdb6f3cca3
+parent e3da1ea450d861661f911537b2682791ec776040
+author Michael <m.sharpe@project89.org> 1783706478 -0600
+committer Michael <m.sharpe@project89.org> 1783706478 -0600
+
+runtime: NEEDLE BASELINE — exact retrieval is a step function at the window edge; the unfold spec is now measured
+
+Pre-registered grid, 98 scored runs, fold vs stock on the compressed 26B:
+
+  EXACT retrieval: ~stock inside W=256 (3/4 at D=100), then 0/62 in ALL
+  folded bins at ALL contexts/depths — mean+log-mass NEVER preserves digits,
+  even in 32-token bins. GIST survives: first-token 6/6 at 4k mid/late
+  depths, decaying to 0 by ~2-3k tokens past the window; DISTANCE (log-mass
+  recency weighting), not bin size, is the killer.
+
+  CONTROL: stock v12 itself scores 0/12 at 16k (61% at 4k) — beyond 4k the
+  checkpoint's own long-context weakness saturates before fold loss can be
+  isolated. The fold is only "the" problem at <=4k depths.
+
+UNFOLD SPEC (implied, in the doc): restore EXACT KV rows (refined summaries
+pointless — digits die at every bin size); recovery target = 0% -> 60-83%
+at 4k folded depths; the summary carries a usable trigger cue only ~1-2k
+past the window — whether attention mass still lands on the RIGHT BIN at
+long distance is UNMEASURED and is the first thing the unfold prototype
+must test (the trigger's viability is the open risk, not the descent).
+
+Harness: fold-bench --tf logits dumps (greedy-equivalent scoring); private
+tokenizer built from fold-kv source (HF/pip tokenizers mismatch this GGUF).
+Known quirks: fold needs n_ctx >= batch+W+headroom; Metal teardown SIGABRT
+after correct output (post-run, benign, documented).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

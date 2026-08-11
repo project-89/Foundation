@@ -1,0 +1,35 @@
+tree 93a954d2d008a0f241f4a0ac3b3bd193565e26b3
+parent 39ae63caeea71002e3e992a81bf1d26d4cb4dea5
+author Michael <m.sharpe@project89.org> 1777213702 -0700
+committer Michael <m.sharpe@project89.org> 1777213702 -0700
+
+Bug 7 fix: rollback_spawn defensive vs CAG-truncated graph state
+
+Surfaced when apr47 launched (Hebbian propose gate enabled, growable
+hierarchical-SBM substrate). Crash:
+  thread 'main' panicked at src/parallel.rs:2066:23:
+  range end index 598 out of range for slice of length 594
+
+Sequence:
+  step T1: Hebbian fires, snapshots graph at n_edges=N0; enters CAG probation.
+  step T2: try_grow fires, dendrite spawns 8 edges. L1SpawnSnapshot
+           captures snap.n_edges = N0 + 8 for later rollback.
+  step T3: CAG probation settles, rejects → Bug 4 fix truncates
+           graph.src/dst back to N0. graph.n_edges = N0.
+  step T4: spawn-acceptance-gate decides reject → calls rollback_spawn
+           with snap.n_edges = N0 + 8. graph.src.len() = N0. OOB.
+
+Two snapshot/rollback systems (CAG for Hebbian batches, L1SpawnGate for
+dendrite spawns) acting on overlapping graph state. They worked
+independently until Bug 4 fix made CAG actually truncate the graph.
+
+Fix: rollback_spawn now defensive-guards the slice access. When
+snap.n_edges > current graph.src.len() OR k_slow.len(), the snapshot
+is stale (CAG already moved the substrate past the snapshot point). In
+that case, restore just the per-node slot state for the dendrite node
+and decrement n_active. The "rollback" of edges is moot — they're
+already gone.
+
+Tests: 287/287 lib green.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

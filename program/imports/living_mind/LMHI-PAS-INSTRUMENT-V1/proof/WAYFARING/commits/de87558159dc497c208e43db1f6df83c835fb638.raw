@@ -1,0 +1,42 @@
+tree 5250f24fee6bf20aeb5d4b47941852189b24f5ce
+parent 624749c5de60ec853ebb74a7c0108523827bca44
+author Michael <m.sharpe@project89.org> 1776382423 -0700
+committer Michael <m.sharpe@project89.org> 1776382423 -0700
+
+Scanner: K_eff damage predictor + power metric + central docs
+
+universal_anatomy.py updates:
+- New Axis 0: scan_attention_entropy() measures per-head η via the K_eff
+  primitive from measure_k_eff_attention.py. Computes %ordered / %critical /
+  %disordered, applies the damage predictor:
+    Δ_CE(f channel prune, power) = 0.692 × exp(−0.0429 × %ordered) × (f/0.20)
+  Validated R² = 0.9997 on 3 models. Forward-only, ~3 sec.
+- Channel metric switched from eligibility to power (E[h²]). Power is the
+  universal channel importance per 2026-04-14 finding (2-16× less damage).
+  Eligibility kept as secondary diagnostic.
+- Recipe generator rewritten: uses predicted damage against a Δ budget
+  (default 0.5 CE) to size the channel fraction. Uses unanimous_safe (min
+  across methods) rather than mean consensus for head/expert sizing.
+
+Validated on Gemma 4 26B-A4B-it: %ordered = 10.0%, predicted Δ at 20%
+channel prune = +0.451. Recipe for budget 0.5 → 5% channels / ultra_safe
+heads / 7% experts / no QK / self-distill cal. Predicted total Δ: +0.113
+(channel axis). Vs v9's observed Δ = +2.58 pre-LoRA — 20× smaller damage
+in prediction.
+
+NEW documents in coherence-lattice-compression/:
+
+CORE_PHYSICS.md — single source of truth for validated metrics and
+formulas. Sections: universal constants, the metrics we measure (η, power,
+conditioned elig, four-method consensus, coupling manifold d_eff, fiber
+bundle d_eff/d_total, KV d_eff), damage prediction laws (channel law
+validated; head/expert/QK laws open), role-aware compressibility,
+calibration doctrine, recipe protocol, frontier gaps, journal index.
+Contribution rule: R² > 0.95 on ≥ 3 models OR theorem-backed only.
+
+MASTER.md — contributor / fresh-LLM navigation entry point. Read order
+for new sessions, shipping status snapshot, document index by purpose,
+code map, journal highlights, decision trees for common situations,
+contribution protocol. Keeps README.md as the public pitch untouched.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

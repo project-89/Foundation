@@ -1,0 +1,24 @@
+tree 6484e39650a56789120a2f5267e6e7d207993629
+parent f218c27dab3996c4faa68daaecd9286bed0fc087
+author Michael <m.sharpe@project89.org> 1783581190 -0600
+committer Michael <m.sharpe@project89.org> 1783581190 -0600
+
+transfer: SHAPE-OF-THOUGHT premise test = NULL (the 9th GIT negative, pre-registered)
+
+Is capability legible in embedding-trajectory geometry? Under the
+pre-registered three-test design: NO on this task.
+  T1 cross-layer invariance 1.86 vs 1.98 random (ratio 0.94, needed <0.5) FAIL
+  T2 Spearman(PR, accuracy) = -0.05 across the model ladder (needed 0.9) FAIL
+  T3 correct-vs-wrong: geometry AUC 0.51 vs perplexity confound 0.93 FAIL
+The one legible correctness signal is PER-TOKEN PERPLEXITY (non-geometric;
+length alone is anti-predictive, AUC 0.32) — exactly what standard KD
+already moves. Joins GIT_NEGATIVES_HANDOFF.md (8 weight-space negatives).
+
+Scope (why this doesn't close the arc): arithmetic-only, N=48 (10 negatives
+— underpowered CIs), 1 seed, ~24-token trajectories, saturated ladder top;
+and T1 is a cross-LAYER proxy — the literal CRT claim (invariance across
+two external EMBEDDERS) remains UNTESTED and is the cheap recommended next
+check (bge/e5/mpnet cached locally).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

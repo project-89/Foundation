@@ -1,0 +1,21 @@
+tree d756ce246d04024a8f0c4a3f5b81a9419f88fd20
+parent 8ad81a06d669b5b852cb721c16d24a96aa8c1099
+author Michael <m.sharpe@project89.org> 1777174501 -0700
+committer Michael <m.sharpe@project89.org> 1777174501 -0700
+
+Dream-session autofire orchestration for apr45
+
+scripts/dream_autofire_apr45.sh: polls apr45's checkpoint dir for the
+NEXT save (any step_NNNNN later than the latest existing at script
+start), then automatically:
+  1. Stops apr45 + its checkpoint pruner
+  2. Runs dream_session_apr44.sh against the new checkpoint
+     (100K L1 dream steps, 8 eval batches)
+  3. Captures the PPL_before/PPL_after/ΔPPL result
+  4. Resumes apr45 from the same checkpoint with --resume
+
+Total apr45 interruption ~3 minutes. By waiting for the next save (vs
+hardcoding step_015000), apr45 loses < 250 steps of progress on resume
+since checkpoints land every 5K steps.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

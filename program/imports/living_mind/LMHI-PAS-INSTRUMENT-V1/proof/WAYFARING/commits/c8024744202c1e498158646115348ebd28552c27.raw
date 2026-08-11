@@ -1,0 +1,36 @@
+tree f0f5a3b402abedb6252da406eab854d4a0d7e9da
+parent 6410782d255528bb71b971ccbbe18663050c4442
+author Michael <m.sharpe@project89.org> 1783145656 -0700
+committer Michael <m.sharpe@project89.org> 1783145656 -0700
+
+T5 amplitude-as-precision: derivation SUCCEEDS, pre-registered rescue REFUTES the empirical reading (PRECISION DIES)
+
+THE DERIVATION (foundation/docs/T5_AMPLITUDE_PRECISION_2026-07-02.md + 38-assertion cert, exit 0,
+independently re-run by the adversarial referee):
+  • von Mises generative model (a ≡ κ, log(2π·I₀) overconfidence penalty) ⇒ fixed point
+    a* = R₀⁻¹(r), strictly convex per site, κ* ~ 1/(2(1−r)) divergence as r→1
+  • THREE-LAW ADJUDICATION RESOLVED: the rig's ȧ = γ(r−a) is EXACTLY the Fisher/natural-gradient
+    flow of the same F in mean-resultant units (fixed point identical under R₀(κ*) = r, verified
+    1e-10); LT-02/Axiom 6's ȧ = γ(r·ā−a) is REPLACED — provably collapses (dā/dt = γā(⟨r⟩−1),
+    no heterogeneous interior fixed point; decay rate verified 0.4510 vs derived 0.4500)
+  • homoscedastic degeneracy DERIVED (uniform a = pure coupling gain) ⇒ WS2-B AMP-NEUTRAL null
+    is the predicted outcome (labeled retrodiction)
+  • product-weighting confirmed: doubly-noisy channel drive = R₀(κᵢ)R₀(κⱼ)sin Δθ (MC-verified)
+
+THE VERDICT (foundation/docs/T5_RESCUE_PREREG_2026-07-02.md + exp96 rig + raw artifacts, frozen
+decision rule inherited from the prior session's v2 lock, disclosed chronology):
+  • Branch 5: PRECISION DIES — heteroscedastic pressure effective (drop 5.96pt ≥ 3) yet amplitude
+    neither improves behavior (Δ_het = −1.36 < bar 2.98) nor tracks reliability (signature wrong
+    sign); homoscedastic control replicates WS2-B; robust on untouched seeds {43,44}; referee
+    independently re-ran the full 12-training protocol — identical cells, same branch
+  • AMPLITUDE CLOSES AT "DECORATIVE" on the exp96 family; scope limits + 3 escape routes recorded,
+    each requiring a NEW prereg; mechanism localization: sensor sees dissonance, actuator too weak
+  • The derivation's own kill condition fired — ADDENDUM records it; the mathematics stands
+    conditional-on-model; the a≡1 Lean scope is doubly justified
+
+Referee punch list applied: χ>0 staleness → PROVEN (R0Monotone.lean landed same session);
+CLR.lean line cite; circulation claim corrected (metric-rescaled flow, no Lyapunov breakdown);
+"every symptom" → "three named"; prereg errata appended (linearization claim superseded; :397).
+Process fix adopted: preregs are git-committed BEFORE verdict runs from now on.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

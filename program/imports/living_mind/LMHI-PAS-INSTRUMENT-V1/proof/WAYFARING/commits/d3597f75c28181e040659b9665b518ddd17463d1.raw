@@ -1,0 +1,36 @@
+tree 2827c1652461788aa0ac8c2ced97238fae3b506a
+parent 95d77513a370dab9f2afda3c00d55fd50e5bf4ad
+author Michael <m.sharpe@project89.org> 1783525924 -0600
+committer Michael <m.sharpe@project89.org> 1783525924 -0600
+
+compression: PREREG-2 REFUTED — DEEP CAPTURE CONFIRMED; detection program CLOSED (impossibility result)
+
+Differential probe (run 20260708_151448, clean instrument, unit-proven
+non-degenerate): AUC 0.6167 < 0.75 -> REFUTED per the identical pre-registered
+rules. H3 Spearman 0.036 — zero damage correlation; the most damaged sample
+(16.2 nats) gave the LOWEST probe response (0.003); hard six interleaved with
+healthy. Sample 5 (genuinely mass-balanced) responds loudly in both runs — the
+null is real, not instrumental.
+
+DEEP CAPTURE CONFIRMED: captured states are SETTLED — the wrong basin is
+locally as smooth as the right one. Fragility lives in the trajectory, not
+the endpoint, and is unobservable from the damaged equilibrium. The
+free-phase/contrast theorem's FOURTH appearance, now as impossibility: a
+compressed equilibrium carries zero information about the uncompressed
+counterfactual, so the only valid damage detector is the contrast with the
+exact computation itself. Detection ≡ shadow decode ≡ the fallback. There is
+no cheap gate; there is only sampling policy.
+
+Full falsified-gate ledger: margin (blind) · variant-vote (identical wrong
+tokens) · uniform mass probe (softmax-degenerate) · differential mass probe
+(clean null). Final system design written into the artifact: phase law
+decides WHERE compression runs (77% damage on diverse text at this closure =
+don't); stochastic exact-shadow sampling bounds undetected-damage run length
+(rate = the priced knob); cheap probes may harvest the rare loud
+mass-balanced states (~1/26) but cannot certify the rest.
+
+Prereg doc carries the final verdict; artifact principle 4 upgraded to the
+four-appearance form. The gate question is answered. Arc closed.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

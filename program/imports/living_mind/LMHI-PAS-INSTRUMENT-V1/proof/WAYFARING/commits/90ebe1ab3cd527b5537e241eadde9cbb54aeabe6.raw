@@ -1,0 +1,65 @@
+tree b8724ac2c15d7cde7f3dc6b6a15fea53bb81d01f
+parent 6144c48e9bf9cd83b040d883ba04778909d0654e
+author Michael <m.sharpe@project89.org> 1777673467 -0700
+committer Michael <m.sharpe@project89.org> 1777673467 -0700
+
+apr83 long-horizon + diversity metrics: L1 PPL win extends to -59.4%
+but cycles through finite attractor set at long horizons
+
+apr83 ran 3 prompts × scale=1.0 × 500 tokens on the apr51 substrate
+(vs apr82's 50 tokens). Mean GPT-2 oracle PPL: A=53.56, B=21.74
+(-59.4%). L1 wins 3/3 prompts; win is *larger* than apr82's -50.6%.
+Late-window ARM B PPL hits 13 — lower than GPT-2 typically scores on
+real TinyStories text. The tell: L1's late-window text is highly
+predictable.
+
+Added diversity scoring (distinct-1/2/4, vocab entropy, max 4-gram
+repeats) to oracle_ppl_apr82.py. Result at 500 tokens:
+
+  ARM A: distinct-2 0.829  vocab entropy 7.02  max 4-gram 2.7×
+  ARM B: distinct-2 0.577  vocab entropy 5.75  max 4-gram 10.3×
+
+ARM B's most-repeated 4-gram appears 10× per 500 tokens (~2% of
+generation is the same phrase). ARM A's appears 2.7×. Low-PPL win
+is partially driven by repetition: predictable text is what oracle
+scoring rewards; repetitive text is maximally predictable.
+
+Both findings consistent: L1 contributes meaningful trajectory
+motion (architectural claim survives), but at apr51 saturation level
+its attractor set is finite. Long-horizon generation cycles through
+the limited PLM set rather than continuously exploring. Matches
+apr80's NPD ~5 saturation observation: substrate richness bounded by
+corpus structural diversity.
+
+Test for substrate-richness ceiling: re-run on apr81 v2 (currently
+maturing on AutoMath) once it saturates. If a multi-step-reasoning
+corpus produces richer attractors, long-horizon ARM B should retain
+PPL win AND show better diversity. Queued ~30 days out.
+
+Bonus fixes in oracle_ppl_apr82.py:
+  - Parser was truncating long generations at internal dialogue
+    quotes (\"That's so beautiful!\") via [^"]* regex. Fixed with
+    lookahead-anchored end pattern. Re-running apr82 corrected its
+    headline number from -37.9% to -50.6%.
+  - GPT-2's 1024-token max position embedding exceeded by ARM A
+    long-horizon outputs (varied vocab → more BPE tokens). Added
+    end-truncation with explicit n_truncated_from_end field.
+
+Files:
+  journal/2026-05-01-apr82-l1-divergence-milestone.md  — corrected
+                                                          apr82 + full
+                                                          apr83 +
+                                                          diversity
+                                                          analysis
+  scripts/oracle_ppl_apr82.py                           — parser fix +
+                                                          diversity
+                                                          metrics +
+                                                          1024-token
+                                                          truncation
+  scripts/launch_apr83_longhorizon.sh                   — 500-token
+                                                          variant
+  scripts/launch_apr84_memory_test.sh                   — fact +
+                                                          distractor +
+                                                          probe (queued)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

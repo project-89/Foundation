@@ -1,0 +1,16 @@
+tree 0988cae64bc5b47492f45af46234107d4eea6435
+parent c3d02b1193b98a7559dd4e300d33ebacd8100456
+author Michael <m.sharpe@project89.org> 1773035203 -0700
+committer Michael <m.sharpe@project89.org> 1773035203 -0700
+
+Introduce new scripts for lattice theory analysis and K_bulk computations
+
+This commit adds several new scripts to enhance the analysis of lattice theory within the coherence lattice framework. Key additions include:
+
+- `da1_hf_diagnostic.py` for diagnostic evaluation of chain-rule da1 against direct E(B) calculations.
+- `da1_mode_analysis.py` for mode decomposition of da1, utilizing first-order perturbation theory for efficient computation.
+- `da1_mode_decomposition.py` to analyze mode behavior at natural equilibrium and across K-scales.
+- `fiedler_vs_kscale.py` for computing the Fiedler eigenvalue as a function of K_bulk, investigating transitions near critical points.
+- `kbulk_at_crossing.py` to compute K_bulk statistics in the crossing region, employing the full 191 birth protocol.
+
+These updates aim to provide robust tools for understanding lattice dynamics and contribute to the ongoing development of the Living Lattice theory.

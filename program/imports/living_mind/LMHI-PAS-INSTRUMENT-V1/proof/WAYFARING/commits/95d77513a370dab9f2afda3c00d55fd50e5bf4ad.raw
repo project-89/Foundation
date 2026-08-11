@@ -1,0 +1,33 @@
+tree 4b9dcdccb6882e2bec3dc63063358963c49cc727
+parent 5fd5a18a11b8927d407fa116330bb3a182cb2839
+author Michael <m.sharpe@project89.org> 1783523677 -0600
+committer Michael <m.sharpe@project89.org> 1783523677 -0600
+
+compression: PROBE RUN 1 REFUTED (uniform = softmax-degenerate) — differential probe built (prereg-2)
+
+Run 20260708_071129 verdict per the pre-registered rules: REFUTED (primary AUC
+0.5875; H2 control 0.425 as predicted; H3 Spearman 0.059). Mechanistic
+post-mortem is MEASURED: summary_attention_mass = 1.0000 on all 26 samples —
+at 16K/g1024 the entire softmax lives inside the merged block (each summary
+carries log-mass ~ log 1024), so a UNIFORM ±β on merged entries is an additive
+constant on every mass-carrying logit and softmax cancels it (median response
+0.007 nats). Run 1 refutes the instrument, not magnitude probing: the
+perturbation direction was in the softmax's null space by construction.
+Side finding: f1@2.49x changes the answer on 20/26 (~77%) of diverse-text
+positions — the phase picture at closure scale.
+
+PREREG-2 (new registration, appended to the prereg doc): DIFFERENTIAL probe —
+±β·σ with deterministic per-entry Rademacher σ (seeded per head; the ± pair
+and every β rung share one σ), perturbing the WITHIN-summary competition where
+100% of the routing mass lives. Same samples/policy/ladder/labels/metric/
+decision rules as prereg-1. Carried risk: deep-capture insensitivity (prereg-2
+is its clean test; run 1 wasn't).
+
+Ships: offset_merged_log_mass(signs=...) + rademacher_signs (geometric_kv),
+patch probe_mode/probe_sign_seed threading, --susceptibility-probe-mode /
+--susceptibility-sign-seed CLI, SUSCEPTIBILITY_PROBE_MODE launcher knob,
+probe_mode recorded in output. 20/20 tests green incl. the degeneracy proof
+(uniform cancelled under mass saturation; differential informative).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

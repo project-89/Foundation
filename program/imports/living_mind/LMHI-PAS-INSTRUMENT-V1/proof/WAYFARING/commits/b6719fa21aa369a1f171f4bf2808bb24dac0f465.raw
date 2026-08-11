@@ -1,0 +1,98 @@
+tree 73ed82da2fba25be58629cd883517c0886dc0fe4
+parent 1c8c8be4271ea593d279f6a5abbaeda73f868701
+author Michael <m.sharpe@project89.org> 1777264937 -0700
+committer Michael <m.sharpe@project89.org> 1777264937 -0700
+
+Phase B v1: question stack + d_q drive (the actual primary mechanism)
+
+Per the user's reframe (post-Phase-A v2): structure isn't the goal —
+DIRECTION is. Pure-L1 (NPD ema 4.88, 0 escapes) produced beautiful
+substrate but no thinking. Phase A v1/v2 added a pull but to wrong
+targets (basin-pinning replay). Phase B is the actual primary drive
+mechanism: question pressure that MOVES the substrate basin-to-basin.
+
+═══════════════════════════════════════════════════════
+What ships
+═══════════════════════════════════════════════════════
+
+`QuestionMemory`, `QuestionStack`, `QuestionStackConfig` types in
+parallel.rs (no separate module yet — keeps surface area small for v1).
+Public API on HighPerfLattice:
+  set_question_drive(on, beta_q, cfg)
+  seed_question(target_phase, pressure) → qid
+  question_stats() → (count, max_pressure, total_pressure)
+  current_focus_plv() → Option<f32>
+
+Per-step machinery:
+  apply_question_drive() — decay pressures, sample focus by π_k ∝ p_k,
+    populate question_target_buffer, set amplitude = β_q · α_q where
+    α_q = (age + 1)^(-γ) per LT-22 + Exp 80 power-law
+  update_question_telemetry(ΔI_H) — record PLV, accumulate ΔI_H toward
+    satiation; cumulative ΔI_H > resolution_threshold → pressure×0.1
+
+Kuramoto integrator (DRIVE_SYSTEM.md §4.4 + Theorem C):
+  drift += question_target_amplitude * sin(target_i − θ_i)
+recomputed against current θ each substep, alongside d_K + d_r,
+all additive. LT-22 says always-legal (capital monotonically increases
+as K_Q resolves).
+
+═══════════════════════════════════════════════════════
+CLI
+═══════════════════════════════════════════════════════
+  --question-drive
+  --beta-q 0.2                       canonical (Theorem L bound)
+  --question-pressure-decay 0.97     per Python validated
+  --question-age-decay-exp 0.7       per Exp 80 (γ in (age+1)^(−γ))
+  --question-seed-pressure 1.0       fresh question default
+  --question-seed-rotate 1.5707963   trajectory probe: seed target =
+                                       current θ + π/2 (forces walk to
+                                       a different basin)
+
+═══════════════════════════════════════════════════════
+Trajectory probe
+═══════════════════════════════════════════════════════
+scripts/dream_probe_question_drive_step35k.sh — same step_035000
+checkpoint copy as the A v1/v2 + pure-L1 probes. Seeds one question
+at target = current θ + π/2 with pressure 1.0, then runs 200K dream
+steps. Telemetry per snapshot: cluster count, NPD ema/max/H, plus
+new Q[n=N pmax=X ptot=Y PLV=Z foc=N] block.
+
+What "thinking" looks like in the telemetry (vs pure-L1's free oscillation):
+  - PLV(θ, target) climbing 0.0 → ≥0.95 monotonically (H1 prediction)
+  - Substrate visiting multiple cluster configurations along the way
+    (basin-to-basin trajectory, not stuck at one)
+  - Q pressure decaying as ΔI_H accumulates (satiation = resolution)
+  - NPD held ≥ 4 (not collapsed by drive — LT-22 monotonicity)
+
+═══════════════════════════════════════════════════════
+Comparison baseline
+═══════════════════════════════════════════════════════
+Same step_035000, 200K dream steps:
+  Legacy d_int:        NPD 2.97, 5 escapes,  ΔPPL +0.026
+  Pure L1 (no drive):  NPD 4.88, 0 escapes,  ΔPPL −0.029
+  Phase A v1 (capital sample): NPD 3.67, 18 escapes, ΔPPL −0.050
+  Phase A v2 (additive comp):  NPD 4.59,  9 escapes, ΔPPL −0.244
+  Phase B (this commit):  PREDICTION → trajectory walk + monotone PLV;
+                            NPD held ≥ 4; ΔPPL signal via thinking work
+
+═══════════════════════════════════════════════════════
+Honest limits / what's still missing
+═══════════════════════════════════════════════════════
+1. No GapMonitor yet — questions must be seeded manually (test path).
+   L0-side gap detection that auto-spawns questions from low-confidence
+   logits is Phase B v2 work.
+2. Target representation is just per-node phase pattern — no fingerprint
+   embedding (Python's u_target). Sufficient for v1 trajectory tests.
+3. K_succ trajectory memory not yet wired to record visited PLMs as
+   the substrate walks. Needed for full "carving the path" mechanics.
+4. Mode controller (Phase D) not implemented — α_q is currently fixed
+   at β_q · α_q(age); should adapt per state-dependent weight rules
+   from §5.2-5.5.
+5. Per Exp 81 caution: PLV may NOT improve under d_q despite I_H rising.
+   The trajectory probe will show whether this is the case for this
+   substrate and whether refinement (e.g., adaptive scaling, harmonic
+   potentials) is needed.
+
+Tests: 291/291 lib green.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

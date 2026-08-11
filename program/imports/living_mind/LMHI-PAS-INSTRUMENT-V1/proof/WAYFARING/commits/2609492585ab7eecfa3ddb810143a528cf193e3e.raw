@@ -1,0 +1,12 @@
+tree bdeabf9ac4cc495a7a04e290037099e5ec05d3f1
+parent 88a480cb578078b97d6f677e70997173e18ff0bf
+author Michael <m.sharpe@project89.org> 1784571387 -0700
+committer Michael <m.sharpe@project89.org> 1784571387 -0700
+
+targeted-CLR: standalone GCS-marker auto-delete watcher
+
+Independent of the launcher (which was reaped before its inline watcher started).
+Polls GCS markers; deletes VM on ALL_DONE/preemption/deadline. VM-side 540min
+self-destruct remains the hard backstop.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

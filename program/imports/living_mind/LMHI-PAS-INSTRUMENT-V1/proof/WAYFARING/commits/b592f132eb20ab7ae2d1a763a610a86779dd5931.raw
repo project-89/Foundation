@@ -1,0 +1,27 @@
+tree 8e9956bf3f47947126e55e039b31c37980501271
+parent c5124765f1a4824901c128756e2bff3cb5001795
+author Michael <m.sharpe@project89.org> 1778562747 -0700
+committer Michael <m.sharpe@project89.org> 1778562747 -0700
+
+docs: RLA-02 research-lattice-atlas tooling — pipeline + atlas + dep graph
+
+Initial RLA-02 (Research Lattice Atlas) infrastructure:
+
+Pipeline design + atlas (docs/):
+- pipelines/rla-02-incremental-chunking-embedding-pipeline.md: design doc.
+- research_atlas/{corpus_manifest.json,corpus_manifest.md,safe_zone_taxonomy.md,topic_atlas.md}:
+  bounded corpus manifest, safe-zone taxonomy, topic atlas over canon.
+
+Conceptual dependency graph (research_registry/conceptual_dependency_graph/):
+- edges.jsonl, graph.json, nodes.jsonl
+- query_examples.md, schema.md
+
+Builder scripts (scripts/):
+- build_conceptual_dependency_graph.py: registry-first dep-graph builder.
+- build_research_topic_atlas.py: deterministic TF-IDF/SVD topic atlas
+  (no heavyweight embedding deps; runs in fresh clone w/ numpy).
+- rla_incremental_indexer_prototype.py: bounded incremental indexer.
+
+Registry remains source of truth; these are auditable indices over canon.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

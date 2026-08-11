@@ -1,0 +1,42 @@
+tree 27544c81557c053a11d669c46190e373a5266e25
+parent d0d60d15a6f7b2a5abde73d099b2fa3ed7596e74
+author Michael <m.sharpe@project89.org> 1776443428 -0700
+committer Michael <m.sharpe@project89.org> 1776443428 -0700
+
+BKT derivation of U(t) freeze/unfreeze thresholds (zero free parameters)
+
+After the apr19 Phase 1.e.2 run got stuck frozen (U never reached the
+ad-hoc 0.78 UNFREEZE threshold), derived physically-grounded values
+from the canon BKT thresholds:
+
+  U_FREEZE   = 1 - R_0(K=1)    = 1 - I_1(1)/I_0(1)        = 0.5536
+  U_UNFREEZE = 1 - R_0(K_BKT)  = 1 - I_1(2/π)/I_0(2/π)    = 0.6968
+
+The composite product P = f_phase · f_flash · f_cdot plays the role of
+an effective Kuramoto order parameter — each factor is itself a
+normalized coherence signal, so the product inherits the BKT phase
+structure. Applying the two canonical R_0 values (supercritical boundary
+at K=1 per LT-78, topological-order boundary at K_BKT = 2/π per
+da1_kbulk_bkt_theorem.md) gives the derived thresholds above.
+
+docs/U_THRESHOLD_DERIVATION.md
+  Full derivation with 7 sections:
+    §1 derivation (setup, composite order-parameter argument, BKT mapping)
+    §2 consistency with other derived constants (τ_death, R_0, α, G)
+    §3 relationship to d_eff (not needed for global U; per-bond only)
+    §4 why engineering_spec §8.3's earlier attempt on L0 I_H failed
+       (right math, wrong observable — L0 I_H sits in [0.18,0.25]
+        by design on sparse z=4 diamond, below R_0(K_BKT) = 0.3032)
+    §5 empirical validation plan for apr20
+    §6 implementation (two-line constant change in train_metal.rs)
+    §7 what this closes
+
+docs/U_AS_GATE_DESIGN.md §2.4
+  Updates bootstrap-value section with the BKT derivation.
+  Tabulates the empirical-value failure at Phase 1.e.2 as context.
+  Preserves cold-start flash fallback for u_observations < 5000.
+
+Not yet implemented in train_metal.rs — the derivation doc is the
+gate artifact; code change + apr20 launch pending a go signal.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

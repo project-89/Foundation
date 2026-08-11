@@ -1,0 +1,43 @@
+tree 6d2fc147e3d369ba79bf0980db48fdf45736670a
+parent 2550b93366fbf61abeb7b50b1234219625498242
+author Michael <m.sharpe@project89.org> 1777395507 -0700
+committer Michael <m.sharpe@project89.org> 1777395507 -0700
+
+apr57: dream-H10 launchers (with-sgd / no-sgd A/B)
+
+Two short (~10-15 min wall) dream-session probes from apr51/step_170000
+(WITH bridge_snapshot.bin populated — ~6781 entries from apr51's
+training, gives the Flash SGD real entries to refine).
+
+Both use --dream-l1-steps 10000 + --dream-eval-batches 16 + new
+ports (--gap-monitor --living-mind --flavor-b --internal-drive).
+
+apr57-with-sgd:
+  --dream-flash-sgd-interval 25
+  Every 25 dream steps, retrieves B_succ for current L1 fingerprint
+  and runs flavor_b_bsucc_sgd. The canonical H10 mechanism wired.
+
+apr57-no-sgd:
+  No --dream-flash-sgd-interval (defaults to 0).
+  Pure-L1 dream dynamics with zero Flash machinery — replicates
+  legacy --dream-session behavior.
+
+A/B comparison:
+  ΔPPL(with-sgd) − ΔPPL(no-sgd) = the Flash-SGD contribution
+
+If they're indistinguishable: dream-time Flash SGD does nothing
+detectable. The new ports' utility doesn't materialize during sleep.
+
+If with-sgd is more negative: H10 mechanism actually consolidates
+post-dream prediction quality.
+
+Why apr51/step_170000 (not _no_bridge):
+  Dream-Flash-SGD operates on entries already in the archive.
+  step_170000 has 6781 entries from apr51 training; _no_bridge
+  used by apr55/apr56 has empty bridge → SGD has nothing to
+  update.
+
+Run order: queued behind apr56 (still running). Total wall ~30 min
+for both probes.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

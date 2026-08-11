@@ -1,0 +1,29 @@
+tree f496474d94e5eb773f7acff2db50a8e9d38423dc
+parent b9221ad1f9c7604797ef87ca16980ad99acdaa61
+author Michael <m.sharpe@project89.org> 1785439755 -0700
+committer Michael <m.sharpe@project89.org> 1785439755 -0700
+
+Thread: v0.3 REPAIRED + SUITE-PASS 22/22 (referee-ready, not import-ready);
+T2 CONTRACT-DEFECT (no prereg); NAR-1 NO-GO on OBSERVABLE-DEGENERATE-AT-16
+
+Three tracks landed on 2026-07-30 after the first entry of the day.
+
+v0.3: all four review seams repaired under an AMENDMENT committed alone and
+first (38e52a87); two seals both byte-identical; suite 22/22 rejected, each
+new attack for its own named reason. Validator re-run BY THIS SESSION, not
+read: 9 layers PASS, V0_3 PASS, 0 rungs closed, 0 links toward a gate.
+Repair item 12 stays UNMET - nobody independent has read the repaired object,
+and four repairs touched the validator itself.
+
+T2: the fresh review of contract v2 returned CONTRACT-DEFECT, so no prereg
+was written. D1 (the default-on L! forward-value table) re-verified at source.
+
+NAR-1: F3 re-ran at the measured |A|=16. Six of seven subclauses pass,
+including all four amendments; W7 alone fails and it is a length step
+(N=4000 is 10.24x short of 40960). Coarsening advice INVERTED: do not
+coarsen family B.
+
+Frontier order 0 is now the referee handoff itself - a lead/GPT step, not
+an assistant one.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

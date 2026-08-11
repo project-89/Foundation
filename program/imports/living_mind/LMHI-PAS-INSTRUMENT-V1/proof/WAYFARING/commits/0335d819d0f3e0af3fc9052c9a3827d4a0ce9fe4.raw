@@ -1,0 +1,67 @@
+tree 5b040f48e34ae0996115b9c420929030f8f32ccc
+parent 1e340451dd654941e21c0ab4781d073454b76ff5
+author Michael <m.sharpe@project89.org> 1778196379 -0700
+committer Michael <m.sharpe@project89.org> 1778196379 -0700
+
+canon: ship Living Mind canon v1 + 8 mechanism validations
+
+Founding session (predecessor instance, AM 2026-05-08):
+- Founded LM canon at lattice_engine/docs/canon/ with 5 foundational docs
+  (Agent Grounding, Physics Foundations, Validation Protocol, Genealogy, Index)
+- Wrote 8 LM-XX entries (LM-01, 04, 05, 06, 07, 08; previously index-only LMs)
+- Validated LM-05/06/07 in Rust (per-head L0 fingerprint, B_succ steering,
+  K+B dual actuator) — all pre-registered criteria PASSED decisively
+- Shipped LM-01 predictive-energy CLR library + 7 unit tests
+- Shipped LM-08 storage layer (FlashEntry.b_succ_horizon +
+  Bridge::write_observed_token_horizon + 5 tests)
+- Added LM-04 audit instrumentation to train_metal.rs
+- Launched 25K-step LM-04 audit training run
+
+This session (PM 2026-05-08), per user direction "fully validate each
+part of the living mind architecture":
+
+- LM-08 VALIDATED — three-phase ship: Phase A multi-horizon retrieval API
+  on Bridge (5 tests), Phase B FlashPlanExecutor library (8 tests), Phase
+  C experiment binary. Time-shifted P(target_t)=1.0 every step;
+  single-pulse drifts; simultaneous shows logit competition.
+- LM-09 VALIDATED — PLV-based memory selection (canon entry + binary).
+  50-entry pool: self-retrieval=1.0, false-positive=0.0,
+  bifurcation=1.0. Cosine-fingerprint baseline indistinguishable on
+  same data — PLV is strictly stronger metric.
+- LM-14 VALIDATED — question stack power-law decay (canon entry +
+  binary). Exact mathematical agreement with (age+1)^(-0.7) at f32
+  precision. Distinguishable from exponential by ∞ orders of
+  magnitude at age=10000.
+- LM-10 VALIDATED — K-only sustain injection (canon entry + binary).
+  Sustain ΔI_φ ≥ 0.005 at all H=5 steps; pulse decays to 0.0 at step
+  2+. Confirms K-channel is install-state-dependent.
+- LM-03 VALIDATED — K_fast/K_slow two-timescale memory (canon entry +
+  binary). Reconsolidation gate monotone, no leakage. Validated edges
+  accumulate K_slow → 2.0; invalidated edges stay at exactly 0.0.
+- LM-04 RETRACTED — gate inert in late-training regime over 25K-step
+  audit. u_filtered range [0.5860, 0.7952], never crossed U_FREEZE =
+  0.5536. Architectural mechanism works (cumulative training shows
+  23.5% frozen time), but BKT-derived thresholds need regime-aware
+  calibration. Routes next investigation to LM-12.
+- LM-12 spec written (PROPOSED) — U-confusion composite with deferred
+  per-factor instrumentation needed.
+- LM-21 spec written (PROPOSED) — L0 ↔ L1 handoff loop. All 6
+  prerequisites VALIDATED; integration binary deferred.
+
+Scale-tested LM-08 across 9 (vocab, gain) points and LM-09 across 12
+(N, P) + 7 noise points — mechanism robust at canonical scale, with
+quantified breakdown thresholds (LM-09 noise ceiling σ=0.5 rad).
+
+416/416 lib tests pass (15 new today).
+
+Architecture certification status against the four end-to-end claims:
+- L1 → L0 (B_succ): quantitatively certified at scale.
+- L0 learns sans backprop: library shipped (LM-01); binary deferred.
+- L1 thinks autonomously: components certified; LM-19 integration deferred.
+- Handoff (confusion → think → resume): sub-mechanisms shipped, side-evidence
+  in LM-04 audit (97K questions seeded, 1.16M spikes detected); LM-21
+  integration binary deferred.
+
+8 VALIDATED · 1 RETRACTED · 3 PROPOSED-with-spec · 9 PROPOSED-index-only.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

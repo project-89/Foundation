@@ -1,0 +1,32 @@
+tree c752527357eb191948290fe0f0d995ba66efbde2
+parent 3d3029b9ac7f21025b028d5e0743b66323185932
+author Michael <m.sharpe@project89.org> 1776984637 -0700
+committer Michael <m.sharpe@project89.org> 1776984637 -0700
+
+Bloom/Doom: WARMING_UP guard for young organisms (N<5 diffs)
+
+Fixes false-DOOM on fresh runs. apr31 at step 15K (N=3 checkpoints)
+was showing DOOM 100% from a 2.8% spread drop — statistical artifact:
+
+- N=3 checkpoints → only 2 diffs
+- EMA smoothing compressed sigma → drift_significance exploded (10.17)
+- band_pos=0 because c_now happened to equal c_min over the short window
+- All conditions for DOOM triggered from essentially no information
+
+Real cause of the spread drop: heavy spawn dilution (58→100 nodes in
+10K steps), expected behavior pre-reconsolidation-ratchet expression
+(LT-181 §6.2 prediction window: 25K-50K steps).
+
+Two backend changes:
+- Sigma now estimated from RAW differences, not smoothed (smoothing
+  artificially compressed the noise floor)
+- New WARMING_UP state when n_diff < 5 (~30K training steps); bloom
+  and doom scores forced to 0; classification skipped
+
+Frontend additions:
+- WARMING_UP state message: "young organism · classification waits
+  for >=6 checkpoints (~30K steps)"
+- WARMING_UP CSS color (muted gray-blue) on bd-state, bd-state-big,
+  vbx-state-badge, vbx2-state
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

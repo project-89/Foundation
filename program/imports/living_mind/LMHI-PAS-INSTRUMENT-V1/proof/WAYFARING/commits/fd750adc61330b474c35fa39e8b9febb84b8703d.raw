@@ -1,0 +1,49 @@
+tree e083a57cdffd7a3d1c2b638109854d46f71131c6
+parent 97f759146cb7fcec4e9ab223fbeeeb8485113991
+author Michael <m.sharpe@project89.org> 1776901030 -0700
+committer Michael <m.sharpe@project89.org> 1776901030 -0700
+
+Hybrid ASVD Phase A: Phase 3 rank ceiling + scale=2.0 paradigm-direct win
+
+Implements improvement #1 of the hybrid ASVD queue from
+DIMENSIONAL_REDUCTION_ROADMAP Phase 5. The Phase 3 per-boundary
+sufficient-rank profile is now a per-layer rank ceiling on ASVD
+factoring: rank_weight ≤ rank_profile_scale · sufficient_rank(layer).
+A weight interacting with a residual boundary of capacity
+sufficient_rank(l) cannot usefully carry more directions than that;
+capping per-layer extends the accessible compression frontier beyond
+uniform-rank ASVD's break-even wall.
+
+Validation arc:
+- SmolLM2-135M spot checks (3 A/Bs): mechanism correct; no-op when
+  request < profile, caps cleanly when request > profile.
+- SmolLM2-360M Pareto sweep (8 operating points, scale=1.0): P Pareto-
+  dominates N at 4/8 points, ties at 4/8, never loses. Above break-even
+  480 where uniform-rank gives 0% savings, P reaches 11.6% at Δ≈0.
+- Qwen3-8B v1 sweep (scale=1.0): 0/4 dominance — tightest bound
+  collapses fiber. Misread: sufficient_rank is a residual-truncation
+  floor (near d_eff), not the 2·d_total fiber-preserving bound.
+- Qwen3-8B v2 sweep (scale=2.0 + clr-a9 recovery): paradigm-direct
+  win confirmed. 47.6% ASVD savings at Δ+0.094 post-recovery; uniform-
+  rank ASVD tops out at 26.8% at Δ+0.051. Ceiling extends frontier
+  ~77% at 12× better Δ-per-savings than scale=1.0. 0 rollbacks.
+
+Also fixes v4b Stage 12 HF export: compaction._compact_layers now
+generically trims any per-layer config list/tuple (layer_types,
+future additions) alongside num_hidden_layers. Unit tested.
+
+Shipping recommendation: default asvd_rank_profile_scale = 2.0 for
+8B-class models. Ship as configurable (--asvd-rank-profile PATH
+--asvd-rank-profile-scale 2.0) on clr-optimize and full_pipeline_a100.
+
+Files:
+  asvd.py: load_phase3_profile, apply_rank_ceiling, profile kwargs
+  pipeline.py + cli.py + full_pipeline_a100.py: plumbing
+  compaction.py: v4b layer_types trim
+  test_asvd_phase3_ceiling.py: spot-check harness
+  test_asvd_phase3_sweep.py: Pareto sweep with optional recovery
+  cloud/launch_hybrid_asvd_v{1,2}_qwen3_8b.sh: A100 launchers
+  DIMENSIONAL_REDUCTION_ROADMAP.md: Phase 5 improvement #1 closed
+  journal/theory/2026-04-22-phase3-rank-ceiling-asvd-shipped.md
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

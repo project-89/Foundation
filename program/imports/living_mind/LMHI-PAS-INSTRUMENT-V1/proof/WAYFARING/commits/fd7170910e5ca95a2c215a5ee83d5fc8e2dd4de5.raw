@@ -1,0 +1,32 @@
+tree 8d5ad9969f544bcb6e7bf471cbe7d9d8f623ee2a
+parent 818460bc2374ca2ebcf827091aabb60eda9bc55c
+author Michael <m.sharpe@project89.org> 1778704298 -0700
+committer Michael <m.sharpe@project89.org> 1778704298 -0700
+
+docs: add THE_LIVING_MIND.md north-star vision + restructure README
+
+THE_LIVING_MIND.md is the apex vision document — the destination, not an
+engineering plan. Articulates what a Living Mind actually is (continuous
+thinking, accumulated trajectories, internal stream, vibratory qualia
+through senses, self-observing manifold L2, agentic capacities,
+real learning), the substrate-vs-channels architectural separation, the
+current component build status (~half-built), the compass for engineering
+choices, and the open frontier we don't yet claim.
+
+README.md restructured into a six-level hierarchy:
+  L1 paradigm essays → why this architecture
+  L2 master blueprint → what's true across substrates
+  L3 vision → THE_LIVING_MIND.md (the destination, NEW)
+  L4 engineering plans → LIVING_MIND_V2 + INFINITE_CONTEXT + WORDMIND
+  L5 mechanism registry → canon/LM-XX entries
+  L6 component specs + theorems → ENGINEERING_SPEC, theorems/, supporting derivations
+
+This puts THE_LIVING_MIND.md as the document everything else organizes
+around. Engineering plans operate under it (answering "how do we get
+there"). The mechanism compass — "does this advance the substrate's
+continuous thinking, accumulated trajectories, internal stream, qualia
+reception, self-observation, agentic capacities, or real learning?" —
+is now the explicit gate for whether a proposed mechanism belongs in
+canon.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

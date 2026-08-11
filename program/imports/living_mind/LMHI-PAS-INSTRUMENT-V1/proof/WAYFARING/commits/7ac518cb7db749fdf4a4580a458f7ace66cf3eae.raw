@@ -1,0 +1,52 @@
+tree 1a0cd1bd84d24fead309c1e2902ddd7ba36f74ed
+parent 381d495fd28299398c76884489f0a12c85a800c9
+author Michael <m.sharpe@project89.org> 1776409652 -0700
+committer Michael <m.sharpe@project89.org> 1776409652 -0700
+
+apr17 results: race fix validated, U(t) hypothesis empirically supported
+
+apr17_race_fix_smoke (50K steps) delivers two decisive findings:
+
+(1) Race fix validated. 64 freeze events with mean window 199 steps
+    (median 167, max 633), 31.3% frozen time. Compare:
+      apr15 v1: 30 events, all aborted at 101 steps, 3.2% frozen.
+      apr16 v2: 0 events, 0.0% frozen (overcorrection).
+    Every apr17 window cleared MIN_FROZEN_DWELL=140; the max-633
+    window persisted ~4.5 A9' cycles. Race is gone.
+
+(2) U(t) hypothesis empirically supported. Pearson r between
+    U.mean (1000-step rolling window) and per-checkpoint eval Δ
+    across 8 checkpoints is +0.990 (Spearman ρ = +0.976,
+    p = 2.5e-6). Low U ↔ very negative Δ — exactly what the
+    L1-steered backprop hypothesis predicts. The 3-of-5 composite
+    beats flash_quality alone (|r| = 0.99 vs 0.95), confirming the
+    composite carries information no single component does.
+
+Decision: proceed with 3-of-5 as the gate signal. The 5-of-5
+follow-up validation run becomes nice-to-have, not blocking.
+
+Bootstrap thresholds (from observed apr17 distribution):
+  U_FREEZE   = 0.62   (just below late-training U.mean of 0.57)
+  U_UNFREEZE = 0.78   (just above early-training U.mean of 0.81)
+  hysteresis = 0.16
+Once Otsu calibration converges (~5K post-warmup steps), the
+self-calibrating thresholds should override these.
+
+Updated:
+- LIVING_MIND_V2.md §5.7 (both crate doc and paper copy): apr17
+  result added as the empirical anchor for the composite.
+- U_AS_GATE_DESIGN.md: §2.3 marked RESOLVED (use 3-of-5);
+  §2.4 added with bootstrap threshold values.
+- scripts/analyze_u_correlation.py: corrected the hypothesis
+  interpretation logic — U should correlate POSITIVELY with Δ
+  (since Δ < 0 = helpful). Earlier version inverted the sign.
+
+New journal entry:
+- 2026-04-17-race-fix-validated-u-hypothesis-supported.md
+  Full result writeup with caveats (n=8 small, training-progress
+  confound partially controlled, Δ measurement noise).
+
+Phase 1.e.1 (FREEZE predicate rewiring to filtered U) is now
+unblocked and is the next experiment.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

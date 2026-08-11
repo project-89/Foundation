@@ -1,0 +1,19 @@
+tree ca4a4bf218f8c08f444122ad3bd6fc3472f4bf9a
+parent 9621ecc7f3ae027144f786efeacd1dcc42b490fa
+author Michael <m.sharpe@project89.org> 1777067425 -0700
+committer Michael <m.sharpe@project89.org> 1777067425 -0700
+
+Notes tab: drop separate FORMAT panel, inline as small footer
+
+Removed the FORMAT help panel that was overlapping the notes content
+on the NOTES tab (CSS flex conflict between two flex:1 panels in the
+section). Replaced with a compact dimmed footer inside the notes
+panel itself: stored as notes.md · auto-seeds from launcher · pin
+convention · Cmd-S to save.
+
+Also fixed the section layout: removed the flex:1/min-height:0
+display:flex on the section, replaced with simple block-with-overflow.
+The notes panel now sits naturally at the top, footer hangs below
+the editor/display, no overlap.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

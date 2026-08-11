@@ -1,0 +1,35 @@
+tree 38d34537878321a9d4afd6754fd2cf5adea7bfcd
+parent 40117cb9ce95dfde1834934860cca7600d764e80
+author Michael <m.sharpe@project89.org> 1783666016 -0600
+committer Michael <m.sharpe@project89.org> 1783666016 -0600
+
+runtime: 131K CONTEXT ON THE M1 — the 16k wall is gone (streaming fold-as-you-go measured)
+
+The 32k probe became a 131k ladder. Compressed 26B GGUF, M1 Max, streaming
+prefill (-b 2048, compaction after every batch, live cells never exceed
+~260 + batch):
+
+  ctx      prefill t/s   decode t/s   live cells   bins
+  32k      698.6         44.66        263          7
+  65k      683.8         43.53        264          8
+  131k     640.7         41.01        265          9
+
+Decode within 8% of the 1k speed at 131k context (stock cliffs to 7.7 t/s
+at 16k). Cache grew by exactly TWO CELLS from 32k to 131k — the O(log T)
+bound, live at scale. Prefill throughput ~flat (~700->640 t/s): streaming
+fold turns base-layer prefill attention O(T^2)->O(T*W) as designed.
+
+HONEST CAVEATS: (1) RSS still scales with -c (20/28/43 GB at 32/65/131k) —
+v1 ALLOCATES the base cache at n_ctx cells even though it uses ~265;
+sizing the fold cache independently of -c is the remaining plumbing to
+reach ~1M ctx on this machine. (2) The mild decode decline (44.7->41.0)
+suggests an n_ctx-sized per-step cost (mask/graph padding) worth chasing
+in the same pass. (3) Speed only — long-range quality at 131k is UNMEASURED
+(the summary carries log-mass + means; needle-in-haystack retrieval past
+the window is expected to fail without C4-Q atoms; the E2B/M2/M3 KL band
+is only certified to ~16k).
+
+fold-bench grew -b (chunked prefill) on the fold-kv branch.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

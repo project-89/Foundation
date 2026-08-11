@@ -1,0 +1,46 @@
+tree 6d3fe71a21a48b6d596b0ba4320b1636ab6af392
+parent 5a2b891bed61c2f879e36d0f739a795aaa244383
+author Michael <m.sharpe@project89.org> 1776459310 -0700
+committer Michael <m.sharpe@project89.org> 1776459310 -0700
+
+apr20 result + register: Phase 1.e complete, freeze gate ships
+
+apr20_u_bkt_gate (50K steps, BKT-derived U_FREEZE = 0.5536 /
+U_UNFREEZE = 0.6968) delivered Δ = -0.131 at step 49999 — within
+±0.02 of the apr17 baseline (-0.139), within the no-regression
+window. The L1-steered backprop freeze gate now runs on physics-
+grounded, zero-free-parameter thresholds.
+
+Four-run comparison at step 49999:
+  apr17 flash gate:          -0.139  (64 freezes, 32% frozen)
+  apr18 U-FREEZE / flash-U:  -0.143  (60 freezes, 31%, best peak)
+  apr19 U both (0.62/0.78):  -0.103  (1 stuck freeze, 64%)
+  apr20 U both (BKT-derived): -0.131  (1 freeze, 43%)
+
+apr20's trajectory matches the BKT prediction exactly:
+  - LEARN phase 10001→32795 tracking apr18, peaks at -0.147 @ 35K
+  - Single FREEZE transition at step 32795 (U drops below 0.5536,
+    P crosses R_0(K=1))
+  - 17204-step frozen window with modest CLR drift (~0.015 from peak)
+  - No UNFREEZE (U never reaches 0.6968 — rare-transition regime)
+
+U signal correlation vs Δ remains strong: Pearson r = +0.986 (n=8).
+
+New files:
+  journal/theory/2026-04-17-apr20-bkt-u-gate-validated.md
+    Compact 4-run writeup, Δ trajectory, correlation summary,
+    what ships and what the remaining refinements are (Phase 1.f
+    scope-limited backprop for CLR drift).
+
+Updated:
+  research_registry/CURRENT_STATE.md
+    New bullet for the Phase 1.e milestone in Critical Artifacts.
+    Last-Updated stamp → 2026-04-17.
+  research_registry/experiment_registry.yaml
+    New entry EXP-CH-103-UGATE with full validation chain, linked
+    theorems (LT-01, LT-21, LT-60, LT-78, LT-174), and pointers to
+    canon records.
+
+Phase 1.e complete.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

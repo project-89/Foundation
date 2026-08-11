@@ -1,0 +1,47 @@
+tree d6ff6a7141a9a411d26a98cd9f30ce6d61b26c21
+parent 21b243d718fc5c036e6b44800e46a2ee92ba8c13
+author Michael <m.sharpe@project89.org> 1776445463 -0700
+committer Michael <m.sharpe@project89.org> 1776445463 -0700
+
+v11 overfit trap — self-distill Δ ceases to predict quality past +1.0 pre-LoRA
+
+Gemma 4 IT v11 conservative recipe (channel 10%, MoE expert 15%, head
+conservative) produced a catastrophically overfit artifact. Reported
+post-LoRA Δ was -2.33 (PPL 6.80 vs baseline 70) but chat quality on
+external prompts was degenerate:
+
+- "Preheat your oven to 25°C (1,105)" (cookies prompt)
+- "math of General Relativitys: 0.000..." loops (GR prompt)
+
+Root cause: self-distill cal + 120-step LoRA with aggressive damage →
+LoRA memorized 60-sample self-distill distribution. Both eval batches
+and cal batches come from the same corpus, so post-LoRA eval looks
+great but external behavior collapses.
+
+Empirical bracket:
+- v10 (pre-LoRA Δ +0.23) → coherent chat ✓
+- v11 (pre-LoRA Δ +2.27) → memorization overfit ✗
+
+Rule added to CORE_PHYSICS §6.3: keep pre-LoRA cumulative Δ ≤ +1.0 on
+self-distill eval. Above that, LoRA enters overfit regime regardless
+of final reading.
+
+Diagnostic signal: post-LoRA CE dramatically better than pre-compression
+baseline → suspect memorization, not recovery.
+
+Required fix: every shipped artifact needs external-distribution
+validation (WikiText PPL / external chat quality). Not a future
+enhancement — mandatory per this finding.
+
+MODEL_REGISTRY updated with v11 as negative-result data point.
+Journal entry (2026-04-17) captures full analysis, proposed pipeline
+hard gate, recipe generator budget cap, external-eval stage design.
+
+v10 remains the production IT ship (44.8 t/s, coherent, Δ +0.187).
+v11 artifact deleted locally (broken, not worth keeping).
+VM clr-opus-27b deleted per user instruction.
+
+Session cost: ~$6 to discover a real framework hole. Without this we
+would have shipped aggressive recipes producing garbage.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,18 @@
+tree 7400083870af467ee97987e42d73dceb2b73f505
+parent ed71a0d5238b223dc3a6e887abb89df6e3074824
+author Michael <m.sharpe@project89.org> 1773035257 -0700
+committer Michael <m.sharpe@project89.org> 1773035257 -0700
+
+Add new scripts for coherence lattice experiments and analysis
+
+This commit introduces several new scripts aimed at enhancing the exploration and analysis of coherence lattice theory. Key additions include:
+
+- `alpha_137_verification.py` for complete verification of the α = 1/137 formula derived from coherence lattice theory.
+- `alpha_clr_connection.py` to investigate the relationship between the α formula and CLR information theory.
+- `alpha_mass_gap_string_tension.py` for analyzing the mass gap and string tension in relation to the CLR framework.
+- `analytical_proof_prep.py` to prepare analytical proofs related to CLR equilibrium structures.
+- `clr_dynamics_diagnostic.py` for monitoring K_bulk and λ₂ during CLR equilibration, assessing the stability of the equilibrium.
+- `clr_maxent_curvature.py` to explore the maximum-entropy optimization properties of the CLR and its curvature structure near K_BKT.
+- `coherence_landscape_explorer.py` for building a comprehensive exploration tool of the information-geometric manifold of the CLR.
+
+These updates aim to provide robust tools for understanding the dynamics and theoretical underpinnings of coherence lattice systems, contributing to the ongoing development of the Living Lattice theory.

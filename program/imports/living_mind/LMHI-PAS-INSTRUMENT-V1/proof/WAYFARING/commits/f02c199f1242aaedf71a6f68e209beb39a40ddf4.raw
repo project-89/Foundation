@@ -1,0 +1,46 @@
+tree 3bc112cab040cd2a5b695f8ce6e75774796033ca
+parent 950ff5e22959dfeb24b3b0360839aebe9ab014e9
+author Michael <m.sharpe@project89.org> 1777667016 -0700
+committer Michael <m.sharpe@project89.org> 1777667016 -0700
+
+apr82 milestone: L1 wins 6/6 oracle PPL (-37.9%) + Phase 1.f-h spec
+
+apr82 mouth experiments (12 runs across 6 prompts × 2 scales) on apr51
+saturated TinyStories substrate. Quantitative validation via GPT-2 small
+as manifold source-of-truth scorer:
+
+  scale=1.0:  ARM A (L0-only) mean PPL 57.09
+              ARM B (L0+L1)   mean PPL 35.45  (−37.9%)
+              L1 wins on every prompt (6/6).
+
+  scale=3.0:  ARM A mean PPL 72.00
+              ARM B mean PPL 203.36  (+182%, over-drive collapse)
+
+L1's voice is uniform across the 50-token horizon (not a startup
+flourish). Best wins where L0 has weakest standalone prior. L1 doesn't
+just produce coherent-but-different text — it produces text that's
+objectively closer to the language manifold than L0 alone produces.
+
+Files:
+  journal/2026-05-01-apr82-l1-divergence-milestone.md  — full result
+  scripts/oracle_ppl_apr82.py                           — reusable scorer
+  scripts/launch_apr81_v2_automath_coevolution.sh       — cold-start
+                                                          L0+L1 co-evolution
+                                                          on AutoMath, 500K,
+                                                          checkpoints + pruner
+  lattice_engine/docs/LIVING_MIND_V2.md                 — Phase 1.f-h
+                                                          talking-loop spec:
+                                                            1.f.1 mouth
+                                                              persistence +
+                                                              portal chat
+                                                            1.f.2 mouth in
+                                                              main loop
+                                                            1.f.3 Speak gate
+                                                            1.g question
+                                                              externalization
+                                                              + teacher loop
+                                                            1.h L2 self-
+                                                              concept
+                                                              (forward)
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

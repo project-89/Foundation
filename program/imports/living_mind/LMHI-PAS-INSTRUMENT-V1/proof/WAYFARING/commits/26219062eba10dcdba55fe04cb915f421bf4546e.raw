@@ -1,0 +1,28 @@
+tree 2aa709ede8c73bd96b0aa7dbe492693d31196459
+parent f2eaccdb3831b11b499ec98c21ce3ad6a6fec5cd
+author Michael <m.sharpe@project89.org> 1776578409 -0700
+committer Michael <m.sharpe@project89.org> 1776578409 -0700
+
+apr22 relaunched with frozen-path optimization (PID 84342)
+
+Killed original apr22 (PID 59997) at step 183,375 — resumed from
+step_180000 checkpoint with the optimized binary (commit f2eaccdb).
+
+Measured pre-relaunch: 5.5 it/s  (old binary)
+Measured post-relaunch: 15.2 it/s (new binary, frozen mode) — 2.8× speedup
+
+Previous ETA from current step: ~38h
+New ETA from current step: ~14h (at 16 it/s effective)
+Wall-clock savings: ~24h
+
+Pruner and orchestrator PIDs updated to 84342 in both scripts.
+Old-binary logs archived as .old_binary for comparison (the ~133K
+steps of old-binary data are preserved in the checkpoint-matched log).
+
+Data continuity: apr22 inherited step_180000 checkpoint exactly,
+so the BKT cycle matched-step-with-apr21 data (4 complete cycles
+through step 164,720) remains valid. Future cycles (#5 at ~190K,
+#6 at ~215K) will test whether the new binary preserves the
+deterministic trigger pattern.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

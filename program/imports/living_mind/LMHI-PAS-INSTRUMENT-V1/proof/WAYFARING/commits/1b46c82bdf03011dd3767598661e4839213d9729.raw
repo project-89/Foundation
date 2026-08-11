@@ -1,0 +1,15 @@
+tree 7fadbf26da642fc0644248d48a93e82098c1168c
+parent 580e7e2d4c35562476cdb701c412fc814b158925
+author Michael <m.sharpe@project89.org> 1783184618 -0700
+committer Michael <m.sharpe@project89.org> 1783184618 -0700
+
+engine: TAU_PLM de-calibrated 0.3 → 0.30320246 = R₀(K_BKT) (spectral.rs:33 hardcode flagged by the band-intersection check)
+
+The definitional identification from the LT-03 de-calibration (foundation
+LT03_DECALIBRATION_2026-06-24.md): tau_PLM := R0(K_BKT) — PLM-coherent = locally supercritical.
+Exact consequences at tau*: Bessel D_high = pi*K/2; LT-06's '0.64' = K_BKT exactly; and tau* is
+the E1/EP positive-definiteness certificate boundary (GroundedLaplacian.lean). Sensitivity ~1%,
+no band verdict flips (decalibration cert table). Library compiles clean (cargo check --lib);
+the cluster_lockin_probe bin failure is PRE-EXISTING (verified by stash test, unrelated E0063).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

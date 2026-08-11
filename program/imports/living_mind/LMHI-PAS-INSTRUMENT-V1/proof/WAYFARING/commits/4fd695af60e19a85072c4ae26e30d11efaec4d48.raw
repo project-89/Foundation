@@ -1,0 +1,31 @@
+tree 58b857b681cf8cca999481c9b069766a561b6de1
+parent c21593bb29327e7bb3c6f160b10a03dea7acc2d4
+author Michael <m.sharpe@project89.org> 1783378033 -0700
+committer Michael <m.sharpe@project89.org> 1783378033 -0700
+
+engine: living-mind readout arc — memory/backprop-free specs, exp96 clean-rig work, T1 geometry teacher, squad/novel-domain corpora, LM-17 v10 verdict
+
+- exp95/97 architecture state + living_mind_engineering_spec: append 2026-06-23
+  audit corrections withdrawing LT-31 "L1 learns language natively" (exp96
+  99.8% was a symmetric-coupling + train-on-test artifact) and flagging the
+  backprop-fadeout "L1 contributes 32.7%" result as confounded by an unablated
+  B_succ frequency accumulator; both reclassified UNTESTED pending WS2 clean
+  re-tests, original text preserved for the record.
+- lattice_engine/docs: new MEMORY_PRODUCT_SPEC, VISION_BACKPROP_FREE_MIND,
+  LIVING_MIND_UNIFIED_VIEW, and EXP_R3LITE_COMPOSITION_SPEC.
+- papers/.../architecture: new T1_GEOMETRY_TEACHER_SPEC_2026-07-06.
+- experiments/coherence_head/exp96: clean-rig pure-lattice-LM script plus the
+  amp-differentiation and clean-lattice-LM experiment specs.
+- results/lm_17/phase6/V10_COTRAIN_VERDICT.md: v10 cotrain result (win rate
+  0.510, above noise band but short of the 0.55 pre-registered threshold).
+- tests/score_continuation_bias_wired.sh: regression test guarding against the
+  2026-05-16 score-continuation bias=None wiring bug recurring.
+- lattice_engine/data/squad + data/novel_domain_mega_2026-06-02: SQuAD probe
+  corpora (m2 pairs, meaning-keyed/strong-claim/synonym sets) and the mega
+  novel-domain corpus + generator script for the regression-dissolution
+  experiment.
+- HANDOFF_2026-06-20.md, audits/2026-05-11-cfd-status-audit.md,
+  docs/corpus_coherence/corpus_coherence.md: session handoff, CFD status
+  audit, and corpus-coherence documentation.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

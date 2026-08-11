@@ -1,0 +1,24 @@
+tree eb2e960279627cd191b6f50aee81574a552b6f91
+parent ec1299c7781854308e990ac19d2a18bbde0ac41a
+author Michael <m.sharpe@project89.org> 1778561643 -0700
+committer Michael <m.sharpe@project89.org> 1778561643 -0700
+
+fix: bin compile errors from A9Config / FlashEntry / MetalTransformerConfig field drift
+
+Auxiliary binaries had stale struct initializations that prevented
+`cargo test` from building. Fixes are mechanical field additions:
+
+  - eval_role_pair.rs, eval_metal_matrix.rs, train.rs: A9Config gains
+    canonical_noise_phase: false (matches LT-A9'' canonical addition)
+  - debug_backward.rs, train_pure_transformer.rs: MetalTransformerConfig
+    gets ..Default::default() to handle 17 newer fields
+  - flash_retrieval_probe.rs: FlashEntry gets fingerprint_canonical: None
+    and b_succ_horizon: None
+  - bsucc_diversity_probe.rs: LivingMindConfig gets ..Default::default()
+    for the 7 accumulator/phase fields added later
+
+None of these binaries are in active production use; they were collateral
+casualties of canon evolution. Fixes unblock cargo test for the
+persistence_integration test suite added in a sibling commit.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

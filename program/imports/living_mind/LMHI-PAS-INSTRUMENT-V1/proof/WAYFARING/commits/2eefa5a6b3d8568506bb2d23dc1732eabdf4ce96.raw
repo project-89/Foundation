@@ -1,0 +1,27 @@
+tree a03b2d04da57c186cf4189d741d772c9e0155bc0
+parent 5cd4d9c1eebe8e1dabbb14b26e9d70391150c95d
+author Michael <m.sharpe@project89.org> 1777162895 -0700
+committer Michael <m.sharpe@project89.org> 1777162895 -0700
+
+Alpha paper explorable: sections 10-17 + meta polish + new sub-paper skeletons
+
+Alpha paper interactive presentation (papers/publication/coherence_lattice_alpha/):
+  - 8 new sections in alpha/sections/: 10-fermion, 11-bkt-wall,
+    12-living-vs-static, 13-alpha-formula, 14-dimension, 15-lce,
+    16-g-factor, 17-coda
+  - Updates to all existing sections (01-prelude through 09-electron)
+    and OUTLINE.md, HANDOFF.md
+  - New top-level explorable/index.html (entry portal) + meta polish:
+    favicon, apple-touch-icon, og-image (PNG + SVG), sitemap.xml,
+    robots.txt, _redirects
+  - explorable/tools/inject_meta.py — meta-tag injection tool
+  - css/style.css, js/common.js, js/lattice3d.js updates
+
+Other papers:
+  - papers/current/vacuum_entropy_sink.md — new working draft
+  - papers/publication/beyond_baseline_recovery/PAPER_SKELETON.md — new
+    sub-paper skeleton (the post-Shannon-floor recovery direction)
+
+Misc: .gitignore — add .claude/worktrees/
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

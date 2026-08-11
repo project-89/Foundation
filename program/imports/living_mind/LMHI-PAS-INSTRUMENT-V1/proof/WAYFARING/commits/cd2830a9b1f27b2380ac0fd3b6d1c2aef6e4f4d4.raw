@@ -1,0 +1,40 @@
+tree 918885d3ebbed829a750a52a17a05d34e71bcf40
+parent 6563c55847017f568cb3e91021e72a8e2ff99c24
+author Michael <m.sharpe@project89.org> 1776903335 -0700
+committer Michael <m.sharpe@project89.org> 1776903335 -0700
+
+Fuse CLR+Shannon edge passes + persist GPU adjacency buffers
+
+Two L0/L1 training-path optimizations identified by the session 7
+audit. No physics change; both preserve numerical equivalence with
+the previous code.
+
+parallel.rs — fused_ih_clr_shannon:
+- Merged the separate `shannon_step` edge pass into the CLR dK
+  second pass. Previously three edge passes per step (cos+I_H+elig,
+  CLR dK, Shannon dK); now two (same first pass, fused second pass).
+- Shannon cadence gate (`step_count % shannon_interval == 0`) and
+  I_phase gate (>= shannon_gate) preserved. When Shannon fires, an
+  O(N) theta scan computes global I_phase once before the edge loop.
+- Physics preserved: CLR dK independently clamped by max_dk,
+  Shannon dK unclamped (small by construction since |I_phase·s_ij|
+  bounded), summed and applied with final per-edge clamp to
+  [k_min, k_max]. Zero-mean s_ij budget conservation unchanged.
+- Saves one O(|E|) edge pass per step when Shannon fires (canon
+  default cadence = every step).
+- 21/21 parallel:: tests pass.
+
+metal_transformer.rs — persistent adjacency buffers:
+- Cache edge_src_gpu and edge_dst_gpu as persistent fields on
+  MetalTrainer. Diamond adjacency is fixed after ensure_adjacency;
+  was uploading fresh u32 arrays every layer × step (12 × n_edges
+  × 2 × 4 bytes per forward pass).
+- ensure_edge_buffers() lazily uploads once per seq-len change;
+  invalidated when ensure_adjacency rebuilds the graph.
+- 246/246 full lib test suite passes including all metal_transformer
+  tests.
+
+Estimated combined speedup: ~6-15% on the L0/L1 step path. Measured
+wall-clock impact to be confirmed after apr28 next-checkpoint swap.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,38 @@
+tree 0037a14a5661b8a04bfbdcac2fc04fe7f88f13e7
+parent f2f675e929fcf1229897166267a57cd75bd7fffd
+author Michael <m.sharpe@project89.org> 1777324592 -0700
+committer Michael <m.sharpe@project89.org> 1777324771 -0700
+
+Manifold-novelty telemetry: SNR_grad, flash miss-rate, consol activity
+
+Adds READ-ONLY observability for the corrected canonical freeze gate
+described in journal/2026-04-27-backprop-fadeout-validated-and-bridge-pin-canonical.md
+§7. Three physics-derived signals + AND-composite logged every 100 steps:
+
+  1. SNR_grad = grad_l2_ema / sqrt(window_var) where grad_l2 is the L2
+     norm of TrainStepResult.logit_bias_grad (the only exposed handle on
+     backward gradient magnitude — chain-rule-summed dL/d(logit_bias),
+     scales with full ‖∇L0 CE‖).
+  2. flash_miss = EMA of (1 - flash_quality), high = novel pattern.
+  3. consol_rate / consol_baseline from
+     l1.reconsolidation_total_consolidated() deltas + L0 consolidation
+     events; ratio > 1.5 = elevated CLR validation activity.
+
+Composite should-backprop (snr>1 AND flash_miss>0.5 AND ratio>1.5) is
+logged but DOES NOT gate behaviour — existing AdaptiveSleep U_FREEZE /
+U_UNFREEZE / --u-unfreeze / --freeze-l0 paths are unchanged. Added per
+§7 the three signals are physics-derived; thresholds 1.0 / 0.5 / 1.5
+expressed as NOVELTY_* constants near U_FREEZE — no new CLI flags.
+
+Per-step log line is unchanged; new line at step % 100 == 0:
+
+  [novelty_gate] snr=1.42 flash_miss=0.61 consol=2.18 (rate=3.40/base=1.56) should_bp=Y
+
+JSON heartbeat metrics (per-checkpoint) gain a "novelty" key alongside
+"a9" — needed nesting to stay under serde_json's macro recursion limit.
+
+All 295 lib tests pass. cargo build --release --features native-metal
+--bin train_metal exits 0. No metal_transformer.rs or parallel.rs
+modifications required (consolidation accessor already public).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

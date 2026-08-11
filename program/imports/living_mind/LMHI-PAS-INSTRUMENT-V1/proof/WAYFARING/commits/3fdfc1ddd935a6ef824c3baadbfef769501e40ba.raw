@@ -1,0 +1,14 @@
+tree 645a65166692552c4b6c57e5fc04f7fced29a57a
+parent f1d876630ff154474e94751bc48b3fd9249173a9
+author Michael <m.sharpe@project89.org> 1785520774 -0700
+committer Michael <m.sharpe@project89.org> 1785520774 -0700
+
+thread: GATE-1 reframed per adversarial audit — activation gate, not write-engagement; LM-R1 'opened' RETRACTED; not receipt-grade; E7 stays 0/12
+
+The plastic write (carve_fast) executed before the gate ran (gate1_endogenous.py:147); the gate
+chose activation of an already-written register. Token stands renamed. Ledger status
+DEV-DEMONSTRATED-NARROW / EVIDENCE-PARTIAL / RUNG-OPEN. Successors: ACTIVATION-R2 and the
+TRUE WRITE GATE (dfast=0, gate computed before any update, causally enables carve_fast).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01V9dtoHGzNbHzPwGsPx9h6j

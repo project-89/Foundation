@@ -1,0 +1,67 @@
+tree 46ad3a3f19b3b83c5cde5680a658c960d5442639
+parent 8eca35d517e1158719f3b1501889541eb2620404
+author Michael <m.sharpe@project89.org> 1778807718 -0700
+committer Michael <m.sharpe@project89.org> 1778807718 -0700
+
+LM-17 Phase 4: conjunctive retrieve with product-aggregation default
+
+New types and methods on bridge.rs:
+
+ConjunctiveAggregator enum:
+- Product (default): joint likelihood under conditional independence
+  across clusters. Falls out of the cell-assembly framework. A cluster
+  whose fingerprint is near-constant across inputs contributes ~1.0
+  to the product → doesn't bias ranking. Physically motivated; no
+  empirical weighting required.
+- Mean: uniform-weight ablation control.
+- TopMOfK { m }: drops weak-evidence clusters explicitly. Empirically
+  motivated by the 2026-05-14 ablation finding that (L4, H1) is a
+  poor discriminator despite high Fiedler centrality.
+
+aggregate_cluster_sims(sims, aggregator) helper:
+- Product clamps cosines to [0, 1] (negative = anti-match shouldn't
+  drive likelihood below zero more than absence-of-evidence does)
+
+Bridge methods:
+- build_query_per_cluster(theta, ih, seq_len) -> Option<Vec<PCF>>:
+  mirror of write-path logic, builds query blocks from per-(layer,
+  head) state using current_anatomy. Returns None if no anatomy or
+  all reps dead. Skips dead reps gracefully.
+- retrieve_bsucc_horizon_canonical_conjunctive(query_per_cluster,
+  seq_len, aggregator, pos, tilt) -> Option<(Vec<(idx, gate)>, top_sim)>:
+  scans archive for V4 entries (skip V3-only), matches per-cluster
+  cosines by cluster_id, aggregates via the chosen aggregator,
+  composes with pos+tilt using standard CompositeWeights. Returns
+  i_h-normalized top-K gates same shape as
+  retrieve_bsucc_horizon_canonical_with_indices.
+
+The aggregator design honors the user's caution against
+calibration-set-derived weighting: Product (default) is a physically
+motivated form (cell-assembly conjunctive memory) that naturally
+handles the (L4, H1) failure mode without any empirical weight
+fitting. A noise cluster contributes ~1.0 to the product and falls
+out of ranking automatically.
+
+Tests (8 new):
+- aggregate_cluster_sims_product_clamps_negatives
+- aggregate_cluster_sims_mean
+- aggregate_cluster_sims_topmofk (incl. M > N clamping)
+- conjunctive_retrieve_product_ranks_by_joint_match
+- conjunctive_product_handles_noise_cluster (the (L4, H1) failure
+  mode: cluster identical across all entries → drops out of ranking
+  via Product; discriminating cluster drives the score correctly)
+- conjunctive_retrieve_skips_legacy_v3_entries
+- build_query_per_cluster_skips_dead_reps
+- build_query_per_cluster_requires_anatomy
+
+433/433 lib + 24 integration tests pass.
+
+Phase 4 horizon-write per-cluster routing and LM-24 per-cluster
+distillation aggregator are deferred — they use the same conjunctive
+retrieve and aggregator primitives now in place. Wiring is mechanical
+(new methods that call retrieve_bsucc_horizon_canonical_conjunctive
+instead of the V3 retrieve, then fan out b_succ_horizon updates the
+same way). Will land alongside Phase 5 (rebuild) and Phase 6
+(validation).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

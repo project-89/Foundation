@@ -1,0 +1,54 @@
+tree febc8f3010b54a0bc10e3265670f2400671656e0
+parent 1dad91d08e46883bb7d81e32b4ae9e0ec47463aa
+author Michael <m.sharpe@project89.org> 1776902789 -0700
+committer Michael <m.sharpe@project89.org> 1776902789 -0700
+
+Fix full_pipeline_a100.py for Phase A ASVD: rank defaults + clr-a9 routing
+
+Two bugs caught by the first end-to-end hybrid ASVD pipeline run:
+
+Bug A — rank defaults no-op the profile. Stage 8 set q_rank=94/o_rank=188
+from the 0.023·d_model heuristic, which on Qwen3-8B sits below the Phase 3
+profile floor (min 280). apply_rank_ceiling then passed through unchanged
+and the "profile-capped" ASVD ran as uniform-rank ASVD at q=94/o=188 —
+catastrophic at 8B (Δ_CE +8.99 raw).
+
+Fix: when --asvd-rank-profile is provided, set q_rank=o_rank=d_model so
+the per-layer ceiling becomes the operative bound. Effective rank at
+each layer is then min(d_model, scale · sufficient_rank(l)), matching
+the v2 isolated-sweep regime that Pareto-dominated (47.6% savings at
+Δ+0.094 post-recovery).
+
+Bug B — LoRA can't wrap FactoredLinear. After ASVD, q_proj/o_proj are
+FactoredLinear modules (A @ B decomposition). PEFT's LoRA tuner
+whitelists nn.Linear / Embedding / Conv / MultiheadAttention only and
+raises ValueError on FactoredLinear. First end-to-end run had the
+recipe crash at Stage 11 LoRA with no recovery applied, shipping a
+broken model with raw ASVD damage.
+
+Fix: auto-detect FactoredLinear in the model and auto-switch
+recovery-mode from 'lora' to 'clr-a9' when present, with a warning.
+clr-a9 (shannon_recovery) handles FactoredLinear natively via the
+Casimir-basis-projected gradient path.
+
+Also: thread --continuous-clr-recovery-band-size and
+--continuous-clr-recovery-optimizer through the clr-a9 recovery call so
+the same 8B memory-safe knobs from Phase 4.7 (rotating band-size=6,
+SGD-momentum) apply to post-ASVD recovery. Previously the clr-a9 branch
+called shannon_recovery with whole-model Adam state, which would OOM
+on A100-40GB for multi-target recovery at 8B.
+
+Launcher update: scripts/cloud/launch_pipeline_hybrid_asvd_qwen3_8b.sh
+now sets --recovery-mode clr-a9 --recovery-cycles 1
+--recovery-steps-per-cycle 120 --recovery-eta 1e-5
+--recovery-targets o_proj,q_proj,down_proj,gate_proj,up_proj
+--continuous-clr-recovery-band-size 6
+--continuous-clr-recovery-optimizer sgd_momentum, matching v2 sweep's
+proven memory-safe config.
+
+Diagnostic: the first run's ASVD stage saved 1.125B of 1.208B touched
+Q+O params (93.1%) — the paradigm-predicted attention-side compression
+headroom is confirmed at 8B scale; only the recipe wiring needed
+patching.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

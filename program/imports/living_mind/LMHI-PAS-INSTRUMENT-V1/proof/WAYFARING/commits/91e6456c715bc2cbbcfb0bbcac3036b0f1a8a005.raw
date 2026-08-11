@@ -1,0 +1,32 @@
+tree 1d70a786e13bc0281a90ca21279e903464f14cda
+parent 6077e24e36396cb4cf5703cf5d52f23624359500
+author Michael <m.sharpe@project89.org> 1783583134 -0600
+committer Michael <m.sharpe@project89.org> 1783583134 -0600
+
+transfer: SHAPE-OF-THOUGHT v2 (native metrics) — the v1 null PARTIALLY REVERSES
+
+v1 used naive extraction (per-token residual positions, winding/PR) and a
+cross-LAYER Procrustes standing in for the CRT claim. v2 re-ran all three
+tests pre-registered with the semantic-kinematics native stack (multi-band
+Fibonacci windows on the unit hypersphere, PAS/TSI/winding band profiles,
+experiments/coherence.py helpers):
+
+  T1' embedder invariance (the LITERAL CRT claim, first real test): PASS —
+      cross-embedder top-1 retrieval 0.539 vs chance 0.026 (20.5x; bar 3x)
+      across bge-base/e5-large/mpnet. Trajectory band-shape IS a property of
+      the text, not the embedder.
+  T2' capability ladder: fast-band PAS Spearman +1.00 (perm p=0.017, partial
+      rho|length +1.00) vs v1 PR -0.05. SUGGESTIVE ONLY: n=5, ~30 features
+      (no Bonferroni survivor), prose profiles pass nothing — task-coupled.
+  T3' correct-vs-wrong: geometry-alone AUC 0.823 (v1: 0.508 chance) — LEGIBLE
+      — but confounds 0.965, combined 0.965 (delta 0.000): REDUNDANT with
+      perplexity on short arithmetic CoT. Confound gate respected.
+
+Verdict: geometry is embedder-invariant and capability-tinted under native
+metrics — the GIT premise is RE-OPENED, not resurrected. Decisive next test:
+long (>=200-token) non-saturating reasoning, where perplexity and geometry
+can dissociate. Deviations disclosed in prereg doc; v1 ladder accuracies
+reproduced exactly; generations persisted this time.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QG119icSMW3KnK5B8cEYKC

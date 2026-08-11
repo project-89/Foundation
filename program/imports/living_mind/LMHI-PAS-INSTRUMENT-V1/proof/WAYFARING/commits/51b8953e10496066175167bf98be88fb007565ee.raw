@@ -1,0 +1,23 @@
+tree ad0b7496e71dace26eb2ae71708941a2fa90794b
+parent cb1edb99df322084f0156c47a32111afd609f778
+author Michael <m.sharpe@project89.org> 1784351404 -0700
+committer Michael <m.sharpe@project89.org> 1784351404 -0700
+
+knowledge-damage deep map: breadth+shape (90 probes/6 domains), in-context rescue rate (23% full, 69-85% fact-only), spiral trigger map (not uncertainty-specific)
+
+Extends KNOWLEDGE_DAMAGE_AUDIT_2026-07-17.md three ways, pre-registered before
+scoring: (1) 90-probe battery across MATH/CS/MEDICINE/LAW/GEOGRAPHY/ARTS x
+HIFREQ/MID/LONGTAIL finds CS best-preserved (47% clean) and LAW worst on
+confabulation (33% fail); PARTIAL (correct fact then degenerate tail)
+dominates every tier including HIFREQ (60-73%), so the clean/damaged boundary
+is a floor rarity lowers, not a frequency cliff. (2) in-context rescue on 13
+originally-failed probes: fact retrieval rescued 69-85% of the time, but full
+rescue (fact + no spiral) only 23% -- the mitigation claim needs a two-number
+qualification, not a single "context fixes it." (3) spiral trigger map: known-
+partial real terms degenerate at least as often (60%) as fictitious ones
+(50%), so the loop is not an uncertainty-detection failure -- it's a general
+post-retrieval sampling/coherence instability. Also catalogues two new failure
+modes (cross-lingual glitch-token intrusion, identity-confusion asides) not in
+the original four.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

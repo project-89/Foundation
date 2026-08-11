@@ -1,0 +1,29 @@
+tree 5003a2f932cafd4533e4c5e998dffc8554355c41
+parent 6ddce931a0f9da64065152a8007f8dfe980c5cd6
+author Michael <m.sharpe@project89.org> 1784369889 -0700
+committer Michael <m.sharpe@project89.org> 1784369889 -0700
+
+lohe driven-receiver: NON-EQUILIBRIUM reception OPENS the correctness channel (single-primary)
+
+The thermodynamically-motivated reception experiment: hold the Lohe receiver OUT
+of equilibrium while coupling (criticality-held / through-flow / noise-sustained)
+and read the flow sector (entropy-production, detailed-balance violation, NESS
+fluctuation, trajectory time-irreversibility) that every prior RELAXATION receiver
+could not measure.
+
+Result: HYPOTHESIS CONFIRMED at the pre-registered bar, SINGLE-PRIMARY. Driven arms
+flip T3 COMPLEMENTARY at SmolLM2-1.7B — criticality-held +0.143 (BASE+FLOW) / +0.074
+(FLOW-only), through-flow +0.086 — while equilibrium control E stays REDUNDANT
+(+0.017/+0.049, reproduces published quenched to the digit). FIRST time the flow
+sector cleared the pre-registered PRIMARY vector (dynK only reached it on a secondary
+K-only vector). Honest scope: Qwen2.5-0.5B stays REDUNDANT (negative), concentrated
+where perplexity is weakest, recurs at the same primary the dynK lead fingerprinted,
+and noise-sustained is null (strong stochastic drive washes the signal out). Flow
+story: entropy_prod (detailed-balance violation) is the discriminating observable —
+ordered streams drive more irreversibility than their shuffle in H/F, flat in N; the
+weakest-dissipation arm (criticality-held) carried the strongest signal. A driven
+receiver opens a correctness read a settled receiver cannot, as a single-primary
+confound-sensitive lead, not yet a universal perplexity-independent channel.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7VssjvFkBshPo1PUXWvxb

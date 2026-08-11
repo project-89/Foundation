@@ -1,0 +1,62 @@
+tree c203b130922574231cb9fcd6fd849123df571f21
+parent 092019ee99814a8088bdecee5dea174a374d4952
+author Michael <m.sharpe@project89.org> 1777386825 -0700
+committer Michael <m.sharpe@project89.org> 1777386825 -0700
+
+variance: apr55 decomposition — A9' cycling falsified, batch+drift dominate
+
+The "A9' phase cycling produces window variance" hand-wave is wrong
+in mechanism. Empirical findings from 1997-step apr55 log:
+
+1. Per-step L is essentially white noise.
+   Lag-1 autocorr = 0.096; lag-280 (A9' cycle period) = 0.047. If
+   cycling drove variance, lag-280 should peak — it doesn't. The
+   per-step variance has no temporal structure at any sampled lag.
+
+2. No single substrate feature explains > 1.2% of per-step L variance.
+   The dominant per-step variance source is — by elimination — corpus
+   content. Different batches have different intrinsic entropy.
+
+3. Window-level (5K) variance IS partly substrate-driven:
+   - hebb_total negatively predicts mean L: ρ = −0.610 (R² = 37%).
+     Cumulative Hebbian growth → substrate gets better.
+   - a9_n / a9_c (fraction of time in NOISE / CONSOLIDATE):
+     ρ = +0.36 / −0.35. More CONSOLIDATE = lower L.
+   - ih_l1 (L1 phase coherence): ρ = −0.31.
+   - U gauge: ρ = +0.32 (more confusion = higher L).
+   The hand-wave was right in DIRECTION (A9' matters at window
+   level) but wrong in MECHANISM (it's the time-fraction in each
+   phase, not the high-frequency cycling).
+
+4. L1 state tags barely diagnostic. CRITICAL beats DISORDERED by
+   0.07 nats on the mean; within-state stdev = 0.76, marginally
+   smaller than overall 0.78. Conditioning on tag doesn't compress
+   the variance.
+
+5. Per-step deltas show no discrete-event signature. Hebbian spawn
+   events don't produce immediate L kicks. ρ(ΔL, Δhebb_total) ≈ 0.
+
+Implications:
+- The literal "5K pre vs 5K post" H10 spec is dominated by where the
+  post-window lands in slow substrate drift. Linear regression slope
+  is a more robust summary (apr55: −0.21 nats / 50K = 4× threshold).
+- For tighter measurements: longer windows, stratified means, or
+  controlled batch order.
+
+Still don't know:
+- Why corpus produces such large per-step variance (test: per-batch
+  entropy histogram).
+- Whether Hebbian growth is CAUSALLY improving L (waiting on apr56
+  control).
+
+Tools shipped:
+- scripts/analyze_apr55_variance.py: log parser + autocorrelation
+  + single-feature R² + L1-state breakdown + 5K-window
+  decomposition. Stdlib-only Python; no deps.
+
+Next experiments queued:
+- Per-step JSONL telemetry in train_metal.rs (avoids log-regex).
+- Fixed-corpus probe (~1K steps, deterministic batch order).
+- Per-batch entropy histogram on combined_corpus.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

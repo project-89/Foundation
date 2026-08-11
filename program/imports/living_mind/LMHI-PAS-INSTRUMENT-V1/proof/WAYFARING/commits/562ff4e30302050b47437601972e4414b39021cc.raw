@@ -1,0 +1,19 @@
+tree 3daf487c1b47b2b8bac087d49309decc87695841
+parent e4e9f93aa8d53c60e6755aa2bd9333f42a052d88
+author Michael <m.sharpe@project89.org> 1775417449 -0700
+committer Michael <m.sharpe@project89.org> 1775417449 -0700
+
+Correct D9 protocol: no CLR on phases, SVD sublattice equilibration
+
+Fixed critical physics:
+- Removed Canon/Shannon CLR from phase coupling (D9 uses ONLY gauge CLR)
+- K_phi = 4.0 constant for Kuramoto, K_frame = K0 × cos_dphi × cos_dr
+- SVD sublattice equilibration every 100 sweeps (polar decomposition)
+- Frozen backup restore after every frame MC sweep
+
+Runs at L=8 (1.25s) through L=24 (97s).
+cos_dressed ≈ 0.15-0.22 (target 0.67) — frame equilibration bottleneck.
+SVD polar decomposition needs debugging against Python numpy.linalg.svd.
+Topology survives independence (M_sky stable at 150-165).
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>

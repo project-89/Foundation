@@ -1,0 +1,37 @@
+tree 081d5add3767ac7d7dcaf1bc4618ea2b2d1d6987
+parent b399a77afb72e7b042c29605078772cb890efe0f
+author Michael <m.sharpe@project89.org> 1776409501 -0700
+committer Michael <m.sharpe@project89.org> 1776409501 -0700
+
+Design docs: adaptive top-k MoE + universal layer skip (pivot from MLP kernel)
+
+After llama-bench profiling revealed decode is compute-bound on dequant
+(not memory-bandwidth-bound), the activation-aware MLP kernel direction
+no longer promises 2-3× — realistic ceiling is 1.2-1.3×. Pivoting to
+higher-ROI axes.
+
+ADAPTIVE_TOPK_MOE_DESIGN.md (MoE-specific fast win, 1.3-1.5× target):
+- Router entropy gates k_effective ∈ {2, 4, 8}
+- Low entropy → one expert dominates → k=2 suffices
+- High entropy → exploratory → keep k=8
+- Per-layer τ_low, τ_high, k_low, k_mid calibrated against eval Δ CE
+- No new Metal kernels needed — existing MoE router takes dynamic k
+- Expected 1.28× on Gemma 4 26B-A4B-it, Δ ≤ 0.05
+
+LAYER_SKIP_DESIGN.md (universal fast win, 1.1-1.15× target):
+- Universal across dense / MoE / GQA / any transformer variant
+- Measured: layers 0, 1, 29 on Gemma 4 26B-A4B-it have d_eff < 0.5× median
+- Three variants: A (hard skip) / B (learned scale+bias) / C (MLP-only)
+- Calibrate per-model via universal_anatomy scan_layers output
+- No new kernels — graph-builder branch at load time
+- Stacks multiplicatively with every other pipeline axis
+
+Both designs are ship-ready on paper. Phase 1 prototypes ~1-2 days each.
+Runtime integration ~3-5 days. Combined estimated gain on Gemma 4:
+1.28 × 1.12 = 1.43× decode speedup, pre-kernel work.
+
+Universal axis (layer skip) gets priority in the roadmap because it
+applies to every architecture, not just MoE. Adaptive top-k layered on
+top gives the extra gain for MoE models specifically.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

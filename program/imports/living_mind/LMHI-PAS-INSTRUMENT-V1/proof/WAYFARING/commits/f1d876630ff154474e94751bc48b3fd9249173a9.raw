@@ -1,0 +1,18 @@
+tree e7184fc7316617e1d601989cae477d6b95fa6d8e
+parent 875f9020b2010bb0dbe3f1d45087c5f8a8a9b522
+author Michael <m.sharpe@project89.org> 1785464964 -0700
+committer Michael <m.sharpe@project89.org> 1785464964 -0700
+
+Thread: GATE-1 = GATE-ENDOGENOUS (review CONFIRMED-NARROW); LM-R1 opened; de-supplying as the post-T2 operating mode
+
+Evidence row 102 (GATE-0 -> GATE-1): the engage decision that reproduces TWO_VARIABLE's
+gated escape is computable from substrate state alone, provenance cell EMPTY behind a
+numpy-only structural fence, bit-exact non-author rerun -- and it is a CATALOGUE-REJECTOR:
+cross-target false-engage 0.339 vs 0.031, the 3-clause bar is one statistic three times,
+n_eff = 1. Frontier order (4) R1-ENDOGENOUS-WRITE is unblocked by (1)'s closure and now
+carries a token; the destination is still supplied, so LM-R1 is opened, not met. New
+paragraph records incremental de-supplying (one provenance cell per prereg, structural
+fence not in-process tracing, GATE-0 discrimination check first) as the frontier's
+operating mode post-T2, with its standing cost stated.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

@@ -1,0 +1,50 @@
+tree 85de5146a6bdbbd89e49798f5bd71391bd1cc841
+parent aa4e5877fcf59be36529c113199ce60a3f946d60
+author Michael <m.sharpe@project89.org> 1778254838 -0700
+committer Michael <m.sharpe@project89.org> 1778254838 -0700
+
+canon: BKT-critical head init mode (LT-220 metastable band canon)
+
+metal_transformer.rs:
+- New MetalTransformerConfig.head_init_bkt_critical: bool field (default false).
+- When true, K_slow init places per-(layer, head) MEAN K deterministically
+  across the BKT metastable band [K_BKT=2/π≈0.6366, K_MAX=1.0]:
+    α(layer, head) = (layer * num_heads + head) / (total_heads - 1)
+    K_mean(layer, head) = K_BKT + α * (K_MAX - K_BKT)
+- Per-edge jitter at 5% of band width (deterministically seeded by
+  head_init_seed) breaks edge-symmetry within each head.
+- Heads near K_BKT are exploratory (high fluctuation, weak sync); heads
+  near K=1 are anchoring (locked, strong sync) — physics-grounded
+  geometric variety vs the ad-hoc head_init_noise approach.
+- Bypasses coupling_scale and head_init_noise when active.
+
+train_metal.rs:
+- New CLI flag --l0-head-init-bkt-critical.
+- Wired through to MetalTransformerConfig.head_init_bkt_critical.
+
+launcher:
+- Added --l0-head-init-bkt-critical to the cold-init smoke script.
+
+Smoke ran cleanly:
+- "[metal-tx] BKT-critical head init: 32 heads spread across K ∈
+  [0.6366, 1.0000] (band width 0.3634, edge jitter ±0.0182)"
+- 20 canonical entries stored, mean cos = 0.9434 (vs 0.9435 without
+  BKT init).
+
+Diagnostic: canonical fingerprint discrimination is unchanged at this
+small-model fresh-init scale. Investigation: the canonical fingerprint
+is dominated by the all-pair cos(Δθ) histogram (64 bins × ~127 mass per
+bin → L2 ≈ 1016), with per-position sin/cos contributing only ~11.3 to
+total L2. On fresh-init substrate, the histogram approximates uniform
+(random theta gives uniform cos(Δθ) distribution) → all stores have
+near-identical histogram → cosine sim ≈ 1.0 regardless of substrate
+detail. LM-05's discrimination of 0.61 was on apr-q1 v3 step_699999
+(trained substrate with structured PLMs); fresh-init lacks the
+structure to discriminate via this encoding.
+
+This isn't a mechanism failure — it's an early-training regime feature
+of the encoding. PLM structure develops over training; once developed,
+fingerprints discriminate. The BKT-critical init is mathematically
+correct and should improve PLM emergence rate vs identical-K init.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

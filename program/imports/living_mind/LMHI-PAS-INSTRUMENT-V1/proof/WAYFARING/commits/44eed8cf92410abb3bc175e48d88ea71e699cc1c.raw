@@ -1,0 +1,31 @@
+tree ef9f24691b52fd3e3bd396f422ac6169d131195c
+parent 364543441e8ca04e66c75ff0f7878cb63117ded7
+author Michael <m.sharpe@project89.org> 1776551991 -0700
+committer Michael <m.sharpe@project89.org> 1776551991 -0700
+
+Compact fingerprint: u8 quantization + per-entry scale (3.76x)
+
+Fingerprints were the one remaining f32-dense field in FlashEntryCompact
+after the Track A b_succ sparsification. At 100K-entry Flash scale,
+fingerprint bytes become ~19 MB; at 1M, ~188 MB. Worth quantizing.
+
+Fingerprints are L2-normalized count histograms (all values ≥ 0, in
+[0, 1]). Per-entry scale + u8: 64 * 1 + 4 = 68 bytes vs 256 bytes
+dense, 3.76x reduction. Histogram has mass concentrated in a few
+bins; per-entry scale captures this without waste.
+
+Empirical validation on real apr20 data:
+  Before (f32 fingerprint): 31.5 MB  (46.3x vs JSON)
+  After  (u8 fingerprint):  29.2 MB  (49.9x vs JSON)
+  Fingerprint cos drop:     avg 7e-6, worst 2e-5
+  Eval Δ with u8:           -0.1313
+  Eval Δ reference (dense): -0.1312
+  |Δ - Δ_ref|:              0.0001  (lossless for retrieval)
+
+Synthetic roundtrip test also updated: worst fingerprint cos drop
+after quantization < 0.002 (hard-coded assertion).
+
+No retrieval-path changes — entries are expanded to dense FlashEntry
+on load, so quantization only affects serialized form.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

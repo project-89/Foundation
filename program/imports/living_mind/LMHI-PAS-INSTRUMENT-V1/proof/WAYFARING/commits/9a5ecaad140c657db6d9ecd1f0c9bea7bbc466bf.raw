@@ -1,0 +1,38 @@
+tree f2c37005088f24a0ae0e58b31d53395a219e1c98
+parent 84efcf0a9ab1244849b4d5825c78c40435ffc9e4
+author Michael <m.sharpe@project89.org> 1777050224 -0700
+committer Michael <m.sharpe@project89.org> 1777050224 -0700
+
+Vortex detection on L1 lattice + apr33 launch (tightened noise band)
+
+Empirical finding from apr32: REAL BKT vortices form on bare phase
+dynamics without the gauge sector.
+
+apr32 at step 75K showed K_vortex=0.423 vs K_nonvortex=0.501 — 15% K
+suppression on vortex-carrying loops, consistent with LT-105 (vortex
+cores die). NPD_spec=2 fired at the same checkpoint. Vortex/antivortex
+counts balance (~equal q=+1 and q=-1 throughout), confirming charge
+conservation. The Hebbian K_slow ratchet IS responding to vortex
+topology, just weakly.
+
+CHANGES:
+- scripts/detect_vortices.py: standalone vortex detector. Enumerates
+  minimal cycles (3-6 length) on the L1 graph, computes phase flux
+  around each loop, classifies as vortex when |flux| > π, reports
+  charge histogram and density per checkpoint.
+- scripts/vortex_k_correlation.py: K-vortex correlation diagnostic.
+  Compares K of bonds in vortex vs non-vortex loops. Ratio < 1 means
+  real BKT vortex topology (cores die); ratio ≈ 1 means thermal noise.
+- lattice_engine/portal/backend/anatomy.py: _detect_vortices() function
+  inlined with cycle-enumeration cap (max_cycles_per_node=200) for
+  performance. Output added to L1 anatomy as "vortices" field, included
+  in every checkpoint scan going forward.
+- scripts/launch_apr33_tightened_noise_band.sh: apr33 launcher with
+  noise_setpoint_frac 0.5 → 0.2. Hypothesis: less thermal energy in
+  NOISE phase → bound vortex pairs persist longer → K-pinning
+  strengthens (K_ratio < 0.75 target at step 75K).
+
+apr32 stopped at step ~120K (7 checkpoints saved). apr33 launched
+PID 31234, growing fresh, 5 it/s early.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

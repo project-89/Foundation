@@ -1,0 +1,24 @@
+tree ce86a30add8716ef78d1f6acaa1eb8b8e5f3c640
+parent d7f8d5da64816eccd2e3c360e00396fef027f21a
+author Michael <m.sharpe@project89.org> 1784337408 -0700
+committer Michael <m.sharpe@project89.org> 1784337408 -0700
+
+fold: chat hardening sweep — audit crash class from c393c854d, fix, document
+
+Michael hit a real abort: server prompt cache calling into fold-kv's
+unsupported state_write mid-chat (fixed in the fork at c393c854d). This
+sweep audits every other GGML_ABORT/unsupported path in the fold cache for
+reachability from normal llama-cli/llama-server usage, finds and fixes one
+more real gap (the /slots save|restore HTTP API had the same state-io issue,
+now guarded in the fork at e38095c83), confirms context-overflow/multi-slot/
+speculative-decoding/cache-reuse were already graceful via get_can_shift()
+and the context-construction try/catch, and runs an 8-scenario real-usage
+gauntlet on the target 26B GGUF (multi-turn chat, long paste, past-boundary,
+clean exits incl. SIGINT, context exceeded, fold-kv with/without unfold,
+stock regression, repeat sessions) — all pass with no aborts.
+
+Updates FOLD_RUNTIME_README.md known-limits section with the now-graceful
+behavior and adds a Troubleshooting table; full audit + gauntlet tables in
+docs/FOLD_CHAT_HARDENING_2026-07-17.md.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>

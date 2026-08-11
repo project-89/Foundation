@@ -1,0 +1,25 @@
+tree 878ec1b9e3293de972e100218f0fab6e47f00c9f
+parent 12b7c736cddfe2c0d87681b8f12bcf5ab97c7a7f
+author Michael <m.sharpe@project89.org> 1778562717 -0700
+committer Michael <m.sharpe@project89.org> 1778562717 -0700
+
+canon: ROADMAP correction + docs index update for RLA-02 pipeline
+
+ROADMAP.md: add 2026-04-30 correction at the top — the 2026-04-28 "L0
+head collapse: 96 heads functionally one head" finding measured K cos
+sim (wrong observable); θ cos sim at construction shows heads
+orthogonal (apr66 cold-forward probe: +0.006 → -0.048 across multibands).
+Heads share K-field but produce distinct attention via Q/K projections,
+ω_c spreads, A9' staggers, head_init_noise. Substrate is functionally
+differentiated.
+
+Add new "NEXT RESEARCH DIRECTION 2026-04-30 — apr80 long-horizon
+substrate evolution" section. Mark prior 2026-04-28 framing as
+SUPERSEDED but preserved for historical record.
+
+docs/README.md: index RLA-02 incremental chunking/embedding pipeline
+design (`pipelines/rla-02-incremental-chunking-embedding-pipeline.md`).
+Bump metadata: v1.0.3 → v1.0.4, contributors += Seraph, last_sync to
+2026-05-07.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

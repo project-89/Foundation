@@ -1,0 +1,30 @@
+tree 712c337b745876d5d352888775f354ce0bc046fa
+parent 7a6cf02ecdce658b43ab179700853781395ae0b1
+author Michael <m.sharpe@project89.org> 1778654196 -0700
+committer Michael <m.sharpe@project89.org> 1778654196 -0700
+
+LM-25 mechanism verified bit-exact + train_metal wiring + v8 launcher
+
+Mechanism test (tests/lm25_mechanism_test.rs, 4/4 PASS):
+  (1) ρ saturation follows ρ_t = 1−(1−α)^t bit-exact at t∈{1,5,10,20,50,100}
+  (2) β=0 produces zero drift, EMA still accumulates correctly
+  (3) bp_drive = β·ρ·sin(φ−θ) monotonically pulls θ toward φ; first-step
+      drift predicted −0.0212 measured −0.0210; 36% shrinkage in 200 steps
+  (4) τ_½ = ln(2)/|ln(1−α)| matches measured within ≤1 step for α∈{0.02..0.20}
+
+The earlier inference-noise observation on v6 SQuAD is therefore downstream
+of a verified mechanism, not a mechanism bug. The mechanism math is correct;
+what remains is integration testing on a trained substrate.
+
+train_metal: --back-pressure-{enable,alpha,beta} flags wired through to
+HighPerfLattice::set_back_pressure. Defaults preserve old behavior.
+
+v8 launcher (scripts/launch_apr_q1_v8_lm25.sh): identical to v7-amplified
+but with LM-25 active during training. Substrate co-evolves with BP as a
+first-class drive instead of being perturbed post-hoc. Predicts:
+  - L1 IH rises faster + sustains higher (coherent basins reinforced)
+  - NPD_held deeper (within-trajectory integral extends basin residence)
+  - Smoother PPL trajectory (less basin-hopping noise)
+Anti-predictions documented (collapse / divergence / lock-in modes).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

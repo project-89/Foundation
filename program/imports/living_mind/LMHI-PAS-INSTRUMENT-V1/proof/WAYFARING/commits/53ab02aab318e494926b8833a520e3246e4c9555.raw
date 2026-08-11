@@ -1,0 +1,58 @@
+tree 8d0115998987988e0d86708be21acb535fe3bda7
+parent 44a9e20da6dcc2e86e309a17b0a54e00c86931f7
+author Michael <m.sharpe@project89.org> 1776411206 -0700
+committer Michael <m.sharpe@project89.org> 1776411206 -0700
+
+Phase 1.e.2: U-driven UNFREEZE predicate (opt-in via --u-unfreeze)
+
+Symmetric counterpart to Phase 1.e.1 FREEZE rewiring (commit 44a9e20d).
+When --u-unfreeze is passed and the U gate has warmed up
+(u_observations >= 5000), UNFREEZE fires on `u_filtered > U_UNFREEZE`
+(= 0.78) instead of the legacy `flash_q < 0.5` "novel territory"
+signal. Matches LIVING_MIND_V2 §5.4: "L1 confusion (manifold gap)
+triggers backprop to fill the gap."
+
+Bootstrap value U_UNFREEZE = 0.78 chosen from apr17 distribution
+(u_ema p90 = 0.866, early-training u.mean ≈ 0.81). Catches genuine
+novelty spikes without firing on per-batch flash noise.
+
+CLI:
+  --u-unfreeze     # enable Phase 1.e.2; default OFF
+
+Why opt-in
+----------
+- apr18 (currently running) is the asymmetric Phase 1.e.1 smoke
+  test — must remain reproducible. The flag default of OFF means
+  rebuilding the binary doesn't change apr17/apr18 baseline behavior.
+- apr19 will be the first Phase 1.e.2 run, launched explicitly
+  with --u-unfreeze after apr18 validates 1.e.1.
+
+Why 1.e.2 matters more than 1.e.1 for window length
+---------------------------------------------------
+Calibration analysis on apr17 step-level U values:
+  - u_ema late-training: 100% of time below U_FREEZE = 0.62
+  - u_ema late-training: ~0% of time above U_UNFREEZE = 0.78
+
+So 1.e.1 alone (apr18) only changes WHEN freezes start, not their
+duration — UNFREEZE still flash-driven, so windows still ~199 steps.
+1.e.2 (apr19) closes this loop: with U-driven UNFREEZE in mature
+regime, the organism stays frozen until U signals genuine novelty,
+which is rare. Windows should grow substantially.
+
+Safety nets preserved
+---------------------
+- capital_collapsed: structural floor (lattice broken → wake up)
+- untrained_heads: post-spawn trigger (new heads need backprop)
+- Cold-start warmup: legacy gate active for first 5K observations,
+  preventing "stuck frozen with no valid trigger" failure mode
+
+Extended UNFREEZE log line shows which trigger fired:
+  [sleep] UNFREEZE step N: manifold gap (U=0.81>0.78)...
+  [sleep] UNFREEZE step N: novel territory (flash_q=0.42)...
+  [sleep] UNFREEZE step N: capital collapsed C=0.12...
+  [sleep] UNFREEZE step N: untrained heads (spawn step M)...
+
+apr18 STILL RUNNING with OLD binary (no --u-unfreeze flag, default
+off anyway). This commit's binary is for apr19.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,56 @@
+tree cf39eb007d2cffa4a0345beb1c5ddfab76c6afae
+parent 3d98419584803dfdc207b4340d396c67078312d5
+author Michael <m.sharpe@project89.org> 1777690537 -0700
+committer Michael <m.sharpe@project89.org> 1777690537 -0700
+
+Bridge fingerprint diagnostic + finding: pos discriminates,
+fingerprint collapses (canonical design working as intended)
+
+Built lattice_engine/src/bin/bridge_fingerprint_diagnostic.rs to load
+a saved bridge_snapshot.bin and report pairwise cosine similarity
+distributions per FlashEntry component. Empirically tests whether
+content discrimination lives in pos (per 2026-04-27 validation) or
+collapses across all components.
+
+Result on apr81 v2 step_085000 (3381 archive entries):
+
+  fingerprint: mean cos = 0.972  → COLLAPSED
+                                   (98.6% of pairs in [0.90, 1.00])
+  pos (L0 z) : mean cos = 0.487  → DISCRIMINATING
+                                   (well-spread, [-0.38, 0.997])
+  tilt       : mean cos = 0.499  → DISCRIMINATING (tighter spread)
+
+This is the cos-K-vs-cos-θ wrong-observable lesson playing out
+again. Looking at fingerprint cos sim falsely suggested PLMs were
+collapsed; pos cos sim shows they're well-distinguished. The
+canonical composite design (fp=1, pos=5, tilt=1) correctly puts
+the discrimination weight on pos. Flash retrieval IS doing its job
+in the apr-series runs.
+
+Implications:
+
+1. Flash retrieval IS contributing content distinctness via pos.
+   apr85 ablation findings still stand on their own — but the right
+   follow-up ablation is pos-only (leave fp+tilt on) to isolate the
+   load-bearing channel.
+
+2. apr84 memory recall failure isn't "substrate can't bind content"
+   — pos IS varying with content. The issue is likely that pos
+   captures whole-context (prompt+distractor+probe) rather than
+   specific-fact-within-context. Phase 1.g (supervised mouth training
+   on gap-state→fact-token pairs) is the right fix, not new
+   architecture.
+
+3. apr83 diversity ceiling holds — bounded by substrate state +
+   projector + accumulator, not Flash. Flash is doing real work via
+   pos; the mouth's blend just settles into the substrate's finite
+   attractor set regardless.
+
+Data quality issue flagged: tilt vectors have mismatched dims
+across entries (only 3 of 3381 had dim=38; others varied,
+likely because L1 active count grew during training). Tilt
+contribution to retrieval may be impaired by this dim drift.
+Fix candidates: pad to fixed dim or project to fixed-dim
+basis at storage time.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

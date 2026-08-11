@@ -1,0 +1,17 @@
+tree b3a24716792368f3876ea8640f19eeccc9786b04
+parent fa5f152b7b0b3d29d7c10d93411443cfb26f2ffd
+author Michael <m.sharpe@project89.org> 1775416714 -0700
+committer Michael <m.sharpe@project89.org> 1775416714 -0700
+
+D9 protocol wired: separate K_phi/K_frame, ferromagnetic frames
+
+- K_phi = 4.0 constant for Kuramoto phase dynamics
+- K_frame = K0 × cos_dphi × cos_dr (product coupling, dead-K at vortex)
+- Ferromagnetic frame init (faster convergence than paramagnetic)
+- Full three-channel gauge CLR with plaquette torque + BondToPlaquette
+
+Results at L=8: K_frame ≈ 1.4 (target 1.62), cos_dr ≈ 0.28,
+M_sky(dressed) ≈ 117. Physics is emerging but needs more sweeps
+and/or larger L for BKT convergence.
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>

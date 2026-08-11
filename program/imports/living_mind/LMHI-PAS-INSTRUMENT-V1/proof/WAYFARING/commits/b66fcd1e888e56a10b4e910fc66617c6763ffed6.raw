@@ -1,0 +1,42 @@
+tree 2dc32afcde8014aadcf7aabbdf0eacd5f5a10695
+parent f870c4800fb039f17f2758b99d91a86fd2ca4fc9
+author Michael <m.sharpe@project89.org> 1776915541 -0700
+committer Michael <m.sharpe@project89.org> 1776915541 -0700
+
+Progressive ASVD: memory-safe 8B repair (SGD-momentum + suppress Stage 9)
+
+v5 dry run confirmed the paradigm mechanism: with batch-1 complete
+and interleaved repairs in stages 2/4/6, Stage 11 clr-a9 saw
+C_init=1.87e+02 (coherence capital alive) for the first time across
+all pipeline runs. But the between-batch clr_repair OOM'd on A100-40GB
+because Adam state (~12 GiB on oproj+qproj+down across all 36 layers)
+wouldn't fit alongside the 14-GB bf16 model + activations.
+
+Three memory-safety changes:
+
+1. channel_prune_a100.clr_repair gains `optimizer="adam"` kwarg with
+   "sgd_momentum" alternative. SGD-momentum carries only m-state (no
+   v-state), halving optimizer memory from ~12 GiB to ~6 GiB on the
+   full multi-projection target set. Matches the Phase 4.7 and v4.7
+   8B-safe recipe.
+
+2. full_pipeline_a100.py progressive path:
+   - Default --asvd-progressive-repair-targets drops qproj → now
+     'oproj+down' (the write-side + MLP, where compensation matters
+     most). 'oproj+qproj+down' remains available if a GPU with more
+     memory is in use.
+   - New --asvd-progressive-repair-optimizer (default sgd_momentum).
+   - OOM in between-batch repair is caught explicitly and doesn't
+     crash the pipeline.
+
+3. Suppress Stage 9 (legacy post-ASVD interleave) when progressive
+   ASVD ran. Previously it re-trained on the progressive-recovered
+   weights and destabilized them. New --asvd-progressive-skip-post-repair
+   flag (default True). Stage 11 clr-a9 still runs — it's the one
+   that sees C_init > 0 now.
+
+Launcher updated with the new safe defaults. Expected: full 6-batch
+run completes cleanly with C > 0 held throughout, letting Stage 11
+clr-a9 heal from the real paradigm-native substrate.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

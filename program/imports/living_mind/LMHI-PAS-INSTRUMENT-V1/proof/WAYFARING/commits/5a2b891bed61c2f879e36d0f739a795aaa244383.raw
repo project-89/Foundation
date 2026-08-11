@@ -1,0 +1,22 @@
+tree 3b589508834d21234bd712e29cf4ce9a9a80a736
+parent 673682fcbff27764b7b57c8c8e791aa5ddb0ee7c
+author Michael <m.sharpe@project89.org> 1776448406 -0700
+committer Michael <m.sharpe@project89.org> 1776448406 -0700
+
+apr20 orchestrator: wait → eval → analyze → 4-run side-by-side
+
+Mirror of last night's apr18-then-apr19 orchestrator for the single
+apr20 run (Phase 1.e.3, BKT-derived U thresholds).
+
+When apr20 (pid 95751) exits:
+  1. Verifies clean completion
+  2. Reports freeze/unfreeze stats including UNFREEZE triggers
+     (manifold_gap / novel_territory / capital_collapsed / untrained_heads)
+  3. Runs eval_metal_matrix on all 8 checkpoints
+  4. Runs analyze_u_correlation.py
+  5. Prints 4-run side-by-side: apr17/apr18/apr19/apr20 freeze stats
+     and delta trajectories
+
+Output: out/apr20_orchestration.log
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

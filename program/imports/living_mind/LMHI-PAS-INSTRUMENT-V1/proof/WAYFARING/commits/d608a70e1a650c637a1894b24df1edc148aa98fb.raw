@@ -1,0 +1,15 @@
+tree c7a624d9f94807730e0410e5562c914ac6a56137
+parent 2cc799ed5e4c6f1c3f75e5399ed382e53df33d9e
+author Michael <m.sharpe@project89.org> 1780366883 -0600
+committer Michael <m.sharpe@project89.org> 1780366883 -0600
+
+HANDOFF 2026-06-01: L0-grounding RESOLVED (GENUINE_INERT) → open problem localized to the READOUT (§12.8)
+
+Session handoff (entry point for the next agent) + master §12.8 (the readout / mechanism-of-
+influence frontier, now TOP PRIORITY) + §2.4 current-state headline refresh. Three arcs:
+bp-off CLOSED (§12.3), R0 erratum FIXED, L0-grounding RESOLVED GENUINE_INERT (§12.7 — finding #2
+refuted, both encodings). Reframe: substrate is alive+computes (settled), input isn't the limiter
+(settled) → bottleneck is the L1→behavior readout. Also commits the SQuAD held-out eval set for
+reproducibility. All session code committed; build clean, 451 lib tests; no processes; disk 24Gi.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

@@ -1,0 +1,22 @@
+tree 52954ae90be7499f54f19bb4a85e7fe8f5393b84
+parent fc823df1cab3162c461b4ffee58a762040cc680c
+author Michael <m.sharpe@project89.org> 1780016578 -0700
+committer Michael <m.sharpe@project89.org> 1780016578 -0700
+
+Living Mind: L0-phase listen-target drive scaffold (encode_l0_phase_drive, variant i)
+
+Adds encode_l0_phase_drive: sources the L1 listen target from L0's final-layer
+hidden state via a fixed (frozen) random projection + atan2 phase extraction
+(scale-robust, JL metric-preserving — nearby contexts → nearby target phases),
+output layout matching encode_token_drive for a drop-in source swap.
+
+Implements the §12.7 decision (L1 must read L0's geometry, not a semantically
+blind token-ID hash) as the variant-(i) detector. NOT yet wired into train_metal
+(dead code until the listen-target drive term + trainer hidden-state plumbing
+land) and gated behind a future flag — so this is inert by default. Isolated as
+its own commit so it can be reverted cleanly if the headline grounding
+experiment returns GROUNDING_INERT, leaving the projector fix (commit fc823df1)
+in place. 12/12 encoding tests pass (4 new: determinism, distinct-hidden,
+metric-preservation, modular node map).
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

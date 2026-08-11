@@ -1,0 +1,26 @@
+tree f6167e395269fb227038fe849e86616d60200396
+parent 0bc189255c3bfd12371ec68d855e7e2cf6828455
+author Michael <m.sharpe@project89.org> 1781985238 -0600
+committer Michael <m.sharpe@project89.org> 1781985238 -0600
+
+Errata propagation: LT-214 PROVED→HYPOTHESIS, α "no fitted parameters", honest labels
+
+Stops the live overclaims flagged by the foundation audit (foundation/docs/
+COHERENCE_FIRST_FOUNDATION.md §3,§8). All edits verified against the spine by an adversarial pass
+(8/8 faithful, not over-corrected).
+
+- research_registry/theorem_registry.yaml — LT-214 claim_label PROVED→HYPOTHESIS (single-λ
+  self-tuning to K_BKT REFUTED; calibrated, not FALSIFIED — the K_bulk≈16/π² tendency survives);
+  fixed the "closes the conjectural step" key_claim + added a scoping note
+- research_registry/conceptual_dependency_graph/nodes.jsonl — LT-214 mirror re-synced to HYPOTHESIS
+- papers/publication/clr_bkt_soc/paper.tex — abstract + body status-correction notes (refuted thesis)
+- papers/publication/coherence_lattice_alpha/paper.tex — "zero free parameters"→"no fitted
+  parameters" + named the two structural inputs (imported 2/π, selected z=4)
+- papers/publication/koide_frame_dressing/{paper.tex,scripts/koide_verification.py} — CLR→BKT
+  PROVED→HYPOTHESIS
+- papers/current/lattice_theory/RESTRUCTURED_FOUNDATIONS_v3.md — K_BKT row → IMPORTED; R₀ note resolved
+
+Deferred (author decisions): clr_bkt_soc body reframe; corpus-wide "zero free parameters" in ~8
+other papers.
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>

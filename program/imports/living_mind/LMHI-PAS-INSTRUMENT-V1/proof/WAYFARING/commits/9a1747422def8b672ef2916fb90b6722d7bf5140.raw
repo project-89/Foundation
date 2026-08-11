@@ -1,0 +1,68 @@
+tree 0a5bf99ece21d4856e897bc93802d8dd0edcdb2f
+parent ec3529c26c7dd9d35df858f16c454df9bf3a2613
+author Michael <m.sharpe@project89.org> 1779385518 -0700
+committer Michael <m.sharpe@project89.org> 1779385518 -0700
+
+v17.x closure: corrections per user feedback (3 substantive)
+
+User flagged three corrections in the prior closure docs that, if left
+in place, would seed the next session's misread:
+
+1. **"modest improvement" was a within-document contradiction.** The
+   summary said v17 mechanism additions "only modestly improve over
+   v9-era stack" but the data (v17.13 ~50% vs v17.4 ~5% caught spike
+   rate) shows a 10× stabilization. Two contradictory framings sitting
+   in the same document. The "modest" version risks future sessions
+   dropping LM-27/28/29/31 as worthless, which would take the production
+   spike rate from 5% back to 50%. Replaced everywhere with the precise
+   three-factor model: scale causes susceptibility; v17 mechanisms 10×
+   mitigate; spike-skip catches remainder.
+
+2. **Independent LM results must not be tainted by the spike-framing
+   misdiagnosis.** LM-29's 10× PPL improvement was a controlled head-to-
+   head comparison and stands entirely on its own. The "spike reframe"
+   touches the narrative that linked these LMs to spike-fixing; it does
+   NOT touch the controlled comparisons each LM passed. Separation of
+   concerns rule added to master §10.7 and LIVING_MIND_V2.md.
+
+3. **Substrate-organization finding elevated from spike-chain footnote
+   to priority V2 research question.** Two interventions (aux-off in
+   v17.8, LR-fix in v17.10) independently produced unprecedented L1
+   CRITICAL with NPD ema 4.13-4.14 by step 1000-2000. Fine-resolution
+   analysis of v17.10's training.log (every 25 steps) reveals the actual
+   phenomenon: substrate OSCILLATES across CRITICAL/DISORDERED boundary
+   ~every 25-50 steps, NPD ema sustained in 3.0-4.4 throughout (vs
+   v9-era's 1.0-1.2). Between step 1650-1850, L1 flipped CRITICAL ↔
+   DISORDERED six times. Oscillations don't monotonically track LR decay.
+   This is the larger research lead the spike chase accidentally surfaced
+   — sustained L1 CRITICAL at NPD 4+ is the central Living Mind goal,
+   and we now have two empirical levers that produce it transiently.
+
+Documentation updates:
+
+- journal/theory/2026-05-20-v17-spike-source-attribution-chain.md:
+  THE FINAL SYNTHESIS restructured into three priority-ordered Findings.
+  Finding 1 (substrate oscillation) elevated to top, with concrete next-
+  experiment design. Finding 2 (spike chain) revised to the precise
+  three-factor model. Finding 3 (independent LM canon work) separated
+  as standing-on-its-own.
+
+- LIVING_MIND_MASTER_HANDOFF.md §10.7: revised to lead with the three-
+  factor accurate picture (not "scale alone"); substrate-oscillation
+  finding elevated as priority V2 research question; rule 2 added on
+  separation of concerns (don't let framing errors invalidate independent
+  results).
+
+- LIVING_MIND_V2.md CURRENT SNAPSHOT (2026-05-21): substrate-oscillation
+  finding placed AT THE TOP as priority open V2 research question.
+  Concrete next-experiment design listed. Spike attribution chain
+  presented second with accurate three-factor model. Independent canon
+  work presented third with separation-of-concerns rule.
+
+Fine-resolution NPD trajectory data extracted from v17.10 archive
+(lattice_engine/out/v17_10_lr_fix_step0_archived/training.log) confirms
+the oscillation phenomenon. Next experiment instrumentation (per-step
+NPD/IH/Φ(R)/K_total + correlations with LR / A9' phase / per-head K_slow)
+is concretely specified.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

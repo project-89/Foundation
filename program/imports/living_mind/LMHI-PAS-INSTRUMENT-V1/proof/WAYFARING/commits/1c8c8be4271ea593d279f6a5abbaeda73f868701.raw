@@ -1,0 +1,97 @@
+tree 3d610b431700c80c17859f752cf58e6329d61b60
+parent 44a002f7d57aa00499efa72a6526cefa47589f94
+author Michael <m.sharpe@project89.org> 1777263355 -0700
+committer Michael <m.sharpe@project89.org> 1777263355 -0700
+
+Phase A v2: additive composition (Theorem C) with per-substep d_r recomputation
+
+Phase A v1 (44a002f7) fixed the SAMPLING (capital-weighted from buffer of
+high-capital snapshots) but the COMPOSITION bug remained: d_r was still
+folded into ω as α_r·d_r — replacement scaled by α_r rather than additive
+to drift. Result: 18 sync-collapse-rescue events on the dream probe vs 0
+for pure-L1.
+
+═══════════════════════════════════════════════════════
+The fix (DRIVE_SYSTEM.md §3.6 Theorem C)
+═══════════════════════════════════════════════════════
+
+Drives compose ADDITIVELY in drift, not by replacing ω:
+
+  dθ_i/dt = ω_i + Σ K_ij·sin(θ_j − θ_i) + Σ w_α·d_α + η_i
+
+In canonical mode this commit:
+  - Leaves ω = α_l·ω_external (the listen contribution stays as the
+    natural-frequency term, which IS canonical for L0 since L0 supplies
+    ω-targets, not θ-targets)
+  - Samples a target snapshot once per L1 step into drive_target_buffer
+    (capital-weighted via π_k ∝ C_k)
+  - INSIDE the Kuramoto substep loop, computes d_r = β·sin(target − θ)
+    against the CURRENT θ each substep — the sin recomputes as θ evolves
+    so the force stays correctly oriented through the substep window
+  - Adds d_r to drift directly (additive), at strength β alone (no α_r
+    scaling — α_r in legacy was for choosing replay vs listen contributions
+    to ω; canonical d_r adds to drift at full β)
+
+═══════════════════════════════════════════════════════
+Code changes (parallel.rs)
+═══════════════════════════════════════════════════════
+- New fields: drive_target_buffer (per-node Vec<f32> for current step's
+  PLM target), drive_target_active (bool gate), drive_target_beta (f32
+  amplitude, captured at apply_internal_drive time)
+- apply_internal_drive: when canonical_drive is on, samples target into
+  drive_target_buffer and sets drive_target_active=true. Does NOT fold
+  into ω. When canonical is off, falls through to legacy v1 path
+  (multiplicative α_r·d_r into ω) preserved for backward compat.
+- kuramoto_with_pregenerated_noise: substep loop now adds
+  `drive_beta * (drive_target[i] - theta_i).sin()` to drift when
+  drive_active is true. Handles both parallel (>4096 nodes) and
+  sequential paths.
+
+═══════════════════════════════════════════════════════
+Empirical context (the failure being addressed)
+═══════════════════════════════════════════════════════
+
+Three-way comparison from prior dream probes (200K dream steps):
+
+  Legacy d_int (replacement, α_r=0.8 × replay_amp 0.1 = 0.08):
+    NPD ema 1.20 → 2.97, 5 escapes, ΔPPL +0.026
+
+  Pure L1 (no d_int):
+    NPD ema 1.20 → 4.88, 0 escapes, ΔPPL −0.029
+
+  Phase A v1 (canonical sampling, replacement composition w/ α_r=0.8):
+    NPD ema 1.20 → 3.67 with mid-dream peak 4.91, 18 escapes, ΔPPL −0.050
+    (sampling fix HELPED early ema climb but composition bug → escapes)
+
+Phase A v2 prediction (this commit): NPD ema climbs and HOLDS like
+pure-L1, escape pulses ≈ 0 (the K-flow + canonical d_r + A9' don't
+overdrive each other since the drive is purely additive and respects
+Theorem L bound β=0.3 < β_max≈0.34).
+
+═══════════════════════════════════════════════════════
+Notes / honest limitations
+═══════════════════════════════════════════════════════
+
+1. The user's correct reframe (post-v1): structure isn't enough — we need
+   DIRECTION. Pure-L1 produces beautiful structure but no basin-to-basin
+   motion. The composition fix in v2 makes replay work as a SUPPORT
+   force, but replay alone is still basin-pinning. The actual mechanism
+   for thinking is QUESTION DRIVE (Phase B, queued as task #84).
+
+2. Per-substep d_r recomputation handles the staleness issue (θ moves
+   ~1.5e-3 per substep at typical β=0.3 dt=0.05; 10 substeps = ~1.5e-2
+   total motion — small but non-negligible).
+
+3. Target snapshot is sampled ONCE per L1 step (substeps share the
+   target). Per-substep target resampling could be added but would
+   destabilize: the substrate would chase a moving target each substep.
+
+4. Phase A v2 still uses RANDOM/CAPITAL-WEIGHTED replay targets from the
+   buffer. The actual canonical primary mechanism — questions providing
+   target PLMs from the QuestionStack — is Phase B work.
+
+Tests: 4/5 lib runs pass; 1/5 hits pre-existing kuramoto::tests::
+test_sync_from_coupling flake (uses unseeded thread_rng, threshold-based
+PAS assertion — borderline pass/fail unrelated to this change).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

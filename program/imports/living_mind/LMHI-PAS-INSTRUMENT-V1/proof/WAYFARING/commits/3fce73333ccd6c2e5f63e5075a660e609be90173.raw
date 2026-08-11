@@ -1,0 +1,33 @@
+tree c452afee6691885f4655fb7bdb97257899e2edd5
+parent e3feae1c65d325376117e0264be560336b39937b
+author Michael <m.sharpe@project89.org> 1778213781 -0700
+committer Michael <m.sharpe@project89.org> 1778213781 -0700
+
+canon: enable theta_capture in canonical mode + Flash service probes
+
+train_metal.rs:
+- Force theta_capture on whenever --canonical-fingerprint set (was only
+  enabled with --freeze-l0). Required for last_theta() to populate the
+  per-head L0 source for canonical fingerprint computation.
+- End-of-training summary: Bridge entries breakdown (canonical / legacy /
+  total) and warning if canonical mode set but 0 entries stored.
+- Flash service quality probes (canonical mode only):
+  - Pairwise canonical-fingerprint cosine over all canonical entries:
+    n_pairs, mean / min / max cos.
+  - Self-retrieval test on latest L0 theta: returned entry count, top_sim,
+    aggregate L2 norm.
+
+Smoke-test on apr-q1 v3 step_699999 + 300 canonical steps:
+- 12 canonical entries stored (1 per 25 steps as expected)
+- Mean pairwise cos = 0.9647, min 0.8164, max 0.9978
+- Self-retrieval: 3 entries returned, top_sim = 0.9933, agg_l2 = 14.70
+- PPL identical to legacy mode (substrate dynamics unchanged)
+
+Diagnostic: discrimination is poor (mean cos 0.96) in late-training
+stable regime. LM-05 validation got 0.61 on 20 distinct SQuAD questions;
+in-training consecutive stores sample near-identical substrate states.
+Architectural mechanism is working; substrate variability is the issue.
+Implies fresh-training cold-init runs will produce more discriminating
+canonical fingerprints than late-stage resume runs.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

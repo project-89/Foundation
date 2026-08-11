@@ -1,0 +1,54 @@
+tree f9efa5694520006c87a1e4dda9001d1589915227
+parent 9a5ecaad140c657db6d9ecd1f0c9bea7bbc466bf
+author Michael <m.sharpe@project89.org> 1777062379 -0700
+committer Michael <m.sharpe@project89.org> 1777062379 -0700
+
+LT-A9'' shipped: topological noise unification + apr34 launch
+
+Derives the unified noise law combining LT-03's pre-vortex Fiedler
+perturbation noise (D_A9') with LT-220's genesis BKT vortex-nucleation
+noise (D_topology). The two prescriptions arise from independent
+physical mechanisms acting on independent degrees of freedom; their
+diffusion contributions add by the standard Langevin sum rule.
+
+Historical context (Michael's reframe):
+A9' (LT-07) was derived ~LT-03 era, before phase vortices were known
+on the lattice. Its noise calibration solves "prevent existing
+metastable structure from over-synchronizing" — Fiedler perturbation
+energy K·λ₂·arccos²(τ_PLM)/(4·ln N), order ~10⁻³.
+
+The genesis program (LT-220) later required ~100x more noise to
+spontaneously nucleate vortex/Skyrmion topology from a clean L=48 3D
+diamond lattice. Its formula D = π·K·max(0, (I_phase − R₀)/(1 − R₀))
+is self-regulating via I_phase feedback, gated by the BKT order
+parameter R₀ ≈ 0.30.
+
+Both are physically necessary for a Living Mind substrate that must
+simultaneously sustain existing topology AND nucleate new topology.
+A9' alone has provided only the first; apr-series evidence (vortex
+density 27-40%, K-pinning correlation only 0.85-1.0 vs alpha-paper
+near-binary state) confirms the missing nucleation budget.
+
+CHANGES:
+- papers/current/lattice_theory/a9_double_prime_topological_noise_unification.md:
+  Full derivation with §1 historical decomposition, §2 unified noise law
+  with additivity proof and limit cases, §3 implementation, §4 apr34
+  empirical predictions, §5 status, §6 paradigm connection.
+- lattice_engine/src/a9.rs: A9Config gains topological_noise_enabled
+  flag (default off for backward compat). step() adds d_topology to
+  every phase's noise computation when enabled. Self-regulating via
+  per_node_ih (already exists for saturation detection).
+- lattice_engine/src/bin/train_metal.rs: --topological-noise CLI flag,
+  TrainArgs.topological_noise field, threaded into both L1 and L0
+  A9Config struct literals.
+- All other binaries (train, eval_metal_matrix, eval_role_pair,
+  generate_metal, l1_stress) updated with topological_noise_enabled:
+  false in their A9Config struct literals (preserves their behavior).
+- All 7 a9 unit tests still pass + 255 lib tests green.
+- scripts/launch_apr34_a9_double_prime.sh: first run with --topological-
+  noise enabled. Predictions documented in launcher header per LT-A9'' §4.
+
+apr33 stopped at step ~40K (5 checkpoints). apr34 launched PID 84220
+with the first canonical LT-A9'' noise on the L1 substrate.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

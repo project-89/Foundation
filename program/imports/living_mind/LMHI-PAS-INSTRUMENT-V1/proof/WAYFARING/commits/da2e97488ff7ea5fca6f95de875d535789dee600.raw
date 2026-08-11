@@ -1,0 +1,26 @@
+tree 73f340e9d432d5d73c1381e28d34acc22f640387
+parent 4fd695af60e19a85072c4ae26e30d11efaec4d48
+author Michael <m.sharpe@project89.org> 1783378076 -0700
+committer Michael <m.sharpe@project89.org> 1783378076 -0700
+
+alpha: explorable site split into foundations/paradigm/transformers + rigor-investigation handoff docs
+
+- Restructure the explorable site: former alpha/sections 02-oscillators,
+  03-coherence, 04-clr become foundations/sections 01-oscillators,
+  02-capital, 03-clr, joined by new 04-coherence-theorem and
+  05-memory-basins; new paradigm/ (17 sections) and transformers/
+  (2 sections) sub-sites added alongside the existing alpha/ track.
+  index.html, sitemap.xml, and _redirects updated to route the new
+  sections; several alpha/ section files trimmed to cross-link out to
+  the new sub-sites.
+- Add ALPHA_RIGOR_INVESTIGATION_HANDOFF.md, LCE_FRONTIER2_DERIVATION_NOTE.md,
+  VORTEX_VP_SCOPING.md, and CLR_SHARP_SCALE_FRONTIER.md documenting the
+  2026-05-29 investigation into the rigor of the fine-structure derivation
+  (forced skeleton vs conventional matching-scale choices vs the
+  within-scheme LCE crossover model), including the R0(2/pi)=0.3032
+  erratum and the vortex vacuum-polarization scoping.
+- Add scripts/route_c_noise_band.py (Route C metastable-noise-band
+  z=4 uniqueness test) and data/clr_bkt_convergence.json (CLR/BKT
+  convergence run data backing the vortex-VP scoping note).
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>

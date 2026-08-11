@@ -1,0 +1,49 @@
+tree 04ad122e3f3d40a238505d75cec7b94217284376
+parent 8e8b60a5b51d52f9140a64129e1d17bc2accc4d4
+author Michael <m.sharpe@project89.org> 1778803311 -0700
+committer Michael <m.sharpe@project89.org> 1778803311 -0700
+
+LM-17 Phases 1+2: V4 storage shape + anatomy compute — python oracle bug surfaced
+
+Phase 1 (storage / serialization):
+- New types: PerClusterFingerprint, AnatomySnapshot
+- V4 fields on FlashEntry + FlashEntryCompact: fingerprint_per_cluster,
+  anatomy_id; anatomy_snapshot on BridgeSnapshotCompact
+- LM_BR_V4 magic bytes; read_from dispatches V4 → V3 → V2 with into_v4()
+- FlashEntryCompactV3Serde mirror for backward read
+- 22 FlashEntry construction sites swept for new fields
+- Validated on real v9 production snapshot (549 MB, 9,980 entries):
+  0 field drifts across V3→V4 round-trip; +0.24% storage overhead
+
+Phase 2 (anatomy compute):
+- New src/anatomy.rs: coupling graph from per-head Q/O Frobenius,
+  Fiedler sensitivity, eigengap-k, Ng-Jordan-Weiss spectral clustering
+  with k-means++ init and n_init=10 restarts
+- Extended npd.rs::jacobi_eigh_dense to return eigenvectors (refactored
+  existing jacobi_eigs_dense to share inner impl)
+- New bin/compute_anatomy.rs: reads Metal checkpoint Q/O weights +
+  organism_state.json, writes AnatomySnapshot to {ckpt}/anatomy.bin
+- Bridge helpers: set_anatomy, current_anatomy, clear_anatomy,
+  restore_from_compact, save_to_compact
+
+Validation on v9 step_249999:
+| Quantity      | Python script | Rust port | sklearn KMeans++/n_init=10 |
+| λ_2           | 0.473362      | 0.473572  | —                          |
+| k (eigengap)  | 5             | 5         | 5                          |
+| Alive sizes   | [3,6,12,24,30]| [3,6,6,24,36] | [3,6,6,24,36]          |
+| inertia       | 47.09         | —         | 19.91                      |
+| ARI vs sklearn| —             | 1.0000    | —                          |
+
+KEY FINDING: scripts/v9_model_anatomy.py uses single-random-init k-means
+and gets stuck in a local optimum (47.09 vs global 19.91, 2.4× worse).
+Rust port + sklearn agree bit-for-bit (ARI=1.0) on the global optimum.
+HANDOFF_LM17_PER_CLUSTER_FLASH.md §1.3 table updated with corrected
+anatomy: L0 is its own cluster (24 alive), L5/L6 paired (was L5-only),
+L1/L2 paired (was L2-only + L1-only), reps differ on 2 of 5. Full
+narrative in journal/theory/2026-05-14-lm17-phase-1-2-implementation-and-python-oracle-bug.md.
+
+Tests: 419/419 lib + 16/16 persistence (5 new V4 round-trip incl.
+Bridge anatomy round-trip) + 3 anatomy unit + V3→V4 disk probe on real
+production data = all pass, 0 regressions.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

@@ -1,0 +1,37 @@
+tree d7a4b08550977b0d4a971aee2b7dcf99709e2897
+parent 7cdfd5e3c332ca27d84337ff20d794955f1b5531
+author Michael <m.sharpe@project89.org> 1783396750 -0700
+committer Michael <m.sharpe@project89.org> 1783396750 -0700
+
+bench: PHYSICS COMPLETION — coupling frequency SOLVED in-ISM, force sign ADJUDICATED, drive gap corrected, width measured, end-to-end coupling chain run (13-agent adversarially-verified arc)
+
+- FREQUENCY_PLAN + bench_calc_19: k=2pi/h RETIRED (no array-factor weight, -6..-19 dB at
+  1908.5 MHz). Drive wavevector = commanded phase gradient; W-point gradient at as-built
+  h=5.000 cm phase-matches at 923.967 MHz INSIDE Canada's 902-928 ISM window (zero mechanical
+  change; registers R=4/INT=369/FRAC=2402). 2f=1847.9 MHz auto-co-matched (any-gradient
+  theorem), enclosure-only. Canadian regulatory tables; f0+2f EIRP compliance tables;
+  X-gradient fallback. Guide v3.3 Secs 2.2/8/9.4 + changelog #36-38 updated to match.
+- T1_FORCE_SIGN_ADJUDICATION + bench_calc_20 (verifier CONFIRMED): depleted zone = energy
+  EXCESS +0.191 E0/bond, convention-FREE -> energy/Newtonian channel ATTRACTIVE (M_eff=+5.49 kg,
+  CC-conditional); model's K-metric geodesic channel REPULSIVE (canon harness 10/10 PASS);
+  measured sign = channel discriminator. Calc 17 "deficit->repulsive" + Calc TL extraction
+  premise WITHDRAWN; K<0 branch nonexistent under odd R0; per-channel sign table + prereg policy.
+- T2_RF_DRIVE_CALC + bench_calc_18: drive gap = 20-23 dB (NOT 30-8000x — mixed currencies;
+  102 uT = 0.83 uT / fill 8.2e-3); 1%-harmonic regime reachable at stock +5 dBm (x79);
+  per-node PA menu +20..+23 dBm ~$3K; multi-turn coils impossible at 924 MHz; in-plane
+  gradient rule (x6).
+- S2_RESONANCE_WIDTH + bench_sim_9b: response is broadband low-pass Q~0.8-1.2, tolerance
+  +/-25-40%, structure-limited; CLR slaving cuts BW ~40%; Sim 9 flat-response artifact confirmed.
+- S3_DOUBLING_MAP + bench_calc_16b: K_2f = 0.9455 A^2 exact quadratic, no threshold; lattice
+  dilution x0.197; linear 1f channel dominates small-signal by x8.6e11.
+- SIM12_END_TO_END_COUPLING + bench_sim_12: corpus chi-chain vs energy closure disagree ~19
+  orders for a driven zone (energy-closed ceiling 1.7e-11 rad @0 dBm vs corpus 0.056 rad);
+  both branches carried with per-configuration eta_c bounds; branch split = falsifiable
+  discriminant. DP1 verdict table.
+- SPECULATIVE_HORIZONS_INTERNAL: founders' 4-tier capability ladder (guaranteed -> sci-fi
+  with explicit miracle counts), all numbers computed (hover-1kg = 4.9 km sphere / 3.2e35 J).
+- All six physics packages adversarially verified (1 CONFIRMED, 5 MODIFIED); verifier
+  corrections applied incl. two code fixes (SIM12 x40 energy-closure factor; S3 linear-channel
+  extrapolation) with JSONs regenerated. MASTER_RESULTS completion banner; INDEX updated.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
