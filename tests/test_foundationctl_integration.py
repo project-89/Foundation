@@ -173,6 +173,8 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             "git",
             "add",
             "program/living_mind/work_registry.schema.json",
+            "program/living_mind/intake.json",
+            "program/living_mind/intake.schema.json",
             expect=0,
         )
         run(repo, "git", "commit", "-m", "fixture: bind empty Living Mind ledgers", expect=0)
