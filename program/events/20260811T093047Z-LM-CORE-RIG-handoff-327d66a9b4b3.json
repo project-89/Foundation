@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T09:30:47.970502Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "a644497fccabe7eb8d675e484f954f7f4f7c9107",
+  "content_sha256": "327d66a9b4b3bf997c86a3ebef0f37514fa96870d43eff31c6a5c7555c9168f1",
+  "id": "20260811T093047Z-LM-CORE-RIG-handoff-327d66a9b4b3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Run exact final validation and fast-forward this descendant to clean main; do not launch full science."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T093037Z-codex-sol-ba149d77",
+    "status": "complete",
+    "summary": "Regenerated all program and Living Mind views after the stale-context repair handoff.",
+    "validation": [
+      "foundationctl handoff --render-generated completed under a lease covering all four generated views."
+    ]
+  },
+  "schema_version": 1
+}
