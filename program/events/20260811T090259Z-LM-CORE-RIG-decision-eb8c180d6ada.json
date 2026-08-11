@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-11T09:02:59.345281Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "1effb46a45a52734d922b8696e29705b6691ddc9",
+  "content_sha256": "eb8c180d6adacfb01854075a8608ac1e4abdb03c0d2487f3538a88bcb202efc0",
+  "id": "20260811T090259Z-LM-CORE-RIG-decision-eb8c180d6ada",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "1effb46a45a52734d922b8696e29705b6691ddc9",
+    "claim_id": "20260811T090242Z-LMWORK-0022-d76b5ee1",
+    "context_sha256": "5fb5c26c579299af70bcc776501c145a9290fbbbb011ea8bb771629a95e230ec",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "submit-formal-checker-v3-exact-head-20260811",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "builder",
+    "session": "20260811T090154Z-codex-retention-builder-v1-4-94ee8288",
+    "summary": "Exact authority descendant contains the reviewed disabled formal checker: fresh-first physical olean provenance, checker-owned counted axiom collection, streaming diagnostic bounds, final result bound, and explicit non-authority/OS-boundary freeze.",
+    "work_id": "LMWORK-0022",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}

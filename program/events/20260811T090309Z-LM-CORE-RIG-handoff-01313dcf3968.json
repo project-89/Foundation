@@ -1,0 +1,29 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-11T09:03:09.723943Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "1effb46a45a52734d922b8696e29705b6691ddc9",
+  "content_sha256": "01313dcf39683c09bad082c7881dbb2f2d5adb739a300363cd1944566d10393c",
+  "id": "20260811T090309Z-LM-CORE-RIG-handoff-01313dcf3968",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260811T090259Z-LM-CORE-RIG-decision-eb8c180d6ada.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh software referee binds the committed submit_living_mind_work event and exact reviewed descendant; adjudicator may complete only after PASS."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260811T090154Z-codex-retention-builder-v1-4-94ee8288",
+    "status": "complete",
+    "summary": "Submitted LMWORK-0022 from exact authority 1effb46 with no code drift after independent PASS on checker commit 772178d.",
+    "validation": [
+      "Strict 30/19/526/18/263; focused 54/54; foundationctl 95/95; lm_core 264/264; MCP 1/1; independent checker review PASS."
+    ]
+  },
+  "schema_version": 1
+}
