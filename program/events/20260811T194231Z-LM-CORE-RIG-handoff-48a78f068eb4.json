@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T19:42:31.564585Z",
+  "branch": "codex/lmformal-pas-v1-2026-08-11",
+  "commit": "1182d15f65db16626a90181a4f298caa3337c57e",
+  "content_sha256": "48a78f068eb489f87985de02fdb4f8e5db578d69373496399cf6daba33eecdb4",
+  "id": "20260811T194231Z-LM-CORE-RIG-handoff-48a78f068eb4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260811T194101Z-LM-CORE-RIG-referee-4f0232d5ade9.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Fresh evidence adjudicator may move LMFORMAL-0001 to complete at the exact review-introduction commit; later convergence may integrate the reviewed node."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T193859Z-fresh-lm-core-software-referee-5a1398ae",
+    "status": "complete",
+    "summary": "Fresh independent PAS formal-bridge review PASS: exact source custody, theorem statements, compile, blessed axiom basis, and mutation tests verified; no science or integration performed.",
+    "validation": [
+      "PASS report 1182d15f; referee event 20260811T194101Z-LM-CORE-RIG-referee-4f0232d5ade9"
+    ]
+  },
+  "schema_version": 1
+}
