@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T23:42:52.000170Z",
+  "branch": "codex/lm-grounded-symbol-v11-register-2026-08-11",
+  "commit": "b0829f6ae4a831dd23950eeb85a6ccdde806ec2a",
+  "content_sha256": "e0ca23925670ac80ff9d082fb477311fe94f7aee589ad1d01945c2e25d84b658",
+  "id": "20260811T234252Z-LM-CORE-RIG-handoff-e0ca23925670",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260811T234246Z-LM-CORE-RIG-decision-8af75b4db38d.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely fresh diff-focused reviewer must attack the exact N4 law, N2 total map, and five-row semantic-diff boundary before any implementation work is registered."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T233842Z-codex-sol-cfc391b0",
+    "status": "complete",
+    "summary": "Authored and submitted the one-file grounded-symbol v1.1 null-law amendment at b0829f6. N4 now has an exact iid 32-bit law; N2 is a deterministic byte-complement ablation with no probability claim. No construction or execution occurred.",
+    "validation": [
+      "v1 and FATAL review hashes preserved; source-only commit precedes submission; credit=false; queue=submitted."
+    ]
+  },
+  "schema_version": 1
+}
