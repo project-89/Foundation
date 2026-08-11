@@ -10,6 +10,11 @@ Lean ledger, their canonical copies move here.
 
 ## Canonical documents
 
+- **`HERMES_PSYCHE_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md`** —
+  non-authoritative implementation design for the person-scoped Psyche layer,
+  Hermes coordination layer, and Foundation court. Its rollout/status prose is
+  advisory; Git objects and Foundation machine records remain authoritative.
+
 - **`COHERENCE_FIRST_FOUNDATION.md`** — the axiomatic spine: the two primitives,
   the generator (self-interference), the substrate axioms, the one proven law
   (coherence ascent), the escalation grid, the constant-to-rung map, the

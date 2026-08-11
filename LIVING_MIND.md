@@ -7,6 +7,13 @@ them, the machine record wins and the prose is stale.
 
 ## Command center
 
+The institutional boundary and staged rollout are specified in the
+non-authoritative
+[`Hermes–Psyche–Foundation Research Collective design`](docs/HERMES_PSYCHE_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md).
+It is an implementation brief, not a second ledger: Psyche may preserve
+person-scoped meaning, Hermes may coordinate attempts, and Foundation alone
+owns research identity, review, credit, and integration truth.
+
 Research is intentionally paused while the provider-neutral command-center MVP
 is stabilized. Durable questions, dependencies, scopes, stop conditions, and
 registered commands live in

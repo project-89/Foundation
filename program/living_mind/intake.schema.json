@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/living-mind-intake.schema.json",
+  "title": "Creditless Living Mind intake registry",
+  "type": "object",
+  "required": ["$schema", "schema_version", "id", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "const": "intake.schema.json" },
+    "schema_version": { "const": 1 },
+    "id": { "const": "LM-INTAKE-REGISTRY" },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/record" }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "gitObject": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+    },
+    "sourceSpan": {
+      "type": "object",
+      "required": ["byte_start", "byte_end", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "byte_start": { "type": "integer", "minimum": 0 },
+        "byte_end": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "required": ["organ_ids", "rung_ids", "claim_ids", "formal_declarations", "work_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "organ_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "rung_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "claim_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "formal_declarations": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "work_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^LM(?:EXP|FORMAL|WORK)-[0-9]{4}$" } }
+      }
+    },
+    "relations": {
+      "type": "object",
+      "required": ["duplicate_of", "contradicts"],
+      "additionalProperties": false,
+      "properties": {
+        "duplicate_of": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^LMINTAKE-[0-9]{4}(?:-A[0-9]{2})?$" } },
+        "contradicts": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^LMINTAKE-[0-9]{4}(?:-A[0-9]{2})?$" } }
+      }
+    },
+    "atom": {
+      "type": "object",
+      "required": ["id", "kind", "text", "source_spans", "mapping_suggestions", "relations"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^LMINTAKE-[0-9]{4}-A[0-9]{2}$" },
+        "kind": {
+          "enum": [
+            "observation",
+            "hypothesis",
+            "design_proposal",
+            "formalization_proposal",
+            "control",
+            "risk",
+            "duplicate",
+            "contradiction",
+            "negative_scope"
+          ]
+        },
+        "text": { "type": "string", "minLength": 1, "maxLength": 16384 },
+        "source_spans": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceSpan" } },
+        "mapping_suggestions": { "$ref": "#/$defs/mapping" },
+        "relations": { "$ref": "#/$defs/relations" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["repository", "commit", "tree", "path", "git_blob_oid", "sha256", "bytes", "provenance_label"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": { "const": "FOUNDATION" },
+        "commit": { "$ref": "#/$defs/gitObject" },
+        "tree": { "$ref": "#/$defs/gitObject" },
+        "path": { "$ref": "#/$defs/relativePath" },
+        "git_blob_oid": { "$ref": "#/$defs/gitObject" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer", "minimum": 1, "maximum": 16777216 },
+        "provenance_label": { "enum": ["user_supplied", "agent_observation", "external_source", "historical_import"] }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "recorded_at",
+        "recorded_by",
+        "source",
+        "authority",
+        "credit",
+        "action_authorized",
+        "execution_authorized",
+        "status",
+        "summary",
+        "atoms",
+        "supplied_answer_risks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^LMINTAKE-[0-9]{4}$" },
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "recorded_by": {
+          "type": "object",
+          "required": ["actor", "session", "work_id", "claim_id", "execution_id"],
+          "additionalProperties": false,
+          "properties": {
+            "actor": { "type": "string", "minLength": 1 },
+            "session": { "type": "string", "minLength": 1 },
+            "work_id": { "type": "string", "pattern": "^LM(?:EXP|FORMAL|WORK)-[0-9]{4}$" },
+            "claim_id": { "type": "string", "minLength": 1 },
+            "execution_id": { "type": "string", "minLength": 1 }
+          }
+        },
+        "source": { "$ref": "#/$defs/source" },
+        "authority": { "const": "user_supplied_unadjudicated" },
+        "credit": { "const": false },
+        "action_authorized": { "const": false },
+        "execution_authorized": { "const": false },
+        "status": { "const": "queued_for_human_scoping" },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 32768 },
+        "atoms": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/atom" } },
+        "supplied_answer_risks": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 4096 } }
+      }
+    }
+  }
+}
