@@ -1446,6 +1446,100 @@ class ProgramValidationTests(unittest.TestCase):
             },
         )
 
+    def test_authority_stale_claim_can_be_abandoned_without_repository_mutation(self):
+        context = self._living_mind_command_context_fixture()
+        work = CTL.living_mind_work_index(context["living_mind_work_registry"])[
+            "LMWORK-0010"
+        ]
+        session_id = "session-one"
+        execution_id = "execution-one"
+        idempotency_key = "claim-one"
+        started_at = "2026-08-11T00:00:00Z"
+        claim_id = (
+            "20260811T000000Z-LMWORK-0010-"
+            + hashlib.sha256(
+                (session_id + execution_id + idempotency_key).encode()
+            ).hexdigest()[:8]
+        )
+        session = {
+            "id": session_id,
+            "actor": "integrator",
+            "provider": "openai",
+            "model": "test-model",
+            "role": "integrator",
+        }
+        claim = {
+            "schema_version": 1,
+            "id": claim_id,
+            "work_id": work["id"],
+            "question_key": work["question_key"],
+            "session_id": session_id,
+            "actor": session["actor"],
+            "provider": session["provider"],
+            "model": session["model"],
+            "packet": work["packet_id"],
+            "concurrency_group": work["concurrency_group"],
+            "resource_class": work["resource_class"],
+            "worker_write_scope": CTL.living_mind_worker_write_scope(work),
+            "authority_commit": "1" * 40,
+            "authority_tree": "2" * 40,
+            "registry_sha256": "3" * 64,
+            "context_sha256": "4" * 64,
+            "idempotency_key": idempotency_key,
+            "execution_id": execution_id,
+            "started_at": started_at,
+            "expires_at": "2099-08-11T00:00:00Z",
+            "status": "active",
+        }
+        current_commit = "5" * 40
+        current_tree = "6" * 40
+        current_registry = "7" * 64
+        summary = "authority moved before any registered mutation"
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            claims = home / "work_claims"
+            claims.mkdir()
+            claim_path = claims / f"{claim_id}.json"
+            claim_path.write_text(CTL.stable_json(claim), encoding="utf-8")
+
+            def fake_git(*parts, **_kwargs):
+                if parts == ("rev-parse", "HEAD"):
+                    return current_commit
+                if parts == ("rev-parse", "HEAD^{tree}"):
+                    return current_tree
+                raise AssertionError(parts)
+
+            with (
+                mock.patch.object(CTL, "coord_home", return_value=home),
+                mock.patch.object(
+                    CTL,
+                    "authorize_session",
+                    return_value=(home / "session.json", session),
+                ),
+                mock.patch.object(CTL, "running_claim_operations", return_value=[]),
+                mock.patch.object(CTL, "run_git", side_effect=fake_git),
+                mock.patch.object(CTL, "sha256_file", return_value=current_registry),
+            ):
+                response = CTL.abandon_stale_living_mind_claim(
+                    context, claim_id, session_id, execution_id, summary
+                )
+                repeated = CTL.abandon_stale_living_mind_claim(
+                    context, claim_id, session_id, execution_id, summary
+                )
+            closed = CTL.read_json(claim_path)
+        self.assertEqual(response, repeated)
+        self.assertFalse(response["repository_mutated"])
+        self.assertEqual(response["queue_state"], "ready")
+        self.assertEqual(
+            response["stale_fields"],
+            ["authority_commit", "authority_tree", "registry_sha256"],
+        )
+        self.assertEqual(closed["status"], "blocked")
+        self.assertEqual(
+            closed["abandonment"]["authority"],
+            "coordination_bus_only_no_repository_event",
+        )
+
     def test_batch_registration_is_bounded_atomic_and_emits_per_record_receipts(self):
         registry = CTL.read_json(CTL.LM_WORK_REGISTRY_PATH)
         registrar = CTL.living_mind_work_index(registry)["LMWORK-0010"]

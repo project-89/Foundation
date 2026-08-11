@@ -9620,6 +9620,135 @@ def release_living_mind_work(
         return response
 
 
+def abandon_stale_living_mind_claim(
+    context: dict[str, Any],
+    claim_id: str,
+    session_id: str,
+    execution_id: str,
+    summary: str,
+) -> dict[str, Any]:
+    """Close only an authority-stale ephemeral claim without touching the court.
+
+    Normal release writes a durable decision and moves the work queue.  That is
+    intentionally impossible after the claim's authority HEAD moves.  This
+    recovery seam frees only the coordination-bus lease, leaves the registered
+    work ready, and is available only when the exact claim is already stale.
+    """
+    execution_id = validate_execution_id(execution_id)
+    if not isinstance(summary, str) or not summary.strip():
+        raise ProgramError("stale-claim abandonment requires a nonblank summary")
+    if len(summary.encode("utf-8")) > 8192:
+        raise ProgramError("stale-claim abandonment summary exceeds 8192 UTF-8 bytes")
+    summary = summary.strip()
+    home = coord_home()
+    with bus_lock(home):
+        claim_path = home / "work_claims" / f"{safe_name(claim_id)}.json"
+        if not claim_path.exists():
+            raise ProgramError(f"unknown work claim {claim_id}")
+        claim = validate_work_claim(read_json(claim_path), claim_path)
+        prior = claim.get("abandonment")
+        if claim.get("status") != "active":
+            if (
+                claim.get("status") == "blocked"
+                and isinstance(prior, dict)
+                and prior.get("session_id") == session_id
+                and prior.get("execution_id") == execution_id
+                and prior.get("summary") == summary
+            ):
+                return {
+                    "claim_id": claim_id,
+                    "status": "blocked",
+                    "work_id": claim.get("work_id"),
+                    "queue_state": "ready",
+                    "stale_fields": prior.get("stale_fields", []),
+                    "repository_mutated": False,
+                }
+            raise ProgramError(f"work claim {claim_id} is not active")
+        if claim.get("id") != claim_id or claim_path.stem != claim_id:
+            raise ProgramError("work claim identity does not match its coordination-bus path")
+        if claim.get("session_id") != session_id:
+            raise ProgramError("work claim belongs to a different session")
+        if claim.get("execution_id") != execution_id:
+            raise ProgramError("work claim belongs to a different scheduler execution")
+        if parse_time(claim["expires_at"]) <= utc_now():
+            raise ProgramError("work claim has expired; ordinary expiry reaping applies")
+        work = living_mind_work_index(context["living_mind_work_registry"]).get(
+            claim.get("work_id")
+        )
+        if work is None or work.get("queue_state") != "ready":
+            raise ProgramError("stale claim no longer names a ready registered work item")
+        for claim_field, work_field in (
+            ("question_key", "question_key"),
+            ("packet", "packet_id"),
+            ("concurrency_group", "concurrency_group"),
+            ("resource_class", "resource_class"),
+        ):
+            if claim.get(claim_field) != work.get(work_field):
+                raise ProgramError("stale claim no longer matches the work registry")
+        if claim.get("worker_write_scope") != living_mind_worker_write_scope(work):
+            raise ProgramError("stale claim worker scope no longer matches the registry")
+        _session_path, session = authorize_session(
+            home,
+            session_id,
+            work["packet_id"],
+            set(work.get("claim_roles", [])),
+            require_write=True,
+        )
+        if any(
+            claim.get(field) != session.get(field)
+            for field in ("actor", "provider", "model")
+        ):
+            raise ProgramError("stale claim identity no longer matches its owning session")
+        expected_claim_id = (
+            f"{parse_time(claim['started_at']).strftime('%Y%m%dT%H%M%SZ')}-"
+            f"{safe_name(work['id'])}-"
+            f"{hashlib.sha256((session_id + execution_id + claim['idempotency_key']).encode()).hexdigest()[:8]}"
+        )
+        if claim_id != expected_claim_id:
+            raise ProgramError("stale claim id does not derive from its frozen identity")
+        unfinished = running_claim_operations(home, claim_id)
+        if unfinished:
+            raise ProgramError(
+                "stale work claim has an unfinished mutation requiring reconciliation: "
+                + ", ".join(path.name for path in unfinished)
+            )
+        current = {
+            "authority_commit": run_git("rev-parse", "HEAD"),
+            "authority_tree": run_git("rev-parse", "HEAD^{tree}"),
+            "registry_sha256": sha256_file(LM_WORK_REGISTRY_PATH),
+        }
+        stale_fields = sorted(
+            field for field, value in current.items() if claim.get(field) != value
+        )
+        if not stale_fields:
+            raise ProgramError(
+                "claim authority is current; use lm-release for a durable queue transition"
+            )
+        ended_at = iso_now()
+        claim["status"] = "blocked"
+        claim["summary"] = summary
+        claim["ended_at"] = ended_at
+        claim["abandonment"] = {
+            "authority": "coordination_bus_only_no_repository_event",
+            "session_id": session_id,
+            "execution_id": execution_id,
+            "summary": summary,
+            "stale_fields": stale_fields,
+            "observed_at": ended_at,
+            "observed_authority": current,
+            "repository_mutated": False,
+        }
+        atomic_write(claim_path, stable_json(claim))
+        return {
+            "claim_id": claim_id,
+            "status": "blocked",
+            "work_id": work["id"],
+            "queue_state": "ready",
+            "stale_fields": stale_fields,
+            "repository_mutated": False,
+        }
+
+
 def living_mind_source_read(
     context: dict[str, Any],
     claim_id: str,
@@ -10623,6 +10752,19 @@ def cmd_lm_release(args: argparse.Namespace) -> int:
         args.status,
         args.summary,
         args.idempotency_key,
+    )
+    print(stable_json(response), end="")
+    return 0
+
+
+def cmd_lm_claim_abandon(args: argparse.Namespace) -> int:
+    context = validated_living_mind_command_context()
+    response = abandon_stale_living_mind_claim(
+        context,
+        args.claim,
+        args.session,
+        args.execution_id,
+        args.summary,
     )
     print(stable_json(response), end="")
     return 0
@@ -12388,6 +12530,16 @@ def build_parser() -> argparse.ArgumentParser:
     lm_release.add_argument("--summary", required=True)
     lm_release.add_argument("--idempotency-key", required=True)
     lm_release.set_defaults(func=cmd_lm_release)
+
+    lm_abandon = sub.add_parser(
+        "lm-claim-abandon",
+        help="close an authority-stale ephemeral claim without changing repository state",
+    )
+    lm_abandon.add_argument("--claim", required=True)
+    lm_abandon.add_argument("--session", required=True)
+    lm_abandon.add_argument("--execution-id", required=True)
+    lm_abandon.add_argument("--summary", required=True)
+    lm_abandon.set_defaults(func=cmd_lm_claim_abandon)
 
     lm_operations = sub.add_parser(
         "lm-operation-list",
