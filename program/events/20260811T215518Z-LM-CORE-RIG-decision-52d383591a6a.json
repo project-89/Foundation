@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T21:55:18.475368Z",
+  "branch": "codex/lm-k-localization-adjudication-2026-08-11",
+  "commit": "95e5a94218ae0f9cf3ba6ca8e44d04c1b7e7569f",
+  "content_sha256": "52d383591a6af5ee9cd69d00e1827aff5e893a30472ddfc6759fe9b690c67e31",
+  "id": "20260811T215518Z-LM-CORE-RIG-decision-52d383591a6a",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh work-bound software PASS establishes that the exact submitted K write/read localization v1.1 preregistration satisfies its creditless design requirements. Mark design work complete without activating dependents or granting experiment, evidence, integration, capability, or rung credit.",
+    "review_event_content_sha256": "b3b8dda0f5480cf14ee16e90b1dfde55da5bcd2a6f1757bdec41158b7dea5062",
+    "review_event_id": "20260811T215039Z-LM-CORE-RIG-referee-b3b8dda0f548",
+    "reviewed_commit": "e9942fce6fb33fed57ecffde9afa920cf611d562",
+    "reviewed_tree": "67193600c83ad2f4978219782eaf3fc32c917730",
+    "role": "adjudicator",
+    "session": "20260811T215503Z-fresh-lm-core-evidence-adjudicator-302a053c",
+    "submission_event_id": "20260811T211559Z-LM-CORE-RIG-decision-67adb28571a8",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0012"
+  },
+  "schema_version": 1
+}
