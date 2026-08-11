@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T22:25:13.133934Z",
+  "branch": "main",
+  "commit": "6cb6f9fa0160a04fbd9c72d0d864c6f6dcf5dc26",
+  "content_sha256": "8904ed5dffc8c5aa5bad9463564b2c26101fd8d223d3766130cb7484b5ce1fd4",
+  "id": "20260811T222513Z-LM-CORE-RIG-handoff-8904ed5dffc8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Batch-register the reviewed LMFORMAL-0005, LMWORK-0024, and LMWORK-0025 successor records; launch design/formal work only, no science execution."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260811T222452Z-codex-sol-d876decc",
+    "status": "complete",
+    "summary": "Added exactly Foundation/Rung0_Substrate/GroundedSymbolContract.lean to LM-CORE-RIG write scope. No theorem, experiment, status, or credit mutation.",
+    "validation": [
+      "foundationctl check --strict PASS; one-path packet diff committed on canonical main."
+    ]
+  },
+  "schema_version": 1
+}
