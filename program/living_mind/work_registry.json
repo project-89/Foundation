@@ -1318,6 +1318,201 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A content-bound intake recorder and worker-facing MCP tool can append typed user-supplied, unadjudicated records with authority=user_supplied_unadjudicated, credit=false, and action_authorized=false, without creating evidence, executable work, or claim authority."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "An intake record is scientific evidence, a verified fact, an accepted design, a claim or rung transition, or permission to execute work.",
+        "The intake command or MCP tool may infer identity or authority from caller prose, silently create a work item, or expose a run, review, adjudication, evidence, or promotion surface.",
+        "Atomization, mapping, duplicate detection, contradiction flags, or generated views establish that any incoming statement is true."
+      ],
+      "handoff_requirements": [
+        "Deliver the versioned intake source, registry, and schema with authority=user_supplied_unadjudicated, credit=false, and action_authorized=false structurally fixed and the original bytes, spans, SHA-256, and provenance replayable.",
+        "Wire exactly one narrow foundationctl intake command through the MCP server static manifest, both trusted launchers, both client configurations, and the real handshake without exposing caller-controlled identity or any execution surface.",
+        "Add focused unit, integration, handshake, escalation, duplicate, contradiction, source-span, missing-byte, and path-normalization regressions; regenerate all four program views and pass only the registered read-only checks.",
+        "Obtain a fresh adversarial software review before any later registrar may convert an intake atom into separate executable work; preserve declined and superseded atoms."
+      ],
+      "id": "LMWORK-0014",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:INTAKE_RECORDER_V2",
+      "queue_state": "ready",
+      "read_scope": [
+        "AGENT.md",
+        "LIVING_MIND.md",
+        "ci/check.sh",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/intake",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "generated",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/events",
+        "program/living_mind",
+        "program/packets/LM-CORE-RIG.json",
+        "tests"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "Any intake path can grant credit, authorize action, launch a command, create scientific evidence or executable work, adjudicate, promote, or mutate a claim or rung.",
+        "Original source bytes, byte count, SHA-256, provenance label, source spans, atom identity, negative scope, or append-only history cannot be replayed exactly.",
+        "The foundationctl, MCP manifest, launcher allowlists, client configurations, and handshake disagree about the intake tool name, arguments, annotations, or authority boundary.",
+        "A worker can supply actor, provider, packet, session, work, claim, authority commit, credit, or action authorization through the intake surface."
+      ],
+      "title": "Creditless Living Mind intake recorder and MCP surface v2",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "ci/check.sh",
+        "experiments/lm_core/command_center/README.md",
+        "experiments/lm_core/command_center/claude-client-config.example.json",
+        "experiments/lm_core/command_center/client-config.example.toml",
+        "experiments/lm_core/command_center/handshake_test.py",
+        "experiments/lm_core/command_center/mcp_server.py",
+        "experiments/lm_core/command_center/trusted_claude_launcher.py",
+        "experiments/lm_core/command_center/trusted_launcher.py",
+        "experiments/lm_core/intake",
+        "experiments/lm_core/tests/test_intake.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/intake.json",
+        "program/living_mind/intake.schema.json",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "A creditless formal-candidate seal and checker can bind exact candidate source, authority commit and tree, toolchain and checker identities, bounded diagnostics, and a non-promoting check result without granting theorem, claim, rung, evidence, integration, or scientific credit."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "builder",
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "A sealed formal candidate or successful checker result is a theorem, proof receipt, scientific result, accepted formalization, claim transition, rung closure, or permission to integrate.",
+        "The worker-facing MCP process may execute Lean, choose an unregistered command, supply identity or authority, mutate candidate source, or bypass the trusted executor and bounded-output contract.",
+        "A checker may trust live worktree bytes, ambient PATH, mutable toolchain state, caller-reported success, or an unbound transcript."
+      ],
+      "handoff_requirements": [
+        "Deliver a versioned formal-candidate registry and schema plus a foundationctl seal/check command that binds exact candidate blobs, commit, tree, checker, toolchain, argv, inputs, bounded outputs, exit status, and receipt digests with credit=false and promotion=false.",
+        "Expose only request sealing and receipt retrieval through the MCP manifest; update both trusted launchers, both client configurations, the handshake, and documentation while keeping execution in the trusted supervisor and excluding all scientific commands.",
+        "Add executor lifecycle and containment regressions plus foundationctl unit and real MCP integration tests for stale HEAD, source drift, toolchain drift, forged success, timeout, output flood, malformed receipt, replay, and attempted credit or theorem escalation.",
+        "Regenerate all four program views and obtain a fresh adversarial software review; formal or scientific promotion must remain a separate later event with independent authority."
+      ],
+      "id": "LMWORK-0015",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:FORMAL_CANDIDATE_SEAL_CHECKER_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "AGENT.md",
+        "AXIOM_ALLOWLIST.txt",
+        "Foundation",
+        "Foundation.lean",
+        "LIVING_MIND.md",
+        "Tools",
+        "ci/check.sh",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/formalization",
+        "experiments/lm_core/reconciliation/formal_map",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "generated",
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain",
+        "program/claims",
+        "program/events",
+        "program/living_mind",
+        "program/packets/LM-CORE-RIG.json",
+        "tests"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "Any formal-candidate path grants theorem, claim, rung, evidence, integration, or scientific credit, or promotes a candidate without a separate review and adjudication event.",
+        "The sealed authority commit, tree, source blob set, toolchain, checker, argv, inputs, outputs, exit status, or full receipt cannot be reproduced byte-for-byte.",
+        "The MCP process can execute the checker directly, select a command, supply identity or authority, or reach a host path outside the sealed request and trusted-executor contract.",
+        "Timeout, output flood, helper failure, daemon ambiguity, cleanup failure, malformed metadata, replay, or HEAD/source drift can produce a successful or promoting receipt."
+      ],
+      "title": "Creditless formal-candidate seal and checker",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "ci/check.sh",
+        "experiments/lm_core/command_center/README.md",
+        "experiments/lm_core/command_center/claude-client-config.example.json",
+        "experiments/lm_core/command_center/client-config.example.toml",
+        "experiments/lm_core/command_center/handshake_test.py",
+        "experiments/lm_core/command_center/mcp_server.py",
+        "experiments/lm_core/command_center/trusted_claude_launcher.py",
+        "experiments/lm_core/command_center/trusted_executor.py",
+        "experiments/lm_core/command_center/trusted_launcher.py",
+        "experiments/lm_core/formalization",
+        "experiments/lm_core/reconciliation/formal_map",
+        "experiments/lm_core/tests/test_formal_candidate.py",
+        "experiments/lm_core/tests/test_trusted_executor.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/formal_candidates.json",
+        "program/living_mind/formal_candidates.schema.json",
+        "program/living_mind/work_registry.json",
+        "program/living_mind/work_registry.schema.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
     }
   ]
 }
