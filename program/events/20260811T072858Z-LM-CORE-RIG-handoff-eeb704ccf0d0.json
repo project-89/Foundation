@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T07:28:58.292477Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "549c7aa396813d96835469b8f7b8aa9b668c7a64",
+  "content_sha256": "eeb704ccf0d0e1365cd12dc8140d0e7c8043c9801b3bea8c3ff6925eef61bcda",
+  "id": "20260811T072858Z-LM-CORE-RIG-handoff-eeb704ccf0d0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Register and build one versioned repair covering all three formal-seal findings plus trusted-executor clean-main and broker-publication enforcement."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T072827Z-fresh-lm-core-evidence-adjudicator-8fa0312f",
+    "status": "complete",
+    "summary": "LMWORK-0015 adjudicated blocked on exact current-HEAD FATAL event 20260811T072806Z-LM-CORE-RIG-referee-29fc1ea7ea83. No credit or promotion; v1 preserved.",
+    "validation": [
+      "Exact review-introduction HEAD, clean worktree, role separation, and review binding enforced."
+    ]
+  },
+  "schema_version": 1
+}
