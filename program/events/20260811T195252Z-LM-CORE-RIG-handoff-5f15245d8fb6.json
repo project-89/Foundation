@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T19:52:52.540921Z",
+  "branch": "codex/lmformal-fiedler-v1-2026-08-11",
+  "commit": "a2599a74ad3f4382cea318936dae8d4b1483f03a",
+  "content_sha256": "5f15245d8fb63be492bc02b6df2d8dbcd429fdd97663794b8b7172ee71a4069d",
+  "id": "20260811T195252Z-LM-CORE-RIG-handoff-5f15245d8fb6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260811T195246Z-LM-CORE-RIG-referee-320b7134bba4.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh evidence adjudicator may complete LMFORMAL-0002 at this exact review-introduction commit; convergence remains separate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T195212Z-fresh-lm-core-software-referee-68fdfb26",
+    "status": "complete",
+    "summary": "Fresh independent review PASS for LMFORMAL-0002. Exact theorem scope, compile, blessed axioms, and hostile mutations verified; no capability credit or integration.",
+    "validation": [
+      "report a2599a7 SHA-256 32058015940ef8cd13a0e3f3a9dd842b99f8fa38b3c14506dc91c1378d315b93; referee event 20260811T195246Z-LM-CORE-RIG-referee-320b7134bba4"
+    ]
+  },
+  "schema_version": 1
+}
