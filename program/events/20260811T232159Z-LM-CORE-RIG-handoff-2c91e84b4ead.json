@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T23:21:59.697470Z",
+  "branch": "codex/lmformal-grounded-symbol-v1-2026-08-11",
+  "commit": "1bc339eed0dd22289f6f63ef704d91c4978092b1",
+  "content_sha256": "2c91e84b4ead8ea6835dab23eb354517894a3b7a7b7c4b1be5a8ed2071aa256e",
+  "id": "20260811T232159Z-LM-CORE-RIG-handoff-2c91e84b4ead",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commission a genuinely fresh FATAL-capable software referee on LMFORMAL-0005 and submission event 20260811T232138Z-LM-CORE-RIG-decision-570e78a15ed0. No Foundation.lean or generated-registry integration before PASS adjudication."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T231900Z-codex-sol-b05fce2f",
+    "status": "complete",
+    "summary": "Authored and submitted exact generic grounded-symbol formal contract. Source SHA-256 4260d36dd39b9c5a9c4af00700b050a2beb0e6654f9cb43e0276fe94002cbe4e; five headlines and five NodeMeta; exact compile and axiom checks pass; twelve weakening mutations fail.",
+    "validation": [
+      "One-file source commit 495da6fefef8f0b5713c9a1b47bcef7d955c92b4; direct compile RC=0; C1 Quot.sound, C2 propext, C3 propext, C4 blessed three, C5 none; 12/12 load-bearing mutants rejected."
+    ]
+  },
+  "schema_version": 1
+}
