@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T07:23:40.549346Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "39402a3829edf9419e03d55a67f5e5e6d076f121",
+  "content_sha256": "100ead7a5a54da4a9a4abbad9bb8b47e55406f51081405b2ad83c18ec9cb574d",
+  "id": "20260811T072340Z-LM-CORE-RIG-handoff-100ead7a5a54",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct adjudicator blocks LMWORK-0015 on the bound FATAL, then a fresh versioned repair item closes all three findings and the executor publication/main boundary before another fresh review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T072220Z-fresh-lm-core-software-referee-eda855b6",
+    "status": "complete",
+    "summary": "Independent FATAL review of LMWORK-0015 recorded at referee event 20260811T072327Z-LM-CORE-RIG-referee-0294e637059c. Three blockers are exact and repairable; defenses that passed remain preserved.",
+    "validation": [
+      "Report committed; reviewed submission event bound; no theorem, evidence, rung, integration, science, or promotion credit."
+    ]
+  },
+  "schema_version": 1
+}
