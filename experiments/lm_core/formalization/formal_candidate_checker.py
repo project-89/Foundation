@@ -12,8 +12,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -22,6 +24,7 @@ import tempfile
 DECLARATION_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_'.]*(?:\.[A-Za-z_][A-Za-z0-9_']*)+$")
 MODULE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*$")
 DEFINING_MODULE_SENTINEL = "FOUNDATION_DEFINING_MODULE"
+LAKE_EXECUTABLE = "/usr/local/bin/lake"
 
 
 def canonical_bytes(value: object) -> bytes:
@@ -63,13 +66,20 @@ def parse_axiom_allowlist(path: Path) -> set[str]:
     }
 
 
-def bounded_run(argv: list[str], *, stdout_limit: int, stderr_limit: int) -> subprocess.CompletedProcess[bytes]:
+def bounded_run(
+    argv: list[str],
+    *,
+    stdout_limit: int,
+    stderr_limit: int,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[bytes]:
     completed = subprocess.run(
         argv,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=False,
+        env=env,
     )
     if len(completed.stdout) > stdout_limit or len(completed.stderr) > stderr_limit:
         raise SystemExit("Lean diagnostic output exceeded the sealed request bounds")
@@ -78,6 +88,11 @@ def bounded_run(argv: list[str], *, stdout_limit: int, stderr_limit: int) -> sub
 
 def declaration_axioms(output: bytes, declaration: str) -> list[str]:
     text = output.decode("utf-8", errors="strict")
+    if re.search(
+        rf"'{re.escape(declaration)}'\s+does not depend on any axioms",
+        text,
+    ):
+        return []
     match = re.search(
         rf"'{re.escape(declaration)}'\s+depends on axioms:\s*\[(.*?)\]",
         text,
@@ -112,8 +127,8 @@ def main() -> int:
     request = json.loads(request_bytes.decode("utf-8"))
     if canonical_bytes(request) != request_bytes:
         raise SystemExit("candidate request is not canonical JSON")
-    if request.get("profile", {}).get("version") != 2:
-        raise SystemExit("candidate request does not bind formal checker profile v2")
+    if request.get("profile", {}).get("version") != 3:
+        raise SystemExit("candidate request does not bind formal checker profile v3")
     candidates = [checked_candidate(row["path"]) for row in request["candidate"]["sources"]]
     declarations = request["candidate"]["declarations"]
     if not declarations or any(not DECLARATION_RE.fullmatch(item) for item in declarations):
@@ -123,36 +138,22 @@ def main() -> int:
     # Their image digest and this source blob are bound by the outer request.
     stdout_limit = request["profile"]["max_stdout_bytes"]
     stderr_limit = request["profile"]["max_stderr_bytes"]
+    output_limit = request["profile"]["max_output_bytes"]
+    output_parent = args.output.resolve().parent
+    output_parent.mkdir(parents=True, exist_ok=True)
     diagnostics: list[dict[str, object]] = []
-    for candidate in candidates:
-        completed = bounded_run(
-            ["/usr/local/bin/lake", "env", "lean", "--json", candidate],
-            stdout_limit=stdout_limit,
-            stderr_limit=stderr_limit,
-        )
-        diagnostics.append({
-            "path": candidate,
-            "exit_status": completed.returncode,
-            "stdout_sha256": hashlib.sha256(completed.stdout).hexdigest(),
-            "stderr_sha256": hashlib.sha256(completed.stderr).hexdigest(),
-            "stdout_bytes": len(completed.stdout),
-            "stderr_bytes": len(completed.stderr),
-        })
-        if completed.returncode != 0 or b"uses 'sorry'" in completed.stdout + completed.stderr:
-            raise SystemExit(f"Lean candidate check failed for {candidate}")
-
-    allowlist = parse_axiom_allowlist(Path("AXIOM_ALLOWLIST.txt"))
-    declaration_diagnostics: list[dict[str, object]] = []
-    imports = "\n".join([
-        "import Lean",
-        *(f"import {lean_module(path)}" for path in candidates),
-    ])
     selected_modules: dict[str, str] = {}
     for candidate in candidates:
         module_name = lean_module(candidate)
         if module_name in selected_modules:
             raise SystemExit(f"multiple candidate sources map to Lean module {module_name}")
         selected_modules[module_name] = candidate
+    allowlist = parse_axiom_allowlist(Path("AXIOM_ALLOWLIST.txt"))
+    declaration_diagnostics: list[dict[str, object]] = []
+    imports = "\n".join([
+        "import Lean",
+        *(f"import {module_name}" for module_name in selected_modules),
+    ])
     module_probe = f'''\
 open Lean Elab Command
 
@@ -162,58 +163,132 @@ elab "#foundation_defining_module " n:ident : command => do
       logInfo m!"{DEFINING_MODULE_SENTINEL} {{n.getId}} {{moduleName}}"
   | none => throwError "Lean.findModuleOf? found no defining module for {{n.getId}}"
 '''
-    output_parent = args.output.resolve().parent
-    output_parent.mkdir(parents=True, exist_ok=True)
-    for declaration in declarations:
-        probe_text = (
-            f"{imports}\n\n{module_probe}\n"
-            f"#foundation_defining_module {declaration}\n"
-            f"#check {declaration}\n#print axioms {declaration}\n"
-        )
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            suffix=".lean",
-            prefix="formal-declaration-probe-",
-            dir=output_parent,
-            delete=False,
-        ) as probe_file:
-            probe_file.write(probe_text)
-            probe_path = Path(probe_file.name)
-        try:
+    module_outputs: dict[str, dict[str, object]] = {}
+    with tempfile.TemporaryDirectory(prefix="formal-olean-", dir=output_parent) as temporary:
+        olean_root = Path(temporary)
+        lean_env = os.environ.copy()
+        lean_env["LEAN_PATH"] = str(olean_root)
+        total_olean_bytes = 0
+        for module_name, candidate in selected_modules.items():
+            olean_relative = Path(*module_name.split(".")).with_suffix(".olean")
+            olean_path = olean_root / olean_relative
+            olean_path.parent.mkdir(parents=True, exist_ok=True)
             completed = bounded_run(
-                ["/usr/local/bin/lake", "env", "lean", str(probe_path)],
+                [
+                    LAKE_EXECUTABLE,
+                    "env",
+                    "lean",
+                    "--json",
+                    "-o",
+                    str(olean_path),
+                    candidate,
+                ],
                 stdout_limit=stdout_limit,
                 stderr_limit=stderr_limit,
+                env=lean_env,
             )
-        finally:
-            probe_path.unlink(missing_ok=True)
-        combined = completed.stdout + completed.stderr
-        if completed.returncode != 0 or b"uses 'sorry'" in combined:
-            raise SystemExit(f"Lean declaration check failed for {declaration}")
-        axioms = declaration_axioms(combined, declaration)
-        defining_module = declaration_defining_module(combined, declaration)
-        source_path = selected_modules.get(defining_module)
-        if source_path is None:
-            raise SystemExit(
-                f"Lean declaration {declaration} is defined by unselected module "
-                f"{defining_module}"
+            combined = completed.stdout + completed.stderr
+            if completed.returncode != 0 or b"uses 'sorry'" in combined:
+                raise SystemExit(f"Lean candidate check failed for {candidate}")
+            try:
+                olean_metadata = olean_path.lstat()
+            except OSError as exc:
+                raise SystemExit(f"Lean emitted no regular olean for {candidate}: {exc}") from exc
+            if olean_path.is_symlink() or not stat.S_ISREG(olean_metadata.st_mode):
+                raise SystemExit(f"Lean emitted no regular olean for {candidate}")
+            olean_bytes = olean_path.read_bytes()
+            total_olean_bytes += len(olean_bytes)
+            if total_olean_bytes > output_limit:
+                raise SystemExit("compiled olean tree exceeded the sealed output bound")
+            module_output = {
+                "path": candidate,
+                "defining_module": module_name,
+                "olean_path": olean_relative.as_posix(),
+                "olean_sha256": hashlib.sha256(olean_bytes).hexdigest(),
+                "olean_bytes": len(olean_bytes),
+                "exit_status": completed.returncode,
+                "stdout_sha256": hashlib.sha256(completed.stdout).hexdigest(),
+                "stderr_sha256": hashlib.sha256(completed.stderr).hexdigest(),
+                "stdout_bytes": len(completed.stdout),
+                "stderr_bytes": len(completed.stderr),
+            }
+            diagnostics.append(module_output)
+            module_outputs[module_name] = module_output
+            olean_path.chmod(0o400)
+
+        for declaration in declarations:
+            probe_text = (
+                f"{imports}\n\n{module_probe}\n"
+                f"#foundation_defining_module {declaration}\n"
+                f"#check {declaration}\n#print axioms {declaration}\n"
             )
-        forbidden_axioms = sorted(set(axioms) - allowlist)
-        if forbidden_axioms or "sorryAx" in axioms:
-            raise SystemExit(
-                f"Lean declaration {declaration} uses forbidden axioms: {forbidden_axioms}"
-            )
-        declaration_diagnostics.append({
-            "declaration": declaration,
-            "source_path": source_path,
-            "defining_module": defining_module,
-            "axioms": axioms,
-            "stdout_sha256": hashlib.sha256(completed.stdout).hexdigest(),
-            "stderr_sha256": hashlib.sha256(completed.stderr).hexdigest(),
-            "stdout_bytes": len(completed.stdout),
-            "stderr_bytes": len(completed.stderr),
-        })
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                suffix=".lean",
+                prefix="formal-declaration-probe-",
+                dir=output_parent,
+                delete=False,
+            ) as probe_file:
+                probe_file.write(probe_text)
+                probe_path = Path(probe_file.name)
+            try:
+                completed = bounded_run(
+                    [LAKE_EXECUTABLE, "env", "lean", str(probe_path)],
+                    stdout_limit=stdout_limit,
+                    stderr_limit=stderr_limit,
+                    env=lean_env,
+                )
+            finally:
+                probe_path.unlink(missing_ok=True)
+            combined = completed.stdout + completed.stderr
+            if completed.returncode != 0 or b"uses 'sorry'" in combined:
+                raise SystemExit(f"Lean declaration check failed for {declaration}")
+            axioms = declaration_axioms(combined, declaration)
+            defining_module = declaration_defining_module(combined, declaration)
+            source_path = selected_modules.get(defining_module)
+            if source_path is None:
+                raise SystemExit(
+                    f"Lean declaration {declaration} is defined by unselected module "
+                    f"{defining_module}"
+                )
+            forbidden_axioms = sorted(set(axioms) - allowlist)
+            if forbidden_axioms or "sorryAx" in axioms:
+                raise SystemExit(
+                    f"Lean declaration {declaration} uses forbidden axioms: {forbidden_axioms}"
+                )
+            declaration_diagnostics.append({
+                "declaration": declaration,
+                "source_path": source_path,
+                "defining_module": defining_module,
+                "olean_sha256": module_outputs[defining_module]["olean_sha256"],
+                "olean_bytes": module_outputs[defining_module]["olean_bytes"],
+                "axioms": axioms,
+                "stdout_sha256": hashlib.sha256(completed.stdout).hexdigest(),
+                "stderr_sha256": hashlib.sha256(completed.stderr).hexdigest(),
+                "stdout_bytes": len(completed.stdout),
+                "stderr_bytes": len(completed.stderr),
+            })
+
+        for module_name, module_output in module_outputs.items():
+            olean_path = olean_root / str(module_output["olean_path"])
+            try:
+                olean_metadata = olean_path.lstat()
+                observed_olean = olean_path.read_bytes()
+            except OSError as exc:
+                raise SystemExit(
+                    f"compiled olean changed during provenance checks for {module_name}: {exc}"
+                ) from exc
+            if (
+                olean_path.is_symlink()
+                or not stat.S_ISREG(olean_metadata.st_mode)
+                or len(observed_olean) != module_output["olean_bytes"]
+                or hashlib.sha256(observed_olean).hexdigest()
+                != module_output["olean_sha256"]
+            ):
+                raise SystemExit(
+                    f"compiled olean changed during provenance checks for {module_name}"
+                )
 
     result = {
         "schema_version": 1,

@@ -7,7 +7,9 @@ import hashlib
 import importlib.machinery
 import importlib.util
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -72,7 +74,7 @@ def request_fixture() -> dict[str, object]:
         },
         "profile": {
             "id": "LM-FORMAL-LEAN-V1",
-            "version": 2,
+            "version": 3,
             "checker_kind": "lean4_mathlib_candidate",
             "checker_image_status": "not_installed",
             "checker_image_digest": None,
@@ -230,13 +232,19 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
         manifest = root / "request.json"
         output = root / "result.json"
         manifest.write_bytes(CHECKER.canonical_bytes(request))
-        completed = [self._completed(), self._completed(declaration_output)]
+        completed = iter([self._completed(), self._completed(declaration_output)])
+        def fake_bounded_run(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[bytes]:
+            if "-o" in argv:
+                olean_path = Path(argv[argv.index("-o") + 1])
+                olean_path.parent.mkdir(parents=True, exist_ok=True)
+                olean_path.write_bytes(b"mock-olean")
+            return next(completed)
         argv = [
             "formal_candidate_checker.py",
             "--candidate-manifest", str(manifest),
             "--output", str(output),
         ]
-        with mock.patch.object(CHECKER, "bounded_run", side_effect=completed), mock.patch.object(
+        with mock.patch.object(CHECKER, "bounded_run", side_effect=fake_bounded_run), mock.patch.object(
             sys, "argv", argv
         ):
             try:
@@ -265,6 +273,8 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
             diagnostic["source_path"],
             "Foundation/Rung0_Substrate/Candidate.lean",
         )
+        self.assertEqual(diagnostic["olean_sha256"], hashlib.sha256(b"mock-olean").hexdigest())
+        self.assertEqual(diagnostic["olean_bytes"], len(b"mock-olean"))
 
     def test_checker_rejects_transitively_imported_declaration(self) -> None:
         request = request_fixture()
@@ -287,12 +297,94 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
                 "formal_candidate_checker.py",
                 "--candidate-manifest", str(manifest),
                 "--output", str(root / "result.json"),
-            ]), self.assertRaisesRegex(SystemExit, "profile v2"):
+            ]), self.assertRaisesRegex(SystemExit, "profile v3"):
                 CHECKER.main()
 
     def test_checker_rejects_candidate_path_without_a_lean_module_name(self) -> None:
         with self.assertRaisesRegex(ValueError, "qualified Lean module"):
             CHECKER.lean_module("Foundation/not-a-module.lean")
+
+    def test_real_lean_multisource_provenance_and_imported_negative(self) -> None:
+        lake = shutil.which("lake")
+        if lake is None:
+            self.fail("pinned lake executable is unavailable")
+        request = request_fixture()
+        request["profile"]["max_output_bytes"] = 1024 * 1024
+        request["candidate"] = {
+            "sources": [
+                binding(
+                    "experiments/lm_core/formalization/formal_candidate_fixture.lean",
+                    "a",
+                ),
+                binding("Foundation/Meta.lean", "b"),
+            ],
+            "declarations": [
+                "FormalCandidateFixture.zero_eq_zero",
+                "Foundation.Meta.NodeMeta",
+            ],
+        }
+        old_cwd = Path.cwd()
+        try:
+            os.chdir(ROOT)
+            with tempfile.TemporaryDirectory() as temporary:
+                temporary_root = Path(temporary)
+                manifest = temporary_root / "request.json"
+                output = temporary_root / "result.json"
+                manifest.write_bytes(CHECKER.canonical_bytes(request))
+                argv = [
+                    "formal_candidate_checker.py",
+                    "--candidate-manifest", str(manifest),
+                    "--output", str(output),
+                ]
+                with mock.patch.object(CHECKER, "LAKE_EXECUTABLE", lake), mock.patch.object(
+                    sys, "argv", argv
+                ):
+                    self.assertEqual(CHECKER.main(), 0)
+                result = json.loads(output.read_text(encoding="utf-8"))
+                by_module = {
+                    row["defining_module"]: row for row in result["diagnostics"]
+                }
+                self.assertEqual(
+                    set(by_module),
+                    {
+                        "experiments.lm_core.formalization.formal_candidate_fixture",
+                        "Foundation.Meta",
+                    },
+                )
+                for row in by_module.values():
+                    self.assertGreater(row["olean_bytes"], 0)
+                    self.assertRegex(row["olean_sha256"], r"^[0-9a-f]{64}$")
+                declarations = {
+                    row["declaration"]: row
+                    for row in result["declaration_diagnostics"]
+                }
+                self.assertEqual(
+                    declarations["FormalCandidateFixture.zero_eq_zero"]["defining_module"],
+                    "experiments.lm_core.formalization.formal_candidate_fixture",
+                )
+                self.assertEqual(
+                    declarations["Foundation.Meta.NodeMeta"]["defining_module"],
+                    "Foundation.Meta",
+                )
+                self.assertEqual(
+                    declarations["FormalCandidateFixture.zero_eq_zero"]["axioms"], []
+                )
+
+                rejected = copy.deepcopy(request)
+                rejected["candidate"]["declarations"] = ["Nat.add_comm"]
+                rejected_manifest = temporary_root / "rejected-request.json"
+                rejected_manifest.write_bytes(CHECKER.canonical_bytes(rejected))
+                rejected_argv = [
+                    "formal_candidate_checker.py",
+                    "--candidate-manifest", str(rejected_manifest),
+                    "--output", str(temporary_root / "rejected-result.json"),
+                ]
+                with mock.patch.object(CHECKER, "LAKE_EXECUTABLE", lake), mock.patch.object(
+                    sys, "argv", rejected_argv
+                ), self.assertRaisesRegex(SystemExit, "defined by unselected module"):
+                    CHECKER.main()
+        finally:
+            os.chdir(old_cwd)
 
 
 class FoundationSealTests(unittest.TestCase):

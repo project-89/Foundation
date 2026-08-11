@@ -286,12 +286,12 @@ class AuthorityAndMaterializationTests(unittest.TestCase):
             ), self.assertRaisesRegex(executor.PreflightError, "local main ref differs"):
                 executor.verify_request(fixture.root, fixture.bytes)
 
-    def test_request_must_be_the_exact_content_addressed_broker_object(self) -> None:
+    def test_request_must_be_the_exact_content_addressed_coordination_bus_object(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             fixture = RequestFixture(Path(temporary))
             expected = fixture.bus_request_path.read_bytes()
             fixture.bus_request_path.unlink()
-            with self.assertRaisesRegex(executor.PreflightError, "broker run request"):
+            with self.assertRaisesRegex(executor.PreflightError, "coordination-bus run request"):
                 executor.verify_request(fixture.root, fixture.bytes)
 
             fixture.bus_request_path.write_bytes(expected + b" ")
@@ -305,7 +305,7 @@ class AuthorityAndMaterializationTests(unittest.TestCase):
             with self.assertRaisesRegex(executor.PreflightError, "missing, aliased"):
                 executor.verify_request(fixture.root, fixture.bytes)
 
-    def test_broker_object_rejects_hardlinks_and_read_time_identity_drift(self) -> None:
+    def test_coordination_bus_object_rejects_hardlinks_and_read_time_identity_drift(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             fixture = RequestFixture(Path(temporary))
             second_name = fixture.bus_request_path.with_suffix(".hardlink")
@@ -1016,7 +1016,7 @@ def install_pending_receipt(
 
 
 class SupervisorMockTests(unittest.TestCase):
-    def test_programmatic_execute_and_recover_require_the_broker_object(self) -> None:
+    def test_programmatic_execute_and_recover_require_the_coordination_bus_object(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary).resolve()
             fixture = RequestFixture(base)
@@ -1038,14 +1038,14 @@ class SupervisorMockTests(unittest.TestCase):
             supervisor.docker = fake
 
             fixture.bus_request_path.unlink()
-            with self.assertRaisesRegex(executor.PreflightError, "broker run request"):
+            with self.assertRaisesRegex(executor.PreflightError, "coordination-bus run request"):
                 supervisor.execute(fixture.bytes)
             self.assertEqual(fake.starts, 0)
 
             fixture.publish()
             prepare_interrupted_run(supervisor, fake, fixture, storage)
             fixture.bus_request_path.unlink()
-            with self.assertRaisesRegex(executor.PreflightError, "broker run request"):
+            with self.assertRaisesRegex(executor.PreflightError, "coordination-bus run request"):
                 supervisor.recover(fixture.bytes)
             self.assertEqual(fake.starts, 0)
 

@@ -15,9 +15,12 @@ person-scoped meaning, Hermes may coordinate attempts, and Foundation alone
 owns research identity, review, credit, and integration truth.
 
 Full scientific execution remains paused until the exact tested control-plane
-descendant is fast-forwarded to a clean symbolic `main`. Registered design,
-preregistration, review, and formal-candidate work may continue on scoped
-feature branches; they grant no experimental launch authority. Durable
+descendant is fast-forwarded to a clean symbolic `main` **and** a separately
+tested OS-enforced worker boundary exists. The current owner-writable
+coordination-bus pathname is an application-level integrity guardrail for a
+tool-denied worker, not cryptographic or host-level proof of authorship.
+Registered design, preregistration, review, and formal-candidate work may
+continue on scoped feature branches; they grant no experimental launch authority. Durable
 questions, dependencies, scopes, stop conditions, and registered commands live in
 [`program/living_mind/work_registry.json`](program/living_mind/work_registry.json).
 Live ownership remains in the existing Foundation coordination bus and never
@@ -200,9 +203,12 @@ never worker self-service; promotion remains a distinct lifecycle decision.
 3. **Preregister, then build.** Scientific protocols land alone before their
    runner or result. Formal work states the exact theorem and axiom budget before
    proof search. No criterion is tuned after seeing a scoring result.
-4. **Confined execution and raw custody.** A trusted executor runs only a
-   broker-published, registered, content-bound command in its reviewed environment and publishes
-   immutable raw outputs and receipts. A scientific request can be sealed only
+4. **Confined execution and raw custody.** After the separately tested OS
+   boundary exists, a trusted executor may run only a registered,
+   content-bound coordination-bus request in its reviewed environment and
+   publish immutable raw outputs and receipts. The current pathname check does
+   not prove authorship against another same-UID process and grants no full
+   scientific launch authority. A scientific request can be sealed only
    from a clean symbolic `refs/heads/main` whose local tip equals `HEAD`; Git
    `assume-unchanged` and `skip-worktree` promises are forbidden, and the
    broker rechecks that authority immediately before publication.

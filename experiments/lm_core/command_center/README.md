@@ -63,6 +63,13 @@ repeats that check under its coordination lock before publication. Branch-side d
 preregistration, formal-candidate sealing, source inspection, and read-only
 validation remain available and grant no execution authority.
 
+The content-addressed coordination-bus pathname check is only an
+application-level guardrail for a tool-denied worker. Because that path is
+owner-writable, it does not prove broker authorship or resist an arbitrary
+same-UID process. Full scientific execution therefore remains frozen until a
+separately tested OS-enforced worker boundary exists, in addition to the clean
+`main` requirement above.
+
 The eleven-tool surface also exposes
 `formal_candidate_seal(candidate_paths, declarations, idempotency_key)` and
 `formal_candidate_check(request_id)`. The first content-binds committed Lean
@@ -70,18 +77,21 @@ sources, declarations, authority, checker source, toolchain inputs, argv, and
 output bounds. The second retrieves only a request-bound validated receipt or
 the explicit `checker_image_not_installed` state. No independently built and
 reviewed Lean+Mathlib checker image is installed, so formal execution, theorem
-status, credit, and promotion all fail closed. The future checker entry point
-must bind each named declaration to exactly one selected candidate's defining
-Lean module before running `#check` plus `#print axioms` against the bound
-allowlist; reachability through an import is not candidate provenance. The
-worker never runs it.
+status, credit, and promotion all fail closed. The disabled checker entry point
+compiles every selected source to an explicit module-shaped `.olean` in a
+temporary sealed tree, imports that tree through an exact `LEAN_PATH`, binds
+each named declaration to exactly one selected defining module, and records the
+`.olean` byte identity before running `#check` plus `#print axioms` against the
+bound allowlist. A real pinned-toolchain multi-source test exercises that path
+and rejects a transitively imported declaration; it is a checker-design test,
+not theorem or scientific credit. The worker never runs the checker.
 
 The optional MCP runtime is a dedicated, hash-locked environment. Worker-side
 command execution remains disabled: exact argv was insufficient because
 worker-patchable Python could turn a nominally read-only check into arbitrary
 code. `registered_run` therefore produces only a canonical request. The
-separately installed `trusted_executor.py` revalidates the broker-published
-request, clean symbolic local `main`, registered command, image, inputs,
+separately installed `trusted_executor.py` revalidates the content-addressed
+coordination-bus request, clean symbolic local `main`, registered command, image, inputs,
 environment, resource bounds, and output contract before starting a Docker child with no network, a read-only root,
 dropped capabilities, a non-root identity, and a quota-backed output volume.
 Its raw outputs and receipt are stored outside the worker-writable tree and are

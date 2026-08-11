@@ -799,33 +799,47 @@ def coordination_bus_request_path(
     return requests / f"{request_sha256}.json"
 
 
-def _verify_broker_request_bytes(
+def _verify_coordination_bus_request_bytes(
     root: Path, request: Mapping[str, Any], expected_bytes: bytes, *,
     git_binary: Path | None = None,
 ) -> None:
-    """Require the broker-published content-addressed object, byte for byte."""
+    """Require the content-addressed coordination-bus object, byte for byte.
+
+    This is an application-level integrity guardrail. The owner-writable path
+    does not prove which same-UID process authored the object.
+    """
     path = coordination_bus_request_path(
         root, request["request_sha256"], git_binary=git_binary,
     )
     if path.is_symlink():
-        raise PreflightError("broker run request is missing, aliased, or not a regular file")
+        raise PreflightError(
+            "coordination-bus run request is missing, aliased, or not a regular file"
+        )
     flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
     try:
         path_before = path.lstat()
         descriptor = os.open(path, flags)
         opened_before = os.fstat(descriptor)
         if _stable_file_identity(path_before) != _stable_file_identity(opened_before):
-            raise PreflightError("broker run request changed before it could be opened")
+            raise PreflightError(
+                "coordination-bus run request changed before it could be opened"
+            )
         if not stat.S_ISREG(opened_before.st_mode) or opened_before.st_size > MAX_REQUEST_BYTES:
-            raise PreflightError("broker run request is not one bounded regular file")
+            raise PreflightError(
+                "coordination-bus run request is not one bounded regular file"
+            )
         if opened_before.st_nlink != 1:
-            raise PreflightError("broker run request is not one single-link file")
+            raise PreflightError(
+                "coordination-bus run request is not one single-link file"
+            )
         with os.fdopen(descriptor, "rb", closefd=False) as handle:
             observed = handle.read(MAX_REQUEST_BYTES + 1)
         opened_after = os.fstat(descriptor)
         path_after = path.lstat()
     except OSError as exc:
-        raise PreflightError(f"broker run request cannot be read: {exc}") from exc
+        raise PreflightError(
+            f"coordination-bus run request cannot be read: {exc}"
+        ) from exc
     finally:
         if "descriptor" in locals():
             os.close(descriptor)
@@ -833,11 +847,15 @@ def _verify_broker_request_bytes(
         _stable_file_identity(opened_before) != _stable_file_identity(opened_after)
         or _stable_file_identity(opened_after) != _stable_file_identity(path_after)
     ):
-        raise PreflightError("broker run request changed while being read")
+        raise PreflightError("coordination-bus run request changed while being read")
     if opened_after.st_nlink != 1 or len(observed) > MAX_REQUEST_BYTES:
-        raise PreflightError("broker run request is not one bounded single-link file")
+        raise PreflightError(
+            "coordination-bus run request is not one bounded single-link file"
+        )
     if observed != expected_bytes:
-        raise PreflightError("broker run request bytes differ from the supplied request")
+        raise PreflightError(
+            "coordination-bus run request bytes differ from the supplied request"
+        )
 
 
 def _stable_file_identity(metadata: os.stat_result) -> tuple[int, ...]:
@@ -878,7 +896,7 @@ def verify_request(
     _registry_command(root, request)
     for binding in request["command"]["input_bindings"]:
         git_blob_bytes(root, commit, binding, git_binary=git_binary)
-    _verify_broker_request_bytes(
+    _verify_coordination_bus_request_bytes(
         root, request, request_bytes, git_binary=git_binary,
     )
     if authority_checker is not None:
