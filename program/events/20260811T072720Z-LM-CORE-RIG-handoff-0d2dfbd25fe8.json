@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T07:27:20.507890Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "5ce02446d455f7c1465869f62e465d3ea483d099",
+  "content_sha256": "0d2dfbd25fe8e4a7a6f77333c91ba8bb7b55473669619dfa52f349c7dbfaf475",
+  "id": "20260811T072720Z-LM-CORE-RIG-handoff-0d2dfbd25fe8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260811T072637Z-LM-CORE-RIG-handoff-2316eca83ede.json"
+    ],
+    "model": "gpt-5",
+    "next_actions": [
+      "Commit preserved handoff scars; then record the replacement referee event and reviewer handoff in the same commit so the reviewer is closed, the tree is clean, and HEAD is still the review-introduction commit."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T072650Z-fresh-lm-core-evidence-adjudicator-ed5a2301",
+    "status": "paused",
+    "summary": "No adjudication occurred: even an allow-dirty recovery session correctly refuses lifecycle adjudication from a dirty worktree.",
+    "validation": [
+      "No work registry disposition mutation."
+    ]
+  },
+  "schema_version": 1
+}
