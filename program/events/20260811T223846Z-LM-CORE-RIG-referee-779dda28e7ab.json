@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-11T22:38:46.647492Z",
+  "branch": "main",
+  "commit": "e57a90d3a876ebbd20c39207902e3b04a5af7eb6",
+  "content_sha256": "779dda28e7ab7f2dac1c11621f3a537bb2bdf04e8d78daafcad4c61e448bda5b",
+  "id": "20260811T223846Z-LM-CORE-RIG-referee-779dda28e7ab",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 3563,
+    "independence": "Fresh adversarial contract-completeness audit performed after the earlier theorem-soundness review; the auditor did not author the candidate or earlier PASS.",
+    "punch_closure_receipt_ids": [],
+    "report": "experiments/lm_core/reviews/RESTRICTED_KURAMOTO_FLOW_POST_ADJUDICATION_AUDIT_2026-08-11.md",
+    "review_kind": "software",
+    "reviewed_commit": "e57a90d3a876ebbd20c39207902e3b04a5af7eb6",
+    "role": "referee",
+    "session": "20260811T223806Z-fresh-lm-core-contract-referee-91e64ad9",
+    "sha256": "1d006db4700b334a732c7438005613b4242b4c3f4eea719faa9208c4bac60ec7",
+    "summary": "Post-adjudication audit: LMFORMAL-0004 two delivered theorems remain sound, but the candidate omitted the required reusable helper and conditional cross-initial capstone/NodeMeta; completion and integration are contested.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
