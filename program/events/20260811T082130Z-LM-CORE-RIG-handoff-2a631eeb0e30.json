@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-11T08:21:30.895338Z",
+  "branch": "codex/hermes-foundation-controls-2026-08-10",
+  "commit": "cb8c67a64f0946770c2df1d7c179e8bc4d2c61a3",
+  "content_sha256": "2a631eeb0e309731f111753dea8c1ea8edab59b9e24b9b782476d7d0885c64fb",
+  "id": "20260811T082130Z-LM-CORE-RIG-handoff-2a631eeb0e30",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open a fresh exact-HEAD builder session for LMWORK-0022; invoke Lean with the candidate tree first in its effective path and replace candidate-shadowable axiom output with a checker-owned unpredictable probe, then rerun real adversaries."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260811T075658Z-codex-retention-builder-v1-4-da083e34",
+    "status": "blocked",
+    "summary": "V3 candidate compiled real modules and passed broad gates, but fresh adversarial review found stale project-olean precedence and candidate-command axiom-output spoofing; the stale claim was abandoned without changing LMWORK-0022, which remains ready for a fresh repair claim.",
+    "validation": [
+      "Strict 30/19/525/18/263; formal+executor 51/51; foundationctl 95/95; MCP 1/1; lm_core 261/261 on cb8c67a before the FATAL attacks."
+    ]
+  },
+  "schema_version": 1
+}
