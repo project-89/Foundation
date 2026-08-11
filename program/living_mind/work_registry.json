@@ -2357,6 +2357,113 @@
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "For any finite-dimensional affine restriction of the finite Kuramoto energy, the projected negative-gradient field admits a global Flow whose initial velocity is exactly the negative restricted gradient.",
+        "Every omega-limit point of that restricted flow is a restricted critical point; under explicit strict-monotonicity and into-C premises, any two such limit points coincide."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BINDING-JOINT",
+          "LM-MOUTH-LEARNED"
+        ],
+        "evidence_ids": [],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.kuramotoFlow_velocity",
+            "justification": "Constructs and certifies the full unclamped Kuramoto flow; it does not supply the projected affine-restriction flow.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.kuramoto_binding_omegaLimit_subset_critical",
+            "justification": "This is the exact restricted critical-set capstone whose explicit flow premise the new construction discharges.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.binding_omegaLimit_indep_of_init",
+            "justification": "Shows cross-initial-state equality only conditionally on a flow, strict monotonicity, and entry into C; the proposed work removes only the flow premise.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.wta_clean_winner_iff",
+            "justification": "Proves only the static clean-winner margin law and is not evidence that the dynamics select that basin.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BINDING",
+          "MOUTH"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The omega-limit is nonempty, the whole trajectory converges to one point, or the flow enters any named basin.",
+        "The WTA dynamics select the intended winner, beat a control, implement a learned mouth, or close a Living Mind rung.",
+        "Distinct clamps necessarily produce distinct equilibria, or the restriction map is injective or isometric without an explicit premise.",
+        "The result covers arbitrary Banach spaces, non-gradient direct flow, moving clamps, or moving couplings.",
+        "A compiled candidate grants claim, adapter, evidence, integration, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Deliver one new Rung-0 source file with a reusable finite-Euclidean bounded autonomous-flow helper and the restricted Kuramoto instantiation.",
+        "Register only the velocity, critical-set, and honestly conditional cross-initial-state capstones; leave support plumbing unregistered.",
+        "Compile directly, report print-axioms output, and mutation-check the adjoint, affine offset, sign, negative coupling, strict-monotonicity, and into-C dependencies.",
+        "State omega-limit nonemptiness and WTA basin selection as open; leave Foundation.lean and generated-registry integration to the convergence owner and grant no claim or rung credit."
+      ],
+      "id": "LMFORMAL-0004",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BINDING",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:CLAMPED_KURAMOTO:GLOBAL_FLOW_CRITICAL_SETTLE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BindingRelaxation.lean",
+        "Foundation/Rung0_Substrate/BindingContraction.lean",
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "Foundation/Rung0_Substrate/KuramotoFlow.lean",
+        "Foundation/Rung0_Substrate/KuramotoFlowGlobal.lean",
+        "Foundation/Rung0_Substrate/Mouth.lean",
+        "docs/LEAN_QUEUE_2026-07-08.md",
+        "docs/CONTRACTION_COROLLARY_DESIGN_2026-07-08.md",
+        "docs/MOUTH_LEAN_DESIGN_2026-07-08.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-BINDING-JOINT.json",
+        "program/claims/LM-MOUTH-LEARNED.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The global-flow construction assumes a Flow or the target flow property it claims to construct.",
+        "The proof substitutes the unclamped Kuramoto flow without proving invariance and exact projected velocity.",
+        "Smoothness, global Lipschitzness, or boundedness of the adjoint-composed restricted field is assumed rather than derived.",
+        "Any conclusion hides omega-limit nonemptiness, entry into C, strict monotonicity, or winner selection.",
+        "Any theorem requires sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "target_slots": [
+        "LMADAPTER-BINDING",
+        "LMADAPTER-MOUTH"
+      ],
+      "title": "Restricted Kuramoto global flow and critical-set settle",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/RestrictedKuramotoFlow.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
