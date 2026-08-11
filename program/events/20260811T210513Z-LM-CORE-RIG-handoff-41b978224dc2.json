@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T21:05:13.170917Z",
+  "branch": "codex/lmformal-restricted-flow-scope-2026-08-11",
+  "commit": "8f285f511d76d0dadb39c81f36d1a24104c0f358",
+  "content_sha256": "41b978224dc21cbe5e0e4ccd438f161c966916d4f21373f060a607aed89d8e92",
+  "id": "20260811T210513Z-LM-CORE-RIG-handoff-41b978224dc2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Merge the exact packet-only commit to main, then register LMFORMAL-0004 through standing steward LMWORK-0010 after the shared registry/event lease is free."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T210430Z-codex-sol-d8d5f53d",
+    "status": "complete",
+    "summary": "Added exactly one new Lean target path, Foundation/Rung0_Substrate/RestrictedKuramotoFlow.lean, to LM-CORE-RIG write_scope; no stage, role, history, next_action, or other authority changed; strict PASS.",
+    "validation": [
+      "git diff limited to one insertion; foundationctl check --strict PASS 30/19/580/18/272"
+    ]
+  },
+  "schema_version": 1
+}
