@@ -1513,6 +1513,119 @@
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A preregistration can freeze one canonical, language-free Nursery Growth Gate that tests whether the same persistent organism acquires A, survives process restart, acquires B without erasing A, selectively revises one changed relation, and transfers old plus new learning to a held-out recombination under causal controls."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-ARCHIVE-REPLAY",
+          "LM-BODY-RECIPROCAL",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-RETENTION-CRITICAL",
+          "LM-TEMPORAL-CREDIT",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0006",
+          "LMEV-0008",
+          "LMEV-0046",
+          "LMEV-0048",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0052",
+          "LMEV-0068"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "AGENCY",
+          "ARCHIVE",
+          "BODY",
+          "LEARNING",
+          "RETENTION",
+          "TEMPORAL",
+          "WORLD"
+        ],
+        "rung_ids": [
+          "AGENCY-3",
+          "ARCHIVE-3",
+          "LEARNING-3",
+          "RETENTION-2",
+          "RETENTION-3",
+          "TEMPORAL-2",
+          "WORLD-1",
+          "WORLD-2"
+        ]
+      },
+      "forbidden_claims": [
+        "Writing or reviewing this protocol demonstrates growth, validates a mechanism, integrates an organ, closes a rung, or grants permission to execute.",
+        "A fragmented historical positive may be treated as an integrated capability, or a disputed, void, retracted, source-reported, or unreviewed result may be silently promoted.",
+        "A task label, answer pattern, lookup table, pristine carrier, post-outcome truth, scripted plan, or evaluator state may enter the organism after the corresponding episode begins.",
+        "Language fluency, consciousness, unrestricted autonomy, or self-directed growth follows from a pass of the first cumulative-growth gate."
+      ],
+      "handoff_requirements": [
+        "Deliver exactly one versioned preregistration that maps every required operation to the canonical lm_core organism state, adapter flag, clock, port, existing evidence record, and open gap; do not build or run it.",
+        "Freeze the naive checkpoint, small action-grounded world, curricula A and B, restart boundary, selective world change, held-out recombination, update ownership, carrier/readout paths, metrics, stopping rules, and absolute verdict precedence.",
+        "Freeze plasticity-off, memory-reset, shuffled-outcome, external-lookup-disabled, supplied-answer corruption, carrier ablation, maintenance-off, and pre-learning-checkpoint controls, plus lineage and process-restart receipts proving the same organism continued.",
+        "State the narrow earned sentence for adaptation, learning, retention, cumulative growth, revision, and transfer separately; self-directed growth and language remain later gates.",
+        "Hand off a separate future builder work specification only after a fresh FATAL-capable preregistration review; this work may not create the runner or authorize execution."
+      ],
+      "id": "LMWORK-0016",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMRUNG-LEARNING-3",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "INTEGRATION:NURSERY_GROWTH_GATE:PREREG_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/evidence.json",
+        "program/living_mind/intake.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The proposed gate duplicates an existing registered question rather than composing the explicitly named rungs and evidence lineage.",
+        "The organism is reset, rebuilt, reinitialized, or replaced between A, restart, B, revision, and transfer rather than preserving one content-bound state lineage.",
+        "The protocol cannot causally separate plasticity, memory, outcome, external lookup, carrier, maintenance, and pre-learning-checkpoint controls.",
+        "Any runner, implementation, scoring seed, pilot, result, or tuning number exists before this preregistration is committed alone and independently reviewed.",
+        "An unresolved mechanism is assumed working instead of being named as a dependency, instrument control, or gate-failing outcome."
+      ],
+      "target_slots": [
+        "LMRUNG-AGENCY-3",
+        "LMRUNG-ARCHIVE-3",
+        "LMRUNG-LEARNING-3",
+        "LMRUNG-RETENTION-2",
+        "LMRUNG-RETENTION-3",
+        "LMRUNG-TEMPORAL-2",
+        "LMRUNG-WORLD-1",
+        "LMRUNG-WORLD-2"
+      ],
+      "title": "Design and preregister the Nursery Growth Gate v1",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
