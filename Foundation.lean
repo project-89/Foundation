@@ -11,6 +11,7 @@ import Foundation.Rung0_Substrate.R0Monotone
 import Foundation.Rung0_Substrate.BesselFamily
 import Foundation.Rung0_Substrate.CLR
 import Foundation.Rung0_Substrate.Fiedler
+import Foundation.Rung0_Substrate.FiedlerEdgeIntegrity
 import Foundation.Rung0_Substrate.R0Interval
 import Foundation.Rung0_Substrate.BandEdge
 import Foundation.Rung0_Substrate.VortexMarginality
@@ -26,6 +27,7 @@ import Foundation.Rung0_Substrate.KKT
 import Foundation.Rung0_Substrate.ChannelCapacity
 import Foundation.Rung0_Substrate.ModeMap
 import Foundation.Rung0_Substrate.Kuramoto
+import Foundation.Rung0_Substrate.PhaseAlignmentInstantiation
 import Foundation.Rung0_Substrate.GroundedLaplacian
 import Foundation.Rung0_Substrate.KuramotoFlow
 import Foundation.Rung0_Substrate.KuramotoFlowGlobal
@@ -35,6 +37,7 @@ import Foundation.Rung0_Substrate.BesselTuran
 import Foundation.Rung0_Substrate.NestedDepth
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
+import Foundation.Rung0_Substrate.NonreciprocalFlow
 import Foundation.Rung0_Substrate.BindingContraction
 import Foundation.Rung0_Substrate.Mouth
 import Foundation.Rung0_Substrate.Zeeman
