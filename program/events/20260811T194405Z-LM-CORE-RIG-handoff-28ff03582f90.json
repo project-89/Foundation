@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T19:44:05.713782Z",
+  "branch": "codex/lmformal-fiedler-v1-2026-08-11",
+  "commit": "746b7d840c3d3ded7a66b99adc45cb2540684b43",
+  "content_sha256": "28ff03582f90dfea200c3f021447e36c4e07368d6b703e72e83bb96990c5a1a2",
+  "id": "20260811T194405Z-LM-CORE-RIG-handoff-28ff03582f90",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A genuinely fresh software referee should review commit 920d301 and the submitted work item before any completion or Foundation.lean integration."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T184141Z-codex-sol-7944e962",
+    "status": "complete",
+    "summary": "FiedlerEdgeIntegrity formal candidate authored and submitted. Generic derivative and simple-eigenbranch finite-step specialization compile; simplicity is load-bearing under mutation. No aggregate import or science.",
+    "validation": [
+      "candidate 920d301; SHA-256 881eb68b8b0516f3942cc4c2bdc63b1762c9c309282a483379cece45d924d0eb; warm Lean PASS; independent design repair review PASS"
+    ]
+  },
+  "schema_version": 1
+}
