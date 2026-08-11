@@ -1631,6 +1631,103 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A generic conditional grounded-symbol contract can define physical-state equivalence, an invariant abstraction map, a reachability-conditioned causal return relation, ordered composition, revision noninterference, and surface-map invariance without asserting that the current substrate realizes any of them."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BINDING-JOINT",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-LANGUAGE-CONTINUAL",
+          "LM-RETENTION-CRITICAL",
+          "LM-ROUTING-DIRECTIONAL",
+          "LM-SEPARATION-SEMANTIC",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0018",
+          "LMEV-0026",
+          "LMEV-0028",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0068"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "BINDING",
+          "LANGUAGE",
+          "LEARNING",
+          "RETENTION",
+          "SEPARATION",
+          "WIRE",
+          "WORLD"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "A formal contract proves that the current substrate has grounded symbols, semantics, reachability, compositionality, revision, language, or agency.",
+        "A label decoder, cycle-consistent autoencoder, ground-truth class map, or supplied symbol is sufficient evidence of grounding.",
+        "NPD depth establishes semantics, identifies organ N2, or closes any Living Mind rung.",
+        "Writing or reviewing this contract grants experiment, implementation, evidence, integration, promotion, or execution authority."
+      ],
+      "handoff_requirements": [
+        "Deliver exactly one versioned contract document defining every carrier set, relation, map, domain restriction, invariance law, composition law, revision law, and surface-map substitution in typed mathematical notation.",
+        "Separate assumptions, definitions, conditional consequences, and unproved realization obligations; name every degeneracy in which the contract becomes vacuous.",
+        "Bind the provisional intake record and exact committed source, and preserve all nine adversarial attacks as explicit proof or experiment obligations.",
+        "Commission a fresh formal-contract review before any Lean implementation or experiment builder is registered; grant no credit or execution authority."
+      ],
+      "id": "LMWORK-0017",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BINDING",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "LANGUAGE:GROUNDED_SYMBOL:FORMAL_CONTRACT_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/intake/LMINTAKE_PROVISIONAL_GROUNDED_SYMBOL_LANGUAGE_2026-08-10.md",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/evidence.json",
+        "program/living_mind/intake.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The contract makes the symbol or target action an input that supplies the answer rather than a latent distinction tested through intervention.",
+        "The return relation is total despite unreachable physical states, or reachability assumptions are hidden outside the definitions.",
+        "Revision can overwrite unrelated equivalence classes, ordered composition collapses to an unordered set, or surface invariance is stated without a fixed substrate and bridge.",
+        "Any current-system realization, scientific result, or rung conclusion is required to make the conditional contract true."
+      ],
+      "target_slots": [
+        "LMADAPTER-BINDING",
+        "LMADAPTER-LANGUAGE",
+        "LMADAPTER-LEARNING",
+        "LMADAPTER-RETENTION",
+        "LMADAPTER-SEPARATION",
+        "LMADAPTER-WIRE",
+        "LMADAPTER-WORLD"
+      ],
+      "title": "Define the grounded-symbol conditional formal contract v1",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
