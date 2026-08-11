@@ -1728,6 +1728,111 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A preregistration can freeze a minimal synthetic loop that separately tests abstraction invariance, discrimination, retention, causal action use, consequence-driven revision, unseen ordered composition, and portability across a removable language surface."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014",
+        "LMWORK-0017"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-BINDING-JOINT",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-LANGUAGE-CONTINUAL",
+          "LM-RETENTION-CRITICAL",
+          "LM-ROUTING-DIRECTIONAL",
+          "LM-SEPARATION-SEMANTIC",
+          "LM-TEMPORAL-CREDIT",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0018",
+          "LMEV-0026",
+          "LMEV-0028",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0068"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "AGENCY",
+          "BINDING",
+          "LANGUAGE",
+          "LEARNING",
+          "RETENTION",
+          "SEPARATION",
+          "TEMPORAL",
+          "WIRE",
+          "WORLD"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "Writing or reviewing the preregistration demonstrates a grounded symbol, autonomous emergence, semantics, composition, revision, language removability, or any Living Mind rung.",
+        "A target label, requested symbol, answer-conditioned action, pristine carrier, enumerated plan, or post-outcome truth may enter the organism after an episode begins.",
+        "Cycle consistency, decoding accuracy, or sentence emission alone counts as causal grounded use.",
+        "A current mixed, negative, void, source-reported, or unreviewed result may be promoted into a passing prior."
+      ],
+      "handoff_requirements": [
+        "Deliver exactly one versioned preregistration; do not build or run it.",
+        "Freeze the state and action spaces, equivalence classes, reachable and unreachable cases, training exposures, held-out recombinations, revision intervention, bridge ownership, metrics, chance floors, and absolute verdict precedence.",
+        "Freeze all nine named adversarial controls and receipts proving that the same content-bound substrate lineage is retained through learning, delay, revision, and surface substitution.",
+        "State a separate narrow earned sentence for invariance, discrimination, retention, causal use, revision, composition, and portability; no aggregate pass may hide a failed component."
+      ],
+      "id": "LMWORK-0018",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BINDING",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "LANGUAGE:GROUNDED_SYMBOL:CAUSAL_LOOP_PREREG_V1",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "experiments/lm_core/intake/LMINTAKE_PROVISIONAL_GROUNDED_SYMBOL_LANGUAGE_2026-08-10.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/evidence.json",
+        "program/living_mind/intake.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The action can pass by overwriting a code, replaying a script, or reading a supplied answer rather than producing the intended reachable world transformation.",
+        "The equivalence classes or held-out compositions are defined by ground-truth labels visible to the learner, bridge, policy, or scorer-facing agent state.",
+        "No-return-path, shuffled word/experience, frozen-random bridge, cue-only, text-only, equal-capacity ungrounded latent, carrier-corruption, and supplied-answer controls cannot each win.",
+        "Any runner, seed, pilot, result, or threshold tuning exists before this preregistration is committed alone and independently reviewed."
+      ],
+      "target_slots": [
+        "LMADAPTER-AGENCY",
+        "LMADAPTER-BINDING",
+        "LMADAPTER-LANGUAGE",
+        "LMADAPTER-LEARNING",
+        "LMADAPTER-RETENTION",
+        "LMADAPTER-SEPARATION",
+        "LMADAPTER-TEMPORAL",
+        "LMADAPTER-WIRE",
+        "LMADAPTER-WORLD"
+      ],
+      "title": "Design the grounded-symbol causal-loop preregistration v1",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_CAUSAL_LOOP_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
