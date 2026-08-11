@@ -2025,6 +2025,80 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "Registered scientific run requests can be sealed only from a clean symbolic refs/heads/main whose local main tip equals HEAD, while design, formal-candidate sealing, source inspection, and read-only validation remain available on registered feature branches."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The gate proves remote freshness, scientific validity, review, evidence admission, integration, rung closure, or permission to execute an unregistered command.",
+        "A feature branch, detached HEAD, alternate ref at the same commit, dirty worktree, or stale local main may seal a registered scientific run request.",
+        "The compatibility doorway document becomes a second ledger or duplicates machine-maintained status."
+      ],
+      "handoff_requirements": [
+        "Enforce the clean symbolic-main invariant at the sole registered-science request sealing boundary and recheck it under the coordination lock immediately before publish.",
+        "Add adversarial regressions for dirty, feature, detached, stale-main, and in-lock drift while proving branch-side non-scientific operations remain available.",
+        "Repair the stale intake fixture using an isolated registry expectation and add a non-authoritative compatibility pointer for the historical Hermes/Foundation design filename.",
+        "Run strict validation, Living Mind tests, real MCP integration, generated-view checks, and full CI before fast-forwarding the exact tested descendant to main."
+      ],
+      "id": "LMWORK-0020",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:CLEAN_MAIN_SCIENCE_LAUNCH_GATE_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "docs/HERMES_PSYCHE_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests/test_intake.py",
+        "foundationctl",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "Any registered scientific request can be published without a clean symbolic refs/heads/main at its exact local tip.",
+        "The main-only rule blocks preregistration, design work, formal-candidate sealing, source retrieval, or read-only checks.",
+        "The gate relies on a mutable remote, network result, prose assertion, or caller-supplied branch identity.",
+        "The stale test is repaired by weakening production semantics or the compatibility pointer becomes an authority source."
+      ],
+      "title": "Enforce the clean-main scientific launch gate",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "docs/HERMES_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md",
+        "experiments/lm_core/command_center/README.md",
+        "experiments/lm_core/tests/test_intake.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ]
     }
   ]
 }
