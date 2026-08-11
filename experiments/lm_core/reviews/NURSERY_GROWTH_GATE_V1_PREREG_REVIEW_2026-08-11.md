@@ -1,11 +1,11 @@
 # Nursery Growth Gate v1 — preregistration review
 
-Date: 2026-08-11  
-Reviewer actor: `fresh-lm-core-contract-referee`  
-Reviewed base: `a5c4a26690d6a42819bb3ff4d31badcefd1b92eb`  
-Reviewed artifact: `experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md`  
-Artifact SHA-256: `47fdc0b4fcea3b721bbf1fa45eb75909d808ee1cdbf38ef35738fc7123d355aa`  
-Artifact size: 59,262 bytes / 960 lines  
+Date: 2026-08-11
+Reviewer actor: `fresh-lm-core-contract-referee`
+Reviewed base: `a5c4a26690d6a42819bb3ff4d31badcefd1b92eb`
+Reviewed artifact: `experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md`
+Artifact SHA-256: `47fdc0b4fcea3b721bbf1fa45eb75909d808ee1cdbf38ef35738fc7123d355aa`
+Artifact size: 59,262 bytes / 960 lines
 Verdict: **PASS**
 
 ## Scope
@@ -30,4 +30,3 @@ The review exercised successive contradiction checks rather than accepting a gre
 ## Remaining hard stops
 
 Before any execution, a future builder must supply the hostile OS boundary, complete schema/profile, non-noop adapters, lawful delayed-credit and carrier paths, independent walkers, exact implementation and command binding, and a distinct built-software review. Failure of any prerequisite is a gate-failing outcome, not permission to improvise.
-
