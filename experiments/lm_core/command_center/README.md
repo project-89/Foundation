@@ -79,12 +79,17 @@ the explicit `checker_image_not_installed` state. No independently built and
 reviewed Lean+Mathlib checker image is installed, so formal execution, theorem
 status, credit, and promotion all fail closed. The disabled checker entry point
 compiles every selected source to an explicit module-shaped `.olean` in a
-temporary sealed tree, imports that tree through an exact `LEAN_PATH`, binds
-each named declaration to exactly one selected defining module, and records the
-`.olean` byte identity before running `#check` plus `#print axioms` against the
-bound allowlist. A real pinned-toolchain multi-source test exercises that path
-and rejects a transitively imported declaration; it is a checker-design test,
-not theorem or scientific credit. The worker never runs the checker.
+temporary sealed tree. It discovers the pinned Lake environment once, invokes
+the resolved Lean executable directly with that candidate tree first in the
+effective `LEAN_PATH`, and never lets `lake env` reorder the final import path.
+A checker-owned nonce command then uses `Lean.findModuleOf?`, `Lean.findOLean`,
+and `Lean.collectAxioms` to bind each declaration to one selected module, the
+exact physical `.olean`, and the allowlisted axiom basis. It does not trust a
+candidate-shadowable `#print axioms` command. Real pinned-toolchain tests cover
+multiple selected modules, a transitively imported declaration, a stale
+same-named `.olean`, and a candidate that redefines the ordinary axiom-printing
+command. These are checker-design tests, not theorem or scientific credit. The
+worker never runs the checker.
 
 The optional MCP runtime is a dedicated, hash-locked environment. Worker-side
 command execution remains disabled: exact argv was insufficient because

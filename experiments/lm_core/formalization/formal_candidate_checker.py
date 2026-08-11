@@ -15,6 +15,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import secrets
 import stat
 import subprocess
 import sys
@@ -23,7 +24,7 @@ import tempfile
 
 DECLARATION_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_'.]*(?:\.[A-Za-z_][A-Za-z0-9_']*)+$")
 MODULE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*$")
-DEFINING_MODULE_SENTINEL = "FOUNDATION_DEFINING_MODULE"
+NAME_RE_TEXT = r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*"
 LAKE_EXECUTABLE = "/usr/local/bin/lake"
 
 
@@ -86,28 +87,100 @@ def bounded_run(
     return completed
 
 
-def declaration_axioms(output: bytes, declaration: str) -> list[str]:
-    text = output.decode("utf-8", errors="strict")
-    if re.search(
-        rf"'{re.escape(declaration)}'\s+does not depend on any axioms",
-        text,
-    ):
-        return []
-    match = re.search(
-        rf"'{re.escape(declaration)}'\s+depends on axioms:\s*\[(.*?)\]",
-        text,
-        flags=re.DOTALL,
+def lake_base_environment(
+    *, stdout_limit: int, stderr_limit: int
+) -> tuple[dict[str, str], str]:
+    """Return Lake's clean base path and exact pinned Lean executable."""
+    clean_env = os.environ.copy()
+    clean_env.pop("LEAN_PATH", None)
+    clean_env.pop("LEAN", None)
+    completed = bounded_run(
+        [
+            LAKE_EXECUTABLE,
+            "env",
+            sys.executable,
+            "-I",
+            "-S",
+            "-c",
+            "import json,os,sys;sys.stdout.write(json.dumps("
+            "{'lean':os.environ.get('LEAN',''),'lean_path':os.environ.get('LEAN_PATH','')},"
+            "sort_keys=True,separators=(',',':')))",
+        ],
+        stdout_limit=stdout_limit,
+        stderr_limit=stderr_limit,
+        env=clean_env,
     )
-    if match is None:
-        raise SystemExit(f"Lean emitted no parseable axiom basis for {declaration}")
-    return sorted({item.strip() for item in match.group(1).split(",") if item.strip()})
+    if completed.returncode != 0 or completed.stderr:
+        raise SystemExit("Lake could not resolve the pinned base Lean environment")
+    try:
+        resolved = json.loads(completed.stdout.decode("utf-8", errors="strict"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise SystemExit("Lake emitted a malformed pinned Lean environment") from exc
+    if not isinstance(resolved, dict) or set(resolved) != {"lean", "lean_path"}:
+        raise SystemExit("Lake emitted an incomplete pinned Lean environment")
+    lean_binary = resolved["lean"]
+    lean_path = resolved["lean_path"]
+    if (
+        not isinstance(lean_binary, str)
+        or not Path(lean_binary).is_absolute()
+        or not Path(lean_binary).is_file()
+    ):
+        raise SystemExit("Lake emitted a non-absolute or missing Lean executable")
+    if not isinstance(lean_path, str):
+        raise SystemExit("Lake emitted a malformed base LEAN_PATH")
+    if not lean_path or "\n" in lean_path or "\r" in lean_path:
+        raise SystemExit("Lake emitted a malformed base LEAN_PATH")
+    path_parts = lean_path.split(os.pathsep)
+    if any(not part or not Path(part).is_absolute() for part in path_parts):
+        raise SystemExit("Lake emitted a non-absolute base LEAN_PATH")
+    clean_env["LEAN_PATH"] = lean_path
+    clean_env["LEAN"] = lean_binary
+    return clean_env, lean_binary
 
 
-def declaration_defining_module(output: bytes, declaration: str) -> str:
+def probe_tokens(nonce: str) -> tuple[str, str, str, str, str]:
+    if not re.fullmatch(r"[0-9a-f]{32}", nonce):
+        raise ValueError("formal probe nonce is malformed")
+    return (
+        f"#foundation_probe_{nonce}",
+        f"FOUNDATION_MODULE_{nonce}",
+        f"FOUNDATION_OLEAN_{nonce}",
+        f"FOUNDATION_AXIOM_{nonce}",
+        f"FOUNDATION_AXIOMS_END_{nonce}",
+    )
+
+
+def declaration_axioms(
+    output: bytes,
+    declaration: str,
+    axiom_sentinel: str,
+    end_sentinel: str,
+) -> list[str]:
+    text = output.decode("utf-8", errors="strict")
+    endings = re.findall(
+        rf"{re.escape(end_sentinel)}\s+{re.escape(declaration)}(?:\s|$)",
+        text,
+    )
+    if len(endings) != 1:
+        raise SystemExit(
+            f"Lean emitted {len(endings)} trusted axiom terminators for {declaration}"
+        )
+    axioms = re.findall(
+        rf"{re.escape(axiom_sentinel)}\s+{re.escape(declaration)}\s+({NAME_RE_TEXT})",
+        text,
+    )
+    if len(axioms) != len(set(axioms)):
+        raise SystemExit(f"Lean emitted duplicate trusted axioms for {declaration}")
+    return sorted(axioms)
+
+
+def declaration_defining_module(
+    output: bytes, declaration: str, module_sentinel: str
+) -> str:
     """Parse only the module identity emitted by Lean.findModuleOf?."""
     text = output.decode("utf-8", errors="strict")
     matches = re.findall(
-        rf"{DEFINING_MODULE_SENTINEL}\s+{re.escape(declaration)}\s+"
+        rf"{re.escape(module_sentinel)}\s+{re.escape(declaration)}\s+"
         r"([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)",
         text,
     )
@@ -116,6 +189,21 @@ def declaration_defining_module(output: bytes, declaration: str) -> str:
             f"Lean emitted {len(matches)} defining-module identities for {declaration}"
         )
     return matches[0]
+
+
+def declaration_olean_path(
+    output: bytes, declaration: str, olean_sentinel: str
+) -> str:
+    text = output.decode("utf-8", errors="strict")
+    matches = re.findall(
+        rf"{re.escape(olean_sentinel)}\s+{re.escape(declaration)}\s+([^\r\n]+)",
+        text,
+    )
+    if len(matches) != 1:
+        raise SystemExit(
+            f"Lean emitted {len(matches)} physical olean identities for {declaration}"
+        )
+    return matches[0].strip()
 
 
 def main() -> int:
@@ -141,6 +229,10 @@ def main() -> int:
     output_limit = request["profile"]["max_output_bytes"]
     output_parent = args.output.resolve().parent
     output_parent.mkdir(parents=True, exist_ok=True)
+    base_lean_env, lean_executable = lake_base_environment(
+        stdout_limit=stdout_limit,
+        stderr_limit=stderr_limit,
+    )
     diagnostics: list[dict[str, object]] = []
     selected_modules: dict[str, str] = {}
     for candidate in candidates:
@@ -154,30 +246,49 @@ def main() -> int:
         "import Lean",
         *(f"import {module_name}" for module_name in selected_modules),
     ])
+    probe_nonce = secrets.token_hex(16)
+    (
+        probe_command,
+        module_sentinel,
+        olean_sentinel,
+        axiom_sentinel,
+        axiom_end_sentinel,
+    ) = probe_tokens(probe_nonce)
     module_probe = f'''\
 open Lean Elab Command
 
-elab "#foundation_defining_module " n:ident : command => do
+elab "{probe_command} " n:ident : command => do
+  let declName := n.getId
   match ← Lean.findModuleOf? n.getId with
   | some moduleName =>
-      logInfo m!"{DEFINING_MODULE_SENTINEL} {{n.getId}} {{moduleName}}"
+      logInfo m!"{module_sentinel} {{declName}} {{moduleName}}"
+      let oleanPath ← Lean.findOLean moduleName
+      logInfo m!"{olean_sentinel} {{declName}} {{oleanPath}}"
   | none => throwError "Lean.findModuleOf? found no defining module for {{n.getId}}"
+  let axiomNames ← Lean.collectAxioms declName
+  for axiomName in axiomNames do
+    logInfo m!"{axiom_sentinel} {{declName}} {{axiomName}}"
+  logInfo m!"{axiom_end_sentinel} {{declName}}"
 '''
     module_outputs: dict[str, dict[str, object]] = {}
     with tempfile.TemporaryDirectory(prefix="formal-olean-", dir=output_parent) as temporary:
         olean_root = Path(temporary)
-        lean_env = os.environ.copy()
-        lean_env["LEAN_PATH"] = str(olean_root)
-        total_olean_bytes = 0
-        for module_name, candidate in selected_modules.items():
+        lean_env = base_lean_env.copy()
+        lean_env["LEAN_PATH"] = f"{olean_root}{os.pathsep}{base_lean_env['LEAN_PATH']}"
+        olean_paths: dict[str, Path] = {}
+        for module_name in selected_modules:
             olean_relative = Path(*module_name.split(".")).with_suffix(".olean")
             olean_path = olean_root / olean_relative
             olean_path.parent.mkdir(parents=True, exist_ok=True)
+            olean_path.write_bytes(b"")
+            olean_paths[module_name] = olean_path
+        total_olean_bytes = 0
+        for module_name, candidate in selected_modules.items():
+            olean_path = olean_paths[module_name]
+            olean_relative = olean_path.relative_to(olean_root)
             completed = bounded_run(
                 [
-                    LAKE_EXECUTABLE,
-                    "env",
-                    "lean",
+                    lean_executable,
                     "--json",
                     "-o",
                     str(olean_path),
@@ -219,8 +330,7 @@ elab "#foundation_defining_module " n:ident : command => do
         for declaration in declarations:
             probe_text = (
                 f"{imports}\n\n{module_probe}\n"
-                f"#foundation_defining_module {declaration}\n"
-                f"#check {declaration}\n#print axioms {declaration}\n"
+                f"{probe_command} {declaration}\n"
             )
             with tempfile.NamedTemporaryFile(
                 mode="w",
@@ -234,7 +344,7 @@ elab "#foundation_defining_module " n:ident : command => do
                 probe_path = Path(probe_file.name)
             try:
                 completed = bounded_run(
-                    [LAKE_EXECUTABLE, "env", "lean", str(probe_path)],
+                    [lean_executable, str(probe_path)],
                     stdout_limit=stdout_limit,
                     stderr_limit=stderr_limit,
                     env=lean_env,
@@ -244,13 +354,32 @@ elab "#foundation_defining_module " n:ident : command => do
             combined = completed.stdout + completed.stderr
             if completed.returncode != 0 or b"uses 'sorry'" in combined:
                 raise SystemExit(f"Lean declaration check failed for {declaration}")
-            axioms = declaration_axioms(combined, declaration)
-            defining_module = declaration_defining_module(combined, declaration)
+            axioms = declaration_axioms(
+                combined, declaration, axiom_sentinel, axiom_end_sentinel
+            )
+            defining_module = declaration_defining_module(
+                combined, declaration, module_sentinel
+            )
             source_path = selected_modules.get(defining_module)
             if source_path is None:
                 raise SystemExit(
                     f"Lean declaration {declaration} is defined by unselected module "
                     f"{defining_module}"
+                )
+            resolved_olean_path = declaration_olean_path(
+                combined, declaration, olean_sentinel
+            )
+            expected_olean_path = (
+                olean_root / str(module_outputs[defining_module]["olean_path"])
+            )
+            resolved_olean = Path(resolved_olean_path)
+            if (
+                not resolved_olean.is_absolute()
+                or resolved_olean.resolve(strict=True)
+                != expected_olean_path.resolve(strict=True)
+            ):
+                raise SystemExit(
+                    f"Lean declaration {declaration} resolved outside the selected olean tree"
                 )
             forbidden_axioms = sorted(set(axioms) - allowlist)
             if forbidden_axioms or "sorryAx" in axioms:

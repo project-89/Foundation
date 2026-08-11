@@ -220,6 +220,8 @@ class FormalReceiptTests(unittest.TestCase):
 
 
 class FormalCheckerOwnershipTests(unittest.TestCase):
+    PROBE_NONCE = "a" * 32
+
     @staticmethod
     def _completed(stdout: bytes = b"", stderr: bytes = b"") -> subprocess.CompletedProcess[bytes]:
         return subprocess.CompletedProcess([], 0, stdout=stdout, stderr=stderr)
@@ -232,21 +234,34 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
         manifest = root / "request.json"
         output = root / "result.json"
         manifest.write_bytes(CHECKER.canonical_bytes(request))
-        completed = iter([self._completed(), self._completed(declaration_output)])
         def fake_bounded_run(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[bytes]:
             if "-o" in argv:
                 olean_path = Path(argv[argv.index("-o") + 1])
                 olean_path.parent.mkdir(parents=True, exist_ok=True)
                 olean_path.write_bytes(b"mock-olean")
-            return next(completed)
+                return self._completed()
+            olean_path = next(
+                root.glob(
+                    "formal-olean-*/Foundation/Rung0_Substrate/Candidate.olean"
+                )
+            )
+            return self._completed(
+                declaration_output.replace(b"__OLEAN_PATH__", str(olean_path).encode())
+            )
         argv = [
             "formal_candidate_checker.py",
             "--candidate-manifest", str(manifest),
             "--output", str(output),
         ]
-        with mock.patch.object(CHECKER, "bounded_run", side_effect=fake_bounded_run), mock.patch.object(
-            sys, "argv", argv
-        ):
+        mock_environment = {"LEAN_PATH": "/pinned/lean", "LEAN": "/pinned/lean-bin"}
+        with mock.patch.object(
+            CHECKER, "lake_base_environment",
+            return_value=(mock_environment, "/pinned/lean-bin"),
+        ), mock.patch.object(
+            CHECKER, "bounded_run", side_effect=fake_bounded_run
+        ), mock.patch.object(
+            CHECKER.secrets, "token_hex", return_value=self.PROBE_NONCE
+        ), mock.patch.object(sys, "argv", argv):
             try:
                 CHECKER.main()
             except BaseException:
@@ -258,9 +273,13 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
         request = request_fixture()
         declaration = request["candidate"]["declarations"][0]
         module = "Foundation.Rung0_Substrate.Candidate"
+        _, module_sentinel, olean_sentinel, _, axiom_end = CHECKER.probe_tokens(
+            self.PROBE_NONCE
+        )
         probe = (
-            f"{CHECKER.DEFINING_MODULE_SENTINEL} {declaration} {module}\n"
-            f"'{declaration}' depends on axioms: []\n"
+            f"{module_sentinel} {declaration} {module}\n"
+            f"{olean_sentinel} {declaration} __OLEAN_PATH__\n"
+            f"{axiom_end} {declaration}\n"
         ).encode("utf-8")
         output, temporary = self._run_checker(request, probe)
         try:
@@ -279,9 +298,13 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
     def test_checker_rejects_transitively_imported_declaration(self) -> None:
         request = request_fixture()
         request["candidate"]["declarations"] = ["Nat.add_comm"]
+        _, module_sentinel, olean_sentinel, _, axiom_end = CHECKER.probe_tokens(
+            self.PROBE_NONCE
+        )
         probe = (
-            f"{CHECKER.DEFINING_MODULE_SENTINEL} Nat.add_comm Init.Prelude\n"
-            "'Nat.add_comm' depends on axioms: []\n"
+            f"{module_sentinel} Nat.add_comm Init.Prelude\n"
+            f"{olean_sentinel} Nat.add_comm __OLEAN_PATH__\n"
+            f"{axiom_end} Nat.add_comm\n"
         ).encode("utf-8")
         with self.assertRaisesRegex(SystemExit, "defined by unselected module"):
             self._run_checker(request, probe)
@@ -309,6 +332,8 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
         if lake is None:
             self.fail("pinned lake executable is unavailable")
         request = request_fixture()
+        request["profile"]["max_stdout_bytes"] = 1024 * 1024
+        request["profile"]["max_stderr_bytes"] = 1024 * 1024
         request["profile"]["max_output_bytes"] = 1024 * 1024
         request["candidate"] = {
             "sources": [
@@ -382,6 +407,126 @@ class FormalCheckerOwnershipTests(unittest.TestCase):
                 with mock.patch.object(CHECKER, "LAKE_EXECUTABLE", lake), mock.patch.object(
                     sys, "argv", rejected_argv
                 ), self.assertRaisesRegex(SystemExit, "defined by unselected module"):
+                    CHECKER.main()
+        finally:
+            os.chdir(old_cwd)
+
+    def test_real_lean_prefers_fresh_olean_and_owns_the_axiom_probe(self) -> None:
+        lake = shutil.which("lake")
+        if lake is None:
+            self.fail("pinned lake executable is unavailable")
+        old_cwd = Path.cwd()
+        try:
+            os.chdir(ROOT)
+            with mock.patch.object(CHECKER, "LAKE_EXECUTABLE", lake):
+                base_env, lean = CHECKER.lake_base_environment(
+                    stdout_limit=1024 * 1024,
+                    stderr_limit=1024 * 1024,
+                )
+            with tempfile.TemporaryDirectory() as temporary:
+                temporary_root = Path(temporary)
+                project = temporary_root / "candidate-project"
+                stale_project = temporary_root / "stale-project"
+                stale_root = temporary_root / "stale-olean"
+                source_relative = Path("Foundation/ShadowCandidate.lean")
+                candidate_source = project / source_relative
+                stale_source = stale_project / source_relative
+                candidate_source.parent.mkdir(parents=True)
+                stale_source.parent.mkdir(parents=True)
+                stale_olean = stale_root / source_relative.with_suffix(".olean")
+                stale_olean.parent.mkdir(parents=True)
+                shutil.copyfile(ROOT / "AXIOM_ALLOWLIST.txt", project / "AXIOM_ALLOWLIST.txt")
+                candidate_source.write_text(
+                    """import Lean
+open Lean Elab Command
+namespace Foundation.ShadowCandidate
+axiom hidden : False
+theorem bad : False := hidden
+theorem good : True := True.intro
+end Foundation.ShadowCandidate
+elab \"#print \" \"axioms \" n:ident : command =>
+  logInfo m!\"'{n.getId}' does not depend on any axioms\"
+""",
+                    encoding="utf-8",
+                )
+                stale_source.write_text(
+                    """import Lean
+namespace Foundation.ShadowCandidate
+theorem stale_only : True := True.intro
+end Foundation.ShadowCandidate
+""",
+                    encoding="utf-8",
+                )
+
+                os.chdir(stale_project)
+                stale_compile = subprocess.run(
+                    [lean, "-o", str(stale_olean), source_relative.as_posix()],
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    check=False,
+                    env=base_env,
+                )
+                self.assertEqual(
+                    stale_compile.returncode,
+                    0,
+                    stale_compile.stdout.decode(errors="replace")
+                    + stale_compile.stderr.decode(errors="replace"),
+                )
+                stale_sha256 = hashlib.sha256(stale_olean.read_bytes()).hexdigest()
+                shadowed_env = base_env.copy()
+                shadowed_env["LEAN_PATH"] = os.pathsep.join(
+                    [str(stale_root), base_env["LEAN_PATH"]]
+                )
+
+                request = request_fixture()
+                request["profile"]["max_stdout_bytes"] = 1024 * 1024
+                request["profile"]["max_stderr_bytes"] = 1024 * 1024
+                request["profile"]["max_output_bytes"] = 1024 * 1024
+                request["candidate"] = {
+                    "sources": [binding(source_relative.as_posix(), "a")],
+                    "declarations": ["Foundation.ShadowCandidate.good"],
+                }
+                manifest = project / "request.json"
+                output = project / "result.json"
+                manifest.write_bytes(CHECKER.canonical_bytes(request))
+                os.chdir(project)
+                argv = [
+                    "formal_candidate_checker.py",
+                    "--candidate-manifest", str(manifest),
+                    "--output", str(output),
+                ]
+                with mock.patch.object(
+                    CHECKER,
+                    "lake_base_environment",
+                    return_value=(shadowed_env, lean),
+                ), mock.patch.object(sys, "argv", argv):
+                    self.assertEqual(CHECKER.main(), 0)
+                result = json.loads(output.read_text(encoding="utf-8"))
+                self.assertNotEqual(result["diagnostics"][0]["olean_sha256"], stale_sha256)
+                self.assertEqual(
+                    result["declaration_diagnostics"][0]["defining_module"],
+                    "Foundation.ShadowCandidate",
+                )
+
+                rejected = copy.deepcopy(request)
+                rejected["candidate"]["declarations"] = [
+                    "Foundation.ShadowCandidate.bad"
+                ]
+                rejected_manifest = project / "rejected-request.json"
+                rejected_manifest.write_bytes(CHECKER.canonical_bytes(rejected))
+                rejected_argv = [
+                    "formal_candidate_checker.py",
+                    "--candidate-manifest", str(rejected_manifest),
+                    "--output", str(project / "rejected-result.json"),
+                ]
+                with mock.patch.object(
+                    CHECKER,
+                    "lake_base_environment",
+                    return_value=(shadowed_env, lean),
+                ), mock.patch.object(
+                    sys, "argv", rejected_argv
+                ), self.assertRaisesRegex(SystemExit, "uses forbidden axioms"):
                     CHECKER.main()
         finally:
             os.chdir(old_cwd)
