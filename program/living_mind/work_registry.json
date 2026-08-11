@@ -2748,6 +2748,124 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "For any smooth globally Lipschitz and globally bounded autonomous vector field on a finite Euclidean space, the supplied helper constructs a global Flow with exact initial velocity equal to that field.",
+        "For any finite-dimensional affine restriction of the finite Kuramoto energy, the projected negative-gradient field instantiates that helper and admits a global Flow whose initial velocity is exactly the negative restricted gradient.",
+        "Every omega-limit point of that restricted flow is a restricted critical point; under explicit strict-monotonicity and independently supplied into-C premises for both points, any two such omega-limit points coincide."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMFORMAL-0004",
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BINDING-JOINT",
+          "LM-MOUTH-LEARNED"
+        ],
+        "evidence_ids": [],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.kuramotoFlow_velocity",
+            "justification": "The full unclamped Flow is precedent only; the successor must deliver a reusable generic finite-Euclidean helper and instantiate the projected affine-restriction field.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.kuramoto_binding_omegaLimit_subset_critical",
+            "justification": "This is the exact restricted critical-set capstone whose explicit hflow premise the repaired construction must discharge.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.binding_omegaLimit_indep_of_init",
+            "justification": "This is the conditional cross-initial-state theorem the predecessor omitted; the successor must specialize it or prove the equivalent composition with hmono and both into-C premises explicit.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.wta_clean_winner_iff",
+            "justification": "Static clean-winner algebra remains context only and cannot be promoted into a dynamic WTA-selection conclusion.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BINDING",
+          "MOUTH"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The historical PASS/adjudication for LMFORMAL-0004 discharged its full work contract or authorizes Foundation.lean/generated-registry integration.",
+        "The omega-limit is nonempty, the whole trajectory converges to one point, or the flow enters any named basin.",
+        "The WTA dynamics select the intended winner, beat a control, implement a learned mouth, or close a Living Mind rung.",
+        "Distinct clamps necessarily produce distinct equilibria, or the restriction map is injective or isometric without an explicit premise.",
+        "The result covers arbitrary Banach spaces, non-gradient direct flow, moving clamps, or moving couplings.",
+        "A compiled candidate grants claim, adapter, evidence, integration, theorem-checker, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Preserve the LMFORMAL-0004 candidate, PASS report/event, adjudication event, and main merge ancestry as an immutable governance scar; repair only by a new descendant commit.",
+        "Deliver one Rung-0 source file containing a reusable arbitrary-field finite-Euclidean smooth/Lipschitz/bounded autonomous Flow helper and a restricted Kuramoto instantiation that actually uses it.",
+        "Register exactly three capstones: restricted velocity, restricted omega-limit critical-set inclusion, and honestly conditional cross-initial-state equality; leave helper and support plumbing unregistered.",
+        "Compile directly, report print-axioms output, and mutation-check adjoint, affine offset, sign, negative coupling, hidden omega-limit nonemptiness, strict-monotonicity, and each into-C dependency.",
+        "State the finite-Euclidean scope, arbitrary affine L interpretation, omega-limit nonemptiness, point convergence, basin entry, and WTA selection boundaries explicitly.",
+        "Leave Foundation.lean and generated-registry integration to a later convergence owner after fresh successor PASS; grant no claim or rung credit."
+      ],
+      "id": "LMFORMAL-0006",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BINDING",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:CLAMPED_KURAMOTO:GLOBAL_FLOW_CRITICAL_SETTLE:V2_CORRECTION",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BindingRelaxation.lean",
+        "Foundation/Rung0_Substrate/BindingContraction.lean",
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "Foundation/Rung0_Substrate/KuramotoFlow.lean",
+        "Foundation/Rung0_Substrate/KuramotoFlowGlobal.lean",
+        "Foundation/Rung0_Substrate/Mouth.lean",
+        "Foundation/Rung0_Substrate/RestrictedKuramotoFlow.lean",
+        "experiments/lm_core/reviews/RESTRICTED_KURAMOTO_FLOW_POST_ADJUDICATION_AUDIT_2026-08-11.md",
+        "experiments/lm_core/reviews/RESTRICTED_KURAMOTO_FLOW_FORMAL_REVIEW_2026-08-11.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-BINDING-JOINT.json",
+        "program/claims/LM-MOUTH-LEARNED.json",
+        "program/events/20260811T221319Z-LM-CORE-RIG-decision-cf354bfa26d8.json",
+        "program/events/20260811T221828Z-LM-CORE-RIG-referee-d2e3a3d9b9e8.json",
+        "program/events/20260811T221925Z-LM-CORE-RIG-decision-406a8ada8eef.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The source is integrated into Foundation.lean or generated registry/views before the successor is submitted, freshly reviewed, and adjudicated PASS.",
+        "The generic helper assumes a Flow, solution operator, cocycle, joint continuity, or the exact global property it claims to construct.",
+        "The restricted proof substitutes the unclamped Kuramoto flow without proving exact adjoint-projected affine-restriction velocity.",
+        "Smoothness, global Lipschitzness, or global boundedness of either the generic field package or restricted instantiation is assumed outside the helper contract rather than supplied and consumed explicitly.",
+        "The conditional cross-initial theorem omits strict monotonicity, either into-C membership, or treats them as derived from omega-limit membership.",
+        "Any conclusion hides omega-limit nonemptiness, point convergence, branch entry, global uniqueness, or winner selection.",
+        "Any theorem requires sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "target_slots": [
+        "LMADAPTER-BINDING",
+        "LMADAPTER-MOUTH"
+      ],
+      "title": "Correct restricted Kuramoto global-flow formalization and supersede incomplete PASS",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/RestrictedKuramotoFlow.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }

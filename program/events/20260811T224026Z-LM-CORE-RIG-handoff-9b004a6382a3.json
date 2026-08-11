@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T22:40:26.130795Z",
+  "branch": "main",
+  "commit": "b54dfe4eceda4cdec9b1d329dec77f41744236b6",
+  "content_sha256": "9b004a6382a34bd7a16f17f32f9ef2c3bc1d47147fd90cbb2c808e056f13aef6",
+  "id": "20260811T224026Z-LM-CORE-RIG-handoff-9b004a6382a3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260811T224019Z-LM-CORE-RIG-decision-e69a486f6ba9.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Claim LMFORMAL-0006 on a fresh branch and complete the exact repair; then work-bound review and adjudication before Foundation.lean/registry integration."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T223938Z-codex-sol-e6425393",
+    "status": "complete",
+    "summary": "Registered LMFORMAL-0006 as the append-only correction successor to contract-incomplete LMFORMAL-0004. It requires the reusable generic helper and third conditional capstone before integration. No theorem source or registry integration changed.",
+    "validation": [
+      "Registration record validated against current main; work_record_sha256 6bf0a559844539232acc1ae678d9bdd080da1ba0c2e034c9526efef62dcdee38; credit false."
+    ]
+  },
+  "schema_version": 1
+}
