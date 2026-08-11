@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T20:21:27.424864Z",
+  "branch": "main",
+  "commit": "5ddafd2f5136920bb6a71fa1616697980dbc9b64",
+  "content_sha256": "e8cf105f3956792f2e609d25cafe832cd6736566039076ea91c205c883b3a4ff",
+  "id": "20260811T202127Z-FND-LEAN-MIND-BRIDGES-handoff-e8cf105f3956",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Merge the independently reviewed Nursery and SU2 design histories by true ancestry, resolve the work registry to both complete, rerender generated views, and restore final strict PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T200156Z-codex-sol-36500092",
+    "status": "complete",
+    "summary": "Converged three independently reviewed formal candidates into canonical main: PAS instrument bridge, simple-Fiedler edge integrity, and direct nonreciprocal no-scalar-potential obstruction. Added only aggregate Foundation imports and regenerated compiled registry.",
+    "validation": [
+      "Aggregate Foundation.lean compile PASS against exact warm cache; gen_views PASS at 272 nodes with allowlisted axioms, zero sorry, and zero cross-rung leaks; postcommit foundationctl strict PASS at 30/19/564/18/272."
+    ]
+  },
+  "schema_version": 1
+}
