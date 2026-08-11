@@ -2188,6 +2188,90 @@
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A disabled, creditless formal checker design can compile selected candidate modules into a sealed temporary olean tree and mechanically bind each declaration to exactly one selected defining module in a real pinned-toolchain test.",
+        "The current coordination-bus pathname check is an application-level guardrail for a tool-denied worker, not cryptographic or OS-enforced proof of broker authorship; full scientific execution remains frozen until a separately tested worker OS boundary exists."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "builder",
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "A pathname or same-user file proves broker authorship, resists a hostile same-UID process, or closes the external worker-custody boundary.",
+        "A checker design test is an accepted theorem, proof receipt, scientific result, evidence, integration, rung closure, or promotion authority.",
+        "Mocked Lean output, import reachability, or a source-text match establishes declaration provenance.",
+        "This work authorizes a full scientific experiment or installs a trusted Lean checker image."
+      ],
+      "handoff_requirements": [
+        "Compile every selected source with explicit -o into a temporary module-shaped olean tree, run provenance probes with an exact LEAN_PATH, and bind olean byte identities in diagnostics.",
+        "Add a real pinned-toolchain multi-source positive and imported-declaration negative; retain the nine existing alias/scope/profile/provenance tests.",
+        "Rename and document the coordination-bus check at its true application-guardrail scope, preserving clean-main/index/blob checks while making the hostile same-UID residual explicit and launch-blocking.",
+        "Run strict, formal, executor, full control-plane, and Living Mind gates; obtain a fresh review before fast-forwarding the exact tested descendant to main."
+      ],
+      "id": "LMWORK-0022",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:REAL_LEAN_PROVENANCE_AND_HOST_BOUNDARY_V3",
+      "queue_state": "ready",
+      "read_scope": [
+        "AXIOM_ALLOWLIST.txt",
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/formalization",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "lakefile.toml",
+        "lean-toolchain",
+        "program/living_mind",
+        "tests"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The real pinned Lean toolchain cannot compile and import at least two selected fresh candidate modules from the sealed temporary olean tree.",
+        "Defining-module attribution accepts an imported declaration, cannot distinguish two selected sources, or omits bound olean output identities.",
+        "Any documentation or test calls the owner-writable pathname broker-authorship proof or permits full science before OS-enforced worker custody.",
+        "Live Lean execution, theorem credit, scientific credit, evidence, integration, or promotion becomes enabled."
+      ],
+      "title": "Run real Lean provenance and state the host boundary honestly",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center/README.md",
+        "experiments/lm_core/command_center/trusted_executor.py",
+        "experiments/lm_core/formalization/formal_candidate_checker.py",
+        "experiments/lm_core/tests/test_formal_candidate.py",
+        "experiments/lm_core/tests/test_trusted_executor.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/formal_candidates.json",
+        "program/living_mind/formal_candidates.schema.json",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ]
     }
   ]
 }
