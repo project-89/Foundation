@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T20:20:20.310740Z",
+  "branch": "codex/lm-su2-reader-prereg-v1-2026-08-11",
+  "commit": "75f039512cf589ae627f123b708742e46df71591",
+  "content_sha256": "4efaf7c4a2f18deecb0edced7eab279da20589374fc288e8834d59c7639d7139",
+  "id": "20260811T202020Z-LM-CORE-RIG-handoff-4efaf7c4a2f1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Fresh assigned adjudicator must adjudicate LMWORK-0013 complete from a distinct clean worktree at the exact review-introduction commit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T201911Z-fresh-lm-core-software-referee-8b5e4f33",
+    "status": "complete",
+    "summary": "Bound the exact submitted SU(2) reader design to work-bound software PASS event 20260811T201946Z-LM-CORE-RIG-referee-d00f94a0e978 at commit 75f039512cf589ae627f123b708742e46df71591. No science or credit.",
+    "validation": [
+      "Review report SHA 4b504415...; protocol SHA db19f4c6...; submission event fe545ca182f2; actor separation enforced."
+    ]
+  },
+  "schema_version": 1
+}
