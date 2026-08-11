@@ -1937,6 +1937,94 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "For a finite phase space with distinct indices i and j and K i j unequal to K j i, the directly postulated field f_i(theta)=sum_j K_i_j sin(theta_j-theta_i) cannot equal the negative gradient of one twice continuously differentiable scalar potential on all states; at the zero phase state its two cross partials are unequal."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0018",
+          "LMEV-0040"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.kuramotoGrad_eq_symPart",
+            "justification": "Proves that the gradient of the cosine energy sees only the symmetric coupling part; it does not prove that the separately postulated direct nonreciprocal flow lacks a scalar-gradient potential.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "An asymmetric coupling placed inside the Kuramoto cosine energy escapes symmetric-part cancellation.",
+        "The theorem excludes every Lyapunov function, integrating factor, local potential on a restricted set, or non-gradient decomposition.",
+        "The theorem proves directional routing, useful work, stability, convergence, learning, EP legality, a Living Mind capability, or a rung.",
+        "Bipartiteness is necessary for the no-potential result, or nonreciprocity alone identifies a usable wire."
+      ],
+      "handoff_requirements": [
+        "Deliver one narrow Lean file defining the direct finite nonreciprocal phase field and stating the global no-scalar-gradient-potential theorem with distinct-index and asymmetric-pair premises visible in the type.",
+        "Root the contradiction at an explicit phase state, derive the two cross partials and C2 symmetry, and keep the existing symmetric-energy cancellation theorem as context rather than as the desired conclusion.",
+        "Compile the file directly, report #print axioms for every new theorem, and mutation-check pair asymmetry, distinctness, C2 regularity, orientation, sign, and cosine-at-zero.",
+        "Add honest NodeMeta records but leave Foundation.lean and generated/registry.yaml integration to a distinct convergence step; grant no claim, adapter, routing, or rung credit."
+      ],
+      "id": "LMFORMAL-0003",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:DIRECT_NONRECIPROCAL_FLOW:NO_SCALAR_POTENTIAL:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/Cancellation.lean",
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The direct field is defined as the gradient of a chosen energy or the no-potential conclusion is assumed in a premise.",
+        "The proof does not derive mixed-partial symmetry from an explicit C2 or equivalent hypothesis, or tests only a phase where cosine vanishes.",
+        "Index orientation, sign, diagonal convention, finite-sum convention, or the distinction between direct flow and in-energy gradient is ambiguous.",
+        "Any theorem requires sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Direct nonreciprocal phase flow has no global scalar-gradient potential",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
