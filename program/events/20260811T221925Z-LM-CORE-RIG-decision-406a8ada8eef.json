@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T22:19:25.860999Z",
+  "branch": "codex/lmformal-restricted-flow-adjudication-2026-08-11",
+  "commit": "462e0ab8289ad4625b84ef2ab0a8be79de569cfe",
+  "content_sha256": "406a8ada8eef47d94e1628b991ba6eb8ea81852e89794560ace7fe3b07c61de3",
+  "id": "20260811T221925Z-LM-CORE-RIG-decision-406a8ada8eef",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh software review PASS binds the exact submitted finite-Euclidean restricted-flow candidate. Direct Lean compilation, blessed axioms, load-bearing mutations, negative coupling, and strict scope exclusions were verified. Completion grants no integration, capability, rung, or theorem-checker credit.",
+    "review_event_content_sha256": "d2e3a3d9b9e8a0671062ceb2e171d1dcedf2d650eeff764639527932583373af",
+    "review_event_id": "20260811T221828Z-LM-CORE-RIG-referee-d2e3a3d9b9e8",
+    "reviewed_commit": "8279b48abfc71583315fd7ac1da602fc54c337ec",
+    "reviewed_tree": "41b3d37f90b0eb1b69cc789efef83d7ad1ea220b",
+    "role": "adjudicator",
+    "session": "20260811T221912Z-fresh-lm-core-evidence-adjudicator-3711a8f7",
+    "submission_event_id": "20260811T221319Z-LM-CORE-RIG-decision-cf354bfa26d8",
+    "verdict": "PASS",
+    "work_id": "LMFORMAL-0004"
+  },
+  "schema_version": 1
+}
