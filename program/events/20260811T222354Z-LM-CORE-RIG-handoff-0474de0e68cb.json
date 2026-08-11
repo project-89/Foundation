@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T22:23:54.291433Z",
+  "branch": "main",
+  "commit": "ff1b3def6a66a640033cbbc6a3b9b010002d9124",
+  "content_sha256": "0474de0e68cbd0857168f32de1a1140d8bed8b1236dbfe54a08928e1328ae20a",
+  "id": "20260811T222354Z-LM-CORE-RIG-handoff-0474de0e68cb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Append an exact correction/FATAL review without deleting history, register a narrow successor repair, then re-review before any registry integration."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260811T222251Z-codex-sol-14605beb",
+    "status": "paused",
+    "summary": "No repository change. Fresh adversarial audit found LMFORMAL-0004 candidate mathematically sound but contract-incomplete: missing reusable finite-Euclidean bounded autonomous-flow helper and required conditional cross-initial-state capstone/NodeMeta. Earlier PASS/adjudication is contested; integration stopped before Foundation.lean or registry mutation.",
+    "validation": [
+      "Worktree clean; no scope amendment committed; no theorem integration performed."
+    ]
+  },
+  "schema_version": 1
+}
