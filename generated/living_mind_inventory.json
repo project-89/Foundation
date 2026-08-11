@@ -2139,6 +2139,11 @@
       "id": "20260811T024715Z-LM-CORE-RIG-handoff-2c6a6a62f94b",
       "kind": "handoff",
       "path": "program/events/20260811T024715Z-LM-CORE-RIG-handoff-2c6a6a62f94b.json"
+    },
+    {
+      "id": "20260811T031636Z-LM-CORE-RIG-decision-53e0079e24df",
+      "kind": "decision",
+      "path": "program/events/20260811T031636Z-LM-CORE-RIG-decision-53e0079e24df.json"
     }
   ],
   "evidence": {
@@ -9990,7 +9995,8 @@
     {
       "bytes": 6631,
       "categories": [
-        "lm_core"
+        "lm_core",
+        "unadjudicated_intake_source"
       ],
       "git_blob_oid": "189314c9d7702d297245ea86adad22121247527d",
       "ledger_record_ids": [],
@@ -13547,6 +13553,16 @@
       "event_id": "20260811T024715Z-LM-CORE-RIG-handoff-2c6a6a62f94b",
       "ledger_record_ids": [],
       "path": "program/events/20260811T024715Z-LM-CORE-RIG-handoff-2c6a6a62f94b.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "53e0079e24dfa064053ad0abe4609c2c22e86f3d9994a9fbd76fa749f57e014c",
+      "event_id": "20260811T031636Z-LM-CORE-RIG-decision-53e0079e24df",
+      "ledger_record_ids": [],
+      "path": "program/events/20260811T031636Z-LM-CORE-RIG-decision-53e0079e24df.json"
     },
     {
       "bytes": 1050005,
@@ -39227,14 +39243,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 108,
+      "bytes": 8018,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "b140202b827e177e8ec462d5593f7b4ae24e79b0",
+      "git_blob_oid": "9bf04b3894c1df2e45c8d0fb7220e094b2944d94",
       "ledger_record_ids": [],
       "path": "program/living_mind/intake.json",
-      "sha256": "b287fc46c47e1f159292600b299d7a7b3c1b87b8025388e84e30bbeb20c5d61c",
+      "sha256": "31e6e272916cf27802090a9fb7230dd2690cba7945bcdbb6d066e8db301f64b6",
       "tracked_at_head": true
     },
     {
@@ -39510,8 +39526,10 @@
     "credit_total": 0,
     "execution_authorized_total": 0,
     "path": "program/living_mind/intake.json",
-    "record_count": 0,
-    "record_ids": []
+    "record_count": 1,
+    "record_ids": [
+      "LMINTAKE-0001"
+    ]
   },
   "packets": [
     {
