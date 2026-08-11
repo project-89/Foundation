@@ -865,18 +865,125 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+_COMMITTED_FILE_BYTES_PRELOAD: dict[tuple[str, str, str], bytes | None] = {}
+
+
+def committed_file_preload_key(commit: str, path_text: str) -> tuple[str, str, str]:
+    return (str(ROOT.resolve()), commit, path_text)
+
+
 @functools.lru_cache(maxsize=None)
-def committed_file_bytes(commit: str, path_text: str) -> bytes | None:
-    """Return exact file bytes from one commit, or None when it is not a blob."""
-    if not commit_exists(commit):
+def _committed_file_bytes_from_git(
+    root_text: str, git_binary: str, commit: str, path_text: str
+) -> bytes | None:
+    """Fallback immutable-byte lookup, cached independently of the preload."""
+    root = Path(root_text)
+    if not commit_exists(commit, cwd=root):
         return None
     proc = subprocess.run(
-        [git_executable(), "show", f"{commit}:{path_text}"],
-        cwd=ROOT,
+        [git_binary, "show", f"{commit}:{path_text}"],
+        cwd=root,
         capture_output=True,
         check=False,
     )
     return proc.stdout if proc.returncode == 0 else None
+
+
+def committed_file_bytes(commit: str, path_text: str) -> bytes | None:
+    """Return exact file bytes from one commit, or None when it is not a blob."""
+    preload_key = committed_file_preload_key(commit, path_text)
+    if preload_key in _COMMITTED_FILE_BYTES_PRELOAD:
+        return _COMMITTED_FILE_BYTES_PRELOAD[preload_key]
+    return _committed_file_bytes_from_git(
+        preload_key[0], git_executable(), commit, path_text
+    )
+
+
+def parse_git_cat_file_batch(
+    specs: list[str], output: bytes
+) -> list[bytes | None]:
+    """Parse exact ordered ``git cat-file --batch`` output, failing closed."""
+    values: list[bytes | None] = []
+    offset = 0
+    for spec in specs:
+        try:
+            header_end = output.index(b"\n", offset)
+        except ValueError as exc:
+            raise ProgramError("git cat-file batch response has a truncated header") from exc
+        raw_header = output[offset:header_end]
+        try:
+            header = raw_header.decode("ascii")
+        except UnicodeDecodeError as exc:
+            raise ProgramError("git cat-file batch response has a non-ASCII header") from exc
+        offset = header_end + 1
+        if header == f"{spec} missing":
+            values.append(None)
+            continue
+        parts = header.split()
+        if (
+            len(parts) != 3
+            or not re.fullmatch(r"[0-9a-f]{40,64}", parts[0])
+            or not parts[2].isdigit()
+        ):
+            raise ProgramError("git cat-file batch response has a malformed object header")
+        size = int(parts[2])
+        end = offset + size
+        if end > len(output) or output[end:end + 1] != b"\n":
+            raise ProgramError("git cat-file batch response has truncated object bytes")
+        content = output[offset:end]
+        offset = end + 1
+        values.append(content if parts[1] == "blob" else None)
+    if offset != len(output):
+        raise ProgramError("git cat-file batch response has trailing unbound bytes")
+    return values
+
+
+def preload_event_introduction_bytes(
+    events: Iterable[dict[str, Any]], revision: str
+) -> list[str]:
+    """Preload exact introduction blobs for current validation in one Git call."""
+    intro_index = event_intro_index_at(revision)
+    pairs: list[tuple[str, str]] = []
+    for event in events:
+        path_text = event.get("_path") if isinstance(event, dict) else None
+        if not isinstance(path_text, str):
+            continue
+        if not re.fullmatch(r"program/events/[A-Za-z0-9_.-]+\.json", path_text):
+            continue
+        intro_commit = intro_index.get(path_text)
+        if intro_commit is not None:
+            pairs.append((intro_commit, path_text))
+    pairs = sorted(set(pairs))
+    if not pairs:
+        return []
+    specs = [f"{commit}:{path_text}" for commit, path_text in pairs]
+    proc = subprocess.run(
+        [git_executable(), "cat-file", "--batch"],
+        cwd=ROOT,
+        input=("\n".join(specs) + "\n").encode("ascii"),
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode:
+        error = proc.stderr.decode("utf-8", errors="replace").strip()[:1024]
+        for commit, path_text in pairs:
+            _COMMITTED_FILE_BYTES_PRELOAD[
+                committed_file_preload_key(commit, path_text)
+            ] = None
+        return [f"event introduction batch read failed: {error or 'git cat-file error'}"]
+    try:
+        values = parse_git_cat_file_batch(specs, proc.stdout)
+    except ProgramError as exc:
+        for commit, path_text in pairs:
+            _COMMITTED_FILE_BYTES_PRELOAD[
+                committed_file_preload_key(commit, path_text)
+            ] = None
+        return [f"event introduction batch read failed closed: {exc}"]
+    for (commit, path_text), content in zip(pairs, values):
+        _COMMITTED_FILE_BYTES_PRELOAD[
+            committed_file_preload_key(commit, path_text)
+        ] = content
+    return []
 
 
 def committed_blob_metadata(commit: str, path_text: str) -> tuple[str, int] | None:
@@ -5530,6 +5637,11 @@ def validate_program(
     errors.extend(claim_load_errors)
     errors.extend(packet_load_errors)
     errors.extend(event_load_errors)
+    errors.extend(
+        preload_event_introduction_bytes(
+            events.values(), run_git("rev-parse", "HEAD")
+        )
+    )
     proof_decls = parse_proof_registry()
 
     lanes = set(policy.get("lanes", {}))

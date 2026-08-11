@@ -3806,6 +3806,128 @@ class ProgramValidationTests(unittest.TestCase):
                     index.get(path), CTL.event_path_intro_commit_at(path, head)
                 )
 
+    def test_cat_file_batch_parser_handles_blob_missing_and_nonblob_fail_closed(self):
+        specs = [
+            f"{'1' * 40}:program/events/blob.json",
+            f"{'2' * 40}:program/events/missing.json",
+            f"{'3' * 40}:program/events/tree.json",
+        ]
+        output = (
+            f"{'a' * 40} blob 3\n".encode("ascii")
+            + b"abc\n"
+            + f"{specs[1]} missing\n".encode("ascii")
+            + f"{'b' * 40} tree 0\n\n".encode("ascii")
+        )
+        self.assertEqual(
+            CTL.parse_git_cat_file_batch(specs, output),
+            [b"abc", None, None],
+        )
+
+    def test_cat_file_batch_parser_rejects_malformed_truncated_and_trailing_output(self):
+        spec = f"{'1' * 40}:program/events/event.json"
+        oid = "a" * 40
+        malformed_outputs = {
+            "missing header": b"",
+            "non-ascii header": b"\xff\n",
+            "malformed header": b"not-an-object-header\n",
+            "truncated bytes": f"{oid} blob 4\nabc\n".encode("ascii"),
+            "trailing bytes": f"{oid} blob 3\nabc\nextra".encode("ascii"),
+        }
+        for case, output in malformed_outputs.items():
+            with self.subTest(case=case):
+                with self.assertRaises(CTL.ProgramError):
+                    CTL.parse_git_cat_file_batch([spec], output)
+
+    def test_event_introduction_batch_preload_matches_git_and_preserves_tamper_detection(self):
+        events, load_errors = CTL.load_records(CTL.EVENTS_DIR)
+        self.assertEqual(load_errors, [])
+        head = CTL.run_git("rev-parse", "HEAD")
+        CTL.event_intro_index_at.cache_clear()
+        intro_index = CTL.event_intro_index_at(head)
+        candidates = sorted(
+            (
+                event
+                for event in events.values()
+                if event.get("_path") in intro_index
+            ),
+            key=lambda event: event["_path"],
+        )
+        sample = [
+            candidates[0],
+            candidates[len(candidates) // 2],
+            candidates[-1],
+        ]
+        expected: dict[tuple[str, str], bytes] = {}
+        for event in sample:
+            path_text = event["_path"]
+            intro_commit = intro_index[path_text]
+            proc = subprocess.run(
+                [CTL.git_executable(), "show", f"{intro_commit}:{path_text}"],
+                cwd=ROOT,
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            expected[(intro_commit, path_text)] = proc.stdout
+
+        CTL._COMMITTED_FILE_BYTES_PRELOAD.clear()
+        CTL._committed_file_bytes_from_git.cache_clear()
+        with mock.patch.object(CTL.subprocess, "run", wraps=subprocess.run) as run_mock:
+            preload_errors = CTL.preload_event_introduction_bytes(sample, head)
+        self.assertEqual(preload_errors, [])
+        self.assertEqual(run_mock.call_count, 1)
+
+        with mock.patch.object(
+            CTL,
+            "_committed_file_bytes_from_git",
+            side_effect=AssertionError("preloaded introduction must not fall back to git show"),
+        ):
+            for event in sample:
+                path_text = event["_path"]
+                intro_commit = intro_index[path_text]
+                self.assertEqual(
+                    CTL.committed_file_bytes(intro_commit, path_text),
+                    expected[(intro_commit, path_text)],
+                )
+
+            tampered = copy.deepcopy(sample[1])
+            tampered["payload"]["batch_preload_tamper"] = True
+            with mock.patch.object(CTL, "commit_is_ancestor", return_value=True):
+                tamper_errors = CTL.event_introduction_integrity_errors(
+                    tampered, tampered["_path"]
+                )
+            self.assertTrue(
+                any("event bytes differ" in error for error in tamper_errors),
+                tamper_errors,
+            )
+
+    def test_event_introduction_batch_preload_parser_failure_cannot_fall_back(self):
+        commit = "1" * 40
+        path_text = "program/events/fail-closed.json"
+        event = {"_path": path_text}
+        CTL._COMMITTED_FILE_BYTES_PRELOAD.clear()
+        CTL._committed_file_bytes_from_git.cache_clear()
+        malformed = subprocess.CompletedProcess(
+            args=[], returncode=0, stdout=b"malformed\n", stderr=b""
+        )
+        with (
+            mock.patch.object(
+                CTL, "event_intro_index_at", return_value={path_text: commit}
+            ),
+            mock.patch.object(CTL.subprocess, "run", return_value=malformed),
+        ):
+            preload_errors = CTL.preload_event_introduction_bytes([event], "2" * 40)
+        self.assertTrue(
+            any("failed closed" in error for error in preload_errors),
+            preload_errors,
+        )
+        with mock.patch.object(
+            CTL,
+            "_committed_file_bytes_from_git",
+            side_effect=AssertionError("failed preload must not fall back"),
+        ):
+            self.assertIsNone(CTL.committed_file_bytes(commit, path_text))
+
     def test_same_commit_review_order_is_deterministic_and_bounded(self):
         transition = {
             "id": "review-m",
