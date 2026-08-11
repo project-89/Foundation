@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T19:43:09.714571Z",
+  "branch": "codex/lmformal-pas-v1-2026-08-11",
+  "commit": "747232216d7f41e1bd592458cb62ed077b6e3e39",
+  "content_sha256": "79add5c143618f332d1105d092bf59e92a881c32fde1992a280644ecc955bfd7",
+  "id": "20260811T194309Z-LM-CORE-RIG-handoff-79add5c14361",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260811T194304Z-LM-CORE-RIG-decision-3e30dc3f8440.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A separate convergence integrator may later add the reviewed PAS node to the aggregate Foundation import on canonical main."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T194251Z-fresh-lm-core-evidence-adjudicator-6c6ab9bf",
+    "status": "complete",
+    "summary": "Adjudicated LMFORMAL-0001 complete from the exact fresh PASS review event; credit remains false and no integration occurred.",
+    "validation": [
+      "decision 20260811T194304Z-LM-CORE-RIG-decision-3e30dc3f8440; review event 20260811T194101Z-LM-CORE-RIG-referee-4f0232d5ade9"
+    ]
+  },
+  "schema_version": 1
+}
