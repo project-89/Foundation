@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-11T21:55:54.540473Z",
+  "branch": "codex/lm-k-localization-adjudication-2026-08-11",
+  "commit": "6af56f599d51f4a02c6c7f31ce986f5a50bddf5a",
+  "content_sha256": "6ecb6be11813fe8537054a992c076aa5ed63ce6f49d0c47696683753780fe597",
+  "id": "20260811T215554Z-LM-CORE-RIG-handoff-6ecb6be11813",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Construction may begin only under a separately claimed lawful work item and the frozen protocol order; this adjudication starts no downstream action."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260811T215503Z-fresh-lm-core-evidence-adjudicator-302a053c",
+    "status": "complete",
+    "summary": "Consumed the exact work-bound software PASS at its review-introduction HEAD and marked LMWORK-0012 complete, creditless. No dependent work was activated and no experiment, evidence, integration, capability, or rung credit was granted.",
+    "validation": [
+      "Adjudication event 20260811T215518Z-LM-CORE-RIG-decision-52d383591a6a bound review 20260811T215039Z-LM-CORE-RIG-referee-b3b8dda0f548 and exact reviewed commit e9942fce6fb33fed57ecffde9afa920cf611d562.",
+      "Post-adjudication foundationctl check --strict PASS: 30 claims, 19 packets, 584 events, 18 organs, 272 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
