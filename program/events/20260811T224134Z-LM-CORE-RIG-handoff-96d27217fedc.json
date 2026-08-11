@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-11T22:41:34.436097Z",
+  "branch": "codex/lm-k-localization-v12-2026-08-11",
+  "commit": "7c2bb19f5ff01696336f20c864dfb0a6fd6eecb1",
+  "content_sha256": "96d27217fedc59b357d4c7038e7573f00e9de1650e93eb81d24eb6eacc39eb6e",
+  "id": "20260811T224134Z-LM-CORE-RIG-handoff-96d27217fedc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260811T224127Z-LM-CORE-RIG-referee-ea977141ca03.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Adjudicate LMWORK-0025 blocked, then register a v1.3 design successor changing only those two E3 defects. Reserve LMWORK-0027 for later construction."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260811T224048Z-fresh-lm-core-software-referee-935d97d3",
+    "status": "complete",
+    "summary": "Fresh work-bound FATAL recorded for LMWORK-0025. The six-key environment, command IDs, request/capsule/receipt structure, and no-credit scope pass; signed-zero fixture and non-total N2 failure mapping fail.",
+    "validation": [
+      "Candidate v1.2 unchanged; report SHA-256 47a07b220961de55f236a9e5a1a782efe0d801ab7ace324508288230e010a30e; no science execution."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T22:37:08.589681Z",
+  "branch": "codex/lm-k-localization-v12-2026-08-11",
+  "commit": "14930058147ebe3e72b7eda5fb89022cc00a60aa",
+  "content_sha256": "e5bf6af5ffca6d2c8d6c998cee60cd4cc822a00dfdc545f03a394832915a25a7",
+  "id": "20260811T223708Z-LM-CORE-RIG-decision-e5bf6af5ffca",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "14930058147ebe3e72b7eda5fb89022cc00a60aa",
+    "claim_id": "20260811T222908Z-LMWORK-0025-5b3d1d92",
+    "context_sha256": "5e51c90df64c09b579bc16fc064a89ba626c48e11babe4cd2a04819d39085d30",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "LM-K-LOCALIZATION-V12-DESIGN-20260811",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260811T222842Z-codex-sol-8f0a0a83",
+    "summary": "Authored one design-only K localization v1.2 compatibility successor. It binds passed v1.1 unchanged and repairs exactly the six-key environment, schema-valid content-addressed command IDs, and the recursively closed K-free N2 execution contract. No runner, executable, image, request, numeric seed, qualification, or result was created.",
+    "work_id": "LMWORK-0025",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
