@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-12T01:45:12.899224Z",
+  "branch": "codex/grounded-symbol-v1-2-2026-08-12",
+  "commit": "062084d0d5b2b70c80500e6673264c60d17df5ae",
+  "content_sha256": "1e8b834e86379e29e4974ed6d73965dd85f16c7a2853adab4bee03e269d574f9",
+  "id": "20260812T014512Z-LM-CORE-RIG-handoff-1e8b834e8637",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Distinct fresh-lm-core-software-referee session must bind the exact report commit as a software PASS event for LMWORK-0029."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260812T014416Z-fresh-lm-core-contract-referee-55ef56a9",
+    "status": "complete",
+    "summary": "Fresh preregistration review report committed with PASS; work-bound event schema requires software/built-rig binding by the assigned built-rig referee, so no official event was emitted in this role.",
+    "validation": [
+      "Report SHA-256 cfc8597ee5e705c56134b5c6272a7e549130ad964c02cde41044838e2374579e; source/submission identities independently verified."
+    ]
+  },
+  "schema_version": 1
+}
