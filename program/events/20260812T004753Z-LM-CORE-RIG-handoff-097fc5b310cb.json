@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T00:47:53.661431Z",
+  "branch": "codex/control-plane-test-convergence-2026-08-12",
+  "commit": "6c8b60c51d4c99233bbc6501a5fdb09e1280d07f",
+  "content_sha256": "097fc5b310cba3cc5b15e63cbb9474939a2a7a83e841b37feb0764f715798131",
+  "id": "20260812T004753Z-LM-CORE-RIG-handoff-097fc5b310cb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A trusted adjudicator may mark LMWORK-0028 complete after verifying the exact commits and green receipts; then fast-forward main and register the next bounded formal/design lanes."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T002242Z-codex-sol-3d8c0c73",
+    "status": "complete",
+    "summary": "Converged control-plane lifecycle fixtures and the formal declaration map without weakening production semantics; fresh read-only diff review PASS; full control-plane and Living Mind suites green.",
+    "validation": [
+      "Fresh adversarial diff review PASS; focused regressions 4/4 PASS; full control-plane 108/108 PASS with 1 environment-gated MCP skip; Living Mind 285/285 PASS; formal map current at 280 declarations; strict and all four views PASS."
+    ]
+  },
+  "schema_version": 1
+}
