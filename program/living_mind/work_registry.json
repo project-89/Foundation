@@ -4238,6 +4238,87 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "After exact PASS adjudication of LMWORK-0039, a new versioned deployment-closure candidate may bind the accepted attested runtime, trusted launcher, canonical dispatch/storage roots, live authority revalidation, and permanently creditless receipt publication without launching science or granting capability credit."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "builder"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022",
+        "LMWORK-0039"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This successor may start before exact PASS adjudication of LMWORK-0039, reactivate or amend LMWORK-0033, reinterpret the LMWORK-0034 FATAL, or substitute any runtime, launcher, custody, attestation, authorization, or root identity.",
+        "A worker or caller may choose request, coordination, storage, receipt, runtime, launcher, dispatcher, executor, command, image, credit, evidence, promotion, or identity fields.",
+        "This work deploys a hostile external worker, closes LMWORK-0023, executes Docker or any registered run, launches a scientific cohort, or grants evidence, capability, independent validation, integration, promotion, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Treat paused LMWORK-0033 and blocked LMWORK-0034 as immutable failed ancestry; build a new versioned candidate only from the exact accepted LMWORK-0038 contract and LMWORK-0039 installed-runtime attestation.",
+        "Make the accepted pinned runtime and its full manifest mandatory; bind canonical regular non-symlink launcher bytes before repository import or execve and propagate only derived identities.",
+        "Derive the sole request, coordination, run-storage, receipt, and lock roots from reviewed authority; reject caller roots and ambient overrides; revalidate clean main and the live unexpired claim immediately before any launch boundary.",
+        "Publish only typed, recomputed, permanently non-promoting run receipts; add hostile tests for runtime/launcher drift, alternate roots, stale authority, duplicate dispatch, forged raw bytes, incomplete cleanup, and replay.",
+        "Submit exact code for fresh custody and software review. Completion remains creditless and does not activate LMWORK-0023 or authorize any scientific run."
+      ],
+      "id": "LMWORK-0040",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:COMMAND_CENTER_DEPLOYMENT_CLOSURE:V1_1",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/events/20260812T045348Z-LM-CORE-RIG-referee-fa7aa1f39280.json",
+        "program/events/20260812T045942Z-LM-CORE-RIG-decision-411ec6ee07ce.json",
+        "program/events/20260812T060948Z-LM-CORE-RIG-decision-8ab69208aa98.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "LMWORK-0039 is not complete through exact PASS adjudication, or any accepted contract, runtime, attestation, authorization, launcher, storage-root, dispatcher, executor, command, or image identity is absent or drifted.",
+        "The exact eleven-tool surface, registered_run seal semantics, trusted-executor behavior, clean-main rule, non-promoting receipt law, or live-claim revalidation would be weakened or replaced.",
+        "Any required negative test passes open or any runtime, request, run directory, receipt, cleanup, authorization, or identity remains caller-asserted rather than independently recomputed and content-bound.",
+        "Host installation, external-worker deployment, GitHub workflow mutation outside scope, Docker execution, a registered run, science, evidence admission, integration, promotion, or credit would occur."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "Close command-center deployment against the accepted v1.1 runtime",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
