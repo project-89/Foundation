@@ -1,0 +1,172 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T14:47:53.388200Z",
+  "branch": "codex/lmformal-0011-fiedler-2026-08-12",
+  "commit": "34fb7ad9c981591c91b03b0586b02c9188ad21d6",
+  "content_sha256": "7b48ef68cdf646ab2b467de391d04bf665bed2a90777c5047032e8f8cf3a6a4e",
+  "id": "20260812T144753Z-LM-CORE-RIG-decision-7b48ef68cdf6",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "34fb7ad9c981591c91b03b0586b02c9188ad21d6",
+    "claim_id": "20260812T144659Z-LMFORMAL-0011-eaeced6c",
+    "context_sha256": "08030073081fcd51f04682fe51ec4d4bbc942ccd7f9bce0d9272a69d1def5d49",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "LMFORMAL-0011-submit-v3",
+    "formal_submission": {
+      "binding_version": 1,
+      "candidate_sources": [
+        {
+          "bytes": 25017,
+          "git_blob_oid": "61192fdc0a7d5aa83138c7276d9fd1e45b739f61",
+          "path": "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean",
+          "sha256": "69bcba1afab27bd3d9e6d71b5e72b80c0c1805980974d3262fa40be6683945ee"
+        }
+      ],
+      "declared_outputs": [
+        "Foundation.Rung0.equalWeightK3_laplacian_apply",
+        "Foundation.Rung0.equalWeightK3_not_simple_at_three",
+        "Foundation.Rung0.equalWeightK3_positive_eigenvalue_eq_three",
+        "Foundation.Rung0.equalWeightK3_repeatedFiedler_edgeGap_not_unique",
+        "Foundation.Rung0.repeatedFiedlerU_eigen",
+        "Foundation.Rung0.repeatedFiedlerU_gap",
+        "Foundation.Rung0.repeatedFiedlerU_not_in_span_V",
+        "Foundation.Rung0.repeatedFiedlerU_unit",
+        "Foundation.Rung0.repeatedFiedlerU_zeroSum",
+        "Foundation.Rung0.repeatedFiedlerV_eigen",
+        "Foundation.Rung0.repeatedFiedlerV_gap",
+        "Foundation.Rung0.repeatedFiedlerV_unit",
+        "Foundation.Rung0.repeatedFiedlerV_zeroSum"
+      ],
+      "formal_request_sha256": "6202eae0e4914495f6f951ec422b4012cd32439422261f03a1e8362f58e1f83c",
+      "request": {
+        "authority": {
+          "commit": "34fb7ad9c981591c91b03b0586b02c9188ad21d6",
+          "context_sha256": "08030073081fcd51f04682fe51ec4d4bbc942ccd7f9bce0d9272a69d1def5d49",
+          "formal_registry_sha256": "6e078c991f151b12b7ee5dec8a5aa331dc18fdc933e7dda8054305efe2d314b9",
+          "profile_sha256": "45e49bafbaf95d33269bcb0a0684c5b6a8f70bf7bc2192571cbc97384cdf8886",
+          "tree": "cad503236ef095739072b8520bad69dc6f1b51ed",
+          "work_registry_sha256": "21c96ecf5264df8da606a4f0599242b14582980c4f6617c56f10f4bd1567ed32"
+        },
+        "candidate": {
+          "declarations": [
+            "Foundation.Rung0.equalWeightK3_laplacian_apply",
+            "Foundation.Rung0.equalWeightK3_not_simple_at_three",
+            "Foundation.Rung0.equalWeightK3_positive_eigenvalue_eq_three",
+            "Foundation.Rung0.equalWeightK3_repeatedFiedler_edgeGap_not_unique",
+            "Foundation.Rung0.repeatedFiedlerU_eigen",
+            "Foundation.Rung0.repeatedFiedlerU_gap",
+            "Foundation.Rung0.repeatedFiedlerU_not_in_span_V",
+            "Foundation.Rung0.repeatedFiedlerU_unit",
+            "Foundation.Rung0.repeatedFiedlerU_zeroSum",
+            "Foundation.Rung0.repeatedFiedlerV_eigen",
+            "Foundation.Rung0.repeatedFiedlerV_gap",
+            "Foundation.Rung0.repeatedFiedlerV_unit",
+            "Foundation.Rung0.repeatedFiedlerV_zeroSum"
+          ],
+          "sources": [
+            {
+              "bytes": 25017,
+              "git_blob_oid": "61192fdc0a7d5aa83138c7276d9fd1e45b739f61",
+              "path": "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean",
+              "sha256": "69bcba1afab27bd3d9e6d71b5e72b80c0c1805980974d3262fa40be6683945ee"
+            }
+          ]
+        },
+        "credit": false,
+        "execution_authorized": false,
+        "idempotency_key": "lmformal-0011-seal-34fb7ad",
+        "identity": {
+          "actor": "codex-sol",
+          "claim_id": "20260812T144659Z-LMFORMAL-0011-eaeced6c",
+          "execution_id": "LMFORMAL-0011-submit-v3",
+          "model": "gpt-5.6-sol",
+          "packet": "LM-CORE-RIG",
+          "provider": "openai",
+          "session_id": "20260812T144051Z-codex-sol-cd426ec2",
+          "work_id": "LMFORMAL-0011"
+        },
+        "kind": "living_mind_creditless_formal_check_request",
+        "profile": {
+          "argv_template": [
+            "/usr/local/bin/python3",
+            "/foundation/experiments/lm_core/formalization/formal_candidate_checker.py",
+            "--candidate-manifest",
+            "/foundation/formal-candidate-request.json",
+            "--output",
+            "/output/formal-check.json"
+          ],
+          "checker_image_digest": null,
+          "checker_image_status": "not_installed",
+          "checker_kind": "lean4_mathlib_candidate",
+          "checker_source": {
+            "bytes": 19772,
+            "git_blob_oid": "a9baab7ebb250d65ac5edf2033c76b6303e3761e",
+            "path": "experiments/lm_core/formalization/formal_candidate_checker.py",
+            "sha256": "6f422c5862a5da09b0db5618246691fdc0449fb00cd6e18adfffd31e340dc904"
+          },
+          "credit": false,
+          "disabled_reason": "No independently built and reviewed Lean 4.31.0-rc1 plus Mathlib checker image is installed. Sealing and receipt verification are available; execution fails closed.",
+          "id": "LM-FORMAL-LEAN-V1",
+          "max_output_bytes": 1048576,
+          "max_stderr_bytes": 1048576,
+          "max_stdout_bytes": 1048576,
+          "promotion": false,
+          "required_output_paths": [
+            "formal-check.json"
+          ],
+          "timeout_seconds": 600,
+          "toolchain_inputs": [
+            {
+              "bytes": 843,
+              "git_blob_oid": "c8da3ed57397444e644f65c137683c199066b287",
+              "path": "AXIOM_ALLOWLIST.txt",
+              "sha256": "40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd"
+            },
+            {
+              "bytes": 3697,
+              "git_blob_oid": "a17c562beb70655ed8ed452030293a3990877f1d",
+              "path": "Foundation.lean",
+              "sha256": "b7b246e88ad95fe45eff87fa88709c4213f54284d70884ce37ced71334118104"
+            },
+            {
+              "bytes": 3173,
+              "git_blob_oid": "c22f48d1852b59cefcf7ab7de8113f49879e4fa5",
+              "path": "lake-manifest.json",
+              "sha256": "3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e"
+            },
+            {
+              "bytes": 705,
+              "git_blob_oid": "158f498fcc4700c8bd6c977eb1e2095d8c912a6d",
+              "path": "lakefile.toml",
+              "sha256": "ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22"
+            },
+            {
+              "bytes": 29,
+              "git_blob_oid": "8c7e931aab0179018e3e987d8395daa4466fc3aa",
+              "path": "lean-toolchain",
+              "sha256": "33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8"
+            }
+          ],
+          "version": 3
+        },
+        "promotion": false,
+        "request_id": "6202eae0e4914495f6f951ec422b4012cd32439422261f03a1e8362f58e1f83c",
+        "request_sha256": "6202eae0e4914495f6f951ec422b4012cd32439422261f03a1e8362f58e1f83c",
+        "schema_version": 1,
+        "theorem_status_granted": false
+      }
+    },
+    "model": "gpt-5.6-sol",
+    "previous_queue_state": "ready",
+    "provider": "openai",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260812T144051Z-codex-sol-cd426ec2",
+    "summary": "Submitted exact committed repeated-Fiedler K3 candidate after direct build, blessed-three axiom audit, and three load-bearing failing mutations; formal checker image unavailable, therefore checker request remains explicitly creditless and no theorem, scientific, runtime, controller, rung, integration, or promotion credit is claimed.",
+    "work_id": "LMFORMAL-0011",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
