@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T06:47:36.213089Z",
+  "branch": "codex/oscillator-language-literature-intake-2026-08-12",
+  "commit": "19cb2b0b47b37c5526fbbe840458bf8104ffd6a1",
+  "content_sha256": "6c88276a9cf8fa360981d744f31bf592671426bd7c2927fc1de0fcd1ec34e5a0",
+  "id": "20260812T064736Z-LM-CORE-RIG-handoff-6c88276a9cf8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Use the standing intake recorder on a fresh descendant context to append this exact committed source as user_supplied_unadjudicated; keep all atoms creditless and action-inert."
+    ],
+    "provider": "openai",
+    "role": "scout",
+    "session": "20260812T064642Z-codex-sol-48d46f48",
+    "status": "complete",
+    "summary": "Committed one bounded, creditless source note preserving exact identities and scoped candidate observations for Kuramoto Attention, Attention as Frustrated Synchronization, and the user-supplied lambda/passive-memory hypothesis. No scientific run, evidence admission, architecture change, formalization, or capability credit occurred.",
+    "validation": [
+      "git diff --check PASS; source 6662 bytes / 120 lines / SHA-256 384543ff4cd8bcc75779552885238905cca165cbcad5b86ee63433b75c824b18."
+    ]
+  },
+  "schema_version": 1
+}
