@@ -29,8 +29,10 @@ import Foundation.Rung0_Substrate.ModeMap
 import Foundation.Rung0_Substrate.Kuramoto
 import Foundation.Rung0_Substrate.PhaseAlignmentInstantiation
 import Foundation.Rung0_Substrate.GroundedLaplacian
+import Foundation.Rung0_Substrate.GroundedSymbolContract
 import Foundation.Rung0_Substrate.KuramotoFlow
 import Foundation.Rung0_Substrate.KuramotoFlowGlobal
+import Foundation.Rung0_Substrate.RestrictedKuramotoFlow
 import Foundation.Rung0_Substrate.BindingRelaxation
 import Foundation.Rung0_Substrate.ProjectedAscent
 import Foundation.Rung0_Substrate.BesselTuran
