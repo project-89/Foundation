@@ -1,0 +1,29 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T04:28:03.932766Z",
+  "branch": "codex/mcp-runtime-custody-contract-v1",
+  "commit": "9a997fafb914bcf3b8b4d0b957e1cebcc29b9982",
+  "content_sha256": "7b382cb742f93a968d648f80c906d0f315c3cb8e5b9d3422d2af036da0a77a73",
+  "id": "20260812T042803Z-LM-CORE-RIG-handoff-7b382cb742f9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T042734Z-LM-CORE-RIG-decision-ac04f7f5488e.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Commission a genuinely fresh FATAL-capable contract reviewer on the exact submitted descendant. A PASS authorizes only separate registered input-custody/install work to freeze and execute concrete Python, wheel, installer, and key identities; LMWORK-0033 remains blocked from its mandatory non-skipping eleven-tool stdio integration until fresh attestation review accepts that runtime."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260812T041853Z-claude-fable-d75de1ce",
+    "status": "complete",
+    "summary": "LMWORK-0034 design contract authored at source-only commit 9a997fafb914bcf3b8b4d0b957e1cebcc29b9982, tree 4e0876404fca50cc444d3febf7136e917013ea5d, 631 lines, 30,098 bytes, blob eb4c6a529c046a450592bab442105d93e41e3c3a, SHA-256 46f28bf24c2b12235698af9cd0a151b229dd2663bc0c88f5af89e626053f0e57. It freezes the canonical content-addressed root, exact CPython 3.12.10 target plus separately reviewed executable identity, 28-wheel/distribution/dependency/file closure, offline atomic transaction, Ed25519 attestation, drift/link/permission/extra-file rejection, recovery/idempotency, self-binding launch consumption, CI boundary, and the LMWORK-0033 eleven-tool successor. The observed Python digest and wheel cache remain explicitly non-authoritative. No runtime/install/import/network/venv/resolution/MCP/Docker/science/results occurred.",
+    "validation": [
+      "git diff --check PASS; Markdown fences balanced; source-only commit adds exactly one contract; all registered predecessor inputs unchanged; foundationctl check --strict PASS at 30 claims / 19 packets / 737 events / 18 organs / 283 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
