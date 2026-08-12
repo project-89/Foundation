@@ -1726,7 +1726,82 @@
         "organ": false,
         "rung": false
       },
+      "declaration": "Foundation.Rung0.directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym",
+      "frontier_ids": [],
+      "inventory_classification": "unclassified_for_living_mind",
+      "kind": "proven",
+      "living_mind_claim_ids": [],
+      "organ_ids": [],
+      "rung_ids": [],
+      "unresolved_claim_ids": []
+    },
+    {
+      "assignment": {
+        "claim": "claim_orphaned_proven",
+        "frontier": "unassigned_no_claim_link",
+        "organ": "unassigned_no_claim_link",
+        "rung": "unassigned_no_declaration_specific_rung_relation_in_sources"
+      },
+      "claim_ids": [],
+      "credit": {
+        "capability": false,
+        "claim": false,
+        "frontier_closure": false,
+        "gate": false,
+        "organ": false,
+        "rung": false
+      },
       "declaration": "Foundation.Rung0.directNonreciprocalFlow_no_scalarPotential",
+      "frontier_ids": [],
+      "inventory_classification": "unclassified_for_living_mind",
+      "kind": "proven",
+      "living_mind_claim_ids": [],
+      "organ_ids": [],
+      "rung_ids": [],
+      "unresolved_claim_ids": []
+    },
+    {
+      "assignment": {
+        "claim": "claim_orphaned_proven",
+        "frontier": "unassigned_no_claim_link",
+        "organ": "unassigned_no_claim_link",
+        "rung": "unassigned_no_declaration_specific_rung_relation_in_sources"
+      },
+      "claim_ids": [],
+      "credit": {
+        "capability": false,
+        "claim": false,
+        "frontier_closure": false,
+        "gate": false,
+        "organ": false,
+        "rung": false
+      },
+      "declaration": "Foundation.Rung0.directNonreciprocalFlow_symPart_eq_neg_half_kuramotoGrad",
+      "frontier_ids": [],
+      "inventory_classification": "unclassified_for_living_mind",
+      "kind": "proven",
+      "living_mind_claim_ids": [],
+      "organ_ids": [],
+      "rung_ids": [],
+      "unresolved_claim_ids": []
+    },
+    {
+      "assignment": {
+        "claim": "claim_orphaned_proven",
+        "frontier": "unassigned_no_claim_link",
+        "organ": "unassigned_no_claim_link",
+        "rung": "unassigned_no_declaration_specific_rung_relation_in_sources"
+      },
+      "claim_ids": [],
+      "credit": {
+        "capability": false,
+        "claim": false,
+        "frontier_closure": false,
+        "gate": false,
+        "organ": false,
+        "rung": false
+      },
+      "declaration": "Foundation.Rung0.directNonreciprocalFlow_two_site_witness",
       "frontier_ids": [],
       "inventory_classification": "unclassified_for_living_mind",
       "kind": "proven",
@@ -7346,9 +7421,9 @@
   },
   "source_bindings": [
     {
-      "canonical_projection_bytes": 50575,
-      "canonical_projection_sha256": "93cdf20126edc6b617a430e5a3b7a4e0de0772c0e4791577d62981c76c0ab494",
-      "entries": 280,
+      "canonical_projection_bytes": 51181,
+      "canonical_projection_sha256": "5e2e262a77302ba294224de2e5beb6b82b18b43f98ba79a8af729a1ec7eaba6f",
+      "entries": 283,
       "json_pointer": "/proof_declarations",
       "path": "generated/living_mind_inventory.json"
     },
@@ -7547,7 +7622,7 @@
     "assumed_declarations": 1,
     "claim_assignment_counts": {
       "claim_orphaned_assumed": 1,
-      "claim_orphaned_proven": 232,
+      "claim_orphaned_proven": 235,
       "living_mind_claim_linked": 45,
       "non_living_mind_claim_linked_only": 2
     },
@@ -7556,19 +7631,19 @@
       "Foundation.Rung1.K_BKT"
     ],
     "claim_orphaned_assumed_declarations": 1,
-    "claim_orphaned_proven_declarations": 232,
+    "claim_orphaned_proven_declarations": 235,
     "coverage_frontiers": 10,
     "frontier_mapped_declarations": 8,
     "living_mind_claim_linked_unique_declarations": 45,
     "living_mind_claim_reference_edges": 52,
-    "living_mind_unlinked_declarations": 235,
+    "living_mind_unlinked_declarations": 238,
     "non_living_mind_claim_ids_on_non_lm_only_declarations": [
       "PHY-WEIGHTED-VORTICITY-GRADIENT"
     ],
     "non_living_mind_claim_linked_only_declarations": 2,
     "organ_mapped_declarations": 45,
-    "proven_declarations": 279,
-    "registered_declarations": 280,
+    "proven_declarations": 282,
+    "registered_declarations": 283,
     "rung_mapped_declarations": 0
   }
 }
