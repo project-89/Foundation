@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T18:24:12.503066Z",
+  "branch": "codex/lmformal-0012-scope-adjudication-2026-08-12",
+  "commit": "9f83bc0de6a070a01b2d49707988ac76033ce921",
+  "content_sha256": "8e06aff433d2392efbfd3fbfdb2b3ee52a8fa68991732c065078236d0ae03eb0",
+  "id": "20260812T182412Z-LM-CORE-RIG-decision-8e06aff433d2",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh software referee independently verified the exact one-file/one-insertion packet-scope amendment, no wildcard/science/credit, and zero-error prospective LMFORMAL-0012 validation.",
+    "review_event_content_sha256": "cd2549b9ef8dfe3690283873cb6fba1d82f3f539906d691cc9f98259852c79b0",
+    "review_event_id": "20260812T182128Z-LM-CORE-RIG-referee-cd2549b9ef8d",
+    "reviewed_commit": "eced91498c3c5c1067977619be4dfa7a08070196",
+    "reviewed_tree": "db818bbd96fbdc00d4505a46501d1bbf3adf0d07",
+    "role": "adjudicator",
+    "session": "20260812T182353Z-fresh-lm-core-evidence-adjudicator-1a2e2efd",
+    "submission_event_id": "20260812T181441Z-LM-CORE-RIG-decision-92b03606da2b",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0043"
+  },
+  "schema_version": 1
+}
