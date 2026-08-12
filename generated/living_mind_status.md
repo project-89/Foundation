@@ -457,7 +457,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 | `LMADAPTER-ANALOG` | adapter | `ANALOG` | needs_scoping | — |
 | `LMADAPTER-ARCHIVE` | adapter | `ARCHIVE` | needs_scoping | — |
 | `LMADAPTER-BINDING` | adapter | `BINDING` | blocked | `LMFORMAL-0004`, `LMFORMAL-0005`, `LMFORMAL-0006`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029`, `LMWORK-0032` |
-| `LMADAPTER-BODY` | adapter | `BODY` | ready | `LMFORMAL-0001`, `LMFORMAL-0003`, `LMFORMAL-0007`, `LMFORMAL-0008`, `LMFORMAL-0009`, `LMWORK-0033`, `LMWORK-0034`, `LMWORK-0038`, `LMWORK-0039`, `LMWORK-0040` |
+| `LMADAPTER-BODY` | adapter | `BODY` | queued | `LMFORMAL-0001`, `LMFORMAL-0003`, `LMFORMAL-0007`, `LMFORMAL-0008`, `LMFORMAL-0009`, `LMWORK-0033`, `LMWORK-0034`, `LMWORK-0038`, `LMWORK-0039`, `LMWORK-0040` |
 | `LMADAPTER-EAR` | adapter | `EAR` | paused | `LMWORK-0019` |
 | `LMADAPTER-HOMEOSTAT` | adapter | `HOMEOSTAT` | ready | `LMFORMAL-0002`, `LMFORMAL-0011` |
 | `LMADAPTER-LANGUAGE` | adapter | `LANGUAGE` | paused | `LMFORMAL-0005`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019` |
@@ -474,7 +474,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 
 ### Current deterministic launch candidates
 
-- `LMWORK-0038`, `LMFORMAL-0011`
+- `LMFORMAL-0011`
 
 ## Evidence records
 
