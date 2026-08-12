@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T01:57:29.559478Z",
+  "branch": "codex/nonreciprocal-split-2026-08-12",
+  "commit": "5f7359895226d78c2ac76e59dd80c0119e704835",
+  "content_sha256": "65f792fe6a164968dcb27eee33950581eae1f411893f374a1bbc2e5ac85ab221",
+  "id": "20260812T015729Z-LM-CORE-RIG-decision-65f792fe6a16",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh formal PASS verifies the exact minus-one-half gradient/current decomposition, blessed axiom basis, and load-bearing sign/factor/witness mutations. No runtime or Living Mind capability follows.",
+    "review_event_content_sha256": "fcb864c7fa6ab6247c8882be78ed22d30490ab412bc62630d31e6c37e87c56eb",
+    "review_event_id": "20260812T015603Z-LM-CORE-RIG-referee-fcb864c7fa6a",
+    "reviewed_commit": "53cdf89f8d4b13442cc845ca54f6f8b3d0ff0a4d",
+    "reviewed_tree": "b077ebdd762b53f6656c22527bc80c040beb6864",
+    "role": "adjudicator",
+    "session": "20260812T015711Z-fresh-lm-core-evidence-adjudicator-8988209d",
+    "submission_event_id": "20260812T014251Z-LM-CORE-RIG-decision-40e72bfea003",
+    "verdict": "PASS",
+    "work_id": "LMFORMAL-0007"
+  },
+  "schema_version": 1
+}
