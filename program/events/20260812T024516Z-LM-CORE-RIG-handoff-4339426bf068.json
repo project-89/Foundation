@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T02:45:16.032952Z",
+  "branch": "codex/canonical-organism-v1-1-2026-08-12",
+  "commit": "f44346972df7fd4b72c6a78222f0ffebd6803f83",
+  "content_sha256": "4339426bf068f86a99baaf478178a5d69fedd9d42b0cb501bbd6414dade83009",
+  "id": "20260812T024516Z-LM-CORE-RIG-handoff-4339426bf068",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "independent-evidence-adjudicator",
+    "next_actions": [
+      "Register a narrow versioned v1.2 design repair that adds target-specific world-consequence delivery receipts, aligns TEMPORAL timing between architecture and Nursery, and pins the epoch-indexed recurrence; preserve all other v1.1 closures and require a fresh design review."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260812T024329Z-fresh-lm-core-evidence-adjudicator-03cff514",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0031 blocked against exact official FATAL event 20260812T024057Z-LM-CORE-RIG-referee-05ad72384f16. Credit remains false. No contract edit, implementation, experiment, evidence promotion, or science occurred.",
+    "validation": [
+      "foundationctl check --strict PASS at 30 claims / 19 packets / 706 events / 18 organs / 280 Lean nodes before handoff."
+    ]
+  },
+  "schema_version": 1
+}
