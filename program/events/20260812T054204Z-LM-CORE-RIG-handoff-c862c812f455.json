@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T05:42:04.831745Z",
+  "branch": "codex/lm-scheduler-transaction-register",
+  "commit": "91c5eae327544987e64a7ae470524b3552c82f96",
+  "content_sha256": "c862c812f455d06ec98f4070379873ffdac01df659e7213e08e8322dc26c071f",
+  "id": "20260812T054204Z-LM-CORE-RIG-handoff-c862c812f455",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Render and commit the four generated views with this event, fast-forward canonical main, create an isolated author worktree for LMWORK-0037, and run final full CI on main."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T054158Z-codex-sol-c2145719",
+    "status": "complete",
+    "summary": "Final generated-view seal for LMWORK-0037 registration; the handoff event is included in the deterministic render committed with it.",
+    "validation": [
+      "Registration lineage strict PASS; final render and strict validation follow before main convergence."
+    ]
+  },
+  "schema_version": 1
+}
