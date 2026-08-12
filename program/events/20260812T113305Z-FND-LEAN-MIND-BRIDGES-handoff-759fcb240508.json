@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T11:33:05.215640Z",
+  "branch": "codex/lmformal-0009-pas-2026-08-12",
+  "commit": "5b33434fc7824be47b4b8d7b5b6578980c33a633",
+  "content_sha256": "759fcb240508fd4aff560b62174890213d3e15cb00aae914cb7869f0a9776d92",
+  "id": "20260812T113305Z-FND-LEAN-MIND-BRIDGES-handoff-759fcb240508",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [
+      "M generated/registry.yaml"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Refresh the creditless Living Mind formal-declaration map and deterministic views, then run full CI and a fresh exact-branch audit before advancing main."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T112608Z-codex-sol-64b344c8",
+    "status": "complete",
+    "summary": "Integrated the three reviewed LMFORMAL-0009 NodeMeta headlines into the compiled Foundation registry at the true two-parent descendant. Registry count rises 287 to 290; all proven nodes remain inside the blessed axiom allowlist, no sorry, rung-clean. No theorem, claim, empirical, science, integration, rung, or capability credit changes.",
+    "validation": [
+      "lake build PAS module PASS 8497 jobs; GenViews PASS 290 nodes; exact three new PAS headlines; source remains byte-identical to reviewed commit; no other generated file touched."
+    ]
+  },
+  "schema_version": 1
+}
