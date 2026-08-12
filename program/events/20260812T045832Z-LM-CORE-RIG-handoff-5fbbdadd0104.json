@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T04:58:32.109750Z",
+  "branch": "main",
+  "commit": "ddbbfeaa0a7fd01f58caf50a8e6ef2cd5b7374ad",
+  "content_sha256": "5fbbdadd010486096fbaefa58be2a9034bb34845e6cc7cf259834c00a86abc9b",
+  "id": "20260812T045832Z-LM-CORE-RIG-handoff-5fbbdadd0104",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "After the current full gate exits and canonical main is clean, reclaim LMWORK-0010 and register exactly one design-only Nursery/organism timing-amendment work item."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T045527Z-codex-sol-f9278dbc",
+    "status": "paused",
+    "summary": "Paused the standing-steward claim without registration because the canonical full gate was still active. No registry, architecture, implementation, evidence, science, or credit changed; only this required durable handoff closes the coordination claim/session and leaves LMWORK-0010 ready.",
+    "validation": [
+      "read-only preparation only; git HEAD remained ddbbfeaa0a7fd01f58caf50a8e6ef2cd5b7374ad"
+    ]
+  },
+  "schema_version": 1
+}
