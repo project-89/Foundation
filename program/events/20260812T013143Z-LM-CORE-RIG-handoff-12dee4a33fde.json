@@ -1,0 +1,29 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T01:31:43.174940Z",
+  "branch": "codex/grounded-symbol-v1-2-2026-08-12",
+  "commit": "1345744dde9f160243dca7977389f1045e5f868b",
+  "content_sha256": "12dee4a33fde1e66ad259b8aec8538113ea40dadc795d186f457abbd8e694c90",
+  "id": "20260812T013143Z-LM-CORE-RIG-handoff-12dee4a33fde",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T013124Z-LM-CORE-RIG-decision-dfb6062599be.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Commission a genuinely fresh diff-focused preregistration reviewer on exact submitted HEAD; do not register implementation or execute anything before PASS."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260812T012653Z-claude-fable-c4fd2a26",
+    "status": "complete",
+    "summary": "Grounded-symbol v1.2 design amendment committed alone at 1345744 (tree 8af14584); source SHA-256 cdb156bb1819593532a097fda346c7a0be94bc6a204195e719d5025017aa2306. The exact full N2 request is now one byte-identical template for all 32 items; N4 is unchanged. Predecessors remained byte-identical. No implementation or science occurred.",
+    "validation": [
+      "Predecessor SHA-256 identities exact; only v1.2 source added in source commit; git diff --check PASS; foundationctl check --strict PASS; no runner, command, seed, pilot, result, or science."
+    ]
+  },
+  "schema_version": 1
+}

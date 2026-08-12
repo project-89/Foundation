@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T01:48:02.274881Z",
+  "branch": "codex/grounded-symbol-v1-2-2026-08-12",
+  "commit": "931a24231b57bd6eb96a5a8d6d29241a31033c89",
+  "content_sha256": "c681f5e182609de6e6e2de9d1e6ae0d8c260d1563858b3fb7a7d67b8b0d82573",
+  "id": "20260812T014802Z-LM-CORE-RIG-handoff-c681f5e18260",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T014608Z-LM-CORE-RIG-referee-15cadf77b74d.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Adjudicate LMWORK-0029 complete from the committed PASS event; no experiment execution is authorized."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T014529Z-fresh-lm-core-software-referee-0263534a",
+    "status": "complete",
+    "summary": "Fresh independent design referee PASS: grounded-symbol v1.2 fixes the N2 null with a single exact organism-facing 39-byte request reused across all 32 positions, preserves the N4 exact law, and introduces no inversion or target leakage. Built review remains mandatory before execution.",
+    "validation": [
+      "Static source/diff review, exact request-byte audit, N2 acyclicity audit, N4 recomputation, predecessor identity check; report SHA-256 cfc8597ee5e705c56134b5c6272a7e549130ad964c02cde41044838e2374579e."
+    ]
+  },
+  "schema_version": 1
+}

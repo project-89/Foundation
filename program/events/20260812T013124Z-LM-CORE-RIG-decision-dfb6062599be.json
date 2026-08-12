@@ -1,0 +1,26 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T01:31:24.801625Z",
+  "branch": "codex/grounded-symbol-v1-2-2026-08-12",
+  "commit": "1345744dde9f160243dca7977389f1045e5f868b",
+  "content_sha256": "dfb6062599be3228f58bd06abbbb5ead42adcccf78fc2e2e5b3f557b8e54f58b",
+  "id": "20260812T013124Z-LM-CORE-RIG-decision-dfb6062599be",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "1345744dde9f160243dca7977389f1045e5f868b",
+    "claim_id": "20260812T013110Z-LMWORK-0029-5848ebcc",
+    "context_sha256": "3678b4b05530c44b739569b2d8d7f4aa74a37b6ddfe231197a83299842563e5b",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "2c6af775-e407-4c88-ab6f-9d06cd3b0641",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "author",
+    "session": "20260812T012653Z-claude-fable-c4fd2a26",
+    "summary": "Authored design-only grounded-symbol v1.2 amendment at 1345744: N2 now uses one complete organism-facing byte-identical request template for all 32 items, generated from the fixed domain, structural envelope digest, and U64BE position without live-payload access; N4 and all other v1/v1.1 science remain unchanged. No implementation or science executed.",
+    "work_id": "LMWORK-0029",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
