@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T15:09:00.915076Z",
+  "branch": "codex/lmformal-0011-fiedler-2026-08-12",
+  "commit": "1776a8dc097e194ab74b9e134517dd35a6dbd8d1",
+  "content_sha256": "52f179edef137eadcea9dd963c92d50e7b19a07a1e380fa78f6aca939e9c5a13",
+  "id": "20260812T150900Z-LM-CORE-RIG-handoff-52f179edef13",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run formal-map currentness, strict/render checks, focused tests, and full CI at the sealed descendant; converge to canonical main only on clean PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T150854Z-codex-sol-13ea612e",
+    "status": "complete",
+    "summary": "Post-commit deterministic seal for the reviewed repeated-Fiedler integration. The prior render commit changed the committed inventory authority boundary exactly as detected; this pass refreshes only derived views plus this prospective handoff, with no source, registry, work-state, claim, packet, architecture, science, or credit change.",
+    "validation": [
+      "Prior source, review, adjudication, NodeMeta registry, and formal map commits are fixed; registry 291 nodes and formal map current before this seal; first postcommit render check failed only on generated/living_mind_inventory.json as expected."
+    ]
+  },
+  "schema_version": 1
+}
