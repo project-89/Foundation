@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T04:41:54.932856Z",
+  "branch": "main",
+  "commit": "744208c3e6136bb2a60213236e1be17ad1c5fd51",
+  "content_sha256": "ec01383c123250a8779f951924d49fc3236e8752adb56b0d038eb7a4b1b3b49a",
+  "id": "20260812T044154Z-LM-CORE-RIG-handoff-ec01383c1232",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Render deterministic program views against this lifecycle event, rerun focused map/strict/view checks, and leave canonical main clean."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T043915Z-codex-sol-a580429f",
+    "status": "complete",
+    "summary": "Regenerated the formal declaration map exclusively through its sanctioned deterministic generator at canonical main; added exactly the three reviewed LMFORMAL-0007 nonreciprocal split declarations as creditless, claim-orphaned proven rows, with no Lean, claim, science, architecture, registry, mapping, or capability change.",
+    "validation": [
+      "formal-map --check PASS: 283 declarations, 235 proven + 1 assumed claim-orphaned, 0 inferred rung mappings",
+      "focused unittest PASS: 1/1",
+      "foundationctl check --strict PASS: 30 claims, 19 packets, 736 events, 18 organs, 283 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
