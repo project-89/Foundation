@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T18:22:07.743506Z",
+  "branch": "codex/lmformal-0012-pure-gauge-2026-08-12",
+  "commit": "9f83bc0de6a070a01b2d49707988ac76033ce921",
+  "content_sha256": "e846a0fd4b21ca8717f9d56c546ba91aa19724316a19b4260a5bc3ced0cf1939",
+  "id": "20260812T182207Z-LM-CORE-RIG-handoff-e846a0fd4b21",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct fresh-lm-core-evidence-adjudicator may adjudicate LMWORK-0043 PASS; only after completion may LMFORMAL-0012 be registered and authored."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T181922Z-fresh-lm-core-software-referee-591f9287",
+    "status": "complete",
+    "summary": "PASS recorded for LMWORK-0043: source commit 40b5161 changes exactly LM-CORE-RIG packet JSON by one exact GaugeRooting.lean write-scope insertion; every other packet field is unchanged; prospective LMFORMAL-0012 validates; no science or credit.",
+    "validation": [
+      "Strict PASS at 30 claims / 19 packets / 826 events / 18 organs / 291 Lean nodes; parsed packet equality PASS; exact prospective row validation zero errors; git diff --check PASS."
+    ]
+  },
+  "schema_version": 1
+}
