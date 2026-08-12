@@ -128,7 +128,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 | `LMRUNG-LANGUAGE-3` | rung | `LANGUAGE` | needs_scoping | — |
 | `LMRUNG-LEARNING-1` | rung | `LEARNING` | needs_scoping | — |
 | `LMRUNG-LEARNING-2` | rung | `LEARNING` | needs_scoping | — |
-| `LMRUNG-LEARNING-3` | rung | `LEARNING` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031`, `LMWORK-0035`, `LMWORK-0036`, `LMWORK-0037` |
+| `LMRUNG-LEARNING-3` | rung | `LEARNING` | blocked | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031`, `LMWORK-0035`, `LMWORK-0036`, `LMWORK-0037` |
 | `LMRUNG-MOUTH-1` | rung | `MOUTH` | needs_scoping | — |
 | `LMRUNG-MOUTH-2` | rung | `MOUTH` | needs_scoping | — |
 | `LMRUNG-MOUTH-3` | rung | `MOUTH` | needs_scoping | — |
@@ -146,7 +146,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 | `LMRUNG-SEPARATION-2` | rung | `SEPARATION` | needs_scoping | — |
 | `LMRUNG-SEPARATION-3` | rung | `SEPARATION` | needs_scoping | — |
 | `LMRUNG-TEMPORAL-1` | rung | `TEMPORAL` | needs_scoping | — |
-| `LMRUNG-TEMPORAL-2` | rung | `TEMPORAL` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031`, `LMWORK-0035`, `LMWORK-0036`, `LMWORK-0037` |
+| `LMRUNG-TEMPORAL-2` | rung | `TEMPORAL` | blocked | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031`, `LMWORK-0035`, `LMWORK-0036`, `LMWORK-0037` |
 | `LMRUNG-TEMPORAL-3` | rung | `TEMPORAL` | needs_scoping | — |
 | `LMRUNG-THOUGHT-1` | rung | `THOUGHT` | needs_scoping | — |
 | `LMRUNG-THOUGHT-2` | rung | `THOUGHT` | needs_scoping | — |
@@ -154,8 +154,8 @@ These slots are a non-claimable map. Work completion does not close an architect
 | `LMRUNG-WIRE-1` | rung | `WIRE` | work_complete_no_slot_credit | `LMWORK-0013` |
 | `LMRUNG-WIRE-2` | rung | `WIRE` | needs_scoping | — |
 | `LMRUNG-WIRE-3` | rung | `WIRE` | needs_scoping | — |
-| `LMRUNG-WORLD-1` | rung | `WORLD` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031`, `LMWORK-0035`, `LMWORK-0036`, `LMWORK-0037` |
-| `LMRUNG-WORLD-2` | rung | `WORLD` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031`, `LMWORK-0035`, `LMWORK-0036`, `LMWORK-0037` |
+| `LMRUNG-WORLD-1` | rung | `WORLD` | blocked | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031`, `LMWORK-0035`, `LMWORK-0036`, `LMWORK-0037` |
+| `LMRUNG-WORLD-2` | rung | `WORLD` | blocked | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031`, `LMWORK-0035`, `LMWORK-0036`, `LMWORK-0037` |
 | `LMADAPTER-AGENCY` | adapter | `AGENCY` | blocked | `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029`, `LMWORK-0032` |
 | `LMADAPTER-ANALOG` | adapter | `ANALOG` | needs_scoping | — |
 | `LMADAPTER-ARCHIVE` | adapter | `ARCHIVE` | needs_scoping | — |
@@ -177,7 +177,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 
 ### Current deterministic launch candidates
 
-- `LMWORK-0037`, `LMWORK-0038`
+- `LMWORK-0038`
 
 ## Evidence records
 
