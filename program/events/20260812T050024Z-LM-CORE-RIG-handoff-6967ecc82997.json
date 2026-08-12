@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T05:00:24.699390Z",
+  "branch": "codex/mcp-runtime-custody-contract-v1",
+  "commit": "a88753be2f92b56c43dcc33eec3555f06dbd0905",
+  "content_sha256": "6967ecc82997b3007b2bdb27b720715fc87da5716cff9813c26d4890e61f851f",
+  "id": "20260812T050024Z-LM-CORE-RIG-handoff-6967ecc82997",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Preserve v1; register and independently review a new versioned contract that concretely binds the Python/wheel closure, immutable schemas, authenticated root bootstrap, signed attestation, enforceable role boundary, atomic recovery, offline enforcement, and CI dependency chain. Keep LMWORK-0033 inactive until separate custody/install authority passes."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260812T045924Z-fresh-lm-core-evidence-adjudicator-a8affd75",
+    "status": "complete",
+    "summary": "Adjudicated exact submitted LMWORK-0034 blocked from official FATAL event 20260812T045348Z-LM-CORE-RIG-referee-fa7aa1f39280. No dependents activated; no credit, install, import, network, MCP, Docker, execution, or science action occurred.",
+    "validation": [
+      "foundationctl check --strict PASS at 30 claims, 19 packets, 741 events, 18 organs, 283 Lean nodes before handoff."
+    ]
+  },
+  "schema_version": 1
+}
