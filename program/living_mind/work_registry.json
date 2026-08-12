@@ -3433,6 +3433,121 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A versioned design-only v1.1 successor can preserve the canonical-organism intent while closing the seven exact architecture-review defects and leaving every unimplemented mechanism explicit."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014",
+        "LMWORK-0016"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-ARCHIVE-REPLAY",
+          "LM-BODY-RECIPROCAL",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-RETENTION-CRITICAL",
+          "LM-TEMPORAL-CREDIT",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0006",
+          "LMEV-0008",
+          "LMEV-0046",
+          "LMEV-0048",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0052",
+          "LMEV-0068"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "AGENCY",
+          "ARCHIVE",
+          "BODY",
+          "LEARNING",
+          "RETENTION",
+          "TEMPORAL",
+          "WORLD"
+        ],
+        "rung_ids": [
+          "AGENCY-3",
+          "ARCHIVE-3",
+          "LEARNING-3",
+          "RETENTION-2",
+          "RETENTION-3",
+          "TEMPORAL-2",
+          "WORLD-1",
+          "WORLD-2"
+        ]
+      },
+      "forbidden_claims": [
+        "The amendment demonstrates, implements, validates, integrates, or grants credit to growth, memory, learning, revision, transfer, language, thought, agency, or any organ or rung.",
+        "A caller-supplied decision, unparented outcome, evaluator truth, hidden WORLD state, score, future curriculum, checkpoint, control state, repository content, or undeclared IPC may reach organism behavior.",
+        "The controlling Nursery three-projection state grammar, canonical C0-C5 meanings, exact enabled-organ profile, or shared-nuisance law may be redefined.",
+        "Any runner, machine companion, implementation, seed, pilot, result, or scientific command may be created."
+      ],
+      "handoff_requirements": [
+        "Preserve CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1.md and its official FATAL review/event byte-for-byte; introduce one self-contained v1.1 amendment with an exact seven-finding closure table.",
+        "Remove external Decision and untyped ExternalOutcome inputs; AGENCY alone emits the decision, and only a typed prior WORLD consequence with exact action, recipient, clock, latency, and transition parents may enter.",
+        "Use Nursery's exact three projections with ephemeral buffers inside causal execution metadata, and copy the canonical C0-C5 meanings without alteration.",
+        "Make the executable profile the exact Nursery organ set or explicitly separate qualification lineage; bind omitted required ports to identity-bound noninformative constants and provide a real retained-state-to-THOUGHT-to-AGENCY path.",
+        "Separate arm-free shared nuisance coordinates from named intervention randomness; define ablations as parented external child-lineage interventions without mutating immutable feature identity.",
+        "Give external L0 a deny-by-default byte-level input/output closure excluding evaluator truth, hidden world, scores, future schedule, checkpoints, controls, repository/corpus access, and undeclared IPC.",
+        "State that any MVP scientific execution requires a separate reviewed preregistration; obtain a genuinely fresh architecture review before machine-companion or implementation work."
+      ],
+      "id": "LMWORK-0031",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMRUNG-LEARNING-3",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "INTEGRATION:CANONICAL_ORGANISM:BUILD_CONTRACT_V1_1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1.md",
+        "experiments/lm_core/reviews/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_REVIEW_2026-08-12.md",
+        "experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md",
+        "experiments/lm_core/mechanisms.json",
+        "program/architecture/living_mind.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "LIVING_MIND.md"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any v1 or official FATAL review byte differs from canonical main.",
+        "The successor weakens Nursery v1, canonical architecture, ownership, truth-severance, or reviewer-independence rules.",
+        "Any required port remains unbound, any state leaf has ambiguous projection/owner, or any action/outcome can bypass the declared causal route.",
+        "Any implementation or scientific artifact is created."
+      ],
+      "target_slots": [
+        "LMRUNG-AGENCY-3",
+        "LMRUNG-ARCHIVE-3",
+        "LMRUNG-LEARNING-3",
+        "LMRUNG-RETENTION-2",
+        "LMRUNG-RETENTION-3",
+        "LMRUNG-TEMPORAL-2",
+        "LMRUNG-WORLD-1",
+        "LMRUNG-WORLD-2"
+      ],
+      "title": "Repair canonical Living Mind organism build contract v1.1",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
