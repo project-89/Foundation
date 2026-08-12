@@ -8211,6 +8211,13 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
     categories: dict[str, set[str]] = {}
     tracked_at_head = set(run_git("ls-files", check=False).splitlines())
     head_commit = run_git("rev-parse", "HEAD")
+    self_generated_paths = {
+        str(GENERATED_LM_STATUS.relative_to(ROOT)),
+        str(GENERATED_LM_INVENTORY.relative_to(ROOT)),
+        "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+        "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+        "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+    }
 
     def categorize(path_text: str, category: str) -> None:
         categories.setdefault(path_text, set()).add(category)
@@ -8292,10 +8299,7 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
             item.pop("tracked_at_head", None)
             item["content_identity"] = "validated_content_addressed_event"
             item.update(event_identity_by_path[path_text])
-        elif path_text in {
-            str(GENERATED_LM_STATUS.relative_to(ROOT)),
-            str(GENERATED_LM_INVENTORY.relative_to(ROOT)),
-        }:
+        elif path_text in self_generated_paths:
             # A generated view cannot use its own index/HEAD membership as
             # content: committing the view would immediately change that bit
             # and make the view stale by construction.
