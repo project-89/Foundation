@@ -5782,11 +5782,31 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
     def durable_submission_fixture(self):
         errors, warnings, context = CTL.validate_program(strict=True)
         self.assertEqual((errors, warnings), ([], []))
-        registry = copy.deepcopy(context["living_mind_work_registry"])
+        registration = context["events"][
+            "20260812T093158Z-LM-CORE-RIG-decision-03a6afba9ccf"
+        ]
+        head = CTL.event_intro_commit(registration)
+        self.assertIsNotNone(head)
+        registry_bytes = CTL.committed_file_bytes(
+            head, str(CTL.LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+        )
+        self.assertIsNotNone(registry_bytes)
+        historical_registry = json.loads(registry_bytes)
+        registry = copy.deepcopy(historical_registry)
         work = CTL.living_mind_work_index(registry)["LMFORMAL-0011"]
         self.assertEqual(work["queue_state"], "ready")
         work["queue_state"] = "submitted"
-        head = CTL.run_git("rev-parse", "HEAD")
+        context = copy.deepcopy(context)
+        context["living_mind_work_registry"] = historical_registry
+        context["events"] = {
+            event_id: event
+            for event_id, event in context["events"].items()
+            if not (
+                event.get("payload", {}).get("work_id") == work["id"]
+                and event.get("payload", {}).get("decision")
+                == "submit_living_mind_work"
+            )
+        }
         context_sha256 = "a" * 64
         authority, request_profile, _profile = CTL.formal_candidate_authority_at_commit(head)
         authority["context_sha256"] = context_sha256
@@ -6360,8 +6380,44 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             request_path.write_text(CTL.stable_json(request), encoding="utf-8")
             claim_path = home / "work_claims" / "test-claim.json"
             atomic_group = mock.Mock()
+            real_run_git = CTL.run_git
+            authority_commit = request["authority"]["commit"]
+
+            def run_at_authority(*args, **kwargs):
+                if args == ("rev-parse", "HEAD"):
+                    return authority_commit
+                if args == ("rev-parse", "HEAD^{tree}"):
+                    return real_run_git("rev-parse", f"{authority_commit}^{{tree}}")
+                return real_run_git(*args, **kwargs)
+
+            def binding_at_authority(path_text, head):
+                self.assertEqual(head, authority_commit)
+                metadata = CTL.committed_tree_blob_inventory(head, [path_text]).get(
+                    path_text
+                )
+                self.assertIsNotNone(metadata)
+                source = {
+                    "path": path_text,
+                    "git_blob_oid": metadata[0],
+                    "sha256": metadata[1],
+                    "bytes": metadata[2],
+                }
+                return {
+                    **source,
+                    "handle": hashlib.sha256(
+                        (
+                            f"lm-source-v1\0{head}\0{path_text}\0"
+                            f"{source['git_blob_oid']}"
+                        ).encode("utf-8")
+                    ).hexdigest(),
+                }
+
             with (
                 mock.patch.object(CTL, "coord_home", return_value=home),
+                mock.patch.object(CTL, "run_git", side_effect=run_at_authority),
+                mock.patch.object(
+                    CTL, "authority_blob_binding", side_effect=binding_at_authority
+                ),
                 mock.patch.object(CTL, "bus_lock", return_value=mock.MagicMock()),
                 mock.patch.object(CTL, "existing_idempotent_response", return_value=None),
                 mock.patch.object(
