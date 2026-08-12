@@ -1,0 +1,32 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T06:30:03.754069Z",
+  "branch": "codex/lm-control-convergence-2026-08-12",
+  "commit": "677e06edfffdded1c12ed825dfd53b9c622095b3",
+  "content_sha256": "4d4b7667c9e522a311d6235e3110b50c626d9ca608f081f149db8becc777ad9c",
+  "id": "20260812T063003Z-LM-CORE-RIG-handoff-4d4b7667c9e5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M experiments/lm_core/tests/test_work_slots.py",
+      " M foundationctl",
+      " M tests/test_foundationctl.py"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit this scoped repair, then open a fresh integrator lease for the MCP registry prose correction, exact scheduler FATAL adjudication ancestry merge, and generated-view convergence."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T062205Z-codex-sol-4b61a5be",
+    "status": "complete",
+    "summary": "Convergence repair closes claim-time dependency and authority drift before publication, separates direct/singleton/batch handoff attribution, and adds adversarial regression coverage. Fifteen focused tests pass; no science or evidence credit was produced.",
+    "validation": [
+      "git diff --check PASS",
+      "py_compile PASS",
+      "15 focused claim, disposition, MCP-chain, and scheduler tests PASS"
+    ]
+  },
+  "schema_version": 1
+}

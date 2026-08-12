@@ -1227,9 +1227,11 @@ class ProgramValidationTests(unittest.TestCase):
         context = {"living_mind_work_registry": registry}
         bundle = {
             "authority": {
-                "commit": "1" * 40,
-                "tree": "2" * 40,
-                "work_registry_sha256": "3" * 64,
+                "commit": CTL.run_git("rev-parse", "HEAD"),
+                "tree": CTL.run_git("rev-parse", "HEAD^{tree}"),
+                "work_registry_sha256": CTL.sha256_file(
+                    CTL.LM_WORK_REGISTRY_PATH
+                ),
             },
             "work": work,
             "worker_write_scope": CTL.living_mind_worker_write_scope(work),
@@ -1250,6 +1252,8 @@ class ProgramValidationTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
             CTL, "coord_home", return_value=Path(tmp_text)
+        ), mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
         ), mock.patch.object(
             CTL, "living_mind_work_context", return_value=bundle
         ), mock.patch.object(
@@ -1290,15 +1294,111 @@ class ProgramValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(CTL.ProgramError, "lacks resource/scope binding"):
                 CTL.validate_work_claim(tampered, claim_path)
 
-    def test_lm_claim_rechecks_registered_dependencies_before_launch(self):
-        """A stale ready bit cannot bypass a later blocked prerequisite."""
+    def test_lm_claim_rebuilds_authority_under_lock_before_publication(self):
+        """A queue transition between context issue and lock acquisition stops claim."""
+
+        registry = CTL.read_json(CTL.LM_WORK_REGISTRY_PATH)
+        work = CTL.living_mind_work_index(registry)["LMWORK-0012"]
+        work["queue_state"] = "ready"
+        issued_context = {"living_mind_work_registry": registry}
+        bundle = {
+            "authority": {
+                "commit": "1" * 40,
+                "tree": "2" * 40,
+                "work_registry_sha256": "3" * 64,
+            },
+            "work": work,
+            "worker_write_scope": CTL.living_mind_worker_write_scope(work),
+            "broker_release_scope": list(CTL.LM_BROKER_RELEASE_PATHS),
+            "context_sha256": "4" * 64,
+        }
+        locked_context = copy.deepcopy(issued_context)
+        CTL.living_mind_work_index(
+            locked_context["living_mind_work_registry"]
+        )[work["id"]]["queue_state"] = "paused"
+
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text)
+        ), mock.patch.object(
+            CTL, "living_mind_work_context", return_value=bundle
+        ), mock.patch.object(
+            CTL,
+            "validated_living_mind_command_context",
+            return_value=locked_context,
+        ), mock.patch.object(
+            CTL, "authorize_session"
+        ) as authorize, self.assertRaisesRegex(
+            CTL.ProgramError, r"became paused before claim publication"
+        ):
+            CTL.claim_living_mind_work(
+                issued_context,
+                work["id"],
+                "session-one",
+                bundle["context_sha256"],
+                "execution-one",
+                "claim-one",
+            )
+        authorize.assert_not_called()
+
+    def test_lm_claim_rechecks_exact_authority_immediately_before_publication(self):
+        registry = CTL.read_json(CTL.LM_WORK_REGISTRY_PATH)
+        work = CTL.living_mind_work_index(registry)["LMWORK-0012"]
+        work["queue_state"] = "ready"
+        context = {"living_mind_work_registry": registry}
+        bundle = {
+            "authority": {
+                "commit": "1" * 40,
+                "tree": "2" * 40,
+                "work_registry_sha256": "3" * 64,
+            },
+            "work": work,
+            "worker_write_scope": CTL.living_mind_worker_write_scope(work),
+            "broker_release_scope": list(CTL.LM_BROKER_RELEASE_PATHS),
+            "context_sha256": "4" * 64,
+        }
+        session = {
+            "id": "session-one",
+            "actor": "worker",
+            "provider": "test",
+            "model": "test-model",
+            "expires_at": "2099-01-01T00:00:00Z",
+        }
+
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text)
+        ), mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
+        ), mock.patch.object(
+            CTL, "living_mind_work_context", return_value=bundle
+        ), mock.patch.object(
+            CTL, "authorize_session", return_value=(Path("session.json"), session)
+        ), mock.patch.object(
+            CTL, "active_work_claims", return_value=[]
+        ), mock.patch.object(
+            CTL, "begin_idempotent_operation"
+        ) as begin, self.assertRaisesRegex(
+            CTL.ProgramError, r"authority moved before claim publication"
+        ):
+            CTL.claim_living_mind_work(
+                context,
+                work["id"],
+                session["id"],
+                bundle["context_sha256"],
+                "execution-one",
+                "claim-one",
+            )
+        begin.assert_not_called()
+
+    def test_lm_claim_defensively_rechecks_dependencies_before_launch(self):
+        """Even a validation-bypassed ready bit cannot launch past a blocker."""
 
         registry = CTL.read_json(CTL.LM_WORK_REGISTRY_PATH)
         work_index = CTL.living_mind_work_index(registry)
         successor = work_index["LMWORK-0033"]
         prerequisite = work_index["LMWORK-0034"]
-        self.assertEqual(successor["queue_state"], "ready")
+        self.assertEqual(successor["queue_state"], "paused")
         self.assertEqual(prerequisite["queue_state"], "blocked")
+        successor["queue_state"] = "ready"
         successor["depends_on"] = sorted(
             set(successor.get("depends_on", [])) | {prerequisite["id"]}
         )
@@ -1316,6 +1416,23 @@ class ProgramValidationTests(unittest.TestCase):
                 "claim-one",
             )
         build_context.assert_not_called()
+
+    def test_canonical_mcp_successor_chain_keeps_failed_deployment_inactive(self):
+        context = self._living_mind_command_context_fixture()
+        registry = context["living_mind_work_registry"]
+        work = CTL.living_mind_work_index(registry)
+        self.assertEqual(work["LMWORK-0033"]["queue_state"], "paused")
+        self.assertEqual(work["LMWORK-0038"]["queue_state"], "ready")
+        self.assertEqual(work["LMWORK-0039"]["queue_state"], "paused")
+        self.assertIn("LMWORK-0038", work["LMWORK-0039"]["depends_on"])
+        self.assertEqual(work["LMWORK-0040"]["queue_state"], "paused")
+        self.assertIn("LMWORK-0039", work["LMWORK-0040"]["depends_on"])
+        plan = CTL.build_scheduler_plan(registry)
+        launch_ids = {row["work_id"] for row in plan["launch_candidates"]}
+        self.assertIn("LMWORK-0038", launch_ids)
+        self.assertNotIn("LMWORK-0033", launch_ids)
+        self.assertNotIn("LMWORK-0039", launch_ids)
+        self.assertNotIn("LMWORK-0040", launch_ids)
 
     def test_handoff_accepts_only_exact_completed_broker_release_postimage(self):
         with tempfile.TemporaryDirectory() as tmp_text:
@@ -2736,6 +2853,91 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertEqual(
             shown["work_disposition"]["disposition_event_id"],
             disposition["disposition_event_id"],
+        )
+
+    def test_work_disposition_does_not_cross_attribute_batch_session_handoff(self):
+        context = self._living_mind_command_context_fixture()
+        shared_session = "shared-registration-session"
+        registration_a = {
+            "id": "register-a",
+            "kind": "decision",
+            "packet": "LM-CORE-RIG",
+            "at": "2026-08-12T00:00:00Z",
+            "payload": {
+                "session": shared_session,
+                "work_id": "LMWORK-0038",
+                "decision": "register_living_mind_work",
+            },
+        }
+        registration_b = {
+            "id": "register-b",
+            "kind": "decision",
+            "packet": "LM-CORE-RIG",
+            "at": "2026-08-12T00:00:01Z",
+            "payload": {
+                "session": shared_session,
+                "work_id": "LMWORK-0039",
+                "decision": "register_living_mind_work",
+            },
+        }
+        handoff = {
+            "id": "shared-handoff",
+            "kind": "handoff",
+            "packet": "LM-CORE-RIG",
+            "at": "2026-08-12T00:00:02Z",
+            "payload": {
+                "session": shared_session,
+                "next_actions": ["Launch LMWORK-9999."],
+            },
+        }
+        context["events"] = {
+            event["id"]: event
+            for event in (registration_a, registration_b, handoff)
+        }
+
+        disposition = CTL.living_mind_work_disposition("LMWORK-0038", context)
+        self.assertEqual(disposition["handoff_event_ids"], [])
+        self.assertEqual(
+            disposition["ambiguous_session_handoffs"],
+            {
+                "authority": "non_work_specific_session_reference_only",
+                "event_ids": ["shared-handoff"],
+            },
+        )
+        self.assertNotIn(
+            "LMWORK-9999",
+            disposition["historical_prose_references"]["work_ids"],
+        )
+
+        context["events"] = {
+            event["id"]: event for event in (registration_a, handoff)
+        }
+        singleton = CTL.living_mind_work_disposition("LMWORK-0038", context)
+        self.assertEqual(singleton["handoff_event_ids"], ["shared-handoff"])
+        self.assertEqual(
+            singleton["handoff_attribution"],
+            {
+                "authority": "direct_work_id_or_singleton_session_association_only",
+                "direct_work_id_event_ids": [],
+                "singleton_session_event_ids": ["shared-handoff"],
+            },
+        )
+        self.assertEqual(
+            singleton["ambiguous_session_handoffs"]["event_ids"], []
+        )
+        self.assertIn(
+            "LMWORK-9999",
+            singleton["historical_prose_references"]["work_ids"],
+        )
+
+        handoff["payload"]["work_id"] = "LMWORK-0038"
+        context["events"] = {
+            event["id"]: event for event in (registration_a, registration_b, handoff)
+        }
+        direct = CTL.living_mind_work_disposition("LMWORK-0038", context)
+        self.assertEqual(
+            direct["handoff_attribution"]["direct_work_id_event_ids"],
+            ["shared-handoff"],
         )
 
     def test_living_mind_patch_parser_fails_closed(self):

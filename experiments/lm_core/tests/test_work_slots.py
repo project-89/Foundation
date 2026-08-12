@@ -364,12 +364,12 @@ class SchedulerProjectionTests(unittest.TestCase):
         state = {entry["work_id"]: entry for entry in plan["work"]}["LMWORK-0002"]
         self.assertEqual(state["readiness"], "ready")
 
-    def test_fatal_prerequisite_excludes_ready_successor_from_launch_projection(self) -> None:
-        """Model the LMWORK-0033/0034 contradiction with a registered edge.
+    def test_paused_successor_exposes_exact_blocked_prerequisite(self) -> None:
+        """A valid paused successor exposes its registered blocked prerequisite.
 
         Immutable review prose is not scheduler authority.  Once the control
-        plane registers the dependency, a stale ``ready`` state must still be
-        excluded and its exact blocking state must be visible to coordinators.
+        plane registers the dependency, its exact blocking state must be
+        visible to coordinators without constructing an invalid ready record.
         """
 
         registry = {
@@ -378,6 +378,7 @@ class SchedulerProjectionTests(unittest.TestCase):
             "work_items": [
                 work_item(
                     "LMWORK-0033",
+                    state="paused",
                     priority="P0",
                     group="infrastructure",
                     depends_on=["LMWORK-0034"],
@@ -393,7 +394,7 @@ class SchedulerProjectionTests(unittest.TestCase):
         plan = build_scheduler_plan(registry)
         self.assertEqual(plan["launch_candidates"], [])
         state = {entry["work_id"]: entry for entry in plan["work"]}["LMWORK-0033"]
-        self.assertEqual(state["readiness"], "blocked_dependencies")
+        self.assertEqual(state["readiness"], "paused")
         self.assertEqual(state["incomplete_dependency_ids"], ["LMWORK-0034"])
         self.assertEqual(
             state["incomplete_dependencies"],

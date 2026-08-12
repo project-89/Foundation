@@ -8814,17 +8814,50 @@ def living_mind_work_disposition(
         for event in lifecycle_events
         if isinstance(event["payload"].get("session"), str)
     }
+    direct_handoffs: list[dict[str, Any]] = []
+    singleton_session_handoffs: list[dict[str, Any]] = []
+    ambiguous_handoffs: list[dict[str, Any]] = []
+    for session_id in lifecycle_sessions:
+        session_work_ids = {
+            candidate.get("payload", {}).get("work_id")
+            for candidate in events.values()
+            if isinstance(candidate, dict)
+            and candidate.get("packet") == work.get("packet_id")
+            and isinstance(candidate.get("payload"), dict)
+            and candidate["payload"].get("session") == session_id
+            and isinstance(candidate["payload"].get("work_id"), str)
+        }
+        session_handoffs = [
+            candidate
+            for candidate in events.values()
+            if isinstance(candidate, dict)
+            and candidate.get("kind") == "handoff"
+            and candidate.get("packet") == work.get("packet_id")
+            and isinstance(candidate.get("payload"), dict)
+            and candidate["payload"].get("session") == session_id
+        ]
+        for handoff in session_handoffs:
+            handoff_work_id = handoff.get("payload", {}).get("work_id")
+            if handoff_work_id == work_id:
+                direct_handoffs.append(handoff)
+            elif isinstance(handoff_work_id, str):
+                continue
+            elif session_work_ids == {work_id}:
+                singleton_session_handoffs.append(handoff)
+            elif work_id in session_work_ids:
+                ambiguous_handoffs.append(handoff)
+    direct_handoffs.sort(
+        key=lambda event: (str(event.get("at", "")), str(event.get("id", "")))
+    )
+    singleton_session_handoffs.sort(
+        key=lambda event: (str(event.get("at", "")), str(event.get("id", "")))
+    )
     handoffs = sorted(
-        (
-            event
-            for event in events.values()
-            if isinstance(event, dict)
-            and event.get("kind") == "handoff"
-            and isinstance(event.get("payload"), dict)
-            and event["payload"].get("session") in lifecycle_sessions
-            and event.get("packet") == work.get("packet_id")
-        ),
+        direct_handoffs + singleton_session_handoffs,
         key=lambda event: (str(event.get("at", "")), str(event.get("id", ""))),
+    )
+    ambiguous_handoffs.sort(
+        key=lambda event: (str(event.get("at", "")), str(event.get("id", "")))
     )
     latest_adjudication = adjudications[-1] if adjudications else None
     disposition_event = (
@@ -8877,6 +8910,17 @@ def living_mind_work_disposition(
         "review_event_ids": [event.get("id") for event in reviews],
         "adjudication_event_ids": [event.get("id") for event in adjudications],
         "handoff_event_ids": [event.get("id") for event in handoffs],
+        "handoff_attribution": {
+            "authority": "direct_work_id_or_singleton_session_association_only",
+            "direct_work_id_event_ids": [event.get("id") for event in direct_handoffs],
+            "singleton_session_event_ids": [
+                event.get("id") for event in singleton_session_handoffs
+            ],
+        },
+        "ambiguous_session_handoffs": {
+            "authority": "non_work_specific_session_reference_only",
+            "event_ids": [event.get("id") for event in ambiguous_handoffs],
+        },
         "registered_dependency_ids": list(work.get("depends_on", [])),
         "registered_dependent_work_ids": registered_dependents,
         "historical_prose_references": {
@@ -9774,6 +9818,51 @@ def claim_living_mind_work(
         )
         if prior is not None:
             return prior
+        # The caller's context was prepared before taking the shared bus lock.
+        # Rebuild every launch-bearing object under the lock so a concurrent
+        # registry/HEAD transition cannot normally turn that context into stale
+        # authority between validation and claim publication.  A final exact
+        # authority check is repeated immediately before journal publication;
+        # downstream consumers also reject any stale claim.
+        locked_context = validated_living_mind_command_context()
+        locked_registry = locked_context["living_mind_work_registry"]
+        locked_work_index = living_mind_work_index(locked_registry)
+        locked_work = locked_work_index.get(work_id)
+        if locked_work is None:
+            raise ProgramError(f"unknown Living Mind work item {work_id}")
+        if locked_work.get("queue_state") != "ready":
+            raise ProgramError(
+                f"work item {work_id} became {locked_work.get('queue_state')} before claim publication"
+            )
+        locked_incomplete_dependencies = [
+            {
+                "work_id": dependency_id,
+                "queue_state": locked_work_index.get(dependency_id, {}).get(
+                    "queue_state", "unknown"
+                ),
+            }
+            for dependency_id in locked_work.get("depends_on", [])
+            if locked_work_index.get(dependency_id, {}).get("queue_state") != "complete"
+        ]
+        if locked_incomplete_dependencies:
+            raise ProgramError(
+                f"work item {work_id} has incomplete registered dependencies: "
+                f"{stable_json(locked_incomplete_dependencies).strip()}"
+            )
+        locked_bundle = living_mind_work_context(work_id, locked_context)
+        if context_sha256 != locked_bundle["context_sha256"]:
+            raise ProgramError(
+                "context receipt became stale before claim publication; refresh context"
+            )
+        registry = locked_registry
+        work = locked_work
+        bundle = locked_bundle
+        worker_write_scope = living_mind_worker_write_scope(work)
+        resource_class = work.get("resource_class")
+        if not isinstance(resource_class, str) or resource_class not in registry.get(
+            "resource_limits", {}
+        ):
+            raise ProgramError("work item has no bounded resource_class")
         session_path, session = authorize_session(
             home,
             session_id,
@@ -9842,6 +9931,15 @@ def claim_living_mind_work(
             writes.insert(0, (context_path, stable_json(bundle)))
         response = {**claim, "context_path": str(context_path)}
         recovery = recovery_write_plan(home, writes, response)
+        if (
+            run_git("rev-parse", "HEAD") != bundle["authority"]["commit"]
+            or run_git("rev-parse", "HEAD^{tree}") != bundle["authority"]["tree"]
+            or sha256_file(LM_WORK_REGISTRY_PATH)
+            != bundle["authority"]["work_registry_sha256"]
+        ):
+            raise ProgramError(
+                "Living Mind authority moved before claim publication; refresh context"
+            )
         operation_path = begin_idempotent_operation(
             home,
             session_id,
