@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T09:32:07.419657Z",
+  "branch": "codex/lm-launch-registry-2026-08-12",
+  "commit": "1735a38fd35199549ef0e1d208d2a9b5c0c43b09",
+  "content_sha256": "b83456085762c79843eed7b8a29778e0952992caa708dee8fdc2a3f3682f1760",
+  "id": "20260812T093207Z-LM-CORE-RIG-handoff-b83456085762",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Start each registered work item only under its own fresh context, claim, session, role, and isolated worktree."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T093113Z-codex-sol-38170ce4",
+    "status": "complete",
+    "summary": "Atomically registered four independently reviewed, creditless work records through standing steward LMWORK-0010: direct nonreciprocal power, multi-band PAS, repeated-Fiedler nonuniqueness, and formal-frontier status derivation. The FATAL v1 status proposal was excluded. No implementation, science, evidence, integration, promotion, theorem status, or rung credit was granted.",
+    "validation": [
+      "Batch returned registered_count=4, restart_required=true, parent claim complete; post-registration strict check passed."
+    ]
+  },
+  "schema_version": 1
+}
