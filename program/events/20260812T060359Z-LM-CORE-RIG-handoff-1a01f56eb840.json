@@ -1,0 +1,29 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T06:03:59.289861Z",
+  "branch": "codex/organism-scheduler-transaction-v1",
+  "commit": "f021b33ec3c0913debf381d0386d66235c334396",
+  "content_sha256": "1a01f56eb840c99fb8a73cfad386e620f1f076c5074ad6648797621e62fcca3e",
+  "id": "20260812T060359Z-LM-CORE-RIG-handoff-1a01f56eb840",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T060327Z-LM-CORE-RIG-decision-fb77e3cd8fde.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Commission a genuinely fresh independent design referee on exact source commit f021b33ec3c0913debf381d0386d66235c334396 and exact source bytes. Any defect requires a versioned amendment; do not implement the architecture/interface/schema leaf plan before a PASS."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260812T054415Z-claude-fable-7bf1bec6",
+    "status": "complete",
+    "summary": "Authored and submitted CANONICAL_LIVING_MIND_ORGANISM_SCHEDULER_TRANSACTION_LAW_V1 as a design-only, creditless candidate. Source commit f021b33ec3c0913debf381d0386d66235c334396, tree c69cd2cebae15204666edcfe234e98cae08a10eb, 762 lines, 34120 bytes, SHA-256 44ce599b95883c4b4480bcfdbac425701a49ba9a633f5bffa946af706ce4f314. The law freezes single-in-flight admission, exact C0-C5 receipt chronology, consequence and temporal-credit transport, seven-owner learning fanout and application, terminal/quiescent/restart criteria, hostile attacks, and an exact future architecture/interface/schema leaf plan. No implementation, runner, experiment, evidence, integration, validation, or capability credit was claimed.",
+    "validation": [
+      "Source-only diff check PASS; source preserved as a one-file commit; foundationctl check --strict PASS before source commit at 30/19/756/18/283 and after creditless release at 30/19/757/18/283; no architecture, interface, schema, code, runner, seed, experiment, or evidence path changed."
+    ]
+  },
+  "schema_version": 1
+}
