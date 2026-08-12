@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T06:44:51.468003Z",
+  "branch": "codex/lm-control-convergence-2026-08-12",
+  "commit": "f968b52e0d4f3479d5770645503f810a1c575fa9",
+  "content_sha256": "f605fcb8240840e9f4343c07f60c86b422762ecc78165cef5c13378ef5181c0d",
+  "id": "20260812T064451Z-LM-CORE-RIG-handoff-f605fcb82408",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fast-forward exact convergence ancestry to clean canonical main and run the full CI gate there.",
+      "After the naturally stale LMWORK-0010 claim expires, register the already-specified scheduler v1.1 design successor through a fresh registrar claim; do not hand-edit the registry."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T063810Z-codex-sol-db8e0643",
+    "status": "complete",
+    "summary": "Convergence completed from a clean base: scheduler v1 source, FATAL review, and creditless blocked adjudication are preserved; MCP v1 remains paused inactive ancestry with only its versioned successors eligible; claim publication revalidates dependencies and exact authority under lock; handoff prose no longer cross-attributes batch sessions. A prior narrow lease was transparently expired after reversible merge/revert recovery exposed its insufficient scope. No science, evidence, integration, or rung credit moved.",
+    "validation": [
+      "119 foundationctl and scheduler tests PASS",
+      "foundationctl check --strict PASS: 30/19/772/18/283",
+      "generated views CURRENT"
+    ]
+  },
+  "schema_version": 1
+}
