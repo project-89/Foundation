@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T06:06:57.210736Z",
+  "branch": "codex/lm-mcp-dependency-repair-v1",
+  "commit": "199705de19680c49487552c7b2506eed1fa3d0a3",
+  "content_sha256": "4d57292e8c5bb386635ee01104cedbf67d26a9d9b3fa13734f39d823fe3a86e3",
+  "id": "20260812T060657Z-LM-CORE-RIG-handoff-4d57292e8c5b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Pause LMWORK-0033 and bind it to LMWORK-0039 before scheduling; then hand off the exact registry repair for merge."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T060530Z-codex-sol-e87c3dc4",
+    "status": "complete",
+    "summary": "Registered creditless LMWORK-0038 v1.1 input/custody design and paused LMWORK-0039 custody/install successor from exact main 875f95a. No acquisition, extraction, install, import, launch, Docker, science, evidence, integration, promotion, or credit occurred.",
+    "validation": [
+      "Batch registration created exact decision events 20260812T060623Z-LM-CORE-RIG-decision-a52db41f3f13 and 20260812T060623Z-LM-CORE-RIG-decision-1375f517a55e; strict PASS at 30/19/758/18/283."
+    ]
+  },
+  "schema_version": 1
+}

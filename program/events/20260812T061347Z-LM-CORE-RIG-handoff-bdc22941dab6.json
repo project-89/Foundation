@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T06:13:47.037357Z",
+  "branch": "codex/lm-mcp-dependency-repair-v1",
+  "commit": "d8da40c3359c19d91d447315753e87117abdd48b",
+  "content_sha256": "bdc22941dab6986d56bf25f2836405ee24b6ef78715eab74f60352257d51591e",
+  "id": "20260812T061347Z-LM-CORE-RIG-handoff-bdc22941dab6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T061216Z-LM-CORE-RIG-decision-bfd296ad1089.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A fresh author may claim ready design-only LMWORK-0038. Only exact PASS adjudication can activate LMWORK-0039; only exact PASS adjudication of LMWORK-0039 can activate LMWORK-0040."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T061124Z-codex-sol-ef5e7cf0",
+    "status": "complete",
+    "summary": "Registered paused LMWORK-0040 as the versioned deployment-closure successor depending on paused custody/install LMWORK-0039. LMWORK-0033 remains paused immutable ancestry; LMWORK-0034 remains blocked FATAL; no commands, acquisition, installation, launch, Docker, science, evidence, integration, promotion, or credit.",
+    "validation": [
+      "Strict PASS at 30/19/763/18/283; lm-schedule selects neither paused LMWORK-0033 nor paused successors 0039/0040 and exposes only ready design item 0038 in this chain."
+    ]
+  },
+  "schema_version": 1
+}

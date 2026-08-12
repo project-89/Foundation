@@ -3464,6 +3464,51 @@
       "id": "20260812T054204Z-LM-CORE-RIG-handoff-c862c812f455",
       "kind": "handoff",
       "path": "program/events/20260812T054204Z-LM-CORE-RIG-handoff-c862c812f455.json"
+    },
+    {
+      "id": "20260812T060623Z-LM-CORE-RIG-decision-1375f517a55e",
+      "kind": "decision",
+      "path": "program/events/20260812T060623Z-LM-CORE-RIG-decision-1375f517a55e.json"
+    },
+    {
+      "id": "20260812T060623Z-LM-CORE-RIG-decision-a52db41f3f13",
+      "kind": "decision",
+      "path": "program/events/20260812T060623Z-LM-CORE-RIG-decision-a52db41f3f13.json"
+    },
+    {
+      "id": "20260812T060657Z-LM-CORE-RIG-handoff-4d57292e8c5b",
+      "kind": "handoff",
+      "path": "program/events/20260812T060657Z-LM-CORE-RIG-handoff-4d57292e8c5b.json"
+    },
+    {
+      "id": "20260812T060840Z-LM-CORE-RIG-handoff-7980185738eb",
+      "kind": "handoff",
+      "path": "program/events/20260812T060840Z-LM-CORE-RIG-handoff-7980185738eb.json"
+    },
+    {
+      "id": "20260812T060948Z-LM-CORE-RIG-decision-8ab69208aa98",
+      "kind": "decision",
+      "path": "program/events/20260812T060948Z-LM-CORE-RIG-decision-8ab69208aa98.json"
+    },
+    {
+      "id": "20260812T061034Z-LM-CORE-RIG-handoff-65b1131805cf",
+      "kind": "handoff",
+      "path": "program/events/20260812T061034Z-LM-CORE-RIG-handoff-65b1131805cf.json"
+    },
+    {
+      "id": "20260812T061216Z-LM-CORE-RIG-decision-bfd296ad1089",
+      "kind": "decision",
+      "path": "program/events/20260812T061216Z-LM-CORE-RIG-decision-bfd296ad1089.json"
+    },
+    {
+      "id": "20260812T061347Z-LM-CORE-RIG-handoff-bdc22941dab6",
+      "kind": "handoff",
+      "path": "program/events/20260812T061347Z-LM-CORE-RIG-handoff-bdc22941dab6.json"
+    },
+    {
+      "id": "20260812T061427Z-LM-CORE-RIG-handoff-8a1d9988afeb",
+      "kind": "handoff",
+      "path": "program/events/20260812T061427Z-LM-CORE-RIG-handoff-8a1d9988afeb.json"
     }
   ],
   "evidence": {
@@ -18239,6 +18284,96 @@
       "event_id": "20260812T054204Z-LM-CORE-RIG-handoff-c862c812f455",
       "ledger_record_ids": [],
       "path": "program/events/20260812T054204Z-LM-CORE-RIG-handoff-c862c812f455.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "1375f517a55e86d4486e099200450e6d173fc07859cb17002ea5a260e66a68f1",
+      "event_id": "20260812T060623Z-LM-CORE-RIG-decision-1375f517a55e",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T060623Z-LM-CORE-RIG-decision-1375f517a55e.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "a52db41f3f13de9974f5e314b6f2b26a1a77202341bfd501947e1dfddc39b829",
+      "event_id": "20260812T060623Z-LM-CORE-RIG-decision-a52db41f3f13",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T060623Z-LM-CORE-RIG-decision-a52db41f3f13.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "4d57292e8c5bb386635ee01104cedbf67d26a9d9b3fa13734f39d823fe3a86e3",
+      "event_id": "20260812T060657Z-LM-CORE-RIG-handoff-4d57292e8c5b",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T060657Z-LM-CORE-RIG-handoff-4d57292e8c5b.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "7980185738eb734f70c2aefc8e87ce1d5fa0efe7ce1deb01dfe65692d4a5e7ad",
+      "event_id": "20260812T060840Z-LM-CORE-RIG-handoff-7980185738eb",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T060840Z-LM-CORE-RIG-handoff-7980185738eb.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "8ab69208aa989eeedf5c0833043fc79b64a3900e25d9d5bc64b17259a416715e",
+      "event_id": "20260812T060948Z-LM-CORE-RIG-decision-8ab69208aa98",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T060948Z-LM-CORE-RIG-decision-8ab69208aa98.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "65b1131805cfd2d81e917f729abea6730c736bebf3bdcfe3c9caafe97e16dba0",
+      "event_id": "20260812T061034Z-LM-CORE-RIG-handoff-65b1131805cf",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T061034Z-LM-CORE-RIG-handoff-65b1131805cf.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "bfd296ad1089e3c5e0145352d547965c0873cda0a0e656c4ff6c23289f09750d",
+      "event_id": "20260812T061216Z-LM-CORE-RIG-decision-bfd296ad1089",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T061216Z-LM-CORE-RIG-decision-bfd296ad1089.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "bdc22941dab6986d56bf25f2836405ee24b6ef78715eab74f60352257d51591e",
+      "event_id": "20260812T061347Z-LM-CORE-RIG-handoff-bdc22941dab6",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T061347Z-LM-CORE-RIG-handoff-bdc22941dab6.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "8a1d9988afebec5d5c5f769973d0e20eaec53a7b767b6ff6ab0e9bc764272e42",
+      "event_id": "20260812T061427Z-LM-CORE-RIG-handoff-8a1d9988afeb",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T061427Z-LM-CORE-RIG-handoff-8a1d9988afeb.json"
     },
     {
       "bytes": 1050005,
@@ -52499,14 +52634,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 209157,
+      "bytes": 223692,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "1296313f1590c0575140a2c0d405113cc1a7327e",
+      "git_blob_oid": "0cefb75a12e117459e76b27b35cd19c1bb35b5cf",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.json",
-      "sha256": "363db90a9a319e5b858596cda24fd8e205cafe2ae137458f5bc1a03d32227aa1",
+      "sha256": "adbd46238d2a7f048247062a96f87a3f81124925ac5c2938336790c79bc4925c",
       "tracked_at_head": true
     },
     {
@@ -54946,7 +55081,7 @@
       "total_slots": 72
     },
     "id": "LM-WORK-SLOTS",
-    "projection_sha256": "5a42b93338fd65785b4fd44131a2c53e0a318e44098f34c40e3f349e4debda93",
+    "projection_sha256": "ef3671f086223b58dd64c465ab55c2e81d2b5000e4d6b1c62acfa3a0a36aed77",
     "scheduler": {
       "active_work_ids": [],
       "authority": "projection_only_no_dispatch_no_credit",
@@ -54957,30 +55092,30 @@
             "./foundationctl",
             "lm-context",
             "--work",
-            "LMWORK-0033",
+            "LMWORK-0037",
             "--json"
           ],
-          "context_command_sha256": "451d5cf3e8e075f0497e90b4caf2b36e5a792142000e8ddfa4074fcc4b2f7c68",
+          "context_command_sha256": "c293efab780d924504f02d2492a32b4c965dd174a37570459f1a3eb0d2cc35ea",
           "dependency_state": "satisfied",
           "priority": "P0",
           "provider_class": "infrastructure",
-          "resource_class": "infrastructure",
-          "work_id": "LMWORK-0033"
+          "resource_class": "design",
+          "work_id": "LMWORK-0037"
         },
         {
           "context_command": [
             "./foundationctl",
             "lm-context",
             "--work",
-            "LMWORK-0037",
+            "LMWORK-0038",
             "--json"
           ],
-          "context_command_sha256": "6ba4c2f0915d0719fd8258ef8d2e4b710eaaa897b13dcc3b4e2b2fb19aa6ee6f",
+          "context_command_sha256": "27dcc706f0320e788277ed10d9f806f3a63e75194dbd743394f8a4bfe412e696",
           "dependency_state": "satisfied",
           "priority": "P0",
           "provider_class": "infrastructure",
           "resource_class": "design",
-          "work_id": "LMWORK-0037"
+          "work_id": "LMWORK-0038"
         }
       ],
       "occupancy": {
@@ -55020,8 +55155,8 @@
           "design": {
             "active_units": 0,
             "capacity": 4,
-            "planned_units": 1,
-            "remaining_units": 3
+            "planned_units": 2,
+            "remaining_units": 2
           },
           "experiment_heavy": {
             "active_units": 0,
@@ -55050,8 +55185,8 @@
           "infrastructure": {
             "active_units": 0,
             "capacity": 1,
-            "planned_units": 1,
-            "remaining_units": 0
+            "planned_units": 0,
+            "remaining_units": 1
           },
           "integration": {
             "active_units": 0,
@@ -55067,8 +55202,8 @@
           }
         }
       },
-      "plan_sha256": "ab5c63e41fa3a580c3eca6b4180adc7c64e9597d790d35c7c31da77fd8168aac",
-      "registry_sha256": "41d5778533cd1f11f49ad29ca3f3dfc821060a1ac99c2e94e0f905ae13c7f7d6",
+      "plan_sha256": "5b1a371d35686dff932f48cfa0eecce63741658550f2b25e069aadfc5eb7b677",
+      "registry_sha256": "3b6674cd9433d2d7c4626412e0f7ce6f7618ac4fb5fad704361d686680013e70",
       "schema_version": 1,
       "work": [
         {
@@ -55678,10 +55813,10 @@
           "incomplete_dependency_ids": [],
           "priority": "P0",
           "provider_class": "infrastructure",
-          "queue_state": "ready",
-          "readiness": "ready",
+          "queue_state": "paused",
+          "readiness": "paused",
           "readiness_reasons": [
-            "all_registered_scheduler_gates_satisfied"
+            "queue_state_paused"
           ],
           "resource_class": "infrastructure",
           "work_id": "LMWORK-0033"
@@ -55745,10 +55880,59 @@
           ],
           "resource_class": "design",
           "work_id": "LMWORK-0037"
+        },
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "infrastructure",
+          "dependency_state": "satisfied",
+          "incomplete_dependency_ids": [],
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "queue_state": "ready",
+          "readiness": "ready",
+          "readiness_reasons": [
+            "all_registered_scheduler_gates_satisfied"
+          ],
+          "resource_class": "design",
+          "work_id": "LMWORK-0038"
+        },
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "infrastructure",
+          "dependency_state": "incomplete",
+          "incomplete_dependency_ids": [
+            "LMWORK-0038"
+          ],
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "queue_state": "paused",
+          "readiness": "paused",
+          "readiness_reasons": [
+            "queue_state_paused"
+          ],
+          "resource_class": "infrastructure",
+          "work_id": "LMWORK-0039"
+        },
+        {
+          "active_conflict_ids": [],
+          "concurrency_group": "infrastructure",
+          "dependency_state": "incomplete",
+          "incomplete_dependency_ids": [
+            "LMWORK-0039"
+          ],
+          "priority": "P0",
+          "provider_class": "infrastructure",
+          "queue_state": "paused",
+          "readiness": "paused",
+          "readiness_reasons": [
+            "queue_state_paused"
+          ],
+          "resource_class": "infrastructure",
+          "work_id": "LMWORK-0040"
         }
       ]
     },
-    "scheduler_plan_sha256": "ab5c63e41fa3a580c3eca6b4180adc7c64e9597d790d35c7c31da77fd8168aac",
+    "scheduler_plan_sha256": "5b1a371d35686dff932f48cfa0eecce63741658550f2b25e069aadfc5eb7b677",
     "schema_version": 1,
     "slots": [
       {
@@ -57803,7 +57987,10 @@
           "LMFORMAL-0003",
           "LMFORMAL-0007",
           "LMWORK-0033",
-          "LMWORK-0034"
+          "LMWORK-0034",
+          "LMWORK-0038",
+          "LMWORK-0039",
+          "LMWORK-0040"
         ],
         "mechanism_context": {
           "counts_toward_gate": false,

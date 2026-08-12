@@ -1,0 +1,29 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-12T06:10:34.931760Z",
+  "branch": "codex/lm-mcp-dependency-repair-v1",
+  "commit": "cf20b2c2b3c466f727230797ea50974e67a8d474",
+  "content_sha256": "65b1131805cfd2d81e917f729abea6730c736bebf3bdcfe3c9caafe97e16dba0",
+  "id": "20260812T061034Z-LM-CORE-RIG-handoff-65b1131805cf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T060948Z-LM-CORE-RIG-decision-8ab69208aa98.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Register a paused versioned deployment successor depending on LMWORK-0039; preserve LMWORK-0033 as inactive ancestry."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260812T060900Z-codex-retention-builder-v1-4-95c7a511",
+    "status": "complete",
+    "summary": "Paused LMWORK-0033 through the supported claim-and-release transition after official LMWORK-0034 FATAL; no implementation or run occurred. The immutable v1 deployment item is now non-launchable.",
+    "validation": [
+      "lm-work-show reports LMWORK-0033 queue_state paused with no active claim; strict PASS at 30/19/761/18/283."
+    ]
+  },
+  "schema_version": 1
+}

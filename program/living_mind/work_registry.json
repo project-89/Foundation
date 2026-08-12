@@ -3702,7 +3702,7 @@
       "priority": "P0",
       "protocol_evidence_id": "not_applicable",
       "question_key": "CONTROL:LIVING_MIND:COMMAND_CENTER_DEPLOYMENT_CLOSURE:V1",
-      "queue_state": "ready",
+      "queue_state": "paused",
       "read_scope": [
         "experiments/lm_core/command_center",
         "experiments/lm_core/tests",
@@ -4096,6 +4096,226 @@
       "work_type": "infrastructure",
       "write_scope": [
         "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_SCHEDULER_TRANSACTION_LAW_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "A versioned, design-only v1.1 contract can freeze the concrete MCP runtime input-capture, immutable-object, bootstrap, transaction, attestation, recovery, and CI dependency law without acquiring, extracting, installing, importing, or executing any host byte."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This work repairs, supersedes, passes, or reinterprets the FATAL v1 contract in place; v1 and its review remain immutable negative ancestry.",
+        "This work acquires or extracts Python or wheel bytes, accesses a network, creates a runtime or virtual environment, imports a newly installed package, mutates a host installation root, launches MCP, Claude, Docker, or a registered run, or grants scientific, evidence, integration, promotion, or rung credit.",
+        "Cached archive location, mutable interpreter path, ambient Git discovery, author assertion, self-signature, or an incomplete file/dependency graph may become trusted input or bootstrap authority."
+      ],
+      "handoff_requirements": [
+        "Preserve MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1.md and its exact FATAL review byte-for-byte; author one new MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1_1.md descendant that explicitly closes every official FATAL finding or stops blocked.",
+        "Freeze the complete CPython 3.12.10 distribution-archive object grammar and the 28-wheel filename/size/SHA-256/package/version/tag/METADATA/RECORD/dependency/native-edge closure, including deterministic capture receipts and rejection of extra, missing, duplicate, symlinked, mutable, or mismatched objects.",
+        "Freeze an external bootstrap trust anchor; enforce distinct acquisition, custody/install, attestation, review, and consumption principals; bind the signed attestation itself; and specify exact authorization epoch, nonce, counter, expiry, revocation, and replay law.",
+        "Freeze one no-clobber atomic stage-verify-fsync-rename transaction, global locking and crash recovery, Darwin offline enforcement, immutable publication, launcher/CI consumption, negative attacks, and an explicit dependency on a separately registered custody/install work item.",
+        "Obtain genuinely fresh FATAL-capable contract review. A PASS grants no install authority by itself; only paused LMWORK-0039 may later be activated by trusted adjudication."
+      ],
+      "id": "LMWORK-0038",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:MCP_RUNTIME_INPUT_CUSTODY_CONTRACT:V1_1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/command_center/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1.md",
+        "experiments/lm_core/command_center/requirements-mcp.lock",
+        "experiments/lm_core/command_center/requirements-mcp.txt",
+        "experiments/lm_core/command_center/trusted_launcher.py",
+        "experiments/lm_core/command_center/mcp_server.py",
+        "experiments/lm_core/command_center/trusted_claude_launcher.py",
+        "experiments/lm_core/reviews/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1_REVIEW_2026-08-12.md",
+        "program/events/20260812T045348Z-LM-CORE-RIG-referee-fa7aa1f39280.json",
+        "program/events/20260812T045942Z-LM-CORE-RIG-decision-411ec6ee07ce.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any concrete input identity, object schema, trust anchor, role boundary, transaction step, recovery state, offline policy, attestation field, attack, CI dependency, or successor activation rule remains delegated to a later builder.",
+        "Any input acquisition, archive extraction, host installation, import, network access, MCP launch, Docker launch, registered run, science, evidence admission, integration, or credit occurs in this design lane.",
+        "The v1 bytes or official FATAL ancestry would need amendment, deletion, relabeling, or omission to make v1.1 coherent."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "Freeze the v1.1 MCP runtime input and custody contract",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/command_center/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1_1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "After exact PASS adjudication of LMWORK-0038, a distinct custody lane can capture only the frozen input objects, perform the frozen offline no-clobber runtime installation, publish a signed content attestation, and submit the exact candidate for fresh review without launching MCP, Docker, a worker, or science."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022",
+        "LMWORK-0038"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This work may start while LMWORK-0038 is unaccepted, substitute cached or ambient bytes for frozen input identities, resolve dependencies from a network, or invent an input, installer, root, key, policy, or attestation field after activation.",
+        "This work launches the MCP server, Claude, a worker, Docker, a registered command, or any scientific cohort, or grants evidence, capability, integration, promotion, or rung credit.",
+        "A successful install or self-check completes LMWORK-0033; activation of that paused deployment work requires separate fresh custody/software review and trusted adjudication of this exact installed candidate."
+      ],
+      "handoff_requirements": [
+        "Use only the accepted v1.1 contract and exact input identities; preserve acquisition bytes, metadata, RECORD files, dependency/native-edge census, argv, stdin, environment, OS/toolchain identity, exit status, and raw outputs as immutable custody records.",
+        "Execute the frozen offline no-dependency-resolution transaction into one absent content-addressed staging root under the specified distinct principal, lock, epoch, no-clobber, fsync, rename, permissions, cleanup, crash, and recovery law.",
+        "Generate and externally sign the complete attestation only after independent byte, import/version, file-closure, dependency-edge, permission, link, and alternate-root verification; preserve every failed attempt and forbid reuse under a different authorization.",
+        "Obtain fresh FATAL-capable custody and software review. Only exact PASS adjudication may complete LMWORK-0039 and make paused LMWORK-0033 eligible for explicit activation; no automatic launch occurs."
+      ],
+      "id": "LMWORK-0039",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:MCP_RUNTIME_CUSTODY_INSTALL:V1_1",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/command_center/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1_1.md",
+        "experiments/lm_core/command_center/requirements-mcp.lock",
+        "experiments/lm_core/command_center/requirements-mcp.txt",
+        "experiments/lm_core/command_center/trusted_launcher.py",
+        "experiments/lm_core/command_center/mcp_server.py",
+        "experiments/lm_core/command_center/trusted_claude_launcher.py",
+        "experiments/lm_core/command_center",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "LMWORK-0038 is not complete through exact PASS adjudication, or any accepted v1.1 input, authorization, installer, transaction, attestation, recovery, attack, or CI identity is absent or has drifted.",
+        "The target root is not absent, the required external principal or trust root is unavailable, the host cannot enforce the frozen offline and no-clobber policy, or acquisition/install would cross the exact authorized scope.",
+        "Any input, file, dependency edge, import/version check, permission, link, native edge, signature, cleanup, crash receipt, or negative attack fails; preserve the failed cohort and release blocked.",
+        "MCP, Claude, a worker, Docker, a registered run, science, evidence admission, integration, promotion, or capability credit would begin before a separate accepted deployment closure."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "Capture, install, and attest the v1.1 MCP runtime under separate custody",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/command_center",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "After exact PASS adjudication of LMWORK-0039, a new versioned deployment-closure candidate may bind the accepted attested runtime, trusted launcher, canonical dispatch/storage roots, live authority revalidation, and permanently creditless receipt publication without launching science or granting capability credit."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "builder"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022",
+        "LMWORK-0039"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This successor may start before exact PASS adjudication of LMWORK-0039, reactivate or amend LMWORK-0033, reinterpret the LMWORK-0034 FATAL, or substitute any runtime, launcher, custody, attestation, authorization, or root identity.",
+        "A worker or caller may choose request, coordination, storage, receipt, runtime, launcher, dispatcher, executor, command, image, credit, evidence, promotion, or identity fields.",
+        "This work deploys a hostile external worker, closes LMWORK-0023, executes Docker or any registered run, launches a scientific cohort, or grants evidence, capability, independent validation, integration, promotion, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Treat paused LMWORK-0033 and blocked LMWORK-0034 as immutable failed ancestry; build a new versioned candidate only from the exact accepted LMWORK-0038 contract and LMWORK-0039 installed-runtime attestation.",
+        "Make the accepted pinned runtime and its full manifest mandatory; bind canonical regular non-symlink launcher bytes before repository import or execve and propagate only derived identities.",
+        "Derive the sole request, coordination, run-storage, receipt, and lock roots from reviewed authority; reject caller roots and ambient overrides; revalidate clean main and the live unexpired claim immediately before any launch boundary.",
+        "Publish only typed, recomputed, permanently non-promoting run receipts; add hostile tests for runtime/launcher drift, alternate roots, stale authority, duplicate dispatch, forged raw bytes, incomplete cleanup, and replay.",
+        "Submit exact code for fresh custody and software review. Completion remains creditless and does not activate LMWORK-0023 or authorize any scientific run."
+      ],
+      "id": "LMWORK-0040",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:COMMAND_CENTER_DEPLOYMENT_CLOSURE:V1_1",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/events/20260812T045348Z-LM-CORE-RIG-referee-fa7aa1f39280.json",
+        "program/events/20260812T045942Z-LM-CORE-RIG-decision-411ec6ee07ce.json",
+        "program/events/20260812T060948Z-LM-CORE-RIG-decision-8ab69208aa98.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "LMWORK-0039 is not complete through exact PASS adjudication, or any accepted contract, runtime, attestation, authorization, launcher, storage-root, dispatcher, executor, command, or image identity is absent or drifted.",
+        "The exact eleven-tool surface, registered_run seal semantics, trusted-executor behavior, clean-main rule, non-promoting receipt law, or live-claim revalidation would be weakened or replaced.",
+        "Any required negative test passes open or any runtime, request, run directory, receipt, cleanup, authorization, or identity remains caller-asserted rather than independently recomputed and content-bound.",
+        "Host installation, external-worker deployment, GitHub workflow mutation outside scope, Docker execution, a registered run, science, evidence admission, integration, promotion, or credit would occur."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "Close command-center deployment against the accepted v1.1 runtime",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
         "program/events",
         "program/living_mind/work_registry.json"
       ]
