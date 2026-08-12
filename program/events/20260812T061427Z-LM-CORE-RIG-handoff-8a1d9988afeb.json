@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T06:14:27.121823Z",
+  "branch": "codex/lm-mcp-dependency-repair-v1",
+  "commit": "1e4ec4a8208545dc76ad782d0532177c36f99e4a",
+  "content_sha256": "8a1d9988afebec5d5c5f769973d0e20eaec53a7b767b6ff6ab0e9bc764272e42",
+  "id": "20260812T061427Z-LM-CORE-RIG-handoff-8a1d9988afeb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Merge only the exact validated descendant; then a fresh author may claim design-only LMWORK-0038."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T061420Z-codex-sol-47e4c19c",
+    "status": "complete",
+    "summary": "Rendered the exact MCP dependency-repair descendant after registering v1.1 design/custody/deployment successors and pausing the failed v1 deployment ancestry. No scientific or runtime action occurred.",
+    "validation": [
+      "Before render: strict PASS at 30/19/763/18/283; scheduler excludes LMWORK-0033, LMWORK-0039, and LMWORK-0040 from launch candidates."
+    ]
+  },
+  "schema_version": 1
+}
