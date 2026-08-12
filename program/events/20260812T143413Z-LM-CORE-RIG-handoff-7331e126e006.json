@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T14:34:13.691053Z",
+  "branch": "codex/lm-formal-status-v2-2026-08-12",
+  "commit": "07b3701f9a94f23af3c2ec89fab8b9787d97ba1e",
+  "content_sha256": "7331e126e006fe07ef5cabb1b81b76e69c0215c2f84ee518ef045224f89bf9e8",
+  "id": "20260812T143413Z-LM-CORE-RIG-handoff-7331e126e006",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T143406Z-LM-CORE-RIG-referee-6e897386bb19.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "At the exact review-event introduction HEAD, commission the distinct evidence adjudicator and adjudicate LMWORK-0042 complete before any intervening commit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T142340Z-fresh-lm-core-software-referee-5ae4a655",
+    "status": "complete",
+    "summary": "Fresh software referee PASS on exact submitted LMWORK-0042 descendant and committed report; zero credit.",
+    "validation": [
+      "Strict 30/19/804/18/290 PASS; 32 focused hostile tests PASS; Living Mind views and formal map CURRENT; submitted source identity and full-CI handoff verified."
+    ]
+  },
+  "schema_version": 1
+}
