@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T11:00:45.640706Z",
+  "branch": "codex/lmformal-0008-power-2026-08-12",
+  "commit": "9ad00fd53e00c9c130b9bb63e60752961c77116a",
+  "content_sha256": "841536416a2719648a24724e132c8a4e24fc8f2758ab4ed9fe6303524ed30003",
+  "id": "20260812T110045Z-LM-CORE-RIG-handoff-841536416a27",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Render this handoff into deterministic views, rerun the formal-map current test and full CI, and fast-forward canonical main only on a clean PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T110015Z-codex-sol-8057b36e",
+    "status": "complete",
+    "summary": "Regenerated the deterministic Living Mind formal-declaration map after reviewed LMFORMAL-0008 node integration. Exactly four new reviewed NodeMeta headlines enter as proven, claim-orphaned, unclassified, rung-unmapped, and entirely creditless; 287 registered declarations, 239 proven plus one assumed claim-orphaned, zero inferred rung mappings.",
+    "validation": [
+      "Sanctioned formal-map generator write/check PASS; exact three generated outputs only; four added declaration rows; all new rows grant zero claim, organ, frontier, rung, gate, or capability credit; strict PASS 30/19/789/18/287."
+    ]
+  },
+  "schema_version": 1
+}
