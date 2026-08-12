@@ -6219,6 +6219,16 @@ def living_mind_work_referee_binding_errors(
         errors.append(f"{label}: work review does not bind the latest causal submission")
     if submission.get("actor") == event.get("actor"):
         errors.append(f"{label}: submitter and reviewer must be different actors")
+    if (
+        work.get("work_type") == "formalization"
+        and isinstance(reviewed_commit, str)
+        and "formal_submission" in submission_payload
+    ):
+        errors.extend(
+            formal_submission_candidate_review_errors(
+                submission_payload, reviewed_commit, label
+            )
+        )
     submission_work = None
     submission_commit = submission.get("commit")
     if isinstance(submission_commit, str):
@@ -6481,6 +6491,58 @@ def formal_submission_binding_shape_errors(
     return errors
 
 
+def formal_submission_event_causal_errors(
+    event: dict[str, Any], binding: dict[str, Any], label: str
+) -> list[str]:
+    """Bind a formal submission to its sealed authority and Git introduction."""
+    payload = event.get("payload", {})
+    request = binding.get("request", {})
+    request_authority = request.get("authority", {}) if isinstance(request, dict) else {}
+    sealed_commit = request_authority.get("commit")
+    errors: list[str] = []
+    if payload.get("authority_commit") != sealed_commit:
+        errors.append(
+            f"{label}: submission payload authority differs from sealed request authority"
+        )
+    if event.get("commit") != sealed_commit:
+        errors.append(
+            f"{label}: submission event commit differs from sealed request authority"
+        )
+    intro_commit = event_intro_commit(event)
+    if (
+        not isinstance(sealed_commit, str)
+        or intro_commit is None
+        or not commit_is_ancestor(sealed_commit, intro_commit)
+    ):
+        errors.append(
+            f"{label}: sealed request authority is not ancestral to submission introduction"
+        )
+    return errors
+
+
+def formal_submission_candidate_review_errors(
+    submission_payload: dict[str, Any], reviewed_commit: str, label: str
+) -> list[str]:
+    """Require a formal referee to review the exact submitted candidate blobs."""
+    binding = submission_payload.get("formal_submission")
+    shape_errors = formal_submission_binding_shape_errors(binding, label)
+    if shape_errors:
+        return shape_errors
+    sources = binding["candidate_sources"]
+    inventory = committed_tree_blob_inventory(
+        reviewed_commit, [source["path"] for source in sources]
+    )
+    errors: list[str] = []
+    for source in sources:
+        expected = (source["git_blob_oid"], source["sha256"], source["bytes"])
+        if inventory.get(source["path"]) != expected:
+            errors.append(
+                f"{label}: reviewed commit does not contain exact submitted candidate "
+                f"source {source['path']}"
+            )
+    return errors
+
+
 def living_mind_formal_submission_binding_errors(
     events: dict[str, dict[str, Any]],
     registry: dict[str, Any],
@@ -6492,12 +6554,34 @@ def living_mind_formal_submission_binding_errors(
         str(LM_FORMAL_CUTOVER_PATH.relative_to(ROOT)),
         str(LM_FORMAL_CUTOVER_SCHEMA_PATH.relative_to(ROOT)),
     ]
+    introduction_rows = [
+        row
+        for row in validation_git_log(
+            "--format=%H", "--diff-filter=A", "--", *cutover_paths
+        ).splitlines()
+        if COMMIT_RE.fullmatch(row)
+    ]
+    if len(introduction_rows) != 1:
+        errors.append(
+            f"{label}: cutover authority must have exactly one immutable introduction"
+        )
+        return errors
+    cutover_commit = introduction_rows[0]
+    cutover_introduction_inventory = committed_tree_blob_inventory(
+        cutover_commit, cutover_paths
+    )
     cutover_inventory = committed_tree_blob_inventory(validation_head(), cutover_paths)
     for path_text in cutover_paths:
         metadata = cutover_inventory.get(path_text)
+        introduction_metadata = cutover_introduction_inventory.get(path_text)
         live_path = ROOT / path_text
         if metadata is None:
             errors.append(f"{label}: authority file is not committed at validation HEAD: {path_text}")
+            continue
+        if introduction_metadata is None or metadata != introduction_metadata:
+            errors.append(
+                f"{label}: cutover authority differs from immutable introduction: {path_text}"
+            )
             continue
         if live_path.is_symlink() or not live_path.is_file():
             errors.append(f"{label}: authority file is not one regular file: {path_text}")
@@ -6521,6 +6605,8 @@ def living_mind_formal_submission_binding_errors(
         errors.append(f"{label}: cutover base tree mismatch")
     if not commit_is_ancestor(commit, validation_head()):
         errors.append(f"{label}: cutover base is not ancestral to validation HEAD")
+    if not commit_is_ancestor(commit, cutover_commit):
+        errors.append(f"{label}: cutover base is not ancestral to immutable introduction")
     registry_binding = manifest["legacy_registry"]
     registry_bytes = committed_file_bytes(commit, registry_binding["path"])
     if registry_bytes is None:
@@ -6635,6 +6721,7 @@ def living_mind_formal_submission_binding_errors(
         errors.extend(binding_errors)
         if binding_errors:
             continue
+        errors.extend(formal_submission_event_causal_errors(event, binding, event_label))
         request_digest = binding["formal_request_sha256"]
         formal_request = binding["request"]
         expected_identity = {
@@ -7857,10 +7944,81 @@ def generated_status(context: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def formal_frontier_source_pathspecs() -> list[str]:
+    """Return the closed Git pathspec set that can change the formal projection.
+
+    Directory pathspecs are intentional: they make additions and deletions of
+    claims, packets, or events advance the snapshot even when a removed path is
+    no longer present in the live context.  Generated formal-map outputs and
+    tests are excluded, so sealing or testing a projection cannot invalidate it.
+    """
+    paths = {
+        str(CLAIMS_DIR.relative_to(ROOT)),
+        str(PACKETS_DIR.relative_to(ROOT)),
+        str(EVENTS_DIR.relative_to(ROOT)),
+        str(LM_WORK_REGISTRY_PATH.relative_to(ROOT)),
+        str(LM_FORMAL_CUTOVER_PATH.relative_to(ROOT)),
+        str(LM_FORMAL_CUTOVER_SCHEMA_PATH.relative_to(ROOT)),
+        str(PROOF_REGISTRY.relative_to(ROOT)),
+    }
+    return sorted(paths)
+
+
+def formal_frontier_source_snapshot_commit(
+    revision: str,
+    pathspecs: Iterable[str] | None = None,
+) -> str:
+    """Find the newest commit at ``revision`` changing a projection input.
+
+    This is a content-history boundary, not an alias for HEAD.  A tests-only or
+    formal-output-only descendant therefore retains its parent's projection
+    authority, while any change under the closed input pathspecs advances it.
+    """
+    if not commit_exists(revision):
+        raise ProgramError(f"formal-frontier revision does not exist: {revision}")
+    paths = list(pathspecs if pathspecs is not None else formal_frontier_source_pathspecs())
+    if not paths or any(type(path) is not str or not path for path in paths):
+        raise ProgramError("formal-frontier source pathspecs must be nonempty strings")
+    if paths != sorted(set(paths)):
+        raise ProgramError("formal-frontier source pathspecs must be sorted and unique")
+    source_commit = run_git(
+        "log", "-1", "--format=%H", revision, "--", *paths
+    )
+    if not source_commit or not commit_exists(source_commit):
+        raise ProgramError(
+            f"formal-frontier source snapshot is unavailable at {revision}"
+        )
+    return source_commit
+
+
+def formal_cutover_introduction_commit(revision: str) -> str:
+    """Return the one commit that introduced both immutable cutover files."""
+    cutover_paths = sorted({
+        str(LM_FORMAL_CUTOVER_PATH.relative_to(ROOT)),
+        str(LM_FORMAL_CUTOVER_SCHEMA_PATH.relative_to(ROOT)),
+    })
+    introductions = [
+        row
+        for row in run_git(
+            "log", "--format=%H", "--diff-filter=A", revision, "--", *cutover_paths
+        ).splitlines()
+        if COMMIT_RE.fullmatch(row)
+    ]
+    if len(introductions) != 1:
+        raise ProgramError(
+            "formal cutover authority must have exactly one immutable introduction"
+        )
+    return introductions[0]
+
+
 def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
     """Project typed formal status from exact authorities, never generated prose."""
     manifest = read_json(LM_FORMAL_CUTOVER_PATH)
     head = validation_head()
+    source_pathspecs = formal_frontier_source_pathspecs()
+    source_commit = formal_frontier_source_snapshot_commit(head, source_pathspecs)
+    source_tree = run_git("rev-parse", f"{source_commit}^{{tree}}")
+    cutover_commit = formal_cutover_introduction_commit(head)
     legacy_registry_bytes = committed_file_bytes(
         manifest["base"]["commit"], manifest["legacy_registry"]["path"]
     )
@@ -7869,28 +8027,30 @@ def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
     legacy_declarations = sorted(
         parse_proof_registry_bytes(legacy_registry_bytes, "cutover proof registry")
     )
-    proof_bytes = committed_file_bytes(head, str(PROOF_REGISTRY.relative_to(ROOT)))
+    proof_bytes = committed_file_bytes(
+        source_commit, str(PROOF_REGISTRY.relative_to(ROOT))
+    )
     if proof_bytes is None:
         raise ProgramError("current proof registry blob is unavailable")
     proof_inventory = committed_tree_blob_inventory(
-        head, [str(PROOF_REGISTRY.relative_to(ROOT))]
+        source_commit, [str(PROOF_REGISTRY.relative_to(ROOT))]
     )[str(PROOF_REGISTRY.relative_to(ROOT))]
     proof_projection = canonical_compact_json_bytes(sorted(context["proof_decls"].items()))
     registry_authority = {
         "path": str(PROOF_REGISTRY.relative_to(ROOT)),
-        "commit": head,
+        "commit": source_commit,
         "git_blob_oid": proof_inventory[0],
         "sha256": proof_inventory[1],
         "bytes": proof_inventory[2],
         "projection_sha256": hashlib.sha256(proof_projection).hexdigest(),
     }
     claim_paths = [claim["_path"] for claim in context["claims"].values()]
-    claim_blobs = committed_tree_blob_inventory(head, claim_paths)
+    claim_blobs = committed_tree_blob_inventory(source_commit, claim_paths)
     claim_authorities = {
         claim_id: {
             "claim_id": claim_id,
             "path": claim["_path"],
-            "commit": head,
+            "commit": source_commit,
             "git_blob_oid": claim_blobs[claim["_path"]][0],
             "sha256": claim_blobs[claim["_path"]][1],
             "bytes": claim_blobs[claim["_path"]][2],
@@ -7898,12 +8058,12 @@ def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
         for claim_id, claim in context["claims"].items()
     }
     packet_paths = [packet["_path"] for packet in context["packets"].values()]
-    packet_blobs = committed_tree_blob_inventory(head, packet_paths)
+    packet_blobs = committed_tree_blob_inventory(source_commit, packet_paths)
     packet_authorities = {
         packet_id: {
             "packet_id": packet_id,
             "path": packet["_path"],
-            "commit": head,
+            "commit": source_commit,
             "git_blob_oid": packet_blobs[packet["_path"]][0],
             "sha256": packet_blobs[packet["_path"]][1],
             "bytes": packet_blobs[packet["_path"]][2],
@@ -7911,12 +8071,12 @@ def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
         for packet_id, packet in context["packets"].items()
     }
     work_registry_path = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
-    work_registry_blob = committed_tree_blob_inventory(head, [work_registry_path])[
+    work_registry_blob = committed_tree_blob_inventory(source_commit, [work_registry_path])[
         work_registry_path
     ]
     work_registry_authority = {
         "path": work_registry_path,
-        "commit": head,
+        "commit": source_commit,
         "git_blob_oid": work_registry_blob[0],
         "sha256": work_registry_blob[1],
         "bytes": work_registry_blob[2],
@@ -7936,18 +8096,22 @@ def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
         str(LM_FORMAL_CUTOVER_PATH.relative_to(ROOT)),
         str(LM_FORMAL_CUTOVER_SCHEMA_PATH.relative_to(ROOT)),
     ]
-    cutover_blobs = committed_tree_blob_inventory(head, cutover_paths)
+    cutover_blobs = committed_tree_blob_inventory(cutover_commit, cutover_paths)
     cutover_files = []
     for path_text in cutover_paths:
         metadata = cutover_blobs.get(path_text)
         if metadata is None:
-            raise ProgramError(f"formal cutover authority is not committed: {path_text}")
+            raise ProgramError(
+                f"formal cutover authority is absent from immutable introduction: {path_text}"
+            )
         live_bytes = (ROOT / path_text).read_bytes()
         if metadata[1:] != (hashlib.sha256(live_bytes).hexdigest(), len(live_bytes)):
-            raise ProgramError(f"formal cutover live bytes differ from HEAD: {path_text}")
+            raise ProgramError(
+                f"formal cutover live bytes differ from immutable introduction: {path_text}"
+            )
         cutover_files.append({
             "path": path_text,
-            "commit": head,
+            "commit": cutover_commit,
             "git_blob_oid": metadata[0],
             "sha256": metadata[1],
             "bytes": metadata[2],
@@ -7961,7 +8125,7 @@ def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
         "legacy_formal_work_ids": manifest["legacy_formal_work_ids"],
     }
     try:
-        return project_formal_frontier(
+        projection = project_formal_frontier(
             proof_registry=context["proof_decls"],
             claims=context["claims"],
             work_registry=context["living_mind_work_registry"],
@@ -7976,6 +8140,12 @@ def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
             packet_authorities=packet_authorities,
             packet_scope_allows=packet_scope_allows,
         )
+        projection["source_snapshot"] = {
+            "commit": source_commit,
+            "tree": source_tree,
+            "pathspecs": source_pathspecs,
+        }
+        return projection
     except FormalProjectionError as exc:
         raise ProgramError(f"formal-frontier projection failed: {exc}") from exc
 
@@ -11380,8 +11550,6 @@ def release_living_mind_work(
         event_payload = {
             "session": session_id,
             "role": session["role"],
-            "provider": session["provider"],
-            "model": session["model"],
             "decision": "submit_living_mind_work",
             "work_id": work["id"],
             "claim_id": claim_id,
@@ -11395,6 +11563,8 @@ def release_living_mind_work(
             "credit": False,
         }
         if formal_submission is not None:
+            event_payload["provider"] = session["provider"]
+            event_payload["model"] = session["model"]
             event_payload["formal_submission"] = formal_submission
         event_path, event = build_durable_event(
             work["packet_id"], session["actor"], "decision", event_payload
@@ -13969,6 +14139,14 @@ def cmd_referee(args: argparse.Namespace) -> int:
             or latest_submission.get("id") != submission_event_id
         ):
             raise ProgramError("named submission is not the latest causal work submission")
+        if work.get("work_type") == "formalization":
+            candidate_errors = formal_submission_candidate_review_errors(
+                submission_payload,
+                reviewed_commit,
+                f"submission {submission_event_id}",
+            )
+            if candidate_errors:
+                raise ProgramError("formal candidate review binding failed: " + " | ".join(candidate_errors))
         if args.review_kind not in {"software", "built_rig"}:
             raise ProgramError(
                 "work-bound review kind must be software or built_rig"

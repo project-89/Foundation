@@ -11,6 +11,14 @@ Status: design and theorem queue only. This document grants no claim, evidence,
 integration, packet, or Living Mind rung credit. Machine records remain
 authoritative over every status statement.
 
+Interface boundary: prospective formal completion is CLI-only until the MCP
+surface carries the sealed `formal_request_id`; an MCP caller therefore fails
+closed rather than emitting an unbound formal submission. The durable validator
+proves request/event/Git authority consistency and exact reviewed candidate
+bytes. It does not turn same-UID access to the coordination directory into a
+cryptographic identity system; stronger hostile-host provenance requires a
+separately reviewed signed claim/session receipt.
+
 ## Why this queue exists
 
 The recurring architectural motif is not "maximize coherence." It is the

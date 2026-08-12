@@ -427,6 +427,7 @@ def build() -> dict[str, Any]:
             ),
         },
         "formal_frontier": {
+            "source_snapshot": formal_frontier["source_snapshot"],
             "status_vocabularies": formal_frontier["status_vocabularies"],
             "summary": formal_frontier["summary"],
         },

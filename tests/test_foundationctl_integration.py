@@ -59,11 +59,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
         )
         formal_map = repo / "experiments/lm_core/reconciliation/formal_map"
         formal_map.mkdir(parents=True, exist_ok=True)
-        for filename in (
-            "formal_frontier_status.py",
-            "formal_submission_cutover.json",
-            "formal_submission_cutover.schema.json",
-        ):
+        for filename in ("formal_frontier_status.py",):
             shutil.copy2(
                 ROOT / "experiments/lm_core/reconciliation/formal_map" / filename,
                 formal_map / filename,
@@ -203,6 +199,75 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             expect=0,
         )
         run(repo, "git", "commit", "-m", "fixture: bind empty Living Mind ledgers", expect=0)
+        # The formal cutover is an immutable, history-local boundary.  A copied
+        # production manifest would name commits that deliberately do not exist
+        # in this historical fixture, so introduce an exact empty-domain
+        # cutover against the fixture's own current registry before rendering.
+        cutover_base = run(repo, "git", "rev-parse", "HEAD", expect=0).stdout.strip()
+        cutover_tree = run(
+            repo, "git", "rev-parse", "HEAD^{tree}", expect=0
+        ).stdout.strip()
+        registry_relative = "generated/registry.yaml"
+        registry_bytes = (repo / registry_relative).read_bytes()
+        registry_blob = run(
+            repo, "git", "rev-parse", f"{cutover_base}:{registry_relative}", expect=0
+        ).stdout.strip()
+        declarations = sorted(
+            line.split(":", 1)[1].strip()
+            for line in registry_bytes.decode("utf-8").splitlines()
+            if line.startswith("  - decl:")
+        )
+        cutover = json.loads(
+            (ROOT / "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.json")
+            .read_text(encoding="utf-8")
+        )
+        cutover["base"] = {"commit": cutover_base, "tree": cutover_tree}
+        cutover["legacy_registry"] = {
+            "path": registry_relative,
+            "git_blob_oid": registry_blob,
+            "sha256": hashlib.sha256(registry_bytes).hexdigest(),
+            "bytes": len(registry_bytes),
+            "declaration_count": len(declarations),
+            "projection_sha256": hashlib.sha256(
+                json.dumps(
+                    declarations, ensure_ascii=False, separators=(",", ":")
+                ).encode("utf-8")
+                + b"\n"
+            ).hexdigest(),
+        }
+        cutover["legacy_submission_events"] = []
+        cutover["legacy_formal_work_ids"] = []
+        cutover_path = formal_map / "formal_submission_cutover.json"
+        cutover_path.write_text(
+            json.dumps(cutover, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        shutil.copy2(
+            ROOT / "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.schema.json",
+            formal_map / "formal_submission_cutover.schema.json",
+        )
+        local_cutover_schema_path = formal_map / "formal_submission_cutover.schema.json"
+        local_cutover_schema = json.loads(
+            local_cutover_schema_path.read_text(encoding="utf-8")
+        )
+        # This fixture has an intentionally empty formal-work domain.  Its
+        # locally introduced immutable schema therefore permits the honest
+        # empty legacy census; production's already-sealed nonempty census and
+        # schema remain byte-untouched.
+        for field in ("legacy_formal_work_ids", "legacy_submission_events"):
+            local_cutover_schema["properties"][field].pop("minItems", None)
+        local_cutover_schema_path.write_text(
+            json.dumps(local_cutover_schema, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        run(
+            repo,
+            "git",
+            "add",
+            str(cutover_path.relative_to(repo)),
+            str((formal_map / "formal_submission_cutover.schema.json").relative_to(repo)),
+            expect=0,
+        )
+        run(repo, "git", "commit", "-m", "fixture: bind local formal cutover", expect=0)
         run(repo, "./foundationctl", "render", expect=0)
         run(repo, "git", "add", "generated", expect=0)
         run(repo, "git", "commit", "-m", "fixture: render current views", expect=0)

@@ -5693,6 +5693,92 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
     def by_decl(projected):
         return {row["declaration"]: row for row in projected["rows"]}
 
+    def test_formal_source_snapshot_scope_excludes_its_tests_and_outputs(self):
+        paths = CTL.formal_frontier_source_pathspecs()
+        self.assertEqual(paths, sorted(set(paths)))
+        self.assertTrue({
+            "generated/registry.yaml",
+            "program/claims",
+            "program/events",
+            "program/packets",
+            "program/living_mind/work_registry.json",
+            "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.json",
+            "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.schema.json",
+        }.issubset(paths))
+        self.assertNotIn("foundationctl", paths)
+        self.assertFalse(any(path.startswith("tests/") for path in paths))
+        self.assertFalse(any("formal_declaration_map" in path for path in paths))
+        self.assertFalse(any(path.startswith("generated/living_mind_") for path in paths))
+
+    def test_formal_source_snapshot_ignores_seal_and_test_commits_but_advances_on_input(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+
+            def git(*args):
+                proc = subprocess.run(
+                    ["git", *args], cwd=repo, text=True, capture_output=True, check=False
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+                return proc.stdout.strip()
+
+            def commit(path_text, content, message):
+                path = repo / path_text
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+                git("add", path_text)
+                git("commit", "-m", message)
+                return git("rev-parse", "HEAD")
+
+            git("init", "-q")
+            git("config", "user.name", "formal snapshot test")
+            git("config", "user.email", "formal-snapshot@example.invalid")
+            first_source = commit("program/claims/A.json", "{}\n", "authority")
+            commit("tests/test_projection.py", "# test only\n", "test only")
+            sealed = commit(
+                "generated/living_mind_inventory.json", "{}\n", "generated seal"
+            )
+
+            def exists(commit_id):
+                return subprocess.run(
+                    ["git", "cat-file", "-e", f"{commit_id}^{{commit}}"],
+                    cwd=repo,
+                    capture_output=True,
+                    check=False,
+                ).returncode == 0
+
+            with mock.patch.object(CTL, "commit_exists", side_effect=exists), mock.patch.object(
+                CTL, "run_git", side_effect=git
+            ):
+                self.assertEqual(
+                    CTL.formal_frontier_source_snapshot_commit(
+                        sealed, ["program/claims"]
+                    ),
+                    first_source,
+                )
+                next_source = commit(
+                    "program/claims/A.json", '{"changed": true}\n', "authority advances"
+                )
+                self.assertEqual(
+                    CTL.formal_frontier_source_snapshot_commit(
+                        next_source, ["program/claims"]
+                    ),
+                    next_source,
+                )
+
+    def test_formal_projection_is_identical_across_existing_test_and_seal_descendants(self):
+        _errors, _warnings, context = CTL.validate_program(strict=True)
+        head = CTL.run_git("rev-parse", "HEAD")
+        parent = CTL.run_git("rev-parse", "HEAD^")
+        self.assertEqual(
+            CTL.formal_frontier_source_snapshot_commit(head),
+            CTL.formal_frontier_source_snapshot_commit(parent),
+        )
+        with mock.patch.object(CTL, "validation_head", return_value=parent):
+            before = CTL.stable_json(CTL.living_mind_formal_frontier(context))
+        with mock.patch.object(CTL, "validation_head", return_value=head):
+            after = CTL.stable_json(CTL.living_mind_formal_frontier(context))
+        self.assertEqual(before, after)
+
     def durable_submission_fixture(self):
         errors, warnings, context = CTL.validate_program(strict=True)
         self.assertEqual((errors, warnings), ([], []))
@@ -5746,6 +5832,7 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             "kind": "decision",
             "packet": work["packet_id"],
             "actor": substance["identity"]["actor"],
+            "commit": head,
             "content_sha256": "b" * 64,
             "_path": "program/events/20990101T000000Z-LM-CORE-RIG-decision-formaltest.json",
             "payload": {
@@ -5774,6 +5861,18 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             },
         }
         return context, registry, event
+
+    @staticmethod
+    def validate_formal_submissions(events, registry):
+        real_intro = CTL.event_intro_commit
+
+        def synthetic_intro(event):
+            if str(event.get("id", "")).startswith("20990101T000000Z-"):
+                return event.get("commit")
+            return real_intro(event)
+
+        with mock.patch.object(CTL, "event_intro_commit", side_effect=synthetic_intro):
+            return CTL.living_mind_formal_submission_binding_errors(events, registry)
 
     @staticmethod
     def reseal_event_request(event):
@@ -5958,7 +6057,7 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
     def test_A09_A13_durable_request_revalidates_every_authority_axis(self):
         context, registry, event = self.durable_submission_fixture()
         events = {**context["events"], event["id"]: event}
-        self.assertEqual(CTL.living_mind_formal_submission_binding_errors(events, registry), [])
+        self.assertEqual(self.validate_formal_submissions(events, registry), [])
         mutations = (
             ("identity", lambda request: request["identity"].__setitem__("claim_id", "other")),
             ("context", lambda request: request["authority"].__setitem__("context_sha256", "c" * 64)),
@@ -5973,24 +6072,119 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
                 changed = copy.deepcopy(event)
                 mutate(changed["payload"]["formal_submission"]["request"])
                 self.reseal_event_request(changed)
-                errors = CTL.living_mind_formal_submission_binding_errors(
+                errors = self.validate_formal_submissions(
                     {**context["events"], changed["id"]: changed}, registry
                 )
                 self.assertTrue(errors, label)
+
+    def test_A10_session_and_execution_mismatch_fail_after_resealing(self):
+        context, registry, event = self.durable_submission_fixture()
+        for field in ("session_id", "execution_id"):
+            with self.subTest(field=field):
+                changed = copy.deepcopy(event)
+                changed["payload"]["formal_submission"]["request"]["identity"][field] = (
+                    f"forged-{field}"
+                )
+                self.reseal_event_request(changed)
+                errors = self.validate_formal_submissions(
+                    {**context["events"], changed["id"]: changed}, registry
+                )
+                self.assertTrue(
+                    any("identity mismatch" in error for error in errors), errors
+                )
+
+    def test_A11_submission_commit_payload_and_sealed_authority_are_one_chain(self):
+        _context, _registry, event = self.durable_submission_fixture()
+        binding = event["payload"]["formal_submission"]
+        head = binding["request"]["authority"]["commit"]
+        with mock.patch.object(CTL, "event_intro_commit", return_value=head):
+            self.assertEqual(
+                CTL.formal_submission_event_causal_errors(event, binding, "event"),
+                [],
+            )
+            changed = copy.deepcopy(event)
+            changed["commit"] = "1" * 40
+            errors = CTL.formal_submission_event_causal_errors(
+                changed, changed["payload"]["formal_submission"], "event"
+            )
+            self.assertTrue(any("event commit differs" in error for error in errors), errors)
+            changed = copy.deepcopy(event)
+            changed["payload"]["authority_commit"] = "2" * 40
+            errors = CTL.formal_submission_event_causal_errors(
+                changed, changed["payload"]["formal_submission"], "event"
+            )
+            self.assertTrue(any("payload authority differs" in error for error in errors), errors)
+        with mock.patch.object(CTL, "event_intro_commit", return_value="3" * 40), mock.patch.object(
+            CTL, "commit_is_ancestor", return_value=False
+        ):
+            errors = CTL.formal_submission_event_causal_errors(event, binding, "event")
+        self.assertTrue(any("not ancestral" in error for error in errors), errors)
+
+    def test_A11_request_tree_drift_fails_after_resealing(self):
+        context, registry, event = self.durable_submission_fixture()
+        changed = copy.deepcopy(event)
+        changed["payload"]["formal_submission"]["request"]["authority"]["tree"] = (
+            "4" * 40
+        )
+        self.reseal_event_request(changed)
+        errors = self.validate_formal_submissions(
+            {**context["events"], changed["id"]: changed}, registry
+        )
+        self.assertTrue(any("authority mismatch" in error for error in errors), errors)
+
+    def test_A12_context_work_and_packet_mismatch_fail_after_resealing(self):
+        context, registry, event = self.durable_submission_fixture()
+        mutations = (
+            ("context", lambda request: request["authority"].__setitem__("context_sha256", "5" * 64)),
+            ("work", lambda request: request["identity"].__setitem__("work_id", "LMFORMAL-9999")),
+            ("packet", lambda request: request["identity"].__setitem__("packet", "OTHER-PACKET")),
+        )
+        for label, mutate in mutations:
+            with self.subTest(label=label):
+                changed = copy.deepcopy(event)
+                mutate(changed["payload"]["formal_submission"]["request"])
+                self.reseal_event_request(changed)
+                errors = self.validate_formal_submissions(
+                    {**context["events"], changed["id"]: changed}, registry
+                )
+                self.assertTrue(errors, label)
+
+    def test_formal_referee_rejects_candidate_source_drift_at_review_commit(self):
+        _context, _registry, event = self.durable_submission_fixture()
+        payload = event["payload"]
+        reviewed_commit = payload["authority_commit"]
+        self.assertEqual(
+            CTL.formal_submission_candidate_review_errors(
+                payload, reviewed_commit, "review"
+            ),
+            [],
+        )
+        source = payload["formal_submission"]["candidate_sources"][0]
+        with mock.patch.object(
+            CTL,
+            "committed_tree_blob_inventory",
+            return_value={
+                source["path"]: (source["git_blob_oid"], "6" * 64, source["bytes"])
+            },
+        ):
+            errors = CTL.formal_submission_candidate_review_errors(
+                payload, reviewed_commit, "review"
+            )
+        self.assertTrue(any("exact submitted candidate source" in error for error in errors), errors)
 
     def test_A15_A16_reuse_and_missing_binding_fail_closed(self):
         context, registry, event = self.durable_submission_fixture()
         duplicate = copy.deepcopy(event)
         duplicate["id"] += "-duplicate"
         duplicate["_path"] = duplicate["_path"].replace(".json", "-duplicate.json")
-        errors = CTL.living_mind_formal_submission_binding_errors(
+        errors = self.validate_formal_submissions(
             {**context["events"], event["id"]: event, duplicate["id"]: duplicate},
             registry,
         )
         self.assertTrue(any("already used" in error for error in errors), errors)
         missing = copy.deepcopy(event)
         del missing["payload"]["formal_submission"]
-        errors = CTL.living_mind_formal_submission_binding_errors(
+        errors = self.validate_formal_submissions(
             {**context["events"], missing["id"]: missing}, registry
         )
         self.assertTrue(any("formal_submission" in error for error in errors), errors)
@@ -6013,7 +6207,7 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
         context, registry, event = self.durable_submission_fixture()
         unknown = copy.deepcopy(event)
         unknown["payload"]["work_id"] = "LMFORMAL-9999"
-        errors = CTL.living_mind_formal_submission_binding_errors(
+        errors = self.validate_formal_submissions(
             {**context["events"], unknown["id"]: unknown}, registry
         )
         self.assertTrue(any("outside known formal work" in error for error in errors), errors)
@@ -6025,10 +6219,40 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             return manifest if path == CTL.LM_FORMAL_CUTOVER_PATH else real_read_json(path)
 
         with mock.patch.object(CTL, "read_json", side_effect=changed_read_json):
-            errors = CTL.living_mind_formal_submission_binding_errors(
+            errors = self.validate_formal_submissions(
                 context["events"], context["living_mind_work_registry"]
             )
         self.assertTrue(any("base tree mismatch" in error for error in errors), errors)
+
+    def test_A22_cutover_cannot_advance_and_reclassify_prospective_history(self):
+        errors, warnings, context = CTL.validate_program(strict=True)
+        self.assertEqual((errors, warnings), ([], []))
+        real_inventory = CTL.committed_tree_blob_inventory
+        head = CTL.validation_head()
+        cutover_paths = {
+            str(CTL.LM_FORMAL_CUTOVER_PATH.relative_to(ROOT)),
+            str(CTL.LM_FORMAL_CUTOVER_SCHEMA_PATH.relative_to(ROOT)),
+        }
+
+        def advanced_inventory(commit, paths):
+            result = real_inventory(commit, paths)
+            if commit == head and set(paths) == cutover_paths:
+                result = dict(result)
+                path = sorted(cutover_paths)[0]
+                blob, _digest, size = result[path]
+                result[path] = (blob, "0" * 64, size)
+            return result
+
+        with mock.patch.object(
+            CTL, "committed_tree_blob_inventory", side_effect=advanced_inventory
+        ):
+            errors = CTL.living_mind_formal_submission_binding_errors(
+                context["events"], context["living_mind_work_registry"]
+            )
+        self.assertTrue(
+            any("differs from immutable introduction" in error for error in errors),
+            errors,
+        )
 
     def test_A04_real_context_shape_is_rejected_when_malformed(self):
         fixture = self.fixture()
@@ -6064,7 +6288,7 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             "authority_blob_binding",
             side_effect=AssertionError("live retarget attempted"),
         ):
-            errors = CTL.living_mind_formal_submission_binding_errors(
+            errors = self.validate_formal_submissions(
                 {**context["events"], event["id"]: event}, registry
             )
         self.assertEqual(errors, [])
