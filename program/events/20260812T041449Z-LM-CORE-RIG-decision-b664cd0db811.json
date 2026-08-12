@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T04:14:49.415395Z",
+  "branch": "codex/grounded-symbol-implementation-v1-2",
+  "commit": "af6d76c94b43b8011b6bac7400706e503c9c7576",
+  "content_sha256": "b664cd0db811dc524b9b91d41684d0d81e7f9d6dfbfc47d0790701ca57d26bca",
+  "id": "20260812T041449Z-LM-CORE-RIG-decision-b664cd0db811",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "FATAL: end-to-end N2 request equality is not enforced; N4 lacks sealed exactly-one fair-draw custody; declared N7 cannot execute through the shared worker or prove matched capacity; worker confinement is not mechanically closed; causal trace/replay accepts disconnected truth and forged actor/world records; manifest, source, and runtime closure is fail-open; and P plus N0-N10 are not exact executable controls. Preserve only the four-byte affine fitter learned from the 16 public histories as creditless repair input for a versioned successor; no qualification, science, or credit.",
+    "review_event_content_sha256": "dd0d024004aa4fe109ff8673a2e2bd5a867df61744160ae65558658cb52d6cfd",
+    "review_event_id": "20260812T032126Z-LM-CORE-RIG-referee-dd0d024004aa",
+    "reviewed_commit": "0e7ac39b58f0cb9c6ff7d1a73157db97b4a7feda",
+    "reviewed_tree": "22812b6e3cd9f389937b04b7af4a8fefa9ad7fe3",
+    "role": "adjudicator",
+    "session": "20260812T041427Z-fresh-lm-core-evidence-adjudicator-41085769",
+    "submission_event_id": "20260812T030358Z-LM-CORE-RIG-decision-56fc7b88e108",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0032"
+  },
+  "schema_version": 1
+}

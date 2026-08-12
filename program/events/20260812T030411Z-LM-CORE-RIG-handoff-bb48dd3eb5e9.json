@@ -1,0 +1,29 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-12T03:04:11.286697Z",
+  "branch": "codex/grounded-symbol-implementation-v1-2",
+  "commit": "df9765f7a4c49a24a2552271b9a6b8bfae831b04",
+  "content_sha256": "bb48dd3eb5e96a7772aecbae89799007adda0dce20059d6ec416d710e20c2c59",
+  "id": "20260812T030411Z-LM-CORE-RIG-handoff-bb48dd3eb5e9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T030358Z-LM-CORE-RIG-decision-56fc7b88e108.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commission a genuinely fresh built-software referee on exact descendant after committing the submission and handoff events. Before any qualification, author and independently review a versioned amendment freezing the missing eight-item qualification PASS predicate and bind an exact execution image; do not create a cohort, draw, model artifact, command, or science until both gates pass."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260812T023818Z-codex-retention-builder-v1-4-385f5460",
+    "status": "complete",
+    "summary": "LMWORK-0032 grounded-symbol v1.2 source-only software candidate submitted at df9765f; credit false and no science executed.",
+    "validation": [
+      "14/14 package unit tests PASS under pinned CPython 3.11.7; hostile traces and all supplied-answer boundary mutants rejected; official qualification raises QualificationPredicateNotFrozen; foundationctl check --strict PASS at 30 claims / 19 packets / 706 events / 18 organs / 280 Lean nodes before submission; source commit changed only exact LMWORK-0032 scopes; clean before broker submission."
+    ]
+  },
+  "schema_version": 1
+}

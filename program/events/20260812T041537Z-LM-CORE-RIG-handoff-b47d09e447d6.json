@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T04:15:37.050491Z",
+  "branch": "codex/grounded-symbol-implementation-v1-2",
+  "commit": "059b5b393f6430d51a54e1f348439ce74019beae",
+  "content_sha256": "b47d09e447d6c6b613a2bb473e638970352bc22c699ec69d59060be0a6075205",
+  "id": "20260812T041537Z-LM-CORE-RIG-handoff-b47d09e447d6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Register a versioned implementation successor rather than patching LMWORK-0032 in place. Preserve the public-history-only four-byte fitter, repair N2/N4/N7, confinement, trace/replay, manifest/runtime, and executable control closure, then obtain a fresh built review. Independently author and review the missing qualification predicate amendment before any separate run work item or official cohort."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260812T041427Z-fresh-lm-core-evidence-adjudicator-41085769",
+    "status": "complete",
+    "summary": "Adjudicated exact LMWORK-0032 submission blocked, creditless, from official latest causal FATAL event 20260812T032126Z-LM-CORE-RIG-referee-dd0d024004aa. Decisive defects are end-to-end N2 equality, N4 one-draw custody, executable/matched N7, worker confinement, closed causal trace/replay, complete manifest/runtime binding, and exact executable P/N0-N10 controls. The sound four-byte affine fitter remains only non-credit repair input. No qualification, science, generated views, evidence, integration, or capability credit.",
+    "validation": [
+      "Adjudication commit 059b5b393f6430d51a54e1f348439ce74019beae, tree 62e00375ba23dcf0d46fef42c3157b8c64ab1251; registry transition submitted->blocked; decision event 20260812T041449Z-LM-CORE-RIG-decision-b664cd0db811; activated_dependents=[].",
+      "foundationctl check --strict PASS after mutation at 30 claims / 19 packets / 711 events / 18 organs / 280 Lean nodes; no candidate/report/science/generated-view mutation."
+    ]
+  },
+  "schema_version": 1
+}
