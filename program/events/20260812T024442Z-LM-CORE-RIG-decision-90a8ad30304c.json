@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T02:44:42.960008Z",
+  "branch": "codex/canonical-organism-v1-1-2026-08-12",
+  "commit": "2a3f64e36146d952e2e0a3126ccb370e099b48e8",
+  "content_sha256": "90a8ad30304c24625fe9e7c780293d338b8c809a32caa9e7448d497a0b5e55ef",
+  "id": "20260812T024442Z-LM-CORE-RIG-decision-90a8ad30304c",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "Fresh FATAL review found one unresolved time law: a single PriorWorldConsequence is declared next-C1 yet is consumed by ports on C2/C5, while the Nursery contract and architecture disagree on TEMPORAL outcome timing; v1.2 must add target-specific delivery receipts and explicit epoch-indexed recurrence without reopening the seven repaired defects.",
+    "review_event_content_sha256": "05ad72384f16330c1441c5b1a0eb09b4630795628246864774101fcba736d624",
+    "review_event_id": "20260812T024057Z-LM-CORE-RIG-referee-05ad72384f16",
+    "reviewed_commit": "65faf1af384b5091dfa00b7d454c090c4cbdf3a6",
+    "reviewed_tree": "a1aa8fd43403bb25d16ca08938b884bee0456188",
+    "role": "adjudicator",
+    "session": "20260812T024329Z-fresh-lm-core-evidence-adjudicator-03cff514",
+    "submission_event_id": "20260812T021553Z-LM-CORE-RIG-decision-01d83b338185",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0031"
+  },
+  "schema_version": 1
+}

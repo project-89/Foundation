@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T02:49:31.568909Z",
+  "branch": "codex/canonical-organism-v1-1-2026-08-12",
+  "commit": "b73c47c39069328768c859853ab1ea5047928928",
+  "content_sha256": "15958350166b2cffe89620f0cb45cddf54abdd2aadcc266d553e297450763af3",
+  "id": "20260812T024931Z-LM-CORE-RIG-handoff-15958350166b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "After the LMWORK-0032/0033 registration branch is merged into canonical main, register organism v1.2 from main so the durable registry and shared claim bus agree."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T024628Z-codex-sol-7881a17c",
+    "status": "paused",
+    "summary": "Attempted to register the authorized organism v1.2 repair through standing steward LMWORK-0010, but the shared coordination bus correctly refused because this branch does not yet contain active grounded-symbol work LMWORK-0032. No work registration or registry mutation occurred.",
+    "validation": [
+      "LMWORK-0031 is officially blocked and clean at b73c47c; the failed steward claim created no Foundation file mutation."
+    ]
+  },
+  "schema_version": 1
+}

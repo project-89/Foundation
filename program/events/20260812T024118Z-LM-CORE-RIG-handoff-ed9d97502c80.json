@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T02:41:18.141804Z",
+  "branch": "codex/canonical-organism-v1-1-2026-08-12",
+  "commit": "65faf1af384b5091dfa00b7d454c090c4cbdf3a6",
+  "content_sha256": "ed9d97502c801131e29efd26508413ef42f3d6d1418dfdd63d2146c78dd63326",
+  "id": "20260812T024118Z-LM-CORE-RIG-handoff-ed9d97502c80",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T024057Z-LM-CORE-RIG-referee-05ad72384f16.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Trusted adjudicator should bind this FATAL and block LMWORK-0031; any repair must preserve v1/v1.1 and both FATAL histories, issue a source-only v1.2 plus required reviewed architecture descendant, then obtain a new fresh review before companion/build work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T023601Z-fresh-lm-core-software-referee-ec8c978c",
+    "status": "complete",
+    "summary": "Fresh exact-byte architecture review of LMWORK-0031 is FATAL: the singleton next-C1 consequence delivery cannot satisfy Nursery plus the canonical TEMPORAL/THOUGHT/AGENCY port clocks. Prior repairs and negative/evidence ceilings remain preserved; no contract, implementation, science, adjudication, or credit changed.",
+    "validation": [
+      "Exact submitted HEAD/tree and v1/v1-review/event identities verified; report committed alone; referee event bound to LMWORK-0031 and submission event; strict check pending final event commit; no science run."
+    ]
+  },
+  "schema_version": 1
+}

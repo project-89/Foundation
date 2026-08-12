@@ -3513,7 +3513,7 @@
       "priority": "P0",
       "protocol_evidence_id": "not_applicable",
       "question_key": "INTEGRATION:CANONICAL_ORGANISM:BUILD_CONTRACT_V1_1",
-      "queue_state": "ready",
+      "queue_state": "blocked",
       "read_scope": [
         "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1.md",
         "experiments/lm_core/reviews/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_REVIEW_2026-08-12.md",
@@ -3545,6 +3545,378 @@
       "work_type": "infrastructure",
       "write_scope": [
         "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "A creditless implementation candidate can instantiate the reviewed grounded-symbol v1 through v1.2 public task, trace, worker-boundary, fixed-payload N2, fair-bit N4, and hostile-replay contracts without executing a qualification or scientific cohort."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "builder"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0009",
+        "LMWORK-0029"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-BINDING-JOINT",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-ROUTING-DIRECTIONAL",
+          "LM-SEPARATION-SEMANTIC",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0018",
+          "LMEV-0026",
+          "LMEV-0028",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0068"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.groundedSymbol_abstraction_descends",
+            "justification": "This theorem supplies only conditional consequences under explicit premises; the implementation and later experiment must establish those premises without supplied answers or boundary leakage.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "AGENCY",
+          "BINDING",
+          "LEARNING",
+          "SEPARATION",
+          "WIRE",
+          "WORLD"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The implementation demonstrates, validates, integrates, promotes, or grants credit to grounded semantics, language, learning, agency, or any Living Mind rung.",
+        "The builder may alter the v1 task, cohorts, relation, phase boundary, control arms, verdict precedence, v1.1 N4 law, or v1.2 N2 law.",
+        "A qualification or scoring item, official orientation or N4 draw, pilot, empirical threshold, scientific result, evidence transition, adapter status change, or capability claim may be created or executed.",
+        "The candidate process may receive evaluator truth, relation membership, source polarity, desired action, hidden orientation, score allocation, future suffix, item-keyed lookup, ambient filesystem, network, clock, randomness, PID, cache, service, or undeclared IPC.",
+        "The implementation may modify the canonical rig, mechanism registry, architecture, evidence ledger, Lean sources, or generated status."
+      ],
+      "handoff_requirements": [
+        "Build an experiment-local deterministic package under experiments/lm_core/grounded_symbol with separate public contract, private world, learned candidate, isolated worker, causal trace, coordinator, independent replay, qualification-only hostile fixtures, manifest, and tests; do not modify experiments/lm_core/rig.py.",
+        "Instantiate N2 as one complete byte-identical fixed organism request across all 32 future score items and N4 as one MSB-first uniformly sampled 32-bit fair-action vector with no retry; bind exact framing, ordering, model bytes, resource ceilings, image, toolchain, argv, inputs, outputs, and source closure.",
+        "Use one deterministic learned hypothesis selected only from the 16 public build histories and witnessed OPEN/JAMMED consequences; forbid item tables and evaluator-relation hard-coding; freeze N7 with exactly matched carrier, model, update-event, and return-head capacity.",
+        "Implement deterministic codecs, trace walker, independent replay, deny-by-default worker canaries, and fully resealed hostile forgeries as software qualification only; a built referee must attack exact source and dependency closure before any command is authorized.",
+        "Stop before qualification or science because the eight-item qualification PASS predicate is not yet frozen; require a reviewed versioned protocol amendment and a separate registered run work item before any official cohort exists."
+      ],
+      "id": "LMWORK-0032",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BINDING",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "LANGUAGE:GROUNDED_SYMBOL:MINIMAL_CAUSAL_CORE_IMPLEMENTATION:V1_2",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1.md",
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_1.md",
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_2.md",
+        "experiments/lm_core/reviews/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_REVIEW_2026-08-11.md",
+        "experiments/lm_core/reviews/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_1_REVIEW_2026-08-11.md",
+        "experiments/lm_core/reviews/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_2_REVIEW_2026-08-12.md",
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "Foundation/Rung0_Substrate/GroundedSymbolContract.lean",
+        "experiments/lm_core/command_center",
+        "program/architecture/living_mind.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "Any predecessor protocol or review byte differs from canonical authority, or the build changes a frozen scientific surface rather than stopping for a versioned amendment.",
+        "The worker boundary cannot mechanically deny every ambient truth-bearing and side-channel input, or replay imports candidate, private-world, or scorer logic.",
+        "N2 input differs across items, N4 is retried or item-conditioned, N7 is not exactly resource matched, or any hostile mutant reaches the candidate.",
+        "The builder must choose an empirical qualification threshold, instantiate an official qualification/scoring item, observe a scientific number, or run an unregistered command.",
+        "Any result is interpreted as evidence, integration, independent validation, capability, or rung credit."
+      ],
+      "target_slots": [
+        "LMADAPTER-AGENCY",
+        "LMADAPTER-BINDING",
+        "LMADAPTER-LEARNING",
+        "LMADAPTER-SEPARATION",
+        "LMADAPTER-WIRE",
+        "LMADAPTER-WORLD"
+      ],
+      "title": "Build and qualify the grounded-symbol v1.2 implementation candidate",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/grounded_symbol",
+        "experiments/lm_core/manifests/grounded_symbol_v1_2",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "A creditless command-center candidate can make the pinned MCP runtime mandatory, bind the executing launcher, derive one trusted dispatch/storage root, revalidate live authority at launch, and publish a typed non-promoting run receipt without executing Living Mind science."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "builder"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This work deploys a hostile external worker, closes LMWORK-0023, authorizes a scientific command, runs a scientific cohort, or grants evidence, capability, integration, promotion, or rung credit.",
+        "A worker or caller may select a request path, coordination root, run-storage root, receipt body, packet, kind, command identity, credit field, or promotion field.",
+        "The MCP integration may skip because the pinned runtime is absent, trust an unbound launcher copy, or treat a sealed request as authority after its claim expires or is released.",
+        "A receipt may be published without recomputing the request, sealed raw directory, output inventory, cleanup state, runtime, launcher, dispatcher, executor, command, and image identities.",
+        "The candidate may install host bytes, mutate the GitHub workflow outside packet scope, run Docker, or execute any registered run."
+      ],
+      "handoff_requirements": [
+        "Add a deterministic Python-3.12 MCP runtime-manifest checker bound to requirements-mcp.lock; make local CI and integration tests fail closed rather than skip when the exact runtime is unavailable, while leaving host installation to a later separately authorized custody step.",
+        "Make trusted_launcher bind its own canonical regular non-symlink executing bytes and exact runtime manifest before importing repository code or execve; propagate only derived manifest identities through the MCP and Claude launcher configurations.",
+        "Add one trusted dispatcher whose production CLI accepts only a 64-hex request ID, derives the sole coordination/request/storage/receipt/lock roots from Git common-dir, rejects caller roots and ambient overrides, revalidates clean HEAD plus live unexpired claim immediately before launch, and provides idempotent crash recovery.",
+        "Add typed lm-run-receipt-publish support that derives and recomputes the sole request, sealed run directory, and receipt, emits a permanently non-promoting creditless event, and rejects use as evidence/referee/promotion input.",
+        "Exercise the real eleven-tool stdio MCP registered_run seal path in mandatory tests; add negative tests for runtime/launcher drift, alternate roots, stale authority, duplicate dispatch, forged raw bytes, incomplete cleanup, and receipt replay; submit exact code for fresh software and custody review before any host install or canary."
+      ],
+      "id": "LMWORK-0033",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:COMMAND_CENTER_DEPLOYMENT_CLOSURE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The exact eleven-tool MCP surface, registered_run seal semantics, or reviewed v1.7 trusted-executor behavior would be weakened or replaced rather than extended.",
+        "The implementation cannot derive one canonical request/storage/receipt root or cannot revalidate live claim authority immediately before execution.",
+        "Any runtime, launcher, dispatcher, executor, raw result, or receipt byte remains caller-asserted rather than independently recomputed and content-bound.",
+        "A required negative test passes open, the existing command-center/control tests regress, or the full MCP path remains conditionally skipped.",
+        "Completing the candidate would require host installation, GitHub-workflow mutation, Docker execution, a canary launch, or any scientific execution."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "Close mandatory MCP runtime, dispatcher custody, and receipt publication",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "A design-only contract can pin one isolated Python 3.12 MCP runtime, its content-addressed installation root, offline hashed-wheel procedure, executable and dependency closure, and attestation/recovery law without installing or executing host bytes."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This work installs a runtime, executes the MCP server, closes LMWORK-0033 or LMWORK-0023, launches a worker, runs a registered command, or grants evidence, capability, integration, promotion, or rung credit.",
+        "A mutable user environment, system Python, ambient site-packages, caller-chosen path, network-resolved dependency, unpinned wheel, symlinked executable, or path-only identity may become trusted runtime authority.",
+        "The contract may weaken the existing eleven-tool surface, trusted-launcher self-binding, request sealing, trusted-executor v1.7, or the requirement for a distinct custody review before installation."
+      ],
+      "handoff_requirements": [
+        "Specify one canonical runtime root derived from Git common-dir and one exact CPython 3.12 executable identity; bind requirements-mcp.lock plus every resolved wheel filename, byte count, SHA-256, package/version, platform tag, and dependency edge.",
+        "Specify a network-disabled, hash-enforced, no-dependency-resolution installation transaction into an absent staging root, import/version checks for mcp==2.0.0 and mcp-types==2.0.0, immutable manifest generation, fsync/rename publication, and fail-closed cleanup/recovery.",
+        "Specify launcher and CI consumption of the attested runtime by content identity rather than a host path, plus drift, symlink, alternate-root, partial-install, extra-package, missing-package, and replay attacks.",
+        "Obtain a fresh contract review; only a separate later registered custody/install work item may execute the frozen transaction. LMWORK-0033 remains unable to pass its mandatory real stdio integration until that attested runtime exists."
+      ],
+      "id": "LMWORK-0034",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/command_center/requirements-mcp.lock",
+        "experiments/lm_core/command_center/requirements-mcp.txt",
+        "experiments/lm_core/command_center/trusted_launcher.py",
+        "experiments/lm_core/command_center/mcp_server.py",
+        "experiments/lm_core/command_center/trusted_claude_launcher.py",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any install, import of a newly installed package, network access, wheel extraction, host mutation, MCP launch, Docker launch, or registered run occurs during this design item.",
+        "The exact runtime, wheel closure, canonical root, transactional publication, cleanup, or recovery law remains a builder choice rather than a frozen contract.",
+        "The design trusts cached archive location, executable pathname, environment variables, or author assertions instead of recomputed content identities and an independently reviewed receipt."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "Freeze the pinned MCP runtime custody and installation contract",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/command_center/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "A versioned design-only v1.2 successor can preserve every v1.1 closure while making prior-world consequences target-, clock-, latency-, epoch-, and parent-specific, and can state the exact later architecture delta needed to align TEMPORAL with the Nursery next-C1 recurrence law."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014",
+        "LMWORK-0016"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-ARCHIVE-REPLAY",
+          "LM-BODY-RECIPROCAL",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-RETENTION-CRITICAL",
+          "LM-TEMPORAL-CREDIT",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0006",
+          "LMEV-0008",
+          "LMEV-0046",
+          "LMEV-0048",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0052",
+          "LMEV-0068"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "AGENCY",
+          "ARCHIVE",
+          "BODY",
+          "LEARNING",
+          "RETENTION",
+          "TEMPORAL",
+          "WORLD"
+        ],
+        "rung_ids": [
+          "AGENCY-3",
+          "ARCHIVE-3",
+          "LEARNING-3",
+          "RETENTION-2",
+          "RETENTION-3",
+          "TEMPORAL-2",
+          "WORLD-1",
+          "WORLD-2"
+        ]
+      },
+      "forbidden_claims": [
+        "The amendment demonstrates, implements, validates, integrates, or grants credit to growth, memory, learning, revision, transfer, language, thought, agency, or any organ or rung.",
+        "A single generic outcome or consequence object may satisfy consumers with different clocks or latencies; any current-epoch Decision may be reused as a prior-world consequence; or Decision, MOUTH, WORLD, TEMPORAL, and AGENCY may lack explicit epoch indices.",
+        "Any of v1.1s seven repaired constraints may be weakened: three-projection state, C0-C5 meanings, AGENCY-owned decision, exact profile/noninformative constants, shared nuisance law, child-lineage ablations, retained-to-THOUGHT-to-AGENCY path, or deny-by-default L0 closure.",
+        "This item amends the canonical architecture JSON; that requires a separately authorized LM-ARCH-V3 lane after the exact delta is reviewed.",
+        "Any runner, machine companion, implementation, seed, pilot, result, or scientific command may be created."
+      ],
+      "handoff_requirements": [
+        "Preserve v1, v1.1, and both official FATAL reviews/events byte-for-byte; introduce one self-contained v1.2 amendment with a closure table covering only the v1.1 clock/delivery finding.",
+        "Replace the generic PriorWorldConsequence with target-specific immutable delivery receipts binding producer WORLD, source action, transition parents, source epoch, delivery epoch, recipient organ and port, clock, latency, payload schema, and content digest; one receipt cannot satisfy mismatched consumers.",
+        "Pin the recurrence Decision_e -> MOUTH_e -> WORLD transition_e -> consequence receipts_{e+1}; forbid same-epoch WORLD truth from reaching AGENCY, LEARNING, or TEMPORAL through the prior-consequence type.",
+        "State an exact narrow architecture-delta specification aligning TEMPORAL.outcome and every affected consumer with Nursery next-C1, but do not edit program/architecture/living_mind.json in this packet. Name the required separate LM-ARCH-V3 review boundary.",
+        "Provide hostile review cases for one generic receipt reused across C1/C2/C5, wrong recipient/port, wrong source/delivery epoch, same-epoch laundering, missing transition parent, latency mismatch, replayed consequence, and split architecture/protocol timing. Obtain a genuinely fresh contract review before any implementation or architecture edit."
+      ],
+      "id": "LMWORK-0035",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMRUNG-LEARNING-3",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "INTEGRATION:CANONICAL_ORGANISM:BUILD_CONTRACT_V1_2",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1.md",
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_1.md",
+        "experiments/lm_core/reviews/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_REVIEW_2026-08-12.md",
+        "experiments/lm_core/reviews/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_1_REVIEW_2026-08-12.md",
+        "experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md",
+        "experiments/lm_core/mechanisms.json",
+        "program/architecture/living_mind.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "LIVING_MIND.md"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any v1, v1.1, official review, Nursery contract, or architecture byte is rewritten rather than preserved and referenced.",
+        "Any consequence consumer remains ambiguous in target, clock, latency, source epoch, delivery epoch, parent transition, or replay identity.",
+        "The amendment changes scientific task content, mechanism equations, organ set, state projections, C0-C5 meanings, feature flags, ablations, RNG law, L0 boundary, or any v1.1 closure beyond the exact clock/delivery repair.",
+        "Any canonical architecture edit, implementation, or scientific artifact is created."
+      ],
+      "target_slots": [
+        "LMRUNG-AGENCY-3",
+        "LMRUNG-ARCHIVE-3",
+        "LMRUNG-LEARNING-3",
+        "LMRUNG-RETENTION-2",
+        "LMRUNG-RETENTION-3",
+        "LMRUNG-TEMPORAL-2",
+        "LMRUNG-WORLD-1",
+        "LMRUNG-WORLD-2"
+      ],
+      "title": "Repair canonical organism consequence delivery and epoch law v1.2",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_2.md",
         "program/events",
         "program/living_mind/work_registry.json"
       ]

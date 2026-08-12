@@ -1,0 +1,29 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T02:16:07.262756Z",
+  "branch": "codex/canonical-organism-v1-1-2026-08-12",
+  "commit": "46db22eb2a20cf2dc3a60d743c465d211f886c2b",
+  "content_sha256": "30e67a7e22347add99105571d2b5e809357aff0d667fbc01c85642bcb105a21c",
+  "id": "20260812T021607Z-LM-CORE-RIG-handoff-30e67a7e2234",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T021553Z-LM-CORE-RIG-decision-01d83b338185.json"
+    ],
+    "model": "opus-5",
+    "next_actions": [
+      "Commission a genuinely fresh architecture reviewer on exact submitted descendant; FATAL requires versioned v1.2, PASS authorizes only a separately registered machine-companion/build specification."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260812T020918Z-claude-fable-45b99749",
+    "status": "complete",
+    "summary": "LMWORK-0031 v1.1 design amendment authored at source-only commit 46db22eb2a20cf2dc3a60d743c465d211f886c2b, 423 lines and design-only. It preserves v1 and the official FATAL review bytes; removes caller Decision, types the prior WORLD consequence, uses exact Nursery projections/profile and canonical clocks, closes required ports with identity-bound noninformative constants, separates nuisance/intervention randomness, externalizes child-lineage ablations, and closes L0 deny-by-default. No implementation, machine companion, runner, seeds, tests, science, views, evidence, integration, or credit.",
+    "validation": [
+      "Source-only commit contains exactly one new protocol file; git diff --check clean; v1 and official FATAL blobs equal authority; foundationctl strict passed before submission at 30 claims / 19 packets / 701 events / 18 organs / 280 Lean nodes; exact closure table covers F1-F7."
+    ]
+  },
+  "schema_version": 1
+}
