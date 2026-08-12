@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T05:33:58.445880Z",
+  "branch": "codex/lm-manifest-kind-dispatch",
+  "commit": "c0c2b642410a46ab5452499b99c07c35ff58c561",
+  "content_sha256": "04fbaf0e8c37e0acd2c35e46ba240ee9af80c2eb4fd7aee3005c944992f92cb5",
+  "id": "20260812T053358Z-LM-CORE-RIG-handoff-04fbaf0e8c37",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this handoff, regenerate once more to include its event, then fast-forward canonical main and run final strict/full CI."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T053307Z-codex-sol-aba689f2",
+    "status": "complete",
+    "summary": "Regenerated all four authoritative disposable views after the organism timing block and manifest-dispatch repair. The generated board now marks affected WORLD/TEMPORAL/LEARNING slots blocked and removes LMWORK-0036 from launch candidates.",
+    "validation": [
+      "foundationctl render --check PASS; lm_core render_status --check PASS; diff check PASS."
+    ]
+  },
+  "schema_version": 1
+}
