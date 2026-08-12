@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T06:04:04.768576Z",
+  "branch": "codex/scheduler-fatal-invariant",
+  "commit": "3a0b72f2d5efd1a5470a4d80cacdb002521fcc1f",
+  "content_sha256": "05f033fb88859a247f255ac91d50f29571fb3c6f8c2875ebf44a9c7b197ec93a",
+  "id": "20260812T060404Z-LM-CORE-RIG-handoff-05f033fb8885",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Merge only after the control lane registers a real dependency/successor edge that keeps LMWORK-0033 inactive; then regenerate shared views once and run full CI on the converged descendant."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T055627Z-codex-sol-0be9cf90",
+    "status": "complete",
+    "summary": "Implemented a generic scheduler safety repair at code commit 3a0b72f: launch and claim authority remain registry-only; incomplete registered dependencies are exposed with exact queue states and rechecked at claim time; immutable work adjudication and session handoff metadata are projected into lm-work-show and lm-context without executing prose; successor bindings derive only from registered dependency edges. The exact current LMWORK-0033/0034 contradiction is covered adversarially once its dependency is structurally registered. No work-registry edit, install, network, MCP launch, Docker, science, evidence, integration, or credit.",
+    "validation": [
+      "python3 -m unittest experiments.lm_core.tests.test_work_slots plus five focused foundationctl tests: 23 tests PASS",
+      "foundationctl check --strict PASS at 30 claims / 19 packets / 756 events / 18 organs / 283 Lean nodes",
+      "render --living-mind-only --check is intentionally deferred: only generated/living_mind_inventory.json is stale from the richer scheduler projection, and main convergence owns shared generated views"
+    ]
+  },
+  "schema_version": 1
+}
