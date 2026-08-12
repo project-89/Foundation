@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T01:53:46.519576Z",
+  "branch": "codex/canonical-organism-contract-2026-08-12",
+  "commit": "17846157c8c8500fb5d8cba397fc751919b1d140",
+  "content_sha256": "5f79a0d3f9435ea7ff2b8ad3f1c57a23a54e2fc2fb8cffed72065527b0744438",
+  "id": "20260812T015346Z-LM-CORE-RIG-handoff-5f79a0d3f943",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T015346Z-LM-CORE-RIG-decision-c33a92d2337a.json"
+    ],
+    "model": "independent-evidence-adjudicator",
+    "next_actions": [
+      "Register one versioned design-only v1.1 successor preserving v1 and closing the eight-item review disposition; fresh review before machine companion or implementation."
+    ],
+    "provider": "other",
+    "role": "adjudicator",
+    "session": "20260812T015315Z-fresh-lm-core-evidence-adjudicator-be32daf1",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0030 blocked from exact official FATAL; credit remains false. The defects are bounded contract repairs, not a scientific rejection.",
+    "validation": [
+      "Review event 20260812T015134Z-LM-CORE-RIG-referee-11968e2c340e bound; no implementation, science, generated view, or evidence transition."
+    ]
+  },
+  "schema_version": 1
+}

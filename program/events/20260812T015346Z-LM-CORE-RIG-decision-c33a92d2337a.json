@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T01:53:46.208427Z",
+  "branch": "codex/canonical-organism-contract-2026-08-12",
+  "commit": "17846157c8c8500fb5d8cba397fc751919b1d140",
+  "content_sha256": "c33a92d2337a76526e1f548ffa8ac446230ad6264cf9af7d3f994899d05c62ff",
+  "id": "20260812T015346Z-LM-CORE-RIG-decision-c33a92d2337a",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "Fresh architecture FATAL found seven exact causal-contract defects: external decision/outcome injection, state-projection and clock conflicts, an unimplementable profile, nuisance RNG drift, identity/ablation contradiction, and an unclosed external-L0 truth channel. Preserve v1; repair by versioned v1.1.",
+    "review_event_content_sha256": "11968e2c340e65cd14b2d1246ba296a4333606f8a8e1777f8ec13e66e4756baf",
+    "review_event_id": "20260812T015134Z-LM-CORE-RIG-referee-11968e2c340e",
+    "reviewed_commit": "0c45c73bf2b4f0197982defb4437d9f2ae7ba1d4",
+    "reviewed_tree": "2222887e9dae1771ad9e4b0b95a21ade7739f74b",
+    "role": "adjudicator",
+    "session": "20260812T015315Z-fresh-lm-core-evidence-adjudicator-be32daf1",
+    "submission_event_id": "20260812T013322Z-LM-CORE-RIG-decision-5f8a95ced1df",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0030"
+  },
+  "schema_version": 1
+}
