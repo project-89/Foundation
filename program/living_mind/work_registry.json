@@ -3656,6 +3656,86 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A creditless command-center candidate can make the pinned MCP runtime mandatory, bind the executing launcher, derive one trusted dispatch/storage root, revalidate live authority at launch, and publish a typed non-promoting run receipt without executing Living Mind science."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "builder"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This work deploys a hostile external worker, closes LMWORK-0023, authorizes a scientific command, runs a scientific cohort, or grants evidence, capability, integration, promotion, or rung credit.",
+        "A worker or caller may select a request path, coordination root, run-storage root, receipt body, packet, kind, command identity, credit field, or promotion field.",
+        "The MCP integration may skip because the pinned runtime is absent, trust an unbound launcher copy, or treat a sealed request as authority after its claim expires or is released.",
+        "A receipt may be published without recomputing the request, sealed raw directory, output inventory, cleanup state, runtime, launcher, dispatcher, executor, command, and image identities.",
+        "The candidate may install host bytes, mutate the GitHub workflow outside packet scope, run Docker, or execute any registered run."
+      ],
+      "handoff_requirements": [
+        "Add a deterministic Python-3.12 MCP runtime-manifest checker bound to requirements-mcp.lock; make local CI and integration tests fail closed rather than skip when the exact runtime is unavailable, while leaving host installation to a later separately authorized custody step.",
+        "Make trusted_launcher bind its own canonical regular non-symlink executing bytes and exact runtime manifest before importing repository code or execve; propagate only derived manifest identities through the MCP and Claude launcher configurations.",
+        "Add one trusted dispatcher whose production CLI accepts only a 64-hex request ID, derives the sole coordination/request/storage/receipt/lock roots from Git common-dir, rejects caller roots and ambient overrides, revalidates clean HEAD plus live unexpired claim immediately before launch, and provides idempotent crash recovery.",
+        "Add typed lm-run-receipt-publish support that derives and recomputes the sole request, sealed run directory, and receipt, emits a permanently non-promoting creditless event, and rejects use as evidence/referee/promotion input.",
+        "Exercise the real eleven-tool stdio MCP registered_run seal path in mandatory tests; add negative tests for runtime/launcher drift, alternate roots, stale authority, duplicate dispatch, forged raw bytes, incomplete cleanup, and receipt replay; submit exact code for fresh software and custody review before any host install or canary."
+      ],
+      "id": "LMWORK-0033",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:COMMAND_CENTER_DEPLOYMENT_CLOSURE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The exact eleven-tool MCP surface, registered_run seal semantics, or reviewed v1.7 trusted-executor behavior would be weakened or replaced rather than extended.",
+        "The implementation cannot derive one canonical request/storage/receipt root or cannot revalidate live claim authority immediately before execution.",
+        "Any runtime, launcher, dispatcher, executor, raw result, or receipt byte remains caller-asserted rather than independently recomputed and content-bound.",
+        "A required negative test passes open, the existing command-center/control tests regress, or the full MCP path remains conditionally skipped.",
+        "Completing the candidate would require host installation, GitHub-workflow mutation, Docker execution, a canary launch, or any scientific execution."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "Close mandatory MCP runtime, dispatcher custody, and receipt publication",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
