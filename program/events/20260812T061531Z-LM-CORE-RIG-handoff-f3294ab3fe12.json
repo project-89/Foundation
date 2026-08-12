@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T06:15:31.448436Z",
+  "branch": "codex/organism-scheduler-transaction-v1-review",
+  "commit": "015afcdcd5f4dfaac8ad15b423822423c4c5ff55",
+  "content_sha256": "f3294ab3fe1253fd5588f6f445700bb1fcb2a6dd35423268f99f7fb91a6157d8",
+  "id": "20260812T061531Z-LM-CORE-RIG-handoff-f3294ab3fe12",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct LM-CORE-RIG adjudicator must bind review event 20260812T061437Z-LM-CORE-RIG-referee-ea65450d158a and move LMWORK-0037 submitted to blocked. Preserve v1 bytes; any successor must be a versioned v1.1 amendment closing all nine report findings before fresh review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T060756Z-fresh-lm-core-software-referee-409bee65",
+    "status": "complete",
+    "summary": "Fresh work-bound review completed at exact submitted descendant. Verdict FATAL: scheduler law v1 contains an unconstructible self-hashing receipt identity, conflicts with Nursery's evaluation write freeze, cannot type non-Act/busy receipts, permits stale decisions across drain, lacks lifecycle receipt/barrier totality, mistakes rename for fenced CAS, and leaves receipt/schema/profile/genesis closure to a builder. Report and official referee event are committed; no architecture, implementation, experiment, evidence, integration, adjudication, or credit mutation occurred.",
+    "validation": [
+      "Source SHA-256 44ce599b95883c4b4480bcfdbac425701a49ba9a633f5bffa946af706ce4f314; report SHA-256 07bf87207883621e267c6d976feb5120ff60f6b469384976c23ecd290c7aa6e5; strict PASS at 30 claims / 19 packets / 759 events / 18 organs / 283 Lean nodes before handoff."
+    ]
+  },
+  "schema_version": 1
+}
