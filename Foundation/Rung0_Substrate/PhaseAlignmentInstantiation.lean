@@ -133,6 +133,122 @@ def node_pasSingleBand_sq_eq_neg_kuramotoEnergy : NodeMeta :=
     title := "PAS single-band instrument bridge: exact amplitude/mask weights give PAS squared = normalized negative Kuramoto energy for the stated rank-one ordered-pair coupling (epsilon and diagonal retained; no empirical or capability credit)",
     paper := "WAYFARING canon_metrics.py compute_I_phase @ a6cdaa1, blob 5a5297e4; LMFORMAL-0001" }
 
+/-- The exact row score computed before the source takes its unweighted band mean. -/
+def pasPerBandScore {bands n : ℕ} (eps tau : ℝ)
+    (amplitude : Fin bands → Fin n → ℝ) (active : Finset (Fin n))
+    (phase : Fin bands → EuclideanSpace ℝ (Fin n)) (band : Fin bands) : ℝ :=
+  pasSingleBand eps tau (amplitude band) active (phase band)
+
+/-- The vector of normalized negative rank-one Kuramoto energies, one entry per band.
+It intentionally retains each band's own amplitude-derived denominator. -/
+def pasPerBandNormalizedEnergy {bands n : ℕ} (eps tau : ℝ)
+    (amplitude : Fin bands → Fin n → ℝ) (active : Finset (Fin n))
+    (phase : Fin bands → EuclideanSpace ℝ (Fin n)) (band : Fin bands) : ℝ :=
+  -kuramotoEnergy (pasRankOneCoupling eps tau (amplitude band) active) (phase band) /
+    ((∑ i : Fin n, pasActiveWeight eps tau (amplitude band) active i) + eps) ^ 2
+
+/-- The tempting but non-source-faithful shortcut: pool all band energies and all band denominators
+before normalizing. The source does not compute this quantity. -/
+def pasGlobalDenominatorCollapseSq {bands n : ℕ} (eps tau : ℝ)
+    (amplitude : Fin bands → Fin n → ℝ) (active : Finset (Fin n))
+    (phase : Fin bands → EuclideanSpace ℝ (Fin n)) : ℝ :=
+  -(∑ band : Fin bands,
+      kuramotoEnergy (pasRankOneCoupling eps tau (amplitude band) active) (phase band)) /
+    (∑ band : Fin bands,
+      ((∑ i : Fin n, pasActiveWeight eps tau (amplitude band) active i) + eps)) ^ 2
+
+/-- Every coordinate of the per-band energy vector is exactly the square of that band's score. -/
+theorem pasPerBandScore_sq_eq_normalizedEnergy {bands n : ℕ} (eps tau : ℝ)
+    (amplitude : Fin bands → Fin n → ℝ) (active : Finset (Fin n))
+    (phase : Fin bands → EuclideanSpace ℝ (Fin n)) (band : Fin bands) :
+    pasPerBandScore eps tau amplitude active phase band ^ 2 =
+      pasPerBandNormalizedEnergy eps tau amplitude active phase band := by
+  simpa [pasPerBandScore, pasPerBandNormalizedEnergy] using
+    pasSingleBand_sq_eq_neg_kuramotoEnergy
+      eps tau (amplitude band) active (phase band)
+
+/-- Exact mean-square bridge: the mean of the squared row scores is the unweighted mean of the
+per-band normalized energy vector. No cross-band pooling occurs. -/
+theorem pasPerBand_mean_sq_eq_mean_normalizedEnergy {bands n : ℕ} [NeZero bands]
+    (eps tau : ℝ) (amplitude : Fin bands → Fin n → ℝ) (active : Finset (Fin n))
+    (phase : Fin bands → EuclideanSpace ℝ (Fin n)) :
+    (∑ band : Fin bands, pasPerBandScore eps tau amplitude active phase band ^ 2) /
+        (bands : ℝ) =
+      (∑ band : Fin bands,
+        pasPerBandNormalizedEnergy eps tau amplitude active phase band) / (bands : ℝ) := by
+  congr 1
+  apply Finset.sum_congr rfl
+  intro band _
+  exact pasPerBandScore_sq_eq_normalizedEnergy eps tau amplitude active phase band
+
+/-- RMS/mean consequence: the source's unweighted multi-band score is bounded in square by the
+unweighted mean of its per-band normalized energies. This is an inequality, not an RMS
+redefinition of the source statistic. -/
+theorem pasMultiBand_sq_le_mean_normalizedEnergy {bands n : ℕ} [NeZero bands]
+    (eps tau : ℝ) (amplitude : Fin bands → Fin n → ℝ) (active : Finset (Fin n))
+    (phase : Fin bands → EuclideanSpace ℝ (Fin n)) :
+    pasMultiBand eps tau amplitude active phase ^ 2 ≤
+      (∑ band : Fin bands,
+        pasPerBandNormalizedEnergy eps tau amplitude active phase band) / (bands : ℝ) := by
+  rw [← pasPerBand_mean_sq_eq_mean_normalizedEnergy eps tau amplitude active phase]
+  have hbNat : 0 < bands := Nat.pos_of_ne_zero (NeZero.ne bands)
+  have hb : 0 < (bands : ℝ) := Nat.cast_pos.mpr hbNat
+  have hsum :
+      (∑ band : Fin bands, pasPerBandScore eps tau amplitude active phase band) ^ 2 ≤
+        (bands : ℝ) *
+          ∑ band : Fin bands, pasPerBandScore eps tau amplitude active phase band ^ 2 := by
+    simpa using (sq_sum_le_card_mul_sum_sq
+      (s := (Finset.univ : Finset (Fin bands)))
+      (f := fun band => pasPerBandScore eps tau amplitude active phase band))
+  simp only [pasMultiBand, pasPerBandScore]
+  simp only [pasPerBandScore] at hsum
+  rw [div_pow, div_le_div_iff₀ (sq_pos_of_pos hb) hb]
+  nlinarith [mul_le_mul_of_nonneg_right hsum hb.le]
+
+/-- Two-band witness: with one active unit-amplitude row and one zero-amplitude row, the source
+mean is `1/6`, its square is `1/36`, and the pooled-denominator shortcut is `1/25`. -/
+theorem pasTwoBand_globalDenominator_collapse_counterexample :
+    let amplitude : Fin 2 → Fin 1 → ℝ := fun band _ => if band = 0 then 1 else 0
+    let phase : Fin 2 → EuclideanSpace ℝ (Fin 1) := fun _ => 0
+    pasMultiBand (bands := 2) (n := 1) 1 0 amplitude Finset.univ phase ^ 2 = 1 / 36 ∧
+    pasGlobalDenominatorCollapseSq (bands := 2) (n := 1) 1 0 amplitude Finset.univ phase =
+      1 / 25 ∧
+    pasMultiBand (bands := 2) (n := 1) 1 0 amplitude Finset.univ phase ^ 2 ≠
+      pasGlobalDenominatorCollapseSq (bands := 2) (n := 1) 1 0 amplitude Finset.univ phase := by
+  dsimp
+  norm_num [pasMultiBand, pasSingleBand, pasWeightedPhasor, pasActiveWeight,
+    pasSoftActivation, pasGlobalDenominatorCollapseSq, pasRankOneCoupling,
+    kuramotoEnergy, Complex.exp_zero]
+
+/-- The same pooled-denominator substitution also fails at the exact deployed epsilon `1e-12`;
+the preceding rational witness is therefore not an artifact of choosing epsilon `1`. -/
+theorem deployedPasTwoBand_globalDenominator_collapse_counterexample :
+    let amplitude : Fin 2 → Fin 1 → ℝ := fun band _ => if band = 0 then 1 else 0
+    let phase : Fin 2 → EuclideanSpace ℝ (Fin 1) := fun _ => 0
+    pasMultiBand (bands := 2) (n := 1) pasInstrumentEpsilon 0 amplitude Finset.univ phase ^ 2 ≠
+      pasGlobalDenominatorCollapseSq (bands := 2) (n := 1)
+        pasInstrumentEpsilon 0 amplitude Finset.univ phase := by
+  dsimp
+  norm_num [pasInstrumentEpsilon, pasMultiBand, pasSingleBand, pasWeightedPhasor,
+    pasActiveWeight, pasSoftActivation, pasGlobalDenominatorCollapseSq,
+    pasRankOneCoupling, kuramotoEnergy, Complex.exp_zero]
+
+def node_pasPerBand_mean_sq_eq_mean_normalizedEnergy : NodeMeta :=
+  { decl := ``pasPerBand_mean_sq_eq_mean_normalizedEnergy, rung := 0, kind := .proven,
+    title := "PAS multi-band mean-square bridge: the unweighted mean of per-band score squares equals the unweighted mean of their separately normalized rank-one Kuramoto energies (no pooled denominator or cross-band energy)",
+    paper := "WAYFARING canon_metrics.py compute_I_phase @ a6cdaa1, blob 5a5297e4; LMFORMAL-0009" }
+
+def node_pasMultiBand_sq_le_mean_normalizedEnergy : NodeMeta :=
+  { decl := ``pasMultiBand_sq_le_mean_normalizedEnergy, rung := 0, kind := .proven,
+    title := "PAS multi-band Cauchy--Schwarz bridge: the square of the source-faithful unweighted mean is bounded by the mean per-band normalized energy (inequality, not an RMS identity)",
+    paper := "WAYFARING canon_metrics.py compute_I_phase @ a6cdaa1, blob 5a5297e4; LMFORMAL-0009" }
+
+def node_deployedPasTwoBand_globalDenominator_collapse_counterexample : NodeMeta :=
+  { decl := ``deployedPasTwoBand_globalDenominator_collapse_counterexample,
+    rung := 0, kind := .proven,
+    title := "PAS two-band exact deployed-epsilon witness: the source's row-wise normalization cannot be replaced by the stated pooled-energy/pooled-denominator shortcut (no universal encoding impossibility claim)",
+    paper := "WAYFARING canon_metrics.py compute_I_phase @ a6cdaa1, blob 5a5297e4; LMFORMAL-0009" }
+
 end
 
 end Foundation.Rung0
