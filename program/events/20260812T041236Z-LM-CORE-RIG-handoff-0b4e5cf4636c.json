@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T04:12:36.934487Z",
+  "branch": "codex/canonical-organism-v1-2-2026-08-12",
+  "commit": "55dea7ff20fd74038fb54a35c69693f679aab297",
+  "content_sha256": "0b4e5cf4636ccddb5373aa59b898b0c3c4c9a3563e988533250125212086d437",
+  "id": "20260812T041236Z-LM-CORE-RIG-handoff-0b4e5cf4636c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Register a separate LM-ARCH-V3 delta proposal containing only the reviewed TEMPORAL/AGENCY timing edits, then obtain its own fresh review. Do not treat LMWORK-0035 completion as architecture or implementation authority."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260812T041154Z-fresh-lm-core-evidence-adjudicator-d2c22905",
+    "status": "complete",
+    "summary": "Adjudicated exact LMWORK-0035 PASS to complete as a creditless design-only delivery/epoch contract. Review event 20260812T040834Z-LM-CORE-RIG-referee-25ef23490357 and submission 20260812T034531Z-LM-CORE-RIG-decision-eb9ebfc1175b were exact and latest; no dependent was activated and no architecture, implementation, science, evidence, or credit changed.",
+    "validation": [
+      "Initial HEAD e5445d0574b22e257924f5b619423390f10f63cb was exact and clean; the sole/latest PASS report bytes, candidate source, submission identity, registry/work digests, and unchanged architecture were verified.",
+      "lm-work-adjudicate emitted 20260812T041211Z-LM-CORE-RIG-decision-ff9d107eb3ae with complete, credit false, activated_dependents empty, and allowed_command_ids still empty.",
+      "No tests, runner, implementation, qualification, seed, experiment, or science executed."
+    ]
+  },
+  "schema_version": 1
+}

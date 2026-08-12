@@ -1,0 +1,26 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T03:36:04.826357Z",
+  "branch": "codex/canonical-organism-v1-2-2026-08-12",
+  "commit": "cd5620b3dca5e8a5986f5ff0915c83633ed744f2",
+  "content_sha256": "9193925a511bd5881056a3d33528400956c809117b9ca20d6ddd3d6067cf222d",
+  "id": "20260812T033604Z-LM-CORE-RIG-handoff-9193925a511b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable",
+    "next_actions": [
+      "A new claude-fable author session may reclaim LMWORK-0035 and write the already-scoped v1.2 amendment promptly."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260812T032226Z-claude-fable-b9825bd9",
+    "status": "paused",
+    "summary": "Controller paused the author session after extended read/draft time with no source bytes written. LMWORK-0035 remains ready; no contract, architecture, implementation, experiment, or scientific artifact was created.",
+    "validation": [
+      "git status was clean and no contract path existed at pause time"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,29 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T03:45:59.714039Z",
+  "branch": "codex/canonical-organism-v1-2-2026-08-12",
+  "commit": "d1c4b03079f2b9a301047535b76e4d7b695f6950",
+  "content_sha256": "fa9c71ff28c54b6113eb2372800a9918acfd6d5584ad0b8b904cbed8d18a89cc",
+  "id": "20260812T034559Z-LM-CORE-RIG-handoff-fa9c71ff28c5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T034531Z-LM-CORE-RIG-decision-eb9ebfc1175b.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Commission a genuinely fresh FATAL-capable contract reviewer on the exact submitted descendant. A PASS authorizes only a separate LM-ARCH-V3 delta proposal; no architecture edit or implementation may begin from this author lane."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260812T033718Z-claude-fable-92d2d84d",
+    "status": "complete",
+    "summary": "LMWORK-0035 v1.2 design amendment authored at source-only commit d1c4b03079f2b9a301047535b76e4d7b695f6950, tree 74219118758ceb149ac589bac909123333549e0b, 250 lines, SHA-256 dc34ce0d63e8c1132d7b85ffce0686d17338240b1d074869745f7898b56b5ed6. It preserves all predecessors and v1.1 closures; replaces the generic consequence with immutable recipient/port/clock/latency/epoch/parent/schema-bound C1/C2/C5 receipts; freezes Decision_e to MOUTH_e to WORLD transition_e to receipts_{e+1}; and states without applying the exact later LM-ARCH-V3 delta. No architecture, implementation, runner, seed, science, result, evidence, integration, or credit.",
+    "validation": [
+      "git diff --check PASS; source is exactly one 250-line protocol file; predecessor and architecture blobs byte-identical; foundationctl check --strict PASS at 30 claims / 19 packets / 720 events / 18 organs / 280 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
