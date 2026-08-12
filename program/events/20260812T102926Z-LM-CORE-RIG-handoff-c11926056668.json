@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T10:29:26.613292Z",
+  "branch": "codex/lmformal-0008-power-2026-08-12",
+  "commit": "e0a1ea9e870e3abb790850f0417265455ca33eef",
+  "content_sha256": "c11926056668d51d177aa01ec136547fc2d2bacb8eac6e8f24e15f3e4ffc4321",
+  "id": "20260812T102926Z-LM-CORE-RIG-handoff-c11926056668",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T102926Z-LM-CORE-RIG-decision-44533b4eb7ba.json"
+    ],
+    "model": "independent-evidence-adjudicator",
+    "next_actions": [
+      "Converge this append-only reviewed branch into canonical main, then separately consider Foundation.lean/registry integration; do not infer sustained dynamics from the instantaneous witness."
+    ],
+    "provider": "other",
+    "role": "adjudicator",
+    "session": "20260812T102917Z-fresh-lm-core-evidence-adjudicator-8ceb2bff",
+    "status": "complete",
+    "summary": "Adjudicated LMFORMAL-0008 complete from the exact official PASS; credit remains false and source integration, runtime experiments, and every Living Mind capability remain separate.",
+    "validation": [
+      "Review event 20260812T102854Z-LM-CORE-RIG-referee-c2334186908a; fourteen theorem axioms blessed-three; seven mutation classes fail; no science."
+    ]
+  },
+  "schema_version": 1
+}

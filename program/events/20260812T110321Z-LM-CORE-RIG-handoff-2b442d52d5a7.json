@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T11:03:21.712333Z",
+  "branch": "codex/lmformal-0008-power-2026-08-12",
+  "commit": "da89bf5d22d9235e741537ab27b0d6848381fb96",
+  "content_sha256": "2b442d52d5a73a0691f6d009d7fdadc25fdb1fda262c7a7d56eb3205d7a141b1",
+  "id": "20260812T110321Z-LM-CORE-RIG-handoff-2b442d52d5a7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M generated/living_mind_inventory.json",
+      " M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run the formal-map current test, full CI, and final clean branch audit; fast-forward canonical main only on PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T110246Z-codex-sol-5d69006a",
+    "status": "complete",
+    "summary": "Corrected the deterministic-render ordering scar: the prior handoff was committed after its views were generated, leaving them one event stale. This child commit rerenders all program and Living Mind views after the new handoff exists so the generated files are exact functions of final event truth.",
+    "validation": [
+      "No source, registry, work-state, evidence, or credit change; strict validation and formal-map current checks pass before seal."
+    ]
+  },
+  "schema_version": 1
+}

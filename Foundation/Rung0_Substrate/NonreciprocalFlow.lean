@@ -243,4 +243,223 @@ def node_directNonreciprocalFlow_two_site_witness : NodeMeta :=
     title := "TWO-SITE SPLIT WITNESS: K₀₁=2 at phases (0,π/2) gives direct field 2e₀, negative-half-gradient e₀−e₁, and antisymmetric residual e₀+e₁; a finite sign/factor/orientation check, not a dynamics claim",
     paper := "LMFORMAL-0007" }
 
+
+/-- Instantaneous power injected into the Kuramoto energy gradient by the
+antisymmetric residual of the directly postulated phase flow. -/
+noncomputable def nonreciprocalResidualPower
+    (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n)) : ℝ :=
+  ⟪kuramotoGrad K φ, directNonreciprocalFlow (antisymPart K) φ⟫_ℝ
+
+/-- Exact energy-rate decomposition for the direct nonreciprocal phase field. -/
+theorem kuramotoGrad_inner_directNonreciprocalFlow
+    (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n)) :
+    ⟪kuramotoGrad K φ, directNonreciprocalFlow K φ⟫_ℝ =
+      (-1 / 2 : ℝ) * ‖kuramotoGrad K φ‖ ^ 2 + nonreciprocalResidualPower K φ := by
+  rw [directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym]
+  simp only [inner_add_right, real_inner_smul_right, real_inner_self_eq_norm_sq]
+  rfl
+
+/-- Along a trajectory following the direct field, the energy derivative is
+the dissipative symmetric contribution plus the antisymmetric residual power. -/
+theorem kuramotoEnergy_directNonreciprocalFlow_hasDerivAt
+    (K : Fin n → Fin n → ℝ) (traj : ℝ → EuclideanSpace ℝ (Fin n)) (t : ℝ)
+    (htraj : HasDerivAt traj (directNonreciprocalFlow K (traj t)) t) :
+    HasDerivAt (fun s => kuramotoEnergy K (traj s))
+      ((-1 / 2 : ℝ) * ‖kuramotoGrad K (traj t)‖ ^ 2 +
+        nonreciprocalResidualPower K (traj t)) t := by
+  have h := (kuramoto_hasGradientAt K (traj t)).hasFDerivAt.comp_hasDerivAt t htraj
+  rw [show (toDual ℝ (EuclideanSpace ℝ (Fin n)) (kuramotoGrad K (traj t)))
+      (directNonreciprocalFlow K (traj t)) =
+        ⟪kuramotoGrad K (traj t), directNonreciprocalFlow K (traj t)⟫_ℝ by
+      rw [toDual_apply_apply]] at h
+  rwa [kuramotoGrad_inner_directNonreciprocalFlow] at h
+
+/-- The direct flow is instantaneously non-increasing in the Kuramoto energy
+exactly when residual power does not exceed the half-gradient threshold. -/
+theorem directNonreciprocalFlow_nonpositive_iff
+    (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n)) :
+    ⟪kuramotoGrad K φ, directNonreciprocalFlow K φ⟫_ℝ ≤ 0 ↔
+      nonreciprocalResidualPower K φ ≤ (1 / 2 : ℝ) * ‖kuramotoGrad K φ‖ ^ 2 := by
+  rw [kuramotoGrad_inner_directNonreciprocalFlow]
+  constructor <;> intro h <;> linarith
+
+/-- Residual power above the half-gradient threshold forces instantaneous
+energy ascent. -/
+theorem directNonreciprocalFlow_strict_ascent
+    (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n))
+    (h : (1 / 2 : ℝ) * ‖kuramotoGrad K φ‖ ^ 2 <
+      nonreciprocalResidualPower K φ) :
+    0 < ⟪kuramotoGrad K φ, directNonreciprocalFlow K φ⟫_ℝ := by
+  rw [kuramotoGrad_inner_directNonreciprocalFlow]
+  linarith
+
+/-- Trajectory-facing form of the exact threshold.  This is an instantaneous
+derivative statement at `t`, not a claim of sustained ascent or descent. -/
+theorem kuramotoEnergy_directNonreciprocalFlow_deriv_nonpos_iff
+    (K : Fin n → Fin n → ℝ) (traj : ℝ → EuclideanSpace ℝ (Fin n)) (t : ℝ)
+    (htraj : HasDerivAt traj (directNonreciprocalFlow K (traj t)) t) :
+    deriv (fun s => kuramotoEnergy K (traj s)) t ≤ 0 ↔
+      nonreciprocalResidualPower K (traj t) ≤
+        (1 / 2 : ℝ) * ‖kuramotoGrad K (traj t)‖ ^ 2 := by
+  rw [(kuramotoEnergy_directNonreciprocalFlow_hasDerivAt K traj t htraj).deriv]
+  constructor <;> intro h <;> linarith
+
+/-- Excess residual power gives a strictly positive instantaneous energy
+derivative along the exact direct field. -/
+theorem kuramotoEnergy_directNonreciprocalFlow_deriv_pos
+    (K : Fin n → Fin n → ℝ) (traj : ℝ → EuclideanSpace ℝ (Fin n)) (t : ℝ)
+    (htraj : HasDerivAt traj (directNonreciprocalFlow K (traj t)) t)
+    (hpower : (1 / 2 : ℝ) * ‖kuramotoGrad K (traj t)‖ ^ 2 <
+      nonreciprocalResidualPower K (traj t)) :
+    0 < deriv (fun s => kuramotoEnergy K (traj s)) t := by
+  rw [(kuramotoEnergy_directNonreciprocalFlow_hasDerivAt K traj t htraj).deriv]
+  linarith
+
+noncomputable def nonreciprocalPowerWitnessK : Fin 4 → Fin 4 → ℝ :=
+  fun i j =>
+    if i = 0 ∧ j = 2 then 2
+    else if i = 0 ∧ j = 3 then 2
+    else if i = 2 ∧ j = 1 then 1
+    else 0
+
+private noncomputable def nonreciprocalPowerVec4
+    (a b c d : ℝ) : EuclideanSpace ℝ (Fin 4) :=
+  WithLp.toLp 2 (![a, b, c, d] : Fin 4 → ℝ)
+
+@[simp] private theorem nonreciprocalPowerVec4_apply_zero (a b c d : ℝ) :
+    nonreciprocalPowerVec4 a b c d 0 = a := rfl
+@[simp] private theorem nonreciprocalPowerVec4_apply_one (a b c d : ℝ) :
+    nonreciprocalPowerVec4 a b c d 1 = b := rfl
+@[simp] private theorem nonreciprocalPowerVec4_apply_two (a b c d : ℝ) :
+    nonreciprocalPowerVec4 a b c d 2 = c := rfl
+@[simp] private theorem nonreciprocalPowerVec4_apply_three (a b c d : ℝ) :
+    nonreciprocalPowerVec4 a b c d 3 = d := rfl
+
+noncomputable def nonreciprocalPowerWitnessPhi : EuclideanSpace ℝ (Fin 4) :=
+  nonreciprocalPowerVec4 (Real.pi / 2) (3 * Real.pi / 2) Real.pi 0
+
+private theorem sin_three_pi_div_two : Real.sin (3 * Real.pi / 2) = -1 := by
+  rw [show 3 * Real.pi / 2 = Real.pi + Real.pi / 2 by ring, Real.sin_add]
+  simp
+
+theorem nonreciprocalPowerWitnessK_nonnegative (i j : Fin 4) :
+    0 ≤ nonreciprocalPowerWitnessK i j := by
+  simp only [nonreciprocalPowerWitnessK]
+  split_ifs <;> norm_num
+
+theorem nonreciprocalPowerWitness_grad :
+    kuramotoGrad nonreciprocalPowerWitnessK nonreciprocalPowerWitnessPhi =
+      nonreciprocalPowerVec4 0 1 1 (-2) := by
+  ext i
+  fin_cases i
+  all_goals simp [kuramotoGrad_apply_eq_direct_pair_sum, nonreciprocalPowerWitnessK,
+    nonreciprocalPowerWitnessPhi, nonreciprocalPowerVec4, Fin.sum_univ_four,
+    sin_three_pi_div_two]
+  all_goals norm_num
+
+theorem nonreciprocalPowerWitness_direct :
+    directNonreciprocalFlow nonreciprocalPowerWitnessK nonreciprocalPowerWitnessPhi =
+      nonreciprocalPowerVec4 0 0 1 0 := by
+  ext i
+  fin_cases i <;>
+    simp [directNonreciprocalFlow, directPhaseComponent, nonreciprocalPowerWitnessK,
+      nonreciprocalPowerWitnessPhi, nonreciprocalPowerVec4, Fin.sum_univ_four,
+      sin_three_pi_div_two]
+
+theorem nonreciprocalPowerWitness_residual :
+    directNonreciprocalFlow (antisymPart nonreciprocalPowerWitnessK)
+      nonreciprocalPowerWitnessPhi =
+      nonreciprocalPowerVec4 0 (1 / 2) (3 / 2) (-1) := by
+  have hsplit := directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym
+    nonreciprocalPowerWitnessK nonreciprocalPowerWitnessPhi
+  rw [nonreciprocalPowerWitness_grad, nonreciprocalPowerWitness_direct] at hsplit
+  calc
+    directNonreciprocalFlow (antisymPart nonreciprocalPowerWitnessK)
+        nonreciprocalPowerWitnessPhi =
+        nonreciprocalPowerVec4 0 0 1 0 -
+          (-1 / 2 : ℝ) • nonreciprocalPowerVec4 0 1 1 (-2) := by
+      apply (eq_sub_iff_add_eq).2
+      rw [add_comm]
+      exact hsplit.symm
+    _ = nonreciprocalPowerVec4 0 (1 / 2) (3 / 2) (-1) := by
+      ext i
+      fin_cases i <;> norm_num [nonreciprocalPowerVec4]
+
+theorem nonreciprocalPowerWitness_grad_norm_sq :
+    ‖kuramotoGrad nonreciprocalPowerWitnessK nonreciprocalPowerWitnessPhi‖ ^ 2 = 6 := by
+  rw [nonreciprocalPowerWitness_grad, ← real_inner_self_eq_norm_sq]
+  rw [PiLp.inner_apply, Fin.sum_univ_four]
+  change 0 * 0 + 1 * 1 + 1 * 1 + (-2) * (-2) = (6 : ℝ)
+  norm_num
+
+theorem nonreciprocalPowerWitness_residualPower :
+    nonreciprocalResidualPower nonreciprocalPowerWitnessK
+      nonreciprocalPowerWitnessPhi = 4 := by
+  rw [nonreciprocalResidualPower, nonreciprocalPowerWitness_grad,
+    nonreciprocalPowerWitness_residual]
+  rw [PiLp.inner_apply, Fin.sum_univ_four]
+  simp [RCLike.inner_apply]
+  norm_num
+
+theorem nonreciprocalPowerWitness_rate :
+    ⟪kuramotoGrad nonreciprocalPowerWitnessK nonreciprocalPowerWitnessPhi,
+      directNonreciprocalFlow nonreciprocalPowerWitnessK
+        nonreciprocalPowerWitnessPhi⟫_ℝ = 1 := by
+  rw [nonreciprocalPowerWitness_grad, nonreciprocalPowerWitness_direct]
+  rw [PiLp.inner_apply, Fin.sum_univ_four]
+  simp [RCLike.inner_apply]
+
+/-- The nonnegative four-site witness is an actual directional-derivative
+example: along the tangent line generated by its direct field, the Kuramoto
+energy derivative at zero is exactly `1`. -/
+theorem nonreciprocalPowerWitness_energy_hasDerivAt :
+    HasDerivAt
+      (fun t : ℝ => kuramotoEnergy nonreciprocalPowerWitnessK
+        (nonreciprocalPowerWitnessPhi +
+          t • directNonreciprocalFlow nonreciprocalPowerWitnessK
+            nonreciprocalPowerWitnessPhi))
+      1 0 := by
+  let traj : ℝ → EuclideanSpace ℝ (Fin 4) := fun t =>
+    nonreciprocalPowerWitnessPhi +
+      t • directNonreciprocalFlow nonreciprocalPowerWitnessK
+        nonreciprocalPowerWitnessPhi
+  have htraj : HasDerivAt traj
+      (directNonreciprocalFlow nonreciprocalPowerWitnessK (traj 0)) 0 := by
+    convert
+      (hasDerivAt_const (x := (0 : ℝ)) nonreciprocalPowerWitnessPhi).add
+        ((hasDerivAt_id (x := (0 : ℝ))).smul_const
+          (directNonreciprocalFlow nonreciprocalPowerWitnessK
+            nonreciprocalPowerWitnessPhi)) using 1
+    all_goals simp [traj]
+  have hrate := kuramotoEnergy_directNonreciprocalFlow_hasDerivAt
+    nonreciprocalPowerWitnessK traj 0 htraj
+  have hzero : traj 0 = nonreciprocalPowerWitnessPhi := by simp [traj]
+  rw [hzero, nonreciprocalPowerWitness_grad_norm_sq,
+    nonreciprocalPowerWitness_residualPower] at hrate
+  norm_num at hrate
+  simpa [traj] using hrate
+
+def node_kuramotoGrad_inner_directNonreciprocalFlow : NodeMeta :=
+  { decl := ``kuramotoGrad_inner_directNonreciprocalFlow, rung := 0, kind := .proven,
+    title := "DIRECT-FLOW POWER BALANCE: ⟨∇H,F_direct⟩ = (−1/2)·‖∇H‖² + ⟨∇H,F_antisym⟩ exactly; instantaneous algebra only—no Lyapunov, recurrence, routing, memory, or capability claim",
+    paper := "LMFORMAL-0008" }
+
+def node_kuramotoEnergy_directNonreciprocalFlow_hasDerivAt : NodeMeta :=
+  { decl := ``kuramotoEnergy_directNonreciprocalFlow_hasDerivAt,
+    rung := 0, kind := .proven,
+    title := "DIRECT-FLOW ENERGY RATE: a differentiable trajectory with φ̇=F_direct has dH/dt=(−1/2)‖∇H‖²+residualPower at the stated time",
+    paper := "LMFORMAL-0008" }
+
+def node_kuramotoEnergy_directNonreciprocalFlow_deriv_nonpos_iff : NodeMeta :=
+  { decl := ``kuramotoEnergy_directNonreciprocalFlow_deriv_nonpos_iff,
+    rung := 0, kind := .proven,
+    title := "DIRECT-FLOW INSTANTANEOUS THRESHOLD: dH/dt≤0 iff antisymmetric residual power is at most (1/2)‖∇H‖²; no sustained-dynamics conclusion",
+    paper := "LMFORMAL-0008" }
+
+def node_nonreciprocalPowerWitness_energy_hasDerivAt : NodeMeta :=
+  { decl := ``nonreciprocalPowerWitness_energy_hasDerivAt,
+    rung := 0, kind := .proven,
+    title := "NONRECIPROCAL POWER NONVACUITY: an explicit four-site nonnegative K has ‖∇H‖²=6, residualPower=4, and directional derivative dH/dt=1>0; local witness only",
+    paper := "LMFORMAL-0008" }
+
 end Foundation.Rung0

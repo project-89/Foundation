@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T11:01:47.570773Z",
+  "branch": "codex/lmformal-0008-power-2026-08-12",
+  "commit": "eb8b93d3e66599c6849793ae71230d30e799c160",
+  "content_sha256": "996f6b46f61aa4e0d4d14eb442bd5d3b4d6124db18fb84de3f8ff677395921ff",
+  "id": "20260812T110147Z-LM-CORE-RIG-handoff-996f6b46f61a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M generated/living_mind_inventory.json",
+      " M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run the exact failed formal-map test and the full CI suite at this sealed descendant; fast-forward canonical main only after both and a final clean audit pass."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T110113Z-codex-sol-6c1d112d",
+    "status": "complete",
+    "summary": "Rendered the reviewed nonreciprocal formal-map integration into deterministic program and Living Mind views. The map and compiled registry agree at 287 declarations; the four new rows remain claim-orphaned, rung-unmapped, and creditless.",
+    "validation": [
+      "Formal map --check PASS 287 declarations; strict PASS 30/19/790/18/287 before final handoff; no theorem, claim, evidence, science, integration, rung, or capability credit changed."
+    ]
+  },
+  "schema_version": 1
+}
