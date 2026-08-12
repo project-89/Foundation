@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T10:57:37.794113Z",
+  "branch": "codex/lmformal-0009-pas-2026-08-12",
+  "commit": "6b1e95dc8c4a04adc9c65e6b04625cbb63aab6bd",
+  "content_sha256": "8435a705a2348f5e9b25e9a0980e90b0cc8ff576d0fa01c4e03873bef516594f",
+  "id": "20260812T105737Z-LM-CORE-RIG-handoff-8435a705a234",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T105737Z-LM-CORE-RIG-referee-4b3aecf432d2.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "The packet-assigned distinct adjudicator may disposition LMFORMAL-0009 against the committed PASS event; Foundation.lean/registry integration and any empirical test remain separate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T104850Z-fresh-lm-core-software-referee-9e432b3d",
+    "status": "complete",
+    "summary": "Fresh independent formal review of LMFORMAL-0009 completed PASS. Per-band normalization, unweighted source aggregation, Cauchy--Schwarz inequality direction, exact counterexamples, and axiom basis were checked. This is exact-real formal algebra only and grants no runtime or Living Mind capability.",
+    "validation": [
+      "Module build and direct compile PASS; five-theorem axiom audit blessed-three; both pooled-collapse mutations fail; strict check PASS at reviewed descendant."
+    ]
+  },
+  "schema_version": 1
+}
