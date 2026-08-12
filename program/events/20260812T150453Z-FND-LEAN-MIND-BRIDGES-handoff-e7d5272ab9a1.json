@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T15:04:53.186815Z",
+  "branch": "codex/lmformal-0011-fiedler-2026-08-12",
+  "commit": "a209e041a7cf6a4e902ce6baa0e623f87157a891",
+  "content_sha256": "e7d5272ab9a1a1ec699338c09b631b5a168469c28fc133fe1cfe079012318424",
+  "id": "20260812T150453Z-FND-LEAN-MIND-BRIDGES-handoff-e7d5272ab9a1",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Refresh the creditless Living Mind formal declaration map and deterministic program views under LM-CORE-RIG, then run exact currentness and CI gates before canonical-main convergence."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T150053Z-codex-sol-28b1d741",
+    "status": "complete",
+    "summary": "Integrated the independently reviewed LMFORMAL-0011 NodeMeta only into the compiled Foundation registry. generated/registry.yaml advanced 290 to 291 nodes with one exact proven node; source, theorem statement, packet state, claims, architecture, and credit are unchanged.",
+    "validation": [
+      "lake build Foundation PASS at 8568 jobs; GenViews PASS at 291 nodes, blessed axiom basis and rung-clean; strict check PASS 30/19/815/18/291; only generated/registry.yaml changed before commit."
+    ]
+  },
+  "schema_version": 1
+}
