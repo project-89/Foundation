@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T01:18:52.626191Z",
+  "branch": "codex/next-lanes-registration-2026-08-12",
+  "commit": "51e43b9b7892867edb6ed9a3940afa22f60fd1a0",
+  "content_sha256": "bb08cabdee7147cf46a044338166f8ec2658cc1d2316fe2a511b6f295e2da514",
+  "id": "20260812T011852Z-LM-CORE-RIG-handoff-bb08cabdee71",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Fast-forward canonical main, then branch each ready lane into its own clean worktree."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T011842Z-codex-sol-59916430",
+    "status": "complete",
+    "summary": "Refreshed deterministic program and Living Mind views for the three registered next lanes.",
+    "validation": [
+      "foundationctl render completed under generated-view lease."
+    ]
+  },
+  "schema_version": 1
+}
