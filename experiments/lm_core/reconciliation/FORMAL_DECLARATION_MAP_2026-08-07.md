@@ -6,13 +6,13 @@ or gate credit.
 
 ## Census
 
-- Registered Lean declarations: **287**
-  (286 proven, 1 assumed).
+- Registered Lean declarations: **290**
+  (289 proven, 1 assumed).
 - Linked by at least one of all 30 current claim files: **47**
   unique declarations across 55 claim/declaration edges.
-- Therefore unlinked by every claim: **239 proven + 1 assumed = 240**.
+- Therefore unlinked by every claim: **242 proven + 1 assumed = 243**.
 - Linked specifically by Living Mind claims: **45**
-  unique declarations across 52 edges; **242**
+  unique declarations across 52 edges; **245**
   registered declarations have no Living Mind claim link.
 - Exact claim joins mechanically map **45** declarations to at
   least one organ and **8** to at least one named coverage
@@ -22,8 +22,8 @@ or gate credit.
   theorem to a rung by name or intuition would repeat the scope-promotion defect this
   index is meant to expose.
 
-The earlier 207-proven-orphan baseline no longer matches these bound inputs: the current map has 239 proven and 1 assumed claim-orphans. That drift must be reviewed rather than silently normalized. For Living Mind claims alone, the current map leaves
-242 declarations unlinked; 2 of those are linked only outside the Living Mind claim
+The earlier 207-proven-orphan baseline no longer matches these bound inputs: the current map has 242 proven and 1 assumed claim-orphans. That drift must be reviewed rather than silently normalized. For Living Mind claims alone, the current map leaves
+245 declarations unlinked; 2 of those are linked only outside the Living Mind claim
 family, through `PHY-WEIGHTED-VORTICITY-GRADIENT`.
 
 ## Mechanical boundary

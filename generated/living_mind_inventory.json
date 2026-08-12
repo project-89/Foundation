@@ -3674,6 +3674,11 @@
       "id": "20260812T112507Z-LM-CORE-RIG-handoff-ba98269c549c",
       "kind": "handoff",
       "path": "program/events/20260812T112507Z-LM-CORE-RIG-handoff-ba98269c549c.json"
+    },
+    {
+      "id": "20260812T113416Z-LM-CORE-RIG-handoff-de11419e1bed",
+      "kind": "handoff",
+      "path": "program/events/20260812T113416Z-LM-CORE-RIG-handoff-de11419e1bed.json"
     }
   ],
   "evidence": {
@@ -12772,12 +12777,12 @@
       "path": "generated/living_mind_status.md"
     },
     {
-      "bytes": 121364,
+      "bytes": 122523,
       "categories": [
         "authority",
         "evidence_source"
       ],
-      "git_blob_oid": "f3408e88a317a201fc71282a89bcb415bc56ddb0",
+      "git_blob_oid": "e8e16c098594926eaea154097cd1cbe31c36e45a",
       "ledger_record_ids": [
         "LMEV-0007",
         "LMEV-0008",
@@ -12788,7 +12793,7 @@
         "LMEV-0043"
       ],
       "path": "generated/registry.yaml",
-      "sha256": "3181886b238913855c0d114ce404e288590d81faa6d0fb59541c204b99097fe0",
+      "sha256": "d4eb20a69fa19051b78998171b8a0813f2b0c61f0bf6e2ae5d11f416222164a3",
       "tracked_at_head": true
     },
     {
@@ -18913,6 +18918,16 @@
       "event_id": "20260812T112507Z-LM-CORE-RIG-handoff-ba98269c549c",
       "ledger_record_ids": [],
       "path": "program/events/20260812T112507Z-LM-CORE-RIG-handoff-ba98269c549c.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "de11419e1bed6e6488815ab789b8cdea7a1f3d98327105de366b03ba869fae4e",
+      "event_id": "20260812T113416Z-LM-CORE-RIG-handoff-de11419e1bed",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T113416Z-LM-CORE-RIG-handoff-de11419e1bed.json"
     },
     {
       "bytes": 1050005,
@@ -53908,6 +53923,12 @@
     },
     {
       "classification": "unclassified_for_living_mind",
+      "decl": "Foundation.Rung0.deployedPasTwoBand_globalDenominator_collapse_counterexample",
+      "kind": "proven",
+      "living_mind_claim_ids": []
+    },
+    {
+      "classification": "unclassified_for_living_mind",
       "decl": "Foundation.Rung0.differentiableEdgeEigenbranch_derivative",
       "kind": "proven",
       "living_mind_claim_ids": []
@@ -54713,6 +54734,18 @@
     {
       "classification": "unclassified_for_living_mind",
       "decl": "Foundation.Rung0.orthonormal_address_capacity_le_finrank",
+      "kind": "proven",
+      "living_mind_claim_ids": []
+    },
+    {
+      "classification": "unclassified_for_living_mind",
+      "decl": "Foundation.Rung0.pasMultiBand_sq_le_mean_normalizedEnergy",
+      "kind": "proven",
+      "living_mind_claim_ids": []
+    },
+    {
+      "classification": "unclassified_for_living_mind",
+      "decl": "Foundation.Rung0.pasPerBand_mean_sq_eq_mean_normalizedEnergy",
       "kind": "proven",
       "living_mind_claim_ids": []
     },

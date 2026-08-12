@@ -1,0 +1,34 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T11:34:16.172463Z",
+  "branch": "codex/lmformal-0009-pas-2026-08-12",
+  "commit": "aa0c5725d24f2344bf04957017e6d2ab91218ded",
+  "content_sha256": "de11419e1bed6e6488815ab789b8cdea7a1f3d98327105de366b03ba869fae4e",
+  "id": "20260812T113416Z-LM-CORE-RIG-handoff-de11419e1bed",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+      " M experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+      " M experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+      " M generated/living_mind_inventory.json",
+      " M generated/living_mind_status.md",
+      " M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run exact map/view/current checks, full CI, and a fresh two-parent branch audit; advance canonical main only on PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T113340Z-codex-sol-c86d5e96",
+    "status": "complete",
+    "summary": "Refreshed the creditless Living Mind formal-declaration map and deterministic views at the reviewed PAS/nonreciprocal junction. The map now carries 290 registered declarations: exactly three PAS rows added, each proven, claim-orphaned, unclassified, rung-unmapped, and with all credit booleans false. Both formal work items remain complete and creditless.",
+    "validation": [
+      "Sanctioned map generator write/check PASS: 290 declarations, 242 proven plus one assumed claim-orphaned, zero inferred rung mappings; strict program truth passed before render; no source, work-state, claim, evidence, or capability mutation."
+    ]
+  },
+  "schema_version": 1
+}
