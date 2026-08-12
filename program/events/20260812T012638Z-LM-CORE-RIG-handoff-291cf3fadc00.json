@@ -1,0 +1,24 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T01:26:38.275696Z",
+  "branch": "codex/canonical-organism-contract-2026-08-12",
+  "commit": "61e497cf125c97fd461a40dff7febf0c1d090524",
+  "content_sha256": "291cf3fadc009678ead72012a37e2e332a3b592c5d625d1d3dbfdd9760d7edb7",
+  "id": "20260812T012638Z-LM-CORE-RIG-handoff-291cf3fadc00",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Start one fresh integrator session with the complete LMWORK-0030 scope, claim and submit immediately."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T012557Z-codex-sol-442f44ba",
+    "status": "complete",
+    "summary": "Authority restart attempted; claim requires the complete work scope including the already committed contract path. No work state changed.",
+    "validation": []
+  },
+  "schema_version": 1
+}
