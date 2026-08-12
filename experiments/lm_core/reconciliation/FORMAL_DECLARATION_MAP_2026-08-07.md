@@ -8,6 +8,12 @@ or gate credit.
 
 - Registered Lean declarations: **290**
   (289 proven, 1 assumed).
+- Formal-frontier rows: **290**, including
+  **0** exact claim/submission outputs not yet registered.
+- Work status: `{"legacy_unlinked": 290}`.
+- Claim-link status: `{"claim_orphaned": 243, "exact_claim_linked": 47}`.
+- Current packet-scope status: `{"unknown_no_candidate_source_binding": 290}`.
+- True credit bits: **0** (required to remain zero).
 - Linked by at least one of all 30 current claim files: **47**
   unique declarations across 55 claim/declaration edges.
 - Therefore unlinked by every claim: **242 proven + 1 assumed = 243**.
@@ -35,11 +41,10 @@ The generator performs only exact joins already represented in machine sources:
 3. claim → frontier through exact equality with `coverage_frontier[].claim_id`.
 
 Every row is present, including every unassigned row. Every credit flag is false.
-The generator binds the exact consumed declaration projection plus the complete
-architecture and claim-file bytes, cross-checks the generated Living Mind claim join
-against the claim files, and offers `--check` byte equality for both JSON and TSV
-outputs plus this report. It deliberately does not bind unrelated sections of the
-generated inventory, avoiding a future cycle when the inventory catalogs this map.
+The generator calls the same pure projector as `foundationctl`, then retains the
+complete architecture/claim joins and offers `--check` byte equality for JSON, TSV,
+and this report. It never reads the generated Living Mind inventory or this map as an
+authority, so there is no generated-output cycle or competing ledger.
 
 Run:
 
