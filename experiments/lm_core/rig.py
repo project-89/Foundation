@@ -1217,11 +1217,15 @@ def implementation_matches_manifest(
 
 
 def load_execution_manifests(manifests_dir: Path = MANIFESTS_DIR) -> list[dict[str, Any]]:
-    """Load and self-verify every committed execution manifest under ``manifests_dir``.
+    """Load and self-verify every committed chassis execution manifest.
 
-    Each manifest is validated against its committed byte-exact registry snapshot
-    when one is referenced, so a tampered projection or a lying legacy digest fails
-    closed before it can vouch for any record.
+    ``manifests_dir`` is a shared namespace: other lm_core subsystems may own
+    manifest kinds with independent validators.  Dispatch by the explicit kind
+    before applying the chassis schema so that one valid foreign manifest cannot
+    make every historical BODY record unreadable.  Chassis manifests are still
+    validated against their committed byte-exact registry snapshot when one is
+    referenced, so a tampered projection or lying legacy digest fails closed
+    before it can vouch for any record.
     """
 
     manifests: list[dict[str, Any]] = []
@@ -1229,6 +1233,8 @@ def load_execution_manifests(manifests_dir: Path = MANIFESTS_DIR) -> list[dict[s
         return manifests
     for path in sorted(manifests_dir.glob("*/manifest.json")):
         manifest = load_json(path)
+        if manifest.get("kind") != EXECUTION_MANIFEST_KIND:
+            continue
         snapshot_bytes: bytes | None = None
         snapshot_name = manifest.get("source_registry_snapshot")
         if snapshot_name is not None:

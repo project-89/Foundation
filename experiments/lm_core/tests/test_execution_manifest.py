@@ -17,6 +17,7 @@ import copy
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -175,6 +176,32 @@ class CommittedManifestTests(unittest.TestCase):
             m["source_registry_sha256"] == self.manifest["source_registry_sha256"]
             for m in loaded
         ))
+
+    def test_loader_dispatches_by_manifest_kind_in_the_shared_namespace(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chassis_dir = root / "body"
+            chassis_dir.mkdir()
+            (chassis_dir / "manifest.json").write_text(
+                json.dumps(self.manifest), encoding="utf-8"
+            )
+            (chassis_dir / "registry_snapshot.json").write_bytes(self.snapshot)
+
+            foreign_dir = root / "grounded_symbol"
+            foreign_dir.mkdir()
+            (foreign_dir / "manifest.json").write_text(
+                json.dumps({
+                    "schema_version": 1,
+                    "kind": "foundation.gsmcc.implementation_manifest.v1.2",
+                    "authority": "source_only_creditless_no_execution",
+                    "foreign_schema_field": {"valid_for_its_owner": True},
+                }),
+                encoding="utf-8",
+            )
+
+            loaded = load_execution_manifests(root)
+            self.assertEqual(len(loaded), 1)
+            self.assertEqual(loaded[0]["kind"], "lm_core_execution_manifest")
 
     def test_a_tampered_projection_fails_closed(self) -> None:
         forged = copy.deepcopy(self.manifest)
