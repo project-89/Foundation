@@ -88,6 +88,31 @@ theorem no_substrate_bond_phasor_product :
   have e := hf (-ψ₁) 0 0 (-ψ₂) 0 0
   rwa [bondArg_realizes, bondArg_realizes] at e
 
+/-! ### PURE-GAUGE rooting — exact U(1) twists are coordinate translations. -/
+
+/-- **PURE-GAUGE REMOVABILITY.** If the bond twist is the exact real-lift coboundary
+`Δᵢⱼ = χᵢ - χⱼ`, then the twisted substrate energy at `φ` is exactly the untwisted Kuramoto
+energy at the translated phases `φ - χ`.
+
+This termwise identity needs no symmetry, connectivity, or nonzero-coupling hypothesis. It says
+that this exact twist does not define a distinct twisted-bond energy landscape up to the stated
+sitewise translation; it does not say that the twist is pointwise inert at fixed coordinates, that
+every antisymmetric twist is exact, or that the statement extends to non-abelian connections. -/
+theorem twistedBondEnergy_exactTwist_eq_shifted_kuramoto {n : ℕ}
+    (J : Fin n → Fin n → ℝ)
+    (chi phi : EuclideanSpace ℝ (Fin n)) :
+    twistedBondEnergy J (fun i j => chi i - chi j) phi =
+      kuramotoEnergy J (phi - chi) := by
+  rw [← twistedBondEnergy_untwisted_eq_kuramoto]
+  unfold twistedBondEnergy
+  congr 1
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  congr 1
+  congr 1
+  simp only [PiLp.sub_apply]
+  ring
+
 /-! ### MATRIX-BOND rooting — the abelian sector IS the twisted Kuramoto bond. -/
 
 /-- **ROOTED (oscillator primitive `bondArg`).** The 1×1 (scalar-connection) matrix-Lohe bond energy
@@ -125,6 +150,12 @@ def node_no_substrate_bond_phasor_product : NodeMeta :=
   { decl := ``no_substrate_bond_phasor_product, rung := 0, kind := .proven,
     title := "CHARACTER-LATTICE ROOTING: no map multiplies two SUBSTRATE bond phases (bondArg is onto ℝ ⇒ no_variable_angle_product bites the substrate's own holonomy) — the substrate composes bond holonomies by SUM, never PRODUCT",
     paper := "roots CharacterLattice.no_variable_angle_product onto bondArg; docs/ROOT_GAUGE_2026-07-21.md" }
+
+def node_twistedBondEnergy_exactTwist_eq_shifted_kuramoto : NodeMeta :=
+  { decl := ``twistedBondEnergy_exactTwist_eq_shifted_kuramoto,
+    rung := 0, kind := .proven,
+    title := "PURE-GAUGE REMOVABILITY: an exact U(1) real-lift twist Δᵢⱼ=χᵢ-χⱼ is the untwisted Kuramoto energy after the sitewise phase translation φ↦φ-χ — activity at fixed coordinates does not imply a distinct energy landscape up to that translation",
+    paper := "docs/ROUTING_SCOUT_GAUGE_2026-07-06.md §1.2 pure-gauge guard; Foundation/Rung0_Substrate/BondTwistAlgebra.lean; LMFORMAL-0012" }
 
 def node_matrixBond_scalar_eq_cos : NodeMeta :=
   { decl := ``matrixBond_scalar_eq_cos, rung := 0, kind := .proven,
