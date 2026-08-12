@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T00:22:28.343611Z",
+  "branch": "codex/control-plane-test-convergence-2026-08-12",
+  "commit": "55b5b6814790f3d8d2413fdf2ba8a6cd29c0a5ca",
+  "content_sha256": "5864a8b0237bf638415a369a8c457736147c862d2a3504d137060d0ab2d412fc",
+  "id": "20260812T002228Z-LM-CORE-RIG-handoff-5864a8b0237b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T002219Z-LM-CORE-RIG-decision-931bce1569ce.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Restart at the committed descendant, claim LMWORK-0028, apply the three bounded fixture repairs, regenerate the formal map through its sanctioned generator, and run the complete gates."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T002059Z-codex-sol-12829934",
+    "status": "complete",
+    "summary": "Registered creditless LMWORK-0028 for bounded control-plane fixture convergence and formal-map refresh; no production validation weakened and no science launched.",
+    "validation": [
+      "lm-work-register accepted e28a2d328b1fa02172fc673e71fc92aee14c1e4be13744ac1553710a95760c03 with credit=false and restart_required=true."
+    ]
+  },
+  "schema_version": 1
+}

@@ -3050,6 +3050,79 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "Control-plane test fixtures can track current authority without weakening production lifecycle rules, and the generated formal declaration map can reflect the exact current 280-node registry while granting no claim, evidence, integration, or rung credit."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0022"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "Fixture maintenance changes production validation semantics or revives terminal work.",
+        "Formal-map regeneration creates a claim link, organ mapping, evidence, formal acceptance, scientific result, integration, or rung credit.",
+        "A partial focused test substitutes for the full control-plane suite, strict validation, or generated-view checks."
+      ],
+      "handoff_requirements": [
+        "Repair only synthetic fixture lifecycle state and overlay the exact eager formal-candidate dependency closure into historical clones.",
+        "Regenerate the formal declaration map only through its sanctioned generator and verify the 17-row backlog grants zero new credit or links.",
+        "Run focused regressions, the complete control-plane suite, Living Mind unit suite, strict validation, and generated-view checks before integration to main."
+      ],
+      "id": "LMWORK-0028",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:TEST_AND_FORMAL_MAP_CONVERGENCE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/formalization",
+        "experiments/lm_core/reconciliation",
+        "foundationctl",
+        "generated",
+        "program/living_mind/formal_candidates.json",
+        "program/living_mind/formal_candidates.schema.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "Any repair requires weakening the ready-only claim rule or the ban on registering terminal work.",
+        "The historical clone needs anything beyond current mandatory authority dependencies, or the formal-map generator produces counts other than 280 registered, 279 proven, 1 assumed, 232 claim-orphaned proven, and 235 Living-Mind-unlinked.",
+        "Any focused or full control-plane test still fails after the bounded repairs."
+      ],
+      "title": "Converge control-plane fixtures and formal declaration map",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+        "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+        "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
     }
   ]
 }
