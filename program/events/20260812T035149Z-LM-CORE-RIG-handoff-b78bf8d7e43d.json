@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T03:51:49.247677Z",
+  "branch": "main",
+  "commit": "f3cc34f6da95a715220ed5a7378af53bc9dad1e5",
+  "content_sha256": "b78bf8d7e43d9f8ec4dc779d791a59191cec884d7be7632011a9edb53baabe9a",
+  "id": "20260812T035149Z-LM-CORE-RIG-handoff-b78bf8d7e43d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Review organism v1.2 on its exact submitted branch, adjudicate the grounded-symbol v1.2 FATAL before deciding whether to preserve its rejected history on main, and author the MCP runtime-custody contract once the program/events lease is free."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T035104Z-codex-sol-433542d9",
+    "status": "complete",
+    "summary": "Merged the stable reviewed Living Mind control history into canonical main and regenerated all four derived program/Living Mind views. The merge preserved both parents; no pending rejected grounded-symbol candidate or moving organism-v1.2 author branch was merged.",
+    "validation": [
+      "foundationctl render --check CURRENT; foundationctl check --strict PASS: 30 claims, 19 packets, 719 events, 18 organs, 283 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
