@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T03:49:52.658863Z",
+  "branch": "main",
+  "commit": "58da12384921943f694ed86a611e0d7239198942",
+  "content_sha256": "7766caab59d844c341b89fc35c72bc48611f46194600ce026871cdb48441a228",
+  "id": "20260812T034952Z-FND-LEAN-MIND-BRIDGES-handoff-7766caab59d8",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Converge stable reviewed program histories onto main, rerender derived Living Mind/program views, and keep nonreciprocal dynamics experiments behind their own preregistration and review."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T021313Z-codex-sol-97b7b87f",
+    "status": "complete",
+    "summary": "Generated and committed the exact three reviewed LMFORMAL-0007 nonreciprocal split nodes on canonical main after a complete cold Lean build: symmetric direct-flow factor, exact symmetric-plus-antisymmetric split, and two-site sign/factor witness. No theorem source, science, experiment, architecture, or capability credit changed.",
+    "validation": [
+      "lake exe gen_views PASS: 283 nodes, all proven nodes within allowlist, no sorry, rung-clean; foundationctl check --strict PASS: 30 claims, 19 packets, 702 events, 18 organs, 283 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
