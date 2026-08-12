@@ -1220,6 +1220,9 @@ class ProgramValidationTests(unittest.TestCase):
     def test_lm_claim_binds_worker_scope_and_atomically_enforces_resource_limit(self):
         registry = CTL.read_json(CTL.LM_WORK_REGISTRY_PATH)
         work = CTL.living_mind_work_index(registry)["LMWORK-0012"]
+        # Exercise the claim path from a synthetic ready state; canonical work
+        # may legitimately advance to a terminal lifecycle state over time.
+        work["queue_state"] = "ready"
         registry["resource_limits"][work["resource_class"]] = 1
         context = {"living_mind_work_registry": registry}
         bundle = {
@@ -1550,6 +1553,9 @@ class ProgramValidationTests(unittest.TestCase):
         template = copy.deepcopy(
             CTL.living_mind_work_index(registry)["LMWORK-0012"]
         )
+        # Newly registered fixture records must be nonterminal regardless of
+        # the lifecycle state reached by the canonical template at current HEAD.
+        template["queue_state"] = "ready"
         records = []
         for suffix in (91, 92):
             record = copy.deepcopy(template)

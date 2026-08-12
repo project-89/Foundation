@@ -62,6 +62,20 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             ROOT / "experiments/lm_core/mechanisms.json",
             repo / "experiments/lm_core/mechanisms.json",
         )
+        # Rendering with the current executable eagerly validates the formal
+        # candidate registry.  Keep the historical packet/event graph pinned,
+        # but overlay the exact current registry, schema, and committed checker
+        # source as one indivisible authority dependency closure.
+        formalization = repo / "experiments/lm_core/formalization"
+        formalization.mkdir(parents=True, exist_ok=True)
+        for relative_path in (
+            "program/living_mind/formal_candidates.json",
+            "program/living_mind/formal_candidates.schema.json",
+            "experiments/lm_core/formalization/formal_candidate_checker.py",
+        ):
+            destination = repo / relative_path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / relative_path, destination)
         # Current foundationctl treats the sovereign-root identities as part of
         # every control-plane replay.  This fixture intentionally preserves the
         # historical packet/event graph, but it must overlay the current roots
