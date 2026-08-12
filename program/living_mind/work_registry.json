@@ -3804,6 +3804,122 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A versioned design-only v1.2 successor can preserve every v1.1 closure while making prior-world consequences target-, clock-, latency-, epoch-, and parent-specific, and can state the exact later architecture delta needed to align TEMPORAL with the Nursery next-C1 recurrence law."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014",
+        "LMWORK-0016"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-ARCHIVE-REPLAY",
+          "LM-BODY-RECIPROCAL",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-RETENTION-CRITICAL",
+          "LM-TEMPORAL-CREDIT",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0006",
+          "LMEV-0008",
+          "LMEV-0046",
+          "LMEV-0048",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0052",
+          "LMEV-0068"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "AGENCY",
+          "ARCHIVE",
+          "BODY",
+          "LEARNING",
+          "RETENTION",
+          "TEMPORAL",
+          "WORLD"
+        ],
+        "rung_ids": [
+          "AGENCY-3",
+          "ARCHIVE-3",
+          "LEARNING-3",
+          "RETENTION-2",
+          "RETENTION-3",
+          "TEMPORAL-2",
+          "WORLD-1",
+          "WORLD-2"
+        ]
+      },
+      "forbidden_claims": [
+        "The amendment demonstrates, implements, validates, integrates, or grants credit to growth, memory, learning, revision, transfer, language, thought, agency, or any organ or rung.",
+        "A single generic outcome or consequence object may satisfy consumers with different clocks or latencies; any current-epoch Decision may be reused as a prior-world consequence; or Decision, MOUTH, WORLD, TEMPORAL, and AGENCY may lack explicit epoch indices.",
+        "Any of v1.1s seven repaired constraints may be weakened: three-projection state, C0-C5 meanings, AGENCY-owned decision, exact profile/noninformative constants, shared nuisance law, child-lineage ablations, retained-to-THOUGHT-to-AGENCY path, or deny-by-default L0 closure.",
+        "This item amends the canonical architecture JSON; that requires a separately authorized LM-ARCH-V3 lane after the exact delta is reviewed.",
+        "Any runner, machine companion, implementation, seed, pilot, result, or scientific command may be created."
+      ],
+      "handoff_requirements": [
+        "Preserve v1, v1.1, and both official FATAL reviews/events byte-for-byte; introduce one self-contained v1.2 amendment with a closure table covering only the v1.1 clock/delivery finding.",
+        "Replace the generic PriorWorldConsequence with target-specific immutable delivery receipts binding producer WORLD, source action, transition parents, source epoch, delivery epoch, recipient organ and port, clock, latency, payload schema, and content digest; one receipt cannot satisfy mismatched consumers.",
+        "Pin the recurrence Decision_e -> MOUTH_e -> WORLD transition_e -> consequence receipts_{e+1}; forbid same-epoch WORLD truth from reaching AGENCY, LEARNING, or TEMPORAL through the prior-consequence type.",
+        "State an exact narrow architecture-delta specification aligning TEMPORAL.outcome and every affected consumer with Nursery next-C1, but do not edit program/architecture/living_mind.json in this packet. Name the required separate LM-ARCH-V3 review boundary.",
+        "Provide hostile review cases for one generic receipt reused across C1/C2/C5, wrong recipient/port, wrong source/delivery epoch, same-epoch laundering, missing transition parent, latency mismatch, replayed consequence, and split architecture/protocol timing. Obtain a genuinely fresh contract review before any implementation or architecture edit."
+      ],
+      "id": "LMWORK-0035",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMRUNG-LEARNING-3",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "INTEGRATION:CANONICAL_ORGANISM:BUILD_CONTRACT_V1_2",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1.md",
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_1.md",
+        "experiments/lm_core/reviews/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_REVIEW_2026-08-12.md",
+        "experiments/lm_core/reviews/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_1_REVIEW_2026-08-12.md",
+        "experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md",
+        "experiments/lm_core/mechanisms.json",
+        "program/architecture/living_mind.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "LIVING_MIND.md"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any v1, v1.1, official review, Nursery contract, or architecture byte is rewritten rather than preserved and referenced.",
+        "Any consequence consumer remains ambiguous in target, clock, latency, source epoch, delivery epoch, parent transition, or replay identity.",
+        "The amendment changes scientific task content, mechanism equations, organ set, state projections, C0-C5 meanings, feature flags, ablations, RNG law, L0 boundary, or any v1.1 closure beyond the exact clock/delivery repair.",
+        "Any canonical architecture edit, implementation, or scientific artifact is created."
+      ],
+      "target_slots": [
+        "LMRUNG-AGENCY-3",
+        "LMRUNG-ARCHIVE-3",
+        "LMRUNG-LEARNING-3",
+        "LMRUNG-RETENTION-2",
+        "LMRUNG-RETENTION-3",
+        "LMRUNG-TEMPORAL-2",
+        "LMRUNG-WORLD-1",
+        "LMRUNG-WORLD-2"
+      ],
+      "title": "Repair canonical organism consequence delivery and epoch law v1.2",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_2.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
