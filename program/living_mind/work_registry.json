@@ -4008,6 +4008,97 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A design-only scheduler and transaction contract can make consequence processing total by freezing source admission or drain semantics, per-clock occurrence identities, all-enabled-owner fan-out completion, and restart cursor closure before any architecture edit."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0035"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-WORLD-ACTION-LOOP",
+          "LM-TEMPORAL-CREDIT",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-BODY-RECIPROCAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0008"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "WORLD",
+          "TEMPORAL",
+          "LEARNING",
+          "BODY"
+        ],
+        "rung_ids": [
+          "WORLD-1",
+          "WORLD-2",
+          "TEMPORAL-2",
+          "LEARNING-3"
+        ]
+      },
+      "forbidden_claims": [
+        "The current v1.2 architecture already realizes the complete scheduler, drain, restart, or all-owner consequence transaction.",
+        "This work implements, executes, validates, integrates, or grants evidence, capability, organ, adapter, rung, or scientific credit.",
+        "The design may shorten next_epoch delivery into same-tick or combinational feedback, create a cycle, or silently drop, duplicate, reorder, replay, or regenerate an in-flight receipt.",
+        "A BODY-only drain may stand in for completion of every enabled parameter owner, or one action-cycle epoch may stand in for all per-clock occurrence indices.",
+        "Any architecture, interface, implementation, runner, fixture, seed, result, evidence, or lifecycle promotion may be mutated in this lane."
+      ],
+      "handoff_requirements": [
+        "Preserve v1.2, Nursery v1, the architecture, interfaces, evidence, and all prior event bytes unchanged; author exactly one versioned scheduler/transaction design.",
+        "Choose and freeze one deterministic source-admission model: either a provably bounded single-in-flight transaction with explicit non-Act drain behavior, or a bounded pipeline with a total capacity and backpressure law. Do not leave that choice to the builder.",
+        "Define canonical identities for transaction, action-cycle, clock, occurrence, emission, consumption, owner delta, owner application, queue position, and terminal disposition; derive the exact causal chain for one consequence without conflating coordinate systems.",
+        "Define all-enabled-owner fan-out completion, quiescence, scoring eligibility, checkpoint eligibility, termination, restart cursor restoration, and crash recovery, including zero latent redelivery after a completed transaction.",
+        "Freeze hostile controls for admission while full, repeated action during drain, same-clock laundering, missing or duplicate owner application, reordered fan-out, queue overflow, early scoring, dirty checkpoint, restart redelivery, and replay under a new transaction ID.",
+        "Produce an exact future architecture/interface/schema amendment plan listing every affected JSON leaf and receipt field, while making no such mutation in this lane, then obtain a genuinely fresh FATAL-capable design review."
+      ],
+      "id": "LMWORK-0037",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMRUNG-TEMPORAL-2",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "INTEGRATION:CANONICAL_ORGANISM:SCHEDULER_TRANSACTION_LAW:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_2.md",
+        "experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md",
+        "program/architecture/living_mind.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "program/events/20260812T052019Z-LM-CORE-RIG-decision-9c1cedb97480.json",
+        "program/events/20260812T052043Z-LM-CORE-RIG-handoff-5b2bd6291194.json",
+        "LIVING_MIND.md"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The design cannot state a finite, deterministic admission and drain schedule in which every accepted WORLD consequence reaches each required consumer and every enabled owner application exactly once.",
+        "Any receipt lacks a source transaction identity, source action-cycle coordinate, emitting and consuming clock occurrence identities, exact parent receipts, or a terminal disposition.",
+        "Checkpoint, termination, restart, crash recovery, and resumption are not total for every possible in-flight queue and fan-out state.",
+        "The proposed law conflicts with a preserved v1.2 or Nursery requirement without naming an explicit future versioned amendment and exact affected leaves.",
+        "Implementation, architecture mutation, experiment execution, evidence admission, or scientific credit becomes necessary to finish this design-only work."
+      ],
+      "target_slots": [
+        "LMRUNG-WORLD-1",
+        "LMRUNG-WORLD-2",
+        "LMRUNG-TEMPORAL-2",
+        "LMRUNG-LEARNING-3"
+      ],
+      "title": "Define the canonical organism scheduler and consequence transaction law",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_SCHEDULER_TRANSACTION_LAW_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
