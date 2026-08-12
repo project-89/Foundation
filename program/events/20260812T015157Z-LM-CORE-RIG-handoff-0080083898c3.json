@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T01:51:57.134610Z",
+  "branch": "codex/canonical-organism-contract-2026-08-12",
+  "commit": "0c45c73bf2b4f0197982defb4437d9f2ae7ba1d4",
+  "content_sha256": "0080083898c3a5a2fa1112910adf8598bac42fe4b23f37360ce50667b7bfe2fb",
+  "id": "20260812T015157Z-LM-CORE-RIG-handoff-0080083898c3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T015134Z-LM-CORE-RIG-referee-11968e2c340e.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Coordinator should record the FATAL adjudication; any recovery must preserve v1 and submit a versioned v1.1 descendant closing F1-F7 for fresh review before companion or implementation work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T015001Z-fresh-lm-core-software-referee-c6972a93",
+    "status": "complete",
+    "summary": "Fresh exact-byte architecture review complete: LMWORK-0030 v1 is FATAL on seven causal/implementability defects; contract bytes remain untouched and no credit or implementation is authorized.",
+    "validation": [
+      "Exact submitted HEAD/tree/source/hash verified; report SHA-256 9faef156ab677cf01f72e287263d7c40a4a9e6931e5688f3e59791da09ad1325; foundationctl check --strict PASS at 30 claims/19 packets/683 events/18 organs/280 Lean nodes; no science run."
+    ]
+  },
+  "schema_version": 1
+}
