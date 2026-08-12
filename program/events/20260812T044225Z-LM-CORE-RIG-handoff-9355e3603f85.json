@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T04:42:25.413682Z",
+  "branch": "main",
+  "commit": "2c9837be4c52747c23f525ffd59e05fc352b7381",
+  "content_sha256": "9355e3603f85c5695dde595b8cc02d8c799447c5aba5e14786117b58c5e4a332",
+  "id": "20260812T044225Z-LM-CORE-RIG-handoff-9355e3603f85",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run final formal-map, strict, and generated-view checks; commit the render event and views; leave canonical main clean for CI."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T044217Z-codex-sol-ff0aa1cb",
+    "status": "complete",
+    "summary": "Rendered the four deterministic program views against the committed formal-map refresh handoff. This sealing pass changes no authority source, claim, packet stage, science, architecture, formal mapping, or capability credit.",
+    "validation": [
+      "The exact 283-node formal-map repair was already generator-checked, focused-test green, and strict green at commit 744208c; final byte-equality, strict, and render checks follow on the rendered descendant."
+    ]
+  },
+  "schema_version": 1
+}
