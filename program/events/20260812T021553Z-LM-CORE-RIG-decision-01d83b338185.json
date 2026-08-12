@@ -1,0 +1,26 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T02:15:53.283069Z",
+  "branch": "codex/canonical-organism-v1-1-2026-08-12",
+  "commit": "46db22eb2a20cf2dc3a60d743c465d211f886c2b",
+  "content_sha256": "01d83b338185f7141a7ee1eb4526658144685c7ce6a428c9c0b7ac241c7dcb14",
+  "id": "20260812T021553Z-LM-CORE-RIG-decision-01d83b338185",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "46db22eb2a20cf2dc3a60d743c465d211f886c2b",
+    "claim_id": "20260812T021530Z-LMWORK-0031-f6fc95dc",
+    "context_sha256": "9a66f9921f5788fc367382dd51cbe4520e3398d803f4f732df1eabad8f145786",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "organism-v11-submit-20260812",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "author",
+    "session": "20260812T020918Z-claude-fable-45b99749",
+    "summary": "Authored design-only canonical organism contract v1.1 at source-only commit 46db22eb2a20cf2dc3a60d743c465d211f886c2b; preserved v1 and official FATAL bytes; closed all seven exact findings with a mechanical table; no implementation, runner, seeds, tests, science, views, or credit.",
+    "work_id": "LMWORK-0031",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
