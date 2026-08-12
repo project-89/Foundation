@@ -3034,6 +3034,26 @@
       "id": "20260812T005106Z-LM-CORE-RIG-handoff-4214b7d49691",
       "kind": "handoff",
       "path": "program/events/20260812T005106Z-LM-CORE-RIG-handoff-4214b7d49691.json"
+    },
+    {
+      "id": "20260812T010617Z-LM-CORE-RIG-referee-c9487e157c92",
+      "kind": "referee",
+      "path": "program/events/20260812T010617Z-LM-CORE-RIG-referee-c9487e157c92.json"
+    },
+    {
+      "id": "20260812T010643Z-LM-CORE-RIG-handoff-f628470b71a5",
+      "kind": "handoff",
+      "path": "program/events/20260812T010643Z-LM-CORE-RIG-handoff-f628470b71a5.json"
+    },
+    {
+      "id": "20260812T010734Z-LM-CORE-RIG-decision-ad68a645b4ea",
+      "kind": "decision",
+      "path": "program/events/20260812T010734Z-LM-CORE-RIG-decision-ad68a645b4ea.json"
+    },
+    {
+      "id": "20260812T010739Z-LM-CORE-RIG-handoff-15f6fac4b8af",
+      "kind": "handoff",
+      "path": "program/events/20260812T010739Z-LM-CORE-RIG-handoff-15f6fac4b8af.json"
     }
   ],
   "evidence": {
@@ -11249,6 +11269,17 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 10199,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "2d54123a09d976edc643e470bc492c39b6dad5d4",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/reviews/CONTROL_PLANE_TEST_CONVERGENCE_REVIEW_2026-08-12.md",
+      "sha256": "533f11d8d3a75986c4413b6bb76a1f020bdb51c124c195f082b25c0676bac289",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 2469,
       "categories": [
         "lm_core"
@@ -16652,6 +16683,46 @@
       "event_id": "20260812T005106Z-LM-CORE-RIG-handoff-4214b7d49691",
       "ledger_record_ids": [],
       "path": "program/events/20260812T005106Z-LM-CORE-RIG-handoff-4214b7d49691.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "c9487e157c92481d1d023112a4d916778a8180c7432aa11172bf5693c48b1ffd",
+      "event_id": "20260812T010617Z-LM-CORE-RIG-referee-c9487e157c92",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T010617Z-LM-CORE-RIG-referee-c9487e157c92.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "f628470b71a5d9649bc47ba86bad9c11ef1a38bd2e62843278f8bf94a9ea74b7",
+      "event_id": "20260812T010643Z-LM-CORE-RIG-handoff-f628470b71a5",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T010643Z-LM-CORE-RIG-handoff-f628470b71a5.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "ad68a645b4eac195558f6c72610e3018608dbb06f31eae25e3bdaba3a39591c3",
+      "event_id": "20260812T010734Z-LM-CORE-RIG-decision-ad68a645b4ea",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T010734Z-LM-CORE-RIG-decision-ad68a645b4ea.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "15f6fac4b8af12dff95c9b5639b2efaa803b47ca26abe6d4e4c203dbea065418",
+      "event_id": "20260812T010739Z-LM-CORE-RIG-handoff-15f6fac4b8af",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T010739Z-LM-CORE-RIG-handoff-15f6fac4b8af.json"
     },
     {
       "bytes": 1050005,
@@ -53341,11 +53412,9 @@
       "total_slots": 72
     },
     "id": "LM-WORK-SLOTS",
-    "projection_sha256": "a440d8027c74973e34c0d60bf785f6ceb92869625166ac11d5a5eb5b7d2b3f23",
+    "projection_sha256": "333ffe39d0e4ec168e6f7e4244d3f402e0b9897fd3af8c7f72ce7818ca301552",
     "scheduler": {
-      "active_work_ids": [
-        "LMWORK-0028"
-      ],
+      "active_work_ids": [],
       "authority": "projection_only_no_dispatch_no_credit",
       "id": "LM-SCHEDULER-PLAN",
       "launch_candidates": [],
@@ -53364,10 +53433,10 @@
             "remaining": 2
           },
           "infrastructure": {
-            "active": 1,
+            "active": 0,
             "capacity": 1,
             "planned": 0,
-            "remaining": 0
+            "remaining": 1
           },
           "review": {
             "active": 0,
@@ -53377,10 +53446,10 @@
           }
         },
         "global": {
-          "active": 1,
+          "active": 0,
           "capacity": 8,
           "planned": 0,
-          "remaining": 7
+          "remaining": 8
         },
         "resource_classes": {
           "design": {
@@ -53414,10 +53483,10 @@
             "remaining_units": 1
           },
           "infrastructure": {
-            "active_units": 1,
+            "active_units": 0,
             "capacity": 1,
             "planned_units": 0,
-            "remaining_units": 0
+            "remaining_units": 1
           },
           "integration": {
             "active_units": 0,
@@ -53433,8 +53502,8 @@
           }
         }
       },
-      "plan_sha256": "466b6b6226355ab856e341270edd9f60615b02765e5de2faf406bb46631a1309",
-      "registry_sha256": "c9fa95c036d5bd25a2ac6b5d5ad65053087c8a9ac369aaaab38112ad4f4a0aa8",
+      "plan_sha256": "6526f8b5ca81a10497da5eb28fe390b9b40915dc5a72afba55faed8debd201ca",
+      "registry_sha256": "1cf7d67aaebd0ac45eda004e19c447e301a4ddb440fb6c9b7f7a4f4dbfa2b52e",
       "schema_version": 1,
       "work": [
         {
@@ -53954,17 +54023,17 @@
           "incomplete_dependency_ids": [],
           "priority": "P0",
           "provider_class": "infrastructure",
-          "queue_state": "submitted",
-          "readiness": "active",
+          "queue_state": "complete",
+          "readiness": "complete",
           "readiness_reasons": [
-            "registered_or_explicitly_active"
+            "work_complete_no_slot_or_scientific_credit"
           ],
           "resource_class": "infrastructure",
           "work_id": "LMWORK-0028"
         }
       ]
     },
-    "scheduler_plan_sha256": "466b6b6226355ab856e341270edd9f60615b02765e5de2faf406bb46631a1309",
+    "scheduler_plan_sha256": "6526f8b5ca81a10497da5eb28fe390b9b40915dc5a72afba55faed8debd201ca",
     "schema_version": 1,
     "slots": [
       {

@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T01:07:39.965903Z",
+  "branch": "codex/control-plane-test-convergence-2026-08-12",
+  "commit": "d961cac7cab982045e949ac44b99014bb992b483",
+  "content_sha256": "15f6fac4b8af12dff95c9b5639b2efaa803b47ca26abe6d4e4c203dbea065418",
+  "id": "20260812T010739Z-LM-CORE-RIG-handoff-15f6fac4b8af",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T010734Z-LM-CORE-RIG-decision-ad68a645b4ea.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Integrate the exact reviewed descendant to canonical main, rerun clean-main gates, then register bounded successor design/formal lanes."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260812T010720Z-fresh-lm-core-evidence-adjudicator-3879a6a8",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0028 complete from the exact fresh software PASS; no credit granted.",
+    "validation": [
+      "Review event c9487e... exact; full control-plane 108/108; lm_core 285/285; real MCP integration 1/1; strict/formal-map/views PASS."
+    ]
+  },
+  "schema_version": 1
+}

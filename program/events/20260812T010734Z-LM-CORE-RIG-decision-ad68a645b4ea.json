@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T01:07:34.138695Z",
+  "branch": "codex/control-plane-test-convergence-2026-08-12",
+  "commit": "d961cac7cab982045e949ac44b99014bb992b483",
+  "content_sha256": "ad68a645b4eac195558f6c72610e3018608dbb06f31eae25e3bdaba3a39591c3",
+  "id": "20260812T010734Z-LM-CORE-RIG-decision-ad68a645b4ea",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh software PASS binds exact submitted lineage; bounded fixture repairs preserve production rules; the 280-node map is deterministic and creditless; full control-plane, Living Mind, strict, view, and real MCP transport gates are green.",
+    "review_event_content_sha256": "c9487e157c92481d1d023112a4d916778a8180c7432aa11172bf5693c48b1ffd",
+    "review_event_id": "20260812T010617Z-LM-CORE-RIG-referee-c9487e157c92",
+    "reviewed_commit": "fddf493e02f19f36d44e364a7f93114533903eee",
+    "reviewed_tree": "0ffa87e56d1a92f555bf4559cb6fbded2f284b75",
+    "role": "adjudicator",
+    "session": "20260812T010720Z-fresh-lm-core-evidence-adjudicator-3879a6a8",
+    "submission_event_id": "20260812T004947Z-LM-CORE-RIG-decision-a57d83459c14",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0028"
+  },
+  "schema_version": 1
+}
