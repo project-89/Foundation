@@ -1,0 +1,31 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T04:54:40.383451Z",
+  "branch": "codex/mcp-runtime-custody-contract-v1",
+  "commit": "15bbc4e8b317fba7b2695094bb1fa2f8e77b9c40",
+  "content_sha256": "04a07de23a08831382f7d47dde21d41d2420e6828514eff7655ab19bbbd3cadc",
+  "id": "20260812T045440Z-LM-CORE-RIG-handoff-04a07de23a08",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T045348Z-LM-CORE-RIG-referee-fa7aa1f39280.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Preserve v1 byte-for-byte. A distinct author may issue v1.1 only after concrete input/authorization objects, closed schemas/digests, external bootstrap anchor, signed attestation generation, enforceable principal split, exact locking/recovery/no-clobber transaction, Darwin offline policy, and registered CI/dependency chain are frozen for fresh review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T043612Z-fresh-lm-core-software-referee-483ded05",
+    "status": "complete",
+    "summary": "Fresh hostile static custody/install-contract review completed with FATAL for exact LMWORK-0034 submission fb441a798d2f537b37bde7ed9eb8cafbef8d3ec5. Report-only commit 15bbc4e8b317fba7b2695094bb1fa2f8e77b9c40 records six load-bearing failures: concrete Python/wheel/dependency/installer identities remain delegated; canonical object grammars and policies are incomplete; ambient Git bootstrap circularly selects T; the signature omits the attestation and OS-role separation is unenforced; concurrency/recovery/publication are not one exact atomic transaction and the reuse branch is contradictory; offline CI/provisioning has no authenticated path to the mandatory eleven-tool stdio gate. No install, import, venv, network, MCP, Docker, science, adjudication, registry transition, or credit.",
+    "validation": [
+      "Authority f2b94abe776b29b30e39a79a16f549637ca6bdef -> source 9a997fafb914bcf3b8b4d0b957e1cebcc29b9982 -> submission fb441a798d2f537b37bde7ed9eb8cafbef8d3ec5 is linear; source adds only the contract; submission adds only its decision/handoff/queue edit; all five named predecessor blobs and SHA-256 values are unchanged.",
+      "Report-only commit 15bbc4e8b317fba7b2695094bb1fa2f8e77b9c40 has parent exact submission fb441a798d2f537b37bde7ed9eb8cafbef8d3ec5 and adds only the 220-line, 13,165-byte report with SHA-256 01e90429c51f7522c1603a27166e21da9587a3cc0f6b97d49f666053755187a3.",
+      "Official FATAL event 20260812T045348Z-LM-CORE-RIG-referee-fa7aa1f39280 binds LMWORK-0034, submission event 20260812T042734Z-LM-CORE-RIG-decision-ac04f7f5488e, submission intro fb441a798d2f537b37bde7ed9eb8cafbef8d3ec5, report commit/tree/blob/digest, built_rig_referee role, and credit=false.",
+      "foundationctl check --strict PASS after referee event at 30 claims / 19 packets / 739 events / 18 organs / 283 Lean nodes; git diff --check clean; no cache or host Python was trusted or inspected."
+    ]
+  },
+  "schema_version": 1
+}
