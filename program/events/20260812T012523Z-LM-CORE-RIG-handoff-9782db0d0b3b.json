@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T01:25:23.060032Z",
+  "branch": "codex/canonical-organism-contract-2026-08-12",
+  "commit": "9d63492e5d01cbd99d796cb56d5dafe8b38b7586",
+  "content_sha256": "9782db0d0b3b8c6b712b2c1850945f55df71a86ae37ebf080195b8fe56ce24c4",
+  "id": "20260812T012523Z-LM-CORE-RIG-handoff-9782db0d0b3b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Fresh integrator context/claim at 9d63492, release work submitted, then commission independent architecture review."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T012103Z-codex-sol-bfec1723",
+    "status": "complete",
+    "summary": "Authored canonical organism contract v1 in one source-only commit 9d63492; source SHA-256 4abb0df9d04c8a9e1069ca2cbde7ada6cc09883f297882eeac9b462039f69a73. Work queue transition requires a fresh authority-context session at the descendant.",
+    "validation": [
+      "git diff --check PASS; foundationctl check --strict PASS before source commit; no implementation or science."
+    ]
+  },
+  "schema_version": 1
+}
