@@ -177,7 +177,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 
 ### Current deterministic launch candidates
 
-- None. Empty slots require a concrete scoped work record.
+- `LMWORK-0028`
 
 ## Evidence records
 
