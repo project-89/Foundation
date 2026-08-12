@@ -4703,6 +4703,69 @@
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "The LM-CORE-RIG packet can add exactly Foundation/Rung0_Substrate/GaugeRooting.lean to its write scope so a separately registered, creditless pure-gauge formalization can be authored and reviewed without widening any other packet authority."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This scope amendment proves, implements, compiles, reviews, integrates, or credits the pure-gauge theorem.",
+        "The packet may gain a Foundation directory wildcard, Foundation.lean, generated/registry.yaml, another source path, scientific execution authority, or any capability or rung credit."
+      ],
+      "handoff_requirements": [
+        "Change only program/packets/LM-CORE-RIG.json by appending the exact normalized path Foundation/Rung0_Substrate/GaugeRooting.lean; preserve every other field byte-for-byte apart from deterministic serialization.",
+        "Run strict validation and show the post-amendment LMFORMAL-0012 record validates in memory without registering or authoring it in this work item.",
+        "Submit the exact scope-only commit to a fresh software referee and trusted adjudicator; grant no science, theorem, claim, integration, capability, promotion, or rung credit."
+      ],
+      "id": "LMWORK-0043",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LM_CORE_RIG:PURE_GAUGE_FORMAL_PATH_SCOPE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/GaugeRooting.lean",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The exact GaugeRooting path is already authorized, another live work item owns the same scope mutation, or the proposed successor theorem is duplicate.",
+        "The amendment changes any packet field other than adding the one exact write-scope entry, or would weaken role separation, launch freeze, or credit boundaries.",
+        "Strict validation or fresh software review fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Authorize the exact pure-gauge formalization path in LM-CORE-RIG",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ]
     }
   ]
 }
