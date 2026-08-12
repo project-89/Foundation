@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T11:25:07.017034Z",
+  "branch": "codex/lmformal-0009-pas-2026-08-12",
+  "commit": "5b5853aeb0ef32f2a9f8ea4017ce1cb08d1c0726",
+  "content_sha256": "ba98269c549c8e3b80e29d45bf6d0773b90db27d50cc7dbfc9fdf818aaa88ba6",
+  "id": "20260812T112507Z-LM-CORE-RIG-handoff-ba98269c549c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Under a separate FND integrator session, regenerate the compiled registry for the three PAS NodeMeta headlines; then refresh the creditless formal map and run final CI/audit."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T112458Z-codex-sol-053757c2",
+    "status": "complete",
+    "summary": "Custody recovery for true two-parent junction 5b5853a. The prior merge session 20260812T112230Z-codex-sol-aa09633f was manually closed FAILED in the shared coordination bus because its lease omitted already-reviewed canonical-main paths imported by the merge, including generated/registry.yaml under separate FND custody. The merge is preserved unchanged: parents [07dc9ae,896e2c0], both exact histories remain ancestors, PAS source is byte-identical to its reviewed source commit, both work items remain complete and creditless, and strict validation passes. No claim that the failed lease covered the merge is made.",
+    "validation": [
+      "Merge commit 5b5853a / tree 5d8dc4e; parent identities exact; strict PASS 30/19/798/18/287; no dirty paths; prior failed session preserved with recovery note in shared coordination state; no source rewrite or credit change."
+    ]
+  },
+  "schema_version": 1
+}
