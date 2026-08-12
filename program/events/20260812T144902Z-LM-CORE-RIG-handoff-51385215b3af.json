@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T14:49:02.830682Z",
+  "branch": "codex/lmformal-0011-fiedler-2026-08-12",
+  "commit": "0ac854d3ea9883fa8b839350c577bfbc853cef02",
+  "content_sha256": "51385215b3afd705074888ca87bb5a660a6d22d634766f2d42e1659307e69d72",
+  "id": "20260812T144902Z-LM-CORE-RIG-handoff-51385215b3af",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh referee must bind and review the corrected exact source identity and cite this correction alongside the original handoff."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T144853Z-codex-sol-1720f195",
+    "status": "complete",
+    "summary": "Correction to handoff 20260812T144823Z-LM-CORE-RIG-handoff-dc5cde7537b7: its narrative mistyped the source blob. The exact LMFORMAL-0011 source identity is commit 34fb7ad9c981591c91b03b0586b02c9188ad21d6, tree cad503236ef095739072b8520bad69dc6f1b51ed, target blob 61192fdc0a7d5aa83138c7276d9fd1e45b739f61, target SHA-256 69bcba1afab27bd3d9e6d71b5e72b80c0c1805980974d3262fa40be6683945ee, 25017 bytes. The predecessor event remains immutable as a governance scar; this correction supersedes only its mistaken blob prose and changes no candidate bytes, result, status, or credit.",
+    "validation": [
+      "git rev-parse 34fb7ad9c981591c91b03b0586b02c9188ad21d6:Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean returned 61192fdc0a7d5aa83138c7276d9fd1e45b739f61; shasum is 69bcba1afab27bd3d9e6d71b5e72b80c0c1805980974d3262fa40be6683945ee."
+    ]
+  },
+  "schema_version": 1
+}
