@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T05:06:23.818477Z",
+  "branch": "main",
+  "commit": "d1491a4cb43c93633aac1592b2c6781ccfebc21a",
+  "content_sha256": "b474ef8ae1aeee8151bc67224dd0b84a12aca91bb001791865a16121af646a05",
+  "id": "20260812T050623Z-LM-CORE-RIG-handoff-b474ef8ae1ae",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run the exact full gate on settled main; author LMWORK-0036 only in a separate branch under its design-only scope."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T050529Z-codex-sol-f45f5396",
+    "status": "complete",
+    "summary": "Regenerated and committed canonical program and Living Mind views after formal-map repair, MCP v1 FATAL adjudication, and LMWORK-0036 timing-amendment registration; no science or architecture mutation.",
+    "validation": [
+      "strict PASS 30/19/747/18/283; program views CURRENT; LM core status CURRENT; git diff check clean."
+    ]
+  },
+  "schema_version": 1
+}
