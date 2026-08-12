@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T14:58:19.420110Z",
+  "branch": "codex/lmformal-0011-fiedler-2026-08-12",
+  "commit": "16303a56040c9dc0d995bb4cdb8260046622b0ea",
+  "content_sha256": "2d97fac4a4973b4904e68e266afc0eaf28c7fdc90a5b1160bb4579f67417af5f",
+  "id": "20260812T145819Z-LM-CORE-RIG-handoff-2d97fac4a497",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T145758Z-LM-CORE-RIG-referee-ee1cf4fcdedb.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "The packet-assigned distinct adjudicator may disposition LMFORMAL-0011 against the committed PASS event; registry integration and any empirical test remain separate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T144934Z-fresh-lm-core-software-referee-a4029fce",
+    "status": "complete",
+    "summary": "Fresh independent formal review of LMFORMAL-0011 completed PASS. Least-positive classification, both explicit normalized eigendirections, fixed-edge gap nonuniqueness, simple-span failure, corrected source identity, and axiom basis were checked. The report records the non-blocking precision note that eigendirection, not eigenspace, is noncanonical. This finite witness constructs no eigenbranch and grants no runtime or Living Mind capability.",
+    "validation": [
+      "Module build 8495 jobs and direct compile PASS; thirteen-theorem axiom audit blessed-three; all three load-bearing mutations fail; strict check PASS at reviewed descendant."
+    ]
+  },
+  "schema_version": 1
+}
