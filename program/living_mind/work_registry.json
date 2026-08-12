@@ -3920,6 +3920,94 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A design-only v1.3 amendment can distinguish action-cycle epochs from per-clock epochs and derive, with the existing registered latencies unchanged, exactly WORLD consequence e -> TEMPORAL C1_(e+1) -> LEARNING C1_(e+2) -> BODY application C1_(e+3)."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0035"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-WORLD-ACTION-LOOP",
+          "LM-TEMPORAL-CREDIT",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-BODY-RECIPROCAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0008"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "WORLD",
+          "TEMPORAL",
+          "LEARNING",
+          "BODY"
+        ],
+        "rung_ids": [
+          "WORLD-1",
+          "WORLD-2",
+          "TEMPORAL-2",
+          "LEARNING-3"
+        ]
+      },
+      "forbidden_claims": [
+        "The amendment implements, executes, validates, integrates, or grants evidence, capability, organ, adapter, rung, or scientific credit.",
+        "The amendment edits program/architecture/living_mind.json, changes IF-TEMPORAL-LEARNING or IF-LEARNING-BODY, adds a clock or subphase, or shortens any next_epoch edge into same-tick or combinational delivery.",
+        "Action-cycle epoch e and a C1 clock epoch may be treated as the same coordinate, or TEMPORAL receipt at C1_(e+1) may be consumed by LEARNING at that same C1 despite the unchanged next_epoch interface.",
+        "A checkpoint or restart may preserve, drop, regenerate, duplicate, replay, or silently consume an in-flight consequence, credit, parameter delta, or BODY application.",
+        "Any machine companion, implementation, runner, fixture, seed, pilot, result, scientific command, architecture mutation, evidence admission, or lifecycle promotion may be created."
+      ],
+      "handoff_requirements": [
+        "Preserve v1.2, Nursery v1, program/architecture/living_mind.json, IF-TEMPORAL-LEARNING, IF-LEARNING-BODY, and all prior review/event bytes unchanged; author one self-contained versioned timing amendment only.",
+        "Define action-cycle epoch e separately from each clock's epoch/tick index, then show the exact causal derivation: WORLD consequence e is delivered to TEMPORAL at C1_(e+1); unchanged IF-TEMPORAL-LEARNING delivers that credit to LEARNING at C1_(e+2); unchanged IF-LEARNING-BODY delivers the owner-scoped delta for BODY application at C1_(e+3).",
+        "Define a fail-closed drain/quiescence law: scoring checkpoints, process termination, and restart checkpoints are legal only after the BODY application and after every consequence, credit, parameter-delta, and application queue is empty; restart begins with no latent in-flight delivery and may not regenerate one from historical state.",
+        "Freeze hostile causal controls for early checkpointing, checkpointing with a nonempty queue, dropped/duplicated/reordered/replayed receipts, same-C1 consumption, same-epoch laundering, restart redelivery, and scoring before BODY application; controls must preserve public budgets and differ only by the named intervention.",
+        "Reconcile the Nursery phrase immediately following C1 with the three-edge registered pipeline without weakening either record, state which behavioral observations occur only after C1_(e+3), and obtain a genuinely fresh FATAL-capable design review before any architecture or build work."
+      ],
+      "id": "LMWORK-0036",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMRUNG-TEMPORAL-2",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "INTEGRATION:CANONICAL_ORGANISM:CONSEQUENCE_PIPELINE_TIMING_AMENDMENT:V1_3",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_2.md",
+        "experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md",
+        "program/architecture/living_mind.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "LIVING_MIND.md"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any v1.2 contract, Nursery protocol, architecture, interface, evidence, or prior review byte is rewritten instead of being preserved and referenced by a new versioned amendment.",
+        "The exact consequence pipeline is not derivable as WORLD consequence e -> TEMPORAL C1_(e+1) -> LEARNING C1_(e+2) -> BODY application C1_(e+3) under the unchanged interface latencies.",
+        "Action-cycle and per-clock epoch notation remains ambiguous, or a builder could choose when delivery, credit production, LEARNING consumption, or owner application occurs.",
+        "Drain/quiescence, checkpoint eligibility, restart queue emptiness, or the disposition of every in-flight receipt is not total and fail-closed.",
+        "Any architecture edit, interface edit, implementation, execution, experiment, or credit-bearing artifact becomes necessary in this design lane."
+      ],
+      "target_slots": [
+        "LMRUNG-WORLD-1",
+        "LMRUNG-WORLD-2",
+        "LMRUNG-TEMPORAL-2",
+        "LMRUNG-LEARNING-3"
+      ],
+      "title": "Clarify canonical organism consequence pipeline timing v1.3",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_TIMING_AMENDMENT_V1_3.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
