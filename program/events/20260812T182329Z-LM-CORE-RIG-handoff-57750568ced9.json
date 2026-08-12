@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T18:23:29.651398Z",
+  "branch": "codex/lmformal-0012-pure-gauge-2026-08-12",
+  "commit": "834d3757b6213ff66d99e1f2a414da84243eb019",
+  "content_sha256": "57750568ced9f97299c403d2c8ae1e6b52d650e3159957f2a9e25dd2d530cd73",
+  "id": "20260812T182329Z-LM-CORE-RIG-handoff-57750568ced9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Restart a fresh adjudicator session at exact review-event commit 9f83bc0, adjudicate there, then preserve and true-merge the referee handoff ancestry."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260812T182249Z-fresh-lm-core-evidence-adjudicator-360dbe02",
+    "status": "failed",
+    "summary": "No adjudication occurred: foundationctl correctly refused because HEAD 834d375 was after the exact review-event introduction commit 9f83bc0.",
+    "validation": [
+      "lm-work-adjudicate exited nonzero before registry/event mutation; work remains submitted."
+    ]
+  },
+  "schema_version": 1
+}
