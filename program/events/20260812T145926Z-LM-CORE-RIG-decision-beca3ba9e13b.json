@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T14:59:26.636727Z",
+  "branch": "codex/lmformal-0011-fiedler-2026-08-12",
+  "commit": "8cf9f1fb341cdc45e292b26365e9e5bd33829f13",
+  "content_sha256": "beca3ba9e13b3072c266819109c2a4607a3a19195f6a489ef6b839ef35266d63",
+  "id": "20260812T145926Z-LM-CORE-RIG-decision-beca3ba9e13b",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh formal PASS verifies the equal-weight K3 least-positive classification, two zero-sum unit eigendirections with squared fixed-edge gaps two and zero, simple-span failure, corrected source identity, blessed axiom basis, and three load-bearing mutations. Credit remains false; branch existence, registry integration, runtime, and every Living Mind capability remain separate.",
+    "review_event_content_sha256": "ee1cf4fcdedb997c6f1e89b07d8eabfd390844b91ecedb2513410019885e6dfb",
+    "review_event_id": "20260812T145758Z-LM-CORE-RIG-referee-ee1cf4fcdedb",
+    "reviewed_commit": "16303a56040c9dc0d995bb4cdb8260046622b0ea",
+    "reviewed_tree": "0322f0e8f44414e876a52f17581abb5a1f39032e",
+    "role": "adjudicator",
+    "session": "20260812T145859Z-fresh-lm-core-evidence-adjudicator-a0d62899",
+    "submission_event_id": "20260812T144753Z-LM-CORE-RIG-decision-7b48ef68cdf6",
+    "verdict": "PASS",
+    "work_id": "LMFORMAL-0011"
+  },
+  "schema_version": 1
+}
