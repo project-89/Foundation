@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T04:09:38.217147Z",
+  "branch": "codex/canonical-organism-v1-2-2026-08-12",
+  "commit": "d5d34e7c0760d70e1edc868bb293233c3054d505",
+  "content_sha256": "21857f2f096c2efef6928b434783eab2c530389eb5f8252d0dd2555c32209c63",
+  "id": "20260812T040938Z-LM-CORE-RIG-handoff-21857f2f096c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T040834Z-LM-CORE-RIG-referee-25ef23490357.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct trusted adjudicator may complete LMWORK-0035 from the exact committed PASS event. Then a separately scoped LM-ARCH-V3 lane may propose only the reviewed section-4 timing delta and must obtain its own fresh review before any companion/build work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T040453Z-fresh-lm-core-software-referee-1c008afa",
+    "status": "complete",
+    "summary": "Fresh static contract review PASS for exact LMWORK-0035 v1.2. The committed report and official software-kind/built_rig_referee event bind the target-specific C1/C2/C5 receipt set, logical action-cycle recurrence with unchanged canonical transport edges, preserved v1.1 closures, and exact unapplied LM-ARCH-V3 delta. No architecture, implementation, qualification, runner, seed, science, evidence, integration, or credit.",
+    "validation": [
+      "Report-only commit d5d34e7c0760d70e1edc868bb293233c3054d505; 125 lines; report SHA-256 1bb1cb476c30288f17f57efcd4b7510dc94a512e396cb140665b85e168a059a4.",
+      "Official PASS event 20260812T040834Z-LM-CORE-RIG-referee-25ef23490357 binds submission event 20260812T034531Z-LM-CORE-RIG-decision-eb9ebfc1175b; foundationctl check --strict PASS at 30 claims / 19 packets / 723 events / 18 organs / 280 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
