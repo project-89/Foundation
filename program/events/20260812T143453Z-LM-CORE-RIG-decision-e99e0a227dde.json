@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T14:34:53.315768Z",
+  "branch": "codex/lm-formal-status-v2-2026-08-12",
+  "commit": "94ca86ca7cb7004d57e4febd91be6a32ff6a6e74",
+  "content_sha256": "e99e0a227ddeed187bf6b05b5e3b25bf19770f8dd9307f30e806ceefbdc070f3",
+  "id": "20260812T143453Z-LM-CORE-RIG-decision-e99e0a227dde",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh exact-descendant software PASS closes the formal-status authority defects; full CI and hostile lifecycle checks are green; machine-derived status remains prospective and creditless.",
+    "review_event_content_sha256": "6e897386bb194ebb9586a94a210d778a883f2e9de097b8c40c93fdc85e051cfd",
+    "review_event_id": "20260812T143406Z-LM-CORE-RIG-referee-6e897386bb19",
+    "reviewed_commit": "07b3701f9a94f23af3c2ec89fab8b9787d97ba1e",
+    "reviewed_tree": "d23f49d97aee2318f6a21e76a6ca5e7c928aee40",
+    "role": "adjudicator",
+    "session": "20260812T143433Z-fresh-lm-core-evidence-adjudicator-fb5a4419",
+    "submission_event_id": "20260812T142219Z-LM-CORE-RIG-decision-3071d98751f6",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0042"
+  },
+  "schema_version": 1
+}

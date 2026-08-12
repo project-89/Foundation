@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T14:34:59.167016Z",
+  "branch": "codex/lm-formal-status-v2-2026-08-12",
+  "commit": "94ca86ca7cb7004d57e4febd91be6a32ff6a6e74",
+  "content_sha256": "e882f7a3e04945cf017522a4bd6e468fd3c350773ecf7aa5abda625af218aa81",
+  "id": "20260812T143459Z-LM-CORE-RIG-handoff-e882f7a3e049",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T143453Z-LM-CORE-RIG-decision-e99e0a227dde.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Reseal formal map and generated views, validate clean current state, then fast-forward canonical main."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260812T143433Z-fresh-lm-core-evidence-adjudicator-fb5a4419",
+    "status": "complete",
+    "summary": "Accepted fresh exact-descendant software PASS and completed LMWORK-0042 creditlessly.",
+    "validation": [
+      "Review event 20260812T143406Z-LM-CORE-RIG-referee-6e897386bb19 reviewed exact report descendant 07b3701; adjudication occurred at its exact event-introduction HEAD 94ca86c."
+    ]
+  },
+  "schema_version": 1
+}
