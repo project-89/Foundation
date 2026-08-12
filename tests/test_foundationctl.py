@@ -1417,6 +1417,225 @@ class ProgramValidationTests(unittest.TestCase):
             )
         build_context.assert_not_called()
 
+    def test_submitted_release_reservation_blocks_stale_ready_claim_and_schedule(self):
+        registry = copy.deepcopy(CTL.read_json(CTL.LM_WORK_REGISTRY_PATH))
+        work = CTL.living_mind_work_index(registry)["LMFORMAL-0011"]
+        work["queue_state"] = "ready"
+        reservation = {
+            "work_id": work["id"],
+            "question_key": work["question_key"],
+            "operation_id": "a" * 64,
+            "submission_event_id": "submission-event",
+        }
+        context = {"living_mind_work_registry": registry}
+        bundle = {
+            "authority": {
+                "commit": "1" * 40,
+                "tree": "2" * 40,
+                "work_registry_sha256": "3" * 64,
+            },
+            "work": work,
+            "worker_write_scope": CTL.living_mind_worker_write_scope(work),
+            "broker_release_scope": list(CTL.LM_BROKER_RELEASE_PATHS),
+            "context_sha256": "4" * 64,
+        }
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text)
+        ), mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
+        ), mock.patch.object(
+            CTL, "living_mind_work_context", return_value=bundle
+        ), mock.patch.object(
+            CTL, "submitted_work_reservations", return_value=[reservation]
+        ), mock.patch.object(
+            CTL, "authorize_session"
+        ) as authorize, self.assertRaisesRegex(
+            CTL.ProgramError, "submitted cross-worktree reservation"
+        ):
+            CTL.claim_living_mind_work(
+                context,
+                work["id"],
+                "session-one",
+                bundle["context_sha256"],
+                "execution-one",
+                "claim-one",
+            )
+        authorize.assert_not_called()
+
+        plan = CTL.build_scheduler_plan(
+            registry,
+            active_work_ids=CTL.reserved_ready_work_ids(registry, [reservation]),
+        )
+        by_id = {row["work_id"]: row for row in plan["work"]}
+        self.assertEqual(by_id[work["id"]]["readiness"], "active")
+        self.assertNotIn(
+            work["id"], {row["work_id"] for row in plan["launch_candidates"]}
+        )
+
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text)
+        ), mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
+        ), mock.patch.object(
+            CTL, "active_work_claims", return_value=[]
+        ), mock.patch.object(
+            CTL, "submitted_work_reservations", return_value=[reservation]
+        ):
+            output = StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(
+                    CTL.cmd_lm_schedule(SimpleNamespace(json=True)), 0
+                )
+        rendered = json.loads(output.getvalue())
+        rendered_row = next(
+            row for row in rendered["work"] if row["work_id"] == work["id"]
+        )
+        self.assertEqual(rendered_row["readiness"], "active")
+        self.assertNotIn(
+            work["id"],
+            {row["work_id"] for row in rendered["launch_candidates"]},
+        )
+
+    def test_terminal_local_work_makes_old_submitted_reservation_inert(self):
+        registry = copy.deepcopy(CTL.read_json(CTL.LM_WORK_REGISTRY_PATH))
+        work = CTL.living_mind_work_index(registry)["LMFORMAL-0011"]
+        work["queue_state"] = "complete"
+        reservation = {
+            "work_id": work["id"],
+            "question_key": work["question_key"],
+            "operation_id": "a" * 64,
+            "submission_event_id": "submission-event",
+        }
+        self.assertEqual(CTL.reserved_ready_work_ids(registry, [reservation]), [])
+
+    def test_submitted_reservation_identity_disagreement_fails_closed(self):
+        registry = copy.deepcopy(CTL.read_json(CTL.LM_WORK_REGISTRY_PATH))
+        first = CTL.living_mind_work_index(registry)["LMFORMAL-0011"]
+        second = next(
+            row for row in registry["work_items"] if row["id"] != first["id"]
+        )
+        reservation = {
+            "work_id": first["id"],
+            "question_key": second["question_key"],
+            "operation_id": "a" * 64,
+            "submission_event_id": "submission-event",
+        }
+        with self.assertRaisesRegex(CTL.ProgramError, "identity disagrees"):
+            CTL.reserved_ready_work_ids(registry, [reservation])
+
+    def test_release_journal_reservation_rejects_resealed_cross_object_drift(self):
+        registry = copy.deepcopy(CTL.read_json(CTL.LM_WORK_REGISTRY_PATH))
+        work = CTL.living_mind_work_index(registry)["LMFORMAL-0011"]
+        work["queue_state"] = "submitted"
+        response = {
+            "claim_id": "claim-one",
+            "work_id": work["id"],
+            "status": "complete",
+            "queue_state": "submitted",
+            "event_id": "release-event",
+            "event_path": "program/events/release-event.json",
+            "credit": False,
+        }
+        claim = {
+            "id": "claim-one",
+            "work_id": work["id"],
+            "question_key": work["question_key"],
+            "packet": work["packet_id"],
+            "status": "complete",
+        }
+        event = {
+            "id": "release-event",
+            "kind": "decision",
+            "packet": work["packet_id"],
+            "payload": {
+                "decision": "submit_living_mind_work",
+                "work_id": work["id"],
+                "previous_queue_state": "ready",
+                "queue_state": "submitted",
+                "worker_status": "complete",
+                "credit": False,
+            },
+        }
+
+        def write(root, path, value):
+            postimage = CTL.stable_json(value)
+            return {
+                "root": root,
+                "path": path,
+                "postimage": postimage,
+                "postimage_sha256": hashlib.sha256(
+                    postimage.encode("utf-8")
+                ).hexdigest(),
+            }
+
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            path = CTL.operation_record_path(
+                home, "session-one", "lm-release", "release-one"
+            )
+            path.parent.mkdir(parents=True)
+            operation = {
+                "schema_version": 1,
+                "session_id": "session-one",
+                "tool": "lm-release",
+                "key": "release-one",
+                "request_sha256": "a" * 64,
+                "state": "complete",
+                "claim_id": "claim-one",
+                "packet": work["packet_id"],
+                "response": response,
+                "recovery": {
+                    "mode": "publish_group",
+                    "response": response,
+                    "writes": [
+                        write(
+                            "repository",
+                            "program/living_mind/work_registry.json",
+                            registry,
+                        ),
+                        write("repository", response["event_path"], event),
+                        write(
+                            "coordination", "work_claims/claim-one.json", claim
+                        ),
+                    ],
+                },
+            }
+            path.write_text(CTL.stable_json(operation), encoding="utf-8")
+            reservations = CTL.submitted_work_reservations(home)
+            self.assertEqual(reservations[0]["work_id"], work["id"])
+            self.assertEqual(
+                reservations[0]["question_key"], work["question_key"]
+            )
+
+            # Re-sealing one postimage defeats a digest-only check.  The
+            # cross-object work/question relation must still reject it.
+            claim["question_key"] = "FORGED:OTHER:QUESTION"
+            operation["recovery"]["writes"][2] = write(
+                "coordination", "work_claims/claim-one.json", claim
+            )
+            path.write_text(CTL.stable_json(operation), encoding="utf-8")
+            with self.assertRaisesRegex(CTL.ProgramError, "bindings disagree"):
+                CTL.submitted_work_reservations(home)
+
+    def test_unjournaled_release_without_allowlisted_identity_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            path = CTL.operation_record_path(
+                home, "session-one", "lm-release", "release-one"
+            )
+            path.parent.mkdir(parents=True)
+            path.write_text(
+                CTL.stable_json({
+                    "session_id": "session-one",
+                    "tool": "lm-release",
+                    "key": "release-one",
+                    "state": "complete",
+                }),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(CTL.ProgramError, "lacks recovery authority"):
+                CTL.submitted_work_reservations(home)
+
     def test_canonical_mcp_successor_chain_keeps_failed_deployment_inactive(self):
         context = self._living_mind_command_context_fixture()
         registry = context["living_mind_work_registry"]
