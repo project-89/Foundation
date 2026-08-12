@@ -1,0 +1,26 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T03:45:31.959036Z",
+  "branch": "codex/canonical-organism-v1-2-2026-08-12",
+  "commit": "d1c4b03079f2b9a301047535b76e4d7b695f6950",
+  "content_sha256": "eb9ebfc1175b0200bc89d07afcb7f1ab652c38acfecaa1a43ca74944a9c743c3",
+  "id": "20260812T034531Z-LM-CORE-RIG-decision-eb9ebfc1175b",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "d1c4b03079f2b9a301047535b76e4d7b695f6950",
+    "claim_id": "20260812T034509Z-LMWORK-0035-2f749375",
+    "context_sha256": "4f46a0fd736452ea05bcaf71ee6725b0a005d07fca6b93a46e0187052003d5bb",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmw-0035-submit-v1-20260812",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "author",
+    "session": "20260812T033718Z-claude-fable-92d2d84d",
+    "summary": "Authored the design-only canonical organism contract v1.2 at source-only commit d1c4b03079f2b9a301047535b76e4d7b695f6950; preserved v1, v1.1, both FATAL reviews, Nursery, and architecture bytes; froze target-specific C1/C2/C5 WORLD receipts, epoch recurrence, and the unapplied LM-ARCH-V3 delta; no architecture, implementation, runner, seed, science, result, evidence, integration, or credit.",
+    "work_id": "LMWORK-0035",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
