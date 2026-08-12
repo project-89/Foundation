@@ -1,0 +1,31 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T10:30:58.022532Z",
+  "branch": "codex/lmformal-0008-power-2026-08-12",
+  "commit": "b34ec4474c882b012ba91cb498775f8d20eccc32",
+  "content_sha256": "c657929003a3d66214f5a2978f2296c0efd382223edd1ea05cd5cfcd2142c36e",
+  "id": "20260812T103058Z-LM-CORE-RIG-handoff-c657929003a3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M generated/living_mind_inventory.json",
+      " M generated/living_mind_status.md",
+      " M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Audit the exact branch delta and full CI, then fast-forward canonical main only on PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T103037Z-codex-sol-97c56919",
+    "status": "complete",
+    "summary": "Rendered the completed LMFORMAL-0008 reviewed lifecycle into the deterministic program and Living Mind views; no source, evidence, or credit changed.",
+    "validation": [
+      "LMFORMAL-0008 complete from an official fresh PASS; strict check passed before render; generated views are rebuilt from committed records."
+    ]
+  },
+  "schema_version": 1
+}
