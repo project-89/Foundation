@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T05:41:30.608725Z",
+  "branch": "codex/lm-scheduler-transaction-register",
+  "commit": "5bd83fc1dacc09078a18252b2a5dda385b89e91a",
+  "content_sha256": "0864e6a6bef1e336b8f14ae182a500ebe5fe95ad018924b16f4d12a4a0192778",
+  "id": "20260812T054130Z-LM-CORE-RIG-handoff-0864e6a6bef1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this handoff, merge exact history to main, regenerate views, then assign a fresh author to LMWORK-0037 on an isolated worktree."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T053548Z-codex-sol-7c3208c4",
+    "status": "complete",
+    "summary": "Registered creditless LMWORK-0037 for the canonical organism scheduler and consequence transaction law after LMWORK-0036 correctly stopped. The new design lane freezes source admission or bounded pipeline choice, per-clock receipt coordinates, all-owner fan-out completion, quiescence/restart, hostile controls, and a future exact architecture/interface leaf plan.",
+    "validation": [
+      "foundationctl check --strict PASS at 30 claims / 19 packets / 754 events / 18 organs / 283 Lean nodes before handoff; no implementation, architecture, science, evidence, or credit mutation."
+    ]
+  },
+  "schema_version": 1
+}
