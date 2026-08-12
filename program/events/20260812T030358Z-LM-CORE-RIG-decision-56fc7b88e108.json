@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-12T03:03:58.731870Z",
+  "branch": "codex/grounded-symbol-implementation-v1-2",
+  "commit": "df9765f7a4c49a24a2552271b9a6b8bfae831b04",
+  "content_sha256": "56fc7b88e108c0e1180735d27ae64df6203c67e686d2dcb4bbce6c112735fe13",
+  "id": "20260812T030358Z-LM-CORE-RIG-decision-56fc7b88e108",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "df9765f7a4c49a24a2552271b9a6b8bfae831b04",
+    "claim_id": "20260812T030331Z-LMWORK-0032-1a7de924",
+    "context_sha256": "89775ab5ea8307848893378852f1c58e14bb66c8741e789ae0c03b4ffeec3b86",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "b44b553d-dcc4-409a-a376-677fcb10ee1c",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "builder",
+    "session": "20260812T023818Z-codex-retention-builder-v1-4-385f5460",
+    "summary": "Submitted exact source-only grounded-symbol v1.2 implementation candidate at df9765f. It builds deterministic public/private separation, a four-byte learned affine candidate, fixed isolated worker boundary, N0-N10 software surfaces, N2/N4/N7 contracts, causal trace/walker, independent replay, resealed hostile attacks, tests, and source/toolchain manifest. Official qualification items, scoring items, random draws, retained model bytes, command, science, evidence, integration, capability, and credit remain absent; the implementation fails closed because the eight-item qualification PASS predicate is not frozen.",
+    "work_id": "LMWORK-0032",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
