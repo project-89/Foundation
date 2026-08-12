@@ -4766,6 +4766,110 @@
         "program/living_mind/work_registry.json",
         "program/packets/LM-CORE-RIG.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "For every finite real coupling J and site phases chi and phi, the twisted Kuramoto energy with exact bond twist Delta_ij=chi_i-chi_j equals the untwisted Kuramoto energy at the translated phase state phi-chi; no symmetry, connectivity, or nonzero-coupling premise is required."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMWORK-0043"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0023"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.twistedTwist_active",
+            "justification": "The existing node proves a twist can change energy at fixed phase coordinates; it does not distinguish exact coboundaries from curvature or prove gauge removability.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.bondH_twist_periodic",
+            "justification": "The existing node roots the scalar bond in U(1) periodicity; it does not identify an exact sitewise twist with an untwisted translated energy landscape.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.plaquette_so3",
+            "justification": "The existing non-abelian curvature witness marks the interpretation boundary: nonzero bracket curvature is not covered by an exact abelian coboundary identity.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "An exact twist is pointwise inert at fixed phi; the accepted twistedTwist_active witness remains valid.",
+        "Every antisymmetric or curl-free connection is exact on every graph, or every U(1) twist is removable.",
+        "The theorem proves gradient-flow conjugacy, runtime equivalence, routing failure, addressing, learning, memory, agency, or any Living Mind capability or rung.",
+        "The theorem applies to SU(2), non-abelian Wilson loops, plaquette_so3, gauge fixing, clipping, boundaries, or non-equivariant readouts and updates.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Append exactly one public theorem and one honest NodeMeta to Foundation/Rung0_Substrate/GaugeRooting.lean; reuse twistedBondEnergy and twistedBondEnergy_untwisted_eq_kuramoto from BondTwistAlgebra, create no competing energy definition, and do not alter Foundation.lean.",
+        "State the theorem with arbitrary J and no symmetry, connectivity, nonzero-coupling, dynamical, or topology premise; keep the exact-twist orientation Delta_ij=chi_i-chi_j and translated state phi-chi mechanically visible.",
+        "Compile the exact candidate directly with the pinned Lake toolchain, seal the exact committed source and declaration through the prospective formal-submission path, report #print axioms, and preserve failing mutations for reversed orientation, omitted state shift, and doubled twist coefficient.",
+        "Submit the exact candidate to a genuinely fresh formal referee who attacks duplicate status, sign/orientation, pointwise-inert overreading, exactness/topology overreach, non-abelian leakage, source binding, and axiom basis.",
+        "Grant no scientific, empirical, runtime, adapter, integration, claim, capability, promotion, or rung credit."
+      ],
+      "id": "LMFORMAL-0012",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:U1_EXACT_TWIST:ENERGY_GAUGE_REMOVABILITY:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BondTwistAlgebra.lean",
+        "Foundation/Rung0_Substrate/GaugeRooting.lean",
+        "Foundation/Rung0_Substrate/PlaquetteCurvature.lean",
+        "docs/ROUTING_SCOUT_GAUGE_2026-07-06.md",
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The exact theorem or an equivalent coordinate-translation identity is already present or registered at the claimed authority.",
+        "The proof changes the Foundation sign convention Delta_ij=chi_i-chi_j or the translated state phi-chi, hides an unnecessary symmetry or connectivity premise, or proves only a fixed witness.",
+        "The result is interpreted as fixed-coordinate inertness, a graph-wide exactness criterion, dynamical conjugacy, or empirical routing evidence.",
+        "Direct compilation or the exact committed-byte axiom audit fails, or any of the reversed-orientation, omitted-state-shift, and doubled-twist hostile mutations unexpectedly compiles as a proof of the same theorem statement."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Prove exact U(1) twists are removable by sitewise phase translation",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/GaugeRooting.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
