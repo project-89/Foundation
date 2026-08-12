@@ -1,0 +1,26 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T05:20:19.099672Z",
+  "branch": "codex/canonical-organism-timing-v1-3",
+  "commit": "945a87f62d73aade03cbfe26a89e913221122f5c",
+  "content_sha256": "9c1cedb974804b77bb7162aa1623c5735752089a7f8d97038ab4682a1b42ab04",
+  "id": "20260812T052019Z-LM-CORE-RIG-decision-9c1cedb97480",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "945a87f62d73aade03cbfe26a89e913221122f5c",
+    "claim_id": "20260812T050836Z-LMWORK-0036-136fd692",
+    "context_sha256": "eb8a9e927e529d962ee0b7b464843b0af4ee777048b9bb19536c607d4a2b5f86",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "timing-v13-author-20260812",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "author",
+    "session": "20260812T050745Z-claude-fable-e9d1659d",
+    "summary": "Hostile preflight confirmed the local three-C1 latency arithmetic but found the full Nursery transaction non-total under the unchanged architecture. Advancing three C1 occurrences crosses required C5 phases without any declared idle/non-Act WORLD disposition; v1.2 receipts do not bind independent per-clock occurrence identities; LEARNING parameter deltas fan out to multiple enabled owners while BODY-only application cannot prove total drain; and checkpoint/restart cannot be lawful until every owner application and exact next-clock cursor are closed. These findings trigger LMWORK-0036 stop conditions because additional scheduler, receipt, and fan-out architecture/interface design is necessary. No protocol, architecture, interface, implementation, experiment, evidence, or credit artifact was committed.",
+    "work_id": "LMWORK-0036",
+    "worker_status": "blocked"
+  },
+  "schema_version": 1
+}
