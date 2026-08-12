@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-12T06:08:40.995243Z",
+  "branch": "codex/lm-mcp-dependency-repair-v1",
+  "commit": "fcfcf4ba554aa0cf1281047d79fce219b88b4308",
+  "content_sha256": "7980185738eb734f70c2aefc8e87ce1d5fa0efe7ce1deb01dfe65692d4a5e7ad",
+  "id": "20260812T060840Z-LM-CORE-RIG-handoff-7980185738eb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Open a replacement builder session with the exact full LMWORK-0033 declared scope, claim it, and release paused so it becomes structurally non-launchable."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260812T060719Z-codex-retention-builder-v1-4-b34b4669",
+    "status": "failed",
+    "summary": "Lease was too narrow to claim LMWORK-0033 because its declared worker scope includes command-center, tests, control-plane, and CI paths. No work claim, registry mutation, or event beyond this handoff occurred.",
+    "validation": [
+      "lm-claim failed closed before mutation: session had no lease covering experiments/lm_core/command_center."
+    ]
+  },
+  "schema_version": 1
+}
