@@ -1,0 +1,26 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T01:42:51.293567Z",
+  "branch": "codex/nonreciprocal-split-2026-08-12",
+  "commit": "ebf4c75cfea586b6c57934673b5db796aa5f0acb",
+  "content_sha256": "40e72bfea003a52ea2b50ff205f2fdf8e81520acac9ae5dbb202ffa0f8b85870",
+  "id": "20260812T014251Z-LM-CORE-RIG-decision-40e72bfea003",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "ebf4c75cfea586b6c57934673b5db796aa5f0acb",
+    "claim_id": "20260812T014157Z-LMFORMAL-0007-a60fbffb",
+    "context_sha256": "0c84f964bad2668ac465d32c27614e3ef3e039e6dd08ff9e08e9e9d6aaf787dc",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmformal0007-nonreciprocal-split-submit-20260812",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "author",
+    "session": "20260812T013422Z-claude-fable-1216fca3",
+    "summary": "Source-only candidate ebf4c75cfea586b6c57934673b5db796aa5f0acb proves the exact direct-flow decomposition with mechanically exposed -1/2 coefficient and antisymmetric residual. Six new theorems compile directly; all six use exactly propext, Classical.choice, Quot.sound. Sign, -1/3 coefficient, sym/antisym placement, and finite-witness mutations each fail. Two-site witness passes. Strict/views pass. Candidate sealed as e6038bb87824db969216a431c0851187112430b629b51486a13543f2fbe8f681; independent checker image is not installed, so seal is creditless and fresh formal review remains required. No Foundation.lean/registry/science/routing/rung integration.",
+    "work_id": "LMFORMAL-0007",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
