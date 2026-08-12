@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T15:12:44.984939Z",
+  "branch": "codex/lmformal-0011-fiedler-2026-08-12",
+  "commit": "b2bb2079d8acea6e8c1d7afccf832adeaf1ce5e8",
+  "content_sha256": "5d20278d27ba8ac47f7454a173ca65a4cebda46dfb98bf48e81836811feb207a",
+  "id": "20260812T151244Z-LM-CORE-RIG-handoff-5d20278d27ba",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M generated/living_mind_inventory.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit this source event alone, then regenerate and commit only deterministic views from the now-committed source snapshot; run currentness and CI gates."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T151059Z-codex-sol-b2a959b8",
+    "status": "complete",
+    "summary": "Sealing session for deterministic generated-view reconciliation after the reviewed formal integration. No source, registry, work-state, claim, packet, architecture, science, or credit mutation occurs.",
+    "validation": [
+      "The only pre-handoff derived drift is generated/living_mind_inventory.json, whose source snapshot correctly advances across committed program events."
+    ]
+  },
+  "schema_version": 1
+}
