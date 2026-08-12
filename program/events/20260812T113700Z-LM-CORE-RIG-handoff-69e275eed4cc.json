@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T11:37:00.639143Z",
+  "branch": "codex/lmformal-0009-pas-2026-08-12",
+  "commit": "1b7365f70172ef02953a1f725a6c1d7d5d96b40e",
+  "content_sha256": "69e275eed4ccc6a33ac5d63932d0d1a45f7168370677211b4832ba17c0f4f56a",
+  "id": "20260812T113700Z-LM-CORE-RIG-handoff-69e275eed4cc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run exact current checks, full CI, and the fresh branch audit; advance main only on PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T113652Z-codex-sol-1b114578",
+    "status": "complete",
+    "summary": "Post-commit seal for the reviewed PAS junction. The formal-map output bytes were committed after their first render, which changed the inventory-visible Git blob identities and correctly made generated/living_mind_inventory.json stale. This seal renders from the committed 290-declaration map and includes this handoff prospectively; no source, registry, work-state, evidence, or credit changes.",
+    "validation": [
+      "Formal map remains current at 290 declarations and zero inferred rung mappings; strict program truth valid; correction is generated views plus this session-owned handoff only."
+    ]
+  },
+  "schema_version": 1
+}
