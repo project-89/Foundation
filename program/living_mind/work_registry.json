@@ -3123,6 +3123,316 @@
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A design-only v1.2 successor can preserve the grounded-symbol v1 scientific task while replacing the invalid invertible N2 control with one organism-facing byte-identical fixed-payload intervention and preserving the exact N4 fair-bit law."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0017"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-BINDING-JOINT",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-ROUTING-DIRECTIONAL",
+          "LM-SEPARATION-SEMANTIC",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0018",
+          "LMEV-0026",
+          "LMEV-0028",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0068"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.groundedSymbol_abstraction_descends",
+            "justification": "The generic formal contract states conditional consequences only; the experiment must still establish the premises without envelope or provenance leakage.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "AGENCY",
+          "BINDING",
+          "LEARNING",
+          "SEPARATION",
+          "WIRE",
+          "WORLD"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The amendment builds, runs, demonstrates, validates, integrates, promotes, or grants credit to a grounded symbol, language mechanism, causal agent, or Living Mind rung.",
+        "The v1 task, intervention, score-item order, other controls, verdict precedence, or earned sentence may change.",
+        "N2 may expose any live item identity, provenance, digest, framing, length, or per-item envelope difference to the organism-facing boundary.",
+        "Any runner, seed, nonce, implementation, pilot, result, model, command, or scientific execution may be materialized."
+      ],
+      "handoff_requirements": [
+        "Preserve the v1 and v1.1 artifacts and both FATAL reviews byte-for-byte; author exactly one v1.2 amendment with a semantic-diff inventory limited to N2 and the already-approved N4 law.",
+        "Freeze N2 as one canonical structural envelope E and one fixed replacement payload R generated without access to any live item payload; reassemble one organism-facing template once and substitute that exact byte string for all 32 items.",
+        "Bind the domain string, canonical envelope bytes, SHA-256 envelope digest, payload length, zero-based position encoding, and replacement-byte derivation exactly; keep item IDs, provenance, digests, and evaluator metadata outside the organism boundary.",
+        "Retain N4's exact uniformly sampled 32-bit independent fair-action vector, raw-draw replay, no retry, and exact one-sided Binomial threshold unchanged.",
+        "Obtain a genuinely fresh diff-focused preregistration review before any implementation work item, registered command, or execution exists."
+      ],
+      "id": "LMWORK-0029",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BINDING",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "LANGUAGE:GROUNDED_SYMBOL:MINIMAL_CAUSAL_CORE_PREREG:FIXED_PAYLOAD_NULL_V1_2",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1.md",
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_1.md",
+        "experiments/lm_core/reviews/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_REVIEW_2026-08-11.md",
+        "experiments/lm_core/reviews/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_1_REVIEW_2026-08-11.md",
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "Foundation/Rung0_Substrate/GroundedSymbolContract.lean",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any predecessor artifact or FATAL review byte differs from canonical main.",
+        "The amendment changes anything beyond N2's fixed-payload organism boundary and the unchanged N4 law already accepted in the v1.1 review.",
+        "The organism-facing N2 bytes vary across items or any target-bearing metadata remains visible at that boundary.",
+        "Any implementation, runner, command, pilot, scoring draw, result, or scientific execution is created."
+      ],
+      "target_slots": [
+        "LMADAPTER-AGENCY",
+        "LMADAPTER-BINDING",
+        "LMADAPTER-LEARNING",
+        "LMADAPTER-SEPARATION",
+        "LMADAPTER-WIRE",
+        "LMADAPTER-WORLD"
+      ],
+      "title": "Repair grounded-symbol N2 with a fixed organism-facing payload v1.2",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_2.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "For every finite coupling K and phase state, the directly postulated directed phase flow decomposes exactly into minus one half of the Kuramoto energy gradient plus the direct flow generated by the antisymmetric part of K."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMFORMAL-0003"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0018",
+          "LMEV-0040"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.directNonreciprocalFlow_no_scalarPotential",
+            "justification": "The existing theorem obstructs one global scalar potential but explicitly leaves a gradient-plus-current decomposition open.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.kuramotoGrad_eq_symPart",
+            "justification": "The existing energy gradient sees exactly the symmetric coupling component used by the proposed decomposition.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The antisymmetric residual is stable, bounded, useful, routing-capable, EP-legal, non-settling, or capable of work merely because the algebraic split exists.",
+        "The split supplies a Lyapunov function for the full direct flow or proves convergence, recurrence, memory, learning, agency, or any Living Mind rung.",
+        "A sign or factor convention may be hidden in prose; the theorem statement and proof must expose the exact minus one-half coefficient.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Extend only Foundation/Rung0_Substrate/NonreciprocalFlow.lean with the exact pointwise/vector decomposition and honest NodeMeta records; do not integrate Foundation.lean or generated/registry.yaml in this work item.",
+        "Prove the identity from the definitions of directNonreciprocalFlow, symPart, antisymPart, coupling_split, and kuramotoGrad; make coordinate orientation, sign, and factor two mechanically visible.",
+        "Compile the file directly, report #print axioms for each new theorem, and mutation-check the sign, one-half coefficient, symmetric/antisymmetric placement, and at least one explicit finite witness.",
+        "Grant no scientific, adapter, routing, integration, or rung credit; submit to a genuinely fresh formal referee."
+      ],
+      "id": "LMFORMAL-0007",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:DIRECT_NONRECIPROCAL_FLOW:GRADIENT_CURRENT_SPLIT:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "Foundation/Rung0_Substrate/Cancellation.lean",
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "generated/registry.yaml",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The identity cannot be stated with the exact direct-flow and Kuramoto-gradient definitions already on main.",
+        "The proof assumes the desired decomposition, silently symmetrizes the direct field, or loses the antisymmetric residual.",
+        "A finite witness contradicts the stated sign or coefficient.",
+        "Compilation, axiom audit, or a load-bearing mutation fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Decompose direct nonreciprocal flow into gradient and directed current",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "A design-only canonical-organism build contract can map the reviewed Nursery Growth Gate onto one lm_core state transition, one feature-flagged organ profile, exact owned-state partitions, causal ports, controls, and a staged implementation order without asserting that any missing mechanism works."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014",
+        "LMWORK-0016"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-ARCHIVE-REPLAY",
+          "LM-BODY-RECIPROCAL",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-RETENTION-CRITICAL",
+          "LM-TEMPORAL-CREDIT",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0006",
+          "LMEV-0008",
+          "LMEV-0046",
+          "LMEV-0048",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0052",
+          "LMEV-0068"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "AGENCY",
+          "ARCHIVE",
+          "BODY",
+          "LEARNING",
+          "RETENTION",
+          "TEMPORAL",
+          "WORLD"
+        ],
+        "rung_ids": [
+          "AGENCY-3",
+          "ARCHIVE-3",
+          "LEARNING-3",
+          "RETENTION-2",
+          "RETENTION-3",
+          "TEMPORAL-2",
+          "WORLD-1",
+          "WORLD-2"
+        ]
+      },
+      "forbidden_claims": [
+        "The build contract demonstrates, validates, integrates, or grants credit to growth, memory, learning, revision, transfer, language, thought, agency, or any organ or rung.",
+        "A disputed historical positive may be treated as implemented capability, or an open mechanism may be hidden behind a generic adapter flag.",
+        "Different arms, learners, checkpoints, or rigs may be composed narratively as one organism.",
+        "Any runner, implementation, seed, pilot, result, or scientific execution may be created by this design item."
+      ],
+      "handoff_requirements": [
+        "Define one canonical organism state transition and immutable organism identity spanning BODY, learning, carriers, clocks, world interaction, archive, and agency; map every mutable byte to one owner and persistence class.",
+        "Define one feature flag per mechanism and require deterministic unit, pairwise seam, ablation, restart, and forged-lineage tests before any integrated Nursery run.",
+        "Crosswalk every enabled mechanism to exact Lean declarations, evidence records, implementation status, known scars, and the Nursery operation it serves; unresolved items remain explicit blockers or measured nulls.",
+        "Freeze a staged build order that begins with the smallest complete adaptation-learning-retention loop, then adds cumulative learning, revision, transfer, thought pressure, non-abelian sequence state, and only later the removable language interface.",
+        "Obtain a fresh architecture review before creating any implementation work item or registered scientific command."
+      ],
+      "id": "LMWORK-0030",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMRUNG-LEARNING-3",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "INTEGRATION:CANONICAL_ORGANISM:BUILD_CONTRACT_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "docs/HERMES_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md",
+        "experiments/lm_core/README.md",
+        "experiments/lm_core/STATUS.md",
+        "experiments/lm_core/mechanisms.json",
+        "experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md",
+        "program/architecture/living_mind.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "generated/living_mind_status.md",
+        "generated/living_mind_inventory.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The contract duplicates the Nursery preregistration instead of defining the executable organism and staged implementation boundary beneath it.",
+        "Any mutable state, cache, random stream, carrier, reader, action, outcome, or evaluator channel lacks an owner, persistence class, causal parent rule, and ablation flag.",
+        "Historical evidence is summarized without its current ledger status, review tier, correction, or negative boundary.",
+        "The design assumes a mechanism works because a Lean theorem or separate development rig exists, or creates any implementation or scientific number."
+      ],
+      "target_slots": [
+        "LMRUNG-AGENCY-3",
+        "LMRUNG-ARCHIVE-3",
+        "LMRUNG-LEARNING-3",
+        "LMRUNG-RETENTION-2",
+        "LMRUNG-RETENTION-3",
+        "LMRUNG-TEMPORAL-2",
+        "LMRUNG-WORLD-1",
+        "LMRUNG-WORLD-2"
+      ],
+      "title": "Define the canonical Living Mind organism build contract v1",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
