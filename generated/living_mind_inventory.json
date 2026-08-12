@@ -3261,6 +3261,16 @@
       "path": "program/events/20260812T025719Z-LM-CORE-RIG-handoff-475cbedae9aa.json"
     },
     {
+      "id": "20260812T030358Z-LM-CORE-RIG-decision-56fc7b88e108",
+      "kind": "decision",
+      "path": "program/events/20260812T030358Z-LM-CORE-RIG-decision-56fc7b88e108.json"
+    },
+    {
+      "id": "20260812T030411Z-LM-CORE-RIG-handoff-bb48dd3eb5e9",
+      "kind": "handoff",
+      "path": "program/events/20260812T030411Z-LM-CORE-RIG-handoff-bb48dd3eb5e9.json"
+    },
+    {
       "id": "20260812T030842Z-LM-CORE-RIG-decision-d5fb166d06c1",
       "kind": "decision",
       "path": "program/events/20260812T030842Z-LM-CORE-RIG-decision-d5fb166d06c1.json"
@@ -3281,6 +3291,31 @@
       "path": "program/events/20260812T031544Z-LM-CORE-RIG-handoff-a94a82c854e1.json"
     },
     {
+      "id": "20260812T032126Z-LM-CORE-RIG-referee-dd0d024004aa",
+      "kind": "referee",
+      "path": "program/events/20260812T032126Z-LM-CORE-RIG-referee-dd0d024004aa.json"
+    },
+    {
+      "id": "20260812T032152Z-LM-CORE-RIG-handoff-99eddaad8ef0",
+      "kind": "handoff",
+      "path": "program/events/20260812T032152Z-LM-CORE-RIG-handoff-99eddaad8ef0.json"
+    },
+    {
+      "id": "20260812T033604Z-LM-CORE-RIG-handoff-9193925a511b",
+      "kind": "handoff",
+      "path": "program/events/20260812T033604Z-LM-CORE-RIG-handoff-9193925a511b.json"
+    },
+    {
+      "id": "20260812T034531Z-LM-CORE-RIG-decision-eb9ebfc1175b",
+      "kind": "decision",
+      "path": "program/events/20260812T034531Z-LM-CORE-RIG-decision-eb9ebfc1175b.json"
+    },
+    {
+      "id": "20260812T034559Z-LM-CORE-RIG-handoff-fa9c71ff28c5",
+      "kind": "handoff",
+      "path": "program/events/20260812T034559Z-LM-CORE-RIG-handoff-fa9c71ff28c5.json"
+    },
+    {
       "id": "20260812T035149Z-LM-CORE-RIG-handoff-b78bf8d7e43d",
       "kind": "handoff",
       "path": "program/events/20260812T035149Z-LM-CORE-RIG-handoff-b78bf8d7e43d.json"
@@ -3289,6 +3324,46 @@
       "id": "20260812T035243Z-LM-CORE-RIG-handoff-e32ac8173f54",
       "kind": "handoff",
       "path": "program/events/20260812T035243Z-LM-CORE-RIG-handoff-e32ac8173f54.json"
+    },
+    {
+      "id": "20260812T040347Z-LM-CORE-RIG-handoff-ab82ea8af024",
+      "kind": "handoff",
+      "path": "program/events/20260812T040347Z-LM-CORE-RIG-handoff-ab82ea8af024.json"
+    },
+    {
+      "id": "20260812T040834Z-LM-CORE-RIG-referee-25ef23490357",
+      "kind": "referee",
+      "path": "program/events/20260812T040834Z-LM-CORE-RIG-referee-25ef23490357.json"
+    },
+    {
+      "id": "20260812T040938Z-LM-CORE-RIG-handoff-21857f2f096c",
+      "kind": "handoff",
+      "path": "program/events/20260812T040938Z-LM-CORE-RIG-handoff-21857f2f096c.json"
+    },
+    {
+      "id": "20260812T041211Z-LM-CORE-RIG-decision-ff9d107eb3ae",
+      "kind": "decision",
+      "path": "program/events/20260812T041211Z-LM-CORE-RIG-decision-ff9d107eb3ae.json"
+    },
+    {
+      "id": "20260812T041236Z-LM-CORE-RIG-handoff-0b4e5cf4636c",
+      "kind": "handoff",
+      "path": "program/events/20260812T041236Z-LM-CORE-RIG-handoff-0b4e5cf4636c.json"
+    },
+    {
+      "id": "20260812T041449Z-LM-CORE-RIG-decision-b664cd0db811",
+      "kind": "decision",
+      "path": "program/events/20260812T041449Z-LM-CORE-RIG-decision-b664cd0db811.json"
+    },
+    {
+      "id": "20260812T041537Z-LM-CORE-RIG-handoff-b47d09e447d6",
+      "kind": "handoff",
+      "path": "program/events/20260812T041537Z-LM-CORE-RIG-handoff-b47d09e447d6.json"
+    },
+    {
+      "id": "20260812T041716Z-LM-CORE-RIG-handoff-418123b34984",
+      "kind": "handoff",
+      "path": "program/events/20260812T041716Z-LM-CORE-RIG-handoff-418123b34984.json"
     }
   ],
   "evidence": {
@@ -11259,6 +11334,149 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 289,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "9c8819aa5f160dc08ce073ca0b2df4fc1d4084dd",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/__init__.py",
+      "sha256": "09639b0c0eb5644902d0b72fa402a719ca4d523b973e6a7b56494c26abbc77a3",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 4166,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "c03b7459bedafe594ea39988b2748646599882b6",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/candidate_model.py",
+      "sha256": "6573b345faac6789ee7a7a75eba2108f24dcd93732a0e092bdc3f6884fa0516f",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1475,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "0b9dcbd7c58d6ecc3ab60c65665f41e2a6485eb0",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/candidate_worker.py",
+      "sha256": "010ecb7816a0fcfb124f0bac47aa1c7a744a1bf2db770b3891b336c871e12745",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 4110,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "ed9a0544080534fddc5c00bbb7220d05717231ef",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/controls.py",
+      "sha256": "e20200804a4c94c50e6dc86c6514cbcdffd9cb669efb5ce14f0c0ae4eeb9e962",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 7349,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "f294602a68d6b0ed31bb58407643d41c2fd2bd0c",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/coordinator.py",
+      "sha256": "369565753d7d254e5fed33f0638b159934b1fbd722b21a65aca789488158a0ca",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 2614,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "8f5fb2e3120818c3c076fed973c3342a4b799fb4",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/manifest.py",
+      "sha256": "dc33324b5572b6ceadf1aabe05cbf24b6bdc2c0a8090072281733212fab81afb",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 2192,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "fb29bec9b1741c9de2cadd379040179cadc184d6",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/private_world.py",
+      "sha256": "34929f556f6152c753874497ae3045423534119738224494d3ba3b4b46957d41",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 9115,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "3c0a36e3cd7c98f4cc32fa5fce941bb612f3b76e",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/public_contract.py",
+      "sha256": "d08e859f32c59cf546cdd1a11151f6a0a6824e65c8653d17baf0fd49c29f755b",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 6698,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "3977069e66d718dc57742bffa6a9ebb6d4570b56",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/qualification.py",
+      "sha256": "c4a87c109f4b28c1baa289ec0673bf94a22593386b60837890f0d1378bc11c5f",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 8312,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "9c41864d7fd587e419c64e1d5627c786cc7ce8d8",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/replay.py",
+      "sha256": "310554c59855a8b8dc84aea350d1d3ca48a1229adcad7611d177b4c461380070",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 43,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "0ca27841b818802a2fbe0b28f634de5e43ab26ef",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/tests/__init__.py",
+      "sha256": "c02deb756e4be8a746909848d7de104983508d589b3d3547b0b66c60f48a5b7e",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 8839,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "129ad9847081c512f3c8284a3c911a8bb733de6b",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/tests/test_grounded_symbol.py",
+      "sha256": "f5256938f1d51bd0467da70d714c281e986b315094aa8686ba63bd0a2ff3bd9f",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 6445,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "46e445a9792b822bd6c0029d147cc446ca1a79a0",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/grounded_symbol/trace.py",
+      "sha256": "cd3b8b120146a4f1af27c09c463168fcdd1e5c5400cc9ace32f76132d29b569f",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 6349,
       "categories": [
         "lm_core",
@@ -11305,6 +11523,17 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 4618,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "0c3262b8ae81b543d8a543c8f6a82a5a5bab1db1",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/manifests/grounded_symbol_v1_2/manifest.json",
+      "sha256": "29a1e1b4aec1d735d3000d156b305d0272b0266386fafb8d16e91e48d743178d",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 17991,
       "categories": [
         "authority",
@@ -11336,6 +11565,17 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_1.md",
       "sha256": "3b62a725b926738c9ef2b93e540c6d6043eee17ed19719715cdfcfb0a5dac739",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 13353,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "11442fd13230acacbd61cdf7d3f63571f680c6b5",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_2.md",
+      "sha256": "dc34ce0d63e8c1132d7b85ffce0686d17338240b1d074869745f7898b56b5ed6",
       "tracked_at_head": true
     },
     {
@@ -11548,6 +11788,17 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 6998,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "251007e88f4e69452c2d1be501e93ccc63bc0dcd",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/reviews/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_2_REVIEW_2026-08-12.md",
+      "sha256": "1bb1cb476c30288f17f57efcd4b7510dc94a512e396cb140665b85e168a059a4",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 11690,
       "categories": [
         "lm_core"
@@ -11644,6 +11895,17 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/reviews/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_REVIEW_2026-08-11.md",
       "sha256": "323097f3a8aa12b0800c03ab5cb79797de5879ec646fe01450f48c45a0636834",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 19251,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "d887181f78e5f3c1b5d9fb0685c428be9e139016",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/reviews/GROUNDED_SYMBOL_V1_2_IMPLEMENTATION_SOFTWARE_REFEREE_2026-08-12.md",
+      "sha256": "500661dbcf831ed4bfb3a386a03ba7569563b836ab439ee6f9227403da06383b",
       "tracked_at_head": true
     },
     {
@@ -17451,6 +17713,26 @@
         "event"
       ],
       "content_identity": "validated_content_addressed_event",
+      "content_sha256": "56fc7b88e108c0e1180735d27ae64df6203c67e686d2dcb4bbce6c112735fe13",
+      "event_id": "20260812T030358Z-LM-CORE-RIG-decision-56fc7b88e108",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T030358Z-LM-CORE-RIG-decision-56fc7b88e108.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "bb48dd3eb5e96a7772aecbae89799007adda0dce20059d6ec416d710e20c2c59",
+      "event_id": "20260812T030411Z-LM-CORE-RIG-handoff-bb48dd3eb5e9",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T030411Z-LM-CORE-RIG-handoff-bb48dd3eb5e9.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
       "content_sha256": "d5fb166d06c1070cc857bc5d53d28cad7561ef3958a0f122cc0ff420dc9b6abd",
       "event_id": "20260812T030842Z-LM-CORE-RIG-decision-d5fb166d06c1",
       "ledger_record_ids": [],
@@ -17491,6 +17773,56 @@
         "event"
       ],
       "content_identity": "validated_content_addressed_event",
+      "content_sha256": "dd0d024004aa4fe109ff8673a2e2bd5a867df61744160ae65558658cb52d6cfd",
+      "event_id": "20260812T032126Z-LM-CORE-RIG-referee-dd0d024004aa",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T032126Z-LM-CORE-RIG-referee-dd0d024004aa.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "99eddaad8ef0cd10931a3dcb51da53988c21d628b8e62e381ac819f07ea86190",
+      "event_id": "20260812T032152Z-LM-CORE-RIG-handoff-99eddaad8ef0",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T032152Z-LM-CORE-RIG-handoff-99eddaad8ef0.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "9193925a511bd5881056a3d33528400956c809117b9ca20d6ddd3d6067cf222d",
+      "event_id": "20260812T033604Z-LM-CORE-RIG-handoff-9193925a511b",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T033604Z-LM-CORE-RIG-handoff-9193925a511b.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "eb9ebfc1175b0200bc89d07afcb7f1ab652c38acfecaa1a43ca74944a9c743c3",
+      "event_id": "20260812T034531Z-LM-CORE-RIG-decision-eb9ebfc1175b",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T034531Z-LM-CORE-RIG-decision-eb9ebfc1175b.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "fa9c71ff28c54b6113eb2372800a9918acfd6d5584ad0b8b904cbed8d18a89cc",
+      "event_id": "20260812T034559Z-LM-CORE-RIG-handoff-fa9c71ff28c5",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T034559Z-LM-CORE-RIG-handoff-fa9c71ff28c5.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
       "content_sha256": "b78bf8d7e43d9f8ec4dc779d791a59191cec884d7be7632011a9edb53baabe9a",
       "event_id": "20260812T035149Z-LM-CORE-RIG-handoff-b78bf8d7e43d",
       "ledger_record_ids": [],
@@ -17505,6 +17837,86 @@
       "event_id": "20260812T035243Z-LM-CORE-RIG-handoff-e32ac8173f54",
       "ledger_record_ids": [],
       "path": "program/events/20260812T035243Z-LM-CORE-RIG-handoff-e32ac8173f54.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "ab82ea8af024d28c20e1671ca032071740f64f09c0f54a9d40c63fee2a7ae1e5",
+      "event_id": "20260812T040347Z-LM-CORE-RIG-handoff-ab82ea8af024",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T040347Z-LM-CORE-RIG-handoff-ab82ea8af024.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "25ef23490357cc00748220d63b0466bc03d2989258404a9997016e815ff38aea",
+      "event_id": "20260812T040834Z-LM-CORE-RIG-referee-25ef23490357",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T040834Z-LM-CORE-RIG-referee-25ef23490357.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "21857f2f096c2efef6928b434783eab2c530389eb5f8252d0dd2555c32209c63",
+      "event_id": "20260812T040938Z-LM-CORE-RIG-handoff-21857f2f096c",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T040938Z-LM-CORE-RIG-handoff-21857f2f096c.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "ff9d107eb3ae2f293cdc351043fdb9d931cfbe9c668d09b068e0f30344ec3ad9",
+      "event_id": "20260812T041211Z-LM-CORE-RIG-decision-ff9d107eb3ae",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T041211Z-LM-CORE-RIG-decision-ff9d107eb3ae.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "0b4e5cf4636ccddb5373aa59b898b0c3c4c9a3563e988533250125212086d437",
+      "event_id": "20260812T041236Z-LM-CORE-RIG-handoff-0b4e5cf4636c",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T041236Z-LM-CORE-RIG-handoff-0b4e5cf4636c.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "b664cd0db811dc524b9b91d41684d0d81e7f9d6dfbfc47d0790701ca57d26bca",
+      "event_id": "20260812T041449Z-LM-CORE-RIG-decision-b664cd0db811",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T041449Z-LM-CORE-RIG-decision-b664cd0db811.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "b47d09e447d6c6b613a2bb473e638970352bc22c699ec69d59060be0a6075205",
+      "event_id": "20260812T041537Z-LM-CORE-RIG-handoff-b47d09e447d6",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T041537Z-LM-CORE-RIG-handoff-b47d09e447d6.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "418123b34984149cdf6c703e21f3fa48d364240e84063671658f0bc5df28f234",
+      "event_id": "20260812T041716Z-LM-CORE-RIG-handoff-418123b34984",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T041716Z-LM-CORE-RIG-handoff-418123b34984.json"
     },
     {
       "bytes": 1050005,
@@ -51765,14 +52177,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 197843,
+      "bytes": 197848,
       "categories": [
         "authority"
       ],
-      "git_blob_oid": "bc97027f115e079781e16a81b359b07fb0887480",
+      "git_blob_oid": "e7e66945250265f87ad9971d40bc934a49df6505",
       "ledger_record_ids": [],
       "path": "program/living_mind/work_registry.json",
-      "sha256": "a87f7cb47a47413fd21f1886da62c48b2091aa44376fff783df5e7ca9f6cedc6",
+      "sha256": "808c33e4f34e48c553373a99ed771699f84514f50f9fcfc0e0674c2e71ee6edd",
       "tracked_at_head": true
     },
     {
@@ -54212,7 +54624,7 @@
       "total_slots": 72
     },
     "id": "LM-WORK-SLOTS",
-    "projection_sha256": "fe6d0bce1800299ea5429845c10192a23055b2aed14c513d870dc8fad25c6dbc",
+    "projection_sha256": "26c4b8dd3257b1dfcbc76ac38c39a8bd2f611f4cd1a9091db490dc33d3113b2b",
     "scheduler": {
       "active_work_ids": [],
       "authority": "projection_only_no_dispatch_no_credit",
@@ -54223,45 +54635,15 @@
             "./foundationctl",
             "lm-context",
             "--work",
-            "LMWORK-0032",
+            "LMWORK-0033",
             "--json"
           ],
-          "context_command_sha256": "8893e80eedb048e86ecffb5ddb7e4eb6a74e6ae5e2ac26781dd275f9f757523e",
+          "context_command_sha256": "1871b1a056153e2037e2b129e52c0ea61a7b2abeaf3b4c7216b7fa77db5410c7",
           "dependency_state": "satisfied",
           "priority": "P0",
           "provider_class": "infrastructure",
           "resource_class": "infrastructure",
-          "work_id": "LMWORK-0032"
-        },
-        {
-          "context_command": [
-            "./foundationctl",
-            "lm-context",
-            "--work",
-            "LMWORK-0034",
-            "--json"
-          ],
-          "context_command_sha256": "c3f15f5198b26fb2a6d4ee79d7d529371df25933de5178b8cb00370e47a5dbda",
-          "dependency_state": "satisfied",
-          "priority": "P0",
-          "provider_class": "infrastructure",
-          "resource_class": "design",
-          "work_id": "LMWORK-0034"
-        },
-        {
-          "context_command": [
-            "./foundationctl",
-            "lm-context",
-            "--work",
-            "LMWORK-0035",
-            "--json"
-          ],
-          "context_command_sha256": "931cafd1a4ad68b4a65816a72819b9cb6f7e9756082609d7f6f18055ef6fa3f6",
-          "dependency_state": "satisfied",
-          "priority": "P0",
-          "provider_class": "infrastructure",
-          "resource_class": "design",
-          "work_id": "LMWORK-0035"
+          "work_id": "LMWORK-0033"
         }
       ],
       "occupancy": {
@@ -54269,8 +54651,8 @@
           "experiment": {
             "active": 0,
             "capacity": 3,
-            "planned": 2,
-            "remaining": 1
+            "planned": 0,
+            "remaining": 3
           },
           "formalization": {
             "active": 0,
@@ -54294,15 +54676,15 @@
         "global": {
           "active": 0,
           "capacity": 8,
-          "planned": 3,
-          "remaining": 5
+          "planned": 1,
+          "remaining": 7
         },
         "resource_classes": {
           "design": {
             "active_units": 0,
             "capacity": 4,
-            "planned_units": 2,
-            "remaining_units": 2
+            "planned_units": 0,
+            "remaining_units": 4
           },
           "experiment_heavy": {
             "active_units": 0,
@@ -54348,8 +54730,8 @@
           }
         }
       },
-      "plan_sha256": "3f6ae2055d019b2f098b9c8222af96aa4ee4dead248c62064ce5148708cc41ca",
-      "registry_sha256": "46158104a6b2d9599f56388316a69b06c04ad369a79dbe631253af959c222266",
+      "plan_sha256": "a02d4eb3dc4348acab03e17844c286f2954b64bcee0afa34dbe6b045036a3b69",
+      "registry_sha256": "ebfb535cd8cb4abe274d1dc69b7452f16456736787ca2b4addfbb6ac2cce8670",
       "schema_version": 1,
       "work": [
         {
@@ -54944,10 +55326,10 @@
           "incomplete_dependency_ids": [],
           "priority": "P0",
           "provider_class": "infrastructure",
-          "queue_state": "ready",
-          "readiness": "ready",
+          "queue_state": "blocked",
+          "readiness": "blocked",
           "readiness_reasons": [
-            "all_registered_scheduler_gates_satisfied"
+            "queue_state_blocked"
           ],
           "resource_class": "infrastructure",
           "work_id": "LMWORK-0032"
@@ -54960,9 +55342,9 @@
           "priority": "P0",
           "provider_class": "infrastructure",
           "queue_state": "ready",
-          "readiness": "queued_capacity",
+          "readiness": "ready",
           "readiness_reasons": [
-            "resource_class_limit"
+            "all_registered_scheduler_gates_satisfied"
           ],
           "resource_class": "infrastructure",
           "work_id": "LMWORK-0033"
@@ -54975,9 +55357,9 @@
           "priority": "P0",
           "provider_class": "infrastructure",
           "queue_state": "ready",
-          "readiness": "ready",
+          "readiness": "queued_capacity",
           "readiness_reasons": [
-            "all_registered_scheduler_gates_satisfied"
+            "concurrency_group_limit"
           ],
           "resource_class": "design",
           "work_id": "LMWORK-0034"
@@ -54989,17 +55371,17 @@
           "incomplete_dependency_ids": [],
           "priority": "P0",
           "provider_class": "infrastructure",
-          "queue_state": "ready",
-          "readiness": "ready",
+          "queue_state": "complete",
+          "readiness": "complete",
           "readiness_reasons": [
-            "all_registered_scheduler_gates_satisfied"
+            "work_complete_no_slot_or_scientific_credit"
           ],
           "resource_class": "design",
           "work_id": "LMWORK-0035"
         }
       ]
     },
-    "scheduler_plan_sha256": "3f6ae2055d019b2f098b9c8222af96aa4ee4dead248c62064ce5148708cc41ca",
+    "scheduler_plan_sha256": "a02d4eb3dc4348acab03e17844c286f2954b64bcee0afa34dbe6b045036a3b69",
     "schema_version": 1,
     "slots": [
       {
@@ -55103,9 +55485,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "AGENCY",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "rung",
         "target_id": "AGENCY-3"
@@ -55310,9 +55692,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "ARCHIVE",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "rung",
         "target_id": "ARCHIVE-3"
@@ -55904,9 +56286,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "LEARNING",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "rung",
         "target_id": "LEARNING-3"
@@ -56327,9 +56709,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "RETENTION",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "rung",
         "target_id": "RETENTION-2"
@@ -56361,9 +56743,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "RETENTION",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "rung",
         "target_id": "RETENTION-3"
@@ -56526,9 +56908,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "TEMPORAL",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "rung",
         "target_id": "TEMPORAL-2"
@@ -56804,9 +57186,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "WORLD",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "rung",
         "target_id": "WORLD-1"
@@ -56836,9 +57218,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "WORLD",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "rung",
         "target_id": "WORLD-2"
@@ -56882,9 +57264,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "AGENCY",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "adapter",
         "target_id": "AGENCY"
@@ -57009,9 +57391,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "BINDING",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "adapter",
         "target_id": "BINDING"
@@ -57224,9 +57606,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "LEARNING",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "adapter",
         "target_id": "LEARNING"
@@ -57468,9 +57850,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "SEPARATION",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "adapter",
         "target_id": "SEPARATION"
@@ -57620,9 +58002,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "WIRE",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "adapter",
         "target_id": "WIRE"
@@ -57656,9 +58038,9 @@
         },
         "needs_scoping_reasons": [],
         "organ_id": "WORLD",
-        "readiness": "ready",
+        "readiness": "blocked",
         "readiness_reasons": [
-          "at_least_one_concrete_work_item_is_scheduler_ready"
+          "registered_work_is_blocked_by_machine_state"
         ],
         "slot_kind": "adapter",
         "target_id": "WORLD"
