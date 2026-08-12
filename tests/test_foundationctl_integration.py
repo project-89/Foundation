@@ -432,7 +432,10 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                 lm_status_path.read_text(encoding="utf-8"),
                 original_lm_status,
             )
-            self.assertEqual(
+            # A new durable event is a real formal-frontier authority input.
+            # The Living Mind inventory must therefore advance; only generated
+            # or test-only commits are projection-neutral.
+            self.assertNotEqual(
                 lm_inventory_path.read_text(encoding="utf-8"),
                 original_lm_inventory,
             )
@@ -450,6 +453,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
                     rendered_event,
                     "generated/program_status.md",
                     "generated/program_graph.json",
+                    "generated/living_mind_inventory.json",
                 },
             )
 
