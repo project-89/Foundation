@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T06:20:07.568155Z",
+  "branch": "codex/organism-scheduler-transaction-v1-adjudicate",
+  "commit": "495ec1518b8d4fd54de8b29ff7bb8fa86128a51d",
+  "content_sha256": "28dfe4dba855a8ba8c04cad26aeede98c329a342bb5295ec6529e75725818aae",
+  "id": "20260812T062007Z-LM-CORE-RIG-handoff-28dfe4dba855",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Start a clean adjudicator branch at 015afcdcd5f4dfaac8ad15b423822423c4c5ff55 and consume exact review 20260812T061437Z-LM-CORE-RIG-referee-ea65450d158a there."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260812T061816Z-fresh-lm-core-evidence-adjudicator-193cc7d8",
+    "status": "paused",
+    "summary": "Adjudication attempt made no program mutation: foundationctl correctly refused because the review event was introduced at parent 015afcd, while the handed-off reviewer HEAD 495ec15 contains a later referee handoff. Retry must start a distinct adjudicator session at exact review-introduction commit 015afcd; no verdict reinterpretation.",
+    "validation": [
+      "Strict PASS at 30 claims / 19 packets / 760 events / 18 organs / 283 Lean nodes; work registry remains submitted and v1 bytes unchanged."
+    ]
+  },
+  "schema_version": 1
+}
