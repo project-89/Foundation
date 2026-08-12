@@ -1,0 +1,26 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T01:43:12.834877Z",
+  "branch": "codex/nonreciprocal-split-2026-08-12",
+  "commit": "70ea15fdcb2dbcf37236da65d4947cd656ecac23",
+  "content_sha256": "3e0f234cfdae9701cfc77d23e9fbe3c53f0a76ad46ca30c23e3e9325ef04a6cd",
+  "id": "20260812T014312Z-LM-CORE-RIG-handoff-3e0f234cfdae",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Commission a genuinely fresh formal referee on exact submitted descendant 70ea15fdcb2dbcf37236da65d4947cd656ecac23; review sign, factor, coupling orientation, finite witness, axioms, and mutation evidence. If PASS, adjudicate before any Foundation.lean or generated registry integration."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260812T013422Z-claude-fable-1216fca3",
+    "status": "complete",
+    "summary": "LMFORMAL-0007 source candidate and submission complete. Source commit ebf4c75cfea586b6c57934673b5db796aa5f0acb, tree d266a0935d3440cb599db3f3a2adba59df928460; submission commit 70ea15fdcb2dbcf37236da65d4947cd656ecac23. Exact capstone is directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym. Six new theorems compile with only the blessed three axioms; all four load-bearing mutation classes fail. Candidate seal e6038bb87824db969216a431c0851187112430b629b51486a13543f2fbe8f681 is creditless because the independent checker image is not installed. No integration or capability credit.",
+    "validation": [
+      "Direct lake env lean compile PASS; six #print axioms each exactly [propext, Classical.choice, Quot.sound]; sign mutation FAIL; coefficient mutation FAIL; symmetric/antisymmetric placement mutation FAIL; finite witness mutation FAIL; foundationctl check --strict PASS at 30/19/678/18/280 before submission; foundationctl render --check CURRENT before submission."
+    ]
+  },
+  "schema_version": 1
+}

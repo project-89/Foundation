@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T01:56:14.303016Z",
+  "branch": "codex/nonreciprocal-split-2026-08-12",
+  "commit": "53cdf89f8d4b13442cc845ca54f6f8b3d0ff0a4d",
+  "content_sha256": "8440405755ab403417310f79be67733d9488d51e4e063a42fb2c15c42be9b46e",
+  "id": "20260812T015614Z-LM-CORE-RIG-handoff-8440405755ab",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T015603Z-LM-CORE-RIG-referee-fcb864c7fa6a.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "A distinct adjudicator may disposition LMFORMAL-0007 against the committed PASS event; integration/import and any runtime work remain separate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T015523Z-fresh-lm-core-software-referee-4e59edc5",
+    "status": "complete",
+    "summary": "Fresh independent formal review of LMFORMAL-0007 completed PASS. Exact source, sign, factor one-half, symmetric/antisymmetric placement, and two-site witness were independently checked; all six new theorems use only the blessed three axioms. Current is nomenclature only and grants no runtime or Living Mind capability.",
+    "validation": [
+      "lake build Foundation.Rung0_Substrate.NonreciprocalFlow PASS 8498/8498; six-theorem axioms blessed-three; four independent mutation-negation proofs compile; foundationctl check --strict PASS at reviewed descendant."
+    ]
+  },
+  "schema_version": 1
+}

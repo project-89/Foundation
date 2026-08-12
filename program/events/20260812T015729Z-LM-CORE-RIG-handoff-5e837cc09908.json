@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T01:57:29.876687Z",
+  "branch": "codex/nonreciprocal-split-2026-08-12",
+  "commit": "5f7359895226d78c2ac76e59dd80c0119e704835",
+  "content_sha256": "5e837cc099087e40dd7f4dacc744b979ccc30c74e45316f543da805886388993",
+  "id": "20260812T015729Z-LM-CORE-RIG-handoff-5e837cc09908",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T015729Z-LM-CORE-RIG-decision-65f792fe6a16.json"
+    ],
+    "model": "independent-evidence-adjudicator",
+    "next_actions": [
+      "Merge reviewed source history to canonical main; a distinct convergence owner may then add the Foundation.lean import and generated registry nodes."
+    ],
+    "provider": "other",
+    "role": "adjudicator",
+    "session": "20260812T015711Z-fresh-lm-core-evidence-adjudicator-8988209d",
+    "status": "complete",
+    "summary": "Adjudicated LMFORMAL-0007 complete from exact official PASS; credit remains false and source integration remains separate.",
+    "validation": [
+      "Review event 20260812T015603Z-LM-CORE-RIG-referee-fcb864c7fa6a; 8498-job build PASS; six theorem axioms blessed three; no science."
+    ]
+  },
+  "schema_version": 1
+}
