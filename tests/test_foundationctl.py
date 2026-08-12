@@ -1290,6 +1290,33 @@ class ProgramValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(CTL.ProgramError, "lacks resource/scope binding"):
                 CTL.validate_work_claim(tampered, claim_path)
 
+    def test_lm_claim_rechecks_registered_dependencies_before_launch(self):
+        """A stale ready bit cannot bypass a later blocked prerequisite."""
+
+        registry = CTL.read_json(CTL.LM_WORK_REGISTRY_PATH)
+        work_index = CTL.living_mind_work_index(registry)
+        successor = work_index["LMWORK-0033"]
+        prerequisite = work_index["LMWORK-0034"]
+        self.assertEqual(successor["queue_state"], "ready")
+        self.assertEqual(prerequisite["queue_state"], "blocked")
+        successor["depends_on"] = sorted(
+            set(successor.get("depends_on", [])) | {prerequisite["id"]}
+        )
+        context = {"living_mind_work_registry": registry}
+        with self.assertRaisesRegex(
+            CTL.ProgramError,
+            r'(?s)LMWORK-0033 has incomplete registered dependencies: .*blocked.*LMWORK-0034',
+        ), mock.patch.object(CTL, "living_mind_work_context") as build_context:
+            CTL.claim_living_mind_work(
+                context,
+                successor["id"],
+                "session-one",
+                "a" * 64,
+                "execution-one",
+                "claim-one",
+            )
+        build_context.assert_not_called()
+
     def test_handoff_accepts_only_exact_completed_broker_release_postimage(self):
         with tempfile.TemporaryDirectory() as tmp_text:
             root = Path(tmp_text) / "repo"
@@ -2646,6 +2673,70 @@ class ProgramValidationTests(unittest.TestCase):
         for row in first["formal_context"]:
             self.assertEqual(row["selection"]["relation"], "explicit_unlinked_context")
             self.assertFalse(any(row["formal_map"]["credit"].values()))
+
+    def test_work_disposition_exposes_fatal_reason_without_executing_prose(self):
+        context = self._living_mind_command_context_fixture()
+        disposition = CTL.living_mind_work_disposition("LMWORK-0034", context)
+        self.assertEqual(disposition["queue_state"], "blocked")
+        self.assertEqual(disposition["verdict"], "FATAL")
+        self.assertEqual(
+            disposition["disposition_event_id"],
+            "20260812T045942Z-LM-CORE-RIG-decision-411ec6ee07ce",
+        )
+        self.assertIn("leave LMWORK-0033 inactive", disposition["reason"])
+        self.assertEqual(
+            disposition["historical_prose_references"]["authority"],
+            "non_executable_reference_only",
+        )
+        self.assertIn(
+            "LMWORK-0033",
+            disposition["historical_prose_references"]["work_ids"],
+        )
+        self.assertEqual(
+            disposition["successor_binding"],
+            {
+                "authority": "registered_dependency_edges_only",
+                "status": "none_registered",
+                "work_ids": [],
+            },
+        )
+
+        def synthetic_binding(path, head):
+            return {
+                "path": path,
+                "git_blob_oid": "1" * 40,
+                "sha256": hashlib.sha256(path.encode("utf-8")).hexdigest(),
+                "bytes": len(path.encode("utf-8")),
+                "handle": hashlib.sha256(
+                    f"test-source\0{head}\0{path}".encode("utf-8")
+                ).hexdigest(),
+            }
+
+        with mock.patch.object(
+            CTL, "authority_blob_binding", side_effect=synthetic_binding
+        ):
+            bundle = CTL.living_mind_work_context("LMWORK-0034", context)
+        self.assertEqual(
+            bundle["work_disposition"]["disposition_event_id"],
+            disposition["disposition_event_id"],
+        )
+        self.assertEqual(len(bundle["dependency_dispositions"]), 3)
+
+        output = StringIO()
+        with mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
+        ), mock.patch.object(
+            CTL, "active_work_claims", return_value=[]
+        ), redirect_stdout(output):
+            self.assertEqual(
+                CTL.cmd_lm_work_show(SimpleNamespace(work="LMWORK-0034", json=True)),
+                0,
+            )
+        shown = json.loads(output.getvalue())
+        self.assertEqual(
+            shown["work_disposition"]["disposition_event_id"],
+            disposition["disposition_event_id"],
+        )
 
     def test_living_mind_patch_parser_fails_closed(self):
         valid = """diff --git a/experiments/lm_core/README.md b/experiments/lm_core/README.md

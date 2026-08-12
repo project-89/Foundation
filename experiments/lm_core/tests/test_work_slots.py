@@ -364,6 +364,42 @@ class SchedulerProjectionTests(unittest.TestCase):
         state = {entry["work_id"]: entry for entry in plan["work"]}["LMWORK-0002"]
         self.assertEqual(state["readiness"], "ready")
 
+    def test_fatal_prerequisite_excludes_ready_successor_from_launch_projection(self) -> None:
+        """Model the LMWORK-0033/0034 contradiction with a registered edge.
+
+        Immutable review prose is not scheduler authority.  Once the control
+        plane registers the dependency, a stale ``ready`` state must still be
+        excluded and its exact blocking state must be visible to coordinators.
+        """
+
+        registry = {
+            "max_active_claims": 2,
+            "concurrency_limits": {"infrastructure": 2},
+            "work_items": [
+                work_item(
+                    "LMWORK-0033",
+                    priority="P0",
+                    group="infrastructure",
+                    depends_on=["LMWORK-0034"],
+                ),
+                work_item(
+                    "LMWORK-0034",
+                    state="blocked",
+                    priority="P0",
+                    group="infrastructure",
+                ),
+            ],
+        }
+        plan = build_scheduler_plan(registry)
+        self.assertEqual(plan["launch_candidates"], [])
+        state = {entry["work_id"]: entry for entry in plan["work"]}["LMWORK-0033"]
+        self.assertEqual(state["readiness"], "blocked_dependencies")
+        self.assertEqual(state["incomplete_dependency_ids"], ["LMWORK-0034"])
+        self.assertEqual(
+            state["incomplete_dependencies"],
+            [{"work_id": "LMWORK-0034", "queue_state": "blocked"}],
+        )
+
     def test_global_limit_prevents_launch_without_dispatching(self) -> None:
         registry = {
             "max_active_claims": 1,

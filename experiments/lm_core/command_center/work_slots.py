@@ -240,6 +240,13 @@ def build_scheduler_plan(
         incomplete = sorted(
             dependency for dependency in dependencies if work[dependency]["queue_state"] != "complete"
         )
+        incomplete_states = [
+            {
+                "work_id": dependency,
+                "queue_state": work[dependency]["queue_state"],
+            }
+            for dependency in incomplete
+        ]
         active_conflicts = sorted(
             other for other in active if _items_conflict(work_id, other, conflicts)
         )
@@ -252,6 +259,7 @@ def build_scheduler_plan(
             "concurrency_group": item["concurrency_group"],
             "dependency_state": "satisfied" if not incomplete else "incomplete",
             "incomplete_dependency_ids": incomplete,
+            "incomplete_dependencies": incomplete_states,
             "active_conflict_ids": active_conflicts,
             "readiness": item["queue_state"],
             "readiness_reasons": [],

@@ -8764,6 +8764,133 @@ def living_mind_work_index(registry: dict[str, Any]) -> dict[str, dict[str, Any]
     }
 
 
+def living_mind_work_disposition(
+    work_id: str, context: dict[str, Any]
+) -> dict[str, Any]:
+    """Project one work item's durable queue disposition without executing prose.
+
+    Queue authority remains the registry and its registered dependency edges.
+    Adjudication reasons and handoff next-actions are immutable explanatory
+    evidence, not an alternate scheduler.  In particular, an identifier found
+    only inside prose is reported as a historical reference and is never
+    promoted into a dependency or successor relation here.
+    """
+
+    registry = context["living_mind_work_registry"]
+    work_index = living_mind_work_index(registry)
+    work = work_index.get(work_id)
+    if work is None:
+        raise ProgramError(f"unknown Living Mind work item {work_id}")
+    events = context.get("events", {})
+    lifecycle_events = [
+        event
+        for event in events.values()
+        if isinstance(event, dict)
+        and isinstance(event.get("payload"), dict)
+        and event["payload"].get("work_id") == work_id
+    ]
+    lifecycle_events.sort(key=lambda event: (str(event.get("at", "")), str(event.get("id", ""))))
+    adjudications = [
+        event
+        for event in lifecycle_events
+        if event.get("kind") == "decision"
+        and event["payload"].get("decision") == "adjudicate_living_mind_work"
+    ]
+    registrations = [
+        event
+        for event in lifecycle_events
+        if event.get("kind") == "decision"
+        and event["payload"].get("decision") == "register_living_mind_work"
+    ]
+    submissions = [
+        event
+        for event in lifecycle_events
+        if event.get("kind") == "decision"
+        and event["payload"].get("decision") == "submit_living_mind_work"
+    ]
+    reviews = [event for event in lifecycle_events if event.get("kind") == "referee"]
+    lifecycle_sessions = {
+        event["payload"].get("session")
+        for event in lifecycle_events
+        if isinstance(event["payload"].get("session"), str)
+    }
+    handoffs = sorted(
+        (
+            event
+            for event in events.values()
+            if isinstance(event, dict)
+            and event.get("kind") == "handoff"
+            and isinstance(event.get("payload"), dict)
+            and event["payload"].get("session") in lifecycle_sessions
+            and event.get("packet") == work.get("packet_id")
+        ),
+        key=lambda event: (str(event.get("at", "")), str(event.get("id", ""))),
+    )
+    latest_adjudication = adjudications[-1] if adjudications else None
+    disposition_event = (
+        latest_adjudication
+        or (submissions[-1] if submissions else None)
+        or (registrations[-1] if registrations else None)
+    )
+    latest_payload = (
+        latest_adjudication.get("payload", {})
+        if latest_adjudication is not None
+        else {}
+    )
+    explanatory_text = []
+    reason = latest_payload.get("reason")
+    if isinstance(reason, str):
+        explanatory_text.append(reason)
+    for handoff in handoffs:
+        for next_action in handoff.get("payload", {}).get("next_actions", []):
+            if isinstance(next_action, str):
+                explanatory_text.append(next_action)
+    prose_references = sorted(set(re.findall(
+        r"\b(?:LMEXP|LMWORK|LMFORMAL)-\d{4}\b", "\n".join(explanatory_text)
+    )))
+    registered_dependents = sorted(
+        candidate_id
+        for candidate_id, candidate in work_index.items()
+        if work_id in candidate.get("depends_on", [])
+    )
+    disposition_event_id = (
+        disposition_event.get("id") if disposition_event is not None else None
+    )
+    return {
+        "work_id": work_id,
+        "queue_state": work.get("queue_state"),
+        "queue_authority": "work_registry_and_registered_dependencies_only",
+        "disposition_event_id": disposition_event_id,
+        "disposition_event_content_sha256": (
+            disposition_event.get("content_sha256")
+            if disposition_event is not None
+            else None
+        ),
+        "verdict": latest_payload.get("verdict"),
+        "reason": reason if isinstance(reason, str) else None,
+        "review_event_id": latest_payload.get("review_event_id"),
+        "submission_event_id": latest_payload.get("submission_event_id"),
+        "reviewed_commit": latest_payload.get("reviewed_commit"),
+        "activated_dependent_work_ids": latest_payload.get("activated_dependents", []),
+        "registration_event_ids": [event.get("id") for event in registrations],
+        "submission_event_ids": [event.get("id") for event in submissions],
+        "review_event_ids": [event.get("id") for event in reviews],
+        "adjudication_event_ids": [event.get("id") for event in adjudications],
+        "handoff_event_ids": [event.get("id") for event in handoffs],
+        "registered_dependency_ids": list(work.get("depends_on", [])),
+        "registered_dependent_work_ids": registered_dependents,
+        "historical_prose_references": {
+            "authority": "non_executable_reference_only",
+            "work_ids": prose_references,
+        },
+        "successor_binding": {
+            "authority": "registered_dependency_edges_only",
+            "status": "bound" if registered_dependents else "none_registered",
+            "work_ids": registered_dependents,
+        },
+    }
+
+
 def living_mind_command_index(registry: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {
         row["id"]: row
@@ -8948,6 +9075,11 @@ def living_mind_work_context(
         registry,
     )
     work_projection["scheduler"] = build_scheduler_plan(registry)
+    work_disposition = living_mind_work_disposition(work_id, context)
+    dependency_dispositions = [
+        living_mind_work_disposition(dependency_id, context)
+        for dependency_id in work.get("depends_on", [])
+    ]
     focused_work_slots = [
         slot
         for slot in work_projection["slots"]
@@ -9054,6 +9186,8 @@ def living_mind_work_context(
         "broker_release_scope": list(LM_BROKER_RELEASE_PATHS),
         "broker_intake_scope": [LM_BROKER_INTAKE_PATH, "program/events"],
         "work": work,
+        "work_disposition": work_disposition,
+        "dependency_dispositions": dependency_dispositions,
         "unadjudicated_intake_census": [
             {
                 "id": row.get("id"),
@@ -9604,6 +9738,20 @@ def claim_living_mind_work(
         raise ProgramError(f"unknown Living Mind work item {work_id}")
     if work.get("queue_state") != "ready":
         raise ProgramError(f"work item {work_id} is {work.get('queue_state')}, not ready")
+    work_index = living_mind_work_index(registry)
+    incomplete_dependencies = [
+        {
+            "work_id": dependency_id,
+            "queue_state": work_index.get(dependency_id, {}).get("queue_state", "unknown"),
+        }
+        for dependency_id in work.get("depends_on", [])
+        if work_index.get(dependency_id, {}).get("queue_state") != "complete"
+    ]
+    if incomplete_dependencies:
+        raise ProgramError(
+            f"work item {work_id} has incomplete registered dependencies: "
+            f"{stable_json(incomplete_dependencies).strip()}"
+        )
     bundle = living_mind_work_context(work_id, context)
     if context_sha256 != bundle["context_sha256"]:
         raise ProgramError("context receipt does not match the current authoritative bundle")
@@ -11880,6 +12028,11 @@ def cmd_lm_work_show(args: argparse.Namespace) -> int:
         "authority_commit": run_git("rev-parse", "HEAD"),
         "authority_tree": run_git("rev-parse", "HEAD^{tree}"),
         "work": work,
+        "work_disposition": living_mind_work_disposition(args.work, context),
+        "dependency_dispositions": [
+            living_mind_work_disposition(dependency_id, context)
+            for dependency_id in work.get("depends_on", [])
+        ],
         "active_claims": active,
     }
     if args.json:
