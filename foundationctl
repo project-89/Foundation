@@ -10111,19 +10111,66 @@ def active_work_claims(home: Path, expire: bool = True) -> list[dict[str, Any]]:
     return active
 
 
-def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
-    """Derive cross-worktree reservations from journaled formal submissions.
+LEGACY_UNJOURNALED_LM_RELEASES = {
+    # The command-center pilot predates atomic recovery journals.  The whole
+    # operation byte string, not merely its filename, is the compatibility
+    # authority.  It did not publish a submitted row and grants no reservation.
+    "3429ad0789b6834cdaa395a2b4d008e891e5b004a91dab18b8966679b32dafac.json":
+        "bca7c2285742134830ef56edd4529784bb6979a064d318eff1f81da4b377eef1",
+}
 
-    A successful ``lm-release`` atomically closes its ephemeral claim and moves
-    the branch-local work row to ``submitted``.  Before that branch reaches the
-    canonical checkout, the shared recovery journal is the only durable object
-    both worktrees can see.  Replaying its exact postimages as a reservation
-    prevents a stale ``ready`` row from being launched a second time.
+# Ten release journals were published before active work claims carried their
+# resource/scope fields.  Their complete journal bytes are the compatibility
+# authority; every other binding (committed ready work, context receipt,
+# session, exact pre/post delta, event, and request) is still replayed below.
+LEGACY_RELEASE_PRECLAIM_BINDINGS = {
+    "0912bd5476b3b420131e30e7cc2940e0206a342f86a687062b80df2c8d0b8451.json": "8a0dac28bd6c1b6634aa238e469d68e3c21645fb78b1df8ff52911b1411106db",
+    "0a5bd3fd7c090089c398d6ecf9204e292700f642f352fbc509f705963fe380fd.json": "50de85c5fa4f33ed484f51be0c65b03d176e65faa96cf2cc62a27e598ece537b",
+    "2376edd00c173db51fa946c1b95d23c14ee33020a6d84d153bd2de26bdf837e3.json": "b5096b6fb57ef19f8e278b557277d6b780db36a57c68cad2574afea454b34504",
+    "38c22cbc9acdb55cc457cf986334df76c8ca98314c551f58b08934dfdc927835.json": "32e35bd08980260e701ceeb3b3b7e61434b8bf1c7ac08ff27ad9f83b77cc3314",
+    "7d5f106eb34ac40196f9486ec49a984764fdfc2671c0e29d90725a8cdbbbc22f.json": "505b5b73d7b42149c5855ccf5af7ac7fbdfdbc896e7d6a48c5d0567a13354dc9",
+    "86619c117be8d3ffe0cc84420e1e15cd64b0daa9439c1de688dec9b0d6a25c01.json": "d0cd9244bf5a27389624415814fc7d509491bd3ffe148d33eca9c75bdb6c4788",
+    "9552538143b63882de5e6c48df7c9c7453bb8ff7e276786421cb8c045b177682.json": "fec779f76c9c5f8c05238a1fc724493eeb57ed922c6c87b4af85643c4660ade7",
+    "ada4c47da42158dbf7df186f4f81e64e9839af449c9df934649061d299e63052.json": "6faaccd81483d0738947de15d8a070d2887ae7d67c25ae26228d6313e68a85ee",
+    "bf9546bea0f6079cea749b92c26817ea458320d5f8d7ac1cabfb18ca94aa040f.json": "c9caf8a334d76b0ce4ca078e18cef30723ff7260faa5de0faeef57bbf41722fc",
+    "d65605b7b51ec566336534dca61cd8be9441ab4b6c1caf6974b8cc77b8e6a9ed.json": "e950ec87e5c8618f9f709adb5a07d9c63660fffc97775754c9e18dadd57b2f99",
+}
 
-    The journal is not trusted field-by-field: its path identity, exact write
-    set, postimage digests, registry row, event, claim, and response must all
-    agree.  A crash-left ``running`` publish reserves fail-closed until normal
-    operation reconciliation marks it failed or completes it.
+
+def _validate_release_preclaim_history(
+    value: Any, claim_path: Path, operation_path: Path
+) -> tuple[dict[str, Any], bool]:
+    """Validate an active release preclaim, with one whole-file legacy seam."""
+
+    try:
+        return validate_work_claim(value, claim_path), False
+    except ProgramError:
+        expected_sha = LEGACY_RELEASE_PRECLAIM_BINDINGS.get(operation_path.name)
+        if expected_sha is None or sha256_file(operation_path) != expected_sha:
+            raise
+        if not isinstance(value, dict):
+            raise
+        missing = {"resource_class", "worker_write_scope"} - set(value)
+        if missing != {"resource_class", "worker_write_scope"}:
+            raise
+        compatibility = dict(value)
+        # The normal validator only requires these fields for an active claim.
+        # Temporarily validate the otherwise identical historical shape, then
+        # derive the absent values from committed work/context below.
+        compatibility["status"] = "complete"
+        validate_work_claim(compatibility, claim_path)
+        return value, True
+
+
+def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
+    """Validate and project every journaled ``lm-release`` submission.
+
+    These files are cross-worktree launch authority, so a postimage digest is
+    not enough.  The operation, closed claim, durable event, registry row, and
+    response are validated and bound to one another before a reservation is
+    returned.  Failed operations are inert after their outer identity is
+    checked; running operations reserve fail-closed because publication may
+    already have crossed a crash boundary.
     """
 
     operations = home / "operations"
@@ -10133,12 +10180,6 @@ def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
         raise ProgramError(
             f"coordination bus corruption: operations root is not a directory {operations}"
         )
-    legacy_unjournaled = {
-        # The command-center pilot predates atomic recovery journals.  Its
-        # completed response did not move a row to submitted, so it grants no
-        # reservation; this allowlist merely preserves its historical receipt.
-        "3429ad0789b6834cdaa395a2b4d008e891e5b004a91dab18b8966679b32dafac.json"
-    }
     reservations: list[dict[str, Any]] = []
     registry_path = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
     for path in sorted(operations.glob("*.json")):
@@ -10149,19 +10190,27 @@ def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
         record = read_json(path)
         if not isinstance(record, dict) or record.get("tool") != "lm-release":
             continue
-        if record.get("state") not in {"running", "complete", "failed"}:
+        if record.get("schema_version") != 1 or record.get("state") not in {
+            "running", "complete", "failed"
+        }:
             raise ProgramError(
-                f"coordination bus corruption: release journal has invalid state {path}"
+                f"coordination bus corruption: release journal has invalid state/schema {path}"
             )
-        if record.get("state") == "failed":
-            continue
         session_id = record.get("session_id")
         key = record.get("key")
+        request_sha256 = record.get("request_sha256")
+        claim_id = record.get("claim_id")
         if (
             not isinstance(session_id, str)
             or not session_id
             or safe_name(session_id) != session_id
             or not isinstance(key, str)
+            or not SHA256_RE.fullmatch(str(request_sha256))
+            or (claim_id is not None and (
+                not isinstance(claim_id, str)
+                or not claim_id
+                or safe_name(claim_id) != claim_id
+            ))
         ):
             raise ProgramError(
                 f"coordination bus corruption: release journal identity is malformed {path}"
@@ -10171,12 +10220,23 @@ def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
             raise ProgramError(
                 f"coordination bus corruption: release journal path identity drifted {path}"
             )
+        if record.get("state") == "failed":
+            continue
         recovery = record.get("recovery")
         if not isinstance(recovery, dict):
-            if path.name in legacy_unjournaled and record.get("state") == "complete":
+            legacy_sha = LEGACY_UNJOURNALED_LM_RELEASES.get(path.name)
+            if (
+                record.get("state") == "complete"
+                and legacy_sha is not None
+                and sha256_file(path) == legacy_sha
+            ):
                 continue
             raise ProgramError(
                 f"coordination bus corruption: release journal lacks recovery authority {path}"
+            )
+        if not isinstance(claim_id, str):
+            raise ProgramError(
+                f"coordination bus corruption: release journal lacks claim identity {path}"
             )
         if recovery.get("mode") != "publish_group":
             raise ProgramError(
@@ -10193,17 +10253,27 @@ def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
             )
         work_id = response.get("work_id")
         event_path = response.get("event_path")
-        claim_id = record.get("claim_id")
-        if not all(
-            isinstance(value, str) and value
-            for value in (work_id, event_path, claim_id)
-        ):
+        if not all(isinstance(value, str) and value for value in (work_id, event_path)):
             raise ProgramError(
                 f"coordination bus corruption: release response identity is incomplete {path}"
             )
+        try:
+            checked_event_path = checked_living_mind_scope(event_path)
+            unaliased_worktree_path(checked_event_path, allow_missing_final=True)
+        except ProgramError as exc:
+            raise ProgramError(
+                f"coordination bus corruption: release event path is unsafe {path}"
+            ) from exc
+        if (
+            not checked_event_path.startswith("program/events/")
+            or not checked_event_path.endswith(".json")
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: release event path is not canonical {path}"
+            )
         expected_writes = {
             ("repository", registry_path),
-            ("repository", event_path),
+            ("repository", checked_event_path),
             ("coordination", f"work_claims/{claim_id}.json"),
         }
         writes = recovery.get("writes")
@@ -10218,34 +10288,116 @@ def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
             raise ProgramError(
                 f"coordination bus corruption: release recovery path set is not exact {path}"
             )
+        decoded_pre: dict[tuple[str, str], Any] = {}
         decoded: dict[tuple[str, str], Any] = {}
         for target, row in by_target.items():
+            if set(row) != {
+                "root", "path", "preimage", "preimage_sha256",
+                "postimage", "postimage_sha256",
+            }:
+                raise ProgramError(
+                    f"coordination bus corruption: release recovery fields differ {path}"
+                )
+            preimage = row.get("preimage")
+            preimage_sha = row.get("preimage_sha256")
+            if preimage is None:
+                preimage_valid = preimage_sha == "ABSENT"
+                pre_value = None
+            else:
+                preimage_valid = (
+                    isinstance(preimage, str)
+                    and hashlib.sha256(preimage.encode("utf-8")).hexdigest()
+                    == preimage_sha
+                )
+                try:
+                    pre_value = json.loads(
+                        preimage, object_pairs_hook=reject_duplicate_json_keys
+                    )
+                except (json.JSONDecodeError, ValueError) as exc:
+                    raise ProgramError(
+                        f"coordination bus corruption: release preimage is invalid JSON {path}"
+                    ) from exc
+                if stable_json(pre_value) != preimage and target != (
+                    "repository", registry_path
+                ):
+                    raise ProgramError(
+                        f"coordination bus corruption: release preimage is not canonical JSON {path}"
+                    )
             postimage = row.get("postimage")
             if (
-                not isinstance(postimage, str)
+                not preimage_valid
+                or not isinstance(postimage, str)
                 or hashlib.sha256(postimage.encode("utf-8")).hexdigest()
                 != row.get("postimage_sha256")
             ):
                 raise ProgramError(
-                    f"coordination bus corruption: release postimage digest drifted {path}"
+                    f"coordination bus corruption: release recovery digest drifted {path}"
                 )
             try:
-                decoded[target] = json.loads(
+                value = json.loads(
                     postimage, object_pairs_hook=reject_duplicate_json_keys
                 )
             except (json.JSONDecodeError, ValueError) as exc:
                 raise ProgramError(
                     f"coordination bus corruption: release postimage is invalid JSON {path}"
                 ) from exc
+            if stable_json(value) != postimage:
+                raise ProgramError(
+                    f"coordination bus corruption: release postimage is not canonical JSON {path}"
+                )
+            decoded_pre[target] = pre_value
+            decoded[target] = value
         registry = decoded[("repository", registry_path)]
-        event = decoded[("repository", event_path)]
-        claim = decoded[("coordination", f"work_claims/{claim_id}.json")]
-        work = (
-            living_mind_work_index(registry).get(work_id)
-            if isinstance(registry, dict)
-            else None
+        event = decoded[("repository", checked_event_path)]
+        claim_path = home / "work_claims" / f"{claim_id}.json"
+        pre_registry = decoded_pre[("repository", registry_path)]
+        pre_event = decoded_pre[("repository", checked_event_path)]
+        pre_claim, legacy_preclaim = _validate_release_preclaim_history(
+            decoded_pre[("coordination", f"work_claims/{claim_id}.json")],
+            claim_path,
+            path,
         )
-        payload = event.get("payload", {}) if isinstance(event, dict) else {}
+        claim = validate_work_claim(
+            decoded[("coordination", f"work_claims/{claim_id}.json")],
+            claim_path,
+        )
+        if (
+            not isinstance(pre_registry, dict)
+            or pre_event is not None
+            or not isinstance(registry, dict)
+            or not isinstance(event, dict)
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: release pre/postimage shape is invalid {path}"
+            )
+        event_errors = schema_errors(event, read_json(EVENT_SCHEMA_PATH), checked_event_path)
+        if event_errors:
+            raise ProgramError(
+                "coordination bus corruption: release event schema failed "
+                f"{path}: {' | '.join(event_errors[:8])}"
+            )
+        if (
+            event.get("content_sha256") != event_content_sha256(event)
+            or checked_event_path != f"program/events/{event.get('id')}.json"
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: release event identity drifted {path}"
+            )
+        pre_work_rows = [
+            row for row in pre_registry.get("work_items", [])
+            if isinstance(row, dict) and row.get("id") == work_id
+        ]
+        work_rows = [
+            row for row in registry.get("work_items", [])
+            if isinstance(row, dict) and row.get("id") == work_id
+        ]
+        if len(pre_work_rows) != 1 or len(work_rows) != 1:
+            raise ProgramError(
+                f"coordination bus corruption: release registry work identity is not unique {path}"
+            )
+        pre_work = pre_work_rows[0]
+        work = work_rows[0]
+        payload = event.get("payload", {})
         worker_status = response.get("status")
         queue_state = response.get("queue_state")
         expected_queue_state = {
@@ -10254,11 +10406,92 @@ def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
             "blocked": "blocked",
             "failed": "blocked",
         }.get(worker_status)
+        authority_commit = claim.get("authority_commit")
+        resource_class = work.get("resource_class", work.get("concurrency_group"))
+        conflicts = work.get("conflicts_with", [])
+        authority_registry_bytes = (
+            committed_file_bytes(authority_commit, registry_path)
+            if isinstance(authority_commit, str) and commit_exists(authority_commit)
+            else None
+        )
+        expected_registry = copy.deepcopy(pre_registry)
+        expected_registry_work = living_mind_work_index(expected_registry).get(work_id)
+        if isinstance(expected_registry_work, dict):
+            expected_registry_work["queue_state"] = queue_state
+        expected_claim = copy.deepcopy(pre_claim)
+        expected_claim["status"] = worker_status
+        expected_claim["summary"] = payload.get("summary") if isinstance(payload, dict) else None
+        expected_claim["ended_at"] = response.get("ended_at")
+        expected_claim_id = (
+            f"{parse_time(pre_claim['started_at']).strftime('%Y%m%dT%H%M%SZ')}-"
+            f"{safe_name(pre_work['id'])}-"
+            f"{hashlib.sha256((session_id + pre_claim.get('execution_id', '') + pre_claim['idempotency_key']).encode()).hexdigest()[:8]}"
+        )
+        formal_submission = payload.get("formal_submission") if isinstance(payload, dict) else None
+        formal_request_id = (
+            formal_submission.get("formal_request_sha256")
+            if isinstance(formal_submission, dict)
+            else None
+        )
+        release_request_base = {
+            "claim_id": claim_id,
+            "session_id": session_id,
+            "execution_id": pre_claim.get("execution_id"),
+            "status": worker_status,
+            "summary": payload.get("summary") if isinstance(payload, dict) else None,
+        }
+        release_request_variants = [release_request_base]
+        release_request_variants.append({
+            **release_request_base,
+            "formal_request_id": formal_request_id,
+        })
+        request_digests = {
+            hashlib.sha256(stable_json(candidate).encode("utf-8")).hexdigest()
+            for candidate in release_request_variants
+        }
+        try:
+            _, source_session = find_session(home, session_id)
+            _, context_bundle = verified_work_context_file(
+                home, pre_claim["context_sha256"]
+            )
+        except ProgramError as exc:
+            raise ProgramError(
+                f"coordination bus corruption: release source authority is unavailable {path}"
+            ) from exc
+        source_packet = (
+            committed_packet_record(authority_commit, work.get("packet_id"))
+            if isinstance(authority_commit, str) and commit_exists(authority_commit)
+            else None
+        )
+        try:
+            claim_started = parse_time(pre_claim["started_at"])
+            claim_ended = parse_time(response["ended_at"])
+            session_started = parse_time(source_session["started_at"])
+            session_upper = parse_time(
+                source_session.get("ended_at", source_session["expires_at"])
+            )
+            event_at = parse_time(event["at"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ProgramError(
+                f"coordination bus corruption: release authority time is invalid {path}"
+            ) from exc
+        source_base = source_session.get("base_commit")
+        base_ancestor = (
+            isinstance(source_base, str)
+            and commit_exists(source_base)
+            and subprocess.run(
+                [git_executable(), "merge-base", "--is-ancestor", source_base, authority_commit],
+                cwd=ROOT,
+                capture_output=True,
+                check=False,
+            ).returncode == 0
+        )
         if (
-            not isinstance(work, dict)
-            or not isinstance(event, dict)
-            or not isinstance(claim, dict)
+            not isinstance(payload, dict)
+            or record.get("request_sha256") not in request_digests
             or response.get("claim_id") != claim_id
+            or response.get("ended_at") != claim.get("ended_at")
+            or response.get("restart_required") is not True
             or expected_queue_state is None
             or queue_state != expected_queue_state
             or response.get("credit") is not False
@@ -10267,17 +10500,91 @@ def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
             or event.get("kind") != "decision"
             or event.get("packet") != work.get("packet_id")
             or event.get("id") != response.get("event_id")
+            or event.get("actor") != claim.get("actor")
+            or event.get("commit") != authority_commit
+            or not isinstance(authority_commit, str)
+            or not commit_exists(authority_commit)
+            or authority_registry_bytes is None
+            or authority_registry_bytes
+            != by_target[("repository", registry_path)]["preimage"].encode("utf-8")
+            or hashlib.sha256(authority_registry_bytes).hexdigest()
+            != pre_claim.get("registry_sha256")
+            or run_git("rev-parse", f"{authority_commit}^{{tree}}", check=False)
+            != pre_claim.get("authority_tree")
+            or pre_claim.get("authority_commit") != authority_commit
+            or pre_claim.get("status") != "active"
+            or pre_claim.get("id") != claim_id
+            or claim_id != expected_claim_id
+            or stable_json(expected_registry) != stable_json(registry)
+            or stable_json(expected_claim) != stable_json(claim)
+            or pre_work.get("queue_state") != "ready"
             or payload.get("decision") != "submit_living_mind_work"
             or payload.get("work_id") != work_id
+            or payload.get("claim_id") != claim_id
+            or payload.get("session") != session_id
+            or claim.get("session_id") != session_id
+            or payload.get("execution_id") != claim.get("execution_id")
+            or payload.get("context_sha256") != claim.get("context_sha256")
+            or payload.get("authority_commit") != authority_commit
             or payload.get("previous_queue_state") != "ready"
             or payload.get("queue_state") != queue_state
             or payload.get("worker_status") != worker_status
+            or payload.get("summary") != claim.get("summary")
             or payload.get("credit") is not False
             or claim.get("id") != claim_id
             or claim.get("work_id") != work_id
             or claim.get("question_key") != work.get("question_key")
             or claim.get("packet") != work.get("packet_id")
             or claim.get("status") != worker_status
+            or pre_claim.get("concurrency_group") != pre_work.get("concurrency_group")
+            or not isinstance(work.get("concurrency_group"), str)
+            or not isinstance(resource_class, str)
+            or not isinstance(conflicts, list)
+            or any(not isinstance(item, str) for item in conflicts)
+            or source_session.get("id") != session_id
+            or source_session.get("packet") != work.get("packet_id")
+            or source_session.get("actor") != pre_claim.get("actor")
+            or source_session.get("provider") != pre_claim.get("provider")
+            or source_session.get("model") != pre_claim.get("model")
+            or source_session.get("role") != payload.get("role")
+            or source_session.get("mode") != "write"
+            or pre_claim.get("expires_at") != source_session.get("expires_at")
+            or any(
+                not session_covers(source_session, scoped_path)
+                for scoped_path in living_mind_worker_write_scope(pre_work)
+            )
+            or event.get("branch") != source_session.get("branch")
+            or not base_ancestor
+            or not session_started <= claim_started <= event_at <= claim_ended <= session_upper
+            or session_upper > parse_time(source_session["expires_at"])
+            or not isinstance(source_packet, dict)
+            or source_packet.get("roles", {}).get(source_session.get("role"))
+            != source_session.get("actor")
+            or context_bundle.get("authority", {}).get("commit") != authority_commit
+            or context_bundle.get("authority", {}).get("tree")
+            != pre_claim.get("authority_tree")
+            or context_bundle.get("authority", {}).get("work_registry_sha256")
+            != pre_claim.get("registry_sha256")
+            or context_bundle.get("context_sha256") != pre_claim.get("context_sha256")
+            or context_bundle.get("work") != pre_work
+            or (
+                legacy_preclaim
+                and (
+                    pre_work.get("resource_class", pre_work.get("concurrency_group"))
+                    != work.get("resource_class", work.get("concurrency_group"))
+                )
+            )
+            or (
+                not legacy_preclaim
+                and (
+                    pre_claim.get("resource_class")
+                    != pre_work.get("resource_class")
+                    or pre_claim.get("worker_write_scope")
+                    != living_mind_worker_write_scope(pre_work)
+                    or context_bundle.get("worker_write_scope")
+                    != pre_claim.get("worker_write_scope")
+                )
+            )
         ):
             raise ProgramError(
                 f"coordination bus corruption: release journal bindings disagree {path}"
@@ -10286,10 +10593,251 @@ def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
             reservations.append({
                 "work_id": work_id,
                 "question_key": work["question_key"],
+                "packet": work["packet_id"],
+                "concurrency_group": work["concurrency_group"],
+                "resource_class": resource_class,
+                "conflicts_with": list(conflicts),
+                "work_record_sha256": living_mind_work_record_sha256(work),
                 "operation_id": path.stem,
+                "source_operation_sha256": sha256_file(path),
+                "source_operation_state": record["state"],
+                "source_session_id": session_id,
+                "submitter_actor": claim["actor"],
                 "submission_event_id": event["id"],
+                "submission_event_content_sha256": event["content_sha256"],
             })
     return reservations
+
+
+def _validated_release_reservation_dispositions(
+    home: Path, reservations: Iterable[dict[str, Any]]
+) -> set[str]:
+    """Validate append-only abandonment records and return disposed source ops."""
+
+    operations = home / "operations"
+    if not operations.exists():
+        return set()
+    source_by_id = {row["operation_id"]: row for row in reservations}
+    disposed: set[str] = set()
+    registry_path = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+    for path in sorted(operations.glob("*.json")):
+        if path.is_symlink() or not path.is_file():
+            raise ProgramError(
+                f"coordination bus corruption: operation is not a regular file {path}"
+            )
+        record = read_json(path)
+        if not isinstance(record, dict) or record.get("tool") != "lm-reservation-abandon":
+            continue
+        session_id = record.get("session_id")
+        key = record.get("key")
+        response = record.get("response")
+        allowed_record_keys = {
+            "schema_version", "session_id", "tool", "key", "request_sha256",
+            "state", "response",
+        }
+        allowed_response_keys = {
+            "schema_version", "kind", "disposition", "source_operation_id",
+            "source_operation_sha256", "work_id", "question_key", "packet",
+            "submission_event_id", "submission_event_content_sha256",
+            "mapped_work_id", "mapped_work_record_sha256",
+            "adjudicator_session_id", "adjudicator_actor", "adjudicator_role",
+            "adjudicator_provider", "adjudicator_model", "session_started_at",
+            "session_base_commit", "session_branch", "session_worktree",
+            "authority_commit", "authority_tree", "registry_sha256", "reason",
+            "disposed_at", "repository_mutated", "credit",
+        }
+        if (
+            record.get("schema_version") != 1
+            or record.get("state") != "complete"
+            or set(record) != allowed_record_keys
+            or not isinstance(session_id, str)
+            or safe_name(session_id) != session_id
+            or not isinstance(key, str)
+            or not isinstance(response, dict)
+            or set(response) != allowed_response_keys
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: invalid reservation disposition {path}"
+            )
+        validate_idempotency_key(key)
+        if operation_record_path(home, session_id, "lm-reservation-abandon", key) != path:
+            raise ProgramError(
+                f"coordination bus corruption: reservation disposition path drifted {path}"
+            )
+        source_id = response.get("source_operation_id")
+        source = source_by_id.get(source_id)
+        request = {
+            "source_operation_id": source_id,
+            "source_operation_sha256": response.get("source_operation_sha256"),
+            "reason": response.get("reason"),
+        }
+        if (
+            source is None
+            or source.get("source_operation_state") != "complete"
+            or source_id in disposed
+            or record.get("request_sha256")
+            != hashlib.sha256(stable_json(request).encode("utf-8")).hexdigest()
+            or response.get("schema_version") != 1
+            or response.get("kind") != "living_mind_release_reservation_disposition"
+            or response.get("disposition") != "abandoned"
+            or response.get("source_operation_sha256")
+            != source.get("source_operation_sha256")
+            or response.get("work_id") != source.get("work_id")
+            or response.get("question_key") != source.get("question_key")
+            or response.get("packet") != source.get("packet")
+            or response.get("submission_event_id")
+            != source.get("submission_event_id")
+            or response.get("submission_event_content_sha256")
+            != source.get("submission_event_content_sha256")
+            or response.get("adjudicator_session_id") != session_id
+            or response.get("adjudicator_role") != "adjudicator"
+            or response.get("adjudicator_actor") == source.get("submitter_actor")
+            or response.get("repository_mutated") is not False
+            or response.get("credit") is not False
+            or not isinstance(response.get("reason"), str)
+            or not response["reason"].strip()
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: reservation disposition bindings disagree {path}"
+            )
+        try:
+            parse_time(response["disposed_at"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ProgramError(
+                f"coordination bus corruption: reservation disposition time is invalid {path}"
+            ) from exc
+        authority_commit = response.get("authority_commit")
+        if not isinstance(authority_commit, str) or not commit_exists(authority_commit):
+            raise ProgramError(
+                f"coordination bus corruption: disposition authority is unavailable {path}"
+            )
+        registry_bytes = committed_file_bytes(authority_commit, registry_path)
+        if (
+            registry_bytes is None
+            or hashlib.sha256(registry_bytes).hexdigest()
+            != response.get("registry_sha256")
+            or run_git("rev-parse", f"{authority_commit}^{{tree}}", check=False)
+            != response.get("authority_tree")
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: disposition authority drifted {path}"
+            )
+        try:
+            authority_registry = json.loads(
+                registry_bytes, object_pairs_hook=reject_duplicate_json_keys
+            )
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise ProgramError(
+                f"coordination bus corruption: disposition registry is invalid {path}"
+            ) from exc
+        authority_index = living_mind_work_index(authority_registry)
+        authority_by_question = {
+            row.get("question_key"): work_id
+            for work_id, row in authority_index.items()
+        }
+        mapped_by_id = (
+            source["work_id"] if source.get("work_id") in authority_index else None
+        )
+        mapped_by_key = authority_by_question.get(source.get("question_key"))
+        if (
+            mapped_by_id is not None
+            and mapped_by_key is not None
+            and mapped_by_id != mapped_by_key
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: disposition authority identity disagrees {path}"
+            )
+        expected_mapped_id = mapped_by_id or mapped_by_key
+        authority_work = (
+            authority_index.get(expected_mapped_id)
+            if expected_mapped_id is not None
+            else None
+        )
+        mapped_binding_valid = (
+            response.get("mapped_work_id") is None
+            and response.get("mapped_work_record_sha256") is None
+            if authority_work is None
+            else (
+                response.get("mapped_work_id") == expected_mapped_id
+                and authority_work.get("queue_state") == "ready"
+                and authority_work.get("question_key") == source.get("question_key")
+                and authority_work.get("packet_id") == source.get("packet")
+                and living_mind_work_record_sha256(authority_work)
+                == response.get("mapped_work_record_sha256")
+            )
+        )
+        authority_packet = committed_packet_record(authority_commit, source["packet"])
+        try:
+            _, adjudicator_session = find_session(home, session_id)
+        except ProgramError as exc:
+            raise ProgramError(
+                f"coordination bus corruption: disposition session is unavailable {path}"
+            ) from exc
+        try:
+            disposed_at = parse_time(response["disposed_at"])
+            session_started = parse_time(adjudicator_session["started_at"])
+            session_upper = parse_time(
+                adjudicator_session.get("ended_at", adjudicator_session["expires_at"])
+            )
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ProgramError(
+                f"coordination bus corruption: disposition session time is invalid {path}"
+            ) from exc
+        session_base = adjudicator_session.get("base_commit")
+        base_ancestor = (
+            isinstance(session_base, str)
+            and commit_exists(session_base)
+            and subprocess.run(
+                [git_executable(), "merge-base", "--is-ancestor", session_base, authority_commit],
+                cwd=ROOT,
+                capture_output=True,
+                check=False,
+            ).returncode == 0
+        )
+        if (
+            not mapped_binding_valid
+            or not isinstance(authority_packet, dict)
+            or authority_packet.get("roles", {}).get("adjudicator")
+            != response.get("adjudicator_actor")
+            or adjudicator_session.get("id") != session_id
+            or adjudicator_session.get("packet") != source.get("packet")
+            or adjudicator_session.get("role") != "adjudicator"
+            or adjudicator_session.get("actor") != response.get("adjudicator_actor")
+            or adjudicator_session.get("provider") != response.get("adjudicator_provider")
+            or adjudicator_session.get("model") != response.get("adjudicator_model")
+            or adjudicator_session.get("mode") != "write"
+            or adjudicator_session.get("started_at") != response.get("session_started_at")
+            or session_base != response.get("session_base_commit")
+            or adjudicator_session.get("branch") != response.get("session_branch")
+            or adjudicator_session.get("worktree") != response.get("session_worktree")
+            or not base_ancestor
+            or not session_started <= disposed_at <= session_upper
+        ):
+            raise ProgramError(
+                f"coordination bus corruption: disposition work/role authority drifted {path}"
+            )
+        disposed.add(source_id)
+    return disposed
+
+
+def submitted_work_reservations(home: Path) -> list[dict[str, Any]]:
+    """Derive cross-worktree reservations from journaled formal submissions.
+
+    A successful ``lm-release`` atomically closes its ephemeral claim and moves
+    the branch-local work row to ``submitted``.  Before that branch reaches the
+    canonical checkout, the shared recovery journal is the only durable object
+    both worktrees can see.  Replaying its exact postimages as a reservation
+    prevents a stale ``ready`` row from being launched a second time.
+
+    The journal is not trusted field-by-field: its path identity, exact write
+    set, postimage digests, registry row, event, claim, and response must all
+    agree.  A crash-left ``running`` publish reserves fail-closed until normal
+    operation reconciliation marks it failed or completes it.
+    """
+
+    reservations = _validated_release_work_reservations(home)
+    disposed = _validated_release_reservation_dispositions(home, reservations)
+    return [row for row in reservations if row["operation_id"] not in disposed]
 
 
 def reserved_ready_work_ids(
@@ -10311,7 +10859,9 @@ def reserved_ready_work_ids(
             )
         candidate_id = by_id or by_key
         if candidate_id is None:
-            continue
+            raise ProgramError(
+                "coordination bus corruption: submitted reservation is unknown to this work registry"
+            )
         candidate = work[candidate_id]
         if not isinstance(question_key, str) or candidate.get("question_key") != question_key:
             raise ProgramError(
@@ -10320,6 +10870,30 @@ def reserved_ready_work_ids(
         if candidate.get("queue_state") == "ready":
             reserved.add(candidate_id)
     return sorted(reserved)
+
+
+def effective_active_work_ids(
+    registry: dict[str, Any],
+    claims: Iterable[dict[str, Any]],
+    reservations: Iterable[dict[str, Any]],
+) -> list[str]:
+    """Return the one de-duplicated occupancy set used by claim and scheduler."""
+
+    claims = list(claims)
+    validate_active_work_claim_bindings(claims, registry)
+    work_index = living_mind_work_index(registry)
+    active = {
+        work_id for work_id, row in work_index.items()
+        if row.get("queue_state") == "submitted"
+    }
+    active.update(claim["work_id"] for claim in claims)
+    active.update(reserved_ready_work_ids(registry, reservations))
+    unknown = sorted(active - set(work_index))
+    if unknown:
+        raise ProgramError(
+            f"coordination bus corruption: active work is unknown to registry: {unknown}"
+        )
+    return sorted(active)
 
 
 def blocking_work_reservations(
@@ -10339,8 +10913,19 @@ def validate_active_work_claim_bindings(
     claims: Iterable[dict[str, Any]], registry: dict[str, Any]
 ) -> None:
     """Reject live-claim resource/scope drift before any capacity decision."""
+    claims = list(claims)
+    for field in ("id", "work_id", "question_key"):
+        values = [claim.get(field) for claim in claims]
+        if len(values) != len(set(values)):
+            raise ProgramError(
+                f"coordination bus corruption: duplicate active work-claim {field}"
+            )
     work_index = living_mind_work_index(registry)
     for claim in claims:
+        if "_path" in claim and Path(claim["_path"]).stem != claim.get("id"):
+            raise ProgramError(
+                "coordination bus corruption: active work-claim path identity drifted"
+            )
         work = work_index.get(claim.get("work_id"))
         if work is None:
             raise ProgramError(
@@ -10788,6 +11373,50 @@ def claim_living_mind_work(
                 f"work item {work_id} has a submitted cross-worktree reservation: "
                 f"{operation_ids}"
             )
+        claims = active_work_claims(home)
+        effective_active = effective_active_work_ids(
+            locked_registry, claims, reservations
+        )
+        if len(effective_active) >= locked_registry["max_active_claims"]:
+            raise ProgramError("Living Mind work-claim limit is full")
+        effective_rows = [locked_work_index[item] for item in effective_active]
+        group_active = sum(
+            row.get("concurrency_group") == locked_work.get("concurrency_group")
+            for row in effective_rows
+        )
+        if group_active >= locked_registry["concurrency_limits"][
+            locked_work["concurrency_group"]
+        ]:
+            raise ProgramError(
+                f"concurrency group {locked_work['concurrency_group']} is full"
+            )
+        locked_resource_class = locked_work.get(
+            "resource_class", locked_work.get("concurrency_group")
+        )
+        if (
+            not isinstance(locked_resource_class, str)
+            or locked_resource_class not in locked_registry.get("resource_limits", {})
+        ):
+            raise ProgramError("work item has no bounded resource_class")
+        resource_active = sum(
+            row.get("resource_class", row.get("concurrency_group"))
+            == locked_resource_class
+            for row in effective_rows
+        )
+        if resource_active >= locked_registry["resource_limits"][locked_resource_class]:
+            raise ProgramError(f"resource class {locked_resource_class} is full")
+        if any(row.get("question_key") == locked_work["question_key"] for row in claims):
+            raise ProgramError(f"question_key already claimed: {locked_work['question_key']}")
+        conflicts = sorted(
+            row["id"]
+            for row in effective_rows
+            if (
+                row["id"] in set(locked_work.get("conflicts_with", []))
+                or work_id in set(row.get("conflicts_with", []))
+            )
+        )
+        if conflicts:
+            raise ProgramError(f"conflicting work is active: {conflicts}")
         locked_bundle = living_mind_work_context(work_id, locked_context)
         if context_sha256 != locked_bundle["context_sha256"]:
             raise ProgramError(
@@ -10811,26 +11440,6 @@ def claim_living_mind_work(
             require_write=bool(worker_write_scope),
         )
         del session_path
-        claims = active_work_claims(home)
-        validate_active_work_claim_bindings(claims, registry)
-        if len(claims) >= registry["max_active_claims"]:
-            raise ProgramError("Living Mind work-claim limit is full")
-        group_claims = [
-            row for row in claims if row.get("concurrency_group") == work["concurrency_group"]
-        ]
-        if len(group_claims) >= registry["concurrency_limits"][work["concurrency_group"]]:
-            raise ProgramError(f"concurrency group {work['concurrency_group']} is full")
-        resource_claims = [
-            row for row in claims if row.get("resource_class") == resource_class
-        ]
-        if len(resource_claims) >= registry["resource_limits"][resource_class]:
-            raise ProgramError(f"resource class {resource_class} is full")
-        if any(row.get("question_key") == work["question_key"] for row in claims):
-            raise ProgramError(f"question_key already claimed: {work['question_key']}")
-        active_work_ids = {row.get("work_id") for row in claims}
-        conflicts = set(work.get("conflicts_with", []))
-        if conflicts.intersection(active_work_ids):
-            raise ProgramError(f"conflicting work is active: {sorted(conflicts.intersection(active_work_ids))}")
         now = utc_now()
         claim_id = (
             f"{now.strftime('%Y%m%dT%H%M%SZ')}-{safe_name(work_id)}-"
@@ -11863,6 +12472,165 @@ def release_living_mind_work(
             finish_idempotent_operation(operation_path, state="failed", error=str(exc))
             raise
         finish_idempotent_operation(operation_path, state="complete", response=response)
+        return response
+
+
+def abandon_submitted_work_reservation(
+    context: dict[str, Any],
+    source_operation_id: str,
+    session_id: str,
+    reason: str,
+    idempotency_key: str,
+) -> dict[str, Any]:
+    """Append an adjudicator disposition for one abandoned off-branch submit.
+
+    A completed release journal is intentionally permanent.  If its branch is
+    abandoned before the submitted registry row reaches canonical history, a
+    separate, source-operation-specific disposition is the only way to reopen
+    the stale ready row.  No repository byte, claim, event, or source journal is
+    changed by this operation.
+    """
+
+    if not re.fullmatch(r"[0-9a-f]{64}", source_operation_id):
+        raise ProgramError("source release operation id must be one SHA-256 basename")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ProgramError("reservation abandonment requires a nonblank reason")
+    reason = reason.strip()
+    if len(reason.encode("utf-8")) > 4096:
+        raise ProgramError("reservation abandonment reason exceeds 4096 UTF-8 bytes")
+    home = coord_home()
+    with bus_lock(home):
+        source_reservations = _validated_release_work_reservations(home)
+        matches = [
+            row for row in source_reservations
+            if row.get("operation_id") == source_operation_id
+        ]
+        if len(matches) != 1:
+            raise ProgramError("source release operation is not one submitted reservation")
+        source = matches[0]
+        if (
+            source.get("source_operation_state") != "complete"
+            or not isinstance(source.get("source_operation_sha256"), str)
+        ):
+            raise ProgramError("only a completed submitted release may be abandoned")
+        try:
+            _, source_session = find_session(home, source["source_session_id"])
+        except ProgramError as exc:
+            raise ProgramError("source release session record is unavailable") from exc
+        request = {
+            "source_operation_id": source_operation_id,
+            "source_operation_sha256": source["source_operation_sha256"],
+            "reason": reason,
+        }
+        prior = existing_idempotent_response(
+            home, session_id, "lm-reservation-abandon", idempotency_key, request
+        )
+        if prior is not None:
+            return prior
+        disposed = _validated_release_reservation_dispositions(
+            home, source_reservations
+        )
+        if source_operation_id in disposed:
+            raise ProgramError("source release reservation was already abandoned")
+
+        # Rebuild the court authority under the shared lock.  A disposition is
+        # legal only while exactly the stale ready row it reopens is visible.
+        locked_context = validated_living_mind_command_context()
+        registry = locked_context["living_mind_work_registry"]
+        work_index = living_mind_work_index(registry)
+        by_question = {
+            row.get("question_key"): work_id for work_id, row in work_index.items()
+        }
+        by_id = source["work_id"] if source["work_id"] in work_index else None
+        by_key = by_question.get(source["question_key"])
+        if by_id is not None and by_key is not None and by_id != by_key:
+            raise ProgramError(
+                "coordination bus corruption: submitted reservation work/question identity disagrees"
+            )
+        mapped_work_id = by_id or by_key
+        mapped_work = work_index.get(mapped_work_id) if mapped_work_id else None
+        if mapped_work is not None and (
+            mapped_work.get("question_key") != source["question_key"]
+            or mapped_work.get("queue_state") != "ready"
+            or mapped_work.get("packet_id") != source["packet"]
+        ):
+            raise ProgramError(
+                "reservation abandonment requires exactly one matching canonical ready row"
+            )
+        _, adjudicator = authorize_session(
+            home,
+            session_id,
+            source["packet"],
+            {"adjudicator"},
+            require_write=True,
+        )
+        if adjudicator.get("actor") == source.get("submitter_actor"):
+            raise ProgramError("reservation adjudicator must differ from the submitter")
+
+        active = active_sessions(home)
+        if source_session.get("status") == "active":
+            raise ProgramError("source release session is still active")
+        source_worktree = Path(source_session.get("worktree", "")).resolve()
+        if any(
+            row.get("mode") == "write"
+            and Path(row.get("worktree", "")).resolve() == source_worktree
+            for row in active
+        ):
+            raise ProgramError("source release worktree still has an active writer")
+        if working_tree_changed_paths() or working_tree_index_promise_paths():
+            raise ProgramError("reservation abandonment requires a clean complete worktree")
+
+        head = run_git("rev-parse", "HEAD")
+        tree = run_git("rev-parse", "HEAD^{tree}")
+        registry_path = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+        committed_registry = committed_file_bytes(head, registry_path)
+        live_registry = LM_WORK_REGISTRY_PATH.read_bytes()
+        if committed_registry != live_registry:
+            raise ProgramError("work registry differs from committed disposition authority")
+        response = {
+            "schema_version": 1,
+            "kind": "living_mind_release_reservation_disposition",
+            "disposition": "abandoned",
+            "source_operation_id": source_operation_id,
+            "source_operation_sha256": source["source_operation_sha256"],
+            "work_id": source["work_id"],
+            "question_key": source["question_key"],
+            "packet": source["packet"],
+            "submission_event_id": source["submission_event_id"],
+            "submission_event_content_sha256": source[
+                "submission_event_content_sha256"
+            ],
+            "mapped_work_id": mapped_work_id,
+            "mapped_work_record_sha256": (
+                living_mind_work_record_sha256(mapped_work)
+                if mapped_work is not None
+                else None
+            ),
+            "adjudicator_session_id": session_id,
+            "adjudicator_actor": adjudicator["actor"],
+            "adjudicator_role": "adjudicator",
+            "adjudicator_provider": adjudicator["provider"],
+            "adjudicator_model": adjudicator["model"],
+            "session_started_at": adjudicator["started_at"],
+            "session_base_commit": adjudicator["base_commit"],
+            "session_branch": adjudicator["branch"],
+            "session_worktree": adjudicator["worktree"],
+            "authority_commit": head,
+            "authority_tree": tree,
+            "registry_sha256": hashlib.sha256(live_registry).hexdigest(),
+            "reason": reason,
+            "disposed_at": iso_now(),
+            "repository_mutated": False,
+            "credit": False,
+        }
+        record_idempotent_response(
+            home,
+            session_id,
+            "lm-reservation-abandon",
+            idempotency_key,
+            request,
+            response,
+        )
         return response
 
 
@@ -13294,13 +14062,10 @@ def cmd_lm_schedule(args: argparse.Namespace) -> int:
     registry = context["living_mind_work_registry"]
     home = coord_home()
     with bus_lock(home):
-        active_ids = {
-            claim["work_id"]
-            for claim in active_work_claims(home)
-            if claim.get("work_id") in living_mind_work_index(registry)
-        }
-        active_ids.update(
-            reserved_ready_work_ids(registry, submitted_work_reservations(home))
+        active_ids = effective_active_work_ids(
+            registry,
+            active_work_claims(home),
+            submitted_work_reservations(home),
         )
     try:
         plan = build_scheduler_plan(registry, active_work_ids=sorted(active_ids))
@@ -13501,6 +14266,19 @@ def cmd_lm_release(args: argparse.Namespace) -> int:
         args.summary,
         args.idempotency_key,
         args.formal_request_id,
+    )
+    print(stable_json(response), end="")
+    return 0
+
+
+def cmd_lm_reservation_abandon(args: argparse.Namespace) -> int:
+    context = validated_living_mind_command_context()
+    response = abandon_submitted_work_reservation(
+        context,
+        args.operation,
+        args.session,
+        args.reason,
+        args.idempotency_key,
     )
     print(stable_json(response), end="")
     return 0
@@ -15331,6 +16109,16 @@ def build_parser() -> argparse.ArgumentParser:
     lm_release.add_argument("--idempotency-key", required=True)
     lm_release.add_argument("--formal-request-id")
     lm_release.set_defaults(func=cmd_lm_release)
+
+    lm_reservation_abandon = sub.add_parser(
+        "lm-reservation-abandon",
+        help="adjudicate one abandoned off-branch submitted reservation without rewriting it",
+    )
+    lm_reservation_abandon.add_argument("--operation", required=True)
+    lm_reservation_abandon.add_argument("--session", required=True)
+    lm_reservation_abandon.add_argument("--reason", required=True)
+    lm_reservation_abandon.add_argument("--idempotency-key", required=True)
+    lm_reservation_abandon.set_defaults(func=cmd_lm_reservation_abandon)
 
     lm_abandon = sub.add_parser(
         "lm-claim-abandon",
