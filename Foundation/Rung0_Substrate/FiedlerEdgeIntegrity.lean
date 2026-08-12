@@ -373,3 +373,152 @@ def node_simpleFiedlerBranch_finiteStep_positiveIntegrity : NodeMeta :=
 end FiniteUndirectedLaplacian
 
 end Foundation.Rung0
+
+
+/-! ### LMFORMAL-0011: repeated-Fiedler edge-gap nonuniqueness
+
+This append-only finite witness closes only the narrow multiplicity limitation named above.
+It constructs no differentiable repeated-eigenvalue branch and grants no controller, runtime,
+scientific, Living Mind rung, or capability credit.
+-/
+
+namespace Foundation.Rung0
+
+noncomputable def equalWeightK3 : Fin 3 → Fin 3 → ℝ :=
+  fun i j => if i = j then 0 else 1
+
+noncomputable def repeatedFiedlerV : Fin 3 → ℝ :=
+  ![Real.sqrt 2 / 2, -(Real.sqrt 2 / 2), 0]
+
+noncomputable def repeatedFiedlerU : Fin 3 → ℝ :=
+  ![Real.sqrt 6 / 6, Real.sqrt 6 / 6, -(Real.sqrt 6 / 3)]
+
+theorem equalWeightK3_laplacian_apply (x : Fin 3 → ℝ) (i : Fin 3) :
+    weightedLaplacianApply equalWeightK3 x i = 3 * x i - ∑ j, x j := by
+  fin_cases i <;>
+    simp [weightedLaplacianApply, equalWeightK3, Fin.sum_univ_three] <;>
+    ring
+
+theorem repeatedFiedlerV_eigen :
+    IsLaplacianEigenpair equalWeightK3 3 repeatedFiedlerV := by
+  intro i
+  fin_cases i <;>
+    simp [weightedLaplacianApply, equalWeightK3, repeatedFiedlerV, Fin.sum_univ_three] <;>
+    ring
+
+theorem repeatedFiedlerU_eigen :
+    IsLaplacianEigenpair equalWeightK3 3 repeatedFiedlerU := by
+  intro i
+  fin_cases i <;>
+    simp [weightedLaplacianApply, equalWeightK3, repeatedFiedlerU, Fin.sum_univ_three] <;>
+    ring
+
+theorem repeatedFiedlerV_unit :
+    (∑ i, (repeatedFiedlerV i) ^ 2) = 1 := by
+  have hs : (Real.sqrt 2) ^ 2 = (2 : ℝ) := Real.sq_sqrt (by norm_num)
+  simp [repeatedFiedlerV, Fin.sum_univ_three]
+  nlinarith
+
+theorem repeatedFiedlerU_unit :
+    (∑ i, (repeatedFiedlerU i) ^ 2) = 1 := by
+  have hs : (Real.sqrt 6) ^ 2 = (6 : ℝ) := Real.sq_sqrt (by norm_num)
+  simp [repeatedFiedlerU, Fin.sum_univ_three]
+  nlinarith
+
+theorem repeatedFiedlerV_gap :
+    (repeatedFiedlerV 0 - repeatedFiedlerV 1) ^ 2 = 2 := by
+  have hs : (Real.sqrt 2) ^ 2 = (2 : ℝ) := Real.sq_sqrt (by norm_num)
+  simp [repeatedFiedlerV]
+
+theorem repeatedFiedlerU_gap :
+    (repeatedFiedlerU 0 - repeatedFiedlerU 1) ^ 2 = 0 := by
+  simp [repeatedFiedlerU]
+
+theorem repeatedFiedlerV_zeroSum : ∑ i, repeatedFiedlerV i = 0 := by
+  simp [repeatedFiedlerV, Fin.sum_univ_three]
+
+theorem repeatedFiedlerU_zeroSum : ∑ i, repeatedFiedlerU i = 0 := by
+  simp [repeatedFiedlerU, Fin.sum_univ_three]
+  ring
+
+theorem equalWeightK3_positive_eigenvalue_eq_three
+    {mu : ℝ} {x : Fin 3 → ℝ}
+    (heigen : IsLaplacianEigenpair equalWeightK3 mu x)
+    (hx : x ≠ 0) (hmu : 0 < mu) : mu = 3 := by
+  have hsum : (∑ i, weightedLaplacianApply equalWeightK3 x i) = ∑ i, mu * x i := by
+    exact Finset.sum_congr rfl (fun i _ => heigen i)
+  have hlhs : (∑ i, weightedLaplacianApply equalWeightK3 x i) = 0 := by
+    simp_rw [equalWeightK3_laplacian_apply]
+    simp only [Fin.sum_univ_three]
+    ring
+  have hrhs : (∑ i, mu * x i) = mu * ∑ i, x i := by
+    rw [Finset.mul_sum]
+  rw [hlhs, hrhs] at hsum
+  have hxsum : ∑ i, x i = 0 := by
+    exact (mul_eq_zero.mp hsum.symm).resolve_left (ne_of_gt hmu)
+  have hex : ∃ i, x i ≠ 0 := by
+    by_contra h
+    simp only [not_exists, not_not] at h
+    apply hx
+    funext i
+    exact h i
+  obtain ⟨i, hi⟩ := hex
+  have hiEig := heigen i
+  rw [equalWeightK3_laplacian_apply, hxsum] at hiEig
+  have hfactor : (3 - mu) * x i = 0 := by linarith
+  have : 3 - mu = 0 := (mul_eq_zero.mp hfactor).resolve_right hi
+  linarith
+
+theorem repeatedFiedlerU_not_in_span_V :
+    ¬ ∃ c : ℝ, repeatedFiedlerU = c • repeatedFiedlerV := by
+  rintro ⟨c, hc⟩
+  have h2 := congrFun hc (2 : Fin 3)
+  simp [repeatedFiedlerU, repeatedFiedlerV] at h2
+
+/-- The one-dimensional eigenspace clause used by
+`simpleFiedlerEdgeEigenbranch_derivative` is false for equal-weight K3 at its
+repeated Fiedler value. -/
+theorem equalWeightK3_not_simple_at_three :
+    ¬ (∀ u, IsLaplacianEigenpair equalWeightK3 3 u →
+      ∃ c : ℝ, u = c • repeatedFiedlerV) := by
+  intro hsimple
+  exact repeatedFiedlerU_not_in_span_V (hsimple repeatedFiedlerU repeatedFiedlerU_eigen)
+
+/-- Equal-weight K3 has repeated least-positive eigenvalue 3.  Two explicit
+zero-sum unit eigenvectors in that eigenspace assign different squared gaps to
+the same edge {0,1}: 2 versus 0.  Hence neither the eigenspace nor the edge
+derivative scalar is canonical without a one-dimensional eigenspace/branch
+selection premise. -/
+theorem equalWeightK3_repeatedFiedler_edgeGap_not_unique :
+    IsLaplacianEigenpair equalWeightK3 3 repeatedFiedlerV ∧
+    IsLaplacianEigenpair equalWeightK3 3 repeatedFiedlerU ∧
+    0 < (3 : ℝ) ∧
+    (∀ mu x, IsLaplacianEigenpair equalWeightK3 mu x →
+      x ≠ 0 → 0 < mu → (3 : ℝ) ≤ mu) ∧
+    (∑ i, repeatedFiedlerV i) = 0 ∧
+    (∑ i, (repeatedFiedlerV i) ^ 2) = 1 ∧
+    (∑ i, repeatedFiedlerU i) = 0 ∧
+    (∑ i, (repeatedFiedlerU i) ^ 2) = 1 ∧
+    (repeatedFiedlerV 0 - repeatedFiedlerV 1) ^ 2 = 2 ∧
+    (repeatedFiedlerU 0 - repeatedFiedlerU 1) ^ 2 = 0 ∧
+    ¬ ∃ d : ℝ,
+      (repeatedFiedlerV 0 - repeatedFiedlerV 1) ^ 2 = d ∧
+      (repeatedFiedlerU 0 - repeatedFiedlerU 1) ^ 2 = d := by
+  refine ⟨repeatedFiedlerV_eigen, repeatedFiedlerU_eigen, by norm_num, ?_,
+    repeatedFiedlerV_zeroSum, repeatedFiedlerV_unit,
+    repeatedFiedlerU_zeroSum, repeatedFiedlerU_unit,
+    repeatedFiedlerV_gap, repeatedFiedlerU_gap, ?_⟩
+  · intro mu x he hx hp
+    rw [equalWeightK3_positive_eigenvalue_eq_three he hx hp]
+  · rintro ⟨d, hdv, hdu⟩
+    rw [repeatedFiedlerV_gap] at hdv
+    rw [repeatedFiedlerU_gap] at hdu
+    linarith
+
+def node_equalWeightK3_repeatedFiedler_edgeGap_not_unique : Foundation.Meta.NodeMeta :=
+  { decl := ``equalWeightK3_repeatedFiedler_edgeGap_not_unique,
+    rung := 0, kind := .proven,
+    title := "REPEATED-FIEDLER EDGE-GAP NONUNIQUENESS: equal-weight K3 has least positive eigenvalue 3 with two zero-sum unit eigenvectors whose squared gap on edge {0,1} is respectively 2 and 0; a scalar edge derivative is not canonical without eigendirection selection",
+    paper := "LMFORMAL-0011; finite repeated-eigenspace witness only; no branch-existence or controller claim" }
+
+end Foundation.Rung0
