@@ -4319,6 +4319,390 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "For the exact direct nonreciprocal phase flow already defined on main, the instantaneous derivative of Kuramoto energy equals minus one half of the squared Kuramoto-gradient norm plus the signed inner-product contribution of the antisymmetric residual; hence a nonpositive instantaneous derivative is equivalent to a precise residual-power threshold, and one explicit finite nonnegative-coupling state exhibits positive instantaneous energy derivative."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMFORMAL-0007",
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0018",
+          "LMEV-0040"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym",
+            "justification": "The reviewed decomposition supplies the exact minus-one-half gradient term and antisymmetric residual whose energy power the successor must account for.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.kuramoto_hasGradientAt",
+            "justification": "The existing first-principles gradient theorem supplies the exact derivative of Kuramoto energy needed to turn the vector decomposition into a trajectory energy-rate identity.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.kuramotoGrad_eq_symPart",
+            "justification": "This theorem fixes the energy-gradient convention and confirms that only the symmetric coupling contributes directly to the Kuramoto gradient.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "An instantaneous positive derivative proves sustained ascent, circulation, recurrence, chaos, non-settling dynamics, routing, addressing, memory, learning, agency, or any Living Mind capability.",
+        "The antisymmetric residual is bounded, useful, EP-legal, stable, or physically realized merely because its power term is defined and an exact threshold is proved.",
+        "The direct nonreciprocal flow is a gradient flow, has a global Lyapunov function, or inherits the reciprocal Kuramoto convergence theorem.",
+        "A sign, factor one-half, antisymmetric transpose convention, sine orientation, trajectory derivative premise, or witness coordinate may be hidden in prose or discharged by an unproved normalization.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Extend only Foundation/Rung0_Substrate/NonreciprocalFlow.lean with the residual-power definition, exact inner-product balance, trajectory derivative theorem, threshold equivalence, strict-ascent corollary, explicit finite witness, and honest NodeMeta records; do not integrate Foundation.lean or generated/registry.yaml in this work item.",
+        "Define the residual power as the real inner product between kuramotoGrad K phi and directNonreciprocalFlow (antisymPart K) phi, and derive the exact minus-one-half norm-square plus residual identity from the accepted LMFORMAL-0007 split.",
+        "Compose kuramoto_hasGradientAt with an explicit differentiable phase trajectory and prove that nonpositive instantaneous energy derivative is equivalent to residual power being at most one half of the squared gradient norm; preserve all premises and sign conventions in the theorem statements.",
+        "Prove a direct finite witness with nonnegative coupling, fixed phases, squared gradient norm six, residual power four, and total instantaneous energy derivative one; the witness establishes only local nonvacuity.",
+        "Compile the file directly, report #print axioms for every new theorem, and mutation-check the residual-vector sign, one-half coefficient, antisymPart transpose sign, sine orientation, threshold direction, trajectory derivative, and at least one witness coordinate.",
+        "Grant no scientific, runtime, adapter, routing, integration, or rung credit and submit the exact candidate to a genuinely fresh formal referee."
+      ],
+      "id": "LMFORMAL-0008",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:DIRECT_NONRECIPROCAL_FLOW:ENERGY_POWER_BALANCE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/Cancellation.lean",
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "experiments/lm_core/reviews/DIRECT_NONRECIPROCAL_FLOW_SPLIT_REVIEW_2026-08-12.md",
+        "generated/registry.yaml",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The energy-rate identity cannot be derived from the exact accepted direct-flow decomposition and kuramoto_hasGradientAt without adding an unreviewed dynamics or normalization assumption.",
+        "The residual-vector sign, factor one-half, antisymmetric transpose sign, sine orientation, threshold direction, or trajectory composition fails a load-bearing mutation.",
+        "The explicit finite witness does not elaborate to the frozen gradient, residual-flow, norm-square, residual-power, and total-rate values.",
+        "Compilation or the axiom audit fails, or the proof requires sorry or a non-blessed axiom.",
+        "The result would be stated as sustained dynamics, routing, memory, learning, agency, or capability evidence rather than the exact instantaneous formal law."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Account for antisymmetric residual power in direct phase flow",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "For the exact-real multi-band PAS definition already bound by LMFORMAL-0001, each band score squared equals that band's own normalized negative rank-one Kuramoto energy, and the unweighted mean of those score squares equals the unweighted mean of the per-band normalized energies.",
+        "For a nonempty finite band index, the square of the source-faithful unweighted mean PAS is at most the unweighted mean of the per-band normalized energies by finite Cauchy--Schwarz; this is an inequality and does not redefine PAS as an RMS.",
+        "A stated exact two-band one-site witness refutes the specific shortcut that pools all band energies and all band denominators before normalization, both at epsilon 1 and at the deployed exact-real epsilon 1e-12."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMFORMAL-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL"
+        ],
+        "evidence_ids": [],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.deployedPasSingleBand_sq_eq_neg_kuramotoEnergy",
+            "justification": "LMFORMAL-0001 proves the exact source-bound single-band square identity and explicitly leaves the source's unweighted multi-band aggregation without one falsely pooled global energy.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.kuramotoEnergy_eq_bondH_sum",
+            "justification": "Roots each selected rank-one band's cosine sum to the existing Kuramoto energy; it does not authorize pooling the different band denominators.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The source multi-band statistic equals an RMS, one pooled-denominator expression, one global Kuramoto energy, or any cross-band dynamical energy merely because the per-band identities and Cauchy--Schwarz bound hold.",
+        "The two-band counterexample is an impossibility theorem against every conceivable global encoding; it refutes only the explicitly defined pooled-energy/pooled-denominator shortcut.",
+        "The rank-one coupling is empirically present in a deployed lattice, cross-band coupling is validated, the float64 implementation is bit-identical to exact real algebra, or any Living Mind mechanism, claim, adapter, or rung receives credit.",
+        "A final theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound, or may erase the source's unweighted mean, per-band denominator, active mask, ordered-pair, diagonal, epsilon, or nonempty-band conventions."
+      ],
+      "handoff_requirements": [
+        "Start from canonical Foundation HEAD aacd77a2e917101563da1acb3b96fb545ac232d8 and the exact preimage Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean at blob 5e6f7f79b7e84fc531c96ac927660b2b5c1c51d5, 7352 bytes, SHA-256 30e640f786283d16d4664cbfcdaec9f7cd8c3199f8340553166137b8b8740950; stop if authority has advanced without a fresh content-addressed context.",
+        "Use the design-only compiled scout /tmp/PhaseAlignmentMultiBandScout.lean at 6210 bytes / 110 lines / SHA-256 907f9c20a3f3efa140cc60ae038be0afb71fc240372b012f7196205cd6327aa7 and its report at 3672 bytes / 64 lines / SHA-256 536d5cf27457cdaf4e7afe8b5387d7a44d57261c0caf0c45a3b79d6523d4049d only as non-authorizing design inputs; append the source-faithful definitions and proofs to the existing module rather than treating the importing scout file as final committed bytes.",
+        "The final candidate must contain and directly compile the five theorem declarations Foundation.Rung0.pasPerBandScore_sq_eq_normalizedEnergy, Foundation.Rung0.pasPerBand_mean_sq_eq_mean_normalizedEnergy, Foundation.Rung0.pasMultiBand_sq_le_mean_normalizedEnergy, Foundation.Rung0.pasTwoBand_globalDenominator_collapse_counterexample, and Foundation.Rung0.deployedPasTwoBand_globalDenominator_collapse_counterexample, plus honest NodeMeta for the selected load-bearing headlines; leave Foundation.lean and generated/registry.yaml convergence to a distinct integration step.",
+        "Rebuild the final committed source bytes, run #print axioms for every new theorem, and preserve the scout audit baseline: /tmp/PhaseAlignmentMultiBandAxiomAudit.lean SHA-256 226c73db7c53460f8061ffddbe8e6281f21198a8e7c8d4c38ead6ee86195b636 with output SHA-256 0d71b74b6ea2535479724607d95ec9369c20db0c8e38d4f9d334d7244cb104ba showing only propext, Classical.choice, and Quot.sound.",
+        "Mutation-check the false pooled-denominator equality on the final definitions. The design control /tmp/PhaseAlignmentMultiBandCollapseMutation.lean is 823 bytes / 17 lines / SHA-256 345701daf4cadb69c0be98044fec20d9eaba014d3323db1bc200a490ec29b966 and exits 1 with output SHA-256 3f03a932d378a843419db8736d42b1bc30ee95a3218183c4849aeb93bbcd1114; a mutation that unexpectedly compiles is a hard stop.",
+        "Submit the exact committed candidate to a genuinely fresh formal referee; grant no empirical, scientific, adapter, integration, capability, claim, or rung credit from registration, compilation, sealing, review, or completion of this narrow algebraic work."
+      ],
+      "id": "LMFORMAL-0009",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:PAS:MULTIBAND_PER_BAND_ENERGY_BRIDGE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "docs/MULTIBAND_LEAN_OBLIGATIONS_2026-07-08.md",
+        "experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md",
+        "generated/registry.yaml",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/imports/living_mind/LMHI-PAS-INSTRUMENT-V1",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "LMFORMAL-0001 is not complete on the exact authority context, its supported import or single-band theorem identity has changed, or this question key or theorem family is already registered elsewhere.",
+        "The proof replaces the source's unweighted mean with RMS, a pooled denominator, pooled active weights, a cross-band coupling, or a definition chosen merely to make the desired identity true.",
+        "The nonempty-band premise, per-band denominator, deployed epsilon, ordered-pair/diagonal convention, active mask, or rank-one amplitude dependence is hidden, weakened, or silently changed.",
+        "Direct compilation, final committed-byte axiom audit, exact rational/deployed counterexample, or the pooled-collapse mutation control fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "Preserve multi-band PAS normalization and bridge per-band energies",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "For the explicitly defined equal-weight three-vertex complete graph, the least positive Laplacian eigenvalue is three and has two explicit zero-sum unit eigenvectors whose squared endpoint gaps on the same edge are respectively two and zero; therefore the one-dimensional eigenspace premise in the accepted simple-Fiedler edge-derivative bridge is load-bearing, and no unique scalar squared-gap derivative is attached to that repeated eigenspace without an eigendirection or branch-selection rule."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMFORMAL-0002",
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-HOMEOSTAT-MULTIPHASE"
+        ],
+        "evidence_ids": [],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.differentiableEdgeEigenbranch_derivative",
+            "justification": "The accepted generic branch theorem shows that once a normalized differentiable eigendirection is supplied, its derivative is that direction's squared endpoint gap; the successor exhibits why that scalar is not eigenspace-invariant at multiplicity.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.simpleFiedlerEdgeEigenbranch_derivative",
+            "justification": "The accepted simple-Fiedler specialization uses the one-dimensional eigenspace clause to identify the supplied branch direction up to sign; the successor must demonstrate an explicit repeated eigenspace where this identification fails.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "HOMEOSTAT"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The counterexample constructs a differentiable eigenbranch through the repeated eigenvalue, selects a physical branch, computes the directional derivatives of all split branches, or proves a general perturbation theorem for repeated eigenvalues.",
+        "The equal-weight K3 witness proves or refutes a controller, routing law, memory mechanism, learning law, scientific result, runtime behavior, or any Living Mind capability or rung.",
+        "A positive Laplacian eigenvalue may be called Fiedler without proving it is least among nonzero positive eigenpairs under the file's explicit convention.",
+        "Two eigenvectors may be treated as distinct merely by presentation: both must be zero-sum, unit-normalized eigenvectors at the same least-positive value, and their squared gaps must differ on one frozen edge.",
+        "The result may be generalized from equal-weight K3 to arbitrary repeated eigenspaces without a separately proved theorem.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Extend only Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean with the equal-weight K3 definitions, finite Laplacian formula, least-positive eigenvalue proof, two explicit zero-sum unit eigenvectors, edge-gap calculations, failure of the simple-span clause, the narrow nonuniqueness capstone, and honest NodeMeta; do not integrate Foundation.lean or generated/registry.yaml in this work item.",
+        "Use the existing weightedLaplacianApply and IsLaplacianEigenpair definitions and the exact ordered-row convention already frozen by LMFORMAL-0002; do not introduce a second Laplacian convention or hide an edge factor.",
+        "Prove that every nonzero positive eigenpair of equal-weight K3 has eigenvalue three, rather than assuming or naming three as the Fiedler value.",
+        "Prove both explicit vectors are eigenvectors at three, zero-sum, unit-normalized, not scalar multiples, and have squared gaps two and zero on edge {0,1}; derive the failure of a unique common edge-gap scalar by contradiction.",
+        "Compile the exact candidate directly with the pinned Lake toolchain, report #print axioms for every public theorem, and preserve a load-bearing mutation in which changing the second coordinate of the second eigenvector makes the eigenpair, normalization, zero-sum, and gap proof chain fail.",
+        "Submit the exact source bytes and mutation outputs to a genuinely fresh formal referee who attacks the least-positive proof, unit normalizations, edge convention, non-span proof, axiom basis, and every attempt to overstate branch existence or controller meaning.",
+        "Grant no scientific, runtime, adapter, controller, integration, promotion, claim, rung, or capability credit."
+      ],
+      "id": "LMFORMAL-0011",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-HOMEOSTAT",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:FIEDLER:REPEATED_EIGENSPACE_EDGE_GAP_NONUNIQUENESS:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/Fiedler.lean",
+        "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-HOMEOSTAT-MULTIPHASE.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The candidate cannot prove that three is the least positive eigenvalue under IsLaplacianEigenpair without importing an unproved spectral-classification assumption.",
+        "Either explicit vector fails the same-eigenvalue, zero-sum, unit-normalization, or fixed-edge-gap calculation, or the two vectors are scalar multiples.",
+        "The claimed edge-gap nonuniqueness disappears after enforcing the exact ordered-row and unit-normalization conventions from FiedlerEdgeIntegrity.lean.",
+        "The vector-coordinate mutation does not break the proof chain, compilation fails, or any theorem uses sorry or a non-blessed axiom.",
+        "The work would be reported as a differentiable repeated-eigenvalue branch theorem, a universal multiplicity theorem, a controller result, or Living Mind evidence rather than the exact finite counterexample."
+      ],
+      "target_slots": [
+        "LMADAPTER-HOMEOSTAT"
+      ],
+      "title": "Expose repeated-Fiedler edge-gap nonuniqueness on equal-weight K3",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "The generated Living Mind inventory and status can expose kernel_status, work_status, claim_link_status, and packet_scope_status as four independent, closed-vocabulary fields while granting no theorem, evidence, integration, capability, or rung credit; where current committed authority lacks a declaration-to-work or candidate-source binding, the generated value must be an explicit unknown rather than an inferred negative or retrospective link.",
+        "Future formal submissions can durably bind the already-sealed formal request digest, exact candidate source blobs, and declared output names into the committed submit_living_mind_work event, allowing later views to derive work lifecycle and current packet-scope status without parsing summaries or relying on the ephemeral coordination bus.",
+        "The hand-maintained formal frontier document can be demoted to design history whose current-status section points to generated machine truth rather than competing with it."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0028"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "A compiled declaration is registered work, claim-linked, packet-scoped, empirically applicable, integrated, or rung-closing merely because the Lean kernel accepts it.",
+        "A work item focus.formal_context entry is a claim link, an output declaration, or evidence that the named declaration was produced by that work; it is explicitly unlinked context only.",
+        "A legacy formal work item can be retrospectively mapped to declarations or candidate source paths from report prose, event summaries, filenames, commit subjects, namespace guesses, source grep, file co-location, or author memory.",
+        "A candidate-source binding proves that a declaration is implemented by one particular file, or that an independent checker ran, unless a separate exact machine receipt proves that stronger fact.",
+        "A missing work relation, source binding, claim link, packet, or lifecycle event may be rendered as false, outside-scope, complete, or not-applicable when the mechanically correct value is unknown or ambiguous.",
+        "This work may alter a theorem statement or proof, create retrospective formal credit, adjudicate claim-orphaned declarations, register successor science, launch an experiment, or change any architecture-rung status."
+      ],
+      "handoff_requirements": [
+        "Define the formal-frontier row universe and closed enums before implementation. At minimum kernel_status distinguishes proven and assumed; work_status distinguishes exact mapped lifecycle states from legacy_unlinked, missing, and ambiguous mappings; claim_link_status distinguishes exact program/claims formalization.lean_decls membership from claim-orphaned and unresolved references; packet_scope_status distinguishes within_current_scope, outside_current_scope, unknown_no_candidate_source_binding, ambiguous_source_binding, and not_applicable_no_work_relation.",
+        "Extend the formal submission path prospectively: lm-release for formalization work must accept and revalidate one sealed request from the same claim, session, execution, authority commit, context digest, and work; the committed submit_living_mind_work event must carry the request digest, exact candidate source path/blob/SHA/bytes set, and exact declared-output set. A request from the ephemeral coordination bus is never itself generated-view authority until copied into that committed event.",
+        "Do not fabricate historical mappings for LMFORMAL-0001 through the last pre-change formal submission. Their committed lifecycle events contain no structured declaration or candidate-source field; declarations without another exact durable relation must render legacy_unlinked and packet scope unknown. Preserve context-only references in a separate context_work_ids field that never changes work_status or claim_link_status.",
+        "Extend the existing generated Living Mind inventory/status and the sanctioned formal-declaration-map generator rather than creating a competing hand-edited ledger. Each row must expose source authority identities for every non-unknown field and retain every credit bit false.",
+        "Derive kernel status only from generated/registry.yaml; derive claim links only from exact formalization.lean_decls membership in committed claim objects; derive work status only from the exact structured formal-submission relation plus replayed committed lifecycle; derive current packet scope only by checking every durably bound candidate source path against the current named packet scope. Any missing or conflicting input yields an explicit unknown or ambiguous status, never inference.",
+        "Add hostile tests for: an imported claim-orphaned theorem; a registered but unproved candidate; a completed legacy work with no durable output mapping; a context-only declaration; a mapped declaration whose current packet excludes one candidate source; duplicate declaration mappings; a missing packet; a stale prose table; and a caller-supplied formal request from another claim/session/commit. Tests must prove unknown is not collapsed into false and that no row gains credit.",
+        "Demote experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md current-status prose to a conspicuous design-history pointer while preserving historical design content. No generated result may parse that prose.",
+        "Run focused mutation tests, the complete Foundation control-plane and Living Mind suites, strict validation, both generated-view checks, and a fresh software review before integration to main."
+      ],
+      "id": "LMWORK-0042",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:DERIVED_FORMAL_FRONTIER_STATUS:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation",
+        "Foundation.lean",
+        "experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md",
+        "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+        "experiments/lm_core/reconciliation/formal_map",
+        "experiments/lm_core/tests/test_formal_candidate.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/registry.yaml",
+        "program/claims",
+        "program/events",
+        "program/living_mind/evidence.json",
+        "program/living_mind/formal_candidates.json",
+        "program/living_mind/work_registry.json",
+        "program/packets",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The row universe or any status enum remains implicit, open-ended, or overloaded, or one status field is computed from another rather than its named authority.",
+        "Any existing declaration-to-work or declaration-to-source relation requires author judgment, report or summary parsing, filename or namespace inference, source grep, branch narration, or file co-location.",
+        "A formal request is copied into a committed event without revalidating exact claim, session, execution, authority commit/tree, context digest, work id, candidate blobs, and request digest, or the request can be reused across submissions.",
+        "One field is collapsed into another; explicit_unlinked_context affects claim/work status; missing or conflicting mapping is silently treated as false; or an orphaned theorem gains a claim/rung/work link by proximity.",
+        "The implementation creates a second authoritative status ledger, parses the historical frontier prose, or leaves that prose able to masquerade as current status.",
+        "Any focused mutation, complete control-plane test, Living Mind test, strict check, generated-view check, or independent review fails."
+      ],
+      "title": "Derive formal-frontier status with durable prospective work/source bindings",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md",
+        "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+        "experiments/lm_core/reconciliation/formal_map",
+        "experiments/lm_core/tests/test_formal_candidate.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
     }
   ]
 }
