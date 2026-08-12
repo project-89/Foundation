@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T05:32:29.088013Z",
+  "branch": "codex/lm-manifest-kind-dispatch",
+  "commit": "53587395dbb8749aaaaededb8d298d741eccfd91",
+  "content_sha256": "40995601404e9edb7ee47218b163dd87322dcbc90275521c6b6ad7d28221acf8",
+  "id": "20260812T053229Z-LM-CORE-RIG-handoff-40995601404e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this handoff, merge the exact descendant to canonical main, regenerate the four program views under a narrow integrator lease, then rerun full CI."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T052636Z-codex-sol-55e14222",
+    "status": "complete",
+    "summary": "Repaired the shared lm_core manifest loader to dispatch by explicit kind, so the grounded-symbol implementation manifest no longer enters the BODY execution-manifest validator; added an explicit foreign-kind regression test.",
+    "validation": [
+      "15 focused execution-manifest tests PASS; full lm_core 286 tests PASS after one cold-cache Lean environment retry; foundationctl check --strict PASS at 30/19/750/18/283; LM core status current; generated program views are stale only from prior timing-block events and require a separate generated-view convergence session."
+    ]
+  },
+  "schema_version": 1
+}
