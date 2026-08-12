@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T04:03:47.373630Z",
+  "branch": "codex/canonical-organism-v1-2-2026-08-12",
+  "commit": "d0015dec5024d0c2814e5e70da9c57e4529a8513",
+  "content_sha256": "ab82ea8af024d28c20e1671ca032071740f64f09c0f54a9d40c63fee2a7ae1e5",
+  "id": "20260812T040347Z-LM-CORE-RIG-handoff-ab82ea8af024",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A fresh bounded reviewer should assess only the v1.2 delivery-receipt seam and deferred architecture delta, then officialize promptly."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T035606Z-fresh-lm-core-software-referee-d0dc9e9e",
+    "status": "paused",
+    "summary": "Controller paused a second extended read-only referee attempt after no report bytes were produced. Candidate remains exact and untouched; no review verdict or scientific action occurred.",
+    "validation": [
+      "git status clean; submitted HEAD d0015dec5024d0c2814e5e70da9c57e4529a8513 unchanged"
+    ]
+  },
+  "schema_version": 1
+}
