@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T10:58:36.505409Z",
+  "branch": "codex/lmformal-0009-pas-2026-08-12",
+  "commit": "9159143b863bb723c2d59318872432d9fccd2736",
+  "content_sha256": "c7c1e1b1205039a73455d774d8a4a8377a76a934d42043d07ced410e6cc9bd82",
+  "id": "20260812T105836Z-LM-CORE-RIG-decision-c7c1e1b12050",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh formal PASS verifies source-faithful per-band normalization, the unweighted finite Cauchy--Schwarz inequality, both exact pooled-denominator counterexamples, blessed axiom basis, and two load-bearing mutations. Credit remains false; integration and runtime remain separate.",
+    "review_event_content_sha256": "4b3aecf432d2a771e6d90a11395141dd3072d4e6e4aaaf62da9fa76d86299734",
+    "review_event_id": "20260812T105737Z-LM-CORE-RIG-referee-4b3aecf432d2",
+    "reviewed_commit": "6b1e95dc8c4a04adc9c65e6b04625cbb63aab6bd",
+    "reviewed_tree": "c61b3860114220a34621cf17bab59f67e6223f04",
+    "role": "adjudicator",
+    "session": "20260812T105826Z-fresh-lm-core-evidence-adjudicator-7d3d5520",
+    "submission_event_id": "20260812T104014Z-LM-CORE-RIG-decision-2951d2cf93b8",
+    "verdict": "PASS",
+    "work_id": "LMFORMAL-0009"
+  },
+  "schema_version": 1
+}

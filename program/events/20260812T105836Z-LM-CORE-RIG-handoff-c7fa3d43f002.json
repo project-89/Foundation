@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T10:58:36.826456Z",
+  "branch": "codex/lmformal-0009-pas-2026-08-12",
+  "commit": "9159143b863bb723c2d59318872432d9fccd2736",
+  "content_sha256": "c7fa3d43f00201e7b0d1bfb882b78ed51f29da01e16dce1c2fa7ecd238eaf6f4",
+  "id": "20260812T105836Z-LM-CORE-RIG-handoff-c7fa3d43f002",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T105836Z-LM-CORE-RIG-decision-c7c1e1b12050.json"
+    ],
+    "model": "independent-evidence-adjudicator",
+    "next_actions": [
+      "Converge this append-only reviewed branch into canonical main, then separately consider Foundation.lean/registry integration; do not reinterpret the unweighted PAS as RMS or one pooled global energy."
+    ],
+    "provider": "other",
+    "role": "adjudicator",
+    "session": "20260812T105826Z-fresh-lm-core-evidence-adjudicator-7d3d5520",
+    "status": "complete",
+    "summary": "Adjudicated LMFORMAL-0009 complete from the exact official PASS; credit remains false and source integration, runtime experiments, and every Living Mind capability remain separate.",
+    "validation": [
+      "Review event 20260812T105737Z-LM-CORE-RIG-referee-4b3aecf432d2; five theorem axioms blessed-three; both pooled-collapse mutation classes fail; no science."
+    ]
+  },
+  "schema_version": 1
+}
