@@ -15,7 +15,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
+from importlib.machinery import SourceFileLoader
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -23,7 +25,7 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-INVENTORY_PATH = ROOT / "generated/living_mind_inventory.json"
+FOUNDATIONCTL_PATH = ROOT / "foundationctl"
 ARCHITECTURE_PATH = ROOT / "program/architecture/living_mind.json"
 CLAIMS_DIR = ROOT / "program/claims"
 JSON_OUTPUT_PATH = HERE / "formal_declaration_map.json"
@@ -31,7 +33,7 @@ TSV_OUTPUT_PATH = HERE / "formal_declaration_map.tsv"
 REPORT_OUTPUT_PATH = HERE.parent / "FORMAL_DECLARATION_MAP_2026-08-07.md"
 
 AUTHORITY = "creditless_index_only"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 class MapError(RuntimeError):
@@ -77,6 +79,19 @@ def git_blob_oid(raw: bytes) -> str:
     return hashlib.sha1(header + raw, usedforsecurity=False).hexdigest()
 
 
+def load_foundationctl() -> Any:
+    name = "foundation_formal_map_control"
+    loader = SourceFileLoader(name, str(FOUNDATIONCTL_PATH))
+    spec = importlib.util.spec_from_loader(
+        name, loader
+    )
+    if spec is None or spec.loader is None:
+        raise MapError("cannot load foundationctl")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def source_binding(path: Path) -> dict[str, Any]:
     raw = read_bytes(path)
     return {
@@ -84,24 +99,6 @@ def source_binding(path: Path) -> dict[str, Any]:
         "bytes": len(raw),
         "sha256": sha256(raw),
         "git_blob_oid": git_blob_oid(raw),
-    }
-
-
-def inventory_projection_binding(declarations: list[Any]) -> dict[str, Any]:
-    """Bind only the consumed inventory projection, avoiding an output cycle.
-
-    The inventory also catalogs tracked files.  Binding its entire bytes would
-    make this map eventually bind an inventory that catalogs this map, causing
-    needless self-referential regeneration.  The declaration projection is the
-    complete and only inventory input used here.
-    """
-    raw = canonical_json(declarations).encode("utf-8")
-    return {
-        "path": INVENTORY_PATH.relative_to(ROOT).as_posix(),
-        "json_pointer": "/proof_declarations",
-        "entries": len(declarations),
-        "canonical_projection_bytes": len(raw),
-        "canonical_projection_sha256": sha256(raw),
     }
 
 
@@ -128,9 +125,18 @@ def require_string(value: Any, label: str) -> str:
 
 
 def build() -> dict[str, Any]:
-    inventory = require_dict(load_json(INVENTORY_PATH), "inventory")
-    architecture = require_dict(load_json(ARCHITECTURE_PATH), "architecture")
-    declarations = require_list(inventory.get("proof_declarations"), "proof_declarations")
+    control = load_foundationctl()
+    errors, warnings, context = control.validate_program(strict=True)
+    if errors or warnings:
+        raise MapError(
+            "program authority is not strict-clean: "
+            + "; ".join([*errors, *warnings])
+        )
+    formal_frontier = require_dict(
+        control.living_mind_formal_frontier(context), "formal frontier"
+    )
+    architecture = require_dict(context["architecture"], "architecture")
+    declarations = require_list(formal_frontier.get("rows"), "formal frontier rows")
     if not declarations:
         raise MapError("registered declaration inventory is empty")
 
@@ -159,20 +165,29 @@ def build() -> dict[str, Any]:
 
     inventory_by_decl: dict[str, dict[str, Any]] = {}
     for index, raw_entry in enumerate(declarations):
-        entry = require_dict(raw_entry, f"proof_declarations[{index}]")
-        declaration = require_string(entry.get("decl"), f"proof_declarations[{index}].decl")
+        status_row = require_dict(raw_entry, f"formal_frontier.rows[{index}]")
+        declaration = require_string(
+            status_row.get("declaration"), f"formal_frontier.rows[{index}].declaration"
+        )
         if declaration in inventory_by_decl:
             raise MapError(f"duplicate registered declaration {declaration}")
-        kind = entry.get("kind")
-        if kind not in {"proven", "assumed"}:
+        kind = status_row.get("kernel_status")
+        if kind not in {"proven", "assumed", "not_registered"}:
             raise MapError(f"unexpected theorem kind {kind!r} for {declaration}")
-        living_ids = require_list(
-            entry.get("living_mind_claim_ids"),
-            f"proof_declarations[{index}].living_mind_claim_ids",
+        claim_ids = require_list(
+            status_row.get("claim_ids"), f"formal_frontier.rows[{index}].claim_ids"
         )
+        living_ids = sorted(claim_id for claim_id in claim_ids if claim_id.startswith("LM-"))
         if living_ids != sorted(set(living_ids)):
             raise MapError(f"living_mind_claim_ids are not sorted and unique for {declaration}")
-        inventory_by_decl[declaration] = entry
+        inventory_by_decl[declaration] = {
+            "kind": kind,
+            "classification": (
+                "living_mind_claim_basis" if living_ids else "unclassified_for_living_mind"
+            ),
+            "living_mind_claim_ids": living_ids,
+            "formal_status": status_row,
+        }
 
     unknown_claim_declarations = sorted(set(declaration_claims) - set(inventory_by_decl))
     if unknown_claim_declarations:
@@ -181,8 +196,7 @@ def build() -> dict[str, Any]:
             + ", ".join(unknown_claim_declarations)
         )
 
-    # The generated inventory is itself the canonical LM-claim join.  Prove it
-    # agrees with the claim files rather than trusting either side alone.
+    # Prove the shared projector's exact claim join agrees with the claim files.
     for declaration, entry in inventory_by_decl.items():
         expected_lm = sorted(
             claim_id
@@ -260,8 +274,10 @@ def build() -> dict[str, Any]:
             claim_assignment = "non_living_mind_claim_linked_only"
         elif entry["kind"] == "proven":
             claim_assignment = "claim_orphaned_proven"
-        else:
+        elif entry["kind"] == "assumed":
             claim_assignment = "claim_orphaned_assumed"
+        else:
+            claim_assignment = "claim_orphaned_not_registered"
 
         if organ_ids:
             organ_assignment = "assigned_by_exact_claim_id"
@@ -296,14 +312,15 @@ def build() -> dict[str, Any]:
                     ),
                     "frontier": frontier_assignment,
                 },
-                "credit": {
-                    "claim": False,
-                    "organ": False,
-                    "rung": False,
-                    "frontier_closure": False,
-                    "capability": False,
-                    "gate": False,
-                },
+                "kernel_status": entry["formal_status"]["kernel_status"],
+                "work_status": entry["formal_status"]["work_status"],
+                "claim_link_status": entry["formal_status"]["claim_link_status"],
+                "packet_scope_status": entry["formal_status"]["packet_scope_status"],
+                "work_ids": entry["formal_status"]["work_ids"],
+                "context_work_ids": entry["formal_status"]["context_work_ids"],
+                "candidate_sources": entry["formal_status"]["candidate_sources"],
+                "authority": entry["formal_status"]["authority"],
+                "credit": entry["formal_status"]["credit"],
             }
         )
 
@@ -319,24 +336,24 @@ def build() -> dict[str, Any]:
     claim_orphaned_assumed = sum(
         row["assignment"]["claim"] == "claim_orphaned_assumed" for row in rows
     )
+    claim_orphaned_not_registered = sum(
+        row["assignment"]["claim"] == "claim_orphaned_not_registered" for row in rows
+    )
 
     if any(row["rung_ids"] for row in rows):
         raise MapError("rung ids appeared without a declaration-specific source relation")
 
-    source_bindings = [
-        inventory_projection_binding(declarations),
-        source_binding(ARCHITECTURE_PATH),
-    ]
+    source_bindings = [source_binding(ARCHITECTURE_PATH)]
     source_bindings.extend(source_binding(path) for path in claim_paths)
 
     return {
         "schema_version": SCHEMA_VERSION,
-        "id": "LM-FORMAL-DECLARATION-MAP-V1",
+        "id": "LM-FORMAL-DECLARATION-MAP-V2",
         "authority": AUTHORITY,
         "scope": {
             "statement": (
-                "A deterministic, non-promoting join of the registered Lean declaration "
-                "inventory to existing claim, organ, and coverage-frontier identifiers."
+                "A deterministic, non-promoting join of the shared formal-frontier row "
+                "universe to existing claim, organ, and coverage-frontier identifiers."
             ),
             "rung_rule": (
                 "No rung is assigned because neither the generated inventory nor the "
@@ -355,7 +372,7 @@ def build() -> dict[str, Any]:
         },
         "mechanical_rules": [
             "claim_ids are exact formalization.lean_decls membership in program/claims/*.json",
-            "living_mind_claim_ids must byte-semantically agree with generated inventory membership",
+            "living_mind_claim_ids must agree with the shared pure projector's exact claim join",
             "organ_ids are exact equality joins from claim id to architecture organs[].claim_id",
             "frontier_ids are exact equality joins from claim id to coverage_frontier[].claim_id",
             "rung_ids remain empty absent a declaration-specific relation",
@@ -363,9 +380,11 @@ def build() -> dict[str, Any]:
         ],
         "source_bindings": source_bindings,
         "summary": {
-            "registered_declarations": len(rows),
+            "formal_frontier_rows": len(rows),
+            "registered_declarations": kind_counts["proven"] + kind_counts["assumed"],
             "proven_declarations": kind_counts["proven"],
             "assumed_declarations": kind_counts["assumed"],
+            "not_registered_declarations": kind_counts["not_registered"],
             "claim_files": len(claim_paths),
             "all_claim_reference_edges": sum(len(row["claim_ids"]) for row in rows),
             "all_claim_linked_unique_declarations": all_claim_linked,
@@ -375,6 +394,7 @@ def build() -> dict[str, Any]:
             "living_mind_claim_linked_unique_declarations": lm_claim_linked,
             "claim_orphaned_proven_declarations": claim_orphaned_proven,
             "claim_orphaned_assumed_declarations": claim_orphaned_assumed,
+            "claim_orphaned_not_registered_declarations": claim_orphaned_not_registered,
             "claim_orphaned_assumed_declaration_ids": [
                 row["declaration"]
                 for row in rows
@@ -406,6 +426,10 @@ def build() -> dict[str, Any]:
                 if item.get("claim_id") is None
             ),
         },
+        "formal_frontier": {
+            "status_vocabularies": formal_frontier["status_vocabularies"],
+            "summary": formal_frontier["summary"],
+        },
         "declarations": rows,
     }
 
@@ -420,6 +444,10 @@ def render_tsv(payload: dict[str, Any]) -> str:
     columns = [
         "declaration",
         "kind",
+        "kernel_status",
+        "work_status",
+        "claim_link_status",
+        "packet_scope_status",
         "claim_assignment",
         "claim_ids",
         "living_mind_claim_ids",
@@ -432,6 +460,10 @@ def render_tsv(payload: dict[str, Any]) -> str:
         values = [
             row["declaration"],
             row["kind"],
+            row["kernel_status"],
+            row["work_status"],
+            row["claim_link_status"],
+            row["packet_scope_status"],
             row["assignment"]["claim"],
             render_ids(row["claim_ids"]),
             render_ids(row["living_mind_claim_ids"]),
@@ -447,6 +479,7 @@ def render_tsv(payload: dict[str, Any]) -> str:
 
 def render_report(payload: dict[str, Any]) -> str:
     summary = payload["summary"]
+    formal_summary = payload["formal_frontier"]["summary"]
     orphan_assumed_ids = summary["claim_orphaned_assumed_declaration_ids"]
     if (
         summary["claim_orphaned_proven_declarations"] == 207
@@ -477,6 +510,12 @@ or gate credit.
 
 - Registered Lean declarations: **{summary['registered_declarations']}**
   ({summary['proven_declarations']} proven, {summary['assumed_declarations']} assumed).
+- Formal-frontier rows: **{summary['formal_frontier_rows']}**, including
+  **{summary['not_registered_declarations']}** exact claim/submission outputs not yet registered.
+- Work status: `{json.dumps(formal_summary['work_status'], sort_keys=True)}`.
+- Claim-link status: `{json.dumps(formal_summary['claim_link_status'], sort_keys=True)}`.
+- Current packet-scope status: `{json.dumps(formal_summary['packet_scope_status'], sort_keys=True)}`.
+- True credit bits: **{formal_summary['credit_true_total']}** (required to remain zero).
 - Linked by at least one of all {summary['claim_files']} current claim files: **{summary['all_claim_linked_unique_declarations']}**
   unique declarations across {summary['all_claim_reference_edges']} claim/declaration edges.
 - Therefore unlinked by every claim: **{summary['claim_orphaned_proven_declarations']} proven + {summary['claim_orphaned_assumed_declarations']} assumed = {summary['claim_orphaned_proven_declarations'] + summary['claim_orphaned_assumed_declarations']}**.
@@ -504,11 +543,10 @@ The generator performs only exact joins already represented in machine sources:
 3. claim → frontier through exact equality with `coverage_frontier[].claim_id`.
 
 Every row is present, including every unassigned row. Every credit flag is false.
-The generator binds the exact consumed declaration projection plus the complete
-architecture and claim-file bytes, cross-checks the generated Living Mind claim join
-against the claim files, and offers `--check` byte equality for both JSON and TSV
-outputs plus this report. It deliberately does not bind unrelated sections of the
-generated inventory, avoiding a future cycle when the inventory catalogs this map.
+The generator calls the same pure projector as `foundationctl`, then retains the
+complete architecture/claim joins and offers `--check` byte equality for JSON, TSV,
+and this report. It never reads the generated Living Mind inventory or this map as an
+authority, so there is no generated-output cycle or competing ledger.
 
 Run:
 

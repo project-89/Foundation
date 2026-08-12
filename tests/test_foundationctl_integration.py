@@ -57,6 +57,17 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             ROOT / "experiments/lm_core/command_center/work_slots.py",
             command_center / "work_slots.py",
         )
+        formal_map = repo / "experiments/lm_core/reconciliation/formal_map"
+        formal_map.mkdir(parents=True, exist_ok=True)
+        for filename in (
+            "formal_frontier_status.py",
+            "formal_submission_cutover.json",
+            "formal_submission_cutover.schema.json",
+        ):
+            shutil.copy2(
+                ROOT / "experiments/lm_core/reconciliation/formal_map" / filename,
+                formal_map / filename,
+            )
         (repo / "experiments/lm_core").mkdir(parents=True, exist_ok=True)
         shutil.copy2(
             ROOT / "experiments/lm_core/mechanisms.json",

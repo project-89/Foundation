@@ -55,6 +55,12 @@ LM_FORMAL_CANDIDATES_SCHEMA_PATH = (
     PROGRAM / "living_mind" / "formal_candidates.schema.json"
 )
 LM_MECHANISMS_PATH = ROOT / "experiments" / "lm_core" / "mechanisms.json"
+LM_FORMAL_STATUS_PATH = (
+    ROOT / "experiments" / "lm_core" / "reconciliation" / "formal_map"
+    / "formal_frontier_status.py"
+)
+LM_FORMAL_CUTOVER_PATH = LM_FORMAL_STATUS_PATH.parent / "formal_submission_cutover.json"
+LM_FORMAL_CUTOVER_SCHEMA_PATH = LM_FORMAL_STATUS_PATH.parent / "formal_submission_cutover.schema.json"
 LM_WORK_SLOTS_PATH = (
     ROOT / "experiments" / "lm_core" / "command_center" / "work_slots.py"
 )
@@ -75,6 +81,22 @@ _WORK_SLOTS_MODULE = _load_work_slots_module()
 WorkSlotError = _WORK_SLOTS_MODULE.WorkSlotError
 build_scheduler_plan = _WORK_SLOTS_MODULE.build_scheduler_plan
 build_work_slots = _WORK_SLOTS_MODULE.build_work_slots
+
+
+def _load_formal_status_module() -> Any:
+    spec = importlib.util.spec_from_file_location(
+        "foundation_living_mind_formal_status", LM_FORMAL_STATUS_PATH
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("cannot load the Living Mind formal-status projector")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_FORMAL_STATUS_MODULE = _load_formal_status_module()
+FormalProjectionError = _FORMAL_STATUS_MODULE.ProjectionError
+project_formal_frontier = _FORMAL_STATUS_MODULE.project_formal_frontier
 
 
 def _load_trusted_executor_module() -> Any:
@@ -2673,6 +2695,27 @@ def parse_proof_registry() -> dict[str, str]:
         match = re.match(r"\s*- decl:\s*(\S+)\s*$", line)
         if match:
             current = match.group(1)
+            decls[current] = "unknown"
+            continue
+        match = re.match(r"\s*kind:\s*(\S+)\s*$", line)
+        if match and current:
+            decls[current] = match.group(1)
+    return decls
+
+
+def parse_proof_registry_bytes(raw: bytes, label: str) -> dict[str, str]:
+    try:
+        lines = raw.decode("utf-8").splitlines()
+    except UnicodeDecodeError as exc:
+        raise ProgramError(f"{label} is not UTF-8") from exc
+    decls: dict[str, str] = {}
+    current: str | None = None
+    for line in lines:
+        match = re.match(r"\s*- decl:\s*(\S+)\s*$", line)
+        if match:
+            current = match.group(1)
+            if current in decls:
+                raise ProgramError(f"{label} contains duplicate declaration {current}")
             decls[current] = "unknown"
             continue
         match = re.match(r"\s*kind:\s*(\S+)\s*$", line)
@@ -6376,6 +6419,344 @@ def living_mind_work_adjudication_binding_errors(
     return errors
 
 
+def formal_submission_binding_shape_errors(
+    binding: Any, label: str
+) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(binding, dict):
+        return [f"{label}: formal_submission must be an object"]
+    if set(binding) != {
+        "binding_version", "formal_request_sha256", "request",
+        "candidate_sources", "declared_outputs"
+    }:
+        errors.append(f"{label}: formal_submission fields are not exact")
+    if binding.get("binding_version") != 1:
+        errors.append(f"{label}: formal submission binding version must be 1")
+    digest = binding.get("formal_request_sha256")
+    if not isinstance(digest, str) or not SHA256_RE.fullmatch(digest):
+        errors.append(f"{label}: formal request digest is malformed")
+    if not isinstance(binding.get("request"), dict):
+        errors.append(f"{label}: copied formal request must be an object")
+    sources = binding.get("candidate_sources")
+    source_paths: list[str] = []
+    if not isinstance(sources, list) or not sources:
+        errors.append(f"{label}: candidate_sources must be nonempty")
+    else:
+        for index, source in enumerate(sources):
+            source_label = f"{label}: candidate_sources[{index}]"
+            if not isinstance(source, dict) or set(source) != {
+                "path", "git_blob_oid", "sha256", "bytes"
+            }:
+                errors.append(f"{source_label} fields are not exact")
+                continue
+            try:
+                path_text = checked_living_mind_scope(source.get("path"))
+            except (ProgramError, TypeError) as exc:
+                errors.append(f"{source_label} path is invalid: {exc}")
+                continue
+            source_paths.append(path_text)
+            if not isinstance(source.get("git_blob_oid"), str) or not COMMIT_RE.fullmatch(
+                source["git_blob_oid"]
+            ):
+                errors.append(f"{source_label} blob is malformed")
+            if not isinstance(source.get("sha256"), str) or not SHA256_RE.fullmatch(
+                source["sha256"]
+            ):
+                errors.append(f"{source_label} SHA-256 is malformed")
+            if type(source.get("bytes")) is not int or source["bytes"] < 1:
+                errors.append(f"{source_label} byte count is invalid")
+        if source_paths != sorted(set(source_paths)):
+            errors.append(f"{label}: candidate source paths must be sorted and unique")
+    declarations = binding.get("declared_outputs")
+    declaration_re = re.compile(
+        r"^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)+$"
+    )
+    if (
+        not isinstance(declarations, list)
+        or not declarations
+        or declarations != sorted(set(declarations))
+        or any(not isinstance(item, str) or not declaration_re.fullmatch(item) for item in declarations)
+    ):
+        errors.append(f"{label}: declared outputs must be sorted unique qualified names")
+    return errors
+
+
+def living_mind_formal_submission_binding_errors(
+    events: dict[str, dict[str, Any]],
+    registry: dict[str, Any],
+) -> list[str]:
+    """Validate the immutable cutover and every prospective formal submission."""
+    errors: list[str] = []
+    label = str(LM_FORMAL_CUTOVER_PATH.relative_to(ROOT))
+    cutover_paths = [
+        str(LM_FORMAL_CUTOVER_PATH.relative_to(ROOT)),
+        str(LM_FORMAL_CUTOVER_SCHEMA_PATH.relative_to(ROOT)),
+    ]
+    cutover_inventory = committed_tree_blob_inventory(validation_head(), cutover_paths)
+    for path_text in cutover_paths:
+        metadata = cutover_inventory.get(path_text)
+        live_path = ROOT / path_text
+        if metadata is None:
+            errors.append(f"{label}: authority file is not committed at validation HEAD: {path_text}")
+            continue
+        if live_path.is_symlink() or not live_path.is_file():
+            errors.append(f"{label}: authority file is not one regular file: {path_text}")
+            continue
+        live_bytes = live_path.read_bytes()
+        if metadata[1:] != (hashlib.sha256(live_bytes).hexdigest(), len(live_bytes)):
+            errors.append(f"{label}: live authority bytes differ from validation HEAD: {path_text}")
+    try:
+        manifest = read_json(LM_FORMAL_CUTOVER_PATH)
+        errors.extend(schema_errors(manifest, read_json(LM_FORMAL_CUTOVER_SCHEMA_PATH), label))
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        return [f"{label}: cannot load formal cutover: {exc}"]
+    if errors:
+        return errors
+    base = manifest["base"]
+    commit = base["commit"]
+    if not commit_exists(commit):
+        errors.append(f"{label}: cutover base commit is unavailable")
+        return errors
+    if run_git("rev-parse", f"{commit}^{{tree}}", check=False) != base["tree"]:
+        errors.append(f"{label}: cutover base tree mismatch")
+    if not commit_is_ancestor(commit, validation_head()):
+        errors.append(f"{label}: cutover base is not ancestral to validation HEAD")
+    registry_binding = manifest["legacy_registry"]
+    registry_bytes = committed_file_bytes(commit, registry_binding["path"])
+    if registry_bytes is None:
+        errors.append(f"{label}: cutover registry blob is unavailable")
+        legacy_declarations: list[str] = []
+    else:
+        blob_inventory = committed_tree_blob_inventory(commit, [registry_binding["path"]])
+        metadata = blob_inventory.get(registry_binding["path"])
+        if metadata != (
+            registry_binding["git_blob_oid"],
+            registry_binding["sha256"],
+            registry_binding["bytes"],
+        ):
+            errors.append(f"{label}: cutover registry identity mismatch")
+        try:
+            parsed = parse_proof_registry_bytes(registry_bytes, "cutover proof registry")
+        except ProgramError as exc:
+            errors.append(f"{label}: {exc}")
+            parsed = {}
+        legacy_declarations = sorted(parsed)
+        projection_sha256 = hashlib.sha256(
+            canonical_compact_json_bytes(legacy_declarations)
+        ).hexdigest()
+        if (
+            manifest["legacy_registry"]["declaration_count"] != len(legacy_declarations)
+            or manifest["legacy_registry"]["projection_sha256"] != projection_sha256
+        ):
+            errors.append(f"{label}: cutover declaration projection mismatch")
+
+    work_index = living_mind_work_index(registry)
+    legacy_event_rows = manifest["legacy_submission_events"]
+    legacy_event_ids = [row["event_id"] for row in legacy_event_rows]
+    legacy_work_ids = [row["work_id"] for row in legacy_event_rows]
+    if legacy_event_rows != sorted(legacy_event_rows, key=lambda row: row["event_id"]):
+        errors.append(f"{label}: legacy submission events must be sorted")
+    if manifest["legacy_formal_work_ids"] != sorted(manifest["legacy_formal_work_ids"]):
+        errors.append(f"{label}: legacy formal work IDs must be sorted")
+    if (
+        len(legacy_work_ids) != len(set(legacy_work_ids))
+        or manifest["legacy_formal_work_ids"] != sorted(legacy_work_ids)
+    ):
+        errors.append(f"{label}: legacy submission event/work relation is not one-to-one")
+    base_registry_bytes = committed_file_bytes(
+        commit, str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+    )
+    if base_registry_bytes is None:
+        errors.append(f"{label}: cutover work registry is unavailable")
+    else:
+        try:
+            base_work_registry = json.loads(
+                base_registry_bytes, object_pairs_hook=reject_duplicate_json_keys
+            )
+            base_work_index = living_mind_work_index(base_work_registry)
+            expected_work_ids = sorted({row["work_id"] for row in legacy_event_rows})
+            if any(
+                work_id not in base_work_index
+                or base_work_index[work_id].get("work_type") != "formalization"
+                for work_id in expected_work_ids
+            ):
+                errors.append(f"{label}: legacy formal work is absent from the cutover registry")
+            if manifest["legacy_formal_work_ids"] != expected_work_ids:
+                errors.append(f"{label}: legacy formal work census mismatch")
+        except (json.JSONDecodeError, ValueError) as exc:
+            errors.append(f"{label}: cutover work registry is invalid: {exc}")
+
+    formal_submissions: list[dict[str, Any]] = []
+    for event in events.values():
+        payload = event.get("payload", {})
+        work = work_index.get(payload.get("work_id")) if isinstance(payload, dict) else None
+        if isinstance(payload, dict) and "formal_submission" in payload and not (
+            event.get("kind") == "decision"
+            and payload.get("decision") == "submit_living_mind_work"
+            and isinstance(work, dict)
+            and work.get("work_type") == "formalization"
+        ):
+            errors.append(
+                f"{event.get('_path', event.get('id', 'event'))}: formal_submission is "
+                "attached outside known formal work"
+            )
+            continue
+        if (
+            event.get("kind") == "decision"
+            and isinstance(payload, dict)
+            and payload.get("decision") == "submit_living_mind_work"
+            and isinstance(work, dict)
+            and work.get("work_type") == "formalization"
+        ):
+            formal_submissions.append(event)
+    base_submission_ids = sorted(
+        event["id"] for event in formal_submissions
+        if committed_file_bytes(commit, event.get("_path", "")) is not None
+    )
+    if legacy_event_ids != base_submission_ids:
+        errors.append(f"{label}: legacy submission event census mismatch")
+    legacy_by_id = {row["event_id"]: row for row in legacy_event_rows}
+    seen_requests: dict[str, str] = {}
+    for event in formal_submissions:
+        event_label = event.get("_path", event["id"])
+        payload = event["payload"]
+        work = work_index[payload["work_id"]]
+        if event["id"] in legacy_by_id:
+            row = legacy_by_id[event["id"]]
+            if (
+                row["content_sha256"] != event.get("content_sha256")
+                or row["work_id"] != payload.get("work_id")
+                or "formal_submission" in payload
+            ):
+                errors.append(f"{event_label}: legacy submission cutover binding mismatch")
+            continue
+        binding = payload.get("formal_submission")
+        binding_errors = formal_submission_binding_shape_errors(binding, event_label)
+        errors.extend(binding_errors)
+        if binding_errors:
+            continue
+        request_digest = binding["formal_request_sha256"]
+        formal_request = binding["request"]
+        expected_identity = {
+            "actor": event.get("actor"),
+            "provider": payload.get("provider"),
+            "model": payload.get("model"),
+            "session_id": payload.get("session"),
+            "work_id": payload.get("work_id"),
+            "claim_id": payload.get("claim_id"),
+            "execution_id": payload.get("execution_id"),
+            "packet": event.get("packet"),
+        }
+        authority_errors = durable_formal_request_authority_errors(
+            formal_request,
+            request_digest=request_digest,
+            expected_identity=expected_identity,
+            authority_commit=payload.get("authority_commit"),
+            context_sha256=payload.get("context_sha256"),
+            candidate_sources=binding["candidate_sources"],
+            declared_outputs=binding["declared_outputs"],
+        )
+        errors.extend(f"{event_label}: {error}" for error in authority_errors)
+        trusted_executor = _load_trusted_executor_module()
+        try:
+            trusted_executor.validate_formal_request_shape(formal_request)
+        except Exception as exc:
+            errors.append(f"{event_label}: copied formal request is invalid: {exc}")
+            continue
+        if (
+            formal_request.get("request_id") != request_digest
+            or formal_request.get("request_sha256") != request_digest
+            or trusted_executor.formal_request_digest(formal_request) != request_digest
+        ):
+            errors.append(f"{event_label}: copied formal request digest mismatch")
+        identity = formal_request.get("identity", {})
+        if (
+            identity.get("session_id") != payload.get("session")
+            or identity.get("work_id") != payload.get("work_id")
+            or identity.get("claim_id") != payload.get("claim_id")
+            or identity.get("execution_id") != payload.get("execution_id")
+            or identity.get("packet") != event.get("packet")
+            or identity.get("actor") != event.get("actor")
+            or identity.get("provider") != payload.get("provider")
+            or identity.get("model") != payload.get("model")
+        ):
+            errors.append(f"{event_label}: copied formal request identity mismatch")
+        if (
+            binding["candidate_sources"] != formal_request.get("candidate", {}).get("sources")
+            or binding["declared_outputs"]
+            != formal_request.get("candidate", {}).get("declarations")
+        ):
+            errors.append(f"{event_label}: copied formal request projection mismatch")
+        authority = formal_request.get("authority", {})
+        authority_commit = payload.get("authority_commit")
+        if not isinstance(authority_commit, str) or not commit_exists(authority_commit):
+            errors.append(f"{event_label}: copied formal request authority commit is unavailable")
+        else:
+            try:
+                expected_authority, expected_profile, raw_profile = (
+                    formal_candidate_authority_at_commit(authority_commit)
+                )
+            except ProgramError as exc:
+                errors.append(f"{event_label}: cannot reconstruct formal authority: {exc}")
+            else:
+                expected_authority["context_sha256"] = payload.get("context_sha256")
+                if authority != expected_authority:
+                    errors.append(f"{event_label}: copied formal request authority mismatch")
+                if formal_request.get("profile") != expected_profile:
+                    errors.append(f"{event_label}: copied formal request profile mismatch")
+                historical_work_bytes = committed_file_bytes(
+                    authority_commit, str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+                )
+                try:
+                    historical_work_registry = json.loads(
+                        historical_work_bytes or b"",
+                        object_pairs_hook=reject_duplicate_json_keys,
+                    )
+                    historical_work = living_mind_work_index(
+                        historical_work_registry
+                    ).get(payload.get("work_id"))
+                except (json.JSONDecodeError, ValueError):
+                    historical_work = None
+                if (
+                    not isinstance(historical_work, dict)
+                    or historical_work.get("work_type") != "formalization"
+                    or historical_work.get("packet_id") != event.get("packet")
+                ):
+                    errors.append(f"{event_label}: historical formal work authority mismatch")
+                else:
+                    candidate_scopes = living_mind_worker_write_scope(historical_work)
+                    prefixes = raw_profile["candidate_prefixes"]
+                    suffix = raw_profile["candidate_suffix"]
+                    if any(
+                        not source["path"].endswith(suffix)
+                        or not any(source["path"].startswith(prefix) for prefix in prefixes)
+                        or not work_scope_allows(source["path"], candidate_scopes)
+                        for source in binding["candidate_sources"]
+                    ):
+                        errors.append(
+                            f"{event_label}: candidate source is outside historical work/profile scope"
+                        )
+        prior = seen_requests.get(request_digest)
+        if prior is not None:
+            errors.append(
+                f"{event_label}: formal request digest already used by {prior}"
+            )
+        seen_requests[request_digest] = event["id"]
+        if payload.get("queue_state") != "submitted" or payload.get("worker_status") != "complete":
+            errors.append(f"{event_label}: formal binding is attached to a non-complete release")
+        if payload.get("credit") is not False:
+            errors.append(f"{event_label}: formal submission must be creditless")
+        if event.get("packet") != work.get("packet_id"):
+            errors.append(f"{event_label}: formal submission crosses packet authority")
+        for source in binding["candidate_sources"]:
+            metadata = committed_tree_blob_inventory(authority_commit, [source["path"]]).get(
+                source["path"]
+            ) if isinstance(authority_commit, str) else None
+            if metadata != (source["git_blob_oid"], source["sha256"], source["bytes"]):
+                errors.append(f"{event_label}: candidate source identity mismatch at authority commit")
+    return sorted(set(errors))
+
+
 def living_mind_work_lifecycle_validation_errors(
     events: dict[str, dict[str, Any]],
     registry: dict[str, Any],
@@ -7248,6 +7629,9 @@ def _validate_program_impl(
         events,
         living_mind_work_registry,
     ))
+    errors.extend(living_mind_formal_submission_binding_errors(
+        events, living_mind_work_registry
+    ))
 
     active_stages = set(policy.get("active_stages", []))
     active_packets = [p for p in packets.values() if p.get("stage") in active_stages]
@@ -7473,10 +7857,134 @@ def generated_status(context: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
+    """Project typed formal status from exact authorities, never generated prose."""
+    manifest = read_json(LM_FORMAL_CUTOVER_PATH)
+    head = validation_head()
+    legacy_registry_bytes = committed_file_bytes(
+        manifest["base"]["commit"], manifest["legacy_registry"]["path"]
+    )
+    if legacy_registry_bytes is None:
+        raise ProgramError("cutover proof registry blob is unavailable")
+    legacy_declarations = sorted(
+        parse_proof_registry_bytes(legacy_registry_bytes, "cutover proof registry")
+    )
+    proof_bytes = committed_file_bytes(head, str(PROOF_REGISTRY.relative_to(ROOT)))
+    if proof_bytes is None:
+        raise ProgramError("current proof registry blob is unavailable")
+    proof_inventory = committed_tree_blob_inventory(
+        head, [str(PROOF_REGISTRY.relative_to(ROOT))]
+    )[str(PROOF_REGISTRY.relative_to(ROOT))]
+    proof_projection = canonical_compact_json_bytes(sorted(context["proof_decls"].items()))
+    registry_authority = {
+        "path": str(PROOF_REGISTRY.relative_to(ROOT)),
+        "commit": head,
+        "git_blob_oid": proof_inventory[0],
+        "sha256": proof_inventory[1],
+        "bytes": proof_inventory[2],
+        "projection_sha256": hashlib.sha256(proof_projection).hexdigest(),
+    }
+    claim_paths = [claim["_path"] for claim in context["claims"].values()]
+    claim_blobs = committed_tree_blob_inventory(head, claim_paths)
+    claim_authorities = {
+        claim_id: {
+            "claim_id": claim_id,
+            "path": claim["_path"],
+            "commit": head,
+            "git_blob_oid": claim_blobs[claim["_path"]][0],
+            "sha256": claim_blobs[claim["_path"]][1],
+            "bytes": claim_blobs[claim["_path"]][2],
+        }
+        for claim_id, claim in context["claims"].items()
+    }
+    packet_paths = [packet["_path"] for packet in context["packets"].values()]
+    packet_blobs = committed_tree_blob_inventory(head, packet_paths)
+    packet_authorities = {
+        packet_id: {
+            "packet_id": packet_id,
+            "path": packet["_path"],
+            "commit": head,
+            "git_blob_oid": packet_blobs[packet["_path"]][0],
+            "sha256": packet_blobs[packet["_path"]][1],
+            "bytes": packet_blobs[packet["_path"]][2],
+        }
+        for packet_id, packet in context["packets"].items()
+    }
+    work_registry_path = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+    work_registry_blob = committed_tree_blob_inventory(head, [work_registry_path])[
+        work_registry_path
+    ]
+    work_registry_authority = {
+        "path": work_registry_path,
+        "commit": head,
+        "git_blob_oid": work_registry_blob[0],
+        "sha256": work_registry_blob[1],
+        "bytes": work_registry_blob[2],
+    }
+    work_record_authorities = {
+        work["id"]: {
+            "work_id": work["id"],
+            "queue_state": work["queue_state"],
+            "record_sha256": hashlib.sha256(
+                canonical_compact_json_bytes(work)
+            ).hexdigest(),
+        }
+        for work in context["living_mind_work_registry"]["work_items"]
+        if work.get("work_type") == "formalization"
+    }
+    cutover_paths = [
+        str(LM_FORMAL_CUTOVER_PATH.relative_to(ROOT)),
+        str(LM_FORMAL_CUTOVER_SCHEMA_PATH.relative_to(ROOT)),
+    ]
+    cutover_blobs = committed_tree_blob_inventory(head, cutover_paths)
+    cutover_files = []
+    for path_text in cutover_paths:
+        metadata = cutover_blobs.get(path_text)
+        if metadata is None:
+            raise ProgramError(f"formal cutover authority is not committed: {path_text}")
+        live_bytes = (ROOT / path_text).read_bytes()
+        if metadata[1:] != (hashlib.sha256(live_bytes).hexdigest(), len(live_bytes)):
+            raise ProgramError(f"formal cutover live bytes differ from HEAD: {path_text}")
+        cutover_files.append({
+            "path": path_text,
+            "commit": head,
+            "git_blob_oid": metadata[0],
+            "sha256": metadata[1],
+            "bytes": metadata[2],
+        })
+    cutover_authority = {
+        "id": manifest["id"],
+        "files": cutover_files,
+        "base": manifest["base"],
+        "legacy_registry": manifest["legacy_registry"],
+        "legacy_submission_events": manifest["legacy_submission_events"],
+        "legacy_formal_work_ids": manifest["legacy_formal_work_ids"],
+    }
+    try:
+        return project_formal_frontier(
+            proof_registry=context["proof_decls"],
+            claims=context["claims"],
+            work_registry=context["living_mind_work_registry"],
+            events=context["events"],
+            packets=context["packets"],
+            legacy_declarations=legacy_declarations,
+            registry_authority=registry_authority,
+            work_registry_authority=work_registry_authority,
+            work_record_authorities=work_record_authorities,
+            cutover_authority=cutover_authority,
+            claim_authorities=claim_authorities,
+            packet_authorities=packet_authorities,
+            packet_scope_allows=packet_scope_allows,
+        )
+    except FormalProjectionError as exc:
+        raise ProgramError(f"formal-frontier projection failed: {exc}") from exc
+
+
 def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
     """Build the machine map for the Living Mind program from existing authorities."""
     evidence = context["living_mind_evidence"]
     records = evidence["records"]
+    formal_frontier = living_mind_formal_frontier(context)
     intake_records = context["living_mind_intake"]["records"]
     architecture = context["architecture"]
     work_frontier = build_work_slots(
@@ -7742,9 +8250,20 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
                     "living_mind_claim_basis" if decl in living_decls
                     else "unclassified_for_living_mind"
                 ),
+                **{
+                    key: next(
+                        row for row in formal_frontier["rows"]
+                        if row["declaration"] == decl
+                    )[key]
+                    for key in (
+                        "kernel_status", "work_status", "claim_link_status",
+                        "packet_scope_status", "context_work_ids", "authority", "credit",
+                    )
+                },
             }
             for decl, kind in sorted(context["proof_decls"].items())
         ],
+        "formal_frontier": formal_frontier,
         "tracked_lm_core_dev_artifacts": [
             {
                 "path": path_text,
@@ -7762,6 +8281,7 @@ def generated_living_mind_status(context: dict[str, Any]) -> str:
     """Render status solely from the evidence axes, never organ.state prose."""
     evidence = context["living_mind_evidence"]
     records = evidence["records"]
+    formal_frontier = living_mind_formal_frontier(context)
     architecture = context["architecture"]
     work_frontier = build_work_slots(
         architecture,
@@ -7793,6 +8313,19 @@ def generated_living_mind_status(context: dict[str, Any]) -> str:
         f"- Historical import bundles: **{len(context.get('living_mind_imports', {}))}** "
         "(custody only; never promotion evidence)",
         f"- Kernel declarations inventoried: **{len(context['proof_decls'])}**",
+        f"- Formal-frontier rows: **{formal_frontier['summary']['rows']}**",
+        f"- Formal-frontier true credit bits: **{formal_frontier['summary']['credit_true_total']}** "
+        "(must remain zero)",
+        "",
+        "## Formal frontier (derived, creditless)",
+        "",
+        "| declaration | kernel | work | claim link | current packet scope |",
+        "|---|---|---|---|---|",
+        *[
+            f"| `{row['declaration']}` | {row['kernel_status']} | {row['work_status']} | "
+            f"{row['claim_link_status']} | {row['packet_scope_status']} |"
+            for row in formal_frontier["rows"]
+        ],
         "",
         "## Organ evidence map",
         "",
@@ -10706,6 +11239,7 @@ def release_living_mind_work(
     status: str,
     summary: str,
     idempotency_key: str,
+    formal_request_id: str | None = None,
 ) -> dict[str, Any]:
     if status not in {"complete", "paused", "blocked", "failed"}:
         raise ProgramError("work release status must be complete, paused, blocked, or failed")
@@ -10720,6 +11254,7 @@ def release_living_mind_work(
         "execution_id": execution_id,
         "status": status,
         "summary": summary,
+        "formal_request_id": formal_request_id,
     }
     with bus_lock(home):
         prior = existing_idempotent_response(
@@ -10730,6 +11265,93 @@ def release_living_mind_work(
         claim_path, claim, work, session = authorize_work_claim(
             context, claim_id, session_id, execution_id
         )
+        is_formal = work.get("work_type") == "formalization"
+        if is_formal and status == "complete" and formal_request_id is None:
+            raise ProgramError("complete formal work requires --formal-request-id")
+        if (not is_formal or status != "complete") and formal_request_id is not None:
+            raise ProgramError("--formal-request-id is legal only for complete formal work")
+        formal_submission = None
+        if formal_request_id is not None:
+            if not SHA256_RE.fullmatch(formal_request_id):
+                raise ProgramError("formal request id must be one SHA-256 digest")
+            request_path = home / "formal_requests" / f"{formal_request_id}.json"
+            if request_path.is_symlink() or not request_path.is_file():
+                raise ProgramError("formal request is unavailable or not a regular file")
+            formal_request = read_json(request_path)
+            trusted_executor = _load_trusted_executor_module()
+            try:
+                trusted_executor.validate_formal_request_shape(formal_request)
+            except Exception as exc:
+                raise ProgramError(f"formal request validation failed: {exc}") from exc
+            if (
+                formal_request.get("request_id") != formal_request_id
+                or formal_request.get("request_sha256") != formal_request_id
+                or trusted_executor.formal_request_digest(formal_request)
+                != formal_request_id
+            ):
+                raise ProgramError("formal request filename/digest identity mismatch")
+            identity = formal_request["identity"]
+            expected_identity = {
+                "actor": session["actor"],
+                "provider": session["provider"],
+                "model": session["model"],
+                "session_id": session_id,
+                "work_id": work["id"],
+                "claim_id": claim_id,
+                "execution_id": execution_id,
+                "packet": work["packet_id"],
+            }
+            if identity != expected_identity:
+                raise ProgramError("formal request belongs to different worker authority")
+            head = run_git("rev-parse", "HEAD")
+            tree = run_git("rev-parse", "HEAD^{tree}")
+            _formal_registry, profile = formal_candidate_profile()
+            expected_authority, expected_profile, historical_profile = (
+                formal_candidate_authority_at_commit(head)
+            )
+            expected_authority["context_sha256"] = claim["context_sha256"]
+            if historical_profile != profile or formal_request["profile"] != expected_profile:
+                raise ProgramError("formal request profile differs from release authority")
+            if formal_request["authority"] != expected_authority:
+                raise ProgramError("formal request authority differs from release authority")
+            compact_sources = []
+            for source in formal_request["candidate"]["sources"]:
+                current = authority_blob_binding(source["path"], head)
+                compact = {
+                    key: current[key]
+                    for key in ("path", "git_blob_oid", "sha256", "bytes")
+                }
+                if source != compact:
+                    raise ProgramError("formal request candidate source drifted")
+                compact_sources.append(compact)
+            durable_errors = durable_formal_request_authority_errors(
+                formal_request,
+                request_digest=formal_request_id,
+                expected_identity=expected_identity,
+                authority_commit=head,
+                context_sha256=claim["context_sha256"],
+                candidate_sources=compact_sources,
+                declared_outputs=formal_request["candidate"]["declarations"],
+            )
+            if durable_errors:
+                raise ProgramError(
+                    "formal request durable authority failed: "
+                    + " | ".join(durable_errors)
+                )
+            if any(
+                event.get("payload", {}).get("formal_submission", {}).get(
+                    "formal_request_sha256"
+                ) == formal_request_id
+                for event in context["events"].values()
+            ):
+                raise ProgramError("formal request digest was already submitted")
+            formal_submission = {
+                "binding_version": 1,
+                "formal_request_sha256": formal_request_id,
+                "request": formal_request,
+                "candidate_sources": compact_sources,
+                "declared_outputs": formal_request["candidate"]["declarations"],
+            }
         target_queue_state = {
             "complete": "submitted",
             "paused": "paused",
@@ -10755,25 +11377,27 @@ def release_living_mind_work(
                 "work release would invalidate the registry: "
                 + " | ".join(registry_errors[:12])
             )
+        event_payload = {
+            "session": session_id,
+            "role": session["role"],
+            "provider": session["provider"],
+            "model": session["model"],
+            "decision": "submit_living_mind_work",
+            "work_id": work["id"],
+            "claim_id": claim_id,
+            "execution_id": execution_id,
+            "previous_queue_state": work["queue_state"],
+            "queue_state": target_queue_state,
+            "worker_status": status,
+            "summary": summary.strip(),
+            "authority_commit": run_git("rev-parse", "HEAD"),
+            "context_sha256": claim["context_sha256"],
+            "credit": False,
+        }
+        if formal_submission is not None:
+            event_payload["formal_submission"] = formal_submission
         event_path, event = build_durable_event(
-            work["packet_id"],
-            session["actor"],
-            "decision",
-            {
-                "session": session_id,
-                "role": session["role"],
-                "decision": "submit_living_mind_work",
-                "work_id": work["id"],
-                "claim_id": claim_id,
-                "execution_id": execution_id,
-                "previous_queue_state": work["queue_state"],
-                "queue_state": target_queue_state,
-                "worker_status": status,
-                "summary": summary.strip(),
-                "authority_commit": run_git("rev-parse", "HEAD"),
-                "context_sha256": claim["context_sha256"],
-                "credit": False,
-            },
+            work["packet_id"], session["actor"], "decision", event_payload
         )
         event_errors = schema_errors(
             event, read_json(EVENT_SCHEMA_PATH), str(event_path.relative_to(ROOT))
@@ -11536,6 +12160,179 @@ def formal_candidate_profile() -> tuple[dict[str, Any], dict[str, Any]]:
     return registry, matches[0]
 
 
+def formal_candidate_authority_at_commit(
+    commit: str,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """Rebuild the sealed request's registry/profile authority from one commit."""
+    registry_path = str(LM_FORMAL_CANDIDATES_PATH.relative_to(ROOT))
+    schema_path = str(LM_FORMAL_CANDIDATES_SCHEMA_PATH.relative_to(ROOT))
+    registry_bytes = committed_file_bytes(commit, registry_path)
+    schema_bytes = committed_file_bytes(commit, schema_path)
+    if registry_bytes is None or schema_bytes is None:
+        raise ProgramError("formal registry authority is unavailable at the request commit")
+    try:
+        registry = json.loads(
+            registry_bytes, object_pairs_hook=reject_duplicate_json_keys
+        )
+        registry_schema = json.loads(
+            schema_bytes, object_pairs_hook=reject_duplicate_json_keys
+        )
+    except (json.JSONDecodeError, ValueError) as exc:
+        raise ProgramError(f"formal registry authority is invalid JSON: {exc}") from exc
+    authority_errors = schema_errors(registry, registry_schema, registry_path)
+    if authority_errors:
+        raise ProgramError(
+            "formal registry authority fails its historical schema: "
+            + " | ".join(authority_errors)
+        )
+    matches = [
+        row for row in registry.get("profiles", [])
+        if isinstance(row, dict) and row.get("id") == LM_FORMAL_PROFILE_ID
+    ]
+    if len(matches) != 1:
+        raise ProgramError(
+            f"formal candidate profile {LM_FORMAL_PROFILE_ID} is unavailable at request authority"
+        )
+    profile = matches[0]
+    dependency_paths = [
+        profile["checker_source_path"], *profile["toolchain_input_paths"]
+    ]
+    dependency_inventory = committed_tree_blob_inventory(commit, dependency_paths)
+
+    def compact_binding(path_text: str) -> dict[str, Any]:
+        metadata = dependency_inventory.get(path_text)
+        if metadata is None:
+            raise ProgramError(
+                f"formal profile dependency {path_text} is absent at request authority"
+            )
+        return {
+            "path": path_text,
+            "git_blob_oid": metadata[0],
+            "sha256": metadata[1],
+            "bytes": metadata[2],
+        }
+
+    request_profile = {
+        "id": profile["id"],
+        "version": profile["version"],
+        "checker_kind": profile["checker_kind"],
+        "checker_image_status": profile["checker_image_status"],
+        "checker_image_digest": profile["checker_image_digest"],
+        "disabled_reason": profile["disabled_reason"],
+        "checker_source": compact_binding(profile["checker_source_path"]),
+        "toolchain_inputs": sorted(
+            (compact_binding(path) for path in profile["toolchain_input_paths"]),
+            key=lambda row: row["path"],
+        ),
+        "argv_template": profile["argv_template"],
+        "required_output_paths": profile["required_output_paths"],
+        "timeout_seconds": profile["timeout_seconds"],
+        "max_stdout_bytes": profile["max_stdout_bytes"],
+        "max_stderr_bytes": profile["max_stderr_bytes"],
+        "max_output_bytes": profile["max_output_bytes"],
+        "credit": False,
+        "promotion": False,
+    }
+    work_registry_bytes = committed_file_bytes(
+        commit, str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+    )
+    if work_registry_bytes is None:
+        raise ProgramError("formal request work registry is unavailable at authority commit")
+    authority = {
+        "commit": commit,
+        "tree": run_git("rev-parse", f"{commit}^{{tree}}", check=False),
+        "work_registry_sha256": hashlib.sha256(work_registry_bytes).hexdigest(),
+        "formal_registry_sha256": hashlib.sha256(registry_bytes).hexdigest(),
+        "profile_sha256": hashlib.sha256(
+            canonical_compact_json_bytes(profile)
+        ).hexdigest(),
+    }
+    return authority, request_profile, profile
+
+
+def durable_formal_request_authority_errors(
+    request: Any,
+    *,
+    request_digest: str,
+    expected_identity: dict[str, Any],
+    authority_commit: str,
+    context_sha256: str,
+    candidate_sources: list[dict[str, Any]],
+    declared_outputs: list[str],
+) -> list[str]:
+    """Revalidate one copied formal request without consulting the bus."""
+    errors: list[str] = []
+    trusted_executor = _load_trusted_executor_module()
+    try:
+        trusted_executor.validate_formal_request_shape(request)
+    except Exception as exc:
+        return [f"copied formal request is invalid: {exc}"]
+    if (
+        request.get("request_id") != request_digest
+        or request.get("request_sha256") != request_digest
+        or trusted_executor.formal_request_digest(request) != request_digest
+    ):
+        errors.append("copied formal request digest mismatch")
+    if request.get("identity") != expected_identity:
+        errors.append("copied formal request identity mismatch")
+    if (
+        request.get("candidate", {}).get("sources") != candidate_sources
+        or request.get("candidate", {}).get("declarations") != declared_outputs
+    ):
+        errors.append("copied formal request projection mismatch")
+    if not isinstance(authority_commit, str) or not commit_exists(authority_commit):
+        errors.append("copied formal request authority commit is unavailable")
+        return errors
+    try:
+        expected_authority, expected_profile, raw_profile = (
+            formal_candidate_authority_at_commit(authority_commit)
+        )
+    except ProgramError as exc:
+        errors.append(f"cannot reconstruct formal authority: {exc}")
+        return errors
+    expected_authority["context_sha256"] = context_sha256
+    if request.get("authority") != expected_authority:
+        errors.append("copied formal request authority mismatch")
+    if request.get("profile") != expected_profile:
+        errors.append("copied formal request profile mismatch")
+    historical_work_bytes = committed_file_bytes(
+        authority_commit, str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+    )
+    try:
+        historical_work_registry = json.loads(
+            historical_work_bytes or b"", object_pairs_hook=reject_duplicate_json_keys
+        )
+        historical_work = living_mind_work_index(historical_work_registry).get(
+            expected_identity["work_id"]
+        )
+    except (json.JSONDecodeError, ValueError):
+        historical_work = None
+    if (
+        not isinstance(historical_work, dict)
+        or historical_work.get("work_type") != "formalization"
+        or historical_work.get("packet_id") != expected_identity["packet"]
+    ):
+        errors.append("historical formal work authority mismatch")
+    else:
+        candidate_scopes = living_mind_worker_write_scope(historical_work)
+        prefixes = raw_profile["candidate_prefixes"]
+        suffix = raw_profile["candidate_suffix"]
+        if any(
+            not source["path"].endswith(suffix)
+            or not any(source["path"].startswith(prefix) for prefix in prefixes)
+            or not work_scope_allows(source["path"], candidate_scopes)
+            for source in candidate_sources
+        ):
+            errors.append("candidate source is outside historical work/profile scope")
+    for source in candidate_sources:
+        metadata = committed_tree_blob_inventory(
+            authority_commit, [source["path"]]
+        ).get(source["path"])
+        if metadata != (source["git_blob_oid"], source["sha256"], source["bytes"]):
+            errors.append("candidate source identity mismatch at authority commit")
+    return sorted(set(errors))
+
+
 def seal_living_mind_formal_candidate(
     context: dict[str, Any],
     claim_id: str,
@@ -12292,6 +13089,7 @@ def cmd_lm_release(args: argparse.Namespace) -> int:
         args.status,
         args.summary,
         args.idempotency_key,
+        args.formal_request_id,
     )
     print(stable_json(response), end="")
     return 0
@@ -14112,6 +14910,7 @@ def build_parser() -> argparse.ArgumentParser:
     lm_release.add_argument("--status", required=True, choices=["complete", "paused", "blocked", "failed"])
     lm_release.add_argument("--summary", required=True)
     lm_release.add_argument("--idempotency-key", required=True)
+    lm_release.add_argument("--formal-request-id")
     lm_release.set_defaults(func=cmd_lm_release)
 
     lm_abandon = sub.add_parser(

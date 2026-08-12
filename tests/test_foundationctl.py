@@ -5597,5 +5597,493 @@ class ProgramValidationTests(unittest.TestCase):
             self.assertIsNone(source_meta["snapshot_path"])
 
 
+class FormalFrontierStatusV2Tests(unittest.TestCase):
+    """Hostile tests for the four independent, creditless formal-status axes."""
+
+    def fixture(self):
+        proof = {"Legacy.Assumed": "assumed", "Legacy.Proven": "proven"}
+        claims = {
+            "LM-BOUND": {
+                "_path": "program/claims/LM-BOUND.json",
+                "formalization": {"lean_decls": ["Legacy.Proven"]},
+            },
+            "LM-UNRESOLVED": {
+                "_path": "program/claims/LM-UNRESOLVED.json",
+                "formalization": {"lean_decls": ["Missing.Output"]},
+            },
+        }
+        work = {
+            "id": "LMFORMAL-9000",
+            "work_type": "formalization",
+            "queue_state": "submitted",
+            "packet_id": "LM-CORE-RIG",
+            "focus": {"formal_context": [{
+                "declaration": "Legacy.Proven",
+                "justification": "input context only",
+                "relation": "explicit_unlinked_context",
+            }]},
+        }
+        registry = {"work_items": [work]}
+        binding = {
+            "binding_version": 1,
+            "formal_request_sha256": "a" * 64,
+            "request": {},
+            "candidate_sources": [{
+                "path": "Foundation/New.lean",
+                "git_blob_oid": "b" * 40,
+                "sha256": "c" * 64,
+                "bytes": 7,
+            }],
+            "declared_outputs": ["New.Output"],
+        }
+        event = {
+            "id": "event-one",
+            "kind": "decision",
+            "content_sha256": "d" * 64,
+            "payload": {
+                "decision": "submit_living_mind_work",
+                "work_id": work["id"],
+                "formal_submission": binding,
+            },
+        }
+        packets = {
+            "LM-CORE-RIG": {
+                "_path": "program/packets/LM-CORE-RIG.json",
+                "write_scope": ["Foundation"],
+            }
+        }
+        return {
+            "proof_registry": proof,
+            "claims": claims,
+            "work_registry": registry,
+            "events": {event["id"]: event},
+            "packets": packets,
+            "legacy_declarations": ["Legacy.Assumed", "Legacy.Proven"],
+            "registry_authority": {"projection_sha256": "e" * 64},
+            "work_registry_authority": {
+                "path": "program/living_mind/work_registry.json",
+                "sha256": "6" * 64,
+            },
+            "work_record_authorities": {
+                "LMFORMAL-9000": {
+                    "work_id": "LMFORMAL-9000",
+                    "queue_state": "submitted",
+                    "record_sha256": "7" * 64,
+                }
+            },
+            "cutover_authority": {
+                "id": "cutover",
+                "base": {"commit": "8" * 40},
+                "legacy_registry": {"projection_sha256": "9" * 64},
+            },
+            "claim_authorities": {
+                claim_id: {"path": claim["_path"], "sha256": "f" * 64}
+                for claim_id, claim in claims.items()
+            },
+            "packet_authorities": {
+                "LM-CORE-RIG": {
+                    "path": "program/packets/LM-CORE-RIG.json",
+                    "sha256": "1" * 64,
+                }
+            },
+            "packet_scope_allows": CTL.packet_scope_allows,
+        }
+
+    @staticmethod
+    def by_decl(projected):
+        return {row["declaration"]: row for row in projected["rows"]}
+
+    def durable_submission_fixture(self):
+        errors, warnings, context = CTL.validate_program(strict=True)
+        self.assertEqual((errors, warnings), ([], []))
+        registry = copy.deepcopy(context["living_mind_work_registry"])
+        work = CTL.living_mind_work_index(registry)["LMFORMAL-0011"]
+        self.assertEqual(work["queue_state"], "ready")
+        work["queue_state"] = "submitted"
+        head = CTL.run_git("rev-parse", "HEAD")
+        context_sha256 = "a" * 64
+        authority, request_profile, _profile = CTL.formal_candidate_authority_at_commit(head)
+        authority["context_sha256"] = context_sha256
+        source_path = "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean"
+        source_meta = CTL.committed_tree_blob_inventory(head, [source_path])[source_path]
+        source = {
+            "path": source_path,
+            "git_blob_oid": source_meta[0],
+            "sha256": source_meta[1],
+            "bytes": source_meta[2],
+        }
+        substance = {
+            "schema_version": 1,
+            "kind": "living_mind_creditless_formal_check_request",
+            "idempotency_key": "formal-status-v2-test",
+            "authority": authority,
+            "identity": {
+                "actor": "formal-status-v2-test",
+                "provider": "other",
+                "model": "test-model",
+                "session_id": "test-session",
+                "work_id": work["id"],
+                "claim_id": "test-claim",
+                "execution_id": "test-execution",
+                "packet": work["packet_id"],
+            },
+            "profile": request_profile,
+            "candidate": {
+                "sources": [source],
+                "declarations": ["Foundation.Test.FutureDeclaration"],
+            },
+            "execution_authorized": False,
+            "credit": False,
+            "promotion": False,
+            "theorem_status_granted": False,
+        }
+        trusted = CTL._load_trusted_executor_module()
+        digest = trusted.formal_request_digest(substance)
+        request = {**substance, "request_id": digest, "request_sha256": digest}
+        trusted.validate_formal_request_shape(request)
+        event = {
+            "id": "20990101T000000Z-LM-CORE-RIG-decision-formaltest",
+            "kind": "decision",
+            "packet": work["packet_id"],
+            "actor": substance["identity"]["actor"],
+            "content_sha256": "b" * 64,
+            "_path": "program/events/20990101T000000Z-LM-CORE-RIG-decision-formaltest.json",
+            "payload": {
+                "session": substance["identity"]["session_id"],
+                "role": "integrator",
+                "provider": substance["identity"]["provider"],
+                "model": substance["identity"]["model"],
+                "decision": "submit_living_mind_work",
+                "work_id": work["id"],
+                "claim_id": substance["identity"]["claim_id"],
+                "execution_id": substance["identity"]["execution_id"],
+                "previous_queue_state": "ready",
+                "queue_state": "submitted",
+                "worker_status": "complete",
+                "summary": "test durable formal submission",
+                "authority_commit": head,
+                "context_sha256": context_sha256,
+                "credit": False,
+                "formal_submission": {
+                    "binding_version": 1,
+                    "formal_request_sha256": digest,
+                    "request": request,
+                    "candidate_sources": [source],
+                    "declared_outputs": ["Foundation.Test.FutureDeclaration"],
+                },
+            },
+        }
+        return context, registry, event
+
+    @staticmethod
+    def reseal_event_request(event):
+        trusted = CTL._load_trusted_executor_module()
+        request = event["payload"]["formal_submission"]["request"]
+        digest = trusted.formal_request_digest(request)
+        request["request_id"] = digest
+        request["request_sha256"] = digest
+        event["payload"]["formal_submission"]["formal_request_sha256"] = digest
+        event["payload"]["formal_submission"]["candidate_sources"] = copy.deepcopy(
+            request["candidate"]["sources"]
+        )
+        event["payload"]["formal_submission"]["declared_outputs"] = list(
+            request["candidate"]["declarations"]
+        )
+
+    def test_A01_A02_A18_A19_independent_statuses_and_legacy_boundary(self):
+        projected = CTL.project_formal_frontier(**self.fixture())
+        rows = self.by_decl(projected)
+        self.assertEqual(
+            (
+                rows["Legacy.Assumed"]["kernel_status"],
+                rows["Legacy.Assumed"]["work_status"],
+                rows["Legacy.Assumed"]["claim_link_status"],
+                rows["Legacy.Assumed"]["packet_scope_status"],
+            ),
+            ("assumed", "legacy_unlinked", "claim_orphaned", "unknown_no_candidate_source_binding"),
+        )
+        self.assertEqual(rows["New.Output"]["kernel_status"], "not_registered")
+        self.assertEqual(rows["New.Output"]["work_status"], "mapped_submitted")
+        self.assertEqual(
+            rows["New.Output"]["authority"]["work_status"]["records"][0]["work_id"],
+            "LMFORMAL-9000",
+        )
+        self.assertEqual(
+            rows["Legacy.Assumed"]["authority"]["work_status"]["cutover"]["id"],
+            "cutover",
+        )
+        self.assertEqual(rows["Missing.Output"]["claim_link_status"], "unresolved_claim_reference")
+        self.assertEqual(rows["Missing.Output"]["work_status"], "missing_no_durable_relation")
+
+    def test_A04_context_is_reverse_index_only(self):
+        fixture = self.fixture()
+        projected = CTL.project_formal_frontier(**fixture)
+        row = self.by_decl(projected)["Legacy.Proven"]
+        self.assertEqual(row["context_work_ids"], ["LMFORMAL-9000"])
+        self.assertEqual(row["work_status"], "legacy_unlinked")
+        fixture["work_registry"]["work_items"][0]["focus"]["formal_context"] = []
+        changed = self.by_decl(CTL.project_formal_frontier(**fixture))["Legacy.Proven"]
+        self.assertEqual(changed["work_status"], row["work_status"])
+        self.assertEqual(changed["claim_link_status"], row["claim_link_status"])
+
+    def test_A05_A21_one_excluded_source_makes_whole_cohort_outside(self):
+        fixture = self.fixture()
+        sources = fixture["events"]["event-one"]["payload"]["formal_submission"]["candidate_sources"]
+        sources.append({
+            "path": "experiments/outside.lean",
+            "git_blob_oid": "2" * 40,
+            "sha256": "3" * 64,
+            "bytes": 8,
+        })
+        rows = self.by_decl(CTL.project_formal_frontier(**fixture))
+        self.assertEqual(rows["New.Output"]["packet_scope_status"], "outside_current_scope")
+
+    def test_A06_duplicate_relation_is_ambiguous_not_latest_wins(self):
+        fixture = self.fixture()
+        second_work = copy.deepcopy(fixture["work_registry"]["work_items"][0])
+        second_work["id"] = "LMFORMAL-9001"
+        fixture["work_registry"]["work_items"].append(second_work)
+        fixture["work_record_authorities"]["LMFORMAL-9001"] = {
+            "work_id": "LMFORMAL-9001",
+            "queue_state": "submitted",
+            "record_sha256": "8" * 64,
+        }
+        second = copy.deepcopy(fixture["events"]["event-one"])
+        second["id"] = "event-two"
+        second["content_sha256"] = "4" * 64
+        second["payload"]["work_id"] = second_work["id"]
+        second["payload"]["formal_submission"]["formal_request_sha256"] = "5" * 64
+        fixture["events"][second["id"]] = second
+        row = self.by_decl(CTL.project_formal_frontier(**fixture))["New.Output"]
+        self.assertEqual(row["work_status"], "ambiguous_multiple_relations")
+        self.assertEqual(row["packet_scope_status"], "ambiguous_source_binding")
+
+    def test_A07_missing_packet_is_explicit_unknown(self):
+        fixture = self.fixture()
+        fixture["packets"].clear()
+        row = self.by_decl(CTL.project_formal_frontier(**fixture))["New.Output"]
+        self.assertEqual(row["packet_scope_status"], "unknown_missing_packet")
+
+    def test_legal_retired_work_is_explicit_not_a_projection_crash(self):
+        fixture = self.fixture()
+        fixture["work_registry"]["work_items"][0]["queue_state"] = "retired"
+        fixture["work_record_authorities"]["LMFORMAL-9000"]["queue_state"] = "retired"
+        row = self.by_decl(CTL.project_formal_frontier(**fixture))["New.Output"]
+        self.assertEqual(row["work_status"], "mapped_retired")
+
+    def test_A23_A24_closed_vocabularies_and_credit_never_true(self):
+        fixture = self.fixture()
+        fixture["work_registry"]["work_items"][0]["queue_state"] = "free_form"
+        with self.assertRaisesRegex(CTL.FormalProjectionError, "queue state"):
+            CTL.project_formal_frontier(**fixture)
+        fixture = self.fixture()
+        projected = CTL.project_formal_frontier(**fixture)
+        self.assertEqual(projected["summary"]["credit_true_total"], 0)
+        self.assertTrue(all(not any(row["credit"].values()) for row in projected["rows"]))
+        self.assertEqual(
+            set(projected["status_vocabularies"]),
+            {"kernel_status", "work_status", "claim_link_status", "packet_scope_status"},
+        )
+
+    def test_A25_input_order_is_byte_deterministic(self):
+        fixture = self.fixture()
+        first = CTL.stable_json(CTL.project_formal_frontier(**fixture))
+        fixture["proof_registry"] = dict(reversed(list(fixture["proof_registry"].items())))
+        fixture["claims"] = dict(reversed(list(fixture["claims"].items())))
+        fixture["events"] = dict(reversed(list(fixture["events"].items())))
+        second = CTL.stable_json(CTL.project_formal_frontier(**fixture))
+        self.assertEqual(first, second)
+
+    def test_A14_A27_submission_binding_shape_is_exact_and_nonempty(self):
+        binding = self.fixture()["events"]["event-one"]["payload"]["formal_submission"]
+        self.assertEqual(CTL.formal_submission_binding_shape_errors(binding, "event"), [])
+        for mutation, needle in (
+            ({**binding, "formal_request_sha256": "bad"}, "digest"),
+            ({key: value for key, value in binding.items() if key != "candidate_sources"}, "fields"),
+            ({**binding, "candidate_sources": []}, "nonempty"),
+            ({**binding, "declared_outputs": []}, "declared outputs"),
+        ):
+            with self.subTest(needle=needle):
+                errors = CTL.formal_submission_binding_shape_errors(mutation, "event")
+                self.assertTrue(any(needle in error for error in errors), errors)
+
+    def test_A28_A29_formal_request_argument_is_mandatory_only_for_complete_formal(self):
+        context = {"living_mind_work_registry": {"work_items": []}, "events": {}}
+        claim = {"context_sha256": "a" * 64}
+        session = {"actor": "worker", "provider": "openai", "model": "test", "role": "integrator"}
+        work = {"id": "LMFORMAL-9000", "work_type": "formalization", "packet_id": "LM-CORE-RIG"}
+        with tempfile.TemporaryDirectory() as temporary, mock.patch.object(
+            CTL, "coord_home", return_value=Path(temporary)
+        ), mock.patch.object(
+            CTL, "authorize_work_claim", return_value=(Path(temporary) / "claim", claim, work, session)
+        ):
+            with self.assertRaisesRegex(CTL.ProgramError, "requires --formal-request-id"):
+                CTL.release_living_mind_work(
+                    context, "claim", "session", "execution", "complete", "done", "key"
+                )
+            with self.assertRaisesRegex(CTL.ProgramError, "legal only"):
+                CTL.release_living_mind_work(
+                    context, "claim", "session", "execution", "paused", "pause", "key2", "b" * 64
+                )
+            work["work_type"] = "infrastructure"
+            with self.assertRaisesRegex(CTL.ProgramError, "legal only"):
+                CTL.release_living_mind_work(
+                    context, "claim", "session", "execution", "complete", "done", "key3", "c" * 64
+                )
+
+    def test_A09_A13_durable_request_revalidates_every_authority_axis(self):
+        context, registry, event = self.durable_submission_fixture()
+        events = {**context["events"], event["id"]: event}
+        self.assertEqual(CTL.living_mind_formal_submission_binding_errors(events, registry), [])
+        mutations = (
+            ("identity", lambda request: request["identity"].__setitem__("claim_id", "other")),
+            ("context", lambda request: request["authority"].__setitem__("context_sha256", "c" * 64)),
+            ("work registry", lambda request: request["authority"].__setitem__("work_registry_sha256", "d" * 64)),
+            ("formal registry", lambda request: request["authority"].__setitem__("formal_registry_sha256", "e" * 64)),
+            ("profile digest", lambda request: request["authority"].__setitem__("profile_sha256", "f" * 64)),
+            ("profile", lambda request: request["profile"].__setitem__("timeout_seconds", 599)),
+            ("candidate", lambda request: request["candidate"]["sources"][0].__setitem__("sha256", "1" * 64)),
+        )
+        for label, mutate in mutations:
+            with self.subTest(label=label):
+                changed = copy.deepcopy(event)
+                mutate(changed["payload"]["formal_submission"]["request"])
+                self.reseal_event_request(changed)
+                errors = CTL.living_mind_formal_submission_binding_errors(
+                    {**context["events"], changed["id"]: changed}, registry
+                )
+                self.assertTrue(errors, label)
+
+    def test_A15_A16_reuse_and_missing_binding_fail_closed(self):
+        context, registry, event = self.durable_submission_fixture()
+        duplicate = copy.deepcopy(event)
+        duplicate["id"] += "-duplicate"
+        duplicate["_path"] = duplicate["_path"].replace(".json", "-duplicate.json")
+        errors = CTL.living_mind_formal_submission_binding_errors(
+            {**context["events"], event["id"]: event, duplicate["id"]: duplicate},
+            registry,
+        )
+        self.assertTrue(any("already used" in error for error in errors), errors)
+        missing = copy.deepcopy(event)
+        del missing["payload"]["formal_submission"]
+        errors = CTL.living_mind_formal_submission_binding_errors(
+            {**context["events"], missing["id"]: missing}, registry
+        )
+        self.assertTrue(any("formal_submission" in error for error in errors), errors)
+
+    def test_A22_cutover_corruption_and_unknown_formal_event_fail_closed(self):
+        context, registry, event = self.durable_submission_fixture()
+        unknown = copy.deepcopy(event)
+        unknown["payload"]["work_id"] = "LMFORMAL-9999"
+        errors = CTL.living_mind_formal_submission_binding_errors(
+            {**context["events"], unknown["id"]: unknown}, registry
+        )
+        self.assertTrue(any("outside known formal work" in error for error in errors), errors)
+        real_read_json = CTL.read_json
+        manifest = copy.deepcopy(real_read_json(CTL.LM_FORMAL_CUTOVER_PATH))
+        manifest["base"]["tree"] = "0" * 40
+
+        def changed_read_json(path):
+            return manifest if path == CTL.LM_FORMAL_CUTOVER_PATH else real_read_json(path)
+
+        with mock.patch.object(CTL, "read_json", side_effect=changed_read_json):
+            errors = CTL.living_mind_formal_submission_binding_errors(
+                context["events"], context["living_mind_work_registry"]
+            )
+        self.assertTrue(any("base tree mismatch" in error for error in errors), errors)
+
+    def test_A04_real_context_shape_is_rejected_when_malformed(self):
+        fixture = self.fixture()
+        fixture["work_registry"]["work_items"][0]["focus"]["formal_context"][0][
+            "relation"
+        ] = "invented_relation"
+        with self.assertRaisesRegex(CTL.FormalProjectionError, "unknown relation"):
+            CTL.project_formal_frontier(**fixture)
+
+    def test_A15_idempotency_identity_includes_formal_request(self):
+        context = {"living_mind_work_registry": {"work_items": []}, "events": {}}
+        captured = []
+
+        def capture(_home, _session, _tool, _key, request):
+            captured.append(request)
+            raise CTL.ProgramError("stop after idempotency identity")
+
+        with tempfile.TemporaryDirectory() as temporary, mock.patch.object(
+            CTL, "coord_home", return_value=Path(temporary)
+        ), mock.patch.object(CTL, "existing_idempotent_response", side_effect=capture):
+            for digest in ("2" * 64, "3" * 64):
+                with self.assertRaisesRegex(CTL.ProgramError, "stop after"):
+                    CTL.release_living_mind_work(
+                        context, "claim", "session", "execution", "complete", "done", "same-key", digest
+                    )
+        self.assertNotEqual(captured[0], captured[1])
+        self.assertEqual([row["formal_request_id"] for row in captured], ["2" * 64, "3" * 64])
+
+    def test_A09_A14_positive_release_publishes_full_revalidated_request(self):
+        context, _registry, event = self.durable_submission_fixture()
+        request = event["payload"]["formal_submission"]["request"]
+        digest = request["request_sha256"]
+        work = copy.deepcopy(
+            CTL.living_mind_work_index(context["living_mind_work_registry"])["LMFORMAL-0011"]
+        )
+        claim = {
+            "work_id": work["id"],
+            "context_sha256": request["authority"]["context_sha256"],
+            "registry_sha256": CTL.sha256_file(CTL.LM_WORK_REGISTRY_PATH),
+        }
+        session = {
+            **request["identity"],
+            "role": "integrator",
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            request_path = home / "formal_requests" / f"{digest}.json"
+            request_path.parent.mkdir(parents=True)
+            request_path.write_text(CTL.stable_json(request), encoding="utf-8")
+            claim_path = home / "work_claims" / "test-claim.json"
+            atomic_group = mock.Mock()
+            with (
+                mock.patch.object(CTL, "coord_home", return_value=home),
+                mock.patch.object(CTL, "bus_lock", return_value=mock.MagicMock()),
+                mock.patch.object(CTL, "existing_idempotent_response", return_value=None),
+                mock.patch.object(
+                    CTL,
+                    "authorize_work_claim",
+                    return_value=(claim_path, claim, work, session),
+                ),
+                mock.patch.object(CTL, "recovery_write_plan", return_value={}),
+                mock.patch.object(CTL, "begin_idempotent_operation", return_value=home / "op.json"),
+                mock.patch.object(CTL, "atomic_write_group", atomic_group),
+                mock.patch.object(CTL, "finish_idempotent_operation"),
+            ):
+                response = CTL.release_living_mind_work(
+                    context,
+                    "test-claim",
+                    request["identity"]["session_id"],
+                    request["identity"]["execution_id"],
+                    "complete",
+                    "positive durable submission",
+                    "positive-release",
+                    digest,
+                )
+        self.assertEqual(response["queue_state"], "submitted")
+        published = atomic_group.call_args.args[0]
+        event_payload = json.loads(published[1][1])["payload"]
+        self.assertEqual(event_payload["formal_submission"]["request"], request)
+        self.assertEqual(event_payload["formal_submission"]["formal_request_sha256"], digest)
+
+    def test_generated_board_exposes_typed_rows_without_credit(self):
+        errors, warnings, context = CTL.validate_program(strict=True)
+        self.assertEqual((errors, warnings), ([], []))
+        status = CTL.generated_living_mind_status(context)
+        inventory = CTL.living_mind_inventory(context)
+        self.assertIn("## Formal frontier (derived, creditless)", status)
+        self.assertEqual(inventory["formal_frontier"]["summary"]["credit_true_total"], 0)
+        self.assertEqual(
+            len(inventory["formal_frontier"]["rows"]),
+            inventory["formal_frontier"]["summary"]["rows"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

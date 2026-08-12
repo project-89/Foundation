@@ -1,5 +1,12 @@
 # Living-system rooting frontier
 
+> **Design-history notice.** This preserved queue is not a current-status
+> authority. Current formal-frontier status is mechanically derived in
+> `generated/living_mind_status.md` and `generated/living_mind_inventory.json`
+> from the proof registry, exact claim references, structured prospective
+> submissions, and current packet scope. Nothing in the historical prose below
+> creates a declaration relation or grants credit.
+
 Status: design and theorem queue only. This document grants no claim, evidence,
 integration, packet, or Living Mind rung credit. Machine records remain
 authoritative over every status statement.
