@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T10:39:49.606947Z",
+  "branch": "codex/lmformal-0008-power-2026-08-12",
+  "commit": "c213145609b78e93cdb641779358a3b9590c425d",
+  "content_sha256": "a5cf5b70c715da63555f931484d7f083f5200d90f7634f2d50598a01ff7b1852",
+  "id": "20260812T103949Z-FND-LEAN-MIND-BRIDGES-handoff-a5cf5b70c715",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Render the program event, run full CI and a fresh branch audit, then fast-forward main only on PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T103602Z-codex-sol-8d2d5941",
+    "status": "complete",
+    "summary": "Integrated the four reviewed LMFORMAL-0008 NodeMeta headlines into the compiled registry report: 287 total nodes, all proven nodes within the blessed axiom allowlist, no sorry, rung-clean. No theorem, evidence, or capability credit changed.",
+    "validation": [
+      "lake env lean --run Tools/GenViews.lean PASS: 287 nodes; generated/registry.yaml only; 25 insertions/1 deletion."
+    ]
+  },
+  "schema_version": 1
+}
