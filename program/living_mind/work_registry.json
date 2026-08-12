@@ -3736,6 +3736,74 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A design-only contract can pin one isolated Python 3.12 MCP runtime, its content-addressed installation root, offline hashed-wheel procedure, executable and dependency closure, and attestation/recovery law without installing or executing host bytes."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This work installs a runtime, executes the MCP server, closes LMWORK-0033 or LMWORK-0023, launches a worker, runs a registered command, or grants evidence, capability, integration, promotion, or rung credit.",
+        "A mutable user environment, system Python, ambient site-packages, caller-chosen path, network-resolved dependency, unpinned wheel, symlinked executable, or path-only identity may become trusted runtime authority.",
+        "The contract may weaken the existing eleven-tool surface, trusted-launcher self-binding, request sealing, trusted-executor v1.7, or the requirement for a distinct custody review before installation."
+      ],
+      "handoff_requirements": [
+        "Specify one canonical runtime root derived from Git common-dir and one exact CPython 3.12 executable identity; bind requirements-mcp.lock plus every resolved wheel filename, byte count, SHA-256, package/version, platform tag, and dependency edge.",
+        "Specify a network-disabled, hash-enforced, no-dependency-resolution installation transaction into an absent staging root, import/version checks for mcp==2.0.0 and mcp-types==2.0.0, immutable manifest generation, fsync/rename publication, and fail-closed cleanup/recovery.",
+        "Specify launcher and CI consumption of the attested runtime by content identity rather than a host path, plus drift, symlink, alternate-root, partial-install, extra-package, missing-package, and replay attacks.",
+        "Obtain a fresh contract review; only a separate later registered custody/install work item may execute the frozen transaction. LMWORK-0033 remains unable to pass its mandatory real stdio integration until that attested runtime exists."
+      ],
+      "id": "LMWORK-0034",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/command_center/requirements-mcp.lock",
+        "experiments/lm_core/command_center/requirements-mcp.txt",
+        "experiments/lm_core/command_center/trusted_launcher.py",
+        "experiments/lm_core/command_center/mcp_server.py",
+        "experiments/lm_core/command_center/trusted_claude_launcher.py",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any install, import of a newly installed package, network access, wheel extraction, host mutation, MCP launch, Docker launch, or registered run occurs during this design item.",
+        "The exact runtime, wheel closure, canonical root, transactional publication, cleanup, or recovery law remains a builder choice rather than a frozen contract.",
+        "The design trusts cached archive location, executable pathname, environment variables, or author assertions instead of recomputed content identities and an independently reviewed receipt."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY"
+      ],
+      "title": "Freeze the pinned MCP runtime custody and installation contract",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/command_center/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
