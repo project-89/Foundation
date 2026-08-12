@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T06:49:22.513962Z",
+  "branch": "codex/oscillator-language-literature-intake-2026-08-12",
+  "commit": "29e5f5bde8203ce421bee96a27ebeb5063cdf8ec",
+  "content_sha256": "83e724b13385ed2c92e18403c5246116ec81df19030fc36a855d6b6d2a8234ee",
+  "id": "20260812T064922Z-LM-CORE-RIG-handoff-83e724b13385",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "After the existing standing-steward claim closes, obtain a fresh descendant context and append experiments/lm_core/intake/OSCILLATOR_LANGUAGE_LITERATURE_AND_DAMPING_MEMORY_INTAKE_2026-08-12.md through lm-intake-record as user_supplied_unadjudicated. Do not bypass the concurrency guard."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T064815Z-codex-sol-96644b63",
+    "status": "paused",
+    "summary": "Prepared a fresh context for the standing intake recorder, but lm-claim failed closed because the infrastructure concurrency group is occupied by scheduler-v1.1 registration claim 20260812T063358Z-LMWORK-0010-86f6ee9f. No claim was created and no intake ledger byte was written.",
+    "validation": [
+      "Source commit 19cb2b0 and source handoff 29e5f5b exist; foundationctl check --strict PASS at 30/19/757/18/283 before the refused claim."
+    ]
+  },
+  "schema_version": 1
+}
