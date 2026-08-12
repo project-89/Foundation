@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-11T23:37:49.594239Z",
+  "branch": "codex/lm-grounded-symbol-v11-register-2026-08-11",
+  "commit": "14ea7ea0627e05c2650fb5a5b389b10aca10f140",
+  "content_sha256": "f7b9a9fa4741f686bcb93a8b85ce6df7fa1b97603e81707e0ae6f9a508b0b5dc",
+  "id": "20260811T233749Z-LM-CORE-RIG-handoff-f7b9a9fa4741",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260811T233740Z-LM-CORE-RIG-decision-410291e03f5b.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh author must preserve v1 and its FATAL review byte-for-byte, author only the exact v1.1 null-law amendment, then obtain fresh diff-focused review before construction."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260811T233439Z-codex-sol-e382b7dc",
+    "status": "complete",
+    "summary": "Registered creditless LMWORK-0027 as the narrow v1.1 repair of grounded-symbol N2/N4 null laws; no implementation, seed, command, or science was created.",
+    "validation": [
+      "lm-work-register accepted the schema-bound record; credit=false; restart_required=true."
+    ]
+  },
+  "schema_version": 1
+}

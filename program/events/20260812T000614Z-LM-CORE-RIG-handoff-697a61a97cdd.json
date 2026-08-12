@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T00:06:14.095905Z",
+  "branch": "codex/lm-grounded-symbol-v11-adjudicate-2026-08-11",
+  "commit": "aabd5844e4e1574d76bf3d587efb4ccba57ffbf3",
+  "content_sha256": "697a61a97cdd5772f51cb302468183b45a902263e900325a477d7f7e2d741f27",
+  "id": "20260812T000614Z-LM-CORE-RIG-handoff-697a61a97cdd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T000608Z-LM-CORE-RIG-decision-ff3a1b2c4f5c.json"
+    ],
+    "model": "independent-evidence-adjudicator",
+    "next_actions": [
+      "Register and author one versioned successor changing only N2 to a fixed schema/domain-separated replacement payload that never reads live carrier bytes, then fresh review."
+    ],
+    "provider": "other",
+    "role": "adjudicator",
+    "session": "20260812T000549Z-fresh-lm-core-evidence-adjudicator-6a799222",
+    "status": "complete",
+    "summary": "Blocked LMWORK-0027 on the narrow N2 invertible-corruption defect after fresh review; N4 survives unchanged and no construction authority exists.",
+    "validation": [
+      "queue_state=blocked; credit=false; exact review event bound; no implementation or science."
+    ]
+  },
+  "schema_version": 1
+}

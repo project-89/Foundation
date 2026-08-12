@@ -2958,6 +2958,98 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "A versioned design-only v1.1 successor may preserve the grounded-symbol v1 task while repairing only the exact N2 and N4 null-generation laws and the statistical meaning of their frozen thresholds."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0017"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-AGENCY-VIABILITY",
+          "LM-BINDING-JOINT",
+          "LM-EP-LOCAL-LEARNING",
+          "LM-ROUTING-DIRECTIONAL",
+          "LM-SEPARATION-SEMANTIC",
+          "LM-WORLD-ACTION-LOOP"
+        ],
+        "evidence_ids": [
+          "LMEV-0018",
+          "LMEV-0026",
+          "LMEV-0028",
+          "LMEV-0049",
+          "LMEV-0050",
+          "LMEV-0051",
+          "LMEV-0068"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "AGENCY",
+          "BINDING",
+          "LEARNING",
+          "SEPARATION",
+          "WIRE",
+          "WORLD"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The amendment builds, runs, demonstrates, validates, integrates, promotes, or grants credit to a grounded symbol, language mechanism, causal agent, or Living Mind rung.",
+        "Any scientific task, cohort, relation, intervention, supplied-answer boundary, control other than N2 or N4, verdict precedence, or earned sentence from v1 may change.",
+        "A Binomial(32,1/2) claim may survive unless its arm has an exact itemwise-independent fair-action law with fixed item order, sealed custody, no retry, and replayable draws.",
+        "Any runner, seed, nonce, implementation, pilot, result, model, command, or scientific execution may be materialized."
+      ],
+      "handoff_requirements": [
+        "Preserve the v1 protocol and its FATAL review byte-for-byte; introduce exactly one versioned v1.1 amendment and a semantic-diff inventory limited to the review's null-law defect.",
+        "Freeze N4 as one uniformly sampled 32-bit action vector with one independent fair bit per lexicographically fixed score item, sampled once before outputs, content-bound after construction, never retried, and replayed from raw draw bytes; retain the exact 24-of-32 one-sided Binomial(32,1/2) threshold only for N4.",
+        "Freeze N2's exact whole-carrier corruption algorithm and state that its at-most-23-of-32 bar is a deterministic causal-ablation acceptance criterion, not a p-value or alpha-level test; no stochastic-null inference may be attached to N2.",
+        "Obtain a genuinely fresh diff-focused preregistration review before any built implementation work item or registered command is created."
+      ],
+      "id": "LMWORK-0027",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BINDING",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "LANGUAGE:GROUNDED_SYMBOL:MINIMAL_CAUSAL_CORE_PREREG:NULL_LAW_V1_1",
+      "queue_state": "blocked",
+      "read_scope": [
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1.md",
+        "experiments/lm_core/reviews/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_REVIEW_2026-08-11.md",
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "experiments/lm_core/intake/LMINTAKE_PROVISIONAL_GROUNDED_SYMBOL_LANGUAGE_2026-08-10.md",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The v1 or FATAL review bytes differ from their canonical-main identities.",
+        "The amendment changes anything beyond N2/N4 null generation, their custody, and their threshold interpretation.",
+        "N4 lacks a uniform law over all 2^32 action vectors, one draw per fixed item, no-retry custody, or raw-byte replay; or N2 lacks one total deterministic corruption map.",
+        "Any seed, nonce, implementation, runner, command, pilot, result, or scientific execution is created."
+      ],
+      "target_slots": [
+        "LMADAPTER-AGENCY",
+        "LMADAPTER-BINDING",
+        "LMADAPTER-LEARNING",
+        "LMADAPTER-SEPARATION",
+        "LMADAPTER-WIRE",
+        "LMADAPTER-WORLD"
+      ],
+      "title": "Repair grounded-symbol control null laws v1.1",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_MINIMAL_CAUSAL_CORE_V1_1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
