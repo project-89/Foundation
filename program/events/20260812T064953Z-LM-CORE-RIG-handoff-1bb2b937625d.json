@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T06:49:53.785340Z",
+  "branch": "codex/lm-control-convergence-clean-2026-08-12",
+  "commit": "a51e7b56babcc9284cb97497e907f47c268a8d67",
+  "content_sha256": "1bb2b937625d6d4bf1451336110d5dd2ac4889e96165da5b2db6ae2ca3b342be",
+  "id": "20260812T064953Z-LM-CORE-RIG-handoff-1bb2b937625d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fast-forward canonical main to this exact clean ancestry, then run full CI at the resulting main HEAD before opening any formal authoring or scientific execution.",
+      "Register scheduler v1.1 and NonreciprocalPower formal work through fresh command-center registrar claims after main is green; do not hand-edit the registry."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T064940Z-codex-sol-61a91695",
+    "status": "complete",
+    "summary": "Clean-history convergence is ready for main. It preserves the scheduler v1 protocol, fresh FATAL review, creditless blocked adjudication, and reviewer/adjudicator handoffs without any event deletion interval; keeps failed MCP v1 inactive behind explicit versioned successors; closes claim-time dependency/authority races and batch-handoff cross-attribution; and changes no architecture, evidence, claims, packets, Lean, experiments, or scientific credit.",
+    "validation": [
+      "119 foundationctl and scheduler tests PASS",
+      "release audit: no non-add event changes in ancestry",
+      "foundationctl strict PASS 30/19/773/18/283",
+      "generated views CURRENT"
+    ]
+  },
+  "schema_version": 1
+}
