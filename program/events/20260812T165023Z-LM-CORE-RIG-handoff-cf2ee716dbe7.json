@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T16:50:23.834879Z",
+  "branch": "codex/lmformal-0011-fiedler-2026-08-12",
+  "commit": "a0830cacd883b0038a7d08303f5885f1359363cc",
+  "content_sha256": "cf2ee716dbe7f5b778a25c7fd9477990aadb35d5e1a5bf0694c6de127ab0a202",
+  "id": "20260812T165023Z-LM-CORE-RIG-handoff-cf2ee716dbe7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run complete Foundation, Lean, and CI gates; fast-forward canonical main only if its pinned clean tip remains unchanged."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T165018Z-codex-sol-5e9ea51f",
+    "status": "complete",
+    "summary": "Regenerated all four deterministic program views after repeated-Fiedler integration, reservation hardening, and the prior session handoff.",
+    "validation": [
+      "Prospective strict validation passed; generated views were derived atomically with this handoff event."
+    ]
+  },
+  "schema_version": 1
+}
