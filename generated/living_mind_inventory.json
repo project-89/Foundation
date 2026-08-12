@@ -3619,6 +3619,11 @@
       "id": "20260812T103058Z-LM-CORE-RIG-handoff-c657929003a3",
       "kind": "handoff",
       "path": "program/events/20260812T103058Z-LM-CORE-RIG-handoff-c657929003a3.json"
+    },
+    {
+      "id": "20260812T104203Z-LM-CORE-RIG-handoff-67e74d44bd4b",
+      "kind": "handoff",
+      "path": "program/events/20260812T104203Z-LM-CORE-RIG-handoff-67e74d44bd4b.json"
     }
   ],
   "evidence": {
@@ -12706,12 +12711,12 @@
       "path": "generated/living_mind_status.md"
     },
     {
-      "bytes": 119963,
+      "bytes": 121364,
       "categories": [
         "authority",
         "evidence_source"
       ],
-      "git_blob_oid": "b10c18facee8e356b99859b70980924913537704",
+      "git_blob_oid": "f3408e88a317a201fc71282a89bcb415bc56ddb0",
       "ledger_record_ids": [
         "LMEV-0007",
         "LMEV-0008",
@@ -12722,7 +12727,7 @@
         "LMEV-0043"
       ],
       "path": "generated/registry.yaml",
-      "sha256": "1ec40040755b3bfa8c5d60ea628ae6313ce337f60f8e07fc99c4ad35cfeb9ac4",
+      "sha256": "3181886b238913855c0d114ce404e288590d81faa6d0fb59541c204b99097fe0",
       "tracked_at_head": true
     },
     {
@@ -18737,6 +18742,16 @@
       "event_id": "20260812T103058Z-LM-CORE-RIG-handoff-c657929003a3",
       "ledger_record_ids": [],
       "path": "program/events/20260812T103058Z-LM-CORE-RIG-handoff-c657929003a3.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "67e74d44bd4bfefe45f37a506e1b19440e7bf7c95a7dd246f86dad55f56bc61a",
+      "event_id": "20260812T104203Z-LM-CORE-RIG-handoff-67e74d44bd4b",
+      "ledger_record_ids": [],
+      "path": "program/events/20260812T104203Z-LM-CORE-RIG-handoff-67e74d44bd4b.json"
     },
     {
       "bytes": 1050005,
@@ -54083,6 +54098,18 @@
     },
     {
       "classification": "unclassified_for_living_mind",
+      "decl": "Foundation.Rung0.kuramotoEnergy_directNonreciprocalFlow_deriv_nonpos_iff",
+      "kind": "proven",
+      "living_mind_claim_ids": []
+    },
+    {
+      "classification": "unclassified_for_living_mind",
+      "decl": "Foundation.Rung0.kuramotoEnergy_directNonreciprocalFlow_hasDerivAt",
+      "kind": "proven",
+      "living_mind_claim_ids": []
+    },
+    {
+      "classification": "unclassified_for_living_mind",
       "decl": "Foundation.Rung0.kuramotoEnergy_eq_bondH_sum",
       "kind": "proven",
       "living_mind_claim_ids": []
@@ -54120,6 +54147,12 @@
         "LM-N2-STEERING",
         "LM-ROUTING-DIRECTIONAL"
       ]
+    },
+    {
+      "classification": "unclassified_for_living_mind",
+      "decl": "Foundation.Rung0.kuramotoGrad_inner_directNonreciprocalFlow",
+      "kind": "proven",
+      "living_mind_claim_ids": []
     },
     {
       "classification": "unclassified_for_living_mind",
@@ -54489,6 +54522,12 @@
     {
       "classification": "unclassified_for_living_mind",
       "decl": "Foundation.Rung0.no_variable_angle_product",
+      "kind": "proven",
+      "living_mind_claim_ids": []
+    },
+    {
+      "classification": "unclassified_for_living_mind",
+      "decl": "Foundation.Rung0.nonreciprocalPowerWitness_energy_hasDerivAt",
       "kind": "proven",
       "living_mind_claim_ids": []
     },
