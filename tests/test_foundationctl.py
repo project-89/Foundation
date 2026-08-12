@@ -5826,6 +5826,30 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
         self.assertEqual(changed["work_status"], row["work_status"])
         self.assertEqual(changed["claim_link_status"], row["claim_link_status"])
 
+    def test_A03_completed_legacy_work_without_relation_creates_no_edge(self):
+        fixture = self.fixture()
+        before = CTL.stable_json(CTL.project_formal_frontier(**fixture))
+        fixture["work_registry"]["work_items"].append({
+            "id": "LMFORMAL-8999",
+            "work_type": "formalization",
+            "queue_state": "complete",
+            "packet_id": "LM-CORE-RIG",
+            "focus": {"formal_context": []},
+        })
+        fixture["work_record_authorities"]["LMFORMAL-8999"] = {
+            "work_id": "LMFORMAL-8999",
+            "queue_state": "complete",
+            "record_sha256": "4" * 64,
+        }
+        after = CTL.stable_json(CTL.project_formal_frontier(**fixture))
+        self.assertEqual(before, after)
+
+    def test_A08_projector_is_independent_of_historical_prose_and_filesystem(self):
+        fixture = self.fixture()
+        with mock.patch.object(Path, "read_bytes", side_effect=AssertionError("filesystem read")):
+            projected = CTL.project_formal_frontier(**fixture)
+        self.assertEqual(self.by_decl(projected)["Legacy.Proven"]["kernel_status"], "proven")
+
     def test_A05_A21_one_excluded_source_makes_whole_cohort_outside(self):
         fixture = self.fixture()
         sources = fixture["events"]["event-one"]["payload"]["formal_submission"]["candidate_sources"]
@@ -5971,6 +5995,20 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
         )
         self.assertTrue(any("formal_submission" in error for error in errors), errors)
 
+    def test_A17_exact_legacy_allowlist_and_A20_creditless_checker_absence(self):
+        errors, warnings, context = CTL.validate_program(strict=True)
+        self.assertEqual((errors, warnings), ([], []))
+        manifest = CTL.read_json(CTL.LM_FORMAL_CUTOVER_PATH)
+        self.assertEqual(len(manifest["legacy_submission_events"]), 9)
+        self.assertEqual(
+            manifest["legacy_formal_work_ids"],
+            [f"LMFORMAL-{index:04d}" for index in range(1, 10)],
+        )
+        fixture = self.fixture()
+        row = self.by_decl(CTL.project_formal_frontier(**fixture))["New.Output"]
+        self.assertEqual(row["packet_scope_status"], "within_current_scope")
+        self.assertFalse(any(row["credit"].values()))
+
     def test_A22_cutover_corruption_and_unknown_formal_event_fail_closed(self):
         context, registry, event = self.durable_submission_fixture()
         unknown = copy.deepcopy(event)
@@ -6018,6 +6056,62 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
                     )
         self.assertNotEqual(captured[0], captured[1])
         self.assertEqual([row["formal_request_id"] for row in captured], ["2" * 64, "3" * 64])
+
+    def test_A26_historical_candidate_validation_never_retargets_live_bytes(self):
+        context, registry, event = self.durable_submission_fixture()
+        with mock.patch.object(
+            CTL,
+            "authority_blob_binding",
+            side_effect=AssertionError("live retarget attempted"),
+        ):
+            errors = CTL.living_mind_formal_submission_binding_errors(
+                {**context["events"], event["id"]: event}, registry
+            )
+        self.assertEqual(errors, [])
+
+    def test_MCP_formal_completion_is_explicitly_CLI_only_and_fail_closed(self):
+        source = (
+            ROOT / "experiments/lm_core/command_center/mcp_server.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            "def work_release(status: str, summary: str, idempotency_key: str)", source
+        )
+        self.assertNotIn("def work_release(formal_request", source)
+        context = {"living_mind_work_registry": {"work_items": []}, "events": {}}
+        claim = {"context_sha256": "a" * 64}
+        session = {"actor": "mcp", "provider": "other", "model": "mcp", "role": "integrator"}
+        work = {"id": "LMFORMAL-9000", "work_type": "formalization", "packet_id": "LM-CORE-RIG"}
+        with tempfile.TemporaryDirectory() as temporary, mock.patch.object(
+            CTL, "coord_home", return_value=Path(temporary)
+        ), mock.patch.object(
+            CTL, "authorize_work_claim", return_value=(Path(temporary) / "claim", claim, work, session)
+        ):
+            with self.assertRaisesRegex(CTL.ProgramError, "requires --formal-request-id"):
+                CTL.release_living_mind_work(
+                    context, "claim", "session", "execution", "complete", "mcp cannot supply", "mcp-key"
+                )
+
+    def test_A30_generated_surfaces_are_byte_current(self):
+        render = subprocess.run(
+            [str(ROOT / "foundationctl"), "render", "--check"],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(render.returncode, 0, render.stdout + render.stderr)
+        formal_map = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "experiments/lm_core/reconciliation/formal_map/build_formal_declaration_map.py"),
+                "--check",
+            ],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(formal_map.returncode, 0, formal_map.stdout + formal_map.stderr)
 
     def test_A09_A14_positive_release_publishes_full_revalidated_request(self):
         context, _registry, event = self.durable_submission_fixture()
