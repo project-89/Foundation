@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T02:35:14.425005Z",
+  "branch": "codex/grounded-symbol-v1-2-2026-08-12",
+  "commit": "14cb77c95abccc9fc4c1edc1ca4726538bb69b50",
+  "content_sha256": "ee2493412c04178a86b2ec2423c2f8c3e7d845aa14c15dc6246f300ae8cea805",
+  "id": "20260812T023514Z-LM-CORE-RIG-handoff-ee2493412c04",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A fresh builder may implement and unit-test the code candidate only. Host installation and canary remain behind separate custody review and LMWORK-0023."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T023301Z-codex-sol-0dc236d5",
+    "status": "complete",
+    "summary": "Registered LMWORK-0033 for creditless command-center deployment closure: mandatory pinned MCP runtime, launcher self-binding, canonical dispatcher/storage root, live claim revalidation, and typed non-promoting receipt publication. No install, Docker, canary, or science.",
+    "validation": [
+      "Registration is schema-validated, credit false, and depends on completed command-center/provenance work."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,31 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T02:07:07.060615Z",
+  "branch": "main",
+  "commit": "7bbbbd32a30454a0046832637da054522f31b9b0",
+  "content_sha256": "2d12ba39e3258ecb521f2a04054e2d99592d25dfc8f5eda39a2df2fe53daa60a",
+  "id": "20260812T020707Z-LM-CORE-RIG-handoff-2d12ba39e325",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M generated/living_mind_inventory.json",
+      " M generated/living_mind_status.md",
+      " M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Author and freshly review LMWORK-0031; integrate the reviewed Lean source only through packet authority that covers Foundation.lean and generated/registry.yaml."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T020647Z-codex-sol-e08ac21d",
+    "status": "complete",
+    "summary": "Refreshed all deterministic program and Living Mind views after merging grounded-symbol v1.2, preserving the organism v1 FATAL, merging the reviewed nonreciprocal source, and registering organism v1.1.",
+    "validation": [
+      "foundationctl render and lm_core render_status completed from canonical main; no scientific or evidence mutation."
+    ]
+  },
+  "schema_version": 1
+}
