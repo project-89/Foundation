@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T09:32:25.489039Z",
+  "branch": "codex/lm-launch-registry-2026-08-12",
+  "commit": "c9f26de5f03ca187b88451d92e675e966b5897b0",
+  "content_sha256": "4c03e2ded26705005f8918748433e09e621e73e4bf636cba9303a463df017105",
+  "id": "20260812T093225Z-LM-CORE-RIG-handoff-4c03e2ded267",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Audit exact branch history, run full CI, then fast-forward canonical main only if clean and validated."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T093225Z-codex-sol-1bc80da6",
+    "status": "complete",
+    "summary": "Final generated-view seal for four independently reviewed registrations: three formal theorem lanes and one formal-frontier status infrastructure lane; this handoff is included in the deterministic render.",
+    "validation": [
+      "Batch registration and handoff passed strict validation; deterministic generated views refreshed atomically with this seal."
+    ]
+  },
+  "schema_version": 1
+}
