@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T10:29:26.289602Z",
+  "branch": "codex/lmformal-0008-power-2026-08-12",
+  "commit": "e0a1ea9e870e3abb790850f0417265455ca33eef",
+  "content_sha256": "44533b4eb7babee3953fdd57fc0077b8c9dc0323c3b2e74d1725294411d0f1d7",
+  "id": "20260812T102926Z-LM-CORE-RIG-decision-44533b4eb7ba",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh formal PASS verifies the exact minus-one-half direct-flow power balance, trajectory derivative, threshold direction, explicit nonnegative rate-one witness, blessed axiom basis, and seven load-bearing mutations. Credit remains false; integration and runtime remain separate.",
+    "review_event_content_sha256": "c2334186908a317b83a87fea5938bc70616feebab764ad5e6ccd892daf0b7707",
+    "review_event_id": "20260812T102854Z-LM-CORE-RIG-referee-c2334186908a",
+    "reviewed_commit": "0cab53e02a1fd3d759ea3da25e38ec7c439bf800",
+    "reviewed_tree": "4a39b13c6d110405e59bc798a85ef511116668fa",
+    "role": "adjudicator",
+    "session": "20260812T102917Z-fresh-lm-core-evidence-adjudicator-8ceb2bff",
+    "submission_event_id": "20260812T101758Z-LM-CORE-RIG-decision-7beb62ab969e",
+    "verdict": "PASS",
+    "work_id": "LMFORMAL-0008"
+  },
+  "schema_version": 1
+}
