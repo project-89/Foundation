@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T14:22:30.083505Z",
+  "branch": "codex/lm-formal-status-v2-2026-08-12",
+  "commit": "2f664b5b82b06c2de9365a67e1e6ff2caffe830e",
+  "content_sha256": "9b304551560335b2c130224296969ccab2716a9f4647e86adeb4edc2b63d85ae",
+  "id": "20260812T142230Z-LM-CORE-RIG-handoff-9b3045515603",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T142219Z-LM-CORE-RIG-decision-3071d98751f6.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Reseal formal map and generated views, then commission fresh-lm-core-software-referee on the exact submitted descendant."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T115917Z-codex-sol-e12d7ede",
+    "status": "complete",
+    "summary": "LMWORK-0042 exact source candidate independently passed and full CI passed; creditless submission recorded for fresh exact-descendant software review.",
+    "validation": [
+      "Full ci/check.sh PASS: 8568 Lean jobs; 146 control-plane tests (1 skipped); 287 lm_core tests; strict/render/map/N2/numeric certificates all PASS."
+    ]
+  },
+  "schema_version": 1
+}
