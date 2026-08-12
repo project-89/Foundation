@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T00:51:06.109800Z",
+  "branch": "codex/control-plane-test-convergence-2026-08-12",
+  "commit": "f4d45bb305a198a2157af869f119af1b4917c8f6",
+  "content_sha256": "4214b7d496919125f6089d6908c44fb0f777389495f28cf9453add5b45ece078",
+  "id": "20260812T005106Z-LM-CORE-RIG-handoff-4214b7d49691",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Fresh software referee reviews exact HEAD and submission event."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T005100Z-codex-sol-bee13510",
+    "status": "complete",
+    "summary": "Refreshed canonical views at the committed submitted LMWORK-0028 candidate before independent review.",
+    "validation": [
+      "Strict program check PASS at 30 claims / 19 packets / 668 pre-handoff events / 18 organs / 280 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
