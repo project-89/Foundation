@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T00:49:57.449559Z",
+  "branch": "codex/control-plane-test-convergence-2026-08-12",
+  "commit": "4e1a02cab633baa94d4471044b2a9c34dd9573ad",
+  "content_sha256": "089e080297815063d2481aff851a4d0b94381f9a32d9121a456d616e9b7f1361",
+  "id": "20260812T004957Z-LM-CORE-RIG-handoff-089e08029781",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T004947Z-LM-CORE-RIG-decision-a57d83459c14.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct software referee reviews exact submitted commit and decision event 20260812T004947Z-LM-CORE-RIG-decision-a57d83459c14, then a trusted adjudicator may mark complete."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260812T004907Z-codex-sol-31b1a3a8",
+    "status": "complete",
+    "summary": "Submitted the exact LMWORK-0028 convergence candidate for independent review; no credit granted.",
+    "validation": [
+      "lm-release bound exact authority commit 4e1a02c, emitted submitted state, credit=false, restart_required=true."
+    ]
+  },
+  "schema_version": 1
+}

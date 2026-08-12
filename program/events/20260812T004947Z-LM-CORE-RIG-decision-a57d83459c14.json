@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-12T00:49:47.866532Z",
+  "branch": "codex/control-plane-test-convergence-2026-08-12",
+  "commit": "4e1a02cab633baa94d4471044b2a9c34dd9573ad",
+  "content_sha256": "a57d83459c14246ec4ca933eef0f46cd34a7429462b3b2bc1eb16e68fa31c244",
+  "id": "20260812T004947Z-LM-CORE-RIG-decision-a57d83459c14",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "4e1a02cab633baa94d4471044b2a9c34dd9573ad",
+    "claim_id": "20260812T004933Z-LMWORK-0028-0a8993fe",
+    "context_sha256": "c686fc8962d23064a7b68a9458ba2d35d1dec01a6b88b37a348d726f9d527316",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "ctl-convergence-submit-20260812",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260812T004907Z-codex-sol-31b1a3a8",
+    "summary": "Exact built candidate 4e1a02c: fixture convergence and 280-node formal map; fresh diff PASS; control-plane 108/108 and lm_core 285/285 green; credit remains false.",
+    "work_id": "LMWORK-0028",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
