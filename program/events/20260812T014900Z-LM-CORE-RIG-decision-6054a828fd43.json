@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T01:49:00.759120Z",
+  "branch": "codex/grounded-symbol-v1-2-2026-08-12",
+  "commit": "664b30581b448f4845bd64605240ba276a48963e",
+  "content_sha256": "6054a828fd4379114554b387c9db3e827ad57cd03f2f9d917f50aed14fd8f63e",
+  "id": "20260812T014900Z-LM-CORE-RIG-decision-6054a828fd43",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh work-bound software PASS verifies the fixed-payload N2 amendment and unchanged exact N4 law; implementation and scientific execution remain separately gated.",
+    "review_event_content_sha256": "15cadf77b74d8d352617d77b345c9e7c95f4baab143c3b0d5ce950cc03dac1cb",
+    "review_event_id": "20260812T014608Z-LM-CORE-RIG-referee-15cadf77b74d",
+    "reviewed_commit": "931a24231b57bd6eb96a5a8d6d29241a31033c89",
+    "reviewed_tree": "b8e22ea6863de02ad8cfe2e01774110ffd5dec2d",
+    "role": "adjudicator",
+    "session": "20260812T014840Z-fresh-lm-core-evidence-adjudicator-36c75639",
+    "submission_event_id": "20260812T013124Z-LM-CORE-RIG-decision-dfb6062599be",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0029"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T01:49:01.094492Z",
+  "branch": "codex/grounded-symbol-v1-2-2026-08-12",
+  "commit": "664b30581b448f4845bd64605240ba276a48963e",
+  "content_sha256": "552338d3c2f3a5d8f47fdd66e6bfffbb297560f9f63f30d4d3d6b1e6199ed083",
+  "id": "20260812T014901Z-LM-CORE-RIG-handoff-552338d3c2f3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260812T014900Z-LM-CORE-RIG-decision-6054a828fd43.json"
+    ],
+    "model": "independent-evidence-adjudicator",
+    "next_actions": [
+      "Merge the complete v1.2 design history to canonical main. Any implementation requires a separately registered construction item and fresh built review."
+    ],
+    "provider": "other",
+    "role": "adjudicator",
+    "session": "20260812T014840Z-fresh-lm-core-evidence-adjudicator-36c75639",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0029 complete from exact work-bound PASS; credit remains false and no construction or experiment was activated.",
+    "validation": [
+      "Review event 20260812T014608Z-LM-CORE-RIG-referee-15cadf77b74d; exact queue transition submitted to complete; no science."
+    ]
+  },
+  "schema_version": 1
+}
