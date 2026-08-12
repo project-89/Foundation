@@ -1,0 +1,26 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-12T04:27:34.894403Z",
+  "branch": "codex/mcp-runtime-custody-contract-v1",
+  "commit": "9a997fafb914bcf3b8b4d0b957e1cebcc29b9982",
+  "content_sha256": "ac04f7f5488ed9b0ad47f8e0ec6000f0a44ae62d3b770257d9da974853ff12f9",
+  "id": "20260812T042734Z-LM-CORE-RIG-decision-ac04f7f5488e",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "9a997fafb914bcf3b8b4d0b957e1cebcc29b9982",
+    "claim_id": "20260812T042712Z-LMWORK-0034-5a2f9fde",
+    "context_sha256": "4b5733415b52a8b0dfaa58234be23223814d02a2812bbff3ce4acceee4009b9e",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmw-0034-submit-v1-20260812",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "author",
+    "session": "20260812T041853Z-claude-fable-d75de1ce",
+    "summary": "Authored design-only MCP runtime custody/install contract v1 at source-only commit 9a997fafb914bcf3b8b4d0b957e1cebcc29b9982. It freezes the common-dir-derived content-addressed root, exact CPython 3.12.10 target and future reviewed executable identity, exact 28-wheel/distribution/dependency/file closure, offline transaction, signed attestation, permissions/link/extra-file rejection, crash recovery, launcher/dispatcher self-binding, CI boundary, and LMWORK-0033 successor. Observed Python SHA and cached wheels remain non-authoritative. No install, import, network, venv, resolver, MCP/Docker execution, science, result, evidence, integration, or credit.",
+    "work_id": "LMWORK-0034",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
