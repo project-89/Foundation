@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-12T01:06:43.406723Z",
+  "branch": "codex/control-plane-test-convergence-2026-08-12",
+  "commit": "fddf493e02f19f36d44e364a7f93114533903eee",
+  "content_sha256": "f628470b71a5d9649bc47ba86bad9c11ef1a38bd2e62843278f8bf94a9ea74b7",
+  "id": "20260812T010643Z-LM-CORE-RIG-handoff-f628470b71a5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260812T010617Z-LM-CORE-RIG-referee-c9487e157c92.json"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct trusted adjudicator may mark LMWORK-0028 complete using review event 20260812T010617Z-LM-CORE-RIG-referee-c9487e157c92."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260812T005215Z-fresh-lm-core-software-referee-025fa866",
+    "status": "complete",
+    "summary": "Recorded fresh software PASS for exact LMWORK-0028 submitted candidate and report commit; no scientific or rung credit granted.",
+    "validation": [
+      "Report SHA-256 533f11d8d3a75986c4413b6bb76a1f020bdb51c124c195f082b25c0676bac289; 10,199 bytes; strict PASS; focused 5/5; separate post-review real MCP integration PASS."
+    ]
+  },
+  "schema_version": 1
+}
