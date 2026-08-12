@@ -104,13 +104,13 @@ These slots are a non-claimable map. Work completion does not close an architect
 |---|---|---|---|---|
 | `LMRUNG-AGENCY-1` | rung | `AGENCY` | needs_scoping | — |
 | `LMRUNG-AGENCY-2` | rung | `AGENCY` | needs_scoping | — |
-| `LMRUNG-AGENCY-3` | rung | `AGENCY` | ready | `LMWORK-0016`, `LMWORK-0030` |
+| `LMRUNG-AGENCY-3` | rung | `AGENCY` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031` |
 | `LMRUNG-ANALOG-1` | rung | `ANALOG` | needs_scoping | — |
 | `LMRUNG-ANALOG-2` | rung | `ANALOG` | needs_scoping | — |
 | `LMRUNG-ANALOG-3` | rung | `ANALOG` | needs_scoping | — |
 | `LMRUNG-ARCHIVE-1` | rung | `ARCHIVE` | needs_scoping | — |
 | `LMRUNG-ARCHIVE-2` | rung | `ARCHIVE` | needs_scoping | — |
-| `LMRUNG-ARCHIVE-3` | rung | `ARCHIVE` | ready | `LMWORK-0016`, `LMWORK-0030` |
+| `LMRUNG-ARCHIVE-3` | rung | `ARCHIVE` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031` |
 | `LMRUNG-BINDING-1` | rung | `BINDING` | needs_scoping | — |
 | `LMRUNG-BINDING-2` | rung | `BINDING` | needs_scoping | — |
 | `LMRUNG-BINDING-3` | rung | `BINDING` | needs_scoping | — |
@@ -128,7 +128,7 @@ These slots are a non-claimable map. Work completion does not close an architect
 | `LMRUNG-LANGUAGE-3` | rung | `LANGUAGE` | needs_scoping | — |
 | `LMRUNG-LEARNING-1` | rung | `LEARNING` | needs_scoping | — |
 | `LMRUNG-LEARNING-2` | rung | `LEARNING` | needs_scoping | — |
-| `LMRUNG-LEARNING-3` | rung | `LEARNING` | ready | `LMWORK-0016`, `LMWORK-0030` |
+| `LMRUNG-LEARNING-3` | rung | `LEARNING` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031` |
 | `LMRUNG-MOUTH-1` | rung | `MOUTH` | needs_scoping | — |
 | `LMRUNG-MOUTH-2` | rung | `MOUTH` | needs_scoping | — |
 | `LMRUNG-MOUTH-3` | rung | `MOUTH` | needs_scoping | — |
@@ -140,13 +140,13 @@ These slots are a non-claimable map. Work completion does not close an architect
 | `LMRUNG-PI-2` | rung | `PI` | needs_scoping | — |
 | `LMRUNG-PI-3` | rung | `PI` | needs_scoping | — |
 | `LMRUNG-RETENTION-1` | rung | `RETENTION` | blocked | `LMEXP-0001`, `LMWORK-0012`, `LMWORK-0025`, `LMWORK-0026` |
-| `LMRUNG-RETENTION-2` | rung | `RETENTION` | ready | `LMWORK-0016`, `LMWORK-0030` |
-| `LMRUNG-RETENTION-3` | rung | `RETENTION` | ready | `LMWORK-0016`, `LMWORK-0030` |
+| `LMRUNG-RETENTION-2` | rung | `RETENTION` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031` |
+| `LMRUNG-RETENTION-3` | rung | `RETENTION` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031` |
 | `LMRUNG-SEPARATION-1` | rung | `SEPARATION` | needs_scoping | — |
 | `LMRUNG-SEPARATION-2` | rung | `SEPARATION` | needs_scoping | — |
 | `LMRUNG-SEPARATION-3` | rung | `SEPARATION` | needs_scoping | — |
 | `LMRUNG-TEMPORAL-1` | rung | `TEMPORAL` | needs_scoping | — |
-| `LMRUNG-TEMPORAL-2` | rung | `TEMPORAL` | ready | `LMWORK-0016`, `LMWORK-0030` |
+| `LMRUNG-TEMPORAL-2` | rung | `TEMPORAL` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031` |
 | `LMRUNG-TEMPORAL-3` | rung | `TEMPORAL` | needs_scoping | — |
 | `LMRUNG-THOUGHT-1` | rung | `THOUGHT` | needs_scoping | — |
 | `LMRUNG-THOUGHT-2` | rung | `THOUGHT` | needs_scoping | — |
@@ -154,30 +154,30 @@ These slots are a non-claimable map. Work completion does not close an architect
 | `LMRUNG-WIRE-1` | rung | `WIRE` | work_complete_no_slot_credit | `LMWORK-0013` |
 | `LMRUNG-WIRE-2` | rung | `WIRE` | needs_scoping | — |
 | `LMRUNG-WIRE-3` | rung | `WIRE` | needs_scoping | — |
-| `LMRUNG-WORLD-1` | rung | `WORLD` | ready | `LMWORK-0016`, `LMWORK-0030` |
-| `LMRUNG-WORLD-2` | rung | `WORLD` | ready | `LMWORK-0016`, `LMWORK-0030` |
-| `LMADAPTER-AGENCY` | adapter | `AGENCY` | ready | `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
+| `LMRUNG-WORLD-1` | rung | `WORLD` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031` |
+| `LMRUNG-WORLD-2` | rung | `WORLD` | ready | `LMWORK-0016`, `LMWORK-0030`, `LMWORK-0031` |
+| `LMADAPTER-AGENCY` | adapter | `AGENCY` | blocked | `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
 | `LMADAPTER-ANALOG` | adapter | `ANALOG` | needs_scoping | — |
 | `LMADAPTER-ARCHIVE` | adapter | `ARCHIVE` | needs_scoping | — |
-| `LMADAPTER-BINDING` | adapter | `BINDING` | ready | `LMFORMAL-0004`, `LMFORMAL-0005`, `LMFORMAL-0006`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
-| `LMADAPTER-BODY` | adapter | `BODY` | ready | `LMFORMAL-0001`, `LMFORMAL-0003`, `LMFORMAL-0007` |
+| `LMADAPTER-BINDING` | adapter | `BINDING` | blocked | `LMFORMAL-0004`, `LMFORMAL-0005`, `LMFORMAL-0006`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
+| `LMADAPTER-BODY` | adapter | `BODY` | work_complete_no_slot_credit | `LMFORMAL-0001`, `LMFORMAL-0003`, `LMFORMAL-0007` |
 | `LMADAPTER-EAR` | adapter | `EAR` | paused | `LMWORK-0019` |
 | `LMADAPTER-HOMEOSTAT` | adapter | `HOMEOSTAT` | work_complete_no_slot_credit | `LMFORMAL-0002` |
 | `LMADAPTER-LANGUAGE` | adapter | `LANGUAGE` | paused | `LMFORMAL-0005`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019` |
-| `LMADAPTER-LEARNING` | adapter | `LEARNING` | ready | `LMFORMAL-0005`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
+| `LMADAPTER-LEARNING` | adapter | `LEARNING` | blocked | `LMFORMAL-0005`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
 | `LMADAPTER-MOUTH` | adapter | `MOUTH` | paused | `LMFORMAL-0004`, `LMFORMAL-0006`, `LMWORK-0019` |
 | `LMADAPTER-N2` | adapter | `N2` | needs_scoping | — |
 | `LMADAPTER-PI` | adapter | `PI` | needs_scoping | — |
 | `LMADAPTER-RETENTION` | adapter | `RETENTION` | blocked | `LMEXP-0001`, `LMWORK-0012`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0025`, `LMWORK-0026` |
-| `LMADAPTER-SEPARATION` | adapter | `SEPARATION` | ready | `LMFORMAL-0005`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
+| `LMADAPTER-SEPARATION` | adapter | `SEPARATION` | blocked | `LMFORMAL-0005`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
 | `LMADAPTER-TEMPORAL` | adapter | `TEMPORAL` | paused | `LMWORK-0018` |
 | `LMADAPTER-THOUGHT` | adapter | `THOUGHT` | paused | `LMWORK-0019` |
-| `LMADAPTER-WIRE` | adapter | `WIRE` | ready | `LMFORMAL-0003`, `LMFORMAL-0005`, `LMFORMAL-0007`, `LMWORK-0013`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
-| `LMADAPTER-WORLD` | adapter | `WORLD` | ready | `LMFORMAL-0005`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
+| `LMADAPTER-WIRE` | adapter | `WIRE` | blocked | `LMFORMAL-0003`, `LMFORMAL-0005`, `LMFORMAL-0007`, `LMWORK-0013`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
+| `LMADAPTER-WORLD` | adapter | `WORLD` | blocked | `LMFORMAL-0005`, `LMWORK-0017`, `LMWORK-0018`, `LMWORK-0019`, `LMWORK-0024`, `LMWORK-0027`, `LMWORK-0029` |
 
 ### Current deterministic launch candidates
 
-- `LMWORK-0029`, `LMWORK-0030`, `LMFORMAL-0007`
+- `LMWORK-0031`
 
 ## Evidence records
 
