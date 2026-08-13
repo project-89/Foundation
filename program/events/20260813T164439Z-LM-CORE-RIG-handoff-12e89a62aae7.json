@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T16:44:39.735301Z",
+  "branch": "codex/lmwork-0045-referee-2026-08-13",
+  "commit": "840a99382b948c467802eb1c1e5547a44aefb4ab",
+  "content_sha256": "12e89a62aae7ba438aed9243973a8b09f1a96e77d42a50b21105ff382905c468",
+  "id": "20260813T164439Z-LM-CORE-RIG-handoff-12e89a62aae7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct LM-CORE-RIG adjudicator must adjudicate exact review event 20260813T164403Z-LM-CORE-RIG-referee-43702a0629be from introduction commit 840a99382b948c467802eb1c1e5547a44aefb4ab; no successor author session before completed PASS adjudication."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T163936Z-fresh-lm-core-software-referee-f81f1735",
+    "status": "complete",
+    "summary": "Fresh work-bound LMWORK-0045 software review PASS is durably bound. Exact reviewed submission tip 53fbba0; report commit b1618f3; PASS event 20260813T164403Z-LM-CORE-RIG-referee-43702a0629be introduced at 840a99382b948c467802eb1c1e5547a44aefb4ab. No source, prereg, evidence, experiment, generated, science, credit, or promotion change.",
+    "validation": [
+      "foundationctl check --strict PASS with pending review event at 30 claims, 19 packets, 958 events, 18 organs, 320 Lean nodes.",
+      "Recursive source semantic diff is exactly roles.author claude-fable -> codex-retention-sensitivity-v12-author; historical Fable receipt SHA-256 9852a7d90f2b5c65b094ce5937dd9863ee86aceb44998bd398fc7d74b694f1fe is expired and no successor session exists."
+    ]
+  },
+  "schema_version": 1
+}
