@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T16:58:34.214849Z",
+  "branch": "codex/lmwork-0050-register-2026-08-13",
+  "commit": "0503fc0d8c6b9d75ab0201aee0b1e1c3f492d2ef",
+  "content_sha256": "916dda8455e0a29c40b26839581d28ac2572f13ec85a296c0911cc29c3071626",
+  "id": "20260813T165834Z-LM-CORE-RIG-handoff-916dda8455e0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260813T165803Z-LM-CORE-RIG-decision-57cb779d66a5.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Merge this exact clean registration descendant into convergence, then open a fresh exact-scope codex-retention-sensitivity-v12-author session to commit only the frozen v1.2 preregistration payload before its separate creditless LMEV-0071 child record."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T165608Z-codex-sol-17682e75",
+    "status": "complete",
+    "summary": "Registered exactly one program-lead-authorized, creditless successor lane LMWORK-0050 through standing steward LMWORK-0010. Frozen input and canonical work-record SHA-256 are both a0b4ba394204b019dd27256f240364966d80a2f7de71a0c87266088417681040; decision event 20260813T165803Z-LM-CORE-RIG-decision-57cb779d66a5. LMWORK-0045 was durably PASS-adjudicated complete and packet roles.author was exactly codex-retention-sensitivity-v12-author. No preregistration, evidence, source, generated view, science, build, run, review, promotion, or credit changed.",
+    "validation": [
+      "foundationctl check --strict PASS: 30 claims, 19 packets, 961 committed+pending events before handoff, 18 organs, 320 Lean nodes; prospective registry errors zero; collision scan clean."
+    ]
+  },
+  "schema_version": 1
+}
