@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T09:08:38.700107Z",
+  "branch": "codex/lmformal-0015-gauge-cycle-2026-08-13",
+  "commit": "289c98b9f2b48974b89b4b01da2dc098767c3518",
+  "content_sha256": "b8f954ea6a6eb2202b92fc5eb72b71d28f89d09e05b1bc93e5a2092281895f4f",
+  "id": "20260813T090838Z-LM-CORE-RIG-handoff-b8f954ea6a6e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "A genuinely fresh formal referee must review exact submitted candidate 289c98b/f3c1b2e, including distinct-triple load-bearing scope, root orientation chi_r(i)=Delta(i,r), wrong closing-edge sign/omission mutations, and explicit Fin 3 witness. Distinct adjudicator only after PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T085907Z-codex-sol-36edb6eb",
+    "status": "complete",
+    "summary": "LMFORMAL-0015 author/submission complete creditlessly. Source f3c1b2e; exact source SHA256 76e5725b8b7dfddc219cda0adfe8198750ca58b886890433e51a2f312d04c737, 6121 bytes. Formal request 67631dd5d441011b47f0a263ed4c620758bec47f0e6e67c6d1f3b82c367c489b. Submission event 20260813T090742Z-LM-CORE-RIG-decision-688cc828070d committed at 289c98b. Exact theorem family is finite complete-directed and real-lift only. Direct compile and target build pass; declared outputs blessed-three; five hostile mutations fail. Credit false; no self-review or adjudication.",
+    "validation": [
+      "lake env lean source PASS; lake build Foundation.Rung0_Substrate.GaugeCycleExactness PASS 8494/8494; #print axioms blessed three; missing antisymmetry/wrong closing sign/omitted closing edge/reversed root potential/zero witness all FAIL; foundationctl check --strict PASS 30/19/878/18/292."
+    ]
+  },
+  "schema_version": 1
+}
