@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T09:28:12.579459Z",
+  "branch": "codex/lmwork-0046-formal-release-2026-08-13",
+  "commit": "05550dfa1b63cb55cb7a473c6038767eb80886e1",
+  "content_sha256": "d6268e30c03d409eaf1e8ce6c16de236da727b12de6ebe1ecff1894f72f35dc3",
+  "id": "20260813T092812Z-LM-CORE-RIG-handoff-d6268e30c03d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh software referee reviews exact tip 05550df; a distinct adjudicator decides disposition. Do not retry LMFORMAL-0013 in this lane."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T091813Z-codex-sol-de909791",
+    "status": "complete",
+    "summary": "LMWORK-0046 source/test candidate e4809a1 and creditless submission 05550df delivered. One total classifier governs formal release status/binding policy in producer and strict replay. Negative formal releases remain lifecycle evidence but never enter theorem-candidate census; positive formal submissions retain sealed-request custody.",
+    "validation": [
+      "Focused hostile suite: 7/7 PASS; strict check at source commit: PASS (30 claims, 19 packets, 877 events, 18 organs, 292 Lean nodes); full 162-test control-plane run: implementation tests PASS, with inherited stale generated-view/formal-map failures reproduced on unmodified exact base; disposable exact-candidate clone rendered deterministic views/map CURRENT and full rerun initiated."
+    ]
+  },
+  "schema_version": 1
+}
