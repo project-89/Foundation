@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-13T17:14:02.954027Z",
+  "branch": "codex/retention-write-sensitivity-v12-author-final",
+  "commit": "79716997b03547971c028e590079668213cdd306",
+  "content_sha256": "6deb99712c0b960588eccf3fb20006faa78b6c71696d0e3c1443e99623d27adc",
+  "id": "20260813T171402Z-LM-CORE-RIG-handoff-6deb99712c0b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Genuinely fresh FATAL-capable LM-CORE-RIG preregistration referee reviews exact submitted descendant 79716997b03547971c028e590079668213cdd306; distinct adjudication follows. Do not build or run."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260813T170547Z-codex-retention-sensitivity-v12-author-e93df317",
+    "status": "complete",
+    "summary": "Completed LMWORK-0050 author scope creditlessly. Exact preregistration-only commit 30fc8dcc50782b40a68eef5be0a7cf52259ee726 (blob dd7ac4e0174791e9a1c8fbbcb9f8116571d8cec0, SHA-256 d6815b62966926e861d9b18af5641579b11209f4934476676668e34548f30711, 30088 bytes, 557 lines) is followed immediately by evidence-only child 7679db4e9218029b580310c78a32b18f7710a485 binding sorted creditless LMEV-0071. Submission event 20260813T171244Z-LM-CORE-RIG-decision-e477f99897ea and LMWORK-0050 submitted state are committed at 79716997b03547971c028e590079668213cdd306. The initial claim was lawfully abandoned only after its authority became stale across the mandated two commits, then refreshed at 7679db4 before durable release. No implementation, build, qualification, pilot, run, score, result, review, adjudication, promotion, or scientific credit.",
+    "validation": [
+      "./foundationctl check --strict PASS: 30 claims, 19 packets, 963 events, 18 organs, 320 Lean nodes; exact two-commit topology, protected predecessor identities, artifact bytes/hash/blob, LMEV-0071 credit/state/relation/source binding, and submission event verified."
+    ]
+  },
+  "schema_version": 1
+}

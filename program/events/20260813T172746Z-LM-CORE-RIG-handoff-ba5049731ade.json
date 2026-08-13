@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-13T17:27:46.804948Z",
+  "branch": "codex/lmwork-0050-fresh-referee-2026-08-13",
+  "commit": "7b4e35d1ed0eb4d7eff5aeb031d93bfbc0956657",
+  "content_sha256": "ba5049731adeb6844f69a59ab3a06ab6380a4041ee6d7791e11b262a9896b81a",
+  "id": "20260813T172746Z-LM-CORE-RIG-handoff-ba5049731ade",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Register, implement, independently review, adjudicate, and converge a general control-plane repair for work-bound preregistration review typing/role authority; do not patch this branch or hand-edit an event.",
+      "After that repair is canonical, start a genuinely fresh LM-CORE-RIG contract-referee session and rebind the unchanged v1.2 artifact and unchanged report-only commit 7b4e35d exactly; then use a distinct adjudicator. No builder before the durable PASS receipt and adjudication."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260813T171818Z-fresh-lm-core-contract-referee-0d4ce546",
+    "status": "paused",
+    "summary": "Scientific contract review is complete and the committed report at 7b4e35d1ed0eb4d7eff5aeb031d93bfbc0956657 returns PASS, but no referee receipt exists. Exact producer/validator contradiction: record-referee exposes prereg plus optional --work/--submission-event and LMWORK-0050 mandates a work-bound prereg review by packet role referee, while cmd_record_referee and living_mind_work_referee_binding_errors reject every work-bound kind except software/built_rig and require role built_rig_referee. Misclassifying this contract review or dropping its work binding would be a bypass. LMWORK-0050 therefore remains submitted; no build, run, rescore, credit, or RETENTION promotion is authorized.",
+    "validation": [
+      "./foundationctl check --strict PASS at report-only HEAD 7b4e35d: 30 claims, 19 packets, 964 events, 18 organs, 320 Lean nodes; worktree clean before handoff."
+    ]
+  },
+  "schema_version": 1
+}
