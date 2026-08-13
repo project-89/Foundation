@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T08:11:51.782043Z",
+  "branch": "codex/expiry-repair-referee-2026-08-13",
+  "commit": "84707d9e361ac39828df6f725bb26e50a8ea15b4",
+  "content_sha256": "af31dc6eedd9b0f7ed26c496edc57bc53db04f852eaf6182947f9705e4b70423",
+  "id": "20260813T081151Z-LM-CORE-RIG-handoff-af31dc6eedd9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Convergence integrator may true-merge this exact handoff descendant after the flow adjudicator closes; test-only candidate 981d0d8 still requires a separate software review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T080956Z-fresh-lm-core-software-referee-fc2a86d4",
+    "status": "complete",
+    "summary": "Fresh software referee PASS for release-expiry authority replay: exact source 35c714f is bound by committed report 658296f and PASS event; expiry observation cannot extend authority and cannot retroactively poison timely release/disposition. No credit.",
+    "validation": [
+      "6 focused regressions PASS independently in 28.907s; exact source diff audited; current foundationctl strict check previously PASS on candidate lineage; no science, Lean, registry, generated, or evidence mutation."
+    ]
+  },
+  "schema_version": 1
+}
