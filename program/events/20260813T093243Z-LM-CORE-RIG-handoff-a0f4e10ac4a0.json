@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T09:32:43.415055Z",
+  "branch": "codex/lmformal-0016-referee-2026-08-13",
+  "commit": "cf32ef2d720f19f60526053c10bc507c715ffe4a",
+  "content_sha256": "a0f4e10ac4a0b20c5d958d85bf58fb6dc1391b763fdd75fdb618b997d47fad35",
+  "id": "20260813T093243Z-LM-CORE-RIG-handoff-a0f4e10ac4a0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct trusted adjudicator may adjudicate LMFORMAL-0016 from the exact report/event descendant; referee must not adjudicate or integrate generated views."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T092745Z-fresh-lm-core-software-referee-c934b84d",
+    "status": "complete",
+    "summary": "Fresh formal/software review PASS for LMFORMAL-0016. Exact source seal, request digest, no duplicate, derivative/ODE, unit bound, supplied-coordinate invariant, zero/nonzero iff, common-phase dependence, identity witness, blessed-three axioms, direct/module builds, and four hostile mutations independently verified. No credit or broader memory/lattice/capability claim.",
+    "validation": [
+      "Direct Lean compile PASS.",
+      "Module build PASS.",
+      "Seven outputs exactly blessed-three axioms; six NodeMeta declarations axiom-free.",
+      "Four hostile mutations failed at intended seams.",
+      "foundationctl check --strict PASS at 880 events before handoff."
+    ]
+  },
+  "schema_version": 1
+}
