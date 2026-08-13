@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-13T08:03:56.769334Z",
+  "branch": "codex/retention-sensitivity-v11-referee-2026-08-13",
+  "commit": "deeaac5ef9d04a83b79e064e71ef30fa2670105b",
+  "content_sha256": "9f2262a854c034739c8020bb8f7e976d8a21001bd9c42018aeacb422f3882ccb",
+  "id": "20260813T080356Z-LM-CORE-RIG-handoff-9f2262a854c0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A fresh author distinct from this referee may write v1.2 by new commit only, closing F1-F6. Preserve v1, v1.1, LMEV-0069, LMEV-0070, this report, and the FATAL event byte-for-byte. Run nothing until another fresh preregistration review passes."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260813T080137Z-fresh-lm-core-contract-referee-ba544fee",
+    "status": "complete",
+    "summary": "Fresh static review of retention write-sensitivity preregistration v1.1 recorded FATAL. Exact v1/v1.1 and paired-ledger origins are bound in the report; six hard stops and versioned v1.2 repairs are explicit. No build, run, evidence mutation, credit, or RETENTION promotion occurred.",
+    "validation": [
+      "Independent source/object audit; exact ancestry/blob/SHA/byte checks; static write-ceiling arithmetic; strict program check PASS at 851 events after referee event."
+    ]
+  },
+  "schema_version": 1
+}

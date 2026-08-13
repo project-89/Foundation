@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-13T00:16:50.752914Z",
+  "branch": "fable/retention-write-sensitivity-2026-08-12",
+  "commit": "8327e89969404a20e7ff8fd350974a193195feba",
+  "content_sha256": "f57dd63213e3bb589d30a9deaad2e71220ee71974edb92de2eb30201519237f5",
+  "id": "20260813T001650Z-LM-CORE-RIG-handoff-f57dd63213e3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Re-lease with evidence.json and pair the record."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260813T001522Z-claude-fable-0ede7894",
+    "status": "paused",
+    "summary": "Prereg committed at 8327e89; needs its paired LMEV record. Re-leasing to add program/living_mind/evidence.json (program/events is held by codex-sol f3ab5e8a, so this session was scoped narrowly).",
+    "validation": []
+  },
+  "schema_version": 1
+}
