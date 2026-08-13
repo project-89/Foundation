@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T09:51:15.761084Z",
+  "branch": "codex/lmwork-0046-adjudicate-fatal-2026-08-13",
+  "commit": "9db0936947be808319e4573ca5df94039f3378bc",
+  "content_sha256": "e95494a5a56150456667f26ec329002670bacadb486bf0f8eb45e018376b68c6",
+  "id": "20260813T095115Z-LM-CORE-RIG-decision-e95494a5a561",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "Fresh exact FATAL review proves the coordination-journal replay accepts a fully resealed forbidden formal_submission on a blocked formal release. Block this candidate creditlessly; preserve the complete-formal path and immutable cutover, and require a versioned repair that applies the shared total binding classifier to journal replay with hostile round-trip mutations.",
+    "review_event_content_sha256": "1180686da4e822005120aeca1ccaefb483327a693327a32e365b2300d8c45187",
+    "review_event_id": "20260813T094406Z-LM-CORE-RIG-referee-1180686da4e8",
+    "reviewed_commit": "8514d343a7c1ae195f8e371a7660efc36f992044",
+    "reviewed_tree": "324b6c97acaf1dc8cc98fed1dc23f8f5f9041a73",
+    "role": "adjudicator",
+    "session": "20260813T095020Z-fresh-lm-core-evidence-adjudicator-95115992",
+    "submission_event_id": "20260813T092741Z-LM-CORE-RIG-decision-49e33f0deaf4",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0046"
+  },
+  "schema_version": 1
+}
