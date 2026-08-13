@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T13:50:08.160915Z",
+  "branch": "codex/lmformal-0017-adjudicate-2026-08-13",
+  "commit": "02eb9660dadf9326603f8fa7680ad52cc4dfe922",
+  "content_sha256": "ce76895987bc99aa4d4eaa746d492e8932c551acdc8cfa8d4831c70ffcac2d9e",
+  "id": "20260813T135008Z-LM-CORE-RIG-decision-ce76895987bc",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh exact-submission formal review PASS binds source 4d301dc, submission event f0cd206ea324, formal request dcec4431b7ab, and report 662c1460 with zero punches. Accept only the typed symmetric-memory/antisymmetric-current construction, explicit supplied-coordinate trajectory/readout positive control, and overlap-premised reciprocal write detector with segregated_escape as the all-write boundary. No learned or empirical memory, arbitrary-solution constancy, runtime, integration, capability, promotion, rung, or dependent-activation credit.",
+    "review_event_content_sha256": "1010ce57fdb8af24f5e5f45d2f5e61ee55e078c90bf0da01bb7dab551e4e6160",
+    "review_event_id": "20260813T134706Z-LM-CORE-RIG-referee-1010ce57fdb8",
+    "reviewed_commit": "f6d829ba163d833ebd3c1a8a8131fb0170836c33",
+    "reviewed_tree": "819c5df3ebcd74c22a92f893f27f01059f0b8a75",
+    "role": "adjudicator",
+    "session": "20260813T134919Z-fresh-lm-core-evidence-adjudicator-01e45b03",
+    "submission_event_id": "20260813T133619Z-LM-CORE-RIG-decision-f0cd206ea324",
+    "verdict": "PASS",
+    "work_id": "LMFORMAL-0017"
+  },
+  "schema_version": 1
+}
