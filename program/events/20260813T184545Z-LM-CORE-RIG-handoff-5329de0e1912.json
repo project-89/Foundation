@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T18:45:45.339178Z",
+  "branch": "codex/lmwork-0051-implement-2026-08-13",
+  "commit": "737dd61d8461875a3dcf5482a7f67f80ffd9c7a3",
+  "content_sha256": "5329de0e19124a0a57d3d626718fa310244b65497beebbb572e1c46842e4986c",
+  "id": "20260813T184545Z-LM-CORE-RIG-handoff-5329de0e1912",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "A fresh LM-CORE-RIG built_rig_referee should review exact submitted tip 737dd61 and submission event 20260813T184508Z-LM-CORE-RIG-decision-eeaca94728ad; then a distinct adjudicator may disposition LMWORK-0051. Do not use this candidate to review or adjudicate itself."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T174352Z-codex-sol-7f34be27",
+    "status": "complete",
+    "summary": "LMWORK-0051 exact source/test candidate committed at 965c101557248bc4c0453c12a4764c3dc6a28e66 and submitted creditlessly by event 20260813T184508Z-LM-CORE-RIG-decision-eeaca94728ad at commit 737dd61. One total review kind-role-resource classifier is used by referee production, durable review validation, adjudication production, and durable adjudication replay. Work-bound referee production now revalidates HEAD, report, registry/work, submission/latest/ancestry, classifier, session role, historical packet authority, independence, and dirtiness under the bus lock. Focused 12/12 and py_compile pass; strict passes at 968 events/320 nodes. Complete unit baseline ran 178 tests and found only inherited dirty-source/active-LMWORK-0050 fixture assumptions plus stale generated/formal-map projections; no scoped regression. Fresh hostile static audit PASS.",
+    "validation": [
+      "py_compile PASS; focused 12/12 PASS; strict PASS 30 claims/19 packets/968 events/18 organs/320 Lean nodes; static hostile audit PASS; inherited render/formal-map stale disclosed."
+    ]
+  },
+  "schema_version": 1
+}
