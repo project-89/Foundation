@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T10:37:39.651121Z",
+  "branch": "codex/overnight-convergence-2026-08-13",
+  "commit": "b41971cc0ca986b7e7b68c7e1f62f332e1dc94bd",
+  "content_sha256": "463d1699d1abc3f11020ee6de0f2bf544d18bd87bf0b39637f89cb2503b6479c",
+  "id": "20260813T103739Z-LM-CORE-RIG-handoff-463d1699d1ab",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260813T103716Z-LM-CORE-RIG-decision-cd98746c6f1c.json"
+    ],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Fresh builder applies the shared complete causal and durable authority validator to coordination-journal replay."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T103614Z-codex-sol-b4caa80d",
+    "status": "complete",
+    "summary": "Registered creditless LMWORK-0048 to close the fully resealed cross-work formal-submission transplant accepted by journal replay.",
+    "validation": [
+      "Strict PASS; exact row digest 2a2d5f2d1184fc95a898beaf49d7d0a633a5824151b7a9c472c20c8dec504b1b."
+    ]
+  },
+  "schema_version": 1
+}

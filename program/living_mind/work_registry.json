@@ -5566,6 +5566,86 @@
         "program/living_mind/work_registry.json",
         "tests/test_foundationctl.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "The coordination-journal reservation replay can apply the same complete formal-submission causal and durable-authority validation as repository replay to the decoded exact event and binding after every journal preimage, postimage, registry, claim, response, digest, and request field has been fully resealed and cross-bound.",
+        "A valid post-cutover complete formal release remains one sealed candidate only when its copied request binds the exact event actor, provider, model, work, claim, session, execution, packet, authority commit, context, candidate-source bytes, declarations, request digest, and ancestral Git introduction; negative releases remain binding-forbidden and immutable-cutover rows remain the only exact binding-less positives."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The repair may special-case LMWORK-0047, LMFORMAL-0011, LMFORMAL-0012, one event, request, operation, source path, or status; trust a structurally valid or digest-consistent formal_submission without durable authority replay; or create a second journal-only identity policy.",
+        "A copied request from another formal work, claim, session, execution, packet, actor, provider, model, authority commit, context, candidate cohort, or Git ancestry may satisfy the submitted event merely because every recovery and request digest was recomputed.",
+        "The repair may weaken or rewrite the immutable cutover, positive sealed complete-formal path, formal request shape/digest, candidate-source authority, event introduction ancestry, negative binding prohibition, reservation custody, or predecessor FATAL record.",
+        "This infrastructure repair is a theorem result, experiment, scientific finding, integration, capability, promotion, or Living Mind rung credit."
+      ],
+      "handoff_requirements": [
+        "Bind the exact LMWORK-0047 candidate 88d66d2dafae283e6cb65f7a557c3a27e0b19d04, source commits 89c5eac40262dd51fc73dd5fdd72070ee9539053 and 2d52306b24d20d543af58c7b3f2cdd9e244c6174, submission event 20260813T102138Z-LM-CORE-RIG-decision-b2586d89eeae, FATAL report commit 6773e65eeb2dde4e04b05e424828c6b6a4fc0515, referee event 20260813T103136Z-LM-CORE-RIG-referee-979d857147ae introduced at 7a79f989a632e4a48b061dabf9f781c986ce46fd, and final referee handoff tip cad1b7a78b6fd88ba7ea4b17d9ca99ee29d4e0cd as an immutable predecessor scar; do not rewrite or reinterpret LMWORK-0047.",
+        "Factor or invoke one shared complete post-cutover formal-submission authority validator in both repository replay and _validated_release_work_reservations. It must include formal_submission_binding_shape_errors, formal_submission_event_causal_errors, and durable_formal_request_authority_errors with expected identity derived from the decoded exact event: actor, provider, model, session, work, claim, execution, packet, authority commit, context SHA, candidate sources, declared outputs, copied request digest, and Git introduction ancestry.",
+        "After all ordinary journal resealing and event/work tuple checks, reject a fully resealed cross-work substitution that copies LMFORMAL-0012's otherwise valid binding into an LMFORMAL-0011 complete release. Also reject fully resealed cross-claim, cross-session, cross-execution, cross-packet, actor/provider/model, authority-commit, context, candidate-source, request-digest, event-commit, and non-ancestral-introduction mutations at the durable-authority layer.",
+        "Preserve real ordinary journaled paused, blocked, and failed round trips with no binding; fully resealed forbidden-binding rejection for each; the exact immutable-cutover binding-less positives; and a genuine post-cutover complete sealed round trip whose request and candidate bytes remain bound to their authority.",
+        "Run the focused durable-authority adversarial matrix, complete control-plane tests, strict validation, and generated-view check; submit the exact candidate to a fresh software referee and then a distinct adjudicator. Grant zero theorem, experiment, scientific, integration, capability, promotion, or rung credit."
+      ],
+      "id": "LMWORK-0048",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:FORMAL_NEGATIVE_RELEASE_BINDING_CONTRACT:V1_2",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.json",
+        "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.schema.json",
+        "experiments/lm_core/reviews/FORMAL_NEGATIVE_RELEASE_BINDING_SOFTWARE_REVIEW_2026-08-13.md",
+        "experiments/lm_core/reviews/FORMAL_RELEASE_JOURNAL_REPLAY_SOFTWARE_REVIEW_2026-08-13.md",
+        "foundationctl",
+        "program/events/20260813T102138Z-LM-CORE-RIG-decision-b2586d89eeae.json",
+        "program/events/20260813T102155Z-LM-CORE-RIG-handoff-cd8019a9f184.json",
+        "program/events/20260813T103136Z-LM-CORE-RIG-referee-979d857147ae.json",
+        "program/events/20260813T103222Z-LM-CORE-RIG-handoff-a44cab915f87.json",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The journal replay checks only binding presence or shape, omits formal_submission_event_causal_errors or durable_formal_request_authority_errors, derives expected identity from the copied request instead of the decoded event, or duplicates a journal-only authority policy.",
+        "A fully resealed LMFORMAL-0012 binding substituted into LMFORMAL-0011, or any fully resealed cross-work, claim, session, execution, packet, actor/provider/model, commit, context, candidate, request, or ancestry mutation is accepted by _validated_release_work_reservations.",
+        "Any valid negative journal round trip, fully resealed negative-binding rejection, exact immutable-cutover row, or genuine post-cutover positive sealed round trip regresses.",
+        "The repair retargets history, advances or weakens the cutover, special-cases an incident identity, alters formal science, Lean, evidence, claims, architecture, adapters, or rungs, or grants any scientific or capability credit.",
+        "Any focused authority matrix, real journal round trip, resealed adversary, positive sealed control, cutover, complete control-plane, strict, generated-view, or fresh software review check fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Close formal release journal durable authority replay",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "foundationctl",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ]
     }
   ]
 }
