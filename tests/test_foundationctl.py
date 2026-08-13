@@ -30,6 +30,7 @@ LOADER.exec_module(CTL)
 class ProgramValidationTests(unittest.TestCase):
     _living_mind_import_cache = None
     _living_mind_command_context_cache = None
+    _formal_release_binding_cache = {}
 
     def test_committed_program_is_strictly_valid(self):
         errors, warnings, context = CTL.validate_program(strict=True)
@@ -1417,6 +1418,30 @@ class ProgramValidationTests(unittest.TestCase):
             )
         build_context.assert_not_called()
 
+    def _committed_formal_release_binding(self, work_id):
+        cached = type(self)._formal_release_binding_cache.get(work_id)
+        if cached is not None:
+            return copy.deepcopy(cached)
+        events, errors = CTL.load_records(CTL.EVENTS_DIR)
+        self.assertEqual(errors, [])
+        matches = [
+            event
+            for event in events.values()
+            if event.get("payload", {}).get("work_id") == work_id
+            and isinstance(
+                event.get("payload", {}).get("formal_submission"), dict
+            )
+        ]
+        self.assertEqual(len(matches), 1)
+        payload = matches[0]["payload"]
+        fixture = {
+            "provider": payload["provider"],
+            "model": payload["model"],
+            "formal_submission": payload["formal_submission"],
+        }
+        type(self)._formal_release_binding_cache[work_id] = fixture
+        return copy.deepcopy(fixture)
+
     def _write_release_reservation_operation(
         self,
         home,
@@ -1424,9 +1449,16 @@ class ProgramValidationTests(unittest.TestCase):
         registry=None,
         work_id="LMFORMAL-0011",
         state="complete",
+        status="complete",
         session_id="session-one",
         key="release-one",
     ):
+        target_queue_state = {
+            "complete": "submitted",
+            "paused": "paused",
+            "blocked": "blocked",
+            "failed": "blocked",
+        }[status]
         authority_commit = None
         if registry is None:
             registry_path = str(CTL.LM_WORK_REGISTRY_PATH.relative_to(CTL.ROOT))
@@ -1463,7 +1495,7 @@ class ProgramValidationTests(unittest.TestCase):
         source_work["queue_state"] = "ready"
         registry = copy.deepcopy(source_registry)
         work = CTL.living_mind_work_index(registry)[work_id]
-        work["queue_state"] = "submitted"
+        work["queue_state"] = target_queue_state
         head = authority_commit
         tree = CTL.run_git("rev-parse", f"{head}^{{tree}}")
         source_registry_bytes = CTL.stable_json(source_registry)
@@ -1480,7 +1512,7 @@ class ProgramValidationTests(unittest.TestCase):
             f"{hashlib.sha256((session_id + execution_id + claim_idempotency_key).encode()).hexdigest()[:8]}"
         )
         ended_at = "2026-08-12T00:01:00Z"
-        summary = "formal source submitted for independent review"
+        summary = f"formal source released as {status} for journal replay"
         context_substance = {
             "authority": {
                 "repository": "FOUNDATION",
@@ -1551,7 +1583,7 @@ class ProgramValidationTests(unittest.TestCase):
             "execution_id": execution_id,
             "started_at": "2026-08-12T00:00:00Z",
             "expires_at": "2026-08-12T08:00:00Z",
-            "status": "complete",
+            "status": status,
             "summary": summary,
             "ended_at": ended_at,
         }
@@ -1571,14 +1603,21 @@ class ProgramValidationTests(unittest.TestCase):
                 "claim_id": claim_id,
                 "execution_id": claim["execution_id"],
                 "previous_queue_state": "ready",
-                "queue_state": "submitted",
-                "worker_status": "complete",
+                "queue_state": target_queue_state,
+                "worker_status": status,
                 "summary": summary,
                 "authority_commit": head,
                 "context_sha256": claim["context_sha256"],
                 "credit": False,
             },
         }
+        formal_request_id = None
+        if status == "complete":
+            binding = self._committed_formal_release_binding(work_id)
+            event["payload"].update(binding)
+            formal_request_id = binding["formal_submission"][
+                "formal_request_sha256"
+            ]
         event["content_sha256"] = CTL.event_content_sha256(event)
         event["id"] = (
             "20260812T000100Z-LM-CORE-RIG-decision-"
@@ -1588,8 +1627,8 @@ class ProgramValidationTests(unittest.TestCase):
         response = {
             "claim_id": claim_id,
             "work_id": work["id"],
-            "status": "complete",
-            "queue_state": "submitted",
+            "status": status,
+            "queue_state": target_queue_state,
             "ended_at": ended_at,
             "event_id": event["id"],
             "event_path": str(event_path.relative_to(CTL.ROOT)),
@@ -1630,6 +1669,7 @@ class ProgramValidationTests(unittest.TestCase):
                 "execution_id": claim["execution_id"],
                 "status": response["status"],
                 "summary": summary,
+                "formal_request_id": formal_request_id,
             }).encode("utf-8")).hexdigest(),
             "state": state,
             "claim_id": claim_id,
@@ -2027,6 +2067,126 @@ class ProgramValidationTests(unittest.TestCase):
             path.write_text(CTL.stable_json(operation), encoding="utf-8")
             with self.assertRaisesRegex(CTL.ProgramError, "bindings disagree"):
                 CTL.submitted_work_reservations(home)
+
+    def test_formal_release_journal_roundtrips_share_the_binding_policy(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            _path, _operation, _registry, work, _claim, event, _response = (
+                self._write_release_reservation_operation(home)
+            )
+            self.assertIn("formal_submission", event["payload"])
+            reservations = CTL._validated_release_work_reservations(home)
+            self.assertEqual(len(reservations), 1)
+            self.assertEqual(reservations[0]["work_id"], work["id"])
+
+        for index, status in enumerate(("paused", "blocked", "failed"), start=1):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as tmp_text:
+                home = Path(tmp_text)
+                _path, _operation, _registry, _work, _claim, event, response = (
+                    self._write_release_reservation_operation(
+                        home,
+                        status=status,
+                        session_id=f"negative-session-{index}",
+                        key=f"negative-release-{index}",
+                    )
+                )
+                self.assertNotIn("formal_submission", event["payload"])
+                self.assertEqual(
+                    (response["status"], response["queue_state"]),
+                    (status, "paused" if status == "paused" else "blocked"),
+                )
+                self.assertEqual(
+                    CTL._validated_release_work_reservations(home), []
+                )
+
+    def test_formal_release_journal_rejects_fully_resealed_forbidden_bindings(self):
+        fixture = self._committed_formal_release_binding("LMFORMAL-0011")
+        for index, status in enumerate(("paused", "blocked", "failed"), start=1):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as tmp_text:
+                home = Path(tmp_text)
+                path, operation, _registry, _work, claim, event, response = (
+                    self._write_release_reservation_operation(
+                        home,
+                        status=status,
+                        session_id=f"forged-negative-session-{index}",
+                        key=f"forged-negative-release-{index}",
+                    )
+                )
+                event["payload"].update(copy.deepcopy(fixture))
+                event["content_sha256"] = CTL.event_content_sha256(event)
+                self._reseal_recovery_value(
+                    operation,
+                    "repository",
+                    response["event_path"],
+                    event,
+                )
+                operation["request_sha256"] = hashlib.sha256(
+                    CTL.stable_json({
+                        "claim_id": claim["id"],
+                        "session_id": claim["session_id"],
+                        "execution_id": claim["execution_id"],
+                        "status": status,
+                        "summary": claim["summary"],
+                        "formal_request_id": fixture["formal_submission"][
+                            "formal_request_sha256"
+                        ],
+                    }).encode("utf-8")
+                ).hexdigest()
+                path.write_text(CTL.stable_json(operation), encoding="utf-8")
+                with self.assertRaisesRegex(
+                    CTL.ProgramError,
+                    r"formal release binding failed .*formal_submission is forbidden",
+                ):
+                    CTL._validated_release_work_reservations(home)
+
+    def test_formal_release_journal_rejects_fully_resealed_invalid_tuples(self):
+        wrong_queue = {
+            "complete": "blocked",
+            "paused": "blocked",
+            "blocked": "paused",
+            "failed": "paused",
+        }
+        for index, (status, queue_state) in enumerate(wrong_queue.items(), start=1):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as tmp_text:
+                home = Path(tmp_text)
+                path, operation, registry, work, claim, event, response = (
+                    self._write_release_reservation_operation(
+                        home,
+                        status=status,
+                        session_id=f"invalid-tuple-session-{index}",
+                        key=f"invalid-tuple-release-{index}",
+                    )
+                )
+                work["queue_state"] = queue_state
+                claim["status"] = status
+                event["payload"]["queue_state"] = queue_state
+                event["content_sha256"] = CTL.event_content_sha256(event)
+                response["queue_state"] = queue_state
+                operation["response"]["queue_state"] = queue_state
+                operation["recovery"]["response"]["queue_state"] = queue_state
+                self._reseal_recovery_value(
+                    operation,
+                    "repository",
+                    "program/living_mind/work_registry.json",
+                    registry,
+                )
+                self._reseal_recovery_value(
+                    operation,
+                    "repository",
+                    response["event_path"],
+                    event,
+                )
+                self._reseal_recovery_value(
+                    operation,
+                    "coordination",
+                    f"work_claims/{claim['id']}.json",
+                    claim,
+                )
+                path.write_text(CTL.stable_json(operation), encoding="utf-8")
+                with self.assertRaisesRegex(
+                    CTL.ProgramError, "release journal bindings disagree"
+                ):
+                    CTL._validated_release_work_reservations(home)
 
     def test_release_reservation_binds_event_hash_path_and_runtime_identity(self):
         mutations = {

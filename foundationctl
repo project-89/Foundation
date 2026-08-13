@@ -10684,6 +10684,16 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
             raise ProgramError(
                 f"coordination bus corruption: release journal bindings disagree {path}"
             )
+        formal_binding_errors = formal_release_event_binding_errors(
+            event,
+            pre_work,
+            f"coordination release journal {path}",
+        )
+        if formal_binding_errors:
+            raise ProgramError(
+                "coordination bus corruption: formal release binding failed "
+                f"{path}: {' | '.join(formal_binding_errors)}"
+            )
         if queue_state == "submitted":
             reservations.append({
                 "work_id": work_id,
