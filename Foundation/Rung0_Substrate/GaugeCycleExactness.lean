@@ -141,3 +141,14 @@ end Foundation.Rung0
 #print axioms Foundation.Rung0.finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles
 #print axioms Foundation.Rung0.exactRealTwist_closedWalk_sum_zero
 #print axioms Foundation.Rung0.triangleCurvatureWitness_not_exact
+
+namespace Foundation.Rung0
+
+def node_finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles :
+    Foundation.Meta.NodeMeta :=
+  { decl := ``finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles,
+    rung := 0, kind := .proven,
+    title := "FINITE EXACT-REAL-TWIST CYCLE CRITERION: on a finite nonempty complete-directed real-lift site set, exactness is equivalent to antisymmetry plus zero sums on all pairwise-distinct oriented triangles",
+    paper := "LMFORMAL-0015; finite nonempty complete-directed real-lift scope only; no sparse-graph, Circle-valued, non-abelian, dynamics, routing, addressing, learning, memory, experiment, or capability claim" }
+
+end Foundation.Rung0

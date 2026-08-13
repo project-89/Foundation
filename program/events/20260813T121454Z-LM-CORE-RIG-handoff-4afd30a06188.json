@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T12:14:54.457544Z",
+  "branch": "codex/lmformal-0019-adjudicate-exact-2026-08-13",
+  "commit": "b047e1346c375ed4407056f3145ef682fd307fdb",
+  "content_sha256": "4afd30a061889c003f9b08c5f4986dcfa5bc45788125a987da4ce0b380fba44c",
+  "id": "20260813T121454Z-LM-CORE-RIG-handoff-4afd30a06188",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Merge this exact adjudication descendant into the overnight convergence branch. A separately scoped reviewed integration lane may later import the completed metadata module and regenerate views; do not attribute new theorem or capability credit to LMFORMAL-0019."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T121358Z-fresh-lm-core-evidence-adjudicator-193f5292",
+    "status": "complete",
+    "summary": "LMFORMAL-0019 adjudicated PASS exactly at review-event introduction 24f65a4927727f5474908d7dd24e13eedb6d6da1. Queue submitted→complete, credit false, activated_dependents empty. Decision event 20260813T121418Z-LM-CORE-RIG-decision-94f30fdda4fb binds fresh PASS event 20260813T121048Z-LM-CORE-RIG-referee-20f237efca4f and report/source/submission chain. No theorem, source, import, Foundation.lean, generated view, capability, promotion, or rung credit changed.",
+    "validation": [
+      "foundationctl check --strict PASS at 918 events and 292 Lean nodes before terminal handoff; git diff --check PASS; decision commit b047e1346c375ed4407056f3145ef682fd307fdb; exact review intro 24f65a4927727f5474908d7dd24e13eedb6d6da1."
+    ]
+  },
+  "schema_version": 1
+}

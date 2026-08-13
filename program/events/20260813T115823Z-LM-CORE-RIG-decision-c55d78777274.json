@@ -1,0 +1,148 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T11:58:23.805475Z",
+  "branch": "codex/lmformal-0019-capstone-nodemeta-2026-08-13",
+  "commit": "fc08db455676818b719c1c1a4d48ed72204962b2",
+  "content_sha256": "c55d7877727441cafc44e9ff6c53b8a95238a1f118d22185cfaa333d37df3764",
+  "id": "20260813T115823Z-LM-CORE-RIG-decision-c55d78777274",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "fc08db455676818b719c1c1a4d48ed72204962b2",
+    "claim_id": "20260813T115737Z-LMFORMAL-0019-a4bae282",
+    "context_sha256": "982c1b99925bec29e934ad05e1b17eefeda089776a46b20a2a43df5e1a071cee",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "LMFORMAL-0019-capstone-nodemeta-submit-v1",
+    "formal_submission": {
+      "binding_version": 1,
+      "candidate_sources": [
+        {
+          "bytes": 6823,
+          "git_blob_oid": "a85bfea2c31e48f911b84c87067c3cba844e389d",
+          "path": "Foundation/Rung0_Substrate/GaugeCycleExactness.lean",
+          "sha256": "17be4b857ed4ca4a4c1448907caf7a4a52cad7424878332fdb95f0830a58292a"
+        }
+      ],
+      "declared_outputs": [
+        "Foundation.Rung0.node_finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles"
+      ],
+      "formal_request_sha256": "dab6069f7180d412881b4b07afc2079896705b59cddd1a5fb002c10937dd0ae5",
+      "request": {
+        "authority": {
+          "commit": "fc08db455676818b719c1c1a4d48ed72204962b2",
+          "context_sha256": "982c1b99925bec29e934ad05e1b17eefeda089776a46b20a2a43df5e1a071cee",
+          "formal_registry_sha256": "6e078c991f151b12b7ee5dec8a5aa331dc18fdc933e7dda8054305efe2d314b9",
+          "profile_sha256": "45e49bafbaf95d33269bcb0a0684c5b6a8f70bf7bc2192571cbc97384cdf8886",
+          "tree": "315c7aacd1f79efc3e4bdf55a59319036acd99e7",
+          "work_registry_sha256": "e3db5b5f527729a88db3e92ab47cb6e1baea1a761b6d9ad9b45207ffcce6c5a8"
+        },
+        "candidate": {
+          "declarations": [
+            "Foundation.Rung0.node_finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles"
+          ],
+          "sources": [
+            {
+              "bytes": 6823,
+              "git_blob_oid": "a85bfea2c31e48f911b84c87067c3cba844e389d",
+              "path": "Foundation/Rung0_Substrate/GaugeCycleExactness.lean",
+              "sha256": "17be4b857ed4ca4a4c1448907caf7a4a52cad7424878332fdb95f0830a58292a"
+            }
+          ]
+        },
+        "credit": false,
+        "execution_authorized": false,
+        "idempotency_key": "lmformal-0019-formal-seal-v1",
+        "identity": {
+          "actor": "codex-sol",
+          "claim_id": "20260813T115737Z-LMFORMAL-0019-a4bae282",
+          "execution_id": "LMFORMAL-0019-capstone-nodemeta-submit-v1",
+          "model": "gpt-5.6-sol",
+          "packet": "LM-CORE-RIG",
+          "provider": "openai",
+          "session_id": "20260813T114940Z-codex-sol-a211f1f3",
+          "work_id": "LMFORMAL-0019"
+        },
+        "kind": "living_mind_creditless_formal_check_request",
+        "profile": {
+          "argv_template": [
+            "/usr/local/bin/python3",
+            "/foundation/experiments/lm_core/formalization/formal_candidate_checker.py",
+            "--candidate-manifest",
+            "/foundation/formal-candidate-request.json",
+            "--output",
+            "/output/formal-check.json"
+          ],
+          "checker_image_digest": null,
+          "checker_image_status": "not_installed",
+          "checker_kind": "lean4_mathlib_candidate",
+          "checker_source": {
+            "bytes": 19772,
+            "git_blob_oid": "a9baab7ebb250d65ac5edf2033c76b6303e3761e",
+            "path": "experiments/lm_core/formalization/formal_candidate_checker.py",
+            "sha256": "6f422c5862a5da09b0db5618246691fdc0449fb00cd6e18adfffd31e340dc904"
+          },
+          "credit": false,
+          "disabled_reason": "No independently built and reviewed Lean 4.31.0-rc1 plus Mathlib checker image is installed. Sealing and receipt verification are available; execution fails closed.",
+          "id": "LM-FORMAL-LEAN-V1",
+          "max_output_bytes": 1048576,
+          "max_stderr_bytes": 1048576,
+          "max_stdout_bytes": 1048576,
+          "promotion": false,
+          "required_output_paths": [
+            "formal-check.json"
+          ],
+          "timeout_seconds": 600,
+          "toolchain_inputs": [
+            {
+              "bytes": 843,
+              "git_blob_oid": "c8da3ed57397444e644f65c137683c199066b287",
+              "path": "AXIOM_ALLOWLIST.txt",
+              "sha256": "40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd"
+            },
+            {
+              "bytes": 3697,
+              "git_blob_oid": "a17c562beb70655ed8ed452030293a3990877f1d",
+              "path": "Foundation.lean",
+              "sha256": "b7b246e88ad95fe45eff87fa88709c4213f54284d70884ce37ced71334118104"
+            },
+            {
+              "bytes": 3173,
+              "git_blob_oid": "c22f48d1852b59cefcf7ab7de8113f49879e4fa5",
+              "path": "lake-manifest.json",
+              "sha256": "3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e"
+            },
+            {
+              "bytes": 705,
+              "git_blob_oid": "158f498fcc4700c8bd6c977eb1e2095d8c912a6d",
+              "path": "lakefile.toml",
+              "sha256": "ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22"
+            },
+            {
+              "bytes": 29,
+              "git_blob_oid": "8c7e931aab0179018e3e987d8395daa4466fc3aa",
+              "path": "lean-toolchain",
+              "sha256": "33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8"
+            }
+          ],
+          "version": 3
+        },
+        "promotion": false,
+        "request_id": "dab6069f7180d412881b4b07afc2079896705b59cddd1a5fb002c10937dd0ae5",
+        "request_sha256": "dab6069f7180d412881b4b07afc2079896705b59cddd1a5fb002c10937dd0ae5",
+        "schema_version": 1,
+        "theorem_status_granted": false
+      }
+    },
+    "model": "gpt-5.6-sol",
+    "previous_queue_state": "ready",
+    "provider": "openai",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T114940Z-codex-sol-a211f1f3",
+    "summary": "Creditless LMFORMAL-0019 metadata-only candidate at source fc08db455676818b719c1c1a4d48ed72204962b2 appends exactly one NodeMeta pointing to Foundation.Rung0.finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles. Frozen 6,121-byte prefix remains SHA-256 76e5725b8b7dfddc219cda0adfe8198750ca58b886890433e51a2f312d04c737; full file is 6,823 bytes, Git blob a85bfea2c31e48f911b84c87067c3cba844e389d, SHA-256 17be4b857ed4ca4a4c1448907caf7a4a52cad7424878332fdb95f0830a58292a. Exact readback is decl=finite capstone, rung=0, kind=proven; capstone axioms are propext, Classical.choice, Quot.sound. Wrong-decl, wrong-rung, wrong-kind assertion mutations and a prefix-hash mutation all fail. Formal request dab6069f7180d412881b4b07afc2079896705b59cddd1a5fb002c10937dd0ae5 seals one declaration and one candidate source; checker image remains not installed, execution/promotion/theorem status false. No Foundation.lean, generated, review, adjudication, integration, or credit mutation.",
+    "work_id": "LMFORMAL-0019",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
