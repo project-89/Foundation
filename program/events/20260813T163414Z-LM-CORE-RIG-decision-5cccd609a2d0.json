@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T16:34:14.561921Z",
+  "branch": "codex/lmwork-0045-role-succession-2026-08-13",
+  "commit": "70ea7dedf2d8eaf668f213fc75e08c0c231ba28b",
+  "content_sha256": "5cccd609a2d068d567b22a4fd5b2ab13c6388246c4088a8d5a3274506fdb5ab1",
+  "id": "20260813T163414Z-LM-CORE-RIG-decision-5cccd609a2d0",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "70ea7dedf2d8eaf668f213fc75e08c0c231ba28b",
+    "claim_id": "20260813T163337Z-LMWORK-0045-b30304a1",
+    "context_sha256": "7d7f51550026eb9181399a8bde7b8450941788174453b705068249f992e9a526",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmw0045-submit-20260813T1634Z",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T162939Z-codex-sol-306e2ae3",
+    "summary": "Submitted exact one-leaf LM-CORE-RIG author succession at 70ea7dedf2d8eaf668f213fc75e08c0c231ba28b after independently verifying expired Fable terminal receipt sha256 9852a7d90f2b5c65b094ce5937dd9863ee86aceb44998bd398fc7d74b694f1fe and zero active Fable/successor author sessions. Only roles.author changed claude-fable to codex-retention-sensitivity-v12-author. Creditless infrastructure submission only; no prereg review, build, run, evidence, validation, integration, capability, RETENTION promotion, packet, or rung credit.",
+    "work_id": "LMWORK-0045",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
