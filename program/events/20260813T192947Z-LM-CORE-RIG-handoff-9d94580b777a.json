@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-13T19:29:47.988511Z",
+  "branch": "codex/lmwork-0050-rebind-2026-08-13",
+  "commit": "0899a0d1af21a575f9284838ba9ded0f1135211c",
+  "content_sha256": "9d94580b777a2ab24f3b382aef5954789e28251df3b7a028a71850350a70ef19",
+  "id": "20260813T192947Z-LM-CORE-RIG-handoff-9d94580b777a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct fresh-lm-core-evidence-adjudicator must adjudicate exact review-event introduction commit before any builder session; then merge the adjudicated descendant into convergence."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260813T192909Z-fresh-lm-core-contract-referee-77d1ac4e",
+    "status": "complete",
+    "summary": "Fresh work-bound preregistration review PASS recorded as 20260813T192931Z-LM-CORE-RIG-referee-3baad656f215. Bound unchanged submitted LMWORK-0050, exact submission e477f99897ea, prereg artifact 30fc8dcc/d6815b/30088/557, creditless LMEV-0071, and detailed report bytes 5fff0270/15097. No build, execution, result, promotion, or scientific credit.",
+    "validation": [
+      "Independent FATAL-capable contract audit PASS; exact custody and hashes verified; durable control plane accepted review_kind=prereg with packet referee authority; no experiment commands executed."
+    ]
+  },
+  "schema_version": 1
+}
