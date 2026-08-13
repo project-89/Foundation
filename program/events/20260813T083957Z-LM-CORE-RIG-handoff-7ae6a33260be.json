@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T08:39:57.510619Z",
+  "branch": "codex/overnight-convergence-2026-08-13",
+  "commit": "0dc5a3c2dfa8a7e5646341ca33de3f866c75815d",
+  "content_sha256": "7ae6a33260bea4003689b75d0722000ed7373ddacd446fdef86b49d0fd818d0b",
+  "id": "20260813T083957Z-LM-CORE-RIG-handoff-7ae6a33260be",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Distinct adjudicator completes LMWORK-0044, then a fresh steward claim registers corrected LMFORMAL-0015 and LMFORMAL-0016."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T083809Z-codex-sol-0d073868",
+    "status": "paused",
+    "summary": "No mutation: attempted standing steward claim to register corrected formal children, but infrastructure slot is lawfully occupied by submitted LMWORK-0044. Registration deferred until its adjudication; rows will be registered ready rather than paused.",
+    "validation": [
+      "No claim acquired; worktree clean before handoff."
+    ]
+  },
+  "schema_version": 1
+}
