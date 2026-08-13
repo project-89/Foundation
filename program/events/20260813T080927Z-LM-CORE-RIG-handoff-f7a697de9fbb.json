@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T08:09:27.399673Z",
+  "branch": "codex/lmformal-0014-referee-2026-08-13",
+  "commit": "b51a4982aeff9b36cc9dcca0cb7c2e717944ec8e",
+  "content_sha256": "f7a697de9fbba9ddadfd500b2baab3b058bda9c13adc08f3983170ba2c41c508",
+  "id": "20260813T080927Z-LM-CORE-RIG-handoff-f7a697de9fbb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct trusted adjudicator may adjudicate LMFORMAL-0014 from review report ac0ac7f and PASS event 20260813T080900Z-LM-CORE-RIG-referee-4d2f24611e76; referee does not adjudicate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T080527Z-fresh-lm-core-software-referee-05264c4b",
+    "status": "complete",
+    "summary": "LMFORMAL-0014 fresh formal/software review PASS. Exact candidate seal, actual-energy gradient composition, pointwise forward/reverse signs, arbitrary-J scope, blessed-three axioms, duplicate sweep, and five hostile mutations independently verified. Creditless and narrowly scoped.",
+    "validation": [
+      "direct Lean PASS; module build 8502/8502 PASS; axioms blessed three; five hostile mutations rejected; source blob/SHA/bytes exact; strict check PASS"
+    ]
+  },
+  "schema_version": 1
+}
