@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T13:47:36.230696Z",
+  "branch": "codex/lmformal-0017-referee-2026-08-13",
+  "commit": "02eb9660dadf9326603f8fa7680ad52cc4dfe922",
+  "content_sha256": "fd330a8bcc08b8df375b3af5521d852f6eef5ac5b32159efee33db8f10681823",
+  "id": "20260813T134736Z-LM-CORE-RIG-handoff-fd330a8bcc08",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct fresh-lm-core-evidence-adjudicator adjudicates LMFORMAL-0017 from review event 20260813T134706Z-LM-CORE-RIG-referee-1010ce57fdb8; integrate only an adjudicated descendant."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T133854Z-fresh-lm-core-software-referee-64caedf8",
+    "status": "complete",
+    "summary": "Fresh work-bound PASS for LMFORMAL-0017. Exact custody, typed wrapper invariants/projection bridges, stored-current phase drive with zero coupling velocities, supplied-coordinate-only retention ceiling, premised overlap detector, segregated boundary, blessed-three axioms, six NodeMeta, and eight hostile controls passed. Credit and integration remain false/separate.",
+    "validation": [
+      "Direct compile PASS; module build 8500/8500 PASS; axiom harness PASS; hostile harness PASS; foundationctl check --strict PASS at 940 events and 314 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
