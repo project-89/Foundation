@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T09:47:52.190464Z",
+  "branch": "codex/lmformal-0015-adjudicate-exact-2026-08-13",
+  "commit": "99c87ff0f34ea21ef7f584831519c0681dddaebb",
+  "content_sha256": "26d75883021b6954eda472ed42263c00637ce9de24df44a315186928e8ac23dd",
+  "id": "20260813T094752Z-LM-CORE-RIG-handoff-26d75883021b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "An integrator may ancestry-merge this exact adjudication descendant with the independent LMFORMAL-0016 adjudication; any future sparse-graph or modulo-two-pi theorem requires separately registered work."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T094648Z-fresh-lm-core-evidence-adjudicator-c112e1c1",
+    "status": "complete",
+    "summary": "LMFORMAL-0015 adjudicated from exact PASS review event 20260813T093043Z-LM-CORE-RIG-referee-29443714646c. Queue moved submitted to complete, credit false, activated dependents empty. Accepted scope is only the sealed complete-directed real-lift exactness/triangle/telescope/witness theorem family; no sparse, modulo-two-pi, topology, dynamics, runtime, memory, capability, promotion, or rung conclusion. No source, report, generated view, claim, packet, or theorem byte changed.",
+    "validation": [
+      "./foundationctl check --strict: PASS at 881 events after decision; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
