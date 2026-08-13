@@ -8843,6 +8843,42 @@ def active_sessions(home: Path, expire: bool = True) -> list[dict[str, Any]]:
     return sessions
 
 
+def session_authority_upper(session: dict[str, Any]) -> datetime:
+    """Return the upper time bound of a session's mutation authority.
+
+    A normal terminal handoff ends authority at its recorded ``ended_at``.
+    Automatic expiry is different: ``active_sessions`` records when expiry was
+    *observed*, which can be arbitrarily later than the lease boundary.  That
+    observation must not retroactively invalidate work completed before
+    ``expires_at`` or extend authority beyond it.
+    """
+
+    try:
+        expires_at = parse_time(session["expires_at"])
+        status = session["status"]
+        ended_raw = session.get("ended_at")
+        ended_at = parse_time(ended_raw) if ended_raw is not None else None
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ProgramError("coordination bus corruption: session authority time is invalid") from exc
+    if status == "expired":
+        if ended_at is None or ended_at < expires_at:
+            raise ProgramError(
+                "coordination bus corruption: expired session observation precedes expiry"
+            )
+        return expires_at
+    if status == "active":
+        if ended_at is not None:
+            raise ProgramError(
+                "coordination bus corruption: active session has a terminal timestamp"
+            )
+        return expires_at
+    if ended_at is None or ended_at > expires_at:
+        raise ProgramError(
+            "coordination bus corruption: terminal session exceeds its lease"
+        )
+    return ended_at
+
+
 def normalize_scope(value: str) -> str:
     value = value.strip().replace("\\", "/")
     if value == "*":
@@ -10467,9 +10503,7 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
             claim_started = parse_time(pre_claim["started_at"])
             claim_ended = parse_time(response["ended_at"])
             session_started = parse_time(source_session["started_at"])
-            session_upper = parse_time(
-                source_session.get("ended_at", source_session["expires_at"])
-            )
+            session_upper = session_authority_upper(source_session)
             event_at = parse_time(event["at"])
         except (KeyError, TypeError, ValueError) as exc:
             raise ProgramError(
@@ -10556,7 +10590,6 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
             or event.get("branch") != source_session.get("branch")
             or not base_ancestor
             or not session_started <= claim_started <= event_at <= claim_ended <= session_upper
-            or session_upper > parse_time(source_session["expires_at"])
             or not isinstance(source_packet, dict)
             or source_packet.get("roles", {}).get(source_session.get("role"))
             != source_session.get("actor")
@@ -10776,9 +10809,7 @@ def _validated_release_reservation_dispositions(
         try:
             disposed_at = parse_time(response["disposed_at"])
             session_started = parse_time(adjudicator_session["started_at"])
-            session_upper = parse_time(
-                adjudicator_session.get("ended_at", adjudicator_session["expires_at"])
-            )
+            session_upper = session_authority_upper(adjudicator_session)
         except (KeyError, TypeError, ValueError) as exc:
             raise ProgramError(
                 f"coordination bus corruption: disposition session time is invalid {path}"
