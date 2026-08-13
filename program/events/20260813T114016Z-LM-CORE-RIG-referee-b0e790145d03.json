@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T11:40:16.424891Z",
+  "branch": "codex/lmwork-0049-emergency-referee-2026-08-13",
+  "commit": "bc51a5be4dab0a364311edec98e847f0df6e7633",
+  "content_sha256": "b0e790145d03b321e9f9d0cf0a08c95346ad65264d2faef0fe3ff6fb417dbce5",
+  "id": "20260813T114016Z-LM-CORE-RIG-referee-b0e790145d03",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 5266,
+    "independence": "Fresh built-software referee; did not author, build, integrate, register, or adjudicate this emergency incident patch. Independently replayed the real bus, ran hostile mutations, and reviewed exact descendant source and custody.",
+    "punch_closure_receipt_ids": [],
+    "report": "experiments/lm_core/reviews/FORMAL_RELEASE_LEGACY_CUTOVER_EMERGENCY_SOFTWARE_REVIEW_2026-08-13.md",
+    "review_kind": "software",
+    "reviewed_commit": "bc51a5be4dab0a364311edec98e847f0df6e7633",
+    "role": "built_rig_referee",
+    "session": "20260813T113416Z-fresh-lm-core-software-referee-945652c2",
+    "sha256": "c83ac11b1febad662d1e050dc30faa71f63da065d8cd20c915841b984f4a121b",
+    "summary": "PASS: exact immutable-cutover tuple now precedes post-cutover provider/model checks; real 42-operation bus and all nine legacy rows replay, prospective durable-authority attacks remain closed, shared validators unchanged, and emergency custody is narrowly disclosed with no credit.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
