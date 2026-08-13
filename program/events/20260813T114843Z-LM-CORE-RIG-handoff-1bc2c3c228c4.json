@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T11:48:43.756080Z",
+  "branch": "codex/lmwork-0049-retrospective-submit-2026-08-13",
+  "commit": "2f0698f207205d9dc650920e3939b25f38b095af",
+  "content_sha256": "1bc2c3c228c4f9185570b2dc8d11eacb020bd7438a79512e7a39f970d1d3fc57",
+  "id": "20260813T114843Z-LM-CORE-RIG-handoff-1bc2c3c228c4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh distinct adjudicator should review exact submitted lifecycle 2f0698f and adjudicate LMWORK-0049; builder/integrator must not self-review. LMWORK-0019 registration may proceed independently once shared event authority is available."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T114430Z-codex-sol-ae895d47",
+    "status": "complete",
+    "summary": "LMWORK-0049 retrospective lifecycle submitted creditlessly at 2f0698f. No source or test changed: exact emergency source ce2df2c and fresh PASS-review descendant 041488a are ancestral, and authority bytes match ce2df2c. The reviewed scheduler catch-22 is preserved explicitly: implementation preceded registration only because the broken real-bus replay made context, claim, and steward registration unavailable.",
+    "validation": [
+      "Exactly 17 focused cutover/durable-authority tests PASS in 55.622s, including copied real bus, cross-work/cross-authority adversaries, negative statuses, sealed complete, and cutover mutation/advancement.",
+      "Independent live-bus replay returns exactly 42 reservations, all LMFORMAL-0001 through LMFORMAL-0009, aggregate receipt SHA-256 cab04b20ae394fcd037440a20f5a7f5809889a0c87ea9f7d6dd0af4168e8fb86.",
+      "foundationctl check --strict PASS at 30 claims, 19 packets, 914 events, 18 organs, 292 Lean nodes before submission; ce2df2c and 041488a ancestry PASS; foundationctl and tests byte identity with ce2df2c PASS; no generated/main action."
+    ]
+  },
+  "schema_version": 1
+}
