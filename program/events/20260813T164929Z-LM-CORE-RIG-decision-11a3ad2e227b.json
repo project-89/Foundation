@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T16:49:29.668614Z",
+  "branch": "codex/lmwork-0045-adjudicate-2026-08-13",
+  "commit": "840a99382b948c467802eb1c1e5547a44aefb4ab",
+  "content_sha256": "11a3ad2e227ba8cb34b0132a53d674dd1e336cdbc29915b46988e5b4db653a2b",
+  "id": "20260813T164929Z-LM-CORE-RIG-decision-11a3ad2e227b",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Accept the exact work-bound software PASS for source 70ea7dedf2d8eaf668f213fc75e08c0c231ba28b and submission event 20260813T163414Z-LM-CORE-RIG-decision-5cccd609a2d0: independently verified terminal Fable receipt, single roles.author leaf, collision-free successor, immutable v1/v1.1/FATAL/evidence bytes, role separation, and strict validation. Complete LMWORK-0045 creditlessly with no dependent activation; grant no prereg approval, build, run, experiment, evidence, independent-validation, integration, capability, promotion, packet, RETENTION, or rung credit.",
+    "review_event_content_sha256": "43702a0629be612467efcd794d7be7d01493a1d6599d0ab7f79378a6d430a927",
+    "review_event_id": "20260813T164403Z-LM-CORE-RIG-referee-43702a0629be",
+    "reviewed_commit": "b1618f340511a2239e3c3a000a66b96ed44e75e6",
+    "reviewed_tree": "4f146bedeb370dfea53303ea96051900e57e247a",
+    "role": "adjudicator",
+    "session": "20260813T164850Z-fresh-lm-core-evidence-adjudicator-a00992ce",
+    "submission_event_id": "20260813T163414Z-LM-CORE-RIG-decision-5cccd609a2d0",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0045"
+  },
+  "schema_version": 1
+}
