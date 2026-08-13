@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T09:31:26.500205Z",
+  "branch": "codex/lmformal-0015-referee-2026-08-13",
+  "commit": "15a8ae97083ec2a7a7bf15a2a224891eee6f98be",
+  "content_sha256": "1f597001a2b98f3f97696e46c1894a63178ff83edfc26bcaa1bbba7858c4980b",
+  "id": "20260813T093126Z-LM-CORE-RIG-handoff-1f597001a2b9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "A distinct trusted adjudicator may adjudicate LMFORMAL-0015 against PASS event 20260813T093043Z-LM-CORE-RIG-referee-29443714646c; do not grant broader scope or credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T092857Z-fresh-lm-core-software-referee-cc3f888d",
+    "status": "complete",
+    "summary": "LMFORMAL-0015 fresh formal/software review PASS, creditlessly. Exact source f3c1b2e and submission event 20260813T090742Z-LM-CORE-RIG-decision-688cc828070d bound by report and referee event. Complete-directed real-lift cycle criterion, rooted sign, finite telescope, witness, all eleven blessed-three outputs, duplicate search, and hostile checks independently verified. No sparse, modulo-2pi, topology, dynamics, memory, capability, promotion, or rung credit.",
+    "validation": [
+      "Exact seal blob 6aa2bc151a99ad8f2b772954e80524f70a599626, 6121 bytes, SHA256 76e5725b8b7dfddc219cda0adfe8198750ca58b886890433e51a2f312d04c737; sole all-ref introduction.",
+      "Direct lean PASS; target module build PASS 8494/8494; all eleven declared outputs use exactly propext, Classical.choice, Quot.sound.",
+      "Missing-antisym Fin1 counterexample PASS; wrong sign, wrong orientation, omitted edge, reversed root sign, and erased witness mutations FAIL at intended seams.",
+      "foundationctl check --strict PASS: 30 claims, 19 packets, 880 events, 18 organs, 292 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
