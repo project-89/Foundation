@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T08:01:08.795617Z",
+  "branch": "codex/formal-test-convergence-2026-08-13",
+  "commit": "981d0d871c2fe9cd814d5516c7db572e8933b8bb",
+  "content_sha256": "04f66df52c12798085c7015d1a0aff51dec03e67a54e3a375cabebae44f2f4ce",
+  "id": "20260813T080108Z-LM-CORE-RIG-handoff-04f66df52c12",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh software review may inspect commit 981d0d8. Convergence integrator should merge it, settle generated views/formal map separately, then run the full test suite."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T075900Z-codex-sol-8243e65c",
+    "status": "complete",
+    "summary": "Test-only convergence repair: historical LMFORMAL-0011 fixture now excludes every real formal_submission before injecting its synthetic event; a regression proves multiple later durable submissions cannot contaminate it. Formal snapshot equivalence now uses the immutable 9079404-to-8a81ce3 generated-only pair instead of assuming live HEAD^ is non-authority. Added the exact disposition-side impossible-terminal-time mirror for the lazy-expiry repair. No production semantics, registry, generated view, science, or Lean changed.",
+    "validation": [
+      "PASS: 6 focused tests in 48.936s; foundationctl check --strict PASS at 30 claims, 19 packets, 848 events, 18 organs, 292 Lean nodes; git diff --check PASS. Known separate state: generated views are stale after formal registrations/submissions and were not modified by this patch."
+    ]
+  },
+  "schema_version": 1
+}
