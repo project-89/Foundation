@@ -6040,6 +6040,30 @@ def living_mind_work_record_sha256(work: dict[str, Any]) -> str:
     return hashlib.sha256(stable_json(work).encode("utf-8")).hexdigest()
 
 
+def living_mind_work_review_role(
+    review_kind: Any, resource_class: Any
+) -> str | None:
+    """Return the sole packet role authorized for one work-bound review.
+
+    Ordinary referee receipts are intentionally outside this classifier.  A
+    work-bound preregistration or design review is meaningful only for a design
+    resource; software and built-rig reviews retain their existing built-rig
+    referee custody.  ``None`` is the total rejection result for every other
+    kind/resource pair.
+    """
+    if not isinstance(review_kind, str):
+        return None
+    role = {
+        "prereg": "referee",
+        "design": "referee",
+        "software": "built_rig_referee",
+        "built_rig": "built_rig_referee",
+    }.get(review_kind)
+    if review_kind in {"prereg", "design"} and resource_class != "design":
+        return None
+    return role
+
+
 def prospective_living_mind_work_adjudication(
     registry: dict[str, Any],
     work_id: str,
@@ -6129,10 +6153,6 @@ def living_mind_work_referee_binding_errors(
         errors.append(f"{label}: work review must be creditless")
     if payload.get("verdict") not in {"PASS", "FATAL"}:
         errors.append(f"{label}: work review verdict must be exactly PASS or FATAL")
-    if payload.get("review_kind") not in {"software", "built_rig"}:
-        errors.append(f"{label}: work review kind must be software or built_rig")
-    if payload.get("role") != "built_rig_referee":
-        errors.append(f"{label}: work review requires the built_rig_referee role")
 
     work_id = payload.get("work_id")
     work = living_mind_work_index(registry).get(work_id)
@@ -6155,6 +6175,17 @@ def living_mind_work_referee_binding_errors(
             f"{label}: reviewed commit lacks exactly one bound work record {work_id!r}"
         )
     else:
+        expected_review_role = living_mind_work_review_role(
+            payload.get("review_kind"), committed_work.get("resource_class")
+        )
+        if expected_review_role is None:
+            errors.append(
+                f"{label}: work review kind/resource class is not adjudicable"
+            )
+        elif payload.get("role") != expected_review_role:
+            errors.append(
+                f"{label}: work review kind requires the {expected_review_role} role"
+            )
         if committed_work.get("packet_id") != event.get("packet"):
             errors.append(f"{label}: reviewed work record crosses packet authority")
         if committed_work.get("queue_state") != "submitted":
@@ -6373,6 +6404,10 @@ def living_mind_work_adjudication_binding_errors(
     review_id = payload.get("review_event_id")
     review = events.get(review_id)
     review_payload = review.get("payload", {}) if review else {}
+    expected_review_role = living_mind_work_review_role(
+        review_payload.get("review_kind"),
+        reviewed_work.get("resource_class") if reviewed_work else None,
+    )
     if (
         review is None
         or review.get("kind") != "referee"
@@ -6381,6 +6416,8 @@ def living_mind_work_adjudication_binding_errors(
         or review_payload.get("submission_event_id") != payload.get("submission_event_id")
         or review_payload.get("reviewed_commit") != reviewed_commit
         or review_payload.get("verdict") != payload.get("verdict")
+        or expected_review_role is None
+        or review_payload.get("role") != expected_review_role
     ):
         errors.append(f"{label}: adjudication does not consume the exact work review")
     else:
@@ -15327,6 +15364,8 @@ def cmd_referee(args: argparse.Namespace) -> int:
         )
     report_sha256, report_bytes = report_metadata
     work = None
+    work_registry_sha256 = None
+    work_review_role = None
     submission_event = None
     submission_intro = None
     work_id = getattr(args, "work", None)
@@ -15334,6 +15373,7 @@ def cmd_referee(args: argparse.Namespace) -> int:
     if bool(work_id) != bool(submission_event_id):
         raise ProgramError("work-bound review requires both --work and --submission-event")
     if work_id:
+        work_registry_sha256 = sha256_file(LM_WORK_REGISTRY_PATH)
         if args.verdict not in {"PASS", "FATAL"}:
             raise ProgramError("work-bound review verdict must be exactly PASS or FATAL")
         work = living_mind_work_index(
@@ -15394,9 +15434,12 @@ def cmd_referee(args: argparse.Namespace) -> int:
             )
             if candidate_errors:
                 raise ProgramError("formal candidate review binding failed: " + " | ".join(candidate_errors))
-        if args.review_kind not in {"software", "built_rig"}:
+        work_review_role = living_mind_work_review_role(
+            args.review_kind, work.get("resource_class")
+        )
+        if work_review_role is None:
             raise ProgramError(
-                "work-bound review kind must be software or built_rig"
+                "work-bound review kind/resource class is not adjudicable"
             )
     receipt_ids = list(dict.fromkeys(args.artifact_receipt or []))
     punch_receipts = list(dict.fromkeys(args.punch_closure_receipt or []))
@@ -15429,22 +15472,113 @@ def cmd_referee(args: argparse.Namespace) -> int:
             )
     home = coord_home()
     with bus_lock(home):
-        allowed_review_roles = {
-            "built_rig": {"built_rig_referee"},
-            "software": {"built_rig_referee"},
-        }.get(args.review_kind, {"referee", "built_rig_referee", "adjudicator", "auditor"})
+        if run_git("rev-parse", "HEAD") != reviewed_commit:
+            raise ProgramError("HEAD changed after referee preflight")
+        if work_id:
+            require_worktree_matches_commit(path, display, reviewed_commit)
+            fresh_report_metadata = committed_blob_metadata(
+                reviewed_commit, display
+            )
+            if fresh_report_metadata != (report_sha256, report_bytes):
+                raise ProgramError("referee report changed after preflight")
+        fresh_work = None
+        fresh_submission = None
+        fresh_submission_intro = None
+        fresh_work_review_role = None
+        if work_id:
+            if sha256_file(LM_WORK_REGISTRY_PATH) != work_registry_sha256:
+                raise ProgramError("work registry changed after referee preflight")
+            fresh_registry = read_json(LM_WORK_REGISTRY_PATH)
+            if stable_json(fresh_registry) != stable_json(
+                context["living_mind_work_registry"]
+            ):
+                raise ProgramError("work registry changed after referee preflight")
+            fresh_events, fresh_event_errors = load_records(EVENTS_DIR)
+            if fresh_event_errors:
+                raise ProgramError(
+                    "event registry changed after referee preflight: "
+                    + " | ".join(fresh_event_errors[:12])
+                )
+            fresh_work = living_mind_work_index(fresh_registry).get(work_id)
+            if fresh_work is None or stable_json(fresh_work) != stable_json(work):
+                raise ProgramError("work record changed after referee preflight")
+            fresh_work_review_role = living_mind_work_review_role(
+                args.review_kind, fresh_work.get("resource_class")
+            )
+            if fresh_work_review_role is None:
+                raise ProgramError(
+                    "work review authority changed after referee preflight"
+                )
+            fresh_submission = fresh_events.get(submission_event_id)
+            if (
+                fresh_submission is None
+                or fresh_submission.get("content_sha256")
+                != submission_event.get("content_sha256")
+                or fresh_submission.get("_path") != submission_event.get("_path")
+                or stable_json(fresh_submission.get("payload", {}))
+                != stable_json(submission_event.get("payload", {}))
+            ):
+                raise ProgramError("work submission changed after referee preflight")
+            fresh_submission_intro = event_intro_commit(fresh_submission)
+            if fresh_submission_intro != submission_intro or not commit_is_ancestor(
+                fresh_submission_intro, reviewed_commit
+            ):
+                raise ProgramError(
+                    "work submission ancestry changed after referee preflight"
+                )
+            fresh_submissions = [
+                event for event in fresh_events.values()
+                if event.get("kind") == "decision"
+                and event.get("packet") == args.packet
+                and event.get("payload", {}).get("decision")
+                == "submit_living_mind_work"
+                and event.get("payload", {}).get("work_id") == work_id
+            ]
+            fresh_latest_submission = latest_git_introduced_event(
+                fresh_submissions, ancestor_of=reviewed_commit
+            )
+            if (
+                fresh_latest_submission is None
+                or fresh_latest_submission.get("id") != submission_event_id
+            ):
+                raise ProgramError(
+                    "work submission ceased to be the latest causal submission"
+                )
+            if fresh_work.get("work_type") == "formalization":
+                candidate_errors = formal_submission_candidate_review_errors(
+                    fresh_submission.get("payload", {}),
+                    reviewed_commit,
+                    f"submission {submission_event_id}",
+                )
+                if candidate_errors:
+                    raise ProgramError(
+                        "formal candidate review binding changed after preflight: "
+                        + " | ".join(candidate_errors)
+                    )
         _, session = authorize_session(
             home,
             args.session,
             args.packet,
-            allowed_review_roles if work_id else {
+            {fresh_work_review_role} if fresh_work_review_role else {
                 "referee", "built_rig_referee", "adjudicator", "auditor"
             },
             required_paths=[display],
         )
-        if work_id and submission_event is not None:
-            if submission_event.get("actor") == session.get("actor"):
+        if fresh_work is not None and fresh_submission is not None:
+            if fresh_submission.get("actor") == session.get("actor"):
                 raise ProgramError("work submitter cannot review its own submission")
+            candidate_packet = committed_packet_record(
+                reviewed_commit, args.packet
+            )
+            if (
+                candidate_packet is None
+                or candidate_packet.get("roles", {}).get(fresh_work_review_role)
+                != session.get("actor")
+                or session.get("role") != fresh_work_review_role
+            ):
+                raise ProgramError(
+                    "work reviewer authority changed after referee preflight"
+                )
         dirty_candidate_paths = sorted(
             candidate_path
             for candidate_path in working_tree_changed_paths()
@@ -15469,25 +15603,25 @@ def cmd_referee(args: argparse.Namespace) -> int:
             "punch_closure_receipt_ids": punch_receipts,
             "independence": args.independence,
         }
-        if work is not None and submission_event is not None:
+        if fresh_work is not None and fresh_submission is not None:
             payload.update({
-                "work_id": work["id"],
-                "question_key": work["question_key"],
-                "submission_event_id": submission_event["id"],
-                "submission_event_content_sha256": submission_event[
+                "work_id": fresh_work["id"],
+                "question_key": fresh_work["question_key"],
+                "submission_event_id": fresh_submission["id"],
+                "submission_event_content_sha256": fresh_submission[
                     "content_sha256"
                 ],
-                "submission_intro_commit": submission_intro,
-                "submission_authority_commit": submission_event["payload"].get(
+                "submission_intro_commit": fresh_submission_intro,
+                "submission_authority_commit": fresh_submission["payload"].get(
                     "authority_commit"
                 ),
-                "submission_context_sha256": submission_event["payload"].get(
+                "submission_context_sha256": fresh_submission["payload"].get(
                     "context_sha256"
                 ),
                 "reviewed_tree": run_git("rev-parse", f"{reviewed_commit}^{{tree}}"),
-                "work_registry_sha256": sha256_file(LM_WORK_REGISTRY_PATH),
-                "work_record_sha256": living_mind_work_record_sha256(work),
-                "protocol_evidence_id": work.get("protocol_evidence_id"),
+                "work_registry_sha256": work_registry_sha256,
+                "work_record_sha256": living_mind_work_record_sha256(fresh_work),
+                "protocol_evidence_id": fresh_work.get("protocol_evidence_id"),
                 "credit": False,
             })
         event_path = durable_event(
@@ -15550,6 +15684,9 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
     review = context["events"].get(args.review_event)
     payload = review.get("payload", {}) if isinstance(review, dict) else {}
     expected_verdict = {"complete": "PASS", "blocked": "FATAL"}[args.to]
+    expected_review_role = living_mind_work_review_role(
+        payload.get("review_kind"), work.get("resource_class")
+    )
     if (
         not review
         or review.get("kind") != "referee"
@@ -15558,7 +15695,8 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
         or payload.get("question_key") != work["question_key"]
         or payload.get("verdict") != expected_verdict
         or payload.get("credit") is not False
-        or payload.get("review_kind") not in {"software", "built_rig"}
+        or expected_review_role is None
+        or payload.get("role") != expected_review_role
     ):
         raise ProgramError(
             f"work adjudication requires an exact {expected_verdict} work-bound review"
@@ -15643,6 +15781,7 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
             )
         fresh_review = fresh_events.get(args.review_event)
         fresh_submission = fresh_events.get(payload.get("submission_event_id"))
+        fresh_work = living_mind_work_index(fresh_registry).get(work["id"])
         if (
             fresh_review is None
             or fresh_review.get("content_sha256") != preflight_review_content_sha256
@@ -15655,6 +15794,16 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
             raise ProgramError(
                 "review or submission event changed after work-adjudication preflight"
             )
+        fresh_review_payload = fresh_review.get("payload", {})
+        fresh_expected_review_role = living_mind_work_review_role(
+            fresh_review_payload.get("review_kind"),
+            fresh_work.get("resource_class") if fresh_work else None,
+        )
+        if (
+            fresh_expected_review_role is None
+            or fresh_review_payload.get("role") != fresh_expected_review_role
+        ):
+            raise ProgramError("work review authority changed after preflight")
         if event_intro_commit(fresh_review) != head:
             raise ProgramError(
                 "work review is no longer introduced by the exact adjudication HEAD"
@@ -15693,7 +15842,6 @@ def cmd_lm_work_adjudicate(args: argparse.Namespace) -> int:
             fresh_review.get("actor"), fresh_submission.get("actor")
         }:
             raise ProgramError("adjudicator must be distinct from submitter and reviewer")
-        fresh_work = living_mind_work_index(fresh_registry).get(work["id"])
         if fresh_work is None or fresh_work.get("packet_id") != work.get("packet_id"):
             raise ProgramError("work identity changed after work-adjudication preflight")
         prospective, transition_errors = prospective_living_mind_work_adjudication(

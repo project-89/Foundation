@@ -12,7 +12,7 @@ import tempfile
 import time
 import tomllib
 import unittest
-from contextlib import redirect_stdout
+from contextlib import ExitStack, redirect_stdout
 from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
@@ -3743,6 +3743,928 @@ class ProgramValidationTests(unittest.TestCase):
         context["events"][review["id"]] = review
         return context, submission, review
 
+
+
+
+
+
+
+
+
+
+
+
+
+    def _work_review_case(self, review_kind, resource_class):
+        context = self._submitted_living_mind_work_context_fixture()
+        work = CTL.living_mind_work_index(
+            context["living_mind_work_registry"]
+        )["LMWORK-0001"]
+        work["resource_class"] = resource_class
+        submission = next(
+            event for event in context["events"].values()
+            if event.get("payload", {}).get("decision") == "submit_living_mind_work"
+            and event.get("payload", {}).get("work_id") == work["id"]
+        )
+        return context, work, submission
+
+    def _invoke_work_review_producer(
+        self,
+        review_kind,
+        resource_class,
+        *,
+        session_role=None,
+        actor=None,
+        verdict="PASS",
+        work_id="LMWORK-0001",
+        submission_event="valid",
+        packet="LM-CORE-RIG",
+        latest_submission=None,
+        fresh_registry=None,
+        fresh_events=None,
+        head_after_preflight=None,
+        report_race=False,
+        expect_event,
+    ):
+        context, work, submission = self._work_review_case(
+            review_kind, resource_class
+        )
+        if packet not in context["packets"]:
+            context["packets"][packet] = copy.deepcopy(
+                context["packets"]["LM-CORE-RIG"]
+            )
+        if submission_event == "valid":
+            submission_id = submission["id"]
+        elif submission_event == "other":
+            submission_id = next(
+                event["id"] for event in context["events"].values()
+                if event.get("payload", {}).get("decision")
+                == "submit_living_mind_work"
+                and event.get("payload", {}).get("work_id") != work["id"]
+            )
+        else:
+            submission_id = submission_event
+        expected_role = CTL.living_mind_work_review_role(
+            review_kind, resource_class
+        )
+        session_role = session_role or expected_role or "built_rig_referee"
+        actor = actor or f"fresh-{review_kind}-reviewer"
+        reviewed_commit = CTL.run_git("rev-parse", "HEAD")
+        args = SimpleNamespace(
+            packet=packet,
+            session=f"{review_kind}-review-session",
+            review_kind=review_kind,
+            verdict=verdict,
+            report=str(ROOT / "README.md"),
+            summary=f"exact {review_kind} work review",
+            reviewed_commit=reviewed_commit,
+            work=work_id,
+            submission_event=submission_id,
+            artifact_receipt=[],
+            punch_closure_receipt=[],
+            independence="fresh actor",
+        )
+        captured = {}
+        fresh_registry = copy.deepcopy(
+            fresh_registry
+            if fresh_registry is not None
+            else context["living_mind_work_registry"]
+        )
+        fresh_events = copy.deepcopy(
+            fresh_events if fresh_events is not None else context["events"]
+        )
+        latest_submission = latest_submission or submission
+        original_read_json = CTL.read_json
+        original_run_git = CTL.run_git
+        packet_record = copy.deepcopy(context["packets"]["LM-CORE-RIG"])
+        packet_record["roles"][session_role] = actor
+
+        def read(path):
+            if Path(path) == CTL.LM_WORK_REGISTRY_PATH:
+                return copy.deepcopy(fresh_registry)
+            return original_read_json(path)
+
+        head_reads = 0
+
+        def run_git(*parts, **kwargs):
+            nonlocal head_reads
+            if parts[:2] == ("rev-parse", "HEAD"):
+                head_reads += 1
+                if head_after_preflight is not None and head_reads >= 2:
+                    return head_after_preflight
+            return original_run_git(*parts, **kwargs)
+
+        def authorize(_home, _session, _packet, allowed_roles, **_kwargs):
+            captured["allowed_roles"] = allowed_roles
+            if session_role not in allowed_roles:
+                raise CTL.ProgramError("session role is not authorized")
+            return Path("session.json"), {
+                "id": args.session,
+                "actor": actor,
+                "role": session_role,
+            }
+
+        def durable(event_packet, event_actor, kind, payload):
+            captured.update(
+                packet=event_packet,
+                actor=event_actor,
+                kind=kind,
+                payload=payload,
+            )
+            return ROOT / f"program/events/fake-{review_kind}-review.json"
+
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            stack.enter_context(
+                mock.patch.object(
+                    CTL, "validate_program", return_value=([], [], context)
+                )
+            )
+            stack.enter_context(
+                mock.patch.object(CTL, "event_intro_commit", return_value="0" * 40)
+            )
+            stack.enter_context(
+                mock.patch.object(CTL, "commit_is_ancestor", return_value=True)
+            )
+            stack.enter_context(
+                mock.patch.object(
+                    CTL,
+                    "latest_git_introduced_event",
+                    return_value=latest_submission,
+                )
+            )
+            stack.enter_context(
+                mock.patch.object(
+                    CTL, "load_records", return_value=(fresh_events, [])
+                )
+            )
+            stack.enter_context(mock.patch.object(CTL, "read_json", side_effect=read))
+            stack.enter_context(
+                mock.patch.object(
+                    CTL, "committed_packet_record", return_value=packet_record
+                )
+            )
+            stack.enter_context(
+                mock.patch.object(CTL, "authorize_session", side_effect=authorize)
+            )
+            stack.enter_context(
+                mock.patch.object(CTL, "working_tree_changed_paths", return_value=set())
+            )
+            stack.enter_context(
+                mock.patch.object(CTL, "coord_home", return_value=Path(tmp))
+            )
+            durable_mock = stack.enter_context(
+                mock.patch.object(CTL, "durable_event", side_effect=durable)
+            )
+            if head_after_preflight is not None:
+                stack.enter_context(
+                    mock.patch.object(CTL, "run_git", side_effect=run_git)
+                )
+            if report_race:
+                stack.enter_context(
+                    mock.patch.object(
+                        CTL,
+                        "require_worktree_matches_commit",
+                        side_effect=[
+                            None,
+                            CTL.ProgramError("referee report changed after preflight"),
+                        ],
+                    )
+                )
+            stack.enter_context(redirect_stdout(StringIO()))
+            try:
+                CTL.cmd_referee(args)
+            finally:
+                self.assertEqual(durable_mock.call_count, 1 if expect_event else 0)
+        return captured, context, work, submission
+
+    def _work_review_binding_errors(
+        self,
+        review_kind,
+        resource_class,
+        role,
+        *,
+        mutate=None,
+        latest_submission=None,
+    ):
+        context, submission, review = self._work_adjudication_fixture()
+        work = CTL.living_mind_work_index(
+            context["living_mind_work_registry"]
+        )["LMWORK-0001"]
+        work["resource_class"] = resource_class
+        review["payload"].update(
+            review_kind=review_kind,
+            role=role,
+            work_record_sha256=CTL.living_mind_work_record_sha256(work),
+        )
+        if mutate is not None:
+            mutate(work, submission, review)
+        registry_bytes = b"synthetic reviewed work registry"
+        review["payload"]["work_registry_sha256"] = hashlib.sha256(
+            registry_bytes
+        ).hexdigest()
+        packet = copy.deepcopy(context["packets"]["LM-CORE-RIG"])
+        packet["roles"][review["payload"]["role"]] = review["actor"]
+        packet["roles"][submission["payload"]["role"]] = submission["actor"]
+
+        def intro(event):
+            return "0" * 40 if event.get("id") == submission["id"] else "5" * 40
+
+        with mock.patch.object(
+            CTL, "committed_living_mind_work_record", return_value=work
+        ), mock.patch.object(
+            CTL, "committed_packet_record", return_value=packet
+        ), mock.patch.object(
+            CTL, "packet_record_for_event_role", return_value=packet
+        ), mock.patch.object(
+            CTL, "event_intro_commit", side_effect=intro
+        ), mock.patch.object(
+            CTL, "commit_is_ancestor", return_value=True
+        ), mock.patch.object(
+            CTL,
+            "latest_git_introduced_event",
+            return_value=latest_submission or submission,
+        ), mock.patch.object(
+            CTL, "committed_file_bytes", return_value=registry_bytes
+        ), mock.patch.object(
+            CTL, "committed_blob_metadata", return_value=("a" * 64, 100)
+        ):
+            return CTL.living_mind_work_referee_binding_errors(
+                review,
+                context["events"],
+                context["living_mind_work_registry"],
+            )
+
+    def _invoke_work_adjudication(
+        self,
+        review_kind,
+        resource_class,
+        role,
+        *,
+        mutate=None,
+        latest_review=None,
+        fresh_events=None,
+        expect_write,
+    ):
+        context, submission, review = self._work_adjudication_fixture()
+        work = CTL.living_mind_work_index(
+            context["living_mind_work_registry"]
+        )["LMWORK-0001"]
+        work["resource_class"] = resource_class
+        review["payload"].update(review_kind=review_kind, role=role)
+        args = SimpleNamespace(
+            work=work["id"],
+            session=f"{review_kind}-adjudicator-session",
+            review_event=review["id"],
+            to="complete",
+            activate_dependent=[],
+            reason=f"exact direct {review_kind} review passed",
+            idempotency_key=f"adjudicate-{review_kind}",
+        )
+        if mutate is not None:
+            mutate(work, submission, review, args, context)
+        latest_review = latest_review or review
+        fresh_events = fresh_events or context["events"]
+        captured = {}
+
+        def fake_git(*parts, **_kwargs):
+            if parts[:2] == ("rev-parse", "HEAD"):
+                return "5" * 40
+            if parts and parts[0] == "rev-parse":
+                return review["payload"]["reviewed_tree"]
+            if parts and parts[0] == "diff":
+                return f"program/events/{review['id']}.json"
+            if parts[:2] == ("status", "--porcelain"):
+                return ""
+            if parts[:2] == ("branch", "--show-current"):
+                return "codex/test"
+            raise AssertionError(parts)
+
+        def capture_writes(writes):
+            rows = list(writes)
+            captured["registry"] = json.loads(rows[0][1])
+            captured["event"] = json.loads(rows[1][1])
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+            CTL, "validated_living_mind_command_context", return_value=context
+        ), mock.patch.object(
+            CTL, "event_intro_commit", return_value="5" * 40
+        ), mock.patch.object(
+            CTL, "commit_is_ancestor", return_value=True
+        ), mock.patch.object(
+            CTL, "latest_git_introduced_event", return_value=latest_review
+        ), mock.patch.object(
+            CTL, "packet_role_at_commit", return_value=True
+        ), mock.patch.object(
+            CTL, "run_git", side_effect=fake_git
+        ), mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp)
+        ), mock.patch.object(
+            CTL, "load_records", return_value=(fresh_events, [])
+        ), mock.patch.object(
+            CTL,
+            "read_json",
+            side_effect=self._contextual_work_registry_reader(context),
+        ), mock.patch.object(
+            CTL,
+            "authorize_session",
+            return_value=(
+                Path(tmp) / "session.json",
+                {
+                    "id": args.session,
+                    "actor": f"fresh-{review_kind}-adjudicator",
+                    "role": "adjudicator",
+                },
+            ),
+        ), mock.patch.object(
+            CTL, "atomic_write_group", side_effect=capture_writes
+        ) as writes, mock.patch.object(
+            CTL, "living_mind_work_registry_validation_errors", return_value=[]
+        ), redirect_stdout(StringIO()):
+            try:
+                CTL.cmd_lm_work_adjudicate(args)
+            finally:
+                self.assertEqual(writes.call_count, 1 if expect_write else 0)
+        return captured, context, work, submission, review
+
+    def test_living_mind_work_review_classifier_and_positive_matrix(self):
+        cases = (
+            ("prereg", "design", "referee"),
+            ("design", "design", "referee"),
+            ("software", "infrastructure", "built_rig_referee"),
+            ("built_rig", "infrastructure", "built_rig_referee"),
+        )
+        for review_kind, resource_class, role in cases:
+            with self.subTest(review_kind=review_kind):
+                self.assertEqual(
+                    CTL.living_mind_work_review_role(
+                        review_kind, resource_class
+                    ),
+                    role,
+                )
+                captured, _context, work, submission = (
+                    self._invoke_work_review_producer(
+                        review_kind,
+                        resource_class,
+                        expect_event=True,
+                    )
+                )
+                payload = captured["payload"]
+                self.assertEqual(
+                    set(payload),
+                    {
+                        "session", "role", "review_kind", "verdict", "report",
+                        "sha256", "bytes", "summary", "reviewed_commit",
+                        "artifact_receipt_ids", "punch_closure_receipt_ids",
+                        "independence", "work_id", "question_key",
+                        "submission_event_id", "submission_event_content_sha256",
+                        "submission_intro_commit", "submission_authority_commit",
+                        "submission_context_sha256", "reviewed_tree",
+                        "work_registry_sha256", "work_record_sha256",
+                        "protocol_evidence_id", "credit",
+                    },
+                )
+                self.assertEqual(captured["allowed_roles"], {role})
+                self.assertEqual(payload["role"], role)
+                self.assertEqual(payload["review_kind"], review_kind)
+                self.assertEqual(payload["verdict"], "PASS")
+                self.assertEqual(
+                    payload["session"], f"{review_kind}-review-session"
+                )
+                self.assertEqual(payload["work_id"], work["id"])
+                self.assertEqual(payload["question_key"], work["question_key"])
+                self.assertEqual(payload["submission_event_id"], submission["id"])
+                self.assertEqual(
+                    payload["submission_event_content_sha256"],
+                    submission["content_sha256"],
+                )
+                self.assertEqual(payload["submission_intro_commit"], "0" * 40)
+                self.assertEqual(
+                    payload["submission_authority_commit"],
+                    submission["payload"].get("authority_commit"),
+                )
+                self.assertEqual(
+                    payload["submission_context_sha256"],
+                    submission["payload"].get("context_sha256"),
+                )
+                self.assertEqual(
+                    payload["reviewed_commit"],
+                    CTL.run_git("rev-parse", "HEAD"),
+                )
+                self.assertEqual(
+                    payload["reviewed_tree"],
+                    CTL.run_git("rev-parse", "HEAD^{tree}"),
+                )
+                self.assertEqual(
+                    payload["work_record_sha256"],
+                    CTL.living_mind_work_record_sha256(work),
+                )
+                self.assertEqual(
+                    payload["work_registry_sha256"],
+                    CTL.sha256_file(CTL.LM_WORK_REGISTRY_PATH),
+                )
+                self.assertEqual(
+                    payload["protocol_evidence_id"],
+                    work["protocol_evidence_id"],
+                )
+                report_bytes = (ROOT / "README.md").read_bytes()
+                self.assertEqual(payload["report"], "README.md")
+                self.assertEqual(
+                    payload["sha256"], hashlib.sha256(report_bytes).hexdigest()
+                )
+                self.assertEqual(payload["bytes"], len(report_bytes))
+                self.assertEqual(
+                    payload["summary"], f"exact {review_kind} work review"
+                )
+                self.assertEqual(payload["artifact_receipt_ids"], [])
+                self.assertEqual(payload["punch_closure_receipt_ids"], [])
+                self.assertEqual(payload["independence"], "fresh actor")
+                self.assertFalse(payload["credit"])
+                self.assertEqual(
+                    self._work_review_binding_errors(
+                        review_kind, resource_class, role
+                    ),
+                    [],
+                )
+
+        for review_kind, resource_class in (
+            ("prereg", "infrastructure"),
+            ("design", "infrastructure"),
+            ("artifact", "design"),
+            ("unknown", "design"),
+            (None, "design"),
+            ([], "design"),
+        ):
+            with self.subTest(
+                rejected_kind=review_kind, resource_class=resource_class
+            ):
+                self.assertIsNone(
+                    CTL.living_mind_work_review_role(
+                        review_kind, resource_class
+                    )
+                )
+
+    def test_living_mind_work_review_rejects_contract_and_cross_role_matrix(self):
+        bad_contracts = (
+            ("prereg", "infrastructure", {}, "kind/resource"),
+            ("design", "infrastructure", {}, "kind/resource"),
+            ("artifact", "design", {}, "kind/resource"),
+            ("unknown", "design", {}, "kind/resource"),
+            (
+                "software",
+                "infrastructure",
+                {"verdict": "PASS-WITH-PUNCHES"},
+                "exactly PASS or FATAL",
+            ),
+            (
+                "software",
+                "infrastructure",
+                {"submission_event": None},
+                "requires both",
+            ),
+            (
+                "software",
+                "infrastructure",
+                {"work_id": None},
+                "requires both",
+            ),
+            (
+                "software",
+                "infrastructure",
+                {"submission_event": "missing-event"},
+                "invalid submitted-work event",
+            ),
+            (
+                "software",
+                "infrastructure",
+                {"submission_event": "other"},
+                "invalid submitted-work event",
+            ),
+            (
+                "software",
+                "infrastructure",
+                {"packet": "OTHER-PACKET"},
+                "packet differs",
+            ),
+        )
+        for review_kind, resource_class, kwargs, expected in bad_contracts:
+            with self.subTest(
+                review_kind=review_kind,
+                resource_class=resource_class,
+                kwargs=kwargs,
+            ), self.assertRaisesRegex(CTL.ProgramError, expected):
+                self._invoke_work_review_producer(
+                    review_kind,
+                    resource_class,
+                    expect_event=False,
+                    **kwargs,
+                )
+
+        roles = tuple(CTL.read_json(CTL.POLICY_PATH)["roles"])
+        for review_kind, resource_class, expected_role in (
+            ("prereg", "design", "referee"),
+            ("design", "design", "referee"),
+            ("software", "infrastructure", "built_rig_referee"),
+            ("built_rig", "infrastructure", "built_rig_referee"),
+        ):
+            for role in roles:
+                if role == expected_role:
+                    continue
+                with self.subTest(
+                    review_kind=review_kind, cross_role=role
+                ), self.assertRaisesRegex(CTL.ProgramError, "not authorized"):
+                    self._invoke_work_review_producer(
+                        review_kind,
+                        resource_class,
+                        session_role=role,
+                        expect_event=False,
+                    )
+                errors = self._work_review_binding_errors(
+                    review_kind, resource_class, role
+                )
+                self.assertTrue(
+                    any(
+                        f"requires the {expected_role} role" in error
+                        for error in errors
+                    ),
+                    errors,
+                )
+
+    def test_living_mind_work_review_revalidates_under_lock(self):
+        with self.assertRaisesRegex(
+            CTL.ProgramError, "HEAD changed after referee preflight"
+        ):
+            self._invoke_work_review_producer(
+                "software",
+                "infrastructure",
+                head_after_preflight="f" * 40,
+                expect_event=False,
+            )
+
+        context, work, _submission = self._work_review_case(
+            "software", "infrastructure"
+        )
+        drifted_registry = copy.deepcopy(context["living_mind_work_registry"])
+        CTL.living_mind_work_index(drifted_registry)[work["id"]][
+            "resource_class"
+        ] = "design"
+        with self.assertRaisesRegex(
+            CTL.ProgramError, "work registry changed after referee preflight"
+        ):
+            self._invoke_work_review_producer(
+                "software",
+                "infrastructure",
+                fresh_registry=drifted_registry,
+                expect_event=False,
+            )
+
+        fresh_events = copy.deepcopy(context["events"])
+        submission = next(
+            event for event in fresh_events.values()
+            if event.get("payload", {}).get("decision")
+            == "submit_living_mind_work"
+            and event.get("payload", {}).get("work_id") == work["id"]
+        )
+        submission["content_sha256"] = "e" * 64
+        with self.assertRaisesRegex(
+            CTL.ProgramError, "work submission changed after referee preflight"
+        ):
+            self._invoke_work_review_producer(
+                "software",
+                "infrastructure",
+                fresh_events=fresh_events,
+                expect_event=False,
+            )
+        with self.assertRaisesRegex(
+            CTL.ProgramError, "report changed after preflight"
+        ):
+            self._invoke_work_review_producer(
+                "software",
+                "infrastructure",
+                report_race=True,
+                expect_event=False,
+            )
+
+    def test_living_mind_work_referee_replay_rejects_binding_drift(self):
+        mutations = (
+            (
+                "non-design prereg",
+                "prereg",
+                "infrastructure",
+                "referee",
+                lambda _work, _submission, _review: None,
+                "not adjudicable",
+            ),
+            (
+                "artifact",
+                "artifact",
+                "design",
+                "built_rig_referee",
+                lambda _work, _submission, _review: None,
+                "not adjudicable",
+            ),
+            (
+                "wrong question",
+                "software",
+                "infrastructure",
+                "built_rig_referee",
+                lambda _work, _submission, review: review["payload"].update(
+                    question_key="CONTROL:WRONG"
+                ),
+                "question key mismatch",
+            ),
+            (
+                "work-record drift",
+                "software",
+                "infrastructure",
+                "built_rig_referee",
+                lambda _work, _submission, review: review["payload"].update(
+                    work_record_sha256="0" * 64
+                ),
+                "work-record digest mismatch",
+            ),
+            (
+                "report drift",
+                "software",
+                "infrastructure",
+                "built_rig_referee",
+                lambda _work, _submission, review: review["payload"].update(
+                    bytes=101
+                ),
+                "report byte count mismatch",
+            ),
+            (
+                "self review",
+                "software",
+                "infrastructure",
+                "built_rig_referee",
+                lambda _work, submission, review: review.update(
+                    actor=submission["actor"]
+                ),
+                "different actors",
+            ),
+        )
+        for label, review_kind, resource_class, role, mutate, expected in mutations:
+            with self.subTest(label=label):
+                errors = self._work_review_binding_errors(
+                    review_kind,
+                    resource_class,
+                    role,
+                    mutate=mutate,
+                )
+                self.assertTrue(
+                    any(expected in error for error in errors), errors
+                )
+
+        _context, _work, submission = self._work_review_case(
+            "software", "infrastructure"
+        )
+        newer_submission = copy.deepcopy(submission)
+        newer_submission["id"] = "newer-submission"
+        errors = self._work_review_binding_errors(
+            "software",
+            "infrastructure",
+            "built_rig_referee",
+            latest_submission=newer_submission,
+        )
+        self.assertTrue(
+            any("latest causal submission" in error for error in errors),
+            errors,
+        )
+
+    def test_living_mind_work_review_direct_adjudication_matrix(self):
+        for review_kind, resource_class, role in (
+            ("prereg", "design", "referee"),
+            ("design", "design", "referee"),
+            ("software", "infrastructure", "built_rig_referee"),
+            ("built_rig", "infrastructure", "built_rig_referee"),
+        ):
+            with self.subTest(review_kind=review_kind):
+                captured, _context, work, submission, review = (
+                    self._invoke_work_adjudication(
+                        review_kind,
+                        resource_class,
+                        role,
+                        expect_write=True,
+                    )
+                )
+                self.assertEqual(
+                    CTL.living_mind_work_index(captured["registry"])[
+                        work["id"]
+                    ]["queue_state"],
+                    "complete",
+                )
+                payload = captured["event"]["payload"]
+                self.assertEqual(payload["review_event_id"], review["id"])
+                self.assertEqual(
+                    payload["submission_event_id"], submission["id"]
+                )
+                self.assertEqual(payload["verdict"], "PASS")
+                self.assertFalse(payload["credit"])
+
+    def test_living_mind_work_adjudication_rejects_inconsistent_or_drifting_review(self):
+        mutations = (
+            (
+                "artifact",
+                lambda _work, _submission, review, _args, _context:
+                    review["payload"].update(review_kind="artifact"),
+                "exact PASS",
+            ),
+            (
+                "cross role",
+                lambda _work, _submission, review, _args, _context:
+                    review["payload"].update(role="referee"),
+                "exact PASS",
+            ),
+            (
+                "non-design prereg",
+                lambda work, _submission, review, _args, _context: (
+                    work.update(resource_class="infrastructure"),
+                    review["payload"].update(
+                        review_kind="prereg", role="referee"
+                    ),
+                ),
+                "exact PASS",
+            ),
+            (
+                "wrong review",
+                lambda _work, _submission, _review, args, _context:
+                    setattr(args, "review_event", "missing-review"),
+                "exact PASS",
+            ),
+            (
+                "wrong submission",
+                lambda _work, _submission, review, _args, _context:
+                    review["payload"].update(
+                        submission_event_id="missing-submission"
+                    ),
+                "exact submitted-work event",
+            ),
+            (
+                "wrong question",
+                lambda _work, _submission, review, _args, _context:
+                    review["payload"].update(question_key="CONTROL:WRONG"),
+                "exact PASS",
+            ),
+            (
+                "cross packet",
+                lambda _work, _submission, review, _args, _context:
+                    review.update(packet="OTHER-PACKET"),
+                "exact PASS",
+            ),
+            (
+                "punched",
+                lambda _work, _submission, review, _args, _context:
+                    review["payload"].update(verdict="PASS-WITH-PUNCHES"),
+                "exact PASS",
+            ),
+        )
+        for label, mutate, expected in mutations:
+            with self.subTest(label=label), self.assertRaisesRegex(
+                CTL.ProgramError, expected
+            ):
+                self._invoke_work_adjudication(
+                    "software",
+                    "infrastructure",
+                    "built_rig_referee",
+                    mutate=mutate,
+                    expect_write=False,
+                )
+
+        context, _submission, review = self._work_adjudication_fixture()
+        newer_review = copy.deepcopy(review)
+        newer_review["id"] = "newer-review"
+        with self.assertRaisesRegex(
+            CTL.ProgramError, "latest causal review"
+        ):
+            self._invoke_work_adjudication(
+                "software",
+                "infrastructure",
+                "built_rig_referee",
+                latest_review=newer_review,
+                expect_write=False,
+            )
+
+        fresh_events = copy.deepcopy(context["events"])
+        fresh_events[review["id"]]["content_sha256"] = "f" * 64
+        with self.assertRaisesRegex(
+            CTL.ProgramError, "review or submission event changed"
+        ):
+            self._invoke_work_adjudication(
+                "software",
+                "infrastructure",
+                "built_rig_referee",
+                fresh_events=fresh_events,
+                expect_write=False,
+            )
+
+    def test_living_mind_work_adjudication_replay_rechecks_classifier(self):
+        context, submission, review = self._work_adjudication_fixture()
+        work = CTL.living_mind_work_index(
+            context["living_mind_work_registry"]
+        )["LMWORK-0001"]
+        candidate_commit = review["payload"]["reviewed_commit"]
+        adjudication_commit = "5" * 40
+        introduction_commit = "6" * 40
+        pre_registry = copy.deepcopy(context["living_mind_work_registry"])
+        post_registry, transition_errors = (
+            CTL.prospective_living_mind_work_adjudication(
+                pre_registry, work["id"], "complete", []
+            )
+        )
+        self.assertEqual(transition_errors, [])
+        decision = {
+            "id": "adjudication-review-kind",
+            "kind": "decision",
+            "packet": "LM-CORE-RIG",
+            "actor": "fresh-adjudicator",
+            "commit": adjudication_commit,
+            "_path": "program/events/adjudication-review-kind.json",
+            "payload": {
+                "session": "adjudicator-session",
+                "role": "adjudicator",
+                "decision": "adjudicate_living_mind_work",
+                "work_id": work["id"],
+                "submission_event_id": submission["id"],
+                "review_event_id": review["id"],
+                "review_event_content_sha256": review["content_sha256"],
+                "reviewed_commit": candidate_commit,
+                "previous_queue_state": "submitted",
+                "queue_state": "complete",
+                "verdict": "PASS",
+                "reason": "exact review passed",
+                "activated_dependents": [],
+                "credit": False,
+            },
+        }
+        packet = copy.deepcopy(context["packets"]["LM-CORE-RIG"])
+        packet["roles"]["adjudicator"] = decision["actor"]
+        events = dict(context["events"])
+        events[decision["id"]] = decision
+
+        def intro(event):
+            if event.get("id") == review["id"]:
+                return adjudication_commit
+            if event.get("id") == decision["id"]:
+                return introduction_commit
+            return "0" * 40
+
+        def committed_registry(commit):
+            return (
+                pre_registry
+                if commit == adjudication_commit
+                else post_registry
+                if commit == introduction_commit
+                else None
+            )
+
+        with mock.patch.object(
+            CTL, "committed_living_mind_work_record", return_value=work
+        ), mock.patch.object(
+            CTL,
+            "committed_living_mind_work_registry",
+            side_effect=committed_registry,
+        ), mock.patch.object(
+            CTL, "committed_packet_record", return_value=packet
+        ), mock.patch.object(
+            CTL, "event_intro_commit", side_effect=intro
+        ), mock.patch.object(
+            CTL, "commit_is_ancestor", return_value=True
+        ), mock.patch.object(
+            CTL, "latest_git_introduced_event", return_value=review
+        ), mock.patch.object(
+            CTL,
+            "run_git",
+            return_value=f"program/events/{review['id']}.json",
+        ):
+            self.assertEqual(
+                CTL.living_mind_work_adjudication_binding_errors(
+                    decision, events, post_registry
+                ),
+                [],
+            )
+            for label, review_kind, role, resource_class in (
+                ("cross role", "software", "referee", "infrastructure"),
+                ("non-design prereg", "prereg", "referee", "infrastructure"),
+                ("artifact", "artifact", "built_rig_referee", "infrastructure"),
+            ):
+                with self.subTest(label=label):
+                    review["payload"].update(
+                        review_kind=review_kind, role=role
+                    )
+                    work["resource_class"] = resource_class
+                    errors = (
+                        CTL.living_mind_work_adjudication_binding_errors(
+                            decision, events, post_registry
+                        )
+                    )
+                    self.assertTrue(
+                        any("exact work review" in error for error in errors),
+                        errors,
+                    )
+            review["payload"].update(
+                review_kind="software", role="built_rig_referee"
+            )
+            work["resource_class"] = "infrastructure"
     def test_living_mind_work_lifecycle_accepts_candidate_then_review_commit_only(self):
         context, submission, review = self._work_adjudication_fixture()
         candidate_commit = review["payload"]["reviewed_commit"]
@@ -3969,8 +4891,26 @@ class ProgramValidationTests(unittest.TestCase):
             punch_closure_receipt=[],
             independence="fresh actor",
         )
+        packet = copy.deepcopy(context["packets"]["LM-CORE-RIG"])
+        packet["roles"]["built_rig_referee"] = (
+            "fresh-lm-core-software-referee"
+        )
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
             CTL, "validate_program", return_value=([], [], context)
+        ), mock.patch.object(
+            CTL, "event_intro_commit", return_value="0" * 40
+        ), mock.patch.object(
+            CTL, "commit_is_ancestor", return_value=True
+        ), mock.patch.object(
+            CTL, "latest_git_introduced_event", return_value=submission
+        ), mock.patch.object(
+            CTL, "load_records", return_value=(context["events"], [])
+        ), mock.patch.object(
+            CTL,
+            "read_json",
+            side_effect=self._contextual_work_registry_reader(context),
+        ), mock.patch.object(
+            CTL, "committed_packet_record", return_value=packet
         ), mock.patch.object(
             CTL,
             "authorize_session",
