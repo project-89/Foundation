@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T07:32:39.561452Z",
+  "branch": "codex/control-plane-expiry-repair-2026-08-13",
+  "commit": "35c714fcebf7b7a2bb479f736179045f2f188131",
+  "content_sha256": "77d4e47d3bc271cf7f96b2c60ba2bdfb6bc00fef9f26573c1b30aff841fe5c5b",
+  "id": "20260813T073239Z-LM-CORE-RIG-handoff-77d4e47d3bc2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely fresh LM-CORE-RIG software referee reviews exact commit 35c714f; on PASS, integrate the repair into the exact-twist descendant/main and resume standing-steward registration."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T073026Z-codex-sol-5ccf9b9f",
+    "status": "complete",
+    "summary": "Repaired the release-journal authority-time invariant without editing any coordination journal byte. Automatic expiry observation now ends authority at expires_at; ordinary terminal handoffs end it at ended_at. The repair is applied symmetrically to release and reservation-disposition replay, with tests for lawful late expiry, impossible early expiry, terminal-after-lease rejection, and late-expired adjudicator disposition. The formerly poisoned LMFORMAL-0012 reservation now replays and lm-schedule succeeds.",
+    "validation": [
+      "3 focused regressions PASS; shared ./foundationctl lm-schedule --json PASS against immutable b2fe31e9 operation/session bytes; foundationctl check --strict PASS 30/19/840/18/292; program views CURRENT; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
