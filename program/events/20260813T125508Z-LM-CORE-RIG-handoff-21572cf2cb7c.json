@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T12:55:08.426238Z",
+  "branch": "codex/lmformal-0018-referee-2026-08-13",
+  "commit": "5741ba77485455bf474fb45092932042806ceabf",
+  "content_sha256": "21572cf2cb7c7ec3a6b0107cf0177afc60b9ceac0ac9dcb2f9875a3db3eb37b0",
+  "id": "20260813T125508Z-LM-CORE-RIG-handoff-21572cf2cb7c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct fresh-lm-core-evidence-adjudicator adjudicates LMFORMAL-0018 from review event 20260813T125413Z-LM-CORE-RIG-referee-ec6adc13fe79; only an adjudicated descendant may be integrated."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T124713Z-fresh-lm-core-software-referee-f8d25b3e",
+    "status": "complete",
+    "summary": "Fresh work-bound PASS for LMFORMAL-0018. Exact source/request seal, direct and module compilation, blessed-three axioms, twelve exact NodeMeta, and seven independent hostile controls passed; actual negative-P transpose witness closes the sign-premise attack. Credit remains false and integration is separate.",
+    "validation": [
+      "lake env lean NonreciprocalFlow PASS; module build 8498/8498 PASS; axiom harness PASS; hostile harness PASS; foundationctl check --strict PASS at 931 events."
+    ]
+  },
+  "schema_version": 1
+}
