@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T11:43:22.088816Z",
+  "branch": "codex/overnight-convergence-2026-08-13",
+  "commit": "a31ca55b1fdb694b020fb80a29d189e1e12c008c",
+  "content_sha256": "ddeb0361dbce22437fd20182db2017a77960179dfe62fbe6e76ada90baf096f3",
+  "id": "20260813T114322Z-LM-CORE-RIG-handoff-ddeb0361dbce",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260813T114303Z-LM-CORE-RIG-decision-03ee6a922eeb.json",
+      "?? program/events/20260813T114303Z-LM-CORE-RIG-decision-b52c145efcbd.json"
+    ],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Build/review LMFORMAL-0019; claim LMWORK-0049 against the already-reviewed exact emergency patch and submit it for work-bound review/adjudication."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T114145Z-codex-sol-1bd6e496",
+    "status": "complete",
+    "summary": "Registered LMFORMAL-0019 metadata-only gauge-cycle capstone and retrospective creditless LMWORK-0049 lifecycle binding for the reviewed catch-22 repair.",
+    "validation": [
+      "Strict PASS; row digests ab4e3565... and 98a40457...."
+    ]
+  },
+  "schema_version": 1
+}

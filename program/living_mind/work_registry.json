@@ -5646,6 +5646,177 @@
         "program/living_mind/work_registry.json",
         "tests/test_foundationctl.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "Append exactly one Foundation.Meta.NodeMeta value for Foundation.Rung0.finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles, with rung 0, kind proven, and a title scoped only to the already-reviewed finite nonempty complete-directed real-lift exactness criterion; this is metadata registration of the existing capstone, not a new theorem or proof."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMWORK-0044",
+        "LMFORMAL-0015"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.twistedBondEnergy_exactTwist_eq_shifted_kuramoto",
+            "justification": "The registered exact-twist energy node fixes the real-lift coboundary scope within which the finite cycle capstone is metadata-linked.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.equalWeightK3_repeatedFiedler_edgeGap_not_unique",
+            "justification": "The completed repeated-Fiedler family supplies the existing one-capstone-NodeMeta precedent for a multi-output formal submission.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "No theorem statement, definition, proof term, import, namespace structure, axiom print, or byte in the pre-existing 6,121-byte LMFORMAL-0015 source prefix may change; no second NodeMeta may be added.",
+        "The metadata may not broaden the accepted theorem to sparse graphs, spanning trees, modulo-two-pi or Circle-valued exactness, non-abelian holonomy, dynamics, runtime detection, routing, addressing, learning, memory, experiment validity, or any Living Mind capability.",
+        "This work may not edit Foundation.lean, generated views, claims, evidence, architecture, adapters, rungs, packets, or any file outside its exact write scope, and it grants no theorem, integration, experiment, claim, capability, promotion, or rung credit.",
+        "The node may not point at a helper declaration, a NodeMeta declaration, or any declaration other than Foundation.Rung0.finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles; it may not use sorry or introduce an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Preserve Foundation/Rung0_Substrate/GaugeCycleExactness.lean's exact reviewed prefix: 6,121 bytes, Git blob 6aa2bc151a99ad8f2b772954e80524f70a599626, SHA-256 76e5725b8b7dfddc219cda0adfe8198750ca58b886890433e51a2f312d04c737. Append only one NodeMeta for the finite capstone and report the new full-file blob, SHA-256, byte count, and prefix-identity check.",
+        "Compile the exact amended module directly, print the capstone theorem's axioms, and show that the new NodeMeta evaluates to exactly the capstone declaration, rung 0, kind proven, with no additional NodeMeta introduced and no pre-existing declaration or proof byte changed.",
+        "Seal the exact metadata-only successor and submit it to a genuinely fresh formal/software referee; after PASS, a distinct adjudicator may complete it creditlessly. The author must not review or adjudicate the amendment.",
+        "Only after creditless completion may the separate FND-LEAN-MIND-BRIDGES integrator add the explicit Foundation.lean import and regenerate generated/registry.yaml and downstream formal/program views under its own scope and review. This work itself must not perform that integration."
+      ],
+      "id": "LMFORMAL-0019",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:U1_GAUGE:CYCLE_EXACTNESS:CAPSTONE_NODEMETA:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Meta.lean",
+        "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean",
+        "Foundation/Rung0_Substrate/GaugeCycleExactness.lean",
+        "Tools/GenViews.lean",
+        "experiments/lm_core/reviews/GAUGE_CYCLE_EXACTNESS_FORMAL_REVIEW_2026-08-13.md",
+        "generated/registry.yaml",
+        "program/events/20260813T090742Z-LM-CORE-RIG-decision-688cc828070d.json",
+        "program/events/20260813T093043Z-LM-CORE-RIG-referee-29443714646c.json",
+        "program/events/20260813T094712Z-LM-CORE-RIG-decision-dbf3331e66a3.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "Any dependency is not complete, the exact source is not within current LM-CORE-RIG scope, or the source no longer matches the frozen 6,121-byte blob and SHA-256 before the append.",
+        "Any byte in the pre-existing source prefix changes, any existing theorem or definition changes, more than one NodeMeta appears in the patch, or the NodeMeta does not point exactly to Foundation.Rung0.finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles.",
+        "The metadata title or paper field exceeds the reviewed finite nonempty complete-directed real-lift scope, or the work touches Foundation.lean, generated outputs, or any path outside the exact write scope.",
+        "Direct compilation, axiom inspection, exact-prefix check, sole-NodeMeta diff check, strict program validation, exact-source sealing, fresh review, or distinct adjudication fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Register the finite exact-real-twist cycle capstone as one kernel node",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/GaugeCycleExactness.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "The shared complete formal-submission causal and durable-authority validator can preserve exact immutable-cutover compatibility by classifying the sealed legacy submission before any provider, model, or other post-cutover binding-dependent check, while retaining the full validator unchanged for every non-legacy submission.",
+        "The unchanged coordination bus can replay all nine immutable legacy formal submissions and return its 42 submitted reservations, while fully resealed cross-work and cross-authority substitutions remain rejected and ordinary negative closures plus a normal post-cutover sealed complete release remain valid."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The repair may special-case LMWORK-0048, any formal work id, operation id, event id, status, provider, model, source path, or request outside the immutable cutover manifest; advance or widen the manifest; or retarget frozen history.",
+        "The repair may remove, bypass, duplicate, or weaken the shared complete formal-submission validator, or permit a fully resealed cross-work, cross-claim, cross-session, cross-execution, cross-packet, cross-authority, cross-context, cross-candidate, request-digest, event-introduction, or Git-ancestry transplant.",
+        "A legacy exemption may apply to any row not among the exact nine immutable cutover event identities, or may excuse malformed, contradictory, or binding-bearing legacy payloads beyond the frozen cutover contract.",
+        "This infrastructure repair is a theorem result, experiment, scientific finding, evidence transition, integration, capability, promotion, or Living Mind rung credit."
+      ],
+      "handoff_requirements": [
+        "Bind LMWORK-0048 candidate a09199162bb985b33dcb451395445b725356625a, source-and-test commit 6aa55254e6bea63c85ebd80e54a697e4d4edd8c2, submission event 20260813T110247Z-LM-CORE-RIG-decision-b11b4edcacbf, FATAL report commit 2e9a52187397ac8acd8ac59eef1d23f32c6a05ab, and referee event 20260813T111257Z-LM-CORE-RIG-referee-64b3c9836f17 introduced at 4fd9eace6f7fadfe34dda4c7b71d1f051a5ecad7 as an immutable predecessor scar; do not rewrite or reinterpret LMWORK-0048.",
+        "Preserve the one shared complete formal-submission causal and durable-authority validator used by repository and coordination-journal replay. Classify an event as an exact immutable legacy cutover submission before provider, model, and every other post-cutover binding-dependent check; exempt exactly the nine sealed manifest rows and no identity outside that manifest.",
+        "Add a regression over an unchanged copy of the real coordination bus that fails under 6aa5525, passes after the repair, returns 42 submitted reservations, and witnesses all nine immutable legacy release operations. Do not replace this with a synthetic or regenerated approximation when the unchanged journal is available.",
+        "Retain fully resealed cross-work and cross-authority rejection, including the LMFORMAL-0012-to-LMFORMAL-0011 transplant and mutations of claim, session, execution, packet, actor, provider, model, authority commit, context, candidate sources, request digest, exact event introduction, and Git ancestry. Preserve ordinary paused, blocked, and failed closures without bindings, forbidden-binding rejection on those negative statuses, and a normal post-cutover sealed complete release.",
+        "Run the focused immutable-cutover and durable-authority matrix, the unchanged coordination-bus replay, all nine legacy operations, complete control-plane tests, strict validation, and generated-view check; submit the exact candidate to a fresh software referee and then a distinct adjudicator. Grant zero theorem, experiment, scientific, evidence, integration, capability, promotion, or rung credit."
+      ],
+      "id": "LMWORK-0049",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:FORMAL_NEGATIVE_RELEASE_BINDING_CONTRACT:V1_3",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.json",
+        "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.schema.json",
+        "experiments/lm_core/reviews/FORMAL_RELEASE_DURABLE_AUTHORITY_REPLAY_SOFTWARE_REVIEW_2026-08-13.md",
+        "experiments/lm_core/reviews/FORMAL_RELEASE_JOURNAL_REPLAY_SOFTWARE_REVIEW_2026-08-13.md",
+        "foundationctl",
+        "program/events/20260813T110247Z-LM-CORE-RIG-decision-b11b4edcacbf.json",
+        "program/events/20260813T110307Z-LM-CORE-RIG-handoff-24534c30b981.json",
+        "program/events/20260813T111257Z-LM-CORE-RIG-referee-64b3c9836f17.json",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "Any one of the nine exact immutable-cutover submissions is rejected, the unchanged coordination bus does not return 42 submitted reservations, or the repair relies on a special case not derived exclusively from the frozen cutover manifest.",
+        "Any provider, model, request, binding, causal, durable-authority, or ancestry check that is defined only for post-cutover payloads executes before exact legacy classification, or any non-legacy submission bypasses the shared full validator.",
+        "Any fully resealed cross-work or cross-authority transplant is accepted, including the closed LMFORMAL-0012-to-LMFORMAL-0011 adversary, or any ordinary negative closure, forbidden-binding negative, or normal sealed complete control regresses.",
+        "The repair changes the immutable cutover, retargets history, alters formal science, Lean, evidence, claims, architecture, adapters, or rungs, or grants any scientific or capability credit.",
+        "Any focused cutover/authority matrix, unchanged-bus regression, nine-row legacy replay, complete control-plane, strict, generated-view, or fresh software review check fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Repair immutable-cutover durable journal replay",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "foundationctl",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ]
     }
   ]
 }
