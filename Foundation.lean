@@ -59,6 +59,7 @@ import Foundation.Rung0_Substrate.AddressedBank
 import Foundation.Rung0_Substrate.GduPrecondition
 import Foundation.Rung0_Substrate.BondQuadrature
 import Foundation.Rung0_Substrate.GaugeRooting
+import Foundation.Rung0_Substrate.GaugeCycleExactness
 import Foundation.Rung0_Substrate.MotherPrimitive
 import Foundation.Upstream.SphereGradient
 import Foundation.Upstream.QuaternionSU2
