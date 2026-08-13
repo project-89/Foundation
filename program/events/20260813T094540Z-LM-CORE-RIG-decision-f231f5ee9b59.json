@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T09:45:40.021896Z",
+  "branch": "codex/lmformal-0016-adjudicate-2026-08-13",
+  "commit": "cf32ef2d720f19f60526053c10bc507c715ffe4a",
+  "content_sha256": "f231f5ee9b595a69cf5ec44ea56ee11b9ae0434083c896dadc00ba4410159063",
+  "id": "20260813T094540Z-LM-CORE-RIG-decision-f231f5ee9b59",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh exact-submission software review PASS binds LMFORMAL-0016 source 8794bfb, exact submission event and context, reports zero punches, and accepts only the supplied-scalar memory-conditioned bounded-orbit positive control. No learned memory, lattice, recurrence, stability, energy, empirical, integration, capability, promotion, rung, or dependent-activation credit is granted.",
+    "review_event_content_sha256": "269b8c385a7ae4488780e5f6de343160f176dd82fc0ca41f2d6fbedec6424702",
+    "review_event_id": "20260813T093204Z-LM-CORE-RIG-referee-269b8c385a7a",
+    "reviewed_commit": "357824c026db5183a68295267ce1e8e6aaaa2cba",
+    "reviewed_tree": "c1a9b86622332a6e1bfcfef547b86c811defa838",
+    "role": "adjudicator",
+    "session": "20260813T094518Z-fresh-lm-core-evidence-adjudicator-b71072d9",
+    "submission_event_id": "20260813T091644Z-LM-CORE-RIG-decision-dae3f517c418",
+    "verdict": "PASS",
+    "work_id": "LMFORMAL-0016"
+  },
+  "schema_version": 1
+}
