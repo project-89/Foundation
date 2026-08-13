@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T23:20:54.567431Z",
+  "branch": "codex/lmwork-0052-register-2026-08-13",
+  "commit": "764d8f8a5efc59ab1e8ea59a74c7d71bfab57fb8",
+  "content_sha256": "0e058394e0f901995baad00a6cea2ba3879e0acdfd6c77a5c49748c6197f881d",
+  "id": "20260813T232054Z-LM-CORE-RIG-handoff-0e058394e0f9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh design author performs measurement and invariant-to-incident audit only; no semantic weakening or implementation."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T231131Z-codex-sol-727f29a5",
+    "status": "complete",
+    "summary": "Registered creditless LMWORK-0052 on exact clean main d38f0e8 after full convergence and release gates passed.",
+    "validation": [
+      "strict PASS; exact 23-field row digest 1642de0387561bb4ea21ca4430be11994d3b6f76a129c8161a66aa13f28f6b74; no generated render requested"
+    ]
+  },
+  "schema_version": 1
+}
