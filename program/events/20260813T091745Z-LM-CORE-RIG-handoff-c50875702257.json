@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T09:17:45.429028Z",
+  "branch": "codex/lmformal-0016-memory-orbit-2026-08-13",
+  "commit": "95b0ec237026086400653c725778383cfdac895a",
+  "content_sha256": "c508757022574f1029983097e4182bde0550e0b8193ce345d2b2d629cdc3abac",
+  "id": "20260813T091745Z-LM-CORE-RIG-handoff-c50875702257",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely fresh formal referee must review exact submission tip 95b0ec2; author must not self-review or adjudicate."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T090906Z-codex-sol-2f52a040",
+    "status": "complete",
+    "summary": "LMFORMAL-0016 author/submission complete. Source commit 8794bfbd0dda07674d7cf0cacaea0933f32202c4 proves the exact memory-conditioned orbit/drive, ODE derivative, unit bound, supplied-coordinate invariant, zero/nonzero iff, generic common-phase velocity distinction, and identity-frequency m=1 versus m=2 witness. Submission commit 95b0ec2 binds request 9ecc762eed4efe6e485d3de6348e8ec8d9b4471c1706621d767d626a053a8f15 and grants no credit.",
+    "validation": [
+      "Direct lean compile PASS.",
+      "Module build PASS: 8494/8494 jobs.",
+      "Seven declared theorem outputs use only propext, Classical.choice, Quot.sound.",
+      "Hostile constant-frequency, wrong-time-scale, removed-nonzero-premise, and nonzero-memory-velocity mutations all fail.",
+      "foundationctl check --strict PASS at 878 events after submission commit."
+    ]
+  },
+  "schema_version": 1
+}
