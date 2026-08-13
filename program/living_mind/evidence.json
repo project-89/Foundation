@@ -6007,6 +6007,58 @@
         "The result review independently checks custody, sealed inventory and outcome precedence; it is not an independent rerun or scientific replication.",
         "No claim, packet, capability, rung, integration or independent-validation credit is granted."
       ]
+    },
+    {
+      "id": "LMEV-0069",
+      "title": "Retention write instrument-sensitivity qualification preregistered before any dose is run",
+      "statement": "A read-only diagnostic over the committed inputs module measured the realized bounded sparse Hebbian write at about three percent of the background coupling Frobenius norm while the design's own write-fraction budget permitted twenty-five percent; the binding constraint was the per-entry cap and, on one seed, the non-negativity floor, and the write is exactly symmetric. This preregistration asks the instrument question that the original review chain never asked: could that detector have seen a signal at all. It sweeps write amplitude with an over-budget positive control that must fire, and precommits an outcome in which the original null carries no information about the substrate. No experiment has run and no earlier result is re-scored.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "not_applicable",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "ef61719f08296471993f2ce0980319e67d9f61da",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_SENSITIVITY_PREREG_V1.md",
+          "git_blob_oid": "a591733efa6cf62134d71f64a2c2a9a37d936ae0",
+          "sha256": "7bffbe8ed89dcdbcd756638e52b8f60454cd658d412bd2a0da9450fe2117f8ca",
+          "bytes": 6657,
+          "role": "preregistration"
+        }
+      ],
+      "relations": [],
+      "limitations": [
+        "Instrument qualification only: measuring a detector's resolution is not evidence that the substrate retains, and RETENTION cannot be promoted by this experiment.",
+        "WRITE_SIGNAL_ABSENT is not re-scored and stands at its reviewed scope.",
+        "The diagnostic behind section 1 is a deterministic REGENERATION from the committed inputs module at the seeds named in the sealed replay receipts; the sealed matrices themselves lived in a temporary directory that no longer exists and were not read.",
+        "Measuring a small write amplitude does not prove amplitude caused the null.",
+        "Build and execution belong to the builder role, not the author."
+      ]
     }
   ]
 }
