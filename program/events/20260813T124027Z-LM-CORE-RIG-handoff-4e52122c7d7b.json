@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T12:40:27.370024Z",
+  "branch": "codex/lmformal-0018-gain-power-2026-08-13",
+  "commit": "de6168d096b7689f0999ad4477324cf7e417bf02",
+  "content_sha256": "4e52122c7d7bf3ff110925dfb85f98a3f64928f4b54ca4049ec418eb1bd4bb44",
+  "id": "20260813T124027Z-LM-CORE-RIG-handoff-4e52122c7d7b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh formal referee reviews exact submission descendant de6168d and attacks the registered mutations and scope; a distinct adjudicator decides disposition. Integrator merges only reviewed/adjudicated descendants."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T122518Z-codex-sol-aa5840dd",
+    "status": "complete",
+    "summary": "LMFORMAL-0018 author/submission complete. Source-only 4fc7450615a1c497e2593d1b4a6bef9b18e8c67b (tree 4d9efd4f3102bcb4d31cc84d06883b3b9d1dc74a), NonreciprocalFlow blob 250f793faf58f56e3a22429537c1f4f3df8b7d5a, SHA-256 030c004bae375f70f9b79884bbb649245f35f61161fed35149d783d45ea5efd6, 36113 bytes. Twelve theorem outputs and twelve NodeMeta records. Direct compile PASS; module build PASS 8498/8498; all outputs blessed-three; no sorry. Hostile harness PASS for whole-field scaling, residual sign, full-gradient coefficient, reversed inequality, zero division, and negative-power arbitrary-gain/positive-denominator misuse. Exact formal request 74d893e57ba37068796dd6dc3a1a2dce99a3a5be0e12cc8d73ce6da2983a7622; submission event 20260813T123921Z-LM-CORE-RIG-decision-794a71ff7ccd; submitted creditless. No global controller, sustained dynamics, integration, capability, or promotion claim.",
+    "validation": [
+      "lake env lean Foundation/Rung0_Substrate/NonreciprocalFlow.lean PASS; lake build Foundation.Rung0_Substrate.NonreciprocalFlow PASS 8498/8498; /tmp/LMFORMAL0018Hostile.lean PASS; /tmp/LMFORMAL0018Axioms.lean blessed-three for 12 outputs; foundationctl check --strict PASS at 929 events."
+    ]
+  },
+  "schema_version": 1
+}
