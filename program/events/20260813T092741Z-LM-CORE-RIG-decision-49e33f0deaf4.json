@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T09:27:41.814758Z",
+  "branch": "codex/lmwork-0046-formal-release-2026-08-13",
+  "commit": "e4809a196274fc238f6a534d8caee7a32fa5dfe8",
+  "content_sha256": "49e33f0deaf4c4a08978bfa1f1e245fd8a0847161f993332f0fd792e1ae08cff",
+  "id": "20260813T092741Z-LM-CORE-RIG-decision-49e33f0deaf4",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "e4809a196274fc238f6a534d8caee7a32fa5dfe8",
+    "claim_id": "20260813T092658Z-LMWORK-0046-c147fe63",
+    "context_sha256": "621318620c6008609a06c26d17c964905132f7afe22288e304cfe89fb15ed0ab",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmwork-0046-formal-release-v2",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T091813Z-codex-sol-de909791",
+    "summary": "Implemented one total formal-release classifier shared by producer preflight and strict replay/census. Candidate submissions alone enter the formal binding census; paused, blocked, and failed formal releases require no binding and reject any binding/request. Added total-table, mismatch, cutover, positive, negative round-trip, and ordinary journaled blocked-formal tests. Seven focused hostile tests and strict validation pass; the complete 162-test control-plane run exposes only inherited stale generated-view/map failures already reproduced on unmodified base.",
+    "work_id": "LMWORK-0046",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
