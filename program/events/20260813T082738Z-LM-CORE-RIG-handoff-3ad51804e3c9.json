@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T08:27:38.916823Z",
+  "branch": "codex/lmwork-0044-submit-2026-08-13",
+  "commit": "9cd99930a3fcb839a251a9622f541d4ac83cc359",
+  "content_sha256": "3ad51804e3c96e7c76a32785d933eb7df151d8a4c585e4d7b8030e8dfe6d8085",
+  "id": "20260813T082738Z-LM-CORE-RIG-handoff-3ad51804e3c9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely fresh LM-CORE-RIG software referee reviews the exact submitted candidate, followed by a distinct adjudicator. Do not register dependent formal rows before LMWORK-0044 is adjudicated complete."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T082614Z-codex-sol-b082d26a",
+    "status": "complete",
+    "summary": "LMWORK-0044 packet-only source and creditless submission are complete. Source 101c4ad, submission event 20260813T082728Z-LM-CORE-RIG-decision-e1fcdf712a0b. Prospective LMFORMAL-0015/0016/0017 validate but remain unregistered. No self-review or adjudication.",
+    "validation": [
+      "Exact one-field packet semantic delta: write_scope equals prior list plus four specified paths; all other decoded fields equal; prospective successor validation zero errors; strict check PASS before submission; credit false."
+    ]
+  },
+  "schema_version": 1
+}
