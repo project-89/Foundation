@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T16:50:32.248638Z",
+  "branch": "codex/lmwork-0045-adjudicate-2026-08-13",
+  "commit": "8eb044393dee8dccf31664a7accc28ef3c50663f",
+  "content_sha256": "4878d5c5d91172906ff65964eb1df3b8f7adc6bddede1626284811c58a9d98f9",
+  "id": "20260813T165032Z-LM-CORE-RIG-handoff-4878d5c5d911",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Merge this exact adjudication descendant into overnight convergence. Register any v1.2 authoring scope separately before a fresh successor author session; retain the v1.1 FATAL and all no-build/no-run/no-credit boundaries."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T164850Z-fresh-lm-core-evidence-adjudicator-a00992ce",
+    "status": "complete",
+    "summary": "Distinct packet-assigned adjudicator accepted exact work-bound PASS event 20260813T164403Z-LM-CORE-RIG-referee-43702a0629be and moved LMWORK-0045 from submitted to complete creditlessly. Decision event 20260813T164929Z-LM-CORE-RIG-decision-11a3ad2e227b is committed at 8eb0443. No dependents activated; no preregistration, source, packet, generated view, scientific evidence, experiment, validation, integration, capability, promotion, RETENTION, or rung credit changed.",
+    "validation": [
+      "foundationctl check --strict PASS at 30 claims, 19 packets, 959 events, 18 organs, and 320 Lean nodes; git diff --check 840a993..8eb0443 PASS; exact source one-leaf packet diff, terminal Fable receipt sha256, role separation, protected blobs, review report sha256/tree, and zero registered dependents independently verified."
+    ]
+  },
+  "schema_version": 1
+}
