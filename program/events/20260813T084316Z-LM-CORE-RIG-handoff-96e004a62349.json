@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T08:43:16.303490Z",
+  "branch": "codex/lmwork-0044-adjudicate-exact-2026-08-13",
+  "commit": "8a8ac55587181ff02eb4f0266d7c92c5afbcfa00",
+  "content_sha256": "96e004a623491722f0bbdcb3dd77e3fe4a9737dd81fc7706514870205d56008c",
+  "id": "20260813T084316Z-LM-CORE-RIG-handoff-96e004a62349",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A coordinator may merge this exact descendant and separately register eligible formal children; this adjudicator registers or activates none."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T084204Z-fresh-lm-core-evidence-adjudicator-a6b0edb8",
+    "status": "complete",
+    "summary": "Distinct exact adjudication accepted PASS event 20260813T083503Z-LM-CORE-RIG-referee-1fefcaa35b1a and moved LMWORK-0044 submitted to complete creditlessly. Exact report SHA, work-registry SHA, source tree, and submission/review ancestry matched; no dependent activated and no theorem, experiment, science, evidence, integration, capability, promotion, packet, or rung credit granted.",
+    "validation": [
+      "foundationctl check --strict PASS at 30 claims / 19 packets / 867 events / 18 organs / 292 Lean nodes; git diff --check PASS; decision event 20260813T084236Z-LM-CORE-RIG-decision-08e7cd558f41; adjudication commit 8a8ac55587181ff02eb4f0266d7c92c5afbcfa00."
+    ]
+  },
+  "schema_version": 1
+}
