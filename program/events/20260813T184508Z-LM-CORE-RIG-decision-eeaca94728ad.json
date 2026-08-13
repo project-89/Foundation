@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T18:45:08.867425Z",
+  "branch": "codex/lmwork-0051-implement-2026-08-13",
+  "commit": "965c101557248bc4c0453c12a4764c3dc6a28e66",
+  "content_sha256": "eeaca94728ad649d11fa6bcadfe39b5bcaed2e790b600475238c8d913e21aeb3",
+  "id": "20260813T184508Z-LM-CORE-RIG-decision-eeaca94728ad",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "965c101557248bc4c0453c12a4764c3dc6a28e66",
+    "claim_id": "20260813T184445Z-LMWORK-0051-dc797774",
+    "context_sha256": "0d1057c11b35219729b0fac5d80a0cd799f06ca211544e464a6d5884ee87c7ee",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmwork-0051-codex-sol-20260813t1837z",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T174352Z-codex-sol-7f34be27",
+    "summary": "Implemented one total work-review classifier across producer, durable replay, adjudication producer/consumer; added fail-closed under-lock referee revalidation and comprehensive kind/role/resource/binding/TOCTOU tests. py_compile PASS; focused 12/12 PASS; strict PASS 30/19/967/18/320. Full unit 178 tests exposed only inherited dirty-source, active LMWORK-0050 coordination, and stale generated/formal-map failures; no repair regression. Static hostile audit PASS.",
+    "work_id": "LMWORK-0051",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
