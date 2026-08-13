@@ -6050,6 +6050,99 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "After LMWORK-0045 is durably complete with a PASS review and the LM-CORE-RIG packet author is exactly codex-retention-sensitivity-v12-author, the exact frozen RETENTION write-sensitivity v1.2 preregistration may be committed alone and then bound by the separate creditless protocol record LMEV-0071.",
+        "The v1.2 protocol asks only whether the frozen RETENTION_WRITE_READ_LOCALIZE_1 energy detector can satisfy its complete inherited signal predicate along one frozen normalized Hebbian write ray under the precommitted qualification, control, scoring, custody, and outcome laws; it cannot re-score WRITE_SIGNAL_ABSENT or promote RETENTION.",
+        "One read-only no-authority preflight attacked the 550-line draft SHA-256 94d61b12c593685f4d3e4fe069908f3a5dc67a895335bde1c20c21dc7223fb26 and produced content-addressed report SHA-256 772a2f13ad9ef25189fe64eba6bff621da6efbc85aecc151b4c8d37c8d7ea952; the report is design provenance only, is non-authoritative, replaces no durable review, and authorizes no build or run."
+      ],
+      "allowed_command_ids": [],
+      "claim_roles": [
+        "author"
+      ],
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0045"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-RETENTION-CRITICAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0068",
+          "LMEV-0069",
+          "LMEV-0070"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ]
+      },
+      "forbidden_claims": [
+        "This work may not create or alter a v1.2 runner, implementation, manifest, qualification, output root, pilot, seed execution, result, scientific number, registered science command, build authorization, or experimental credit.",
+        "The v1, v1.1, LMEV-0069, LMEV-0070, durable FATAL report, durable FATAL event, or the preflight account may be rewritten, promoted, treated as a result, or cited as closing the required fresh post-commit preregistration review.",
+        "The frozen cohorts, dose sets, fixed-ray operator, physical-boundary law, complete detector predicate, candidate-assisted realized-increment diagnostic, exact D0 replay, execution matrix, outcome precedence, custody gates, or scope firewall may be tuned or left for a builder to choose.",
+        "LMEV-0071 may grant claim, packet, capability, rung, authority, integration, independent-validation, demonstration, build, run, or RETENTION credit; re-score WRITE_SIGNAL_ABSENT; or bind any unexecuted result.",
+        "The preregistration and its paired evidence record may enter in one commit, the preregistration commit may contain any other path, or a runner or number may precede the preregistration in Git ancestry."
+      ],
+      "handoff_requirements": [
+        "Before authoring, verify LMWORK-0045 is complete, its fresh software review is PASS, its adjudication is durable, the current LM-CORE-RIG roles.author is exactly codex-retention-sensitivity-v12-author, and no incompatible active session or path reservation exists.",
+        "Bind and preserve byte-unchanged sensitivity v1 at ef61719f08296471993f2ce0980319e67d9f61da, the ledger containing LMEV-0069 at c6e39848c707b98d6ef8128ac6d1c2436c7db083, sensitivity v1.1 at fe62bb2aebdd1b3abfde33afe39df83172cc5b87, the ledger containing LMEV-0070 at 7a37b71ee957d9b4954112fc85a4734a0f2512ef, the FATAL report at f108a79a3f6e76e459534f40f10d7677d10c3e5e, and its event introduced at deeaac5ef9d04a83b79e064e71ef30fa2670105b; reject any identity drift.",
+        "Copy exactly the 557-line, 30088-byte preregistration payload with SHA-256 d6815b62966926e861d9b18af5641579b11209f4934476676668e34548f30711 to experiments/lm_core/dev/RETENTION_WRITE_SENSITIVITY_PREREG_V1_2.md and commit exactly that one path before any v1.2 implementation, command, qualification, pilot, execution, or number exists.",
+        "In the immediate child commit, append exactly the sorted creditless protocol record LMEV-0071 with source role preregistration_amendment bound to the exact v1.2 artifact commit, Git blob, SHA-256, and byte count; relate it by corrects to LMEV-0070; preserve demonstrated=not_demonstrated, reviewed=not_reviewed, independently_validated=not_independently_validated, integrated=not_integrated, and every credit field false.",
+        "Submit only the exact preregistration-plus-creditless-record descendant for a genuinely fresh FATAL-capable work-bound preregistration review and distinct adjudication. On FATAL, author v1.3 by a new work item and new commit; never edit v1.2 in place."
+      ],
+      "id": "LMWORK-0050",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-RETENTION",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "RETENTION:STATIC_K:WRITE_DETECTOR_SENSITIVITY:PREREG_V1_2",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/adapters/retention_inputs.py",
+        "experiments/lm_core/adapters/retention_write_read_localize.py",
+        "experiments/lm_core/adapters/retention_write_read_localize_runner.py",
+        "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_BUILT_REVIEW.json",
+        "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_MANIFEST.json",
+        "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_PREREG.md",
+        "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_QUALIFICATION.json",
+        "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT.json",
+        "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT_REVIEW.json",
+        "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_V1_1_AMENDMENT.md",
+        "experiments/lm_core/dev/RETENTION_WRITE_SENSITIVITY_PREREG_V1.md",
+        "experiments/lm_core/dev/RETENTION_WRITE_SENSITIVITY_PREREG_V1_1.md",
+        "experiments/lm_core/reviews/RETENTION_WRITE_SENSITIVITY_V1_1_PREREG_REVIEW_2026-08-13.md",
+        "program/events/20260813T080313Z-LM-CORE-RIG-referee-175b0515413d.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "LMWORK-0045 is absent, not complete, lacks a durable fresh PASS review and adjudication, or the packet author postimage is not exactly codex-retention-sensitivity-v12-author.",
+        "Any predecessor commit, path, blob, SHA-256, byte count, ledger state, FATAL verdict, FATAL event, reviewed-draft identity, or preflight-report identity differs from the frozen bindings.",
+        "LMWORK-0050, LMEV-0071, or experiments/lm_core/dev/RETENTION_WRITE_SENSITIVITY_PREREG_V1_2.md collides on any Foundation ref, dangling commit, active reservation, registered work item, evidence record, or tracked path.",
+        "The exact final payload differs from SHA-256 d6815b62966926e861d9b18af5641579b11209f4934476676668e34548f30711 and 30088 bytes, its scientific body differs from the preflight-attacked draft outside the declared status/provenance transform, or any builder judgment remains.",
+        "The artifact commit changes more than the v1.2 preregistration path, the paired evidence commit is not its strict child or is not exactly creditless, any implementation or number enters before fresh review, or strict validation fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-RETENTION",
+        "LMRUNG-RETENTION-1"
+      ],
+      "title": "Author and ledger-bind RETENTION write-sensitivity preregistration v1.2",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/dev/RETENTION_WRITE_SENSITIVITY_PREREG_V1_2.md",
+        "program/events",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
