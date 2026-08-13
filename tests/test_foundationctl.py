@@ -2322,6 +2322,42 @@ class ProgramValidationTests(unittest.TestCase):
             ):
                 self.assertEqual(CTL.submitted_work_reservations(home), [])
 
+    def test_reservation_disposition_rejects_impossible_session_terminal_times(self):
+        mutations = (
+            (
+                "expired",
+                "2026-08-12T01:59:59Z",
+                "expired session observation precedes expiry",
+            ),
+            (
+                "complete",
+                "2026-08-12T02:00:01Z",
+                "terminal session exceeds its lease",
+            ),
+        )
+        for status, ended_at, expected in mutations:
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as tmp_text:
+                home = Path(tmp_text)
+                _path, _operation, registry, work, *_ = (
+                    self._write_release_reservation_operation(home)
+                )
+                source = CTL._validated_release_work_reservations(home)[0]
+                authority_bytes, session_path = (
+                    self._write_reservation_disposition_operation(
+                        home, registry, work, source
+                    )
+                )
+                session = CTL.read_json(session_path)
+                session["status"] = status
+                session["ended_at"] = ended_at
+                session_path.write_text(CTL.stable_json(session), encoding="utf-8")
+                with mock.patch.object(
+                    CTL,
+                    "committed_file_bytes",
+                    side_effect=self._disposition_committed_bytes(authority_bytes),
+                ), self.assertRaisesRegex(CTL.ProgramError, expected):
+                    CTL.submitted_work_reservations(home)
+
     def test_reservation_disposition_rejects_missing_or_wrong_role_session(self):
         for mutation in ("missing", "wrong-role"):
             with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as tmp_text:
@@ -6817,10 +6853,25 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
                     next_source,
                 )
 
-    def test_formal_projection_is_identical_across_existing_test_and_seal_descendants(self):
+    def test_formal_projection_is_identical_across_pinned_generated_only_descendants(self):
         _errors, _warnings, context = CTL.validate_program(strict=True)
-        head = CTL.run_git("rev-parse", "HEAD")
-        parent = CTL.run_git("rev-parse", "HEAD^")
+        parent = "9079404602c4262a8cc50ea410d44a7e524b3b94"
+        head = "8a81ce30d569336ba4ad028a7d169667b11a8ac9"
+        changed_paths = set(
+            CTL.run_git("diff", "--name-only", parent, head).splitlines()
+        )
+        self.assertEqual(
+            changed_paths,
+            {
+                "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+                "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+                "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+                "generated/living_mind_inventory.json",
+                "generated/living_mind_status.md",
+                "generated/program_graph.json",
+                "generated/program_status.md",
+            },
+        )
         self.assertEqual(
             CTL.formal_frontier_source_snapshot_commit(head),
             CTL.formal_frontier_source_snapshot_commit(parent),
@@ -6853,11 +6904,7 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
         context["events"] = {
             event_id: event
             for event_id, event in context["events"].items()
-            if not (
-                event.get("payload", {}).get("work_id") == work["id"]
-                and event.get("payload", {}).get("decision")
-                == "submit_living_mind_work"
-            )
+            if "formal_submission" not in event.get("payload", {})
         }
         context_sha256 = "a" * 64
         authority, request_profile, _profile = CTL.formal_candidate_authority_at_commit(head)
@@ -6933,6 +6980,30 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             },
         }
         return context, registry, event
+
+    def test_historical_submission_fixture_excludes_all_later_real_submissions(self):
+        errors, warnings, live_context = CTL.validate_program(strict=True)
+        self.assertEqual((errors, warnings), ([], []))
+        real_submission_ids = {
+            event_id
+            for event_id, event in live_context["events"].items()
+            if "formal_submission" in event.get("payload", {})
+        }
+        self.assertGreaterEqual(len(real_submission_ids), 2)
+
+        context, registry, event = self.durable_submission_fixture()
+        self.assertFalse(
+            any(
+                "formal_submission" in existing.get("payload", {})
+                for existing in context["events"].values()
+            )
+        )
+        self.assertEqual(
+            self.validate_formal_submissions(
+                {**context["events"], event["id"]: event}, registry
+            ),
+            [],
+        )
 
     @staticmethod
     def validate_formal_submissions(events, registry):

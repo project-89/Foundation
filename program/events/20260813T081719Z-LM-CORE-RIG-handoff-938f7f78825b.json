@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T08:17:19.278282Z",
+  "branch": "codex/formal-test-convergence-2026-08-13",
+  "commit": "3e2bf0599873cf3c7be7d9a75fd060dc3949e713",
+  "content_sha256": "938f7f78825b01845519613185668df44b78ec12012a5324166600fd030c8b85",
+  "id": "20260813T081719Z-LM-CORE-RIG-handoff-938f7f78825b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Convergence integrator may true-merge this exact handoff descendant, then settle generated views/formal map and run the full suite at the integration tip."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T081605Z-fresh-lm-core-software-referee-5fcdde3f",
+    "status": "complete",
+    "summary": "Fresh software PASS for the exact formal-test isolation candidate: source 981d0d8 and handoff 9a16d43 are bound by report 1e51cfe and this PASS event. No production, Lean, science, registry, evidence, generated, or credit mutation.",
+    "validation": [
+      "Independent 6/6 focused tests PASS in 28.907s; exact parent-to-source path set is tests/test_foundationctl.py; git diff --check clean; known generated staleness remains separately scoped to convergence."
+    ]
+  },
+  "schema_version": 1
+}
