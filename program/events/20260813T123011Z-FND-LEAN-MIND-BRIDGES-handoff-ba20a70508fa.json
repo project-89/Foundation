@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T12:30:11.345039Z",
+  "branch": "codex/lmformal-0019-kernel-integration-2026-08-13",
+  "commit": "ffed73e7ecb2686e5c80d76b56a18fc726862cbe",
+  "content_sha256": "ba20a70508faa03dbeeb2dd2256154d57a4438556df1d874520a5d72317455c7",
+  "id": "20260813T123011Z-FND-LEAN-MIND-BRIDGES-handoff-ba20a70508fa",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Convergence owner may ancestry-merge this exact integration branch; retain the two source/generated commits and this handoff event. Final all-lane convergence may rerender other generated views separately."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T121652Z-codex-sol-5a29fe86",
+    "status": "complete",
+    "summary": "Integrated exactly one umbrella import for Foundation.Rung0_Substrate.GaugeCycleExactness on the completed LMFORMAL-0019 convergence descendant. Foundation.lean was committed alone at c2a8cf9; generated/registry.yaml was regenerated from the compiled environment and committed alone at ffed73e. Registry changed exactly 292 to 302: three LMFORMAL-0014 nodes, six LMFORMAL-0016 nodes, one LMFORMAL-0019 node; zero old-node removals or metadata mutations; 301 proven plus one assumed; blessed-three axiom basis and no sorry. No formal map, other generated view, claim, science, capability, credit, or main mutation.",
+    "validation": [
+      "lake build PASS (8569 jobs)",
+      "lake exe gen_views PASS (302 nodes; proven basis allowlisted; no sorry; rung-clean)",
+      "./foundationctl check --strict PASS (30 claims, 19 packets, 924 events before handoff, 18 organs, 302 Lean nodes)"
+    ]
+  },
+  "schema_version": 1
+}
