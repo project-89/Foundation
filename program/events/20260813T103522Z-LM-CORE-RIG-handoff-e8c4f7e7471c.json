@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T10:35:22.948231Z",
+  "branch": "codex/lmwork-0047-adjudicate-2026-08-13",
+  "commit": "986b3f983ef8a7fa2952fe625ec0c9b2e5231b39",
+  "content_sha256": "e8c4f7e7471c52ffc238c28c48fa646ca9be5ce15e7ab6d492e00b6dbd979dd6",
+  "id": "20260813T103522Z-LM-CORE-RIG-handoff-e8c4f7e7471c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Register a separately versioned repair that makes coordination-journal reservation replay validate exact durable request identity, authority, candidate projection/source, and event causality using the shared fail-closed policy; add real-bus fully resealed cross-work and cross-authority substitutions, preserve closed forbidden-binding and complete-formal controls, then obtain fresh software review and distinct adjudication."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T103422Z-fresh-lm-core-evidence-adjudicator-bf7a002c",
+    "status": "complete",
+    "summary": "Adjudicated exact LMWORK-0047 FATAL review event 20260813T103136Z-LM-CORE-RIG-referee-979d857147ae. Machine transition submitted to blocked, credit false, no dependents activated; decision event 20260813T103443Z-LM-CORE-RIG-decision-f125194ab720. Candidate, report, source, tests, formal science, generated views, packets, and credit were not changed.",
+    "validation": [
+      "Candidate 88d66d2, report 6773e65, review-event intro 7a79f98, submission event, report bytes, verdict, and ancestry matched; adjudication accepted the exact FATAL event; foundationctl check --strict passed before handoff."
+    ]
+  },
+  "schema_version": 1
+}

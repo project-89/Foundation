@@ -10280,6 +10280,11 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
         )
     reservations: list[dict[str, Any]] = []
     registry_path = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+    cutover = read_json(LM_FORMAL_CUTOVER_PATH)
+    legacy_formal_submissions = {
+        (row["event_id"], row["content_sha256"], row["work_id"])
+        for row in cutover["legacy_submission_events"]
+    }
     for path in sorted(operations.glob("*.json")):
         if path.is_symlink() or not path.is_file():
             raise ProgramError(
@@ -10683,6 +10688,25 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
         ):
             raise ProgramError(
                 f"coordination bus corruption: release journal bindings disagree {path}"
+            )
+        legacy_bindingless_submission = (
+            (event.get("id"), event.get("content_sha256"), work_id)
+            in legacy_formal_submissions
+            and "formal_submission" not in payload
+        )
+        formal_binding_errors = (
+            []
+            if legacy_bindingless_submission
+            else formal_release_event_binding_errors(
+                event,
+                pre_work,
+                f"coordination release journal {path}",
+            )
+        )
+        if formal_binding_errors:
+            raise ProgramError(
+                "coordination bus corruption: formal release binding failed "
+                f"{path}: {' | '.join(formal_binding_errors)}"
             )
         if queue_state == "submitted":
             reservations.append({
