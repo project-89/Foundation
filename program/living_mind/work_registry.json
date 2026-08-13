@@ -5931,6 +5931,125 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "Define one explicit finite product state whose coupling coordinates are genuinely different invariant-carrying types: ReciprocalMemory n is the symmetric coupling-vector subspace and DirectedCurrent n is the antisymmetric coupling-vector subspace. Constructors visibly map raw matrices through couplingVec (symPart Kmemory) and couplingVec (antisymPart Kcurrent), and exchanging the two coordinates is ill-typed.",
+        "For that typed state, the phase-only field reads the stored DirectedCurrent coordinate into phase velocity and has definitionally zero ReciprocalMemory and DirectedCurrent velocities. A phase path satisfying the explicit stored-current HasDerivAt premise lifts to one full typed path; the matrix-constructor corollary reduces exactly to directNonreciprocalFlow (antisymPart Kcurrent). On this explicit supplied-coordinate positive-control lift only, the complete ReciprocalMemory value is definitionally equal at every pair of times, hence every pure function of that complete supplied coordinate has equal readout.",
+        "A separately defined rank-one update changes only the typed ReciprocalMemory coordinate by a scalar multiple of one typed reciprocal code. The selected prior-code readout changes when the new reciprocal code has nonzero overlap with the prior reciprocal code and the reciprocal-code encoding is nonzero, by plastic_write_displaces. This detects exactly that premised reciprocal-code write class and not arbitrary or orthogonal writes."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMWORK-0044",
+        "LMFORMAL-0007",
+        "LMFORMAL-0016"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-RETENTION-CRITICAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym",
+            "justification": "The completed LMFORMAL-0007 split supplies the exact antisymmetric residual phase field. The new product field may use that residual only as phase velocity and must not turn it into a reciprocal-memory write.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.memoryConditionedOrbit_hasDerivAt",
+            "justification": "The completed LMFORMAL-0016 positive control is the predecessor for pairing a supplied protected coordinate with zero coordinate velocity. It authorizes only an explicit constructed lift, not a theorem that pointwise zero velocity makes every arbitrary solution globally constant.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.plastic_write_displaces",
+            "justification": "This existing kernel declaration in Foundation/Rung0_Substrate/RetentionPlasticity.lean supplies exactly the nonvacuous detector for a rank-one write with nonzero code overlap and nonzero reciprocal-code encoding. No retrospective declaration-to-work origin is inferred.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.segregated_escape",
+            "justification": "This existing theorem in Foundation/Rung0_Substrate/RetentionPlasticity.lean is the hostile boundary: a nonzero orthogonal encoding can leave the selected prior readout unchanged. The successor must cite or specialize this theorem rather than manufacture an all-write detector.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "RETENTION",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The theorem family shows an implemented oscillator lattice simultaneously thinks and remembers, or proves learned, retained, useful, persistent, stable, bounded, energetic, routed, or task-relevant memory or current.",
+        "Pointwise zero ReciprocalMemory velocity is promoted to global state constancy for arbitrary solutions. The complete-coordinate equality and pure-readout corollary apply only to the exact constructed trajectory that receives one supplied typed coordinate and reuses it definitionally.",
+        "The supplied coordinate in the constructed positive control is described as learned, retrieved, self-owned, physically retained, or empirical memory evidence. A disconnected pristine external copy, supplied answer, runtime checkpoint, or comparison oracle may not substitute for an in-state carrier in any empirical or architecture claim.",
+        "Every memory write is detected by one readout, an orthogonal write must be detected, a zero-displacement projection proves the complete memory did not change, or nonzero reciprocal-code encoding proves the originating raw matrix Knew is nonzero. segregated_escape explicitly blocks the all-write and orthogonal-write statements.",
+        "The symmetric-memory and antisymmetric-current wrappers are reduced to one interchangeable raw-vector alias, their invariants are hidden in prose, or a hostile swapped-coordinate term elaborates.",
+        "Separation by two typed coupling coordinates proves same-carrier coexistence, consolidation, maintenance, cross-talk resistance, cumulative learning, or any realized organism architecture.",
+        "The result grants BODY, WIRE, RETENTION, integration, capability, promotion, or rung credit.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Create only Foundation/Rung0_Substrate/CurrentMemorySeparation.lean. Define the phase space, symmetric and antisymmetric coupling submodules, distinct ReciprocalMemory and DirectedCurrent subtype wrappers, their invariant-preserving matrix constructors and accessors, the typed product state, phase-only field, explicit supplied-coordinate trajectory, and rank-one reciprocal-memory update once. Import only the accepted nonreciprocal-flow and retention-plasticity context required; do not edit Foundation.lean or any generated view.",
+        "Make phaseOnlyCurrentField read the stored DirectedCurrent value directly and prove from its wrapper invariant that its matrix equals its antisymmetric projection. Prove definitionally zero ReciprocalMemory and DirectedCurrent velocities, the exact HasDerivAt lift from a phase path following the stored current, and a constructor corollary for directNonreciprocalFlow (antisymPart Kcurrent).",
+        "Name the trajectory theorem as an explicit supplied-coordinate positive control. Prove exact complete-memory equality and equality for every pure readout only along that constructed lift; do not claim zero derivative implies arbitrary-solution global constancy.",
+        "Define the plastic update only on the typed ReciprocalMemory field. Derive the overlapping rank-one selected-readout change from plastic_write_displaces with both nonzero overlap and nonzero reciprocal-code encoding visible. Cite or specialize segregated_escape as the orthogonal hostile boundary; do not manufacture an all-write theorem or a duplicate orthogonal witness.",
+        "Compile the exact source directly, seal exact committed bytes and declaration names, report axioms, and preserve hostile checks for swapped wrapper types, nonzero memory velocity, memory-fed phase drive, omitted projections, removed overlap, removed nonzero reciprocal-code encoding, arbitrary-solution constancy, and a false orthogonal-write generalization.",
+        "Submit the exact candidate to a genuinely fresh formal referee and a distinct adjudicator; grant no empirical, runtime, integration, claim, capability, promotion, or rung credit."
+      ],
+      "id": "LMFORMAL-0017",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-RETENTION",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:CURRENT_MEMORY:PROTECTED_PRODUCT_STATE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BoundedNonsettling.lean",
+        "Foundation/Rung0_Substrate/CurrentMemorySeparation.lean",
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+        "generated/registry.yaml",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-RETENTION-CRITICAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "LMFORMAL-0007, LMFORMAL-0016, LMWORK-0042, or LMWORK-0044 is incomplete, or Foundation/Rung0_Substrate/CurrentMemorySeparation.lean is outside exact LM-CORE-RIG packet scope.",
+        "ReciprocalMemory and DirectedCurrent are not distinct subspace-wrapper types carrying their symmetry and antisymmetry invariants, the raw-matrix constructors omit the visible symPart or antisymPart projection, or swapping memory and current does not fail elaboration.",
+        "The phase-only field has nonzero memory or directed-current velocity, reads reciprocal memory into phase velocity, fails to use the stored typed directed coordinate, or the matrix-constructor HasDerivAt bridge does not reduce to the accepted antisymmetric direct field.",
+        "The complete-memory equality or arbitrary pure-readout equality is stated for arbitrary solutions, inferred from zero velocity without the necessary analysis, or reported without naming the exact supplied-coordinate constructed lift as a positive control.",
+        "The write detector remains reportable after removing either the nonzero-overlap or nonzero reciprocal-code encoding premise, is generalized to arbitrary or orthogonal writes, or claims the original raw Knew matrix is nonzero without a separate premise.",
+        "The proof relies on a runtime mechanism, empirical score, supplied answer, or an unregistered declaration rather than the typed state and the explicitly unlinked accepted formal algebra.",
+        "Direct compilation, declared-output sealing, axiom audit, the swapped-coordinate type-failure control, or another load-bearing hostile mutation fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-RETENTION",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Separate typed antisymmetric phase current from typed reciprocal coupling memory and detect only overlapping rank-one reciprocal-code writes",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/CurrentMemorySeparation.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
