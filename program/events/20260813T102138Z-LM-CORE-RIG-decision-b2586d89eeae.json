@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T10:21:38.208032Z",
+  "branch": "codex/lmwork-0047-journal-replay-2026-08-13",
+  "commit": "2d52306b24d20d543af58c7b3f2cdd9e244c6174",
+  "content_sha256": "b2586d89eeaefe5b52ea4d6d6df16aed69475fb4457510878188b07bd1e1dc83",
+  "id": "20260813T102138Z-LM-CORE-RIG-decision-b2586d89eeae",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "2d52306b24d20d543af58c7b3f2cdd9e244c6174",
+    "claim_id": "20260813T102118Z-LMWORK-0047-8ca044b1",
+    "context_sha256": "e143046514b28df10cb7ba0705f58fa0659108a0f5e55437a19ffeae413375e5",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmwork-0047-journal-replay-v1-submit2",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T095550Z-codex-sol-feec172c",
+    "summary": "Creditless infrastructure candidate: coordination release journals now apply the shared formal-release binding policy to the decoded exact event and committed work tuple after full resealing; exact immutable-cutover rows remain bound by event/content/work identity. Real complete and paused/blocked/failed round trips pass; fully resealed forbidden bindings and invalid tuples fail. Focused 4/4, tests.test_foundationctl, py_compile, diff-check, and strict validation pass. Inherited checks disclosed: host LM-CORE-UNIT lacks numpy, two generated views were stale at the registration base, and one integration fixture rejected its intentionally dirty temporary repository.",
+    "work_id": "LMWORK-0047",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
