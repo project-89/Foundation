@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T19:24:09.181127Z",
+  "branch": "codex/overnight-convergence-2026-08-13",
+  "commit": "05f92285f7789a2e2dc889cfc2a04bcb1db1cea1",
+  "content_sha256": "16965612000618a14d4cbcee4f6d09b5615c51248f91613647061e060c87b49c",
+  "id": "20260813T192409Z-LM-CORE-RIG-decision-169656120006",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "05f92285f7789a2e2dc889cfc2a04bcb1db1cea1",
+    "claim_id": "20260813T192336Z-LMWORK-0053-fa86c901",
+    "context_sha256": "949e76d82f4e3d3d1dcfa7ca1643ba73f3628e3d2df7aadeedca6ce0c34bcd0e",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "submit-lmwork-0053-stuart-landau-clr-prereg-v1",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T191845Z-codex-sol-9386b5b3",
+    "summary": "Committed the exact private Stuart–Landau reciprocal-gradient and normalized-CLR proof specification as a one-file preregistration artifact; no Lean source, proof, experiment, generated view, public disclosure, or credit.",
+    "work_id": "LMWORK-0053",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
