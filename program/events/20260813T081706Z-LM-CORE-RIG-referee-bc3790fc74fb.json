@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T08:17:06.604371Z",
+  "branch": "codex/formal-test-convergence-2026-08-13",
+  "commit": "1e51cfeb7e8972ad2c35267801d2af2057ebf428",
+  "content_sha256": "bc3790fc74fb19c8f12be79322db320657baf6ee673767740cabfd06f74a9a13",
+  "id": "20260813T081706Z-LM-CORE-RIG-referee-bc3790fc74fb",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 4901,
+    "independence": "Fresh built-rig referee; no authorship of candidate tests or production control source and no theorem/science adjudication.",
+    "punch_closure_receipt_ids": [],
+    "report": "experiments/lm_core/reviews/FORMAL_TEST_ISOLATION_CONVERGENCE_SOFTWARE_REVIEW_2026-08-13.md",
+    "review_kind": "software",
+    "reviewed_commit": "1e51cfeb7e8972ad2c35267801d2af2057ebf428",
+    "role": "built_rig_referee",
+    "session": "20260813T081605Z-fresh-lm-core-software-referee-5fcdde3f",
+    "sha256": "8fba91d4e9b6af2f74545771359f93fc60df8bd70b125c6d227a1c1ed7d292eb",
+    "summary": "PASS: report-bearing candidate 1e51cfe binds test-only source 981d0d8 and handoff 9a16d43. Historical fixtures remove all real formal_submission events before synthetic injection; immutable generated-only ancestry replaces live HEAD^ assumption; disposition impossible-time mirror added. Credit false.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
