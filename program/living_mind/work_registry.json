@@ -5143,6 +5143,351 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "For a finite nonempty complete-directed site type and a real-lift twist Delta, exactness Delta_ij=chi_i-chi_j is equivalent to antisymmetry together with vanishing oriented triangle sums on every pairwise-distinct triple; a chosen-root construction supplies the explicit normalized potential chi_r(i)=Delta(i,r), and exact twists telescope to zero on every finite closed walk.",
+        "A fixed finite witness with nonzero oriented triangle sum is not exact over the real lift."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMWORK-0044",
+        "LMFORMAL-0012"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0023"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.twistedBondEnergy_exactTwist_eq_shifted_kuramoto",
+            "justification": "The accepted exact-twist energy theorem supplies the exact coboundary notion whose finite cycle criterion must detect.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.bondH_twist_periodic",
+            "justification": "The periodicity theorem marks the boundary between a real-lift exactness criterion and a future modulo-two-pi U(1) holonomy theorem.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The theorem is already a sparse-graph spanning-tree theorem, a modulo-two-pi Circle-valued converse, a runtime gauge detector, or a non-abelian curvature statement.",
+        "Vanishing only one selected cycle, vanishing triangles only on a proper subset of pairwise-distinct triples, omitting antisymmetry, or choosing a root without a nonempty-site premise suffices for exactness.",
+        "Real-lift equality may be silently replaced by equality modulo two pi, or the theorem may identify zero real cycle sum with zero U(1) holonomy without a separately stated bridge.",
+        "The result proves routing, addressing, learning, memory, experimental validity, or any Living Mind capability.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Create only Foundation/Rung0_Substrate/GaugeCycleExactness.lean after LMWORK-0044 completion; prove the exact finite complete-directed real-lift theorem family using pairwise-distinct triangle sums, and do not edit Foundation.lean or generated views.",
+        "Keep the real-lift scope explicit. Record sparse-graph spanning-tree and modulo-two-pi Circle-valued converses as separate future work, not as prose-covered conclusions.",
+        "Compile directly, seal exact source and declarations, report axioms, and preserve hostile mutations for missing antisymmetry, a wrong closing-edge orientation or sign, root normalization, and the explicit non-exact witness.",
+        "Submit to a genuinely fresh formal referee and grant no experiment, runtime, integration, claim, capability, promotion, or rung credit."
+      ],
+      "id": "LMFORMAL-0015",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:U1_GAUGE:CYCLE_EXACTNESS:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BondTwistAlgebra.lean",
+        "Foundation/Rung0_Substrate/GaugeRooting.lean",
+        "Foundation/Rung0_Substrate/GaugeCycleExactness.lean",
+        "docs/ROUTING_SCOUT_GAUGE_2026-07-06.md",
+        "generated/registry.yaml",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "LMWORK-0044 is not complete or the exact new source path is not within current LM-CORE-RIG packet scope.",
+        "The finite real-lift theorem cannot state both directions with exact hypotheses, zero sums on all pairwise-distinct oriented triangles, an explicit normalized root potential, and a closed-walk corollary without importing an unreviewed graph or topology assumption.",
+        "Antisymmetry, the closing-edge orientation or sign in the triangle sum, root normalization, edge reversal, or the non-exact witness fails a hostile mutation.",
+        "The work drifts into sparse graph connectivity, spanning-tree independence, modulo-two-pi classification, or non-abelian holonomy rather than stopping at the registered finite complete-graph real-lift result."
+      ],
+      "target_slots": [
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Prove a finite real-lift cycle criterion for exact U(1) twists",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/GaugeCycleExactness.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "For any explicit frequency law omega : R -> R, the orbit (rotationOrbit (omega(m)*t),m) solves the product ODE whose phase velocity is omega(m) times rotationDrive and whose memory velocity is zero; it is bounded and memory-invariant, and is nonstationary whenever omega(m) is nonzero.",
+        "If omega(m1) differs from omega(m2), the common phase state (1,0) has different phase velocities, so memory is load-bearing for the declared vector field rather than a decorative constant tag; omega=id with m1=1 and m2=2 supplies a concrete satisfiable witness."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMWORK-0044"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-RETENTION-CRITICAL",
+          "LM-THOUGHT-CONTINUOUS"
+        ],
+        "evidence_ids": [
+          "LMEV-0046"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.protectedOrbit_hasDerivAt",
+            "justification": "The existing protected product orbit solves a bounded rotating ODE but its rotation rate does not depend on the protected coordinate.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.protectedOrbit_memory",
+            "justification": "The existing exact memory projection fixes the zero-memory-velocity invariant to preserve.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.rotationDrive_rotationOrbit_ne_zero",
+            "justification": "The existing nonstationarity witness fixes the condition that a memory-selected frequency must be nonzero.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "RETENTION",
+          "THOUGHT"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The protected value was learned, retained by a physical carrier, read by the lattice, or used for task-level thought merely because it parametrizes this constructed positive control.",
+        "The theorem proves an oscillator-lattice orbit, useful computation, recurrence beyond the explicit orbit, energetic sufficiency, or any Living Mind capability.",
+        "Nonstationarity may omit omega(m) != 0, or memory dependence may be claimed without an explicit unequal-frequency witness.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Extend only Foundation/Rung0_Substrate/BoundedNonsettling.lean with the memory-conditioned drive and orbit, exact derivative, unit bound, memory invariance, nonstationarity under omega(m) != 0, a common-phase unequal-frequency theorem, and an identity-frequency m=1 versus m=2 witness.",
+        "Keep the construction a positive-control theorem over a supplied protected scalar; state that it neither learns nor retrieves memory and does not instantiate the Living Mind lattice.",
+        "Compile directly, seal exact source and declarations, report axioms, and preserve hostile mutations for constant omega, wrong time scale, removed nonzero premise, and nonzero memory velocity.",
+        "Submit to a genuinely fresh formal referee and grant no empirical, integration, claim, capability, promotion, or rung credit."
+      ],
+      "id": "LMFORMAL-0016",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-THOUGHT",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:NONSETTLING:MEMORY_CONDITIONED_ORBIT:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BoundedNonsettling.lean",
+        "generated/registry.yaml",
+        "program/claims/LM-RETENTION-CRITICAL.json",
+        "program/claims/LM-THOUGHT-CONTINUOUS.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "LMWORK-0044 is not complete or Foundation/Rung0_Substrate/BoundedNonsettling.lean is outside current packet scope.",
+        "The constructed orbit fails the exact ODE, unit-circle bound, memory projection, or nonzero-velocity theorem under the stated frequency premise.",
+        "Replacing omega(state.memory) by a constant in the declared drive does not break the load-bearing memory-dependence theorem and its concrete identity-frequency witness, or changing the time-scaling sign or factor does not break the ODE proof.",
+        "The work drifts into learned memory, lattice realization, empirical thought, or energy-budget conclusions."
+      ],
+      "target_slots": [
+        "LMADAPTER-RETENTION",
+        "LMADAPTER-THOUGHT"
+      ],
+      "title": "Prove an explicit bounded orbit whose velocity is load-bearingly conditioned on protected memory",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/BoundedNonsettling.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "Only after Foundation session 20260813T065701Z-claude-fable-872de313 is terminal, the LM-CORE-RIG packet author may change exactly from claude-fable to codex-retention-sensitivity-v12-author so a new author can prepare a v1.2 preregistration that addresses the durable FATAL event 20260813T080313Z-LM-CORE-RIG-referee-175b0515413d; this grants no build, run, evidence, retention, capability, promotion, or rung credit."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-RETENTION-CRITICAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0069",
+          "LMEV-0070"
+        ],
+        "formal_context": [],
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This work may not terminate, expire, impersonate, mutate, or otherwise act through the claude-fable session, and terminal status may not be inferred from an idle process, clean worktree, unread inbox, or elapsed wall time before Foundation reports it terminal.",
+        "No packet field other than roles.author may change; builder, executor, referee, adjudicator, integrator, scope, stage, launch freeze, and every scientific byte remain unchanged.",
+        "The role succession approves v1.2, closes the FATAL, authorizes a runner, re-scores WRITE_SIGNAL_ABSENT, promotes RETENTION, or grants any scientific, integration, validation, capability, packet, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Immediately before any claim or packet edit, query foundationctl sessions and preserve a receipt showing session 20260813T065701Z-claude-fable-872de313 terminal; stop rather than force, expire, kill, or impersonate it.",
+        "Change only program/packets/LM-CORE-RIG.json roles.author from claude-fable to codex-retention-sensitivity-v12-author; preserve every other field byte-for-byte apart from deterministic serialization, and do not edit v1, v1.1, LMEV-0069, LMEV-0070, the FATAL report, or its event.",
+        "Submit the exact one-field packet commit to a fresh software referee and a distinct adjudicator before any successor author session begins; grant no build, run, experiment, evidence, independent-validation, integration, capability, promotion, packet, or rung credit.",
+        "After a PASS disposition only, start a fresh exact-scope author session for codex-retention-sensitivity-v12-author to write v1.2 by a new commit; the FATAL requirements F1-F6 remain the governing design boundary."
+      ],
+      "id": "LMWORK-0045",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-RETENTION",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LM_CORE_RIG:RETENTION_SENSITIVITY_AUTHOR_SUCCESSION:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/dev/RETENTION_WRITE_SENSITIVITY_PREREG_V1.md",
+        "experiments/lm_core/dev/RETENTION_WRITE_SENSITIVITY_PREREG_V1_1.md",
+        "experiments/lm_core/reviews/RETENTION_WRITE_SENSITIVITY_V1_1_PREREG_REVIEW_2026-08-13.md",
+        "program/events/20260813T080313Z-LM-CORE-RIG-referee-175b0515413d.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Foundation session 20260813T065701Z-claude-fable-872de313 is not reported terminal by foundationctl at the exact execution context, or any live claude-fable author session still owns LM-CORE-RIG authority.",
+        "LM-CORE-RIG roles.author is not exactly claude-fable before the change, the successor actor is already assigned another incompatible packet role, or a successor author session was started before the reviewed role change.",
+        "The durable v1.1 FATAL report or event is absent, altered, not HEAD-ancestral, or does not retain verdict FATAL with no build, run, credit, or RETENTION promotion.",
+        "The packet diff changes anything other than roles.author from claude-fable to codex-retention-sensitivity-v12-author, or strict validation and fresh software review fail."
+      ],
+      "target_slots": [
+        "LMADAPTER-RETENTION"
+      ],
+      "title": "Authorize exact RETENTION sensitivity author succession after the Fable session terminates",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "One shared total classifier can make the formal-release binding contract explicit: a formalization released as (complete, submitted) requires one valid formal_submission binding; formalization releases as (paused, paused), (blocked, blocked), or (failed, blocked) forbid that binding; every other formal status/queue tuple is invalid.",
+        "The release producer can preflight its exact prospective event with the same classifier and formal-submission validator used by strict replay before any repository or coordination-journal mutation, so a lawful negative formal release is durable without weakening positive formal candidate custody."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The repair may special-case LMFORMAL-0013, one work id, one source path, or one status string; attach an empty, null, dummy, or fabricated formal_submission object; or weaken the complete-formal sealed-request contract and immutable cutover.",
+        "A paused, blocked, or failed formal release is a formal candidate submission, theorem result, review verdict, scientific finding, integration, claim, capability, promotion, or Living Mind rung credit.",
+        "The release producer may publish or journal a mutation before the complete prospective registry, event schema, adjudication binding, shared release classification, and formal-submission binding checks pass on the exact postimage.",
+        "Separate producer and replay conditionals may silently drift while tests cover only the incident tuple."
+      ],
+      "handoff_requirements": [
+        "Implement one side-effect-free, total formal-release classifier consumed by both release_living_mind_work and living_mind_formal_submission_binding_errors. It must map exactly (complete, submitted) to binding-required; (paused, paused), (blocked, blocked), and (failed, blocked) to binding-forbidden; reject every other formal worker-status/queue-state tuple; and keep non-formal work outside the formal-binding channel.",
+        "Make release_living_mind_work construct the exact prospective event in memory and run the same shared classification and formal-submission binding validation used by strict replay, in addition to the existing event-schema, registry, and adjudication-binding checks, before beginning or publishing any mutation. Preserve the exact sealed-request and copied-candidate validation for complete formal work.",
+        "Add table-driven unit tests for every allowed and invalid tuple, required/forbidden binding mismatches, producer-validator agreement, a valid complete-formal round trip, and a valid paused, blocked, and failed formal round trip. Include an actual post-cutover blocked formal release with no formal request or binding, journal it through the ordinary release path, reload the resulting event and registry, and require strict formal replay to accept it.",
+        "Prove negative controls fail: complete formal work without a binding; any negative formal release carrying a binding or formal_request_id; a worker-status/queue-state mismatch; a non-formal event carrying formal_submission; and any attempt to substitute null or an empty object for a forbidden binding.",
+        "Bind the August 13 blocked-release incident handoff and disclose recoverable coordination operation 429aecf4c90a24855d2a3e17d4cac769b73515414e40c4a3f73b87c45a8da871 as non-repository forensic context only. Submit the exact candidate to a fresh software referee, then a distinct adjudicator; grant zero theorem, experiment, scientific, integration, capability, promotion, or rung credit."
+      ],
+      "id": "LMWORK-0046",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:FORMAL_NEGATIVE_RELEASE_BINDING_CONTRACT:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.json",
+        "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.schema.json",
+        "experiments/lm_core/reviews/FORMAL_FRONTIER_STATUS_V2_SOFTWARE_REVIEW_2026-08-12.md",
+        "experiments/lm_core/reviews/RELEASE_EXPIRY_AUTHORITY_REPLAY_SOFTWARE_REVIEW_2026-08-13.md",
+        "foundationctl",
+        "program/events/20260813T084901Z-LM-CORE-RIG-handoff-3b9ddfa7aaf6.json",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The implementation duplicates release-status policy between producer and replay instead of sharing one total classifier, accepts an unlisted tuple, or treats null, empty, or fabricated formal_submission as a lawful negative-release value.",
+        "A complete formal release can omit its sealed request and durable binding, or a paused, blocked, failed, or non-formal release can carry a formal request or binding.",
+        "The producer does not preflight the exact prospective event with the same formal binding validator used by strict replay before mutation, or any negative test passes because the event never traverses the ordinary journaled release path.",
+        "The repair changes the immutable formal cutover, retargets historical events, weakens candidate-source or request identity checks, special-cases the incident work id, or alters formal science, Lean, evidence, claims, architecture, adapters, or rungs.",
+        "Any focused table, mismatch, round-trip, journal replay, actual blocked-release, complete control-plane, strict, generated-view, or fresh software review check fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Repair the formal negative-release binding contract",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "foundationctl",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ]
     }
   ]
 }
