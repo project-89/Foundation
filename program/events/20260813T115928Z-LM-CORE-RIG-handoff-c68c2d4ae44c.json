@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T11:59:28.719569Z",
+  "branch": "codex/lmformal-0019-capstone-nodemeta-2026-08-13",
+  "commit": "8f7657ff732fc0b35b92c9a828dfe5a330cc2652",
+  "content_sha256": "c68c2d4ae44cc2b900117a4c1b728fb5cc0e2857942b558e93e74e268b879037",
+  "id": "20260813T115928Z-LM-CORE-RIG-handoff-c68c2d4ae44c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely fresh LM-CORE-RIG built-software/formal referee should review exact submitted tip 8f7657ff732fc0b35b92c9a828dfe5a330cc2652 against LMFORMAL-0019: verify source-only ancestry, exact prefix/full hashes and one-NodeMeta diff, declaration/rung/kind readback, blessed-three capstone axioms, hostile wrong-decl/rung/kind/prefix failures, exact sealed request/event binding, strict validation, and narrow finite complete-directed real-lift scope. Author codex-sol must not review or adjudicate."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T114940Z-codex-sol-a211f1f3",
+    "status": "complete",
+    "summary": "LMFORMAL-0019 author/submission complete, creditless. Source-only fc08db455676818b719c1c1a4d48ed72204962b2 appends exactly one 702-byte NodeMeta to the previously reviewed 6,121-byte theorem source. Prefix SHA-256 remains 76e5725b8b7dfddc219cda0adfe8198750ca58b886890433e51a2f312d04c737; full source is 6,823 bytes, blob a85bfea2c31e48f911b84c87067c3cba844e389d, SHA-256 17be4b857ed4ca4a4c1448907caf7a4a52cad7424878332fdb95f0830a58292a. Readback: exact finite capstone declaration, rung 0, kind proven. Capstone axioms: propext, Classical.choice, Quot.sound. Hostile wrong-decl/rung/kind/prefix tests fail. Formal request dab6069f7180d412881b4b07afc2079896705b59cddd1a5fb002c10937dd0ae5 seals one declaration and source; checker disabled, no promotion/theorem status. Submission event 20260813T115823Z-LM-CORE-RIG-decision-c55d78777274 introduced at 8f7657ff732fc0b35b92c9a828dfe5a330cc2652. No Foundation.lean/generated/self-review/adjudication/integration.",
+    "validation": [
+      "exact-candidate-compile PASS",
+      "NodeMeta readback PASS: finite capstone/rung0/proven",
+      "prefix/full byte seals PASS",
+      "hostile decl/rung/kind/prefix mutations rejected",
+      "foundationctl check --strict PASS at 915 events"
+    ]
+  },
+  "schema_version": 1
+}
