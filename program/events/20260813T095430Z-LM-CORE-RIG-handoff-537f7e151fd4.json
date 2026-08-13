@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T09:54:30.619224Z",
+  "branch": "codex/overnight-convergence-2026-08-13",
+  "commit": "3dbef72c8bb501703fce85906d58405423349088",
+  "content_sha256": "537f7e151fd4d6de3b122e8d9065d931b93a9826519b1f5abda6a8b257886570",
+  "id": "20260813T095430Z-LM-CORE-RIG-handoff-537f7e151fd4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260813T095411Z-LM-CORE-RIG-decision-2a7f33b75ed9.json"
+    ],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Fresh builder may claim LMWORK-0047 and close the fully resealed forbidden-binding seam."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T095307Z-codex-sol-03017530",
+    "status": "complete",
+    "summary": "Registered creditless LMWORK-0047 successor to the reviewed FATAL LMWORK-0046; journal replay must share the formal release binding policy.",
+    "validation": [
+      "Strict PASS; exact row digest 321fd9947dae48b20053a74085aa100a715caea2b119e61e7a33d7ffb53c1c29."
+    ]
+  },
+  "schema_version": 1
+}

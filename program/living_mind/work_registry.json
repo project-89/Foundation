@@ -5488,6 +5488,84 @@
         "program/living_mind/work_registry.json",
         "tests/test_foundationctl.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "The coordination-journal reservation replay can consume the same total formal-release classifier and exact event-binding validator as the release producer and repository replay, applied to the decoded release event and its exact committed work-record tuple after the journal postimages and resealed identities have been validated.",
+        "Ordinary journaled formal releases as (paused, paused), (blocked, blocked), and (failed, blocked) can round-trip durably without a formal request or formal_submission binding, while (complete, submitted) retains the existing sealed-request and binding requirements."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The repair may special-case LMWORK-0046, LMFORMAL-0013, operation 429aecf4c90a24855d2a3e17d4cac769b73515414e40c4a3f73b87c45a8da871, one path, one status string, or one binding shape; or accept a null, empty, dummy, fabricated, or merely digest-consistent formal_submission object.",
+        "A paused, blocked, failed, or non-formal release is a formal candidate submission, theorem result, review verdict, scientific finding, integration, claim, capability, promotion, or Living Mind rung credit.",
+        "The journal validator may trust resealed recovery digests, response fields, or registry queue state without decoding and validating the exact event and work-record status tuple under the shared formal-release policy.",
+        "The repair may weaken the positive complete-formal sealed-request path, immutable cutover, candidate-source identity, request identity, event schema, release ancestry, or existing cross-worktree reservation custody."
+      ],
+      "handoff_requirements": [
+        "Bind the exact failed candidate cb10d6bb862199bf1d307953c4ae593a4bddd8c6, source-and-test commit e4809a196274fc238f6a534d8caee7a32fa5dfe8, FATAL report commit 8514d343a7c1ae195f8e371a7660efc36f992044, and referee event 20260813T094406Z-LM-CORE-RIG-referee-1180686da4e8 as the predecessor scar; do not rewrite or reinterpret LMWORK-0046.",
+        "Extend the shared formal-release classifier and formal release event-binding policy into _validated_release_work_reservations. After decoding and validating all journal preimages, postimages, identities, and full resealing, validate the exact release event together with the unique committed pre/post work-record tuple and reject every required-binding, forbidden-binding, formal-request, worker-status, or queue-state disagreement.",
+        "Add ordinary journaled paused, blocked, and failed formal release round trips that traverse the real release producer and independent reservation replay. Add fully resealed forbidden-binding and invalid status/queue-tuple mutations that alter every dependent digest and request field and still must fail during reservation replay, not merely disappear from the candidate census.",
+        "Preserve and exercise the positive sealed complete-formal round trip, all immutable cutover exceptions, non-formal isolation, exact source/request identity, and the existing repository-event replay controls. The implementation must share policy rather than reproduce an incident-shaped conditional.",
+        "Run the focused unit matrix, complete control-plane tests, strict validation, and generated-view check; then submit the exact candidate to a fresh software referee and a distinct adjudicator. Grant zero theorem, experiment, scientific, integration, capability, promotion, or rung credit."
+      ],
+      "id": "LMWORK-0047",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:FORMAL_NEGATIVE_RELEASE_BINDING_CONTRACT:V1_1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.json",
+        "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.schema.json",
+        "experiments/lm_core/reviews/FORMAL_NEGATIVE_RELEASE_BINDING_SOFTWARE_REVIEW_2026-08-13.md",
+        "foundationctl",
+        "program/events/20260813T092741Z-LM-CORE-RIG-decision-49e33f0deaf4.json",
+        "program/events/20260813T092812Z-LM-CORE-RIG-handoff-d6268e30c03d.json",
+        "program/events/20260813T094406Z-LM-CORE-RIG-referee-1180686da4e8.json",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The coordination-journal validator does not call the shared formal-release policy on the decoded exact event and work-record tuple, duplicates the status law, accepts an unlisted tuple, or reduces a forbidden binding to an inert non-reservation instead of rejecting corruption.",
+        "Any fully resealed forbidden-binding, forbidden-request, invalid-tuple, cross-work, or inconsistent pre/post work-record mutation is accepted by _validated_release_work_reservations.",
+        "Any ordinary paused, blocked, or failed journal round trip is rejected; any complete submitted formal round trip can omit its sealed request or durable binding; or any negative or non-formal release can carry one.",
+        "The repair changes the immutable cutover, retargets history, weakens positive candidate custody, special-cases the predecessor incident, or alters formal science, Lean, evidence, claims, architecture, adapters, or rungs.",
+        "Any focused matrix, real journal round trip, resealed adversary, positive sealed path, cutover, complete control-plane, strict, generated-view, or fresh software review check fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Close formal negative-release coordination-journal replay",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "foundationctl",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ]
     }
   ]
 }
