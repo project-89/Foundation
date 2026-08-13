@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T08:27:28.481236Z",
+  "branch": "codex/lmwork-0044-submit-2026-08-13",
+  "commit": "0c8e0b577090536cbd189f7a40a6e8b0cf9ccdf0",
+  "content_sha256": "e1fcdf712a0b193c10cb5f846970fa9994756667035e4140fa0d39ffe5eccf33",
+  "id": "20260813T082728Z-LM-CORE-RIG-decision-e1fcdf712a0b",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "0c8e0b577090536cbd189f7a40a6e8b0cf9ccdf0",
+    "claim_id": "20260813T082705Z-LMWORK-0044-ad961fdd",
+    "context_sha256": "475b886560fda92010aa073c49a6592408aedd6138ea121fdb33f647bd5e41c2",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "LMWORK-0044-exact-scope-v1-submit",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T082614Z-codex-sol-b082d26a",
+    "summary": "Exact packet-only scope amendment committed at 101c4ad: LM-CORE-RIG write_scope appends only BoundedNonsettling.lean, RetentionPlasticity.lean, GaugeCycleExactness.lean, and CurrentMemorySeparation.lean. Every other packet field is unchanged; prospective LMFORMAL-0015/0016/0017 validate against the postimage; no theorem, experiment, build, science, generated view, or credit mutation.",
+    "work_id": "LMWORK-0044",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
