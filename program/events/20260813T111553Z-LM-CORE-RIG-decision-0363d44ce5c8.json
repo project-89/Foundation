@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T11:15:53.235290Z",
+  "branch": "codex/lmwork-0048-adjudicate-2026-08-13",
+  "commit": "4fd9eace6f7fadfe34dda4c7b71d1f051a5ecad7",
+  "content_sha256": "0363d44ce5c8e0f1f0364573f5568529bc3dce0912fa3a78774256021b900a19",
+  "id": "20260813T111553Z-LM-CORE-RIG-decision-0363d44ce5c8",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "Fresh exact FATAL review reproduced a load-bearing regression: candidate 6aa5525 closes the resealed cross-work transplant but rejects unchanged immutable pre-cutover LMFORMAL-0002 release 07ee1bf4 before its lawful cutover exemption. Block creditlessly; preserve the candidate, review, and predecessor scars; no retry, dependent activation, science, theorem, integration, capability, promotion, or rung credit.",
+    "review_event_content_sha256": "64b3c9836f17e841ebfa7e6d864aea12c2c70138c2d1308bf28da1c0b356d80f",
+    "review_event_id": "20260813T111257Z-LM-CORE-RIG-referee-64b3c9836f17",
+    "reviewed_commit": "2e9a52187397ac8acd8ac59eef1d23f32c6a05ab",
+    "reviewed_tree": "14e53efa1d7ff3cf684a5f9ddabf9fb2cb201749",
+    "role": "adjudicator",
+    "session": "20260813T111529Z-fresh-lm-core-evidence-adjudicator-1b105db6",
+    "submission_event_id": "20260813T110247Z-LM-CORE-RIG-decision-b11b4edcacbf",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0048"
+  },
+  "schema_version": 1
+}
