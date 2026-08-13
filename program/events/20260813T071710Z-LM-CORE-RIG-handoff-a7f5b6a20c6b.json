@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T07:17:10.297457Z",
+  "branch": "codex/lmformal-frontier-registration-2026-08-13",
+  "commit": "f6fa6a16e3198589b53125464182f108c4a1ad27",
+  "content_sha256": "a7f5b6a20c6b4866daae5e7469b2dec85f98c872505da2c171e9d50b09d6cd2e",
+  "id": "20260813T071710Z-LM-CORE-RIG-handoff-a7f5b6a20c6b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Repair and independently review the session-expiry timestamp invariant in foundationctl, then restart registration from clean descendant f6fa6a; do not hand-edit the registry or coordination journal."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T071430Z-codex-sol-b15c1265",
+    "status": "blocked",
+    "summary": "Registration attempted through the standing steward; no work record was appended because the shared release-journal validator rejects completed LMFORMAL-0012 operation b2fe31e9 after automatic expiry wrote source-session ended_at later than expires_at.",
+    "validation": [
+      "Prospective four-record schema validation reached one corrected formal-context binding; strict program check passed before the claim attempt; no registration or theorem/science execution occurred."
+    ]
+  },
+  "schema_version": 1
+}
