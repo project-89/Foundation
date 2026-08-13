@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T09:51:50.439440Z",
+  "branch": "codex/lmwork-0046-adjudicate-fatal-2026-08-13",
+  "commit": "87bc2f27848ac91b6503abe78026063553554c1c",
+  "content_sha256": "9e4b1142a2ba296f27460ae4c2943e033566d12172ad535bde1a8de6e2f8f10e",
+  "id": "20260813T095150Z-LM-CORE-RIG-handoff-9e4b1142a2ba",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Open a separately registered versioned repair for coordination-journal replay: consume the same total formal-release binding classifier, reject fully resealed forbidden bindings and invalid tuples, preserve the complete-formal path and immutable cutover, then obtain fresh review and distinct adjudication."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T095020Z-fresh-lm-core-evidence-adjudicator-95115992",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0046 exact FATAL review event 20260813T094406Z-LM-CORE-RIG-referee-1180686da4e8. Machine transition submitted to blocked, credit false, no dependents activated; decision event 20260813T095115Z-LM-CORE-RIG-decision-e95494a5a561. Candidate source, report, Lean, science, generated views, tests, and packet bytes were not changed.",
+    "validation": [
+      "Exact report SHA/bytes matched immutable review event; candidate/report/event ancestry verified; adjudication command accepted exact FATAL; foundationctl check --strict PASS at 30 claims, 19 packets, 881 events, 18 organs, 292 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
