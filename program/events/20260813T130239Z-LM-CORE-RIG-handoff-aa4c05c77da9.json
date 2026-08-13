@@ -1,0 +1,31 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T13:02:39.004385Z",
+  "branch": "codex/lmformal-0018-adjudicate-2026-08-13",
+  "commit": "e947d872f813a3342297028ff9559f57f18ae418",
+  "content_sha256": "aa4c05c77da9b11a7dd9c268063a9123da72f7b0a0be0153da83ac668f63e0a8",
+  "id": "20260813T130239Z-LM-CORE-RIG-handoff-aa4c05c77da9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A separate integrator may incorporate the twelve reviewed NodeMeta declarations into generated registry/views under its own authority; this adjudication authorizes no science or dependent launch."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T130025Z-fresh-lm-core-evidence-adjudicator-17e44590",
+    "status": "complete",
+    "summary": "LMFORMAL-0018 independently adjudicated complete from exact fresh PASS event 20260813T125413Z-LM-CORE-RIG-referee-ec6adc13fe79. Decision e947d87 changes only submitted to complete plus its creditless adjudication event; activated_dependents is empty. No source, generated view, experiment, evidence, claim, capability, promotion, integration, or rung credit changed.",
+    "validation": [
+      "Exact review-event introduction HEAD 5741ba verified before adjudication",
+      "Sealed source blob 250f793faf58f56e3a22429537c1f4f3df8b7d5a / SHA-256 030c004bae375f70f9b79884bbb649245f35f61161fed35149d783d45ea5efd6 / 36113 bytes matched",
+      "Formal request digest independently reproduced as 74d893e57ba37068796dd6dc3a1a2dce99a3a5be0e12cc8d73ce6da2983a7622",
+      "Direct Lean source compile PASS with verified complete non-main cache",
+      "foundationctl check --strict PASS at 932 events after decision commit",
+      "git diff --check PASS; exact decision diff only"
+    ]
+  },
+  "schema_version": 1
+}

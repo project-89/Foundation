@@ -462,4 +462,213 @@ def node_nonreciprocalPowerWitness_energy_hasDerivAt : NodeMeta :=
     title := "NONRECIPROCAL POWER NONVACUITY: an explicit four-site nonnegative K has ‖∇H‖²=6, residualPower=4, and directional derivative dH/dt=1>0; local witness only",
     paper := "LMFORMAL-0008" }
 
+/-! ### Gain-controlled residual power.
+
+The scalar `gain` below scales only the accepted antisymmetric residual.  The reciprocal
+coefficient remains exactly `-1/2`, so unit gain mechanically recovers the already-certified
+direct field.  Every result in this section is pointwise or an instantaneous derivative at one
+time.  No result supplies a gain-selection law, a global safe gain, sustained dynamics, useful
+work, routing, learning, or Living-Mind capability.
+-/
+
+/-- Gain changes only the accepted antisymmetric residual; the reciprocal dissipative
+coefficient remains exactly minus one half. -/
+noncomputable def gainControlledNonreciprocalFlow
+    (gain : ℝ) (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n)) :
+    EuclideanSpace ℝ (Fin n) :=
+  (-1 / 2 : ℝ) • kuramotoGrad K φ +
+    gain • directNonreciprocalFlow (antisymPart K) φ
+
+/-- Unit gain is definitionally the accepted direct-flow split. -/
+theorem gainControlledNonreciprocalFlow_one
+    (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n)) :
+    gainControlledNonreciprocalFlow 1 K φ = directNonreciprocalFlow K φ := by
+  rw [gainControlledNonreciprocalFlow, one_smul]
+  exact (directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym K φ).symm
+
+/-- Exact pointwise energy-rate pairing for arbitrary real gain. -/
+theorem kuramotoGrad_inner_gainControlledNonreciprocalFlow
+    (gain : ℝ) (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n)) :
+    ⟪kuramotoGrad K φ, gainControlledNonreciprocalFlow gain K φ⟫_ℝ =
+      (-1 / 2 : ℝ) * ‖kuramotoGrad K φ‖ ^ 2 +
+        gain * nonreciprocalResidualPower K φ := by
+  rw [gainControlledNonreciprocalFlow]
+  simp only [inner_add_right, real_inner_smul_right, real_inner_self_eq_norm_sq]
+  rfl
+
+/-- Trajectory-facing exact energy rate at the stated time. -/
+theorem kuramotoEnergy_gainControlledNonreciprocalFlow_hasDerivAt
+    (gain : ℝ) (K : Fin n → Fin n → ℝ)
+    (traj : ℝ → EuclideanSpace ℝ (Fin n)) (t : ℝ)
+    (htraj : HasDerivAt traj (gainControlledNonreciprocalFlow gain K (traj t)) t) :
+    HasDerivAt (fun s => kuramotoEnergy K (traj s))
+      ((-1 / 2 : ℝ) * ‖kuramotoGrad K (traj t)‖ ^ 2 +
+        gain * nonreciprocalResidualPower K (traj t)) t := by
+  have h := (kuramoto_hasGradientAt K (traj t)).hasFDerivAt.comp_hasDerivAt t htraj
+  rw [show (toDual ℝ (EuclideanSpace ℝ (Fin n)) (kuramotoGrad K (traj t)))
+      (gainControlledNonreciprocalFlow gain K (traj t)) =
+        ⟪kuramotoGrad K (traj t), gainControlledNonreciprocalFlow gain K (traj t)⟫_ℝ by
+      rw [toDual_apply_apply]] at h
+  rwa [kuramotoGrad_inner_gainControlledNonreciprocalFlow] at h
+
+/-- Total, division-free nonpositive-rate criterion. -/
+theorem gainControlledNonreciprocalFlow_nonpositive_iff
+    (gain : ℝ) (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n)) :
+    ⟪kuramotoGrad K φ, gainControlledNonreciprocalFlow gain K φ⟫_ℝ ≤ 0 ↔
+      gain * nonreciprocalResidualPower K φ ≤
+        (1 / 2 : ℝ) * ‖kuramotoGrad K φ‖ ^ 2 := by
+  rw [kuramotoGrad_inner_gainControlledNonreciprocalFlow]
+  constructor <;> intro h <;> linarith
+
+/-- The same total criterion for the actual derivative of a matching trajectory. -/
+theorem kuramotoEnergy_gainControlledNonreciprocalFlow_deriv_nonpos_iff
+    (gain : ℝ) (K : Fin n → Fin n → ℝ)
+    (traj : ℝ → EuclideanSpace ℝ (Fin n)) (t : ℝ)
+    (htraj : HasDerivAt traj (gainControlledNonreciprocalFlow gain K (traj t)) t) :
+    deriv (fun s => kuramotoEnergy K (traj s)) t ≤ 0 ↔
+      gain * nonreciprocalResidualPower K (traj t) ≤
+        (1 / 2 : ℝ) * ‖kuramotoGrad K (traj t)‖ ^ 2 := by
+  rw [(kuramotoEnergy_gainControlledNonreciprocalFlow_hasDerivAt
+    gain K traj t htraj).deriv]
+  constructor <;> intro h <;> linarith
+
+/-- Zero residual power is nonpositive for every real gain. -/
+theorem gainControlledNonreciprocalFlow_nonpositive_of_residualPower_eq_zero
+    (gain : ℝ) (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n))
+    (hP : nonreciprocalResidualPower K φ = 0) :
+    ⟪kuramotoGrad K φ, gainControlledNonreciprocalFlow gain K φ⟫_ℝ ≤ 0 := by
+  apply (gainControlledNonreciprocalFlow_nonpositive_iff gain K φ).2
+  rw [hP, mul_zero]
+  positivity
+
+/-- Nonpositive residual power is nonpositive for every nonnegative gain.  The gain premise is
+load-bearing: a negative gain reverses the sign of a negative residual power. -/
+theorem gainControlledNonreciprocalFlow_nonpositive_of_residualPower_nonpos
+    (gain : ℝ) (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n))
+    (hgain : 0 ≤ gain) (hP : nonreciprocalResidualPower K φ ≤ 0) :
+    ⟪kuramotoGrad K φ, gainControlledNonreciprocalFlow gain K φ⟫_ℝ ≤ 0 := by
+  apply (gainControlledNonreciprocalFlow_nonpositive_iff gain K φ).2
+  exact (mul_nonpos_of_nonneg_of_nonpos hgain hP).trans (by positivity)
+
+/-- With positive residual power, division is sound and gives the exact gain threshold for an
+arbitrary real gain. -/
+theorem gainControlledNonreciprocalFlow_nonpositive_iff_gain_le
+    (gain : ℝ) (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n))
+    (hP : 0 < nonreciprocalResidualPower K φ) :
+    ⟪kuramotoGrad K φ, gainControlledNonreciprocalFlow gain K φ⟫_ℝ ≤ 0 ↔
+      gain ≤ ((1 / 2 : ℝ) * ‖kuramotoGrad K φ‖ ^ 2) /
+        nonreciprocalResidualPower K φ := by
+  rw [gainControlledNonreciprocalFlow_nonpositive_iff]
+  exact (le_div_iff₀ hP).symm
+
+/-- Positive-denominator threshold corollary.  This is a pointwise sufficient condition, not a
+global gain-selection rule or controller interval. -/
+theorem gainControlledNonreciprocalFlow_nonpositive_of_gain_le
+    (gain : ℝ) (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n))
+    (hP : 0 < nonreciprocalResidualPower K φ)
+    (hgain : gain ≤ ((1 / 2 : ℝ) * ‖kuramotoGrad K φ‖ ^ 2) /
+      nonreciprocalResidualPower K φ) :
+    ⟪kuramotoGrad K φ, gainControlledNonreciprocalFlow gain K φ⟫_ℝ ≤ 0 :=
+  (gainControlledNonreciprocalFlow_nonpositive_iff_gain_le gain K φ hP).2 hgain
+
+/-- Gain-weighted residual work is bounded instantaneously by Cauchy--Schwarz. -/
+theorem abs_gain_mul_nonreciprocalResidualPower_le
+    (gain : ℝ) (K : Fin n → Fin n → ℝ) (φ : EuclideanSpace ℝ (Fin n)) :
+    |gain * nonreciprocalResidualPower K φ| ≤
+      |gain| * ‖kuramotoGrad K φ‖ *
+        ‖directNonreciprocalFlow (antisymPart K) φ‖ := by
+  rw [abs_mul]
+  rw [mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg gain)
+  exact abs_real_inner_le_norm _ _
+
+/-- The accepted four-site control resolves the gain law to `-3 + 4 * gain`. -/
+theorem nonreciprocalPowerWitness_gainControlled_rate (gain : ℝ) :
+    ⟪kuramotoGrad nonreciprocalPowerWitnessK nonreciprocalPowerWitnessPhi,
+      gainControlledNonreciprocalFlow gain nonreciprocalPowerWitnessK
+        nonreciprocalPowerWitnessPhi⟫_ℝ = -3 + 4 * gain := by
+  rw [kuramotoGrad_inner_gainControlledNonreciprocalFlow,
+    nonreciprocalPowerWitness_grad_norm_sq,
+    nonreciprocalPowerWitness_residualPower]
+  ring
+
+/-- The unit-gain witness still ascends, so reversing the threshold is false. -/
+theorem nonreciprocalPowerWitness_gain_one_not_nonpositive :
+    ¬ ⟪kuramotoGrad nonreciprocalPowerWitnessK nonreciprocalPowerWitnessPhi,
+      gainControlledNonreciprocalFlow 1 nonreciprocalPowerWitnessK
+        nonreciprocalPowerWitnessPhi⟫_ℝ ≤ 0 := by
+  rw [nonreciprocalPowerWitness_gainControlled_rate]
+  norm_num
+
+def node_gainControlledNonreciprocalFlow_one : NodeMeta :=
+  { decl := ``gainControlledNonreciprocalFlow_one, rung := 0, kind := .proven,
+    title := "GAIN-CONTROLLED UNIT SEAM: gain=1 recovers the accepted direct nonreciprocal field exactly because gain scales only its antisymmetric residual",
+    paper := "LMFORMAL-0018" }
+
+def node_kuramotoGrad_inner_gainControlledNonreciprocalFlow : NodeMeta :=
+  { decl := ``kuramotoGrad_inner_gainControlledNonreciprocalFlow,
+    rung := 0, kind := .proven,
+    title := "GAIN-CONTROLLED POINTWISE POWER: ⟨∇H,F_gain⟩=(−1/2)‖∇H‖²+gain·residualPower exactly; instantaneous identity only",
+    paper := "LMFORMAL-0018" }
+
+def node_kuramotoEnergy_gainControlledNonreciprocalFlow_hasDerivAt : NodeMeta :=
+  { decl := ``kuramotoEnergy_gainControlledNonreciprocalFlow_hasDerivAt,
+    rung := 0, kind := .proven,
+    title := "GAIN-CONTROLLED ENERGY RATE: a differentiable trajectory matching the declared field has the exact pointwise energy derivative; no sustained-dynamics claim",
+    paper := "LMFORMAL-0018" }
+
+def node_gainControlledNonreciprocalFlow_nonpositive_iff : NodeMeta :=
+  { decl := ``gainControlledNonreciprocalFlow_nonpositive_iff,
+    rung := 0, kind := .proven,
+    title := "TOTAL GAIN THRESHOLD: instantaneous rate≤0 iff gain·residualPower≤(1/2)‖∇H‖², without division or a hidden sign case",
+    paper := "LMFORMAL-0018" }
+
+def node_kuramotoEnergy_gainControlledNonreciprocalFlow_deriv_nonpos_iff : NodeMeta :=
+  { decl := ``kuramotoEnergy_gainControlledNonreciprocalFlow_deriv_nonpos_iff,
+    rung := 0, kind := .proven,
+    title := "TRAJECTORY GAIN THRESHOLD: the actual instantaneous derivative obeys the same total division-free criterion under the explicit velocity hypothesis",
+    paper := "LMFORMAL-0018" }
+
+def node_gainControlledNonreciprocalFlow_nonpositive_of_residualPower_eq_zero : NodeMeta :=
+  { decl := ``gainControlledNonreciprocalFlow_nonpositive_of_residualPower_eq_zero,
+    rung := 0, kind := .proven,
+    title := "ZERO-POWER CASE: zero antisymmetric residual power gives a nonpositive instantaneous rate for every real gain",
+    paper := "LMFORMAL-0018" }
+
+def node_gainControlledNonreciprocalFlow_nonpositive_of_residualPower_nonpos : NodeMeta :=
+  { decl := ``gainControlledNonreciprocalFlow_nonpositive_of_residualPower_nonpos,
+    rung := 0, kind := .proven,
+    title := "NONPOSITIVE-POWER CASE: residualPower≤0 gives a nonpositive instantaneous rate when gain≥0; the gain sign premise is explicit and load-bearing",
+    paper := "LMFORMAL-0018" }
+
+def node_gainControlledNonreciprocalFlow_nonpositive_iff_gain_le : NodeMeta :=
+  { decl := ``gainControlledNonreciprocalFlow_nonpositive_iff_gain_le,
+    rung := 0, kind := .proven,
+    title := "POSITIVE-POWER DIVISION THRESHOLD: for residualPower>0 and arbitrary real gain, rate≤0 iff gain≤((1/2)‖∇H‖²)/residualPower",
+    paper := "LMFORMAL-0018" }
+
+def node_gainControlledNonreciprocalFlow_nonpositive_of_gain_le : NodeMeta :=
+  { decl := ``gainControlledNonreciprocalFlow_nonpositive_of_gain_le,
+    rung := 0, kind := .proven,
+    title := "POSITIVE-POWER POINTWISE SUFFICIENCY: the explicit positive-denominator threshold implies nonpositive instantaneous rate; not a global controller",
+    paper := "LMFORMAL-0018" }
+
+def node_abs_gain_mul_nonreciprocalResidualPower_le : NodeMeta :=
+  { decl := ``abs_gain_mul_nonreciprocalResidualPower_le,
+    rung := 0, kind := .proven,
+    title := "INSTANTANEOUS RESIDUAL WORK BOUND: |gain·P| is bounded by |gain| times the gradient and antisymmetric-residual norms via Cauchy--Schwarz",
+    paper := "LMFORMAL-0018" }
+
+def node_nonreciprocalPowerWitness_gainControlled_rate : NodeMeta :=
+  { decl := ``nonreciprocalPowerWitness_gainControlled_rate,
+    rung := 0, kind := .proven,
+    title := "FOUR-SITE GAIN WITNESS: the accepted finite state has exact instantaneous rate −3+4·gain; local sign/factor/orientation control only",
+    paper := "LMFORMAL-0018" }
+
+def node_nonreciprocalPowerWitness_gain_one_not_nonpositive : NodeMeta :=
+  { decl := ``nonreciprocalPowerWitness_gain_one_not_nonpositive,
+    rung := 0, kind := .proven,
+    title := "UNIT-GAIN ASCENT CONTROL: the accepted four-site witness has positive instantaneous rate at gain=1, refuting a reversed threshold",
+    paper := "LMFORMAL-0018" }
+
 end Foundation.Rung0
