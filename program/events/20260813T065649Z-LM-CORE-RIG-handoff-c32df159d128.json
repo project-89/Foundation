@@ -1,0 +1,24 @@
+{
+  "actor": "claude-fable",
+  "at": "2026-08-13T06:56:49.642095Z",
+  "branch": "fable/retention-write-sensitivity-2026-08-12",
+  "commit": "c6e39848c707b98d6ef8128ac6d1c2436c7db083",
+  "content_sha256": "c32df159d128e81cb139f4514d0147afc17c63c358abdb085e550f19693d724f",
+  "id": "20260813T065649Z-LM-CORE-RIG-handoff-c32df159d128",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5",
+    "next_actions": [
+      "Author v1.1 by new commit (v1 and LMEV-0069 unchanged) with: corrected seeds 32452843/49979687/67867967; an explicit DOSE OPERATOR a = rho*||K0||_F making rho the controlled variable, with the three caps demoted from silent determinants to recorded guards that REPORT unreachability rather than clamping; a CONSTRUCTED positive control whose rho is computed offline as the smallest dose at which the correct pattern's oracle energy is provably lowest by a stated margin -- and if no such rho is reachable under valid-coupling constraints, that is itself a reportable finding about the instrument; plus the oracle-decoder arm needed to separate 'write too quiet' from 'decoder too dull'. Then fresh review again before any build."
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20260813T001810Z-claude-fable-48b01e2a",
+    "status": "complete",
+    "summary": "Sensitivity prereg v1 landed (ef61719 + LMEV-0069 at c6e3984). Fresh review returned FATAL with three concrete defects, all since verified at source: (1) the D0 regression arm and the section-1 diagnostic both name seed 86028121, but the sealed replay receipts show the run's third seed is 67867967 -- a prime-sequence pattern-match instead of reading the receipt; recomputed on the correct seed the ratio is 0.0339 with the entry cap binding, so ALL THREE real seeds are entry-cap bound and the 'non-negativity floor on one seed' claim came entirely from the wrong seed. (2) The 0.50 positive control is unreachable by the frozen mechanism: U is unit-Frobenius so ratio = a/||K0||_F <= MAX_WRITE_FRACTION = 0.25, while section 3 froze 'only MAX_ENTRY_WRITE is relaxed' -- a flat internal contradiction. (3) There is no dose operator at all: a is min(norm, entry, non-negativity caps), so a target ratio cannot be set and monotonicity in dose is undefined.",
+    "validation": []
+  },
+  "schema_version": 1
+}
