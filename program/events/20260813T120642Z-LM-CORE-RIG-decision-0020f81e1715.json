@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T12:06:42.063887Z",
+  "branch": "codex/lmwork-0049-adjudicate-exact-2026-08-13",
+  "commit": "cb808c7a5b484a3545ad6da82ed2185e5fe6874d",
+  "content_sha256": "0020f81e171572d2b21353218e118e4cbd1e2b4fa7bfe048c80b069b98a246ab",
+  "id": "20260813T120642Z-LM-CORE-RIG-decision-0020f81e1715",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Accept the exact work-bound software PASS for the submitted immutable-cutover compatibility repair. Source and test bytes, the frozen cutover manifest, all nine legacy submissions, the unchanged-bus replay, hostile transplants, ordinary controls, and chronology were independently verified on the exact submission; close LMWORK-0049 creditlessly with no dependent activation and no theorem, experiment, evidence, integration, capability, promotion, or rung credit.",
+    "review_event_content_sha256": "8f55551694bfa1d600f28e2ab6bd3ce2d0d2d24937e60a08e4d8fef6734acb6b",
+    "review_event_id": "20260813T120322Z-LM-CORE-RIG-referee-8f55551694bf",
+    "reviewed_commit": "7488be821b9ed910962c571276c12f8ad6696f89",
+    "reviewed_tree": "68a7a1d86267941f0f2bad65a71eacee32430ccf",
+    "role": "adjudicator",
+    "session": "20260813T120621Z-fresh-lm-core-evidence-adjudicator-20403c2d",
+    "submission_event_id": "20260813T114810Z-LM-CORE-RIG-decision-aea0f6cbffda",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0049"
+  },
+  "schema_version": 1
+}
