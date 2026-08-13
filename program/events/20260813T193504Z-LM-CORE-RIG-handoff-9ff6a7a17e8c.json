@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T19:35:04.584658Z",
+  "branch": "codex/lmwork-0050-adjudicate-exact-2026-08-13",
+  "commit": "b56816b25c27f68ea4b6761a5712e7a99c03fa6a",
+  "content_sha256": "9ff6a7a17e8ca692b77c74243766516386b1e8cdcdf4811b5b7fbcf6205f3e80",
+  "id": "20260813T193504Z-LM-CORE-RIG-handoff-9ff6a7a17e8c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Merge the exact adjudication descendant into the private convergence branch; any implementation/build/run requires separately registered and authorized work after clean-main settlement."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T193355Z-fresh-lm-core-evidence-adjudicator-435012b2",
+    "status": "complete",
+    "summary": "LMWORK-0050 distinctly adjudicated complete from exact review introduction 0899a0d1af21a575f9284838ba9ded0f1135211c. Consumed prereg PASS event 20260813T192931Z-LM-CORE-RIG-referee-3baad656f215; exact 30fc8dcc artifact, immediate creditless LMEV-0071 child, submission, 15097-byte report, and historical author/referee/adjudicator roles verified. Decision is credit=false with activated_dependents=[] and grants no implementation, build, qualification, run, result, scientific, source, generated-view, capability, rung, packet, integration, promotion, or execution credit.",
+    "validation": [
+      "foundationctl check --strict PASS: 30 claims, 19 packets, 981 events, 18 organs, 320 Lean nodes; adjudication decision commit b56816b changes only the exact decision event and LMWORK-0050 submitted-to-complete registry transition."
+    ]
+  },
+  "schema_version": 1
+}
