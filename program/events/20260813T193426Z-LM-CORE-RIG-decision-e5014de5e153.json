@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T19:34:26.987538Z",
+  "branch": "codex/lmwork-0050-adjudicate-exact-2026-08-13",
+  "commit": "0899a0d1af21a575f9284838ba9ded0f1135211c",
+  "content_sha256": "e5014de5e1531cdcfa0c76e3dafb36682ed08b0ac2d032ab4f5900577d8381eb",
+  "id": "20260813T193426Z-LM-CORE-RIG-decision-e5014de5e153",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Accept the exact, genuinely fresh work-bound preregistration PASS for submission 20260813T171244Z-LM-CORE-RIG-decision-e477f99897ea and reviewed commit 9b366b94c9d15248f4ed6d5198d0694f43c0053b. The frozen artifact-only commit 30fc8dcc50782b40a68eef5be0a7cf52259ee726 binds Git blob dd7ac4e0174791e9a1c8fbbcb9f8116571d8cec0, SHA-256 d6815b62966926e861d9b18af5641579b11209f4934476676668e34548f30711, and 30088 bytes; its immediate child 7679db4e9218029b580310c78a32b18f7710a485 adds only creditless LMEV-0071 with the exact preregistration_amendment source and corrects edge to LMEV-0070. The 15097-byte report SHA-256 5fff0270fd89abe96823b06c20c21534e8704be91e0876dd1ef757540144ef22 is bound by review event 20260813T192931Z-LM-CORE-RIG-referee-3baad656f215; author, referee, and adjudicator custody are distinct and historically assigned. Complete LMWORK-0050 creditlessly with no dependent activation. This grants no implementation, build, qualification, pilot, run, result, scientific number, RETENTION score, capability, rung, packet, integration, promotion, or execution authorization.",
+    "review_event_content_sha256": "3baad656f215367898ce9e970174ddea06aa63c8503c0e15c60faabbecb028bc",
+    "review_event_id": "20260813T192931Z-LM-CORE-RIG-referee-3baad656f215",
+    "reviewed_commit": "9b366b94c9d15248f4ed6d5198d0694f43c0053b",
+    "reviewed_tree": "46f92568de16cb6f9cd2e92dc55fa734d92c8355",
+    "role": "adjudicator",
+    "session": "20260813T193355Z-fresh-lm-core-evidence-adjudicator-435012b2",
+    "submission_event_id": "20260813T171244Z-LM-CORE-RIG-decision-e477f99897ea",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0050"
+  },
+  "schema_version": 1
+}
