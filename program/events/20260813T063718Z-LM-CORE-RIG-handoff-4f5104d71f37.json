@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T06:37:18.720479Z",
+  "branch": "codex/lmformal-0012-scope-adjudication-2026-08-12",
+  "commit": "14f5345db42da48218c064213632f9bd5790e2c0",
+  "content_sha256": "4f5104d71f371ad8145c482abec6ae920aed4b5fb86de8b03d924551c2910eb4",
+  "id": "20260813T063718Z-LM-CORE-RIG-handoff-4f5104d71f37",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct fresh-lm-core-evidence-adjudicator may adjudicate LMFORMAL-0012 using referee event 20260813T063613Z-LM-CORE-RIG-referee-2b8ab53d5ab7; no science or runtime claim follows."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T063406Z-fresh-lm-core-software-referee-c88810ac",
+    "status": "complete",
+    "summary": "Independent PASS recorded for LMFORMAL-0012 exact U(1) twist energy identity at submitted source 0da942d; report commit 7b5f630, referee event committed at 14f5345; no source mutation or credit.",
+    "validation": [
+      "Clean submitted custody; strict PASS 30/19/834/18/291; direct compile PASS; module build 8502 PASS; blessed-three axiom audit PASS; duplicate search clear; wrong-orientation/no-shift/doubled-twist mutations all fail."
+    ]
+  },
+  "schema_version": 1
+}
