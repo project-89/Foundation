@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T08:35:53.706322Z",
+  "branch": "codex/lmwork-0044-referee-2026-08-13",
+  "commit": "29deff661017bfc3902d1bb911e59cb794c1010c",
+  "content_sha256": "fa126b68f216a5894e7bdbba9d1d08aee217004efc9d5d914b7667ef90c98125",
+  "id": "20260813T083553Z-LM-CORE-RIG-handoff-fa126b68f216",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct LM-CORE-RIG adjudicator may disposition LMWORK-0044. Do not register LMFORMAL-0015/0016/0017 before that adjudication is complete."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T083058Z-fresh-lm-core-software-referee-c875f19b",
+    "status": "complete",
+    "summary": "Fresh software PASS for LMWORK-0044. Exact source 101c4ad adds only four normalized Lean paths; report 7109524 and referee event 20260813T083503Z-LM-CORE-RIG-referee-1fefcaa35b1a bind the submitted work creditlessly.",
+    "validation": [
+      "Strict PASS 30/19/866/18/292; parsed preimage equality outside write_scope; prospective rows zero errors postimage and exactly three path-scope errors preimage; no scope collision or authority broadening."
+    ]
+  },
+  "schema_version": 1
+}
