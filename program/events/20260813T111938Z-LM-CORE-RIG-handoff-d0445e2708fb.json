@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T11:19:38.477790Z",
+  "branch": "codex/overnight-convergence-2026-08-13",
+  "commit": "1f2078c58b8af5c0df0e620ce423a01f099892e2",
+  "content_sha256": "d0445e2708fb44e1982e81eaa71063ca5578df53f1de4761703f33d77218e545",
+  "id": "20260813T111938Z-LM-CORE-RIG-handoff-d0445e2708fb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Use the established narrow LM-CORE-RIG incident-repair lane on foundationctl/tests without editing coordination state; fresh review; then resume steward registration."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T111832Z-codex-sol-9d8a4afc",
+    "status": "blocked",
+    "summary": "No mutation: standing steward claim was blocked by the reviewed LMWORK-0048 regression; the unchanged real coordination bus fails on legacy LMFORMAL-0002 operation 07ee1bf4 before the LMWORK-0049 successor can be registered.",
+    "validation": [
+      "No claim acquired; repository clean."
+    ]
+  },
+  "schema_version": 1
+}
