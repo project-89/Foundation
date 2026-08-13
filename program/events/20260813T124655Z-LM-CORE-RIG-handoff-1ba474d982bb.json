@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T12:46:55.525211Z",
+  "branch": "codex/lmformal-0018-gain-power-2026-08-13",
+  "commit": "c930eca4b8cc5b5c4dafaad7973adac414985a99",
+  "content_sha256": "1ba474d982bb5ac64f7278e4c82d8877485e925cb32a33b492d9767916d86782",
+  "id": "20260813T124655Z-LM-CORE-RIG-handoff-1ba474d982bb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Start a new built_rig_referee session from /Users/parzival/.codex/worktrees/lmformal-0018-referee at exact tip c930eca."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T124631Z-fresh-lm-core-software-referee-b5ab4da9",
+    "status": "failed",
+    "summary": "Custody setup abort: session was opened on the submitted author worktree instead of the fresh referee worktree. No source, report, review, or experiment write occurred. This terminal handoff preserves the setup error before reopening on the correct branch.",
+    "validation": [
+      "git status clean before handoff; no review action performed."
+    ]
+  },
+  "schema_version": 1
+}
