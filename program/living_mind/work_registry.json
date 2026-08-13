@@ -6143,6 +6143,83 @@
         "program/living_mind/evidence.json",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "One shared total work-review classifier can type every adjudicable review kind by exact packet role: prereg and design require referee, while software and built_rig require built_rig_referee; artifact is not an adjudicable work-review kind.",
+        "For a submitted work item whose resource_class is design, a creditless PASS-or-FATAL prereg or design referee event can carry the same exact work, question, submission, registry, report-byte, Git-ancestry, packet-authority, and independence bindings already enforced for software and built_rig work reviews.",
+        "After this general repair is independently software-reviewed and adjudicated complete, the unchanged submitted LMWORK-0050 candidate can receive its mandated direct work-bound prereg review under the packet referee role; this repair itself supplies no prereg verdict or build authority."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The repair may special-case LMWORK-0050, one question key, packet, actor, event, report path, submission, or resource record; infer review semantics from prose; or create a second producer-only, validator-only, or adjudicator-only kind table.",
+        "A prereg or design work review may be emitted by built_rig_referee, adjudicator, auditor, author, builder, or integrator; may bind work whose resource_class is not design; or may be relabeled software or built_rig to enter adjudication. A software or built_rig work review may be emitted by referee. Artifact and PASS-WITH-PUNCHES remain ineligible for work adjudication.",
+        "The repair may weaken exact submitted-state, latest-submission, work-record digest, question, protocol, registry, reviewed HEAD/tree, committed report blob, historical packet-role, causal-introduction, event-only post-review drift, credit-false, submitter-reviewer, reviewer-adjudicator, or submitter-adjudicator checks.",
+        "This infrastructure repair may not alter or reinterpret the RETENTION v1.2 preregistration, LMEV-0071, LMWORK-0050, its PASS report, its paused handoff, any experiment source or result, scientific evidence, claim, architecture, Lean declaration, adapter, capability, promotion, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Bind the unchanged LMWORK-0050 author handoff tip c20776eee85673dc1aab5d7c8edd2ff5a04e9dca and submission event 20260813T171244Z-LM-CORE-RIG-decision-e477f99897ea; bind the fresh PASS report commit 7b4e35d1ed0eb4d7eff5aeb031d93bfbc0956657, report blob f97f7d97097a4f8635d6818e0836267a86d57128, SHA-256 5fff0270fd89abe96823b06c20c21534e8704be91e0876dd1ef757540144ef22, and 15097 bytes; bind paused handoff tip 2b7b49656e6dba1f29c8a0b1640494c6876a79a1 and event 20260813T172746Z-LM-CORE-RIG-handoff-ba5049731ade with content SHA-256 ba5049731adeb6844f69a59ab3a06ab6380a4041ee6d7791e11b262a9896b81a, blob 177518745a22ffb2aab113c625d3034bf389a5da, file SHA-256 4dc05d09f9fe0dea3d92ac9a2b3ab8e60436f8f618a413ad436dbf5012b83bbb, and 2070 bytes. Preserve all as immutable blocker provenance.",
+        "Define one side-effect-free work-review kind classifier consumed by cmd_referee, living_mind_work_referee_binding_errors, cmd_lm_work_adjudicate, and living_mind_work_adjudication_binding_errors. It must map exactly prereg to referee, design to referee, software to built_rig_referee, and built_rig to built_rig_referee; reject artifact and every unknown kind; and additionally require resource_class design for prereg and design. Replace the independent hard-coded gates currently in those producer, replay-validator, and adjudication-consumer locations without changing the ordinary non-work-bound referee path.",
+        "Add positive tests that construct, validate, and adjudicate exact work-bound prereg/referee and design/referee events for submitted design-resource work, while preserving the existing software/built_rig_referee and built_rig/built_rig_referee paths. Assert the producer emits the complete existing creditless work/submission/report/registry binding payload and that a distinct adjudicator consumes the direct prereg or design event without a bridging software receipt.",
+        "Add negative tests for every cross-role pairing, prereg/design against a non-design resource, artifact with --work, PASS-WITH-PUNCHES with --work, absent or mismatched --work/--submission-event, self-review, stale submission, wrong packet or question, report or work-record drift, and an adjudication attempt whose kind, role, resource class, review event, or submission binding is inconsistent. Each must fail before durable mutation.",
+        "Run the focused review-kind matrix, the complete Foundation control-plane unit suite, strict validation, and generated-view checks. Submit only the exact source-and-test repair through the currently lawful work-bound software review under built_rig_referee, then a distinct adjudicator; activate no dependent and grant no theorem, experiment, scientific, evidence, integration, capability, promotion, or rung credit."
+      ],
+      "id": "LMWORK-0051",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LIVING_MIND:WORK_BOUND_CONTRACT_REVIEW_KINDS:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/reviews/RETENTION_WRITE_SENSITIVITY_V1_2_PREREG_REVIEW_2026-08-13.md",
+        "foundationctl",
+        "program/events/20260813T171244Z-LM-CORE-RIG-decision-e477f99897ea.json",
+        "program/events/20260813T172746Z-LM-CORE-RIG-handoff-ba5049731ade.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json",
+        "tests/test_foundationctl.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "The candidate does not use one shared exact kind-role-resource classifier across producer, durable validator, and adjudication consumer, or it admits any mapping other than prereg/design to referee and software/built_rig to built_rig_referee with prereg/design restricted to design-resource work.",
+        "Any non-work-bound referee behavior regresses; artifact or PASS-WITH-PUNCHES becomes adjudicable; any cross-role or non-design prereg/design mutation passes; or a direct lawful work-bound prereg/design review still requires a bridging software event.",
+        "Any existing exact work/submission/report/registry/Git authority check, credit ceiling, latest-causal-review rule, event-only drift rule, or three-actor separation weakens, or any negative control reaches durable mutation.",
+        "Any bound LMWORK-0050, submission, report, handoff, source, blob, digest, byte count, or event identity drifts; the repair edits a frozen RETENTION or evidence object; or it special-cases the incident rather than repairing the general type relation.",
+        "Any focused kind-role-resource matrix, complete control-plane unit suite, strict validation, generated-view check, fresh software review, or distinct adjudication fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Type work-bound preregistration and design review authority",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "foundationctl",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ]
     }
   ]
 }
