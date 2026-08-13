@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T11:03:07.034184Z",
+  "branch": "codex/lmwork-0048-durable-replay-2026-08-13",
+  "commit": "d195570ada3ca7c4404822c308f1851f5638121c",
+  "content_sha256": "24534c30b98132d2ae6dc2d8219fcfd57228c0fe61c1b22d1028a4f29d62813a",
+  "id": "20260813T110307Z-LM-CORE-RIG-handoff-24534c30b981",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh built-software referee must attack candidate d195570/6aa5525; do not adjudicate or merge from this builder session."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T103843Z-codex-sol-e3e46760",
+    "status": "complete",
+    "summary": "LMWORK-0048 submitted creditless at d195570 after source/test candidate 6aa5525. Journal replay now applies the same complete causal and durable formal-authority validator as repository replay and rejects the fully resealed LMFORMAL-0012-to-0011 transplant.",
+    "validation": [
+      "Patch-specific durable replay adversaries 9/9 PASS; release-reservation suite 7/7 PASS; foundationctl check --strict PASS (30 claims, 19 packets, 902 events, 18 organs, 292 Lean nodes before submission). Full suite inherited A30 stale-generated failure; generated settle was out of scope."
+    ]
+  },
+  "schema_version": 1
+}
