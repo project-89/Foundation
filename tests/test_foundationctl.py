@@ -2161,6 +2161,107 @@ class ProgramValidationTests(unittest.TestCase):
                     CTL._validated_release_work_reservations(home), []
                 )
 
+    def test_real_frozen_release_bus_replays_all_cutover_and_42_reservations(self):
+        """The exact pre-repair journal remains a permanent compatibility test."""
+
+        expected = (
+            ("03fcf5cbd2fb9229ce6bd764a19bbedff2c0ab0b44c958d3db9a820f1ed8aa3a", "LMWORK-0027"),
+            ("07ee1bf4e94fcbbdcce0316df919ce238f10ab6f42dbc621e105ff7383d5452d", "LMFORMAL-0002"),
+            ("0912bd5476b3b420131e30e7cc2940e0206a342f86a687062b80df2c8d0b8451", "LMWORK-0009"),
+            ("0de2e9dc9fd9059a72b62be82a99aa9a9c0533328decdfae591add502420c831", "LMWORK-0025"),
+            ("0e673da3d5f9336fdecbbb9e6f6f2c9c74cabfca4d710742aec0888ad289e288", "LMWORK-0047"),
+            ("1a583f783b57363f33933fba37f0ddf5358837a2594ed00cf5391f8c4c1b76bf", "LMWORK-0032"),
+            ("23e139b9aaaa540525b877d74eff90d83ed774e5f04f49eaf054ccdbe50fad90", "LMWORK-0030"),
+            ("2906aa15092ab98b16cf8fb8fa3255bec4be6da17cfce17965b4c411b090e872", "LMFORMAL-0003"),
+            ("2f89292b71d0163d6fb651c0b2f27761301c34b2307ff84e676a8d0d7dbea481", "LMWORK-0012"),
+            ("3372c76df1ee38bb67c2a80eacfd5d627b7f8b3d0827e2dd28e4441cc6b9f452", "LMFORMAL-0015"),
+            ("38c22cbc9acdb55cc457cf986334df76c8ca98314c551f58b08934dfdc927835", "LMWORK-0001"),
+            ("471e3d93f7df814e41c4c914975f02eaa9a77cce05f25f7e6cbd8c5a57fde995", "LMWORK-0034"),
+            ("5ba5fa50fc75ea8f28ea4245ab041c32a2172bc66fb8ee8378d5baaa3842ac74", "LMWORK-0013"),
+            ("641b0890abefc0b4ed7504d467beab90e71346e2a886a1c72bbf31170f684973", "LMFORMAL-0014"),
+            ("6e1e98d2da317a5d0e60100fbd0563adfcb87369699802ebb8d5f0babf17aea0", "LMFORMAL-0011"),
+            ("6ead5d5c9ec2204b8207dda47d99c5e019ba443c324e928242ceeb3c124798b9", "LMWORK-0014"),
+            ("79010f85f0f3da260077bb8f76ffad8f31221f0f72d995fe17e612506b19d45b", "LMWORK-0048"),
+            ("7d9e3decce345456752811fbfbd1f7528a40c1e037286f8e11bd8fa529a6d75c", "LMWORK-0031"),
+            ("822b779e36ccd0b2e1ff913bfe1450db77f298f99b2d75ba22f9a3e889de7051", "LMWORK-0028"),
+            ("855c33c64789508f5aa2ab2dedec1748440afa9178b1c80f43d574455fa98c50", "LMWORK-0016"),
+            ("87a2b0417d3f6d7c51a2a5af136f2845b641407934254df0edc4fb5713814800", "LMWORK-0015"),
+            ("9386b36e496130d28ab54e53f238f85a6fb2dc9523c5fc5f10521a5da12de736", "LMFORMAL-0006"),
+            ("94307bff007b2da5b946356bdf78a6b12e0ceea1ef725c362318837361a674ec", "LMFORMAL-0001"),
+            ("94ada10b087fab2bac27ec3ff36f8d8bee174b568508ecbe41a3dce84dc6656c", "LMWORK-0042"),
+            ("998442bad2a6b3e2154a71e07543280c17186c570a42bfb2a5b9470c2252490c", "LMFORMAL-0004"),
+            ("9c4c7bb1e3c5976809d30355bf1b3871f3d512645ccb90d21f6f93038592ff96", "LMFORMAL-0007"),
+            ("a8bc5fec47b656b54e7701d666d6577675819fe0ca3d288f446a4557e2a0885e", "LMWORK-0037"),
+            ("aec3b92ba173b3a1efb3a318e141e00c3ed2edf690a6a45fb5260ef9bd813e79", "LMFORMAL-0016"),
+            ("b2fe31e958994f138fd3a1fa1ef6d30af5ac80e580fa1ce03acdce294efc2c32", "LMFORMAL-0012"),
+            ("b6e92ad3f5a6b54a2a762218ccfdc9c49ce40709fa1fbdeb2a2530edadc7cdcc", "LMWORK-0029"),
+            ("ba1d3dfcfb9a17b470b1a1b2599285ad9ae535438572eadbb14856a88dbb9dfa", "LMWORK-0044"),
+            ("bbe8f58f1495e2935e68a56563106e41404967712f40805855d8ee766525cff5", "LMWORK-0026"),
+            ("be606c57c5d66f6793fe811606d0068300fff9294d3795abb0aa1f8a391830ef", "LMWORK-0035"),
+            ("c2910c157fe69b402cfc943861e93cc159635b70d87cad2f70ad9c199a8e082c", "LMWORK-0046"),
+            ("c7c6ff5abc4bd1569724fb60eb63aba5b2c7f4c7a1a973e6e932395818f3a59e", "LMWORK-0024"),
+            ("c897fca13e08a8dc8467b7d0efdfb3acaa7a6accd94d36883dc425f265d2e87c", "LMWORK-0043"),
+            ("d181a776a616dba1d94128ebe4ff0158f6e8b9dd6fe3e9f54aa16a2d8e7e341c", "LMWORK-0012"),
+            ("e5c7da105cb9f205955e1c26b33c919ff45462c187e32cfe97f4503f303b8b0f", "LMWORK-0017"),
+            ("ebb8f59f5961b2323d447219b59799b3f8a3a880d02d6ed9f6910f0beae952f3", "LMFORMAL-0008"),
+            ("ebcee861ccafad1a5fc56765685d8e16a3702f319e98a3bde6c0aa5ca41bd610", "LMFORMAL-0005"),
+            ("ee05555620176965fd84200745b4d8504f138ba83ba7ad4b3f78565bedb76ad6", "LMWORK-0022"),
+            ("f190690ea7a692b8cde7e303b55da6485e520b5bb84e8aaea402a6197fa82620", "LMFORMAL-0009"),
+        )
+        source_home = CTL.coord_home()
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            for operation_id, _work_id in expected:
+                source_operation = source_home / "operations" / f"{operation_id}.json"
+                operation = CTL.read_json(source_operation)
+                destination = home / "operations" / source_operation.name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source_operation, destination)
+
+                session_id = operation["session_id"]
+                source_session = source_home / "sessions" / f"{session_id}.json"
+                destination_session = home / "sessions" / source_session.name
+                destination_session.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source_session, destination_session)
+
+                claim_write = next(
+                    row
+                    for row in operation["recovery"]["writes"]
+                    if row["root"] == "coordination"
+                    and row["path"].startswith("work_claims/")
+                )
+                pre_claim = json.loads(claim_write["preimage"])
+                context_sha256 = pre_claim["context_sha256"]
+                source_context = source_home / "contexts" / f"{context_sha256}.json"
+                destination_context = home / "contexts" / source_context.name
+                destination_context.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source_context, destination_context)
+
+            reservations = CTL._validated_release_work_reservations(home)
+            self.assertEqual(
+                tuple((row["operation_id"], row["work_id"]) for row in reservations),
+                expected,
+            )
+            self.assertEqual(len(reservations), 42)
+            observed_cutover = {
+                row["work_id"]
+                for row in reservations
+                if row["work_id"].startswith("LMFORMAL-000")
+            }
+            self.assertEqual(
+                observed_cutover,
+                {f"LMFORMAL-{index:04d}" for index in range(1, 10)},
+            )
+            receipt = "\n".join(
+                f"{row['operation_id']}:{row['source_operation_sha256']}:"
+                f"{row['work_id']}:{row['submission_event_id']}"
+                for row in reservations
+            )
+            self.assertEqual(
+                hashlib.sha256(receipt.encode("utf-8")).hexdigest(),
+                "cab04b20ae394fcd037440a20f5a7f5809889a0c87ea9f7d6dd0af4168e8fb86",
+            )
+
     def test_formal_release_journal_rejects_fully_resealed_forbidden_bindings(self):
         fixture = self._committed_formal_release_binding("LMFORMAL-0011")
         for index, status in enumerate(("paused", "blocked", "failed"), start=1):

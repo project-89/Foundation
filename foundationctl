@@ -10531,6 +10531,11 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
         payload = event.get("payload", {})
         worker_status = response.get("status")
         queue_state = response.get("queue_state")
+        legacy_bindingless_submission = (
+            (event.get("id"), event.get("content_sha256"), work_id)
+            in legacy_formal_submissions
+            and "formal_submission" not in payload
+        )
         expected_queue_state = {
             "complete": "submitted",
             "paused": "paused",
@@ -10631,7 +10636,8 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
             or event.get("id") != response.get("event_id")
             or event.get("actor") != claim.get("actor")
             or (
-                formal_release_binding_policy(
+                not legacy_bindingless_submission
+                and formal_release_binding_policy(
                     pre_work.get("work_type"), worker_status, queue_state
                 ) == FORMAL_RELEASE_BINDING_REQUIRED
                 and (
@@ -10726,11 +10732,6 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
             raise ProgramError(
                 f"coordination bus corruption: release journal bindings disagree {path}"
             )
-        legacy_bindingless_submission = (
-            (event.get("id"), event.get("content_sha256"), work_id)
-            in legacy_formal_submissions
-            and "formal_submission" not in payload
-        )
         formal_binding_errors = (
             []
             if legacy_bindingless_submission

@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T11:32:25.361368Z",
+  "branch": "codex/lmwork-0049-emergency-cutover-2026-08-13",
+  "commit": "ce2df2c576bdc3fb6a8266ce9ade75518a9024a3",
+  "content_sha256": "8d04def35fee21085fa502def8a49fb443548e23117735affac4b2a1876e52e7",
+  "id": "20260813T113225Z-LM-CORE-RIG-handoff-8d04def35fee",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh built-software referee must review exact source ce2df2c; do not self-review or merge. After PASS, use the repaired steward to register the remaining formal successor and retrospectively bind this emergency incident lifecycle."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T112103Z-codex-sol-f886590a",
+    "status": "complete",
+    "summary": "Emergency LMWORK-0049-equivalent incident repair completed from exact convergence 9856215 without a work claim: reviewed LMWORK-0048 made unchanged coordination-bus replay fail at legacy LMFORMAL-0002 before lm-context/lm-claim/lm-work-register could operate. Source ce2df2c moves only exact manifest-based legacy classification ahead of provider/model checks, preserves the shared complete authority validator for every non-legacy row, and adds a frozen copied-real-bus 42-reservation/all-nine regression. No registry, coordination journal, formal science, evidence, or credit changed.",
+    "validation": [
+      "Red-before-green: new real copied-bus regression failed under 6aa5525 at exact LMFORMAL-0002 operation 07ee1bf4, then passed under ce2df2c with the frozen 42-row receipt digest and all nine manifest work IDs.",
+      "Focused durable/journal authority matrix: 15/15 PASS, including fully resealed LMFORMAL-0012-to-0011 cross-work rejection, cross-authority mutations, negative closures, forbidden negative bindings, exact-introduction rejection, and normal sealed complete.",
+      "Post-commit load-bearing subset 4/4 PASS; foundationctl check --strict PASS at 30 claims, 19 packets, 908 events, 18 organs, 292 Lean nodes. A broader exploratory unittest run was intentionally stopped by the coordinator after the known out-of-scope A30 stale-generated failure surfaced; no full-suite PASS is claimed."
+    ]
+  },
+  "schema_version": 1
+}
