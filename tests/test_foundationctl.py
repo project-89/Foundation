@@ -1505,6 +1505,13 @@ class ProgramValidationTests(unittest.TestCase):
         packet = CTL.committed_packet_record(head, work["packet_id"])
         self.assertIsInstance(packet, dict)
         actor = packet["roles"]["integrator"]
+        formal_fixture = (
+            self._committed_formal_release_binding(work_id)
+            if status == "complete"
+            else None
+        )
+        provider = formal_fixture["provider"] if formal_fixture else "openai"
+        model = formal_fixture["model"] if formal_fixture else "test-model"
         claim_idempotency_key = "claim-one-key"
         execution_id = "execution-one"
         claim_id = (
@@ -1540,8 +1547,8 @@ class ProgramValidationTests(unittest.TestCase):
             "schema_version": 1,
             "id": session_id,
             "actor": actor,
-            "provider": "openai",
-            "model": "test-model",
+            "provider": provider,
+            "model": model,
             "packet": work["packet_id"],
             "role": "integrator",
             "mode": "write",
@@ -1567,8 +1574,8 @@ class ProgramValidationTests(unittest.TestCase):
             "question_key": work["question_key"],
             "session_id": session_id,
             "actor": actor,
-            "provider": "openai",
-            "model": "test-model",
+            "provider": provider,
+            "model": model,
             "packet": work["packet_id"],
             "concurrency_group": work["concurrency_group"],
             "resource_class": work.get(
@@ -1613,17 +1620,48 @@ class ProgramValidationTests(unittest.TestCase):
         }
         formal_request_id = None
         if status == "complete":
-            binding = self._committed_formal_release_binding(work_id)
+            binding = copy.deepcopy(formal_fixture)
+            formal_submission = binding["formal_submission"]
+            request = formal_submission["request"]
+            request["identity"] = {
+                "actor": event["actor"],
+                "provider": provider,
+                "model": model,
+                "session_id": session_id,
+                "work_id": work["id"],
+                "claim_id": claim_id,
+                "execution_id": claim["execution_id"],
+                "packet": event["packet"],
+            }
+            request["authority"]["context_sha256"] = claim["context_sha256"]
+            request_digest = CTL._load_trusted_executor_module().formal_request_digest(
+                request
+            )
+            request["request_id"] = request_digest
+            request["request_sha256"] = request_digest
+            formal_submission["formal_request_sha256"] = request_digest
             event["payload"].update(binding)
-            formal_request_id = binding["formal_submission"][
-                "formal_request_sha256"
-            ]
+            formal_request_id = request_digest
         event["content_sha256"] = CTL.event_content_sha256(event)
         event["id"] = (
             "20260812T000100Z-LM-CORE-RIG-decision-"
             + event["content_sha256"][:12]
         )
         event_path = CTL.EVENTS_DIR / f"{event['id']}.json"
+        if not hasattr(self, "_synthetic_journal_event_intros"):
+            self._synthetic_journal_event_intros = {}
+            patcher = mock.patch.object(
+                CTL,
+                "exact_event_introduction_commits",
+                side_effect=lambda candidate, _path: list(
+                    self._synthetic_journal_event_intros.get(
+                        candidate.get("id"), []
+                    )
+                ),
+            )
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self._synthetic_journal_event_intros[event["id"]] = [head]
         response = {
             "claim_id": claim_id,
             "work_id": work["id"],
@@ -1807,6 +1845,30 @@ class ProgramValidationTests(unittest.TestCase):
         row["postimage"] = CTL.stable_json(value)
         row["postimage_sha256"] = hashlib.sha256(
             row["postimage"].encode("utf-8")
+        ).hexdigest()
+
+    def _reseal_formal_release_operation(
+        self, operation, event, claim, response
+    ):
+        binding = event["payload"]["formal_submission"]
+        request = binding["request"]
+        digest = CTL._load_trusted_executor_module().formal_request_digest(request)
+        request["request_id"] = digest
+        request["request_sha256"] = digest
+        binding["formal_request_sha256"] = digest
+        event["content_sha256"] = CTL.event_content_sha256(event)
+        self._reseal_recovery_value(
+            operation, "repository", response["event_path"], event
+        )
+        operation["request_sha256"] = hashlib.sha256(
+            CTL.stable_json({
+                "claim_id": claim["id"],
+                "session_id": claim["session_id"],
+                "execution_id": claim["execution_id"],
+                "status": response["status"],
+                "summary": claim["summary"],
+                "formal_request_id": digest,
+            }).encode("utf-8")
         ).hexdigest()
 
     def test_submitted_release_reservation_blocks_stale_ready_claim_and_schedule(self):
@@ -2187,6 +2249,114 @@ class ProgramValidationTests(unittest.TestCase):
                     CTL.ProgramError, "release journal bindings disagree"
                 ):
                     CTL._validated_release_work_reservations(home)
+
+    def test_formal_release_journal_rejects_resealed_cross_work_request(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            path, operation, _registry, _work, claim, event, response = (
+                self._write_release_reservation_operation(home)
+            )
+            donor = self._committed_formal_release_binding("LMFORMAL-0012")
+            event["payload"].update(copy.deepcopy(donor))
+            self._reseal_formal_release_operation(
+                operation, event, claim, response
+            )
+            path.write_text(CTL.stable_json(operation), encoding="utf-8")
+            with self.assertRaisesRegex(
+                CTL.ProgramError,
+                r"formal release durable authority failed .*"
+                r"(identity mismatch|historical formal work authority mismatch|"
+                r"candidate source is outside historical work/profile scope)",
+            ):
+                CTL._validated_release_work_reservations(home)
+
+    def test_formal_release_journal_rejects_resealed_request_identity_transplants(self):
+        mutations = {
+            "actor": "claude-fable",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "session_id": "forged-session",
+            "work_id": "LMFORMAL-0012",
+            "claim_id": "forged-claim",
+            "execution_id": "forged-execution",
+            "packet": "LM-MINIMAL-ADAPTIVE-LOOP",
+        }
+        for field, replacement in mutations.items():
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as tmp_text:
+                home = Path(tmp_text)
+                path, operation, _registry, _work, claim, event, response = (
+                    self._write_release_reservation_operation(home)
+                )
+                request = event["payload"]["formal_submission"]["request"]
+                request["identity"][field] = replacement
+                self._reseal_formal_release_operation(
+                    operation, event, claim, response
+                )
+                path.write_text(CTL.stable_json(operation), encoding="utf-8")
+                with self.assertRaisesRegex(
+                    CTL.ProgramError, "copied formal request identity mismatch"
+                ):
+                    CTL._validated_release_work_reservations(home)
+
+    def test_formal_release_journal_rejects_resealed_authority_transplants(self):
+        for field in ("commit", "context_sha256"):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as tmp_text:
+                home = Path(tmp_text)
+                path, operation, _registry, _work, claim, event, response = (
+                    self._write_release_reservation_operation(home)
+                )
+                authority = event["payload"]["formal_submission"]["request"][
+                    "authority"
+                ]
+                authority[field] = (
+                    CTL.run_git("rev-parse", f"{authority['commit']}^")
+                    if field == "commit"
+                    else "0" * 64
+                )
+                self._reseal_formal_release_operation(
+                    operation, event, claim, response
+                )
+                path.write_text(CTL.stable_json(operation), encoding="utf-8")
+                with self.assertRaisesRegex(
+                    CTL.ProgramError,
+                    r"(submission payload authority differs|"
+                    r"copied formal request authority mismatch)",
+                ):
+                    CTL._validated_release_work_reservations(home)
+
+    def test_formal_release_journal_rejects_missing_exact_git_introduction(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            _path, _operation, _registry, _work, _claim, event, _response = (
+                self._write_release_reservation_operation(home)
+            )
+            self._synthetic_journal_event_intros[event["id"]] = []
+            with self.assertRaisesRegex(
+                CTL.ProgramError,
+                "sealed request authority is not ancestral to submission introduction",
+            ):
+                CTL._validated_release_work_reservations(home)
+
+    def test_exact_event_introduction_search_binds_all_ref_bytes(self):
+        events, errors = CTL.load_records(CTL.EVENTS_DIR)
+        self.assertEqual(errors, [])
+        event = next(
+            row
+            for row in events.values()
+            if row.get("payload", {}).get("work_id") == "LMFORMAL-0011"
+            and isinstance(row.get("payload", {}).get("formal_submission"), dict)
+        )
+        path = event["_path"]
+        introductions = CTL.exact_event_introduction_commits(event, path)
+        self.assertTrue(introductions)
+        self.assertTrue(all(CTL.commit_exists(row) for row in introductions))
+
+        forged = copy.deepcopy(event)
+        forged["payload"]["summary"] = "fully resealed bytes never introduced"
+        forged["content_sha256"] = CTL.event_content_sha256(forged)
+        self.assertEqual(
+            CTL.exact_event_introduction_commits(forged, path), []
+        )
 
     def test_release_reservation_binds_event_hash_path_and_runtime_identity(self):
         mutations = {

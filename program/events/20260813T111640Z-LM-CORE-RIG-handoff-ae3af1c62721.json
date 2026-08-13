@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T11:16:40.311770Z",
+  "branch": "codex/lmwork-0048-adjudicate-2026-08-13",
+  "commit": "c656ff6cdb42306e1ba41cdc59e87e8eed2dca05",
+  "content_sha256": "ae3af1c6272128eb2b861df76691dc75a444fc52467457e88fcd1910d05ecc23",
+  "id": "20260813T111640Z-LM-CORE-RIG-handoff-ae3af1c62721",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Integrate this exact blocked disposition and preserve the candidate/review scar; any repair must enter through separately authorized work and fresh review."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T111529Z-fresh-lm-core-evidence-adjudicator-1b105db6",
+    "status": "blocked",
+    "summary": "Adjudicated LMWORK-0048 submitted to blocked on exact FATAL review event 20260813T111257Z-LM-CORE-RIG-referee-64b3c9836f17. Candidate closes the cross-work transplant but regresses immutable pre-cutover replay at LMFORMAL-0002 operation 07ee1bf4; credit false, no dependents activated, no source, retry, generated, science, theorem, integration, capability, promotion, or rung mutation.",
+    "validation": [
+      "Verified candidate a091991 ancestry to report 2e9a521 and review event introduction 4fd9eac; strict check passed at 906 events after disposition."
+    ]
+  },
+  "schema_version": 1
+}

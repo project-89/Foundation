@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T11:02:47.942975Z",
+  "branch": "codex/lmwork-0048-durable-replay-2026-08-13",
+  "commit": "6aa55254e6bea63c85ebd80e54a697e4d4edd8c2",
+  "content_sha256": "b11b4edcacbfaa56ec6fb3f04f8585bb6ff386de7a3d7f9adb4ec75867832b15",
+  "id": "20260813T110247Z-LM-CORE-RIG-decision-b11b4edcacbf",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "6aa55254e6bea63c85ebd80e54a697e4d4edd8c2",
+    "claim_id": "20260813T110225Z-LMWORK-0048-ce6105b3",
+    "context_sha256": "ca72ea35af2fceff087e75b8993597448cda01cb1e59180e75c199bb916c37ba",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmwork-0048-durable-replay-v1",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T103843Z-codex-sol-e3e46760",
+    "summary": "Submitted creditless LMWORK-0048 candidate 6aa55254e6bea63c85ebd80e54a697e4d4edd8c2: shared complete formal authority validation now governs repository and coordination-journal replay; exact all-ref event bytes, causal ancestry, request identity, authority/context, candidate projection, and historical work scope are checked. Patch-specific 9/9 and release-reservation 7/7 pass; strict check passes 30 claims, 19 packets, 902 events, 18 organs, 292 Lean nodes. Full suite stopped only at inherited stale generated views outside this no-settle scope; no scientific, theorem, rung, or integration credit.",
+    "work_id": "LMWORK-0048",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
