@@ -6,19 +6,19 @@ or gate credit.
 
 ## Census
 
-- Registered Lean declarations: **291**
-  (290 proven, 1 assumed).
-- Formal-frontier rows: **303**, including
-  **12** exact claim/submission outputs not yet registered.
-- Work status: `{"legacy_unlinked": 290, "mapped_complete": 13}`.
-- Claim-link status: `{"claim_orphaned": 256, "exact_claim_linked": 47}`.
-- Current packet-scope status: `{"unknown_no_candidate_source_binding": 290, "within_current_scope": 13}`.
+- Registered Lean declarations: **292**
+  (291 proven, 1 assumed).
+- Formal-frontier rows: **305**, including
+  **13** exact claim/submission outputs not yet registered.
+- Work status: `{"legacy_unlinked": 290, "mapped_complete": 15}`.
+- Claim-link status: `{"claim_orphaned": 258, "exact_claim_linked": 47}`.
+- Current packet-scope status: `{"unknown_no_candidate_source_binding": 290, "within_current_scope": 15}`.
 - True credit bits: **0** (required to remain zero).
 - Linked by at least one of all 30 current claim files: **47**
   unique declarations across 55 claim/declaration edges.
-- Therefore unlinked by every claim: **243 proven + 1 assumed = 244**.
+- Therefore unlinked by every claim: **244 proven + 1 assumed = 245**.
 - Linked specifically by Living Mind claims: **45**
-  unique declarations across 52 edges; **258**
+  unique declarations across 52 edges; **260**
   registered declarations have no Living Mind claim link.
 - Exact claim joins mechanically map **45** declarations to at
   least one organ and **8** to at least one named coverage
@@ -28,8 +28,8 @@ or gate credit.
   theorem to a rung by name or intuition would repeat the scope-promotion defect this
   index is meant to expose.
 
-The earlier 207-proven-orphan baseline no longer matches these bound inputs: the current map has 243 proven and 1 assumed claim-orphans. That drift must be reviewed rather than silently normalized. For Living Mind claims alone, the current map leaves
-258 declarations unlinked; 2 of those are linked only outside the Living Mind claim
+The earlier 207-proven-orphan baseline no longer matches these bound inputs: the current map has 244 proven and 1 assumed claim-orphans. That drift must be reviewed rather than silently normalized. For Living Mind claims alone, the current map leaves
+260 declarations unlinked; 2 of those are linked only outside the Living Mind claim
 family, through `PHY-WEIGHTED-VORTICITY-GRADIENT`.
 
 ## Mechanical boundary
