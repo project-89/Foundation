@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T12:07:14.727054Z",
+  "branch": "codex/lmwork-0049-adjudicate-exact-2026-08-13",
+  "commit": "abacbf41a94a20859097c993683eb4c5122a1697",
+  "content_sha256": "69691d8b3c9f7213396a51e395858a6dc5f43019433f60f108bc8cf88c9b6c77",
+  "id": "20260813T120714Z-LM-CORE-RIG-handoff-69691d8b3c9f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Merge this exact adjudication descendant into the overnight convergence branch and retain the complete creditless disposition."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T120621Z-fresh-lm-core-evidence-adjudicator-20403c2d",
+    "status": "complete",
+    "summary": "Distinct adjudicator accepted exact work-bound PASS event 20260813T120322Z-LM-CORE-RIG-referee-8f55551694bf and moved LMWORK-0049 submitted to complete creditlessly. Decision event 20260813T120642Z-LM-CORE-RIG-decision-0020f81e1715, committed at abacbf4. No dependents activated; no source, tests, generated views, scientific evidence, theorem, integration, capability, promotion, or rung credit changed.",
+    "validation": [
+      "foundationctl check --strict PASS at 30 claims, 19 packets, 918 events, 18 organs, 292 Lean nodes; git diff --check PASS."
+    ]
+  },
+  "schema_version": 1
+}
