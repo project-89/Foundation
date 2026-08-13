@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T12:23:27.284866Z",
+  "branch": "codex/overnight-convergence-2026-08-13",
+  "commit": "a22357bafcb8dfb52b38b49bf4b0c5c384a5d751",
+  "content_sha256": "2def558ff2ed36bf0da720a696f5043b04d113424af20578e4f09bbb116a8a80",
+  "id": "20260813T122327Z-LM-CORE-RIG-handoff-2def558ff2ed",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260813T122307Z-LM-CORE-RIG-decision-2fc0519644ad.json"
+    ],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Fresh formal author may claim LMFORMAL-0018 using the compiled scratch proof plan."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T122156Z-codex-sol-56d6d7d7",
+    "status": "complete",
+    "summary": "Registered refined creditless LMFORMAL-0018 gain-controlled nonreciprocal power successor after lawful LMFORMAL-0013 block.",
+    "validation": [
+      "Strict PASS; exact row digest 38bbffe799de56b252027dae211101ab51c02ee9a00d56b13affb26f176a81ba."
+    ]
+  },
+  "schema_version": 1
+}

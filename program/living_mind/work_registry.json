@@ -5817,6 +5817,120 @@
         "program/living_mind/work_registry.json",
         "tests/test_foundationctl.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "Define exactly one scalar parameter named gain in gainControlledNonreciprocalFlow gain K phi := (-1/2) • kuramotoGrad K phi + gain • directNonreciprocalFlow (antisymPart K) phi; gain scales only the accepted antisymmetric residual, and gain = 1 is mechanically equal to directNonreciprocalFlow K phi.",
+        "Prove the exact pointwise identity <kuramotoGrad K phi, gainControlledNonreciprocalFlow gain K phi> = (-1/2)||kuramotoGrad K phi||^2 + gain * nonreciprocalResidualPower K phi and the matching trajectory HasDerivAt theorem under the explicit hypothesis HasDerivAt traj (gainControlledNonreciprocalFlow gain K (traj t)) t.",
+        "Prove the total division-free equivalence rate <= 0 iff gain * P <= (1/2)||kuramotoGrad K phi||^2, where P = nonreciprocalResidualPower K phi; no sign case or denominator is hidden in this theorem.",
+        "Prove that P = 0 gives nonpositive instantaneous rate for every real gain, and that P <= 0 gives nonpositive instantaneous rate when 0 <= gain; do not strengthen the latter to arbitrary real gain.",
+        "For P > 0, prove the exact division-form equivalence rate <= 0 iff gain <= ((1/2)||kuramotoGrad K phi||^2)/P for arbitrary real gain, plus a separately named sufficient safe-gain corollary with P > 0 and the threshold premise explicit; if that corollary is presented as a nonnegative controller range, it must also assume 0 <= gain.",
+        "Prove the instantaneous Cauchy--Schwarz bound |gain * P| <= |gain| * ||kuramotoGrad K phi|| * ||directNonreciprocalFlow (antisymPart K) phi||; this is a state-dependent instantaneous work bound, not a global gain guarantee.",
+        "On the accepted four-site witness, prove the exact gain law rate = -3 + 4 * gain and retain gain = 1 as a local ascent control."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMFORMAL-0008"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0018",
+          "LMEV-0040"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.kuramotoGrad_inner_directNonreciprocalFlow",
+            "justification": "The accepted unit-gain pointwise power balance fixes the reciprocal minus-one-half coefficient, residual orientation, and signed power convention that gainControlledNonreciprocalFlow must preserve.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.kuramotoEnergy_directNonreciprocalFlow_hasDerivAt",
+            "justification": "The accepted unit-gain trajectory derivative theorem supplies the exact chain-rule seam; the successor may generalize only the residual coefficient.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.nonreciprocalPowerWitness_energy_hasDerivAt",
+            "justification": "The accepted four-site witness makes the signed residual-power channel nonvacuous and fixes the unit-gain local-ascent control without implying a global controller.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The theorem family proves sustained descent, boundedness, convergence, recurrence, useful work, routing, memory, learning, thought, agency, or any Living Mind capability.",
+        "The scalar gain is a learned or stable controller, a physical budget, an adaptive law, an EP-legal update, or a state-independent safe gain merely because its instantaneous pointwise law is proved.",
+        "Gain may scale the whole field, alter the fixed reciprocal minus-one-half term, reverse the accepted residual orientation, or be renamed or absorbed so the unit-gain seam is no longer mechanically visible.",
+        "The P = 0 all-gain result may be promoted to P <= 0 for arbitrary gain; negative gain times negative P can make positive work and therefore requires separate treatment.",
+        "A division-form theorem may omit P > 0, divide at P = 0, retain the positive-denominator inequality direction when P < 0, or report a Cauchy--Schwarz norm bound as a global gain guarantee.",
+        "LMFORMAL-0013 may be repaired in place, treated as executable, depended on, or cited as a successful predecessor; its nonexistent registered review path is an immutable scar that must first be recorded by a lawful blocked release.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Preserve LMFORMAL-0013 and its registration event byte-unchanged, record its queue release as blocked before claiming this successor, and bind the reason to the nonexistent DIRECT_NONRECIPROCAL_FLOW_POWER_REVIEW path; LMFORMAL-0018 has no dependency on LMFORMAL-0013 and reads only the existing DIRECT_NONRECIPROCAL_POWER_BALANCE_REVIEW object.",
+        "Extend only Foundation/Rung0_Substrate/NonreciprocalFlow.lean. Add gainControlledNonreciprocalFlow with the exact fixed-minus-one-half definition; a unit-gain seam; exact inner-product and trajectory HasDerivAt identities; the total division-free iff; P = 0 and P <= 0 case lemmas; the P > 0 division iff and safe corollary; the gain-weighted instantaneous Cauchy--Schwarz bound; the four-site -3 + 4*gain witness; and honest NodeMeta for every registered declaration.",
+        "The positive-power exact iff must quantify arbitrary real gain. Any operationally worded safe-gain corollary must expose P > 0 and its threshold premise and must expose 0 <= gain if it claims a nonnegative controller interval. The nonpositive-power lemma must require 0 <= gain; the zero-power lemma must allow every real gain.",
+        "Compile the exact committed source directly, run the relevant module build, seal exact source bytes and declaration names, report axioms, and preserve hostile controls that distinguish: gain on the residual from gain on the whole field; the accepted residual sign from its reversal; the fixed half coefficient from a full-gradient coefficient; the correct threshold inequality from its reversal; and the positive-denominator theorem from division at P = 0 or reuse at P < 0. The negative-power control should use an actual negative-P state or an equally explicit algebraic counterexample, not prose.",
+        "Submit the exact source to a genuinely fresh formal referee. Grant no empirical, runtime, integration, claim, capability, promotion, or rung credit, and make no claim about a global controller or sustained trajectory."
+      ],
+      "id": "LMFORMAL-0018",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:NONRECIPROCAL:REGULATED_GAIN_POWER:V1_1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "experiments/lm_core/reviews/DIRECT_NONRECIPROCAL_POWER_BALANCE_REVIEW_2026-08-12.md",
+        "generated/registry.yaml",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "LMFORMAL-0013 has not first been lawfully claimed and released blocked, with the nonexistent experiments/lm_core/reviews/DIRECT_NONRECIPROCAL_FLOW_POWER_REVIEW_2026-08-12.md path recorded as the immutable reason; do not infer this precondition merely from a missing file.",
+        "The definition cannot keep the reciprocal term exactly (-1/2) • kuramotoGrad K phi while scaling only directNonreciprocalFlow (antisymPart K) phi by the single identifier gain, or gain = 1 does not mechanically recover directNonreciprocalFlow K phi.",
+        "The exact inner-product identity or matching HasDerivAt theorem cannot be proved with rate (-1/2)||grad||^2 + gain*P, or the division-free total iff fails.",
+        "The proof cannot separate P = 0 for all real gain, P <= 0 for nonnegative gain, and P > 0 for the exact division iff without hiding a zero denominator or reversing an inequality for negative P.",
+        "The instantaneous Cauchy--Schwarz bound or the four-site witness rate -3 + 4*gain fails, including at gain = 0 and gain = 1.",
+        "Any hostile mutation for whole-field scaling, residual sign, half coefficient, threshold inequality, division by zero, or division with negative P passes as the intended theorem, or any required negative-P counterexample is only asserted in prose.",
+        "Direct compilation, relevant module build, exact source sealing, declaration sealing, NodeMeta registration, or the blessed-three axiom audit fails.",
+        "Any conclusion requires a sustained trajectory, stability, empirical controller, runtime mechanism, or capability premise absent from this instantaneous theorem family."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Prove the exact gain-controlled nonreciprocal power law after the LMFORMAL-0013 path scar",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
