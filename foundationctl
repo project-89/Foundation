@@ -893,6 +893,39 @@ def event_intro_commit(event: dict[str, Any]) -> str | None:
     return event_path_intro_commit(path_text) if isinstance(path_text, str) else None
 
 
+def exact_event_introduction_commits(
+    event: dict[str, Any], path_text: str
+) -> list[str]:
+    """Find every all-ref introduction containing the exact decoded event bytes.
+
+    Coordination journals can outlive the worker branch that authored them and
+    are replayed from other worktrees.  HEAD-only event lookup is therefore the
+    wrong authority surface: bind the decoded journal postimage to an actual Git
+    introduction reachable from any current ref, and reject same-path bytes
+    that do not equal the journal's fully resealed event.
+    """
+    path = PurePosixPath(path_text)
+    if (
+        path.is_absolute()
+        or ".." in path.parts
+        or len(path.parts) != 3
+        or path.parts[:2] != ("program", "events")
+        or path.suffix != ".json"
+    ):
+        return []
+    expected = stable_json(clean_record(event)).encode("utf-8")
+    rows = run_git(
+        "log", "--all", "--no-renames", "--diff-filter=A", "--format=%H",
+        "--", path.as_posix(), check=False,
+    ).splitlines()
+    return sorted({
+        commit
+        for commit in rows
+        if COMMIT_RE.fullmatch(commit)
+        and committed_file_bytes(commit, path.as_posix()) == expected
+    })
+
+
 def git_common_dir() -> Path:
     """Return the shared git directory, including from a linked worktree."""
     common = Path(run_git("rev-parse", "--git-common-dir"))
@@ -6545,7 +6578,11 @@ def formal_submission_binding_shape_errors(
 
 
 def formal_submission_event_causal_errors(
-    event: dict[str, Any], binding: dict[str, Any], label: str
+    event: dict[str, Any],
+    binding: dict[str, Any],
+    label: str,
+    *,
+    introduction_commits: list[str] | None = None,
 ) -> list[str]:
     """Bind a formal submission to its sealed authority and Git introduction."""
     payload = event.get("payload", {})
@@ -6561,11 +6598,18 @@ def formal_submission_event_causal_errors(
         errors.append(
             f"{label}: submission event commit differs from sealed request authority"
         )
-    intro_commit = event_intro_commit(event)
+    intro_commits = (
+        [event_intro_commit(event)]
+        if introduction_commits is None
+        else introduction_commits
+    )
     if (
         not isinstance(sealed_commit, str)
-        or intro_commit is None
-        or not commit_is_ancestor(sealed_commit, intro_commit)
+        or not any(
+            isinstance(intro_commit, str)
+            and commit_is_ancestor(sealed_commit, intro_commit)
+            for intro_commit in intro_commits
+        )
     ):
         errors.append(
             f"{label}: sealed request authority is not ancestral to submission introduction"
@@ -6785,29 +6829,13 @@ def living_mind_formal_submission_binding_errors(
         if binding_errors:
             errors.extend(binding_errors)
             continue
-        errors.extend(formal_submission_event_causal_errors(event, binding, event_label))
+        errors.extend(
+            complete_formal_submission_authority_errors(
+                event, binding, event_label
+            )
+        )
         request_digest = binding["formal_request_sha256"]
         formal_request = binding["request"]
-        expected_identity = {
-            "actor": event.get("actor"),
-            "provider": payload.get("provider"),
-            "model": payload.get("model"),
-            "session_id": payload.get("session"),
-            "work_id": payload.get("work_id"),
-            "claim_id": payload.get("claim_id"),
-            "execution_id": payload.get("execution_id"),
-            "packet": event.get("packet"),
-        }
-        authority_errors = durable_formal_request_authority_errors(
-            formal_request,
-            request_digest=request_digest,
-            expected_identity=expected_identity,
-            authority_commit=payload.get("authority_commit"),
-            context_sha256=payload.get("context_sha256"),
-            candidate_sources=binding["candidate_sources"],
-            declared_outputs=binding["declared_outputs"],
-        )
-        errors.extend(f"{event_label}: {error}" for error in authority_errors)
         trusted_executor = _load_trusted_executor_module()
         try:
             trusted_executor.validate_formal_request_shape(formal_request)
@@ -10602,6 +10630,15 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
             or event.get("packet") != work.get("packet_id")
             or event.get("id") != response.get("event_id")
             or event.get("actor") != claim.get("actor")
+            or (
+                formal_release_binding_policy(
+                    pre_work.get("work_type"), worker_status, queue_state
+                ) == FORMAL_RELEASE_BINDING_REQUIRED
+                and (
+                    payload.get("provider") != claim.get("provider")
+                    or payload.get("model") != claim.get("model")
+                )
+            )
             or event.get("commit") != authority_commit
             or not isinstance(authority_commit, str)
             or not commit_exists(authority_commit)
@@ -10708,6 +10745,25 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
                 "coordination bus corruption: formal release binding failed "
                 f"{path}: {' | '.join(formal_binding_errors)}"
             )
+        if (
+            not legacy_bindingless_submission
+            and formal_release_binding_policy(
+                pre_work.get("work_type"), worker_status, queue_state
+            ) == FORMAL_RELEASE_BINDING_REQUIRED
+        ):
+            durable_errors = complete_formal_submission_authority_errors(
+                event,
+                payload["formal_submission"],
+                f"coordination release journal {path}",
+                introduction_commits=exact_event_introduction_commits(
+                    event, checked_event_path
+                ),
+            )
+            if durable_errors:
+                raise ProgramError(
+                    "coordination bus corruption: formal release durable authority failed "
+                    f"{path}: {' | '.join(durable_errors)}"
+                )
         if queue_state == "submitted":
             reservations.append({
                 "work_id": work_id,
@@ -13632,6 +13688,49 @@ def durable_formal_request_authority_errors(
         ).get(source["path"])
         if metadata != (source["git_blob_oid"], source["sha256"], source["bytes"]):
             errors.append("candidate source identity mismatch at authority commit")
+    return sorted(set(errors))
+
+
+def complete_formal_submission_authority_errors(
+    event: dict[str, Any],
+    binding: dict[str, Any],
+    label: str,
+    *,
+    introduction_commits: list[str] | None = None,
+) -> list[str]:
+    """Apply the one complete causal/durable policy at every replay surface."""
+    shape_errors = formal_submission_binding_shape_errors(binding, label)
+    if shape_errors:
+        return shape_errors
+    payload = event.get("payload", {})
+    expected_identity = {
+        "actor": event.get("actor"),
+        "provider": payload.get("provider"),
+        "model": payload.get("model"),
+        "session_id": payload.get("session"),
+        "work_id": payload.get("work_id"),
+        "claim_id": payload.get("claim_id"),
+        "execution_id": payload.get("execution_id"),
+        "packet": event.get("packet"),
+    }
+    errors = formal_submission_event_causal_errors(
+        event,
+        binding,
+        label,
+        introduction_commits=introduction_commits,
+    )
+    errors.extend(
+        f"{label}: {error}"
+        for error in durable_formal_request_authority_errors(
+            binding["request"],
+            request_digest=binding["formal_request_sha256"],
+            expected_identity=expected_identity,
+            authority_commit=payload.get("authority_commit"),
+            context_sha256=payload.get("context_sha256"),
+            candidate_sources=binding["candidate_sources"],
+            declared_outputs=binding["declared_outputs"],
+        )
+    )
     return sorted(set(errors))
 
 
