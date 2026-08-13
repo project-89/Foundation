@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T12:19:10.833795Z",
+  "branch": "codex/lmformal-0013-blocked-retry-2026-08-13",
+  "commit": "a6224319dff533334448327d714c8912848a6959",
+  "content_sha256": "8b4ff9c83935561ccc2be9ece6cfd19dd73f1f2ddaf520d6522df5bffad0492f",
+  "id": "20260813T121910Z-LM-CORE-RIG-decision-8b4ff9c83935",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "a6224319dff533334448327d714c8912848a6959",
+    "claim_id": "20260813T121850Z-LMFORMAL-0013-72897dc5",
+    "context_sha256": "7f90e39188e05b530cb7fc0635b5cd6e3be5a1fa569f205b757c625274f353ea",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmformal-0013-block-retry-20260813T1219Z",
+    "previous_queue_state": "ready",
+    "queue_state": "blocked",
+    "role": "integrator",
+    "session": "20260813T121736Z-codex-sol-c04fc613",
+    "summary": "Blocked without source edit: immutable LMFORMAL-0013 read_scope names absent experiments/lm_core/reviews/DIRECT_NONRECIPROCAL_FLOW_POWER_REVIEW_2026-08-12.md; the actual historical review has a different filename. The registered context is malformed, so this work item must not author or seal Lean. No formal submission exists or is appropriate for this negative disposition; LMFORMAL-0018 remains the independent corrected successor.",
+    "work_id": "LMFORMAL-0013",
+    "worker_status": "blocked"
+  },
+  "schema_version": 1
+}

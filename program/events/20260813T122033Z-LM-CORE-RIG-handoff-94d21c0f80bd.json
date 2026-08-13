@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T12:20:33.997498Z",
+  "branch": "codex/lmformal-0013-blocked-retry-2026-08-13",
+  "commit": "e36facb807dac2f1d2ae1db931e2e1c0828140df",
+  "content_sha256": "94d21c0f80bd76c178c8b42013444bf26d60029bd4491cdad04d2fd217260107",
+  "id": "20260813T122033Z-LM-CORE-RIG-handoff-94d21c0f80bd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Merge this exact descendant into overnight convergence. Register or execute the corrected successor independently; do not edit or reinterpret immutable LMFORMAL-0013."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T121736Z-codex-sol-c04fc613",
+    "status": "complete",
+    "summary": "LMFORMAL-0013 was lawfully disposed blocked, creditlessly and without source edits, because its immutable read_scope names a nonexistent review path. Decision event 20260813T121910Z-LM-CORE-RIG-decision-8b4ff9c83935 contains no formal_submission field. Repository strict replay passes at 925 events, and the shared coordination journal accepts both exact complete operations: claim 0dea68162fec248908649524469a583401cc699060c73c979e4db327f487eef5 and negative release 62e3f6434b2c7ec62ea8c551ffc416b09ac5f4c3db4f4780f89c1653ca234856. No Lean/source/generated/successor row changed.",
+    "validation": [
+      "foundationctl check --strict PASS: 30 claims, 19 packets, 925 events, 18 organs, 292 Lean nodes; no formal_submission in blocked event; coordination journal lm-release operation complete."
+    ]
+  },
+  "schema_version": 1
+}
