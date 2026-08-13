@@ -245,11 +245,24 @@ frozen ladder and does not quantify over all writes or geometries. The prior
 
 ## Required next disposition
 
-Record this review against the exact report-only descendant of author tip
-`c20776eee85673dc1aab5d7c8edd2ff5a04e9dca`, bound to `LMWORK-0050` and
-submission event `20260813T171244Z-LM-CORE-RIG-decision-e477f99897ea`.
-A distinct `fresh-lm-core-evidence-adjudicator` must adjudicate that exact
-review-event introduction before any builder session begins.
+Current `foundationctl` deliberately permits a preregistration receipt under
+the packet `referee` role, but permits a work-bound receipt only for
+`software` or `built_rig` review under the `built_rig_referee` role. It rejects
+`record-referee --review-kind prereg --work LMWORK-0050` before writing an
+event. This report does not falsify either type to force the two graphs into one
+receipt.
+
+Record this scientific-contract review as a non-work-bound `prereg` receipt
+against the exact report-only descendant of author tip
+`c20776eee85673dc1aab5d7c8edd2ff5a04e9dca`. Then have a genuinely fresh
+assigned `built_rig_referee` perform the separate work-bound `software` review
+of `LMWORK-0050`'s exact artifact-only/evidence-only/submission custody, naming
+submission event `20260813T171244Z-LM-CORE-RIG-decision-e477f99897ea`. That
+software review must treat this committed preregistration receipt as a required
+scientific-contract input, not redo or relabel it. A distinct
+`fresh-lm-core-evidence-adjudicator` may disposition `LMWORK-0050` only from
+the exact work-bound software-review introduction. Until both reviews are
+durable and the work adjudication is complete, no builder session may begin.
 
 If adjudication passes, the separately assigned builder may implement the
 contract but may not execute official scoring. The implementation, manifest,
