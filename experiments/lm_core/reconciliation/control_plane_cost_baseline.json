@@ -1,0 +1,16 @@
+{
+  "artifact_kind": "foundation-control-plane-cost-baseline",
+  "baseline": {
+    "commit": "adaeebeeef58fd2c9f5e37005272a60e891ea2bc",
+    "tree": "74809ccb205ad86cae1293ac985662b572352011",
+    "work_id": "LMWORK-0052"
+  },
+  "measurement_status": "preliminary_checkpoint",
+  "notes": [
+    "This checkpoint exists only to close measurement-time write custody before the binding benchmark.",
+    "A first instrumented attempt was deliberately aborted: the observer omitted direct in-process strict validations, and the live LMWORK-0052 session/claim perturbed coordination-sensitive fixtures.",
+    "No performance conclusion or validator subtraction is authorized by this checkpoint. The final candidate must replace it with the clean-bus measurement and complete invariant ledger."
+  ],
+  "schema_version": 1,
+  "semantic_weakening_authorized": false
+}
