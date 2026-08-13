@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-13T19:28:47.855940Z",
+  "branch": "codex/lmwork-0050-rebind-2026-08-13",
+  "commit": "55d38209e55e3806fc5882ae7dbb7a8cc8954580",
+  "content_sha256": "be1ff047393bcb186a19a83a84a1852fd1e6c2276b7a0a4c694f0abfa6e3bf34",
+  "id": "20260813T192847Z-LM-CORE-RIG-handoff-be1ff047393b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Restart a clean referee session covering the immutable report path and program/events, then record the exact work-bound PASS."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260813T192818Z-fresh-lm-core-contract-referee-440d863f",
+    "status": "paused",
+    "summary": "Fresh prereg audit PASS; initial receipt attempt made no repository mutation because the session lease omitted the already-committed report path required for binding.",
+    "validation": [
+      "Exact artifact, evidence, submission, report, ancestry, role, and scope audit PASS; record-referee failed closed before event creation."
+    ]
+  },
+  "schema_version": 1
+}
