@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T08:11:38.385044Z",
+  "branch": "codex/expiry-repair-referee-2026-08-13",
+  "commit": "658296f81e541d2bf16bd589f7fd4af09321a759",
+  "content_sha256": "1756f51c10a6688dc2a749b25d1e0f5366d1031c4626aded91b9d94bd16e6697",
+  "id": "20260813T081138Z-LM-CORE-RIG-referee-1756f51c10a6",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 5188,
+    "independence": "Fresh built-rig referee; no authorship or integration of reviewed source. Exact source/report/object bindings reviewed independently.",
+    "punch_closure_receipt_ids": [],
+    "report": "experiments/lm_core/reviews/RELEASE_EXPIRY_AUTHORITY_REPLAY_SOFTWARE_REVIEW_2026-08-13.md",
+    "review_kind": "software",
+    "reviewed_commit": "658296f81e541d2bf16bd589f7fd4af09321a759",
+    "role": "built_rig_referee",
+    "session": "20260813T080956Z-fresh-lm-core-software-referee-fc2a86d4",
+    "sha256": "09a71711a4af2621f85318539dca2dbc4e495bd17a353ecfcca0c523884f9b60",
+    "summary": "PASS: report at 658296f binds exact source commit 35c714f and finds lawful release/disposition authority survives late expiry observation while expires_at remains the hard ceiling; impossible early-expired and terminal-after-lease records reject. Credit false.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
