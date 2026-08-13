@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T06:39:47.815402Z",
+  "branch": "codex/lmformal-0012-adjudicate-2026-08-13",
+  "commit": "13dfad27adc22b56cf3f4cf18b960581258b316b",
+  "content_sha256": "6cbb7f5f6986101119cc2f7dac11a81fd80a656c64e88ab795faa33e3e6b1b3b",
+  "id": "20260813T063947Z-LM-CORE-RIG-handoff-6cbb7f5f6986",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Preserve the referee handoff ancestry by true merge, then integrate NodeMeta into generated registry and refresh deterministic views under narrow integrator authority before full CI and main fast-forward."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T063901Z-fresh-lm-core-evidence-adjudicator-ba5edd11",
+    "status": "complete",
+    "summary": "LMFORMAL-0012 adjudicated complete and creditless against exact PASS review event. The theorem is accepted at its narrow kernel scope; no runtime, science, capability, or rung credit.",
+    "validation": [
+      "foundationctl check --strict PASS at 30 claims / 19 packets / 835 events / 18 organs / 291 Lean nodes; exact review event bound; credit false."
+    ]
+  },
+  "schema_version": 1
+}
