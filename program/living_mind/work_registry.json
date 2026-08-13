@@ -6220,6 +6220,112 @@
         "program/living_mind/work_registry.json",
         "tests/test_foundationctl.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "The exact private proof specification for one finite Cartesian Stuart–Landau model may be committed before proof search to freeze the reciprocal gradient/current decomposition, normalized phase-alignment CLR seam, fixed-amplitude reduction, finite residual witnesses, and two deferred boundary lanes.",
+        "The specification may distinguish the unchanged normalized CLR observable from amplitude-weighted coherence, require their equality only on the unit slice, and reserve any amplitude-weighted learning law for a separately preregistered theorem family.",
+        "The resulting Foundation commit and registry event are internal provenance only; they are not a theorem, empirical result, patent filing or priority date, inventorship or ownership determination, publication authorization, experiment authorization, integration, promotion, or capability credit."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMWORK-0051"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.clrDrift_eq_neg_grad_vonMisesPotential",
+            "justification": "The existing kernel theorem fixes the unchanged scalar per-bond von-Mises CLR potential and drift that the normalized complex-state alignment must instantiate; it proves no Stuart–Landau state dynamics or joint state-parameter potential.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym",
+            "justification": "The accepted phase-only decomposition supplies a sign-and-orientation precedent for separating reciprocal gradient flow from a directly postulated antisymmetric current, without transferring its phase-only factor convention to Cartesian diffusive coupling.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.directNonreciprocalFlow_no_scalarPotential",
+            "justification": "The existing finite directed phase obstruction is a scoped precedent for the deferred Cartesian no-potential boundary; it does not already prove either proposed Stuart–Landau witness.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.rotationOrbit_hasDerivAt",
+            "justification": "The existing planar rotation positive control fixes a tested J-rotation convention and nonsettling witness, but it proves no Stuart–Landau decomposition or gradient obstruction.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "Registration, review, or later proof may not be reported as global convergence, stability, boundedness, recurrence, a limit cycle, prevention of synchronization collapse, learned resonance or specialization, improved classification, information preservation, memory, routing, thought, agency, or any Living Mind capability.",
+        "The work may not claim empirical reproduction, equivalence with an unnamed collaborator implementation, equivalence of Stuart–Landau and CLR, certification of unchanged CLR for every amplitude–phase system, or a joint state/parameter potential not actually proved.",
+        "Amplitude-weighted coherence Re(z_i conjugate(z_j)) may not replace the registered normalized alignment Re(z_i conjugate(z_j))/(abs(z_i)abs(z_j)) away from the unit slice; zero amplitude may not be assigned a fake phase or hidden division convention.",
+        "Fiedler derivatives, directed or non-Hermitian spectral adaptation, experimental execution, public synchronization, external publication, patentability, patent priority, inventorship, ownership, freedom to operate, and publication rights are outside this work."
+      ],
+      "handoff_requirements": [
+        "Commit exactly experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md with 195 lines, 9019 bytes, and SHA-256 3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7 as an artifact-only commit before any new Stuart–Landau Lean source, proof search, generated node, experiment, or number enters its ancestry.",
+        "Preserve the exact Cartesian model, J sign, directed-edge orientation, ordered-pair one-quarter potential convention, symPart/antisymPart split, nonzero-amplitude premises, normalized CLR choice, amplitude-weighted contrast, fixed-slice non-invariance warning, finite witnesses, forbidden claims, successor boundaries, and negative-result discipline.",
+        "Submit the exact committed specification to a genuinely fresh work-bound preregistration review and distinct adjudication using the typed review-kind contract completed by LMWORK-0051; on FATAL, author a new version through a new work item rather than editing this object in place.",
+        "Only after a PASS adjudication may a separate LMWORK-0054 amend LM-CORE-RIG with the exact three proposed Lean paths; only after that amendment may LMFORMAL-0020 be registered or claimed. Lanes B/C remain deferred and Fiedler remains excluded.",
+        "Keep all repository and registry activity inside the access-controlled Foundation repository and grant no build, run, empirical, claim, rung, capability, promotion, integration, public-disclosure, or patent credit."
+      ],
+      "id": "LMWORK-0053",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-BODY",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:STUART_LANDAU:RECIPROCAL_CLR_SEAM:PREREG_V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BoundedNonsettling.lean",
+        "Foundation/Rung0_Substrate/CLR.lean",
+        "Foundation/Rung0_Substrate/Cancellation.lean",
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "generated/registry.yaml",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The exact preregistration payload hash, byte count, line count, title, model equation, sign/factor convention, normalized-observable choice, or confidentiality and no-credit status differs from the frozen object.",
+        "LMWORK-0051 is absent or not complete, so a genuine work-bound preregistration review cannot be recorded and adjudicated with the assigned referee role.",
+        "LMWORK-0053, its question key, its target path, LMFORMAL-0020, or any proposed Stuart–Landau source path collides on a Foundation ref, dangling commit, registered row, tracked path, active reservation, or durable event.",
+        "The artifact commit changes more than the exact specification path, any Lean proof/source/generated file or experiment appears before PASS review, or strict validation fails.",
+        "Someone attempts to convert the normalized CLR seam into amplitude-weighted CLR, identify this model with collaborator code lacking exact bound bytes, include Fiedler/directed spectral adaptation, or weaken a failed theorem target in place."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Preregister the private Stuart–Landau reciprocal-gradient and normalized-CLR proof seam",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
