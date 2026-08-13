@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T13:36:40.237086Z",
+  "branch": "codex/lmformal-0017-current-memory-2026-08-13",
+  "commit": "03c29e9aa2fe915fe96e49fdc8c4323d4a425056",
+  "content_sha256": "f0ccac2825a2d6947b079f3d0f7dfbd1dbaa32a8f6073c6e9ae861b6031bd1ff",
+  "id": "20260813T133640Z-LM-CORE-RIG-handoff-f0ccac2825a2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely fresh formal referee must review exact submission event 20260813T133619Z-LM-CORE-RIG-decision-f0cd206ea324 and exact source commit 4d301dc; a distinct adjudicator follows only on PASS.",
+      "Do not import through Foundation.lean, regenerate views, grant credit, or treat the supplied-coordinate positive control as learned or empirical memory."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T132158Z-codex-sol-e2358da9",
+    "status": "complete",
+    "summary": "LMFORMAL-0017 author/submission complete. Source-only commit 4d301dce4fe78f2a57f86db3f21f48e4d91c6b38 creates typed symmetric ReciprocalMemory and antisymmetric DirectedCurrent wrappers, stored-current phase flow with zero coupling velocities, an explicitly supplied-coordinate trajectory/readout positive control, and an overlap-only reciprocal rank-one write detector with segregated_escape as the all-write counterboundary. Submission commit 03c29e9 binds exact source SHA-256 1e005792467be809eeff289751648859c31d26e50515e65ea585ea20ee8b12a1 and formal request dcec4431b7ab0a70cc91ad9f803438f993db1896e0cc12e6369b7e35b516cb9c. Six narrow NodeMeta are present. Credit, promotion, theorem status, runtime, integration, claims, capabilities, and rungs remain false/ungranted.",
+    "validation": [
+      "Landed LMFORMAL-0017 row was canonically identical to repaired preregistration row at registration tip 6eb8845.",
+      "Direct serial Lean compile passed against exact current NonreciprocalFlow rebuilt over verified complete non-main cache /Users/parzival/.codex/worktrees/lm-formal-status-v2/.lake; Lean 4.31.0-rc1 and lake-manifest SHA-256 3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e.",
+      "All declared outputs report only propext, Classical.choice, Quot.sound; source contains no sorry or new axiom.",
+      "Embedded swapped-wrapper #check_failure produced the expected DirectedCurrent-versus-ReciprocalMemory mismatch; nonzero-memory-velocity, memory-fed-phase, and omitted-symmetric-projection mutants failed."
+    ]
+  },
+  "schema_version": 1
+}

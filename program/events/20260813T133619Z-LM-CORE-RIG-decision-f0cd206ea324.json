@@ -1,0 +1,174 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T13:36:19.250657Z",
+  "branch": "codex/lmformal-0017-current-memory-2026-08-13",
+  "commit": "4d301dce4fe78f2a57f86db3f21f48e4d91c6b38",
+  "content_sha256": "f0cd206ea32455128c5d86523cdb370d60b4f9d69f428a661bf1ae964fff138a",
+  "id": "20260813T133619Z-LM-CORE-RIG-decision-f0cd206ea324",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "4d301dce4fe78f2a57f86db3f21f48e4d91c6b38",
+    "claim_id": "20260813T133459Z-LMFORMAL-0017-7f5929ff",
+    "context_sha256": "595081ca50ad3c550a8bfef57269566ae57de58f781c49ba396ff9be80bb6067",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "LMFORMAL-0017-seal-v1",
+    "formal_submission": {
+      "binding_version": 1,
+      "candidate_sources": [
+        {
+          "bytes": 14527,
+          "git_blob_oid": "af5865eb4c4450ec94fd1a1b801e8bcc17fbb712",
+          "path": "Foundation/Rung0_Substrate/CurrentMemorySeparation.lean",
+          "sha256": "1e005792467be809eeff289751648859c31d26e50515e65ea585ea20ee8b12a1"
+        }
+      ],
+      "declared_outputs": [
+        "Foundation.Rung0.antisymPart_directedCurrentMatrix",
+        "Foundation.Rung0.directedCurrentMatrix_antisymmetric",
+        "Foundation.Rung0.directedCurrentOfMatrix_apply",
+        "Foundation.Rung0.not_every_nonzero_encoding_displaces_prior",
+        "Foundation.Rung0.overlappingRankOneMemoryWrite_changes_readout",
+        "Foundation.Rung0.phaseOnlyCurrentField_currentVelocity",
+        "Foundation.Rung0.phaseOnlyCurrentField_memoryVelocity",
+        "Foundation.Rung0.phaseOnlyCurrentField_phaseVelocity_memory_independent",
+        "Foundation.Rung0.phaseOnlyCurrentTrajectory_hasDerivAt",
+        "Foundation.Rung0.phaseOnlyCurrentTrajectory_ofMatrices_hasDerivAt",
+        "Foundation.Rung0.phaseOnlyCurrentTrajectory_suppliedMemory",
+        "Foundation.Rung0.phaseOnlyCurrentTrajectory_suppliedMemoryReadout",
+        "Foundation.Rung0.reciprocalMemoryMatrix_symmetric",
+        "Foundation.Rung0.reciprocalMemoryOfMatrix_apply"
+      ],
+      "formal_request_sha256": "dcec4431b7ab0a70cc91ad9f803438f993db1896e0cc12e6369b7e35b516cb9c",
+      "request": {
+        "authority": {
+          "commit": "4d301dce4fe78f2a57f86db3f21f48e4d91c6b38",
+          "context_sha256": "595081ca50ad3c550a8bfef57269566ae57de58f781c49ba396ff9be80bb6067",
+          "formal_registry_sha256": "6e078c991f151b12b7ee5dec8a5aa331dc18fdc933e7dda8054305efe2d314b9",
+          "profile_sha256": "45e49bafbaf95d33269bcb0a0684c5b6a8f70bf7bc2192571cbc97384cdf8886",
+          "tree": "7b112d32b9b3b119dcf9edfba9306be81938b0de",
+          "work_registry_sha256": "eca2cb61be00f55ca42feced247e797638fb1ea53261329357189fd6e3ea58a1"
+        },
+        "candidate": {
+          "declarations": [
+            "Foundation.Rung0.antisymPart_directedCurrentMatrix",
+            "Foundation.Rung0.directedCurrentMatrix_antisymmetric",
+            "Foundation.Rung0.directedCurrentOfMatrix_apply",
+            "Foundation.Rung0.not_every_nonzero_encoding_displaces_prior",
+            "Foundation.Rung0.overlappingRankOneMemoryWrite_changes_readout",
+            "Foundation.Rung0.phaseOnlyCurrentField_currentVelocity",
+            "Foundation.Rung0.phaseOnlyCurrentField_memoryVelocity",
+            "Foundation.Rung0.phaseOnlyCurrentField_phaseVelocity_memory_independent",
+            "Foundation.Rung0.phaseOnlyCurrentTrajectory_hasDerivAt",
+            "Foundation.Rung0.phaseOnlyCurrentTrajectory_ofMatrices_hasDerivAt",
+            "Foundation.Rung0.phaseOnlyCurrentTrajectory_suppliedMemory",
+            "Foundation.Rung0.phaseOnlyCurrentTrajectory_suppliedMemoryReadout",
+            "Foundation.Rung0.reciprocalMemoryMatrix_symmetric",
+            "Foundation.Rung0.reciprocalMemoryOfMatrix_apply"
+          ],
+          "sources": [
+            {
+              "bytes": 14527,
+              "git_blob_oid": "af5865eb4c4450ec94fd1a1b801e8bcc17fbb712",
+              "path": "Foundation/Rung0_Substrate/CurrentMemorySeparation.lean",
+              "sha256": "1e005792467be809eeff289751648859c31d26e50515e65ea585ea20ee8b12a1"
+            }
+          ]
+        },
+        "credit": false,
+        "execution_authorized": false,
+        "idempotency_key": "lmformal-0017-formal-seal-v1-20260813",
+        "identity": {
+          "actor": "codex-sol",
+          "claim_id": "20260813T133459Z-LMFORMAL-0017-7f5929ff",
+          "execution_id": "LMFORMAL-0017-seal-v1",
+          "model": "gpt-5.6-sol",
+          "packet": "LM-CORE-RIG",
+          "provider": "openai",
+          "session_id": "20260813T132158Z-codex-sol-e2358da9",
+          "work_id": "LMFORMAL-0017"
+        },
+        "kind": "living_mind_creditless_formal_check_request",
+        "profile": {
+          "argv_template": [
+            "/usr/local/bin/python3",
+            "/foundation/experiments/lm_core/formalization/formal_candidate_checker.py",
+            "--candidate-manifest",
+            "/foundation/formal-candidate-request.json",
+            "--output",
+            "/output/formal-check.json"
+          ],
+          "checker_image_digest": null,
+          "checker_image_status": "not_installed",
+          "checker_kind": "lean4_mathlib_candidate",
+          "checker_source": {
+            "bytes": 19772,
+            "git_blob_oid": "a9baab7ebb250d65ac5edf2033c76b6303e3761e",
+            "path": "experiments/lm_core/formalization/formal_candidate_checker.py",
+            "sha256": "6f422c5862a5da09b0db5618246691fdc0449fb00cd6e18adfffd31e340dc904"
+          },
+          "credit": false,
+          "disabled_reason": "No independently built and reviewed Lean 4.31.0-rc1 plus Mathlib checker image is installed. Sealing and receipt verification are available; execution fails closed.",
+          "id": "LM-FORMAL-LEAN-V1",
+          "max_output_bytes": 1048576,
+          "max_stderr_bytes": 1048576,
+          "max_stdout_bytes": 1048576,
+          "promotion": false,
+          "required_output_paths": [
+            "formal-check.json"
+          ],
+          "timeout_seconds": 600,
+          "toolchain_inputs": [
+            {
+              "bytes": 843,
+              "git_blob_oid": "c8da3ed57397444e644f65c137683c199066b287",
+              "path": "AXIOM_ALLOWLIST.txt",
+              "sha256": "40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd"
+            },
+            {
+              "bytes": 3751,
+              "git_blob_oid": "36686c10a27602cb71862ff26e8c8fa879f43a2c",
+              "path": "Foundation.lean",
+              "sha256": "f27733c5f550abd8be0efe301ee68fea31636e308bfc227fc34d74155de7936b"
+            },
+            {
+              "bytes": 3173,
+              "git_blob_oid": "c22f48d1852b59cefcf7ab7de8113f49879e4fa5",
+              "path": "lake-manifest.json",
+              "sha256": "3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e"
+            },
+            {
+              "bytes": 705,
+              "git_blob_oid": "158f498fcc4700c8bd6c977eb1e2095d8c912a6d",
+              "path": "lakefile.toml",
+              "sha256": "ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22"
+            },
+            {
+              "bytes": 29,
+              "git_blob_oid": "8c7e931aab0179018e3e987d8395daa4466fc3aa",
+              "path": "lean-toolchain",
+              "sha256": "33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8"
+            }
+          ],
+          "version": 3
+        },
+        "promotion": false,
+        "request_id": "dcec4431b7ab0a70cc91ad9f803438f993db1896e0cc12e6369b7e35b516cb9c",
+        "request_sha256": "dcec4431b7ab0a70cc91ad9f803438f993db1896e0cc12e6369b7e35b516cb9c",
+        "schema_version": 1,
+        "theorem_status_granted": false
+      }
+    },
+    "model": "gpt-5.6-sol",
+    "previous_queue_state": "ready",
+    "provider": "openai",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T132158Z-codex-sol-e2358da9",
+    "summary": "Submitted exact committed typed current-memory separation candidate. Distinct symmetric ReciprocalMemory and antisymmetric DirectedCurrent wrappers are swap-ill-typed; the stored current alone drives phase with zero coupling velocities; only the explicit supplied-coordinate lift has complete-memory/readout equality; the rank-one detector requires nonzero overlap and reciprocal-code encoding, while segregated_escape refutes all-write detection. Direct exact-tip compile, blessed-three axiom audit, and hostile controls passed. No empirical, runtime, integration, claim, capability, promotion, or rung credit.",
+    "work_id": "LMFORMAL-0017",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
