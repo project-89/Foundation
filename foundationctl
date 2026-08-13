@@ -6429,6 +6429,59 @@ def living_mind_work_adjudication_binding_errors(
     return errors
 
 
+FORMAL_RELEASE_BINDING_REQUIRED = "binding_required"
+FORMAL_RELEASE_BINDING_FORBIDDEN = "binding_forbidden"
+FORMAL_RELEASE_BINDING_INVALID = "invalid_release_tuple"
+FORMAL_RELEASE_BINDING_OUTSIDE = "outside_formal_release_channel"
+
+
+def formal_release_binding_policy(
+    work_type: Any, worker_status: Any, queue_state: Any
+) -> str:
+    """Classify the complete formal release/status product without side effects."""
+    if work_type != "formalization":
+        return FORMAL_RELEASE_BINDING_OUTSIDE
+    return {
+        ("complete", "submitted"): FORMAL_RELEASE_BINDING_REQUIRED,
+        ("paused", "paused"): FORMAL_RELEASE_BINDING_FORBIDDEN,
+        ("blocked", "blocked"): FORMAL_RELEASE_BINDING_FORBIDDEN,
+        ("failed", "blocked"): FORMAL_RELEASE_BINDING_FORBIDDEN,
+    }.get((worker_status, queue_state), FORMAL_RELEASE_BINDING_INVALID)
+
+
+def formal_release_event_binding_errors(
+    event: dict[str, Any], work: dict[str, Any], label: str
+) -> list[str]:
+    """Enforce formal release status and binding presence as one shared policy."""
+    payload = event.get("payload", {})
+    if not isinstance(payload, dict):
+        return [f"{label}: release payload must be an object"]
+    policy = formal_release_binding_policy(
+        work.get("work_type"),
+        payload.get("worker_status"),
+        payload.get("queue_state"),
+    )
+    has_binding = "formal_submission" in payload
+    if policy == FORMAL_RELEASE_BINDING_INVALID:
+        return [
+            f"{label}: invalid formal release status tuple "
+            f"({payload.get('worker_status')!r}, {payload.get('queue_state')!r})"
+        ]
+    if policy == FORMAL_RELEASE_BINDING_REQUIRED:
+        return formal_submission_binding_shape_errors(
+            payload.get("formal_submission"), label
+        )
+    if has_binding:
+        if policy == FORMAL_RELEASE_BINDING_FORBIDDEN:
+            return [
+                f"{label}: formal_submission is forbidden for non-submitted formal release"
+            ]
+        return [
+            f"{label}: formal_submission is attached outside known formal work"
+        ]
+    return []
+
+
 def formal_submission_binding_shape_errors(
     binding: Any, label: str
 ) -> list[str]:
@@ -6672,36 +6725,44 @@ def living_mind_formal_submission_binding_errors(
         except (json.JSONDecodeError, ValueError) as exc:
             errors.append(f"{label}: cutover work registry is invalid: {exc}")
 
+    legacy_by_id = {row["event_id"]: row for row in legacy_event_rows}
     formal_submissions: list[dict[str, Any]] = []
     for event in events.values():
         payload = event.get("payload", {})
         work = work_index.get(payload.get("work_id")) if isinstance(payload, dict) else None
-        if isinstance(payload, dict) and "formal_submission" in payload and not (
+        known_formal_release = (
             event.get("kind") == "decision"
             and payload.get("decision") == "submit_living_mind_work"
             and isinstance(work, dict)
             and work.get("work_type") == "formalization"
-        ):
+        ) if isinstance(payload, dict) else False
+        if isinstance(payload, dict) and "formal_submission" in payload and not known_formal_release:
             errors.append(
                 f"{event.get('_path', event.get('id', 'event'))}: formal_submission is "
                 "attached outside known formal work"
             )
             continue
-        if (
-            event.get("kind") == "decision"
-            and isinstance(payload, dict)
-            and payload.get("decision") == "submit_living_mind_work"
-            and isinstance(work, dict)
-            and work.get("work_type") == "formalization"
-        ):
-            formal_submissions.append(event)
+        if known_formal_release:
+            if event.get("id") in legacy_by_id:
+                formal_submissions.append(event)
+                continue
+            event_label = event.get("_path", event.get("id", "event"))
+            errors.extend(formal_release_event_binding_errors(event, work, event_label))
+            if formal_release_binding_policy(
+                work.get("work_type"),
+                payload.get("worker_status"),
+                payload.get("queue_state"),
+            ) == FORMAL_RELEASE_BINDING_REQUIRED:
+                # Only candidate submissions participate in the formal census.
+                # Negative terminal releases remain durable lifecycle evidence,
+                # but cannot masquerade as theorem candidates.
+                formal_submissions.append(event)
     base_submission_ids = sorted(
         event["id"] for event in formal_submissions
         if committed_file_bytes(commit, event.get("_path", "")) is not None
     )
     if legacy_event_ids != base_submission_ids:
         errors.append(f"{label}: legacy submission event census mismatch")
-    legacy_by_id = {row["event_id"]: row for row in legacy_event_rows}
     seen_requests: dict[str, str] = {}
     for event in formal_submissions:
         event_label = event.get("_path", event["id"])
@@ -6718,8 +6779,11 @@ def living_mind_formal_submission_binding_errors(
             continue
         binding = payload.get("formal_submission")
         binding_errors = formal_submission_binding_shape_errors(binding, event_label)
-        errors.extend(binding_errors)
+        # The shared release classifier already checked this shape.  Retain the
+        # guard here because the remaining durable-authority checks dereference
+        # the binding and must fail closed even when called independently.
         if binding_errors:
+            errors.extend(binding_errors)
             continue
         errors.extend(formal_submission_event_causal_errors(event, binding, event_label))
         request_digest = binding["formal_request_sha256"]
@@ -6829,8 +6893,6 @@ def living_mind_formal_submission_binding_errors(
                 f"{event_label}: formal request digest already used by {prior}"
             )
         seen_requests[request_digest] = event["id"]
-        if payload.get("queue_state") != "submitted" or payload.get("worker_status") != "complete":
-            errors.append(f"{event_label}: formal binding is attached to a non-complete release")
         if payload.get("credit") is not False:
             errors.append(f"{event_label}: formal submission must be creditless")
         if event.get("packet") != work.get("packet_id"):
@@ -12311,10 +12373,20 @@ def release_living_mind_work(
         claim_path, claim, work, session = authorize_work_claim(
             context, claim_id, session_id, execution_id
         )
-        is_formal = work.get("work_type") == "formalization"
-        if is_formal and status == "complete" and formal_request_id is None:
+        target_queue_state = {
+            "complete": "submitted",
+            "paused": "paused",
+            "blocked": "blocked",
+            "failed": "blocked",
+        }[status]
+        binding_policy = formal_release_binding_policy(
+            work.get("work_type"), status, target_queue_state
+        )
+        if binding_policy == FORMAL_RELEASE_BINDING_INVALID:
+            raise ProgramError("work release has an invalid formal status tuple")
+        if binding_policy == FORMAL_RELEASE_BINDING_REQUIRED and formal_request_id is None:
             raise ProgramError("complete formal work requires --formal-request-id")
-        if (not is_formal or status != "complete") and formal_request_id is not None:
+        if binding_policy != FORMAL_RELEASE_BINDING_REQUIRED and formal_request_id is not None:
             raise ProgramError("--formal-request-id is legal only for complete formal work")
         formal_submission = None
         if formal_request_id is not None:
@@ -12398,12 +12470,6 @@ def release_living_mind_work(
                 "candidate_sources": compact_sources,
                 "declared_outputs": formal_request["candidate"]["declarations"],
             }
-        target_queue_state = {
-            "complete": "submitted",
-            "paused": "paused",
-            "blocked": "blocked",
-            "failed": "blocked",
-        }[status]
         prospective = copy.deepcopy(context["living_mind_work_registry"])
         prospective_work = living_mind_work_index(prospective).get(work["id"])
         if prospective_work is None or prospective_work.get("queue_state") != "ready":
@@ -12459,6 +12525,13 @@ def release_living_mind_work(
                 validation_event,
                 prospective_events,
                 prospective,
+            )
+        )
+        event_errors.extend(
+            formal_release_event_binding_errors(
+                validation_event,
+                prospective_work,
+                str(event_path.relative_to(ROOT)),
             )
         )
         if event_errors:

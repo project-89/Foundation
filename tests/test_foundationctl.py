@@ -7173,6 +7173,112 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
                 errors = CTL.formal_submission_binding_shape_errors(mutation, "event")
                 self.assertTrue(any(needle in error for error in errors), errors)
 
+    def test_formal_release_binding_policy_is_total_over_status_product(self):
+        expected = {
+            ("complete", "submitted"): CTL.FORMAL_RELEASE_BINDING_REQUIRED,
+            ("paused", "paused"): CTL.FORMAL_RELEASE_BINDING_FORBIDDEN,
+            ("blocked", "blocked"): CTL.FORMAL_RELEASE_BINDING_FORBIDDEN,
+            ("failed", "blocked"): CTL.FORMAL_RELEASE_BINDING_FORBIDDEN,
+        }
+        statuses = (None, "complete", "paused", "blocked", "failed", "unknown")
+        queues = (None, "ready", "submitted", "paused", "blocked", "complete")
+        for status in statuses:
+            for queue in queues:
+                with self.subTest(status=status, queue=queue):
+                    self.assertEqual(
+                        CTL.formal_release_binding_policy(
+                            "formalization", status, queue
+                        ),
+                        expected.get(
+                            (status, queue), CTL.FORMAL_RELEASE_BINDING_INVALID
+                        ),
+                    )
+        for work_type in (None, "infrastructure", "experiment", "formal"):
+            self.assertEqual(
+                CTL.formal_release_binding_policy(
+                    work_type, "complete", "submitted"
+                ),
+                CTL.FORMAL_RELEASE_BINDING_OUTSIDE,
+            )
+
+    def test_formal_release_binding_presence_matrix(self):
+        binding = self.fixture()["events"]["event-one"]["payload"][
+            "formal_submission"
+        ]
+
+        def errors(status, queue, marker="absent", work_type="formalization"):
+            payload = {"worker_status": status, "queue_state": queue}
+            if marker != "absent":
+                payload["formal_submission"] = marker
+            return CTL.formal_release_event_binding_errors(
+                {"payload": payload}, {"work_type": work_type}, "release"
+            )
+
+        self.assertEqual(errors("complete", "submitted", binding), [])
+        for marker in ("absent", None, {}):
+            with self.subTest(required_binding=marker):
+                self.assertTrue(errors("complete", "submitted", marker))
+        for status, queue in (
+            ("paused", "paused"),
+            ("blocked", "blocked"),
+            ("failed", "blocked"),
+        ):
+            self.assertEqual(errors(status, queue), [])
+            for marker in (None, {}, binding):
+                with self.subTest(status=status, forbidden_binding=marker):
+                    self.assertTrue(errors(status, queue, marker))
+        self.assertTrue(errors("complete", "blocked"))
+        self.assertEqual(
+            errors("complete", "submitted", "absent", "infrastructure"), []
+        )
+        self.assertTrue(
+            errors("complete", "submitted", binding, "infrastructure")
+        )
+
+    def test_negative_formal_releases_roundtrip_without_entering_candidate_census(self):
+        context, registry, template = self.durable_submission_fixture()
+        base_events = dict(context["events"])
+        for index, (status, queue) in enumerate((
+            ("paused", "paused"),
+            ("blocked", "blocked"),
+            ("failed", "blocked"),
+        ), start=1):
+            with self.subTest(status=status):
+                event = copy.deepcopy(template)
+                event["id"] = f"20990101T000000Z-LM-CORE-RIG-decision-negative{index}"
+                event["_path"] = f"program/events/{event['id']}.json"
+                event["payload"]["worker_status"] = status
+                event["payload"]["queue_state"] = queue
+                event["payload"].pop("formal_submission")
+                self.assertEqual(
+                    self.validate_formal_submissions(
+                        {**base_events, event["id"]: event}, registry
+                    ),
+                    [],
+                )
+
+                attached = copy.deepcopy(event)
+                attached["payload"]["formal_submission"] = copy.deepcopy(
+                    template["payload"]["formal_submission"]
+                )
+                errors = self.validate_formal_submissions(
+                    {**base_events, attached["id"]: attached}, registry
+                )
+                self.assertTrue(any("forbidden" in error for error in errors), errors)
+
+        missing = copy.deepcopy(template)
+        del missing["payload"]["formal_submission"]
+        errors = self.validate_formal_submissions(
+            {**base_events, missing["id"]: missing}, registry
+        )
+        self.assertTrue(any("formal_submission" in error for error in errors), errors)
+        mismatch = copy.deepcopy(missing)
+        mismatch["payload"]["queue_state"] = "blocked"
+        errors = self.validate_formal_submissions(
+            {**base_events, mismatch["id"]: mismatch}, registry
+        )
+        self.assertTrue(any("invalid formal release status tuple" in error for error in errors), errors)
+
     def test_A28_A29_formal_request_argument_is_mandatory_only_for_complete_formal(self):
         context = {"living_mind_work_registry": {"work_items": []}, "events": {}}
         claim = {"context_sha256": "a" * 64}
@@ -7187,15 +7293,99 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
                 CTL.release_living_mind_work(
                     context, "claim", "session", "execution", "complete", "done", "key"
                 )
-            with self.assertRaisesRegex(CTL.ProgramError, "legal only"):
-                CTL.release_living_mind_work(
-                    context, "claim", "session", "execution", "paused", "pause", "key2", "b" * 64
-                )
+            for index, status in enumerate(("paused", "blocked", "failed"), start=2):
+                with self.subTest(status=status), self.assertRaisesRegex(
+                    CTL.ProgramError, "legal only"
+                ):
+                    CTL.release_living_mind_work(
+                        context,
+                        "claim",
+                        "session",
+                        "execution",
+                        status,
+                        status,
+                        f"key{index}",
+                        "b" * 64,
+                    )
             work["work_type"] = "infrastructure"
             with self.assertRaisesRegex(CTL.ProgramError, "legal only"):
                 CTL.release_living_mind_work(
                     context, "claim", "session", "execution", "complete", "done", "key3", "c" * 64
                 )
+
+    def test_blocked_formal_release_journal_replays_without_candidate_binding(self):
+        context, _registry, _template = self.durable_submission_fixture()
+        work = copy.deepcopy(
+            CTL.living_mind_work_index(context["living_mind_work_registry"])[
+                "LMFORMAL-0011"
+            ]
+        )
+        self.assertEqual(work["queue_state"], "ready")
+        claim = {"context_sha256": "a" * 64, "work_id": work["id"]}
+        session = {
+            "actor": "formal-negative-test",
+            "provider": "openai",
+            "model": "test-model",
+            "role": "integrator",
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            claim_path = home / "work_claims" / "claim.json"
+            claim_path.parent.mkdir(parents=True)
+            claim_path.write_text(CTL.stable_json({"status": "active"}), encoding="utf-8")
+            with (
+                mock.patch.object(CTL, "coord_home", return_value=home),
+                mock.patch.object(CTL, "bus_lock", return_value=mock.MagicMock()),
+                mock.patch.object(CTL, "existing_idempotent_response", return_value=None),
+                mock.patch.object(
+                    CTL,
+                    "authorize_work_claim",
+                    return_value=(claim_path, claim, work, session),
+                ),
+                mock.patch.object(CTL, "atomic_write_group"),
+            ):
+                response = CTL.release_living_mind_work(
+                    context,
+                    "claim",
+                    "session",
+                    "execution",
+                    "blocked",
+                    "blocked formal candidate; no theorem submission",
+                    "negative-formal-journal",
+                )
+            self.assertEqual(
+                (response["status"], response["queue_state"]),
+                ("blocked", "blocked"),
+            )
+            operation_paths = list((home / "operations").glob("*.json"))
+            self.assertEqual(len(operation_paths), 1)
+            operation = CTL.read_json(operation_paths[0])
+            self.assertEqual(operation["state"], "complete")
+            writes = operation["recovery"]["writes"]
+            registry_write = next(
+                row for row in writes
+                if row["root"] == "repository"
+                and row["path"] == "program/living_mind/work_registry.json"
+            )
+            event_write = next(
+                row for row in writes
+                if row["root"] == "repository"
+                and row["path"].startswith("program/events/")
+            )
+            prospective = json.loads(registry_write["postimage"])
+            event = json.loads(event_write["postimage"])
+            event["_path"] = event_write["path"]
+            self.assertNotIn("formal_submission", event["payload"])
+            self.assertEqual(
+                CTL.living_mind_work_index(prospective)[work["id"]]["queue_state"],
+                "blocked",
+            )
+            self.assertEqual(
+                self.validate_formal_submissions(
+                    {**context["events"], event["id"]: event}, prospective
+                ),
+                [],
+            )
 
     def test_A09_A13_durable_request_revalidates_every_authority_axis(self):
         context, registry, event = self.durable_submission_fixture()
@@ -7341,6 +7531,21 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             manifest["legacy_formal_work_ids"],
             [f"LMFORMAL-{index:04d}" for index in range(1, 10)],
         )
+        # The immutable cutover is the sole binding-less exception.  Every
+        # allowlisted row has candidate-submission status, and none can be
+        # mistaken for one of the newly lawful negative releases.
+        for row in manifest["legacy_submission_events"]:
+            legacy = context["events"][row["event_id"]]
+            payload = legacy["payload"]
+            self.assertEqual(
+                CTL.formal_release_binding_policy(
+                    "formalization",
+                    payload["worker_status"],
+                    payload["queue_state"],
+                ),
+                CTL.FORMAL_RELEASE_BINDING_REQUIRED,
+            )
+            self.assertNotIn("formal_submission", payload)
         fixture = self.fixture()
         row = self.by_decl(CTL.project_formal_frontier(**fixture))["New.Output"]
         self.assertEqual(row["packet_scope_status"], "within_current_scope")
