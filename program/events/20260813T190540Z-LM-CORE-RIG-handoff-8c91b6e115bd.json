@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T19:05:40.011359Z",
+  "branch": "codex/lmwork-0051-fresh-referee-2026-08-13",
+  "commit": "8f93a74b6b5d7002c08beea74f78235635e9dadc",
+  "content_sha256": "8c91b6e115bd17f474b74e307394417202e3f1ec817d78b9a52bbf2995166395",
+  "id": "20260813T190540Z-LM-CORE-RIG-handoff-8c91b6e115bd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "A distinct LM-CORE-RIG adjudicator may consume the exact PASS event at the exact review-event introduction commit. Do not activate RETENTION or run science as part of LMWORK-0051."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T190327Z-fresh-lm-core-software-referee-5555ecff",
+    "status": "complete",
+    "summary": "Fresh LMWORK-0051 software review PASS. Exact reviewed report commit be1beedafb8eb803c21a0fc752e1edeaf052aa4e; PASS event 20260813T190523Z-LM-CORE-RIG-referee-dd0f40d4818d introduced by review-event commit 8f93a74. One total classifier is enforced at producer, review replay, adjudication producer, and adjudication replay; focused and adjacent regressions plus strict pass. No credit or science authority.",
+    "validation": [
+      "py_compile PASS; focused new 7/7 PASS; adjacent valid legacy 9/9 PASS; strict PASS 30 claims/19 packets/969 events/18 organs/320 Lean nodes; parent-identical four-file generated staleness disclosed; broad sweep stopped without claiming full-suite PASS."
+    ]
+  },
+  "schema_version": 1
+}
