@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T08:14:22.616243Z",
+  "branch": "codex/lmformal-0014-adjudicate-exact-2026-08-13",
+  "commit": "b51a4982aeff9b36cc9dcca0cb7c2e717944ec8e",
+  "content_sha256": "c63e878960f146c215cd82afe2accfa3b5de4322584336cce68191ad53b1d574",
+  "id": "20260813T081422Z-LM-CORE-RIG-decision-c63e878960f1",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh exact-submission software review PASS binds LMFORMAL-0014 source ee2fd95, exact submission event and context, reports zero punches, and grants no science, runtime, capability, promotion, rung, or dependent-activation credit.",
+    "review_event_content_sha256": "4d2f24611e767af199b3a1b5504d5ab0d1c2ff5d3d7e7a6517efb67e31098533",
+    "review_event_id": "20260813T080900Z-LM-CORE-RIG-referee-4d2f24611e76",
+    "reviewed_commit": "ac0ac7ffb4757f7eec708bc590bf7d6266cd2a78",
+    "reviewed_tree": "708b52b7c0aa2fbbfc27e8244afdd2bf16a63083",
+    "role": "adjudicator",
+    "session": "20260813T081402Z-fresh-lm-core-evidence-adjudicator-c332c66f",
+    "submission_event_id": "20260813T075753Z-LM-CORE-RIG-decision-0fbb0b036958",
+    "verdict": "PASS",
+    "work_id": "LMFORMAL-0014"
+  },
+  "schema_version": 1
+}
