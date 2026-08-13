@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T16:34:49.763138Z",
+  "branch": "codex/lmwork-0045-role-succession-2026-08-13",
+  "commit": "dc17aaf42e34265b72c9dee2a51e00ff181d355f",
+  "content_sha256": "9f54560c0cf62d26b081fdece07e264240d6d0eb765c1c967100143c1714ab00",
+  "id": "20260813T163449Z-LM-CORE-RIG-handoff-9f54560c0cf6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh software referee must review exact source commit 70ea7dedf2d8eaf668f213fc75e08c0c231ba28b, followed by a distinct adjudicator. No successor author session may start before PASS disposition."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T162939Z-codex-sol-306e2ae3",
+    "status": "complete",
+    "summary": "LMWORK-0045 source and creditless submission complete. Exact packet leaf roles.author changed from claude-fable to codex-retention-sensitivity-v12-author at 70ea7dedf2d8eaf668f213fc75e08c0c231ba28b only after the durable Fable session was observed expired with receipt sha256 9852a7d90f2b5c65b094ce5937dd9863ee86aceb44998bd398fc7d74b694f1fe and zero active Fable/successor author sessions. Submission event 20260813T163414Z-LM-CORE-RIG-decision-5cccd609a2d0; credit false. No prereg, evidence, generated, scientific, experiment, validation, integration, capability, RETENTION, packet, or rung credit.",
+    "validation": [
+      "foundationctl check --strict PASS at 956 committed+pending events before handoff; exact one semantic leaf diff independently asserted."
+    ]
+  },
+  "schema_version": 1
+}
