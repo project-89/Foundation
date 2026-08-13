@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T10:21:55.356892Z",
+  "branch": "codex/lmwork-0047-journal-replay-2026-08-13",
+  "commit": "120a9b7cc1fce041b44d67b0d186968f83dadebb",
+  "content_sha256": "cd8019a9f18451596f312895481f2c48c930e179170f445ce804df8e9f38298b",
+  "id": "20260813T102155Z-LM-CORE-RIG-handoff-cd8019a9f184",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh built-software referee must review exact candidate tip after this handoff; then a distinct adjudicator may complete or block LMWORK-0047."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T095550Z-codex-sol-feec172c",
+    "status": "complete",
+    "summary": "Submitted LMWORK-0047 creditlessly at source 2d52306 and decision 120a9b7. The independent coordination journal now enforces the same formal-release classifier as repository replay, including fully resealed forbidden-binding rejection; exact immutable-cutover submissions are preserved only by their frozen event/content/work tuple. No science, theorem, experiment, evidence, capability, promotion, or rung credit granted.",
+    "validation": [
+      "Focused shared-policy journal tests 4/4 PASS",
+      "python3 -m unittest -v tests.test_foundationctl PASS",
+      "foundationctl check --strict PASS: 30 claims, 19 packets, 894 events, 18 organs, 292 Lean nodes",
+      "py_compile and git diff --check PASS",
+      "Inherited nonblocking: LM-CORE-UNIT host Python lacks numpy; generated Living Mind views stale at base; one integration fixture rejects dirty temp repo"
+    ]
+  },
+  "schema_version": 1
+}
