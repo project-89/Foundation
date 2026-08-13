@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-13T19:32:19.289647Z",
+  "branch": "codex/lmwork-0053-fresh-referee-2026-08-13",
+  "commit": "e01ef85b81917d79752d81a1315886b6c9a4d290",
+  "content_sha256": "d34b78b61407339d1a41f31a350f0bf0ddcf97b9651d3fcefb86e7221e49df13",
+  "id": "20260813T193219Z-LM-CORE-RIG-handoff-d34b78b61407",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct LM-CORE-RIG adjudicator reviews PASS event 20260813T193143Z-LM-CORE-RIG-referee-e0372a897a6b from its exact introduction commit; only after adjudication may separate LMWORK-0054 packet amendment be considered."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260813T193047Z-fresh-lm-core-contract-referee-7b150639",
+    "status": "complete",
+    "summary": "Fresh work-bound preregistration review PASS for exact private LMWORK-0053 Stuart-Landau/CLR specification. Report and receipt bind exact submitted artifact and preserve all no-proof, no-run, no-publication, and no-credit fences.",
+    "validation": [
+      "Exact artifact 05f92285: SHA-256 3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7; 9019 bytes; 195 lines; artifact-only.",
+      "Review report commit 23678d84; SHA-256 f0cc0c8c6b67753d23bab1ab9e1e5b2ae17c8d1156ca181281c945dca363142b; 7035 bytes; 123 lines.",
+      "Work-bound prereg PASS event e0372a897a6b; strict PASS with 979 events and 320 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
