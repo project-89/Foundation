@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T09:46:08.946127Z",
+  "branch": "codex/lmformal-0016-adjudicate-2026-08-13",
+  "commit": "dc71dd59487c4b019b00afc7dd88953e2a926a3c",
+  "content_sha256": "ae6e6f2311dfca9037540bcf5ebb6cad1c70874e5b5860ca02162eb11e8bcbd7",
+  "id": "20260813T094608Z-LM-CORE-RIG-handoff-ae6e6f2311df",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Integrator may true-merge this exact adjudicated descendant; no generated-view integration or Living Mind credit follows. The serialized program/events lease may now pass to LMFORMAL-0015 adjudication."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T094518Z-fresh-lm-core-evidence-adjudicator-b71072d9",
+    "status": "complete",
+    "summary": "Creditlessly adjudicated LMFORMAL-0016 complete from exact review-event introduction commit cf32ef2. The fresh PASS binds exact submission/source/context with zero punches and accepts only the supplied-scalar memory-conditioned bounded-orbit positive control.",
+    "validation": [
+      "foundationctl check --strict PASS; decision event 20260813T094540Z-LM-CORE-RIG-decision-f231f5ee9b59; queue complete; credit false; activated_dependents empty."
+    ]
+  },
+  "schema_version": 1
+}
