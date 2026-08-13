@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T09:44:37.909102Z",
+  "branch": "codex/lmwork-0046-referee-2026-08-13",
+  "commit": "9db0936947be808319e4573ca5df94039f3378bc",
+  "content_sha256": "fadf7c492997f096bf268feae5837599726195b2f8676db0e6031cbd900daf25",
+  "id": "20260813T094437Z-LM-CORE-RIG-handoff-fadf7c492997",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Repair journal/reservation replay to apply the same total classifier to exact decoded event/work; add fully resealed forbidden-binding and invalid-tuple journal adversaries; preserve complete sealed path and immutable cutover; submit successor to fresh review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T093407Z-fresh-lm-core-software-referee-163722fb",
+    "status": "complete",
+    "summary": "Fresh LMWORK-0046 software review returned FATAL. A fully resealed forbidden formal_submission attached to the copied real blocked LMFORMAL-0013 release journal was accepted by _validated_release_work_reservations (40 normal reservations, no error). Repository producer/replay shares the classifier, but coordination-journal replay does not. Report commit 8514d343a7c1ae195f8e371a7660efc36f992044; referee event 20260813T094406Z-LM-CORE-RIG-referee-1180686da4e8 at 9db0936947be808319e4573ca5df94039f3378bc.",
+    "validation": [
+      "Focused classifier/binding/negative-event/journal-construction/positive/cutover tests passed; check --strict passed; actual copied-bus resealing adversary was accepted and is the FATAL witness. Generated views were inherited stale and not the verdict cause."
+    ]
+  },
+  "schema_version": 1
+}
