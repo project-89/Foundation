@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T13:57:28.715082Z",
+  "branch": "codex/lmformal-0017-kernel-integration-2026-08-13",
+  "commit": "ec8b31cd536b466015a965d10656b7dd64573bd2",
+  "content_sha256": "62689850a8d2c9d0c1a8430ce16e7b57b3c0691d61bd22fca6771b1da673d53b",
+  "id": "20260813T135728Z-FND-LEAN-MIND-BRIDGES-handoff-62689850a8d2",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "The convergence controller may integrate this exact clean descendant; broader generated views, if desired, remain a separate scoped operation."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T135214Z-codex-sol-0cd94586",
+    "status": "complete",
+    "summary": "Integrated reviewed LMFORMAL-0017 into the Lean umbrella and kernel registry in two scoped commits: Foundation.lean gained exactly one CurrentMemorySeparation import, then generated/registry.yaml moved from 314 to 320 nodes by adding exactly the six reviewed LMFORMAL-0017 NodeMeta rows. All prior 314 rows were preserved byte-semantically with zero removal or mutation; final census is 319 proven plus 1 assumed, all sorry=false, with the blessed axiom basis and rung-clean registry. No science source, broader generated views, maps, status, credit, or main branch was changed.",
+    "validation": [
+      "PASS: full serial lake build Foundation completed 8570/8570; Tools/GenViews reports 320 nodes, all proven nodes within allowlist, no sorry, rung-clean; independent exact registry gate confirmed 314 to 320 with only the six reviewed additions and zero prior-row mutations; foundationctl check --strict passed at 951 events before terminal handoff; git diff --check passed."
+    ]
+  },
+  "schema_version": 1
+}
