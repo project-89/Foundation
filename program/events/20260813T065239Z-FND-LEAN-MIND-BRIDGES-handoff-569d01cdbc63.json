@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T06:52:39.735138Z",
+  "branch": "codex/lmformal-0012-adjudicate-2026-08-13",
+  "commit": "31394de0a0aefbe3beb0efe1e045bc7ed311c6a2",
+  "content_sha256": "569d01cdbc630b1a63a8add7600f70e48b71d2bc5babc2e6345fca3bc802df67",
+  "id": "20260813T065239Z-FND-LEAN-MIND-BRIDGES-handoff-569d01cdbc63",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "LM-CORE-RIG integrator regenerates the formal declaration map and living-mind/program views, then full CI validates the exact descendant before an ff-only update of canonical main."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T064046Z-codex-sol-23cfe280",
+    "status": "complete",
+    "summary": "Regenerated the compiled Lean registry after LMFORMAL-0012 completion. Exact generator output is 292 nodes; the only report change is node_count 291→292 plus the proved pure-gauge removability node. No source, claim, runtime, science, capability, or rung credit changed.",
+    "validation": [
+      "lake env lean --run Tools/GenViews.lean PASS: 292 nodes, all proven nodes allowlisted, no sorry, rung-clean; git diff --check PASS; foundationctl check --strict PASS 30/19/837/18/292"
+    ]
+  },
+  "schema_version": 1
+}

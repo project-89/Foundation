@@ -2204,6 +2204,37 @@ class ProgramValidationTests(unittest.TestCase):
                 with self.assertRaisesRegex(CTL.ProgramError, expected):
                     CTL.submitted_work_reservations(home)
 
+    def test_release_reservation_survives_late_expiry_observation(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            self._write_release_reservation_operation(home)
+            session_path = home / "sessions" / "session-one.json"
+            session = CTL.read_json(session_path)
+            session["status"] = "expired"
+            session["ended_at"] = "2026-08-12T09:00:00Z"
+            session_path.write_text(CTL.stable_json(session), encoding="utf-8")
+            self.assertEqual(
+                [row["work_id"] for row in CTL.submitted_work_reservations(home)],
+                ["LMFORMAL-0011"],
+            )
+
+    def test_release_reservation_rejects_impossible_session_terminal_times(self):
+        mutations = (
+            ("expired", "2026-08-12T07:59:59Z", "expired session observation precedes expiry"),
+            ("complete", "2026-08-12T08:00:01Z", "terminal session exceeds its lease"),
+        )
+        for status, ended_at, expected in mutations:
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as tmp_text:
+                home = Path(tmp_text)
+                self._write_release_reservation_operation(home)
+                session_path = home / "sessions" / "session-one.json"
+                session = CTL.read_json(session_path)
+                session["status"] = status
+                session["ended_at"] = ended_at
+                session_path.write_text(CTL.stable_json(session), encoding="utf-8")
+                with self.assertRaisesRegex(CTL.ProgramError, expected):
+                    CTL.submitted_work_reservations(home)
+
     def test_exact_legacy_unjournaled_release_is_bound_by_whole_file_sha(self):
         legacy = (
             '{\n  "key": "pilot-20260809-command-center-v1:release",\n'
@@ -2263,6 +2294,27 @@ class ProgramValidationTests(unittest.TestCase):
                     home, registry, work, source, unmapped=True
                 )
             )
+            with mock.patch.object(
+                CTL,
+                "committed_file_bytes",
+                side_effect=self._disposition_committed_bytes(authority_bytes),
+            ):
+                self.assertEqual(CTL.submitted_work_reservations(home), [])
+
+    def test_reservation_disposition_survives_late_expiry_observation(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text)
+            _path, _operation, registry, work, *_ = (
+                self._write_release_reservation_operation(home)
+            )
+            source = CTL._validated_release_work_reservations(home)[0]
+            authority_bytes, session_path = self._write_reservation_disposition_operation(
+                home, registry, work, source
+            )
+            session = CTL.read_json(session_path)
+            session["status"] = "expired"
+            session["ended_at"] = "2026-08-12T03:00:00Z"
+            session_path.write_text(CTL.stable_json(session), encoding="utf-8")
             with mock.patch.object(
                 CTL,
                 "committed_file_bytes",

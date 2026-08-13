@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T06:58:59.653362Z",
+  "branch": "codex/lmformal-0012-adjudicate-2026-08-13",
+  "commit": "8a81ce30d569336ba4ad028a7d169667b11a8ac9",
+  "content_sha256": "d4e643f5380908596da5cc139c4ac8b103d820678e084a74a4ad94361228cb92",
+  "id": "20260813T065859Z-LM-CORE-RIG-handoff-d4e643f53809",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run full CI on the clean exact descendant; if all gates pass, fast-forward canonical main and re-run full CI there."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T065729Z-codex-sol-c21f33e8",
+    "status": "complete",
+    "summary": "Regenerated and validated the complete exact-twist formal declaration map plus program and Living Mind generated views under the corrected exact lease. The settled map records 292 kernel declarations and 305 formal-frontier rows, with the exact theorem and NodeMeta rows mapped to LMFORMAL-0012/LMWORK-0043, all formal credit bits false, and no organ/capability/rung/empirical status promotion. Fresh read-only audit found no unrelated semantic delta. The prior omitted-path scope attempt remains preserved and disclosed in ancestry.",
+    "validation": [
+      "foundationctl check --strict PASS 30/19/839/18/292; program views CURRENT; LM CORE status CURRENT; formal declaration map CURRENT at 292 declarations, 244 proven + 1 assumed claim-orphaned, 0 inferred rung mappings; git diff --check PASS; independent generated-delta audit PASS"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T07:40:51.197273Z",
+  "branch": "codex/control-plane-expiry-repair-2026-08-13",
+  "commit": "99fe1b418cf75fdb124c571c61a160c914c93067",
+  "content_sha256": "fc47bd7285c5c994497482a2a2537089dbc7224843511a9fcc6d7a60d7930cfd",
+  "id": "20260813T074051Z-LM-CORE-RIG-handoff-fc47bd7285c5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Claim and complete LMWORK-0044 as an exact four-path packet-only scope amendment; launch LMFORMAL-0013 and LMFORMAL-0014 in isolated worktrees under formal concurrency two; register LMFORMAL-0015/0016/0017 only after LMWORK-0044 is complete."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T073405Z-codex-sol-bd3271b9",
+    "status": "complete",
+    "summary": "Registered LMWORK-0044 and LMFORMAL-0013/0014 creditlessly from the audited formal frontier. No source, theorem, experiment, science, or credit mutation occurred. Post-registration audit found one validator-blind non-load-bearing typo in LMFORMAL-0013 read_scope: DIRECT_NONRECIPROCAL_FLOW_POWER_REVIEW_2026-08-12.md does not exist; the real historical review is DIRECT_NONRECIPROCAL_POWER_BALANCE_REVIEW_2026-08-12.md. The immutable registered row is preserved; the theorem lane must not cite or depend on the absent path, and its fresh referee must disclose the scar. All load-bearing Lean source paths and LMFORMAL-0014 context exist.",
+    "validation": [
+      "foundationctl check --strict PASS at 845 events / 292 Lean nodes before handoff; exact registration decisions committed at 99fe1b4; current worktree clean before handoff."
+    ]
+  },
+  "schema_version": 1
+}

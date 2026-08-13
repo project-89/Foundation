@@ -4703,6 +4703,446 @@
         "tests/test_foundationctl.py",
         "tests/test_foundationctl_integration.py"
       ]
+    },
+    {
+      "allowed_claims": [
+        "The LM-CORE-RIG packet can add exactly Foundation/Rung0_Substrate/GaugeRooting.lean to its write scope so a separately registered, creditless pure-gauge formalization can be authored and reviewed without widening any other packet authority."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This scope amendment proves, implements, compiles, reviews, integrates, or credits the pure-gauge theorem.",
+        "The packet may gain a Foundation directory wildcard, Foundation.lean, generated/registry.yaml, another source path, scientific execution authority, or any capability or rung credit."
+      ],
+      "handoff_requirements": [
+        "Change only program/packets/LM-CORE-RIG.json by appending the exact normalized path Foundation/Rung0_Substrate/GaugeRooting.lean; preserve every other field byte-for-byte apart from deterministic serialization.",
+        "Run strict validation and show the post-amendment LMFORMAL-0012 record validates in memory without registering or authoring it in this work item.",
+        "Submit the exact scope-only commit to a fresh software referee and trusted adjudicator; grant no science, theorem, claim, integration, capability, promotion, or rung credit."
+      ],
+      "id": "LMWORK-0043",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LM_CORE_RIG:PURE_GAUGE_FORMAL_PATH_SCOPE:V1",
+      "queue_state": "complete",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/GaugeRooting.lean",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "The exact GaugeRooting path is already authorized, another live work item owns the same scope mutation, or the proposed successor theorem is duplicate.",
+        "The amendment changes any packet field other than adding the one exact write-scope entry, or would weaken role separation, launch freeze, or credit boundaries.",
+        "Strict validation or fresh software review fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Authorize the exact pure-gauge formalization path in LM-CORE-RIG",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "For every finite real coupling J and site phases chi and phi, the twisted Kuramoto energy with exact bond twist Delta_ij=chi_i-chi_j equals the untwisted Kuramoto energy at the translated phase state phi-chi; no symmetry, connectivity, or nonzero-coupling premise is required."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMWORK-0043"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0023"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.twistedTwist_active",
+            "justification": "The existing node proves a twist can change energy at fixed phase coordinates; it does not distinguish exact coboundaries from curvature or prove gauge removability.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.bondH_twist_periodic",
+            "justification": "The existing node roots the scalar bond in U(1) periodicity; it does not identify an exact sitewise twist with an untwisted translated energy landscape.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.plaquette_so3",
+            "justification": "The existing non-abelian curvature witness marks the interpretation boundary: nonzero bracket curvature is not covered by an exact abelian coboundary identity.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "An exact twist is pointwise inert at fixed phi; the accepted twistedTwist_active witness remains valid.",
+        "Every antisymmetric or curl-free connection is exact on every graph, or every U(1) twist is removable.",
+        "The theorem proves gradient-flow conjugacy, runtime equivalence, routing failure, addressing, learning, memory, agency, or any Living Mind capability or rung.",
+        "The theorem applies to SU(2), non-abelian Wilson loops, plaquette_so3, gauge fixing, clipping, boundaries, or non-equivariant readouts and updates.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Append exactly one public theorem and one honest NodeMeta to Foundation/Rung0_Substrate/GaugeRooting.lean; reuse twistedBondEnergy and twistedBondEnergy_untwisted_eq_kuramoto from BondTwistAlgebra, create no competing energy definition, and do not alter Foundation.lean.",
+        "State the theorem with arbitrary J and no symmetry, connectivity, nonzero-coupling, dynamical, or topology premise; keep the exact-twist orientation Delta_ij=chi_i-chi_j and translated state phi-chi mechanically visible.",
+        "Compile the exact candidate directly with the pinned Lake toolchain, seal the exact committed source and declaration through the prospective formal-submission path, report #print axioms, and preserve failing mutations for reversed orientation, omitted state shift, and doubled twist coefficient.",
+        "Submit the exact candidate to a genuinely fresh formal referee who attacks duplicate status, sign/orientation, pointwise-inert overreading, exactness/topology overreach, non-abelian leakage, source binding, and axiom basis.",
+        "Grant no scientific, empirical, runtime, adapter, integration, claim, capability, promotion, or rung credit."
+      ],
+      "id": "LMFORMAL-0012",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:U1_EXACT_TWIST:ENERGY_GAUGE_REMOVABILITY:V1",
+      "queue_state": "complete",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BondTwistAlgebra.lean",
+        "Foundation/Rung0_Substrate/GaugeRooting.lean",
+        "Foundation/Rung0_Substrate/PlaquetteCurvature.lean",
+        "docs/ROUTING_SCOUT_GAUGE_2026-07-06.md",
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The exact theorem or an equivalent coordinate-translation identity is already present or registered at the claimed authority.",
+        "The proof changes the Foundation sign convention Delta_ij=chi_i-chi_j or the translated state phi-chi, hides an unnecessary symmetry or connectivity premise, or proves only a fixed witness.",
+        "The result is interpreted as fixed-coordinate inertness, a graph-wide exactness criterion, dynamical conjugacy, or empirical routing evidence.",
+        "Direct compilation or the exact committed-byte axiom audit fails, or any of the reversed-orientation, omitted-state-shift, and doubled-twist hostile mutations unexpectedly compiles as a proof of the same theorem statement."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Prove exact U(1) twists are removable by sitewise phase translation",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/GaugeRooting.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "The LM-CORE-RIG packet can add exactly Foundation/Rung0_Substrate/BoundedNonsettling.lean, Foundation/Rung0_Substrate/RetentionPlasticity.lean, Foundation/Rung0_Substrate/GaugeCycleExactness.lean, and Foundation/Rung0_Substrate/CurrentMemorySeparation.lean to its write scope so separately registered creditless formal work can proceed without any directory wildcard or other authority change."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMWORK-0043"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This amendment proves, authors, compiles, reviews, integrates, or credits a theorem or experiment.",
+        "The packet gains Foundation.lean, generated/registry.yaml, a Foundation directory wildcard, Foundation/Rung0_Substrate/LatticeRelativeOrbit.lean, scientific execution authority, or any additional source path.",
+        "The amendment grants claim, evidence, adapter, capability, promotion, packet, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Change only program/packets/LM-CORE-RIG.json by appending the four exact normalized paths; preserve every other field byte-for-byte apart from deterministic serialization.",
+        "Show in memory that the exact successor formal records validate against the postimage, but do not register, author, compile, or run them in this work item.",
+        "Submit the exact scope-only commit to a fresh software referee and distinct adjudicator; grant no science, theorem, evidence, integration, capability, promotion, or rung credit."
+      ],
+      "id": "LMWORK-0044",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-THOUGHT",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:LM_CORE_RIG:BOUNDED_CURRENT_MEMORY_FORMAL_PATH_SCOPE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BoundedNonsettling.lean",
+        "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "design",
+      "stop_conditions": [
+        "Any named path is already authorized, collides with live ownership, does not exist where required, or a new-file path is not exact and normalized.",
+        "The packet change alters any field other than appending the four exact write-scope entries, or weakens role separation, launch freeze, or credit boundaries.",
+        "Prospective LMFORMAL-0015, memory-conditioned-orbit, and protected-current/memory records do not validate against the exact postimage.",
+        "Strict validation or fresh software review fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-RETENTION",
+        "LMADAPTER-THOUGHT",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Authorize exact bounded-current and protected-memory formal source paths",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "For the explicitly defined gain-controlled field F_lambda(phi)=(-1/2) grad H(phi)+lambda A(phi), where A is the accepted antisymmetric residual field, its instantaneous Kuramoto-energy rate is exactly (-1/2)||grad H||^2+lambda P, with P the accepted signed residual power.",
+        "The exact nonpositive-rate criterion and Cauchy--Schwarz instantaneous-work bound can be derived with every sign, factor, gain, and zero-denominator case visible; any division-form safe-gain corollary must state the sign and nonzero premises it needs."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMFORMAL-0008"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0018",
+          "LMEV-0040"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.kuramotoGrad_inner_directNonreciprocalFlow",
+            "justification": "The accepted exact power balance is the unit-gain case and fixes the minus-one-half convention and signed residual-power term.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.kuramotoEnergy_directNonreciprocalFlow_hasDerivAt",
+            "justification": "The accepted trajectory derivative theorem supplies the chain-rule bridge that the gain-controlled successor must preserve.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.nonreciprocalPowerWitness_energy_hasDerivAt",
+            "justification": "The accepted finite witness makes the signed residual-power channel nonvacuous but proves no safe global gain.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "The result proves sustained descent, boundedness, recurrence, useful work, routing, memory, learning, thought, agency, or a Living Mind capability.",
+        "The scalar gain is a learned controller, a physical budget, a stable adaptive law, or an EP-legal update merely because its instantaneous law is proved.",
+        "A division by residual power may hide the zero or negative-power case, or a norm bound may be reported as a state-independent global gain guarantee.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Extend only Foundation/Rung0_Substrate/NonreciprocalFlow.lean with one gain-controlled field definition, the exact inner-product and trajectory energy-rate identities, a total nonpositive-rate criterion without division, a separately premised division-form safe-gain corollary, an instantaneous Cauchy--Schwarz work bound, and honest NodeMeta.",
+        "Keep lambda=1 mechanically reducible to the accepted LMFORMAL-0008 law and preserve the existing witness as a unit-gain local ascent control; do not claim it is a bounded controller.",
+        "Compile directly, seal exact committed source and declarations, report axioms, and preserve hostile mutations for gain placement and sign, half-factor, residual sign, inequality direction, and missing sign or nonzero premises.",
+        "Submit to a genuinely fresh formal referee and grant no empirical, runtime, integration, claim, capability, promotion, or rung credit."
+      ],
+      "id": "LMFORMAL-0013",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:NONRECIPROCAL:REGULATED_GAIN_POWER:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "experiments/lm_core/reviews/DIRECT_NONRECIPROCAL_FLOW_POWER_REVIEW_2026-08-12.md",
+        "generated/registry.yaml",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The gain-controlled field cannot be defined as an exact scalar rescaling of only the accepted antisymmetric residual while preserving the fixed minus-one-half reciprocal term.",
+        "The energy-rate identity, threshold equivalence, zero or negative-power cases, or Cauchy--Schwarz work bound fails under a gain-sign, factor-one-half, residual-sign, or inequality-direction mutation.",
+        "Compilation, exact source sealing, or the blessed-three axiom audit fails.",
+        "Any conclusion requires a sustained trajectory, stability, empirical controller, or capability premise absent from the instantaneous theorem family."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Prove gain-controlled nonreciprocal current power law and safe instantaneous bounds",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "For fixed chi and arbitrary finite real J, the exact-twist energy as a function of phi has gradient kuramotoGrad J (phi-chi), and subtracting chi conjugates the corresponding pointwise negative-gradient ODE to the untwisted Kuramoto negative-gradient ODE.",
+        "Any observable equivalence proved in this lane is restricted to an observable explicitly declared gauge-covariant by factoring through phi-chi; no arbitrary readout or update is covered."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "author",
+        "integrator"
+      ],
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMFORMAL-0012"
+      ],
+      "focus": {
+        "claim_ids": [
+          "LM-BODY-RECIPROCAL",
+          "LM-ROUTING-DIRECTIONAL"
+        ],
+        "evidence_ids": [
+          "LMEV-0007",
+          "LMEV-0023"
+        ],
+        "formal_context": [
+          {
+            "declaration": "Foundation.Rung0.twistedBondEnergy_exactTwist_eq_shifted_kuramoto",
+            "justification": "The accepted exact energy identity fixes Delta_ij=chi_i-chi_j and the translated coordinate phi-chi.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.kuramoto_hasGradientAt",
+            "justification": "The first-principles Kuramoto gradient theorem supplies the translated exact-twist gradient after composition with sitewise translation.",
+            "relation": "explicit_unlinked_context"
+          },
+          {
+            "declaration": "Foundation.Rung0.twistedTwist_active",
+            "justification": "This accepted fixed-coordinate activity witness prevents misreporting conjugacy as pointwise inertness.",
+            "relation": "explicit_unlinked_context"
+          }
+        ],
+        "organ_ids": [
+          "BODY",
+          "WIRE"
+        ],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "Every twist is exact, every curl-free runtime connection is removable, or a graph-wide exactness detector follows from flow conjugacy.",
+        "The translated and unshifted trajectories are equal at fixed coordinates, twistedTwist_active is inert, or non-gauge-covariant readers and learning updates are equivalent.",
+        "A pointwise HasDerivAt conjugacy theorem establishes global existence, uniqueness, convergence, stability, runtime bit-equivalence, routing failure, or any Living Mind capability.",
+        "The result applies to SU(2), non-abelian holonomy, clipping, boundaries, discretization, or finite-step integrators.",
+        "Any theorem may use sorry or an axiom outside propext, Classical.choice, and Quot.sound."
+      ],
+      "handoff_requirements": [
+        "Extend only Foundation/Rung0_Substrate/GaugeRooting.lean with the translated-gradient theorem and pointwise bidirectional derivative or flow-conjugacy statements; create no competing energy or gradient definition and do not edit Foundation.lean or generated views.",
+        "Make exact orientation, translation, and negative-gradient sign visible in each headline; state observables only through an explicit gauge-covariance or factorization premise.",
+        "Compile directly, seal exact source and declarations, report axioms, and preserve hostile mutations for reversed twist, plus shift, omitted shift, wrong flow sign, and an arbitrary non-covariant readout.",
+        "Submit to a genuinely fresh formal referee and grant no runtime, empirical, integration, claim, capability, promotion, or rung credit."
+      ],
+      "id": "LMFORMAL-0014",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "FORMAL:U1_EXACT_TWIST:FLOW_CONJUGACY:V1",
+      "queue_state": "submitted",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/BondTwistAlgebra.lean",
+        "Foundation/Rung0_Substrate/GaugeRooting.lean",
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "docs/ROUTING_SCOUT_GAUGE_2026-07-06.md",
+        "experiments/lm_core/reviews/EXACT_TWIST_FORMAL_SOFTWARE_REFEREE_2026-08-12.md",
+        "generated/registry.yaml",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "stop_conditions": [
+        "The exact gradient cannot be obtained from the accepted energy identity and kuramoto_hasGradientAt without adding a symmetry, connectivity, or unproved differentiability premise.",
+        "The orientation Delta_ij=chi_i-chi_j, state translation phi-chi, negative-gradient sign, or constant-shift derivative fails a hostile mutation.",
+        "Trajectory statements hide global solution existence or uniqueness rather than stating exact pointwise derivative hypotheses and conclusions.",
+        "Compilation, source sealing, axiom audit, or fresh formal review fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-BODY",
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Lift exact-twist energy removability to gradient and pointwise flow conjugacy",
+      "work_type": "formalization",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/GaugeRooting.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }

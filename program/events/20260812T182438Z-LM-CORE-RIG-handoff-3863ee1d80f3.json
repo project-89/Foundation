@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-12T18:24:38.163869Z",
+  "branch": "codex/lmformal-0012-scope-adjudication-2026-08-12",
+  "commit": "08e57935605c498304bf37235a3ee8ea6f0d025b",
+  "content_sha256": "3863ee1d80f3791650bc5793f40031f5ca9cc88385e24f332c47b3879b35be6a",
+  "id": "20260812T182438Z-LM-CORE-RIG-handoff-3863ee1d80f3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "True-merge preserved referee handoff/failed-stop ancestry, then register corrected LMFORMAL-0012 through standing steward LMWORK-0010."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260812T182353Z-fresh-lm-core-evidence-adjudicator-1a2e2efd",
+    "status": "complete",
+    "summary": "Adjudicated LMWORK-0043 complete and creditless at exact review-event ancestry; exact GaugeRooting.lean scope is authorized. No theorem or science executed.",
+    "validation": [
+      "foundationctl check --strict PASS at 30/19/827/18/291; review event exact; credit false."
+    ]
+  },
+  "schema_version": 1
+}
