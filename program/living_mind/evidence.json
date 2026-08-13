@@ -6059,6 +6059,62 @@
         "Measuring a small write amplitude does not prove amplitude caused the null.",
         "Build and execution belong to the builder role, not the author."
       ]
+    },
+    {
+      "id": "LMEV-0070",
+      "title": "Retention write sensitivity v1.1 corrects a misread seed, an unreachable control, and a missing dose operator",
+      "statement": "A fresh review returned FATAL on the sensitivity preregistration for three concrete reasons, each re-verified at source. The run's third seed is 67867967, not the value the author inferred from a prime sequence, which contaminated a published diagnostic row as well as the regression arm; recomputed, all three real seeds are bound by the per-entry cap. The proposed positive control at half the background norm was unreachable because the normalized write makes the realized ratio at most the frozen write-fraction budget. And dose was never a settable quantity, so monotonicity was undefined. The amendment introduces an explicit dose operator, demotes the caps to reporting guards that mark unreachability rather than clamping, replaces the judged control with one constructed to be provably decidable, and adds an oracle-decoder arm separating a quiet write from a dull decoder. No experiment has run.",
+      "kind": "protocol",
+      "disposition": "mixed",
+      "chronology": "not_applicable",
+      "states": {
+        "demonstrated": "not_demonstrated",
+        "reviewed": "not_reviewed",
+        "independently_validated": "not_independently_validated",
+        "integrated": "not_integrated"
+      },
+      "credit": {
+        "claim": false,
+        "packet": false,
+        "capability": false,
+        "rung": false,
+        "authority": "historical_reconciliation_no_credit"
+      },
+      "mapping": {
+        "organ_ids": [
+          "RETENTION"
+        ],
+        "rung_ids": [
+          "RETENTION-1"
+        ],
+        "unassigned_reason": ""
+      },
+      "claim_ids": [
+        "LM-RETENTION-CRITICAL"
+      ],
+      "source_objects": [
+        {
+          "repository": "FOUNDATION",
+          "commit": "fe62bb2aebdd1b3abfde33afe39df83172cc5b87",
+          "path": "experiments/lm_core/dev/RETENTION_WRITE_SENSITIVITY_PREREG_V1_1.md",
+          "git_blob_oid": "c989314ee44795d63f1c1de22877775ffb0cda1b",
+          "sha256": "0068a0b2d8f23f87434a586285236852d3e171cc2a0f8daabdca29f1e940013c",
+          "bytes": 7080,
+          "role": "preregistration"
+        }
+      ],
+      "relations": [
+        {
+          "type": "corrects",
+          "target": "LMEV-0069"
+        }
+      ],
+      "limitations": [
+        "Design only; no experiment has run; RETENTION cannot be promoted and WRITE_SIGNAL_ABSENT is not re-scored.",
+        "CORRECTS LMEV-0069 on a factual seed error that contaminated a measurement, not only a plan: v1's non-negativity-floor claim came from a seed absent from the run and is withdrawn.",
+        "The v1 review that produced these findings is bound to no committed object; by the doorway precedence ladder an unrecorded review is narrative, not evidence.",
+        "DECLARED VOCABULARY SUBSTITUTION: the relation enum has no 'amends'; 'corrects' carries the LMEV-0069 edge."
+      ]
     }
   ]
 }
