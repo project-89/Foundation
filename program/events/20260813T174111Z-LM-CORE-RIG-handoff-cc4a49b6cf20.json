@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T17:41:11.289638Z",
+  "branch": "codex/lmwork-0051-register-2026-08-13",
+  "commit": "ec671fba9c454abe6fb4f340c0362fd817d8baa2",
+  "content_sha256": "cc4a49b6cf20d96a110943fa4572bf35ccb52cfb9fa709c64401d17062a0524b",
+  "id": "20260813T174111Z-LM-CORE-RIG-handoff-cc4a49b6cf20",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh LM-CORE-RIG integrator may claim LMWORK-0051 from this exact descendant; implement only its bounded source-and-test repair, then submit to a distinct built_rig_referee and adjudicator."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T173803Z-codex-sol-f5ac91d8",
+    "status": "complete",
+    "summary": "Registered exact LMWORK-0051 through standing steward LMWORK-0010 at commit ec671fb; immutable work-record SHA-256 1429edc4f08deef360e4b0cca867357059bb91a7ff13842601adee02ec443de8; credit false; no source, preregistration, evidence, science, review, test, or generated-view changes.",
+    "validation": [
+      "foundationctl check --strict PASS: 30 claims, 19 packets, 966 events, 18 organs, 320 Lean nodes; exact 23-field/7642-byte row match; both dependencies complete; registration event 20260813T174033Z-LM-CORE-RIG-decision-502a5b6ff1c5."
+    ]
+  },
+  "schema_version": 1
+}
