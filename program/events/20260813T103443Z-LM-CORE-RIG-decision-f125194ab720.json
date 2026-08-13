@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T10:34:43.463964Z",
+  "branch": "codex/lmwork-0047-adjudicate-2026-08-13",
+  "commit": "7a79f989a632e4a48b061dabf9f781c986ce46fd",
+  "content_sha256": "f125194ab72033526bbab7721167880b31cff397a99d3b6e1a6ee6ca0282613e",
+  "id": "20260813T103443Z-LM-CORE-RIG-decision-f125194ab720",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "Fresh exact FATAL review proves coordination-journal replay accepts a fully resealed cross-work and cross-authority formal submission transplant: a valid LMFORMAL-0012 binding substituted into LMFORMAL-0011 survives reservation replay because binding shape is checked without durable request identity, exact authority, candidate projection, or event causality. Block this candidate creditlessly; preserve the closed forbidden-binding path, complete-formal controls, and immutable cutover, and require a versioned shared-policy repair with real-bus cross-work adversaries.",
+    "review_event_content_sha256": "979d857147ae55d12d129c9c9cc497f2ba0b3171149ec0727f3d4d719dfd3f18",
+    "review_event_id": "20260813T103136Z-LM-CORE-RIG-referee-979d857147ae",
+    "reviewed_commit": "6773e65eeb2dde4e04b05e424828c6b6a4fc0515",
+    "reviewed_tree": "5ac82cb8465dec4eb6f602e672eda5a09873363c",
+    "role": "adjudicator",
+    "session": "20260813T103422Z-fresh-lm-core-evidence-adjudicator-bf7a002c",
+    "submission_event_id": "20260813T102138Z-LM-CORE-RIG-decision-b2586d89eeae",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0047"
+  },
+  "schema_version": 1
+}
