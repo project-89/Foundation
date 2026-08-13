@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T08:49:01.570188Z",
+  "branch": "codex/lmformal-0013-blocked-2026-08-13",
+  "commit": "af042f851e3fb51cdee172c8284cae1929f99602",
+  "content_sha256": "3b9ddfa7aaf63a74d6aad4825a785a36e04fda25062ef150f909f0bed50cede7",
+  "id": "20260813T084901Z-LM-CORE-RIG-handoff-3b9ddfa7aaf6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Repair and independently review the formal blocked-release contract, then retry LMFORMAL-0013 blocked disposition on a clean descendant; never fabricate a formal submission. LMFORMAL-0018 remains an independent successor."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T084418Z-codex-sol-2502a77d",
+    "status": "blocked",
+    "summary": "LMFORMAL-0013 immutable-row block could not be durably sealed because the control plane generated an invalid post-cutover formal event. lm-release --status blocked produced decision 20260813T084510Z-LM-CORE-RIG-decision-0377548a2167 and changed only LMFORMAL-0013 ready to blocked, but check --strict rejected the event: formal_submission must be an object. Root cause: release_living_mind_work forbids formal_request_id except for complete formal work, while living_mind_formal_submission_binding_errors requires formal_submission on every post-cutover formal submit_living_mind_work event regardless blocked status; prospective release validation omitted this check. The completed recoverable operation is 429aecf4c90a24855d2a3e17d4cac769b73515414e40c4a3f73b87c45a8da871. Under controller authorization, repository files were restored exactly to the operation-bound registry preimage SHA-256 4166dbbcf409334428ddd2e752c7d5066e6d19d086da68be73e9630a23fbf99c and the operation-created untracked event was removed; coordination journal and closed blocked claim remain untouched as forensic evidence. No source, immutable row, successor, Lean, main, or credit changed.",
+    "validation": [
+      "Repository exact preimage restored; event absent; git diff empty before handoff; foundationctl check --strict PASS at 30 claims, 19 packets, 869 events, 18 organs, 292 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
