@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-13T12:01:22.766287Z",
+  "branch": "codex/lmwork-0049-bound-referee-2026-08-13",
+  "commit": "7488be821b9ed910962c571276c12f8ad6696f89",
+  "content_sha256": "0d895fd4167b0919166c813243ff60b436b0dfb152c06c60c49141c6d9eaeb95",
+  "id": "20260813T120122Z-LM-CORE-RIG-handoff-0d895fd4167b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Start one final referee session with exact report plus program/events scope; record the work-bound PASS against 7488be8 and submission event 20260813T114810Z..., then hand off."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260813T120045Z-fresh-lm-core-software-referee-3252cb4b",
+    "status": "paused",
+    "summary": "No review mutation: record-referee correctly rejected the continuation session because its exact lease covered program/events but not the already-committed report path. Restart with both paths; PASS evidence and report commit 7488be8 remain unchanged.",
+    "validation": [
+      "record-referee failed closed before emitting any referee event; git worktree remained clean before this truthful handoff event."
+    ]
+  },
+  "schema_version": 1
+}
