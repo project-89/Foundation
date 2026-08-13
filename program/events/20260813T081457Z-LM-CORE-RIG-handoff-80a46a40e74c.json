@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T08:14:57.270941Z",
+  "branch": "codex/lmformal-0014-adjudicate-exact-2026-08-13",
+  "commit": "9d47f171020f145b2ec7ea796bd7cd8f32eb9044",
+  "content_sha256": "80a46a40e74c24e558a532db9550491fa118fd308e99a37a4502ecafe836dfbc",
+  "id": "20260813T081457Z-LM-CORE-RIG-handoff-80a46a40e74c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Integrator may true-merge this exact adjudicated descendant; generated views can be regenerated only in the integration lane."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260813T081402Z-fresh-lm-core-evidence-adjudicator-c332c66f",
+    "status": "complete",
+    "summary": "Creditlessly adjudicated LMFORMAL-0014 complete from exact review-event introduction commit b51a498. The fresh PASS binds exact submission/source/context, has zero punches, and activates no dependents or science/capability/rung credit.",
+    "validation": [
+      "Independent exact binding script PASS; foundationctl check --strict PASS before decision; adjudication event 20260813T081422Z-LM-CORE-RIG-decision-c63e878960f1; activated_dependents empty."
+    ]
+  },
+  "schema_version": 1
+}
