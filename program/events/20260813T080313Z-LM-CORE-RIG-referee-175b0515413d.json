@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-13T08:03:13.718732Z",
+  "branch": "codex/retention-sensitivity-v11-referee-2026-08-13",
+  "commit": "f108a79a3f6e76e459534f40f10d7677d10c3e5e",
+  "content_sha256": "175b0515413d3e28a429cd3a70b4edc02d4ba6d83d14043718c6f3dcd721b592",
+  "id": "20260813T080313Z-LM-CORE-RIG-referee-175b0515413d",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 8918,
+    "independence": "Genuinely fresh contract referee, distinct from claude-fable author. Static source/object review only; no build or experiment. Exact v1/v1.1 source and paired-ledger origins are content-bound in the committed report; the active author session did not own the report or event paths.",
+    "punch_closure_receipt_ids": [],
+    "report": "experiments/lm_core/reviews/RETENTION_WRITE_SENSITIVITY_V1_1_PREREG_REVIEW_2026-08-13.md",
+    "review_kind": "prereg",
+    "reviewed_commit": "f108a79a3f6e76e459534f40f10d7677d10c3e5e",
+    "role": "referee",
+    "session": "20260813T080137Z-fresh-lm-core-contract-referee-ba544fee",
+    "sha256": "833bbcdff6d30a77056b8f1c949e6e3885ba1746a3ab1e2a18e35da9bbe70b2f",
+    "summary": "FATAL: historical entry guards reject the sensitivity ladder; positive control is scoring-cohort calibration and does not imply the full background-subtracted predicate; OD is answer-supplied; D0 is not the original constructor; execution and outcome laws are incomplete; corrected diagnostic is unbound. No build, run, credit, or RETENTION promotion.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
