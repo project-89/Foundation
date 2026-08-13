@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T07:58:17.633180Z",
+  "branch": "codex/lmformal-0014-flow-conjugacy-2026-08-13",
+  "commit": "62e2fe5ea39d9765f748fbf41568f1f428ff295e",
+  "content_sha256": "17553c371399b26a81d82abfec068642aa1dd3f45e33d800351025fd2a98c40e",
+  "id": "20260813T075817Z-LM-CORE-RIG-handoff-17553c371399",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Genuinely fresh formal referee reviews exact candidate ee2fd95 and request e43feefe; author does not review or adjudicate."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T074244Z-codex-sol-677466c1",
+    "status": "complete",
+    "summary": "LMFORMAL-0014 source and creditless submission complete. Source commit ee2fd95ed1ed4399d99c5bfd719d4bda4feee245. The exact-twist gradient and both pointwise flow directions compile; the flow proofs invoke the certified actual-energy gradient. Module build 8502/8502, blessed-three axioms, five hostile mutations reject reversed twist, plus/omitted shift, wrong sign, and arbitrary readout. Formal checker image absent, so submission is creditless.",
+    "validation": [
+      "direct lean PASS; lake build GaugeRooting PASS 8502 jobs; axioms exactly propext/Classical.choice/Quot.sound; hostile mutation file PASS; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
