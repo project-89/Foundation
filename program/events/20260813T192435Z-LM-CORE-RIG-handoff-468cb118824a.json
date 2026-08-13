@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T19:24:35.420183Z",
+  "branch": "codex/overnight-convergence-2026-08-13",
+  "commit": "7f93e9144d4808901a4543c9b694f6b0cb2015a6",
+  "content_sha256": "468cb118824aca5c4074db7c6facc42edf19f7b7dee1e7f0dc1ce555c447f4eb",
+  "id": "20260813T192435Z-LM-CORE-RIG-handoff-468cb118824a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Genuinely fresh LM-CORE-RIG referee performs work-bound prereg review. No packet amendment, Lean source, proof search, experiment, generated settlement, or public disclosure before PASS adjudication."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T191845Z-codex-sol-9386b5b3",
+    "status": "complete",
+    "summary": "Authored and submitted exact private LMWORK-0053 Stuart–Landau/CLR proof preregistration. Artifact commit 05f92285f7789a2e2dc889cfc2a04bcb1db1cea1 is one-path only; queue submitted; credit false.",
+    "validation": [
+      "artifact SHA-256 3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7; 9019 bytes; 195 lines; strict PASS"
+    ]
+  },
+  "schema_version": 1
+}
