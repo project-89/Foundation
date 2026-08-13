@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T23:43:53.366465Z",
+  "branch": "codex/lmwork-0052-audit-2026-08-13",
+  "commit": "73cda3b7de4ea2bca05a636d5827277a3e422738",
+  "content_sha256": "54d64603e4af3113e4ad72780b7d8b311c261c4741b547d254f4e59e1553d603",
+  "id": "20260813T234353Z-LM-CORE-RIG-handoff-54d64603e4af",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run the corrected forensic measurement with no active Foundation session or claim; replace the preliminary checkpoint with the final invariant/cost audit, then obtain fresh author authority for submission."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T232638Z-codex-sol-d14a5014",
+    "status": "paused",
+    "summary": "Paused after a preliminary two-file audit checkpoint. The first instrumented benchmark was aborted because its strict-call observer missed in-process validation and the live claim perturbed coordination-sensitive fixtures.",
+    "validation": [
+      "Repository source checkpoint committed at 73cda3b; claim abandoned due exact authority drift; no validator/test/science/generated/history mutation."
+    ]
+  },
+  "schema_version": 1
+}
