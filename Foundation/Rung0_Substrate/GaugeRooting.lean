@@ -113,6 +113,74 @@ theorem twistedBondEnergy_exactTwist_eq_shifted_kuramoto {n : ℕ}
   simp only [PiLp.sub_apply]
   ring
 
+/-! ### PURE-GAUGE dynamics — exact-twist gradient and pointwise flow conjugacy. -/
+
+open InnerProductSpace in
+/-- **EXACT-TWIST GRADIENT.** For fixed `chi`, the gradient with respect to `phi` of the
+exact-twist energy `Delta_ij = chi_i - chi_j` is exactly the ordinary Kuramoto gradient evaluated
+at the translated coordinate `phi - chi`.
+
+This is the differential form of `twistedBondEnergy_exactTwist_eq_shifted_kuramoto`: it composes
+`kuramoto_hasGradientAt` with the sitewise translation, whose derivative is the identity. It needs
+no symmetry or connectivity premise. It neither makes the twist inert at fixed coordinates nor
+covers non-exact, clipped, or non-abelian connections. -/
+theorem twistedBondEnergy_exactTwist_hasGradientAt {n : ℕ}
+    (J : Fin n → Fin n → ℝ)
+    (chi phi : EuclideanSpace ℝ (Fin n)) :
+    HasGradientAt
+      (twistedBondEnergy J (fun i j => chi i - chi j))
+      (kuramotoGrad J (phi - chi)) phi := by
+  rw [hasGradientAt_iff_hasFDerivAt]
+  have hcomp := (kuramoto_hasGradientAt J (phi - chi)).hasFDerivAt.comp phi
+    (hasFDerivAt_sub_const chi)
+  have hshift : HasFDerivAt (fun psi => kuramotoEnergy J (psi - chi))
+      (toDual ℝ (EuclideanSpace ℝ (Fin n)) (kuramotoGrad J (phi - chi))) phi := by
+    simpa [Function.comp_def] using hcomp
+  exact hshift.congr_of_eventuallyEq
+    (Filter.Eventually.of_forall fun psi =>
+      twistedBondEnergy_exactTwist_eq_shifted_kuramoto J chi psi)
+
+/-- **POINTWISE FLOW CONJUGACY, FORWARD.** If `phi` follows the negative gradient of the
+exact-twist energy at time `t`, then the translated coordinate `psi = phi - chi` follows the
+ordinary Kuramoto negative-gradient equation at the same time. The velocity is unchanged because
+`chi` is constant; the exact sign and orientation are `Delta_ij = chi_i - chi_j`, `psi = phi-chi`,
+and `dot psi = -kuramotoGrad J psi`.
+
+This is deliberately pointwise `HasDerivAt`: it asserts no global solution, uniqueness,
+convergence, discretization, runtime equivalence, or non-gauge-covariant readout equivalence. -/
+theorem exactTwist_negativeGradient_to_kuramoto {n : ℕ}
+    (J : Fin n → Fin n → ℝ)
+    (chi : EuclideanSpace ℝ (Fin n))
+    (phi : ℝ → EuclideanSpace ℝ (Fin n)) (t : ℝ)
+    (hphi : HasDerivAt phi
+      (-(gradient (twistedBondEnergy J (fun i j => chi i - chi j)) (phi t))) t) :
+    HasDerivAt (fun s => phi s - chi)
+      (-(kuramotoGrad J ((fun s => phi s - chi) t))) t := by
+  have hgrad := (twistedBondEnergy_exactTwist_hasGradientAt J chi (phi t)).gradient
+  rw [hgrad] at hphi
+  simpa only using hphi.sub_const chi
+
+/-- **POINTWISE FLOW CONJUGACY, REVERSE.** If `psi` follows the ordinary Kuramoto
+negative-gradient equation at time `t`, then `phi = psi + chi` follows the exact-twist
+negative-gradient equation at that time, with the gradient certified above as
+`kuramotoGrad J (phi t - chi)`.
+
+Together with `exactTwist_negativeGradient_to_kuramoto`, this is the bidirectional pointwise
+conjugacy. It is not a global-flow existence or uniqueness theorem and says nothing about an
+observable unless that observable is separately proved to factor through `phi - chi`. -/
+theorem kuramoto_negativeGradient_to_exactTwist {n : ℕ}
+    (J : Fin n → Fin n → ℝ)
+    (chi : EuclideanSpace ℝ (Fin n))
+    (psi : ℝ → EuclideanSpace ℝ (Fin n)) (t : ℝ)
+    (hpsi : HasDerivAt psi (-(kuramotoGrad J (psi t))) t) :
+    HasDerivAt (fun s => psi s + chi)
+      (-(gradient (twistedBondEnergy J (fun i j => chi i - chi j))
+        ((fun s => psi s + chi) t))) t := by
+  have hgrad := (twistedBondEnergy_exactTwist_hasGradientAt J chi
+    ((fun s => psi s + chi) t)).gradient
+  rw [hgrad]
+  simpa only [add_sub_cancel_right] using hpsi.add_const chi
+
 /-! ### MATRIX-BOND rooting — the abelian sector IS the twisted Kuramoto bond. -/
 
 /-- **ROOTED (oscillator primitive `bondArg`).** The 1×1 (scalar-connection) matrix-Lohe bond energy
@@ -156,6 +224,24 @@ def node_twistedBondEnergy_exactTwist_eq_shifted_kuramoto : NodeMeta :=
     rung := 0, kind := .proven,
     title := "PURE-GAUGE REMOVABILITY: an exact U(1) real-lift twist Δᵢⱼ=χᵢ-χⱼ is the untwisted Kuramoto energy after the sitewise phase translation φ↦φ-χ — activity at fixed coordinates does not imply a distinct energy landscape up to that translation",
     paper := "docs/ROUTING_SCOUT_GAUGE_2026-07-06.md §1.2 pure-gauge guard; Foundation/Rung0_Substrate/BondTwistAlgebra.lean; LMFORMAL-0012" }
+
+def node_twistedBondEnergy_exactTwist_hasGradientAt : NodeMeta :=
+  { decl := ``twistedBondEnergy_exactTwist_hasGradientAt,
+    rung := 0, kind := .proven,
+    title := "PURE-GAUGE DIFFERENTIAL: for Δᵢⱼ=χᵢ-χⱼ the exact-twist energy has gradient kuramotoGrad J (φ-χ) at φ — identity-derivative translation, no symmetry or connectivity premise",
+    paper := "LMFORMAL-0014; differentiates LMFORMAL-0012 through kuramoto_hasGradientAt" }
+
+def node_exactTwist_negativeGradient_to_kuramoto : NodeMeta :=
+  { decl := ``exactTwist_negativeGradient_to_kuramoto,
+    rung := 0, kind := .proven,
+    title := "PURE-GAUGE FLOW CONJUGACY (forward, pointwise): φdot=−gradient(H_exact-twist)(φ) implies (φ−χ)dot=−kuramotoGrad J (φ−χ), using the certified exact-twist gradient for Δᵢⱼ=χᵢ−χⱼ — no global-flow claim",
+    paper := "LMFORMAL-0014; constant-translation derivative from exact-twist gradient" }
+
+def node_kuramoto_negativeGradient_to_exactTwist : NodeMeta :=
+  { decl := ``kuramoto_negativeGradient_to_exactTwist,
+    rung := 0, kind := .proven,
+    title := "PURE-GAUGE FLOW CONJUGACY (reverse, pointwise): ψdot=−kuramotoGrad J ψ implies (ψ+χ)dot=−gradient(H_exact-twist)(ψ+χ), using the certified exact-twist gradient — bidirectional only at the stated derivative point",
+    paper := "LMFORMAL-0014; reverse constant-translation derivative" }
 
 def node_matrixBond_scalar_eq_cos : NodeMeta :=
   { decl := ``matrixBond_scalar_eq_cos, rung := 0, kind := .proven,
