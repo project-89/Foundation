@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T13:20:28.949783Z",
+  "branch": "codex/lmformal-0017-register-2026-08-13",
+  "commit": "c3872a951cc218b3ce0570e726cfe4bf17162fd7",
+  "content_sha256": "3acbfa2226eda5a5dd4777dfeca65a8346f2f3f65f4b7aff12092d99d95c2bb0",
+  "id": "20260813T132028Z-LM-CORE-RIG-handoff-3acbfa2226ed",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct author may claim LMFORMAL-0017 from a fresh authority context, build only CurrentMemorySeparation.lean, and submit it to a genuinely fresh referee. Global generated views are stale after registration and remain intentionally untouched for the convergence integrator."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260813T131737Z-codex-sol-0d0bee0f",
+    "status": "complete",
+    "summary": "Registered exact independently PASSed LMFORMAL-0017 through standing steward LMWORK-0010. Input file SHA-256 22ce8ae8076b662d710da578647ea3394e9f592f231b669e4c9115363b2600d6; canonical work-record SHA-256 4c6429edf9e1eff1175939df0ad0a1fe60140c6dc051bc345ef6e9e885627cd3. Registration is ready and creditless; no source was authored, reviewed, executed, integrated, or promoted. Fable session scope remained disjoint.",
+    "validation": [
+      "Exact authorized row semantically equals the registered record and both canonical hashes match",
+      "foundationctl check --strict PASS at 936 events and 314 Lean nodes after registration commit",
+      "foundationctl render --check reports exactly four stale global views; no generated file was mutated",
+      "Fable active scope is preregistration/evidence only and did not collide with registry/events registration custody",
+      "git diff --check PASS; registration changes only registry and one decision event"
+    ]
+  },
+  "schema_version": 1
+}
