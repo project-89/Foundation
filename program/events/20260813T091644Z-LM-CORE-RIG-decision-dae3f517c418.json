@@ -1,0 +1,160 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-13T09:16:44.311573Z",
+  "branch": "codex/lmformal-0016-memory-orbit-2026-08-13",
+  "commit": "8794bfbd0dda07674d7cf0cacaea0933f32202c4",
+  "content_sha256": "dae3f517c418b4e50fd590e6fbb8a99bf78a9bf433d84ff142d57f5d20f463d4",
+  "id": "20260813T091644Z-LM-CORE-RIG-decision-dae3f517c418",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "8794bfbd0dda07674d7cf0cacaea0933f32202c4",
+    "claim_id": "20260813T091432Z-LMFORMAL-0016-f34f97b2",
+    "context_sha256": "d2e97a6cae5ba23e56c3e974bb0627b321860b4706f166068ab5e124a93bc191",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "LMFORMAL-0016-seal-v1",
+    "formal_submission": {
+      "binding_version": 1,
+      "candidate_sources": [
+        {
+          "bytes": 11229,
+          "git_blob_oid": "f08ab214e0ae6c258b7a242fcb7478a6bdcc017f",
+          "path": "Foundation/Rung0_Substrate/BoundedNonsettling.lean",
+          "sha256": "909cc5dd20335dab30dade3ceb8740f7900f57fa0229c8572c6c4e5a73cd3e29"
+        }
+      ],
+      "declared_outputs": [
+        "Foundation.Rung0.memoryConditionedDrive_depends_on_memory",
+        "Foundation.Rung0.memoryConditionedDrive_identity_witness",
+        "Foundation.Rung0.memoryConditionedDrive_orbit_eq_zero_iff",
+        "Foundation.Rung0.memoryConditionedDrive_orbit_ne_zero_iff",
+        "Foundation.Rung0.memoryConditionedOrbit_hasDerivAt",
+        "Foundation.Rung0.memoryConditionedOrbit_memory",
+        "Foundation.Rung0.memoryConditionedOrbit_unit"
+      ],
+      "formal_request_sha256": "9ecc762eed4efe6e485d3de6348e8ec8d9b4471c1706621d767d626a053a8f15",
+      "request": {
+        "authority": {
+          "commit": "8794bfbd0dda07674d7cf0cacaea0933f32202c4",
+          "context_sha256": "d2e97a6cae5ba23e56c3e974bb0627b321860b4706f166068ab5e124a93bc191",
+          "formal_registry_sha256": "6e078c991f151b12b7ee5dec8a5aa331dc18fdc933e7dda8054305efe2d314b9",
+          "profile_sha256": "45e49bafbaf95d33269bcb0a0684c5b6a8f70bf7bc2192571cbc97384cdf8886",
+          "tree": "18224cc82d6c500e4fee0b6472cc1675eceeedc9",
+          "work_registry_sha256": "7cf5eed15476c844797e468561b7b6a693372d59050e2a703f42a3f03e8f580f"
+        },
+        "candidate": {
+          "declarations": [
+            "Foundation.Rung0.memoryConditionedDrive_depends_on_memory",
+            "Foundation.Rung0.memoryConditionedDrive_identity_witness",
+            "Foundation.Rung0.memoryConditionedDrive_orbit_eq_zero_iff",
+            "Foundation.Rung0.memoryConditionedDrive_orbit_ne_zero_iff",
+            "Foundation.Rung0.memoryConditionedOrbit_hasDerivAt",
+            "Foundation.Rung0.memoryConditionedOrbit_memory",
+            "Foundation.Rung0.memoryConditionedOrbit_unit"
+          ],
+          "sources": [
+            {
+              "bytes": 11229,
+              "git_blob_oid": "f08ab214e0ae6c258b7a242fcb7478a6bdcc017f",
+              "path": "Foundation/Rung0_Substrate/BoundedNonsettling.lean",
+              "sha256": "909cc5dd20335dab30dade3ceb8740f7900f57fa0229c8572c6c4e5a73cd3e29"
+            }
+          ]
+        },
+        "credit": false,
+        "execution_authorized": false,
+        "idempotency_key": "lmformal-0016-formal-seal-v1-20260813",
+        "identity": {
+          "actor": "codex-sol",
+          "claim_id": "20260813T091432Z-LMFORMAL-0016-f34f97b2",
+          "execution_id": "LMFORMAL-0016-seal-v1",
+          "model": "gpt-5.6-sol",
+          "packet": "LM-CORE-RIG",
+          "provider": "openai",
+          "session_id": "20260813T090906Z-codex-sol-2f52a040",
+          "work_id": "LMFORMAL-0016"
+        },
+        "kind": "living_mind_creditless_formal_check_request",
+        "profile": {
+          "argv_template": [
+            "/usr/local/bin/python3",
+            "/foundation/experiments/lm_core/formalization/formal_candidate_checker.py",
+            "--candidate-manifest",
+            "/foundation/formal-candidate-request.json",
+            "--output",
+            "/output/formal-check.json"
+          ],
+          "checker_image_digest": null,
+          "checker_image_status": "not_installed",
+          "checker_kind": "lean4_mathlib_candidate",
+          "checker_source": {
+            "bytes": 19772,
+            "git_blob_oid": "a9baab7ebb250d65ac5edf2033c76b6303e3761e",
+            "path": "experiments/lm_core/formalization/formal_candidate_checker.py",
+            "sha256": "6f422c5862a5da09b0db5618246691fdc0449fb00cd6e18adfffd31e340dc904"
+          },
+          "credit": false,
+          "disabled_reason": "No independently built and reviewed Lean 4.31.0-rc1 plus Mathlib checker image is installed. Sealing and receipt verification are available; execution fails closed.",
+          "id": "LM-FORMAL-LEAN-V1",
+          "max_output_bytes": 1048576,
+          "max_stderr_bytes": 1048576,
+          "max_stdout_bytes": 1048576,
+          "promotion": false,
+          "required_output_paths": [
+            "formal-check.json"
+          ],
+          "timeout_seconds": 600,
+          "toolchain_inputs": [
+            {
+              "bytes": 843,
+              "git_blob_oid": "c8da3ed57397444e644f65c137683c199066b287",
+              "path": "AXIOM_ALLOWLIST.txt",
+              "sha256": "40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd"
+            },
+            {
+              "bytes": 3697,
+              "git_blob_oid": "a17c562beb70655ed8ed452030293a3990877f1d",
+              "path": "Foundation.lean",
+              "sha256": "b7b246e88ad95fe45eff87fa88709c4213f54284d70884ce37ced71334118104"
+            },
+            {
+              "bytes": 3173,
+              "git_blob_oid": "c22f48d1852b59cefcf7ab7de8113f49879e4fa5",
+              "path": "lake-manifest.json",
+              "sha256": "3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e"
+            },
+            {
+              "bytes": 705,
+              "git_blob_oid": "158f498fcc4700c8bd6c977eb1e2095d8c912a6d",
+              "path": "lakefile.toml",
+              "sha256": "ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22"
+            },
+            {
+              "bytes": 29,
+              "git_blob_oid": "8c7e931aab0179018e3e987d8395daa4466fc3aa",
+              "path": "lean-toolchain",
+              "sha256": "33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8"
+            }
+          ],
+          "version": 3
+        },
+        "promotion": false,
+        "request_id": "9ecc762eed4efe6e485d3de6348e8ec8d9b4471c1706621d767d626a053a8f15",
+        "request_sha256": "9ecc762eed4efe6e485d3de6348e8ec8d9b4471c1706621d767d626a053a8f15",
+        "schema_version": 1,
+        "theorem_status_granted": false
+      }
+    },
+    "model": "gpt-5.6-sol",
+    "previous_queue_state": "ready",
+    "provider": "openai",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260813T090906Z-codex-sol-2f52a040",
+    "summary": "Submitted exact committed memory-conditioned bounded-orbit positive control after direct compile, 8494-job module build, blessed-three audit, and four hostile mutations. Proves supplied scalar selects nonzero current iff omega(m) is nonzero and gives a concrete identity-frequency witness; no learned memory, lattice, empirical thought, recurrence, energy, capability, rung, or promotion credit.",
+    "work_id": "LMFORMAL-0016",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
