@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-13T06:39:21.263905Z",
+  "branch": "codex/lmformal-0012-adjudicate-2026-08-13",
+  "commit": "14f5345db42da48218c064213632f9bd5790e2c0",
+  "content_sha256": "6a11d26d50481e9df3f6ec97c8940203dbc13830056b70fc64df560750938588",
+  "id": "20260813T063921Z-LM-CORE-RIG-decision-6a11d26d5048",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Fresh formal/software referee independently verified the exact U(1) coboundary energy identity, source binding, compilation, blessed-three axioms, hostile mutations, duplicate absence, and narrow interpretation fences.",
+    "review_event_content_sha256": "2b8ab53d5ab753412c331651d1b4177b7a65dce4320550e7ad07a3019f3fd8ba",
+    "review_event_id": "20260813T063613Z-LM-CORE-RIG-referee-2b8ab53d5ab7",
+    "reviewed_commit": "7b5f630df46f5ea2124b5ea3e98ea0764e8fa299",
+    "reviewed_tree": "6922a39b56d2b331f63eb917811876ea31210449",
+    "role": "adjudicator",
+    "session": "20260813T063901Z-fresh-lm-core-evidence-adjudicator-ba5edd11",
+    "submission_event_id": "20260812T183312Z-LM-CORE-RIG-decision-ae25c48813f8",
+    "verdict": "PASS",
+    "work_id": "LMFORMAL-0012"
+  },
+  "schema_version": 1
+}
