@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T22:23:11.498547Z",
+  "branch": "codex/lmwork-0063-0070-register-2026-08-14",
+  "commit": "037fd14fae8c6e8782d38bd0dd84efc9e2f1f236",
+  "content_sha256": "74c680751c9cb4b7cdd388ac5f08003d1d079e39106411a71f705517d4d51883",
+  "id": "20260814T222311Z-LM-CORE-RIG-handoff-74c680751c9c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh coordinator must first adjudicate the spent activation scar, then choose a forward-only recovery that restores one valid main activation/cutover authority; only afterward publish the frozen batch through the lawful v2 path or explicitly authorized replacement registration path. Do not rerun the spent replay automatically."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T222023Z-codex-sol-a722afdb",
+    "status": "blocked",
+    "summary": "Eight-row research batch LMWORK-0063 through LMWORK-0070 is Foundation-stable and prospectively aggregate-valid with zero schema, DAG, collision, or packet errors. Registration attempted once and was refused before repository mutation: Living Mind v2 activation is invalid because the activation certificate is missing after its Git introduction on the preserved ENOSPC scar branch. No row or experiment was registered or run.",
+    "validation": [
+      "prospective batch validation PASS; registration refusal expected and mutation-free; worktree clean"
+    ]
+  },
+  "schema_version": 1
+}
