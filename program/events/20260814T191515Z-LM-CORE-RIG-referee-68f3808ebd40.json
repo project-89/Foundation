@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-14T19:15:15.303677Z",
+  "branch": "codex/lmwork-0062-cutover-reservation-p0-2026-08-14",
+  "commit": "a80f269a712e5dbca77c7212d24c076fc81c252e",
+  "content_sha256": "68f3808ebd40d44da73ad1d351b4b8679ac9857300b98378fc9458bca532414b",
+  "id": "20260814T191515Z-LM-CORE-RIG-referee-68f3808ebd40",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 4580,
+    "independence": "Fresh contract-referee actor and session, distinct from the activation builder, first activation-command software referee, failed-attempt integrator, P0 repair builder, lifecycle referee, and adjudicator; no implementation authorship and no credit.",
+    "punch_closure_receipt_ids": [],
+    "report": "experiments/lm_core/reviews/LMWORK_0062_CUTOVER_RESERVATION_P0_REREVIEW_2026-08-14.md",
+    "review_kind": "software",
+    "reviewed_commit": "a80f269a712e5dbca77c7212d24c076fc81c252e",
+    "role": "referee",
+    "session": "20260814T191349Z-fresh-lm-core-contract-referee-3da6e756",
+    "sha256": "6384c64cd6894d004ce3c605dd88ccdf2468665e19a9fd283bbe7c97f1835b4d",
+    "summary": "Creditless P0 rereview PASS: validated historical terminal reservation journals are inert while submitted rows, live claims, reserved-ready rows, and corrupt bindings remain fail-closed.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
