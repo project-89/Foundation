@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T19:31:16.969106Z",
+  "branch": "codex/lmwork-0062-legacy-id-p0-2026-08-14",
+  "commit": "86e8fc2bce7be9825ee8282cf71457a6e4f8db87",
+  "content_sha256": "818625a8119cf9464c22bcb508c7867c9769ca0c6e8c689d1e18a8863be62348",
+  "id": "20260814T193116Z-LM-CORE-RIG-handoff-818625a8119c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit exactly this terminal handoff event. A separate authorized coordinator must then perform exactly one unchanged terminal replay sequence; do not rerun activation."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T193022Z-codex-sol-08d25514",
+    "status": "complete",
+    "summary": "LMWORK-0062 Living Mind v2 cutover activation attempt 3 succeeded. The sole attempt-3 invocation atomically published the immutable activation certificate and simultaneous legacy audit echo, both bound to pre-activation head 037fd14/tree fd9d16, then commit 86e8fc2 introduced exactly those two files as the sole direct child. Response requires the single terminal forensic replay; that replay has not been started. Total activation invocation history is exactly three: attempt 1 reservation failure, attempt 2 schema failure, attempt 3 success.",
+    "validation": [
+      "PASS: terminal_replay_required=true; certificate SHA-256 ce4f8e06, object SHA-256 cd539bca; audit content SHA-256 5daf4eee, whole-file SHA-256 c77d91ed; introduction commit 86e8fc2 has sole parent 037fd14 and changes only certificate plus audit echo."
+    ]
+  },
+  "schema_version": 1
+}
