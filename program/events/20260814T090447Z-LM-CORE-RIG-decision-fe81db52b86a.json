@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-14T09:04:47.451636Z",
+  "branch": "codex/lmwork-0058-adjudicate-2026-08-14",
+  "commit": "e5efd1a37a1d3412026f3e48c5e1d45717266125",
+  "content_sha256": "fe81db52b86a40a234f6562556c4f8a8c38dafded7b8ce9959b599d692a42226",
+  "id": "20260814T090447Z-LM-CORE-RIG-decision-fe81db52b86a",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "PASS bound exactly to creditless software review 20260814T085707Z-LM-CORE-RIG-referee-1c811d0bc538 and submission 20260814T084548Z-LM-CORE-RIG-decision-fa938cee81ac. Independent exact-introduction audit confirmed candidate f036433c8b9c14b9536d30d8f80db95aa6d9b265 changes only program/packets/LM-CORE-RIG.json, preserving all packet fields except an exact prefix append of ci/negative_test.sh, ci/rung_negative_test.sh, and generated/registry.yaml; postimage blob eb12c185de3d7f3452911b09dbaec8ceb597e259/SHA-256 ce767d4f319f4ddf8b6f72aa41ae9b41f9d9ad5fb45e7fee93e740b18520ce9c/5873 bytes. Submission and review topology, work-row digest e063b2098f06a4b6b306b8111cd7a2b9fad9d3121bf560a2a8b85c10f68e6560, report SHA-256 8c662436a1360970a0bde2a2f280c57ed242a0f5ce5e74f0f42291cff794ee1a/7339 bytes, review-event content SHA-256 1c811d0bc5382e6b4edeba12fa7e2a08778abe6feb6d683c2e7c1f244502cc37, and distinct packet roles all match. Exact 0057 draft SHA-256 36a27f5fabca5c079f6bc29f85e842c6d60e51df730e36ee9ff9410a98e76a7f/11552 bytes validates prospectively with zero registry errors after only 0058 completion. Strict passed at review introduction. Credit=false; activate no dependents; no 0057 registration, execution, equivalence, performance, science, validation, integration, promotion, packet, rung, or capability credit.",
+    "review_event_content_sha256": "1c811d0bc5382e6b4edeba12fa7e2a08778abe6feb6d683c2e7c1f244502cc37",
+    "review_event_id": "20260814T085707Z-LM-CORE-RIG-referee-1c811d0bc538",
+    "reviewed_commit": "ed56040be18c896619b998e540a575bdd6d0afdc",
+    "reviewed_tree": "7106689ad2920b102a786081fc1464e3813b81e9",
+    "role": "adjudicator",
+    "session": "20260814T090415Z-fresh-lm-core-evidence-adjudicator-7edadfe8",
+    "submission_event_id": "20260814T084548Z-LM-CORE-RIG-decision-fa938cee81ac",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0058"
+  },
+  "schema_version": 1
+}

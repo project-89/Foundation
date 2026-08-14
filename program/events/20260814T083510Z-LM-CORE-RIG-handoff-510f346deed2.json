@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T08:35:10.567484Z",
+  "branch": "codex/lmwork-0058-register-2026-08-14",
+  "commit": "47bb6407eec12c594a79ddf1c0ca9bbfbf99213f",
+  "content_sha256": "510f346deed28756f872b1be1a19735679045baa9504a9fabd3123466c924207",
+  "id": "20260814T083510Z-LM-CORE-RIG-handoff-510f346deed2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A fresh LMWORK-0058 implementer may claim the exact packet-only scope amendment, then submit it to a fresh work-bound software referee and distinct adjudicator before LMWORK-0057 registration."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T083254Z-codex-sol-1ebcc09f",
+    "status": "complete",
+    "summary": "Registered exact byte-canonical LMWORK-0058 creditlessly through standing steward LMWORK-0010 from bound clean main 152967680acb5cdafd7440c44588f8d94d3f8584. Decision 20260814T083438Z-LM-CORE-RIG-decision-ba24bc059068 binds stable work-record SHA-256 259f891bd2057d94d889b4abfe88149a496d8b5cd8c10c112424109f61c3959b. The LM-CORE-RIG packet remained byte-identical to preimage SHA-256 557d224ccef5602578a751fc11eecfd5a24fe24d13674524b1b8151f658febc3/blob a80b51b0d1cbaa65f2270b14605c8f7d778892cc; no packet, source, generated view, test, science, or credit changed.",
+    "validation": [
+      "Exact canonical row: 8235 bytes; SHA-256 259f891bd2057d94d889b4abfe88149a496d8b5cd8c10c112424109f61c3959b; byte-equal to foundationctl stable_json.",
+      "Prospective registry validation passed with zero ID/question collisions and zero schema/aggregate errors; dependencies LMWORK-0052 and LMWORK-0059 complete; blocked LMWORK-0056 preserved.",
+      "Exact packet postimage: SHA-256 ce767d4f319f4ddf8b6f72aa41ae9b41f9d9ad5fb45e7fee93e740b18520ce9c; 5873 bytes; blob eb12c185de3d7f3452911b09dbaec8ceb597e259. Updated out-of-repo rebind receipt SHA-256 d8dd488bf9438f485a30e0d89dad612cfc14a8266b815db55ab6f4d7d2694c7e.",
+      "Baseline foundationctl check --strict PASS: 30 claims, 19 packets, 1016 events, 18 organs, 320 Lean nodes. No render, tests, or heavy gates run."
+    ]
+  },
+  "schema_version": 1
+}
