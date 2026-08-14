@@ -15,6 +15,7 @@ import argparse
 import copy
 import contextlib
 import contextvars
+from collections import namedtuple
 import datetime as dt
 import fcntl
 import functools
@@ -26,6 +27,7 @@ import posixpath
 import re
 import shlex
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -8277,22 +8279,377 @@ def living_mind_formal_frontier(context: dict[str, Any]) -> dict[str, Any]:
         raise ProgramError(f"formal-frontier projection failed: {exc}") from exc
 
 
-def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
+RENDER_AUTHORITY_PATHS = (
+    "Foundation",
+    "Foundation.lean",
+    "LIVING_MIND.md",
+    "ci/check.sh",
+    "experiments/lm_core",
+    "foundationctl",
+    "generated/registry.yaml",
+    "program",
+    "tests/test_foundationctl.py",
+    "tests/test_foundationctl_integration.py",
+)
+
+
+class RenderAuthorityToken(namedtuple(
+    "RenderAuthorityTokenBase", "head tree git_state_sha256 source_inventory_sha256"
+)):
+    """Bound live/Git state for one render command, excluding build caches."""
+
+    __slots__ = ()
+
+
+def render_source_inventory_sha256(
+    paths: tuple[str, ...],
+    expected_additions: dict[str, bytes] | None = None,
+) -> str:
+    """Bind every tracked or untracked file under the render authority scope."""
+
+    proc = subprocess.run(
+        [
+            git_executable(),
+            "ls-files",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "-z",
+            "--",
+            *paths,
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise ProgramError(
+            "cannot inventory render authority sources: "
+            + proc.stderr.decode("utf-8", errors="replace").strip()
+        )
+
+    expected = expected_additions or {}
+    expected_raw = {os.fsencode(path): content for path, content in expected.items()}
+    raw_paths = set(item for item in proc.stdout.split(b"\0") if item)
+    program_root = ROOT / "program"
+    if program_root.exists():
+        raw_paths.update(
+            os.fsencode(str(path.relative_to(ROOT)))
+            for path in program_root.rglob("*")
+        )
+    raw_paths.update(expected_raw)
+    digest = hashlib.sha256()
+    for raw_path in sorted(raw_paths):
+        path_text = os.fsdecode(raw_path)
+        pure = PurePosixPath(path_text)
+        if pure.is_absolute() or ".." in pure.parts:
+            raise ProgramError("render authority inventory escaped the repository")
+        path = ROOT.joinpath(*pure.parts)
+        expected_content = expected_raw.get(raw_path)
+        materialized = True
+        bound_mode: int
+        bound_size: int
+        try:
+            before = path.lstat()
+        except FileNotFoundError:
+            materialized = False
+            if expected_content is None:
+                # A stable missing tracked input belongs to strict validation's
+                # ordered diagnostics.  Encode it in the pre-validation token;
+                # a later appearance changes the token, while disappearance
+                # after a successful lstat remains a movement error below.
+                bound_mode = 0
+                content_sha256 = hashlib.sha256(b"stable-missing").digest()
+                bound_size = 0
+            else:
+                bound_mode = stat.S_IFREG | 0o600
+                content_sha256 = hashlib.sha256(expected_content).digest()
+                bound_size = len(expected_content)
+        except OSError as exc:
+            raise ProgramError(
+                f"cannot stat render authority source {path_text}: {exc}"
+            ) from exc
+
+        if not materialized:
+            pass
+        elif stat.S_ISREG(before.st_mode):
+            bound_mode = before.st_mode
+            flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0)
+            flags |= getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+            try:
+                fd = os.open(path, flags)
+                try:
+                    opened = os.fstat(fd)
+                    identity = (
+                        before.st_dev,
+                        before.st_ino,
+                        before.st_mode,
+                        before.st_size,
+                    )
+                    if (
+                        opened.st_dev,
+                        opened.st_ino,
+                        opened.st_mode,
+                        opened.st_size,
+                    ) != identity:
+                        raise ProgramError(
+                            f"render authority source moved while opening: {path_text}"
+                        )
+                    content_digest = hashlib.sha256()
+                    byte_count = 0
+                    while True:
+                        block = os.read(fd, 1024 * 1024)
+                        if not block:
+                            break
+                        byte_count += len(block)
+                        content_digest.update(block)
+                    after = os.fstat(fd)
+                    if (
+                        after.st_dev,
+                        after.st_ino,
+                        after.st_mode,
+                        after.st_size,
+                    ) != identity or byte_count != before.st_size:
+                        raise ProgramError(
+                            f"render authority source moved while reading: {path_text}"
+                        )
+                    content_sha256 = content_digest.digest()
+                    bound_size = byte_count
+                finally:
+                    os.close(fd)
+            except ProgramError:
+                raise
+            except OSError as exc:
+                raise ProgramError(
+                    f"cannot read render authority source {path_text}: {exc}"
+                ) from exc
+            if expected_content is not None and content_sha256 != hashlib.sha256(
+                expected_content
+            ).digest():
+                raise ProgramError(
+                    f"expected render addition differs from planned bytes: {path_text}"
+                )
+        elif stat.S_ISLNK(before.st_mode):
+            bound_mode = before.st_mode
+            if expected_content is not None:
+                raise ProgramError(
+                    f"expected render addition is not a regular file: {path_text}"
+                )
+            try:
+                target = os.fsencode(os.readlink(path))
+                after = path.lstat()
+            except OSError as exc:
+                raise ProgramError(
+                    f"cannot read render authority symlink {path_text}: {exc}"
+                ) from exc
+            if (
+                after.st_dev,
+                after.st_ino,
+                after.st_mode,
+                after.st_size,
+            ) != (
+                before.st_dev,
+                before.st_ino,
+                before.st_mode,
+                before.st_size,
+            ):
+                raise ProgramError(
+                    f"render authority symlink moved while reading: {path_text}"
+                )
+            content_sha256 = hashlib.sha256(target).digest()
+            bound_size = before.st_size
+        elif stat.S_ISDIR(before.st_mode):
+            bound_mode = before.st_mode
+            if expected_content is not None:
+                raise ProgramError(
+                    f"expected render addition is not a regular file: {path_text}"
+                )
+            content_sha256 = hashlib.sha256(b"").digest()
+            bound_size = 0
+        else:
+            raise ProgramError(
+                f"render authority source is not a regular file or symlink: {path_text}"
+            )
+
+        digest.update(len(raw_path).to_bytes(8, "big"))
+        digest.update(raw_path)
+        digest.update(bound_mode.to_bytes(8, "big"))
+        digest.update(bound_size.to_bytes(8, "big"))
+        digest.update(content_sha256)
+    return digest.hexdigest()
+
+
+def render_git_state_sha256() -> str:
+    """Bind complete Git index membership, modes, stages, and blob identities."""
+
+    proc = subprocess.run(
+        [git_executable(), "ls-files", "-s", "-z"],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise ProgramError(
+            "cannot bind render authority Git index: "
+            + proc.stderr.decode("utf-8", errors="replace").strip()
+        )
+    return hashlib.sha256(proc.stdout).hexdigest()
+
+
+def render_authority_token(
+    expected_additions: dict[str, bytes] | None = None,
+) -> RenderAuthorityToken:
+    """Fingerprint only sources that can affect generated program views.
+
+    The full-worktree mutation fingerprint intentionally is not used here: it
+    includes `.lake` and would turn a command-local projection guard into a
+    multi-gigabyte cache scan. Git state captures additions/deletions and dirty
+    bytes; the secondary input hashes also close assume-unchanged-style gaps for
+    the live Python/JSON inputs used after strict validation returns.
+    """
+
+    head = run_git("rev-parse", "HEAD", cwd=ROOT)
+    tree = run_git("rev-parse", "HEAD^{tree}", cwd=ROOT)
+    return RenderAuthorityToken(
+        head,
+        tree,
+        render_git_state_sha256(),
+        render_source_inventory_sha256(RENDER_AUTHORITY_PATHS, expected_additions),
+    )
+
+
+def require_render_authority(
+    token: RenderAuthorityToken,
+    expected_additions: dict[str, bytes] | None = None,
+) -> None:
+    if render_authority_token(expected_additions) != token:
+        raise ProgramError("render authority changed after strict validation")
+
+
+def require_exact_rendered_outputs(expected: Iterable[tuple[Path, str]]) -> None:
+    """Nofollow-read generated outputs and require one stable exact snapshot."""
+
+    for path, content in expected:
+        expected_bytes = content.encode("utf-8")
+        try:
+            before = path.lstat()
+            if not stat.S_ISREG(before.st_mode):
+                raise ProgramError(f"generated output is not a regular file: {path}")
+            flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0)
+            flags |= getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+            fd = os.open(path, flags)
+            try:
+                opened = os.fstat(fd)
+                identity = (
+                    before.st_dev,
+                    before.st_ino,
+                    before.st_mode,
+                    before.st_size,
+                )
+                if (
+                    opened.st_dev,
+                    opened.st_ino,
+                    opened.st_mode,
+                    opened.st_size,
+                ) != identity:
+                    raise ProgramError(f"generated output moved while opening: {path}")
+                if before.st_size != len(expected_bytes):
+                    raise ProgramError(f"generated output has stale bytes: {path}")
+                chunks: list[bytes] = []
+                remaining = len(expected_bytes) + 1
+                while remaining:
+                    block = os.read(fd, min(1024 * 1024, remaining))
+                    if not block:
+                        break
+                    chunks.append(block)
+                    remaining -= len(block)
+                after = os.fstat(fd)
+            finally:
+                os.close(fd)
+            final = path.lstat()
+        except ProgramError:
+            raise
+        except OSError as exc:
+            raise ProgramError(f"cannot verify generated output {path}: {exc}") from exc
+        if (
+            after.st_dev,
+            after.st_ino,
+            after.st_mode,
+            after.st_size,
+        ) != identity or (
+            final.st_dev,
+            final.st_ino,
+            final.st_mode,
+            final.st_size,
+        ) != identity:
+            raise ProgramError(f"generated output moved while reading: {path}")
+        if b"".join(chunks) != expected_bytes:
+            raise ProgramError(f"generated output has stale bytes: {path}")
+
+
+def stale_rendered_output_paths(expected: Iterable[tuple[Path, str]]) -> list[str]:
+    stale: list[str] = []
+    for path, content in expected:
+        try:
+            require_exact_rendered_outputs(((path, content),))
+        except ProgramError:
+            try:
+                label = str(path.relative_to(ROOT))
+            except ValueError:
+                label = str(path)
+            stale.append(label)
+    return stale
+
+
+class LivingMindProjectionBundle(namedtuple(
+    "LivingMindProjectionBundleBase", "formal_frontier_json work_frontier_json"
+)):
+    """Immutable command-local serialization of the two costly projections."""
+
+    __slots__ = ()
+
+    def formal_frontier(self) -> dict[str, Any]:
+        value = json.loads(self.formal_frontier_json)
+        if not isinstance(value, dict):  # pragma: no cover - construction invariant
+            raise ProgramError("formal-frontier bundle is not an object")
+        return value
+
+    def work_frontier(self) -> dict[str, Any]:
+        value = json.loads(self.work_frontier_json)
+        if not isinstance(value, dict):  # pragma: no cover - construction invariant
+            raise ProgramError("work-frontier bundle is not an object")
+        return value
+
+
+def build_living_mind_projection_bundle(
+    context: dict[str, Any],
+) -> LivingMindProjectionBundle:
+    formal_frontier = living_mind_formal_frontier(context)
+    work_frontier = build_work_slots(
+        context["architecture"],
+        read_json(LM_MECHANISMS_PATH),
+        context["living_mind_evidence"],
+        context["living_mind_work_registry"],
+    )
+    work_frontier = {
+        **work_frontier,
+        "scheduler": build_scheduler_plan(context["living_mind_work_registry"]),
+    }
+    return LivingMindProjectionBundle(
+        stable_json(formal_frontier), stable_json(work_frontier)
+    )
+
+
+def _living_mind_inventory(
+    context: dict[str, Any], bundle: LivingMindProjectionBundle
+) -> dict[str, Any]:
     """Build the machine map for the Living Mind program from existing authorities."""
     evidence = context["living_mind_evidence"]
     records = evidence["records"]
-    formal_frontier = living_mind_formal_frontier(context)
+    formal_frontier = bundle.formal_frontier()
     intake_records = context["living_mind_intake"]["records"]
     architecture = context["architecture"]
-    work_frontier = build_work_slots(
-        architecture,
-        read_json(LM_MECHANISMS_PATH),
-        evidence,
-        context["living_mind_work_registry"],
-    )
-    work_frontier["scheduler"] = build_scheduler_plan(
-        context["living_mind_work_registry"]
-    )
+    work_frontier = bundle.work_frontier()
     claims = {
         claim_id: claim
         for claim_id, claim in context["claims"].items()
@@ -8578,21 +8935,21 @@ def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def generated_living_mind_status(context: dict[str, Any]) -> str:
+def living_mind_inventory(context: dict[str, Any]) -> dict[str, Any]:
+    return _living_mind_inventory(
+        context, build_living_mind_projection_bundle(context)
+    )
+
+
+def _generated_living_mind_status(
+    context: dict[str, Any], bundle: LivingMindProjectionBundle
+) -> str:
     """Render status solely from the evidence axes, never organ.state prose."""
     evidence = context["living_mind_evidence"]
     records = evidence["records"]
-    formal_frontier = living_mind_formal_frontier(context)
+    formal_frontier = bundle.formal_frontier()
     architecture = context["architecture"]
-    work_frontier = build_work_slots(
-        architecture,
-        read_json(LM_MECHANISMS_PATH),
-        evidence,
-        context["living_mind_work_registry"],
-    )
-    work_frontier["scheduler"] = build_scheduler_plan(
-        context["living_mind_work_registry"]
-    )
+    work_frontier = bundle.work_frontier()
     lines = [
         "# Living Mind Status (generated)",
         "",
@@ -8739,12 +9096,19 @@ def generated_living_mind_status(context: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def generated_living_mind_status(context: dict[str, Any]) -> str:
+    return _generated_living_mind_status(
+        context, build_living_mind_projection_bundle(context)
+    )
+
+
 def generated_living_mind_view_contents(
     context: dict[str, Any],
 ) -> tuple[tuple[Path, str], tuple[Path, str]]:
+    bundle = build_living_mind_projection_bundle(context)
     return (
-        (GENERATED_LM_STATUS, generated_living_mind_status(context)),
-        (GENERATED_LM_INVENTORY, stable_json(living_mind_inventory(context))),
+        (GENERATED_LM_STATUS, _generated_living_mind_status(context, bundle)),
+        (GENERATED_LM_INVENTORY, stable_json(_living_mind_inventory(context, bundle))),
     )
 
 
@@ -8755,6 +9119,22 @@ def generated_program_view_contents(
         (GENERATED_STATUS, generated_status(context)),
         (GENERATED_GRAPH, stable_json(generated_graph(context))),
     ) + generated_living_mind_view_contents(context)
+
+
+def authority_bound_generated_view_contents(
+    context: dict[str, Any],
+    token: RenderAuthorityToken,
+    *,
+    living_mind_only: bool = False,
+    expected_additions: dict[str, bytes] | None = None,
+) -> tuple[tuple[Path, str], ...]:
+    expected = (
+        generated_living_mind_view_contents(context)
+        if living_mind_only
+        else generated_program_view_contents(context)
+    )
+    require_render_authority(token, expected_additions)
+    return expected
 
 
 def cmd_check(args: argparse.Namespace) -> int:
@@ -8778,28 +9158,41 @@ def cmd_check(args: argparse.Namespace) -> int:
 
 
 def cmd_render(args: argparse.Namespace) -> int:
+    authority_token = render_authority_token()
     errors, warnings, context = validate_program(strict=True)
     if errors:
         for error in errors:
             print(f"FAIL: {error}")
         return 1
-    expected = (
-        generated_living_mind_view_contents(context)
-        if args.living_mind_only
-        else generated_program_view_contents(context)
+    expected = authority_bound_generated_view_contents(
+        context, authority_token, living_mind_only=args.living_mind_only
     )
     if args.check:
-        stale = []
-        for path, content in expected:
-            if not path.exists() or path.read_text(encoding="utf-8") != content:
-                stale.append(str(path.relative_to(ROOT)))
+        stale = stale_rendered_output_paths(expected)
         if stale:
             print("FAIL: generated program views are stale: " + ", ".join(stale))
             return 1
+        require_render_authority(authority_token)
+        stale = stale_rendered_output_paths(expected)
+        if stale:
+            print("FAIL: generated program views are stale: " + ", ".join(stale))
+            return 1
+        require_render_authority(authority_token)
         print("PROGRAM VIEWS CURRENT")
         return 0
-    for path, content in expected:
-        atomic_write(path, content)
+    require_render_authority(authority_token)
+    atomic_write_group(expected)
+    try:
+        require_exact_rendered_outputs(expected)
+        require_render_authority(authority_token)
+        require_exact_rendered_outputs(expected)
+        require_render_authority(authority_token)
+    except ProgramError as exc:
+        raise ProgramError(
+            "generated views may have published, but post-publication currentness "
+            "failed; rerun foundationctl render --check"
+        ) from exc
+    for path, _content in expected:
         print(f"wrote {path.relative_to(ROOT)}")
     return 0
 
@@ -14121,6 +14514,11 @@ def cmd_handoff(args: argparse.Namespace) -> int:
             event_path, event_record = build_durable_event(
                 session["packet"], session["actor"], "handoff", payload
             )
+            event_content = stable_json(event_record)
+            expected_additions = {
+                str(event_path.relative_to(ROOT)): event_content.encode("utf-8")
+            }
+            authority_token = render_authority_token(expected_additions)
             prospective_errors, _, prospective_context = validate_program(
                 strict=True,
                 event_overrides={event_record["id"]: event_record},
@@ -14130,18 +14528,43 @@ def cmd_handoff(args: argparse.Namespace) -> int:
                     "rendered handoff would leave an invalid program: "
                     + " | ".join(prospective_errors[:8])
                 )
+            generated_contents = authority_bound_generated_view_contents(
+                prospective_context,
+                authority_token,
+                expected_additions=expected_additions,
+            )
             closed_session = dict(session)
             closed_session["status"] = args.status
             closed_session["ended_at"] = iso_now()
             closed_session["handoff_event"] = str(event_path.relative_to(ROOT))
+            require_render_authority(authority_token, expected_additions)
             atomic_write_group(
                 (
-                    (event_path, stable_json(event_record)),
-                    *generated_program_view_contents(prospective_context),
+                    (event_path, event_content),
+                    *generated_contents,
                     (session_path, stable_json(closed_session)),
                     *claim_writes,
                 )
             )
+            try:
+                # The prospective token virtualizes the not-yet-written event
+                # before publication.  Afterwards, remove that virtualization:
+                # the exact regular event must now exist.  Repeat the source and
+                # output guards so deletion/replacement between checks cannot be
+                # mistaken for a successful current handoff.
+                require_render_authority(authority_token)
+                require_exact_rendered_outputs(generated_contents)
+                require_render_authority(authority_token)
+                require_exact_rendered_outputs(generated_contents)
+                require_render_authority(authority_token)
+            except ProgramError as exc:
+                raise RecoveryRequiredError(
+                    "rendered handoff publication completed at event "
+                    f"{event_path.relative_to(ROOT)} and closed session {session['id']}, "
+                    "but render authority or generated output changed before "
+                    "post-publication verification; "
+                    "do not retry the handoff, run strict/render recovery"
+                ) from exc
         else:
             event_path, event_record = build_durable_event(
                 session["packet"], session["actor"], "handoff", payload
