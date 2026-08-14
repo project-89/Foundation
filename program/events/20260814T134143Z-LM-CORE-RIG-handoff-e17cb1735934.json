@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T13:41:43.331780Z",
+  "branch": "codex/lmwork-0062-register-2026-08-14",
+  "commit": "14adb01f54ebded1c13819ca7587f50f5296fd30",
+  "content_sha256": "e17cb1735934c2d23646788de27ff5bda90b052db102ce0d629f8fa0e55278cf",
+  "id": "20260814T134143Z-LM-CORE-RIG-handoff-e17cb1735934",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Converge the terminal registration handoff, then assign fresh implementation and review custody from registered LMWORK-0062; keep activation inert until its separately reviewed cutover certificate."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T133709Z-codex-sol-ce35bf35",
+    "status": "complete",
+    "summary": "Registered exact canonical LMWORK-0062 row 27216B SHA256 6501ef013cfde53de8ca18ac320b8a756c9646b9c5a37acdd29c559e9fa033ec from authority 3c20bf101b41f37d7fc576efc351520312f1a114 tree 143219384518df2c134a53768b77ea3d965c8c26. Preimage registry blob a41d1624dc106a8197ec3266288eb47c6f1fea30 SHA256 f092efbeaf901ca39cbfad3ccc1d820c44434a2202fdb5617346e33f3a7cdc43 431408B and packet blob 97239462a834410b87f835f81cefecc4955a9e4b SHA256 b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1 5916B 37 scopes were exact. Dependencies LMWORK-0051, LMWORK-0057, LMWORK-0060 were complete with unique PASS introductions and bound complete creditless adjudications. No ID/question collision or packet escape; prospective aggregate validation returned zero errors and warnings; final bounded-grandfather terminal-release stop fix is present. Registration decision 20260814T134054Z-LM-CORE-RIG-decision-5113ad0cd99d content SHA256 5113ad0cd99d5a0026f2f47153394966f32dec1a5f89ab0b9efb6510b2313373 was introduced with the registry at commit 14adb01f54ebded1c13819ca7587f50f5296fd30 tree b8c500b00254a9c6803ba16d1d941bd227b72735. No tests, build, render, CI, or source changes were performed.",
+    "validation": [
+      "Foundation stable_json exact; dependency PASS/adjudication lineage exact; prospective registry aggregate errors=[] warnings=[]; git diff --check clean; terminal strict validation follows handoff commit."
+    ]
+  },
+  "schema_version": 1
+}
