@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T19:05:00.144371Z",
+  "branch": "codex/lmwork-0062-cutover-activate-2026-08-14",
+  "commit": "dfc6b05e20ecf300763a7b91374530ed8e16a113",
+  "content_sha256": "16daf363e944b6cb59e2bad0bced7db9a18c9cc3fa355ccfc2b4b8f0deea2222",
+  "id": "20260814T190500Z-LM-CORE-RIG-handoff-16daf363e944",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Diagnose and review the historical submitted-reservation residue before any separately authorized activation attempt; never treat this failed attempt as activation or replay authority."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T190315Z-codex-sol-8053a5f6",
+    "status": "failed",
+    "summary": "LMWORK-0062 activation attempt failed closed before publication. The sole lm-work-cutover-activate invocation returned activation boundary requires no active claims or reservations; active work claims were empty, while historical submitted reservation residue remained. No activation certificate, audit echo, response hashes, commit, replay, render, projection settlement, test, build, successor registration, or main advance occurred.",
+    "validation": [
+      "FAIL-CLOSED: activation invocation count exactly 1; no program/living_mind/work_activation.json and no activation audit event published; source/main remained at dfc6b05e/502d3f8c when failure occurred."
+    ]
+  },
+  "schema_version": 1
+}
