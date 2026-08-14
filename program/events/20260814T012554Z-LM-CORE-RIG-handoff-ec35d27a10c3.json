@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T01:25:54.733180Z",
+  "branch": "codex/lmwork-0052-final-2026-08-14",
+  "commit": "7f9a04070821a9c5efc0485ea67b740112e49fbb",
+  "content_sha256": "ec35d27a10c3bd27afe189eb1bcb06686df0a60ce676b6d8541aeb6f2a15d7ec",
+  "id": "20260814T012554Z-LM-CORE-RIG-handoff-ec35d27a10c3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh contract referee must review the exact design audit; no optimization or semantic weakening is authorized."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T005409Z-codex-sol-b9798559",
+    "status": "complete",
+    "summary": "Submitted the exact measured LMWORK-0052 audit creditlessly after forward-only custody repair.",
+    "validation": [
+      "machine JSON PASS; 66 unique families; 26 keep/37 change/3 pending/0 remove; strict PASS; measured run truthfully discloses 2 stale-map failures"
+    ]
+  },
+  "schema_version": 1
+}
