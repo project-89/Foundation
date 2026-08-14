@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T18:15:58.938800Z",
+  "branch": "codex/lmwork-0062-coordinator-final-2026-08-14",
+  "commit": "501d6a260d51616e03d0aedc82f8893913de5124",
+  "content_sha256": "90982388c7f92c0e456c7db15f28bab7298943564b42ba82a1b0b6a1cfe488c4",
+  "id": "20260814T181558Z-LM-CORE-RIG-handoff-90982388c7f9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20260814T181547Z-LM-CORE-RIG-referee-00bfc5c92053.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Stop 0062 finalization. A fresh worker may make only the bounded registered repair: add exact mutation census and turn the existing named regression into real temporary-Git disconnected convergence; then resubmit and obtain a new fresh review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T181346Z-fresh-lm-core-software-referee-c7b716d5",
+    "status": "failed",
+    "summary": "Fresh LMWORK-0062 software review is FATAL. Exact candidate has no required mutation_census_v1, and its mandated disconnected-branch regression never constructs or merges Git branches or discovers committed shards. Report committed at 501d6a2; FATAL referee event 20260814T181547Z-LM-CORE-RIG-referee-00bfc5c92053. Activation remains absent; no adjudication, repair, projection settlement, full replay, science, promotion, or credit.",
+    "validation": [
+      "py_compile PASS; work objects 27/27 PASS; scheduler 18/18 PASS; diff-check PASS; strict PASS 30/19/1058/18/320; formal map CURRENT; render CURRENT; MCP unchanged; activation absent."
+    ]
+  },
+  "schema_version": 1
+}
