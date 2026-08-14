@@ -6659,6 +6659,72 @@
         "program/living_mind/work_registry.json",
         "program/packets/LM-CORE-RIG.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "At exact clean canonical-main registration authority 49d93a9ec755a611b6c7ae64c2e21afba4b1299f/tree 1b5925f37aaf76d008bf3d6e8eae5de1533e87f6, LMWORK-0058 is durably complete through fresh PASS review 20260814T085707Z-LM-CORE-RIG-referee-1c811d0bc538 and distinct adjudication 20260814T090447Z-LM-CORE-RIG-decision-fe81db52b86a. The LM-CORE-RIG packet may append exactly one previously absent write-scope path, .github/workflows/foundation-ci.yml, solely so a later independently registered lane can route focused checks on ordinary pull requests and complete forensic replay on a weekly schedule, release, recovery, authority-core mutation, or explicit dispatch.",
+        "The exact completed-LMWORK-0058 packet preimage is Git blob eb12c185de3d7f3452911b09dbaec8ceb597e259, SHA-256 ce767d4f319f4ddf8b6f72aa41ae9b41f9d9ad5fb45e7fee93e740b18520ce9c, 5873 bytes, with 36 unique write-scope entries. The sole LMWORK-0060 postimage appends .github/workflows/foundation-ci.yml, yielding Git blob 97239462a834410b87f835f81cefecc4955a9e4b, SHA-256 b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1, 5916 bytes, and 37 unique entries; this creditless amendment implements no CI behavior and grants no authority to weaken a gate."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0058"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This lane may not edit the workflow, CI scripts, foundationctl, tests, schemas, policy, generated files, Lean, science, claims, evidence, or any packet field other than the single exact write_scope insertion.",
+        "The amendment may not add a directory prefix, glob, second path, duplicate path, or authority for secrets, deployment, networked execution, test deletion, test skipping, invariant weakening, scientific fire, promotion, or credit.",
+        "This amendment does not register or implement LMWORK-0061 or LMWORK-0062 and grants no theorem, experiment, validation, integration, capability, packet, promotion, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Bind exact clean canonical-main registration authority 49d93a9ec755a611b6c7ae64c2e21afba4b1299f/tree 1b5925f37aaf76d008bf3d6e8eae5de1533e87f6; program/living_mind/work_registry.json 412303 bytes/SHA-256 95a5181c644a2a5afd0894dbc7d35b1f26fe2cc4447235a7858d4937dfd08e84; schema 10394 bytes/SHA-256 cf0f77b50f89aa68baf345a3393b09504e1055e09e2633e921f57f0a784cf5ab; completed LMWORK-0058 registration 20260814T083438Z-LM-CORE-RIG-decision-ba24bc059068, submission 20260814T084548Z-LM-CORE-RIG-decision-fa938cee81ac, fresh PASS review 20260814T085707Z-LM-CORE-RIG-referee-1c811d0bc538, distinct adjudication 20260814T090447Z-LM-CORE-RIG-decision-fe81db52b86a, and terminal handoff 20260814T090507Z-LM-CORE-RIG-handoff-c344e8b4b585; completed LMWORK-0059 remains preserved. Bind packet preimage blob eb12c185de3d7f3452911b09dbaec8ceb597e259 / SHA-256 ce767d4f319f4ddf8b6f72aa41ae9b41f9d9ad5fb45e7fee93e740b18520ce9c / 5873 bytes / 36 unique write-scope entries. Rebind and prospectively revalidate if canonical main moves before registration.",
+        "Construct the packet postimage by appending exactly .github/workflows/foundation-ci.yml to write_scope. Require blob 97239462a834410b87f835f81cefecc4955a9e4b / SHA-256 b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1 / 5916 bytes / 37 unique entries; prove parsed equality after removing that sole insertion, unchanged order and bytes for every other field, and no wildcard or prefix expansion.",
+        "Prospectively validate the exact LMWORK-0061 row against the packet postimage without registering or implementing it. Require strict validation, current generated views, a one-path packet diff, and a clean tracked state.",
+        "Submit the exact packet-only candidate to a genuinely fresh software referee and a distinct adjudicator. Completion remains a creditless scope amendment only."
+      ],
+      "id": "LMWORK-0060",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:FOUNDATION:FAST_FORENSIC_WORKFLOW_SCOPE:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        ".github/workflows/foundation-ci.yml",
+        "experiments/lm_core/reconciliation/CONTROL_PLANE_INVARIANT_COST_AUDIT_2026-08-13.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "Canonical main is dirty or differs from 49d93a9ec755a611b6c7ae64c2e21afba4b1299f/tree 1b5925f37aaf76d008bf3d6e8eae5de1533e87f6 at registration; LMWORK-0058 is absent, incomplete, not independently PASS-reviewed and distinctly adjudicated; its LMWORK-0059 dependency is not durably complete; or exact packet preimage blob eb12c185de3d7f3452911b09dbaec8ceb597e259 / SHA-256 ce767d4f319f4ddf8b6f72aa41ae9b41f9d9ad5fb45e7fee93e740b18520ce9c / 5873 bytes / 36 unique entries is not present on the registration authority.",
+        "The packet candidate differs from its preimage by anything except one exact append of .github/workflows/foundation-ci.yml, or the path already exists, aliases another path, broadens to a directory, or escapes the packet.",
+        "The exact LMWORK-0061 row does not prospectively validate against the postimage, strict/currentness fails, tracked state is dirty, or fresh review and distinct adjudication do not PASS."
+      ],
+      "target_slots": [
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Admit the exact fast/forensic workflow path",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ]
     }
   ]
 }
