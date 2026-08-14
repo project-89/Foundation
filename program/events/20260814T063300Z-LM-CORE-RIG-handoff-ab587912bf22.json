@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T06:33:00.757345Z",
+  "branch": "codex/lmwork-0056-fatal-referee-2026-08-14",
+  "commit": "beed64b16627ab812703cd4d8514d21b8b1035a9",
+  "content_sha256": "ab587912bf229e6199c44e8cec50729d12efae89db653450f7281b7be24ead73",
+  "id": "20260814T063300Z-LM-CORE-RIG-handoff-ab587912bf22",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A genuinely distinct adjudicator must consume referee event 20260814T063207Z-LM-CORE-RIG-referee-06a285ce5bdc and block LMWORK-0056. Any successor must preserve the FATAL and replay a proved-identical private copy of the frozen 40-file vault without rerunning measured children."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T062157Z-fresh-lm-core-software-referee-90833180",
+    "status": "complete",
+    "summary": "Fresh software review complete: exact LMWORK-0056 submission is FATAL. All 19 child gates were green, but final verify-run deterministically exited 86 because emitted lower-bound histograms have no lawful settlement; exact report, all three vault manifests, focused 27/27 controls, and frozen rc86 replay are committed. No source, full rerun, render, integration, adjudication, or credit action occurred.",
+    "validation": [
+      "Focused observer controls: 27/27 PASS in 24.041s. Frozen verify-only replay: expected rc86 and no run-summary. foundationctl check --strict PASS: 30 claims, 19 packets, 1003 events, 18 organs, 320 Lean nodes. Vault mode/count/bytes/per-file hashes and canonical manifest digests independently reproduced."
+    ]
+  },
+  "schema_version": 1
+}
