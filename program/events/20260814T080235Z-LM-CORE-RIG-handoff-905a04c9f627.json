@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-14T08:02:35.787508Z",
+  "branch": "codex/lmwork-0059-adjudicate-2026-08-14",
+  "commit": "91c981382080dd1b4126a8b870108ee65e799428",
+  "content_sha256": "905a04c9f62712d8885a3e11005881a04ddb14cddf2f92c9b99d46abfd7a8f39",
+  "id": "20260814T080235Z-LM-CORE-RIG-handoff-905a04c9f627",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Converge this exact adjudication lineage onto canonical main; settle generated projections separately if required. Do not rerun measured children for LMWORK-0059."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260814T080146Z-fresh-lm-core-evidence-adjudicator-93e1b581",
+    "status": "complete",
+    "summary": "LMWORK-0059 adjudicated complete creditlessly from exact PASS event 20260814T075629Z-LM-CORE-RIG-referee-41c726603176. Decision 20260814T080215Z-LM-CORE-RIG-decision-05416dbce9ec binds the exact submission, report, replay summary, frozen vault, candidate commit/tree, distinct roles, zero measured-child replay, global_complete=false, and activated_dependents=[]. No scientific, validation, integration, promotion, capability, packet, rung, performance, or speedup credit granted.",
+    "validation": [
+      "./foundationctl check --strict PASS at review-event introduction; final strict validation to follow terminal handoff commit."
+    ]
+  },
+  "schema_version": 1
+}
