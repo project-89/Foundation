@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T12:04:58.111701Z",
+  "branch": "codex/lmwork-0057-submit-final-2026-08-14",
+  "commit": "8b6d2ad9ed63514642cc8839895cb4b7865efa8c",
+  "content_sha256": "cf4d3efa1bf68a023aaeb2e553a2fecff99e02b6164c0b3fc00a9b4278d2618f",
+  "id": "20260814T120458Z-LM-CORE-RIG-handoff-cf4d3efa1bf6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh referee reviews/adjudicates submission event 20260814T120419Z-LM-CORE-RIG-decision-279df1f919e0 from introduction commit 8b6d2ad9ed63514642cc8839895cb4b7865efa8c."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T120150Z-codex-sol-49080e6c",
+    "status": "complete",
+    "summary": "LMWORK-0057 submitted creditlessly from exact combined authority a901a039abd931a99df0b7cdffe09ef9c7326015/tree c011af3b472ab94d3fbc820416c7c8658a139c5f via decision 20260814T120419Z-LM-CORE-RIG-decision-279df1f919e0. Submission introduction commit is 8b6d2ad9ed63514642cc8839895cb4b7865efa8c/tree 8c0bea96a1ba3f9d60ef40de7b17ae671a6045b4. Exact source and receipt identities were verified; LMWORK-0060 is complete and its former reservation is resolved. Projection evidence records 31.9% improvement and command-count reductions; compiled GenViews measured 6.08%, so no compiled-script adoption occurred. No source, workflow, hostile script, ci/check, or generated view was changed in this lane.",
+    "validation": [
+      "PASS: exact authority a901a039abd931a99df0b7cdffe09ef9c7326015/tree c011af3b472ab94d3fbc820416c7c8658a139c5f and source candidate ancestry verified before custody.",
+      "PASS: canonical LMWORK-0057 row, source/scripts, projection receipt, base-vs-candidate receipt, warm-pair receipt, and compiled hostile-control receipt identities matched.",
+      "PASS: LMWORK-0060 complete disposition and resolved reservation verified; lm-schedule --json succeeded.",
+      "PASS: foundationctl check --strict, render --check, and formal-map currentness checks passed before release; no tests/build/CI/GenViews/render were run after custody."
+    ]
+  },
+  "schema_version": 1
+}
