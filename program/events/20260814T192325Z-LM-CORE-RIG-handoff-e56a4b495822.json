@@ -1,0 +1,33 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-14T19:23:25.888930Z",
+  "branch": "codex/lmwork-0062-legacy-id-p0-2026-08-14",
+  "commit": "ca3a933de063e9d25d5c1561dd8be0c5e90490ed",
+  "content_sha256": "e56a4b495822cd797dcad68254900aa36b2601eb19ba78623111fa194377c19d",
+  "id": "20260814T192325Z-LM-CORE-RIG-handoff-e56a4b495822",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh-review source commit ca3a933de063e9d25d5c1561dd8be0c5e90490ed, distinctly adjudicate it, converge to clean main, then retry activation from a fresh exact integrator session. Run the terminal replay only after the activation introduction commit."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260814T191949Z-codex-retention-builder-v1-4-4c6eedac",
+    "status": "complete",
+    "summary": "Second surgical reviewed-P0 repair for the inactive LMWORK-0062 cutover. The existing work_activation legacyId schema now admits exactly the established LMWORK and LMFORMAL namespaces with four-or-more digits. The existing single I6 test carries representative LMFORMAL-0013 grandfather custody with LMFORMAL-0008 dependency and validates the complete constructed certificate against the real schema. A read-only exact-parent preflight built every binding, all five roots, the certificate, audit echo, and two-path recovery plan with zero schema errors; only introduction-dependent validation was necessarily deferred. No foundationctl production, object type, architecture, registry, kernel, MCP, generated view, activation, replay, render, settlement, main, science, or credit mutation occurred.",
+    "validation": [
+      "python3 -m py_compile foundationctl/work_objects/test_work_objects: PASS",
+      "python3 -m unittest experiments.lm_core.tests.test_work_objects: 29/29 PASS",
+      "python3 -m unittest experiments.lm_core.tests.test_work_slots: 18/18 PASS",
+      "real parent preflight: 20 grandfathers (19 LMWORK, LMFORMAL-0013 -> LMFORMAL-0008), 57 validated historical reservations, effective active=[], five roots, 15 blob bindings, certificate schema errors=0, audit event schema errors=0",
+      "prospective certificate SHA-256 ce087d666d5c3bb267a70ed10f6733a27bdb160230714b406021b0eb00fe7a68 / 35530 bytes at source parent ca3a933de063e9d25d5c1561dd8be0c5e90490ed",
+      "git diff --check: PASS",
+      "./foundationctl check --strict: PASS at 30 claims / 19 packets / 1074 events / 18 organs / 320 Lean nodes",
+      "activation absent; no command exceeded 20 minutes; schema diff +1/-1; test diff +18/-1"
+    ]
+  },
+  "schema_version": 1
+}
