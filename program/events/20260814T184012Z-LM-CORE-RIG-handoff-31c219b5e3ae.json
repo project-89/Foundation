@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T18:40:12.161040Z",
+  "branch": "codex/lmwork-0062-adjudication-2026-08-14",
+  "commit": "b9036d840bc16d925fcd0e3306152c2bf0137605",
+  "content_sha256": "31c219b5e3aee38c3f6cb943abb518c3a395c4ca656274f00eaf23eeb7830a0b",
+  "id": "20260814T184012Z-LM-CORE-RIG-handoff-31c219b5e3ae",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit exactly this inactive-convergence handoff event, perform the required post-handoff formal-map and render fixed point, then require exact ancestry, complete/latest-PASS/distinct-adjudication state, activation absence, MCP identity, currentness, strict PASS, clean tree, closed sessions, and unchanged exact clean canonical main before an ff-only main advance."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T183749Z-codex-sol-f2702523",
+    "status": "complete",
+    "summary": "History-preserving inactive convergence of LMWORK-0062 from exact sibling terminals fe653a11 and bb9bec2f over common PASS-event ancestor 0618dbfc. Preserved the fresh software rereview handoff and distinct creditless adjudication/handoff, then refreshed only the deterministic formal-map JSON and four governed generated views. LMWORK-0062 is complete with the latest PASS disposition; MCP is unchanged and activation remains absent. No focused tests, broad suite, build, CI, GenViews, activation, successor work, science, credit, or promotion occurred.",
+    "validation": [
+      "PASS: exact fe653a11/f369b55f adjudication tip and clean 3c20bf10/14321938 canonical-main guards; conflict-free --no-ff union with bb9bec2f; merge-tree 2b8df10e exact; both terminal handoffs are ancestors.",
+      "PASS: LMWORK-0062 complete/PASS via submission 47cbb723, latest review 9965e103, distinct adjudication 7f1f37df; MCP unchanged; activation absent.",
+      "PASS: one inactive-boundary formal-map settlement and governed render only; no tests, build, CI, GenViews, activation, successor mutation, science, or credit."
+    ]
+  },
+  "schema_version": 1
+}
