@@ -333,7 +333,7 @@
       "type": "object"
     },
     "legacyId": {
-      "pattern": "^LMWORK-[0-9]{4,}$",
+      "pattern": "^LM(?:WORK|FORMAL)-[0-9]{4,}$",
       "type": "string"
     },
     "ordinaryOperationPolicy": {

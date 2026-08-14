@@ -247,6 +247,15 @@ def make_message(
 class WorkObjectV2Tests(unittest.TestCase):
     def test_i6_cutover_command_constructs_one_transaction_and_fails_closed(self) -> None:
         head, tree = "a" * 40, "b" * 40
+        grandfathers = [{
+            "work_id": "LMFORMAL-0013", "row_sha256": "f" * 64,
+            "queue_state": "ready", "read_scope": ["Foundation/Formal.lean"],
+            "write_scope": ["Foundation/Formal.lean"],
+            "concurrency_group": "formal", "resource_class": "formal",
+            "resource_limits": [], "conflicts_with": [],
+            "depends_on": ["LMFORMAL-0008"], "packet_id": "LM-CORE-RIG",
+            "terminal_at_activation": False,
+        }]
         roots = {
             name: {
                 "algorithm": "foundation-stable-json-merkle-v1",
@@ -261,6 +270,7 @@ class WorkObjectV2Tests(unittest.TestCase):
                 ("compatibility_projection_root", "5"),
             )
         }
+        roots["compatibility_projection_root"]["entry_count"] = len(grandfathers)
         lifecycle = {
             name: {
                 "id": f"{name}-id",
@@ -394,7 +404,10 @@ class WorkObjectV2Tests(unittest.TestCase):
                     side_effect=lambda rows, **_kwargs: review if rows[0]["kind"] == "referee" else decision,
                 ),
                 mock.patch.object(CTL._WORK_OBJECTS_MODULE, "_path_introductions", return_value=[]),
-                mock.patch.object(CTL._WORK_OBJECTS_MODULE, "legacy_grandfather_snapshot", return_value=[]),
+                mock.patch.object(
+                    CTL._WORK_OBJECTS_MODULE, "legacy_grandfather_snapshot",
+                    return_value=grandfathers,
+                ),
                 mock.patch.object(CTL._WORK_OBJECTS_MODULE, "activation_roots", return_value=roots),
                 mock.patch.object(CTL._WORK_OBJECTS_MODULE, "schema_errors", return_value=[]),
                 mock.patch.object(CTL._WORK_OBJECTS_MODULE, "load_schema", return_value={}),
@@ -410,6 +423,10 @@ class WorkObjectV2Tests(unittest.TestCase):
                 event = json.loads(event_paths[0].read_text(encoding="utf-8"))
                 self.assertEqual(certificate["pre_activation_head"], head)
                 self.assertEqual(certificate["roots"], roots)
+                self.assertEqual(certificate["grandfathered_legacy_rows"], grandfathers)
+                self.assertEqual(
+                    WO.schema_errors(certificate, WO.load_schema(ROOT, "work_activation")), []
+                )
                 self.assertEqual(
                     certificate["activation_replay"]["legacy_root_sha256"],
                     certificate["activation_replay"]["v2_root_sha256"],
