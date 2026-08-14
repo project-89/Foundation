@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-14T01:35:08.474983Z",
+  "branch": "codex/lmwork-0052-design-review-2026-08-14",
+  "commit": "e78ed4acbb5564278932ff97167a97328b1d3a8b",
+  "content_sha256": "f2a21a262a096cdfb3535a4f73c8ae063366e5c5ad8037072881f4c73c278198",
+  "id": "20260814T013508Z-LM-CORE-RIG-handoff-f2a21a262a09",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct LM-CORE-RIG adjudicator may consume PASS event 20260814T013455Z-LM-CORE-RIG-referee-0753d3406e7e at its exact introduction commit; no optimization, generated settlement, science, or credit is authorized."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260814T013313Z-fresh-lm-core-contract-referee-88cd62cb",
+    "status": "complete",
+    "summary": "Fresh LMWORK-0052 design review PASS: exact artifact and measurement bindings, 66-family ledger, disclosed stale-map receipt, custody braid, and four-gate/five-object fences independently verified.",
+    "validation": [
+      "PASS report commit 33dad838551d8adfa7b72c03381f56970a05d5b4; PASS event introduction commit e78ed4acbb5564278932ff97167a97328b1d3a8b; strict exact author tip passed; projection staleness disclosed, not settled"
+    ]
+  },
+  "schema_version": 1
+}
