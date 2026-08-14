@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T19:28:21.320654Z",
+  "branch": "codex/lmwork-0062-legacy-id-p0-2026-08-14",
+  "commit": "e84e400c40118908354c59ca5706e29083f8649e",
+  "content_sha256": "6bba3ee29bf2024a475009e445f8b13b233932892c59da37d146d35c5271794c",
+  "id": "20260814T192821Z-LM-CORE-RIG-handoff-6bba3ee29bf2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct adjudicator may adjudicate schema repair ca3a933, then standing integrator may converge it before any fresh activation attempt."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T192633Z-fresh-lm-core-software-referee-3fb4caca",
+    "status": "complete",
+    "summary": "Creditless schema-P0 rereview PASS. Exact LMWORK/LMFORMAL legacy-ID widening matches all 20 grandfather rows and the LMFORMAL-0013 -> LMFORMAL-0008 edge; exact-parent in-memory certificate, audit echo, and recovery plan have zero schema errors. Activation remains absent.",
+    "validation": [
+      "py_compile PASS; work objects 29/29 PASS; scheduler 18/18 PASS; diff-check PASS; strict PASS 30/19/1075/18/320; 15-binding/five-root certificate and two-write recovery construction PASS; no activation/replay/render/build"
+    ]
+  },
+  "schema_version": 1
+}
