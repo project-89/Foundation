@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T06:17:37.867982Z",
+  "branch": "codex/lmwork-0056-implement-2026-08-14",
+  "commit": "7c48073281a57713272c51b3a9a12211ad00423c",
+  "content_sha256": "71b5452e0ed60ae27271b66afee5ad8af14066f73789416c8e33dd83d6c4181f",
+  "id": "20260814T061737Z-LM-CORE-RIG-decision-71b5452e0ed6",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "7c48073281a57713272c51b3a9a12211ad00423c",
+    "claim_id": "20260814T053722Z-LMWORK-0056-cd4ccc77",
+    "context_sha256": "2c886c2818370f2525b58c8f69ffb1c7596190b6eb28484e338c8c3dd8b94a4e",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmwork-0056-final-ci-20260814t0535z",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260814T053557Z-codex-sol-7390e963",
+    "summary": "Reviewable telemetry candidate completed and submitted with negative acceptance evidence. All 19 measured child gates passed at exact clean 7c480732/tree 34b07cca, including Foundation 191, Living Mind 314, N2, GenViews, generated checks, and certificates; final verify-run exited 86 because explicit lower-bound accounting is double-counted or unconsumed. Immutable final vault /tmp/lmwork-0056-final-telemetry.40oVLg has 40 files, 86820141 bytes, aggregate SHA-256 404f6a340752b490f2dc94664db91caea3d53d36973f91f959eb233f886c8b5. No PASS, adoption, integration, rerun, or credit is claimed; fresh software review is expected to adjudicate the defect.",
+    "work_id": "LMWORK-0056",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
