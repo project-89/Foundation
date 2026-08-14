@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T09:09:02.672431Z",
+  "branch": "codex/lmwork-0058-converge-2026-08-14",
+  "commit": "06b7ad436acb2e845e03c5a27a6ddb2ab3ae7f5e",
+  "content_sha256": "d9720ddd87dad38da984bc9cf32cf3204c2acbd654a7df51fc4286ed370401ad",
+  "id": "20260814T090902Z-LM-CORE-RIG-handoff-d9720ddd87da",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Refresh terminal handoff projections to a fixed point, verify LMWORK-0058 complete and exact packet identity, then fast-forward canonical main only if it remains exact clean 15296768."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T090740Z-codex-sol-fd7711ec",
+    "status": "complete",
+    "summary": "Merged the exact LMWORK-0058 adjudicator, executor-handoff, and referee-handoff histories without conflicts or rewriting; preserved the exact three-path compiled-GenViews packet amendment; refreshed only formal-map outputs and the four deterministic program/Living Mind views. This is mechanical convergence and grants no scientific, validation, execution, integration, capability, promotion, packet, or rung credit.",
+    "validation": [
+      "conflict-free history-preserving merges; exact LM-CORE-RIG packet blob eb12c185 and SHA-256 ce767d4f; formal-map --check PASS at 320 declarations; foundationctl render --check PASS; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
