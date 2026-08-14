@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T18:07:16.696078Z",
+  "branch": "codex/lmwork-0062-coordinator-final-2026-08-14",
+  "commit": "42aac42e1912403c3c11446c18a141796207518a",
+  "content_sha256": "dbc94446491f71dda4acddc414af961ddd5fcc16c69a6691db50ba9d73271eec",
+  "id": "20260814T180716Z-LM-CORE-RIG-handoff-dbc94446491f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit this terminal handoff and rendered views, then rebuild/commit only the formal-map JSON epilogue and require map/render/strict current before fresh software review."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T180622Z-codex-sol-7cd932e5",
+    "status": "complete",
+    "summary": "Mechanical submission-boundary settlement for inactive LMWORK-0062. From exact submitted tip d776d11a6587d40a8efe20b76808fb3cb4b05e38, regenerated only the formal declaration map and four disposable program/Living Mind views; no source, schema, registry, test, review, adjudication, activation, promotion, or credit mutation. Activation remains absent. The handoff uses Foundation atomic rendered closure; only the deterministic formal-map post-introduction epilogue remains.",
+    "validation": [
+      "Formal map write succeeded at 320 declarations; foundationctl render succeeded; git diff --check PASS; activation absent."
+    ]
+  },
+  "schema_version": 1
+}
