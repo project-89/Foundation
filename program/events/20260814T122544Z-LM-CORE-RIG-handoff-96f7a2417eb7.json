@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T12:25:44.282254Z",
+  "branch": "codex/lmwork-0057-fresh-referee-2026-08-14",
+  "commit": "66c8bd102a868d704b77d340a63c07ddd5d5d753",
+  "content_sha256": "96f7a2417eb7a45df50d941d0f160137b20b11df97f59b78de4d4b5de896d98e",
+  "id": "20260814T122544Z-LM-CORE-RIG-handoff-96f7a2417eb7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct packet-assigned adjudicator should root at exact PASS introduction 66c8bd102a868d704b77d340a63c07ddd5d5d753, bind review event 20260814T122459Z-LM-CORE-RIG-referee-fa3d9f6698de and submission 20260814T120419Z-LM-CORE-RIG-decision-279df1f919e0, and decide LMWORK-0057 creditlessly with no dependent activation unless separately authorized."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T122156Z-fresh-lm-core-software-referee-b05c1921",
+    "status": "complete",
+    "summary": "Fresh work-bound LMWORK-0057 software PASS is recorded at exact introduction commit 66c8bd102a868d704b77d340a63c07ddd5d5d753. Event 20260814T122459Z-LM-CORE-RIG-referee-fa3d9f6698de/content fa3d9f6698de binds report a1c1516efb717a7c20c1336d162ac04cf16f30b4d4a53967a149cfd7b60c1518/12978B, exact submission 279df1, exact two-file source 41978d5, projection-current root 1127506d, measured-null and frozen telemetry receipts, completed 0060 lineage, correct source/test hashes, credit=false, and no punches. The 63-digit test-hash typo in the earlier projection handoff is preserved and explicitly corrected from the immutable Git blob.",
+    "validation": [
+      "12 registered focused tests PASS in 18.953s. At exact clean projection root 1127506d: strict PASS 30/19/1044/18/320, render CURRENT, formal map CURRENT 320 declarations/272 proven plus 1 assumed claim-orphaned/0 inferred, diff check and clean state PASS. At exact PASS-event introduction: strict PASS 30/19/1045/18/320. Frozen receipt hashes and 40-file vault manifest match exactly; no full Foundation/Living Mind suite, CI, build, GenViews, hostile rerun, measured child, receipt regeneration, render write, source mutation, adjudication, promotion, or credit."
+    ]
+  },
+  "schema_version": 1
+}
