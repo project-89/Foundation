@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T08:57:32.227334Z",
+  "branch": "codex/lmwork-0058-referee-2026-08-14",
+  "commit": "e5efd1a37a1d3412026f3e48c5e1d45717266125",
+  "content_sha256": "58a6ecd9d8f3db23d903fe64fa4a8d65db5a5ccc447f2fd220fa259aa2e74cbd",
+  "id": "20260814T085732Z-LM-CORE-RIG-handoff-58a6ecd9d8f3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct packet-assigned adjudicator may bind PASS event 20260814T085707Z-LM-CORE-RIG-referee-1c811d0bc538 and decide LMWORK-0058 creditlessly before any LMWORK-0057 registration."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T084949Z-fresh-lm-core-software-referee-2d9de4db",
+    "status": "complete",
+    "summary": "Fresh work-bound software PASS recorded for LMWORK-0058. Candidate f036433c is the exact creditless LM-CORE-RIG packet append from a80b51b/33 scopes to eb12c18/36 scopes, adding only the prescribed three forensic paths in order. The exact unregistered LMWORK-0057 draft prospectively validates against the postimage; no 0057 execution or credit occurred.",
+    "validation": [
+      "Exact submission intro 4eb6c17; report SHA-256 8c662436a1360970a0bde2a2f280c57ed242a0f5ce5e74f0f42291cff794ee1a; packet pre/post a80b51b/557d224c/5783B/33 -> eb12c18/ce767d4f/5873B/36; exact ordered three-path append and non-scope semantic equality; LMWORK-0057 11552B/36a27f5f with zero prospective registry errors after only 0058 completion simulation; LMWORK-0059 chain intact; strict PASS 30/19/1019/18/320; no tests, render, GenViews, compilation, or heavy gate."
+    ]
+  },
+  "schema_version": 1
+}
