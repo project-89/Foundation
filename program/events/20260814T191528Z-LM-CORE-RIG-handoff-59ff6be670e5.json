@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-14T19:15:28.967774Z",
+  "branch": "codex/lmwork-0062-cutover-reservation-p0-2026-08-14",
+  "commit": "5461482b99dcbd8e481811995c709109c5b48df7",
+  "content_sha256": "59ff6be670e51e826252c6cc7504d64ac7ea3ff79ca5c324e8f6a26f37c71938",
+  "id": "20260814T191528Z-LM-CORE-RIG-handoff-59ff6be670e5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct adjudicator may adjudicate the reviewed P0 repair, then standing integrator may converge it before any fresh activation attempt."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260814T191349Z-fresh-lm-core-contract-referee-3da6e756",
+    "status": "complete",
+    "summary": "Creditless P0 rereview PASS. Repair 50c04f6 correctly ignores 57 validated terminal reservation fossils (44 complete, 13 blocked) while current submitted, live claims, reserved-ready, and corrupt bindings still block/fail closed. Activation remains absent.",
+    "validation": [
+      "py_compile PASS; work objects 29/29 PASS; scheduler 18/18 PASS; diff-check PASS; strict PASS 30/19/1071/18/320; real 57-reservation diagnostic and four in-memory occupancy/corruption probes PASS; no activation/replay/render/build"
+    ]
+  },
+  "schema_version": 1
+}
