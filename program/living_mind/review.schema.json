@@ -1,0 +1,412 @@
+{
+  "$defs": {
+    "attack": {
+      "additionalProperties": false,
+      "properties": {
+        "attack_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "outcome": {
+          "enum": [
+            "resisted",
+            "exploited",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "attack_id",
+        "description",
+        "outcome",
+        "evidence_sha256"
+      ],
+      "type": "object"
+    },
+    "displayId": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "type": "string"
+    },
+    "gitOid": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "independence": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_is_distinct": {
+          "const": true
+        },
+        "role_is_permitted": {
+          "const": true
+        },
+        "session_is_distinct": {
+          "const": true
+        },
+        "target_actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "target_session_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_actor_id",
+        "target_session_id",
+        "actor_is_distinct",
+        "session_is_distinct",
+        "role_is_permitted"
+      ],
+      "type": "object"
+    },
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "punch": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "type": "string"
+        },
+        "evidence_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "punch_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        }
+      },
+      "required": [
+        "punch_id",
+        "severity",
+        "description",
+        "evidence_sha256"
+      ],
+      "type": "object"
+    },
+    "report": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "reviewer": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "role": {
+          "enum": [
+            "contract_reviewer",
+            "prereg_reviewer",
+            "software_reviewer",
+            "result_reviewer"
+          ]
+        },
+        "session_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor_id",
+        "role",
+        "session_id",
+        "context_sha256"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "workId": {
+      "pattern": "^lmw2-[0-9a-f]{32}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://living-mind.invalid/schemas/review.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "review_kind": {
+            "enum": [
+              "contract",
+              "prereg"
+            ]
+          }
+        },
+        "required": [
+          "review_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "enum": [
+              "work_spec",
+              "candidate"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_kind": {
+            "const": "contract"
+          }
+        },
+        "required": [
+          "review_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reviewer": {
+            "properties": {
+              "role": {
+                "const": "contract_reviewer"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_kind": {
+            "const": "prereg"
+          }
+        },
+        "required": [
+          "review_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reviewer": {
+            "properties": {
+              "role": {
+                "const": "prereg_reviewer"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_kind": {
+            "const": "software"
+          }
+        },
+        "required": [
+          "review_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reviewer": {
+            "properties": {
+              "role": {
+                "const": "software_reviewer"
+              }
+            }
+          },
+          "target_type": {
+            "const": "candidate"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_kind": {
+            "const": "result"
+          }
+        },
+        "required": [
+          "review_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reviewer": {
+            "properties": {
+              "role": {
+                "const": "result_reviewer"
+              }
+            }
+          },
+          "target_type": {
+            "const": "run_receipt"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "attack_manifest": {
+      "items": {
+        "$ref": "#/$defs/attack"
+      },
+      "maxItems": 256,
+      "minItems": 1,
+      "type": "array"
+    },
+    "display_id": {
+      "$ref": "#/$defs/displayId"
+    },
+    "independence": {
+      "$ref": "#/$defs/independence"
+    },
+    "object_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "object_type": {
+      "const": "review"
+    },
+    "prepublication_commit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "prepublication_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "punches": {
+      "items": {
+        "$ref": "#/$defs/punch"
+      },
+      "maxItems": 256,
+      "type": "array"
+    },
+    "report": {
+      "$ref": "#/$defs/report"
+    },
+    "review_kind": {
+      "enum": [
+        "contract",
+        "prereg",
+        "software",
+        "result"
+      ]
+    },
+    "reviewer": {
+      "$ref": "#/$defs/reviewer"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "target_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "target_type": {
+      "enum": [
+        "work_spec",
+        "candidate",
+        "run_receipt"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FATAL"
+      ]
+    },
+    "work_id": {
+      "$ref": "#/$defs/workId"
+    },
+    "work_spec_generation": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "work_spec_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_sha256",
+    "prepublication_commit",
+    "prepublication_tree",
+    "work_id",
+    "display_id",
+    "work_spec_generation",
+    "work_spec_sha256",
+    "target_type",
+    "target_sha256",
+    "review_kind",
+    "verdict",
+    "reviewer",
+    "independence",
+    "attack_manifest",
+    "punches",
+    "report"
+  ],
+  "title": "Living Mind v2 terminal Review",
+  "type": "object"
+}

@@ -1,0 +1,963 @@
+from __future__ import annotations
+
+from copy import deepcopy
+import datetime as dt
+import importlib.machinery
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+from types import SimpleNamespace
+from unittest import mock
+
+from experiments.lm_core.command_center.work_slots import build_v2_scheduler_plan
+
+
+ROOT = Path(__file__).resolve().parents[3]
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "work_objects"
+MODULE_PATH = ROOT / "experiments/lm_core/command_center/work_objects.py"
+SPEC = importlib.util.spec_from_file_location("living_mind_work_objects_test", MODULE_PATH)
+if SPEC is None or SPEC.loader is None:  # pragma: no cover - import construction guard
+    raise RuntimeError("cannot load work_objects module")
+WO = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(WO)
+CTL_LOADER = importlib.machinery.SourceFileLoader(
+    "foundationctl_work_object_tests", str(ROOT / "foundationctl")
+)
+CTL_SPEC = importlib.util.spec_from_loader(CTL_LOADER.name, CTL_LOADER)
+if CTL_SPEC is None:  # pragma: no cover - import construction guard
+    raise RuntimeError("cannot load foundationctl")
+CTL = importlib.util.module_from_spec(CTL_SPEC)
+CTL_LOADER.exec_module(CTL)
+
+
+def fixture(name: str) -> dict:
+    return json.loads((FIXTURES / f"{name}.valid.json").read_text(encoding="utf-8"))
+
+
+def reseal(record: dict) -> dict:
+    record = deepcopy(record)
+    record["object_sha256"] = WO.object_sha256(record)
+    return record
+
+
+def make_spec(
+    *,
+    scientific: bool = False,
+    suffix: str = "",
+    work_id: str = "lmw2-0123456789abcdef0123456789abcdef",
+) -> dict:
+    record = fixture("work_spec")
+    record["work_id"] = work_id
+    environment = fixture("run_receipt")["environment"]
+    record["exact_commands"][0]["environment_sha256"] = WO.sha256_bytes(
+        WO.stable_json_bytes(environment)
+    )
+    if suffix:
+        record["display_id"] = f"LMWORK_{suffix.upper()}"
+    if scientific:
+        record["gate"] = "scientific"
+        record["controls"].update({
+            "required_review_kinds": ["contract", "prereg", "software", "result"],
+            "require_clean_main_candidate": True,
+            "require_separate_executor": True,
+            "require_immutable_run_receipt": True,
+        })
+        record["roles"] = {
+            "allowed_roles": [
+                "author", "producer", "contract_reviewer", "prereg_reviewer",
+                "software_reviewer", "executor", "result_reviewer",
+                "decision_maker", "integrator",
+            ],
+            "required_separations": [
+                {"left_role": "author", "right_role": "contract_reviewer"},
+                {"left_role": "producer", "right_role": "software_reviewer"},
+                {"left_role": "producer", "right_role": "executor"},
+                {"left_role": "executor", "right_role": "result_reviewer"},
+                {"left_role": "producer", "right_role": "decision_maker"},
+            ],
+        }
+    return reseal(record)
+
+
+def make_candidate(spec: dict, *, actor: str = "agent-producer") -> dict:
+    record = fixture("candidate")
+    record.update({
+        "work_id": spec["work_id"],
+        "display_id": spec["display_id"],
+        "work_spec_generation": spec["generation"],
+        "work_spec_sha256": spec["object_sha256"],
+        "predecessor_digests": [spec["object_sha256"]],
+    })
+    record["producer"]["actor_id"] = actor
+    command = spec["exact_commands"][0]
+    record["focused_receipts"][0].update({
+        "command_id": command["command_id"],
+        "argv_sha256": WO.sha256_bytes(WO.stable_json_bytes(command["argv"])),
+        "environment_sha256": command["environment_sha256"],
+    })
+    return reseal(record)
+
+
+def make_review(
+    spec: dict,
+    target: dict,
+    kind: str,
+    *,
+    verdict: str = "PASS",
+    reviewer_suffix: str = "",
+) -> dict:
+    roles = {
+        "contract": "contract_reviewer",
+        "prereg": "prereg_reviewer",
+        "software": "software_reviewer",
+        "result": "result_reviewer",
+    }
+    record = fixture("review")
+    record.update({
+        "work_id": spec["work_id"],
+        "display_id": spec["display_id"],
+        "work_spec_generation": spec["generation"],
+        "work_spec_sha256": spec["object_sha256"],
+        "target_type": target["object_type"],
+        "target_sha256": target["object_sha256"],
+        "review_kind": kind,
+        "verdict": verdict,
+    })
+    target_actor = WO._record_actor(target)
+    target_session = next(
+        value["session_id"]
+        for key in ("author", "producer", "executor")
+        if isinstance((value := target.get(key)), dict)
+    )
+    record["reviewer"].update({
+        "actor_id": f"agent-{kind}-reviewer{reviewer_suffix}",
+        "role": roles[kind],
+        "session_id": f"session-{kind}-reviewer{reviewer_suffix}",
+    })
+    record["independence"].update({
+        "target_actor_id": target_actor,
+        "target_session_id": target_session,
+    })
+    return reseal(record)
+
+
+def make_receipt(spec: dict, candidate: dict) -> dict:
+    record = fixture("run_receipt")
+    record.update({
+        "work_id": spec["work_id"],
+        "display_id": spec["display_id"],
+        "work_spec_generation": spec["generation"],
+        "work_spec_sha256": spec["object_sha256"],
+        "candidate_sha256": candidate["object_sha256"],
+    })
+    record["custody_separation"].update({
+        "candidate_producer_actor_id": candidate["producer"]["actor_id"],
+        "candidate_producer_session_id": candidate["producer"]["session_id"],
+    })
+    command = spec["exact_commands"][0]
+    record["argv"] = deepcopy(command["argv"])
+    record["cwd"] = command["cwd"]
+    record["execution"]["environment_sha256"] = WO.sha256_bytes(
+        WO.stable_json_bytes(record["environment"])
+    )
+    return reseal(record)
+
+
+def make_decision(
+    spec: dict,
+    causal: list[dict],
+    reviews: list[dict],
+    *,
+    decider_suffix: str = "",
+) -> dict:
+    record = fixture("decision")
+    review_digests = sorted(review["object_sha256"] for review in reviews)
+    record.update({
+        "work_id": spec["work_id"],
+        "display_id": spec["display_id"],
+        "work_spec_generation": spec["generation"],
+        "work_spec_sha256": spec["object_sha256"],
+        "causal_inputs": sorted({
+            row["object_sha256"] for row in [*causal, *reviews]
+        }),
+        "review_sha256s": review_digests,
+        "disposition": "complete",
+        "correction_edges": [],
+        "supersession_edges": [],
+    })
+    record["decision_maker"].update({
+        "actor_id": f"agent-decider{decider_suffix}",
+        "session_id": f"session-decider{decider_suffix}",
+    })
+    principals = [
+        value
+        for row in [*causal, *reviews]
+        if (value := WO._record_principal(row)) is not None
+    ]
+    actors = sorted({value[0] for value in principals})
+    sessions = sorted({value[1] for value in principals})
+    record["independence"]["causal_actor_ids"] = actors
+    record["independence"]["causal_session_ids"] = sessions
+    return reseal(record)
+
+
+def make_message(
+    spec: dict,
+    *,
+    body: str,
+    target: str | None = None,
+    reply: str | None = None,
+) -> dict:
+    record = fixture("work_message")
+    record.update({
+        "work_id": spec["work_id"],
+        "display_id": spec["display_id"],
+        "work_spec_generation": spec["generation"],
+        "work_spec_sha256": spec["object_sha256"],
+        "target_object_sha256": target,
+        "reply_to_work_message_sha256": reply,
+    })
+    record["payload"] = {"format": "plain_text", "body": body}
+    record["attachments"] = []
+    scan = WO.scan_message(body, [])
+    record["scanner"] = {
+        "scanner_id": scan["scanner_id"],
+        "scanner_version": str(scan["scanner_version"]),
+        "rules_sha256": scan["rules_sha256"],
+        "scanned_payload_sha256": WO.sha256_bytes(WO.stable_json_bytes({
+            "payload": record["payload"], "attachments": [],
+        })),
+        "verdict": scan["verdict"],
+    }
+    record["sender_attestation"].update({
+        "sender_actor_id": record["sender"]["actor_id"],
+        "session_id": record["sender"]["session_id"],
+        "context_sha256": record["sender"]["context_sha256"],
+        "payload_sha256": WO.payload_sha256(record["payload"]),
+    })
+    return reseal(record)
+
+
+class WorkObjectV2Tests(unittest.TestCase):
+    def test_v2_cli_routes_are_inert_before_activation(self) -> None:
+        commands = [
+            ["lm-work-object-check", "--work", "lmw2-0123456789abcdef0123456789abcdef"],
+            ["lm-work-message-list", "--work", "lmw2-0123456789abcdef0123456789abcdef"],
+            ["lm-work-activity-list", "--work", "lmw2-0123456789abcdef0123456789abcdef"],
+            ["lm-work-show", "--work", "lmw2-0123456789abcdef0123456789abcdef"],
+            ["lm-context", "--work", "lmw2-0123456789abcdef0123456789abcdef"],
+        ]
+        for arguments in commands:
+            result = subprocess.run(
+                [str(ROOT / "foundationctl"), *arguments],
+                cwd=ROOT,
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 2, arguments)
+            self.assertIn("v2 is inactive", result.stderr)
+
+    def test_v2_schedule_reads_one_validated_certificate_and_consults_only_overlap(self) -> None:
+        spec = make_spec()
+        projection = WO.project_work([spec], spec["work_id"])
+        grandfather = {
+            "work_id": "LMWORK-OLD",
+            "row_sha256": "a" * 64,
+            "queue_state": "ready",
+            "read_scope": ["science/other"],
+            "write_scope": ["science/other"],
+            "concurrency_group": "legacy",
+            "resource_class": "legacy",
+            "resource_limits": [],
+            "conflicts_with": [],
+            "depends_on": [],
+            "packet_id": "LM-CORE-RIG",
+            "terminal_at_activation": False,
+        }
+        certificate = {"grandfathered_legacy_rows": [grandfather]}
+        empty_activity = {"active": [], "diagnostics": []}
+        with (
+            mock.patch.object(CTL, "require_living_mind_v2", return_value=certificate),
+            mock.patch.object(CTL, "v2_authority_records", return_value=[spec]),
+            mock.patch.object(CTL._WORK_OBJECTS_MODULE, "project_all", return_value=[projection]),
+            mock.patch.object(CTL, "v2_activity_projection", return_value=empty_activity),
+            mock.patch.object(
+                CTL._WORK_OBJECTS_MODULE,
+                "read_stable_json_no_follow",
+                side_effect=AssertionError("certificate must not be reread"),
+            ),
+            mock.patch.object(CTL, "validated_living_mind_command_context") as replay,
+        ):
+            disjoint = CTL.v2_schedule_projection()
+        replay.assert_not_called()
+        self.assertEqual(disjoint["compatibility"]["consulted_grandfather_ids"], [])
+
+        overlapping = dict(
+            grandfather,
+            read_scope=["experiments/lm_core/command_center/work_objects.py"],
+            write_scope=["experiments/lm_core/command_center/work_objects.py"],
+        )
+        certificate = {"grandfathered_legacy_rows": [overlapping]}
+        with (
+            mock.patch.object(CTL, "require_living_mind_v2", return_value=certificate),
+            mock.patch.object(CTL, "v2_authority_records", return_value=[spec]),
+            mock.patch.object(CTL._WORK_OBJECTS_MODULE, "project_all", return_value=[projection]),
+            mock.patch.object(CTL, "v2_activity_projection", return_value=empty_activity),
+            mock.patch.object(
+                CTL,
+                "validated_living_mind_command_context",
+                side_effect=CTL.ProgramError("legacy evidence unavailable"),
+            ),
+        ):
+            unavailable = CTL.v2_schedule_projection()
+        self.assertEqual(unavailable["work"][0]["readiness"], "forensic_required")
+        self.assertIn("unavailable", unavailable["compatibility"]["unavailable_reason"])
+
+    def test_terminal_activity_is_diagnostic_not_global_scheduler_failure(self) -> None:
+        spec = make_spec()
+        projection = WO.project_work([spec], spec["work_id"])
+        projection["stage"] = "complete"
+        activity = {
+            "active": [{
+                "actor": "agent-worker",
+                "expires_at": "2026-08-15T00:00:00Z",
+                "object_sha256": spec["object_sha256"],
+                "schema_version": 2,
+                "session": "session-worker",
+                "started_at": "2026-08-14T00:00:00Z",
+                "state": "running",
+                "work_id": spec["work_id"],
+            }],
+            "diagnostics": [],
+        }
+        with (
+            mock.patch.object(
+                CTL, "require_living_mind_v2",
+                return_value={"grandfathered_legacy_rows": []},
+            ),
+            mock.patch.object(CTL, "v2_authority_records", return_value=[spec]),
+            mock.patch.object(CTL._WORK_OBJECTS_MODULE, "project_all", return_value=[projection]),
+            mock.patch.object(CTL, "v2_activity_projection", return_value=activity),
+        ):
+            result = CTL.v2_schedule_projection()
+        self.assertEqual(result["active_work_ids"], [])
+        self.assertEqual(result["work"][0]["readiness"], "terminal")
+        self.assertEqual(
+            result["activity_overlay"]["diagnostics"][0]["kind"],
+            "stale_or_forensic_activity_ignored_by_scheduler",
+        )
+
+        args = SimpleNamespace(
+            actor="agent-worker",
+            object_sha=spec["object_sha256"],
+            session="session-worker",
+            state="running",
+            ttl_hours=1.0,
+            work=spec["work_id"],
+        )
+        with (
+            mock.patch.object(CTL, "require_living_mind_v2"),
+            mock.patch.object(CTL, "v2_authority_records", return_value=[spec]),
+            mock.patch.object(
+                CTL._WORK_OBJECTS_MODULE, "project_work", return_value=projection
+            ),
+        ):
+            with self.assertRaisesRegex(CTL.ProgramError, "terminal"):
+                CTL.cmd_lm_work_activity_start(args)
+
+    def test_v2_activation_blocks_legacy_registration_recovery_roll_forward(self) -> None:
+        operation_id = "a" * 64
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            path = home / "operations" / f"{operation_id}.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({
+                "state": "running",
+                "tool": "lm-register-batch",
+            }), encoding="utf-8")
+            with mock.patch.object(CTL, "living_mind_v2_active", return_value=True):
+                with self.assertRaisesRegex(CTL.ProgramError, "cannot roll forward"):
+                    CTL.reconcile_living_mind_operation(
+                        home, operation_id, "legacy-session", "roll-forward"
+                    )
+
+    def test_v2_0060_before_0057_unknown_foreign_claim_is_disjoint_not_global_corruption(self) -> None:
+        event_path = ROOT / (
+            "program/events/20260814T113321Z-LM-CORE-RIG-handoff-8c88632ff970.json"
+        )
+        raw = event_path.read_bytes()
+        event = json.loads(raw)
+        self.assertEqual(len(raw), 1850)
+        self.assertEqual(
+            WO.sha256_bytes(raw),
+            "36a9200dc929612d4082219726076fd1334913dcdcdd71245df94a39677b1aad",
+        )
+        self.assertEqual(
+            event["content_sha256"],
+            "8c88632ff970d818f5c5d88600b7c088b12f0204c9bc3cd80ac792ebd1a44932",
+        )
+        self.assertEqual(
+            event["payload"]["session"],
+            "20260814T113004Z-codex-sol-27dd72fe",
+        )
+        self.assertIn(
+            "f8de7c283df11d020e72a6be01cd6f525ae871445ed4071b2692db3910fc1604",
+            event["payload"]["summary"],
+        )
+        work_0057 = make_spec(
+            suffix="0057", work_id="lmw2-00570057005700570057005700570057"
+        )
+        work_0060 = make_spec(
+            suffix="0060", work_id="lmw2-00600060006000600060006000600060"
+        )
+        work_0057["scope"] = {
+            "read_paths": ["experiments/lm_core/tests/0057"],
+            "write_paths": ["experiments/lm_core/tests/0057"],
+        }
+        work_0057 = reseal(work_0057)
+        work_0060["scope"] = {
+            "read_paths": ["experiments/lm_core/tests/0060"],
+            "write_paths": ["experiments/lm_core/tests/0060"],
+        }
+        work_0060 = reseal(work_0060)
+        unknown_0060_activity = {
+            "schema_version": 2,
+            "work_id": work_0060["work_id"],
+            "object_sha256": work_0060["object_sha256"],
+            "actor": "agent-0060",
+            "session": "disconnected-session",
+            "state": "running",
+            "started_at": "2026-08-14T11:00:00Z",
+            "expires_at": "2026-08-14T12:00:00Z",
+        }
+        activity = WO.project_activity(
+            [unknown_0060_activity],
+            now=dt.datetime(2026, 8, 14, 11, 30, tzinfo=dt.timezone.utc),
+            known={work_0057["work_id"]: {work_0057["object_sha256"]}},
+        )
+        self.assertEqual(activity["active"], [])
+        self.assertEqual(activity["diagnostics"][0]["kind"], "unknown_foreign_activity")
+        forward = WO.project_all([work_0060, work_0057])
+        reverse = WO.project_all([work_0057, work_0060])
+        self.assertEqual(forward, reverse)
+        plan = build_v2_scheduler_plan(forward)
+        self.assertEqual(
+            [row["work_id"] for row in plan["launch_candidates"]],
+            sorted([work_0057["work_id"], work_0060["work_id"]]),
+        )
+
+    def test_canonical_parser_rejects_duplicate_keys_and_nonfinite_values(self) -> None:
+        with self.assertRaisesRegex(WO.WorkObjectError, "duplicate JSON key"):
+            WO.parse_json_bytes(b'{"value": 1, "value": 2}\n', require_stable=False)
+        with self.assertRaisesRegex(WO.WorkObjectError, "non-finite"):
+            WO.parse_json_bytes(b'{"value": NaN}\n', require_stable=False)
+        with self.assertRaisesRegex(WO.WorkObjectError, "not finite JSON"):
+            WO.stable_json({"value": float("nan")})
+
+    def test_schema_fixtures_and_inert_descriptor_are_closed_and_digest_bound(self) -> None:
+        for name in (
+            "work_spec", "candidate", "review", "run_receipt", "decision", "work_message",
+        ):
+            value = fixture(name)
+            self.assertEqual(WO.validate_record(ROOT, value), value)
+            forged = dict(value)
+            forged["unexpected"] = True
+            with self.assertRaises(WO.WorkObjectError):
+                WO.validate_record(ROOT, forged)
+        descriptor = WO.read_stable_json(ROOT / "program/living_mind/work_cutover.json")
+        self.assertEqual(descriptor["state"], "inactive")
+        self.assertEqual(WO.schema_errors(descriptor, WO.load_schema(ROOT, "work_cutover")), [])
+        self.assertEqual(descriptor["object_sha256"], WO.object_sha256(descriptor))
+        self.assertFalse((ROOT / "program/living_mind/work_activation.json").exists())
+
+    def test_publication_is_inactive_by_default_and_no_replace_is_idempotent(self) -> None:
+        spec = make_spec()
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            target = root / "program/living_mind"
+            target.mkdir(parents=True)
+            for name in (
+                "work_spec", "candidate", "review", "run_receipt", "decision", "work_message",
+                "work_activation", "work_cutover",
+            ):
+                shutil.copy(ROOT / f"program/living_mind/{name}.schema.json", target)
+            with self.assertRaisesRegex(WO.WorkObjectError, "inactive"):
+                WO.publish_object(root, spec)
+            shutil.copy(FIXTURES / "work_activation.valid.json", target / "work_activation.json")
+            with self.assertRaises(WO.ForensicRequired):
+                WO.publish_object(root, spec)
+            relative = WO.object_relative_path(spec)
+            first = WO.publish_bytes_no_replace(root, relative, WO.stable_json_bytes(spec))
+            second = WO.publish_bytes_no_replace(root, relative, WO.stable_json_bytes(spec))
+            self.assertEqual(first, second)
+            self.assertEqual(first.read_bytes(), WO.stable_json_bytes(spec))
+            first.write_bytes(b"tampered\n")
+            with self.assertRaisesRegex(WO.WorkObjectError, "unequal"):
+                WO.publish_bytes_no_replace(root, relative, WO.stable_json_bytes(spec))
+
+    def test_engineering_stage_reaches_decision_pending_only_after_software_pass(self) -> None:
+        spec = make_spec()
+        candidate = make_candidate(spec)
+        review = make_review(spec, candidate, "software")
+        self.assertEqual(WO.project_work([spec], spec["work_id"])["stage"], "registered")
+        self.assertEqual(
+            WO.project_work([spec, candidate], spec["work_id"])["stage"],
+            "candidate_submitted",
+        )
+        self.assertEqual(
+            WO.project_work([spec, candidate, review], spec["work_id"])["stage"],
+            "decision_pending",
+        )
+
+    def test_scientific_stage_table_requires_all_gates_receipt_result_and_decision(self) -> None:
+        spec = make_spec(scientific=True)
+        candidate = make_candidate(spec)
+        reviews = [
+            make_review(spec, spec, "contract"),
+            make_review(spec, candidate, "prereg"),
+            make_review(spec, candidate, "software"),
+        ]
+        self.assertEqual(
+            WO.project_work([spec, candidate, *reviews[:-1]], spec["work_id"])["stage"],
+            "candidate_submitted",
+        )
+        self.assertEqual(
+            WO.project_work([spec, candidate, *reviews], spec["work_id"])["stage"],
+            "execution_ready",
+        )
+        receipt = make_receipt(spec, candidate)
+        self.assertEqual(
+            WO.project_work([spec, candidate, *reviews, receipt], spec["work_id"])["stage"],
+            "receipt_submitted",
+        )
+        result_review = make_review(spec, receipt, "result")
+        all_reviews = [*reviews, result_review]
+        records = [spec, candidate, *all_reviews, receipt]
+        self.assertEqual(WO.project_work(records, spec["work_id"])["stage"], "decision_pending")
+        decision = make_decision(spec, [spec, candidate, receipt], all_reviews)
+        self.assertEqual(
+            WO.project_work([*records, decision], spec["work_id"])["stage"],
+            "complete",
+        )
+
+    def test_candidate_fork_is_forensic_required(self) -> None:
+        spec = make_spec()
+        left = make_candidate(spec, actor="producer-left")
+        right = make_candidate(spec, actor="producer-right")
+        projection = WO.project_work([spec, left, right], spec["work_id"])
+        self.assertEqual(projection["stage"], "FORENSIC_REQUIRED")
+        self.assertIn("Candidate", projection["blockers"][0])
+
+    def test_comparable_candidate_revision_has_one_causal_head(self) -> None:
+        spec = make_spec()
+        first = make_candidate(spec, actor="producer-first")
+        second = make_candidate(spec, actor="producer-second")
+        second["predecessor_digests"] = [first["object_sha256"]]
+        second = reseal(second)
+        projection = WO.project_work([spec, second, first], spec["work_id"])
+        self.assertEqual(projection["stage"], "candidate_submitted")
+        self.assertEqual(
+            projection["launch_context"]["candidate_sha256"], second["object_sha256"]
+        )
+
+    def test_candidate_scope_escape_and_unregistered_scientific_argv_are_forensic(self) -> None:
+        engineering = make_spec()
+        escaped = make_candidate(engineering)
+        escaped["changed_paths"] = ["outside/escape.py"]
+        escaped["content_inventory"][0]["path"] = "outside/escape.py"
+        escaped = reseal(escaped)
+        self.assertEqual(
+            WO.project_work([engineering, escaped], engineering["work_id"])["stage"],
+            "FORENSIC_REQUIRED",
+        )
+        scientific = make_spec(scientific=True)
+        candidate = make_candidate(scientific)
+        receipt = make_receipt(scientific, candidate)
+        receipt["argv"] = ["python3", "totally-unregistered.py"]
+        receipt = reseal(receipt)
+        self.assertEqual(
+            WO.project_work([scientific, candidate, receipt], scientific["work_id"])["stage"],
+            "FORENSIC_REQUIRED",
+        )
+
+    def test_malformed_or_old_generation_message_never_enters_authority(self) -> None:
+        spec = make_spec()
+        malformed = {"object_type": "work_message", "work_id": spec["work_id"]}
+        self.assertEqual(
+            WO.project_work([spec, malformed], spec["work_id"])["stage"], "registered"
+        )
+
+    def test_messages_are_non_authoritative_and_reply_order_is_causal(self) -> None:
+        spec = make_spec()
+        candidate = make_candidate(spec)
+        first = make_message(spec, body="first", target=candidate["object_sha256"])
+        second = make_message(spec, body="second", reply=first["object_sha256"])
+        base = WO.project_work([spec, candidate], spec["work_id"])
+        with_messages = WO.project_work([spec, candidate, second, first], spec["work_id"])
+        self.assertEqual(base["stage"], with_messages["stage"])
+        self.assertEqual(
+            [row["object_sha256"] for row in WO.list_messages(
+                [spec, candidate, second, first], spec["work_id"]
+            )],
+            [first["object_sha256"], second["object_sha256"]],
+        )
+        self.assertEqual(
+            [row["object_sha256"] for row in WO.list_messages(
+                [spec, candidate, second, first],
+                spec["work_id"],
+                after=first["object_sha256"],
+            )],
+            [second["object_sha256"]],
+        )
+        spoofed = deepcopy(second)
+        spoofed["payload"]["body"] = "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+        spoofed = reseal(spoofed)
+        with self.assertRaisesRegex(WO.WorkObjectError, "secret scan"):
+            WO.list_messages([spec, candidate, first, spoofed], spec["work_id"])
+        absent_target = make_message(spec, body="missing", target="f" * 64)
+        with self.assertRaisesRegex(WO.WorkObjectError, "target is absent"):
+            WO.list_messages([spec, candidate, absent_target], spec["work_id"])
+
+    def test_premature_complete_decision_is_forensic_and_late_review_is_repairable(self) -> None:
+        spec = make_spec()
+        premature = make_decision(spec, [spec], [])
+        self.assertEqual(
+            WO.project_work([spec, premature], spec["work_id"])["stage"],
+            "FORENSIC_REQUIRED",
+        )
+        candidate = make_candidate(spec)
+        first = make_review(spec, candidate, "software")
+        decision = make_decision(spec, [spec, candidate], [first])
+        self.assertEqual(
+            WO.project_work([spec, candidate, first, decision], spec["work_id"])["stage"],
+            "complete",
+        )
+        late = make_review(spec, candidate, "software", reviewer_suffix="-late")
+        stale = WO.project_work(
+            [spec, candidate, first, decision, late], spec["work_id"]
+        )
+        self.assertEqual(stale["stage"], "FORENSIC_REQUIRED")
+        replacement = make_decision(
+            spec,
+            [spec, candidate, decision],
+            [first, late],
+            decider_suffix="-replacement",
+        )
+        repaired = WO.project_work(
+            [spec, candidate, first, decision, late, replacement], spec["work_id"]
+        )
+        self.assertEqual(repaired["stage"], "complete")
+        hidden = make_decision(
+            spec,
+            [spec, candidate, premature],
+            [first],
+            decider_suffix="-cannot-hide-premature",
+        )
+        self.assertEqual(
+            WO.project_work(
+                [spec, candidate, first, premature, hidden], spec["work_id"]
+            )["stage"],
+            "FORENSIC_REQUIRED",
+        )
+
+    def test_authority_loader_ignores_hostile_message_directory(self) -> None:
+        spec = make_spec()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            schema_root = root / "program/living_mind"
+            schema_root.mkdir(parents=True)
+            for name in (
+                "work_spec", "candidate", "review", "run_receipt", "decision",
+                "work_message", "work_activation", "work_cutover",
+            ):
+                shutil.copy(ROOT / f"program/living_mind/{name}.schema.json", schema_root)
+            WO.publish_bytes_no_replace(
+                root, WO.object_relative_path(spec), WO.stable_json_bytes(spec)
+            )
+            message_dir = (
+                root / "program/living_mind/work_objects" / spec["work_id"] / "work_message"
+            )
+            hostile_target = root / "hostile-message-target"
+            hostile_target.mkdir()
+            os.symlink(hostile_target, message_dir)
+            loaded = WO.load_objects(
+                root,
+                work_id=spec["work_id"],
+                verify_git=False,
+                require_active=False,
+                authority_only=True,
+            )
+            self.assertEqual([row["object_sha256"] for row in loaded], [spec["object_sha256"]])
+
+    def test_review_execution_and_decision_custody_transplants_fail_locally(self) -> None:
+        spec = make_spec(scientific=True)
+        candidate = make_candidate(spec)
+        review = make_review(spec, candidate, "software")
+        review["reviewer"]["session_id"] = candidate["producer"]["session_id"]
+        review = reseal(review)
+        self.assertEqual(
+            WO.project_work([spec, candidate, review], spec["work_id"])["stage"],
+            "FORENSIC_REQUIRED",
+        )
+        receipt = make_receipt(spec, candidate)
+        receipt["executor"]["actor_id"] = candidate["producer"]["actor_id"]
+        receipt = reseal(receipt)
+        self.assertEqual(
+            WO.project_work([spec, candidate, receipt], spec["work_id"])["stage"],
+            "FORENSIC_REQUIRED",
+        )
+
+    def test_exact_transitive_dependency_binding_is_required(self) -> None:
+        dependency = make_spec(
+            suffix="dependency", work_id="lmw2-11111111111111111111111111111111"
+        )
+        candidate = make_candidate(dependency)
+        review = make_review(dependency, candidate, "software")
+        decision = make_decision(dependency, [dependency, candidate], [review])
+        dependent = make_spec(
+            suffix="dependent", work_id="lmw2-22222222222222222222222222222222"
+        )
+        dependent["dependencies"] = [{
+            "work_id": dependency["work_id"],
+            "work_spec_sha256": dependency["object_sha256"],
+            "decision_sha256": decision["object_sha256"],
+        }]
+        dependent = reseal(dependent)
+        records = [dependent, dependency, candidate, review, decision]
+        projection = WO.project_work(records, dependent["work_id"])
+        self.assertEqual(projection["stage"], "registered")
+        forged = deepcopy(dependent)
+        forged["dependencies"][0]["decision_sha256"] = "f" * 64
+        forged = reseal(forged)
+        self.assertEqual(
+            WO.project_work([forged, *records[1:]], forged["work_id"])["stage"],
+            "FORENSIC_REQUIRED",
+        )
+
+    def test_duplicate_display_id_is_global_projection_forensic(self) -> None:
+        left = make_spec(work_id="lmw2-11111111111111111111111111111111")
+        right = make_spec(work_id="lmw2-22222222222222222222222222222222")
+        projections = WO.project_all([right, left])
+        self.assertEqual({row["stage"] for row in projections}, {"FORENSIC_REQUIRED"})
+
+    def test_global_display_scan_fails_closed_on_malformed_work_spec_shard(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            schema_dir = root / "program/living_mind"
+            schema_dir.mkdir(parents=True)
+            shutil.copy(
+                ROOT / "program/living_mind/work_spec.schema.json",
+                schema_dir / "work_spec.schema.json",
+            )
+            hostile = schema_dir / (
+                "work_objects/lmw2-22222222222222222222222222222222/work_spec"
+            )
+            hostile.mkdir(parents=True)
+            (hostile / f"{'a' * 64}.json").write_bytes(b"{}\n")
+            with self.assertRaisesRegex(WO.ForensicRequired, "invalid WorkSpec shard"):
+                WO.display_id_conflicts(
+                    root,
+                    "lmw2-11111111111111111111111111111111",
+                    "LMWORK_DUPLICATE",
+                    verify_git=False,
+                )
+
+    def test_dangling_activation_symlink_is_forensic_not_inactive(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / WO.ACTIVATION_RELATIVE
+            path.parent.mkdir(parents=True)
+            os.symlink(root / "missing-activation.json", path)
+            with self.assertRaisesRegex(WO.ForensicRequired, "singly linked regular file"):
+                WO.activation_available(root)
+
+    def test_activation_absence_is_allowed_only_before_first_git_introduction(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "v2-test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            subprocess.run(
+                ["git", "config", "user.name", "Living Mind v2 test"],
+                cwd=root,
+                check=True,
+            )
+            path = root / WO.ACTIVATION_RELATIVE
+            path.parent.mkdir(parents=True)
+            path.write_text("prospective activation bytes\n", encoding="utf-8")
+            subprocess.run(["git", "add", path.relative_to(root)], cwd=root, check=True)
+            subprocess.run(
+                ["git", "commit", "-q", "-m", "introduce activation"],
+                cwd=root,
+                check=True,
+            )
+            path.unlink()
+            with self.assertRaisesRegex(WO.ForensicRequired, "missing after"):
+                WO.load_activation(root)
+
+    def test_grandfather_snapshot_membership_is_derived_not_caller_released(self) -> None:
+        snapshot = WO.legacy_grandfather_snapshot(ROOT, "HEAD")
+        work_ids = {row["work_id"] for row in snapshot}
+        self.assertNotIn("LMWORK-0060", work_ids)  # typed complete/PASS
+        self.assertNotIn("LMWORK-0056", work_ids)  # typed blocked/FATAL
+        self.assertIn("LMWORK-0002", work_ids)  # old administrative block
+        self.assertIn("LMWORK-0062", work_ids)  # live at this frozen parent
+
+    def test_no_replace_rejects_symlink_hardlink_escape_and_crash_residue(self) -> None:
+        spec = make_spec()
+        relative = WO.object_relative_path(spec)
+        raw = WO.stable_json_bytes(spec)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with self.assertRaisesRegex(WO.WorkObjectError, "safe Foundation-relative"):
+                WO.publish_bytes_no_replace(root, Path("../escape.json"), raw)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            elsewhere = root / "elsewhere"
+            elsewhere.mkdir()
+            os.symlink(elsewhere, root / "program")
+            with self.assertRaises(WO.WorkObjectError):
+                WO.publish_bytes_no_replace(root, relative, raw)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            destination = root / relative
+            destination.parent.mkdir(parents=True)
+            destination.write_bytes(raw)
+            os.link(destination, destination.parent / "alias.json")
+            with self.assertRaisesRegex(WO.WorkObjectError, "singly linked"):
+                WO.publish_bytes_no_replace(root, relative, raw)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            destination = root / relative
+            destination.parent.mkdir(parents=True)
+            (destination.parent / ".publish-dead.tmp").write_bytes(b"partial")
+            with self.assertRaisesRegex(WO.WorkObjectError, "crash residue"):
+                WO.publish_bytes_no_replace(root, relative, raw)
+
+    def test_activity_expiry_and_unknown_foreign_records_never_poison_authority(self) -> None:
+        spec = make_spec()
+        now = dt.datetime(2026, 8, 14, 12, tzinfo=dt.timezone.utc)
+        known = {spec["work_id"]: {spec["object_sha256"]}}
+        active = {
+            "schema_version": 2,
+            "work_id": spec["work_id"],
+            "object_sha256": spec["object_sha256"],
+            "actor": "worker",
+            "session": "local-session",
+            "state": "running",
+            "started_at": "2026-08-14T11:00:00Z",
+            "expires_at": "2026-08-14T13:00:00Z",
+        }
+        expired = dict(active, session="expired", expires_at="2026-08-14T11:30:00Z")
+        foreign = dict(active, work_id="lmw2-ffffffffffffffffffffffffffffffff")
+        result = WO.project_activity([foreign, expired, active], now=now, known=known)
+        self.assertEqual([row["session"] for row in result["active"]], ["local-session"])
+        self.assertEqual(result["diagnostics"][0]["kind"], "unknown_foreign_activity")
+
+    def test_scheduler_is_deterministic_and_grandfather_conflicts_are_local(self) -> None:
+        left = WO.project_work([make_spec(suffix="left")], "lmw2-0123456789abcdef0123456789abcdef")
+        left["work_id"] = "lmw2-11111111111111111111111111111111"
+        left["scope"] = {"read_paths": ["science/a"], "write_paths": ["science/a"]}
+        left["scheduling"] = {
+            "priority": "P0", "concurrency_group": "alpha",
+            "resource_class": "design", "conflicts_with": [],
+        }
+        right = deepcopy(left)
+        right.update({
+            "work_id": "lmw2-22222222222222222222222222222222",
+            "display_id": "LMWORK_RIGHT",
+            "scope": {"read_paths": ["science/b"], "write_paths": ["science/b"]},
+            "scheduling": {
+                "priority": "P1", "concurrency_group": "beta",
+                "resource_class": "compute", "conflicts_with": [],
+            },
+        })
+        plan = build_v2_scheduler_plan([right, left])
+        reverse = build_v2_scheduler_plan([left, right])
+        self.assertEqual(plan, reverse)
+        self.assertEqual(
+            [row["work_id"] for row in plan["launch_candidates"]],
+            [left["work_id"], right["work_id"]],
+        )
+        grandfather = {
+            "work_id": "LMWORK-OLD",
+            "row_sha256": "a" * 64,
+            "read_scope": ["science/a"],
+            "write_scope": ["science/a"],
+            "priority": "P0",
+            "concurrency_group": "legacy",
+            "resource_class": "legacy",
+            "conflicts_with": [],
+        }
+        blocked = build_v2_scheduler_plan(
+            [right, left], grandfathered_legacy_rows=[grandfather]
+        )
+        evaluations = {row["work_id"]: row for row in blocked["work"]}
+        self.assertEqual(evaluations[left["work_id"]]["readiness"], "forensic_required")
+        self.assertEqual(evaluations[right["work_id"]]["readiness"], "ready")
+        # Only the trusted compatibility boundary may remove a row after exact
+        # legacy classification; the pure scheduler accepts no release claim.
+        released = build_v2_scheduler_plan([right, left], grandfathered_legacy_rows=[])
+        released_evaluations = {row["work_id"]: row for row in released["work"]}
+        self.assertEqual(released_evaluations[left["work_id"]]["readiness"], "ready")
+        capacity_row = dict(
+            grandfather,
+            work_id="LMWORK-CAPACITY",
+            read_scope=["science/c"],
+            write_scope=["science/c"],
+            concurrency_group="alpha",
+            resource_class="design",
+            resource_limits=[
+                {
+                    "resource": "concurrency_group:alpha",
+                    "limit": 2,
+                    "unit": "parallel_claims",
+                },
+                {
+                    "resource": "resource_class:design",
+                    "limit": 2,
+                    "unit": "parallel_claims",
+                },
+            ],
+        )
+        capacity = build_v2_scheduler_plan(
+            [left], grandfathered_legacy_rows=[capacity_row]
+        )
+        self.assertEqual(capacity["work"][0]["readiness"], "ready")
+        sibling = deepcopy(left)
+        sibling.update({
+            "work_id": "lmw2-33333333333333333333333333333333",
+            "display_id": "LMWORK_SIBLING",
+            "scope": {"read_paths": ["science/b"], "write_paths": ["science/b"]},
+        })
+        cumulative = build_v2_scheduler_plan(
+            [sibling, left], grandfathered_legacy_rows=[capacity_row]
+        )
+        self.assertEqual(len(cumulative["launch_candidates"]), 1)
+        cumulative_rows = {row["work_id"]: row for row in cumulative["work"]}
+        self.assertEqual(cumulative_rows[left["work_id"]]["readiness"], "ready")
+        self.assertEqual(
+            cumulative_rows[sibling["work_id"]]["readiness"], "queued_capacity"
+        )
+        constrained = deepcopy(capacity_row)
+        for limit in constrained["resource_limits"]:
+            limit["limit"] = 1
+        saturated = build_v2_scheduler_plan(
+            [left], grandfathered_legacy_rows=[constrained]
+        )
+        self.assertEqual(saturated["work"][0]["readiness"], "forensic_required")
+
+
+if __name__ == "__main__":
+    unittest.main()

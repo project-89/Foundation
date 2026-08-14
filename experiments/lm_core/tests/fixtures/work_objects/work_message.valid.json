@@ -1,0 +1,41 @@
+{
+  "attachments": [],
+  "authority_effect": false,
+  "created_at": "2026-08-14T14:05:00Z",
+  "credit_effect": false,
+  "display_id": "LMWORK_9001",
+  "object_sha256": "3231a8e864c70615c677b46e83e12d3aab6aa7b4c5d854574b70b39a021b77f3",
+  "object_type": "work_message",
+  "payload": {
+    "body": "Software review is ready; no authority transition is requested.",
+    "format": "plain_text"
+  },
+  "prepublication_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "prepublication_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "reply_to_work_message_sha256": null,
+  "scanner": {
+    "rules_sha256": "d5c15171f71cc5a79f23bdb062cfb462eb7fe8e3a36d6bf4d1f6e2fcb3fa97d1",
+    "scanned_payload_sha256": "ad1d6794d996f6b6a2fda5426cd3991ac148b8824b735f0b2ac1991df0c37dd8",
+    "scanner_id": "living-mind-high-confidence-v1",
+    "scanner_version": "1",
+    "verdict": "PASS"
+  },
+  "schema_version": 2,
+  "sender": {
+    "actor_id": "agent-sender",
+    "context_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "role": "producer",
+    "session_id": "session-sender"
+  },
+  "sender_attestation": {
+    "assertion": "bounded_message_metadata_scanned_no_raw_attachments",
+    "context_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "payload_sha256": "ad1d6794d996f6b6a2fda5426cd3991ac148b8824b735f0b2ac1991df0c37dd8",
+    "sender_actor_id": "agent-sender",
+    "session_id": "session-sender"
+  },
+  "target_object_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "work_id": "lmw2-0123456789abcdef0123456789abcdef",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+}

@@ -1,0 +1,188 @@
+{
+  "activation_id": "living-mind-work-v2",
+  "activation_replay": {
+    "command_id": "LM_CHECK_STRICT",
+    "exit_code": 0,
+    "legacy_root_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "projection_equivalent": true,
+    "receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "v2_root_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "audit_echo": {
+    "action": "activate_living_mind_work_v2",
+    "binds_certificate": true,
+    "required_for_discovery": false
+  },
+  "bindings": {
+    "authority_module": {
+      "bytes": 1000,
+      "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "experiments/lm_core/command_center/work_objects.py",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "command_router": {
+      "bytes": 1000,
+      "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "foundationctl",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "cutover_descriptor": {
+      "bytes": 1000,
+      "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "program/living_mind/work_cutover.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "packet": {
+      "bytes": 5916,
+      "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "program/packets/LM-CORE-RIG.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "policy": {
+      "bytes": 9633,
+      "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "program/policy.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "registry": {
+      "bytes": 431408,
+      "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "program/living_mind/work_registry.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "scheduler_module": {
+      "bytes": 1000,
+      "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "experiments/lm_core/command_center/work_slots.py",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "schemas": {
+      "candidate": {
+        "bytes": 1000,
+        "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "program/living_mind/candidate.schema.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "decision": {
+        "bytes": 1000,
+        "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "program/living_mind/decision.schema.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "review": {
+        "bytes": 1000,
+        "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "program/living_mind/review.schema.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "run_receipt": {
+        "bytes": 1000,
+        "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "program/living_mind/run_receipt.schema.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "work_activation": {
+        "bytes": 1000,
+        "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "program/living_mind/work_activation.schema.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "work_cutover": {
+        "bytes": 1000,
+        "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "program/living_mind/work_cutover.schema.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "work_message": {
+        "bytes": 1000,
+        "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "program/living_mind/work_message.schema.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "work_spec": {
+        "bytes": 1000,
+        "git_blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "path": "program/living_mind/work_spec.schema.json",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  "compatibility": {
+    "disjoint_consultation_allowed": false,
+    "immutable_facts_source": "activation_certificate",
+    "projector_id": "legacy-terminal-release-v1",
+    "released_grandfather_blocks": false,
+    "supplied_fact": "terminal_release_disposition_only",
+    "terminal_dispositions": [
+      "complete",
+      "blocked",
+      "corrected",
+      "superseded"
+    ],
+    "unavailable_intersection_outcome": "FORENSIC_REQUIRED"
+  },
+  "grandfathered_legacy_rows": [],
+  "introduction_policy": {
+    "certificate_contains_self_commit": false,
+    "derive_introduction_from_git": true,
+    "parent_must_equal_pre_activation_head": true,
+    "parent_tree_must_equal_pre_activation_tree": true,
+    "reintroduction_allowed": false,
+    "required_introduction_count": 1,
+    "required_parent_count": 1
+  },
+  "new_registration_mode": "v2_only",
+  "object_sha256": "61f31f4428566442de94305ade669c7a050b20fc42dd85ee39eb9b42d72e5154",
+  "object_type": "work_activation",
+  "ordinary_operation_policy": {
+    "ambiguity_outcome": "FORENSIC_REQUIRED",
+    "authority_inputs": [
+      "work_activation.json",
+      "bound_schemas",
+      "work_objects",
+      "intersecting_frozen_grandfathers"
+    ],
+    "forbidden_dependencies": [
+      "program/events",
+      "program/living_mind/work_registry.json",
+      "generated_views",
+      "global_reservations",
+      "shared_bus",
+      "surviving_session"
+    ],
+    "validator_scope": "affected_closure_only"
+  },
+  "pre_activation_head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pre_activation_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "prepublication_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "prepublication_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "roots": {
+    "compatibility_projection_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 0,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "legacy_event_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 76,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "legacy_registry_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 76,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "object_store_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 0,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "schema_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 8,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "schema_version": 2,
+  "state": "active"
+}

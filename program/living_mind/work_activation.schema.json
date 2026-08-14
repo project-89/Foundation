@@ -1,0 +1,708 @@
+{
+  "$defs": {
+    "auditEcho": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "activate_living_mind_work_v2"
+        },
+        "binds_certificate": {
+          "const": true
+        },
+        "required_for_discovery": {
+          "const": false
+        }
+      },
+      "required": [
+        "action",
+        "binds_certificate",
+        "required_for_discovery"
+      ],
+      "type": "object"
+    },
+    "bindings": {
+      "additionalProperties": false,
+      "properties": {
+        "authority_module": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "experiments/lm_core/command_center/work_objects.py"
+                }
+              }
+            }
+          ]
+        },
+        "command_router": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "foundationctl"
+                }
+              }
+            }
+          ]
+        },
+        "cutover_descriptor": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/work_cutover.json"
+                }
+              }
+            }
+          ]
+        },
+        "packet": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/packets/LM-CORE-RIG.json"
+                }
+              }
+            }
+          ]
+        },
+        "policy": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/policy.json"
+                }
+              }
+            }
+          ]
+        },
+        "registry": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/work_registry.json"
+                }
+              }
+            }
+          ]
+        },
+        "scheduler_module": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "experiments/lm_core/command_center/work_slots.py"
+                }
+              }
+            }
+          ]
+        },
+        "schemas": {
+          "$ref": "#/$defs/schemaBindings"
+        }
+      },
+      "required": [
+        "registry",
+        "packet",
+        "policy",
+        "cutover_descriptor",
+        "authority_module",
+        "command_router",
+        "scheduler_module",
+        "schemas"
+      ],
+      "type": "object"
+    },
+    "blobBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "git_blob": {
+          "$ref": "#/$defs/gitOid"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "git_blob",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "compatibility": {
+      "additionalProperties": false,
+      "properties": {
+        "disjoint_consultation_allowed": {
+          "const": false
+        },
+        "immutable_facts_source": {
+          "const": "activation_certificate"
+        },
+        "projector_id": {
+          "const": "legacy-terminal-release-v1"
+        },
+        "released_grandfather_blocks": {
+          "const": false
+        },
+        "supplied_fact": {
+          "const": "terminal_release_disposition_only"
+        },
+        "terminal_dispositions": {
+          "const": [
+            "complete",
+            "blocked",
+            "corrected",
+            "superseded"
+          ]
+        },
+        "unavailable_intersection_outcome": {
+          "const": "FORENSIC_REQUIRED"
+        }
+      },
+      "required": [
+        "projector_id",
+        "immutable_facts_source",
+        "supplied_fact",
+        "terminal_dispositions",
+        "unavailable_intersection_outcome",
+        "disjoint_consultation_allowed",
+        "released_grandfather_blocks"
+      ],
+      "type": "object"
+    },
+    "gitOid": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "grandfather": {
+      "additionalProperties": false,
+      "properties": {
+        "concurrency_group": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "conflicts_with": {
+          "items": {
+            "$ref": "#/$defs/legacyId"
+          },
+          "maxItems": 4096,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "depends_on": {
+          "items": {
+            "$ref": "#/$defs/legacyId"
+          },
+          "maxItems": 4096,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "packet_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "queue_state": {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "read_scope": {
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "maxItems": 4096,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "resource_class": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "resource_limits": {
+          "items": {
+            "$ref": "#/$defs/resourceLimit"
+          },
+          "maxItems": 128,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "row_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "terminal_at_activation": {
+          "const": false
+        },
+        "work_id": {
+          "$ref": "#/$defs/legacyId"
+        },
+        "write_scope": {
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "maxItems": 4096,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "work_id",
+        "row_sha256",
+        "queue_state",
+        "read_scope",
+        "write_scope",
+        "concurrency_group",
+        "resource_class",
+        "resource_limits",
+        "conflicts_with",
+        "depends_on",
+        "packet_id",
+        "terminal_at_activation"
+      ],
+      "type": "object"
+    },
+    "introductionPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "certificate_contains_self_commit": {
+          "const": false
+        },
+        "derive_introduction_from_git": {
+          "const": true
+        },
+        "parent_must_equal_pre_activation_head": {
+          "const": true
+        },
+        "parent_tree_must_equal_pre_activation_tree": {
+          "const": true
+        },
+        "reintroduction_allowed": {
+          "const": false
+        },
+        "required_introduction_count": {
+          "const": 1
+        },
+        "required_parent_count": {
+          "const": 1
+        }
+      },
+      "required": [
+        "derive_introduction_from_git",
+        "required_introduction_count",
+        "required_parent_count",
+        "parent_must_equal_pre_activation_head",
+        "parent_tree_must_equal_pre_activation_tree",
+        "certificate_contains_self_commit",
+        "reintroduction_allowed"
+      ],
+      "type": "object"
+    },
+    "legacyId": {
+      "pattern": "^LMWORK-[0-9]{4,}$",
+      "type": "string"
+    },
+    "ordinaryOperationPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiguity_outcome": {
+          "const": "FORENSIC_REQUIRED"
+        },
+        "authority_inputs": {
+          "const": [
+            "work_activation.json",
+            "bound_schemas",
+            "work_objects",
+            "intersecting_frozen_grandfathers"
+          ]
+        },
+        "forbidden_dependencies": {
+          "const": [
+            "program/events",
+            "program/living_mind/work_registry.json",
+            "generated_views",
+            "global_reservations",
+            "shared_bus",
+            "surviving_session"
+          ]
+        },
+        "validator_scope": {
+          "const": "affected_closure_only"
+        }
+      },
+      "required": [
+        "authority_inputs",
+        "forbidden_dependencies",
+        "validator_scope",
+        "ambiguity_outcome"
+      ],
+      "type": "object"
+    },
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "replayReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "command_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "exit_code": {
+          "const": 0
+        },
+        "legacy_root_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "projection_equivalent": {
+          "const": true
+        },
+        "receipt_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "v2_root_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "command_id",
+        "receipt_sha256",
+        "exit_code",
+        "legacy_root_sha256",
+        "v2_root_sha256",
+        "projection_equivalent"
+      ],
+      "type": "object"
+    },
+    "resourceLimit": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "resource": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "unit": {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource",
+        "limit",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "rootBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "foundation-stable-json-merkle-v1"
+        },
+        "entry_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "algorithm",
+        "sha256",
+        "entry_count"
+      ],
+      "type": "object"
+    },
+    "roots": {
+      "additionalProperties": false,
+      "properties": {
+        "compatibility_projection_root": {
+          "$ref": "#/$defs/rootBinding"
+        },
+        "legacy_event_root": {
+          "$ref": "#/$defs/rootBinding"
+        },
+        "legacy_registry_root": {
+          "$ref": "#/$defs/rootBinding"
+        },
+        "object_store_root": {
+          "$ref": "#/$defs/rootBinding"
+        },
+        "schema_root": {
+          "$ref": "#/$defs/rootBinding"
+        }
+      },
+      "required": [
+        "legacy_event_root",
+        "legacy_registry_root",
+        "schema_root",
+        "object_store_root",
+        "compatibility_projection_root"
+      ],
+      "type": "object"
+    },
+    "schemaBindings": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/candidate.schema.json"
+                }
+              }
+            }
+          ]
+        },
+        "decision": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/decision.schema.json"
+                }
+              }
+            }
+          ]
+        },
+        "review": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/review.schema.json"
+                }
+              }
+            }
+          ]
+        },
+        "run_receipt": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/run_receipt.schema.json"
+                }
+              }
+            }
+          ]
+        },
+        "work_activation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/work_activation.schema.json"
+                }
+              }
+            }
+          ]
+        },
+        "work_cutover": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/work_cutover.schema.json"
+                }
+              }
+            }
+          ]
+        },
+        "work_message": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/work_message.schema.json"
+                }
+              }
+            }
+          ]
+        },
+        "work_spec": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/blobBinding"
+            },
+            {
+              "properties": {
+                "path": {
+                  "const": "program/living_mind/work_spec.schema.json"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "work_spec",
+        "candidate",
+        "review",
+        "run_receipt",
+        "decision",
+        "work_message",
+        "work_cutover",
+        "work_activation"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://living-mind.invalid/schemas/work_activation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "activation_id": {
+      "const": "living-mind-work-v2"
+    },
+    "activation_replay": {
+      "$ref": "#/$defs/replayReceipt"
+    },
+    "audit_echo": {
+      "$ref": "#/$defs/auditEcho"
+    },
+    "bindings": {
+      "$ref": "#/$defs/bindings"
+    },
+    "compatibility": {
+      "$ref": "#/$defs/compatibility"
+    },
+    "grandfathered_legacy_rows": {
+      "items": {
+        "$ref": "#/$defs/grandfather"
+      },
+      "maxItems": 100000,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "introduction_policy": {
+      "$ref": "#/$defs/introductionPolicy"
+    },
+    "new_registration_mode": {
+      "const": "v2_only"
+    },
+    "object_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "object_type": {
+      "const": "work_activation"
+    },
+    "ordinary_operation_policy": {
+      "$ref": "#/$defs/ordinaryOperationPolicy"
+    },
+    "pre_activation_head": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "pre_activation_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "prepublication_commit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "prepublication_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "roots": {
+      "$ref": "#/$defs/roots"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "state": {
+      "const": "active"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_sha256",
+    "prepublication_commit",
+    "prepublication_tree",
+    "activation_id",
+    "state",
+    "pre_activation_head",
+    "pre_activation_tree",
+    "bindings",
+    "roots",
+    "grandfathered_legacy_rows",
+    "compatibility",
+    "introduction_policy",
+    "audit_echo",
+    "ordinary_operation_policy",
+    "activation_replay",
+    "new_registration_mode"
+  ],
+  "title": "Living Mind v2 activation certificate",
+  "type": "object"
+}

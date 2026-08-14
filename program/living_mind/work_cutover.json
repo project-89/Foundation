@@ -1,0 +1,98 @@
+{
+  "activation": {
+    "audit_echo_action": "activate_living_mind_work_v2",
+    "audit_echo_required_for_discovery": false,
+    "certificate_is_discovery_authority": true,
+    "certificate_path": "program/living_mind/work_activation.json",
+    "producers_enabled_before_activation": false
+  },
+  "authority_model": {
+    "clock_order_is_authority": false,
+    "directory_names": {
+      "candidate": "candidate",
+      "decision": "decision",
+      "review": "review",
+      "run_receipt": "run_receipt",
+      "work_message": "work_message",
+      "work_spec": "work_spec"
+    },
+    "discovery_path": "program/living_mind/work_activation.json",
+    "display_id_is_authority": false,
+    "generated_views_are_authority": false,
+    "object_root": "program/living_mind/work_objects",
+    "object_types": [
+      "work_spec",
+      "candidate",
+      "review",
+      "run_receipt",
+      "decision",
+      "work_message"
+    ],
+    "opaque_work_id_pattern": "^lmw2-[0-9a-f]{32}$"
+  },
+  "descriptor_id": "living-mind-work-v2",
+  "implementation": {
+    "command_router_path": "foundationctl",
+    "module_path": "experiments/lm_core/command_center/work_objects.py",
+    "scheduler_module_path": "experiments/lm_core/command_center/work_slots.py",
+    "schema_paths": [
+      "program/living_mind/work_spec.schema.json",
+      "program/living_mind/candidate.schema.json",
+      "program/living_mind/review.schema.json",
+      "program/living_mind/run_receipt.schema.json",
+      "program/living_mind/decision.schema.json",
+      "program/living_mind/work_message.schema.json",
+      "program/living_mind/work_cutover.schema.json",
+      "program/living_mind/work_activation.schema.json"
+    ]
+  },
+  "legacy_policy": {
+    "compatibility_fact": "terminal_release_disposition_only",
+    "grandfather_snapshot_source": "activation_certificate",
+    "new_legacy_registration_allowed_after_activation": false,
+    "pre_activation_bytes_mutable": false
+  },
+  "object_sha256": "a7d8a0832f23267227cdce1cd2850a824b5d93486c9d66d5a12c9b677fff62e5",
+  "object_type": "work_cutover",
+  "prepublication_commit": "0bc68e7b08affd90801dba8cd30ff0e2ecf295e4",
+  "prepublication_tree": "e9489631f1ed47239049d33846dfa0e79713586b",
+  "replay_policy": {
+    "mandatory_triggers": [
+      "activation",
+      "release_or_promotion",
+      "recovery",
+      "authority_core_change",
+      "manual_dispatch",
+      "forensic_required_expansion"
+    ],
+    "ordinary_publication_scope": "affected_closure_only",
+    "weekly_is_advisory": true
+  },
+  "schema_version": 2,
+  "stage_model": {
+    "activity_only_states": [
+      "under_review",
+      "claimed",
+      "running"
+    ],
+    "authority_stages": [
+      "registered",
+      "candidate_submitted",
+      "execution_ready",
+      "receipt_submitted",
+      "decision_pending",
+      "complete",
+      "blocked",
+      "corrected",
+      "superseded"
+    ],
+    "decision_dispositions": [
+      "complete",
+      "blocked",
+      "corrected",
+      "superseded"
+    ],
+    "malformed_outcome": "FORENSIC_REQUIRED"
+  },
+  "state": "inactive"
+}

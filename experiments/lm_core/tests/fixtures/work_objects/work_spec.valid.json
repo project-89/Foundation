@@ -1,0 +1,87 @@
+{
+  "author": {
+    "actor_id": "agent-author",
+    "context_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "role": "author",
+    "session_id": "session-author"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "claim-engineering-only",
+      "max_rung": 1,
+      "statement": "The affected engineering closure passes its declared commands."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "fixture",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "design"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMWORK_9001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "experiments.lm_core.tests.test_work_objects"
+      ],
+      "command_id": "LM_CORE_UNIT",
+      "cwd": ".",
+      "environment_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "7e1c1ff1ed415b220c056b2156304707df376a19ba9654a710e74e9d665dca11",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "prepublication_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "CONTROL:EXAMPLE",
+    "statement": "Can this isolated engineering change pass its declared checks?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/work_objects.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/work_objects.py"
+    ]
+  },
+  "work_id": "lmw2-0123456789abcdef0123456789abcdef"
+}

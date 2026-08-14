@@ -1,0 +1,272 @@
+{
+  "$defs": {
+    "attachment": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 1048576,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "locator": {
+          "$ref": "#/$defs/path"
+        },
+        "media_type": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "name",
+        "locator",
+        "sha256",
+        "bytes",
+        "media_type"
+      ],
+      "type": "object"
+    },
+    "attestation": {
+      "additionalProperties": false,
+      "properties": {
+        "assertion": {
+          "const": "bounded_message_metadata_scanned_no_raw_attachments"
+        },
+        "context_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "payload_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sender_actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "sender_actor_id",
+        "session_id",
+        "context_sha256",
+        "payload_sha256",
+        "assertion"
+      ],
+      "type": "object"
+    },
+    "displayId": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "type": "string"
+    },
+    "gitOid": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "nullableSha256": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "maxLength": 32768,
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "plain_text",
+            "markdown"
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "body"
+      ],
+      "type": "object"
+    },
+    "scanner": {
+      "additionalProperties": false,
+      "properties": {
+        "rules_sha256": {
+          "const": "d5c15171f71cc5a79f23bdb062cfb462eb7fe8e3a36d6bf4d1f6e2fcb3fa97d1"
+        },
+        "scanned_payload_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "scanner_id": {
+          "const": "living-mind-high-confidence-v1"
+        },
+        "scanner_version": {
+          "const": "1"
+        },
+        "verdict": {
+          "const": "PASS"
+        }
+      },
+      "required": [
+        "scanner_id",
+        "scanner_version",
+        "rules_sha256",
+        "scanned_payload_sha256",
+        "verdict"
+      ],
+      "type": "object"
+    },
+    "sender": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "role": {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor_id",
+        "role",
+        "session_id",
+        "context_sha256"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "workId": {
+      "pattern": "^lmw2-[0-9a-f]{32}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://living-mind.invalid/schemas/work_message.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attachments": {
+      "items": {
+        "$ref": "#/$defs/attachment"
+      },
+      "maxItems": 8,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "authority_effect": {
+      "const": false
+    },
+    "created_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "credit_effect": {
+      "const": false
+    },
+    "display_id": {
+      "$ref": "#/$defs/displayId"
+    },
+    "object_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "object_type": {
+      "const": "work_message"
+    },
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "prepublication_commit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "prepublication_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "reply_to_work_message_sha256": {
+      "$ref": "#/$defs/nullableSha256"
+    },
+    "scanner": {
+      "$ref": "#/$defs/scanner"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "sender": {
+      "$ref": "#/$defs/sender"
+    },
+    "sender_attestation": {
+      "$ref": "#/$defs/attestation"
+    },
+    "target_object_sha256": {
+      "$ref": "#/$defs/nullableSha256"
+    },
+    "work_id": {
+      "$ref": "#/$defs/workId"
+    },
+    "work_spec_generation": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "work_spec_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_sha256",
+    "prepublication_commit",
+    "prepublication_tree",
+    "work_id",
+    "display_id",
+    "work_spec_generation",
+    "work_spec_sha256",
+    "sender",
+    "created_at",
+    "payload",
+    "target_object_sha256",
+    "reply_to_work_message_sha256",
+    "attachments",
+    "scanner",
+    "sender_attestation",
+    "authority_effect",
+    "credit_effect"
+  ],
+  "title": "Living Mind v2 non-authoritative WorkMessage",
+  "type": "object"
+}

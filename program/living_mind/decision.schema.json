@@ -1,0 +1,441 @@
+{
+  "$defs": {
+    "correctionEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "authorized_successor_generation": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "predecessor_work_spec_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "reason": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "predecessor_work_spec_sha256",
+        "authorized_successor_generation",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "creditEffect": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "effect": {
+          "enum": [
+            "grant",
+            "deny",
+            "revoke"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "statement": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "effect",
+        "statement",
+        "scope"
+      ],
+      "type": "object"
+    },
+    "decisionMaker": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "role": {
+          "const": "decision_maker"
+        },
+        "session_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor_id",
+        "role",
+        "session_id",
+        "context_sha256"
+      ],
+      "type": "object"
+    },
+    "displayId": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "type": "string"
+    },
+    "gitOid": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "independence": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_is_distinct": {
+          "const": true
+        },
+        "causal_actor_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 1024,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "causal_session_ids": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 1024,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "role_is_permitted": {
+          "const": true
+        },
+        "session_is_distinct": {
+          "const": true
+        }
+      },
+      "required": [
+        "causal_actor_ids",
+        "causal_session_ids",
+        "actor_is_distinct",
+        "session_is_distinct",
+        "role_is_permitted"
+      ],
+      "type": "object"
+    },
+    "nullableGitOid": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/gitOid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "report": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "read_paths": {
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "maxItems": 2048,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "write_paths": {
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "maxItems": 2048,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "read_paths",
+        "write_paths"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "supersessionEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "type": "string"
+        },
+        "superseded_object_type": {
+          "enum": [
+            "work_spec",
+            "candidate",
+            "review",
+            "run_receipt",
+            "decision"
+          ]
+        },
+        "superseded_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "superseded_object_type",
+        "superseded_sha256",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "workId": {
+      "pattern": "^lmw2-[0-9a-f]{32}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://living-mind.invalid/schemas/decision.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "integration_commit": {
+              "$ref": "#/$defs/gitOid"
+            },
+            "integration_tree": {
+              "$ref": "#/$defs/gitOid"
+            }
+          }
+        },
+        {
+          "properties": {
+            "integration_commit": {
+              "type": "null"
+            },
+            "integration_tree": {
+              "type": "null"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "else": {
+        "properties": {
+          "correction_edges": {
+            "maxItems": 0
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "corrected"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "correction_edges": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "supersession_edges": {
+            "maxItems": 0
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "superseded"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "supersession_edges": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "causal_inputs": {
+      "items": {
+        "$ref": "#/$defs/sha256"
+      },
+      "maxItems": 4096,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "correction_edges": {
+      "items": {
+        "$ref": "#/$defs/correctionEdge"
+      },
+      "maxItems": 64,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "credit_effects": {
+      "items": {
+        "$ref": "#/$defs/creditEffect"
+      },
+      "maxItems": 256,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "decision_maker": {
+      "$ref": "#/$defs/decisionMaker"
+    },
+    "display_id": {
+      "$ref": "#/$defs/displayId"
+    },
+    "disposition": {
+      "enum": [
+        "complete",
+        "blocked",
+        "corrected",
+        "superseded"
+      ]
+    },
+    "independence": {
+      "$ref": "#/$defs/independence"
+    },
+    "integration_commit": {
+      "$ref": "#/$defs/nullableGitOid"
+    },
+    "integration_tree": {
+      "$ref": "#/$defs/nullableGitOid"
+    },
+    "narrowed_scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "object_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "object_type": {
+      "const": "decision"
+    },
+    "prepublication_commit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "prepublication_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "report": {
+      "$ref": "#/$defs/report"
+    },
+    "review_sha256s": {
+      "items": {
+        "$ref": "#/$defs/sha256"
+      },
+      "maxItems": 1024,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "supersession_edges": {
+      "items": {
+        "$ref": "#/$defs/supersessionEdge"
+      },
+      "maxItems": 1024,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "work_id": {
+      "$ref": "#/$defs/workId"
+    },
+    "work_spec_generation": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "work_spec_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_sha256",
+    "prepublication_commit",
+    "prepublication_tree",
+    "work_id",
+    "display_id",
+    "work_spec_generation",
+    "work_spec_sha256",
+    "causal_inputs",
+    "review_sha256s",
+    "disposition",
+    "narrowed_scope",
+    "integration_commit",
+    "integration_tree",
+    "correction_edges",
+    "supersession_edges",
+    "credit_effects",
+    "decision_maker",
+    "independence",
+    "report"
+  ],
+  "title": "Living Mind v2 Decision",
+  "type": "object"
+}

@@ -66,6 +66,9 @@ LM_FORMAL_CUTOVER_SCHEMA_PATH = LM_FORMAL_STATUS_PATH.parent / "formal_submissio
 LM_WORK_SLOTS_PATH = (
     ROOT / "experiments" / "lm_core" / "command_center" / "work_slots.py"
 )
+LM_WORK_OBJECTS_PATH = (
+    ROOT / "experiments" / "lm_core" / "command_center" / "work_objects.py"
+)
 
 
 def _load_work_slots_module() -> Any:
@@ -83,6 +86,24 @@ _WORK_SLOTS_MODULE = _load_work_slots_module()
 WorkSlotError = _WORK_SLOTS_MODULE.WorkSlotError
 build_scheduler_plan = _WORK_SLOTS_MODULE.build_scheduler_plan
 build_work_slots = _WORK_SLOTS_MODULE.build_work_slots
+build_v2_scheduler_plan = _WORK_SLOTS_MODULE.build_v2_scheduler_plan
+
+
+def _load_work_objects_module() -> Any:
+    spec = importlib.util.spec_from_file_location(
+        "foundation_living_mind_work_objects", LM_WORK_OBJECTS_PATH
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("cannot load the Living Mind v2 authority kernel")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_WORK_OBJECTS_MODULE = _load_work_objects_module()
+V2WorkObjectError = _WORK_OBJECTS_MODULE.WorkObjectError
+V2ForensicRequired = _WORK_OBJECTS_MODULE.ForensicRequired
+V2_WORK_ID_RE = re.compile(r"^lmw2-[0-9a-f]{32}$")
 
 
 def _load_formal_status_module() -> Any:
@@ -11721,6 +11742,15 @@ def reconcile_living_mind_operation(
     record = read_json(path)
     if record.get("state") != "running":
         raise ProgramError("only a running operation may be reconciled")
+    if (
+        action == "roll-forward"
+        and record.get("tool") in {"lm-register", "lm-register-batch"}
+        and living_mind_v2_active()
+    ):
+        raise ProgramError(
+            "cannot roll forward a legacy registration journal after v2 activation; "
+            "roll it back"
+        )
     recovery = record.get("recovery")
     if not isinstance(recovery, dict) or recovery.get("mode") != "publish_group":
         raise ProgramError("operation has no deterministic recovery write set")
@@ -14704,6 +14734,334 @@ def validated_living_mind_command_context() -> dict[str, Any]:
     return context
 
 
+def living_mind_v2_certificate() -> dict[str, Any] | None:
+    try:
+        return _WORK_OBJECTS_MODULE.load_activation(ROOT)
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"Living Mind v2 activation is invalid: {exc}") from exc
+
+
+def living_mind_v2_active() -> bool:
+    return living_mind_v2_certificate() is not None
+
+
+def require_living_mind_v2() -> dict[str, Any]:
+    certificate = living_mind_v2_certificate()
+    if certificate is None:
+        raise ProgramError("Living Mind v2 is inactive; activation certificate is absent")
+    return certificate
+
+
+def read_v2_record_argument(path_text: str, *, max_bytes: int = 4 * 1024 * 1024) -> dict[str, Any]:
+    if path_text == "-":
+        stream = getattr(sys.stdin, "buffer", sys.stdin)
+        raw_value = stream.read(max_bytes + 1)
+        raw = raw_value.encode("utf-8") if isinstance(raw_value, str) else raw_value
+    else:
+        path = Path(path_text).expanduser()
+        try:
+            info = path.lstat()
+        except OSError as exc:
+            raise ProgramError(f"cannot inspect v2 record file: {exc}") from exc
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ProgramError("v2 record input must be a singly linked regular file")
+        if info.st_size > max_bytes:
+            raise ProgramError(f"v2 record exceeds {max_bytes} bytes")
+        raw = path.read_bytes()
+    if len(raw) > max_bytes:
+        raise ProgramError(f"v2 record exceeds {max_bytes} bytes")
+    try:
+        value = _WORK_OBJECTS_MODULE.parse_json_bytes(raw)
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"invalid v2 record: {exc}") from exc
+    if not isinstance(value, dict):
+        raise ProgramError("v2 record is not a JSON object")
+    return value
+
+
+def v2_activity_root() -> Path:
+    return coord_home() / "living-mind-v2" / "activity"
+
+
+def v2_activity_path(work_id: str, object_sha256: str, actor: str, session: str) -> Path:
+    key = hashlib.sha256(
+        _WORK_OBJECTS_MODULE.stable_json_bytes({
+            "actor": actor,
+            "object_sha256": object_sha256,
+            "session": session,
+            "work_id": work_id,
+        })
+    ).hexdigest()
+    return v2_activity_root() / f"{key}.json"
+
+
+def read_v2_activity_records(*, work_id: str | None = None) -> list[dict[str, Any]]:
+    directory = v2_activity_root()
+    try:
+        info = directory.lstat()
+    except FileNotFoundError:
+        return []
+    except OSError:
+        return [{}]
+    if not stat.S_ISDIR(info.st_mode):
+        return [{}]
+    records: list[dict[str, Any]] = []
+    try:
+        paths = sorted(directory.iterdir())
+    except OSError:
+        return [{}]
+    for path in paths:
+        try:
+            leaf = path.lstat()
+            if (
+                not stat.S_ISREG(leaf.st_mode)
+                or leaf.st_nlink != 1
+                or leaf.st_size > 65_536
+                or re.fullmatch(r"[0-9a-f]{64}\.json", path.name) is None
+            ):
+                raise ValueError("unsafe activity leaf")
+            value = _WORK_OBJECTS_MODULE.parse_json_bytes(path.read_bytes())
+            if not isinstance(value, dict):
+                raise ValueError("activity is not an object")
+            if work_id is None or value.get("work_id") == work_id:
+                records.append(value)
+        except (OSError, ValueError, V2WorkObjectError):
+            records.append({})
+    return records
+
+
+def v2_authority_records(*, work_id: str | None = None) -> list[dict[str, Any]]:
+    try:
+        if work_id is None:
+            return _WORK_OBJECTS_MODULE.load_objects(
+                ROOT, verify_git=True, authority_only=True
+            )
+        return _WORK_OBJECTS_MODULE.load_affected_objects(
+            ROOT, work_id, verify_git=True
+        )
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"Living Mind v2 authority validation failed: {exc}") from exc
+
+
+def v2_activity_projection(
+    records: list[dict[str, Any]], *, work_id: str | None = None
+) -> dict[str, Any]:
+    known: dict[str, set[str]] = {}
+    for record in records:
+        record_work = record.get("work_id")
+        digest = record.get("object_sha256")
+        if isinstance(record_work, str) and isinstance(digest, str):
+            known.setdefault(record_work, set()).add(digest)
+    return _WORK_OBJECTS_MODULE.project_activity(
+        read_v2_activity_records(work_id=work_id), now=utc_now(), known=known
+    )
+
+
+def cmd_lm_work_object_publish(args: argparse.Namespace) -> int:
+    require_living_mind_v2()
+    record = read_v2_record_argument(args.record_file)
+    try:
+        path = _WORK_OBJECTS_MODULE.publish_object(ROOT, record)
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"v2 publication rejected: {exc}") from exc
+    print(stable_json({
+        "object_sha256": record["object_sha256"],
+        "object_type": record["object_type"],
+        "path": path.relative_to(ROOT).as_posix(),
+        "status": "published_or_identical",
+        "work_id": record["work_id"],
+    }), end="")
+    return 0
+
+
+def cmd_lm_work_object_check(args: argparse.Namespace) -> int:
+    require_living_mind_v2()
+    try:
+        result = _WORK_OBJECTS_MODULE.check_work(
+            ROOT, args.work, object_sha=args.object_sha, verify_git=True
+        )
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"v2 work check failed: {exc}") from exc
+    print(stable_json(result), end="")
+    return 0 if result["verdict"] == "PASS" else 2
+
+
+def cmd_lm_work_message_send(args: argparse.Namespace) -> int:
+    require_living_mind_v2()
+    record = read_v2_record_argument(
+        args.record_file, max_bytes=_WORK_OBJECTS_MODULE.MESSAGE_MAX_BYTES
+    )
+    if record.get("object_type") != "work_message":
+        raise ProgramError("lm-work-message-send requires a WorkMessage record")
+    try:
+        path = _WORK_OBJECTS_MODULE.publish_object(ROOT, record)
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"WorkMessage publication rejected: {exc}") from exc
+    print(stable_json({
+        "message_sha256": record["object_sha256"],
+        "path": path.relative_to(ROOT).as_posix(),
+        "status": "published_or_identical",
+        "work_id": record["work_id"],
+    }), end="")
+    return 0
+
+
+def cmd_lm_work_message_list(args: argparse.Namespace) -> int:
+    require_living_mind_v2()
+    authority = v2_authority_records(work_id=args.work)
+    try:
+        messages = _WORK_OBJECTS_MODULE.load_messages(
+            ROOT, args.work, verify_git=True, require_active=False
+        )
+        selected = _WORK_OBJECTS_MODULE.list_messages(
+            [*authority, *messages], args.work, after=args.after
+        )
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"WorkMessage listing failed: {exc}") from exc
+    print(stable_json({"messages": selected, "work_id": args.work}), end="")
+    return 0
+
+
+def cmd_lm_work_activity_start(args: argparse.Namespace) -> int:
+    require_living_mind_v2()
+    if not (0.0 < args.ttl_hours <= 168.0):
+        raise ProgramError("--ttl-hours must be > 0 and <= 168")
+    records = v2_authority_records(work_id=args.work)
+    if not any(
+        row.get("work_id") == args.work and row.get("object_sha256") == args.object_sha
+        for row in records
+    ):
+        raise ProgramError("activity target is absent from the exact work closure")
+    projection = _WORK_OBJECTS_MODULE.project_work(records, args.work)
+    if projection.get("stage") in {"complete", "blocked", "corrected", "superseded"}:
+        raise ProgramError("cannot start activity for terminal v2 work")
+    started = utc_now()
+    record = {
+        "actor": args.actor,
+        "expires_at": (started + dt.timedelta(hours=args.ttl_hours)).isoformat(
+            timespec="microseconds"
+        ).replace("+00:00", "Z"),
+        "object_sha256": args.object_sha,
+        "schema_version": 2,
+        "session": args.session,
+        "started_at": started.isoformat(timespec="microseconds").replace("+00:00", "Z"),
+        "state": args.state,
+        "work_id": args.work,
+    }
+    projected = _WORK_OBJECTS_MODULE.project_activity(
+        [record], now=started, known={args.work: {args.object_sha}}
+    )
+    if len(projected["active"]) != 1:
+        raise ProgramError(f"invalid v2 activity record: {projected['diagnostics']}")
+    path = v2_activity_path(args.work, args.object_sha, args.actor, args.session)
+    atomic_write(path, stable_json(record))
+    print(stable_json({"activity": record, "path": str(path)}), end="")
+    return 0
+
+
+def cmd_lm_work_activity_stop(args: argparse.Namespace) -> int:
+    require_living_mind_v2()
+    path = v2_activity_path(args.work, args.object_sha, args.actor, args.session)
+    existed = path.exists()
+    try:
+        path.unlink(missing_ok=True)
+    except OSError as exc:
+        raise ProgramError(f"cannot remove local v2 activity: {exc}") from exc
+    print(stable_json({"path": str(path), "removed": existed}), end="")
+    return 0
+
+
+def cmd_lm_work_activity_list(args: argparse.Namespace) -> int:
+    require_living_mind_v2()
+    records = v2_authority_records(work_id=args.work) if args.work else v2_authority_records()
+    result = v2_activity_projection(records, work_id=args.work)
+    print(stable_json(result), end="")
+    return 0
+
+
+def v2_schedule_projection() -> dict[str, Any]:
+    certificate = require_living_mind_v2()
+    records = v2_authority_records()
+    projections = _WORK_OBJECTS_MODULE.project_all(records)
+    activity = v2_activity_projection(records)
+    projection_by_id = {row["work_id"]: row for row in projections}
+    active_ids: list[str] = []
+    ignored_activity: list[dict[str, str]] = []
+    for row in activity["active"]:
+        work_id = row["work_id"]
+        stage = projection_by_id.get(work_id, {}).get("stage")
+        if stage in {"complete", "blocked", "corrected", "superseded", "FORENSIC_REQUIRED"}:
+            ignored_activity.append({
+                "kind": "stale_or_forensic_activity_ignored_by_scheduler",
+                "object_sha256": row["object_sha256"],
+                "work_id": work_id,
+            })
+        else:
+            active_ids.append(work_id)
+    active_ids = sorted(set(active_ids))
+    activity["diagnostics"] = sorted(
+        [*activity["diagnostics"], *ignored_activity],
+        key=_WORK_OBJECTS_MODULE.stable_json_bytes,
+    )
+    grandfathers = list(certificate["grandfathered_legacy_rows"])
+    try:
+        plan = build_v2_scheduler_plan(
+            projections,
+            active_work_ids=active_ids,
+            grandfathered_legacy_rows=grandfathers,
+        )
+    except WorkSlotError as exc:
+        raise ProgramError(f"Living Mind v2 scheduler projection failed: {exc}") from exc
+    intersecting = sorted({
+        grandfather_id
+        for row in plan["work"]
+        for grandfather_id in row.get("grandfather_conflict_ids", [])
+    })
+    released: set[str] = set()
+    compatibility_error: str | None = None
+    if intersecting:
+        try:
+            context = validated_living_mind_command_context()
+            for work_id in intersecting:
+                disposition = living_mind_work_disposition(work_id, context)
+                adjudications = disposition.get("adjudication_event_ids", [])
+                if (
+                    disposition.get("queue_state") == "complete"
+                    and disposition.get("verdict") == "PASS"
+                    and adjudications
+                ) or (
+                    disposition.get("queue_state") == "blocked"
+                    and disposition.get("verdict") == "FATAL"
+                    and adjudications
+                ):
+                    released.add(work_id)
+        except ProgramError as exc:
+            compatibility_error = str(exc)
+        if released:
+            try:
+                plan = build_v2_scheduler_plan(
+                    projections,
+                    active_work_ids=active_ids,
+                    grandfathered_legacy_rows=[
+                        row for row in grandfathers if row["work_id"] not in released
+                    ],
+                )
+            except WorkSlotError as exc:
+                raise ProgramError(
+                    f"Living Mind v2 scheduler compatibility projection failed: {exc}"
+                ) from exc
+    result = dict(plan)
+    result["activity_overlay"] = activity
+    result["compatibility"] = {
+        "consulted_grandfather_ids": intersecting,
+        "released_grandfather_ids": sorted(released),
+        "unavailable_reason": compatibility_error,
+    }
+    result.pop("plan_sha256", None)
+    result["plan_sha256"] = hashlib.sha256(stable_json(result).encode("utf-8")).hexdigest()
+    return result
+
+
 def cmd_lm_work_list(args: argparse.Namespace) -> int:
     context = validated_living_mind_command_context()
     registry = context["living_mind_work_registry"]
@@ -14746,6 +15104,20 @@ def cmd_lm_work_list(args: argparse.Namespace) -> int:
 
 def cmd_lm_schedule(args: argparse.Namespace) -> int:
     """Emit a deterministic scheduling projection; never launch a worker."""
+    if living_mind_v2_active():
+        plan = v2_schedule_projection()
+        if args.json:
+            print(stable_json(plan), end="")
+        else:
+            print(f"plan_sha256={plan['plan_sha256']}")
+            for candidate in plan["launch_candidates"]:
+                print(
+                    f"{candidate['work_id']} priority={candidate['priority']} "
+                    f"next_role={candidate['next_role']}"
+                )
+            if not plan["launch_candidates"]:
+                print("no launch candidates")
+        return 0
     context = validated_living_mind_command_context()
     registry = context["living_mind_work_registry"]
     home = coord_home()
@@ -14775,6 +15147,28 @@ def cmd_lm_schedule(args: argparse.Namespace) -> int:
 
 
 def cmd_lm_work_show(args: argparse.Namespace) -> int:
+    if V2_WORK_ID_RE.fullmatch(args.work):
+        require_living_mind_v2()
+        try:
+            checked = _WORK_OBJECTS_MODULE.check_work(ROOT, args.work, verify_git=True)
+            records = _WORK_OBJECTS_MODULE.load_affected_objects(
+                ROOT, args.work, verify_git=True
+            )
+        except V2WorkObjectError as exc:
+            raise ProgramError(f"Living Mind v2 work projection failed: {exc}") from exc
+        activity = v2_activity_projection(records, work_id=args.work)
+        value = {
+            "authority_commit": run_git("rev-parse", "HEAD"),
+            "authority_tree": run_git("rev-parse", "HEAD^{tree}"),
+            "activity_diagnostics": activity["diagnostics"],
+            "projection": _WORK_OBJECTS_MODULE.overlay_activity(
+                checked["projection"], activity["active"]
+            ),
+            "verdict": checked["verdict"],
+            "work_id": args.work,
+        }
+        print(stable_json(value), end="")
+        return 0 if checked["verdict"] == "PASS" else 2
     context = validated_living_mind_command_context()
     work = living_mind_work_index(context["living_mind_work_registry"]).get(args.work)
     if work is None:
@@ -14802,10 +15196,19 @@ def cmd_lm_work_show(args: argparse.Namespace) -> int:
 
 
 def cmd_lm_context(args: argparse.Namespace) -> int:
-    context = validated_living_mind_command_context()
     head = run_git("rev-parse", "HEAD")
     if args.expect_head and args.expect_head != head:
         raise ProgramError(f"expected HEAD {args.expect_head}, found {head}")
+    if V2_WORK_ID_RE.fullmatch(args.work):
+        require_living_mind_v2()
+        records = v2_authority_records(work_id=args.work)
+        try:
+            bundle = _WORK_OBJECTS_MODULE.work_context(records, args.work)
+        except V2WorkObjectError as exc:
+            raise ProgramError(f"Living Mind v2 context failed: {exc}") from exc
+        print(stable_json(bundle), end="")
+        return 0
+    context = validated_living_mind_command_context()
     bundle = living_mind_work_context(args.work, context)
     print(stable_json(bundle), end="")
     return 0
@@ -16816,6 +17219,71 @@ def build_parser() -> argparse.ArgumentParser:
     inbox.add_argument("--json", action="store_true")
     inbox.set_defaults(func=cmd_inbox)
 
+    lm_v2_publish = sub.add_parser(
+        "lm-work-object-publish",
+        help="publish one activation-gated immutable Living Mind v2 object",
+    )
+    lm_v2_publish.add_argument(
+        "--record-file", default="-", help="exact stable-JSON object path, or - for stdin"
+    )
+    lm_v2_publish.set_defaults(func=cmd_lm_work_object_publish)
+
+    lm_v2_check = sub.add_parser(
+        "lm-work-object-check",
+        help="validate one Living Mind v2 affected causal closure",
+    )
+    lm_v2_check.add_argument("--work", required=True)
+    lm_v2_check.add_argument("--object-sha")
+    lm_v2_check.set_defaults(func=cmd_lm_work_object_check)
+
+    lm_v2_message_send = sub.add_parser(
+        "lm-work-message-send",
+        help="publish one bounded non-authoritative Living Mind v2 message",
+    )
+    lm_v2_message_send.add_argument(
+        "--record-file", default="-", help="exact stable-JSON WorkMessage path, or - for stdin"
+    )
+    lm_v2_message_send.set_defaults(func=cmd_lm_work_message_send)
+
+    lm_v2_message_list = sub.add_parser(
+        "lm-work-message-list",
+        help="list one work-local causal WorkMessage DAG",
+    )
+    lm_v2_message_list.add_argument("--work", required=True)
+    lm_v2_message_list.add_argument("--after")
+    lm_v2_message_list.set_defaults(func=cmd_lm_work_message_list)
+
+    lm_v2_activity_start = sub.add_parser(
+        "lm-work-activity-start",
+        help="write one expirable local non-authoritative v2 activity record",
+    )
+    lm_v2_activity_start.add_argument("--work", required=True)
+    lm_v2_activity_start.add_argument("--object-sha", required=True)
+    lm_v2_activity_start.add_argument("--actor", required=True)
+    lm_v2_activity_start.add_argument("--session", required=True)
+    lm_v2_activity_start.add_argument(
+        "--state", required=True, choices=["claimed", "running", "under_review"]
+    )
+    lm_v2_activity_start.add_argument("--ttl-hours", type=float, default=8.0)
+    lm_v2_activity_start.set_defaults(func=cmd_lm_work_activity_start)
+
+    lm_v2_activity_stop = sub.add_parser(
+        "lm-work-activity-stop",
+        help="remove one exact local v2 activity record",
+    )
+    lm_v2_activity_stop.add_argument("--work", required=True)
+    lm_v2_activity_stop.add_argument("--object-sha", required=True)
+    lm_v2_activity_stop.add_argument("--actor", required=True)
+    lm_v2_activity_stop.add_argument("--session", required=True)
+    lm_v2_activity_stop.set_defaults(func=cmd_lm_work_activity_stop)
+
+    lm_v2_activity_list = sub.add_parser(
+        "lm-work-activity-list",
+        help="list unexpired local v2 activity without changing authority",
+    )
+    lm_v2_activity_list.add_argument("--work")
+    lm_v2_activity_list.set_defaults(func=cmd_lm_work_activity_list)
+
     lm_list = sub.add_parser("lm-work-list", help="list registered Living Mind work with live ownership")
     lm_list.add_argument(
         "--state",
@@ -17125,6 +17593,11 @@ def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
     try:
+        if args.command in {"lm-work-register", "lm-work-register-batch"} and living_mind_v2_active():
+            raise ProgramError(
+                "legacy work registration is closed after Living Mind v2 activation; "
+                "publish a WorkSpec with lm-work-object-publish"
+            )
         return int(args.func(args))
     except ProgramError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

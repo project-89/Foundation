@@ -1,0 +1,56 @@
+{
+  "causal_inputs": [
+    "2222222222222222222222222222222222222222222222222222222222222222",
+    "3333333333333333333333333333333333333333333333333333333333333333"
+  ],
+  "correction_edges": [],
+  "credit_effects": [],
+  "decision_maker": {
+    "actor_id": "agent-decider",
+    "context_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "role": "decision_maker",
+    "session_id": "session-decider"
+  },
+  "display_id": "LMWORK_9001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "agent-producer",
+      "agent-reviewer"
+    ],
+    "causal_session_ids": [
+      "session-producer",
+      "session-reviewer"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "cccccccccccccccccccccccccccccccccccccccc",
+  "integration_tree": "dddddddddddddddddddddddddddddddddddddddd",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/work_objects.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/work_objects.py"
+    ]
+  },
+  "object_sha256": "c87304679f311b3fa9697333cd298215ae5a02f01d22e74f98116e8a4f0fb47f",
+  "object_type": "decision",
+  "prepublication_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "prepublication_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "report": {
+    "bytes": 210,
+    "path": "program/decisions/lmw2-example.md",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "review_sha256s": [
+    "3333333333333333333333333333333333333333333333333333333333333333"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-0123456789abcdef0123456789abcdef",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+}

@@ -1,0 +1,60 @@
+{
+  "candidate_commit": "cccccccccccccccccccccccccccccccccccccccc",
+  "candidate_tree": "dddddddddddddddddddddddddddddddddddddddd",
+  "changed_paths": [
+    "experiments/lm_core/command_center/work_objects.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "candidate_parent_tree": "ffffffffffffffffffffffffffffffffffffffff",
+    "is_clean": true,
+    "main_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "main_tree": "ffffffffffffffffffffffffffffffffffffffff",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 1234,
+      "change": "added",
+      "git_blob": "abababababababababababababababababababab",
+      "mode": "100644",
+      "path": "experiments/lm_core/command_center/work_objects.py",
+      "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+    }
+  ],
+  "display_id": "LMWORK_9001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+      "command_id": "LM_CORE_UNIT",
+      "environment_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 123,
+      "receipt_path": "experiments/lm_core/tests/fixtures/focused-receipt.json",
+      "receipt_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3,
+      "stdout_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+    }
+  ],
+  "object_sha256": "83fcc615dd753a9a61baa1fecdafc111d2b4fa077199f1061302d1f6f8dc4fbc",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "1111111111111111111111111111111111111111111111111111111111111111"
+  ],
+  "prepublication_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "prepublication_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "producer": {
+    "actor_id": "agent-producer",
+    "context_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "role": "producer",
+    "session_id": "session-producer"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-0123456789abcdef0123456789abcdef",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+}

@@ -22,6 +22,14 @@ class WorkSlotError(ValueError):
 PRIORITY_ORDER = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
 QUEUE_STATES = {"ready", "submitted", "paused", "blocked", "complete", "retired"}
 TERMINAL_STATES = {"complete", "retired"}
+V2_TERMINAL_STAGES = {"complete", "blocked", "corrected", "superseded"}
+V2_LAUNCHABLE_STAGES = {
+    "registered",
+    "candidate_submitted",
+    "execution_ready",
+    "receipt_submitted",
+    "decision_pending",
+}
 EXPECTED_RUNG_SLOTS = 54
 EXPECTED_ADAPTER_SLOTS = 18
 
@@ -408,6 +416,402 @@ def build_scheduler_plan(
     return payload
 
 
+def _stable_digest(value: Any) -> str:
+    raw = (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode(
+        "utf-8"
+    )
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _scope_prefix(value: Any, label: str) -> tuple[str, ...]:
+    if not isinstance(value, str) or not value or value.startswith("/"):
+        raise WorkSlotError(f"{label} must be a nonempty relative path")
+    parts = tuple(value.replace("\\", "/").split("/"))
+    if any(part in {"", ".", ".."} for part in parts):
+        raise WorkSlotError(f"{label} contains an unsafe path component")
+    return parts
+
+
+def _prefix_intersects(left: tuple[str, ...], right: tuple[str, ...]) -> bool:
+    limit = min(len(left), len(right))
+    return left[:limit] == right[:limit]
+
+
+def _v2_scopes(item: Mapping[str, Any]) -> tuple[list[tuple[str, ...]], list[tuple[str, ...]]]:
+    scope = item.get("scope")
+    if not isinstance(scope, Mapping):
+        raise WorkSlotError(f"{item.get('work_id')}: scope is not an object")
+    reads = scope.get("read_paths", [])
+    writes = scope.get("write_paths", [])
+    if not isinstance(reads, list) or not isinstance(writes, list):
+        raise WorkSlotError(f"{item.get('work_id')}: scope paths are not arrays")
+    return (
+        [_scope_prefix(path, f"{item.get('work_id')}.read_paths") for path in reads],
+        [_scope_prefix(path, f"{item.get('work_id')}.write_paths") for path in writes],
+    )
+
+
+def _v2_items_conflict(left: Mapping[str, Any], right: Mapping[str, Any]) -> bool:
+    left_reads, left_writes = _v2_scopes(left)
+    right_reads, right_writes = _v2_scopes(right)
+    return any(
+        _prefix_intersects(write, other)
+        for write in left_writes
+        for other in (*right_reads, *right_writes)
+    ) or any(
+        _prefix_intersects(write, other)
+        for write in right_writes
+        for other in left_reads
+    )
+
+
+def _v2_scheduling(item: Mapping[str, Any]) -> tuple[str, str, str, list[str]]:
+    value = item.get("scheduling")
+    if not isinstance(value, Mapping):
+        raise WorkSlotError(f"{item.get('work_id')}: scheduling is not an object")
+    priority = value.get("priority")
+    group = value.get("concurrency_group")
+    resource = value.get("resource_class")
+    conflicts = value.get("conflicts_with", [])
+    if priority not in PRIORITY_ORDER:
+        raise WorkSlotError(f"{item.get('work_id')}: invalid priority")
+    if not isinstance(group, str) or not group:
+        raise WorkSlotError(f"{item.get('work_id')}: invalid concurrency_group")
+    if not isinstance(resource, str) or not resource:
+        raise WorkSlotError(f"{item.get('work_id')}: invalid resource_class")
+    if not isinstance(conflicts, list) or not all(isinstance(value, str) for value in conflicts):
+        raise WorkSlotError(f"{item.get('work_id')}: invalid conflicts_with")
+    if conflicts != sorted(set(conflicts)):
+        raise WorkSlotError(f"{item.get('work_id')}: conflicts_with is not sorted/unique")
+    return priority, group, resource, list(conflicts)
+
+
+def _v2_grandfather_item(record: Mapping[str, Any]) -> dict[str, Any]:
+    """Normalize one immutable activation-certificate legacy snapshot."""
+
+    work_id = record.get("work_id")
+    if not isinstance(work_id, str) or not work_id:
+        raise WorkSlotError("grandfather record lacks work_id")
+    reads = record.get("read_scope", [])
+    writes = record.get("write_scope", [])
+    frozen_limits = record.get("resource_limits", [])
+    if not isinstance(frozen_limits, list):
+        raise WorkSlotError(f"{work_id}: frozen resource_limits are not an array")
+    limit_map: dict[str, int] = {}
+    for item in frozen_limits:
+        if (
+            not isinstance(item, Mapping)
+            or set(item) != {"resource", "limit", "unit"}
+            or not isinstance(item.get("resource"), str)
+            or not isinstance(item.get("limit"), int)
+            or isinstance(item.get("limit"), bool)
+            or item.get("limit") < 0
+            or item.get("unit") != "parallel_claims"
+            or item["resource"] in limit_map
+        ):
+            raise WorkSlotError(f"{work_id}: malformed frozen resource limit")
+        limit_map[str(item["resource"])] = int(item["limit"])
+    normalized = {
+        "work_id": work_id,
+        "scope": {"read_paths": reads, "write_paths": writes},
+        "scheduling": {
+            "priority": record.get("priority", "P0"),
+            "concurrency_group": record.get("concurrency_group"),
+            "resource_class": record.get("resource_class"),
+            "conflicts_with": record.get("conflicts_with", []),
+        },
+        "frozen_limits": limit_map,
+    }
+    _v2_scopes(normalized)
+    _v2_scheduling(normalized)
+    return normalized
+
+
+def build_v2_scheduler_plan(
+    work_items: Sequence[Mapping[str, Any]],
+    *,
+    active_work_ids: Sequence[str] = (),
+    grandfathered_legacy_rows: Sequence[Mapping[str, Any]] = (),
+    concurrency_limits: Mapping[str, int] | None = None,
+    resource_limits: Mapping[str, int] | None = None,
+    max_active: int = 64,
+) -> dict[str, Any]:
+    """Pure scheduler projection for immutable v2 work closures.
+
+    Each ``work_items`` row combines an authoritative stage projection with the
+    immutable WorkSpec scope/dependency/scheduling fields.  Expirable activity
+    is reduced to ``active_work_ids`` before this function is called.  Frozen
+    grandfather rows block only an intersecting v2 closure.
+    """
+
+    if not isinstance(max_active, int) or isinstance(max_active, bool) or max_active <= 0:
+        raise WorkSlotError("max_active must be a positive integer")
+    groups = _positive_limits(concurrency_limits or {}, "v2 concurrency_limits")
+    resources = _positive_limits(resource_limits or {}, "v2 resource_limits")
+    work: dict[str, dict[str, Any]] = {}
+    for raw in work_items:
+        if not isinstance(raw, Mapping):
+            raise WorkSlotError("v2 work item is not an object")
+        item = dict(raw)
+        work_id = item.get("work_id")
+        if not isinstance(work_id, str) or not work_id:
+            raise WorkSlotError("v2 work item lacks work_id")
+        if work_id in work:
+            raise WorkSlotError(f"duplicate v2 work id: {work_id}")
+        if item.get("stage") not in V2_LAUNCHABLE_STAGES | V2_TERMINAL_STAGES | {"FORENSIC_REQUIRED"}:
+            raise WorkSlotError(f"{work_id}: invalid authoritative stage")
+        dependencies = item.get("dependencies", [])
+        if not isinstance(dependencies, list) or not all(
+            isinstance(dependency, str) for dependency in dependencies
+        ):
+            raise WorkSlotError(f"{work_id}: dependencies are not string ids")
+        if dependencies != sorted(set(dependencies)):
+            raise WorkSlotError(f"{work_id}: dependencies are not sorted/unique")
+        _v2_scopes(item)
+        _v2_scheduling(item)
+        work[work_id] = item
+    unknown_dependencies = sorted({
+        dependency
+        for item in work.values()
+        for dependency in item.get("dependencies", [])
+        if dependency not in work
+    })
+    if unknown_dependencies:
+        raise WorkSlotError(f"unknown v2 dependencies: {unknown_dependencies}")
+    explicit_active = set(active_work_ids)
+    unknown_active = sorted(explicit_active - set(work))
+    if unknown_active:
+        raise WorkSlotError(f"unknown active v2 work ids: {unknown_active}")
+    terminal_active = sorted(
+        work_id for work_id in explicit_active if work[work_id]["stage"] in V2_TERMINAL_STAGES
+    )
+    if terminal_active:
+        raise WorkSlotError(f"terminal v2 work cannot be active: {terminal_active}")
+
+    active = sorted(explicit_active)
+    if len(active) > max_active:
+        raise WorkSlotError("active v2 work exceeds max_active")
+    group_active: Counter[str] = Counter()
+    resource_active: Counter[str] = Counter()
+    for work_id in active:
+        _, group, resource, _ = _v2_scheduling(work[work_id])
+        group_active[group] += 1
+        resource_active[resource] += 1
+    for group, count in group_active.items():
+        if group in groups and count > groups[group]:
+            raise WorkSlotError(f"active v2 work exceeds group limit {group}")
+    for resource, count in resource_active.items():
+        if resource in resources and count > resources[resource]:
+            raise WorkSlotError(f"active v2 work exceeds resource limit {resource}")
+    for index, left in enumerate(active):
+        for right in active[index + 1 :]:
+            left_conflicts = set(_v2_scheduling(work[left])[3])
+            right_conflicts = set(_v2_scheduling(work[right])[3])
+            if right in left_conflicts or left in right_conflicts or _v2_items_conflict(work[left], work[right]):
+                raise WorkSlotError(f"active v2 work conflicts: {left}, {right}")
+
+    grandfathered = [_v2_grandfather_item(record) for record in grandfathered_legacy_rows]
+    grandfather_group_occupancy: Counter[str] = Counter()
+    grandfather_resource_occupancy: Counter[str] = Counter()
+    grandfather_group_caps: dict[str, set[int]] = defaultdict(set)
+    grandfather_resource_caps: dict[str, set[int]] = defaultdict(set)
+    for row in grandfathered:
+        _, group, resource, _ = _v2_scheduling(row)
+        grandfather_group_occupancy[group] += 1
+        grandfather_resource_occupancy[resource] += 1
+        frozen_limits = row["frozen_limits"]
+        group_key = f"concurrency_group:{group}"
+        resource_key = f"resource_class:{resource}"
+        if group_key in frozen_limits:
+            grandfather_group_caps[group].add(frozen_limits[group_key])
+        if resource_key in frozen_limits:
+            grandfather_resource_caps[resource].add(frozen_limits[resource_key])
+    if any(len(values) > 1 for values in grandfather_group_caps.values()):
+        raise WorkSlotError("inconsistent frozen concurrency-group limits")
+    if any(len(values) > 1 for values in grandfather_resource_caps.values()):
+        raise WorkSlotError("inconsistent frozen resource-class limits")
+    frozen_group_caps = {
+        key: next(iter(values)) for key, values in grandfather_group_caps.items()
+    }
+    frozen_resource_caps = {
+        key: next(iter(values)) for key, values in grandfather_resource_caps.items()
+    }
+    for group, count in group_active.items():
+        if (
+            group in frozen_group_caps
+            and grandfather_group_occupancy[group] + count > frozen_group_caps[group]
+        ):
+            raise WorkSlotError(
+                f"active v2 work plus grandfather occupancy exceeds group limit {group}"
+            )
+    for resource, count in resource_active.items():
+        if (
+            resource in frozen_resource_caps
+            and grandfather_resource_occupancy[resource] + count
+            > frozen_resource_caps[resource]
+        ):
+            raise WorkSlotError(
+                "active v2 work plus grandfather occupancy exceeds resource limit "
+                f"{resource}"
+            )
+    evaluations: dict[str, dict[str, Any]] = {}
+    candidates: list[str] = []
+    for work_id, item in sorted(work.items()):
+        priority, group, resource, explicit_conflicts = _v2_scheduling(item)
+        dependencies = item.get("dependencies", [])
+        incomplete = sorted(
+            dependency for dependency in dependencies if work[dependency]["stage"] != "complete"
+        )
+        active_conflicts = sorted(
+            other
+            for other in active
+            if other != work_id
+            and (
+                other in explicit_conflicts
+                or work_id in _v2_scheduling(work[other])[3]
+                or _v2_items_conflict(item, work[other])
+            )
+        )
+        legacy_conflicts = sorted(
+            row["work_id"]
+            for row in grandfathered
+            if (
+                _v2_items_conflict(item, row)
+                or row["work_id"] in explicit_conflicts
+                or work_id in _v2_scheduling(row)[3]
+                or (
+                    _v2_scheduling(row)[1] == group
+                    and bool(grandfather_group_caps.get(group))
+                    and grandfather_group_occupancy[group]
+                    >= next(iter(grandfather_group_caps[group]))
+                )
+                or (
+                    _v2_scheduling(row)[2] == resource
+                    and bool(grandfather_resource_caps.get(resource))
+                    and grandfather_resource_occupancy[resource]
+                    >= next(iter(grandfather_resource_caps[resource]))
+                )
+            )
+        )
+        stage = item["stage"]
+        reasons: list[str] = []
+        readiness = "ready"
+        if work_id in explicit_active:
+            readiness, reasons = "active", ["expirable_activity_overlay"]
+        elif stage == "FORENSIC_REQUIRED":
+            readiness, reasons = "forensic_required", ["affected_closure_ambiguous"]
+        elif stage in V2_TERMINAL_STAGES:
+            readiness, reasons = "terminal", [f"stage_{stage}"]
+        elif incomplete:
+            readiness, reasons = "blocked_dependencies", ["dependencies_must_be_complete"]
+        elif active_conflicts:
+            readiness, reasons = "blocked_conflict", ["conflicts_with_active_v2_work"]
+        elif legacy_conflicts:
+            readiness, reasons = "forensic_required", ["intersects_frozen_grandfather"]
+        elif stage in V2_LAUNCHABLE_STAGES:
+            candidates.append(work_id)
+        evaluation = {
+            "work_id": work_id,
+            "stage": stage,
+            "priority": priority,
+            "concurrency_group": group,
+            "resource_class": resource,
+            "next_role": item.get("next_role"),
+            "next_action": item.get("next_action"),
+            "incomplete_dependency_ids": incomplete,
+            "active_conflict_ids": active_conflicts,
+            "grandfather_conflict_ids": legacy_conflicts,
+            "readiness": readiness,
+            "readiness_reasons": reasons,
+        }
+        evaluations[work_id] = evaluation
+
+    candidates.sort(key=lambda identifier: (PRIORITY_ORDER[_v2_scheduling(work[identifier])[0]], identifier))
+    selected: list[str] = []
+    group_planned: Counter[str] = Counter()
+    resource_planned: Counter[str] = Counter()
+    for work_id in candidates:
+        item = work[work_id]
+        _, group, resource, explicit_conflicts = _v2_scheduling(item)
+        planned_conflicts = sorted(
+            other
+            for other in selected
+            if (
+                other in explicit_conflicts
+                or work_id in _v2_scheduling(work[other])[3]
+                or _v2_items_conflict(item, work[other])
+            )
+        )
+        reason: str | None = None
+        if planned_conflicts:
+            reason = "conflicts_with_planned_v2_work"
+        elif len(active) + len(selected) >= max_active:
+            reason = "global_concurrency_limit"
+        elif (
+            (group in groups or group in frozen_group_caps)
+            and grandfather_group_occupancy[group]
+            + group_active[group]
+            + group_planned[group]
+            >= min(
+                cap
+                for cap in (groups.get(group), frozen_group_caps.get(group))
+                if cap is not None
+            )
+        ):
+            reason = "concurrency_group_limit"
+        elif (
+            (resource in resources or resource in frozen_resource_caps)
+            and grandfather_resource_occupancy[resource]
+            + resource_active[resource]
+            + resource_planned[resource]
+            >= min(
+                cap
+                for cap in (resources.get(resource), frozen_resource_caps.get(resource))
+                if cap is not None
+            )
+        ):
+            reason = "resource_class_limit"
+        if reason:
+            evaluations[work_id]["readiness"] = "queued_capacity"
+            evaluations[work_id]["readiness_reasons"] = [reason]
+            if planned_conflicts:
+                evaluations[work_id]["planned_conflict_ids"] = planned_conflicts
+            continue
+        selected.append(work_id)
+        group_planned[group] += 1
+        resource_planned[resource] += 1
+
+    launch_candidates = [
+        {
+            "work_id": work_id,
+            "priority": _v2_scheduling(work[work_id])[0],
+            "next_role": work[work_id].get("next_role"),
+            "next_action": work[work_id].get("next_action"),
+            "context_command": ["./foundationctl", "lm-context", "--work", work_id, "--json"],
+        }
+        for work_id in selected
+    ]
+    payload = {
+        "schema_version": 2,
+        "id": "LM-V2-SCHEDULER-PLAN",
+        "authority": "pure_projection_no_dispatch_no_credit",
+        "active_work_ids": active,
+        "grandfathered_legacy_ids": sorted(row["work_id"] for row in grandfathered),
+        "launch_candidates": launch_candidates,
+        "work": [evaluations[work_id] for work_id in sorted(evaluations)],
+        "occupancy": {
+            "global": {
+                "capacity": max_active,
+                "active": len(active),
+                "planned": len(selected),
+                "remaining": max_active - len(active) - len(selected),
+            }
+        },
+    }
+    payload["plan_sha256"] = _stable_digest(payload)
+    return payload
+
+
 def _slot_readiness(
     linked_work_ids: Sequence[str], evaluations: Mapping[str, Mapping[str, Any]]
 ) -> tuple[str, list[str]]:
@@ -688,6 +1092,7 @@ def load_work_slots(
 __all__ = [
     "WorkSlotError",
     "build_scheduler_plan",
+    "build_v2_scheduler_plan",
     "build_work_slots",
     "canonical_json_bytes",
     "load_work_slots",

@@ -224,6 +224,33 @@ commit. Every verdict artifact must carry at least: packet ID, git commit, prere
 rig hash, config hash, runtime identity, exact command, seeds, dirty-state check,
 and both-way token. `./foundationctl record-artifact` adds a SHA-256 receipt.
 
+## Living Mind v2 cutover (inactive until certified)
+
+The additive v2 lane stores each `WorkSpec`, `Candidate`, `Review`,
+`RunReceipt`, `Decision`, and bounded `WorkMessage` at its singular
+content-addressed path beneath
+`program/living_mind/work_objects/<work_id>/`. The checked-in
+`program/living_mind/work_cutover.json` is an inert design descriptor; the new
+producers remain disabled until the separately reviewed activation commit adds
+`program/living_mind/work_activation.json` on main.
+
+After activation, publish and inspect exact objects with
+`lm-work-object-publish` and `lm-work-object-check`. `lm-work-show`,
+`lm-context`, and `lm-schedule` automatically use the v2 causal projection for
+opaque `lmw2-...` work IDs. `lm-work-message-send`/`list` carry bounded
+coordination without stage authority. `lm-work-activity-start`/`stop`/`list`
+operate only on expirable local overlay records: they require no global bus or
+repository lease and can never satisfy a review, authorize execution, settle a
+Decision, or grant credit.
+
+The activation certificate freezes every nonterminal legacy row. Ordinary v2
+work consults no live legacy state. Only a v2 closure that intersects one of
+those frozen rows may ask the existing strict typed classifier whether that
+exact row has since reached a terminal adjudication; unavailable evidence keeps
+that intersection `FORENSIC_REQUIRED`. Full legacy-plus-v2 replay remains an
+activation, release/promotion, recovery, authority-core-change, manual-dispatch,
+and forensic-expansion gate—not an ordinary publication tax.
+
 ## Mechanical enforcement
 
 `bash ci/check.sh` runs Lean, the axiom/rung gates, generated-purity checks,

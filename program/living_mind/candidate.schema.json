@@ -1,0 +1,362 @@
+{
+  "$defs": {
+    "cleanMainSeal": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_parent_commit": {
+          "$ref": "#/$defs/gitOid"
+        },
+        "candidate_parent_tree": {
+          "$ref": "#/$defs/gitOid"
+        },
+        "is_clean": {
+          "const": true
+        },
+        "main_commit": {
+          "$ref": "#/$defs/gitOid"
+        },
+        "main_tree": {
+          "$ref": "#/$defs/gitOid"
+        },
+        "status_porcelain_bytes": {
+          "const": 0
+        },
+        "status_porcelain_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "main_commit",
+        "main_tree",
+        "candidate_parent_commit",
+        "candidate_parent_tree",
+        "status_porcelain_sha256",
+        "status_porcelain_bytes",
+        "is_clean"
+      ],
+      "type": "object"
+    },
+    "contentItem": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "bytes": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "git_blob": {
+                "$ref": "#/$defs/gitOid"
+              },
+              "mode": {
+                "pattern": "^[0-7]{6}$",
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "change": {
+                "const": "deleted"
+              }
+            },
+            "required": [
+              "change"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bytes": {
+                "type": "null"
+              },
+              "git_blob": {
+                "type": "null"
+              },
+              "mode": {
+                "type": "null"
+              },
+              "sha256": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "bytes": {
+          "oneOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change": {
+          "enum": [
+            "added",
+            "modified",
+            "deleted"
+          ]
+        },
+        "git_blob": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/gitOid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "oneOf": [
+            {
+              "pattern": "^[0-7]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "change",
+        "mode",
+        "git_blob",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "displayId": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "type": "string"
+    },
+    "focusedReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "argv_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "command_id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{1,63}$",
+          "type": "string"
+        },
+        "environment_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "exit_code": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "receipt_bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "receipt_path": {
+          "$ref": "#/$defs/path"
+        },
+        "receipt_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "stderr_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stderr_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "stdout_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stdout_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "command_id",
+        "argv_sha256",
+        "environment_sha256",
+        "exit_code",
+        "receipt_path",
+        "receipt_sha256",
+        "receipt_bytes",
+        "stdout_sha256",
+        "stdout_bytes",
+        "stderr_sha256",
+        "stderr_bytes",
+        "passed"
+      ],
+      "type": "object"
+    },
+    "gitOid": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "producer": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "role": {
+          "const": "producer"
+        },
+        "session_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor_id",
+        "role",
+        "session_id",
+        "context_sha256"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "workId": {
+      "pattern": "^lmw2-[0-9a-f]{32}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://living-mind.invalid/schemas/candidate.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "candidate_commit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "candidate_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "changed_paths": {
+      "items": {
+        "$ref": "#/$defs/path"
+      },
+      "maxItems": 4096,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "clean_main_seal": {
+      "$ref": "#/$defs/cleanMainSeal"
+    },
+    "content_inventory": {
+      "items": {
+        "$ref": "#/$defs/contentItem"
+      },
+      "maxItems": 4096,
+      "type": "array"
+    },
+    "display_id": {
+      "$ref": "#/$defs/displayId"
+    },
+    "focused_receipts": {
+      "items": {
+        "$ref": "#/$defs/focusedReceipt"
+      },
+      "maxItems": 256,
+      "type": "array"
+    },
+    "object_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "object_type": {
+      "const": "candidate"
+    },
+    "predecessor_digests": {
+      "items": {
+        "$ref": "#/$defs/sha256"
+      },
+      "maxItems": 1024,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "prepublication_commit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "prepublication_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "producer": {
+      "$ref": "#/$defs/producer"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "work_id": {
+      "$ref": "#/$defs/workId"
+    },
+    "work_spec_generation": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "work_spec_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_sha256",
+    "prepublication_commit",
+    "prepublication_tree",
+    "work_id",
+    "display_id",
+    "work_spec_generation",
+    "work_spec_sha256",
+    "predecessor_digests",
+    "candidate_commit",
+    "candidate_tree",
+    "clean_main_seal",
+    "changed_paths",
+    "content_inventory",
+    "producer",
+    "focused_receipts"
+  ],
+  "title": "Living Mind v2 Candidate",
+  "type": "object"
+}

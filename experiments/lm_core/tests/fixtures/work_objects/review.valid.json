@@ -1,0 +1,42 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "transplant",
+      "description": "Attempt to transplant the review to another work namespace.",
+      "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMWORK_9001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "agent-producer",
+    "target_session_id": "session-producer"
+  },
+  "object_sha256": "35c14e307c403851a594ef0655e57084ee5dc813b732ba6a35cd7234793ea771",
+  "object_type": "review",
+  "prepublication_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "prepublication_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "punches": [],
+  "report": {
+    "bytes": 321,
+    "path": "program/reviews/lmw2-example-software.md",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "agent-reviewer",
+    "context_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "role": "software_reviewer",
+    "session_id": "session-reviewer"
+  },
+  "schema_version": 2,
+  "target_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0123456789abcdef0123456789abcdef",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+}

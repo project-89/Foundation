@@ -1,0 +1,555 @@
+{
+  "$defs": {
+    "actor": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "role": {
+          "const": "author"
+        },
+        "session_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor_id",
+        "role",
+        "session_id",
+        "context_sha256"
+      ],
+      "type": "object"
+    },
+    "claim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "max_rung": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "statement": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "statement",
+        "max_rung"
+      ],
+      "type": "object"
+    },
+    "command": {
+      "additionalProperties": false,
+      "properties": {
+        "argv": {
+          "items": {
+            "maxLength": 4096,
+            "type": "string"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "type": "array"
+        },
+        "command_id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{1,63}$",
+          "type": "string"
+        },
+        "cwd": {
+          "$ref": "#/$defs/path"
+        },
+        "environment_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "command_id",
+        "argv",
+        "cwd",
+        "environment_sha256"
+      ],
+      "type": "object"
+    },
+    "controls": {
+      "additionalProperties": false,
+      "properties": {
+        "require_clean_main_candidate": {
+          "type": "boolean"
+        },
+        "require_complete_release_replay": {
+          "const": true
+        },
+        "require_immutable_run_receipt": {
+          "type": "boolean"
+        },
+        "require_separate_executor": {
+          "type": "boolean"
+        },
+        "required_review_kinds": {
+          "items": {
+            "enum": [
+              "contract",
+              "prereg",
+              "software",
+              "result"
+            ]
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "scheduling": {
+          "additionalProperties": false,
+          "properties": {
+            "concurrency_group": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "conflicts_with": {
+              "items": {
+                "$ref": "#/$defs/workId"
+              },
+              "maxItems": 256,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "priority": {
+              "enum": [
+                "P0",
+                "P1",
+                "P2",
+                "P3"
+              ]
+            },
+            "resource_class": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "priority",
+            "concurrency_group",
+            "resource_class",
+            "conflicts_with"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "required_review_kinds",
+        "require_clean_main_candidate",
+        "require_separate_executor",
+        "require_immutable_run_receipt",
+        "require_complete_release_replay",
+        "scheduling"
+      ],
+      "type": "object"
+    },
+    "dependency": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "work_id": {
+          "$ref": "#/$defs/workId"
+        },
+        "work_spec_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "work_id",
+        "work_spec_sha256",
+        "decision_sha256"
+      ],
+      "type": "object"
+    },
+    "displayId": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "type": "string"
+    },
+    "gitOid": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "nullableSha256": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "question": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol_evidence_id": {
+          "oneOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "question_key": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "statement": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "question_key",
+        "statement",
+        "protocol_evidence_id"
+      ],
+      "type": "object"
+    },
+    "roleName": {
+      "enum": [
+        "author",
+        "producer",
+        "contract_reviewer",
+        "prereg_reviewer",
+        "software_reviewer",
+        "executor",
+        "result_reviewer",
+        "decision_maker",
+        "integrator"
+      ]
+    },
+    "roleSeparation": {
+      "additionalProperties": false,
+      "properties": {
+        "left_role": {
+          "$ref": "#/$defs/roleName"
+        },
+        "right_role": {
+          "$ref": "#/$defs/roleName"
+        }
+      },
+      "required": [
+        "left_role",
+        "right_role"
+      ],
+      "type": "object"
+    },
+    "roles": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_roles": {
+          "items": {
+            "$ref": "#/$defs/roleName"
+          },
+          "maxItems": 16,
+          "minItems": 2,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "required_separations": {
+          "items": {
+            "$ref": "#/$defs/roleSeparation"
+          },
+          "maxItems": 32,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "allowed_roles",
+        "required_separations"
+      ],
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "read_paths": {
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "maxItems": 2048,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "write_paths": {
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "maxItems": 2048,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "read_paths",
+        "write_paths"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "workId": {
+      "pattern": "^lmw2-[0-9a-f]{32}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://living-mind.invalid/schemas/work_spec.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "properties": {
+          "authorizing_decision_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "predecessor_work_spec_sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "generation": {
+            "const": 0
+          }
+        },
+        "required": [
+          "generation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "authorizing_decision_sha256": {
+            "type": "null"
+          },
+          "predecessor_work_spec_sha256": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "controls": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/controls"
+              },
+              {
+                "properties": {
+                  "required_review_kinds": {
+                    "contains": {
+                      "const": "software"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "gate": {
+            "const": "scientific"
+          }
+        },
+        "required": [
+          "gate"
+        ]
+      },
+      "then": {
+        "properties": {
+          "controls": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/controls"
+              },
+              {
+                "properties": {
+                  "require_clean_main_candidate": {
+                    "const": true
+                  },
+                  "require_complete_release_replay": {
+                    "const": true
+                  },
+                  "require_immutable_run_receipt": {
+                    "const": true
+                  },
+                  "require_separate_executor": {
+                    "const": true
+                  },
+                  "required_review_kinds": {
+                    "allOf": [
+                      {
+                        "contains": {
+                          "const": "contract"
+                        }
+                      },
+                      {
+                        "contains": {
+                          "const": "prereg"
+                        }
+                      },
+                      {
+                        "contains": {
+                          "const": "software"
+                        }
+                      },
+                      {
+                        "contains": {
+                          "const": "result"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "author": {
+      "$ref": "#/$defs/actor"
+    },
+    "authorizing_decision_sha256": {
+      "$ref": "#/$defs/nullableSha256"
+    },
+    "claim_ceiling": {
+      "items": {
+        "$ref": "#/$defs/claim"
+      },
+      "maxItems": 256,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "controls": {
+      "$ref": "#/$defs/controls"
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/dependency"
+      },
+      "maxItems": 256,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "display_id": {
+      "$ref": "#/$defs/displayId"
+    },
+    "exact_commands": {
+      "items": {
+        "$ref": "#/$defs/command"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "type": "array"
+    },
+    "gate": {
+      "enum": [
+        "engineering",
+        "scientific"
+      ]
+    },
+    "generation": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "object_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "object_type": {
+      "const": "work_spec"
+    },
+    "predecessor_work_spec_sha256": {
+      "$ref": "#/$defs/nullableSha256"
+    },
+    "prepublication_commit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "prepublication_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "question": {
+      "$ref": "#/$defs/question"
+    },
+    "roles": {
+      "$ref": "#/$defs/roles"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "work_id": {
+      "$ref": "#/$defs/workId"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_sha256",
+    "prepublication_commit",
+    "prepublication_tree",
+    "work_id",
+    "display_id",
+    "generation",
+    "gate",
+    "question",
+    "scope",
+    "dependencies",
+    "controls",
+    "roles",
+    "exact_commands",
+    "claim_ceiling",
+    "predecessor_work_spec_sha256",
+    "authorizing_decision_sha256",
+    "author"
+  ],
+  "title": "Living Mind v2 WorkSpec",
+  "type": "object"
+}
