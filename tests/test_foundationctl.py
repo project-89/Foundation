@@ -45,27 +45,44 @@ class ProgramValidationTests(unittest.TestCase):
     def test_generated_views_are_deterministic(self):
         errors, _, context = CTL.validate_program(strict=True)
         self.assertEqual(errors, [])
-        status_a = CTL.generated_status(context)
-        status_b = CTL.generated_status(context)
-        graph_a = CTL.stable_json(CTL.generated_graph(context))
-        graph_b = CTL.stable_json(CTL.generated_graph(context))
-        living_status_a = CTL.generated_living_mind_status(context)
-        living_status_b = CTL.generated_living_mind_status(context)
-        living_inventory = CTL.living_mind_inventory(context)
-        living_inventory_a = CTL.stable_json(living_inventory)
-        living_inventory_b = CTL.stable_json(CTL.living_mind_inventory(context))
-        self.assertEqual(status_a, status_b)
-        self.assertEqual(graph_a, graph_b)
-        self.assertEqual(living_status_a, living_status_b)
-        self.assertEqual(living_inventory_a, living_inventory_b)
-        self.assertEqual(status_a, CTL.GENERATED_STATUS.read_text(encoding="utf-8"))
-        self.assertEqual(graph_a, CTL.GENERATED_GRAPH.read_text(encoding="utf-8"))
-        self.assertEqual(
-            living_status_a, CTL.GENERATED_LM_STATUS.read_text(encoding="utf-8")
+        with mock.patch.object(
+            CTL,
+            "living_mind_formal_frontier",
+            wraps=CTL.living_mind_formal_frontier,
+        ) as formal_frontier, mock.patch.object(
+            CTL, "build_work_slots", wraps=CTL.build_work_slots
+        ) as work_frontier, mock.patch.object(
+            CTL, "build_scheduler_plan", wraps=CTL.build_scheduler_plan
+        ) as scheduler:
+            views_a = CTL.generated_program_view_contents(context)
+            self.assertEqual(formal_frontier.call_count, 1)
+            self.assertEqual(work_frontier.call_count, 1)
+            self.assertEqual(scheduler.call_count, 1)
+            views_b = CTL.generated_program_view_contents(context)
+            self.assertEqual(formal_frontier.call_count, 2)
+            self.assertEqual(work_frontier.call_count, 2)
+            self.assertEqual(scheduler.call_count, 2)
+
+        self.assertEqual(views_a, views_b)
+        legacy_status_bundle = CTL.build_living_mind_projection_bundle(context)
+        legacy_inventory_bundle = CTL.build_living_mind_projection_bundle(context)
+        legacy_views = (
+            (CTL.GENERATED_STATUS, CTL.generated_status(context)),
+            (CTL.GENERATED_GRAPH, CTL.stable_json(CTL.generated_graph(context))),
+            (
+                CTL.GENERATED_LM_STATUS,
+                CTL._generated_living_mind_status(context, legacy_status_bundle),
+            ),
+            (
+                CTL.GENERATED_LM_INVENTORY,
+                CTL.stable_json(
+                    CTL._living_mind_inventory(context, legacy_inventory_bundle)
+                ),
+            ),
         )
-        self.assertEqual(
-            living_inventory_a, CTL.GENERATED_LM_INVENTORY.read_text(encoding="utf-8")
-        )
+        self.assertEqual(views_a, legacy_views)
+        rendered = dict(views_a)
+        living_inventory = json.loads(rendered[CTL.GENERATED_LM_INVENTORY])
         self.assertEqual(
             len(living_inventory["proof_declarations"]), len(context["proof_decls"])
         )
@@ -75,6 +92,495 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertFalse(
             [item for item in living_inventory["files"] if item.get("missing")]
         )
+
+    def test_projection_bundle_is_immutable_and_constructed_once(self):
+        context = {
+            "architecture": {"id": "architecture"},
+            "living_mind_evidence": {"records": []},
+            "living_mind_work_registry": {"work_items": []},
+        }
+        formal = {"rows": [{"declaration": "Foundation.Example"}]}
+        work = {"slots": [{"id": "slot-one"}], "counts": {"total_slots": 1}}
+        scheduler = {"launch_candidates": [{"work_id": "LMWORK-TEST"}]}
+        mechanisms = {"schema_version": 1}
+        with mock.patch.object(
+            CTL, "living_mind_formal_frontier", return_value=formal
+        ) as formal_frontier, mock.patch.object(
+            CTL, "read_json", return_value=mechanisms
+        ) as read_mechanisms, mock.patch.object(
+            CTL, "build_work_slots", return_value=work
+        ) as work_frontier, mock.patch.object(
+            CTL, "build_scheduler_plan", return_value=scheduler
+        ) as build_scheduler:
+            bundle = CTL.build_living_mind_projection_bundle(context)
+
+        formal_frontier.assert_called_once_with(context)
+        read_mechanisms.assert_called_once_with(CTL.LM_MECHANISMS_PATH)
+        work_frontier.assert_called_once_with(
+            context["architecture"],
+            mechanisms,
+            context["living_mind_evidence"],
+            context["living_mind_work_registry"],
+        )
+        build_scheduler.assert_called_once_with(context["living_mind_work_registry"])
+        formal["rows"][0]["declaration"] = "mutated-after-construction"
+        work["slots"][0]["id"] = "mutated-after-construction"
+        first = bundle.formal_frontier()
+        first["rows"][0]["declaration"] = "mutated-decoded-copy"
+        self.assertEqual(
+            bundle.formal_frontier()["rows"][0]["declaration"],
+            "Foundation.Example",
+        )
+        self.assertEqual(bundle.work_frontier()["slots"][0]["id"], "slot-one")
+        self.assertEqual(bundle.work_frontier()["scheduler"], scheduler)
+        with self.assertRaises(AttributeError):
+            bundle.formal_frontier_json = "{}"
+
+    def test_full_view_reuses_bundle_only_within_one_command(self):
+        first = CTL.LivingMindProjectionBundle('{"generation": 1}\n', '{}\n')
+        second = CTL.LivingMindProjectionBundle('{"generation": 2}\n', '{}\n')
+        seen = []
+
+        def render_status(context, bundle):
+            seen.append(("status", context, bundle))
+            return f"status-{bundle.formal_frontier()['generation']}"
+
+        def render_inventory(context, bundle):
+            seen.append(("inventory", context, bundle))
+            return {"generation": bundle.formal_frontier()["generation"]}
+
+        contexts = ({"command": 1}, {"command": 2})
+        with mock.patch.object(
+            CTL,
+            "build_living_mind_projection_bundle",
+            side_effect=(first, second),
+        ) as build_bundle, mock.patch.object(
+            CTL, "_generated_living_mind_status", side_effect=render_status
+        ), mock.patch.object(
+            CTL, "_living_mind_inventory", side_effect=render_inventory
+        ):
+            rendered = [
+                dict(CTL.generated_living_mind_view_contents(context))
+                for context in contexts
+            ]
+
+        self.assertEqual(
+            build_bundle.call_args_list,
+            [mock.call(contexts[0]), mock.call(contexts[1])],
+        )
+        self.assertEqual(
+            [(kind, context["command"], bundle) for kind, context, bundle in seen],
+            [
+                ("status", 1, first),
+                ("inventory", 1, first),
+                ("status", 2, second),
+                ("inventory", 2, second),
+            ],
+        )
+        self.assertEqual(rendered[0][CTL.GENERATED_LM_STATUS], "status-1")
+        self.assertEqual(
+            json.loads(rendered[1][CTL.GENERATED_LM_INVENTORY]),
+            {"generation": 2},
+        )
+
+    def test_render_authority_movement_fails_before_output(self):
+        base = CTL.RenderAuthorityToken("a" * 40, "b" * 40, "c" * 64, "d" * 64)
+        movements = (
+            CTL.RenderAuthorityToken("e" * 40, base.tree, base.git_state_sha256, base.source_inventory_sha256),
+            CTL.RenderAuthorityToken(base.head, base.tree, base.git_state_sha256, "f" * 64),
+        )
+        args = SimpleNamespace(check=False, living_mind_only=False)
+        for moved in movements:
+            with self.subTest(moved=moved), mock.patch.object(
+                CTL, "render_authority_token", side_effect=(base, moved)
+            ), mock.patch.object(
+                CTL, "validate_program", return_value=([], [], {"context": True})
+            ), mock.patch.object(
+                CTL,
+                "generated_program_view_contents",
+                return_value=((CTL.GENERATED_STATUS, "new"),),
+            ), mock.patch.object(CTL, "atomic_write_group") as publish:
+                with self.assertRaisesRegex(
+                    CTL.ProgramError, "render authority changed"
+                ):
+                    CTL.cmd_render(args)
+                publish.assert_not_called()
+
+    def test_cmd_render_generated_output_tamper_never_reports_success(self):
+        token = CTL.RenderAuthorityToken("a" * 40, "b" * 40, "c" * 64, "d" * 64)
+        real_atomic_write_group = CTL.atomic_write_group
+        for check in (True, False):
+            with self.subTest(check=check), tempfile.TemporaryDirectory() as temporary:
+                output_path = Path(temporary) / "generated.txt"
+                output_path.write_text("expected", encoding="utf-8")
+                guard_calls = 0
+
+                def mutate_during_final_guard(*_args, **_kwargs):
+                    nonlocal guard_calls
+                    guard_calls += 1
+                    if guard_calls == (1 if check else 2):
+                        output_path.write_text("tampered", encoding="utf-8")
+
+                args = SimpleNamespace(check=check, living_mind_only=False)
+                with mock.patch.object(
+                    CTL, "render_authority_token", return_value=token
+                ), mock.patch.object(
+                    CTL, "validate_program", return_value=([], [], {"context": True})
+                ), mock.patch.object(
+                    CTL,
+                    "authority_bound_generated_view_contents",
+                    return_value=((output_path, "expected"),),
+                ), mock.patch.object(
+                    CTL,
+                    "require_render_authority",
+                    side_effect=mutate_during_final_guard,
+                ), mock.patch.object(
+                    CTL, "atomic_write_group", side_effect=real_atomic_write_group
+                ):
+                    with redirect_stdout(StringIO()) as output:
+                        if check:
+                            self.assertEqual(CTL.cmd_render(args), 1)
+                        else:
+                            with self.assertRaisesRegex(
+                                CTL.ProgramError,
+                                "post-publication currentness failed",
+                            ):
+                                CTL.cmd_render(args)
+                    self.assertNotIn("PROGRAM VIEWS CURRENT", output.getvalue())
+                    self.assertNotIn("wrote ", output.getvalue())
+
+    def test_cmd_render_source_movement_on_final_output_read_never_succeeds(self):
+        token = CTL.RenderAuthorityToken("a" * 40, "b" * 40, "c" * 64, "d" * 64)
+        moved = CTL.RenderAuthorityToken(token.head, token.tree, token.git_state_sha256, "e" * 64)
+        real_verify_outputs = CTL.require_exact_rendered_outputs
+        real_stale_outputs = CTL.stale_rendered_output_paths
+        for check in (True, False):
+            with self.subTest(check=check), tempfile.TemporaryDirectory() as temporary:
+                output_path = Path(temporary) / "generated.txt"
+                output_path.write_text("expected", encoding="utf-8")
+                final_output_seen = False
+                output_reads = 0
+
+                def verify_outputs(expected):
+                    nonlocal final_output_seen, output_reads
+                    real_verify_outputs(expected)
+                    output_reads += 1
+                    final_output_seen = output_reads == 2
+
+                def stale_outputs(expected):
+                    nonlocal final_output_seen, output_reads
+                    stale = real_stale_outputs(expected)
+                    output_reads += 1
+                    final_output_seen = output_reads == 2
+                    return stale
+
+                def token_after_output(*_args, **_kwargs):
+                    return moved if final_output_seen else token
+
+                args = SimpleNamespace(check=check, living_mind_only=False)
+                patches = [
+                    mock.patch.object(CTL, "render_authority_token", side_effect=token_after_output),
+                    mock.patch.object(CTL, "validate_program", return_value=([], [], {"context": True})),
+                    mock.patch.object(
+                        CTL,
+                        "authority_bound_generated_view_contents",
+                        return_value=((output_path, "expected"),),
+                    ),
+                ]
+                if check:
+                    patches.append(
+                        mock.patch.object(CTL, "stale_rendered_output_paths", side_effect=stale_outputs)
+                    )
+                else:
+                    patches.extend((
+                        mock.patch.object(CTL, "atomic_write_group"),
+                        mock.patch.object(CTL, "require_exact_rendered_outputs", side_effect=verify_outputs),
+                    ))
+                with ExitStack() as stack:
+                    for patch in patches:
+                        stack.enter_context(patch)
+                    diagnostic = (
+                        "render authority changed"
+                        if check
+                        else "post-publication currentness failed"
+                    )
+                    with self.assertRaisesRegex(CTL.ProgramError, diagnostic):
+                        CTL.cmd_render(args)
+
+    def test_cmd_render_check_preserves_aggregate_relative_stale_diagnostic(self):
+        token = CTL.RenderAuthorityToken("a" * 40, "b" * 40, "c" * 64, "d" * 64)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            first = root / "generated" / "first.md"
+            second = root / "generated" / "second.json"
+            args = SimpleNamespace(check=True, living_mind_only=False)
+            with mock.patch.object(CTL, "ROOT", root), mock.patch.object(
+                CTL, "render_authority_token", return_value=token
+            ), mock.patch.object(
+                CTL, "validate_program", return_value=([], [], {"context": True})
+            ), mock.patch.object(
+                CTL,
+                "authority_bound_generated_view_contents",
+                return_value=((first, "expected"), (second, "expected")),
+            ), redirect_stdout(StringIO()) as output:
+                self.assertEqual(CTL.cmd_render(args), 1)
+        self.assertEqual(
+            output.getvalue(),
+            "FAIL: generated program views are stale: "
+            "generated/first.md, generated/second.json\n",
+        )
+
+    def test_render_source_inventory_binds_same_path_untracked_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            source = root / "program" / "events" / "untracked.json"
+            source.parent.mkdir(parents=True)
+            source.write_text('{"value":"before"}\n', encoding="utf-8")
+            with mock.patch.object(CTL, "ROOT", root):
+                before = CTL.render_source_inventory_sha256(("program",))
+                source.write_text('{"value":"after!"}\n', encoding="utf-8")
+                after = CTL.render_source_inventory_sha256(("program",))
+        self.assertNotEqual(before, after)
+
+    def test_render_source_inventory_binds_ignored_program_topology_and_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            root.joinpath(".gitignore").write_text(
+                "program/ignored.json\nprogram/imports/ignored/\n", encoding="utf-8"
+            )
+            source = root / "program" / "ignored.json"
+            source.parent.mkdir()
+            source.write_text('{"value":"before"}\n', encoding="utf-8")
+            payload = root / "program" / "imports" / "ignored" / "raw.bin"
+            payload.parent.mkdir(parents=True)
+            payload.write_bytes(b"payload-before")
+            with mock.patch.object(CTL, "ROOT", root):
+                before = CTL.render_source_inventory_sha256(("program",))
+                source.write_text('{"value":"after!"}\n', encoding="utf-8")
+                after_json = CTL.render_source_inventory_sha256(("program",))
+                payload.write_bytes(b"payload-after!")
+                after_payload = CTL.render_source_inventory_sha256(("program",))
+                (payload.parent / "stray-directory").mkdir()
+                after_topology = CTL.render_source_inventory_sha256(("program",))
+        self.assertNotEqual(before, after_json)
+        self.assertNotEqual(after_json, after_payload)
+        self.assertNotEqual(after_payload, after_topology)
+
+    def test_render_git_state_binds_full_staged_index(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            staged = root / "docs" / "LIVING_MIND-new.md"
+            staged.parent.mkdir(parents=True)
+            staged.write_text("first!\n", encoding="utf-8")
+            subprocess.run(["git", "add", str(staged)], cwd=root, check=True)
+            with mock.patch.object(CTL, "ROOT", root):
+                before = CTL.render_git_state_sha256()
+                staged.write_text("second\n", encoding="utf-8")
+                subprocess.run(["git", "add", str(staged)], cwd=root, check=True)
+                after = CTL.render_git_state_sha256()
+        self.assertNotEqual(before, after)
+
+    def test_cmd_render_stable_missing_authority_preserves_validation_diagnostic(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            authority = root / "authority.json"
+            authority.write_text("{}\n", encoding="utf-8")
+            subprocess.run(["git", "add", "authority.json"], cwd=root, check=True)
+            subprocess.run(
+                [
+                    "git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                    "commit", "-qm", "authority",
+                ],
+                cwd=root,
+                check=True,
+            )
+            authority.unlink()
+            args = SimpleNamespace(check=True, living_mind_only=False)
+            with mock.patch.object(CTL, "ROOT", root), mock.patch.object(
+                CTL, "RENDER_AUTHORITY_PATHS", ("authority.json",)
+            ), mock.patch.object(
+                CTL,
+                "validate_program",
+                return_value=(["missing required file: authority.json"], [], {}),
+            ), redirect_stdout(StringIO()) as output:
+                self.assertEqual(CTL.cmd_render(args), 1)
+        self.assertEqual(output.getvalue(), "FAIL: missing required file: authority.json\n")
+
+    def test_rendered_handoff_rechecks_authority_around_publication(self):
+        session = {
+            "id": "session-one",
+            "packet": "LM-CORE-RIG",
+            "actor": "worker",
+            "provider": "test",
+            "model": "test-model",
+            "role": "author",
+        }
+        event = {"schema_version": 1, "id": "event-one", "kind": "handoff"}
+        args = SimpleNamespace(
+            session="session-one",
+            summary="summary",
+            summary_file=None,
+            status="paused",
+            next_action=[],
+            validation=[],
+            render_generated=True,
+        )
+        cases = (
+            ("exact", 1),
+            ("before", 0),
+            ("after", 1),
+            ("event", 1),
+            ("event-delete", 1),
+            ("event-replace", 1),
+            ("output", 1),
+            ("source-last-output", 1),
+        )
+        real_atomic_write_group = CTL.atomic_write_group
+        real_require_exact_rendered_outputs = CTL.require_exact_rendered_outputs
+        for stage, publish_count in cases:
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as temporary, mock.patch.object(
+                CTL, "ROOT", Path(temporary)
+            ) as root, mock.patch.object(
+                CTL, "RENDER_AUTHORITY_PATHS", ("program",)
+            ), mock.patch.object(
+                CTL, "EVENTS_DIR", root / "program" / "events"
+            ), mock.patch.object(
+                CTL, "GENERATED_STATUS", root / "generated" / "program_status.md"
+            ), mock.patch.object(
+                CTL, "GENERATED_GRAPH", root / "generated" / "program_graph.json"
+            ), mock.patch.object(
+                CTL, "GENERATED_LM_STATUS", root / "generated" / "living_mind_status.md"
+            ), mock.patch.object(
+                CTL, "GENERATED_LM_INVENTORY", root / "generated" / "living_mind_inventory.json"
+            ), mock.patch.object(
+                CTL, "coord_home", return_value=root / "coord"
+            ), mock.patch.object(
+                CTL, "bus_lock", return_value=ExitStack()
+            ), mock.patch.object(
+                CTL, "find_session", return_value=(root / "coord" / "session.json", session)
+            ), mock.patch.object(
+                CTL,
+                "authorize_session",
+                return_value=(root / "coord" / "session.json", session),
+            ), mock.patch.object(
+                CTL, "read_json", return_value={"roles": ["author"]}
+            ), mock.patch.object(
+                CTL, "active_work_claims", return_value=[]
+            ), mock.patch.object(
+                CTL,
+                "build_durable_event",
+                return_value=(root / "program" / "events" / "event-one.json", event),
+            ), mock.patch.object(
+                CTL, "validate_program", return_value=([], [], {"prospective": True})
+            ):
+                root.joinpath("program", "events").mkdir(parents=True)
+                root.joinpath("coord").mkdir()
+                subprocess.run(["git", "init", "-q", str(root)], check=True)
+                subprocess.run(
+                    [
+                        "git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                        "commit", "--allow-empty", "-qm", "initial",
+                    ],
+                    cwd=root,
+                    check=True,
+                )
+                event_path = root / "program" / "events" / "event-one.json"
+                publish_calls = 0
+                output_verify_calls = 0
+
+                def generated_contents(*_args, **_kwargs):
+                    if stage == "before":
+                        (root / "program" / "unrelated.json").write_text(
+                            "changed\n", encoding="utf-8"
+                        )
+                    return ((root / "generated" / "program_status.md", "status"),)
+
+                def publish(writes):
+                    nonlocal publish_calls
+                    publish_calls += 1
+                    real_atomic_write_group(writes)
+                    if stage == "after":
+                        (root / "program" / "unrelated.json").write_text(
+                            "changed\n", encoding="utf-8"
+                        )
+                    elif stage == "event":
+                        event_path.write_text("tampered\n", encoding="utf-8")
+                    elif stage == "event-delete":
+                        event_path.unlink()
+                    elif stage == "event-replace":
+                        replacement = root / "replacement-event.json"
+                        replacement.write_text("tampered\n", encoding="utf-8")
+                        event_path.unlink()
+                        event_path.symlink_to(replacement)
+                    elif stage == "output":
+                        (root / "generated" / "program_status.md").write_text(
+                            "tampered", encoding="utf-8"
+                        )
+
+                def verify_outputs(writes):
+                    nonlocal output_verify_calls
+                    output_verify_calls += 1
+                    real_require_exact_rendered_outputs(writes)
+                    if stage == "source-last-output" and output_verify_calls == 2:
+                        (root / "program" / "unrelated.json").write_text(
+                            "changed\n", encoding="utf-8"
+                        )
+
+                self.addCleanup(
+                    setattr,
+                    CTL,
+                    "require_exact_rendered_outputs",
+                    real_require_exact_rendered_outputs,
+                )
+                CTL.require_exact_rendered_outputs = mock.Mock(side_effect=verify_outputs)
+                with mock.patch.object(
+                    CTL,
+                    "authority_bound_generated_view_contents",
+                    side_effect=generated_contents,
+                ), mock.patch.object(
+                    CTL, "atomic_write_group", side_effect=publish
+                ):
+                    if stage == "exact":
+                        with redirect_stdout(StringIO()) as output:
+                            self.assertEqual(CTL.cmd_handoff(args), 0)
+                        self.assertEqual(
+                            output.getvalue(), "program/events/event-one.json\n"
+                        )
+                        self.assertEqual(
+                            event_path.read_text(encoding="utf-8"), CTL.stable_json(event)
+                        )
+                    elif stage == "before":
+                        with self.assertRaisesRegex(
+                            CTL.ProgramError, "render authority changed"
+                        ):
+                            CTL.cmd_handoff(args)
+                        self.assertFalse(event_path.exists())
+                        self.assertFalse((root / "coord" / "session.json").exists())
+                    else:
+                        with self.assertRaisesRegex(
+                            CTL.RecoveryRequiredError,
+                            r"publication completed at event program/events/event-one.json "
+                            r"and closed session session-one.*do not retry.*strict/render recovery",
+                        ):
+                            CTL.cmd_handoff(args)
+                        if stage == "event-delete":
+                            self.assertFalse(event_path.exists())
+                        else:
+                            self.assertTrue(event_path.exists())
+                        closed_session = json.loads(
+                            (root / "coord" / "session.json").read_text(encoding="utf-8")
+                        )
+                        self.assertEqual(closed_session["status"], "paused")
+                        self.assertEqual(
+                            closed_session["handoff_event"],
+                            "program/events/event-one.json",
+                        )
+                self.assertEqual(publish_calls, publish_count)
+                CTL.require_exact_rendered_outputs = real_require_exact_rendered_outputs
 
     def test_living_mind_formal_declaration_map_is_current(self):
         checker = (
