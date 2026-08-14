@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T08:45:48.543099Z",
+  "branch": "codex/lmwork-0058-execute-2026-08-14",
+  "commit": "f036433c8b9c14b9536d30d8f80db95aa6d9b265",
+  "content_sha256": "fa938cee81ac9842dbc8a7562437c89799f669a14398b689f9c10d950c590ce8",
+  "id": "20260814T084548Z-LM-CORE-RIG-decision-fa938cee81ac",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "f036433c8b9c14b9536d30d8f80db95aa6d9b265",
+    "claim_id": "20260814T084453Z-LMWORK-0058-2341afee",
+    "context_sha256": "b87d00c3030cc3e17a0d963626a1485d6844c40914af1c8d706feafe3ae92cfe",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmwork-0058-execution-20260814t0840z-v2",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260814T084046Z-codex-sol-23e0fc11",
+    "summary": "Creditless packet-scope candidate f036433c8b9c14b9536d30d8f80db95aa6d9b265/tree b5146ad7b9106fb8c0dbae1ca46a3499b31aee1d changes only program/packets/LM-CORE-RIG.json from exact preimage a80b51b/557d224c/5783B/33 unique scopes to prescribed postimage eb12c18/ce767d4f/5873B/36 unique scopes by appending only ci/negative_test.sh, ci/rung_negative_test.sh, generated/registry.yaml in order. Non-write_scope fields are equal; prior scope is an exact prefix. Strict PASS 30/19/1018/18/320. Exact LMWORK-0057 row 36a27f5f/11552B prospectively validates with simulated 0058 complete: zero registry errors, dependencies [0052,0058,0059], exact three newly required packet paths, zero uncovered postimage paths. No render, tests, GenViews, compilation, negative gate, 0057 registration/execution, performance claim, science, promotion, packet/rung/capability credit.",
+    "work_id": "LMWORK-0058",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
