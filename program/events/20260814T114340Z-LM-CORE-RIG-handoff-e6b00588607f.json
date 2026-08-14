@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-14T11:43:40.496977Z",
+  "branch": "codex/lmwork-0060-adjudicate-2026-08-14",
+  "commit": "b58704f2a25229c8b4b49e09b0705f82d2c952be",
+  "content_sha256": "e6b00588607f0c2c0a0cdbb6ebe91cf357f2a016584ec349218f9a7f6a9a9133",
+  "id": "20260814T114340Z-LM-CORE-RIG-handoff-e6b00588607f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Converge the exact LMWORK-0060 candidate, submission, projection settlement, fresh PASS review plus terminal referee handoff, this adjudication decision, and this terminal adjudicator handoff; then settle deterministic projections and final strict/clean state on canonical main."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260814T114206Z-fresh-lm-core-evidence-adjudicator-59ba56fd",
+    "status": "complete",
+    "summary": "LMWORK-0060 completed creditlessly at decision commit b58704f2a25229c8b4b49e09b0705f82d2c952be. Decision 20260814T114259Z-LM-CORE-RIG-decision-2cfeddf3f71e binds the exact PASS event introduced at 87deac871537869f168f005f5cc5a8b148553bde, exact submission and candidate chain, exact packet receipt, recovered 0061 object, separated roles, and activated_dependents=[]. No test, build, render, CI, workflow, source, science, promotion, or credit action was performed.",
+    "validation": [
+      "Exact-introduction strict PASS before decision: 30 claims, 19 packets, 1031 events, 18 organs, 320 Lean nodes. Post-decision strict PASS: 30 claims, 19 packets, 1032 events, 18 organs, 320 Lean nodes. Git diff --check PASS; decision changes only its append-only event and LMWORK-0060 queue_state submitted-to-complete; activated_dependents is exactly empty; tracked state was clean before handoff."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T11:23:00.488409Z",
+  "branch": "codex/lmwork-0060-referee-2026-08-14",
+  "commit": "e45eec0d6ddaa25752a7376d44b5d32f201a6a52",
+  "content_sha256": "5498de4aff9f66d98cd5d63e9b8d20864e28fd1e98bad792ff861a832981323b",
+  "id": "20260814T112300Z-LM-CORE-RIG-handoff-5498de4aff9f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Standing integrator should settle only deterministic generated program views on a clean descendant of e45eec0, then launch a genuinely fresh software referee rooted at that projection-current descendant; preserve candidate da63e9c and submission intro e45eec0 exactly."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T111736Z-fresh-lm-core-software-referee-036fd91e",
+    "status": "paused",
+    "summary": "Verdict withheld. Exact LMWORK-0060 candidate da63e9c and submission intro e45eec0 pass independent packet, lifecycle, custody, hash, and exact recovered LMWORK-0061 prospective checks, but all four generated program views are stale at this review root. The registered currentness clause can be cured on a clean deterministic projection descendant without rewriting candidate or submit-event authority.",
+    "validation": [
+      "No software verdict recorded. Recovered exact LMWORK-0061 object /tmp/LMWORK-0061-RECOVERY-CANDIDATE-7ebf.json rehashed 11382B/SHA-256 7ebf179d61eb578a0ca5e57ee5d5b9f625c29a779990f82eca46e5d8883e4a89 and prospectively validated with exact LMWORK-0057 ac932550/12446B and LMWORK-0057+0060 simulated complete: zero errors. Strict PASS 30/19/1028/18/320. Semantic hashes show all four generated views stale. No tests, builds, render mutation, GenViews, Lean/Lake, workflow, source, registry, or verdict mutation."
+    ]
+  },
+  "schema_version": 1
+}

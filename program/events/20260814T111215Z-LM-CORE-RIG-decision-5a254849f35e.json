@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T11:12:15.719058Z",
+  "branch": "codex/lmwork-0060-execute-2026-08-14",
+  "commit": "da63e9c8b3db9e81686727d2fa12f4350ca29294",
+  "content_sha256": "5a254849f35e3bdc0dd02640257bcc5504f72abcd9d1e9b54864bf20be72562a",
+  "id": "20260814T111215Z-LM-CORE-RIG-decision-5a254849f35e",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "da63e9c8b3db9e81686727d2fa12f4350ca29294",
+    "claim_id": "20260814T111143Z-LMWORK-0060-6ba28d69",
+    "context_sha256": "859a0fac6e8ea02f5e65386079010c8d7059c5c98f662143b19d3bbc0b00620f",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmwork-0060-execution-20260814t1112z-v2",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260814T093138Z-codex-sol-9af25990",
+    "summary": "Creditless packet-scope candidate da63e9c8b3db9e81686727d2fa12f4350ca29294/tree 1aa5c1eafb40677be4ee862df5f092ed72e3ec40 changes only program/packets/LM-CORE-RIG.json from exact preimage eb12c185/ce767d4f/5873B/36 unique scopes to prescribed postimage 97239462/b5dbccf/5916B/37 unique scopes by appending only .github/workflows/foundation-ci.yml. Non-write_scope fields are equal and the prior scope is an exact prefix. Strict PASS 30/19/1027/18/320. Revised exact LMWORK-0061 row 7ebf179d61eb578a0ca5e57ee5d5b9f625c29a779990f82eca46e5d8883e4a89/11382B prospectively validates with LMWORK-0057 and LMWORK-0060 simulated complete: zero errors. No render, tests, builds, workflow creation, 0061 registration/execution, CI behavior, science, promotion, packet/rung/capability credit.",
+    "work_id": "LMWORK-0060",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}

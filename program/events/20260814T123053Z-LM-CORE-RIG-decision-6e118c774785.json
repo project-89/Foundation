@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-14T12:30:53.212903Z",
+  "branch": "codex/lmwork-0057-adjudicate-2026-08-14",
+  "commit": "66c8bd102a868d704b77d340a63c07ddd5d5d753",
+  "content_sha256": "6e118c774785f484209b6f231b098a2ed8b9492af88c571264fe36068afacf70",
+  "id": "20260814T123053Z-LM-CORE-RIG-decision-6e118c774785",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Creditless completion: exact two-file source/test candidate 41978d5 is bound through submission 8b6d2ad/event 279df1f9, clean projection root 1127506d, report 988467d/a1c1516e/12978B, and fresh software PASS fa3d9f66. The four frozen LMWORK-0057 receipts and hostile transcripts rehash exactly; command-local projection calls reduce two-to-one with byte-identical views, while compiled GenViews is an honest 6.0808828 percent measured null below the prospective 25 percent threshold, so ci/check.sh and both hostile scripts remain unchanged and interpreted. LMWORK-0060 is complete in ancestry. No science, promotion, downstream activation, or credit.",
+    "review_event_content_sha256": "fa3d9f6698dede60b3420243a94233980afbc922d561cba6e1bc0a19bf9e4959",
+    "review_event_id": "20260814T122459Z-LM-CORE-RIG-referee-fa3d9f6698de",
+    "reviewed_commit": "988467dba1ab7658c0de41095dbb210422c274f4",
+    "reviewed_tree": "f4b84401f78661f712a4c3d75fc3c278a099b7aa",
+    "role": "adjudicator",
+    "session": "20260814T123027Z-fresh-lm-core-evidence-adjudicator-80f1789f",
+    "submission_event_id": "20260814T120419Z-LM-CORE-RIG-decision-279df1f919e0",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0057"
+  },
+  "schema_version": 1
+}

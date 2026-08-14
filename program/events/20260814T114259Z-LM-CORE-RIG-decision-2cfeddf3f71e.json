@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-14T11:42:59.003270Z",
+  "branch": "codex/lmwork-0060-adjudicate-2026-08-14",
+  "commit": "87deac871537869f168f005f5cc5a8b148553bde",
+  "content_sha256": "2cfeddf3f71e5dbaea18d934766f3a6ac0491c7c0ce460be3aa60efaa3dda166",
+  "id": "20260814T114259Z-LM-CORE-RIG-decision-2cfeddf3f71e",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "PASS bound exactly to creditless software review 20260814T113643Z-LM-CORE-RIG-referee-feaa9b0e530a, uniquely introduced by 87deac871537869f168f005f5cc5a8b148553bde, and submission 20260814T111215Z-LM-CORE-RIG-decision-5a254849f35e introduced by e45eec0d6ddaa25752a7376d44b5d32f201a6a52. Independent exact-introduction audit confirmed linear ancestry from candidate da63e9c8b3db9e81686727d2fa12f4350ca29294 through projection-current ea458859b6dc3e7c823ddf66573f91242032d1e1 and report commit 2be861420b788cc023120ced8c0a08eb2d3b7d80. Candidate changes only program/packets/LM-CORE-RIG.json, appending exactly .github/workflows/foundation-ci.yml and preserving every other field; postimage blob 97239462a834410b87f835f81cefecc4955a9e4b, SHA-256 b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1, 5916 bytes, 37 unique scopes. Review report SHA-256 4ed0fd16a30f2f26f8da0000a33d913d999c33c69379352de791825f644180bd, 5831 bytes; PASS-event content SHA-256 feaa9b0e530aa36acd4e654405c82fecae50fb62fe54af9010d37e70d207a76f; reviewed work digest 28aa8dc568e135d3a6a1996bbca6fc55795fe0334c5986447471d103fc97c817. Recovered prospective 0061 object is exact SHA-256 7ebf179d61eb578a0ca5e57ee5d5b9f625c29a779990f82eca46e5d8883e4a89, 11382 bytes. Packet-assigned author, executor-integrator, fresh software referee, and distinct adjudicator roles remain separated. Strict passed at exact review introduction. Credit=false; activate no dependents; no 0061 registration, execution, workflow behavior, science, validation, integration, promotion, packet, rung, or capability credit.",
+    "review_event_content_sha256": "feaa9b0e530aa36acd4e654405c82fecae50fb62fe54af9010d37e70d207a76f",
+    "review_event_id": "20260814T113643Z-LM-CORE-RIG-referee-feaa9b0e530a",
+    "reviewed_commit": "2be861420b788cc023120ced8c0a08eb2d3b7d80",
+    "reviewed_tree": "dc6bda25643840026c54eba2aa5586f1abb834dc",
+    "role": "adjudicator",
+    "session": "20260814T114206Z-fresh-lm-core-evidence-adjudicator-59ba56fd",
+    "submission_event_id": "20260814T111215Z-LM-CORE-RIG-decision-5a254849f35e",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0060"
+  },
+  "schema_version": 1
+}

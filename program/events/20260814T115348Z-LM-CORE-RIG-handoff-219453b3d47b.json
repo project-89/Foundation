@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T11:53:48.039400Z",
+  "branch": "codex/lmwork-0057-0060-converge-pre-submit-2026-08-14",
+  "commit": "e3ea58deca4b1f5025fb1fa9437b014d0314d3fb",
+  "content_sha256": "219453b3d47bed20df42d1c02fb20e85338c7157e8531ce5e9d3a7b031b44a49",
+  "id": "20260814T115348Z-LM-CORE-RIG-handoff-219453b3d47b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit exactly this terminal convergence handoff event, rebuild and commit only changed formal-map outputs, then render and commit only changed program/Living Mind views. Require formal-map current, render current, strict PASS, exact source/script/packet/workflow identities, all four required merge ancestors, LMWORK-0060 complete/PASS, LMWORK-0057 ready/unsubmitted, absence of both integrator sessions, and a clean tree.",
+      "Resume LMWORK-0057 from the resulting exact clean descendant for a fresh claim and creditless submission only; do not rewrite source, rerun tests/build/CI, or alter completed LMWORK-0060."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T115325Z-codex-sol-43c7e103",
+    "status": "complete",
+    "summary": "History-preserving pre-submission convergence for LMWORK-0057 and LMWORK-0060 from exact canonical main 49d93a9ec755a611b6c7ae64c2e21afba4b1299f. Merged exact LMWORK-0060 adjudicator terminal 7e7c827c6785c0c20b8b038affa64a20b0845551, executor terminal 87019b91eb401749c9fb98f8603bb9582c3f7ec7, referee terminal b692a10af3e1294e20a879fb3e415b9d6c9fe7a7, and LMWORK-0057 paused source/projection tip 87caaf693593034fd7e2d2956092993be3447fab without flattening or dropping ancestry. The sole authoritative sibling-append conflict was resolved as an exact structural registry union: unchanged base rows, exact LMWORK-0057 row, then exact LMWORK-0060 row. All formal/generated conflicts were discarded and regenerated. No software-source byte was edited: foundationctl and tests/test_foundationctl.py are exact LMWORK-0057 blobs; CI scripts, generated registry, and workflow are exact frozen identities. LMWORK-0060 derives complete/PASS; LMWORK-0057 derives ready with no submission, review, or adjudication. A prior underscoped session handoff refused the preserved merged review-report path and was closed through supported expiry; this clean recovery session is bound exactly to pre-handoff tip e3ea58deca4b1f5025fb1fa9437b014d0314d3fb.",
+    "validation": [
+      "Guarded merge commits: dd8fa370406a830562cba234a91671aac9be95d5 merged adjudicator terminal; 2dc16f39ec8f43143a4e2dd9894fa4b1373ad230 merged executor terminal; 34546ef809815857a37f11999ff1929880ee2e52 merged referee terminal; 112da1d9e741d4ad6d6b191de7f848e63f4496a7 merged LMWORK-0057 tip. Initial convergence map commit 1b495132eb1525ecc8a86b03ada2dc44bfb12abd and views commit e3ea58deca4b1f5025fb1fa9437b014d0314d3fb.",
+      "Exact identities: foundationctl SHA-256 79c969ed0d7e1176f40991e5fac2266156dbba508fe6c3a69227975d8fe5f271/blob df871b9457bbf846178f0a60a0cdd12a9b065617; tests/test_foundationctl.py SHA-256 e8f1e2ccb9f39978b0237afc57750144e0495fcae6f5fd6d3393660b5ef8e2a/blob 254c09eb0c01541c84c7e433c1b5af7e01318ab5; packet blob 97239462a834410b87f835f81cefecc4955a9e4b; workflow blob ee12747897422f4d92d8781b3b2298102cd192c8; combined registry blob ca095040fb371a71a71cbd338683d5a2dba2dd72. Pre-handoff strict PASS: 30 claims, 19 packets, 1040 events, 18 organs, 320 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}

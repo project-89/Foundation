@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T11:15:34.403622Z",
+  "branch": "codex/lmwork-0057-implement-2026-08-14",
+  "commit": "2487fbf44623c4f29615cb4a62744538c63f633d",
+  "content_sha256": "5e1fe70cfa144ff6d1a7dfeb6a6ec283c668a0ad3f5df8d442fc5566f3dc36b5",
+  "id": "20260814T111534Z-LM-CORE-RIG-handoff-5e1fe70cfa14",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit exactly this terminal handoff event, rebuild and commit only changed formal-map outputs, then render and commit only changed program/Living Mind views; require map current, render current, strict PASS, exact source-blob identity, exact diff scope, session absence, and clean tree.",
+      "Resume LMWORK-0057 from the resulting clean descendant for fresh claim, exact currentness checks, and creditless software submission to an independent referee."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T111359Z-codex-sol-71132724",
+    "status": "complete",
+    "summary": "Mechanical projection settlement for LMWORK-0057 on exact source commit 41978d595c948b066767dc64354a9c00a2ca8421 and paused source handoff tip 2715c7ce491843bee4625e57fb075e10062867cc. Under a narrow standing LM-CORE-RIG integrator lease, regenerated only the three formal-map outputs and four disposable program/Living Mind views; the formal JSON plus three views changed while the report, TSV, and living_mind_status were already byte-current. No source, test, CI script, registry, packet, work-state, claim, submission, review, adjudication, Lean, science, promotion, or credit mutation occurred. This terminal event is itself a formal-frontier input, so the same task retains only the mechanical post-handoff map/view epilogue.",
+    "validation": [
+      "Source commit 41978d595c948b066767dc64354a9c00a2ca8421 changes exactly foundationctl and tests/test_foundationctl.py; child 2715c7ce491843bee4625e57fb075e10062867cc adds exactly paused handoff 20260814T110649Z-LM-CORE-RIG-handoff-35fdd4c80868; strict PASS was 30 claims, 19 packets, 1028 events, 18 organs, 320 Lean nodes.",
+      "Initial formal write changed only formal_declaration_map.json and committed at 485a6d8; initial render wrote the exact four governed views and changed only living_mind_inventory.json, program_graph.json, and program_status.md, committed at 2487fbf; tree was clean immediately before this handoff."
+    ]
+  },
+  "schema_version": 1
+}
