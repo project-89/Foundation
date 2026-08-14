@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T18:29:16.240146Z",
+  "branch": "codex/lmwork-0062-coordinator-final-2026-08-14",
+  "commit": "0618dbfcac3af9f89993a74b91cd3413e932c6ad",
+  "content_sha256": "361fee5545e4bdb0fdc3ab40629ec8a9c73578093fc4416a7b222362384d2b2e",
+  "id": "20260814T182916Z-LM-CORE-RIG-handoff-361fee5545e4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct fresh adjudicator may adjudicate only this exact submitted work and PASS review; do not activate or settle projections from referee custody."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T182404Z-fresh-lm-core-software-referee-ff7103d5",
+    "status": "complete",
+    "summary": "Fresh creditless software PASS recorded for exact LMWORK-0062 P0 repair. Both prior FATAL findings are closed: mutation_census_v1 enforces singular publication and rejects hostile global deltas; the named real-Git regression proves both merge orders, load/validate introductions, object-byte and projection invariance, and foreign activity locality. Report commit 0c9e786a0850767a4053eb061d0915f1d33d8f4b; review event 20260814T182854Z-LM-CORE-RIG-referee-9965e10386c9.",
+    "validation": [
+      "PASS: py_compile; 28/28 work-object tests; 18/18 scheduler tests; repair/worktree diff-check; strict 30 claims, 19 packets, 1061 events, 18 organs, 320 Lean nodes. Expected post-submission generated-view staleness observed read-only and not settled. Activation absent; no broad CI/build/GenViews."
+    ]
+  },
+  "schema_version": 1
+}
