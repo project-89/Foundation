@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T06:18:22.292920Z",
+  "branch": "codex/lmwork-0056-implement-2026-08-14",
+  "commit": "49b118085e93f0db83dd1ee45a67b4f35a22a05b",
+  "content_sha256": "21219e872e7c3d6d67be8ff273a51103ef0a07ae794d30cb5c63c72b16bc3e32",
+  "id": "20260814T061822Z-LM-CORE-RIG-handoff-21219e872e7c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh built_rig_referee must review exact submission 20260814T061737Z-LM-CORE-RIG-decision-71b5452e0ed6 and return FATAL unless the frozen verifier failure is somehow disproved; then distinct adjudication. No fourth full CI run."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T053557Z-codex-sol-7390e963",
+    "status": "complete",
+    "summary": "Authorship and negative acceptance evidence complete. Exact candidate submitted at 49b1180; every measured child gate passed, but final verify-run rejected explicit accounting lower bounds. No adoption, integration, rerun, or credit.",
+    "validation": [
+      "Strict PASS at submission lineage; immutable final telemetry vault bound in submission summary."
+    ]
+  },
+  "schema_version": 1
+}
