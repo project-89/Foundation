@@ -674,6 +674,121 @@ def read_stable_json_no_follow(root: Path, relative: PurePosixPath) -> Any:
     return parse_json_bytes(read_bytes_no_follow(root, relative))
 
 
+def mutation_census_v1(root: Path) -> dict[str, Any]:
+    """Return an exact file census for enforcing one-path repository mutations."""
+
+    listed = subprocess.run(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if listed.returncode != 0:
+        raise ForensicRequired(
+            "mutation census Git inventory failed: "
+            + listed.stderr.decode("utf-8", errors="replace").strip()
+        )
+    tree = subprocess.run(
+        ["git", "ls-tree", "-rz", "HEAD"],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if tree.returncode != 0:
+        raise ForensicRequired(
+            "mutation census HEAD inventory failed: "
+            + tree.stderr.decode("utf-8", errors="replace").strip()
+        )
+    committed: dict[str, str] = {}
+    for entry in tree.stdout.split(b"\0"):
+        if not entry:
+            continue
+        metadata, raw_path = entry.split(b"\t", 1)
+        _mode, object_type, object_id = metadata.decode("ascii").split(" ")
+        if object_type == "blob":
+            committed[raw_path.decode("utf-8", errors="surrogateescape")] = object_id
+    paths = sorted(
+        {
+            raw.decode("utf-8", errors="surrogateescape")
+            for raw in listed.stdout.split(b"\0")
+            if raw
+        }
+    )
+    rows: list[dict[str, Any]] = []
+    untracked: list[str] = []
+    for path_text in paths:
+        path = root / path_text
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            kind, mode, raw = "missing", None, None
+        else:
+            mode = f"{stat.S_IMODE(info.st_mode):04o}"
+            if stat.S_ISREG(info.st_mode):
+                kind, raw = "file", path.read_bytes()
+            elif stat.S_ISLNK(info.st_mode):
+                kind, raw = "symlink", os.fsencode(os.readlink(path))
+            else:
+                kind, raw = "other", None
+        blob = committed.get(path_text)
+        if blob is None:
+            untracked.append(path_text)
+        rows.append({
+            "path": path_text,
+            "type": kind,
+            "mode": mode,
+            "git_blob": blob,
+            "sha256": sha256_bytes(raw) if raw is not None else None,
+            "bytes": len(raw) if raw is not None else None,
+        })
+    return {
+        "schema": "mutation_census_v1",
+        "paths": rows,
+        "untracked": untracked,
+    }
+
+
+def enforce_publication_mutation_v1(
+    before: Mapping[str, Any],
+    after: Mapping[str, Any],
+    expected_relative: PurePosixPath,
+    *,
+    idempotent: bool,
+) -> dict[str, Any]:
+    """Fail unless publication changes only its singular content-addressed leaf."""
+
+    before_by_path = {row["path"]: row for row in before["paths"]}
+    after_by_path = {row["path"]: row for row in after["paths"]}
+    changed = sorted(
+        path
+        for path in set(before_by_path) | set(after_by_path)
+        if before_by_path.get(path) != after_by_path.get(path)
+    )
+    expected = expected_relative.as_posix()
+    required = [] if idempotent else [expected]
+    if changed != required:
+        raise ForensicRequired(
+            f"mutation_census_v1 expected {required}, observed {changed}"
+        )
+    if not idempotent:
+        row = after_by_path.get(expected)
+        if (
+            row is None
+            or row["type"] != "file"
+            or row["git_blob"] is not None
+            or expected not in after["untracked"]
+        ):
+            raise ForensicRequired("published leaf has invalid mutation census identity")
+    return {
+        "schema": "mutation_census_v1",
+        "before": before,
+        "after": after,
+        "changed_paths": changed,
+    }
+
+
 def publish_bytes_no_replace(root: Path, relative: PurePosixPath, raw: bytes) -> Path:
     """Publish exact bytes using a same-directory hard-link no-replace commit."""
 
@@ -750,7 +865,12 @@ def publish_object(root: Path, record: Mapping[str, Any]) -> Path:
     validate_proposed_object(root, validated)
     raw = stable_json_bytes(validated)
     relative = object_relative_path(validated)
+    before = mutation_census_v1(root)
+    idempotent = any(row["path"] == relative.as_posix() for row in before["paths"])
     path = publish_bytes_no_replace(root, relative, raw)
+    enforce_publication_mutation_v1(
+        before, mutation_census_v1(root), relative, idempotent=idempotent
+    )
     if path.name != f"{object_sha256(validated)}.json":
         raise WorkObjectError("published path does not match recomputed digest")
     return path
@@ -2696,6 +2816,8 @@ __all__ = [
     "load_activation",
     "load_objects",
     "object_relative_path",
+    "mutation_census_v1",
+    "enforce_publication_mutation_v1",
     "object_sha256",
     "overlay_activity",
     "parse_json_bytes",

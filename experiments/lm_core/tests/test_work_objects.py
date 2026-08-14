@@ -411,22 +411,66 @@ class WorkObjectV2Tests(unittest.TestCase):
             "f8de7c283df11d020e72a6be01cd6f525ae871445ed4071b2692db3910fc1604",
             event["payload"]["summary"],
         )
-        work_0057 = make_spec(
-            suffix="0057", work_id="lmw2-00570057005700570057005700570057"
-        )
-        work_0060 = make_spec(
-            suffix="0060", work_id="lmw2-00600060006000600060006000600060"
-        )
-        work_0057["scope"] = {
-            "read_paths": ["experiments/lm_core/tests/0057"],
-            "write_paths": ["experiments/lm_core/tests/0057"],
-        }
-        work_0057 = reseal(work_0057)
-        work_0060["scope"] = {
-            "read_paths": ["experiments/lm_core/tests/0060"],
-            "write_paths": ["experiments/lm_core/tests/0060"],
-        }
-        work_0060 = reseal(work_0060)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=root, check=True)
+            schema_root = root / "program/living_mind"
+            schema_root.mkdir(parents=True)
+            for name in (
+                "work_spec", "candidate", "review", "run_receipt", "decision",
+                "work_message", "work_activation", "work_cutover",
+            ):
+                shutil.copy(ROOT / f"program/living_mind/{name}.schema.json", schema_root)
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            base_tree = subprocess.check_output(
+                ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+            ).strip()
+
+            def branch_spec(suffix: str, branch: str) -> tuple[dict, str]:
+                subprocess.run(["git", "checkout", "-qb", branch, base], cwd=root, check=True)
+                spec = make_spec(
+                    suffix=suffix,
+                    work_id=f"lmw2-{suffix * 8}",
+                )
+                spec["scope"] = {
+                    "read_paths": [f"experiments/lm_core/tests/{suffix}"],
+                    "write_paths": [f"experiments/lm_core/tests/{suffix}"],
+                }
+                spec["prepublication_commit"] = base
+                spec["prepublication_tree"] = base_tree
+                spec = reseal(spec)
+                relative = WO.object_relative_path(spec)
+                WO.publish_bytes_no_replace(root, relative, WO.stable_json_bytes(spec))
+                subprocess.run(["git", "add", relative.as_posix()], cwd=root, check=True)
+                subprocess.run(["git", "commit", "-qm", suffix], cwd=root, check=True)
+                return spec, relative.as_posix()
+
+            work_0057, path_0057 = branch_spec("0057", "work-0057")
+            work_0060, path_0060 = branch_spec("0060", "work-0060")
+            subprocess.run(["git", "checkout", "-qb", "merge-0057-first", "work-0057"], cwd=root, check=True)
+            subprocess.run(["git", "merge", "-q", "--no-ff", "work-0060", "-m", "merge"], cwd=root, check=True)
+            first = WO.load_objects(root, verify_git=True, require_active=False)
+            for record in first:
+                WO.validate_introductions(root, record)
+            first_bytes = {
+                path: subprocess.check_output(["git", "show", f"HEAD:{path}"], cwd=root)
+                for path in (path_0057, path_0060)
+            }
+            subprocess.run(["git", "checkout", "-qb", "merge-0060-first", "work-0060"], cwd=root, check=True)
+            subprocess.run(["git", "merge", "-q", "--no-ff", "work-0057", "-m", "merge"], cwd=root, check=True)
+            second = WO.load_objects(root, verify_git=True, require_active=False)
+            for record in second:
+                WO.validate_introductions(root, record)
+            self.assertEqual(first_bytes, {
+                path: subprocess.check_output(["git", "show", f"HEAD:{path}"], cwd=root)
+                for path in (path_0057, path_0060)
+            })
+            self.assertEqual(WO.project_all(first), WO.project_all(second))
+
         unknown_0060_activity = {
             "schema_version": 2,
             "work_id": work_0060["work_id"],
@@ -452,6 +496,81 @@ class WorkObjectV2Tests(unittest.TestCase):
             [row["work_id"] for row in plan["launch_candidates"]],
             sorted([work_0057["work_id"], work_0060["work_id"]]),
         )
+
+    def test_mutation_census_v1_enforces_singular_publication_and_protected_roots(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            outer = Path(temporary)
+            root = outer / "repo"
+            root.mkdir()
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=root, check=True)
+            schema_root = root / "program/living_mind"
+            schema_root.mkdir(parents=True)
+            for name in (
+                "work_spec", "candidate", "review", "run_receipt", "decision",
+                "work_message", "work_activation", "work_cutover",
+            ):
+                shutil.copy(ROOT / f"program/living_mind/{name}.schema.json", schema_root)
+            protected = root / "generated/protected.txt"
+            protected.parent.mkdir()
+            protected.write_text("unchanged\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True).strip()
+            spec = make_spec(suffix="cens")
+            spec["prepublication_commit"] = head
+            spec["prepublication_tree"] = tree
+            spec = reseal(spec)
+            record_file = outer / "record.json"
+            record_file.write_bytes(WO.stable_json_bytes(spec))
+            before = WO.mutation_census_v1(root)
+            args = SimpleNamespace(record_file=str(record_file))
+            with (
+                mock.patch.object(CTL, "ROOT", root),
+                mock.patch.object(CTL, "require_living_mind_v2"),
+                mock.patch.object(CTL, "_WORK_OBJECTS_MODULE", WO),
+                mock.patch.object(WO, "require_activation"),
+                mock.patch("builtins.print"),
+            ):
+                self.assertEqual(CTL.cmd_lm_work_object_publish(args), 0)
+            after = WO.mutation_census_v1(root)
+            census = WO.enforce_publication_mutation_v1(
+                before, after, WO.object_relative_path(spec), idempotent=False
+            )
+            self.assertEqual(census["changed_paths"], [WO.object_relative_path(spec).as_posix()])
+            protected_before = next(
+                row for row in before["paths"] if row["path"] == "generated/protected.txt"
+            )
+            protected_row = next(row for row in after["paths"] if row["path"] == "generated/protected.txt")
+            self.assertEqual(protected_row, protected_before)
+            self.assertEqual(protected.read_bytes(), b"unchanged\n")
+
+            subprocess.run(
+                ["git", "add", WO.object_relative_path(spec).as_posix()], cwd=root, check=True
+            )
+            subprocess.run(["git", "commit", "-qm", "legal publication"], cwd=root, check=True)
+            head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True).strip()
+
+            hostile = make_spec(suffix="bad1", work_id="lmw2-bad1bad1bad1bad1bad1bad1bad1bad1")
+            hostile["prepublication_commit"] = head
+            hostile["prepublication_tree"] = tree
+            hostile = reseal(hostile)
+            original_publish = WO.publish_bytes_no_replace
+
+            def corrupt_generated(repo: Path, relative: Path, raw: bytes) -> Path:
+                result = original_publish(repo, relative, raw)
+                protected.write_text("mutated\n", encoding="utf-8")
+                return result
+
+            with (
+                mock.patch.object(WO, "require_activation"),
+                mock.patch.object(WO, "publish_bytes_no_replace", side_effect=corrupt_generated),
+                self.assertRaisesRegex(WO.ForensicRequired, "mutation_census_v1"),
+            ):
+                WO.publish_object(root, hostile)
 
     def test_canonical_parser_rejects_duplicate_keys_and_nonfinite_values(self) -> None:
         with self.assertRaisesRegex(WO.WorkObjectError, "duplicate JSON key"):
