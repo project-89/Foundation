@@ -1,0 +1,165 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T19:30:53.203603Z",
+  "branch": "codex/lmwork-0062-legacy-id-p0-2026-08-14",
+  "commit": "037fd14fae8c6e8782d38bd0dd84efc9e2f1f236",
+  "content_sha256": "5daf4eeefedadba7830db2dfea48b092a40b551e6db6e7d9031d62991c8addba",
+  "id": "20260814T193053Z-LM-CORE-RIG-decision-5daf4eeefeda",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "adjudication_event_content_sha256": "7f1f37df329e8596ceefa231ab70ee7b54cdf121f4a0c6b2b33471b62c94f975",
+    "adjudication_event_id": "20260814T183325Z-LM-CORE-RIG-decision-7f1f37df329e",
+    "bindings": {
+      "authority_module": {
+        "bytes": 120387,
+        "git_blob": "ef155e3e078fec52c9a9b8cfd6c6492c0719f322",
+        "path": "experiments/lm_core/command_center/work_objects.py",
+        "sha256": "68e27fd3635ded7219b46c38473eb417ac7ebae45d001a3e2c061427407311c6"
+      },
+      "command_router": {
+        "bytes": 817305,
+        "git_blob": "8b8d678fca3bd8fd5cc6faf47d82689de0e18da7",
+        "path": "foundationctl",
+        "sha256": "07ee47bc109002252905343e61ddfdfa29e786d990834a8a7b079ea7b0fca776"
+      },
+      "cutover_descriptor": {
+        "bytes": 3075,
+        "git_blob": "1c4213f44705fccc61316fa7393066ed52bbbd04",
+        "path": "program/living_mind/work_cutover.json",
+        "sha256": "cd7eb1d97d0af499edb8a8a01710648087385e9ef37ee347488c7165407d8d99"
+      },
+      "packet": {
+        "bytes": 5916,
+        "git_blob": "97239462a834410b87f835f81cefecc4955a9e4b",
+        "path": "program/packets/LM-CORE-RIG.json",
+        "sha256": "b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1"
+      },
+      "policy": {
+        "bytes": 9633,
+        "git_blob": "c3df765b89e6d6e4cb7e4a8f495908a69c4052a3",
+        "path": "program/policy.json",
+        "sha256": "3d120a85d1fb3e3a764da42ec42ba2e996ed271d8c05823a2a6be3601840c6e1"
+      },
+      "registry": {
+        "bytes": 459144,
+        "git_blob": "0e950bcac27fb89f9e21f3fadc68bf2395ee5be2",
+        "path": "program/living_mind/work_registry.json",
+        "sha256": "092983b75f3b6d14893e6f8bca6db3fafcf8109fc95b25b63cb46b7fa2d99366"
+      },
+      "scheduler_module": {
+        "bytes": 47737,
+        "git_blob": "673026b4a6feb00be3e8040b7f4767807a28bdf6",
+        "path": "experiments/lm_core/command_center/work_slots.py",
+        "sha256": "dd70c963a478e1c4ca1845a42a24811d8322769f3400f6d6aa8065eadbb24319"
+      },
+      "schemas": {
+        "candidate": {
+          "bytes": 7821,
+          "git_blob": "6385c2a6e1c91f90abc24752035b760ac7953773",
+          "path": "program/living_mind/candidate.schema.json",
+          "sha256": "82aad08b4edb92551bb9ecffd23b62b12932297802ab348f7d0a7aaf485661d6"
+        },
+        "decision": {
+          "bytes": 9211,
+          "git_blob": "6e5c7de86aca075da7ed1ca35a69f038421fcbdc",
+          "path": "program/living_mind/decision.schema.json",
+          "sha256": "8504c7d643a57187af8405a9891d8b4fde6c4ef69f2dc250c8642b9ff8126a4e"
+        },
+        "review": {
+          "bytes": 8162,
+          "git_blob": "096da424a445cd817b726837c150b9a9ccd77047",
+          "path": "program/living_mind/review.schema.json",
+          "sha256": "e27fa8ca3cd680720ffdcb5882d38bc64794572c7b1b537d3df59e6944a347dc"
+        },
+        "run_receipt": {
+          "bytes": 8158,
+          "git_blob": "8b46ccbc28064935198a6cf67c1037c056776a90",
+          "path": "program/living_mind/run_receipt.schema.json",
+          "sha256": "712f37aad4db4f0c0ff2d528f1bae2b624011646e7e1db43c58088c1bca7d4e9"
+        },
+        "work_activation": {
+          "bytes": 16578,
+          "git_blob": "6d037079136401fdd0a3d8f0a5d68b1d35ebad83",
+          "path": "program/living_mind/work_activation.schema.json",
+          "sha256": "52119aa2c29c466c7ec05387c46c53a54340ea03962732df4e83bc4af4d2c554"
+        },
+        "work_cutover": {
+          "bytes": 7837,
+          "git_blob": "72fb5cc6b3a76fe3144393ff32d4dc806b3e9209",
+          "path": "program/living_mind/work_cutover.schema.json",
+          "sha256": "c5f4f4b80d3faf51c2908858db4e92848b319a60cda78c34731a21314ea5f5f6"
+        },
+        "work_message": {
+          "bytes": 5850,
+          "git_blob": "79466f44556c933e634163e2761cea5919a07755",
+          "path": "program/living_mind/work_message.schema.json",
+          "sha256": "ffbe9ac67c9b50478a0d74e93dceb156fa01ac3e56021d0cad809854bfbb0edd"
+        },
+        "work_spec": {
+          "bytes": 12314,
+          "git_blob": "16ffb8057c6a2281bc7009a0439da45832447413",
+          "path": "program/living_mind/work_spec.schema.json",
+          "sha256": "5895f1c0d38f73bc283df920a8ed3c1ab11748acc632d38ae50fed145111fa42"
+        }
+      }
+    },
+    "certificate_bytes": 35530,
+    "certificate_object_sha256": "cd539bca7d6e39f9a5882c8b11cc0fe3aaf2c32bbcffb056039405ab496247c4",
+    "certificate_path": "program/living_mind/work_activation.json",
+    "certificate_sha256": "ce4f8e06c59ff8a46e03d2609c47e6dadbc064616f16868f4a8bbd3f85a3e912",
+    "credit": false,
+    "decision": "activate_living_mind_work_v2",
+    "lifecycle_actors": [
+      "codex-sol",
+      "fresh-lm-core-software-referee",
+      "fresh-lm-core-evidence-adjudicator"
+    ],
+    "lifecycle_actors_and_sessions_distinct": true,
+    "lifecycle_sessions": [
+      "20260814T180352Z-codex-sol-40f994fa",
+      "20260814T182404Z-fresh-lm-core-software-referee-ff7103d5",
+      "20260814T183248Z-fresh-lm-core-evidence-adjudicator-cf0f65ed"
+    ],
+    "pre_activation_head": "037fd14fae8c6e8782d38bd0dd84efc9e2f1f236",
+    "pre_activation_tree": "fd9d16e48bddb86d93bec3f2326c15baba4b5ddb",
+    "prepublication_commit": "037fd14fae8c6e8782d38bd0dd84efc9e2f1f236",
+    "prepublication_tree": "fd9d16e48bddb86d93bec3f2326c15baba4b5ddb",
+    "required_for_discovery": false,
+    "review_event_content_sha256": "9965e10386c93d1dd954044a2c87a4bc195aee96e4142027fd3735e2ffc44bbf",
+    "review_event_id": "20260814T182854Z-LM-CORE-RIG-referee-9965e10386c9",
+    "role": "integrator",
+    "roots": {
+      "compatibility_projection_root": {
+        "algorithm": "foundation-stable-json-merkle-v1",
+        "entry_count": 20,
+        "sha256": "36bc06586281d456c975d38cee2af2d2a711a583338cfc756ff0c5588f66e3fe"
+      },
+      "legacy_event_root": {
+        "algorithm": "foundation-stable-json-merkle-v1",
+        "entry_count": 1078,
+        "sha256": "a48d132bc37a134e5abdb73ecad18cac36f324e0c8a38ce28f44e77daa4700d1"
+      },
+      "legacy_registry_root": {
+        "algorithm": "foundation-stable-json-merkle-v1",
+        "entry_count": 77,
+        "sha256": "ca99eb85eadccb98045a0590547666e21f6eb5aff2fcfe5d3ee569e6f0295ccb"
+      },
+      "object_store_root": {
+        "algorithm": "foundation-stable-json-merkle-v1",
+        "entry_count": 0,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "schema_root": {
+        "algorithm": "foundation-stable-json-merkle-v1",
+        "entry_count": 8,
+        "sha256": "eda99f2680f56463cc67448ba00d57b1b7deae030d8df97f65c4ac74494621b8"
+      }
+    },
+    "session": "20260814T193022Z-codex-sol-08d25514",
+    "submission_event_content_sha256": "47cbb723bb9ccee09ee3505dfeb068b5d7ff8a0c9e82cec475cea60e563b0c8f",
+    "submission_event_id": "20260814T180525Z-LM-CORE-RIG-decision-47cbb723bb9c",
+    "terminal_replay_required": true
+  },
+  "schema_version": 1
+}

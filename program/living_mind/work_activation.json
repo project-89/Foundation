@@ -1,0 +1,1072 @@
+{
+  "activation_id": "living-mind-work-v2",
+  "activation_replay": {
+    "command_id": "foundationctl-lm-work-cutover-activation-preflight-v1",
+    "exit_code": 0,
+    "legacy_root_sha256": "36bc06586281d456c975d38cee2af2d2a711a583338cfc756ff0c5588f66e3fe",
+    "projection_equivalent": true,
+    "receipt_sha256": "0be8974d1876e952339d5876587cd91d6e60183a0d9aa2e043c512846918fad9",
+    "v2_root_sha256": "36bc06586281d456c975d38cee2af2d2a711a583338cfc756ff0c5588f66e3fe"
+  },
+  "audit_echo": {
+    "action": "activate_living_mind_work_v2",
+    "binds_certificate": true,
+    "required_for_discovery": false
+  },
+  "bindings": {
+    "authority_module": {
+      "bytes": 120387,
+      "git_blob": "ef155e3e078fec52c9a9b8cfd6c6492c0719f322",
+      "path": "experiments/lm_core/command_center/work_objects.py",
+      "sha256": "68e27fd3635ded7219b46c38473eb417ac7ebae45d001a3e2c061427407311c6"
+    },
+    "command_router": {
+      "bytes": 817305,
+      "git_blob": "8b8d678fca3bd8fd5cc6faf47d82689de0e18da7",
+      "path": "foundationctl",
+      "sha256": "07ee47bc109002252905343e61ddfdfa29e786d990834a8a7b079ea7b0fca776"
+    },
+    "cutover_descriptor": {
+      "bytes": 3075,
+      "git_blob": "1c4213f44705fccc61316fa7393066ed52bbbd04",
+      "path": "program/living_mind/work_cutover.json",
+      "sha256": "cd7eb1d97d0af499edb8a8a01710648087385e9ef37ee347488c7165407d8d99"
+    },
+    "packet": {
+      "bytes": 5916,
+      "git_blob": "97239462a834410b87f835f81cefecc4955a9e4b",
+      "path": "program/packets/LM-CORE-RIG.json",
+      "sha256": "b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1"
+    },
+    "policy": {
+      "bytes": 9633,
+      "git_blob": "c3df765b89e6d6e4cb7e4a8f495908a69c4052a3",
+      "path": "program/policy.json",
+      "sha256": "3d120a85d1fb3e3a764da42ec42ba2e996ed271d8c05823a2a6be3601840c6e1"
+    },
+    "registry": {
+      "bytes": 459144,
+      "git_blob": "0e950bcac27fb89f9e21f3fadc68bf2395ee5be2",
+      "path": "program/living_mind/work_registry.json",
+      "sha256": "092983b75f3b6d14893e6f8bca6db3fafcf8109fc95b25b63cb46b7fa2d99366"
+    },
+    "scheduler_module": {
+      "bytes": 47737,
+      "git_blob": "673026b4a6feb00be3e8040b7f4767807a28bdf6",
+      "path": "experiments/lm_core/command_center/work_slots.py",
+      "sha256": "dd70c963a478e1c4ca1845a42a24811d8322769f3400f6d6aa8065eadbb24319"
+    },
+    "schemas": {
+      "candidate": {
+        "bytes": 7821,
+        "git_blob": "6385c2a6e1c91f90abc24752035b760ac7953773",
+        "path": "program/living_mind/candidate.schema.json",
+        "sha256": "82aad08b4edb92551bb9ecffd23b62b12932297802ab348f7d0a7aaf485661d6"
+      },
+      "decision": {
+        "bytes": 9211,
+        "git_blob": "6e5c7de86aca075da7ed1ca35a69f038421fcbdc",
+        "path": "program/living_mind/decision.schema.json",
+        "sha256": "8504c7d643a57187af8405a9891d8b4fde6c4ef69f2dc250c8642b9ff8126a4e"
+      },
+      "review": {
+        "bytes": 8162,
+        "git_blob": "096da424a445cd817b726837c150b9a9ccd77047",
+        "path": "program/living_mind/review.schema.json",
+        "sha256": "e27fa8ca3cd680720ffdcb5882d38bc64794572c7b1b537d3df59e6944a347dc"
+      },
+      "run_receipt": {
+        "bytes": 8158,
+        "git_blob": "8b46ccbc28064935198a6cf67c1037c056776a90",
+        "path": "program/living_mind/run_receipt.schema.json",
+        "sha256": "712f37aad4db4f0c0ff2d528f1bae2b624011646e7e1db43c58088c1bca7d4e9"
+      },
+      "work_activation": {
+        "bytes": 16578,
+        "git_blob": "6d037079136401fdd0a3d8f0a5d68b1d35ebad83",
+        "path": "program/living_mind/work_activation.schema.json",
+        "sha256": "52119aa2c29c466c7ec05387c46c53a54340ea03962732df4e83bc4af4d2c554"
+      },
+      "work_cutover": {
+        "bytes": 7837,
+        "git_blob": "72fb5cc6b3a76fe3144393ff32d4dc806b3e9209",
+        "path": "program/living_mind/work_cutover.schema.json",
+        "sha256": "c5f4f4b80d3faf51c2908858db4e92848b319a60cda78c34731a21314ea5f5f6"
+      },
+      "work_message": {
+        "bytes": 5850,
+        "git_blob": "79466f44556c933e634163e2761cea5919a07755",
+        "path": "program/living_mind/work_message.schema.json",
+        "sha256": "ffbe9ac67c9b50478a0d74e93dceb156fa01ac3e56021d0cad809854bfbb0edd"
+      },
+      "work_spec": {
+        "bytes": 12314,
+        "git_blob": "16ffb8057c6a2281bc7009a0439da45832447413",
+        "path": "program/living_mind/work_spec.schema.json",
+        "sha256": "5895f1c0d38f73bc283df920a8ed3c1ab11748acc632d38ae50fed145111fa42"
+      }
+    }
+  },
+  "compatibility": {
+    "disjoint_consultation_allowed": false,
+    "immutable_facts_source": "activation_certificate",
+    "projector_id": "legacy-terminal-release-v1",
+    "released_grandfather_blocks": false,
+    "supplied_fact": "terminal_release_disposition_only",
+    "terminal_dispositions": [
+      "complete",
+      "blocked",
+      "corrected",
+      "superseded"
+    ],
+    "unavailable_intersection_outcome": "FORENSIC_REQUIRED"
+  },
+  "grandfathered_legacy_rows": [
+    {
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0042",
+        "LMFORMAL-0008"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "Foundation/Rung0_Substrate/Kuramoto.lean",
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "experiments/lm_core/reviews/DIRECT_NONRECIPROCAL_FLOW_POWER_REVIEW_2026-08-12.md",
+        "generated/registry.yaml",
+        "program/claims/LM-BODY-RECIPROCAL.json",
+        "program/claims/LM-ROUTING-DIRECTIONAL.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "formalization",
+      "resource_limits": [
+        {
+          "limit": 2,
+          "resource": "concurrency_group:formalization",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 2,
+          "resource": "resource_class:formalization",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "9076a4805584556c416c3f19035761cbc8dbb40eaa6b748a2eb2274cccb72275",
+      "terminal_at_activation": false,
+      "work_id": "LMFORMAL-0013",
+      "write_scope": [
+        "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "21b890b3f076b04d01ededa1b33b2deb89b66dd3bb20a42b5775117c87e4cf97",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0002",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "c4037d384113357a7537945e1c6a3f72e81c4a828dbf756a54ab94f57c53f421",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0003",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "43d46704e644380f82c816c9defffc4b6fe6fc60d2d20729c6d3feb7ed4afd1b",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0004",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "d2915a363cb77a0b09e5cafebbef38dd221dda2d47674d4c9f593f0f7d5bddcb",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0005",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "32be17ea9d97958fe1fd5dd64736f155d8cfbb1c220142c23b7d747c6b8ab5f2",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0006",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "5dcf9a79a71b5993681d6fa5c8a8d91dbb7a4c865d94e1e8d16d26644bd6d9e3",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0007",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center",
+        "foundationctl",
+        "program/living_mind"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "ce6435d4831edd16ef71773fe4f8e1ba3d46091429c30bde48d1f63f268bc236",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0008",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "ready",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "program/living_mind",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "02c5cfc30d6cc6fb5cfb3614f8166e1a42d3c9e0c415e665ca6cd90c0105e01d",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0010",
+      "write_scope": [
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "4a37635ac5af0b816607818b8131bb4d2d6a099b95913b6fde722fa5082c7b99",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0011",
+      "write_scope": [
+        "experiments/lm_core/intake",
+        "foundationctl",
+        "program/events",
+        "program/living_mind/intake.json",
+        "program/living_mind/intake.schema.json",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014",
+        "LMWORK-0017"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "experiments/lm_core/intake/LMINTAKE_PROVISIONAL_GROUNDED_SYMBOL_LANGUAGE_2026-08-10.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/evidence.json",
+        "program/living_mind/intake.json"
+      ],
+      "resource_class": "design",
+      "resource_limits": [
+        {
+          "limit": 3,
+          "resource": "concurrency_group:experiment",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 4,
+          "resource": "resource_class:design",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "7e15309f5d820007b13f0689cd8c7a77ac61b6fb69ff9590c4aac958a232e913",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0018",
+      "write_scope": [
+        "experiments/lm_core/protocols/GROUNDED_SYMBOL_CAUSAL_LOOP_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0014",
+        "LMWORK-0017"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+        "experiments/lm_core/intake/LMINTAKE_PROVISIONAL_GROUNDED_SYMBOL_LANGUAGE_2026-08-10.md",
+        "generated/registry.yaml",
+        "program/architecture/living_mind.json",
+        "program/claims",
+        "program/living_mind/evidence.json",
+        "program/living_mind/intake.json"
+      ],
+      "resource_class": "design",
+      "resource_limits": [
+        {
+          "limit": 3,
+          "resource": "concurrency_group:experiment",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 4,
+          "resource": "resource_class:design",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "989f9e762d7112a0bb1317c8093d71d88df4d7e988c2383de3cd059e28cd7e9e",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0019",
+      "write_scope": [
+        "experiments/lm_core/protocols/LANGUAGE_SURFACE_MODEL_SWAP_V1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "LIVING_MIND.md",
+        "docs/HERMES_PSYCHE_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests/test_intake.py",
+        "foundationctl",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "8ba6ff3d779b619a9b6ef02804e2a593e4d9736001e58561688529615696957c",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0020",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "docs/HERMES_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md",
+        "experiments/lm_core/command_center/README.md",
+        "experiments/lm_core/tests/test_intake.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "AGENT.md",
+        "AXIOM_ALLOWLIST.txt",
+        "LIVING_MIND.md",
+        "ci/check.sh",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/formalization",
+        "experiments/lm_core/reconciliation/formal_map",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "generated",
+        "program/events",
+        "program/living_mind",
+        "tests"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "a18e321d93d78d628abd42a40cac989b9d15fcad0264f0f261bace689d630c5c",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0021",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "experiments/lm_core/command_center/PHASE3_EXECUTION_SCHEDULING_CONTRACT_2026-08-10.md",
+        "experiments/lm_core/command_center/README.md",
+        "experiments/lm_core/command_center/trusted_executor.py",
+        "experiments/lm_core/formalization/formal_candidate_checker.py",
+        "experiments/lm_core/tests/test_formal_candidate.py",
+        "experiments/lm_core/tests/test_trusted_executor.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/formal_candidates.json",
+        "program/living_mind/formal_candidates.schema.json",
+        "program/living_mind/work_registry.json",
+        "program/living_mind/work_registry.schema.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "AGENT.md",
+        "LIVING_MIND.md",
+        "docs/HERMES_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "program/living_mind",
+        "tests"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "99943192d90dc0e7310d859fca58bbbc31ca6e876a3418119d4b9af139653507",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0023",
+      "write_scope": [
+        "LIVING_MIND.md",
+        "docs/HERMES_FOUNDATION_RESEARCH_COLLECTIVE_DESIGN_2026-08-10.md",
+        "experiments/lm_core/command_center/EXTERNAL_WORKER_OS_BOUNDARY_V1.md",
+        "experiments/lm_core/command_center/README.md",
+        "experiments/lm_core/command_center/external_worker_boundary.py",
+        "experiments/lm_core/tests/test_external_worker_boundary.py",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "4a942047210c0df66f69426633f1face9313089ca94575f9374fc172ae23375c",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0033",
+      "write_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "concurrency_group": "experiment",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0035"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "blocked",
+      "read_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_BUILD_CONTRACT_V1_2.md",
+        "experiments/lm_core/protocols/NURSERY_GROWTH_GATE_V1.md",
+        "program/architecture/living_mind.json",
+        "program/living_mind/evidence.json",
+        "program/living_mind/work_registry.json",
+        "LIVING_MIND.md"
+      ],
+      "resource_class": "design",
+      "resource_limits": [
+        {
+          "limit": 3,
+          "resource": "concurrency_group:experiment",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 4,
+          "resource": "resource_class:design",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "f53f8210afa18d88ef998a77bb3ab86100bb0d4430e8a8b999c8b3a143438567",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0036",
+      "write_scope": [
+        "experiments/lm_core/protocols/CANONICAL_LIVING_MIND_ORGANISM_TIMING_AMENDMENT_V1_3.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "ready",
+      "read_scope": [
+        "experiments/lm_core/command_center/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1.md",
+        "experiments/lm_core/command_center/requirements-mcp.lock",
+        "experiments/lm_core/command_center/requirements-mcp.txt",
+        "experiments/lm_core/command_center/trusted_launcher.py",
+        "experiments/lm_core/command_center/mcp_server.py",
+        "experiments/lm_core/command_center/trusted_claude_launcher.py",
+        "experiments/lm_core/reviews/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1_REVIEW_2026-08-12.md",
+        "program/events/20260812T045348Z-LM-CORE-RIG-referee-fa7aa1f39280.json",
+        "program/events/20260812T045942Z-LM-CORE-RIG-decision-411ec6ee07ce.json",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "design",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 4,
+          "resource": "resource_class:design",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "a83fd1cebda9a4cc7fdf0951ed974d249df6d299e04cb4377af4cfa95f3342db",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0038",
+      "write_scope": [
+        "experiments/lm_core/command_center/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1_1.md",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022",
+        "LMWORK-0038"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/command_center/MCP_RUNTIME_CUSTODY_INSTALL_CONTRACT_V1_1.md",
+        "experiments/lm_core/command_center/requirements-mcp.lock",
+        "experiments/lm_core/command_center/requirements-mcp.txt",
+        "experiments/lm_core/command_center/trusted_launcher.py",
+        "experiments/lm_core/command_center/mcp_server.py",
+        "experiments/lm_core/command_center/trusted_claude_launcher.py",
+        "experiments/lm_core/command_center",
+        "program/living_mind/work_registry.json"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "448d209499c31bfdb4cd6232bef121c97f861c30d1e3859503185518411ff67b",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0039",
+      "write_scope": [
+        "experiments/lm_core/command_center",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0001",
+        "LMWORK-0009",
+        "LMWORK-0022",
+        "LMWORK-0039"
+      ],
+      "packet_id": "LM-CORE-RIG",
+      "queue_state": "paused",
+      "read_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/events/20260812T045348Z-LM-CORE-RIG-referee-fa7aa1f39280.json",
+        "program/events/20260812T045942Z-LM-CORE-RIG-decision-411ec6ee07ce.json",
+        "program/events/20260812T060948Z-LM-CORE-RIG-decision-8ab69208aa98.json",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "resource_limits": [
+        {
+          "limit": 1,
+          "resource": "concurrency_group:infrastructure",
+          "unit": "parallel_claims"
+        },
+        {
+          "limit": 1,
+          "resource": "resource_class:infrastructure",
+          "unit": "parallel_claims"
+        }
+      ],
+      "row_sha256": "09bdb121ced9356cb297da8fa3dbcfe2a3d50b9e1bfc8bf2c98357d3574aa0c4",
+      "terminal_at_activation": false,
+      "work_id": "LMWORK-0040",
+      "write_scope": [
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py",
+        "ci/check.sh",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    }
+  ],
+  "introduction_policy": {
+    "certificate_contains_self_commit": false,
+    "derive_introduction_from_git": true,
+    "parent_must_equal_pre_activation_head": true,
+    "parent_tree_must_equal_pre_activation_tree": true,
+    "reintroduction_allowed": false,
+    "required_introduction_count": 1,
+    "required_parent_count": 1
+  },
+  "new_registration_mode": "v2_only",
+  "object_sha256": "cd539bca7d6e39f9a5882c8b11cc0fe3aaf2c32bbcffb056039405ab496247c4",
+  "object_type": "work_activation",
+  "ordinary_operation_policy": {
+    "ambiguity_outcome": "FORENSIC_REQUIRED",
+    "authority_inputs": [
+      "work_activation.json",
+      "bound_schemas",
+      "work_objects",
+      "intersecting_frozen_grandfathers"
+    ],
+    "forbidden_dependencies": [
+      "program/events",
+      "program/living_mind/work_registry.json",
+      "generated_views",
+      "global_reservations",
+      "shared_bus",
+      "surviving_session"
+    ],
+    "validator_scope": "affected_closure_only"
+  },
+  "pre_activation_head": "037fd14fae8c6e8782d38bd0dd84efc9e2f1f236",
+  "pre_activation_tree": "fd9d16e48bddb86d93bec3f2326c15baba4b5ddb",
+  "prepublication_commit": "037fd14fae8c6e8782d38bd0dd84efc9e2f1f236",
+  "prepublication_tree": "fd9d16e48bddb86d93bec3f2326c15baba4b5ddb",
+  "roots": {
+    "compatibility_projection_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 20,
+      "sha256": "36bc06586281d456c975d38cee2af2d2a711a583338cfc756ff0c5588f66e3fe"
+    },
+    "legacy_event_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 1078,
+      "sha256": "a48d132bc37a134e5abdb73ecad18cac36f324e0c8a38ce28f44e77daa4700d1"
+    },
+    "legacy_registry_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 77,
+      "sha256": "ca99eb85eadccb98045a0590547666e21f6eb5aff2fcfe5d3ee569e6f0295ccb"
+    },
+    "object_store_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "schema_root": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 8,
+      "sha256": "eda99f2680f56463cc67448ba00d57b1b7deae030d8df97f65c4ac74494621b8"
+    }
+  },
+  "schema_version": 2,
+  "state": "active"
+}
