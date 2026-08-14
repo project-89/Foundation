@@ -39,51 +39,104 @@ export PYTHONDONTWRITEBYTECODE=1
 echo "== Runtime: cert Python =="
 "$CERT_PYTHON" -c 'import sys,numpy,scipy; print(sys.executable, "python="+sys.version.split()[0], "numpy="+numpy.__version__, "scipy="+scipy.__version__)'
 
+MEASURE_GATE="experiments/lm_core/reconciliation/control_plane_measurement/measure_gate.py"
+TELEMETRY_ENABLED=1
+TELEMETRY_SEQUENCE=0
+TELEMETRY_LABELS=()
+if [[ -t 1 || -t 2 ]]; then
+  TELEMETRY_ENABLED=0
+else
+  if [[ -n "${FOUNDATION_TELEMETRY_OUTPUT_DIR:-}" ]]; then
+    TELEMETRY_OUTPUT_DIR="$FOUNDATION_TELEMETRY_OUTPUT_DIR"
+    [[ -d "$TELEMETRY_OUTPUT_DIR" && ! -L "$TELEMETRY_OUTPUT_DIR" ]] \
+      || { echo "FAIL: FOUNDATION_TELEMETRY_OUTPUT_DIR must be a pre-created directory" >&2; exit 1; }
+  else
+    TELEMETRY_OUTPUT_DIR="$(mktemp -d "/tmp/foundation-telemetry.XXXXXX")"
+  fi
+fi
+
+run_gate() {
+  local label="$1" gate_status
+  shift
+  if [[ "$TELEMETRY_ENABLED" -eq 0 ]]; then
+    "$@" || { gate_status=$?; return "$gate_status"; }
+    return 0
+  fi
+  TELEMETRY_LABELS+=("$label")
+  "$CERT_PYTHON" -I -S "$MEASURE_GATE" \
+    --label "$label" \
+    --output-dir "$TELEMETRY_OUTPUT_DIR" \
+    --repo "$PWD" \
+    --sequence "$TELEMETRY_SEQUENCE" \
+    --require-clean-repository \
+    -- "$@" \
+    || { gate_status=$?; return "$gate_status"; }
+  TELEMETRY_SEQUENCE=$((TELEMETRY_SEQUENCE + 1))
+  return 0
+}
+
 echo "== Gate 0: lake build (the compiler is the source of truth) =="
-lake build
+run_gate lean-build lake build
 
 echo "== Gate 1/2/3: gen_views axiom gate (no undeclared sorry; basis ⊆ allowlist; proven is real) =="
 # Interpreted run — no native mathlib compile needed. Regenerates generated/registry.yaml and
 # EXITS NON-ZERO if any `proven` node has a sorry or an off-allowlist axiom.
-lake env lean --run Tools/GenViews.lean
+run_gate genviews-axiom lake env lean --run Tools/GenViews.lean
 
 echo "== Gate 3.5: research-program graph + provider coordination CLI =="
-./foundationctl check --strict
-./foundationctl render --check
-"$CERT_PYTHON" experiments/lm_core/render_status.py --check
-"$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl*.py'
-"$CERT_PYTHON" -m unittest discover -s experiments/lm_core/tests -p 'test_*.py'
+run_gate program-strict ./foundationctl check --strict
+run_gate program-views ./foundationctl render --check
+run_gate living-mind-status "$CERT_PYTHON" experiments/lm_core/render_status.py --check
+run_gate foundation-tests "$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl*.py'
+run_gate living-mind-tests "$CERT_PYTHON" -m unittest discover -s experiments/lm_core/tests -p 'test_*.py'
 
 echo "== Gate 3.6: quarantined N2 strict-minimum instrument regressions =="
 # This is a schema-v1 self-test, not C9 feasibility evidence. Its three executable
 # countermodels intentionally PASS when they reproduce a saddle, gauge null, and
 # false sampled-chord barrier; exit zero must never be counted as a positive basin.
-"$CERT_PYTHON" certs/n2_strict_minima/test_checker.py
+run_gate n2-regressions "$CERT_PYTHON" certs/n2_strict_minima/test_checker.py
 
 echo "== Gate 7: generated/ is a pure function of the build + program records =="
-git diff --exit-code \
-  generated/registry.yaml \
-  generated/program_status.md \
-  generated/program_graph.json \
-  generated/living_mind_status.md \
-  generated/living_mind_inventory.json \
-  experiments/lm_core/STATUS.md \
-  || { echo "FAIL: generated views are stale — run gen_views and './foundationctl render', then commit"; exit 1; }
+if run_gate generated-diff git diff --exit-code \
+    generated/registry.yaml \
+    generated/program_status.md \
+    generated/program_graph.json \
+    generated/living_mind_status.md \
+    generated/living_mind_inventory.json \
+    experiments/lm_core/STATUS.md
+then
+  :
+else
+  gate_status=$?
+  echo "FAIL: generated views are stale — run gen_views and './foundationctl render', then commit"
+  exit "$gate_status"
+fi
 
 echo "== Gate 4: numeric/empirical certs (standalone; no engine dependency) =="
-"$CERT_PYTHON" certs/R0_value/r0_cert.py
-"$CERT_PYTHON" certs/clr_repulsion/repel_cert.py
-"$CERT_PYTHON" certs/alpha_readout/alpha_cert.py
-"$CERT_PYTHON" certs/noise_band/noise_band_cert.py
-"$CERT_PYTHON" certs/bessel_ratios/bessel_ratios_cert.py
-"$CERT_PYTHON" certs/lt03_decalibration/decalibration_cert.py
-"$CERT_PYTHON" certs/annealed_extinction/annealed_extinction_cert.py
-"$CERT_PYTHON" certs/binding_verdict/verdict_record_cert.py
+run_gate cert-r0-value "$CERT_PYTHON" certs/R0_value/r0_cert.py
+run_gate cert-clr-repulsion "$CERT_PYTHON" certs/clr_repulsion/repel_cert.py
+run_gate cert-alpha-readout "$CERT_PYTHON" certs/alpha_readout/alpha_cert.py
+run_gate cert-noise-band "$CERT_PYTHON" certs/noise_band/noise_band_cert.py
+run_gate cert-bessel-ratios "$CERT_PYTHON" certs/bessel_ratios/bessel_ratios_cert.py
+run_gate cert-lt03-decalibration "$CERT_PYTHON" certs/lt03_decalibration/decalibration_cert.py
+run_gate cert-annealed-extinction "$CERT_PYTHON" certs/annealed_extinction/annealed_extinction_cert.py
+run_gate cert-binding-verdict "$CERT_PYTHON" certs/binding_verdict/verdict_record_cert.py
 # Edge-arc measured layer (EMPIRICAL, cert-enforced). The instrument cert re-runs the frozen G2
 # bidirectional calibration battery (~10s, well under the ~60s budget); heavy Edge-Law runs stay
 # OUT (langevin_estimator 187s remains unwired — t5 heavy-run policy precedent).
-"$CERT_PYTHON" certs/edge_memory_instrument/instrument_cert.py
-"$CERT_PYTHON" certs/edge_verdicts/verdict_record_cert.py
+run_gate cert-edge-memory-instrument "$CERT_PYTHON" certs/edge_memory_instrument/instrument_cert.py
+run_gate cert-edge-verdicts "$CERT_PYTHON" certs/edge_verdicts/verdict_record_cert.py
+
+if [[ "$TELEMETRY_ENABLED" -eq 1 ]]; then
+  verify_args=()
+  for label in "${TELEMETRY_LABELS[@]}"; do
+    verify_args+=(--expected-label "$label")
+  done
+  "$CERT_PYTHON" -I -S "$MEASURE_GATE" verify-run \
+    --output-dir "$TELEMETRY_OUTPUT_DIR" \
+    --repo "$PWD" \
+    "${verify_args[@]}"
+fi
 
 echo ""
 echo "ALL GATES PASS ✓"

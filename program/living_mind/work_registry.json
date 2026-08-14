@@ -6461,7 +6461,7 @@
       "priority": "P0",
       "protocol_evidence_id": "not_applicable",
       "question_key": "CONTROL:FOUNDATION:GATE_TEST_TELEMETRY_AND_HEARTBEAT:V1",
-      "queue_state": "ready",
+      "queue_state": "blocked",
       "read_scope": [
         ".github/workflows/foundation-ci.yml",
         "Tools/GenViews.lean",
@@ -6499,6 +6499,88 @@
         "experiments/lm_core/reconciliation/control_plane_measurement/measure_foundation_tests.py",
         "experiments/lm_core/reconciliation/control_plane_measurement/measure_gate.py",
         "experiments/lm_core/reconciliation/control_plane_measurement/sitecustomize.py",
+        "experiments/lm_core/tests/test_control_plane_measurement.py",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
+    },
+    {
+      "allowed_claims": [
+        "Repair only the fail-closed run-settlement logic for the frozen, creditless LMWORK-0056 telemetry candidate at commit 7c48073281a57713272c51b3a9a12211ad00423c and tree 34b07ccab13c9514d00eb0a1e1ed6493a08830c5, now terminally blocked on exact adjudication lineage ca4acd7c2c3a6ce9368b5a137767a0c7bd1f04c2 and tree b8ac5d479f35df12e4b24165b1f1479f99572f98. The final child run is already complete and green across all 19 exact gates; this successor may classify and verify its explicitly recorded lower bounds but may not rerun a measured child.",
+        "Replace the mistaken observer-self-test-only exception with one exact gate-labelled lower-bound validator. It must accept only the reason vocabularies prospectively frozen by this row, require positive integral reason and test-binding counts with identical totals, reject missing Python attaches, reconstruct every receipt histogram from its parsed bound event transcript, and for Foundation and Living Mind test gates reconcile SHA-256(test-id) bindings exactly with the discovered per-test reports plus only the transcript-proved reserved __unattributed__ suite bucket.",
+        "On a byte-for-byte private copy of the frozen 40-file telemetry vault, run only the repaired verify-run settlement against a clean detached worktree at the measured candidate commit. The resulting out-of-repository summary remains diagnostic and creditless; it may bind the green child outcomes, exact test manifests and timings, repository identity, explicit accounting lower bounds, and immutable receipt hashes, but grants no validation, science, integration, promotion, or capability credit."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0052"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "Do not rerun ci/check.sh, Lake, GenViews, Foundation tests, Living Mind tests, N2, or numeric certificates. Do not edit, append to, chmod, rename, or create run-summary.json inside /tmp/lmwork-0056-final-telemetry.40oVLg; replay operates on a separately created private copy whose pre-summary 40-file manifest is first proved identical.",
+        "Do not change run_gate, stream relay, heartbeat, signal, timeout, cleanup, RSS sampling, subprocess hooks, sitecustomize, per-test timing, child argv, gate order, test selection, ci/check.sh, foundationctl, a validator predicate, schema, policy, fixture, generated authority meaning, or packet scope. The measured observer and all child-facing behavior must remain byte-identical to commit 7c48073281a57713272c51b3a9a12211ad00423c.",
+        "Do not approve arbitrary unknowns. An absent, empty, malformed, negative, boolean, unbound, unrecognized, cross-gate, unreconciled unattributed, or histogram-mismatched reason is FATAL. For a test gate, the only binding not derived from a discovered test ID is SHA-256(__unattributed__), and it is permitted only for transcript-derived opaque_cwd_not_inspected suite setup or teardown. Any missing expected Python attach, event parse/read error, observer failure marker, invalid instrumentation flag, receipt/event census drift, event-transcript digest drift, non-green child, repository drift, test failure, or Foundation manifest drift remains FATAL.",
+        "Do not erase or reinterpret LMWORK-0056's failed final verifier exit. Preserve its source, all three run scars, work-bound FATAL review, and blocked adjudication. This successor is a new repair identity; it may not mark LMWORK-0056 complete or rewrite its history.",
+        "Do not mutate program/packets/LM-CORE-RIG.json, register or implement LMWORK-0057 or LMWORK-0058, weaken the complete forensic gate, claim a speedup from replay, or grant theorem, experiment, evidence, independent-validation, integration, capability, packet, promotion, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Bind exact LMWORK-0056 authority: submission 20260814T061737Z-LM-CORE-RIG-decision-71b5452e0ed6, content SHA-256 71b5452e0ed60ae27271b66afee5ad8af14066f73789416c8e33dd83d6c4181f, introduced at 49b118085e93f0db83dd1ee45a67b4f35a22a05b; report experiments/lm_core/reviews/LMWORK_0056_GATE_TEST_TELEMETRY_SOFTWARE_REVIEW_2026-08-14.md at commit 25e3c825fb295e6f225b9ad76d55ee41375a7d6d/tree cfcb6188c2ba95d3699c61402d6b1db22cebc0f9, blob 3edaf83e4f7022205a0802738c8b58fd9576ebfe, 18,666 bytes, SHA-256 5f47b2ba255aec2aa95da6b160e634175e431327c98cf5f8a65630854ee389ad; FATAL event 20260814T063207Z-LM-CORE-RIG-referee-06a285ce5bdc, content SHA-256 06a285ce5bdc943aea9093e55dc41a2d8fe220c627a4fd3a7f48bafee584212d, file SHA-256 df649224e79957688dee55faa21b6d6a306d1e0f4a2e54d75e48f4f3fc8e60fa, introduced at beed64b16627ab812703cd4d8514d21b8b1035a9; blocked adjudication 20260814T063605Z-LM-CORE-RIG-decision-f8fa10a6b033, content SHA-256 f8fa10a6b033489c41578c07f44799e5d127ef4a188ca143207ae9bb2e4a8f4e, file SHA-256 c5a59575faf3e22003a46f0ef030eec73241c4a1755f3fa8fc6534fcb6dc03b2, introduced at 72a8a3c9d480ef9d495fd20e364117d766b1d52b; and terminal handoff 20260814T063655Z-LM-CORE-RIG-handoff-ae6d5ea43bd7, content SHA-256 ae6d5ea43bd76c62a87396be73d279a62553edca18bc82662b57e5870d0b5fdf, file SHA-256 9b43480163c51ed67023eced8c63261861504fe3f817249afa1d8906cd9bc669, introduced at ca4acd7c2c3a6ce9368b5a137767a0c7bd1f04c2/tree b8ac5d479f35df12e4b24165b1f1479f99572f98. Registration authority must contain this exact terminal lineage as an ancestor and LMWORK-0056 must be blocked.",
+        "Recompute all three original mode-0700 regular-file-only vaults before and after work with the review's exact relative-name-ordered shasum serialization: /tmp/lmwork-0056-full-telemetry.ElsQ19 has 2 files, 2,060,320 bytes, manifest SHA-256 cbab76abc551300dd56d1381cf50ed4d35bc69f019e2008f579a868a83a94c8c; /tmp/lmwork-0056-retry-telemetry.w5ZEYc has 8 files, 1,968,870 bytes, manifest SHA-256 4edd07b3d239c1f00e869692c081857e4450ae9fef65c947373ed42cb4b8c461; /tmp/lmwork-0056-final-telemetry.40oVLg has 40 files, 86,820,141 bytes, manifest SHA-256 dedb35728ed3fbc07698cce574dd438d90fd12f4a97e894d21a79093345d526d, foundation-tests.json SHA-256 c6a6f26a7a4e2436731eafc5c892103b9ea031eed0df83a65d7ac7bc9d6d41ce, living-mind-tests.json SHA-256 7b8af6dcceedf99200b9117d17eda060aea2ab74d01935223dd2cf4599dac999, and no run-summary.json. Do not add, remove, rename, chmod, or write a byte in any original vault.",
+        "Add focused verify-run controls that fail on every extra reason, gate/reason mismatch, reason-total mismatch, test-binding mismatch, unknown or undiscovered test digest, unauthorized __unattributed__ reason, missing Python attach, event filename/digest/count mismatch, receipt or report mutation, non-green child, dirty or wrong candidate, duplicate summary, and original-vault mutation. Preserve the existing observer controls unchanged and keep all new fixtures synthetic and fast.",
+        "Copy the frozen vault to a fresh external 0700 directory, prove its pre-summary manifest, and run only the repaired verifier with the exact 19-label census against a clean detached 7c48073281a57713272c51b3a9a12211ad00423c candidate. Require a summary binding 19 receipts, both reports, the candidate commit/tree, and per-gate explicit-lower-bound acceptance details; then prove the original vault manifest remains unchanged.",
+        "Prove the candidate diff touches only measure_gate.py verifier settlement code, focused verifier tests, the work registry, and append-only events; no measured-child path changes. Submit the exact source-and-test repair to a genuinely fresh software referee and a distinct adjudicator. Completion remains creditless instrumentation repair only."
+      ],
+      "id": "LMWORK-0059",
+      "packet_id": "LM-CORE-RIG",
+      "primary_target_slot": "LMADAPTER-WIRE",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:FOUNDATION:TELEMETRY_EXPLICIT_LOWER_BOUND_REPLAY_REPAIR:V1",
+      "queue_state": "complete",
+      "read_scope": [
+        "ci/check.sh",
+        "experiments/lm_core/reconciliation/CONTROL_PLANE_INVARIANT_COST_AUDIT_2026-08-13.md",
+        "experiments/lm_core/reconciliation/control_plane_cost_baseline.json",
+        "experiments/lm_core/reconciliation/control_plane_measurement/foundation_measure_hooks.py",
+        "experiments/lm_core/reconciliation/control_plane_measurement/measure_foundation_tests.py",
+        "experiments/lm_core/reconciliation/control_plane_measurement/measure_gate.py",
+        "experiments/lm_core/reconciliation/control_plane_measurement/sitecustomize.py",
+        "experiments/lm_core/reviews/LMWORK_0056_GATE_TEST_TELEMETRY_SOFTWARE_REVIEW_2026-08-14.md",
+        "experiments/lm_core/tests/test_control_plane_measurement.py",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "Exact LMWORK-0056 authority is absent or drifts: submission/content/introduction 20260814T061737Z-LM-CORE-RIG-decision-71b5452e0ed6 / 71b5452e0ed60ae27271b66afee5ad8af14066f73789416c8e33dd83d6c4181f / 49b118085e93f0db83dd1ee45a67b4f35a22a05b; 18,666-byte report SHA-256 5f47b2ba255aec2aa95da6b160e634175e431327c98cf5f8a65630854ee389ad at 25e3c825fb295e6f225b9ad76d55ee41375a7d6d; FATAL event/content/introduction 20260814T063207Z-LM-CORE-RIG-referee-06a285ce5bdc / 06a285ce5bdc943aea9093e55dc41a2d8fe220c627a4fd3a7f48bafee584212d / beed64b16627ab812703cd4d8514d21b8b1035a9; blocked decision/content/introduction 20260814T063605Z-LM-CORE-RIG-decision-f8fa10a6b033 / f8fa10a6b033489c41578c07f44799e5d127ef4a188ca143207ae9bb2e4a8f4e / 72a8a3c9d480ef9d495fd20e364117d766b1d52b; or terminal ca4acd7c2c3a6ce9368b5a137767a0c7bd1f04c2/tree b8ac5d479f35df12e4b24165b1f1479f99572f98 is not an ancestor, LMWORK-0056 is not blocked, or measured 7c480732/tree 34b07cca cannot be reconstructed.",
+        "Any original vault is absent, mutable, not mode 0700 with only regular files, or differs in file count, bytes, or canonical manifest: ENOSPC 2 / 2,060,320 / cbab76abc551300dd56d1381cf50ed4d35bc69f019e2008f579a868a83a94c8c; projection-stale 8 / 1,968,870 / 4edd07b3d239c1f00e869692c081857e4450ae9fef65c947373ed42cb4b8c461; final 40 / 86,820,141 / dedb35728ed3fbc07698cce574dd438d90fd12f4a97e894d21a79093345d526d; or the final original gains run-summary.json.",
+        "Repair requires any change to measured-child execution or instrumentation, foundation_measure_hooks.py, measure_foundation_tests.py, sitecustomize.py, ci/check.sh, foundationctl, existing test assertions, packet scope, generated authority, policy, schema, Lean, science, or a path outside exact write scope.",
+        "The validator cannot derive every accepted reason total and binding total exactly from the bound receipt/event transcript and, for test gates, the exact discovered timing report; accepts a reason outside its exact gate vocabulary; accepts a missing attach or malformed count; relies on hard-coded volatile process counts instead of exact internal equality; or reports global accounting complete when any explicit lower bound remains.",
+        "Any frozen child outcome, 19-label order, receipt/event census, transcript digest, candidate identity, tracked-byte identity, Foundation 191-test manifest, Living Mind 314-test report, timing accounting, or generated-file identity is non-green; replay requires invoking a measured child; or the repaired verifier cannot settle a byte-copy without touching the original vault.",
+        "Focused positive and adversarial verifier tests, strict validation, byte-current views, exact-scope proof, fresh FATAL-capable software review, or distinct adjudication fails."
+      ],
+      "target_slots": [
+        "LMADAPTER-WIRE"
+      ],
+      "title": "Repair telemetry lower-bound settlement and replay the frozen green child receipts",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "experiments/lm_core/reconciliation/control_plane_measurement/measure_gate.py",
         "experiments/lm_core/tests/test_control_plane_measurement.py",
         "program/events",
         "program/living_mind/work_registry.json"
