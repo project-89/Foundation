@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T07:56:49.707336Z",
+  "branch": "codex/lmwork-0059-referee-2026-08-14",
+  "commit": "27802a218687fdac17269c88136432c7585a487f",
+  "content_sha256": "9900192e169077daacf4b34fef88a168dbd2fbb4a28791e909a8faf2a131a129",
+  "id": "20260814T075649Z-LM-CORE-RIG-handoff-9900192e1690",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct adjudicator may bind PASS event 20260814T075629Z-LM-CORE-RIG-referee-41c726603176 and decide LMWORK-0059 creditlessly; do not rerun the measured children."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T074638Z-fresh-lm-core-software-referee-b9aeeb85",
+    "status": "complete",
+    "summary": "Fresh work-bound software PASS recorded for LMWORK-0059: exact verifier/test repair independently settles the frozen 19-gate receipt copy with 11 exact and 8 explicit lower-bound gates, global accounting incomplete, original scars unchanged, and no measured child rerun.",
+    "validation": [
+      "py_compile PASS; focused telemetry 32/32 PASS in 27.496s; independent verifier-only replay PASS with normalized summary SHA-256 577b0334e022900d22b3b44f755de42d05108c37f01e89c86fb38fa4f4c285bf; original three vault manifests unchanged before/after; strict PASS 30/19/1010/18/320; exact two-file scope; zero measured children invoked"
+    ]
+  },
+  "schema_version": 1
+}
