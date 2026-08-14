@@ -305,7 +305,16 @@ class WorkObjectV2Tests(unittest.TestCase):
         })
         context = {
             "living_mind_work_registry": {
-                "work_items": [{"id": "LMWORK-0062", "queue_state": "complete"}]
+                "work_items": [
+                    {
+                        "id": "LMWORK-0062", "question_key": "CONTROL:0062",
+                        "queue_state": "complete",
+                    },
+                    {
+                        "id": "LMWORK-HIST", "question_key": "CONTROL:HISTORICAL",
+                        "queue_state": "complete",
+                    },
+                ]
             },
             "events": {
                 submission["id"]: submission, review["id"]: review, decision["id"]: decision,
@@ -336,6 +345,9 @@ class WorkObjectV2Tests(unittest.TestCase):
                 "id": "fresh-integrator-session", "actor": "codex-sol",
                 "base_commit": head,
             }
+            historical_reservations = [{
+                "work_id": "LMWORK-HIST", "question_key": "CONTROL:HISTORICAL",
+            }]
 
             def fake_git(*arguments: str, **_kwargs: object) -> str:
                 if arguments == ("rev-parse", "HEAD"):
@@ -371,7 +383,10 @@ class WorkObjectV2Tests(unittest.TestCase):
                 mock.patch.object(CTL, "authorize_session", return_value=(home / "session", session)),
                 mock.patch.object(CTL, "active_sessions", return_value=[session]),
                 mock.patch.object(CTL, "active_work_claims", return_value=[]),
-                mock.patch.object(CTL, "submitted_work_reservations", return_value=[]),
+                mock.patch.object(
+                    CTL, "submitted_work_reservations",
+                    return_value=historical_reservations,
+                ),
                 mock.patch.object(CTL, "read_v2_activity_records", return_value=[]),
                 mock.patch.object(CTL, "validated_living_mind_command_context", return_value=context),
                 mock.patch.object(
@@ -411,6 +426,14 @@ class WorkObjectV2Tests(unittest.TestCase):
                     )
                 activation.unlink()
                 event_paths[0].unlink()
+                context["living_mind_work_registry"]["work_items"][1]["queue_state"] = "ready"
+                with self.assertRaisesRegex(CTL.ProgramError, "effective active work"):
+                    CTL.cmd_lm_work_cutover_activate(
+                        SimpleNamespace(
+                            session=session["id"], idempotency_key="effective-reservation"
+                        )
+                    )
+                context["living_mind_work_registry"]["work_items"][1]["queue_state"] = "complete"
                 with mock.patch.object(
                     CTL, "activation_lifecycle",
                     side_effect=CTL.ProgramError("tampered lifecycle"),

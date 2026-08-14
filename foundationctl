@@ -14909,8 +14909,14 @@ def cmd_lm_work_cutover_activate(args: argparse.Namespace) -> int:
         active = active_sessions(home)
         if [row.get("id") for row in active] != [session["id"]]:
             raise ProgramError("activation boundary requires exactly the fresh integrator session")
-        if active_work_claims(home) or submitted_work_reservations(home):
-            raise ProgramError("activation boundary requires no active claims or reservations")
+        context = validated_living_mind_command_context()
+        effective_active = effective_active_work_ids(
+            context["living_mind_work_registry"],
+            active_work_claims(home),
+            submitted_work_reservations(home),
+        )
+        if effective_active:
+            raise ProgramError(f"activation boundary has effective active work: {effective_active}")
         if read_v2_activity_records():
             raise ProgramError("activation boundary requires no surviving v2 activity")
         operations = home / "operations"
@@ -14919,7 +14925,6 @@ def cmd_lm_work_cutover_activate(args: argparse.Namespace) -> int:
         ):
             raise ProgramError("activation boundary requires no running operation journal")
 
-        context = validated_living_mind_command_context()
         lifecycle = activation_lifecycle(context, head)
         binding_paths = {
             "registry": "program/living_mind/work_registry.json",
