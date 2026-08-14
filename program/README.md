@@ -251,6 +251,47 @@ that intersection `FORENSIC_REQUIRED`. Full legacy-plus-v2 replay remains an
 activation, release/promotion, recovery, authority-core-change, manual-dispatch,
 and forensic-expansion gate—not an ordinary publication tax.
 
+The authority pipeline is deliberately small:
+
+```text
+WorkSpec -> Candidate -> Review -> [RunReceipt -> result Review] -> Decision
+```
+
+The bracketed scientific-execution segment is omitted only when the WorkSpec
+does not require it. Software Review and a distinct creditless Decision remain
+mandatory for ordinary engineering. `under_review`, `claimed`, and `running`
+are display/activity overlays, never stages.
+
+Every retained mechanism and test must defend one of these eight invariants;
+otherwise it is redundant and should be removed by a separately registered
+subtraction task.
+
+| ID | Authority invariant | Cheapest retained enforcement |
+|---|---|---|
+| I1 | Canonical identity | closed schemas, digest/path agreement, prepublication commit/tree |
+| I2 | Atomic publication | no-follow same-directory temporary, atomic no-replace link, `nlink=1` |
+| I3 | Causal custody | typed WorkSpec/Candidate/Review/RunReceipt/Decision role and ancestry matrix |
+| I4 | Deterministic stage | pure DAG projection; incomparable heads are a blocker, never a clock winner |
+| I5 | Non-authority overlays | messages and activity are parsed separately and never enter stage derivation |
+| I6 | Cutover isolation | immutable activation certificate plus bounded grandfather compatibility |
+| I7 | Mutation locality | one-path mutation census; legacy and generated roots remain unchanged |
+| I8 | Fail-closed boundary | affected-closure validation; ambiguity becomes `FORENSIC_REQUIRED` |
+
+The focused `test_work_objects.py` corpus maps canonical/schema/activation
+identity attacks to I1/I6, publication attacks to I2/I7, role/transplant and
+stage-table attacks to I3/I4, message/activity attacks to I5, and malformed or
+ambiguous closure attacks to I8. The focused `test_work_slots.py` corpus maps
+deterministic inventory/projection tests to I4 and every invalid dependency,
+conflict, limit, target, or readiness input to I8. Review records the exact
+test-name-to-invariant ledger; no second framework is created.
+
+Projection settlement occurs only at submission and final
+activation/convergence boundaries. Activation performs exactly one terminal
+replay (`ci/check.sh`, `ci/negative_test.sh`, `ci/rung_negative_test.sh`) and
+never retries a failure automatically. The MCP server remains untouched by
+this cutover; readiness is `FOUNDATIONCTL_READY / MCP_PENDING` until a bounded,
+separately reviewed thin-adapter successor lands.
+
 ## Mechanical enforcement
 
 `bash ci/check.sh` runs Lean, the axiom/rung gates, generated-purity checks,
