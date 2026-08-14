@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T18:05:35.539022Z",
+  "branch": "codex/lmwork-0062-coordinator-final-2026-08-14",
+  "commit": "ac8e17220bb6244f201fe034279012d7ed6936be",
+  "content_sha256": "afd18a9885a7f8a6b1e6aaaf3990522e0439eed55b0a23fd9aeb3e62a72172a3",
+  "id": "20260814T180535Z-LM-CORE-RIG-handoff-afd18a9885a7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260814T180525Z-LM-CORE-RIG-decision-47cbb723bb9c.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit submission registry/event/handoff atomically, then settle formal map and disposable projections exactly once under a fresh standing integrator."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T180352Z-codex-sol-40f994fa",
+    "status": "complete",
+    "summary": "Submitted inactive LMWORK-0062 complete through foundationctl. Submission event 20260814T180525Z-LM-CORE-RIG-decision-47cbb723bb9c binds exact authority ac8e17220bb6244f201fe034279012d7ed6936be / tree 3c497d6dfe629e69a7f887ae758c7af74a87419c and context 2511722c1a68a07b0d8a991a162900400f3863868bee0c9e338bfe920cabcf8a. Credit=false; activation remains absent. No review, adjudication, dependent activation, broad suite, build, or generated projection settlement occurred.",
+    "validation": [
+      "foundationctl lm-release --status complete: PASS; activation absent; claim closed."
+    ]
+  },
+  "schema_version": 1
+}

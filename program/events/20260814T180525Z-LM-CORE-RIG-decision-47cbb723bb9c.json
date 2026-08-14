@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T18:05:25.848094Z",
+  "branch": "codex/lmwork-0062-coordinator-final-2026-08-14",
+  "commit": "ac8e17220bb6244f201fe034279012d7ed6936be",
+  "content_sha256": "47cbb723bb9ccee09ee3505dfeb068b5d7ff8a0c9e82cec475cea60e563b0c8f",
+  "id": "20260814T180525Z-LM-CORE-RIG-decision-47cbb723bb9c",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "ac8e17220bb6244f201fe034279012d7ed6936be",
+    "claim_id": "20260814T180500Z-LMWORK-0062-b23ccad8",
+    "context_sha256": "2511722c1a68a07b0d8a991a162900400f3863868bee0c9e338bfe920cabcf8a",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmw0062-submit-worker-20260814",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260814T180352Z-codex-sol-40f994fa",
+    "summary": "Submit inactive LMWORK-0062 from exact committed coordinator tip ac8e17220bb6244f201fe034279012d7ed6936be / tree 3c497d6dfe629e69a7f887ae758c7af74a87419c, preserving source candidate 3f96443e824f718bfedb0db8f915288937aeecfc / tree 4f4012180dfd460756f5d1c0b3bea0be1c04bed9 and registered row SHA-256 6501ef013cfde53de8ca18ac320b8a756c9646b9c5a37acdd29c559e9fa033ec. program/README.md now records the bounded pipeline, eight invariants, focused-test mapping, one-replay rule, and FOUNDATIONCTL_READY / MCP_PENDING boundary. Focused verification: py_compile PASS; work-object tests 27/27 PASS; scheduler tests 18/18 PASS; git diff --check PASS; strict PASS. Activation absent; no broad CI/build/GenViews, review, adjudication, promotion, activation, or credit.",
+    "work_id": "LMWORK-0062",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
