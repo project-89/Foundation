@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T01:25:14.788008Z",
+  "branch": "codex/lmwork-0052-final-2026-08-14",
+  "commit": "40b9e26fa2b48aa5594d340bb32ce5fc64133236",
+  "content_sha256": "f297e284408444eaf27c27b0c06de8aa7d89aae90568157157daa78bd1c99759",
+  "id": "20260814T012514Z-LM-CORE-RIG-decision-f297e2844084",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "40b9e26fa2b48aa5594d340bb32ce5fc64133236",
+    "claim_id": "20260814T011609Z-LMWORK-0052-58ceb4a8",
+    "context_sha256": "651a69e60f038da2bec0c863076345f2f06938f2284c270a32a5d0ffdff97360",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "release-lmwork-0052-audit-v1",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260814T005409Z-codex-sol-b9798559",
+    "summary": "Completed the creditless Foundation invariant/cost audit: 66 invariant families preserved, exact 191-test cost bound, no semantic weakening authorized.",
+    "work_id": "LMWORK-0052",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
