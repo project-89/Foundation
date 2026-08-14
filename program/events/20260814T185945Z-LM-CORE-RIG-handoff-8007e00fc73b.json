@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T18:59:45.161580Z",
+  "branch": "codex/lmwork-0062-cutover-activate-2026-08-14",
+  "commit": "a7c0eb6479180a181a1c324e4d4f89713dca1da6",
+  "content_sha256": "8007e00fc73ba765a267e54b58c2e60874e8c1c1ec29b2989f4d2780193d8e8a",
+  "id": "20260814T185945Z-LM-CORE-RIG-handoff-8007e00fc73b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Standing integrator may converge this reviewed command without activation, then create a fresh integrator session for the one cutover invocation."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T185733Z-fresh-lm-core-software-referee-47890e1c",
+    "status": "complete",
+    "summary": "Creditless activation-command software review PASS recorded. Reviewed only worker tip 189fae5/source b4e884a; exact lifecycle/root preflight and focused 29+18+strict gates passed; activation remains absent.",
+    "validation": [
+      "py_compile PASS; work objects 29/29 PASS; scheduler 18/18 PASS; diff-check PASS; strict PASS 30/19/1067/18/320; activation absent; no broad suite or replay run"
+    ]
+  },
+  "schema_version": 1
+}
