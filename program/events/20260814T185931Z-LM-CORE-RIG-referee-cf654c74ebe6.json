@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T18:59:31.533352Z",
+  "branch": "codex/lmwork-0062-cutover-activate-2026-08-14",
+  "commit": "1f8c57288795770619e4329316baf1888828ce5b",
+  "content_sha256": "cf654c74ebe6af5cc3599e9acd3706a1d9aefd297ad8021aa2fbf527f311cf15",
+  "id": "20260814T185931Z-LM-CORE-RIG-referee-cf654c74ebe6",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 5065,
+    "independence": "Fresh software referee session distinct from the activation-command builder, original LMWORK-0062 worker, lifecycle referee, adjudicator, and standing integrator; no implementation authorship and no credit.",
+    "punch_closure_receipt_ids": [],
+    "report": "experiments/lm_core/reviews/LMWORK_0062_CUTOVER_ACTIVATION_COMMAND_SOFTWARE_REVIEW_2026-08-14.md",
+    "review_kind": "software",
+    "reviewed_commit": "1f8c57288795770619e4329316baf1888828ce5b",
+    "role": "built_rig_referee",
+    "session": "20260814T185733Z-fresh-lm-core-software-referee-47890e1c",
+    "sha256": "98b8edca8a39d6e4e481a90fd4f323852d24dacf52990a2a5b8300d5c9ed0b23",
+    "summary": "Creditless PASS: bounded activation command is parent-bound, exact-lineage-gated, atomic/recoverable/idempotent, and preserves the mandatory terminal replay.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
