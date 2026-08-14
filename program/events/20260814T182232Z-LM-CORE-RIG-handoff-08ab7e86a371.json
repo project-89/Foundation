@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-14T18:22:32.944056Z",
+  "branch": "codex/lmwork-0062-coordinator-final-2026-08-14",
+  "commit": "ec061d13eb1a79134c7e17fd2193929983c9ad82",
+  "content_sha256": "08ab7e86a371b4206c7e9d344d629efd63319329069c5360d06a64cf61cd5f43",
+  "id": "20260814T182232Z-LM-CORE-RIG-handoff-08ab7e86a371",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh Foundation software referee must review exact repair candidate; do not adjudicate, settle projections, merge main, or activate from builder custody."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260814T181934Z-codex-retention-builder-v1-4-53304bf3",
+    "status": "complete",
+    "summary": "Bounded LMWORK-0062 P0 repair: added mutation_census_v1 one-path publication enforcement and upgraded the mandated 0060-before-0057 regression to real disconnected Git branches, both merge orders, introduction validation, shard discovery, byte preservation, deterministic projection, and foreign activity locality. Source commit ec061d13eb1a79134c7e17fd2193929983c9ad82; production growth +122/-0 lines; activation untouched.",
+    "validation": [
+      "PASS: py_compile foundationctl/work_objects/work_slots/two focused test modules; 28/28 work-object tests; 18/18 scheduler tests; git diff --check; targeted legal/hostile mutation census and disconnected-branch assertions; activation absent."
+    ]
+  },
+  "schema_version": 1
+}
