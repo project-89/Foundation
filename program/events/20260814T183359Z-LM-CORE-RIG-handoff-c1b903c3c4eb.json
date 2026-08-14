@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-14T18:33:59.367076Z",
+  "branch": "codex/lmwork-0062-adjudication-2026-08-14",
+  "commit": "0618dbfcac3af9f89993a74b91cd3413e932c6ad",
+  "content_sha256": "c1b903c3c4eb5a94af7e08867eaea44b26bd224ca9c9ccb7aef81345c6d893e5",
+  "id": "20260814T183359Z-LM-CORE-RIG-handoff-c1b903c3c4eb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M program/living_mind/work_registry.json",
+      "?? program/events/20260814T183325Z-LM-CORE-RIG-decision-7f1f37df329e.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Standing integrator may converge the inactive referee-handoff and adjudication siblings, preserving exact authority bytes; do not activate or settle projections from adjudicator custody."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260814T183248Z-fresh-lm-core-evidence-adjudicator-cf0f65ed",
+    "status": "complete",
+    "summary": "Distinct creditless adjudication completed repaired inactive LMWORK-0062 from exact PASS-event introduction. Bound latest causal submission 20260814T180525Z-LM-CORE-RIG-decision-47cbb723bb9c and fresh PASS 20260814T182854Z-LM-CORE-RIG-referee-9965e10386c9; queue_state=complete, activated_dependents=[], credit=false. No tests, projection settlement, merge, activation, science, promotion, integration, MCP mutation, or MCP-readiness claim.",
+    "validation": [
+      "Exact start bb9bec2/0a42153 clean; PASS introduction 0618dbf; report 8673B SHA-256 2c4f883d; PASS content SHA-256 9965e103; repair production +122; post-review drift only program/events; MCP SHA-256 6e3d7103 unchanged; activation absent; adjudication event 20260814T183325Z-LM-CORE-RIG-decision-7f1f37df329e content SHA-256 7f1f37df329e8596ceefa231ab70ee7b54cdf121f4a0c6b2b33471b62c94f975."
+    ]
+  },
+  "schema_version": 1
+}
