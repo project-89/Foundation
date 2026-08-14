@@ -117,6 +117,37 @@ APPROVED_OBSERVER_SELF_TEST_BLIND_SPOTS = {
     "python_ignores_environment_or_user_paths",
     "telemetry_event_stream_redirected",
 }
+EXPLICIT_LOWER_BOUND_REASON_VOCABULARY = {
+    "lean-build": {"native_root_descendant_launches_unobservable"},
+    "genviews-axiom": {"native_root_descendant_launches_unobservable"},
+    "program-strict": {"opaque_cwd_not_inspected"},
+    "program-views": {"opaque_cwd_not_inspected"},
+    "living-mind-status": {"opaque_cwd_not_inspected"},
+    "foundation-tests": {"opaque_cwd_not_inspected"},
+    "living-mind-tests": {
+        "environment_mapping_not_safely_inspected",
+        "instrumentation_directory_not_on_pythonpath",
+        "opaque_argv_not_inspected",
+        "opaque_cwd_not_inspected",
+        "python_ignores_environment_or_user_paths",
+        "telemetry_event_path_not_propagated",
+        "telemetry_event_stream_redirected",
+    },
+    "generated-diff": {"native_root_descendant_launches_unobservable"},
+}
+TEST_GATE_SUITES = {
+    "foundation-tests": "foundation",
+    "living-mind-tests": "living-mind",
+}
+UNATTRIBUTED_TEST_ID = "__unattributed__"
+UNATTRIBUTED_TEST_ID_SHA256 = hashlib.sha256(
+    os.fsencode(UNATTRIBUTED_TEST_ID)
+).hexdigest()
+NATIVE_ROOT_BLIND_SPOT = "native_root_descendant_launches_unobservable"
+PROCESS_ACCOUNTING_COVERAGE_NOTE = (
+    "Python subprocess launches inheriting the hook are observed; native/C "
+    "launches and Python -E/-I descendants are disclosed blind spots, never zeros."
+)
 
 
 class TelemetryError(RuntimeError):
@@ -1237,31 +1268,656 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     return args
 
 
-def _read_bounded_json(path: Path, maximum_bytes: int = 64 * 1024 * 1024) -> dict[str, Any]:
+def _read_bounded_bytes_at(
+    directory_descriptor: int,
+    filename: str,
+    maximum_bytes: int,
+    expected_identity: tuple[int, int, int, int] | None = None,
+) -> bytes:
     descriptor = os.open(
-        path,
+        filename,
         os.O_RDONLY
         | getattr(os, "O_NONBLOCK", 0)
         | getattr(os, "O_NOFOLLOW", 0),
+        dir_fd=directory_descriptor,
     )
     try:
-        metadata = os.fstat(descriptor)
-        if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > maximum_bytes:
-            raise TelemetryError("verification artifact is not a bounded regular file")
+        before = os.fstat(descriptor)
+        identity = (
+            before.st_dev, before.st_ino, before.st_size,
+            stat.S_IMODE(before.st_mode),
+        )
+        if (
+            not stat.S_ISREG(before.st_mode)
+            or before.st_size > maximum_bytes
+            or (expected_identity is not None and identity != expected_identity)
+        ):
+            raise TelemetryError("event transcript is not a bounded regular file")
         chunks: list[bytes] = []
-        remaining = metadata.st_size
+        remaining = before.st_size
         while remaining:
             block = os.read(descriptor, min(1024 * 1024, remaining))
             if not block:
-                raise TelemetryError("verification artifact ended early")
+                raise TelemetryError("event transcript ended early")
             chunks.append(block)
             remaining -= len(block)
-        value = json.loads(b"".join(chunks))
-        if not isinstance(value, dict):
-            raise TelemetryError("verification artifact is not a JSON object")
-        return value
+        after = os.fstat(descriptor)
+        if (
+            (after.st_dev, after.st_ino, after.st_size, stat.S_IMODE(after.st_mode))
+            != identity
+        ):
+            raise TelemetryError("event transcript changed while it was read")
+        return b"".join(chunks)
     finally:
         os.close(descriptor)
+
+
+def _read_bounded_json_at(
+    directory_descriptor: int,
+    filename: str,
+    expected_identity: tuple[int, int, int, int],
+    maximum_bytes: int = 64 * 1024 * 1024,
+) -> tuple[dict[str, Any], bytes]:
+    payload = _read_bounded_bytes_at(
+        directory_descriptor, filename, maximum_bytes, expected_identity
+    )
+    value = json.loads(payload)
+    if not isinstance(value, dict):
+        raise TelemetryError("verification artifact is not a JSON object")
+    return value, payload
+
+
+def _validate_run_file_census(
+    directory_descriptor: int, gate_count: int
+) -> dict[str, tuple[int, int, int, int]]:
+    receipt_pattern = re.compile(
+        r"gate-[0-9]{3}-[a-z0-9-]+-[0-9]+-[0-9]+\.json\Z"
+    )
+    event_pattern = re.compile(
+        r"gate-[0-9]{3}-[a-z0-9-]+-[0-9]+-[0-9]+\.events\.ndjson\Z"
+    )
+    names = os.listdir(directory_descriptor)
+    expected_count = gate_count * 2 + 2
+    if len(names) != expected_count or len(set(names)) != len(names):
+        raise TelemetryError("telemetry run file census has an extra or missing entry")
+    receipt_count = 0
+    event_count = 0
+    report_names = {"foundation-tests.json", "living-mind-tests.json"}
+    identities: dict[str, tuple[int, int, int, int]] = {}
+    for name in names:
+        metadata = os.stat(
+            name, dir_fd=directory_descriptor, follow_symlinks=False
+        )
+        if (
+            not stat.S_ISREG(metadata.st_mode)
+            or stat.S_IMODE(metadata.st_mode) != 0o600
+        ):
+            raise TelemetryError("telemetry run entries must be regular mode-0600 files")
+        identities[name] = (
+            metadata.st_dev, metadata.st_ino, metadata.st_size,
+            stat.S_IMODE(metadata.st_mode),
+        )
+        if receipt_pattern.fullmatch(name):
+            receipt_count += 1
+        elif event_pattern.fullmatch(name):
+            event_count += 1
+        elif name not in report_names:
+            raise TelemetryError("telemetry run file census contains an unknown name")
+    if receipt_count != gate_count or event_count != gate_count:
+        raise TelemetryError("telemetry receipt/event filename census mismatch")
+    return identities
+
+
+def _vault_content_snapshot(
+    directory_descriptor: int,
+    identities: Mapping[str, tuple[int, int, int, int]],
+) -> dict[str, Any]:
+    rows: dict[str, dict[str, Any]] = {}
+    manifest = bytearray()
+    total_bytes = 0
+    for name in sorted(identities):
+        payload = _read_bounded_bytes_at(
+            directory_descriptor,
+            name,
+            256 * 1024 * 1024,
+            identities[name],
+        )
+        digest = hashlib.sha256(payload).hexdigest()
+        total_bytes += len(payload)
+        rows[name] = {"bytes": len(payload), "sha256": digest}
+        manifest.extend(f"{digest}  ./{name}\n".encode("utf-8"))
+    return {
+        "file_count": len(rows),
+        "total_bytes": total_bytes,
+        "canonical_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+        "files": rows,
+    }
+
+
+def _directory_path_still_bound(
+    path: Path, original: os.stat_result
+) -> bool:
+    try:
+        current = path.lstat()
+    except FileNotFoundError:
+        return False
+    return (
+        stat.S_ISDIR(current.st_mode)
+        and stat.S_IMODE(current.st_mode) == 0o700
+        and (current.st_dev, current.st_ino) == (original.st_dev, original.st_ino)
+    )
+
+
+def _exclusive_json_at(
+    directory_descriptor: int, filename: str, payload: Mapping[str, Any]
+) -> None:
+    encoded = (json.dumps(dict(payload), indent=2, sort_keys=True) + "\n").encode(
+        "utf-8"
+    )
+    descriptor = os.open(
+        filename,
+        os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0),
+        0o600,
+        dir_fd=directory_descriptor,
+    )
+    try:
+        os.fchmod(descriptor, 0o600)
+        created = os.fstat(descriptor)
+        if (
+            not stat.S_ISREG(created.st_mode)
+            or stat.S_IMODE(created.st_mode) != 0o600
+        ):
+            raise TelemetryError("summary settlement file is not mode-0600 regular")
+        write_all(descriptor, encoded)
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def _identity_digest(value: str) -> dict[str, Any]:
+    encoded = os.fsencode(value)
+    return {
+        "bytes": len(encoded),
+        "sha256": hashlib.sha256(encoded).hexdigest(),
+        "raw_value_persisted": False,
+    }
+
+
+def _verify_event_identity(
+    events: list[dict[str, Any]], run_id: str, label: str
+) -> None:
+    expected_run_binding = _identity_digest(run_id)
+    expected_label_binding = _identity_digest(label)
+    for event in events:
+        if event.get("schema_version") != SCHEMA_VERSION or not isinstance(
+            event.get("kind"), str
+        ):
+            raise TelemetryError("event transcript row has an invalid schema or kind")
+        has_raw_identity = "run_id" in event or "gate_label" in event
+        has_hashed_identity = (
+            "run_id_binding" in event or "gate_label_binding" in event
+        )
+        if has_raw_identity == has_hashed_identity:
+            raise TelemetryError("event row has absent or mixed run/gate identity")
+        if has_raw_identity:
+            if event.get("run_id") != run_id or event.get("gate_label") != label:
+                raise TelemetryError("event row has a cross-run or cross-gate identity")
+        elif (
+            event.get("run_id_binding") != expected_run_binding
+            or event.get("gate_label_binding") != expected_label_binding
+        ):
+            raise TelemetryError("event row has a cross-run or cross-gate digest")
+
+
+def _verify_observer_process_accounting(
+    events: list[dict[str, Any]], accounting: Mapping[str, Any]
+) -> None:
+    counts: Counter[str] = Counter()
+    for event in events:
+        if event.get("kind") == "observer_process":
+            if event.get("role") != "telemetry_wrapper":
+                raise TelemetryError("observer process role is unknown")
+            counts["telemetry_wrapper"] += 1
+        elif event.get("kind") == "observer_process_spawn":
+            executable = event.get("executable")
+            if executable not in {"git", "ps"}:
+                raise TelemetryError("observer subprocess class is unknown")
+            counts[executable] += 1
+    expected_counts = dict(sorted(counts.items(), key=lambda item: (-item[1], item[0])))
+    observer = accounting.get("observer_processes")
+    if (
+        not isinstance(observer, dict)
+        or expected_counts.get("telemetry_wrapper") != 1
+        or observer.get("counts") != expected_counts
+        or type(observer.get("total")) is not int
+        or observer.get("total") != sum(expected_counts.values())
+        or observer.get("excluded_from_measured_process_counts") is not True
+        or set(observer) != {
+            "counts", "total", "excluded_from_measured_process_counts"
+        }
+    ):
+        raise TelemetryError("observer/measured process separation drifted")
+
+
+def _verify_bound_event_transcript(
+    directory_descriptor: int,
+    receipt_name: str,
+    receipt: Mapping[str, Any],
+    identities: Mapping[str, tuple[int, int, int, int]],
+) -> tuple[str, bytes, list[dict[str, Any]], dict[str, Any]]:
+    gate = receipt.get("gate", {})
+    label = gate.get("label")
+    sequence = gate.get("sequence")
+    run_id = receipt.get("run_id")
+    if (
+        not isinstance(label, str)
+        or type(sequence) is not int
+        or not isinstance(run_id, str)
+    ):
+        raise TelemetryError("receipt gate/run identity is malformed")
+    match = re.fullmatch(
+        rf"([0-9]+)-([0-9]+)-{sequence:03d}-{re.escape(label)}", run_id
+    )
+    if match is None:
+        raise TelemetryError("receipt run identity does not bind its gate")
+    expected_stem = (
+        f"gate-{sequence:03d}-{label}-{match.group(1)}-{match.group(2)}"
+    )
+    if receipt_name != f"{expected_stem}.json":
+        raise TelemetryError("receipt filename does not bind its gate/run identity")
+    event_name = f"{expected_stem}.events.ndjson"
+    if event_name not in identities:
+        raise TelemetryError("receipt has no exactly named event transcript")
+    payload = _read_bounded_bytes_at(
+        directory_descriptor,
+        event_name,
+        256 * 1024 * 1024,
+        identities[event_name],
+    )
+    transcript = receipt.get("instrumentation", {}).get(
+        "spawn_event_transcript", {}
+    )
+    if (
+        not isinstance(transcript, dict)
+        or type(transcript.get("bytes")) is not int
+        or transcript.get("bytes") != len(payload)
+        or transcript.get("sha256") != hashlib.sha256(payload).hexdigest()
+        or transcript.get("read_error") is not False
+        or transcript.get("parse_errors") != []
+        or transcript.get("path_identity_preserved") is not True
+        or transcript.get("descriptor_identity_preserved") is not True
+    ):
+        raise TelemetryError("event transcript bytes, digest, or identity drifted")
+    events, parse_errors = parse_events_bytes(payload)
+    if (
+        parse_errors
+        or type(transcript.get("event_count")) is not int
+        or transcript.get("event_count") != len(events)
+    ):
+        raise TelemetryError("event transcript parse/count binding drifted")
+    _verify_event_identity(events, run_id, label)
+    return event_name, payload, events, summarize_events(events)
+
+
+def _positive_reason_histograms(
+    accounting: Mapping[str, Any]
+) -> tuple[dict[str, int], dict[str, dict[str, int]]]:
+    reason_counts = accounting.get("instrumentation_blind_spot_reason_counts")
+    binding_counts = accounting.get(
+        "instrumentation_blind_spot_test_binding_counts"
+    )
+    if (
+        not isinstance(reason_counts, dict)
+        or not reason_counts
+        or not isinstance(binding_counts, dict)
+        or not binding_counts
+    ):
+        raise TelemetryError("process-accounting reason histograms are malformed")
+    if set(binding_counts) != set(reason_counts):
+        raise TelemetryError("process-accounting reason/binding keys differ")
+    normalized_reasons: dict[str, int] = {}
+    normalized_bindings: dict[str, dict[str, int]] = {}
+    for reason, count in reason_counts.items():
+        if not isinstance(reason, str) or type(count) is not int or count <= 0:
+            raise TelemetryError("process-accounting reason count is not positive integral")
+        bindings = binding_counts.get(reason)
+        if not isinstance(bindings, dict) or not bindings:
+            raise TelemetryError("process-accounting test-binding histogram is empty")
+        normalized: dict[str, int] = {}
+        for digest, binding_count in bindings.items():
+            if (
+                not isinstance(digest, str)
+                or type(binding_count) is not int
+                or binding_count <= 0
+                or (
+                    digest != "__unattributed__"
+                    and re.fullmatch(r"[0-9a-f]{64}", digest) is None
+                )
+            ):
+                raise TelemetryError("process-accounting binding count is malformed")
+            normalized[digest] = binding_count
+        if sum(normalized.values()) != count:
+            raise TelemetryError("process-accounting reason/binding totals differ")
+        normalized_reasons[reason] = count
+        normalized_bindings[reason] = normalized
+    blind_spot_count = accounting.get("instrumentation_blind_spot_count")
+    if (
+        type(blind_spot_count) is not int
+        or blind_spot_count != sum(normalized_reasons.values())
+    ):
+        raise TelemetryError("process-accounting aggregate reason total differs")
+    return normalized_reasons, normalized_bindings
+
+
+def _event_blind_spot_reasons(event: Mapping[str, Any]) -> list[str]:
+    reasons: list[str] = []
+    if event.get("kind") == "instrumentation_blind_spot" and isinstance(
+        event.get("reason"), str
+    ):
+        reasons.append(event["reason"])
+    if (
+        event.get("kind") in {"subprocess_spawn", "subprocess_spawn_error"}
+        and (event.get("is_python") or event.get("is_foundationctl"))
+        and not event.get("instrumentation_propagated", False)
+        and isinstance(event.get("instrumentation_blind_spot"), str)
+    ):
+        reasons.append(event["instrumentation_blind_spot"])
+    observations = event.get("observation_blind_spots")
+    if isinstance(observations, list):
+        reasons.extend(value for value in observations if isinstance(value, str))
+    return reasons
+
+
+def _verify_native_root_pair(
+    events: list[dict[str, Any]],
+    reason_counts: Mapping[str, int],
+    binding_counts: Mapping[str, Mapping[str, int]],
+) -> int:
+    native_rows = [
+        event
+        for event in events
+        if NATIVE_ROOT_BLIND_SPOT in _event_blind_spot_reasons(event)
+    ]
+    intents = [
+        event for event in native_rows
+        if event.get("kind") == "measured_root_spawn_intent"
+    ]
+    spawns = [
+        event for event in native_rows
+        if event.get("kind") == "measured_root_spawn"
+    ]
+    if (
+        len(native_rows) != 2
+        or len(intents) != 1
+        or len(spawns) != 1
+        or reason_counts.get(NATIVE_ROOT_BLIND_SPOT) != 2
+        or binding_counts.get(NATIVE_ROOT_BLIND_SPOT)
+        != {"__unattributed__": 2}
+        or intents[0].get("child_pid") is not None
+        or type(spawns[0].get("child_pid")) is not int
+        or events.index(intents[0]) >= events.index(spawns[0])
+        or type(intents[0].get("time_ns")) is not int
+        or type(spawns[0].get("time_ns")) is not int
+        or intents[0]["time_ns"] >= spawns[0]["time_ns"]
+        or type(intents[0].get("monotonic_ns")) is not int
+        or type(spawns[0].get("monotonic_ns")) is not int
+        or intents[0]["monotonic_ns"] >= spawns[0]["monotonic_ns"]
+    ):
+        raise TelemetryError("native-root disclosure is not one exact intent/spawn pair")
+    volatile = {"kind", "time_ns", "monotonic_ns", "child_pid"}
+    intent_payload = {
+        key: value for key, value in intents[0].items() if key not in volatile
+    }
+    spawn_payload = {
+        key: value for key, value in spawns[0].items() if key not in volatile
+    }
+    if intent_payload != spawn_payload:
+        raise TelemetryError("native-root intent/spawn causal payloads differ")
+    return 1
+
+
+def _verify_test_report(
+    *,
+    suite: str,
+    report: Mapping[str, Any],
+    events: list[dict[str, Any]],
+    repo: Path,
+    test_measurement_module: Any,
+) -> dict[str, str]:
+    ids_in_order = report.get("manifest", {}).get("ids_in_order")
+    timing_rows = report.get("tests")
+    if (
+        not isinstance(ids_in_order, list)
+        or not ids_in_order
+        or not all(isinstance(value, str) for value in ids_in_order)
+        or len(set(ids_in_order)) != len(ids_in_order)
+        or not isinstance(timing_rows, list)
+        or [row.get("test_id") for row in timing_rows if isinstance(row, dict)]
+        != ids_in_order
+        or report.get("manifest", {}).get("ids_sha256")
+        != hashlib.sha256("\n".join(ids_in_order).encode("utf-8")).hexdigest()
+    ):
+        raise TelemetryError("per-test report manifest/order/digest is malformed")
+    roots = [
+        event.get("child_pid")
+        for event in events
+        if event.get("kind") == "measured_root_spawn"
+    ]
+    if len(roots) != 1 or type(roots[0]) is not int:
+        raise TelemetryError("test gate has no unique measured root")
+    expected_foundation_ids: list[str] | None = None
+    foundation_baseline: dict[str, Any] | None = None
+    if suite == "foundation":
+        expected_foundation_ids, foundation_baseline = (
+            test_measurement_module.baseline_manifest(repo)
+        )
+    rebuilt = test_measurement_module.build_attached_test_report(
+        events=events,
+        suite_name=suite,
+        root_pid=roots[0],
+        full_manifest=True,
+        expected_foundation_ids=expected_foundation_ids,
+        foundation_baseline=foundation_baseline,
+        transcript_parse_error_count=0,
+    )
+    stable_fields = (
+        "schema_version", "artifact_kind", "authority", "suite", "selection",
+        "manifest", "result", "timing", "tests", "instrumentation",
+        "raw_child_output_persisted", "raw_environment_values_persisted",
+    )
+    if any(report.get(field) != rebuilt.get(field) for field in stable_fields):
+        raise TelemetryError("per-test report differs from its event transcript")
+    statuses = Counter(row.get("status") for row in timing_rows)
+    result = report.get("result", {})
+    if (
+        set(statuses) - {"success", "skipped", "expected_failure"}
+        or result.get("failures") != statuses.get("failure", 0)
+        or result.get("errors") != statuses.get("error", 0)
+        or result.get("skipped") != statuses.get("skipped", 0)
+        or result.get("expected_failures") != statuses.get("expected_failure", 0)
+        or result.get("unexpected_successes")
+        != statuses.get("unexpected_success", 0)
+    ):
+        raise TelemetryError("per-test outcomes contradict the green suite summary")
+    return {
+        hashlib.sha256(os.fsencode(test_id)).hexdigest(): test_id
+        for test_id in ids_in_order
+    }
+
+
+def _reconcile_test_bindings(
+    *,
+    report: Mapping[str, Any],
+    events: list[dict[str, Any]],
+    reason_counts: Mapping[str, int],
+    binding_counts: Mapping[str, Mapping[str, int]],
+    discovered_by_digest: Mapping[str, str],
+) -> dict[str, Any]:
+    for event in events:
+        if "run_id_binding" not in event:
+            continue
+        binding = event.get("test_id_binding")
+        if not isinstance(binding, dict):
+            raise TelemetryError("test event has no exact test identity binding")
+        digest = binding.get("sha256")
+        if digest == UNATTRIBUTED_TEST_ID_SHA256:
+            expected_binding = _identity_digest(UNATTRIBUTED_TEST_ID)
+        elif isinstance(digest, str) and digest in discovered_by_digest:
+            expected_binding = _identity_digest(discovered_by_digest[digest])
+        else:
+            raise TelemetryError("test event contains an undiscovered test digest")
+        if binding != expected_binding:
+            raise TelemetryError("test event identity binding is malformed")
+        if event.get("kind") == "test_finished":
+            safe_test_id = event.get("safe_test_id")
+            if (
+                not isinstance(safe_test_id, str)
+                or safe_test_id not in discovered_by_digest.values()
+                or binding != _identity_digest(safe_test_id)
+            ):
+                raise TelemetryError("test-finished identity was transplanted")
+    expected: dict[str, Counter[str]] = defaultdict(Counter)
+    attributed_test_ids: set[str] = set()
+    for row in report.get("tests", []):
+        test_id = row["test_id"]
+        digest = hashlib.sha256(os.fsencode(test_id)).hexdigest()
+        reasons = row.get("observed_operations", {}).get(
+            "accounting_blind_spot_reason_counts", {}
+        )
+        if not isinstance(reasons, dict):
+            raise TelemetryError("per-test reason histogram is malformed")
+        for reason, count in reasons.items():
+            if not isinstance(reason, str) or type(count) is not int or count <= 0:
+                raise TelemetryError("per-test reason count is not positive integral")
+            expected[reason][digest] += count
+            attributed_test_ids.add(test_id)
+    reserved_count = 0
+    for reason in set(expected) | set(binding_counts):
+        actual = dict(binding_counts.get(reason, {}))
+        unknown = set(actual) - set(discovered_by_digest)
+        if unknown - {UNATTRIBUTED_TEST_ID_SHA256}:
+            raise TelemetryError("test gate contains an undiscovered test digest")
+        if "__unattributed__" in actual:
+            raise TelemetryError("test gate contains a literal unattributed binding")
+        reserved = actual.pop(UNATTRIBUTED_TEST_ID_SHA256, 0)
+        if reserved:
+            if reason != "opaque_cwd_not_inspected":
+                raise TelemetryError("reserved suite binding has an unauthorized reason")
+            reserved_count += reserved
+        if actual != dict(expected.get(reason, {})):
+            raise TelemetryError("event/report test-binding histograms differ")
+    transcript_reserved_count = 0
+    for event in events:
+        binding = event.get("test_id_binding", {})
+        if not isinstance(binding, dict) or binding.get("sha256") != UNATTRIBUTED_TEST_ID_SHA256:
+            continue
+        for reason in _event_blind_spot_reasons(event):
+            if reason == "opaque_cwd_not_inspected":
+                if event.get("kind") != "subprocess_spawn":
+                    raise TelemetryError("reserved suite reason is not setup/teardown work")
+                transcript_reserved_count += 1
+            else:
+                raise TelemetryError("reserved suite binding carries another reason")
+    if transcript_reserved_count != reserved_count:
+        raise TelemetryError("reserved suite binding is not transcript-derived")
+    if sum(reason_counts.values()) != sum(
+        sum(values.values()) for values in binding_counts.values()
+    ):
+        raise TelemetryError("test gate reason/binding totals differ")
+    return {
+        "discovered_test_count": len(discovered_by_digest),
+        "attributed_test_count": len(attributed_test_ids),
+        "reserved_unattributed_opaque_cwd_count": reserved_count,
+        "event_report_histograms_equal": True,
+    }
+
+
+def validate_explicit_lower_bound(
+    *,
+    receipt: Mapping[str, Any],
+    events: list[dict[str, Any]],
+    recomputed_accounting: Mapping[str, Any],
+    report: Mapping[str, Any] | None,
+    repo: Path,
+    test_measurement_module: Any,
+) -> dict[str, Any]:
+    label = receipt.get("gate", {}).get("label")
+    accounting = receipt.get("process_accounting", {})
+    if not isinstance(label, str) or not isinstance(accounting, dict):
+        raise TelemetryError("gate process accounting is malformed")
+    for key, value in recomputed_accounting.items():
+        if accounting.get(key) != value:
+            raise TelemetryError(f"event/receipt accounting differs at {key}")
+    if accounting.get("coverage_note") != PROCESS_ACCOUNTING_COVERAGE_NOTE:
+        raise TelemetryError("process-accounting coverage note drifted")
+    _verify_observer_process_accounting(events, accounting)
+    if accounting.get("missing_python_attach_pids") != []:
+        raise TelemetryError("gate has a missing expected Python attach")
+    complete = accounting.get("complete")
+    if type(complete) is not bool:
+        raise TelemetryError("gate accounting completeness flag is malformed")
+    expected_semantics = (
+        "exact_for_observed_process_tree"
+        if complete
+        else "lower_bounds_with_explicit_unknowns"
+    )
+    if accounting.get("classified_counts_semantics") != expected_semantics:
+        raise TelemetryError("gate process-accounting semantics drifted")
+    if complete:
+        if (
+            accounting.get("instrumentation_blind_spot_count") != 0
+            or accounting.get("instrumentation_blind_spot_reason_counts") != {}
+            or accounting.get("instrumentation_blind_spot_test_binding_counts") != {}
+        ):
+            raise TelemetryError("complete gate contains an explicit unknown")
+        return {
+            "label": label,
+            "classification": "exact",
+            "global_accounting_complete": True,
+            "reason_counts": {},
+        }
+    reason_counts, binding_counts = _positive_reason_histograms(accounting)
+    vocabulary = EXPLICIT_LOWER_BOUND_REASON_VOCABULARY.get(label)
+    if not vocabulary or not set(reason_counts).issubset(vocabulary):
+        raise TelemetryError("gate process accounting has a cross-gate reason")
+    canonical_reason_counts = dict(reason_counts)
+    native_pair_count = 0
+    if NATIVE_ROOT_BLIND_SPOT in reason_counts:
+        native_pair_count = _verify_native_root_pair(
+            events, reason_counts, binding_counts
+        )
+        canonical_reason_counts[NATIVE_ROOT_BLIND_SPOT] = native_pair_count
+    test_reconciliation: dict[str, Any] | None = None
+    suite = TEST_GATE_SUITES.get(label)
+    if suite is not None:
+        if report is None:
+            raise TelemetryError("test gate has no per-test report")
+        discovered = _verify_test_report(
+            suite=suite,
+            report=report,
+            events=events,
+            repo=repo,
+            test_measurement_module=test_measurement_module,
+        )
+        test_reconciliation = _reconcile_test_bindings(
+            report=report,
+            events=events,
+            reason_counts=reason_counts,
+            binding_counts=binding_counts,
+            discovered_by_digest=discovered,
+        )
+    return {
+        "label": label,
+        "classification": "explicit_lower_bound",
+        "global_accounting_complete": False,
+        "receipt_reason_counts": dict(sorted(reason_counts.items())),
+        "canonical_causal_reason_counts": dict(
+            sorted(canonical_reason_counts.items())
+        ),
+        "native_root_intent_spawn_pair_count": native_pair_count,
+        "test_reconciliation": test_reconciliation,
+        "event_receipt_histograms_equal": True,
+    }
 
 
 def _git_verify(repo: Path, *arguments: str) -> bytes:
@@ -1277,121 +1933,99 @@ def _git_verify(repo: Path, *arguments: str) -> bytes:
     return stdout
 
 
-def verify_run(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(
-        description="Verify one complete out-of-repository telemetry run"
+def _verify_run_held(
+    *,
+    repo: Path,
+    output_dir: Path,
+    output_descriptor: int,
+    output_identity: os.stat_result,
+    expected_labels: list[str],
+    source_dir: Path | None,
+    source_descriptor: int | None,
+    source_identity: os.stat_result | None,
+    source_contract: Mapping[str, Any] | None,
+) -> int:
+    initial_identities = _validate_run_file_census(
+        output_descriptor, len(expected_labels)
     )
-    parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--repo", type=Path, required=True)
-    parser.add_argument("--expected-label", action="append", default=[])
-    args = parser.parse_args(argv)
-    repo = args.repo.resolve()
-    output_dir = validate_output_dir(args.output_dir, repo)
-    expected_labels = list(args.expected_label)
-    if not expected_labels or any(label not in SAFE_ROOT_TEMPLATES for label in expected_labels):
-        raise TelemetryError("verification label census is absent or unknown")
-    receipt_paths = sorted(output_dir.glob("gate-*.json"))
-    event_paths = sorted(output_dir.glob("gate-*.events.ndjson"))
-    if len(receipt_paths) != len(expected_labels) or len(event_paths) != len(expected_labels):
-        raise TelemetryError("telemetry receipt/event census mismatch or TTY bypass")
-    receipts = [_read_bounded_json(path) for path in receipt_paths]
-    receipts.sort(key=lambda row: int(row.get("gate", {}).get("sequence", -1)))
+    initial_snapshot = _vault_content_snapshot(
+        output_descriptor, initial_identities
+    )
+    source_identities: dict[str, tuple[int, int, int, int]] | None = None
+    source_snapshot: dict[str, Any] | None = None
+    if source_descriptor is not None:
+        if source_identity is None or source_contract is None or source_dir is None:
+            raise TelemetryError("source-vault replay contract is incomplete")
+        if (source_identity.st_dev, source_identity.st_ino) == (
+            output_identity.st_dev, output_identity.st_ino
+        ):
+            raise TelemetryError("source vault and replay destination are identical")
+        source_identities = _validate_run_file_census(
+            source_descriptor, len(expected_labels)
+        )
+        source_snapshot = _vault_content_snapshot(
+            source_descriptor, source_identities
+        )
+        expected_source = {
+            "file_count": source_contract["file_count"],
+            "total_bytes": source_contract["total_bytes"],
+            "canonical_manifest_sha256": source_contract[
+                "canonical_manifest_sha256"
+            ],
+        }
+        observed_source = {
+            key: source_snapshot[key] for key in expected_source
+        }
+        if observed_source != expected_source:
+            raise TelemetryError("source vault differs from its frozen manifest")
+        if initial_snapshot != source_snapshot:
+            raise TelemetryError("replay destination is not a byte-copy of source vault")
+        if any(
+            initial_identities[name][:2] == source_identities[name][:2]
+            for name in initial_identities
+        ):
+            raise TelemetryError("replay destination shares a source-vault inode")
+
+    receipt_names = sorted(
+        name for name in initial_identities
+        if name.startswith("gate-") and name.endswith(".json")
+    )
+    event_names = {
+        name for name in initial_identities if name.endswith(".events.ndjson")
+    }
+    receipt_pairs: list[tuple[str, dict[str, Any], bytes]] = []
+    for name in receipt_names:
+        receipt, payload = _read_bounded_json_at(
+            output_descriptor, name, initial_identities[name]
+        )
+        receipt_pairs.append((name, receipt, payload))
+    receipt_pairs.sort(
+        key=lambda row: int(row[1].get("gate", {}).get("sequence", -1))
+    )
+    receipts = [receipt for _name, receipt, _payload in receipt_pairs]
     observed_labels = [row.get("gate", {}).get("label") for row in receipts]
     observed_sequences = [row.get("gate", {}).get("sequence") for row in receipts]
     if observed_labels != expected_labels or observed_sequences != list(
         range(len(expected_labels))
     ):
         raise TelemetryError("telemetry gate label/order census mismatch")
-    candidate_heads: set[str] = set()
-    candidate_trees: set[str] = set()
-    receipt_rows: list[dict[str, Any]] = []
-    pending_living_mind_self_test_receipt: dict[str, Any] | None = None
-    for path, receipt in zip(
-        sorted(receipt_paths, key=lambda value: int(_read_bounded_json(value)["gate"]["sequence"])),
-        receipts,
-    ):
-        outcome = receipt.get("outcome", {})
-        instrumentation = receipt.get("instrumentation", {})
-        accounting = receipt.get("process_accounting", {})
-        repository = receipt.get("repository", {})
-        command = receipt.get("command", {})
-        if receipt.get("artifact_kind") != "foundation-creditless-gate-telemetry":
-            raise TelemetryError("unexpected gate receipt kind")
-        if not instrumentation.get("valid"):
-            raise TelemetryError("gate telemetry integrity is non-green")
-        approved_native_blind_spot = (
-            receipt.get("gate", {}).get("label")
-            in {"lean-build", "genviews-axiom", "generated-diff"}
-            and accounting.get("instrumentation_blind_spot_reason_counts")
-            == {"native_root_descendant_launches_unobservable": 1}
-        )
-        pending_living_mind_self_tests = (
-            receipt.get("gate", {}).get("label") == "living-mind-tests"
-            and not accounting.get("complete")
-            and not (
-                set(accounting.get("instrumentation_blind_spot_reason_counts", {}))
-                - APPROVED_OBSERVER_SELF_TEST_BLIND_SPOTS
-            )
-        )
-        if (
-            not accounting.get("complete")
-            and not approved_native_blind_spot
-            and not pending_living_mind_self_tests
-        ):
-            raise TelemetryError("gate process accounting has an unapproved unknown")
-        if pending_living_mind_self_tests:
-            if pending_living_mind_self_test_receipt is not None:
-                raise TelemetryError("duplicate Living Mind self-test accounting receipt")
-            pending_living_mind_self_test_receipt = receipt
-        if not command.get("argv_binding", {}).get("exact"):
-            raise TelemetryError("gate root argv is not exactly bound")
-        if (
-            outcome.get("exit_status") != 0
-            or outcome.get("signal") is not None
-            or outcome.get("timed_out")
-            or not outcome.get("child_streams_complete")
-        ):
-            raise TelemetryError("measured gate child outcome is non-green")
-        if not (
-            repository.get("clean_precondition_required")
-            and repository.get("clean_precondition_met")
-            and repository.get("head_identity")
-            and repository.get("tree_identity")
-            and repository.get("tracked_status_identity")
-            and repository.get("tracked_file_byte_identity")
-        ):
-            raise TelemetryError("gate repository identity/cleanliness is non-green")
-        causal = receipt.get("lmwork_0052_audit_binding", {}).get(
-            "completed_authority", {}
-        ).get("causal_checks", {})
-        if not causal or not all(value is True for value in causal.values()):
-            raise TelemetryError("LMWORK-0052 causal binding is non-green")
-        candidate_heads.add(repository["before"]["head"])
-        candidate_trees.add(repository["before"]["tree"])
-        receipt_rows.append(
-            {
-                "sequence": receipt["gate"]["sequence"],
-                "label": receipt["gate"]["label"],
-                "file": path.name,
-                "bytes": path.stat().st_size,
-                "sha256": sha256_file(path),
-            }
-        )
-    if len(candidate_heads) != 1 or len(candidate_trees) != 1:
-        raise TelemetryError("gate receipts do not bind one candidate")
 
-    test_reports: list[dict[str, Any]] = []
     reports_by_suite: dict[str, dict[str, Any]] = {}
+    test_reports: list[dict[str, Any]] = []
     for suite, filename in (
         ("foundation", "foundation-tests.json"),
         ("living-mind", "living-mind-tests.json"),
     ):
-        path = output_dir / filename
-        report = _read_bounded_json(path, 256 * 1024 * 1024)
+        report, report_payload = _read_bounded_json_at(
+            output_descriptor,
+            filename,
+            initial_identities[filename],
+            256 * 1024 * 1024,
+        )
         if (
             report.get("suite") != suite
-            or not report.get("result", {}).get("successful")
-            or not report.get("instrumentation", {}).get("accounting_complete")
+            or report.get("result", {}).get("successful") is not True
+            or report.get("instrumentation", {}).get("accounting_complete") is not True
         ):
             raise TelemetryError("per-test telemetry report is non-green")
         if suite == "foundation" and report.get("manifest", {}).get("match") is not True:
@@ -1401,27 +2035,151 @@ def verify_run(argv: list[str]) -> int:
             {
                 "suite": suite,
                 "file": filename,
-                "bytes": path.stat().st_size,
-                "sha256": sha256_file(path),
+                "bytes": len(report_payload),
+                "sha256": hashlib.sha256(report_payload).hexdigest(),
                 "tests_run": report["result"]["tests_run"],
                 "ids_sha256": report["manifest"]["ids_sha256"],
             }
         )
-    self_test_lower_bound_acceptance: dict[str, Any] | None = None
-    if pending_living_mind_self_test_receipt is not None:
-        self_test_lower_bound_acceptance = validate_observer_self_test_lower_bounds(
-            pending_living_mind_self_test_receipt,
-            reports_by_suite["living-mind"],
+    test_measurement_module = _load_test_measurement_module(
+        Path(__file__).resolve().parent
+    )
+
+    candidate_heads: set[str] = set()
+    candidate_trees: set[str] = set()
+    receipt_rows: list[dict[str, Any]] = []
+    accounting_details: list[dict[str, Any]] = []
+    consumed_event_names: set[str] = set()
+    for name, receipt, receipt_payload in receipt_pairs:
+        outcome = receipt.get("outcome", {})
+        instrumentation = receipt.get("instrumentation", {})
+        repository = receipt.get("repository", {})
+        command = receipt.get("command", {})
+        if receipt.get("artifact_kind") != "foundation-creditless-gate-telemetry":
+            raise TelemetryError("unexpected gate receipt kind")
+        if instrumentation.get("valid") is not True:
+            raise TelemetryError("gate telemetry integrity is non-green")
+        event_name, event_payload, events, recomputed_accounting = (
+            _verify_bound_event_transcript(
+                output_descriptor, name, receipt, initial_identities
+            )
         )
+        if event_name in consumed_event_names:
+            raise TelemetryError("duplicate event transcript binding")
+        consumed_event_names.add(event_name)
+        label = receipt["gate"]["label"]
+        suite = TEST_GATE_SUITES.get(label)
+        if suite is not None and instrumentation.get("per_test_report") != {
+            "accounting_complete": True,
+            "child_received_report_path": False,
+            "expected": True,
+            "written_by_parent": True,
+        }:
+            raise TelemetryError("test gate receipt does not bind its parent report")
+        accounting_details.append(
+            validate_explicit_lower_bound(
+                receipt=receipt,
+                events=events,
+                recomputed_accounting=recomputed_accounting,
+                report=reports_by_suite.get(suite) if suite is not None else None,
+                repo=repo,
+                test_measurement_module=test_measurement_module,
+            )
+        )
+        if command.get("argv_binding", {}).get("exact") is not True:
+            raise TelemetryError("gate root argv is not exactly bound")
+        if (
+            type(outcome.get("exit_status")) is not int
+            or outcome.get("exit_status") != 0
+            or outcome.get("signal") is not None
+            or outcome.get("timed_out") is not False
+            or outcome.get("child_streams_complete") is not True
+        ):
+            raise TelemetryError("measured gate child outcome is non-green")
+        identity_flags = (
+            "clean_precondition_required", "clean_precondition_met",
+            "head_identity", "tree_identity", "tracked_status_identity",
+            "tracked_file_byte_identity",
+        )
+        before = repository.get("before")
+        after = repository.get("after")
+        if (
+            not isinstance(before, dict)
+            or before != after
+            or any(repository.get(flag) is not True for flag in identity_flags)
+        ):
+            raise TelemetryError("gate repository identity/cleanliness is non-green")
+        causal = receipt.get("lmwork_0052_audit_binding", {}).get(
+            "completed_authority", {}
+        ).get("causal_checks", {})
+        if not causal or not all(value is True for value in causal.values()):
+            raise TelemetryError("LMWORK-0052 causal binding is non-green")
+        candidate_heads.add(before["head"])
+        candidate_trees.add(before["tree"])
+        receipt_rows.append(
+            {
+                "sequence": receipt["gate"]["sequence"],
+                "label": label,
+                "file": name,
+                "bytes": len(receipt_payload),
+                "sha256": hashlib.sha256(receipt_payload).hexdigest(),
+                "event_file": event_name,
+                "event_bytes": len(event_payload),
+                "event_sha256": hashlib.sha256(event_payload).hexdigest(),
+            }
+        )
+    if len(candidate_heads) != 1 or len(candidate_trees) != 1:
+        raise TelemetryError("gate receipts do not bind one candidate")
+    if consumed_event_names != event_names:
+        raise TelemetryError("event transcript filename census is not bijective")
 
     current_head = _git_verify(repo, "rev-parse", "HEAD").decode().strip()
     current_tree = _git_verify(repo, "rev-parse", "HEAD^{tree}").decode().strip()
     current_status = _git_verify(repo, "status", "--porcelain=v1")
     if current_head not in candidate_heads or current_tree not in candidate_trees or current_status:
         raise TelemetryError("repository is not the clean measured candidate after run")
-    summary_path = output_dir / "run-summary.json"
-    if summary_path.exists():
-        raise TelemetryError("refusing to overwrite telemetry run summary")
+    final_identities = _validate_run_file_census(
+        output_descriptor, len(expected_labels)
+    )
+    if (
+        final_identities != initial_identities
+        or _vault_content_snapshot(output_descriptor, final_identities)
+        != initial_snapshot
+        or not _directory_path_still_bound(output_dir, output_identity)
+    ):
+        raise TelemetryError("replay destination changed during verification")
+    replay_source: dict[str, Any] | None = None
+    if source_descriptor is not None:
+        assert source_identities is not None
+        assert source_snapshot is not None
+        assert source_dir is not None
+        assert source_identity is not None
+        final_source_identities = _validate_run_file_census(
+            source_descriptor, len(expected_labels)
+        )
+        if (
+            final_source_identities != source_identities
+            or _vault_content_snapshot(source_descriptor, final_source_identities)
+            != source_snapshot
+            or not _directory_path_still_bound(source_dir, source_identity)
+        ):
+            raise TelemetryError("source vault changed during replay verification")
+        replay_source = {
+            "file_count": source_snapshot["file_count"],
+            "total_bytes": source_snapshot["total_bytes"],
+            "canonical_manifest_sha256": source_snapshot[
+                "canonical_manifest_sha256"
+            ],
+            "source_and_destination_distinct": True,
+            "destination_was_exact_byte_copy_before_summary": True,
+            "source_rechecked_before_and_after_atomic_publish": True,
+        }
+
+    exact_gate_count = sum(
+        row["classification"] == "exact" for row in accounting_details
+    )
+    lower_bound_gate_count = len(accounting_details) - exact_gate_count
+    global_process_accounting_complete = lower_bound_gate_count == 0
     summary = {
         "schema_version": SCHEMA_VERSION,
         "artifact_kind": "foundation-creditless-telemetry-run-summary",
@@ -1432,20 +2190,206 @@ def verify_run(argv: list[str]) -> int:
         "expected_labels_in_order": expected_labels,
         "receipts": receipt_rows,
         "test_reports": test_reports,
+        "replay_source": replay_source,
+        "process_accounting": {
+            "global_complete": global_process_accounting_complete,
+            "exact_gate_count": exact_gate_count,
+            "explicit_lower_bound_gate_count": lower_bound_gate_count,
+            "gates": accounting_details,
+            "semantics": "exact counts or transcript-proved explicit lower bounds; unknowns remain incomplete",
+        },
         "integrity": {
             "all_gate_receipts_valid": True,
             "all_process_accounting_complete_or_exactly_approved_explicit_lower_bounds": True,
-            "living_mind_observer_self_test_lower_bound_acceptance": (
-                self_test_lower_bound_acceptance
-            ),
+            "global_process_accounting_complete": global_process_accounting_complete,
             "all_root_argv_exactly_bound": True,
             "all_repositories_clean_and_identical": True,
             "no_tty_bypass": True,
             "foundation_manifest_matches_lmwork_0052": True,
         },
     }
-    _atomic_json(summary_path, summary)
+    pending_name = f".run-summary.{os.getpid()}.pending"
+    final_name = "run-summary.json"
+    pending_created = False
+    published = False
+
+    def source_is_intact() -> bool:
+        if source_descriptor is None:
+            return True
+        assert source_identities is not None and source_snapshot is not None
+        assert source_dir is not None and source_identity is not None
+        return (
+            _validate_run_file_census(source_descriptor, len(expected_labels))
+            == source_identities
+            and _vault_content_snapshot(source_descriptor, source_identities)
+            == source_snapshot
+            and _directory_path_still_bound(source_dir, source_identity)
+        )
+
+    def prior_destination_is_intact() -> bool:
+        identities = {
+            name: (
+                metadata.st_dev, metadata.st_ino, metadata.st_size,
+                stat.S_IMODE(metadata.st_mode),
+            )
+            for name in initial_identities
+            for metadata in [os.stat(
+                name, dir_fd=output_descriptor, follow_symlinks=False
+            )]
+        }
+        return (
+            identities == initial_identities
+            and _vault_content_snapshot(output_descriptor, initial_identities)
+            == initial_snapshot
+            and _directory_path_still_bound(output_dir, output_identity)
+        )
+
+    try:
+        _exclusive_json_at(output_descriptor, pending_name, summary)
+        pending_created = True
+        pending_metadata = os.stat(
+            pending_name, dir_fd=output_descriptor, follow_symlinks=False
+        )
+        pending_identity = (
+            pending_metadata.st_dev, pending_metadata.st_ino,
+            pending_metadata.st_size, stat.S_IMODE(pending_metadata.st_mode),
+        )
+        pending_summary, _pending_bytes = _read_bounded_json_at(
+            output_descriptor, pending_name, pending_identity
+        )
+        if (
+            set(os.listdir(output_descriptor))
+            != set(initial_identities) | {pending_name}
+            or not prior_destination_is_intact()
+            or pending_summary != summary
+            or not source_is_intact()
+        ):
+            raise TelemetryError("vault changed before atomic summary publish")
+        os.link(
+            pending_name,
+            final_name,
+            src_dir_fd=output_descriptor,
+            dst_dir_fd=output_descriptor,
+            follow_symlinks=False,
+        )
+        published = True
+        os.unlink(pending_name, dir_fd=output_descriptor)
+        pending_created = False
+        final_metadata = os.stat(
+            final_name, dir_fd=output_descriptor, follow_symlinks=False
+        )
+        final_identity = (
+            final_metadata.st_dev, final_metadata.st_ino, final_metadata.st_size,
+            stat.S_IMODE(final_metadata.st_mode),
+        )
+        final_summary, _final_bytes = _read_bounded_json_at(
+            output_descriptor, final_name, final_identity
+        )
+        if (
+            set(os.listdir(output_descriptor))
+            != set(initial_identities) | {final_name}
+            or not prior_destination_is_intact()
+            or final_summary != summary
+            or not source_is_intact()
+        ):
+            raise TelemetryError("vault changed after atomic summary publish")
+    except BaseException:
+        if published:
+            try:
+                os.unlink(final_name, dir_fd=output_descriptor)
+            except OSError:
+                pass
+        if pending_created:
+            try:
+                os.unlink(pending_name, dir_fd=output_descriptor)
+            except OSError:
+                pass
+        raise
     return 0
+
+
+def verify_run(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        description="Verify one complete out-of-repository telemetry run"
+    )
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--repo", type=Path, required=True)
+    parser.add_argument("--expected-label", action="append", default=[])
+    parser.add_argument("--source-vault", type=Path)
+    parser.add_argument("--source-file-count", type=int)
+    parser.add_argument("--source-total-bytes", type=int)
+    parser.add_argument("--source-manifest-sha256")
+    args = parser.parse_args(argv)
+    repo = args.repo.resolve()
+    output_dir = validate_output_dir(args.output_dir, repo)
+    expected_labels = list(args.expected_label)
+    if not expected_labels or any(
+        label not in SAFE_ROOT_TEMPLATES for label in expected_labels
+    ):
+        raise TelemetryError("verification label census is absent or unknown")
+    if len(set(expected_labels)) != len(expected_labels):
+        raise TelemetryError("verification label census contains a duplicate")
+    source_values = (
+        args.source_vault,
+        args.source_file_count,
+        args.source_total_bytes,
+        args.source_manifest_sha256,
+    )
+    if any(value is not None for value in source_values) != all(
+        value is not None for value in source_values
+    ):
+        raise TelemetryError("source-vault replay contract is only partially specified")
+    source_contract: dict[str, Any] | None = None
+    source_dir: Path | None = None
+    if args.source_vault is not None:
+        if (
+            type(args.source_file_count) is not int
+            or args.source_file_count <= 0
+            or type(args.source_total_bytes) is not int
+            or args.source_total_bytes <= 0
+            or not isinstance(args.source_manifest_sha256, str)
+            or re.fullmatch(r"[0-9a-f]{64}", args.source_manifest_sha256) is None
+        ):
+            raise TelemetryError("source-vault replay contract is malformed")
+        source_dir = validate_output_dir(args.source_vault, repo)
+        source_contract = {
+            "file_count": args.source_file_count,
+            "total_bytes": args.source_total_bytes,
+            "canonical_manifest_sha256": args.source_manifest_sha256,
+        }
+    open_flags = (
+        os.O_RDONLY
+        | getattr(os, "O_DIRECTORY", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+        | getattr(os, "O_NOFOLLOW", 0)
+    )
+    output_descriptor = os.open(output_dir, open_flags)
+    source_descriptor: int | None = None
+    try:
+        output_identity = os.fstat(output_descriptor)
+        if not stat.S_ISDIR(output_identity.st_mode):
+            raise TelemetryError("replay destination is not a held directory")
+        source_identity: os.stat_result | None = None
+        if source_dir is not None:
+            source_descriptor = os.open(source_dir, open_flags)
+            source_identity = os.fstat(source_descriptor)
+            if not stat.S_ISDIR(source_identity.st_mode):
+                raise TelemetryError("source vault is not a held directory")
+        return _verify_run_held(
+            repo=repo,
+            output_dir=output_dir,
+            output_descriptor=output_descriptor,
+            output_identity=output_identity,
+            expected_labels=expected_labels,
+            source_dir=source_dir,
+            source_descriptor=source_descriptor,
+            source_identity=source_identity,
+            source_contract=source_contract,
+        )
+    finally:
+        if source_descriptor is not None:
+            os.close(source_descriptor)
+        os.close(output_descriptor)
 
 
 def run_gate(args: argparse.Namespace) -> tuple[int, int | None, Path]:

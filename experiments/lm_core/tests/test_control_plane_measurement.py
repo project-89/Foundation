@@ -31,6 +31,15 @@ FRAME = re.compile(
     rb"\x1eFOUNDATION_TELEMETRY_HEARTBEAT [^\x1f]*\x1f\n"
 )
 UNITTEST_ELAPSED = re.compile(rb"(?m)^(Ran [0-9]+ tests? in )[0-9.]+s$")
+FULL_GATE_LABELS = [
+    "lean-build", "genviews-axiom", "program-strict", "program-views",
+    "living-mind-status", "foundation-tests", "living-mind-tests",
+    "n2-regressions", "generated-diff", "cert-r0-value",
+    "cert-clr-repulsion", "cert-alpha-readout", "cert-noise-band",
+    "cert-bessel-ratios", "cert-lt03-decalibration",
+    "cert-annealed-extinction", "cert-binding-verdict",
+    "cert-edge-memory-instrument", "cert-edge-verdicts",
+]
 
 
 def load_gate_module():
@@ -90,6 +99,367 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         temporary = Path(tempfile.mkdtemp(prefix="foundation-measure-test-"))
         self.addCleanup(shutil.rmtree, temporary, True)
         return temporary
+
+    def synthetic_verify_run(
+        self, *, with_source: bool = False
+    ) -> tuple[object, dict[str, object]]:
+        gate = load_gate_module()
+        temporary = self.new_temporary()
+        repo = temporary / "candidate"
+        output = temporary / "telemetry"
+        output.mkdir(mode=0o700)
+        foundation_test_id = "test_foundationctl.SyntheticTests.test_one"
+        living_mind_test_id = "test_synthetic.SyntheticTests.test_one"
+        baseline_path = (
+            repo
+            / "experiments/lm_core/reconciliation/control_plane_cost_baseline.json"
+        )
+        baseline_path.parent.mkdir(parents=True)
+        baseline_path.write_text(
+            json.dumps(
+                {
+                    "authority": {
+                        "registered_audit_and_measurement_baseline": {
+                            "commit": "synthetic"
+                        }
+                    },
+                    "measurement": {
+                        "full_receipt": {
+                            "tests": [{"test_id": foundation_test_id}]
+                        },
+                        "exact_summary": {"successful": False},
+                        "stale_formal_map_test_failures": [{}, {}],
+                    },
+                },
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        subprocess.run(
+            ["git", "-C", str(repo), "config", "user.name", "Synthetic"],
+            check=True,
+        )
+        subprocess.run(
+            ["git", "-C", str(repo), "config", "user.email", "synthetic@example.invalid"],
+            check=True,
+        )
+        subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+        subprocess.run(
+            ["git", "-C", str(repo), "commit", "-qm", "synthetic candidate"],
+            check=True,
+        )
+        head = subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+        ).strip()
+        tree = subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "HEAD^{tree}"], text=True
+        ).strip()
+
+        test_module = gate._load_test_measurement_module(PACKAGE)
+        foundation_ids, foundation_baseline = test_module.baseline_manifest(repo)
+        receipts: dict[str, Path] = {}
+        event_paths: dict[str, Path] = {}
+        reports: dict[str, Path] = {}
+        test_events: dict[str, list[dict]] = {}
+
+        def hashed_event(
+            kind: str,
+            run_id: str,
+            label: str,
+            test_id: str,
+            pid: int,
+            **payload,
+        ) -> dict:
+            return {
+                "schema_version": 1,
+                "kind": kind,
+                "time_ns": 10,
+                "monotonic_ns": 10,
+                "pid": pid,
+                "ppid": 1,
+                "run_id_binding": gate._identity_digest(run_id),
+                "gate_label_binding": gate._identity_digest(label),
+                "test_id_binding": gate._identity_digest(test_id),
+                **payload,
+            }
+
+        for sequence, label in enumerate(FULL_GATE_LABELS):
+            clock = 1700000000000000000 + sequence
+            observer_pid = 4000 + sequence
+            root_pid = 5000 + sequence
+            run_id = f"{clock}-{observer_pid}-{sequence:03d}-{label}"
+            native = label in {"lean-build", "genviews-axiom", "generated-diff"}
+            observations = (
+                ["native_root_descendant_launches_unobservable"]
+                if native else []
+            )
+
+            def raw_root(kind: str, child_pid: int | None, tick: int) -> dict:
+                return {
+                    "schema_version": 1,
+                    "kind": kind,
+                    "time_ns": tick,
+                    "monotonic_ns": tick,
+                    "pid": observer_pid,
+                    "ppid": 1,
+                    "run_id": run_id,
+                    "gate_label": label,
+                    "test_id": "__observer__",
+                    "observer_owned": True,
+                    "child_pid": child_pid,
+                    "is_python": False,
+                    "is_foundationctl": False,
+                    "is_git": False,
+                    "observation_blind_spots": observations,
+                }
+
+            events = [
+                {
+                    "schema_version": 1,
+                    "kind": "observer_process",
+                    "time_ns": 0,
+                    "monotonic_ns": 0,
+                    "pid": observer_pid,
+                    "ppid": 1,
+                    "run_id": run_id,
+                    "gate_label": label,
+                    "test_id": "__observer__",
+                    "observer_owned": True,
+                    "role": "telemetry_wrapper",
+                },
+                raw_root("measured_root_spawn_intent", None, 1),
+                raw_root("measured_root_spawn", root_pid, 2),
+            ]
+            if label in {"program-strict", "program-views", "living-mind-status"}:
+                events.append(
+                    hashed_event(
+                        "subprocess_spawn", run_id, label, "__unattributed__",
+                        root_pid, is_python=False, is_foundationctl=False,
+                        is_git=True,
+                        observation_blind_spots=["opaque_cwd_not_inspected"],
+                    )
+                )
+            suite: str | None = None
+            test_id: str | None = None
+            if label == "foundation-tests":
+                suite = "foundation"
+                test_id = foundation_test_id
+            elif label == "living-mind-tests":
+                suite = "living-mind"
+                test_id = living_mind_test_id
+            if suite is not None and test_id is not None:
+                events.append(
+                    hashed_event(
+                        "subprocess_spawn", run_id, label, test_id, root_pid,
+                        is_python=False, is_foundationctl=False, is_git=True,
+                        observation_blind_spots=["opaque_cwd_not_inspected"],
+                    )
+                )
+                if suite == "living-mind":
+                    events.append(
+                        hashed_event(
+                            "subprocess_spawn", run_id, label,
+                            "__unattributed__", root_pid, is_python=False,
+                            is_foundationctl=False, is_git=True,
+                            observation_blind_spots=["opaque_cwd_not_inspected"],
+                        )
+                    )
+                events.extend(
+                    [
+                        hashed_event(
+                            "test_finished", run_id, label, test_id, root_pid,
+                            safe_test_id=test_id, status="success",
+                            wall_seconds=0.01,
+                            cpu={"total_seconds": 0.01},
+                        ),
+                        hashed_event(
+                            "test_run_summary", run_id, label,
+                            "__unattributed__", root_pid, suite=suite,
+                            result_present=True, successful=True, tests_run=1,
+                            failures=0, errors=0, skipped=0,
+                            expected_failures=0, unexpected_successes=0,
+                            timing_row_count=1, running_row_count=0,
+                            unknown_row_count=0, unsafe_test_id_count=0,
+                            unpaired_outcome_count=0,
+                            strict_wrapper_installed=suite == "foundation",
+                            started_monotonic_ns=1,
+                            finished_monotonic_ns=10_000_001,
+                            cpu={"total_seconds": 0.01},
+                        ),
+                    ]
+                )
+                test_events[suite] = events
+
+            stem = f"gate-{sequence:03d}-{label}-{clock}-{observer_pid}"
+            event_path = output / f"{stem}.events.ndjson"
+            event_payload = b"".join(
+                (json.dumps(event, sort_keys=True, separators=(",", ":")) + "\n").encode()
+                for event in events
+            )
+            event_path.write_bytes(event_payload)
+            event_path.chmod(0o600)
+            accounting = gate.summarize_events(events)
+            complete = accounting["instrumentation_blind_spot_count"] == 0
+            accounting.update(
+                {
+                    "complete": complete,
+                    "classified_counts_semantics": (
+                        "exact_for_observed_process_tree"
+                        if complete else "lower_bounds_with_explicit_unknowns"
+                    ),
+                    "coverage_note": gate.PROCESS_ACCOUNTING_COVERAGE_NOTE,
+                    "observer_processes": {
+                        "total": 1,
+                        "counts": {"telemetry_wrapper": 1},
+                        "excluded_from_measured_process_counts": True,
+                    },
+                }
+            )
+            per_test = {
+                "accounting_complete": True if suite else None,
+                "child_received_report_path": False,
+                "expected": bool(suite),
+                "written_by_parent": bool(suite),
+            }
+            receipt = {
+                "schema_version": 1,
+                "artifact_kind": "foundation-creditless-gate-telemetry",
+                "run_id": run_id,
+                "gate": {"label": label, "sequence": sequence},
+                "command": {"argv_binding": {"exact": True}},
+                "outcome": {
+                    "exit_status": 0, "signal": None, "timed_out": False,
+                    "child_streams_complete": True,
+                },
+                "instrumentation": {
+                    "valid": True,
+                    "per_test_report": per_test,
+                    "spawn_event_transcript": {
+                        "bytes": len(event_payload),
+                        "sha256": hashlib.sha256(event_payload).hexdigest(),
+                        "event_count": len(events), "parse_errors": [],
+                        "read_error": False,
+                        "path_identity_preserved": True,
+                        "descriptor_identity_preserved": True,
+                    },
+                },
+                "process_accounting": accounting,
+                "repository": {
+                    "clean_precondition_required": True,
+                    "clean_precondition_met": True,
+                    "head_identity": True, "tree_identity": True,
+                    "tracked_status_identity": True,
+                    "tracked_file_byte_identity": True,
+                    "before": {"head": head, "tree": tree},
+                    "after": {"head": head, "tree": tree},
+                },
+                "lmwork_0052_audit_binding": {
+                    "completed_authority": {
+                        "causal_checks": {"synthetic_exact_binding": True}
+                    }
+                },
+            }
+            receipt_path = output / f"{stem}.json"
+            receipt_path.write_text(
+                json.dumps(receipt, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            receipt_path.chmod(0o600)
+            receipts[label] = receipt_path
+            event_paths[label] = event_path
+
+        for suite, filename, ids, baseline in (
+            ("foundation", "foundation-tests.json", foundation_ids, foundation_baseline),
+            ("living-mind", "living-mind-tests.json", None, None),
+        ):
+            report = test_module.build_attached_test_report(
+                events=test_events[suite], suite_name=suite,
+                root_pid=5000 + FULL_GATE_LABELS.index(f"{suite}-tests"),
+                full_manifest=True, expected_foundation_ids=ids,
+                foundation_baseline=baseline, transcript_parse_error_count=0,
+            )
+            report_path = output / filename
+            report_path.write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            report_path.chmod(0o600)
+            reports[suite] = report_path
+
+        argv = ["--output-dir", str(output), "--repo", str(repo)]
+        for label in FULL_GATE_LABELS:
+            argv.extend(("--expected-label", label))
+        source: Path | None = None
+        if with_source:
+            source = temporary / "source-vault"
+            source.mkdir(mode=0o700)
+            for path in output.iterdir():
+                shutil.copy2(path, source / path.name)
+            rows = []
+            total_bytes = 0
+            for path in sorted(source.iterdir()):
+                payload = path.read_bytes()
+                digest = hashlib.sha256(payload).hexdigest()
+                rows.append(f"{digest}  ./{path.name}\n".encode())
+                total_bytes += len(payload)
+            argv.extend(
+                (
+                    "--source-vault", str(source),
+                    "--source-file-count", "40",
+                    "--source-total-bytes", str(total_bytes),
+                    "--source-manifest-sha256",
+                    hashlib.sha256(b"".join(rows)).hexdigest(),
+                )
+            )
+        return gate, {
+            "output": output, "repo": repo, "argv": argv,
+            "receipts": receipts, "events": event_paths, "reports": reports,
+            "source": source,
+        }
+
+    def rewrite_synthetic_events(
+        self, gate, fixture: dict[str, object], label: str, events: list[dict]
+    ) -> None:
+        event_path = fixture["events"][label]
+        receipt_path = fixture["receipts"][label]
+        payload = b"".join(
+            (json.dumps(event, sort_keys=True, separators=(",", ":")) + "\n").encode()
+            for event in events
+        )
+        event_path.write_bytes(payload)
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        transcript = receipt["instrumentation"]["spawn_event_transcript"]
+        transcript.update(
+            {
+                "bytes": len(payload),
+                "sha256": hashlib.sha256(payload).hexdigest(),
+                "event_count": len(events),
+            }
+        )
+        accounting = gate.summarize_events(events)
+        complete = accounting["instrumentation_blind_spot_count"] == 0
+        accounting.update(
+            {
+                "complete": complete,
+                "classified_counts_semantics": (
+                    "exact_for_observed_process_tree"
+                    if complete else "lower_bounds_with_explicit_unknowns"
+                ),
+                "coverage_note": gate.PROCESS_ACCOUNTING_COVERAGE_NOTE,
+                "observer_processes": {
+                    "total": 1,
+                    "counts": {"telemetry_wrapper": 1},
+                    "excluded_from_measured_process_counts": True,
+                },
+            }
+        )
+        receipt["process_accounting"] = accounting
+        receipt_path.write_text(
+            json.dumps(receipt, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
 
     def gate_argv(
         self,
@@ -911,6 +1281,320 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         forged["tests"][0]["test_id"] = "experiments.lm_core.tests.test_other.X.test_y"
         with self.assertRaises(gate.TelemetryError):
             gate.validate_observer_self_test_lower_bounds(receipt, forged)
+
+    def test_verify_run_accepts_only_transcript_proved_lower_bounds(self) -> None:
+        gate, fixture = self.synthetic_verify_run(with_source=True)
+        self.assertEqual(gate.verify_run(fixture["argv"]), 0)
+        summary = json.loads(
+            (fixture["output"] / "run-summary.json").read_text(encoding="utf-8")
+        )
+        self.assertFalse(summary["process_accounting"]["global_complete"])
+        self.assertEqual(summary["process_accounting"]["exact_gate_count"], 11)
+        self.assertEqual(
+            summary["process_accounting"]["explicit_lower_bound_gate_count"], 8
+        )
+        self.assertTrue(
+            summary["replay_source"]["source_and_destination_distinct"]
+        )
+
+    def test_verify_run_rejects_event_and_accounting_drift(self) -> None:
+        cases = (
+            "empty_incomplete", "bool_count", "cross_gate_reason",
+            "missing_attach", "event_digest", "event_count", "malformed_event",
+            "cross_gate_identity", "cross_run_digest", "native_unpaired",
+            "native_payload_mismatch", "native_order", "native_clock",
+            "observer_census", "coverage_note", "binding_total",
+        )
+        for case in cases:
+            with self.subTest(case=case):
+                gate, fixture = self.synthetic_verify_run()
+                label = "program-strict"
+                event_path = fixture["events"][label]
+                receipt_path = fixture["receipts"][label]
+                events = [json.loads(line) for line in event_path.read_text().splitlines()]
+                if case == "empty_incomplete":
+                    events[-1]["observation_blind_spots"] = []
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                    receipt = json.loads(receipt_path.read_text())
+                    receipt["process_accounting"].update(
+                        {
+                            "complete": False,
+                            "classified_counts_semantics": "lower_bounds_with_explicit_unknowns",
+                        }
+                    )
+                    receipt_path.write_text(json.dumps(receipt))
+                elif case == "bool_count":
+                    receipt = json.loads(receipt_path.read_text())
+                    receipt["process_accounting"]["instrumentation_blind_spot_count"] = True
+                    receipt_path.write_text(json.dumps(receipt))
+                elif case == "cross_gate_reason":
+                    events[-1]["observation_blind_spots"].append(
+                        "telemetry_event_path_not_propagated"
+                    )
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "missing_attach":
+                    events[-1].update(
+                        {"is_python": True, "instrumentation_propagated": True,
+                         "child_pid": 99999}
+                    )
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "event_digest":
+                    event_path.write_bytes(event_path.read_bytes() + b" ")
+                elif case == "event_count":
+                    receipt = json.loads(receipt_path.read_text())
+                    receipt["instrumentation"]["spawn_event_transcript"]["event_count"] += 1
+                    receipt_path.write_text(json.dumps(receipt))
+                elif case == "malformed_event":
+                    payload = event_path.read_bytes() + b"{\n"
+                    event_path.write_bytes(payload)
+                    receipt = json.loads(receipt_path.read_text())
+                    receipt["instrumentation"]["spawn_event_transcript"].update(
+                        {"bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest(),
+                         "event_count": len(events) + 1}
+                    )
+                    receipt_path.write_text(json.dumps(receipt))
+                elif case == "cross_gate_identity":
+                    events[0]["gate_label"] = "program-views"
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "cross_run_digest":
+                    events[-1]["run_id_binding"]["sha256"] = "0" * 64
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "native_unpaired":
+                    label = "lean-build"
+                    event_path = fixture["events"][label]
+                    events = [json.loads(line) for line in event_path.read_text().splitlines()]
+                    events = [
+                        event for event in events
+                        if event["kind"] != "measured_root_spawn_intent"
+                    ]
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "native_payload_mismatch":
+                    label = "lean-build"
+                    event_path = fixture["events"][label]
+                    events = [json.loads(line) for line in event_path.read_text().splitlines()]
+                    next(
+                        event for event in events
+                        if event["kind"] == "measured_root_spawn_intent"
+                    )["forged"] = True
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case in {"native_order", "native_clock"}:
+                    label = "lean-build"
+                    event_path = fixture["events"][label]
+                    events = [json.loads(line) for line in event_path.read_text().splitlines()]
+                    intent_index = next(
+                        index for index, event in enumerate(events)
+                        if event["kind"] == "measured_root_spawn_intent"
+                    )
+                    spawn_index = next(
+                        index for index, event in enumerate(events)
+                        if event["kind"] == "measured_root_spawn"
+                    )
+                    if case == "native_order":
+                        events[intent_index], events[spawn_index] = (
+                            events[spawn_index], events[intent_index]
+                        )
+                    else:
+                        events[intent_index]["time_ns"] = 100
+                        events[intent_index]["monotonic_ns"] = 100
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "observer_census":
+                    events[0]["role"] = "hidden_observer"
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "coverage_note":
+                    receipt = json.loads(receipt_path.read_text())
+                    receipt["process_accounting"]["coverage_note"] = "complete"
+                    receipt_path.write_text(json.dumps(receipt))
+                elif case == "binding_total":
+                    receipt = json.loads(receipt_path.read_text())
+                    bindings = receipt["process_accounting"][
+                        "instrumentation_blind_spot_test_binding_counts"
+                    ]["opaque_cwd_not_inspected"]
+                    bindings[next(iter(bindings))] += 1
+                    receipt_path.write_text(json.dumps(receipt))
+                with self.assertRaises((gate.TelemetryError, json.JSONDecodeError)):
+                    gate.verify_run(fixture["argv"])
+
+    def test_verify_run_rejects_report_binding_census_and_source_drift(self) -> None:
+        cases = (
+            "binding_bytes", "test_finished_transplant", "literal_reserved",
+            "reserved_wrong_reason", "report_timing", "contradictory_status",
+            "duplicate_report_id", "bool_exit", "integer_timeout",
+            "truthy_repo_flag", "before_after", "instrumentation",
+            "extra_file", "wrong_mode", "report_symlink", "dirty_repo",
+            "preexisting_summary", "source_is_output", "source_mutation",
+            "coherent_substitution", "hardlinked_copy",
+        )
+        for case in cases:
+            with self.subTest(case=case):
+                with_source = case in {
+                    "source_is_output", "source_mutation", "coherent_substitution",
+                    "hardlinked_copy",
+                }
+                gate, fixture = self.synthetic_verify_run(with_source=with_source)
+                label = "living-mind-tests"
+                event_path = fixture["events"][label]
+                receipt_path = fixture["receipts"][label]
+                report_path = fixture["reports"]["living-mind"]
+                events = [json.loads(line) for line in event_path.read_text().splitlines()]
+                if case == "binding_bytes":
+                    next(
+                        event for event in events
+                        if event["kind"] == "test_finished"
+                    )["test_id_binding"]["bytes"] += 1
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "test_finished_transplant":
+                    finished = next(
+                        event for event in events
+                        if event["kind"] == "test_finished"
+                    )
+                    finished["test_id_binding"] = gate._identity_digest(
+                        "__unattributed__"
+                    )
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "literal_reserved":
+                    reserved = next(
+                        event for event in events
+                        if event["kind"] == "subprocess_spawn"
+                        and event["test_id_binding"]["sha256"]
+                        == gate.UNATTRIBUTED_TEST_ID_SHA256
+                    )
+                    reserved["test_id_binding"]["sha256"] = "__unattributed__"
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "reserved_wrong_reason":
+                    reserved = next(
+                        event for event in events
+                        if event["kind"] == "subprocess_spawn"
+                        and event["test_id_binding"]["sha256"]
+                        == gate.UNATTRIBUTED_TEST_ID_SHA256
+                    )
+                    reserved["observation_blind_spots"] = [
+                        "telemetry_event_path_not_propagated"
+                    ]
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                elif case == "report_timing":
+                    report = json.loads(report_path.read_text())
+                    report["tests"][0]["wall_seconds"] += 1
+                    report_path.write_text(json.dumps(report))
+                elif case == "contradictory_status":
+                    next(
+                        event for event in events if event["kind"] == "test_finished"
+                    )["status"] = "failure"
+                    self.rewrite_synthetic_events(gate, fixture, label, events)
+                    report = json.loads(report_path.read_text())
+                    report["tests"][0]["status"] = "failure"
+                    report_path.write_text(json.dumps(report))
+                elif case == "duplicate_report_id":
+                    report = json.loads(report_path.read_text())
+                    report["manifest"]["ids_in_order"] *= 2
+                    report["tests"] *= 2
+                    report_path.write_text(json.dumps(report))
+                elif case in {"bool_exit", "integer_timeout"}:
+                    receipt = json.loads(receipt_path.read_text())
+                    if case == "bool_exit":
+                        receipt["outcome"]["exit_status"] = False
+                    else:
+                        receipt["outcome"]["timed_out"] = 0
+                    receipt_path.write_text(json.dumps(receipt))
+                elif case in {"truthy_repo_flag", "before_after"}:
+                    receipt = json.loads(receipt_path.read_text())
+                    if case == "truthy_repo_flag":
+                        receipt["repository"]["head_identity"] = 1
+                    else:
+                        receipt["repository"]["after"]["tree"] = "0" * 40
+                    receipt_path.write_text(json.dumps(receipt))
+                elif case == "instrumentation":
+                    receipt = json.loads(receipt_path.read_text())
+                    receipt["instrumentation"]["valid"] = False
+                    receipt_path.write_text(json.dumps(receipt))
+                elif case == "extra_file":
+                    (fixture["output"] / "extra").write_text("x")
+                    (fixture["output"] / "extra").chmod(0o600)
+                elif case == "wrong_mode":
+                    event_path.chmod(0o644)
+                elif case == "report_symlink":
+                    payload = report_path.read_bytes()
+                    target = fixture["output"].parent / "outside-report.json"
+                    target.write_bytes(payload)
+                    report_path.unlink()
+                    report_path.symlink_to(target)
+                elif case == "dirty_repo":
+                    (fixture["repo"] / "untracked").write_text("x")
+                elif case == "preexisting_summary":
+                    summary = fixture["output"] / "run-summary.json"
+                    summary.write_text("{}\n")
+                    summary.chmod(0o600)
+                elif case == "source_is_output":
+                    argv = fixture["argv"]
+                    argv[argv.index("--source-vault") + 1] = str(fixture["output"])
+                elif case == "source_mutation":
+                    source_report = fixture["source"] / "living-mind-tests.json"
+                    source_report.write_bytes(source_report.read_bytes() + b" ")
+                elif case == "coherent_substitution":
+                    source_report = fixture["source"] / "living-mind-tests.json"
+                    for path in (source_report, report_path):
+                        payload = bytearray(path.read_bytes())
+                        payload[-2] = ord(" ")
+                        path.write_bytes(payload)
+                elif case == "hardlinked_copy":
+                    for destination in list(fixture["output"].iterdir()):
+                        source = fixture["source"] / destination.name
+                        destination.unlink()
+                        os.link(source, destination)
+                with self.assertRaises((gate.TelemetryError, json.JSONDecodeError)):
+                    gate.verify_run(fixture["argv"])
+
+    def test_verify_run_directory_swap_cannot_redirect_summary(self) -> None:
+        gate, fixture = self.synthetic_verify_run()
+        output = fixture["output"]
+        moved = output.with_name("held-telemetry")
+        original_git_verify = gate._git_verify
+        swapped = False
+
+        def swap_then_git(repo, *arguments):
+            nonlocal swapped
+            if not swapped:
+                swapped = True
+                output.rename(moved)
+                output.mkdir(mode=0o700)
+            return original_git_verify(repo, *arguments)
+
+        with mock.patch.object(gate, "_git_verify", side_effect=swap_then_git):
+            with self.assertRaises(gate.TelemetryError):
+                gate.verify_run(fixture["argv"])
+        self.assertFalse((output / "run-summary.json").exists())
+        self.assertFalse((moved / "run-summary.json").exists())
+
+    def test_verify_run_rechecks_both_vaults_after_summary_write(self) -> None:
+        for case in ("late_extra", "output_swap", "source_swap"):
+            with self.subTest(case=case):
+                gate, fixture = self.synthetic_verify_run(with_source=True)
+                original_write = gate._exclusive_json_at
+
+                def write_then_mutate(descriptor, filename, payload):
+                    original_write(descriptor, filename, payload)
+                    if case == "late_extra":
+                        extra = fixture["output"] / "late-extra"
+                        extra.write_text("x")
+                        extra.chmod(0o600)
+                    else:
+                        target = fixture[
+                            "output" if case == "output_swap" else "source"
+                        ]
+                        moved = target.with_name(f"{target.name}-moved")
+                        target.rename(moved)
+                        target.mkdir(mode=0o700)
+
+                with mock.patch.object(
+                    gate, "_exclusive_json_at", side_effect=write_then_mutate
+                ):
+                    with self.assertRaises(gate.TelemetryError):
+                        gate.verify_run(fixture["argv"])
+                self.assertEqual(
+                    list(fixture["output"].parent.rglob("run-summary.json")), []
+                )
+                self.assertEqual(
+                    list(fixture["output"].parent.rglob(".run-summary.*.pending")), []
+                )
 
     def test_ci_preserves_gate_argv_order_and_generated_diff_failure_path(self) -> None:
         script = (REPO / "ci/check.sh").read_text(encoding="utf-8")
