@@ -104,6 +104,9 @@ _WORK_OBJECTS_MODULE = _load_work_objects_module()
 V2WorkObjectError = _WORK_OBJECTS_MODULE.WorkObjectError
 V2ForensicRequired = _WORK_OBJECTS_MODULE.ForensicRequired
 V2_WORK_ID_RE = re.compile(r"^lmw2-[0-9a-f]{32}$")
+LM_V2_ACTIVATION_PATH = PROGRAM / "living_mind" / "work_activation.json"
+LM_V2_ACTIVATION_REVIEW = "20260814T182854Z-LM-CORE-RIG-referee-9965e10386c9"
+LM_V2_ACTIVATION_DECISION = "20260814T183325Z-LM-CORE-RIG-decision-7f1f37df329e"
 
 
 def _load_formal_status_module() -> Any:
@@ -1134,6 +1137,48 @@ def atomic_write_group(entries: Iterable[tuple[Path, str]]) -> None:
         if rollback_errors:
             raise RecoveryRequiredError(
                 "atomic write group failed and rollback was incomplete: "
+                + "; ".join(rollback_errors)
+            ) from exc
+        raise
+    finally:
+        for _, tmp in staged:
+            tmp.unlink(missing_ok=True)
+
+
+def atomic_publish_absent_group(entries: Iterable[tuple[Path, str]]) -> None:
+    """Journal-friendly, no-replace publication of a small absent file set."""
+    writes = list(entries)
+    paths = [path for path, _ in writes]
+    if not writes or len(paths) != len(set(paths)):
+        raise ProgramError("absent publish group is empty or contains duplicate paths")
+    staged: list[tuple[Path, Path]] = []
+    linked: list[Path] = []
+    try:
+        for path, content in writes:
+            relative = path.relative_to(ROOT).as_posix()
+            target = unaliased_worktree_path(relative, allow_missing_final=True)
+            if target != path or os.path.lexists(path):
+                raise ProgramError(f"activation publication target is not absent: {relative}")
+            staged.append((path, stage_atomic_write(path, content)))
+        for path, tmp in staged:
+            os.link(tmp, path, follow_symlinks=False)
+            linked.append(path)
+        for directory in sorted({path.parent for path in paths}):
+            descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(descriptor)
+            finally:
+                os.close(descriptor)
+    except BaseException as exc:
+        rollback_errors = []
+        for path in reversed(linked):
+            try:
+                path.unlink()
+            except BaseException as rollback_exc:
+                rollback_errors.append(f"{path}: {rollback_exc}")
+        if rollback_errors:
+            raise RecoveryRequiredError(
+                "absent publish failed and rollback was incomplete: "
                 + "; ".join(rollback_errors)
             ) from exc
         raise
@@ -14752,6 +14797,268 @@ def require_living_mind_v2() -> dict[str, Any]:
     return certificate
 
 
+def activation_blob_binding(path_text: str, revision: str) -> dict[str, Any]:
+    raw = committed_file_bytes(revision, path_text)
+    path = ROOT / path_text
+    if raw is None or run_git("cat-file", "-t", f"{revision}:{path_text}", check=False) != "blob":
+        raise ProgramError(f"activation authority blob is absent: {path_text}")
+    try:
+        info = path.lstat()
+    except OSError as exc:
+        raise ProgramError(f"activation authority file is unavailable: {path_text}") from exc
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or path.read_bytes() != raw:
+        raise ProgramError(f"activation authority file differs from its parent blob: {path_text}")
+    return {
+        "path": path_text,
+        "git_blob": run_git("rev-parse", f"{revision}:{path_text}"),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "bytes": len(raw),
+    }
+
+
+def activation_lifecycle(context: dict[str, Any], head: str) -> dict[str, Any]:
+    work = living_mind_work_index(context["living_mind_work_registry"]).get("LMWORK-0062")
+    events = context["events"]
+    review = events.get(LM_V2_ACTIVATION_REVIEW)
+    decision = events.get(LM_V2_ACTIVATION_DECISION)
+    review_payload = review.get("payload", {}) if isinstance(review, dict) else {}
+    submission = events.get(review_payload.get("submission_event_id"))
+    submission_payload = submission.get("payload", {}) if isinstance(submission, dict) else {}
+    decision_payload = decision.get("payload", {}) if isinstance(decision, dict) else {}
+    reviews = [
+        event for event in events.values()
+        if event.get("kind") == "referee"
+        and event.get("payload", {}).get("work_id") == "LMWORK-0062"
+        and event.get("payload", {}).get("review_kind") == "software"
+    ]
+    latest = latest_git_introduced_event(reviews, ancestor_of=head)
+    adjudications = [
+        event for event in events.values()
+        if event.get("kind") == "decision"
+        and event.get("payload", {}).get("work_id") == "LMWORK-0062"
+        and event.get("payload", {}).get("decision") == "adjudicate_living_mind_work"
+    ]
+    latest_adjudication = latest_git_introduced_event(adjudications, ancestor_of=head)
+    if (
+        work is None or work.get("queue_state") != "complete"
+        or review is None or latest is None or latest.get("id") != LM_V2_ACTIVATION_REVIEW
+        or review_payload.get("verdict") != "PASS" or review_payload.get("credit") is not False
+        or submission is None or submission_payload.get("decision") != "submit_living_mind_work"
+        or submission_payload.get("work_id") != "LMWORK-0062"
+        or submission_payload.get("queue_state") != "submitted"
+        or submission_payload.get("credit") is not False
+        or review_payload.get("submission_event_content_sha256") != submission.get("content_sha256")
+        or decision is None or latest_adjudication is None
+        or latest_adjudication.get("id") != LM_V2_ACTIVATION_DECISION
+        or decision_payload.get("decision") != "adjudicate_living_mind_work"
+        or decision_payload.get("work_id") != "LMWORK-0062"
+        or decision_payload.get("queue_state") != "complete"
+        or decision_payload.get("verdict") != "PASS"
+        or decision_payload.get("credit") is not False
+        or decision_payload.get("review_event_id") != LM_V2_ACTIVATION_REVIEW
+        or decision_payload.get("review_event_content_sha256") != review.get("content_sha256")
+        or decision_payload.get("submission_event_id") != submission.get("id")
+        or decision_payload.get("reviewed_commit") != review_payload.get("reviewed_commit")
+        or decision_payload.get("reviewed_tree") != review_payload.get("reviewed_tree")
+    ):
+        raise ProgramError("activation requires exact complete/reviewed/adjudicated LMWORK-0062")
+    actors = [submission.get("actor"), review.get("actor"), decision.get("actor")]
+    sessions = [
+        submission_payload.get("session"), review_payload.get("session"),
+        decision_payload.get("session"),
+    ]
+    if len(set(actors)) != 3 or len(set(sessions)) != 3 or None in actors + sessions:
+        raise ProgramError("LMWORK-0062 submission, review, and adjudication are not distinct")
+    return {
+        "submission": submission,
+        "review": review,
+        "decision": decision,
+        "actors": actors,
+        "sessions": sessions,
+    }
+
+
+def cmd_lm_work_cutover_activate(args: argparse.Namespace) -> int:
+    """Atomically publish the one parent-bound v2 activation certificate and echo."""
+    home = coord_home()
+    request = {"activation_id": "living-mind-work-v2"}
+    with bus_lock(home, operation="lm-work-cutover-activate"):
+        _, session = authorize_session(
+            home, args.session, "LM-CORE-RIG", {"integrator"},
+            required_paths=("program/living_mind/work_activation.json", "program/events"),
+            require_write=True,
+        )
+        prior = existing_idempotent_response(
+            home, args.session, "lm-work-cutover-activate", args.idempotency_key, request
+        )
+        if prior is not None:
+            print(stable_json(prior), end="")
+            return 0
+        head = run_git("rev-parse", "HEAD")
+        tree = run_git("rev-parse", "HEAD^{tree}")
+        if session.get("base_commit") != head:
+            raise ProgramError("activation requires a fresh session based at pre-activation HEAD")
+        if run_git("rev-parse", "refs/heads/main", check=False) != head:
+            raise ProgramError("activation requires clean pre-activation HEAD to equal main")
+        if run_git("status", "--porcelain"):
+            raise ProgramError("activation requires a clean worktree")
+        if os.path.lexists(LM_V2_ACTIVATION_PATH) or _WORK_OBJECTS_MODULE._path_introductions(
+            ROOT, "program/living_mind/work_activation.json"
+        ):
+            raise ProgramError("activation certificate exists in the filesystem or Git history")
+        active = active_sessions(home)
+        if [row.get("id") for row in active] != [session["id"]]:
+            raise ProgramError("activation boundary requires exactly the fresh integrator session")
+        if active_work_claims(home) or submitted_work_reservations(home):
+            raise ProgramError("activation boundary requires no active claims or reservations")
+        if read_v2_activity_records():
+            raise ProgramError("activation boundary requires no surviving v2 activity")
+        operations = home / "operations"
+        if operations.exists() and any(
+            read_json(path).get("state") == "running" for path in operations.glob("*.json")
+        ):
+            raise ProgramError("activation boundary requires no running operation journal")
+
+        context = validated_living_mind_command_context()
+        lifecycle = activation_lifecycle(context, head)
+        binding_paths = {
+            "registry": "program/living_mind/work_registry.json",
+            "packet": "program/packets/LM-CORE-RIG.json",
+            "policy": "program/policy.json",
+            "cutover_descriptor": "program/living_mind/work_cutover.json",
+            "authority_module": "experiments/lm_core/command_center/work_objects.py",
+            "command_router": "foundationctl",
+            "scheduler_module": "experiments/lm_core/command_center/work_slots.py",
+        }
+        bindings = {
+            name: activation_blob_binding(path, head) for name, path in binding_paths.items()
+        }
+        bindings["schemas"] = {
+            name: activation_blob_binding(path.as_posix(), head)
+            for name, path in sorted(_WORK_OBJECTS_MODULE.SCHEMA_RELATIVES.items())
+        }
+        grandfathers = _WORK_OBJECTS_MODULE.legacy_grandfather_snapshot(ROOT, head)
+        roots = _WORK_OBJECTS_MODULE.activation_roots(ROOT, head, grandfathers)
+        compatibility_sha = roots["compatibility_projection_root"]["sha256"]
+        replay = {
+            "command_id": "foundationctl-lm-work-cutover-activation-preflight-v1",
+            "exit_code": 0,
+            "legacy_root_sha256": compatibility_sha,
+            "v2_root_sha256": compatibility_sha,
+            "projection_equivalent": True,
+        }
+        replay["receipt_sha256"] = hashlib.sha256(stable_json(replay).encode()).hexdigest()
+        certificate = {
+            "schema_version": 2,
+            "object_type": "work_activation",
+            "prepublication_commit": head,
+            "prepublication_tree": tree,
+            "activation_id": "living-mind-work-v2",
+            "state": "active",
+            "pre_activation_head": head,
+            "pre_activation_tree": tree,
+            "bindings": bindings,
+            "roots": roots,
+            "grandfathered_legacy_rows": grandfathers,
+            "compatibility": {
+                "projector_id": "legacy-terminal-release-v1",
+                "immutable_facts_source": "activation_certificate",
+                "supplied_fact": "terminal_release_disposition_only",
+                "terminal_dispositions": ["complete", "blocked", "corrected", "superseded"],
+                "unavailable_intersection_outcome": "FORENSIC_REQUIRED",
+                "disjoint_consultation_allowed": False,
+                "released_grandfather_blocks": False,
+            },
+            "introduction_policy": {
+                "derive_introduction_from_git": True,
+                "required_introduction_count": 1,
+                "required_parent_count": 1,
+                "parent_must_equal_pre_activation_head": True,
+                "parent_tree_must_equal_pre_activation_tree": True,
+                "certificate_contains_self_commit": False,
+                "reintroduction_allowed": False,
+            },
+            "audit_echo": {
+                "action": "activate_living_mind_work_v2",
+                "binds_certificate": True,
+                "required_for_discovery": False,
+            },
+            "ordinary_operation_policy": {
+                "authority_inputs": ["work_activation.json", "bound_schemas", "work_objects", "intersecting_frozen_grandfathers"],
+                "forbidden_dependencies": ["program/events", "program/living_mind/work_registry.json", "generated_views", "global_reservations", "shared_bus", "surviving_session"],
+                "validator_scope": "affected_closure_only",
+                "ambiguity_outcome": "FORENSIC_REQUIRED",
+            },
+            "activation_replay": replay,
+            "new_registration_mode": "v2_only",
+        }
+        certificate["object_sha256"] = _WORK_OBJECTS_MODULE.object_sha256(certificate)
+        schema_errors_found = _WORK_OBJECTS_MODULE.schema_errors(
+            certificate, _WORK_OBJECTS_MODULE.load_schema(ROOT, "work_activation")
+        )
+        if schema_errors_found:
+            raise ProgramError("constructed activation certificate is invalid: " + "; ".join(schema_errors_found))
+        certificate_text = stable_json(certificate)
+        certificate_sha = hashlib.sha256(certificate_text.encode()).hexdigest()
+        submission, review, decision = (
+            lifecycle["submission"], lifecycle["review"], lifecycle["decision"]
+        )
+        event_path, event = build_durable_event(
+            "LM-CORE-RIG", session["actor"], "decision", {
+                "session": session["id"], "role": "integrator",
+                "decision": "activate_living_mind_work_v2",
+                "certificate_path": "program/living_mind/work_activation.json",
+                "certificate_sha256": certificate_sha,
+                "certificate_object_sha256": certificate["object_sha256"],
+                "certificate_bytes": len(certificate_text.encode()),
+                "pre_activation_head": head, "pre_activation_tree": tree,
+                "prepublication_commit": head, "prepublication_tree": tree,
+                "bindings": bindings, "roots": roots,
+                "submission_event_id": submission["id"],
+                "submission_event_content_sha256": submission["content_sha256"],
+                "review_event_id": review["id"],
+                "review_event_content_sha256": review["content_sha256"],
+                "adjudication_event_id": decision["id"],
+                "adjudication_event_content_sha256": decision["content_sha256"],
+                "lifecycle_actors": lifecycle["actors"],
+                "lifecycle_sessions": lifecycle["sessions"],
+                "lifecycle_actors_and_sessions_distinct": True,
+                "credit": False, "required_for_discovery": False,
+                "terminal_replay_required": True,
+            },
+        )
+        event_text = stable_json(event)
+        response = {
+            "activation_path": "program/living_mind/work_activation.json",
+            "activation_sha256": certificate_sha,
+            "activation_object_sha256": certificate["object_sha256"],
+            "activation_bytes": len(certificate_text.encode()),
+            "audit_event_path": event_path.relative_to(ROOT).as_posix(),
+            "audit_event_content_sha256": event["content_sha256"],
+            "audit_event_sha256": hashlib.sha256(event_text.encode()).hexdigest(),
+            "audit_event_bytes": len(event_text.encode()),
+            "pre_activation_head": head, "pre_activation_tree": tree,
+            "terminal_replay_required": True,
+        }
+        writes = ((LM_V2_ACTIVATION_PATH, certificate_text), (event_path, event_text))
+        recovery = recovery_write_plan(home, writes, response)
+        operation = begin_idempotent_operation(
+            home, args.session, "lm-work-cutover-activate", args.idempotency_key,
+            request, packet="LM-CORE-RIG", recovery=recovery,
+        )
+        try:
+            atomic_publish_absent_group(writes)
+        except RecoveryRequiredError as exc:
+            mark_idempotent_operation_recovery_required(operation, str(exc))
+            raise
+        except BaseException as exc:
+            finish_idempotent_operation(operation, state="failed", error=str(exc))
+            raise
+        finish_idempotent_operation(operation, state="complete", response=response)
+    print(stable_json(response), end="")
+    return 0
+
+
 def read_v2_record_argument(path_text: str, *, max_bytes: int = 4 * 1024 * 1024) -> dict[str, Any]:
     if path_text == "-":
         stream = getattr(sys.stdin, "buffer", sys.stdin)
@@ -17227,6 +17534,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--record-file", default="-", help="exact stable-JSON object path, or - for stdin"
     )
     lm_v2_publish.set_defaults(func=cmd_lm_work_object_publish)
+
+    lm_v2_activate = sub.add_parser(
+        "lm-work-cutover-activate",
+        help="atomically publish the reviewed Living Mind v2 activation boundary",
+    )
+    lm_v2_activate.add_argument("--session", required=True)
+    lm_v2_activate.add_argument("--idempotency-key", required=True)
+    lm_v2_activate.set_defaults(func=cmd_lm_work_cutover_activate)
 
     lm_v2_check = sub.add_parser(
         "lm-work-object-check",

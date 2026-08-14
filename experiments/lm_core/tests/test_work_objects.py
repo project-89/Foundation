@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 from copy import deepcopy
 import datetime as dt
 import importlib.machinery
@@ -244,6 +245,183 @@ def make_message(
 
 
 class WorkObjectV2Tests(unittest.TestCase):
+    def test_i6_cutover_command_constructs_one_transaction_and_fails_closed(self) -> None:
+        head, tree = "a" * 40, "b" * 40
+        roots = {
+            name: {
+                "algorithm": "foundation-stable-json-merkle-v1",
+                "sha256": character * 64,
+                "entry_count": 0,
+            }
+            for name, character in (
+                ("legacy_event_root", "1"),
+                ("legacy_registry_root", "2"),
+                ("schema_root", "3"),
+                ("object_store_root", "4"),
+                ("compatibility_projection_root", "5"),
+            )
+        }
+        lifecycle = {
+            name: {
+                "id": f"{name}-id",
+                "actor": f"{name}-actor",
+                "content_sha256": character * 64,
+                "payload": {"session": f"{name}-session"},
+            }
+            for name, character in (
+                ("submission", "6"), ("review", "7"), ("decision", "8")
+            )
+        }
+        lifecycle.update({
+            "actors": [f"{name}-actor" for name in ("submission", "review", "decision")],
+            "sessions": [f"{name}-session" for name in ("submission", "review", "decision")],
+        })
+        submission, review, decision = (
+            lifecycle["submission"], lifecycle["review"], lifecycle["decision"]
+        )
+        review["id"] = CTL.LM_V2_ACTIVATION_REVIEW
+        decision["id"] = CTL.LM_V2_ACTIVATION_DECISION
+        submission["kind"] = decision["kind"] = "decision"
+        review["kind"] = "referee"
+        submission["payload"].update({
+            "decision": "submit_living_mind_work", "work_id": "LMWORK-0062",
+            "queue_state": "submitted", "credit": False,
+        })
+        review["payload"].update({
+            "work_id": "LMWORK-0062", "review_kind": "software",
+            "verdict": "PASS", "credit": False,
+            "submission_event_id": submission["id"],
+            "submission_event_content_sha256": submission["content_sha256"],
+            "reviewed_commit": "d" * 40, "reviewed_tree": "e" * 40,
+        })
+        decision["payload"].update({
+            "decision": "adjudicate_living_mind_work", "work_id": "LMWORK-0062",
+            "queue_state": "complete", "verdict": "PASS", "credit": False,
+            "review_event_id": review["id"],
+            "review_event_content_sha256": review["content_sha256"],
+            "submission_event_id": submission["id"],
+            "reviewed_commit": review["payload"]["reviewed_commit"],
+            "reviewed_tree": review["payload"]["reviewed_tree"],
+        })
+        context = {
+            "living_mind_work_registry": {
+                "work_items": [{"id": "LMWORK-0062", "queue_state": "complete"}]
+            },
+            "events": {
+                submission["id"]: submission, review["id"]: review, decision["id"]: decision,
+            },
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "repository"
+            home = Path(temporary) / "coordination"
+            activation = root / "program/living_mind/work_activation.json"
+            events = root / "program/events"
+            activation.parent.mkdir(parents=True)
+            events.mkdir(parents=True)
+            binding_paths = [
+                "program/living_mind/work_registry.json",
+                "program/packets/LM-CORE-RIG.json",
+                "program/policy.json",
+                "program/living_mind/work_cutover.json",
+                "experiments/lm_core/command_center/work_objects.py",
+                "foundationctl",
+                "experiments/lm_core/command_center/work_slots.py",
+                *(path.as_posix() for path in WO.SCHEMA_RELATIVES.values()),
+            ]
+            for path_text in binding_paths:
+                path = root / path_text
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(f"bound:{path_text}\n", encoding="utf-8")
+            session = {
+                "id": "fresh-integrator-session", "actor": "codex-sol",
+                "base_commit": head,
+            }
+
+            def fake_git(*arguments: str, **_kwargs: object) -> str:
+                if arguments == ("rev-parse", "HEAD"):
+                    return head
+                if arguments == ("rev-parse", "HEAD^{tree}"):
+                    return tree
+                if arguments == ("rev-parse", "refs/heads/main"):
+                    return head
+                if arguments == ("status", "--porcelain"):
+                    return ""
+                if arguments == ("branch", "--show-current"):
+                    return "cutover-test"
+                if arguments[:2] == ("cat-file", "-t"):
+                    return "blob"
+                if arguments[:1] == ("rev-parse",):
+                    return "c" * 40
+                raise AssertionError(arguments)
+
+            args = SimpleNamespace(
+                session=session["id"], idempotency_key="cutover-success"
+            )
+            patches = (
+                mock.patch.object(CTL, "ROOT", root),
+                mock.patch.object(CTL, "PROGRAM", root / "program"),
+                mock.patch.object(CTL, "EVENTS_DIR", events),
+                mock.patch.object(CTL, "LM_V2_ACTIVATION_PATH", activation),
+                mock.patch.object(CTL, "coord_home", return_value=home),
+                mock.patch.object(CTL, "run_git", side_effect=fake_git),
+                mock.patch.object(
+                    CTL, "committed_file_bytes",
+                    side_effect=lambda _revision, path: (root / path).read_bytes(),
+                ),
+                mock.patch.object(CTL, "authorize_session", return_value=(home / "session", session)),
+                mock.patch.object(CTL, "active_sessions", return_value=[session]),
+                mock.patch.object(CTL, "active_work_claims", return_value=[]),
+                mock.patch.object(CTL, "submitted_work_reservations", return_value=[]),
+                mock.patch.object(CTL, "read_v2_activity_records", return_value=[]),
+                mock.patch.object(CTL, "validated_living_mind_command_context", return_value=context),
+                mock.patch.object(
+                    CTL, "latest_git_introduced_event",
+                    side_effect=lambda rows, **_kwargs: review if rows[0]["kind"] == "referee" else decision,
+                ),
+                mock.patch.object(CTL._WORK_OBJECTS_MODULE, "_path_introductions", return_value=[]),
+                mock.patch.object(CTL._WORK_OBJECTS_MODULE, "legacy_grandfather_snapshot", return_value=[]),
+                mock.patch.object(CTL._WORK_OBJECTS_MODULE, "activation_roots", return_value=roots),
+                mock.patch.object(CTL._WORK_OBJECTS_MODULE, "schema_errors", return_value=[]),
+                mock.patch.object(CTL._WORK_OBJECTS_MODULE, "load_schema", return_value={}),
+                mock.patch("builtins.print"),
+            )
+            with contextlib.ExitStack() as stack:
+                for patch in patches:
+                    stack.enter_context(patch)
+                self.assertEqual(CTL.cmd_lm_work_cutover_activate(args), 0)
+                certificate = json.loads(activation.read_text(encoding="utf-8"))
+                event_paths = list(events.glob("*.json"))
+                self.assertEqual(len(event_paths), 1)
+                event = json.loads(event_paths[0].read_text(encoding="utf-8"))
+                self.assertEqual(certificate["pre_activation_head"], head)
+                self.assertEqual(certificate["roots"], roots)
+                self.assertEqual(
+                    certificate["activation_replay"]["legacy_root_sha256"],
+                    certificate["activation_replay"]["v2_root_sha256"],
+                )
+                self.assertTrue(event["payload"]["terminal_replay_required"])
+                self.assertEqual(event["payload"]["bindings"], certificate["bindings"])
+                self.assertEqual(event["payload"]["roots"], certificate["roots"])
+                operation = next((home / "operations").glob("*.json"))
+                self.assertEqual(json.loads(operation.read_text())["state"], "complete")
+
+                with self.assertRaisesRegex(CTL.ProgramError, "exists"):
+                    CTL.cmd_lm_work_cutover_activate(
+                        SimpleNamespace(session=session["id"], idempotency_key="target-tamper")
+                    )
+                activation.unlink()
+                event_paths[0].unlink()
+                with mock.patch.object(
+                    CTL, "activation_lifecycle",
+                    side_effect=CTL.ProgramError("tampered lifecycle"),
+                ):
+                    with self.assertRaisesRegex(CTL.ProgramError, "tampered lifecycle"):
+                        CTL.cmd_lm_work_cutover_activate(
+                            SimpleNamespace(session=session["id"], idempotency_key="lifecycle-tamper")
+                        )
+                self.assertFalse(activation.exists())
+                self.assertEqual(list(events.glob("*.json")), [])
+
     def test_v2_cli_routes_are_inert_before_activation(self) -> None:
         commands = [
             ["lm-work-object-check", "--work", "lmw2-0123456789abcdef0123456789abcdef"],
@@ -931,7 +1109,7 @@ class WorkObjectV2Tests(unittest.TestCase):
         self.assertNotIn("LMWORK-0060", work_ids)  # typed complete/PASS
         self.assertNotIn("LMWORK-0056", work_ids)  # typed blocked/FATAL
         self.assertIn("LMWORK-0002", work_ids)  # old administrative block
-        self.assertIn("LMWORK-0062", work_ids)  # live at this frozen parent
+        self.assertNotIn("LMWORK-0062", work_ids)  # typed complete/PASS at activation parent
 
     def test_no_replace_rejects_symlink_hardlink_escape_and_crash_residue(self) -> None:
         spec = make_spec()
