@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T12:04:19.721301Z",
+  "branch": "codex/lmwork-0057-submit-final-2026-08-14",
+  "commit": "a901a039abd931a99df0b7cdffe09ef9c7326015",
+  "content_sha256": "279df1f919e03a2fc078eff21275b0e3c6d995e5f5648ae7e1e0511091476b64",
+  "id": "20260814T120419Z-LM-CORE-RIG-decision-279df1f919e0",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "authority_commit": "a901a039abd931a99df0b7cdffe09ef9c7326015",
+    "claim_id": "20260814T120255Z-LMWORK-0057-b66a0f21",
+    "context_sha256": "87512eaec444393a2591794468605b0df4623323ba2e2600a73f2f6f4fc5ffa9",
+    "credit": false,
+    "decision": "submit_living_mind_work",
+    "execution_id": "lmwork-0057-final-submit-20260814t1202z-v1",
+    "previous_queue_state": "ready",
+    "queue_state": "submitted",
+    "role": "integrator",
+    "session": "20260814T120150Z-codex-sol-49080e6c",
+    "summary": "Submitted exact LMWORK-0057 source candidate descended from 41978d at combined clean authority a901a039abd931a99df0b7cdffe09ef9c7326015/tree c011af3b472ab94d3fbc820416c7c8658a139c5f. Source scope is foundationctl plus tests/test_foundationctl.py only. Projection evidence records 31.9% wall-time improvement, coordinator calls 2 to 1, git invocations 13 to 9, and subprocesses 38 to 24. Compiled GenViews improvement measured 6.08%, below the 25% adoption threshold, so compiled hostile scripts and ci/check remain unchanged. Focused evidence and strict/current generated-view checks passed; no full CI, build, tests, GenViews execution, or render was run in this submission lane. Verification credit is false.",
+    "work_id": "LMWORK-0057",
+    "worker_status": "complete"
+  },
+  "schema_version": 1
+}
