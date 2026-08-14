@@ -1,0 +1,31 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-14T18:54:15.599226Z",
+  "branch": "codex/lmwork-0062-cutover-activate-2026-08-14",
+  "commit": "b4e884a37d26f6647df4f1da8588dc943f58809f",
+  "content_sha256": "3c7d79fec3607bd31f0fc8dab69a50004fd6fd39ec7261d75da38ce374d87c1c",
+  "id": "20260814T185415Z-LM-CORE-RIG-handoff-3c7d79fec360",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh-review commit b4e884a37d26f6647df4f1da8588dc943f58809f, then distinctly adjudicate and integrate it to clean main before starting a new exact-scope integrator session to invoke lm-work-cutover-activate exactly once; terminal forensic replay remains required only after the activation introduction commit."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260814T184536Z-codex-retention-builder-v1-4-2dcfe6fb",
+    "status": "complete",
+    "summary": "Implemented only the bounded foundationctl lm-work-cutover-activate command and one focused I6 command test. The command requires a fresh exact-main LM-CORE-RIG integrator write session and idempotency key; derives all parent blob bindings, the sorted nonterminal grandfather snapshot, five Merkle roots, and a deterministic activation-preflight equivalence receipt; validates exact complete/latest-PASS/distinct-adjudication LMWORK-0062 custody; and publishes the absent certificate plus creditless non-discovery audit echo through one no-replace journaled transaction. No activation, schema, object type, kernel, registry, generated view, MCP, CI, build, GenViews, science, or credit mutation occurred.",
+    "validation": [
+      "python3 -m py_compile foundationctl experiments/lm_core/tests/test_work_objects.py: PASS",
+      "python3 -m unittest experiments.lm_core.tests.test_work_objects: 29/29 PASS",
+      "python3 -m unittest experiments.lm_core.tests.test_work_slots: 18/18 PASS",
+      "git diff --check: PASS",
+      "./foundationctl check --strict: PASS at 30 claims / 19 packets / 1066 events / 18 organs / 320 Lean nodes",
+      "activation absent; no command exceeded 20 minutes; production growth +315 lines under explicit missing-command exception"
+    ]
+  },
+  "schema_version": 1
+}
