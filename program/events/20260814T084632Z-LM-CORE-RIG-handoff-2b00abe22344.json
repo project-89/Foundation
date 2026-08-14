@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T08:46:32.193540Z",
+  "branch": "codex/lmwork-0058-execute-2026-08-14",
+  "commit": "4eb6c177fc24e910a8969893aae704fddf197dd7",
+  "content_sha256": "2b00abe22344c599b917452315bee09efc25ddcc1633b18b256ce1f2c0295b43",
+  "id": "20260814T084632Z-LM-CORE-RIG-handoff-2b00abe22344",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh work-bound software referee must verify exact packet-only candidate and prescribed identities; a distinct adjudicator then decides creditless scope authority."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T084046Z-codex-sol-23e0fc11",
+    "status": "complete",
+    "summary": "LMWORK-0058 packet-only candidate submitted creditlessly. Candidate f036433c8b9c14b9536d30d8f80db95aa6d9b265/tree b5146ad7b9106fb8c0dbae1ca46a3499b31aee1d is the exact prescribed LM-CORE-RIG postimage; submission event 20260814T084548Z-LM-CORE-RIG-decision-fa938cee81ac is committed at 4eb6c17. No render, tests, GenViews, compilation, negative gates, LMWORK-0057 execution, or scientific/capability/credit claim.",
+    "validation": [
+      "Strict PASS at candidate: 30 claims, 19 packets, 1018 events, 18 organs, 320 Lean nodes; strict PASS after submission: 30 claims, 19 packets, 1019 events, 18 organs, 320 Lean nodes; exact semantic append and simulated LMWORK-0057 postimage validation PASS with zero errors."
+    ]
+  },
+  "schema_version": 1
+}
