@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T19:28:09.224043Z",
+  "branch": "codex/lmwork-0062-legacy-id-p0-2026-08-14",
+  "commit": "e54454c714fd99b08fe0974f79e3da79fa7ab694",
+  "content_sha256": "17c74f101a123cfdb2c487233ea34455c504ee6331e733ee72e23c6b3ecccef6",
+  "id": "20260814T192809Z-LM-CORE-RIG-referee-17c74f101a12",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 4115,
+    "independence": "Fresh built-rig referee session, distinct from the immediately preceding contract-referee P0 review and from the schema repair builder, failed-attempt integrator, lifecycle referee, and adjudicator; no implementation authorship and no credit.",
+    "punch_closure_receipt_ids": [],
+    "report": "experiments/lm_core/reviews/LMWORK_0062_CUTOVER_LEGACY_ID_SCHEMA_P0_REREVIEW_2026-08-14.md",
+    "review_kind": "software",
+    "reviewed_commit": "e54454c714fd99b08fe0974f79e3da79fa7ab694",
+    "role": "built_rig_referee",
+    "session": "20260814T192633Z-fresh-lm-core-software-referee-3fb4caca",
+    "sha256": "26e3bb6783c49721a91c92bf4f8f1f187cc3ad46f47b08fc5ada6592dc667701",
+    "summary": "Creditless schema-P0 PASS: legacy activation IDs admit exactly the established LMWORK/LMFORMAL snapshot namespaces; full exact-parent in-memory certificate, echo, and recovery plan validate.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
