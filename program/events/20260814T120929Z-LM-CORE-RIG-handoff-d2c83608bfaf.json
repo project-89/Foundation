@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T12:09:29.835776Z",
+  "branch": "codex/lmwork-0057-post-submit-projection-2026-08-14",
+  "commit": "f690d8e649dcecf5766e766ba48c83e99efb00ca",
+  "content_sha256": "d2c83608bfaf22d3472708cceba4a432130941f0028248fbeb433f3b82a1d97e",
+  "id": "20260814T120929Z-LM-CORE-RIG-handoff-d2c83608bfaf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit exactly this terminal projection handoff event, rebuild and commit only changed formal-map outputs, then render and commit only changed program/Living Mind views. Require formal-map current, render current, strict PASS, exact source/script/receipt/submission identities, LMWORK-0057 submitted with no review/adjudication, LMWORK-0060 complete/PASS, session absence, and clean tree.",
+      "Launch a genuinely fresh LMWORK-0057 software referee from the resulting exact clean descendant; preserve source candidate, submission introduction 8b6d2ad, decision 279df1, and every unchanged receipt exactly. Do not rerun tests/build/CI or rewrite submission authority."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T120647Z-codex-sol-b4de53fb",
+    "status": "complete",
+    "summary": "Mechanical post-submission projection settlement for LMWORK-0057 from exact terminal submission tip 7ce448179ea1f913bad92c05b78e720ccec6ae5e/tree a13b40c2474d4f27bce892e6da3572c449d68f99. Preserved exact submission introduction 8b6d2ad9ed63514642cc8839895cb4b7865efa8c and decision event 20260814T120419Z-LM-CORE-RIG-decision-279df1f919e0/content 279df1f919e03a2fc078eff21275b0e3c6d995e5f5648ae7e1e0511091476b64. Under a narrow standing LM-CORE-RIG integrator lease, regenerated only the formal declaration map and four disposable program/Living Mind views. Source, tests, ci/check, hostile scripts, generated registry, work registry, packet, workflow, receipts, completed LMWORK-0060 lineage, submission state, and review state were not changed. No tests, build, CI, GenViews, Lean/Lake, source mutation, registry mutation, review, adjudication, promotion, or credit action occurred. This terminal handoff is itself a formal-frontier input, so only the mechanical post-handoff map/view epilogue remains.",
+    "validation": [
+      "Initial formal-map commit 8c9144f511bef5ab52bb6d134289a6734f9afc2f and initial rendered-view commit f690d8e649dcecf5766e766ba48c83e99efb00ca. Pre-handoff strict PASS: 30 claims, 19 packets, 1043 events, 18 organs, 320 Lean nodes.",
+      "Exact source/script identities: foundationctl SHA-256 79c969ed0d7e1176f40991e5fac2266156dbba508fe6c3a69227975d8fe5f271; tests/test_foundationctl.py e8f1e2ccb9f39978b0237afc57750144e0495fcae6f5fd6d3393660b5ef8e2a; ci/negative_test.sh 0bae2938c6c874888467784db0a7aa7a52f6978341c03ff00f2dc97a9eaf552c; ci/rung_negative_test.sh 99cb132ce6a884b35234613a528b6b11d799ef4b7f4ae60f48244bbd7e460af3; generated/registry.yaml a426b613c36ecd0852216ece90484d94d72cc28a2e75181afa978763705ac919.",
+      "Exact receipts rehashed read-only: projection e6c6c13724d3103cd4c05efd7e87c7cca065254264d3fc275f512d58da688a3b; base-vs-candidate 9808a8dc5dc6d5453fa3a8a60a055e6741483290a55b4b1c5ec184481a223910; warm pairs a589045f68ede0bc8d6fcbd88f5bbf6b744ffb29dec471c92004d06f93cf2cd8; compiled hostile controls 24f538d90c55d25c5b3f3fad7d429a30586107035f39981b9ba4b22b2e587829; LMWORK-0059 replay 152d8cd4b2341d40fec901aa08b461041e9e3de2dd668367561689fda417b5a7; frozen vault manifest dedb35728ed3fbc07698cce574dd438d90fd12f4a97e894d21a79093345d526d; durable replay review 807134d89254eb54692806b1e1e0cb7171dbbfa9b78cacea877b243f653b42c7."
+    ]
+  },
+  "schema_version": 1
+}
