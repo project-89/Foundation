@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T00:23:35.069598Z",
+  "branch": "codex/formal-map-settlement-2026-08-13",
+  "commit": "1239af5e3cb10c4cd578c6fe48cbe0645a898a69",
+  "content_sha256": "f82becf2a11d54da7b47b648a0dfb5b3d95b3c771938b4fe1a34d0fa9b7f1b88",
+  "id": "20260814T002335Z-LM-CORE-RIG-handoff-f82becf2a11d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fast-forward this clean two-commit settlement onto main, then continue LMWORK-0052 subtraction audit."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T002041Z-codex-sol-4b0ce559",
+    "status": "complete",
+    "summary": "Refreshed the stale creditless formal declaration map from its sanctioned generator; only formal_declaration_map.json changed, with authority snapshots advancing to the current registered-source frontier and no semantic census, credit, or rung changes.",
+    "validation": [
+      "formal-map --check PASS: 320 declarations, 272 proven plus 1 assumed claim-orphaned, 0 inferred rung mappings; foundationctl render/check/check --strict PASS: 30 claims, 19 packets, 989 events, 18 organs, 320 Lean nodes; git diff --check PASS; map commit 1239af5."
+    ]
+  },
+  "schema_version": 1
+}
