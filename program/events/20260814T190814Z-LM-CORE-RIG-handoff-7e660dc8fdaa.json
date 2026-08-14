@@ -1,0 +1,32 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-14T19:08:14.403037Z",
+  "branch": "codex/lmwork-0062-cutover-reservation-p0-2026-08-14",
+  "commit": "50c04f67f36f90ee92d668dee20b1d5e4de808d8",
+  "content_sha256": "7e660dc8fdaae459299c05f733a500aeb54911f099629641caa4f4e0bcf3b2dc",
+  "id": "20260814T190814Z-LM-CORE-RIG-handoff-7e660dc8fdaa",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh-review repair commit 50c04f67f36f90ee92d668dee20b1d5e4de808d8, distinctly adjudicate it, converge to clean main, then retry activation from a fresh exact integrator session; terminal replay remains forbidden until the activation introduction commit."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260814T190600Z-codex-retention-builder-v1-4-81a9524b",
+    "status": "complete",
+    "summary": "Reviewed-P0 repair of the LMWORK-0062 activation preflight false positive. The boundary still validates every durable release reservation through submitted_work_reservations, but now rejects only effective active legacy work derived by effective_active_work_ids from the strict-validated registry, live claims, current submitted rows, and reservations mapped onto stale ready rows. The existing single I6 test accepts realistic historical residue for a complete row, blocks the same reservation when its row is genuinely ready, and preserves lifecycle/target fail-closed controls. No activation, replay, render, projection settlement, schema, object, kernel, registry, MCP, generated, main, science, or credit mutation occurred.",
+    "validation": [
+      "python3 -m py_compile foundationctl experiments/lm_core/tests/test_work_objects.py: PASS",
+      "python3 -m unittest experiments.lm_core.tests.test_work_objects: 29/29 PASS",
+      "python3 -m unittest experiments.lm_core.tests.test_work_slots: 18/18 PASS",
+      "real coordination diagnostic: 57 fully validated historical reservation residues, 0 claims, effective_active_work_ids=[]",
+      "git diff --check: PASS",
+      "./foundationctl check --strict: PASS at 30 claims / 19 packets / 1070 events / 18 organs / 320 Lean nodes",
+      "activation absent; no command exceeded 20 minutes; production diff +8/-3"
+    ]
+  },
+  "schema_version": 1
+}
