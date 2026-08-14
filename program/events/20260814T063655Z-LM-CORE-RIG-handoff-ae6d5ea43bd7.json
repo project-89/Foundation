@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-14T06:36:55.332769Z",
+  "branch": "codex/lmwork-0056-fatal-adjudicate-2026-08-14",
+  "commit": "72a8a3c9d480ef9d495fd20e364117d766b1d52b",
+  "content_sha256": "ae6d5ea43bd76c62a87396be73d279a62553edca18bc82662b57e5870d0b5fdf",
+  "id": "20260814T063655Z-LM-CORE-RIG-handoff-ae6d5ea43bd7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Register a distinct verifier-only successor that binds this blocked scar and all three frozen vault manifests, repairs exact gate-specific lower-bound settlement, and replays a proved-identical private copy without rerunning any measured child."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260814T063537Z-fresh-lm-core-evidence-adjudicator-b5d99579",
+    "status": "complete",
+    "summary": "Adjudicated exact LMWORK-0056 software FATAL review 20260814T063207Z-LM-CORE-RIG-referee-06a285ce5bdc. Machine transition submitted to blocked, credit false, activated_dependents empty; decision event 20260814T063605Z-LM-CORE-RIG-decision-f8fa10a6b033. Candidate source, tests, packets, generated views, formal/scientific artifacts, and external telemetry vaults were not changed.",
+    "validation": [
+      "Independently rehashed the 18,666-byte report (SHA-256 5f47b2ba255aec2aa95da6b160e634175e431327c98cf5f8a65630854ee389ad), review/submission content hashes, work-record and registry digests, exact candidate/report/event ancestry, and all three mode-0700 vault manifests; actor/role separation is integrator codex-sol, built-rig referee fresh-lm-core-software-referee, adjudicator fresh-lm-core-evidence-adjudicator.",
+      "foundationctl check --strict PASS after adjudication at 30 claims, 19 packets, 1004 events, 18 organs, 320 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
