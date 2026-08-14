@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T11:33:21.979584Z",
+  "branch": "codex/lmwork-0057-implement-2026-08-14",
+  "commit": "3b7ebe25a9ec952528eba2c26d3d17a31717f0f5",
+  "content_sha256": "8c88632ff970d818f5c5d88600b7c088b12f0204c9bc3cd80ac792ebd1a44932",
+  "id": "20260814T113321Z-LM-CORE-RIG-handoff-8c88632ff970",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Finish fresh review and adjudication of LMWORK-0060, then compose its completed lineage with exact LMWORK-0057 source/projection authority and perform one fresh projection/submission descendant; retain this unknown-foreign-reservation collision as an explicit LMWORK-0062 regression."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T113004Z-codex-sol-27dd72fe",
+    "status": "paused",
+    "summary": "LMWORK-0057 submission intentionally paused before claim or repository mutation: shared completed lm-release reservation f8de7c283df11d020e72a6be01cd6f525ae871445ed4071b2692db3910fc1604 names LMWORK-0060, but this exact clean LMWORK-0057 projection ancestry predates 0060 registration, so lm-schedule fails closed with coordination bus corruption: submitted reservation is unknown to this work registry. No claim, release, source change, test, build, GenViews, render, or submission occurred.",
+    "validation": [
+      "Preflight at 3b7ebe25a9ec952528eba2c26d3d17a31717f0f5/tree 857e962a passed row/source/receipt/script identity, strict 30/19/1029/18/320, render current, formal map current, and clean tree before custody.",
+      "Session opened with exact worker scope; context digest 9efd0fe97a7e35a07bad128d9a73a4a34e66e9b979e96d0bf2a6573787409e29; no work claim was opened and no broker mutation ran."
+    ]
+  },
+  "schema_version": 1
+}
