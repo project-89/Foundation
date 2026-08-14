@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T07:42:59.112930Z",
+  "branch": "codex/lmwork-0059-implement-2026-08-14",
+  "commit": "6a1b6c09745c0278b54cf2ed186f584e8306695a",
+  "content_sha256": "697b7946fb5efc4611bb0884da847c015e600e7c5f6fc6dfc4672d8a6636fafd",
+  "id": "20260814T074259Z-LM-CORE-RIG-handoff-697b7946fb5e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely fresh FATAL-capable software referee must inspect exact source commit 6a4c66a and the source-bound replay evidence, followed by a distinct adjudicator; keep the result creditless."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T065229Z-codex-sol-f4bcb9fd",
+    "status": "complete",
+    "summary": "Implemented and creditlessly submitted LMWORK-0059. Source/test commit 6a4c66a38b893ede438d43ea66e16c50d093a6d0 changes only the verifier settlement path and synthetic focused tests; submission event 20260814T074215Z-LM-CORE-RIG-decision-bd09eb8c53d9 is committed at 6a1b6c0. The only frozen-vault replay exited 0 and produced /tmp/lmwork-0059-final-replay.fdEK2w/run-summary.json SHA-256 152d8cd4b2341d40fec901aa08b461041e9e3de2dd668367561689fda417b5a7: candidate 7c480732/tree34b07cca, 19 gates, 11 exact, 8 explicit lower-bound, global complete=false. Originals remained byte-identical and summary-free. This is instrumentation repair only and carries no science, validation, integration, promotion, or capability credit.",
+    "validation": [
+      "python3 -m py_compile measure_gate.py and test_control_plane_measurement.py: PASS",
+      "python3 -m unittest experiments.lm_core.tests.test_control_plane_measurement: 32 tests PASS in 27.622s",
+      "single source-bound offline verify-run: PASS in 1.9s; summary SHA-256 152d8cd4b2341d40fec901aa08b461041e9e3de2dd668367561689fda417b5a7",
+      "original vault before/after manifests: 2/cbab76..., 8/4edd07..., 40/dedb357... exact; no original run-summary.json",
+      "./foundationctl check --strict: PASS, 30 claims, 19 packets, 1009 events, 18 organs, 320 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
