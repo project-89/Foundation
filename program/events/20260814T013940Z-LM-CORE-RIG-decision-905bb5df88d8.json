@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-14T01:39:40.361185Z",
+  "branch": "codex/lmwork-0052-adjudicate-exact-2026-08-14",
+  "commit": "e78ed4acbb5564278932ff97167a97328b1d3a8b",
+  "content_sha256": "905bb5df88d83377c002e1d7b41e9afae37a4162878be73e06ab290ed4c7c1d5",
+  "id": "20260814T013940Z-LM-CORE-RIG-decision-905bb5df88d8",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "complete",
+    "reason": "Accept the fresh exact design PASS for the creditless control-plane invariant/cost audit. The two audit artifacts, 191-test measurement receipt and non-green stale-map disclosure, 66 unique invariant families with zero removals, four-gate/five-object proposal, forward-only custody braid, fail-closed shadow-equivalence boundary, and distinct submitter/referee/adjudicator roles were independently verified. Close LMWORK-0052 creditlessly with activated_dependents empty and no semantic weakening, implementation, theorem, experiment, scientific evidence, execution, integration, capability, promotion, packet, or rung authority.",
+    "review_event_content_sha256": "0753d3406e7e47858ab39ccc5a179d6fde9e2362c5139f4c4688f268fe5dede4",
+    "review_event_id": "20260814T013455Z-LM-CORE-RIG-referee-0753d3406e7e",
+    "reviewed_commit": "33dad838551d8adfa7b72c03381f56970a05d5b4",
+    "reviewed_tree": "f0d5eee7cec44739d0a4a027282a7ee4c8a0394f",
+    "role": "adjudicator",
+    "session": "20260814T013913Z-fresh-lm-core-evidence-adjudicator-31885a33",
+    "submission_event_id": "20260814T012514Z-LM-CORE-RIG-decision-f297e2844084",
+    "verdict": "PASS",
+    "work_id": "LMWORK-0052"
+  },
+  "schema_version": 1
+}
