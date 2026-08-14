@@ -6659,6 +6659,109 @@
         "program/living_mind/work_registry.json",
         "program/packets/LM-CORE-RIG.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "Replace only the existing GenViews invocations in ci/negative_test.sh and ci/rung_negative_test.sh from lake env lean --run Tools/GenViews.lean to the already declared Lake executable target lake exe gen_views, but only after cold and warm runs produce byte-identical generated/registry.yaml content and identical positive and negative verdict classes. Keep ci/check.sh byte-identical with its interpreted invocation; the atomic CI, measurement-template, and telemetry-argv cutover belongs exclusively to LMWORK-0061.",
+        "Within one foundationctl render invocation, compute one immutable Living Mind projection bundle from the already validated context and reuse its formal-frontier and work-frontier values for the status and inventory renderers, eliminating duplicate projection work without persisting results across commands.",
+        "Replay and reuse the unchanged, content-addressed LMWORK-0059-settled telemetry receipts and creditless replay summary, preserving their LMWORK-0056 child-run provenance, to report exact before/after wall time, CPU, peak RSS, subprocess and Git-query counts, formal-frontier call counts, output digests, cache state, and tracked cleanliness at one bound candidate; do not regenerate those receipts in this lane, and preserve a measured null or regression as a valid negative result that does not justify landing the optimization.",
+        "All generated views remain disposable projections. Full strict replay, collectAxioms, sorryAx rejection, axiom-allowlist rejection, rung-monotonicity rejection, deterministic ordering, and generated-currentness checks remain mandatory here. The complete Foundation/ci forensic gate remains mandatory as a weekly, release, recovery, authority-core-change, or explicit-dispatch duty under LMWORK-0061, but it is not rerun as an intermediate prerequisite to land this focused lane."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0052",
+        "LMWORK-0058",
+        "LMWORK-0059"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This lane may not change ci/check.sh, experiments/lm_core/reconciliation/control_plane_measurement, Tools/GenViews.lean, lakefile.toml, lean-toolchain, lake-manifest.json, AXIOM_ALLOWLIST.txt, Foundation imports or declarations, NodeMeta discovery, transitive collectAxioms, sorry/off-allowlist classification, rung dependency traversal, deterministic sorting, YAML rendering, or generated-view authority semantics. The interpreted full-forensic GenViews argv remains frozen until the atomic LMWORK-0061 CI/template/telemetry cutover.",
+        "A pre-existing gen_views binary, olean, trace, hash, or registry file may not be trusted by path or mtime alone; the executable must be selected through Lake at the exact toolchain and manifest, must consume the current compiled Foundation environment and live allowlist, and must turn red after each hostile source mutation.",
+        "Projection reuse may not cross a command, validation context, HEAD/tree, authority mutation, or process boundary; may not trust mutable refs; may not skip strict validate_program; and may not emit a mixed-snapshot view if Git or an authority input changes during rendering.",
+        "No negative control, full strict check, generated-currentness check, test, failure history, scientific fire gate, review, adjudication, or weekly/release/recovery forensic duty may be removed, softened, or relabeled optional. Deferring the unchanged complete forensic replay to its LMWORK-0061 schedule is not authority to delete or weaken it. A speedup or byte match grants no scientific, theorem, integration, capability, packet, promotion, or rung credit.",
+        "This slice may not introduce the later prepared-fixture, in-process mutation, Git batching, affected-item validation, cross-command cache, fast-gate, sharding, or five-object migration work; each remains a separate reviewed lane."
+      ],
+      "handoff_requirements": [
+        "Bind exact candidate HEAD/tree, OS/CPU, Python, Lean, Lake, lean-toolchain, lake-manifest.json, lakefile.toml, Tools/GenViews.lean, AXIOM_ALLOWLIST.txt, Foundation.lean, relevant olean/build-trace identities, all three CI scripts, foundationctl, focused tests, the formal-map checker plus its JSON/TSV/report outputs, and the durable LMWORK-0059 software review.",
+        "Bind the unchanged LMWORK-0059 evidence exactly: original final vault /tmp/lmwork-0056-final-telemetry.40oVLg is mode 0700 with 40 regular files, 86,820,141 bytes, and relative-name-ordered shasum manifest SHA-256 dedb35728ed3fbc07698cce574dd438d90fd12f4a97e894d21a79093345d526d; replay summary /tmp/lmwork-0059-final-replay.fdEK2w/run-summary.json has SHA-256 152d8cd4b2341d40fec901aa08b461041e9e3de2dd668367561689fda417b5a7 and binds candidate 7c48073281a57713272c51b3a9a12211ad00423c/tree 34b07ccab13c9514d00eb0a1e1ed6493a08830c5, 19 gates, 11 exact gates, 8 transcript-proved explicit-lower-bound gates, and global_process_accounting_complete=false; durable review experiments/lm_core/reviews/LMWORK_0059_TELEMETRY_LOWER_BOUND_REPLAY_SOFTWARE_REVIEW_2026-08-14.md is 12,760 bytes with SHA-256 807134d89254eb54692806b1e1e0cb7171dbbfa9b78cacea877b243f653b42c7. Hash and read these artifacts only: never regenerate a receipt, rewrite a vault, or invoke a measured child.",
+        "Require the completed LMWORK-0058 packet authority to be exactly Git blob eb12c185de3d7f3452911b09dbaec8ceb597e259, SHA-256 ce767d4f319f4ddf8b6f72aa41ae9b41f9d9ad5fb45e7fee93e740b18520ce9c, 5873 bytes, with the original 33 write-scope entries followed only by ci/negative_test.sh, ci/rung_negative_test.sh, and generated/registry.yaml. Registration authority is clean main commit 49d93a9ec755a611b6c7ae64c2e21afba4b1299f, tree 1b5925f37aaf76d008bf3d6e8eae5de1533e87f6, and work-registry Git blob 4e207c5fbfa41008ce2e7545cbff65053bc25c65 / SHA-256 95a5181c644a2a5afd0894dbc7d35b1f26fe2cc4447235a7858d4937dfd08e84 / 412303 bytes, where LMWORK-0052, LMWORK-0058, and LMWORK-0059 are all complete. Any authority drift requires a fresh clean-main rebind before registration.",
+        "From one clean source state, compare interpreted and Lake-executable GenViews in declared cold and warm cache states. Require identical exit status, stdout/stderr diagnostic classes, generated/registry.yaml bytes, SHA-256, node count, axiom bases, sorry bits, rung values, kinds, titles, and final tracked state; report all timings even if the speed hypothesis fails.",
+        "Run the existing sorryAx and cross-rung hostile controls through the compiled path in both a forced-rebuild/cold state and a warm state. Each attack must turn red for the intended reason, each cleanup must restore the exact positive registry bytes, and any stale executable or stale olean acceptance is FATAL.",
+        "Refactor rendering around a command-local immutable projection bundle. Add focused tests proving one formal-frontier and one work-frontier construction per full render, byte-identical output for every generated program/Living Mind view, fail-closed behavior on mid-render HEAD or authority movement, and no reuse by a later context or command.",
+        "Run only the focused compiled-versus-interpreted GenViews equivalence checks, the declared cold and warm targeted pairs, both compiled hostile negative controls in both cache states, and focused projection/render tests. Then run exactly ./foundationctl check --strict, ./foundationctl render --check, and python3 experiments/lm_core/reconciliation/formal_map/build_formal_declaration_map.py --check; require the bound formal_declaration_map.json, formal_declaration_map.tsv, FORMAL_DECLARATION_MAP_2026-08-07.md, all generated-view bytes, exact scope, and tracked state to remain current and clean. Replay and reuse the unchanged LMWORK-0059 receipt set and replay summary for the complete-gate baseline; do not run the complete Foundation suite or full ci/check.sh in this lane. Submit the exact source-and-test candidate to a genuinely fresh software referee and a distinct adjudicator."
+      ],
+      "id": "LMWORK-0057",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P1",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:FOUNDATION:COMPILED_GEN_VIEWS_AND_PROJECTION_DEDUP:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        ".github/workflows/foundation-ci.yml",
+        "AXIOM_ALLOWLIST.txt",
+        "Foundation",
+        "Foundation.lean",
+        "Tools/GenViews.lean",
+        "ci/check.sh",
+        "ci/negative_test.sh",
+        "ci/rung_negative_test.sh",
+        "experiments/lm_core/reconciliation/CONTROL_PLANE_INVARIANT_COST_AUDIT_2026-08-13.md",
+        "experiments/lm_core/reconciliation/control_plane_cost_baseline.json",
+        "experiments/lm_core/reconciliation/control_plane_measurement",
+        "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+        "experiments/lm_core/reconciliation/formal_map/build_formal_declaration_map.py",
+        "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+        "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+        "experiments/lm_core/reviews/LMWORK_0059_TELEMETRY_LOWER_BOUND_REPLAY_SOFTWARE_REVIEW_2026-08-14.md",
+        "foundationctl",
+        "generated/living_mind_inventory.json",
+        "generated/living_mind_status.md",
+        "generated/program_graph.json",
+        "generated/program_status.md",
+        "generated/registry.yaml",
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "LMWORK-0052, LMWORK-0058, or LMWORK-0059 is absent or not complete; LMWORK-0059 lacks a durable fresh PASS review and distinct adjudication; or LMWORK-0058 did not land exact LM-CORE-RIG postimage blob eb12c185de3d7f3452911b09dbaec8ceb597e259 / SHA-256 ce767d4f319f4ddf8b6f72aa41ae9b41f9d9ad5fb45e7fee93e740b18520ce9c / 5873 bytes / 36 unique entries. Do not register this row against the pre-amendment packet.",
+        "The compiled path differs from the interpreted path in generated bytes, row order, node census, axiom basis, sorry/off-allowlist result, rung-leak result, exit status, or diagnostic class; fails to rebuild or re-read the current environment after either hostile mutation; or leaves the repository dirty after cleanup.",
+        "The declared warm compiled benchmark is not materially faster than the bound interpreted baseline, defined prospectively as at least a 25 percent median wall-time reduction across three alternating warm pairs on the same clean commit and machine. Preserve the measured null and do not change either hostile script's invocation if this threshold is missed; ci/check.sh remains byte-identical in every outcome.",
+        "Formal-frontier or work-frontier projection is evaluated more than once in one full render; any generated program or Living Mind view byte differs from the pre-change candidate; an error class/order changes; or a mid-render mutation can yield a successful stale or mixed-snapshot projection.",
+        "Any path outside exact scope changes; ci/check.sh or experiments/lm_core/reconciliation/control_plane_measurement changes; any later subtraction lane enters the patch; either hostile negative control, focused equivalence/render test, strict validation, map/status/render currentness, generated-byte check, exact-scope check, or tracked-cleanliness check fails; the unchanged LMWORK-0059 receipts or replay summary drift or are regenerated; the weekly/release/recovery complete forensic duty is weakened; a complete Foundation suite or full ci/check.sh is introduced as an intermediate landing prerequisite; or fresh software review and distinct adjudication do not PASS."
+      ],
+      "title": "Use compiled hostile GenViews controls and deduplicate command-local projections",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "ci/negative_test.sh",
+        "ci/rung_negative_test.sh",
+        "foundationctl",
+        "generated/registry.yaml",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "tests/test_foundationctl.py"
+      ]
     }
   ]
 }
