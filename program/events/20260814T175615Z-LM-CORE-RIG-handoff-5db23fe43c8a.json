@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T17:56:15.676114Z",
+  "branch": "DETACHED",
+  "commit": "c94323ec8366d4381d24954f87a46542ee190cac",
+  "content_sha256": "5db23fe43c8a8f904c21f220066806f73bfc7f4204b74a69d55a6a98bb901626",
+  "id": "20260814T175615Z-LM-CORE-RIG-handoff-5db23fe43c8a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Open a fresh exact worker lease covering the registered LMWORK-0062 worker_write_scope."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T175406Z-codex-sol-e7e64cff",
+    "status": "paused",
+    "summary": "Empty coordinator worker session closed before mutation: initial lease covered only program/README.md and could not satisfy the registered exact LMWORK-0062 worker scope. No claim, source, authority, test, render, review, adjudication, activation, or credit action occurred.",
+    "validation": [
+      "Takeover identities and activation absence verified; no claim was published."
+    ]
+  },
+  "schema_version": 1
+}
