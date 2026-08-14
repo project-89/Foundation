@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T09:27:27.791177Z",
+  "branch": "codex/lmwork-0060-register-2026-08-14",
+  "commit": "8ace0660cdd5c29206da50b6dac581395ecd7d13",
+  "content_sha256": "887ba91ac6fa1ffdd6fa15b1e4a8bb171e7362ffb5df13f99982e8abe74b81af",
+  "id": "20260814T092727Z-LM-CORE-RIG-handoff-887ba91ac6fa",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A fresh LMWORK-0060 implementer may claim the exact packet-only one-path append, then obtain fresh software review and distinct adjudication before LMWORK-0061 registration."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T092427Z-codex-sol-25cc8100",
+    "status": "complete",
+    "summary": "Registered exact byte-canonical LMWORK-0060 creditlessly through standing steward LMWORK-0010 from clean main 49d93a9ec755a611b6c7ae64c2e21afba4b1299f/tree 1b5925f37aaf76d008bf3d6e8eae5de1533e87f6. Decision 20260814T092638Z-LM-CORE-RIG-decision-7701fc10b106 binds work-record SHA-256 24ee5c276e4ed700b12c2c0e887d43bebafac5a096ae398a330145a1e72f2d3a. This registration changes only registry/event authority; packet remains exact preimage eb12c185/ce767d4f/5873B/36 scopes. No workflow behavior, tests, build, render, GenViews, Lean, science, or credit changed.",
+    "validation": [
+      "Canonical row: 5975 bytes; SHA-256 24ee5c276e4ed700b12c2c0e887d43bebafac5a096ae398a330145a1e72f2d3a; byte-equal to stable JSON and committed registry row.",
+      "Packet preimage eb12c185de3d7f3452911b09dbaec8ceb597e259 / ce767d4f319f4ddf8b6f72aa41ae9b41f9d9ad5fb45e7fee93e740b18520ce9c / 5873 bytes / 36 unique scopes; sole prospective append yields 97239462a834410b87f835f81cefecc4955a9e4b / b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1 / 5916 bytes / 37 unique scopes.",
+      "Exact future LMWORK-0061 row 5ceb52f904753de5b4ff5e109ebfcba5270c1b38bd471700b03f37815603d40b / 10923 bytes prospectively validates with zero errors against the packet postimage after exact 0057 and 0060 completion simulation.",
+      "foundationctl check --strict PASS after decision commit: 30 claims, 19 packets, 1026 events, 18 organs, 320 Lean nodes. No tests, build, render, GenViews, Lean, or full CI run."
+    ]
+  },
+  "schema_version": 1
+}
