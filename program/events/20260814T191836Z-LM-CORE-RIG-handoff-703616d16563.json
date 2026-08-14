@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T19:18:36.714776Z",
+  "branch": "codex/lmwork-0062-cutover-reservation-p0-2026-08-14",
+  "commit": "dee385eff3ef747545ea2fd53ba979cefcca71d6",
+  "content_sha256": "703616d16563fa86ebdf7e5bdb391a9823e4bbba69610f65aa498fe88f4f6852",
+  "id": "20260814T191836Z-LM-CORE-RIG-handoff-703616d16563",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Review and repair the grandfather activation schema/producer contract before any separately authorized activation attempt; do not reuse either failed idempotency key or treat this handoff as activation authority."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T191731Z-codex-sol-22571b81",
+    "status": "failed",
+    "summary": "LMWORK-0062 activation attempt 2 failed closed before publication during activation-certificate schema validation. The constructed grandfather snapshot contained a work_id and dependency outside the required LMWORK numeric pattern. No activation certificate, audit echo, response hashes, commit, terminal replay, render, map settlement, tests, build, successor registration, or main advance occurred. Total activation command invocation history is exactly two: attempt 1 reservation-boundary failure and attempt 2 prepublication schema failure.",
+    "validation": [
+      "FAIL-CLOSED: attempt 2 invocation count exactly 1; no program/living_mind/work_activation.json and no activation audit event published; source/main remained dee385ef/e251bbd at failure."
+    ]
+  },
+  "schema_version": 1
+}
