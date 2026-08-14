@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T15:35:32.159986Z",
+  "branch": "codex/lmwork-0062-projection-2026-08-14",
+  "commit": "5ecc624ffd9ebf094aa2b327f3b0b61931a74423",
+  "content_sha256": "728f08f55aa341ab22314a59ba2b0194ce19216714a3d1f1890af2d684913b33",
+  "id": "20260814T153532Z-LM-CORE-RIG-handoff-728f08f55aa3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit exactly this terminal projection handoff event, rebuild and commit only changed formal-map outputs, then render and commit only changed program/Living Mind views; require formal-map current, render current, strict PASS, exact source/test/schema/object identities, activation absence, session absence, and clean tree before worker release."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T153315Z-codex-sol-5c10b575",
+    "status": "complete",
+    "summary": "Mechanical projection settlement only for LMWORK-0062 from exact clean paused tip 855a5c3486f2623b38634ca66b85521c8c845e82/tree bb72c83567904ce309b79948c7fcffa54a347e46. Preserved exact source candidate 3f96443e824f718bfedb0db8f915288937aeecfc/tree 4f4012180dfd460756f5d1c0b3bea0be1c04bed9 and all 21 source, test, fixture, schema, and cutover-object blobs byte-identically; program/living_mind/work_activation.json remains absent. Under a fresh narrow standing LM-CORE-RIG integrator lease, regenerated only the formal declaration map and four disposable generated program/Living Mind views. Initial map commit 7d2130c256f465eb02519237315936d4df903150/tree be641da233d9eac46067a89b21d3cce9b40bb4ed; initial view commit 5ecc624ffd9ebf094aa2b327f3b0b61931a74423/tree 12f15d8d73af642541f02fddb4084c94f19185a7. No tests, build, CI, source, registry state, review, submission, activation, adjudication, promotion, or credit action occurred. This handoff is itself a formal-frontier input, so only its mechanical post-introduction formal-map and render epilogue remains.",
+    "validation": [
+      "Pre-handoff formal map CURRENT at 320 declarations, 272 proven plus 1 assumed claim-orphaned, 0 inferred rung mappings; render CURRENT; strict PASS at 30 claims, 19 packets, 1052 events, 18 organs, 320 Lean nodes; all 21 candidate-path blobs match 3f96443 exactly; activation absent; git diff --check and clean tree PASS."
+    ]
+  },
+  "schema_version": 1
+}
