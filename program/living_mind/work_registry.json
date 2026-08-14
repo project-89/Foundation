@@ -6415,6 +6415,94 @@
         "program/events",
         "program/living_mind/work_registry.json"
       ]
+    },
+    {
+      "allowed_claims": [
+        "Install one observational, creditless telemetry layer around the existing Foundation and Living Mind test/gate commands: preserve each child stdout and stderr byte sequence on its original channel, emit an explicitly delimited observer-owned quiet-period heartbeat on stderr, and record monotonic per-gate and per-test wall time, CPU time, sampled peak process-tree RSS where available, exit status, signal, and child-stream digests.",
+        "Count observed subprocess launches, Git subcommands, foundationctl subcommands, and strict validate_program entries without changing measured-child argv, working directory, ordering, inputs, timeouts, verdicts, cleanup, or durable authority semantics; record observer and instrumentation processes separately from processes under measurement and disclose unobservable descendants as unknown rather than zero.",
+        "Versioned telemetry JSON, NDJSON, and the append-only spawn-event transcript are non-authoritative diagnostic receipts written outside the repository. Raw child output and environment values are not persisted by default; separate stdout and stderr SHA-256 values bind the streamed bytes. These receipts may guide later work but cannot grant scientific execution, review, integration, promotion, or credit."
+      ],
+      "allowed_command_ids": [
+        "LM-CHECK-STRICT",
+        "LM-CORE-UNIT",
+        "LM-VIEWS-CHECK"
+      ],
+      "claim_roles": [
+        "integrator"
+      ],
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "depends_on": [
+        "LMWORK-0052"
+      ],
+      "focus": {
+        "claim_ids": [],
+        "evidence_ids": [],
+        "formal_context": [],
+        "organ_ids": [],
+        "rung_ids": []
+      },
+      "forbidden_claims": [
+        "This lane may not change foundationctl, a validator predicate, schema, policy, fixture, scientific object, Lean source, generated authority meaning, test assertion, test selection, test order, or gate pass/fail rule; delete, skip, shard, cache, or weaken any existing gate; or report faster validation merely because output is now visible.",
+        "The observer may not swallow, normalize, truncate, or reorder bytes within either child stream; merge stdout and stderr; claim a total cross-file-descriptor order that the operating system did not expose; alter child exit status, signal, stdin, cwd, argv, timeout, cleanup, or network access; or turn a hung or killed process into a pass. Environment changes are limited to an allowlisted FOUNDATION_TELEMETRY_* namespace and, only for explicitly instrumented descendant-Python accounting, one absolute instrumentation-directory prefix on PYTHONPATH while preserving any prior value verbatim; import shadowing or behavior drift is FATAL.",
+        "The telemetry layer may not persist a validation result across commands, trust mutable refs, authorize affected-item validation, or replace full strict replay. Measurement outputs may not be written beneath the repository, committed, treated as generated authority, or include secrets or an unfiltered environment dump.",
+        "This lane may not mutate program/packets/LM-CORE-RIG.json or any packet scope. The later compiled-GenViews work remains registration-blocked until a separately registered, reviewed, and adjudicated packet-amendment lane adds its exact missing paths.",
+        "This infrastructure work grants no theorem, experiment, evidence, independent-validation, integration, capability, packet, promotion, or rung credit."
+      ],
+      "handoff_requirements": [
+        "Bind the exact completed, fresh-PASS-reviewed, and adjudicated LMWORK-0052 audit report, cost baseline, 66-family invariant inventory, candidate commit/tree, Python runtime, operating system, telemetry argv, heartbeat interval, RSS sampling interval, and pre/post Git status. Preserve the disclosed uninstrumented green convergence receipt and the non-green instrumented LMWORK-0052 cost receipt as distinct comparison baselines.",
+        "Commit a stdlib-only measurement package under experiments/lm_core/reconciliation/control_plane_measurement plus focused synthetic observer tests. The default ci/check.sh path must stream ordinary child output live and emit an explicitly delimited heartbeat no later than 30 seconds after silence begins, and at intervals no greater than 30 seconds while silence continues, naming the current gate or test and elapsed monotonic time.",
+        "Emit versioned machine-readable gate/test records and an append-only spawn-event transcript outside the repository, including separate child stdout/stderr SHA-256 values, total and classified subprocess counts, Git and foundationctl subcommand histograms, strict-validation counts, process-tree peak RSS sampling limitations, instrumentation coverage and blind spots, and before/after HEAD, tree, generated-byte, and tracked-status identity. Persist no raw environment values and no raw child output by default.",
+        "Demonstrate with fast pass, fail, timeout, signal, independently interleaved stdout/stderr, environment-nondisclosure, import-shadow, and nested-Python fixtures that observation preserves exit status, signal, per-stream ordered bytes, timeout, and cleanup. Run one fast real Foundation test both directly and observed. Then run ci/check.sh once through the instrumented default path on an exact clean candidate; compare Foundation test IDs and order with the LMWORK-0052 machine receipt, require the repository-expected green outcomes and byte-current generated files, explain the two previously repaired stale-map outcomes, and do not repeat the full uninstrumented suite unless an unexplained mismatch requires it.",
+        "Prove the exact candidate diff contains no packet mutation and no path outside this work record. Submit the source-and-test candidate to a genuinely fresh software referee and a distinct adjudicator; the disposition remains creditless instrumentation only."
+      ],
+      "id": "LMWORK-0056",
+      "packet_id": "LM-CORE-RIG",
+      "priority": "P0",
+      "protocol_evidence_id": "not_applicable",
+      "question_key": "CONTROL:FOUNDATION:GATE_TEST_TELEMETRY_AND_HEARTBEAT:V1",
+      "queue_state": "ready",
+      "read_scope": [
+        ".github/workflows/foundation-ci.yml",
+        "Tools/GenViews.lean",
+        "ci/check.sh",
+        "ci/negative_test.sh",
+        "ci/rung_negative_test.sh",
+        "experiments/lm_core/reconciliation/CONTROL_PLANE_INVARIANT_COST_AUDIT_2026-08-13.md",
+        "experiments/lm_core/reconciliation/control_plane_cost_baseline.json",
+        "experiments/lm_core/tests",
+        "foundationctl",
+        "generated/registry.yaml",
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain",
+        "program/events",
+        "program/living_mind/work_registry.json",
+        "program/packets/LM-CORE-RIG.json",
+        "program/policy.json",
+        "tests/test_foundationctl.py",
+        "tests/test_foundationctl_integration.py"
+      ],
+      "resource_class": "infrastructure",
+      "stop_conditions": [
+        "LMWORK-0052 is absent, not complete, lacks a durable PASS design or software review and adjudication, or its final invariant inventory does not preserve the full forensic gate and forbid semantic weakening; registration must wait rather than marking this row ready against an incomplete audit.",
+        "Any focused-shadow test ID, order, per-stream byte sequence, exit status, signal, timeout, cleanup, generated-file content, or tracked post-state differs between direct and observed execution for a reason other than explicitly delimited observer heartbeat lines and out-of-repository telemetry files; or the complete instrumented gate disagrees with the bound test manifest or repository-expected verdict for an unexplained reason.",
+        "A quiet healthy command can remain invisible for more than 30 seconds, a transcript cannot be tied to one exact commit/tree/argv/environment, subprocess or strict-validation accounting is silently incomplete, observer overhead is not reported, or an instrumentation process is counted as a process under test.",
+        "Any secret-bearing environment value or credential enters a persisted receipt, raw child output is persisted without explicit opt-in and a declared safe command, telemetry writes inside the repository, output is truncated, cleanup is non-atomic, a failure is masked, PYTHONPATH injection shadows a non-instrumentation import, or the repository is dirty after the complete shadow run.",
+        "Any packet file changes, strict validation or generated-view currentness fails, a path escapes exact scope, or fresh software review and distinct adjudication do not PASS."
+      ],
+      "title": "Install Foundation gate and test telemetry with quiet-progress heartbeats",
+      "work_type": "infrastructure",
+      "write_scope": [
+        "ci/check.sh",
+        "experiments/lm_core/reconciliation/control_plane_measurement/foundation_measure_hooks.py",
+        "experiments/lm_core/reconciliation/control_plane_measurement/measure_foundation_tests.py",
+        "experiments/lm_core/reconciliation/control_plane_measurement/measure_gate.py",
+        "experiments/lm_core/reconciliation/control_plane_measurement/sitecustomize.py",
+        "experiments/lm_core/tests/test_control_plane_measurement.py",
+        "program/events",
+        "program/living_mind/work_registry.json"
+      ]
     }
   ]
 }
