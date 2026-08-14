@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T08:10:51.595450Z",
+  "branch": "codex/lmwork-0059-converge-2026-08-14",
+  "commit": "b2b3d210c20531b4b859920e97c2d97f37c2fe0a",
+  "content_sha256": "7c1558a2fe20eeabdb415dca4b48b3ac4b59e718edabe222503c6b00eb84a0cf",
+  "id": "20260814T081051Z-LM-CORE-RIG-handoff-7c1558a2fe20",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Refresh the terminal handoff projections to a byte-current fixed point, verify strict/current/scope identity with no heavy gates, then fast-forward canonical main only if it remains exact clean 2bd1688."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T080904Z-codex-sol-d6a8a03f",
+    "status": "complete",
+    "summary": "Merged the exact LMWORK-0059 adjudicator, implementer-handoff, and referee-handoff histories without conflicts or rewriting; refreshed only the formal declaration map outputs and four deterministic program/Living Mind views. This is mechanical convergence only and grants no new scientific, validation, integration, capability, promotion, packet, or rung credit.",
+    "validation": [
+      "conflict-free history-preserving merges; formal-map --check PASS at 320 declarations; foundationctl render --check PASS; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
