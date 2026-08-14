@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T05:31:42.856437Z",
+  "branch": "codex/lmwork-0056-implement-2026-08-14",
+  "commit": "b5a7157d82edcf9c266d4d6180caf925a58fdfd9",
+  "content_sha256": "9bb1aed1c80301fc946375c35e04eaeede91d94c058773ca739e610428982017",
+  "id": "20260814T053142Z-LM-CORE-RIG-handoff-9bb1aed1c803",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit this one handoff event, rebuild and commit the three deterministic formal-map outputs if changed, then render and commit the four deterministic program views if changed; require map current, render current, strict PASS, and clean tree.",
+      "Run exactly one warm post-ENOSPC complete instrumented ci/check retry on the clean terminal descendant; preserve both earlier non-green receipts and make no performance claim."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T052952Z-codex-sol-e745381b",
+    "status": "complete",
+    "summary": "Mechanical projection settlement only on descendant of frozen LMWORK-0056 source commit 16a1664eec3f898b7b5c25cfe05e4278b61b5dcb and paused author handoff tip 876f49763ab8bd35f44f350110265159a04012ec. Rebuilt and committed only the deterministic formal declaration map JSON and three changed program or Living Mind views; the formal map report and TSV plus living_mind_status were already byte-current. No telemetry source, test, registry, packet, claim, evidence, Lean, science, review, adjudication, promotion, or credit mutation. This terminal handoff must be followed mechanically by a post-introduction map rebuild and then program-view render because program/events is a formal-frontier input.",
+    "validation": [
+      "Before this terminal handoff: formal declaration map --check PASS at 320 declarations; foundationctl render --check CURRENT; foundationctl check --strict PASS at 30 claims, 19 packets, 1000 events, 18 organs, 320 Lean nodes; worktree clean."
+    ]
+  },
+  "schema_version": 1
+}

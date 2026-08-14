@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-14T06:36:05.004510Z",
+  "branch": "codex/lmwork-0056-fatal-adjudicate-2026-08-14",
+  "commit": "beed64b16627ab812703cd4d8514d21b8b1035a9",
+  "content_sha256": "f8fa10a6b033489c41578c07f44799e5d127ef4a188ca143207ae9bb2e4a8f4e",
+  "id": "20260814T063605Z-LM-CORE-RIG-decision-f8fa10a6b033",
+  "kind": "decision",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "activated_dependents": [],
+    "credit": false,
+    "decision": "adjudicate_living_mind_work",
+    "previous_queue_state": "submitted",
+    "queue_state": "blocked",
+    "reason": "Exact fresh software FATAL proves the complete instrumented gate cannot settle its own disclosed process-accounting lower bounds: all 19 child gates are green, but verify-run exits 86, emits no run-summary, and never reaches the ci/check.sh PASS terminus. Block creditlessly, activate no dependents, preserve all three immutable telemetry scars, and require a separately registered verifier-only successor to replay a proved-identical frozen vault without rerunning the children.",
+    "review_event_content_sha256": "06a285ce5bdc943aea9093e55dc41a2d8fe220c627a4fd3a7f48bafee584212d",
+    "review_event_id": "20260814T063207Z-LM-CORE-RIG-referee-06a285ce5bdc",
+    "reviewed_commit": "25e3c825fb295e6f225b9ad76d55ee41375a7d6d",
+    "reviewed_tree": "cfcb6188c2ba95d3699c61402d6b1db22cebc0f9",
+    "role": "adjudicator",
+    "session": "20260814T063537Z-fresh-lm-core-evidence-adjudicator-b5d99579",
+    "submission_event_id": "20260814T061737Z-LM-CORE-RIG-decision-71b5452e0ed6",
+    "verdict": "FATAL",
+    "work_id": "LMWORK-0056"
+  },
+  "schema_version": 1
+}
