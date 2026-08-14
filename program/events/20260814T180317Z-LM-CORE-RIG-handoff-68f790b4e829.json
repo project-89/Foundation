@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-14T18:03:17.143208Z",
+  "branch": "codex/lmwork-0062-coordinator-final-2026-08-14",
+  "commit": "aa86d8ec5460333ef86705e4762ab9e1f984a685",
+  "content_sha256": "68f790b4e82907ea9c0b66ea2cb276104cc47f2f66974bcf5e5e59155a97b1c6",
+  "id": "20260814T180317Z-LM-CORE-RIG-handoff-68f790b4e829",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Take a fresh exact worker claim at the committed plan tip and submit LMWORK-0062 complete; then settle projections once under a distinct standing integrator."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260814T175645Z-codex-sol-7d7af7c3",
+    "status": "complete",
+    "summary": "LMWORK-0062 coordinator worker recorded the bounded v2 pipeline and eight-invariant map in program/README.md (41 lines, no authority type or production mechanism added). Focused evidence is green: py_compile PASS; work-object tests 27/27 PASS; scheduler tests 18/18 PASS; diff-check PASS; strict PASS at 30 claims, 19 packets, 1054 events, 18 organs, 320 Lean nodes. Activation remains absent. Formal map and three generated views are knowingly stale only because the empty-scope handoff and this plan commit are unprojected; settlement is deferred to the single submission boundary as required. No broad suite, Lean build, GenViews write, CI, review, adjudication, activation, promotion, or credit action occurred.",
+    "validation": [
+      "python3 -m py_compile: PASS; test_work_objects: 27/27 PASS; test_work_slots: 18/18 PASS; git diff --check: PASS; foundationctl check --strict: PASS; activation absent; expected boundary-only map/view staleness identified without settlement."
+    ]
+  },
+  "schema_version": 1
+}
