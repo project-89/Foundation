@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-14T11:37:05.377813Z",
+  "branch": "codex/lmwork-0060-fresh-referee-r2-2026-08-14",
+  "commit": "87deac871537869f168f005f5cc5a8b148553bde",
+  "content_sha256": "65a31cc98601f7b240209706942fb6b45984225b69c0eccce49637d0ccf1590d",
+  "id": "20260814T113705Z-LM-CORE-RIG-handoff-65a31cc98601",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct packet-assigned adjudicator may inspect exact submission 20260814T111215Z-LM-CORE-RIG-decision-5a254849f35e and fresh PASS review 20260814T113643Z-LM-CORE-RIG-referee-feaa9b0e530a, then decide LMWORK-0060 creditlessly.",
+      "After adjudication, converge exact ancestry and settle disposable projections under separate integrator custody before rebinding any LMWORK-0061 registration."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260814T113508Z-fresh-lm-core-software-referee-730cbcc3",
+    "status": "complete",
+    "summary": "Fresh independent work-bound software review PASS for creditless LMWORK-0060. Report commit 2be861420b788cc023120ced8c0a08eb2d3b7d80 and referee event 20260814T113643Z-LM-CORE-RIG-referee-feaa9b0e530a bind exact packet-only candidate da63e9c8b3db9e81686727d2fa12f4350ca29294 and submission 20260814T111215Z-LM-CORE-RIG-decision-5a254849f35e. The sole candidate effect is appending .github/workflows/foundation-ci.yml to packet write_scope; no workflow or other source byte changes. Recovered LMWORK-0061 row 7ebf179d61eb578a/11382B prospectively validates with zero errors but remains unregistered and unendorsed beyond that mechanical scope check. No tests, builds, render write, CI, science, promotion, or credit action occurred.",
+    "validation": [
+      "Packet preimage eb12c185/ce767d4f/5873B/36 unique scopes becomes exact postimage 97239462/b5dbccf/5916B/37 unique scopes by one final append; all non-write_scope fields and workflow blob ee127478 remain unchanged.",
+      "Read-only pre-review checks PASS: strict 30 claims/19 packets/1030 events/18 organs/320 Lean nodes; formal map CURRENT; program views CURRENT; exact future row 7ebf179d61eb578a0ca5e57ee5d5b9f625c29a779990f82eca46e5d8883e4a89/11382B produced zero prospective registry errors after only 0057 and 0060 completion simulation."
+    ]
+  },
+  "schema_version": 1
+}
