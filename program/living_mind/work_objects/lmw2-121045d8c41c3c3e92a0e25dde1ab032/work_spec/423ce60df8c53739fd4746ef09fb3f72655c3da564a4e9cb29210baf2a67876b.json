@@ -1,0 +1,135 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "04017f0c6fcffa67329e46755ae3cce014ef467f8dd9b6535d470f742a0bb1e0",
+    "role": "author",
+    "session_id": "20260815T091027Z-codex-retention-sensitivity-v12-author-fd634705"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "engineering-grandfather-live-occupancy-only",
+      "max_rung": 0,
+      "statement": "Engineering-only correction: frozen legacy backlog remains visible, while only exact Git/bus-verified live legacy claims or running operations consume scheduler capacity or create active conflicts. This grants no scientific, experiment, result, replay, rung, or runtime credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "contract",
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMW2_GRANDFATHER_LIVE_OCCUPANCY",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "experiments.lm_core.tests.test_work_objects.LegacyGrandfatherLiveIdentityTests"
+      ],
+      "command_id": "GRANDFATHER_IDENTITY_FOCUSED",
+      "cwd": ".",
+      "environment_sha256": "312fded1de003417196cef06f12eafeb39a486f09b8ecddc78a40fe15f0b0ff0"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "experiments.lm_core.tests.test_work_slots.V2GrandfatherLiveOccupancyTests"
+      ],
+      "command_id": "GRANDFATHER_SCHEDULER_FOCUSED",
+      "cwd": ".",
+      "environment_sha256": "312fded1de003417196cef06f12eafeb39a486f09b8ecddc78a40fe15f0b0ff0"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_foundationctl.py",
+        "-k",
+        "GrandfatherLiveOccupancy",
+        "-v"
+      ],
+      "command_id": "GRANDFATHER_ROUTER_FOCUSED",
+      "cwd": ".",
+      "environment_sha256": "312fded1de003417196cef06f12eafeb39a486f09b8ecddc78a40fe15f0b0ff0"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "423ce60df8c53739fd4746ef09fb3f72655c3da564a4e9cb29210baf2a67876b",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "cadda556ef24dd8ea0c2de46a5aad247eecd7718",
+  "prepublication_tree": "ceee210abaac23f0987ac801f3860b9b54649fed",
+  "question": {
+    "protocol_evidence_id": "out-of-repo-contract:04017f0c6fcffa67329e46755ae3cce014ef467f8dd9b6535d470f742a0bb1e0",
+    "question_key": "foundation-v2-grandfather-live-occupancy-correction-v1",
+    "statement": "Can the v2 scheduler preserve every immutable unreleased activation grandfather as visible compatibility evidence while counting only exact live legacy claims or crash-left running operations that are verified against Git, the coordination bus, and that grandfather identity? Ready, paused, blocked, submitted, or other frozen backlog rows without verified live activity must consume no capacity and create no active scope conflict. Exact terminal-release evidence and foreign-unknown FORENSIC_REQUIRED behavior must remain unchanged; ambiguity fails closed. This is an authority-bound engineering WorkSpec using contract SHA-256 04017f0c6fcffa67329e46755ae3cce014ef467f8dd9b6535d470f742a0bb1e0 (15013 bytes), permits no full CI until a later final forensic Candidate, and grants no scientific or rung credit."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "contract_reviewer",
+      "software_reviewer",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "contract_reviewer"
+      },
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/command_center/work_slots.py",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "experiments/lm_core/tests/test_work_slots.py",
+      "foundationctl",
+      "program/living_mind/work_activation.schema.json",
+      "program/living_mind/work_spec.schema.json",
+      "tests/test_foundationctl.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/command_center/work_slots.py",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "experiments/lm_core/tests/test_work_slots.py",
+      "foundationctl",
+      "tests/test_foundationctl.py"
+    ]
+  },
+  "work_id": "lmw2-121045d8c41c3c3e92a0e25dde1ab032"
+}
