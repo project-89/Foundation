@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-15T09:15:35.961526Z",
+  "branch": "codex/v2-grandfather-occupancy-register-2026-08-15",
+  "commit": "f926cf95f6de4aa984a8f3df070bcafaf4a15b8e",
+  "content_sha256": "005f95b288996ae1acfc47405bc86fd641d08ecced46a33c097f7c594e096f4f",
+  "id": "20260815T091535Z-LM-CORE-RIG-handoff-005f95b28899",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh producer should implement the bound correction contract, publish a Candidate, and obtain independent contract/software review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260815T091027Z-codex-retention-sensitivity-v12-author-fd634705",
+    "status": "complete",
+    "summary": "Published and verified the exact schema-valid v2 WorkSpec for correcting grandfather live occupancy; no source implementation or experiment execution occurred.",
+    "validation": [
+      "lm-work-object-check PASS; lm-work-show projects registered/clean/publish_candidate; exact WorkSpec file SHA 2ef5329c and object SHA 423ce60d; branch clean before handoff."
+    ]
+  },
+  "schema_version": 1
+}
