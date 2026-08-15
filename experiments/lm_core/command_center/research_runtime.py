@@ -20,6 +20,8 @@ import subprocess
 import sys
 from typing import Any, Iterable
 
+from experiments.lm_core.command_center import research_executor
+
 
 REVIEW_LIMIT_PER_KIND = 2
 AUTO_CANDIDATE_LIMIT = 3
@@ -376,9 +378,29 @@ def build_parser() -> argparse.ArgumentParser:
         command.add_argument("--actor", required=True)
         command.add_argument("--json", action="store_true")
 
-    status = sub.add_parser("status", help="list operational withdrawal state")
+    status = sub.add_parser("status", help="show operational state and execution receipts")
     status.add_argument("--work")
     status.add_argument("--json", action="store_true")
+
+    run = sub.add_parser("run", help="execute one exact registered command once")
+    run.add_argument("--work", required=True)
+    run.add_argument("--command", dest="command_id")
+    run.add_argument("--actor")
+    run.add_argument("--provider", default="openai", choices=["openai", "anthropic", "hermes", "human", "other"])
+    run.add_argument("--model", default="researchctl-executor-v1")
+    run.add_argument("--timeout", type=float, default=3600.0)
+    run.add_argument("--max-output-mb", type=int, default=16)
+    run.add_argument("--min-free-gb", type=float, default=5.0)
+    run.add_argument("--acknowledge-grandfather", action="store_true")
+    run.add_argument("--allow-new-attempt", action="store_true")
+    run.add_argument("--json", action="store_true")
+
+    stop = sub.add_parser("stop", help="stop one running research command")
+    stop.add_argument("--work", required=True)
+    stop.add_argument("--run")
+    stop.add_argument("--actor", required=True)
+    stop.add_argument("--reason", required=True)
+    stop.add_argument("--json", action="store_true")
     return parser
 
 
@@ -442,13 +464,52 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "status":
             if args.work:
                 validate_work_id(args.work)
-                value: Any = latest_work_state(coord_home, args.work)
+                operational: Any = latest_work_state(coord_home, args.work)
             else:
-                value = all_latest_states(coord_home)
-            _print(value if value is not None else {}, args.json)
+                operational = all_latest_states(coord_home)
+            value = {
+                "execution_runs": research_executor.execution_status(coord_home, args.work),
+                "operational_state": operational,
+            }
+            _print(value, args.json)
+            return 0
+        if args.command == "run":
+            validate_work_id(args.work)
+            raw_plan = foundation_json(repo_root, "lm-schedule", "--json")
+            bounded_plan(
+                raw_plan, repo_root=repo_root, coord_home=coord_home,
+                selected_work=args.work, automatic=False, auto_limit=1,
+                acknowledge_grandfather=args.acknowledge_grandfather,
+            )
+            show = foundation_json(repo_root, "lm-work-show", "--work", args.work, "--json")
+            projection = show["projection"]
+            spec = research_executor.load_work_spec(
+                repo_root, args.work, projection["work_spec_sha256"]
+            )
+            command = research_executor.choose_command(spec, args.command_id)
+            actor = args.actor
+            if actor is None:
+                packet = json.loads((repo_root / "program/packets/LM-CORE-RIG.json").read_text())
+                actor = packet["roles"]["builder"]
+            code, receipt = research_executor.execute_once(
+                repo_root=repo_root, coord_home=coord_home, spec=spec, command=command,
+                authority_commit=show["authority_commit"], authority_tree=show["authority_tree"],
+                actor=actor, provider=args.provider, model=args.model,
+                timeout_seconds=args.timeout, max_output_bytes=args.max_output_mb * 1024 * 1024,
+                min_free_bytes=int(args.min_free_gb * 1024**3),
+                allow_new_attempt=args.allow_new_attempt,
+            )
+            _print(receipt, args.json)
+            return code
+        if args.command == "stop":
+            validate_work_id(args.work)
+            value = research_executor.stop_execution(
+                coord_home, args.work, args.run, args.actor, args.reason
+            )
+            _print(value, args.json)
             return 0
         raise ResearchRuntimeError(f"unknown command: {args.command}")
-    except ResearchRuntimeError as exc:
+    except (ResearchRuntimeError, research_executor.ExecutionError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 

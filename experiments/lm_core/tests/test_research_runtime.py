@@ -19,6 +19,13 @@ class ResearchRuntimeTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp.cleanup()
 
+    def test_run_command_id_does_not_replace_subcommand_dispatch(self) -> None:
+        args = runtime.build_parser().parse_args([
+            "run", "--work", "lmw2-" + "9" * 32, "--command", "FOCUSED_PASS"
+        ])
+        self.assertEqual(args.command, "run")
+        self.assertEqual(args.command_id, "FOCUSED_PASS")
+
     def add_review(self, work_id: str, digest: str, kind: str, verdict: str) -> None:
         path = self.root / "program/living_mind/work_objects" / work_id / "review" / f"{digest}.json"
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -33,7 +33,20 @@ Typical use:
   --actor coordinator --reason "replacement contract is registered"
 ```
 
-This is coordination, not a subprocess executor. Agents still establish normal
-Foundation custody and run the exact registered command. Full CI remains reserved
-for release, authority, recovery, or explicit forensic gates; focused experiment
-checks remain the default.
+This remains an operational layer rather than a second authority kernel. The
+one-shot broker establishes normal Foundation custody, runs one exact command,
+and writes an operational receipt; it does not yet publish a Candidate or
+scientific RunReceipt.
+
+```console
+./researchctl run --work WORK_ID --command COMMAND_ID --timeout 900
+./researchctl status --work WORK_ID --json
+./researchctl stop --work WORK_ID --actor coordinator --reason "operator stop"
+```
+
+Each run gets an isolated branch/worktree, a normal Foundation builder session,
+and a v2 running-activity record. It never retries unless `--allow-new-attempt` is
+explicit. Output defaults to 16 MiB per stream, free disk defaults to 5 GiB, and
+timeouts are mandatory. Run worktrees are preserved because they may contain
+experimental data. Full CI remains reserved for release, authority, recovery, or
+explicit forensic gates; focused experiment checks remain the default.

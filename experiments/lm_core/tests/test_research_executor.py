@@ -1,0 +1,160 @@
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+from experiments.lm_core.command_center import research_executor as executor
+
+
+class ResearchExecutorTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.repo = self.root / "repo"
+        self.coord = self.root / "coord"
+        self.repo.mkdir()
+        subprocess.run(["git", "init", "-b", "main"], cwd=self.repo, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=self.repo, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=self.repo, check=True)
+        (self.repo / "marker.txt").write_text("base\n", encoding="utf-8")
+        subprocess.run(["git", "add", "marker.txt"], cwd=self.repo, check=True)
+        subprocess.run(["git", "commit", "-m", "base"], cwd=self.repo, check=True, capture_output=True)
+        self.commit = self.git("rev-parse", "HEAD")
+        self.tree = self.git("rev-parse", "HEAD^{tree}")
+        self.fake_ctl = self.root / "foundationctl-fake"
+        self.fake_ctl.write_text(
+            """#!/usr/bin/env python3
+import json, sys
+command = sys.argv[1]
+if command == 'session-start':
+    print('test-session')
+    print('coord_home=/tmp/fake')
+elif command == 'handoff':
+    print('program/events/fake-handoff.json')
+else:
+    print(json.dumps({'ok': True, 'command': command}))
+""",
+            encoding="utf-8",
+        )
+        self.fake_ctl.chmod(0o755)
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    def git(self, *args: str) -> str:
+        return subprocess.run(
+            ["git", *args], cwd=self.repo, text=True, check=True,
+            stdout=subprocess.PIPE,
+        ).stdout.strip()
+
+    def spec(self, work_id: str, command_id: str, argv: list[str]) -> dict:
+        return {
+            "work_id": work_id,
+            "object_sha256": (work_id[-1] * 64),
+            "scope": {"write_paths": ["experiments/output"]},
+            "exact_commands": [{
+                "argv": argv,
+                "command_id": command_id,
+                "cwd": ".",
+                "environment_sha256": "e" * 64,
+            }],
+        }
+
+    def execute(self, spec: dict, timeout: float = 5, max_output: int = 4096):
+        with mock.patch.dict(os.environ, {"FOUNDATIONCTL": str(self.fake_ctl)}):
+            return executor.execute_once(
+                repo_root=self.repo,
+                coord_home=self.coord,
+                spec=spec,
+                command=spec["exact_commands"][0],
+                authority_commit=self.commit,
+                authority_tree=self.tree,
+                actor="builder",
+                provider="other",
+                model="test",
+                timeout_seconds=timeout,
+                max_output_bytes=max_output,
+                min_free_bytes=0,
+                allow_new_attempt=False,
+            )
+
+    def test_pass_and_failure_create_truthful_receipts_and_close_custody(self) -> None:
+        passed = self.spec(
+            "lmw2-" + "1" * 32,
+            "PASS",
+            [sys.executable, "-c", "import sys; print('alive'); print('warn', file=sys.stderr)"],
+        )
+        code, receipt = self.execute(passed)
+        self.assertEqual(code, 0)
+        self.assertEqual(receipt["outcome"], "passed")
+        self.assertEqual(receipt["command_outcome"], "passed")
+        self.assertEqual(receipt["exit_code"], 0)
+        self.assertTrue(receipt["cleanup"]["activity_stopped"])
+        self.assertTrue(receipt["cleanup"]["handoff"])
+        self.assertEqual(Path(receipt["stdout"]["path"]).read_text().strip(), "alive")
+
+        failed = self.spec(
+            "lmw2-" + "2" * 32,
+            "FAIL",
+            [sys.executable, "-c", "import sys; print('nope', file=sys.stderr); sys.exit(7)"],
+        )
+        code, receipt = self.execute(failed)
+        self.assertEqual(code, 1)
+        self.assertEqual(receipt["outcome"], "failed")
+        self.assertEqual(receipt["exit_code"], 7)
+        self.assertFalse(receipt["credit"])
+
+    def test_timeout_is_not_retried_and_output_is_bounded(self) -> None:
+        timed = self.spec(
+            "lmw2-" + "3" * 32,
+            "TIMEOUT",
+            [sys.executable, "-c", "import time; print('start', flush=True); time.sleep(5)"],
+        )
+        code, receipt = self.execute(timed, timeout=0.1)
+        self.assertEqual(code, 124)
+        self.assertEqual(receipt["outcome"], "timeout")
+        with self.assertRaisesRegex(executor.ExecutionError, "already has a receipt"):
+            self.execute(timed, timeout=0.1)
+
+        loud = self.spec(
+            "lmw2-" + "4" * 32,
+            "LOUD",
+            [sys.executable, "-c", "print('x' * 20000)"],
+        )
+        code, receipt = self.execute(loud, max_output=1024)
+        self.assertEqual(code, 0)
+        self.assertTrue(receipt["stdout_truncated"])
+        self.assertEqual(receipt["stdout"]["bytes"], 1024)
+
+    def test_stop_targets_one_exact_active_process(self) -> None:
+        work_id = "lmw2-" + "5" * 32
+        run_id = "run-stop-test"
+        process = subprocess.Popen(
+            [sys.executable, "-c", "import time; time.sleep(60)"],
+            start_new_session=True,
+        )
+        run_dir = self.coord / "research-runtime-v1" / "runs" / work_id / run_id
+        executor.atomic_json(run_dir / "state.json", {
+            "command_id": "SLEEP",
+            "argv0": sys.executable,
+            "pid": process.pid,
+            "run_id": run_id,
+            "stage": "running",
+            "work_id": work_id,
+        })
+        request = executor.stop_execution(
+            self.coord, work_id, run_id, "operator", "enough sleeping"
+        )
+        process.wait(timeout=5)
+        self.assertEqual(request["run_id"], run_id)
+        self.assertTrue((run_dir / "stop-request.json").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
