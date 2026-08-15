@@ -312,6 +312,11 @@ def seal_candidate(
         }
     if command_outcome not in {"passed", "failed", "timeout", "stopped"}:
         return {"status": "deferred", "reason": "command_did_not_reach_a_sealable_outcome"}
+    if actual_environment.get("sha256") != command.get("environment_sha256"):
+        return {
+            "status": "deferred",
+            "reason": "actual_environment_does_not_match_registered_environment",
+        }
 
     write_roots = sorted(set(str(path) for path in spec["scope"]["write_paths"]))
     escaped = [path for path in _changed_paths(worktree) if not _path_within(path, write_roots)]

@@ -65,6 +65,9 @@ else:
         ).stdout.strip()
 
     def spec(self, work_id: str, command_id: str, argv: list[str]) -> dict:
+        environment_root = self.root / "environment-probe"
+        environment_root.mkdir(exist_ok=True)
+        _, environment = executor.safe_environment(environment_root)
         return {
             "work_id": work_id,
             "object_sha256": (work_id[-1] * 64),
@@ -78,7 +81,7 @@ else:
                 "argv": argv,
                 "command_id": command_id,
                 "cwd": ".",
-                "environment_sha256": "e" * 64,
+                "environment_sha256": environment["sha256"],
             }],
         }
 
@@ -161,6 +164,20 @@ else:
         self.assertEqual(code, 0)
         self.assertTrue(receipt["stdout_truncated"])
         self.assertEqual(receipt["stdout"]["bytes"], 1024)
+
+    def test_environment_mismatch_is_operational_only(self) -> None:
+        spec = self.spec(
+            "lmw2-" + "6" * 32,
+            "MISMATCH",
+            [sys.executable, "-c", "print('operational only')"],
+        )
+        spec["exact_commands"][0]["environment_sha256"] = "e" * 64
+        code, receipt = self.execute(spec)
+        self.assertEqual(code, 0)
+        self.assertEqual(receipt["candidate_seal"], {
+            "status": "deferred",
+            "reason": "actual_environment_does_not_match_registered_environment",
+        })
 
     def test_stop_targets_one_exact_active_process(self) -> None:
         work_id = "lmw2-" + "5" * 32

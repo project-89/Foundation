@@ -40,7 +40,9 @@ one dedicated receipt write root, it also seals the source and receipt in a
 Foundation Candidate and publishes that Candidate before producer custody
 closes. A failed command gets an honest red Candidate so an independent software
 reviewer can issue FATAL. Use `--no-seal-candidate` only for an explicitly
-operational probe.
+operational probe. If the actual sanitized environment does not reproduce the
+registered environment digest, execution remains operational evidence and the
+Candidate is explicitly deferred.
 
 ```console
 ./researchctl run --work WORK_ID --command COMMAND_ID --timeout 900
