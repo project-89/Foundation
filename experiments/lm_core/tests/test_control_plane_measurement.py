@@ -1612,7 +1612,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         )
         self.assertEqual(observed_labels, expected_labels)
         exact_commands = (
-            "run_gate lean-build lake build",
+            "run_gate lean-build lake --no-cache build",
             "run_gate genviews-axiom lake env lean --run Tools/GenViews.lean",
             "run_gate program-strict ./foundationctl check --strict",
             "run_gate program-views ./foundationctl render --check",

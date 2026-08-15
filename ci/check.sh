@@ -39,6 +39,24 @@ export PYTHONDONTWRITEBYTECODE=1
 echo "== Runtime: cert Python =="
 "$CERT_PYTHON" -c 'import sys,numpy,scipy; print(sys.executable, "python="+sys.version.split()[0], "numpy="+numpy.__version__, "scipy="+scipy.__version__)'
 
+# A fresh worktree must never turn a missing prebuilt Mathlib cache into an
+# accidental source rebuild.  Ordinary/default gates are offline here: cache
+# acquisition is a separate explicit command.  Only the weekly/release job may
+# select forensic-rebuild, and it must begin without inherited cache artifacts.
+LEAN_BUILD_MODE="${FOUNDATION_LEAN_BUILD_MODE:-default}"
+case "$LEAN_BUILD_MODE" in
+  default)
+    "$CERT_PYTHON" -I -S ci/lean_cache.py --repo "$PWD" verify
+    ;;
+  forensic-rebuild)
+    "$CERT_PYTHON" -I -S ci/lean_cache.py --repo "$PWD" assert-forensic
+    ;;
+  *)
+    echo "FAIL: FOUNDATION_LEAN_BUILD_MODE must be default or forensic-rebuild" >&2
+    exit 42
+    ;;
+esac
+
 MEASURE_GATE="experiments/lm_core/reconciliation/control_plane_measurement/measure_gate.py"
 TELEMETRY_ENABLED=1
 TELEMETRY_SEQUENCE=0
@@ -76,7 +94,7 @@ run_gate() {
 }
 
 echo "== Gate 0: lake build (the compiler is the source of truth) =="
-run_gate lean-build lake build
+run_gate lean-build lake --no-cache build
 
 echo "== Gate 1/2/3: gen_views axiom gate (no undeclared sorry; basis ⊆ allowlist; proven is real) =="
 # Interpreted run — no native mathlib compile needed. Regenerates generated/registry.yaml and

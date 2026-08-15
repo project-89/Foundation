@@ -6,10 +6,22 @@ set -uo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$(dirname "$0")/.."
 
+case "${FOUNDATION_LEAN_BUILD_MODE:-default}" in
+  default)
+    python3 -I -S ci/lean_cache.py --repo "$PWD" verify || exit $?
+    ;;
+  forensic-rebuild)
+    ;;
+  *)
+    echo "FAIL: FOUNDATION_LEAN_BUILD_MODE must be default or forensic-rebuild" >&2
+    exit 42
+    ;;
+esac
+
 cleanup() {
   rm -f Foundation/NegTest.lean
   [ -f Foundation.lean.negbak ] && mv Foundation.lean.negbak Foundation.lean
-  lake build Foundation >/dev/null 2>&1 || true
+  lake --no-cache build Foundation >/dev/null 2>&1 || true
   lake env lean --run Tools/GenViews.lean >/dev/null 2>&1 || true   # regenerate clean
 }
 trap cleanup EXIT
@@ -28,7 +40,7 @@ EOF
 cp Foundation.lean Foundation.lean.negbak
 printf 'import Foundation.NegTest\n' >> Foundation.lean
 
-lake build Foundation.NegTest Foundation >/dev/null 2>&1 || true
+lake --no-cache build Foundation.NegTest Foundation >/dev/null 2>&1 || true
 if lake env lean --run Tools/GenViews.lean; then
   echo "NEGATIVE TEST FAILED: the gate did NOT reject a sorry'd proven node — the gate is broken!"
   exit 1
