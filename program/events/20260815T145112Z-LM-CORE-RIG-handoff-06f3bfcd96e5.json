@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-15T14:51:12.780669Z",
+  "branch": "codex/epoch1-bootstrap-r9-producer-2026-08-15",
+  "commit": "1b850959e4ab991ada1893b6ec59efd1f6f6e1f4",
+  "content_sha256": "06f3bfcd96e584f98c95e981e02821c8daa351885c60404c7aff1cae7bb06955",
+  "id": "20260815T145112Z-LM-CORE-RIG-handoff-06f3bfcd96e5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Register, independently review, and land a bounded v2 command-custody adapter (or supersede the WorkSpec), then start a fresh producer session/activity from the new exact authority."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260815T144611Z-codex-retention-builder-v1-4-dcced5de",
+    "status": "blocked",
+    "summary": "Stopped before implementation, exact commands, receipts, or Candidate publication. The published R9 WorkSpec is non-executable under current authority: lm-claim and lm-run are legacy-registry-only, while v2 exposes only non-authoritative activity; R9 build evidence requires live session, activity, claim, lease, and operation members plus lm-run-only receipts. No record was fabricated. Temporarily copied R9 planning artifacts and inert markers were removed; source tree returned clean.",
+    "validation": [
+      "Exact main 1b850959e4ab991ada1893b6ec59efd1f6f6e1f4/tree ab87f7ddc729a4fa5cdd0ef5443c7b802e682f4c; WorkSpec 00016452...; no exact commands spent; no Candidate/source/receipt files remain."
+    ]
+  },
+  "schema_version": 1
+}
