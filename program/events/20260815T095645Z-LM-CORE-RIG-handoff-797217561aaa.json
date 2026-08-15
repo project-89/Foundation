@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-15T09:56:45.605011Z",
+  "branch": "codex/v2-occupancy-r2-converge-2026-08-15",
+  "commit": "eddf96f90851897ab175badfec7fb6f99afe9db4",
+  "content_sha256": "797217561aaa490db43ad4ff17522f68b789068e6bc61dd37a9a8a4a244c7319",
+  "id": "20260815T095645Z-LM-CORE-RIG-handoff-797217561aaa",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Producer may rebase the frozen occupancy patch, rerun exact commands, and publish a truthful Candidate with dedicated receipts."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260815T095514Z-codex-sol-543231d8",
+    "status": "complete",
+    "summary": "Merged and projected the lawful replacement occupancy WorkSpec R2.",
+    "validation": [
+      "WorkSpec object check PASS; strict PASS; render CURRENT."
+    ]
+  },
+  "schema_version": 1
+}
