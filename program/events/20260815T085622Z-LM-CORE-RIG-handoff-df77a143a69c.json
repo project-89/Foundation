@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-15T08:56:22.247369Z",
+  "branch": "codex/activation-recovery-adjudicate-2026-08-15",
+  "commit": "48b7a9a285b0b62677b123c0b554b3b7fc17c52c",
+  "content_sha256": "df77a143a69cc5a0d42a0542c495f38e7deb88276eba659719632a0a78be7ca2",
+  "id": "20260815T085622Z-LM-CORE-RIG-handoff-df77a143a69c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Post-handoff inventory fixed point, strict/current/clean checks, then exact guarded fast-forward of canonical main from 037fd14 only."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260815T085549Z-codex-sol-b55ff364",
+    "status": "complete",
+    "summary": "Final deterministic projection convergence after creditless packet-scoped activation recovery adjudication. No source, activation, registry, workflow, test, replay, or experiment mutation.",
+    "validation": [
+      "adjudication memo SHA 1c500fb2fcec90a4abb613b8ace17746544de4417541e46ebff87d226ae67eba",
+      "pre-handoff projections current at commit 48b7a9a"
+    ]
+  },
+  "schema_version": 1
+}
