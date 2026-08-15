@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-15T10:30:44.484023Z",
+  "branch": "codex/v2-grandfather-live-occupancy-component-a-2026-08-15",
+  "commit": "dc4d2764e01ae279bcf78d4106e7f63ab3954b8a",
+  "content_sha256": "b3024e3b2bfbe5ad81d91888201b867299fd36e559f7fc899a7080c77ef15153",
+  "id": "20260815T103044Z-LM-CORE-RIG-handoff-b3024e3b2bfb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Use fresh A2 successor packet from clean main; preserve dc4d and receipts unchanged."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260815T101315Z-codex-retention-builder-v1-4-29dc3b15",
+    "status": "failed",
+    "summary": "Component A dc4d frozen; hostile review FATAL on Git authority TOCTOU and incomplete all-ten regressions. No Candidate published.",
+    "validation": [
+      "Focused one-shot identity 4/4, scheduler 5/5, router 7/7 passed; hostile verdict FATAL."
+    ]
+  },
+  "schema_version": 1
+}
