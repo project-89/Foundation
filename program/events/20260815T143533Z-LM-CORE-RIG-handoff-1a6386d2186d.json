@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-15T14:35:33.433241Z",
+  "branch": "codex/epoch1-bootstrap-r9-settle-2026-08-15",
+  "commit": "3ccda7da138445ccaab113d63158f2da23782c6b",
+  "content_sha256": "1a6386d2186d04a97daf88ed8faf902025bc10ae3ca2290836149ac258c190ab",
+  "id": "20260815T143533Z-LM-CORE-RIG-handoff-1a6386d2186d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M generated/living_mind_inventory.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Guard canonical main at exact 1b15969/cfd77340 and fast-forward only to this settlement tip."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260815T143401Z-codex-sol-1d73ffd3",
+    "status": "complete",
+    "summary": "Settled the published R9 WorkSpec into current deterministic Living Mind projections only; no compiler implementation or command execution.",
+    "validation": [
+      "R9 WorkSpec closure PASS; render --check --living-mind-only CURRENT after refresh; foundationctl check --strict exit 0; projection 23a9920d40dd57d62aa6f1d8e8838d9e4a198c616b5c97001c5c87629aa019c6 registered/producer."
+    ]
+  },
+  "schema_version": 1
+}
