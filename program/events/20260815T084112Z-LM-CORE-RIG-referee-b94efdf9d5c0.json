@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-15T08:41:12.572631Z",
+  "branch": "codex/activation-recovery-projection-2026-08-15",
+  "commit": "10ea35323a0b5b1aa1945818c54912507deffcf2",
+  "content_sha256": "b94efdf9d5c02b2dd22153d8794e11969b977b5caeeac46f1e3b557a45bda859",
+  "id": "20260815T084112Z-LM-CORE-RIG-referee-b94efdf9d5c0",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 6036,
+    "independence": "Fresh session 20260815T084006Z-fresh-lm-core-software-referee-3e4be8b5; packet-assigned built_rig_referee is distinct from integrator codex-sol and did not run or mutate Lean, tests, builds, CI, negative/rung controls, activation, registry, main, or experiments.",
+    "punch_closure_receipt_ids": [],
+    "report": "experiments/lm_core/reviews/LIVING_MIND_V2_ACTIVATION_RECOVERY_PROJECTION_FORENSIC_REVIEW_2026-08-15.md",
+    "review_kind": "software",
+    "reviewed_commit": "10ea35323a0b5b1aa1945818c54912507deffcf2",
+    "role": "built_rig_referee",
+    "session": "20260815T084006Z-fresh-lm-core-software-referee-3e4be8b5",
+    "sha256": "ea1869babae7ae0f85653b2011437036d78da7b1d34c4726c130b3dadb19091d",
+    "summary": "Creditless forensic PASS: exact one-shot source prefix 113a4ea/f32bc85 has three successful gates; the sole exit-1 gate is deterministic program-view staleness, and 6312d28/e1ae58c/721ef80 change only three projections plus one recovery handoff while preserving all executable, activation, registry, workflow, test, Lean, negative, and rung authority bytes.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}
