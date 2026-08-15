@@ -1,0 +1,61 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "focused-receipt-custody",
+      "description": "Attempt to seal all three required focused receipts using only the generation-0 write scope without mislabeling source or test bytes as receipt artifacts.",
+      "evidence_sha256": "02c56c2eb8227ea84a307f61e94a6bdc866c28f6285c0f67db61c33d34786ad1",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "decision-authority-closure",
+      "description": "Attempt to publish either a terminal Decision or the correcting/superseding Decision required to authorize generation 1 under the WorkSpec role allowance.",
+      "evidence_sha256": "02c56c2eb8227ea84a307f61e94a6bdc866c28f6285c0f67db61c33d34786ad1",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "LMW2_GRANDFATHER_LIVE_OCCUPANCY",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-sensitivity-v12-author",
+    "target_session_id": "20260815T091027Z-codex-retention-sensitivity-v12-author-fd634705"
+  },
+  "object_sha256": "2048ba75f65a01a0cfa95a3ce68e3a378f5145b51da52d8c1d905258c8a8195b",
+  "object_type": "review",
+  "prepublication_commit": "c6ad79ae96a5115783313e9334e672a5c654ccf2",
+  "prepublication_tree": "51c4f2ccaf496e9586f1d08b3665ea8e9a1b93cb",
+  "punches": [
+    {
+      "description": "No legitimate in-scope Git-visible artifact can satisfy the three distinct Candidate focused receipt bindings; pointing at any of the six source/test files is a semantic lie.",
+      "evidence_sha256": "02c56c2eb8227ea84a307f61e94a6bdc866c28f6285c0f67db61c33d34786ad1",
+      "punch_id": "receipt-scope-unsatisfiable",
+      "severity": "P0"
+    },
+    {
+      "description": "roles.allowed_roles omits decision_maker, while every Decision requires that custody and closure validation rejects roles outside the allowance; terminal settlement and generation-1 correction are impossible.",
+      "evidence_sha256": "02c56c2eb8227ea84a307f61e94a6bdc866c28f6285c0f67db61c33d34786ad1",
+      "punch_id": "decision-role-dead-end",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 5367,
+    "path": "experiments/lm_core/reviews/FOUNDATION_V2_GRANDFATHER_LIVE_OCCUPANCY_GEN0_CONTRACT_FATAL_2026-08-15.md",
+    "sha256": "02c56c2eb8227ea84a307f61e94a6bdc866c28f6285c0f67db61c33d34786ad1"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "04017f0c6fcffa67329e46755ae3cce014ef467f8dd9b6535d470f742a0bb1e0",
+    "role": "contract_reviewer",
+    "session_id": "20260815T094107Z-fresh-lm-core-contract-referee-13d5338f"
+  },
+  "schema_version": 2,
+  "target_sha256": "423ce60df8c53739fd4746ef09fb3f72655c3da564a4e9cb29210baf2a67876b",
+  "target_type": "work_spec",
+  "verdict": "FATAL",
+  "work_id": "lmw2-121045d8c41c3c3e92a0e25dde1ab032",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "423ce60df8c53739fd4746ef09fb3f72655c3da564a4e9cb29210baf2a67876b"
+}

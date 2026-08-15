@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-15T09:44:01.599795Z",
+  "branch": "codex/v2-grandfather-live-gen0-contract-fatal-review-2026-08-15",
+  "commit": "46fd76e87ebf30b6d966f33a7e54c6e5469c374b",
+  "content_sha256": "b5a5862f92cc3bba8440c6b6c73ccddc446b2155a0af98128840190422999961",
+  "id": "20260815T094401Z-LM-CORE-RIG-handoff-b5a5862f92cc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Register a fresh generation-0 replacement namespace with decision_maker and three dedicated receipt paths; reuse fa31 source only after rebase and exact-command rerun."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260815T094107Z-fresh-lm-core-contract-referee-13d5338f",
+    "status": "complete",
+    "summary": "Published FATAL contract Review 2048ba75...: gen0 has no truthful focused-receipt path and omits decision_maker, closing both terminal Decision and successor-generation authority.",
+    "validation": [
+      "lm-work-object-check PASS at review tip; no tests, build, experiment, replay, or CI run."
+    ]
+  },
+  "schema_version": 1
+}
