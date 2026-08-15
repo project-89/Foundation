@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-15T09:05:56.824401Z",
+  "branch": "codex/cache-ci-integrate-2026-08-15",
+  "commit": "dcecd148f177fb1c8788ec0bbcf9fb47870200b4",
+  "content_sha256": "5ae433730cb30e2303ee7c3f7c5abd9aa68be5f0c657cf4b941d5b8ec64531cf",
+  "id": "20260815T090556Z-LM-CORE-RIG-handoff-5ae433730cb3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Post-handoff inventory fixed point, strict/current checks, then exact guarded main fast-forward."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260815T090524Z-codex-sol-021a7d06",
+    "status": "complete",
+    "summary": "Integrated independently reviewed fail-closed Mathlib cache guard and exact telemetry argv repair; settled deterministic inventory. No cache acquisition, Lake build, CI, broad tests, or experiment.",
+    "validation": [
+      "cache repair tip bf46317985996ab6ceb47b1fb737e50d64fc9978 focused 11/11 PASS and independent PASS",
+      "projection commit dcecd14 render current before terminal event"
+    ]
+  },
+  "schema_version": 1
+}
