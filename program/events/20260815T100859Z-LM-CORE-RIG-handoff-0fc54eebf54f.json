@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-15T10:08:59.715926Z",
+  "branch": "codex/v2-grandfather-live-occupancy-r2-producer-2026-08-15",
+  "commit": "b6db48837509c103bfd0ec8e66dad34e18c3e4fb",
+  "content_sha256": "0fc54eebf54fb0355424ad837aac6e0e73977038620a5439d281b8b050b6b4a8",
+  "id": "20260815T100859Z-LM-CORE-RIG-handoff-0fc54eebf54f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Route b6db48837509c103bfd0ec8e66dad34e18c3e4fb through a separately reviewed Foundation authority-epoch recovery ceremony before any Candidate publication or successor fix."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260815T100002Z-codex-retention-builder-v1-4-14a07548",
+    "status": "blocked",
+    "summary": "Frozen source-and-receipt checkpoint b6db48837509c103bfd0ec8e66dad34e18c3e4fb. Exact identity and scheduler commands passed; exact router command failed once under CPython 3.11.2 with SyntaxError: too many statically nested blocks. Candidate publication through foundationctl was rejected because activation-bound work_objects.py drifted. No Candidate object was published and no bypass was used.",
+    "validation": [
+      "No reruns; no broad CI/Mathlib; R2 activity removed from clean canonical main; Candidate directory absent; source branch clean at b6db48837509c103bfd0ec8e66dad34e18c3e4fb/tree 2a60519aad6aeead5260dc30d345741e777eec43."
+    ]
+  },
+  "schema_version": 1
+}
