@@ -8,9 +8,9 @@ The defaults are intentionally boring:
 
 - `researchctl plan` selects nothing. Use `--work ID` for one explicit item or
   `--auto` to opt into at most three ready items.
-- A human may use `--work ID --acknowledge-grandfather` when the *only* block is
-  stale frozen-grandfather overlap. This never overrides a live conflict or an
-  incomplete dependency, and it never applies to automatic selection.
+- Frozen legacy rows are historical provenance, not permanent occupancy. The
+  planner releases a row with no live, unexpired legacy claim; a live claim
+  restores its exact conflict. Malformed claim state fails closed.
 - `researchctl review-budget --work ID --kind software --check` permits one
   initial review and one correction. It exits `42` when that budget is spent.
 - `researchctl withdraw` records an append-only operational stop before a

@@ -225,6 +225,42 @@ def all_latest_states(coord_home: Path) -> list[dict[str, Any]]:
     return states
 
 
+def legacy_active_work_ids(
+    coord_home: Path, *, observed_at: dt.datetime | None = None
+) -> set[str]:
+    """Read the legacy occupancy overlay without mutating expired claims.
+
+    Grandfather rows are historical authority, not perpetual resource leases.
+    A still-live claim is the narrow compatibility fact that keeps one row
+    occupying the laboratory after v2 activation.
+    """
+    root = coord_home / "work_claims"
+    if not root.exists():
+        return set()
+    if root.is_symlink() or not root.is_dir():
+        raise ResearchRuntimeError("legacy work-claim root is not a safe directory")
+    now_value = observed_at or dt.datetime.now(dt.timezone.utc)
+    active: set[str] = set()
+    for path in sorted(root.glob("*.json")):
+        if path.is_symlink() or not path.is_file():
+            raise ResearchRuntimeError(f"unsafe legacy work-claim record: {path}")
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+            expires = dt.datetime.fromisoformat(
+                str(record["expires_at"]).replace("Z", "+00:00")
+            )
+        except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+            raise ResearchRuntimeError(f"malformed legacy work-claim record: {path}") from exc
+        if expires.tzinfo is None:
+            raise ResearchRuntimeError(f"legacy work-claim expiry lacks timezone: {path}")
+        work_id = record.get("work_id")
+        if record.get("status") == "active" and expires > now_value:
+            if not isinstance(work_id, str) or not work_id:
+                raise ResearchRuntimeError(f"active legacy claim lacks work id: {path}")
+            active.add(work_id)
+    return active
+
+
 def _candidate_id(candidate: dict[str, Any]) -> str | None:
     value = candidate.get("work_id", candidate.get("id"))
     return value if isinstance(value, str) else None
@@ -239,6 +275,8 @@ def bounded_plan(
     automatic: bool,
     auto_limit: int,
     acknowledge_grandfather: bool = False,
+    release_dormant_grandfathers: bool = False,
+    legacy_active_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     if selected_work and automatic:
         raise ResearchRuntimeError("--work and --auto are mutually exclusive")
@@ -267,6 +305,58 @@ def bounded_plan(
             suppressed.append({"work_id": work_id, "reason": "malformed_review_record"})
             continue
         available.append(candidate)
+
+    compatibility_released: set[str] = set()
+    compatibility_held: set[str] = set()
+    active_legacy = legacy_active_ids or set()
+    if release_dormant_grandfathers:
+        frozen_ids = raw_plan.get("grandfathered_legacy_ids", [])
+        if not isinstance(frozen_ids, list) or not all(
+            isinstance(work_id, str) and work_id for work_id in frozen_ids
+        ):
+            raise ResearchRuntimeError("scheduler grandfather id set is malformed")
+        compatibility_held.update(set(frozen_ids).intersection(active_legacy))
+        compatibility_released.update(set(frozen_ids) - active_legacy)
+        already_available = {_candidate_id(row) for row in available}
+        for row in raw_plan.get("work", []):
+            if not isinstance(row, dict) or not isinstance(row.get("work_id"), str):
+                continue
+            if row["work_id"] in already_available:
+                continue
+            if row.get("readiness_reasons") != ["intersects_frozen_grandfather"]:
+                continue
+            conflicts = set(row.get("grandfather_conflict_ids", []))
+            live_conflicts = sorted(conflicts.intersection(active_legacy))
+            if live_conflicts:
+                compatibility_held.update(live_conflicts)
+                suppressed.append({
+                    "work_id": row["work_id"],
+                    "reason": "live_legacy_claim",
+                    "legacy_work_ids": live_conflicts,
+                })
+                continue
+            if row.get("active_conflict_ids") or row.get("incomplete_dependency_ids"):
+                continue
+            state = latest_work_state(coord_home, row["work_id"])
+            if state and state.get("state") == "withdrawn":
+                suppressed.append({"work_id": row["work_id"], "reason": "operationally_withdrawn"})
+                continue
+            budget = review_budget(repo_root, row["work_id"])
+            budgets[row["work_id"]] = budget
+            if budget["malformed_records"]:
+                suppressed.append({"work_id": row["work_id"], "reason": "malformed_review_record"})
+                continue
+            compatibility_released.update(conflicts)
+            available.append({
+                "work_id": row["work_id"],
+                "priority": row.get("priority"),
+                "next_role": row.get("next_role"),
+                "next_action": row.get("next_action"),
+                "context_command": [
+                    "./foundationctl", "lm-context", "--work", row["work_id"], "--json"
+                ],
+                "compatibility": "dormant_grandfather_nonoccupying",
+            })
 
     operator_override: dict[str, Any] | None = None
     if selected_work:
@@ -326,6 +416,12 @@ def bounded_plan(
             "launch_candidates": launch,
             "review_budgets": budgets,
             "suppressed_candidates": suppressed,
+            "grandfather_cleanup": {
+                "active_legacy_work_ids": sorted(active_legacy),
+                "held_grandfather_ids": sorted(compatibility_held),
+                "policy": "historical_rows_nonoccupying_unless_live_claim",
+                "released_grandfather_ids": sorted(compatibility_released),
+            },
         }
     )
     if operator_override:
@@ -427,6 +523,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "plan":
             raw = foundation_json(repo_root, "lm-schedule", "--json")
+            active_legacy = legacy_active_work_ids(coord_home)
             plan = bounded_plan(
                 raw,
                 repo_root=repo_root,
@@ -435,6 +532,8 @@ def main(argv: list[str] | None = None) -> int:
                 automatic=args.auto,
                 auto_limit=args.max_auto,
                 acknowledge_grandfather=args.acknowledge_grandfather,
+                release_dormant_grandfathers=True,
+                legacy_active_ids=active_legacy,
             )
             if args.json:
                 _print(plan, True)
@@ -485,6 +584,8 @@ def main(argv: list[str] | None = None) -> int:
                 raw_plan, repo_root=repo_root, coord_home=coord_home,
                 selected_work=args.work, automatic=False, auto_limit=1,
                 acknowledge_grandfather=args.acknowledge_grandfather,
+                release_dormant_grandfathers=True,
+                legacy_active_ids=legacy_active_work_ids(coord_home),
             )
             show = foundation_json(repo_root, "lm-work-show", "--work", args.work, "--json")
             projection = show["projection"]

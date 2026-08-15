@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import datetime as dt
 from pathlib import Path
 import tempfile
 import unittest
@@ -112,7 +113,6 @@ class ResearchRuntimeTests(unittest.TestCase):
                 auto_limit=3,
                 acknowledge_grandfather=True,
             )
-
         with self.assertRaisesRegex(
             runtime.ResearchRuntimeError, "requires one explicit --work"
         ):
@@ -125,6 +125,80 @@ class ResearchRuntimeTests(unittest.TestCase):
                 auto_limit=3,
                 acknowledge_grandfather=True,
             )
+
+    def test_dormant_grandfather_is_nonoccupying_but_live_claim_blocks(self) -> None:
+        work_id = "lmw2-" + "8" * 32
+        legacy_id = "LMWORK-0002"
+        raw = {
+            "launch_candidates": [],
+            "work": [{
+                "work_id": work_id,
+                "stage": "registered",
+                "priority": "P1",
+                "readiness": "forensic_required",
+                "readiness_reasons": ["intersects_frozen_grandfather"],
+                "active_conflict_ids": [],
+                "grandfather_conflict_ids": [legacy_id],
+                "incomplete_dependency_ids": [],
+                "next_action": "publish_candidate",
+                "next_role": "producer",
+            }],
+        }
+        released = runtime.bounded_plan(
+            raw,
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=None,
+            automatic=True,
+            auto_limit=3,
+            release_dormant_grandfathers=True,
+            legacy_active_ids=set(),
+        )
+        self.assertEqual(released["launch_candidates"][0]["work_id"], work_id)
+        self.assertEqual(
+            released["grandfather_cleanup"]["released_grandfather_ids"], [legacy_id]
+        )
+
+        held = runtime.bounded_plan(
+            raw,
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=None,
+            automatic=True,
+            auto_limit=3,
+            release_dormant_grandfathers=True,
+            legacy_active_ids={legacy_id},
+        )
+        self.assertEqual(held["launch_candidates"], [])
+        self.assertEqual(held["suppressed_candidates"][0]["reason"], "live_legacy_claim")
+
+    def test_legacy_claim_projection_is_read_only_and_fail_closed(self) -> None:
+        claims = self.coord / "work_claims"
+        claims.mkdir(parents=True)
+        now = dt.datetime(2026, 8, 15, 12, tzinfo=dt.timezone.utc)
+        (claims / "active.json").write_text(json.dumps({
+            "expires_at": "2026-08-15T13:00:00Z",
+            "status": "active",
+            "work_id": "LMWORK-0002",
+        }))
+        (claims / "expired.json").write_text(json.dumps({
+            "expires_at": "2026-08-15T11:00:00Z",
+            "status": "active",
+            "work_id": "LMWORK-0003",
+        }))
+        (claims / "closed.json").write_text(json.dumps({
+            "expires_at": "2026-08-15T13:00:00Z",
+            "status": "complete",
+            "work_id": "LMWORK-0004",
+        }))
+        self.assertEqual(
+            runtime.legacy_active_work_ids(self.coord, observed_at=now),
+            {"LMWORK-0002"},
+        )
+        self.assertEqual(json.loads((claims / "expired.json").read_text())["status"], "active")
+        (claims / "malformed.json").write_text("not-json")
+        with self.assertRaisesRegex(runtime.ResearchRuntimeError, "malformed"):
+            runtime.legacy_active_work_ids(self.coord, observed_at=now)
 
     def test_two_reviews_per_kind_then_budget_closes(self) -> None:
         work_id = "lmw2-" + "3" * 32
