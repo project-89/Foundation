@@ -240,6 +240,8 @@ def bounded_plan(
 ) -> dict[str, Any]:
     if selected_work and automatic:
         raise ResearchRuntimeError("--work and --auto are mutually exclusive")
+    if acknowledge_grandfather and not selected_work:
+        raise ResearchRuntimeError("--acknowledge-grandfather requires one explicit --work")
     original = raw_plan.get("launch_candidates")
     if not isinstance(original, list):
         raise ResearchRuntimeError("scheduler result has no launch_candidates array")
@@ -294,10 +296,14 @@ def bounded_plan(
                     "work_id": selected_work,
                 }
         if not chosen:
-            reason = next(
-                (row["reason"] for row in suppressed if row.get("work_id") == selected_work),
-                "not_ready_in_foundation_schedule",
-            )
+            state = latest_work_state(coord_home, selected_work)
+            if state and state.get("state") == "withdrawn":
+                reason = "operationally_withdrawn"
+            else:
+                reason = next(
+                    (row["reason"] for row in suppressed if row.get("work_id") == selected_work),
+                    "not_ready_in_foundation_schedule",
+                )
             raise ResearchRuntimeError(f"work {selected_work} is not dispatchable: {reason}")
         launch = chosen
         mode = "explicit"

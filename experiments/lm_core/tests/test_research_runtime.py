@@ -106,6 +106,19 @@ class ResearchRuntimeTests(unittest.TestCase):
                 acknowledge_grandfather=True,
             )
 
+        with self.assertRaisesRegex(
+            runtime.ResearchRuntimeError, "requires one explicit --work"
+        ):
+            runtime.bounded_plan(
+                raw,
+                repo_root=self.root,
+                coord_home=self.coord,
+                selected_work=None,
+                automatic=True,
+                auto_limit=3,
+                acknowledge_grandfather=True,
+            )
+
     def test_two_reviews_per_kind_then_budget_closes(self) -> None:
         work_id = "lmw2-" + "3" * 32
         self.add_review(work_id, "a" * 64, "software", "FATAL")
