@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-15T14:58:47.468343Z",
+  "branch": "codex/r9-custody-fatal-review-2026-08-15",
+  "commit": "b337a3cead623c57605619b6474658c24bbe4639",
+  "content_sha256": "44fb0f1202cf08a851512d20287ed6bf8057b1cbe2eac8b7dc83164c030a8947",
+  "id": "20260815T145847Z-LM-CORE-RIG-handoff-44fb0f1202cf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Create a fresh work ID/question with executable predecessor-aligned custody or first land a separately reviewed v2 execution adapter; preserve R9 commands as unspent."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260815T145609Z-fresh-lm-core-software-referee-191ee14e",
+    "status": "complete",
+    "summary": "Independent R9 custody audit is FATAL for execution. Exact v2 law cannot encode a software Review against the WorkSpec and cannot issue a terminal Decision without a Review, so no authority object was fabricated. A non-authoritative forensic report is committed; R9 remains registered but inert by contract/manual exclusion.",
+    "validation": [
+      "Producer stop 4bec5263af379a3cc353f7256b602c99585dac0c/tree 5fc75339d1580d07b7fa851d72f7184970eb6bdc is ancestral and records no source, commands, receipts, Candidate, activity, or producer session.",
+      "Report commit b337a3cead623c57605619b6474658c24bbe4639/tree 102bfc4e5bc4cdf104d2ca4a73fde9002167fa0d; report SHA-256 26c2847ab134be2e3e9fdc96c45a8a22dbae6499144e2b86b5024ba1880d109f, 7277 bytes.",
+      "No v2 Review, Decision, source edit, test, build, CI, Mathlib, exact R9 command, Candidate, receipt, main advance, or producer action was performed."
+    ]
+  },
+  "schema_version": 1
+}
