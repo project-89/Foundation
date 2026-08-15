@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-15T10:44:08.983304Z",
+  "branch": "codex/v2-grandfather-live-occupancy-component-a2-2026-08-15",
+  "commit": "201404ac272bdb12347e57ece973da8ddcedaf34",
+  "content_sha256": "065424a368bd726179809ed743cfd285afee7c61615445b53d31a9a723fdae76",
+  "id": "20260815T104408Z-LM-CORE-RIG-handoff-065424a368bd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Route frozen A2 through the separately reviewed authority-epoch rotation ceremony; preserve component and receipt bytes unchanged."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260815T103113Z-codex-retention-builder-v1-4-36c2bed0",
+    "status": "paused",
+    "summary": "A2 authority-epoch staging completed at 201404ac272bdb12347e57ece973da8ddcedaf34/tree86678cff2f274cb9331dd7d711c1ca91626bb705. Hostile audit PASS. No ordinary Candidate, publication, merge, or main advance.",
+    "validation": [
+      "Fresh one-shot identity 4/4, scheduler 5/5, router 10/10 PASS; hostile authority-epoch staging audit PASS."
+    ]
+  },
+  "schema_version": 1
+}
