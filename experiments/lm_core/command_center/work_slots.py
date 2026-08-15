@@ -532,6 +532,7 @@ def build_v2_scheduler_plan(
     *,
     active_work_ids: Sequence[str] = (),
     grandfathered_legacy_rows: Sequence[Mapping[str, Any]] = (),
+    active_grandfather_ids: Sequence[str] = (),
     concurrency_limits: Mapping[str, int] | None = None,
     resource_limits: Mapping[str, int] | None = None,
     max_active: int = 64,
@@ -541,7 +542,9 @@ def build_v2_scheduler_plan(
     Each ``work_items`` row combines an authoritative stage projection with the
     immutable WorkSpec scope/dependency/scheduling fields.  Expirable activity
     is reduced to ``active_work_ids`` before this function is called.  Frozen
-    grandfather rows block only an intersecting v2 closure.
+    grandfather rows remain visible, but only the separately verified
+    ``active_grandfather_ids`` overlay consumes capacity or blocks an
+    intersecting v2 closure.
     """
 
     if not isinstance(max_active, int) or isinstance(max_active, bool) or max_active <= 0:
@@ -611,14 +614,33 @@ def build_v2_scheduler_plan(
                 raise WorkSlotError(f"active v2 work conflicts: {left}, {right}")
 
     grandfathered = [_v2_grandfather_item(record) for record in grandfathered_legacy_rows]
+    grandfather_by_id = {row["work_id"]: row for row in grandfathered}
+    if len(grandfather_by_id) != len(grandfathered):
+        raise WorkSlotError("duplicate grandfathered legacy work id")
+    raw_active_grandfathers = list(active_grandfather_ids)
+    if (
+        any(not isinstance(work_id, str) or not work_id for work_id in raw_active_grandfathers)
+        or raw_active_grandfathers != sorted(set(raw_active_grandfathers))
+    ):
+        raise WorkSlotError("active grandfather ids must be sorted and unique")
+    unknown_active_grandfathers = sorted(
+        set(raw_active_grandfathers) - set(grandfather_by_id)
+    )
+    if unknown_active_grandfathers:
+        raise WorkSlotError(
+            f"unknown active grandfather ids: {unknown_active_grandfathers}"
+        )
+    active_grandfathered = [
+        grandfather_by_id[work_id] for work_id in raw_active_grandfathers
+    ]
+    if len(active) + len(active_grandfathered) > max_active:
+        raise WorkSlotError("active v2 plus legacy work exceeds max_active")
     grandfather_group_occupancy: Counter[str] = Counter()
     grandfather_resource_occupancy: Counter[str] = Counter()
     grandfather_group_caps: dict[str, set[int]] = defaultdict(set)
     grandfather_resource_caps: dict[str, set[int]] = defaultdict(set)
     for row in grandfathered:
         _, group, resource, _ = _v2_scheduling(row)
-        grandfather_group_occupancy[group] += 1
-        grandfather_resource_occupancy[resource] += 1
         frozen_limits = row["frozen_limits"]
         group_key = f"concurrency_group:{group}"
         resource_key = f"resource_class:{resource}"
@@ -626,6 +648,10 @@ def build_v2_scheduler_plan(
             grandfather_group_caps[group].add(frozen_limits[group_key])
         if resource_key in frozen_limits:
             grandfather_resource_caps[resource].add(frozen_limits[resource_key])
+    for row in active_grandfathered:
+        _, group, resource, _ = _v2_scheduling(row)
+        grandfather_group_occupancy[group] += 1
+        grandfather_resource_occupancy[resource] += 1
     if any(len(values) > 1 for values in grandfather_group_caps.values()):
         raise WorkSlotError("inconsistent frozen concurrency-group limits")
     if any(len(values) > 1 for values in grandfather_resource_caps.values()):
@@ -674,7 +700,7 @@ def build_v2_scheduler_plan(
         )
         legacy_conflicts = sorted(
             row["work_id"]
-            for row in grandfathered
+            for row in active_grandfathered
             if (
                 _v2_items_conflict(item, row)
                 or row["work_id"] in explicit_conflicts
@@ -745,7 +771,7 @@ def build_v2_scheduler_plan(
         reason: str | None = None
         if planned_conflicts:
             reason = "conflicts_with_planned_v2_work"
-        elif len(active) + len(selected) >= max_active:
+        elif len(active) + len(active_grandfathered) + len(selected) >= max_active:
             reason = "global_concurrency_limit"
         elif (
             (group in groups or group in frozen_group_caps)
@@ -796,16 +822,29 @@ def build_v2_scheduler_plan(
         "id": "LM-V2-SCHEDULER-PLAN",
         "authority": "pure_projection_no_dispatch_no_credit",
         "active_work_ids": active,
+        "active_grandfathered_legacy_ids": raw_active_grandfathers,
         "grandfathered_legacy_ids": sorted(row["work_id"] for row in grandfathered),
+        "inactive_grandfathered_legacy_ids": sorted(
+            set(grandfather_by_id) - set(raw_active_grandfathers)
+        ),
         "launch_candidates": launch_candidates,
         "work": [evaluations[work_id] for work_id in sorted(evaluations)],
         "occupancy": {
             "global": {
                 "capacity": max_active,
-                "active": len(active),
+                "active": len(active) + len(active_grandfathered),
+                "active_legacy": len(active_grandfathered),
+                "active_v2": len(active),
                 "planned": len(selected),
-                "remaining": max_active - len(active) - len(selected),
-            }
+                "remaining": (
+                    max_active - len(active) - len(active_grandfathered) - len(selected)
+                ),
+            },
+            "legacy": {
+                "active": len(active_grandfathered),
+                "concurrency_groups": dict(sorted(grandfather_group_occupancy.items())),
+                "resource_classes": dict(sorted(grandfather_resource_occupancy.items())),
+            },
         },
     }
     payload["plan_sha256"] = _stable_digest(payload)

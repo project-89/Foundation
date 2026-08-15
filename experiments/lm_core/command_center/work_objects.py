@@ -1945,6 +1945,78 @@ def _legacy_terminal_dispositions_at(
     return dispositions
 
 
+def legacy_grandfather_identity(
+    raw: Mapping[str, Any], registry: Mapping[str, Any]
+) -> dict[str, Any]:
+    """Project one exact legacy row into its immutable compatibility identity.
+
+    The row digest binds legacy fields that the activation schema does not
+    repeat (including question and priority).  The explicit fields keep scope
+    and scheduler comparisons inspectable without weakening that whole-row
+    identity.
+    """
+
+    resource_limits = registry.get("resource_limits", {})
+    concurrency_limits = registry.get("concurrency_limits", {})
+    if not isinstance(resource_limits, Mapping) or not isinstance(concurrency_limits, Mapping):
+        raise ForensicRequired("legacy registry limits are malformed")
+    if not isinstance(raw, Mapping):
+        raise ForensicRequired("legacy registry row is malformed")
+    group = raw.get("concurrency_group")
+    resource = raw.get("resource_class")
+    limits: list[dict[str, Any]] = []
+    if isinstance(group, str) and group in concurrency_limits:
+        limits.append({
+            "resource": f"concurrency_group:{group}",
+            "limit": concurrency_limits[group],
+            "unit": "parallel_claims",
+        })
+    if isinstance(resource, str) and resource in resource_limits:
+        limits.append({
+            "resource": f"resource_class:{resource}",
+            "limit": resource_limits[resource],
+            "unit": "parallel_claims",
+        })
+    return {
+        "work_id": raw.get("id"),
+        "row_sha256": sha256_bytes(stable_json_bytes(raw)),
+        "queue_state": raw.get("queue_state"),
+        "read_scope": list(raw.get("read_scope", [])),
+        "write_scope": list(raw.get("write_scope", [])),
+        "concurrency_group": group,
+        "resource_class": resource,
+        "resource_limits": sorted(limits, key=lambda item: item["resource"]),
+        "conflicts_with": list(raw.get("conflicts_with", [])),
+        "depends_on": list(raw.get("depends_on", [])),
+        "packet_id": raw.get("packet_id"),
+        "terminal_at_activation": False,
+    }
+
+
+def verify_legacy_grandfather_identity(
+    raw: Mapping[str, Any],
+    registry: Mapping[str, Any],
+    grandfather: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Bind trusted legacy Git bytes to one exact activation grandfather."""
+
+    if (
+        not isinstance(raw, Mapping)
+        or not isinstance(grandfather, Mapping)
+        or not isinstance(raw.get("id"), str)
+        or not isinstance(raw.get("question_key"), str)
+        or not raw.get("question_key")
+        or raw.get("priority") not in {"P0", "P1", "P2", "P3"}
+    ):
+        raise ForensicRequired("legacy live row lacks exact work/question/priority identity")
+    projected = legacy_grandfather_identity(raw, registry)
+    if projected != dict(grandfather):
+        raise ForensicRequired(
+            f"legacy live row differs from activation grandfather: {raw.get('id')}"
+        )
+    return projected
+
+
 def legacy_grandfather_snapshot(
     root: Path,
     revision: str,
@@ -1953,10 +2025,6 @@ def legacy_grandfather_snapshot(
 
     registry = _legacy_registry_at(root, revision)
     terminal_dispositions = _legacy_terminal_dispositions_at(root, revision, registry)
-    resource_limits = registry.get("resource_limits", {})
-    concurrency_limits = registry.get("concurrency_limits", {})
-    if not isinstance(resource_limits, Mapping) or not isinstance(concurrency_limits, Mapping):
-        raise ForensicRequired("legacy registry limits are malformed")
     result: list[dict[str, Any]] = []
     for raw in registry["work_items"]:
         if not isinstance(raw, dict):
@@ -1964,35 +2032,7 @@ def legacy_grandfather_snapshot(
         terminal = terminal_dispositions.get(str(raw.get("id")))
         if terminal is not None:
             continue
-        group = raw.get("concurrency_group")
-        resource = raw.get("resource_class")
-        limits: list[dict[str, Any]] = []
-        if isinstance(group, str) and group in concurrency_limits:
-            limits.append({
-                "resource": f"concurrency_group:{group}",
-                "limit": concurrency_limits[group],
-                "unit": "parallel_claims",
-            })
-        if isinstance(resource, str) and resource in resource_limits:
-            limits.append({
-                "resource": f"resource_class:{resource}",
-                "limit": resource_limits[resource],
-                "unit": "parallel_claims",
-            })
-        result.append({
-            "work_id": raw.get("id"),
-            "row_sha256": sha256_bytes(stable_json_bytes(raw)),
-            "queue_state": raw.get("queue_state"),
-            "read_scope": list(raw.get("read_scope", [])),
-            "write_scope": list(raw.get("write_scope", [])),
-            "concurrency_group": group,
-            "resource_class": resource,
-            "resource_limits": sorted(limits, key=lambda item: item["resource"]),
-            "conflicts_with": list(raw.get("conflicts_with", [])),
-            "depends_on": list(raw.get("depends_on", [])),
-            "packet_id": raw.get("packet_id"),
-            "terminal_at_activation": False,
-        })
+        result.append(legacy_grandfather_identity(raw, registry))
     return sorted(result, key=lambda row: str(row["work_id"]))
 
 
