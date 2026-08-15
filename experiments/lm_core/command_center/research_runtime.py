@@ -393,6 +393,11 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--min-free-gb", type=float, default=5.0)
     run.add_argument("--acknowledge-grandfather", action="store_true")
     run.add_argument("--allow-new-attempt", action="store_true")
+    run.add_argument(
+        "--no-seal-candidate",
+        action="store_true",
+        help="run operationally without publishing a single-command Candidate",
+    )
     run.add_argument("--json", action="store_true")
 
     stop = sub.add_parser("stop", help="stop one running research command")
@@ -487,6 +492,15 @@ def main(argv: list[str] | None = None) -> int:
                 repo_root, args.work, projection["work_spec_sha256"]
             )
             command = research_executor.choose_command(spec, args.command_id)
+            context = foundation_json(
+                repo_root,
+                "lm-context",
+                "--work",
+                args.work,
+                "--expect-head",
+                show["authority_commit"],
+                "--json",
+            )
             actor = args.actor
             if actor is None:
                 packet = json.loads((repo_root / "program/packets/LM-CORE-RIG.json").read_text())
@@ -495,9 +509,11 @@ def main(argv: list[str] | None = None) -> int:
                 repo_root=repo_root, coord_home=coord_home, spec=spec, command=command,
                 authority_commit=show["authority_commit"], authority_tree=show["authority_tree"],
                 actor=actor, provider=args.provider, model=args.model,
+                context_sha256=context["context_sha256"],
                 timeout_seconds=args.timeout, max_output_bytes=args.max_output_mb * 1024 * 1024,
                 min_free_bytes=int(args.min_free_gb * 1024**3),
                 allow_new_attempt=args.allow_new_attempt,
+                seal_candidate_after_run=not args.no_seal_candidate,
             )
             _print(receipt, args.json)
             return code

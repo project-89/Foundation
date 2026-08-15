@@ -35,8 +35,12 @@ Typical use:
 
 This remains an operational layer rather than a second authority kernel. The
 one-shot broker establishes normal Foundation custody, runs one exact command,
-and writes an operational receipt; it does not yet publish a Candidate or
-scientific RunReceipt.
+and writes an operational receipt. For a single-command WorkSpec with exactly
+one dedicated receipt write root, it also seals the source and receipt in a
+Foundation Candidate and publishes that Candidate before producer custody
+closes. A failed command gets an honest red Candidate so an independent software
+reviewer can issue FATAL. Use `--no-seal-candidate` only for an explicitly
+operational probe.
 
 ```console
 ./researchctl run --work WORK_ID --command COMMAND_ID --timeout 900
@@ -50,3 +54,9 @@ explicit. Output defaults to 16 MiB per stream, free disk defaults to 5 GiB, and
 timeouts are mandatory. Run worktrees are preserved because they may contain
 experimental data. Full CI remains reserved for release, authority, recovery, or
 explicit forensic gates; focused experiment checks remain the default.
+
+The deliberate MVP boundary is narrow. Multi-command WorkSpecs are executed but
+their Candidate seal is deferred until a group executor can place every focused
+receipt in one Git tree. Review and Decision remain separate custody: the
+producer cannot review or approve its own Candidate. `researchctl status --json`
+reports whether the Candidate was published, deferred, or failed.

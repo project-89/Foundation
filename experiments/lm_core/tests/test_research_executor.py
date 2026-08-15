@@ -11,6 +11,10 @@ import unittest
 from unittest import mock
 
 from experiments.lm_core.command_center import research_executor as executor
+from experiments.lm_core.command_center import work_objects
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 
 class ResearchExecutorTests(unittest.TestCase):
@@ -31,13 +35,19 @@ class ResearchExecutorTests(unittest.TestCase):
         self.fake_ctl = self.root / "foundationctl-fake"
         self.fake_ctl.write_text(
             """#!/usr/bin/env python3
-import json, sys
+import json, os, pathlib, sys
 command = sys.argv[1]
 if command == 'session-start':
     print('test-session')
     print('coord_home=/tmp/fake')
 elif command == 'handoff':
     print('program/events/fake-handoff.json')
+elif command == 'lm-work-object-publish':
+    record = json.load(sys.stdin)
+    relative = pathlib.Path('program/living_mind/work_objects') / record['work_id'] / 'candidate' / (record['object_sha256'] + '.json')
+    relative.parent.mkdir(parents=True, exist_ok=True)
+    relative.write_text(json.dumps(record, indent=2, sort_keys=True, ensure_ascii=False) + '\\n')
+    print(json.dumps({'path': relative.as_posix(), 'object_sha256': record['object_sha256']}))
 else:
     print(json.dumps({'ok': True, 'command': command}))
 """,
@@ -58,7 +68,12 @@ else:
         return {
             "work_id": work_id,
             "object_sha256": (work_id[-1] * 64),
-            "scope": {"write_paths": ["experiments/output"]},
+            "display_id": f"TEST_{work_id[-4:].upper()}",
+            "generation": 0,
+            "scope": {"write_paths": [
+                "experiments/output",
+                f"experiments/receipts/{work_id}",
+            ]},
             "exact_commands": [{
                 "argv": argv,
                 "command_id": command_id,
@@ -79,6 +94,7 @@ else:
                 actor="builder",
                 provider="other",
                 model="test",
+                context_sha256="c" * 64,
                 timeout_seconds=timeout,
                 max_output_bytes=max_output,
                 min_free_bytes=0,
@@ -99,6 +115,7 @@ else:
         self.assertTrue(receipt["cleanup"]["activity_stopped"])
         self.assertTrue(receipt["cleanup"]["handoff"])
         self.assertEqual(Path(receipt["stdout"]["path"]).read_text().strip(), "alive")
+        self.assert_candidate_is_truthful(receipt, passed)
 
         failed = self.spec(
             "lmw2-" + "2" * 32,
@@ -110,6 +127,18 @@ else:
         self.assertEqual(receipt["outcome"], "failed")
         self.assertEqual(receipt["exit_code"], 7)
         self.assertFalse(receipt["credit"])
+        self.assert_candidate_is_truthful(receipt, failed)
+
+    def assert_candidate_is_truthful(self, receipt: dict, spec: dict) -> None:
+        seal = receipt["candidate_seal"]
+        self.assertEqual(seal["status"], "published")
+        worktree = Path(receipt["worktree"])
+        candidate = json.loads((worktree / seal["object_path"]).read_text(encoding="utf-8"))
+        schema = json.loads((PROJECT_ROOT / "program/living_mind/candidate.schema.json").read_text())
+        self.assertEqual(work_objects.schema_errors(candidate, schema), [])
+        self.assertEqual(candidate["object_sha256"], work_objects.object_sha256(candidate))
+        work_objects._validate_candidate_semantics(candidate, spec)
+        work_objects.validate_candidate_git_seal(worktree, candidate)
 
     def test_timeout_is_not_retried_and_output_is_bounded(self) -> None:
         timed = self.spec(

@@ -6,7 +6,7 @@ import datetime as dt
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import secrets
 import shutil
@@ -129,6 +129,92 @@ def foundation(worktree: Path, *args: str, check: bool = True) -> subprocess.Com
     return run_command([str(_foundationctl(worktree)), *args], worktree, check=check)
 
 
+def foundation_input(
+    worktree: Path, *args: str, input_text: str, check: bool = True
+) -> subprocess.CompletedProcess[str]:
+    result = subprocess.run(
+        [str(_foundationctl(worktree)), *args],
+        cwd=worktree,
+        input=input_text,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if check and result.returncode != 0:
+        detail = result.stderr.strip() or result.stdout.strip() or "no output"
+        raise ExecutionError(
+            f"foundationctl failed ({result.returncode}): {' '.join(args)}: {detail}"
+        )
+    return result
+
+
+def _path_within(path: str, roots: list[str]) -> bool:
+    value = PurePosixPath(path)
+    return any(value == PurePosixPath(root) or PurePosixPath(root) in value.parents for root in roots)
+
+
+def _candidate_receipt_root(spec: dict[str, Any]) -> str | None:
+    """Return the one explicitly registered receipt root, or decline to guess."""
+    work_id = str(spec["work_id"])
+    roots = [
+        str(path) for path in spec.get("scope", {}).get("write_paths", [])
+        if work_id in str(path) and "receipt" in str(path).lower()
+    ]
+    return roots[0] if len(roots) == 1 else None
+
+
+def _changed_paths(worktree: Path) -> list[str]:
+    tracked = run_command(
+        ["git", "diff", "--name-only", "--no-renames", "-z", "HEAD"], worktree
+    ).stdout.split("\0")
+    untracked = run_command(
+        ["git", "ls-files", "--others", "--exclude-standard", "-z"], worktree
+    ).stdout.split("\0")
+    return sorted(set(path for path in [*tracked, *untracked] if path))
+
+
+def _candidate_inventory(worktree: Path, parent: str, commit: str) -> tuple[list[str], list[dict[str, Any]]]:
+    output = run_command(
+        ["git", "diff", "--name-status", "--no-renames", parent, commit], worktree
+    ).stdout
+    paths: list[str] = []
+    inventory: list[dict[str, Any]] = []
+    for line in output.splitlines() if output else []:
+        status, path = line.split("\t", 1)
+        change = {"A": "added", "M": "modified", "D": "deleted"}.get(status)
+        if change is None:
+            raise ExecutionError(f"unsupported Candidate change kind {status!r}")
+        paths.append(path)
+        item: dict[str, Any] = {
+            "path": path, "change": change, "mode": None, "git_blob": None,
+            "sha256": None, "bytes": None,
+        }
+        if change != "deleted":
+            entry = run_command(["git", "ls-tree", commit, "--", path], worktree).stdout.strip()
+            match = re.fullmatch(r"([0-7]{6}) blob ([0-9a-f]{40,64})\t(.+)", entry)
+            if match is None or match.group(3) != path:
+                raise ExecutionError(f"Candidate path is not a regular Git blob: {path}")
+            shown = subprocess.run(
+                ["git", "show", f"{commit}:{path}"],
+                cwd=worktree,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                check=False,
+            )
+            if shown.returncode != 0:
+                raise ExecutionError(
+                    f"cannot read Candidate blob {path}: {shown.stderr.decode(errors='replace').strip()}"
+                )
+            raw = shown.stdout
+            item.update({
+                "mode": match.group(1), "git_blob": match.group(2),
+                "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
+            })
+        inventory.append(item)
+    return sorted(paths), sorted(inventory, key=lambda row: row["path"])
+
+
 def _output_record(path: Path) -> dict[str, Any]:
     return {"bytes": path.stat().st_size, "path": str(path), "sha256": sha256_file(path)}
 
@@ -191,6 +277,177 @@ def _prior_receipt_exists(runs_root: Path, command_id: str, authority_commit: st
     return False
 
 
+def seal_candidate(
+    *,
+    worktree: Path,
+    spec: dict[str, Any],
+    command: dict[str, Any],
+    authority_commit: str,
+    authority_tree: str,
+    actor: str,
+    session_id: str,
+    context_sha256: str,
+    command_outcome: str,
+    exit_code: int | None,
+    stdout_path: Path,
+    stderr_path: Path,
+    actual_environment: dict[str, Any],
+) -> dict[str, Any]:
+    """Seal and publish one honest single-command Candidate.
+
+    Multi-command work needs a group executor so every receipt can be committed in
+    one Candidate tree.  Declining that case is safer than inventing cross-run
+    custody.
+    """
+    if len(spec.get("exact_commands", [])) != 1:
+        return {
+            "status": "deferred",
+            "reason": "multi_command_work_requires_group_executor",
+        }
+    receipt_root = _candidate_receipt_root(spec)
+    if receipt_root is None:
+        return {
+            "status": "deferred",
+            "reason": "exactly_one_dedicated_receipt_write_root_required",
+        }
+    if command_outcome not in {"passed", "failed", "timeout", "stopped"}:
+        return {"status": "deferred", "reason": "command_did_not_reach_a_sealable_outcome"}
+
+    write_roots = sorted(set(str(path) for path in spec["scope"]["write_paths"]))
+    escaped = [path for path in _changed_paths(worktree) if not _path_within(path, write_roots)]
+    if escaped:
+        raise ExecutionError(f"Candidate changes escape registered write scope: {escaped}")
+
+    normalized_exit = (
+        exit_code if isinstance(exit_code, int) and 0 <= exit_code <= 255
+        else 124 if command_outcome == "timeout"
+        else 130 if command_outcome == "stopped"
+        else 1
+    )
+    stdout = _output_record(stdout_path)
+    stderr = _output_record(stderr_path)
+    receipt_relative = f"{receipt_root.rstrip('/')}/{command['command_id']}.operational.json"
+    receipt_file = worktree / receipt_relative
+    focused_record = {
+        "actual_environment": actual_environment,
+        "argv": command["argv"],
+        "authority_commit": authority_commit,
+        "authority_tree": authority_tree,
+        "command_id": command["command_id"],
+        "command_outcome": command_outcome,
+        "cwd": command["cwd"],
+        "exit_code": normalized_exit,
+        "expected_environment_sha256": command["environment_sha256"],
+        "passed": normalized_exit == 0,
+        "producer": {
+            "actor_id": actor,
+            "context_sha256": context_sha256,
+            "role": "producer",
+            "session_id": session_id,
+        },
+        "receipt_kind": "focused_command_receipt_v1",
+        "schema_version": 1,
+        "stderr": {key: stderr[key] for key in ("bytes", "sha256")},
+        "stdout": {key: stdout[key] for key in ("bytes", "sha256")},
+        "work_id": spec["work_id"],
+        "work_spec_sha256": spec["object_sha256"],
+    }
+    atomic_json(receipt_file, focused_record, exclusive=True)
+
+    escaped = [path for path in _changed_paths(worktree) if not _path_within(path, write_roots)]
+    if escaped:
+        raise ExecutionError(f"Candidate changes escape registered write scope: {escaped}")
+    candidate_paths = _changed_paths(worktree)
+    if candidate_paths:
+        run_command(["git", "add", "-A", "--", *candidate_paths], worktree)
+    staged = run_command(["git", "diff", "--cached", "--name-only", "-z"], worktree).stdout
+    if not staged:
+        raise ExecutionError("Candidate has no staged source or evidence")
+    run_command(
+        ["git", "commit", "-m", f"research: candidate {spec['work_id']} {command['command_id']}"],
+        worktree,
+    )
+    candidate_commit = run_command(["git", "rev-parse", "HEAD"], worktree).stdout.strip()
+    candidate_tree = run_command(["git", "rev-parse", "HEAD^{tree}"], worktree).stdout.strip()
+    changed_paths, inventory = _candidate_inventory(worktree, authority_commit, candidate_commit)
+    receipt_raw = receipt_file.read_bytes()
+    candidate: dict[str, Any] = {
+        "candidate_commit": candidate_commit,
+        "candidate_tree": candidate_tree,
+        "changed_paths": changed_paths,
+        "clean_main_seal": {
+            "candidate_parent_commit": authority_commit,
+            "candidate_parent_tree": authority_tree,
+            "is_clean": True,
+            "main_commit": authority_commit,
+            "main_tree": authority_tree,
+            "status_porcelain_bytes": 0,
+            "status_porcelain_sha256": hashlib.sha256(b"").hexdigest(),
+        },
+        "content_inventory": inventory,
+        "display_id": spec["display_id"],
+        "focused_receipts": [{
+            "argv_sha256": hashlib.sha256(stable_json(command["argv"]).encode()).hexdigest(),
+            "command_id": command["command_id"],
+            "environment_sha256": command["environment_sha256"],
+            "exit_code": normalized_exit,
+            "passed": normalized_exit == 0,
+            "receipt_bytes": len(receipt_raw),
+            "receipt_path": receipt_relative,
+            "receipt_sha256": hashlib.sha256(receipt_raw).hexdigest(),
+            "stderr_bytes": stderr["bytes"],
+            "stderr_sha256": stderr["sha256"],
+            "stdout_bytes": stdout["bytes"],
+            "stdout_sha256": stdout["sha256"],
+        }],
+        "object_sha256": "",
+        "object_type": "candidate",
+        "predecessor_digests": [spec["object_sha256"]],
+        "prepublication_commit": candidate_commit,
+        "prepublication_tree": candidate_tree,
+        "producer": {
+            "actor_id": actor,
+            "context_sha256": context_sha256,
+            "role": "producer",
+            "session_id": session_id,
+        },
+        "schema_version": 2,
+        "work_id": spec["work_id"],
+        "work_spec_generation": spec["generation"],
+        "work_spec_sha256": spec["object_sha256"],
+    }
+    preimage = dict(candidate)
+    preimage.pop("object_sha256")
+    candidate["object_sha256"] = hashlib.sha256(stable_json(preimage).encode()).hexdigest()
+    publication_raw = foundation_input(
+        worktree,
+        "lm-work-object-publish",
+        "--record-file",
+        "-",
+        input_text=stable_json(candidate),
+    ).stdout
+    try:
+        publication = json.loads(publication_raw)
+        published = publication["path"]
+    except (json.JSONDecodeError, KeyError, TypeError) as exc:
+        raise ExecutionError("Candidate publication returned no valid path") from exc
+    if not isinstance(published, str) or not published:
+        raise ExecutionError("Candidate publication returned no valid path")
+    run_command(["git", "add", "--", published], worktree)
+    run_command(
+        ["git", "commit", "-m", f"research: publish Candidate {spec['work_id']}"],
+        worktree,
+    )
+    return {
+        "candidate_commit": candidate_commit,
+        "candidate_object_sha256": candidate["object_sha256"],
+        "candidate_tree": candidate_tree,
+        "object_path": published,
+        "publication_commit": run_command(["git", "rev-parse", "HEAD"], worktree).stdout.strip(),
+        "status": "published",
+    }
+
+
 def execute_once(
     *,
     repo_root: Path,
@@ -202,10 +459,12 @@ def execute_once(
     actor: str,
     provider: str,
     model: str,
+    context_sha256: str,
     timeout_seconds: float,
     max_output_bytes: int,
     min_free_bytes: int,
     allow_new_attempt: bool,
+    seal_candidate_after_run: bool = True,
 ) -> tuple[int, dict[str, Any]]:
     if timeout_seconds <= 0 or timeout_seconds > 86400:
         raise ExecutionError("timeout must be > 0 and <= 86400 seconds")
@@ -243,6 +502,8 @@ def execute_once(
     started_clock = time.monotonic()
     outcome, exit_code, term_signal = "launch_error", None, None
     cleanup: dict[str, Any] = {"activity_stopped": False, "handoff": False, "errors": []}
+    candidate_seal: dict[str, Any] = {"status": "not_attempted"}
+    lifecycle_errors: list[str] = []
     environment, environment_record = safe_environment(run_dir)
     output_truncated = {"stdout": False, "stderr": False}
 
@@ -338,6 +599,26 @@ def execute_once(
             process.stderr.close()
         if isinstance(exit_code, int) and exit_code < 0:
             term_signal = -exit_code
+        if seal_candidate_after_run and session_id:
+            try:
+                candidate_seal = seal_candidate(
+                    worktree=worktree,
+                    spec=spec,
+                    command=command,
+                    authority_commit=authority_commit,
+                    authority_tree=authority_tree,
+                    actor=actor,
+                    session_id=session_id,
+                    context_sha256=context_sha256,
+                    command_outcome=outcome,
+                    exit_code=exit_code,
+                    stdout_path=stdout_path,
+                    stderr_path=stderr_path,
+                    actual_environment=environment_record,
+                )
+            except (ExecutionError, OSError, subprocess.SubprocessError) as exc:
+                candidate_seal = {"status": "error", "reason": str(exc)}
+                lifecycle_errors.append(str(exc))
     except (ExecutionError, OSError, subprocess.SubprocessError) as exc:
         cleanup["errors"].append(str(exc))
         if process and process.poll() is None:
@@ -354,15 +635,32 @@ def execute_once(
             if result.returncode:
                 cleanup["errors"].append(result.stderr.strip() or "activity stop failed")
         if session_id:
+            handoff_outcome = "candidate_error" if lifecycle_errors else outcome
             result = foundation(
                 worktree, "handoff", "--session", session_id,
-                "--status", "complete" if outcome == "passed" else "failed",
-                "--summary", f"researchctl run {run_id}: {outcome}",
+                "--status", "complete" if handoff_outcome == "passed" else "failed",
+                "--summary", f"researchctl run {run_id}: {handoff_outcome}",
                 "--validation", f"command={command_id}", check=False,
             )
             cleanup["handoff"] = result.returncode == 0
             if result.returncode == 0:
                 cleanup["handoff_event"] = result.stdout.strip()
+                event = worktree / result.stdout.strip()
+                if event.is_file():
+                    committed = run_command(
+                        ["git", "add", "--", result.stdout.strip()], worktree, check=False
+                    )
+                    if committed.returncode == 0:
+                        committed = run_command(
+                            ["git", "commit", "-m", f"research: close execution {run_id}"],
+                            worktree,
+                            check=False,
+                        )
+                    cleanup["handoff_event_committed"] = committed.returncode == 0
+                    if committed.returncode != 0:
+                        lifecycle_errors.append(
+                            committed.stderr.strip() or "handoff event commit failed"
+                        )
             if result.returncode:
                 cleanup["errors"].append(result.stderr.strip() or "handoff failed")
 
@@ -370,6 +668,8 @@ def execute_once(
     command_outcome = outcome
     if not cleanup["activity_stopped"] or not cleanup["handoff"] or cleanup["errors"]:
         outcome = "custody_error"
+    elif lifecycle_errors:
+        outcome = "candidate_error"
     git_status = []
     final_commit = final_tree = None
     if worktree.exists():
@@ -383,6 +683,7 @@ def execute_once(
         "authority_commit": authority_commit,
         "authority_tree": authority_tree,
         "branch": branch,
+        "candidate_seal": candidate_seal,
         "cleanup": cleanup,
         "command_outcome": command_outcome,
         "command_id": command_id,
@@ -393,6 +694,7 @@ def execute_once(
         "expected_environment_sha256": command["environment_sha256"],
         "finished_at": finished_at,
         "git_status": git_status,
+        "lifecycle_errors": lifecycle_errors,
         "outcome": outcome,
         "receipt_kind": "operational_execution_v1",
         "run_id": run_id,
