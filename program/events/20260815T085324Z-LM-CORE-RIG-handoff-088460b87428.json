@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-15T08:53:24.483081Z",
+  "branch": "codex/activation-recovery-adjudicate-2026-08-15",
+  "commit": "8d861c1016483715e074da03883dd5f39bc6e39b",
+  "content_sha256": "088460b87428ca2a23322827cd9ab03f5829197a30c8e80a76724431f4a9b522",
+  "id": "20260815T085324Z-LM-CORE-RIG-handoff-088460b87428",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "A separate projection-only descendant may settle deterministic views introduced by this memo and handoff. Do not rerun activation or its gates and do not advance main under this adjudicator custody."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260815T085025Z-fresh-lm-core-evidence-adjudicator-23d394b1",
+    "status": "complete",
+    "summary": "Packet-scoped activation recovery accepted PASS/complete with credit=false. Independent memo experiments/lm_core/reviews/LIVING_MIND_V2_ACTIVATION_RECOVERY_ADJUDICATION_2026-08-15.md is committed at 8d861c1016483715e074da03883dd5f39bc6e39b, SHA-256 1c500fb2fcec90a4abb613b8ace17746544de4417541e46ebff87d226ae67eba, 7331 bytes. Existing LMWORK-0062 decision 7f1f37df329e remains the sole work disposition; this handoff creates no second work decision, packet transition, activation, replay, or credit.",
+    "validation": [
+      "At exact pre-memo terminal descendant 40029dd808b7b4cbd65d206cc6fb2d0f7fee6363/tree 6e021b9ae6b27135bb6b0592f18b72b19807bef1: strict PASS 30 claims/19 packets/1083 events/18 organs/320 Lean nodes; render --check CURRENT; clean identity and ancestry PASS. Telemetry vault 8-file SHA/mode census, source 113a4ea/f32bc85, report ea1869/6036B, PASS event b94efdf9, projection repair/review/handoff chain, and unchanged activation/registry/control blobs verified read-only. No Lean/tests/build/CI/GenViews/replay/negative/rung rerun or render write."
+    ]
+  },
+  "schema_version": 1
+}
