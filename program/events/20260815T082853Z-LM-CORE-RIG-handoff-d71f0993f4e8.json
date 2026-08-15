@@ -1,0 +1,30 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-15T08:28:53.893324Z",
+  "branch": "codex/activation-recovery-projection-2026-08-15",
+  "commit": "6312d28b12358a98b443eb355ff88cc4f3101372",
+  "content_sha256": "d71f0993f4e8906f7d06882f24895a713d161734ef05fd67beed60cec2637bda",
+  "id": "20260815T082853Z-LM-CORE-RIG-handoff-d71f0993f4e8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh reviewer must bind telemetry vault /tmp/foundation-telemetry.kDLkF9, exact source prefix 113a4ea/f32bc85, projection commit 6312d28, and terminal descendant; verify no replay/negative/rung rerun and adjudicate whether successful prefix plus deterministic projection settlement lawfully completes activation recovery."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260815T082735Z-codex-sol-182571bb",
+    "status": "complete",
+    "summary": "Projection-only forensic repair after the single replacement ci/check.sh. The exact 113a4ea/f32bc85 source prefix passed lean-build, genviews-axiom, and program-strict; program-views failed only on three stale deterministic outputs. Rendered and committed those exact three views without source, registry, activation, Lean, test, or workflow mutation. Negative and rung controls were not run; ci/check.sh was not rerun.",
+    "validation": [
+      "lean-build receipt exit0 clean identity c8911b0d85c200b6ac198c720271af4ac75f6af794aa0af017a27a12258c9e2b",
+      "genviews receipt exit0 26b033521e3b255f769d96be50ce81a20ff7aad28418e45a54fe0010671e9985",
+      "program-strict receipt exit0 e98406de074d3cc118de214fc3656ccfa81e9d9ce1d06acfbce1f39908022d0b",
+      "program-views receipt exit1 stale-only 979ea3eac042f0376a5f5337d532301b9379b49a63b41dad6ec27892a93d5ec6",
+      "foundationctl render --check PROGRAM VIEWS CURRENT after exact deterministic settlement"
+    ]
+  },
+  "schema_version": 1
+}
