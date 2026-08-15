@@ -84,10 +84,22 @@ docs/                    the axiomatic spine + migrated papers (incoming)
 
 ```sh
 elan toolchain install $(cat lean-toolchain)   # pinned Lean
-lake exe cache get                              # mathlib prebuilt
-lake build                                      # all proofs must be green
+python3 ci/lean_cache.py acquire                # explicit networked Mathlib cache acquisition
+python3 ci/lean_cache.py verify                 # rehashing, offline/no-build cache precondition
+lake --no-cache build                           # all proofs green; no implicit remote artifact fetch
 lake exe gen_views && git diff --exit-code generated/   # registry matches the build
 ```
+
+Focused and ordinary gates never acquire dependencies implicitly: restore or
+run `acquire` first. `verify` and `acquire --offline` run only Lake's
+`--rehash --no-build --no-cache` preflight, so a missing artifact fails instead
+of downloading or compiling. CI transports only Mathlib `.ltar` payloads under
+an OS/architecture key whose remaining digest binds the exact
+`lean-toolchain` and `lake-manifest.json` bytes; executable cache-directory
+siblings are excluded. A deliberately cache-free source rebuild runs only in
+the weekly, release, or manual `foundation-forensic` workflow; local forensic
+runs require a fresh checkout and
+`FOUNDATION_LEAN_BUILD_MODE=forensic-rebuild bash ci/check.sh`.
 
 ---
 

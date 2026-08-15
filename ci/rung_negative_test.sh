@@ -7,10 +7,22 @@ set -uo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$(dirname "$0")/.."
 
+case "${FOUNDATION_LEAN_BUILD_MODE:-default}" in
+  default)
+    python3 -I -S ci/lean_cache.py --repo "$PWD" verify || exit $?
+    ;;
+  forensic-rebuild)
+    ;;
+  *)
+    echo "FAIL: FOUNDATION_LEAN_BUILD_MODE must be default or forensic-rebuild" >&2
+    exit 42
+    ;;
+esac
+
 cleanup() {
   rm -f Foundation/RungNegTest.lean
   [ -f Foundation.lean.rungnegbak ] && mv Foundation.lean.rungnegbak Foundation.lean
-  lake build Foundation >/dev/null 2>&1 || true
+  lake --no-cache build Foundation >/dev/null 2>&1 || true
   lake env lean --run Tools/GenViews.lean >/dev/null 2>&1 || true   # regenerate clean registry
 }
 trap cleanup EXIT
@@ -34,7 +46,7 @@ EOF
 cp Foundation.lean Foundation.lean.rungnegbak
 printf 'import Foundation.RungNegTest\n' >> Foundation.lean
 
-lake build Foundation.RungNegTest Foundation >/dev/null 2>&1 || true
+lake --no-cache build Foundation.RungNegTest Foundation >/dev/null 2>&1 || true
 if lake env lean --run Tools/GenViews.lean; then
   echo "RUNG NEGATIVE TEST FAILED: the gate did NOT reject a cross-rung leak — the gate is broken!"
   exit 1

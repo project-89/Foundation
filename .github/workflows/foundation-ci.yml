@@ -29,8 +29,21 @@ jobs:
           curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Restore mathlib cache
-        run: lake exe cache get
+      - name: Bind Lean cache identity
+        id: lean-cache
+        run: echo "key=$(python3 ci/lean_cache.py key)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore exact Lean dependency cache
+        uses: actions/cache@v4
+        with:
+          # Cache only inert Mathlib archives. The same directory can contain
+          # a downloaded curl executable, which must never cross the cache
+          # trust boundary and execute before our artifact verification.
+          path: ~/.cache/mathlib/*.ltar
+          key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.lean-cache.outputs.key }}
+
+      - name: Explicitly acquire and verify Mathlib cache
+        run: python3 ci/lean_cache.py acquire
 
       - name: Compiler, program graph, certs, and generated-purity gates
         run: bash ci/check.sh

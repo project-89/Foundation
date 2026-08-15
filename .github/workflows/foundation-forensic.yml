@@ -1,0 +1,50 @@
+name: foundation-forensic
+
+on:
+  schedule:
+    - cron: "19 7 * * 0"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-rebuild-and-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-certs.txt
+
+      - name: Install certificate runtime
+        run: python -m pip install --requirement requirements-certs.txt
+
+      - name: Install Lean toolchain
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Prove the forensic job inherited no Mathlib cache
+        run: python3 ci/lean_cache.py assert-forensic
+
+      - name: Rebuild compiler inputs from source and run complete gates
+        env:
+          FOUNDATION_LEAN_BUILD_MODE: forensic-rebuild
+        run: bash ci/check.sh
+
+      - name: Axiom gate negative control
+        env:
+          FOUNDATION_LEAN_BUILD_MODE: forensic-rebuild
+        run: bash ci/negative_test.sh
+
+      - name: Rung gate negative control
+        env:
+          FOUNDATION_LEAN_BUILD_MODE: forensic-rebuild
+        run: bash ci/rung_negative_test.sh
