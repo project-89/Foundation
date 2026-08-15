@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-15T09:18:16.824897Z",
+  "branch": "codex/v2-grandfather-occupancy-converge-2026-08-15",
+  "commit": "43fae7069a92433db979a585d5424f18d41feaaf",
+  "content_sha256": "36b0906b13e86dce886a37155f5a19b367ef1a0c788f8f3a8639bd80f59b255c",
+  "id": "20260815T091816Z-LM-CORE-RIG-handoff-36b0906b13e8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh producer may implement WorkSpec lmw2-121045d8c41c3c3e92a0e25dde1ab032; preserve exact source contract and obtain independent reviews."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260815T091707Z-codex-sol-a499abad",
+    "status": "complete",
+    "summary": "Merged the exact published v2 occupancy-correction WorkSpec and author handoff, then regenerated deterministic views using the current post-cutover renderer.",
+    "validation": [
+      "WorkSpec check PASS; strict PASS; render CURRENT; merge preserved exact object/event identities."
+    ]
+  },
+  "schema_version": 1
+}
