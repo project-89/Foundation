@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-15T08:41:31.889162Z",
+  "branch": "codex/activation-recovery-projection-2026-08-15",
+  "commit": "f718c69a0d6e4d0a5fbe806c1c14fc085f900239",
+  "content_sha256": "18eba2786115e5c7433ab85bb2be9f7eebea82a8b7c1d3989b0c84494b9944d0",
+  "id": "20260815T084131Z-LM-CORE-RIG-handoff-18eba2786115",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct integrator may inspect this PASS event and decide the separately authorized canonical main advance; do not rerun the spent replay or begin experiments in this referee branch."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260815T084006Z-fresh-lm-core-software-referee-3e4be8b5",
+    "status": "complete",
+    "summary": "Fresh software/forensic referee returns creditless PASS on exact activation recovery descendant 721ef80/34c80cfa. Telemetry receipts and one-shot source identity pass; the only failed gate was deterministic program-view currentness, and the reviewed three-commit repair changes only three projections plus one handoff. No main advance, replay, experiment, Lean/test/build/CI/negative/rung run, or render write was performed.",
+    "validation": [
+      "report commit 10ea35323a0b5b1aa1945818c54912507deffcf2",
+      "PASS event 20260815T084112Z-LM-CORE-RIG-referee-b94efdf9d5c0 content b94efdf9d5c02b2dd22153d8794e11969b977b5caeeac46f1e3b557a45bda859",
+      "read-only render --check CURRENT; strict PASS 30 claims, 19 packets, 1080 events, 18 organs, 320 Lean nodes at reviewed 721ef80 tip before report custody"
+    ]
+  },
+  "schema_version": 1
+}
