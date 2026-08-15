@@ -1632,6 +1632,23 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         self.assertNotIn("Foundation telemetry directory:", script)
         self.assertNotIn("Foundation telemetry summary:", script)
 
+    def test_lean_build_root_binding_requires_no_cache_argv(self) -> None:
+        gate = load_gate_module()
+        with tempfile.TemporaryDirectory() as temporary:
+            output_dir = Path(temporary)
+            binding = gate.safe_root_argv_binding(
+                "lean-build",
+                ["lake", "--no-cache", "build"],
+                REPO,
+                output_dir,
+            )
+            self.assertTrue(binding["exact"])
+            self.assertEqual(binding["argc"], 3)
+            with self.assertRaises(gate.TelemetryError):
+                gate.safe_root_argv_binding(
+                    "lean-build", ["lake", "build"], REPO, output_dir
+                )
+
     def test_run_gate_preserves_nonzero_status_inside_if_context(self) -> None:
         script = (REPO / "ci/check.sh").read_text(encoding="utf-8")
         start = script.index("run_gate() {")

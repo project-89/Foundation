@@ -1058,7 +1058,7 @@ def validate_public_label(value: str) -> str:
 
 
 SAFE_ROOT_TEMPLATES: dict[str, tuple[str, ...]] = {
-    "lean-build": ("lake", "build"),
+    "lean-build": ("lake", "--no-cache", "build"),
     "genviews-axiom": ("lake", "env", "lean", "--run", "Tools/GenViews.lean"),
     "program-strict": ("./foundationctl", "check", "--strict"),
     "program-views": ("./foundationctl", "render", "--check"),
