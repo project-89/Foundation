@@ -507,6 +507,14 @@ class WorkObjectV2Tests(unittest.TestCase):
             mock.patch.object(CTL._WORK_OBJECTS_MODULE, "project_all", return_value=[projection]),
             mock.patch.object(CTL, "v2_activity_projection", return_value=empty_activity),
             mock.patch.object(
+                CTL,
+                "verified_live_legacy_activity",
+                return_value={
+                    "active_grandfather_ids": [grandfather["work_id"]],
+                    "diagnostics": [],
+                },
+            ),
+            mock.patch.object(
                 CTL._WORK_OBJECTS_MODULE,
                 "read_stable_json_no_follow",
                 side_effect=AssertionError("certificate must not be reread"),
@@ -528,6 +536,14 @@ class WorkObjectV2Tests(unittest.TestCase):
             mock.patch.object(CTL, "v2_authority_records", return_value=[spec]),
             mock.patch.object(CTL._WORK_OBJECTS_MODULE, "project_all", return_value=[projection]),
             mock.patch.object(CTL, "v2_activity_projection", return_value=empty_activity),
+            mock.patch.object(
+                CTL,
+                "verified_live_legacy_activity",
+                return_value={
+                    "active_grandfather_ids": [overlapping["work_id"]],
+                    "diagnostics": [],
+                },
+            ),
             mock.patch.object(
                 CTL,
                 "validated_living_mind_command_context",
@@ -563,6 +579,11 @@ class WorkObjectV2Tests(unittest.TestCase):
             mock.patch.object(CTL, "v2_authority_records", return_value=[spec]),
             mock.patch.object(CTL._WORK_OBJECTS_MODULE, "project_all", return_value=[projection]),
             mock.patch.object(CTL, "v2_activity_projection", return_value=activity),
+            mock.patch.object(
+                CTL,
+                "verified_live_legacy_activity",
+                return_value={"active_grandfather_ids": [], "diagnostics": []},
+            ),
         ):
             result = CTL.v2_schedule_projection()
         self.assertEqual(result["active_work_ids"], [])
@@ -1238,7 +1259,8 @@ class WorkObjectV2Tests(unittest.TestCase):
             "conflicts_with": [],
         }
         blocked = build_v2_scheduler_plan(
-            [right, left], grandfathered_legacy_rows=[grandfather]
+            [right, left], grandfathered_legacy_rows=[grandfather],
+            active_grandfather_ids=[grandfather["work_id"]],
         )
         evaluations = {row["work_id"]: row for row in blocked["work"]}
         self.assertEqual(evaluations[left["work_id"]]["readiness"], "forensic_required")
@@ -1279,7 +1301,8 @@ class WorkObjectV2Tests(unittest.TestCase):
             "scope": {"read_paths": ["science/b"], "write_paths": ["science/b"]},
         })
         cumulative = build_v2_scheduler_plan(
-            [sibling, left], grandfathered_legacy_rows=[capacity_row]
+            [sibling, left], grandfathered_legacy_rows=[capacity_row],
+            active_grandfather_ids=[capacity_row["work_id"]],
         )
         self.assertEqual(len(cumulative["launch_candidates"]), 1)
         cumulative_rows = {row["work_id"]: row for row in cumulative["work"]}
@@ -1291,9 +1314,114 @@ class WorkObjectV2Tests(unittest.TestCase):
         for limit in constrained["resource_limits"]:
             limit["limit"] = 1
         saturated = build_v2_scheduler_plan(
-            [left], grandfathered_legacy_rows=[constrained]
+            [left], grandfathered_legacy_rows=[constrained],
+            active_grandfather_ids=[constrained["work_id"]],
         )
         self.assertEqual(saturated["work"][0]["readiness"], "forensic_required")
+
+
+class LegacyGrandfatherLiveIdentityTests(unittest.TestCase):
+    def registry_and_row(self) -> tuple[dict, dict]:
+        row = {
+            "id": "LMWORK-TEST-LIVE",
+            "question_key": "TEST:LIVE:LEGACY",
+            "title": "Legacy live identity fixture",
+            "queue_state": "ready",
+            "priority": "P0",
+            "packet_id": "LM-CORE-RIG",
+            "concurrency_group": "infrastructure",
+            "resource_class": "infrastructure",
+            "read_scope": ["experiments/lm_core/command_center/work_slots.py"],
+            "write_scope": ["experiments/lm_core/command_center/work_slots.py"],
+            "depends_on": [],
+            "conflicts_with": ["LMWORK-OTHER"],
+        }
+        registry = {
+            "concurrency_limits": {"infrastructure": 2},
+            "resource_limits": {"infrastructure": 3},
+            "work_items": [row],
+        }
+        return registry, row
+
+    def test_exact_git_row_reconstructs_activation_identity(self) -> None:
+        registry, row = self.registry_and_row()
+        grandfather = WO.legacy_grandfather_identity(row, registry)
+        self.assertEqual(
+            WO.verify_legacy_grandfather_identity(row, registry, grandfather),
+            grandfather,
+        )
+        self.assertEqual(
+            grandfather["row_sha256"], WO.sha256_bytes(WO.stable_json_bytes(row))
+        )
+        self.assertEqual(
+            grandfather["resource_limits"],
+            [
+                {
+                    "resource": "concurrency_group:infrastructure",
+                    "limit": 2,
+                    "unit": "parallel_claims",
+                },
+                {
+                    "resource": "resource_class:infrastructure",
+                    "limit": 3,
+                    "unit": "parallel_claims",
+                },
+            ],
+        )
+
+    def test_row_question_priority_scope_and_scheduling_drift_fail_closed(self) -> None:
+        registry, row = self.registry_and_row()
+        grandfather = WO.legacy_grandfather_identity(row, registry)
+        mutations = {
+            "question": lambda value: value.__setitem__("question_key", "FORGED"),
+            "priority": lambda value: value.__setitem__("priority", "P1"),
+            "read_scope": lambda value: value.__setitem__("read_scope", ["other"]),
+            "write_scope": lambda value: value.__setitem__("write_scope", ["other"]),
+            "group": lambda value: value.__setitem__("concurrency_group", "experiment"),
+            "resource": lambda value: value.__setitem__("resource_class", "compute"),
+            "conflict": lambda value: value.__setitem__("conflicts_with", []),
+            "packet": lambda value: value.__setitem__("packet_id", "OTHER"),
+        }
+        for label, mutate in mutations.items():
+            with self.subTest(label=label):
+                changed = deepcopy(row)
+                mutate(changed)
+                with self.assertRaisesRegex(
+                    WO.ForensicRequired, "differs from activation"
+                ):
+                    WO.verify_legacy_grandfather_identity(
+                        changed, registry, grandfather
+                    )
+
+    def test_frozen_limit_and_whole_row_digest_drift_fail_closed(self) -> None:
+        registry, row = self.registry_and_row()
+        grandfather = WO.legacy_grandfather_identity(row, registry)
+        changed_registry = deepcopy(registry)
+        changed_registry["resource_limits"]["infrastructure"] = 4
+        with self.assertRaisesRegex(WO.ForensicRequired, "differs from activation"):
+            WO.verify_legacy_grandfather_identity(
+                row, changed_registry, grandfather
+            )
+        changed_grandfather = deepcopy(grandfather)
+        changed_grandfather["row_sha256"] = "0" * 64
+        with self.assertRaisesRegex(WO.ForensicRequired, "differs from activation"):
+            WO.verify_legacy_grandfather_identity(
+                row, registry, changed_grandfather
+            )
+
+    def test_missing_question_or_invalid_priority_never_becomes_live(self) -> None:
+        registry, row = self.registry_and_row()
+        grandfather = WO.legacy_grandfather_identity(row, registry)
+        for field, value in (("question_key", ""), ("priority", "urgent")):
+            with self.subTest(field=field):
+                changed = deepcopy(row)
+                changed[field] = value
+                with self.assertRaisesRegex(
+                    WO.ForensicRequired, "work/question/priority"
+                ):
+                    WO.verify_legacy_grandfather_identity(
+                        changed, registry, grandfather
+                    )
 
 
 if __name__ == "__main__":

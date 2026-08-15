@@ -8,6 +8,7 @@ import unittest
 from experiments.lm_core.command_center.work_slots import (
     WorkSlotError,
     build_scheduler_plan,
+    build_v2_scheduler_plan,
     build_work_slots,
     canonical_json_bytes,
     load_work_slots,
@@ -238,6 +239,175 @@ class WorkSlotProjectionTests(unittest.TestCase):
         second = load_work_slots(ROOT)
         self.assertEqual(canonical_json_bytes(first), canonical_json_bytes(second))
         self.assertEqual(first["projection_sha256"], second["projection_sha256"])
+
+
+class V2GrandfatherLiveOccupancyTests(unittest.TestCase):
+    def v2_item(
+        self,
+        identifier: str = "lmw2-11111111111111111111111111111111",
+        *,
+        path: str = "science/live",
+        group: str = "alpha",
+        resource: str = "design",
+    ) -> dict:
+        return {
+            "work_id": identifier,
+            "display_id": "LMWORK_LIVE_TEST",
+            "stage": "registered",
+            "dependencies": [],
+            "scope": {"read_paths": [path], "write_paths": [path]},
+            "scheduling": {
+                "priority": "P0",
+                "concurrency_group": group,
+                "resource_class": resource,
+                "conflicts_with": [],
+            },
+            "next_role": "producer",
+            "next_action": "publish_candidate",
+        }
+
+    def grandfather(
+        self,
+        identifier: str,
+        *,
+        path: str = "science/live",
+        group: str = "legacy",
+        resource: str = "legacy",
+        limit: int | None = None,
+        queue_state: str = "ready",
+    ) -> dict:
+        limits = []
+        if limit is not None:
+            limits = [
+                {
+                    "resource": f"concurrency_group:{group}",
+                    "limit": limit,
+                    "unit": "parallel_claims",
+                },
+                {
+                    "resource": f"resource_class:{resource}",
+                    "limit": limit,
+                    "unit": "parallel_claims",
+                },
+            ]
+        return {
+            "work_id": identifier,
+            "row_sha256": identifier.encode().hex().ljust(64, "0")[:64],
+            "queue_state": queue_state,
+            "read_scope": [path],
+            "write_scope": [path],
+            "concurrency_group": group,
+            "resource_class": resource,
+            "resource_limits": limits,
+            "conflicts_with": [],
+            "depends_on": [],
+            "packet_id": "LM-CORE-RIG",
+            "terminal_at_activation": False,
+        }
+
+    def test_frozen_backlog_is_visible_but_inactive(self) -> None:
+        item = self.v2_item()
+        rows = [
+            self.grandfather(f"LMWORK-{index:04d}", queue_state=state)
+            for index, state in enumerate(("ready", "paused", "blocked", "submitted"), 1)
+        ]
+        plan = build_v2_scheduler_plan([item], grandfathered_legacy_rows=rows)
+        self.assertEqual(
+            plan["grandfathered_legacy_ids"],
+            [f"LMWORK-{index:04d}" for index in range(1, 5)],
+        )
+        self.assertEqual(plan["active_grandfathered_legacy_ids"], [])
+        self.assertEqual(
+            plan["inactive_grandfathered_legacy_ids"],
+            plan["grandfathered_legacy_ids"],
+        )
+        self.assertEqual(plan["work"][0]["readiness"], "ready")
+        self.assertEqual(plan["work"][0]["grandfather_conflict_ids"], [])
+        self.assertEqual(plan["occupancy"]["legacy"]["active"], 0)
+
+    def test_only_verified_overlay_blocks_scope_and_counts_capacity(self) -> None:
+        item = self.v2_item(group="alpha", resource="design")
+        active = self.grandfather(
+            "LMWORK-ACTIVE", group="alpha", resource="design", limit=2
+        )
+        inactive = self.grandfather(
+            "LMWORK-INACTIVE", path="science/elsewhere",
+            group="alpha", resource="design", limit=2,
+        )
+        plan = build_v2_scheduler_plan(
+            [item],
+            grandfathered_legacy_rows=[inactive, active],
+            active_grandfather_ids=["LMWORK-ACTIVE"],
+        )
+        self.assertEqual(plan["work"][0]["readiness"], "forensic_required")
+        self.assertEqual(
+            plan["work"][0]["grandfather_conflict_ids"], ["LMWORK-ACTIVE"]
+        )
+        self.assertEqual(
+            plan["active_grandfathered_legacy_ids"], ["LMWORK-ACTIVE"]
+        )
+        self.assertEqual(
+            plan["inactive_grandfathered_legacy_ids"], ["LMWORK-INACTIVE"]
+        )
+        self.assertEqual(
+            plan["occupancy"]["legacy"]["concurrency_groups"], {"alpha": 1}
+        )
+        self.assertEqual(
+            plan["occupancy"]["legacy"]["resource_classes"], {"design": 1}
+        )
+
+    def test_active_overlay_is_sorted_unique_known_and_deterministic(self) -> None:
+        item = self.v2_item(path="science/disjoint")
+        left = self.grandfather("LMWORK-A", path="science/a")
+        right = self.grandfather("LMWORK-B", path="science/b")
+        with self.assertRaisesRegex(WorkSlotError, "sorted and unique"):
+            build_v2_scheduler_plan(
+                [item],
+                grandfathered_legacy_rows=[left, right],
+                active_grandfather_ids=["LMWORK-B", "LMWORK-A"],
+            )
+        with self.assertRaisesRegex(WorkSlotError, "unknown active grandfather"):
+            build_v2_scheduler_plan(
+                [item],
+                grandfathered_legacy_rows=[left, right],
+                active_grandfather_ids=["LMWORK-UNKNOWN"],
+            )
+        forward = build_v2_scheduler_plan(
+            [item],
+            grandfathered_legacy_rows=[left, right],
+            active_grandfather_ids=["LMWORK-A", "LMWORK-B"],
+        )
+        reverse = build_v2_scheduler_plan(
+            [deepcopy(item)],
+            grandfathered_legacy_rows=[deepcopy(right), deepcopy(left)],
+            active_grandfather_ids=["LMWORK-A", "LMWORK-B"],
+        )
+        self.assertEqual(forward, reverse)
+
+    def test_inactive_rows_still_validate_frozen_caps(self) -> None:
+        item = self.v2_item(path="science/disjoint")
+        left = self.grandfather("LMWORK-A", path="science/a", limit=1)
+        right = self.grandfather("LMWORK-B", path="science/b", limit=2)
+        with self.assertRaisesRegex(WorkSlotError, "inconsistent frozen"):
+            build_v2_scheduler_plan(
+                [item], grandfathered_legacy_rows=[left, right]
+            )
+
+    def test_live_legacy_counts_against_global_limit(self) -> None:
+        item = self.v2_item(path="science/disjoint")
+        active = self.grandfather("LMWORK-ACTIVE", path="science/elsewhere")
+        plan = build_v2_scheduler_plan(
+            [item],
+            grandfathered_legacy_rows=[active],
+            active_grandfather_ids=["LMWORK-ACTIVE"],
+            max_active=1,
+        )
+        self.assertEqual(plan["work"][0]["readiness"], "queued_capacity")
+        self.assertEqual(
+            plan["work"][0]["readiness_reasons"], ["global_concurrency_limit"]
+        )
+        self.assertEqual(plan["occupancy"]["global"]["active_legacy"], 1)
+        self.assertEqual(plan["occupancy"]["global"]["remaining"], 0)
 
 
 class SchedulerProjectionTests(unittest.TestCase):
