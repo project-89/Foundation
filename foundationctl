@@ -10634,6 +10634,31 @@ def validate_execution_id(value: str) -> str:
     return value
 
 
+def canonical_work_claim_id(
+    started_at: str,
+    work_id: str,
+    session_id: str,
+    execution_id: str,
+    idempotency_key: str,
+) -> str:
+    """Derive the one canonical legacy work-claim identifier."""
+
+    execution_id = validate_execution_id(execution_id)
+    idempotency_key = validate_idempotency_key(idempotency_key)
+    try:
+        started = parse_time(started_at)
+    except (TypeError, ValueError) as exc:
+        raise ProgramError("work claim has an invalid canonical start time") from exc
+    if not isinstance(work_id, str) or not work_id:
+        raise ProgramError("work claim has no canonical work identity")
+    if not isinstance(session_id, str) or not session_id:
+        raise ProgramError("work claim has no canonical session identity")
+    return (
+        f"{started.strftime('%Y%m%dT%H%M%SZ')}-{safe_name(work_id)}-"
+        f"{hashlib.sha256((session_id + execution_id + idempotency_key).encode()).hexdigest()[:8]}"
+    )
+
+
 def work_claim_files(home: Path) -> list[Path]:
     root = home / "work_claims"
     return sorted(root.glob("*.json")) if root.exists() else []
@@ -11054,10 +11079,12 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
         expected_claim["status"] = worker_status
         expected_claim["summary"] = payload.get("summary") if isinstance(payload, dict) else None
         expected_claim["ended_at"] = response.get("ended_at")
-        expected_claim_id = (
-            f"{parse_time(pre_claim['started_at']).strftime('%Y%m%dT%H%M%SZ')}-"
-            f"{safe_name(pre_work['id'])}-"
-            f"{hashlib.sha256((session_id + pre_claim.get('execution_id', '') + pre_claim['idempotency_key']).encode()).hexdigest()[:8]}"
+        expected_claim_id = canonical_work_claim_id(
+            pre_claim["started_at"],
+            pre_work["id"],
+            session_id,
+            pre_claim.get("execution_id", ""),
+            pre_claim["idempotency_key"],
         )
         formal_submission = payload.get("formal_submission") if isinstance(payload, dict) else None
         formal_request_id = (
@@ -11273,6 +11300,12 @@ def _validated_release_work_reservations(home: Path) -> list[dict[str, Any]]:
                 "operation_id": path.stem,
                 "source_operation_sha256": sha256_file(path),
                 "source_operation_state": record["state"],
+                "source_claim_id": claim_id,
+                "source_grandfather_identity": (
+                    _WORK_OBJECTS_MODULE.legacy_grandfather_identity(
+                        pre_work, pre_registry
+                    )
+                ),
                 "source_session_id": session_id,
                 "submitter_actor": claim["actor"],
                 "submission_event_id": event["id"],
@@ -12120,9 +12153,9 @@ def claim_living_mind_work(
         )
         del session_path
         now = utc_now()
-        claim_id = (
-            f"{now.strftime('%Y%m%dT%H%M%SZ')}-{safe_name(work_id)}-"
-            f"{hashlib.sha256((session_id + execution_id + idempotency_key).encode()).hexdigest()[:8]}"
+        claim_started_at = now.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        claim_id = canonical_work_claim_id(
+            claim_started_at, work_id, session_id, execution_id, idempotency_key
         )
         claim = {
             "schema_version": 1,
@@ -12143,7 +12176,7 @@ def claim_living_mind_work(
             "context_sha256": bundle["context_sha256"],
             "execution_id": execution_id,
             "idempotency_key": idempotency_key,
-            "started_at": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "started_at": claim_started_at,
             "expires_at": session["expires_at"],
             "status": "active",
         }
@@ -12881,10 +12914,12 @@ def authorize_work_claim(
         raise ProgramError("work claim identity no longer matches its owning session")
     if parse_time(claim["expires_at"]) > parse_time(session["expires_at"]):
         raise ProgramError("work claim expiry exceeds its owning session")
-    expected_claim_id = (
-        f"{parse_time(claim['started_at']).strftime('%Y%m%dT%H%M%SZ')}-"
-        f"{safe_name(work['id'])}-"
-        f"{hashlib.sha256((session_id + execution_id + claim['idempotency_key']).encode()).hexdigest()[:8]}"
+    expected_claim_id = canonical_work_claim_id(
+        claim["started_at"],
+        work["id"],
+        session_id,
+        execution_id,
+        claim["idempotency_key"],
     )
     if claim_id != expected_claim_id:
         raise ProgramError("work claim id does not derive from its session, work, and idempotency key")
@@ -13403,10 +13438,12 @@ def abandon_stale_living_mind_claim(
             for field in ("actor", "provider", "model")
         ):
             raise ProgramError("stale claim identity no longer matches its owning session")
-        expected_claim_id = (
-            f"{parse_time(claim['started_at']).strftime('%Y%m%dT%H%M%SZ')}-"
-            f"{safe_name(work['id'])}-"
-            f"{hashlib.sha256((session_id + execution_id + claim['idempotency_key']).encode()).hexdigest()[:8]}"
+        expected_claim_id = canonical_work_claim_id(
+            claim["started_at"],
+            work["id"],
+            session_id,
+            execution_id,
+            claim["idempotency_key"],
         )
         if claim_id != expected_claim_id:
             raise ProgramError("stale claim id does not derive from its frozen identity")
@@ -15291,83 +15328,396 @@ def cmd_lm_work_activity_list(args: argparse.Namespace) -> int:
     return 0
 
 
-def v2_schedule_projection() -> dict[str, Any]:
-    certificate = require_living_mind_v2()
-    records = v2_authority_records()
-    projections = _WORK_OBJECTS_MODULE.project_all(records)
-    activity = v2_activity_projection(records)
-    projection_by_id = {row["work_id"]: row for row in projections}
-    active_ids: list[str] = []
-    ignored_activity: list[dict[str, str]] = []
-    for row in activity["active"]:
-        work_id = row["work_id"]
-        stage = projection_by_id.get(work_id, {}).get("stage")
-        if stage in {"complete", "blocked", "corrected", "superseded", "FORENSIC_REQUIRED"}:
-            ignored_activity.append({
-                "kind": "stale_or_forensic_activity_ignored_by_scheduler",
-                "object_sha256": row["object_sha256"],
-                "work_id": work_id,
-            })
-        else:
-            active_ids.append(work_id)
-    active_ids = sorted(set(active_ids))
-    activity["diagnostics"] = sorted(
-        [*activity["diagnostics"], *ignored_activity],
-        key=_WORK_OBJECTS_MODULE.stable_json_bytes,
-    )
-    grandfathers = list(certificate["grandfathered_legacy_rows"])
+def _verify_live_legacy_claim(
+    home: Path,
+    claim: dict[str, Any],
+    grandfather: dict[str, Any],
+) -> None:
+    """Bind one active legacy claim across Git, context, session, and cutover."""
+
+    authority_commit = claim.get("authority_commit")
+    authority_tree = claim.get("authority_tree")
+    registry_relative = str(LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+    if not isinstance(authority_commit, str) or not commit_exists(authority_commit):
+        raise ProgramError("legacy live claim has no existing authority commit")
+    registry_bytes = committed_file_bytes(authority_commit, registry_relative)
+    if (
+        registry_bytes is None
+        or hashlib.sha256(registry_bytes).hexdigest() != claim.get("registry_sha256")
+        or run_git("rev-parse", f"{authority_commit}^{{tree}}", check=False)
+        != authority_tree
+    ):
+        raise ProgramError("legacy live claim Git authority drifted")
     try:
-        plan = build_v2_scheduler_plan(
-            projections,
-            active_work_ids=active_ids,
-            grandfathered_legacy_rows=grandfathers,
+        authority_registry = json.loads(
+            registry_bytes.decode("utf-8"),
+            object_pairs_hook=reject_duplicate_json_keys,
         )
-    except WorkSlotError as exc:
-        raise ProgramError(f"Living Mind v2 scheduler projection failed: {exc}") from exc
-    intersecting = sorted({
-        grandfather_id
-        for row in plan["work"]
-        for grandfather_id in row.get("grandfather_conflict_ids", [])
-    })
-    released: set[str] = set()
-    compatibility_error: str | None = None
-    if intersecting:
-        try:
-            context = validated_living_mind_command_context()
-            for work_id in intersecting:
-                disposition = living_mind_work_disposition(work_id, context)
-                adjudications = disposition.get("adjudication_event_ids", [])
-                if (
-                    disposition.get("queue_state") == "complete"
-                    and disposition.get("verdict") == "PASS"
-                    and adjudications
-                ) or (
-                    disposition.get("queue_state") == "blocked"
-                    and disposition.get("verdict") == "FATAL"
-                    and adjudications
-                ):
-                    released.add(work_id)
-        except ProgramError as exc:
-            compatibility_error = str(exc)
-        if released:
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        raise ProgramError("legacy live claim registry authority is malformed") from exc
+    authority_rows = [
+        row
+        for row in authority_registry.get("work_items", [])
+        if isinstance(row, dict) and row.get("id") == claim.get("work_id")
+    ]
+    if len(authority_rows) != 1:
+        raise ProgramError("legacy live claim work identity is not unique")
+    authority_work = authority_rows[0]
+    try:
+        _WORK_OBJECTS_MODULE.verify_legacy_grandfather_identity(
+            authority_work, authority_registry, grandfather
+        )
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"legacy live claim differs from activation: {exc}") from exc
+
+    try:
+        _, session = find_session(home, str(claim.get("session_id")))
+        _, context = verified_work_context_file(home, str(claim.get("context_sha256")))
+        claim_started = parse_time(claim["started_at"])
+        session_started = parse_time(session["started_at"])
+        session_expires = parse_time(session["expires_at"])
+    except (KeyError, TypeError, ValueError, ProgramError) as exc:
+        raise ProgramError("legacy live claim bus authority is unavailable") from exc
+    try:
+        expected_claim_id = canonical_work_claim_id(
+            claim["started_at"],
+            str(claim.get("work_id")),
+            str(claim.get("session_id")),
+            claim.get("execution_id"),
+            claim.get("idempotency_key"),
+        )
+    except (KeyError, TypeError, ValueError, ProgramError) as exc:
+        raise ProgramError("legacy live claim execution custody is malformed") from exc
+    if claim.get("id") != expected_claim_id:
+        raise ProgramError("legacy live claim id does not bind its exact execution custody")
+    if session.get("status") != "active" or session_expires <= utc_now():
+        raise ProgramError("legacy live claim session is not live")
+    session_worktree = Path(str(session.get("worktree", "")))
+    if not session_worktree.is_dir():
+        raise ProgramError("legacy live claim session worktree is unavailable")
+    session_head = subprocess.run(
+        [git_executable(), "rev-parse", "HEAD"],
+        cwd=session_worktree,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    session_branch = subprocess.run(
+        [git_executable(), "branch", "--show-current"],
+        cwd=session_worktree,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    authority_is_current_ancestor = subprocess.run(
+        [git_executable(), "merge-base", "--is-ancestor", authority_commit, "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    ).returncode == 0
+    authority_is_session_ancestor = (
+        session_head.returncode == 0
+        and subprocess.run(
+            [
+                git_executable(), "merge-base", "--is-ancestor",
+                authority_commit, session_head.stdout.strip(),
+            ],
+            cwd=session_worktree,
+            capture_output=True,
+            check=False,
+        ).returncode == 0
+    )
+    session_base = session.get("base_commit")
+    session_base_is_authority_ancestor = (
+        isinstance(session_base, str)
+        and commit_exists(session_base)
+        and subprocess.run(
+            [git_executable(), "merge-base", "--is-ancestor", session_base, authority_commit],
+            cwd=ROOT,
+            capture_output=True,
+            check=False,
+        ).returncode == 0
+    )
+    source_packet = committed_packet_record(
+        authority_commit, authority_work.get("packet_id")
+    )
+    expected_scope = living_mind_worker_write_scope(authority_work)
+    if (
+        not authority_is_current_ancestor
+        or not authority_is_session_ancestor
+        or not session_base_is_authority_ancestor
+        or session_branch.returncode != 0
+        or session_branch.stdout.strip() != session.get("branch")
+        or session.get("id") != claim.get("session_id")
+        or session.get("actor") != claim.get("actor")
+        or session.get("provider") != claim.get("provider")
+        or session.get("model") != claim.get("model")
+        or session.get("packet") != claim.get("packet")
+        or session.get("mode") != ("write" if expected_scope else session.get("mode"))
+        or claim.get("expires_at") != session.get("expires_at")
+        or not session_started <= claim_started <= utc_now() < session_expires
+        or any(not session_covers(session, path) for path in expected_scope)
+        or not isinstance(source_packet, dict)
+        or source_packet.get("roles", {}).get(session.get("role"))
+        != session.get("actor")
+        or context.get("authority", {}).get("commit") != authority_commit
+        or context.get("authority", {}).get("tree") != authority_tree
+        or context.get("authority", {}).get("work_registry_sha256")
+        != claim.get("registry_sha256")
+        or context.get("context_sha256") != claim.get("context_sha256")
+        or context.get("work") != authority_work
+        or context.get("worker_write_scope") != expected_scope
+        or claim.get("question_key") != authority_work.get("question_key")
+        or claim.get("packet") != authority_work.get("packet_id")
+        or claim.get("concurrency_group") != authority_work.get("concurrency_group")
+        or claim.get("resource_class") != authority_work.get("resource_class")
+        or claim.get("worker_write_scope") != expected_scope
+    ):
+        raise ProgramError("legacy live claim Git/bus bindings disagree")
+
+
+def _verified_live_legacy_activity(
+    certificate: dict[str, Any],
+    context: dict[str, Any],
+    claims: Iterable[dict[str, Any]],
+    reservations: Iterable[dict[str, Any]],
+    home: Path,
+) -> dict[str, Any]:
+    """Return the only legacy rows allowed to occupy v2 scheduler capacity."""
+
+    grandfathers = certificate.get("grandfathered_legacy_rows", [])
+    if not isinstance(grandfathers, list) or any(
+        not isinstance(row, dict) for row in grandfathers
+    ):
+        raise ProgramError("activation grandfather snapshot is malformed")
+    grandfather_by_id = {row.get("work_id"): row for row in grandfathers}
+    if (
+        len(grandfather_by_id) != len(grandfathers)
+        or list(grandfather_by_id) != sorted(grandfather_by_id)
+        or any(not isinstance(work_id, str) for work_id in grandfather_by_id)
+    ):
+        raise ProgramError("activation grandfather identities are not sorted/unique")
+
+    registry = context.get("living_mind_work_registry")
+    if not isinstance(registry, dict):
+        raise ProgramError("strict legacy registry context is unavailable")
+    claims = list(claims)
+    reservations = list(reservations)
+    validate_active_work_claim_bindings(claims, registry)
+    active_claim_by_work: dict[str, dict[str, Any]] = {}
+    for claim in claims:
+        work_id = claim.get("work_id")
+        grandfather = grandfather_by_id.get(work_id)
+        if grandfather is None:
+            raise ProgramError(f"live legacy claim is not grandfathered: {work_id!r}")
+        _verify_live_legacy_claim(home, claim, grandfather)
+        active_claim_by_work[str(work_id)] = claim
+
+    diagnostics: list[dict[str, str]] = []
+    running_by_work: dict[str, dict[str, Any]] = {}
+    for reservation in reservations:
+        state = reservation.get("source_operation_state")
+        work_id = reservation.get("work_id")
+        operation_id = reservation.get("operation_id")
+        if not isinstance(work_id, str) or not isinstance(operation_id, str):
+            raise ProgramError("legacy reservation identity is malformed")
+        if state == "complete":
+            diagnostics.append({
+                "kind": "completed_legacy_submission_not_runtime_occupancy",
+                "operation_id": str(operation_id),
+                "work_id": str(work_id),
+            })
+            continue
+        if state != "running":
+            raise ProgramError("legacy reservation has ambiguous operation state")
+        grandfather = grandfather_by_id.get(work_id)
+        if grandfather is None:
+            raise ProgramError(f"running legacy operation is not grandfathered: {work_id!r}")
+        if work_id in running_by_work:
+            raise ProgramError(f"multiple running legacy operations name {work_id!r}")
+        if reservation.get("source_grandfather_identity") != grandfather:
+            raise ProgramError("running legacy operation differs from activation grandfather")
+        if (
+            reservation.get("packet") != grandfather.get("packet_id")
+            or reservation.get("concurrency_group")
+            != grandfather.get("concurrency_group")
+            or reservation.get("resource_class") != grandfather.get("resource_class")
+            or reservation.get("conflicts_with") != grandfather.get("conflicts_with")
+        ):
+            raise ProgramError("running legacy operation scheduling identity drifted")
+        active_claim = active_claim_by_work.get(str(work_id))
+        if (
+            active_claim is not None
+            and reservation.get("source_claim_id") != active_claim.get("id")
+        ):
+            raise ProgramError("legacy claim and running operation bindings disagree")
+        running_by_work[str(work_id)] = reservation
+
+    active_ids = sorted(set(active_claim_by_work) | set(running_by_work))
+    return {
+        "active_grandfather_ids": active_ids,
+        "diagnostics": sorted(diagnostics, key=stable_json),
+    }
+
+
+def _legacy_terminal_release_is_exact(
+    work_id: str, context: dict[str, Any]
+) -> bool:
+    """Accept only the exact reviewed/adjudicated legacy terminal lineage."""
+
+    disposition = living_mind_work_disposition(work_id, context)
+    state = disposition.get("queue_state")
+    verdict = disposition.get("verdict")
+    if (state, verdict) not in {("complete", "PASS"), ("blocked", "FATAL")}:
+        return False
+    adjudication_ids = disposition.get("adjudication_event_ids", [])
+    adjudication_id = disposition.get("disposition_event_id")
+    if (
+        not isinstance(adjudication_ids, list)
+        or not adjudication_ids
+        or adjudication_id != adjudication_ids[-1]
+    ):
+        return False
+    events = context.get("events", {})
+    if not isinstance(events, dict):
+        raise ProgramError("legacy terminal event authority is unavailable")
+    adjudication = events.get(adjudication_id)
+    adjudication_payload = (
+        adjudication.get("payload", {}) if isinstance(adjudication, dict) else {}
+    )
+    review_id = disposition.get("review_event_id")
+    submission_id = disposition.get("submission_event_id")
+    review = events.get(review_id)
+    submission = events.get(submission_id)
+    review_payload = review.get("payload", {}) if isinstance(review, dict) else {}
+    submission_payload = (
+        submission.get("payload", {}) if isinstance(submission, dict) else {}
+    )
+    work = living_mind_work_index(context["living_mind_work_registry"]).get(work_id)
+    return bool(
+        isinstance(work, dict)
+        and work.get("queue_state") == state
+        and isinstance(adjudication, dict)
+        and adjudication.get("kind") == "decision"
+        and adjudication.get("packet") == work.get("packet_id")
+        and adjudication_payload.get("decision") == "adjudicate_living_mind_work"
+        and adjudication_payload.get("work_id") == work_id
+        and adjudication_payload.get("queue_state") == state
+        and adjudication_payload.get("verdict") == verdict
+        and adjudication_payload.get("credit") is False
+        and adjudication_payload.get("review_event_id") == review_id
+        and adjudication_payload.get("submission_event_id") == submission_id
+        and adjudication_payload.get("review_event_content_sha256")
+        == (review.get("content_sha256") if isinstance(review, dict) else None)
+        and isinstance(review, dict)
+        and review.get("kind") == "referee"
+        and review.get("packet") == work.get("packet_id")
+        and review_payload.get("work_id") == work_id
+        and review_payload.get("question_key") == work.get("question_key")
+        and review_payload.get("verdict") == verdict
+        and review_payload.get("credit") is False
+        and review_payload.get("submission_event_id") == submission_id
+        and review_payload.get("submission_event_content_sha256")
+        == (submission.get("content_sha256") if isinstance(submission, dict) else None)
+        and isinstance(submission, dict)
+        and submission.get("kind") == "decision"
+        and submission.get("packet") == work.get("packet_id")
+        and submission_payload.get("decision") == "submit_living_mind_work"
+        and submission_payload.get("work_id") == work_id
+        and submission_payload.get("queue_state") == "submitted"
+        and submission_payload.get("credit") is False
+        and adjudication_payload.get("reviewed_commit")
+        == review_payload.get("reviewed_commit")
+        and adjudication_payload.get("reviewed_tree")
+        == review_payload.get("reviewed_tree")
+    )
+
+
+def verified_live_legacy_activity(certificate: dict[str, Any]) -> dict[str, Any]:
+    """Read and validate the Git/bus legacy activity overlay under one lock."""
+
+    home = coord_home()
+    with bus_lock(home, operation="lm-v2-schedule-legacy-occupancy"):
+        locked_certificate = require_living_mind_v2()
+        if locked_certificate != certificate:
+            raise ProgramError("activation certificate changed before occupancy snapshot")
+        context = validated_living_mind_command_context()
+        claims = active_work_claims(home)
+        reservations = submitted_work_reservations(home)
+        return _verified_live_legacy_activity(
+            locked_certificate, context, claims, reservations, home
+        )
+
+
+def v2_schedule_projection() -> dict[str, Any]:
+    home = coord_home()
+    with bus_lock(home, operation="lm-v2-schedule-authority-snapshot"):
+        certificate = require_living_mind_v2()
+        context = validated_living_mind_command_context()
+        claims = active_work_claims(home)
+        reservations = submitted_work_reservations(home)
+        records = v2_authority_records()
+        projections = _WORK_OBJECTS_MODULE.project_all(records)
+        activity = v2_activity_projection(records)
+        projection_by_id = {row["work_id"]: row for row in projections}
+        active_ids: list[str] = []
+        ignored_activity: list[dict[str, str]] = []
+        for row in activity["active"]:
+            work_id = row["work_id"]
+            stage = projection_by_id.get(work_id, {}).get("stage")
+            if stage in {
+                "complete", "blocked", "corrected", "superseded", "FORENSIC_REQUIRED"
+            }:
+                ignored_activity.append({
+                    "kind": "stale_or_forensic_activity_ignored_by_scheduler",
+                    "object_sha256": row["object_sha256"],
+                    "work_id": work_id,
+                })
+            else:
+                active_ids.append(work_id)
+        active_ids = sorted(set(active_ids))
+        activity["diagnostics"] = sorted(
+            [*activity["diagnostics"], *ignored_activity],
+            key=_WORK_OBJECTS_MODULE.stable_json_bytes,
+        )
+        grandfathers = list(certificate["grandfathered_legacy_rows"])
+        legacy_activity = _verified_live_legacy_activity(
+            certificate, context, claims, reservations, home
+        )
+        verified_live_ids = legacy_activity["active_grandfather_ids"]
+        consulted = list(verified_live_ids)
+        released: set[str] = set()
+        compatibility_errors: list[str] = []
+        for work_id in consulted:
             try:
-                plan = build_v2_scheduler_plan(
-                    projections,
-                    active_work_ids=active_ids,
-                    grandfathered_legacy_rows=[
-                        row for row in grandfathers if row["work_id"] not in released
-                    ],
-                )
-            except WorkSlotError as exc:
-                raise ProgramError(
-                    f"Living Mind v2 scheduler compatibility projection failed: {exc}"
-                ) from exc
+                if _legacy_terminal_release_is_exact(work_id, context):
+                    released.add(work_id)
+            except ProgramError as exc:
+                compatibility_errors.append(f"{work_id}: {exc}")
+        occupying_live_ids = [
+            work_id for work_id in verified_live_ids if work_id not in released
+        ]
+        occupying_grandfathers = [
+            row for row in grandfathers if row["work_id"] not in released
+        ]
+        try:
+            plan = build_v2_scheduler_plan(
+                projections,
+                active_work_ids=active_ids,
+                grandfathered_legacy_rows=occupying_grandfathers,
+                active_grandfather_ids=occupying_live_ids,
+            )
+        except WorkSlotError as exc:
+            raise ProgramError(f"Living Mind v2 scheduler projection failed: {exc}") from exc
     result = dict(plan)
     result["activity_overlay"] = activity
     result["compatibility"] = {
-        "consulted_grandfather_ids": intersecting,
+        "consulted_grandfather_ids": consulted,
+        "legacy_activity_diagnostics": legacy_activity["diagnostics"],
+        "occupying_live_grandfather_ids": occupying_live_ids,
         "released_grandfather_ids": sorted(released),
-        "unavailable_reason": compatibility_error,
+        "verified_live_grandfather_ids": verified_live_ids,
+        "unavailable_reason": "; ".join(compatibility_errors) or None,
     }
     result.pop("plan_sha256", None)
     result["plan_sha256"] = hashlib.sha256(stable_json(result).encode("utf-8")).hexdigest()

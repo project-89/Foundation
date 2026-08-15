@@ -12,7 +12,7 @@ import tempfile
 import time
 import tomllib
 import unittest
-from contextlib import ExitStack, redirect_stdout
+from contextlib import ExitStack, contextmanager, redirect_stdout
 from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
@@ -410,6 +410,55 @@ class ProgramValidationTests(unittest.TestCase):
                 self.assertEqual(CTL.cmd_render(args), 1)
         self.assertEqual(output.getvalue(), "FAIL: missing required file: authority.json\n")
 
+    @contextmanager
+    def rendered_handoff_fixture(self, temporary, session, event):
+        """Install the render-handoff fixture without Python-deep ``with`` syntax."""
+
+        root = Path(temporary)
+        with ExitStack() as stack:
+            stack.enter_context(mock.patch.object(CTL, "ROOT", root))
+            stack.enter_context(mock.patch.object(CTL, "RENDER_AUTHORITY_PATHS", ("program",)))
+            stack.enter_context(mock.patch.object(CTL, "EVENTS_DIR", root / "program" / "events"))
+            stack.enter_context(mock.patch.object(
+                CTL, "GENERATED_STATUS", root / "generated" / "program_status.md"
+            ))
+            stack.enter_context(mock.patch.object(
+                CTL, "GENERATED_GRAPH", root / "generated" / "program_graph.json"
+            ))
+            stack.enter_context(mock.patch.object(
+                CTL, "GENERATED_LM_STATUS", root / "generated" / "living_mind_status.md"
+            ))
+            stack.enter_context(mock.patch.object(
+                CTL,
+                "GENERATED_LM_INVENTORY",
+                root / "generated" / "living_mind_inventory.json",
+            ))
+            stack.enter_context(mock.patch.object(CTL, "coord_home", return_value=root / "coord"))
+            stack.enter_context(mock.patch.object(CTL, "bus_lock", return_value=ExitStack()))
+            stack.enter_context(mock.patch.object(
+                CTL,
+                "find_session",
+                return_value=(root / "coord" / "session.json", session),
+            ))
+            stack.enter_context(mock.patch.object(
+                CTL,
+                "authorize_session",
+                return_value=(root / "coord" / "session.json", session),
+            ))
+            stack.enter_context(mock.patch.object(CTL, "read_json", return_value={"roles": ["author"]}))
+            stack.enter_context(mock.patch.object(CTL, "active_work_claims", return_value=[]))
+            stack.enter_context(mock.patch.object(
+                CTL,
+                "build_durable_event",
+                return_value=(root / "program" / "events" / "event-one.json", event),
+            ))
+            stack.enter_context(mock.patch.object(
+                CTL,
+                "validate_program",
+                return_value=([], [], {"prospective": True}),
+            ))
+            yield root
+
     def test_rendered_handoff_rechecks_authority_around_publication(self):
         session = {
             "id": "session-one",
@@ -442,40 +491,10 @@ class ProgramValidationTests(unittest.TestCase):
         real_atomic_write_group = CTL.atomic_write_group
         real_require_exact_rendered_outputs = CTL.require_exact_rendered_outputs
         for stage, publish_count in cases:
-            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as temporary, mock.patch.object(
-                CTL, "ROOT", Path(temporary)
-            ) as root, mock.patch.object(
-                CTL, "RENDER_AUTHORITY_PATHS", ("program",)
-            ), mock.patch.object(
-                CTL, "EVENTS_DIR", root / "program" / "events"
-            ), mock.patch.object(
-                CTL, "GENERATED_STATUS", root / "generated" / "program_status.md"
-            ), mock.patch.object(
-                CTL, "GENERATED_GRAPH", root / "generated" / "program_graph.json"
-            ), mock.patch.object(
-                CTL, "GENERATED_LM_STATUS", root / "generated" / "living_mind_status.md"
-            ), mock.patch.object(
-                CTL, "GENERATED_LM_INVENTORY", root / "generated" / "living_mind_inventory.json"
-            ), mock.patch.object(
-                CTL, "coord_home", return_value=root / "coord"
-            ), mock.patch.object(
-                CTL, "bus_lock", return_value=ExitStack()
-            ), mock.patch.object(
-                CTL, "find_session", return_value=(root / "coord" / "session.json", session)
-            ), mock.patch.object(
-                CTL,
-                "authorize_session",
-                return_value=(root / "coord" / "session.json", session),
-            ), mock.patch.object(
-                CTL, "read_json", return_value={"roles": ["author"]}
-            ), mock.patch.object(
-                CTL, "active_work_claims", return_value=[]
-            ), mock.patch.object(
-                CTL,
-                "build_durable_event",
-                return_value=(root / "program" / "events" / "event-one.json", event),
-            ), mock.patch.object(
-                CTL, "validate_program", return_value=([], [], {"prospective": True})
+            with (
+                self.subTest(stage=stage),
+                tempfile.TemporaryDirectory() as temporary,
+                self.rendered_handoff_fixture(temporary, session, event) as root,
             ):
                 root.joinpath("program", "events").mkdir(parents=True)
                 root.joinpath("coord").mkdir()
@@ -9662,6 +9681,455 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             len(inventory["formal_frontier"]["rows"]),
             inventory["formal_frontier"]["summary"]["rows"],
         )
+
+
+class GrandfatherLiveOccupancyTests(unittest.TestCase):
+    WORK_ID = "LMWORK-LEGACY-LIVE"
+
+    def legacy_fixture(self) -> tuple[dict, dict, dict]:
+        work = {
+            "id": self.WORK_ID,
+            "question_key": "TEST:LEGACY:LIVE",
+            "title": "Legacy live work",
+            "queue_state": "ready",
+            "priority": "P0",
+            "packet_id": "LM-CORE-RIG",
+            "concurrency_group": "infrastructure",
+            "resource_class": "infrastructure",
+            "read_scope": ["foundationctl"],
+            "write_scope": ["foundationctl"],
+            "depends_on": [],
+            "conflicts_with": [],
+        }
+        registry = {
+            "concurrency_limits": {"infrastructure": 2},
+            "resource_limits": {"infrastructure": 2},
+            "work_items": [work],
+        }
+        grandfather = CTL._WORK_OBJECTS_MODULE.legacy_grandfather_identity(
+            work, registry
+        )
+        return registry, work, grandfather
+
+    def active_claim(self, work: dict) -> dict:
+        return {
+            "id": "claim-live",
+            "work_id": work["id"],
+            "question_key": work["question_key"],
+            "packet": work["packet_id"],
+            "concurrency_group": work["concurrency_group"],
+            "resource_class": work["resource_class"],
+            "worker_write_scope": ["foundationctl"],
+        }
+
+    def reservation(
+        self,
+        grandfather: dict,
+        *,
+        state: str = "running",
+        operation_id: str = "operation-live",
+    ) -> dict:
+        return {
+            "work_id": self.WORK_ID,
+            "question_key": "TEST:LEGACY:LIVE",
+            "packet": "LM-CORE-RIG",
+            "concurrency_group": "infrastructure",
+            "resource_class": "infrastructure",
+            "conflicts_with": [],
+            "operation_id": operation_id,
+            "source_operation_state": state,
+            "source_claim_id": "claim-live",
+            "source_grandfather_identity": grandfather,
+        }
+
+    def test_backlog_and_completed_reservation_do_not_occupy(self) -> None:
+        registry, _work, grandfather = self.legacy_fixture()
+        result = CTL._verified_live_legacy_activity(
+            {"grandfathered_legacy_rows": [grandfather]},
+            {"living_mind_work_registry": registry},
+            [],
+            [self.reservation(grandfather, state="complete")],
+            Path("/unused"),
+        )
+        self.assertEqual(result["active_grandfather_ids"], [])
+        self.assertEqual(
+            result["diagnostics"],
+            [{
+                "kind": "completed_legacy_submission_not_runtime_occupancy",
+                "operation_id": "operation-live",
+                "work_id": self.WORK_ID,
+            }],
+        )
+
+    def test_claim_and_matching_running_operation_deduplicate(self) -> None:
+        registry, work, grandfather = self.legacy_fixture()
+        claim = self.active_claim(work)
+        with mock.patch.object(CTL, "_verify_live_legacy_claim") as verify:
+            result = CTL._verified_live_legacy_activity(
+                {"grandfathered_legacy_rows": [grandfather]},
+                {"living_mind_work_registry": registry},
+                [claim],
+                [self.reservation(grandfather)],
+                Path("/unused"),
+            )
+        verify.assert_called_once_with(Path("/unused"), claim, grandfather)
+        self.assertEqual(result["active_grandfather_ids"], [self.WORK_ID])
+
+    def test_unknown_duplicate_and_drifted_live_activity_fail_closed(self) -> None:
+        registry, work, grandfather = self.legacy_fixture()
+        claim = self.active_claim(work)
+        unknown = dict(claim, work_id="LMWORK-UNKNOWN")
+        with self.assertRaisesRegex(CTL.ProgramError, "unknown work"):
+            CTL._verified_live_legacy_activity(
+                {"grandfathered_legacy_rows": [grandfather]},
+                {"living_mind_work_registry": registry},
+                [unknown], [], Path("/unused"),
+            )
+        drifted = self.reservation(grandfather)
+        drifted["source_grandfather_identity"] = {
+            **grandfather, "row_sha256": "0" * 64
+        }
+        with self.assertRaisesRegex(CTL.ProgramError, "differs from activation"):
+            CTL._verified_live_legacy_activity(
+                {"grandfathered_legacy_rows": [grandfather]},
+                {"living_mind_work_registry": registry},
+                [], [drifted], Path("/unused"),
+            )
+        duplicate = self.reservation(
+            grandfather, operation_id="operation-second"
+        )
+        with self.assertRaisesRegex(CTL.ProgramError, "multiple running"):
+            CTL._verified_live_legacy_activity(
+                {"grandfathered_legacy_rows": [grandfather]},
+                {"living_mind_work_registry": registry},
+                [], [self.reservation(grandfather), duplicate], Path("/unused"),
+            )
+
+    def test_claim_git_bus_verification_accepts_only_exact_live_binding(self) -> None:
+        registry, work, grandfather = self.legacy_fixture()
+        authority_commit = CTL.run_git("rev-parse", "HEAD")
+        authority_tree = CTL.run_git("rev-parse", "HEAD^{tree}")
+        registry_bytes = CTL.stable_json(registry).encode("utf-8")
+        session = {
+            "id": "session-live",
+            "actor": "agent-live",
+            "provider": "openai",
+            "model": "gpt-test",
+            "packet": "LM-CORE-RIG",
+            "role": "builder",
+            "mode": "write",
+            "write_scope": ["foundationctl"],
+            "branch": CTL.run_git("branch", "--show-current"),
+            "worktree": str(ROOT),
+            "base_commit": authority_commit,
+            "started_at": "2026-08-15T08:00:00Z",
+            "expires_at": "2026-08-16T08:00:00Z",
+            "status": "active",
+        }
+        context = {
+            "authority": {
+                "commit": authority_commit,
+                "tree": authority_tree,
+                "work_registry_sha256": hashlib.sha256(registry_bytes).hexdigest(),
+            },
+            "context_sha256": "c" * 64,
+            "work": work,
+            "worker_write_scope": ["foundationctl"],
+        }
+        claim = {
+            **self.active_claim(work),
+            "session_id": session["id"],
+            "actor": session["actor"],
+            "provider": session["provider"],
+            "model": session["model"],
+            "authority_commit": authority_commit,
+            "authority_tree": authority_tree,
+            "registry_sha256": context["authority"]["work_registry_sha256"],
+            "context_sha256": context["context_sha256"],
+            "started_at": "2026-08-15T09:00:00Z",
+            "expires_at": session["expires_at"],
+            "execution_id": "execution-live",
+            "idempotency_key": "claim-live-idempotency",
+        }
+        claim["id"] = CTL.canonical_work_claim_id(
+            claim["started_at"],
+            work["id"],
+            session["id"],
+            claim["execution_id"],
+            claim["idempotency_key"],
+        )
+        patches = (
+            mock.patch.object(CTL, "committed_file_bytes", return_value=registry_bytes),
+            mock.patch.object(CTL, "find_session", return_value=(Path("session"), session)),
+            mock.patch.object(
+                CTL, "verified_work_context_file",
+                return_value=(Path("context"), context),
+            ),
+            mock.patch.object(
+                CTL, "committed_packet_record",
+                return_value={"roles": {"builder": session["actor"]}},
+            ),
+            mock.patch.object(
+                CTL, "utc_now",
+                return_value=CTL.parse_time("2026-08-15T10:00:00Z"),
+            ),
+        )
+        with ExitStack() as stack:
+            for patch in patches:
+                stack.enter_context(patch)
+            CTL._verify_live_legacy_claim(Path("/unused"), claim, grandfather)
+            for field, forged in (
+                ("authority_tree", "0" * 40),
+                ("context_sha256", "d" * 64),
+                ("worker_write_scope", ["tests"]),
+                ("execution_id", "execution-forged"),
+                ("idempotency_key", "claim-forged-idempotency"),
+                ("id", "20260815T090000Z-LMWORK-LEGACY-LIVE-deadbeef"),
+            ):
+                with self.subTest(field=field):
+                    changed = dict(claim, **{field: forged})
+                    with self.assertRaises(CTL.ProgramError):
+                        CTL._verify_live_legacy_claim(
+                            Path("/unused"), changed, grandfather
+                        )
+            dead_session = dict(session, status="paused")
+            with mock.patch.object(
+                CTL, "find_session", return_value=(Path("session"), dead_session)
+            ), self.assertRaisesRegex(CTL.ProgramError, "not live"):
+                CTL._verify_live_legacy_claim(
+                    Path("/unused"), claim, grandfather
+                )
+
+    def terminal_context(
+        self,
+        *,
+        state: str = "complete",
+        verdict: str = "PASS",
+        near_miss: bool = False,
+    ) -> dict:
+        registry, work, _grandfather = self.legacy_fixture()
+        work["queue_state"] = state
+        submission = {
+            "id": "submission",
+            "kind": "decision",
+            "packet": work["packet_id"],
+            "content_sha256": "s" * 64,
+            "at": "2026-08-15T08:00:00Z",
+            "payload": {
+                "decision": "submit_living_mind_work",
+                "work_id": work["id"],
+                "queue_state": "submitted",
+                "credit": False,
+            },
+        }
+        review = {
+            "id": "review",
+            "kind": "referee",
+            "packet": work["packet_id"],
+            "content_sha256": "r" * 64,
+            "at": "2026-08-15T09:00:00Z",
+            "payload": {
+                "work_id": work["id"],
+                "question_key": work["question_key"],
+                "verdict": verdict,
+                "credit": False,
+                "submission_event_id": submission["id"],
+                "submission_event_content_sha256": submission["content_sha256"],
+                "reviewed_commit": "a" * 40,
+                "reviewed_tree": "b" * 40,
+            },
+        }
+        adjudication = {
+            "id": "adjudication",
+            "kind": "decision",
+            "packet": work["packet_id"],
+            "content_sha256": "a" * 64,
+            "at": "2026-08-15T10:00:00Z",
+            "payload": {
+                "decision": "adjudicate_living_mind_work",
+                "work_id": work["id"],
+                "queue_state": state,
+                "verdict": verdict,
+                "credit": False,
+                "review_event_id": review["id"],
+                "review_event_content_sha256": (
+                    "0" * 64 if near_miss else review["content_sha256"]
+                ),
+                "submission_event_id": submission["id"],
+                "reviewed_commit": review["payload"]["reviewed_commit"],
+                "reviewed_tree": review["payload"]["reviewed_tree"],
+            },
+        }
+        return {
+            "living_mind_work_registry": registry,
+            "events": {
+                row["id"]: row for row in (submission, review, adjudication)
+            },
+        }
+
+    def test_terminal_release_classifier_rejects_near_miss_adjudication(self) -> None:
+        self.assertTrue(CTL._legacy_terminal_release_is_exact(
+            self.WORK_ID, self.terminal_context()
+        ))
+        self.assertTrue(CTL._legacy_terminal_release_is_exact(
+            self.WORK_ID, self.terminal_context(state="blocked", verdict="FATAL")
+        ))
+        self.assertFalse(CTL._legacy_terminal_release_is_exact(
+            self.WORK_ID, self.terminal_context(near_miss=True)
+        ))
+
+    def test_verified_activity_rechecks_certificate_inside_lock(self) -> None:
+        _registry, _work, grandfather = self.legacy_fixture()
+        supplied = {"grandfathered_legacy_rows": [grandfather]}
+        moved = {"grandfathered_legacy_rows": []}
+        locked = {"value": False}
+
+        @contextmanager
+        def lock(*_args, **_kwargs):
+            locked["value"] = True
+            try:
+                yield
+            finally:
+                locked["value"] = False
+
+        def load_moved_certificate():
+            self.assertTrue(locked["value"])
+            return moved
+
+        with (
+            mock.patch.object(CTL, "coord_home", return_value=Path("/unused")),
+            mock.patch.object(CTL, "bus_lock", side_effect=lock),
+            mock.patch.object(
+                CTL, "require_living_mind_v2", side_effect=load_moved_certificate
+            ),
+            self.assertRaisesRegex(CTL.ProgramError, "activation certificate changed"),
+        ):
+            CTL.verified_live_legacy_activity(supplied)
+        self.assertFalse(locked["value"])
+
+    def test_schedule_snapshots_and_prefilters_released_live_capacity(self) -> None:
+        work_id = "lmw2-11111111111111111111111111111111"
+        projection = {
+            "work_id": work_id,
+            "display_id": "LMWORK_TEST",
+            "stage": "registered",
+            "dependencies": [],
+            "scope": {"read_paths": ["foundationctl"], "write_paths": ["foundationctl"]},
+            "scheduling": {
+                "priority": "P0",
+                "concurrency_group": "infrastructure",
+                "resource_class": "infrastructure",
+                "conflicts_with": [],
+            },
+            "next_role": "producer",
+            "next_action": "publish_candidate",
+        }
+        _registry, _work, grandfather = self.legacy_fixture()
+        grandfather = {
+            **grandfather,
+            "conflicts_with": [work_id],
+            "frozen_global_limit": 1,
+            "frozen_group_limit": 1,
+            "frozen_resource_limit": 1,
+        }
+        certificate = {"grandfathered_legacy_rows": [grandfather]}
+        context = self.terminal_context()
+        locked = {"value": False}
+        calls: list[str] = []
+
+        @contextmanager
+        def lock(*_args, **_kwargs):
+            self.assertFalse(locked["value"])
+            locked["value"] = True
+            calls.append("lock")
+            try:
+                yield
+            finally:
+                locked["value"] = False
+
+        def inside(name, value):
+            def call(*_args, **_kwargs):
+                self.assertTrue(locked["value"], name)
+                calls.append(name)
+                return value
+            return call
+
+        def build_plan(
+            projections,
+            *,
+            active_work_ids,
+            grandfathered_legacy_rows,
+            active_grandfather_ids,
+        ):
+            self.assertTrue(locked["value"])
+            calls.append("build")
+            self.assertEqual(projections, [projection])
+            self.assertEqual(active_work_ids, [])
+            # The released live row carried global/group/resource saturation,
+            # an overlapping scope, and an explicit conflict.  None may reach
+            # any scheduler occupancy path.
+            self.assertEqual(grandfathered_legacy_rows, [])
+            self.assertEqual(active_grandfather_ids, [])
+            return {
+                "schema_version": 2,
+                "work": [{"work_id": work_id, "readiness": "ready"}],
+                "grandfathered_legacy_ids": [],
+                "active_grandfathered_legacy_ids": [],
+                "inactive_grandfathered_legacy_ids": [],
+                "legacy_occupancy": {
+                    "global": 0, "by_concurrency_group": {}, "by_resource_class": {}
+                },
+                "plan_sha256": "discarded-and-recomputed",
+            }
+
+        with (
+            mock.patch.object(CTL, "coord_home", return_value=Path("/unused")),
+            mock.patch.object(CTL, "bus_lock", side_effect=lock),
+            mock.patch.object(
+                CTL, "require_living_mind_v2", side_effect=inside("certificate", certificate)
+            ),
+            mock.patch.object(
+                CTL,
+                "validated_living_mind_command_context",
+                side_effect=inside("context", context),
+            ),
+            mock.patch.object(CTL, "active_work_claims", side_effect=inside("claims", [])),
+            mock.patch.object(
+                CTL, "submitted_work_reservations", side_effect=inside("reservations", [])
+            ),
+            mock.patch.object(CTL, "v2_authority_records", side_effect=inside("objects", [])),
+            mock.patch.object(
+                CTL._WORK_OBJECTS_MODULE,
+                "project_all",
+                side_effect=inside("projections", [projection]),
+            ),
+            mock.patch.object(
+                CTL,
+                "v2_activity_projection",
+                side_effect=inside("v2_activity", {"active": [], "diagnostics": []}),
+            ),
+            mock.patch.object(
+                CTL,
+                "_verified_live_legacy_activity",
+                side_effect=inside(
+                    "legacy_activity",
+                    {"active_grandfather_ids": [self.WORK_ID], "diagnostics": []},
+                ),
+            ),
+            mock.patch.object(CTL, "build_v2_scheduler_plan", side_effect=build_plan),
+        ):
+            released = CTL.v2_schedule_projection()
+        self.assertFalse(locked["value"])
+        self.assertEqual(calls[0], "lock")
+        self.assertEqual(calls[-1], "build")
+        self.assertEqual(released["work"][0]["readiness"], "ready")
+        self.assertEqual(
+            released["compatibility"]["released_grandfather_ids"], [self.WORK_ID]
+        )
+        self.assertEqual(
+            released["compatibility"]["consulted_grandfather_ids"], [self.WORK_ID]
+        )
+        self.assertEqual(released["compatibility"]["occupying_live_grandfather_ids"], [])
 
 
 if __name__ == "__main__":
