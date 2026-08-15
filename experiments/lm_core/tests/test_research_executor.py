@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -139,11 +140,15 @@ else:
             [sys.executable, "-c", "import time; time.sleep(60)"],
             start_new_session=True,
         )
+        observed = subprocess.run(
+            ["ps", "-p", str(process.pid), "-o", "lstart="],
+            text=True, stdout=subprocess.PIPE, check=True,
+        ).stdout.strip()
         run_dir = self.coord / "research-runtime-v1" / "runs" / work_id / run_id
         executor.atomic_json(run_dir / "state.json", {
             "command_id": "SLEEP",
-            "argv0": sys.executable,
             "pid": process.pid,
+            "process_start_sha256": hashlib.sha256(observed.encode()).hexdigest(),
             "run_id": run_id,
             "stage": "running",
             "work_id": work_id,

@@ -284,6 +284,14 @@ def execute_once(
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True,
         )
         assert process.stdout is not None and process.stderr is not None
+        observed_process_start = subprocess.run(
+            ["ps", "-p", str(process.pid), "-o", "lstart="],
+            text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=False,
+        ).stdout.strip()
+        observed_process_start_sha256 = (
+            hashlib.sha256(observed_process_start.encode()).hexdigest()
+            if observed_process_start else None
+        )
         stdout_thread = threading.Thread(
             target=_drain_stream,
             args=(process.stdout, stdout_path, max_output_bytes, output_truncated, "stdout"),
@@ -299,7 +307,8 @@ def execute_once(
         try:
             atomic_json(state_path, {
                 "authority_commit": authority_commit, "branch": branch, "command_id": command_id,
-                "argv0": command["argv"][0], "pid": process.pid, "run_id": run_id,
+                "pid": process.pid, "process_start_sha256": observed_process_start_sha256,
+                "run_id": run_id,
                 "session_id": session_id,
                 "stage": "running", "started_at": started_at, "work_id": work_id,
                 "worktree": str(worktree),
@@ -450,11 +459,12 @@ def stop_execution(coord_home: Path, work_id: str, run_id: str | None, actor: st
     }
     request["request_sha256"] = hashlib.sha256(stable_json(request).encode()).hexdigest()
     process = subprocess.run(
-        ["ps", "-p", str(state["pid"]), "-o", "command="],
+        ["ps", "-p", str(state["pid"]), "-o", "lstart="],
         text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=False,
     )
-    expected = Path(state.get("argv0", "")).name
-    if process.returncode != 0 or not expected or expected not in process.stdout:
+    expected = state.get("process_start_sha256")
+    actual = hashlib.sha256(process.stdout.strip().encode()).hexdigest()
+    if process.returncode != 0 or not expected or actual != expected:
         raise ExecutionError("active run PID no longer matches its registered executable")
     atomic_json(run_dir / "stop-request.json", request, exclusive=True)
     _terminate_group(int(state["pid"]))
