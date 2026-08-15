@@ -1,0 +1,154 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "5292fd72704afc98fcecf02163022652290ad24adee78f935fa570b3b82cac19",
+    "role": "author",
+    "session_id": "20260815T095205Z-codex-retention-sensitivity-v12-author-ed87c7b5"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "engineering-grandfather-live-occupancy-only",
+      "max_rung": 0,
+      "statement": "Engineering-only correction: frozen legacy backlog remains visible, while only exact Git/bus-verified live legacy claims or running operations consume scheduler capacity or create active conflicts. This grants no scientific, experiment, result, replay, rung, or runtime credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "contract",
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "infrastructure",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMW2_GRANDFATHER_LIVE_OCCUPANCY_R2",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "experiments.lm_core.tests.test_work_objects.LegacyGrandfatherLiveIdentityTests"
+      ],
+      "command_id": "GRANDFATHER_IDENTITY_FOCUSED",
+      "cwd": ".",
+      "environment_sha256": "312fded1de003417196cef06f12eafeb39a486f09b8ecddc78a40fe15f0b0ff0"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "experiments.lm_core.tests.test_work_slots.V2GrandfatherLiveOccupancyTests"
+      ],
+      "command_id": "GRANDFATHER_SCHEDULER_FOCUSED",
+      "cwd": ".",
+      "environment_sha256": "312fded1de003417196cef06f12eafeb39a486f09b8ecddc78a40fe15f0b0ff0"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_foundationctl.py",
+        "-k",
+        "GrandfatherLiveOccupancy",
+        "-v"
+      ],
+      "command_id": "GRANDFATHER_ROUTER_FOCUSED",
+      "cwd": ".",
+      "environment_sha256": "312fded1de003417196cef06f12eafeb39a486f09b8ecddc78a40fe15f0b0ff0"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "214d74c26af1f43d686b75b171d26e4804881bb7997da7d4d0eb92725b3465f6",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "f725f452105c18d07102374b59d9608f8800d5a8",
+  "prepublication_tree": "9ecfdc3d64915c610711283d119b1342e521dee7",
+  "question": {
+    "protocol_evidence_id": "contract:04017f0c6fcffa67329e46755ae3cce014ef467f8dd9b6535d470f742a0bb1e0;malformed-work-spec:423ce60df8c53739fd4746ef09fb3f72655c3da564a4e9cb29210baf2a67876b;fatal-contract-review:2048ba75f65a01a0cfa95a3ce68e3a378f5145b51da52d8c1d905258c8a8195b",
+    "question_key": "foundation-v2-grandfather-live-occupancy-correction-replacement-v1",
+    "statement": "Can the v2 scheduler preserve every immutable unreleased activation grandfather as visible compatibility evidence while counting only exact live legacy claims or crash-left running operations that are verified against Git, the coordination bus, and that grandfather identity? Ready, paused, blocked, submitted, or other frozen backlog rows without verified live activity must consume no capacity and create no active scope conflict. Exact terminal-release evidence and foreign-unknown FORENSIC_REQUIRED behavior must remain unchanged; ambiguity fails closed. This fresh generation-zero replacement preserves malformed WorkSpec 423ce60df8c53739fd4746ef09fb3f72655c3da564a4e9cb29210baf2a67876b and FATAL contract Review 2048ba75f65a01a0cfa95a3ce68e3a378f5145b51da52d8c1d905258c8a8195b as documentary defect evidence only, not as a dependency or terminal authority. It binds contract SHA-256 04017f0c6fcffa67329e46755ae3cce014ef467f8dd9b6535d470f742a0bb1e0 (15013 bytes), requires focused receipts at experiments/lm_core/reconciliation/v2_receipts/lmw2-4dece64a518d840929a25cd87e326cf6/{GRANDFATHER_IDENTITY_FOCUSED.json,GRANDFATHER_ROUTER_FOCUSED.json,GRANDFATHER_SCHEDULER_FOCUSED.json}, permits no full CI until a later final forensic Candidate, and grants no scientific or rung credit."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "contract_reviewer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "contract_reviewer"
+      },
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "decision_maker",
+        "right_role": "author"
+      },
+      {
+        "left_role": "decision_maker",
+        "right_role": "producer"
+      },
+      {
+        "left_role": "decision_maker",
+        "right_role": "contract_reviewer"
+      },
+      {
+        "left_role": "decision_maker",
+        "right_role": "software_reviewer"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/command_center/work_slots.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4dece64a518d840929a25cd87e326cf6",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "experiments/lm_core/tests/test_work_slots.py",
+      "foundationctl",
+      "program/living_mind/work_activation.schema.json",
+      "program/living_mind/work_spec.schema.json",
+      "tests/test_foundationctl.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/command_center/work_slots.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4dece64a518d840929a25cd87e326cf6",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "experiments/lm_core/tests/test_work_slots.py",
+      "foundationctl",
+      "tests/test_foundationctl.py"
+    ]
+  },
+  "work_id": "lmw2-4dece64a518d840929a25cd87e326cf6"
+}
