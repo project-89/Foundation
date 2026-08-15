@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Thin entry point for the bounded research coordinator."""
+
+from experiments.lm_core.command_center.research_runtime import main
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

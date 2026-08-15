@@ -1,0 +1,451 @@
+#!/usr/bin/env python3
+"""Minimum viable research coordinator layered over ``foundationctl``.
+
+This module intentionally does not replace Living Mind authority.  It filters the
+existing deterministic schedule, provides an append-only operational withdrawal
+switch, and exposes a small review budget for autonomous coordinators.  Scientific
+records and terminal Decisions remain Foundation objects.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from typing import Any, Iterable
+
+
+REVIEW_LIMIT_PER_KIND = 2
+AUTO_CANDIDATE_LIMIT = 3
+WORK_ID_RE = re.compile(r"^(?:lmw2-[0-9a-f]{32}|LMWORK-[0-9]{4})$")
+REVIEW_KINDS = ("contract", "prereg", "software", "result")
+WITHDRAWAL_STATES = ("active", "withdrawn")
+
+
+class ResearchRuntimeError(RuntimeError):
+    """A bounded coordinator operation could not be completed safely."""
+
+
+def stable_json(value: Any) -> str:
+    return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def utc_now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _run(argv: list[str], *, cwd: Path) -> str:
+    completed = subprocess.run(
+        argv,
+        cwd=cwd,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if completed.returncode != 0:
+        detail = completed.stderr.strip() or completed.stdout.strip() or "no output"
+        raise ResearchRuntimeError(
+            f"command failed ({completed.returncode}): {' '.join(argv)}: {detail}"
+        )
+    return completed.stdout
+
+
+def git_value(repo_root: Path, *args: str) -> str:
+    return _run(["git", *args], cwd=repo_root).strip()
+
+
+def default_coord_home(repo_root: Path) -> Path:
+    override = os.environ.get("FOUNDATION_COORD_HOME")
+    if override:
+        return Path(override).resolve()
+    common = Path(git_value(repo_root, "rev-parse", "--git-common-dir"))
+    if not common.is_absolute():
+        common = (repo_root / common).resolve()
+    return common / "foundation-coordination-v1"
+
+
+def foundationctl_path(repo_root: Path) -> Path:
+    override = os.environ.get("FOUNDATIONCTL")
+    return Path(override).resolve() if override else repo_root / "foundationctl"
+
+
+def foundation_json(repo_root: Path, *args: str) -> dict[str, Any]:
+    raw = _run([str(foundationctl_path(repo_root)), *args], cwd=repo_root)
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ResearchRuntimeError(f"foundationctl returned invalid JSON: {exc}") from exc
+    if not isinstance(value, dict):
+        raise ResearchRuntimeError("foundationctl JSON result must be an object")
+    return value
+
+
+def validate_work_id(work_id: str) -> str:
+    if not WORK_ID_RE.fullmatch(work_id):
+        raise ResearchRuntimeError(f"invalid work id: {work_id}")
+    return work_id
+
+
+def _review_files(repo_root: Path, work_id: str) -> Iterable[Path]:
+    if work_id.startswith("lmw2-"):
+        root = repo_root / "program" / "living_mind" / "work_objects" / work_id / "review"
+        if root.is_dir():
+            yield from sorted(root.glob("*.json"))
+
+
+def review_budget(repo_root: Path, work_id: str) -> dict[str, Any]:
+    validate_work_id(work_id)
+    counts = {kind: 0 for kind in REVIEW_KINDS}
+    verdicts = {kind: [] for kind in REVIEW_KINDS}
+    malformed: list[str] = []
+    for path in _review_files(repo_root, work_id):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            malformed.append(str(path.relative_to(repo_root)))
+            continue
+        kind = record.get("review_kind")
+        if kind not in counts or record.get("work_id") != work_id:
+            malformed.append(str(path.relative_to(repo_root)))
+            continue
+        counts[kind] += 1
+        verdicts[kind].append(record.get("verdict"))
+    kinds = {
+        kind: {
+            "used": counts[kind],
+            "remaining": max(0, REVIEW_LIMIT_PER_KIND - counts[kind]),
+            "allowed": counts[kind] < REVIEW_LIMIT_PER_KIND,
+            "verdicts": verdicts[kind],
+        }
+        for kind in REVIEW_KINDS
+    }
+    return {
+        "work_id": work_id,
+        "limit_per_kind": REVIEW_LIMIT_PER_KIND,
+        "kinds": kinds,
+        "malformed_records": malformed,
+    }
+
+
+def _runtime_root(coord_home: Path) -> Path:
+    return coord_home / "research-runtime-v1"
+
+
+def _event_dir(coord_home: Path, work_id: str) -> Path:
+    return _runtime_root(coord_home) / "work_state" / validate_work_id(work_id)
+
+
+def append_work_state(
+    repo_root: Path,
+    coord_home: Path,
+    *,
+    work_id: str,
+    state: str,
+    reason: str,
+    actor: str,
+) -> dict[str, Any]:
+    validate_work_id(work_id)
+    if state not in WITHDRAWAL_STATES:
+        raise ResearchRuntimeError(f"invalid operational state: {state}")
+    if not reason.strip():
+        raise ResearchRuntimeError("reason must not be empty")
+    if not actor.strip() or len(actor) > 128:
+        raise ResearchRuntimeError("actor must contain 1-128 characters")
+
+    # The work must exist in the authoritative control plane before an overlay is made.
+    foundation_json(repo_root, "lm-work-show", "--work", work_id, "--json")
+    created_at = utc_now()
+    core = {
+        "actor": actor,
+        "authority_commit": git_value(repo_root, "rev-parse", "HEAD"),
+        "authority_tree": git_value(repo_root, "rev-parse", "HEAD^{tree}"),
+        "created_at": created_at,
+        "reason": reason.strip(),
+        "schema_version": 1,
+        "state": state,
+        "work_id": work_id,
+    }
+    digest = hashlib.sha256(stable_json(core).encode("utf-8")).hexdigest()
+    record = {**core, "event_sha256": digest}
+    timestamp = created_at.replace("-", "").replace(":", "").replace(".", "")
+    directory = _event_dir(coord_home, work_id)
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    path = directory / f"{timestamp}-{digest[:16]}.json"
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    except FileExistsError as exc:
+        raise ResearchRuntimeError(f"operational event already exists: {path}") from exc
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        handle.write(stable_json(record))
+        handle.flush()
+        os.fsync(handle.fileno())
+    return {**record, "path": str(path)}
+
+
+def latest_work_state(coord_home: Path, work_id: str) -> dict[str, Any] | None:
+    directory = _event_dir(coord_home, work_id)
+    if not directory.is_dir():
+        return None
+    valid: list[tuple[str, dict[str, Any]]] = []
+    for path in sorted(directory.glob("*.json")):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+            digest = record.pop("event_sha256")
+            actual = hashlib.sha256(stable_json(record).encode("utf-8")).hexdigest()
+            record["event_sha256"] = digest
+            if digest != actual or record.get("work_id") != work_id:
+                continue
+            if record.get("state") not in WITHDRAWAL_STATES:
+                continue
+            valid.append((record.get("created_at", ""), {**record, "path": str(path)}))
+        except (OSError, json.JSONDecodeError, KeyError, TypeError):
+            continue
+    return max(valid, key=lambda pair: (pair[0], pair[1]["event_sha256"]))[1] if valid else None
+
+
+def all_latest_states(coord_home: Path) -> list[dict[str, Any]]:
+    root = _runtime_root(coord_home) / "work_state"
+    if not root.is_dir():
+        return []
+    states = []
+    for path in sorted(root.iterdir()):
+        if path.is_dir() and WORK_ID_RE.fullmatch(path.name):
+            state = latest_work_state(coord_home, path.name)
+            if state:
+                states.append(state)
+    return states
+
+
+def _candidate_id(candidate: dict[str, Any]) -> str | None:
+    value = candidate.get("work_id", candidate.get("id"))
+    return value if isinstance(value, str) else None
+
+
+def bounded_plan(
+    raw_plan: dict[str, Any],
+    *,
+    repo_root: Path,
+    coord_home: Path,
+    selected_work: str | None,
+    automatic: bool,
+    auto_limit: int,
+    acknowledge_grandfather: bool = False,
+) -> dict[str, Any]:
+    if selected_work and automatic:
+        raise ResearchRuntimeError("--work and --auto are mutually exclusive")
+    original = raw_plan.get("launch_candidates")
+    if not isinstance(original, list):
+        raise ResearchRuntimeError("scheduler result has no launch_candidates array")
+
+    available: list[dict[str, Any]] = []
+    suppressed: list[dict[str, Any]] = []
+    budgets: dict[str, Any] = {}
+    for candidate in original:
+        if not isinstance(candidate, dict) or not _candidate_id(candidate):
+            suppressed.append({"reason": "malformed_candidate", "candidate": candidate})
+            continue
+        work_id = _candidate_id(candidate)
+        assert work_id is not None
+        state = latest_work_state(coord_home, work_id)
+        budget = review_budget(repo_root, work_id)
+        budgets[work_id] = budget
+        if state and state["state"] == "withdrawn":
+            suppressed.append({"work_id": work_id, "reason": "operationally_withdrawn"})
+            continue
+        if budget["malformed_records"]:
+            suppressed.append({"work_id": work_id, "reason": "malformed_review_record"})
+            continue
+        available.append(candidate)
+
+    operator_override: dict[str, Any] | None = None
+    if selected_work:
+        validate_work_id(selected_work)
+        chosen = [row for row in available if _candidate_id(row) == selected_work]
+        if not chosen and acknowledge_grandfather:
+            work_rows = raw_plan.get("work", [])
+            row = next(
+                (
+                    item for item in work_rows
+                    if isinstance(item, dict) and item.get("work_id") == selected_work
+                ),
+                None,
+            )
+            state = latest_work_state(coord_home, selected_work)
+            reasons = row.get("readiness_reasons", []) if row else []
+            safe_narrow_override = bool(
+                row
+                and reasons == ["intersects_frozen_grandfather"]
+                and not row.get("active_conflict_ids")
+                and not row.get("incomplete_dependency_ids")
+                and (not state or state.get("state") != "withdrawn")
+            )
+            if safe_narrow_override:
+                chosen = [dict(row)]
+                operator_override = {
+                    "acknowledged_reason": "intersects_frozen_grandfather",
+                    "scope": "explicit_single_work_only",
+                    "work_id": selected_work,
+                }
+        if not chosen:
+            reason = next(
+                (row["reason"] for row in suppressed if row.get("work_id") == selected_work),
+                "not_ready_in_foundation_schedule",
+            )
+            raise ResearchRuntimeError(f"work {selected_work} is not dispatchable: {reason}")
+        launch = chosen
+        mode = "explicit"
+    elif automatic:
+        if auto_limit < 1 or auto_limit > 16:
+            raise ResearchRuntimeError("--max-auto must be between 1 and 16")
+        launch = available[:auto_limit]
+        mode = "automatic_opt_in"
+    else:
+        launch = []
+        mode = "explicit_required"
+
+    result = dict(raw_plan)
+    result.update(
+        {
+            "available_candidates": available,
+            "dispatch_mode": mode,
+            "launch_candidates": launch,
+            "review_budgets": budgets,
+            "suppressed_candidates": suppressed,
+        }
+    )
+    if operator_override:
+        result["operator_override"] = operator_override
+    return result
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="researchctl",
+        description="Bounded operational coordinator over Foundation authority",
+    )
+    parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=Path(os.environ.get("FOUNDATION_REPO_ROOT", Path.cwd())),
+        help=argparse.SUPPRESS,
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    plan = sub.add_parser("plan", help="show an explicit or opt-in automatic schedule")
+    group = plan.add_mutually_exclusive_group()
+    group.add_argument("--work", help="select exactly one ready work item")
+    group.add_argument("--auto", action="store_true", help="opt in to bounded automatic selection")
+    plan.add_argument("--max-auto", type=int, default=AUTO_CANDIDATE_LIMIT)
+    plan.add_argument(
+        "--acknowledge-grandfather",
+        action="store_true",
+        help=(
+            "for one explicit --work only, acknowledge a frozen-grandfather-only block; "
+            "never overrides active conflicts or dependencies"
+        ),
+    )
+    plan.add_argument("--json", action="store_true")
+
+    budget = sub.add_parser("review-budget", help="show or test the two-review budget")
+    budget.add_argument("--work", required=True)
+    budget.add_argument("--kind", choices=REVIEW_KINDS)
+    budget.add_argument("--check", action="store_true", help="exit 42 when no review remains")
+    budget.add_argument("--json", action="store_true")
+
+    for name, state, help_text in (
+        ("withdraw", "withdrawn", "operationally suppress work before a Candidate exists"),
+        ("resume", "active", "resume operationally withdrawn work"),
+    ):
+        command = sub.add_parser(name, help=help_text)
+        command.set_defaults(target_state=state)
+        command.add_argument("--work", required=True)
+        command.add_argument("--reason", required=True)
+        command.add_argument("--actor", required=True)
+        command.add_argument("--json", action="store_true")
+
+    status = sub.add_parser("status", help="list operational withdrawal state")
+    status.add_argument("--work")
+    status.add_argument("--json", action="store_true")
+    return parser
+
+
+def _print(value: Any, as_json: bool) -> None:
+    if as_json:
+        print(stable_json(value), end="")
+    elif isinstance(value, dict):
+        print(" ".join(f"{key}={value[key]}" for key in sorted(value) if key != "path"))
+        if value.get("path"):
+            print(f"path={value['path']}")
+    else:
+        print(value)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    repo_root = args.repo_root.resolve()
+    coord_home = default_coord_home(repo_root)
+    try:
+        if args.command == "plan":
+            raw = foundation_json(repo_root, "lm-schedule", "--json")
+            plan = bounded_plan(
+                raw,
+                repo_root=repo_root,
+                coord_home=coord_home,
+                selected_work=args.work,
+                automatic=args.auto,
+                auto_limit=args.max_auto,
+                acknowledge_grandfather=args.acknowledge_grandfather,
+            )
+            if args.json:
+                _print(plan, True)
+            else:
+                print(f"dispatch_mode={plan['dispatch_mode']}")
+                for candidate in plan["launch_candidates"]:
+                    print(f"launch {_candidate_id(candidate)}")
+                if not plan["launch_candidates"]:
+                    print("no work selected; use --work ID or explicitly opt in with --auto")
+            return 0
+        if args.command == "review-budget":
+            value = review_budget(repo_root, args.work)
+            if args.kind:
+                value = {"work_id": args.work, "kind": args.kind, **value["kinds"][args.kind]}
+            _print(value, args.json)
+            if args.check:
+                if not args.kind:
+                    raise ResearchRuntimeError("--check requires --kind")
+                return 0 if value["allowed"] else 42
+            return 0
+        if args.command in {"withdraw", "resume"}:
+            value = append_work_state(
+                repo_root,
+                coord_home,
+                work_id=args.work,
+                state=args.target_state,
+                reason=args.reason,
+                actor=args.actor,
+            )
+            _print(value, args.json)
+            return 0
+        if args.command == "status":
+            if args.work:
+                validate_work_id(args.work)
+                value: Any = latest_work_state(coord_home, args.work)
+            else:
+                value = all_latest_states(coord_home)
+            _print(value if value is not None else {}, args.json)
+            return 0
+        raise ResearchRuntimeError(f"unknown command: {args.command}")
+    except ResearchRuntimeError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
