@@ -1,0 +1,28 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-15T14:31:54.169204Z",
+  "branch": "codex/epoch1-bootstrap-r9-publish-2026-08-15",
+  "commit": "1b15969a4f98913ddb210423f0c288f1f3500aaf",
+  "content_sha256": "a853a016843b508b46e07096282e7cf737193f4abee34bd24119044fabf3faaa",
+  "id": "20260815T143154Z-LM-CORE-RIG-handoff-a853a016843b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/living_mind/work_objects/lmw2-c489904d5dd07b62b084d03fb9626785/"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Independent producer may claim lmw2-c489904d5dd07b62b084d03fb9626785 only after this publication commit is reviewed and available on its authority branch."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260815T142918Z-codex-retention-sensitivity-v12-author-3d37a1f5",
+    "status": "complete",
+    "summary": "Lawfully rebound and published the independently PASS R9 epoch-1 bootstrap compiler WorkSpec only; no compiler implementation or exact command execution.",
+    "validation": [
+      "foundationctl lm-work-object-publish returned published_or_identical for object 00016452f1fe5bd9c4a26e159d58df0b58f8794efcca48ca0ca815e9a4e3457a; prepublication validate_record/validate_proposed_object PASS on exact main 1b15969/tree cfd77340."
+    ]
+  },
+  "schema_version": 1
+}

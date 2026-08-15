@@ -1,0 +1,166 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "4ab9e567ffa7f09886718436c9d5d66b7928beda3bff093a63bef8ef2458d86b",
+    "role": "author",
+    "session_id": "20260815T142918Z-codex-retention-sensitivity-v12-author-3d37a1f5"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "engineering-epoch1-bootstrap-compiler-r9-inert-only",
+      "max_rung": 0,
+      "statement": "Inert engineering compiler component only; no launcher/invocation/activation/main/promotion/experiment/theorem/runtime/replay/rung/scientific credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "authority-epoch-bootstrap-compiler-r9",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMWORK-EPOCH1-COMPILER-R9-001",
+  "exact_commands": [
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-I",
+        "-S",
+        "-B",
+        "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/test_epoch1_bootstrap_compiler.py",
+        "--suite",
+        "static"
+      ],
+      "command_id": "EPOCH1_COMPILER_STATIC_R9",
+      "cwd": ".",
+      "environment_sha256": "c6882360888717d81ad37e362e2e7cc63121c64ee3c7891f38dbe3266037db36"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-I",
+        "-S",
+        "-B",
+        "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/test_epoch1_bootstrap_compiler.py",
+        "--suite",
+        "contract"
+      ],
+      "command_id": "EPOCH1_COMPILER_CONTRACT_R9",
+      "cwd": ".",
+      "environment_sha256": "c6882360888717d81ad37e362e2e7cc63121c64ee3c7891f38dbe3266037db36"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "-I",
+        "-S",
+        "-B",
+        "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/test_epoch1_bootstrap_compiler.py",
+        "--suite",
+        "hostile"
+      ],
+      "command_id": "EPOCH1_COMPILER_HOSTILE_R9",
+      "cwd": ".",
+      "environment_sha256": "c6882360888717d81ad37e362e2e7cc63121c64ee3c7891f38dbe3266037db36"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "00016452f1fe5bd9c4a26e159d58df0b58f8794efcca48ca0ca815e9a4e3457a",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "1b15969a4f98913ddb210423f0c288f1f3500aaf",
+  "prepublication_tree": "cfd77340c8382013419a8937c85425dc27a3c086",
+  "question": {
+    "protocol_evidence_id": "packet-file:9c8a7d39e016a31a000098f8f741b07dfe37b384119bf32b93f61f1d8e3707cd;packet-object:e860ed98e158b7200c75c11e6e66da45404e7ceeb4966a53b384229dbf5e59d7",
+    "question_key": "foundation-v2-epoch1-bootstrap-compiler-r9-inert-build",
+    "statement": "Can we build and hostile-test an inert, unbound epoch-1 bootstrap compiler API under exact R9 packet file 9c8a7d39e016a31a000098f8f741b07dfe37b384119bf32b93f61f1d8e3707cd? R9 restores historical EB-J01..J17 and EB-N01/N02 meanings exactly, allocates new EB-N03..N12 only for new boundaries, adds phase-specific recordless early-failure receipts, and binds the exact S all-ref census (310 ref OIDs, 20116 objects, 1718874 bytes) below finite 32768-object/4194304-byte caps. It preserves acyclic deterministic no-replace custody, complete protocol-build authority, type-preserving bidirectional Git transfer, literal K/C identities, and no-main invariants. The predecessor does not machine-enforce green receipts: exactly three truthful inventory-bound passed=true/nonzero-free/nontruncated/nontimed-out receipts and a causally independent software PASS are mandatory; any failed, missing, stale, truncated, timed-out, signaled, nonzero, uncross-linked or ambiguous receipt requires software FATAL and forbids complete Decision/integration. Run the three commands once in order via Foundation control in a fresh registered producer worktree and stop at first failure. No repair/rerun, broad CI, Mathlib, launcher, invocation, activation, main update, experiment, runtime, replay, rung or scientific credit."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "author",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "integrator",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "integrator",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/__init__.py",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_build_contract.json",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_compiler.py",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_hostile_acceptance.md",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_hostile_fixtures.json",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_packet.json",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_protocol.schema.json",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/sealed_git_template/README",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/sealed_hooks/README",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/test_epoch1_bootstrap_compiler.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c489904d5dd07b62b084d03fb9626785",
+      "foundationctl",
+      "program/living_mind/candidate.schema.json",
+      "program/living_mind/decision.schema.json",
+      "program/living_mind/review.schema.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_activation.schema.json",
+      "program/living_mind/work_spec.schema.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/__init__.py",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_build_contract.json",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_compiler.py",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_hostile_acceptance.md",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_hostile_fixtures.json",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_packet.json",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/epoch1_bootstrap_protocol.schema.json",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/sealed_git_template/README",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/sealed_hooks/README",
+      "experiments/lm_core/reconciliation/authority_epoch_bootstrap_v9/test_epoch1_bootstrap_compiler.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c489904d5dd07b62b084d03fb9626785"
+    ]
+  },
+  "work_id": "lmw2-c489904d5dd07b62b084d03fb9626785"
+}
