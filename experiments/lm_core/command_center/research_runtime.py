@@ -302,6 +302,12 @@ def _apply_capacity_limits(
         for work_id in raw_plan.get("active_work_ids", [])
         if isinstance(work_id, str)
     }
+    missing_active = sorted(active_ids - set(rows))
+    if missing_active:
+        raise ResearchRuntimeError(
+            "active schedule occupancy lacks capacity metadata: "
+            + ", ".join(missing_active)
+        )
     groups: dict[str, int] = {}
     resources: dict[str, int] = {}
     global_used = 0

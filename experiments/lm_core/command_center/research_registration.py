@@ -148,6 +148,11 @@ def compile_work_spec(
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     work_id, manifest_raw = manifest_identity(manifest)
     experiment_type = manifest["experiment_type"]
+    resource_class = manifest["scheduling"]["resource_class"]
+    if (experiment_type == "formal") != (resource_class == "formalization"):
+        raise RegistrationError(
+            "formal experiment_type and formalization resource_class must be selected together"
+        )
     config = TYPE_CONFIG[experiment_type]
     receipt_root = f"experiments/lm_core/reconciliation/v2_receipts/{work_id}"
     manifest_path = str(MANIFEST_ROOT / f"{work_id}.json")

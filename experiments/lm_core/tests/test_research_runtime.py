@@ -119,6 +119,26 @@ class ResearchRuntimeTests(unittest.TestCase):
             research_executor.safe_environment_profile(formal=True)["sha256"],
         )
 
+        for experiment_type, resource_class in (
+            ("formal", "experiment_light"),
+            ("toy", "formalization"),
+        ):
+            malformed = dict(manifest)
+            malformed["experiment_type"] = experiment_type
+            malformed["scheduling"] = dict(manifest["scheduling"])
+            malformed["scheduling"]["resource_class"] = resource_class
+            with self.assertRaisesRegex(
+                registration.RegistrationError, "must be selected together"
+            ):
+                registration.compile_work_spec(
+                    malformed,
+                    repo_root=PROJECT_ROOT,
+                    authority_commit="e" * 40,
+                    authority_tree="f" * 40,
+                    actor="author",
+                    session_id="session",
+                )
+
     def add_review(self, work_id: str, digest: str, kind: str, verdict: str) -> None:
         path = self.root / "program/living_mind/work_objects" / work_id / "review" / f"{digest}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -208,6 +228,20 @@ class ResearchRuntimeTests(unittest.TestCase):
         )
         self.assertEqual(rowless["launch_candidates"], [])
         self.assertEqual(rowless["suppressed_candidates"][0]["reason"], "missing_capacity_metadata")
+
+        with self.assertRaisesRegex(runtime.ResearchRuntimeError, "active schedule occupancy"):
+            runtime.bounded_plan(
+                {
+                    "active_work_ids": ["lmw2-" + "e" * 32],
+                    "launch_candidates": [{"work_id": ids[4]}],
+                    "work": [rows[4]],
+                },
+                repo_root=self.root,
+                coord_home=self.coord,
+                selected_work=None,
+                automatic=True,
+                auto_limit=8,
+            )
 
     def test_grandfather_acknowledgement_cannot_bypass_capacity(self) -> None:
         registry = self.root / "program/living_mind/work_registry.json"
