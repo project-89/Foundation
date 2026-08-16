@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-16T05:02:38.736076Z",
+  "branch": "codex/run-928ced40-20260816t050042z-65bfaace",
+  "commit": "9659553428dbf078f3054b7d9e4c7f9ecbbeceaa",
+  "content_sha256": "475848e0391b0b982377cc843663b52db66c4163d5edaa832290d5f72e5c865b",
+  "id": "20260816T050238Z-LM-CORE-RIG-handoff-475848e0391b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-formal-addressed-bank-builder-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260816T050158Z-codex-retention-builder-v1-4-4724e467",
+    "status": "complete",
+    "summary": "researchctl run 20260816T050042Z-928ced40-check-addressed-bank-exa-65bfaace: passed",
+    "validation": [
+      "command=CHECK_ADDRESSED_BANK_EXACT"
+    ]
+  },
+  "schema_version": 1
+}
