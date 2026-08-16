@@ -1,0 +1,41 @@
+{
+  "claim": {
+    "claim_id": "n2-steer-kint-03-development-observation",
+    "max_rung": 0,
+    "statement": "This development run reports the preregistered K_int=0.3 steering panel without promoting it beyond toy evidence."
+  },
+  "command": {
+    "argv": [
+      "bash",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/n2_strict_minima/steer_integration.py",
+      "--run",
+      "--kint",
+      "0.3"
+    ],
+    "command_id": "RUN_N2_STEER_KINT_03",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N2_STEER_KINT_03_001",
+  "experiment_type": "toy",
+  "protocol_evidence_id": "STEER_INTEGRATION_PREREG_2026-07-17",
+  "question": "At the preregistered secondary coupling K_int=0.3, does the content-addressed write pulse steer the two-ring substrate between certified decoder-distinct basins under the frozen development protocol?",
+  "question_key": "n2-steer-kint-03-v1",
+  "read_paths": [
+    "docs/STEER_INTEGRATION_PREREG_2026-07-17.md",
+    "experiments/ep_kuramoto",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/n2_strict_minima"
+  ],
+  "scheduling": {
+    "concurrency_group": "n2-static-steer",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  },
+  "schema_version": 1,
+  "write_paths": [
+    "experiments/n2_strict_minima/steer_integration_results_K0.3.json"
+  ]
+}
