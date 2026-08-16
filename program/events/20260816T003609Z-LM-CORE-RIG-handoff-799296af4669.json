@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-16T00:36:09.937671Z",
+  "branch": "codex/register-269e5212-97e683d9",
+  "commit": "afeb8b814098e344fc7e3f2e2edd471a86c557f6",
+  "content_sha256": "799296af46697737c485d7856f5599151c00bf2c6c9c9828f09ac957394c3737",
+  "id": "20260816T003609Z-LM-CORE-RIG-handoff-799296af4669",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-7a2145f25151b2f3a9620da4269e5212"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260816T003606Z-codex-retention-sensitivity-v12-author-1fbbe788",
+    "status": "complete",
+    "summary": "Registered bounded research manifest FABLE_TWO_SLOT_LANE_B_V3_001 (lmw2-7a2145f25151b2f3a9620da4269e5212).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
