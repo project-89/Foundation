@@ -1,0 +1,100 @@
+{
+  "environment_sha256": "42afa08fb7422a43966cd0904a6a238b74f188c7a4de7dfb79f6010865bc61be",
+  "mismatch_status": "INVALID-ENVIRONMENT",
+  "name": "fable-lane-b-v3",
+  "receipt_environment": [
+    {
+      "name": "FLOAT_MODEL",
+      "value_sha256": "148e4d97746fdf24d6c2352ac3ea31b5773c6a6b0311a5b1dba4e1b50fd2e3c5"
+    },
+    {
+      "name": "LANG",
+      "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+    },
+    {
+      "name": "LC_ALL",
+      "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+    },
+    {
+      "name": "NUMPY_VERSION",
+      "value_sha256": "e3b853e667eb0a54c5f989533325a17cc9c0be73e57323df8c2fafc2f14c41b0"
+    },
+    {
+      "name": "PYTHONHASHSEED",
+      "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "name": "PYTHONNOUSERSITE",
+      "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "name": "PYTHON_IMPLEMENTATION",
+      "value_sha256": "fa83ae42dd320e3e4fdb4e154b3fd7fa1b3b581a5ea7e45665e3e74fda3b2e21"
+    },
+    {
+      "name": "PYTHON_VERSION",
+      "value_sha256": "7dbbeddd47a9db78a8cce943c58729917ec729a840580c7fe60eb8eab714aa8b"
+    },
+    {
+      "name": "RNG",
+      "value_sha256": "20e144113122b6cfb55e762adbcbcee7297e5e95ab55bef5ecd5465f55333669"
+    },
+    {
+      "name": "TZ",
+      "value_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
+    }
+  ],
+  "required": [
+    {
+      "name": "FLOAT_MODEL",
+      "required_value": "IEEE-754 binary64",
+      "value_sha256": "148e4d97746fdf24d6c2352ac3ea31b5773c6a6b0311a5b1dba4e1b50fd2e3c5"
+    },
+    {
+      "name": "LANG",
+      "required_value": "C",
+      "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+    },
+    {
+      "name": "LC_ALL",
+      "required_value": "C",
+      "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+    },
+    {
+      "name": "NUMPY_VERSION",
+      "required_value": "2.2.6",
+      "value_sha256": "e3b853e667eb0a54c5f989533325a17cc9c0be73e57323df8c2fafc2f14c41b0"
+    },
+    {
+      "name": "PYTHONHASHSEED",
+      "required_value": "0",
+      "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "name": "PYTHONNOUSERSITE",
+      "required_value": "1",
+      "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "name": "PYTHON_IMPLEMENTATION",
+      "required_value": "CPython",
+      "value_sha256": "fa83ae42dd320e3e4fdb4e154b3fd7fa1b3b581a5ea7e45665e3e74fda3b2e21"
+    },
+    {
+      "name": "PYTHON_VERSION",
+      "required_value": "3.12.11",
+      "value_sha256": "7dbbeddd47a9db78a8cce943c58729917ec729a840580c7fe60eb8eab714aa8b"
+    },
+    {
+      "name": "RNG",
+      "required_value": "numpy.random.Generator(PCG64)",
+      "value_sha256": "20e144113122b6cfb55e762adbcbcee7297e5e95ab55bef5ecd5465f55333669"
+    },
+    {
+      "name": "TZ",
+      "required_value": "UTC",
+      "value_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
+    }
+  ],
+  "schema": "foundation-v2-candidate-environment-v1"
+}

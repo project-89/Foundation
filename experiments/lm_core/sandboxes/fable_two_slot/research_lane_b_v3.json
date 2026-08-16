@@ -1,0 +1,40 @@
+{
+  "claim": {
+    "claim_id": "fable-two-slot-successor-development-observation",
+    "max_rung": 0,
+    "statement": "The frozen small-lattice cohort reports two-slot successor fidelity and matched controls without claiming N2 revival, certified EP, or runtime integration."
+  },
+  "command": {
+    "argv": [
+      "bash",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/sandboxes/fable_two_slot/run.py",
+      "--config",
+      "experiments/lm_core/sandboxes/fable_two_slot/lane_b_config_v3.json",
+      "--out-dir",
+      "experiments/lm_core/sandboxes/fable_two_slot/artifacts/lane_b_v3"
+    ],
+    "command_id": "RUN_FABLE_TWO_SLOT_LANE_B_V3",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "FABLE_TWO_SLOT_LANE_B_V3_001",
+  "experiment_type": "toy",
+  "protocol_evidence_id": "COHERENCE_LATTICE_FABLE_SUCCESSOR_LANE_B_CONFIG_V3",
+  "question": "Under the frozen toy protocol, does the symmetric two-slot association recover forward and reverse successor mappings while failing the preregistered scramble, live-live, slot-swap, no-learning, and random controls?",
+  "question_key": "fable-two-slot-lane-b-v3",
+  "read_paths": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/sandboxes/fable_two_slot"
+  ],
+  "scheduling": {
+    "concurrency_group": "fable-two-slot",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 1,
+  "write_paths": [
+    "experiments/lm_core/sandboxes/fable_two_slot/artifacts/lane_b_v3"
+  ]
+}

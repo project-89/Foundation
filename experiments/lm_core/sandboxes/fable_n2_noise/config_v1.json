@@ -1,0 +1,33 @@
+{
+  "schema": "foundation-fable-n2-noise-config-v1",
+  "name": "N2 learned-sequence noise robustness toy",
+  "claim_ceiling": "rung_0_toy",
+  "arms": ["forward", "reverse", "scrambled"],
+  "train_seeds": [7, 17, 27],
+  "holdout_seeds": [107, 117, 127],
+  "noise_grid": {
+    "cue_sigma": [0.0, 0.15, 0.35, 0.7],
+    "dynamics_sigma": [0.0, 0.02, 0.06, 0.15]
+  },
+  "model": {
+    "nodes_per_slot": 10,
+    "gain": 6.0,
+    "dt": 0.05,
+    "cue_strength": 6.0,
+    "relax_steps": 500,
+    "block_gains": [1.0, 0.3, 1.5],
+    "learning_rate": 0.05,
+    "laps": 8
+  },
+  "environment": {
+    "python": "3.12.11",
+    "numpy": "2.2.6"
+  },
+  "preregistered_analysis": {
+    "primary_readout": "successor fidelity by arm and noise-grid cell",
+    "negative_control": "scrambled teaching is scored against the forward map",
+    "degradation_readout": "raw grid, adjacent-increase count, mean grid fidelity, terminal fidelity, and conservative worst-so-far envelope",
+    "no_posthoc_relabeling": true
+  },
+  "interpretation": "Rung-0 toy evidence only: this probes a symmetric two-slot learned association under noise. It does not establish the full lattice mechanism, a Lean theorem, scaling, or biological adequacy."
+}

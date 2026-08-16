@@ -1,0 +1,206 @@
+{
+  "schema": "fable-successor-lane-b-config-v3",
+  "standing_label": "DEV-TIER / exploratory / not preregistered / no Foundation, N2, rung, or runtime credit",
+  "name": "two-slot symmetric successor memory replication",
+  "not_n2_revival": true,
+  "ep_inspired_not_certified": true,
+  "claim": "High fidelity validates only symmetric association given supplied temporal, slot, cue, teacher, readout, and actuation wires.",
+  "pilot_informed_confirmatory_replication": true,
+  "provenance": {
+    "all_fields_selected_after_pilot_exposure": true,
+    "pilot_informed_sections": [
+      "/state_space", "/n1", "/n2", "/supplied_direction", "/learning",
+      "/teaching", "/evaluation", "/wire_operations", "/arm_manifest",
+      "/null_semantics", "/comparison_manifest", "/non_holm_gates",
+      "/statistics", "/status_logic"
+    ],
+    "novel_guardrail_sections": ["/seed_schedule", "/execution", "/ownership"],
+    "custody_sections": ["/source", "/environment", "/pilot_exclusions"],
+    "rule": "This declaration includes inherited frequencies and offset construction, all 500/800-step relaxations, cue jitter, cue/clamp/nudge strengths, teacher/release timing, initialization, readout, doses, permutations, thresholds, and analyses; none is represented as prospectively chosen before pilots."
+  },
+  "source": {
+    "repository": "/Users/parzival/workspace/oneirocom/project89/wayfaring",
+    "subtree": "06_intelligence/coherence_lattice",
+    "base_commit": "bbcdab4baffac40423d07485bbbc4b3a8912c9ed",
+    "base_tree": "38afa7138bf67971751080f107c5825ad2bd25f6"
+  },
+  "environment": {
+    "python": "CPython 3.12.11",
+    "numpy": "2.2.6",
+    "float": "IEEE-754 binary64",
+    "rng": "numpy.random.Generator(PCG64)",
+    "mismatch_status": "INVALID-ENVIRONMENT"
+  },
+  "pilot_exclusions": {
+    "excluded_literal_seeds": [7,17,27],
+    "excluded_result_commits": [
+      "a83bbee085ef683a1cd28044f3ea43159de1feef",
+      "bbcdab4baffac40423d07485bbbc4b3a8912c9ed"
+    ],
+    "historical_negative": "eta=0.4 recency-shadowing is retained and not rerun or replaced"
+  },
+  "seed_schedule": {
+    "namespace": "coherence-lattice-fable-successor-confirm-v3",
+    "unit_ids": [0,1,2,3,4,5,6,7,8,9],
+    "seed_shared_formula": "u63be(SHA256(UTF8(namespace+'\\0B\\0unit='+U+'\\0scope=SHARED\\0role='+ROLE+'\\0counter='+COUNTER))[0:8])",
+    "seed_arm_formula": "u63be(SHA256(UTF8(namespace+'\\0B\\0unit='+U+'\\0scope=ARM\\0arm='+ARM_ID+'\\0role='+ROLE+'\\0counter='+COUNTER))[0:8])",
+    "seed_comparison_formula": "u63be(SHA256(UTF8(namespace+'\\0B\\0unit=ALL\\0scope=COMPARISON\\0comparison='+COMPARISON_ID+'\\0role='+ROLE+'\\0counter='+COUNTER))[0:8])",
+    "u63be": "interpret first 8 digest bytes as unsigned big-endian integer and bitwise-AND with 0x7fffffffffffffff",
+    "shared_streams": [
+      {"role":"code_offset","counter":"3*slot_index+winding_index in slot order 0,1 and winding-index order 0,1,2 corresponding to -1,0,1","draws":"one uniform[0,2*pi)"},
+      {"role":"training_n1_initial","counter":0,"draws":"6 standard normals"},
+      {"role":"evaluation_n1_initial","counter":0,"draws":"6 standard normals"},
+      {"role":"query_initial","counter":"transition ordinal 0..29","draws":"20 uniform[0,2*pi) then 10 standard normals; shared by all arms that query N2"},
+      {"role":"completion_query_initial","counter":"winding index 0..2 in order -1,0,1","draws":"20 uniform[0,2*pi) then 10 standard normals"}
+    ],
+    "arm_streams": [
+      {"role":"hebb_training_relax","counter":"write opportunity ordinal","draws":"20 uniform[0,2*pi) then 20 standard normals in slot1-then-slot2 order"},
+      {"role":"ep_free_relax","counter":"write opportunity ordinal","draws":"20 uniform[0,2*pi) then 10 standard normals for slot1"},
+      {"role":"ep_nudge_relax","counter":"write opportunity ordinal","draws":"20 uniform[0,2*pi) then 20 standard normals in slot1-then-slot2 order"},
+      {"role":"scrambled_target","counter":"write opportunity ordinal 0..23","draws":"one integer in [0,2)"},
+      {"role":"random_drive_target","counter":"evaluation transition ordinal 0..29","draws":"one integer in [0,3)"}
+    ],
+    "comparison_streams": [
+      {"role":"bootstrap","counter":0,"draws":"100000*10 integers in [0,10), row-major as 100000 resamples of ten unit indices"}
+    ],
+    "generator_rule": "Instantiate one fresh PCG64 generator per logical stream, consume exactly the listed draws, and never reuse it. SHARED formulas omit arm by construction; ARM formulas require a stable arm ID.",
+    "independent_unit": "unit_id; transitions and writes are repeated observations within unit"
+  },
+  "state_space": {
+    "windings_order":[-1,0,1],
+    "forward_map":{"-1":0,"0":1,"1":-1},
+    "reverse_map":{"-1":1,"0":-1,"1":0},
+    "theta_star":"2*pi*w*arange(6)/6",
+    "winding_readout":"q=sum(angle(exp(1j*(roll(theta,-1)-theta))))/(2*pi); accept round(q) only if in {-1,0,1} and abs(q-round(q))<=0.25; else UNLABELED"
+  },
+  "n1": {
+    "nodes":6, "topology":"symmetric nearest-neighbor ring", "K1":1.0, "dt":0.05,
+    "initial_winding":0, "initial_offset_sd":0.05, "initial_settle_steps":400,
+    "teacher_drive":"2.0*sin(theta_star(target)-theta)", "teacher_steps":500,
+    "release_steps":400, "dynamic_noise_sigma":0.0,
+    "write_success":"post-release winding equals commanded target and differs from pre-drive winding"
+  },
+  "n2": {
+    "nodes_per_slot":10, "total_nodes":20, "KAP":6.0, "initial_K2":0.0,
+    "block_weights":{"slot1_slot1":1.0,"slot2_slot2":0.3,"cross_both":1.5},
+    "frequencies":{"-1":1,"0":2,"1":3},
+    "code":"2*pi*frequency(w)*arange(10)/10 plus SHARED code_offset scalar for each slot/winding",
+    "dt":0.05, "training_relax_steps":500, "query_relax_steps":800,
+    "initial_phase":"uniform[0,2*pi) per node from declared stream",
+    "cue_jitter_sd":0.1, "slot1_cue_strength":6.0,
+    "slot2_hebb_clamp_strength":6.0, "slot2_ep_nudge_strength":1.2,
+    "readout":"absolute complex overlap with candidate codes in order [-1,0,1]; unique maximum required; top-two difference<=1e-12 is TIE and incorrect"
+  },
+  "supplied_direction": [
+    "slot1 previous-register trace", "slot2 live register", "fixed slot identity",
+    "fixed cue/readout codes", "fixed decoded-label-to-N1 actuation", "teacher-driven N1",
+    "fixed transition event gate"
+  ],
+  "learning": {
+    "hebb":{"eta":0.05,"update":"K2<-K2+0.05*(W*(6*cos(phi_i-phi_j))-K2); diagonal zero"},
+    "ep_inspired":{"eta":0.05,"beta":0.2,"decay":0.01,"update":"K2<-K2+0.05*W*(cos(dphi_nudged)-cos(dphi_free))/0.2-0.05*0.01*K2; diagonal zero; symmetrize","certified":false},
+    "symmetry_gate":"record pre-symmetrization max_abs(K2-K2.T)<=1e-12 and require exact array equality after symmetrization"
+  },
+  "teaching": {
+    "one_kick_per_opportunity":true, "retries":0,
+    "failed_kick":"log; no write; no replacement",
+    "write_requirements":{"HEBB_1":3,"EP_4":12,"HEBB_SCRAMBLE_8":24}
+  },
+  "evaluation": {
+    "transitions_per_unit_arm":30,
+    "initial":"theta_star(0)+0.05*SHARED evaluation_n1_initial normals; settle 400 steps",
+    "drive_steps":500, "drive_epsilon":2.0, "release_steps":400,
+    "tie_or_unlabeled":"incorrect and retained",
+    "unit_fidelity":"correct/30",
+    "inference":"ten unit fidelities only; never 300 serial transitions"
+  },
+  "wire_operations": {
+    "NORMAL":"training slot1=code1(previous), slot2=code2(live); evaluation present code1(current), read slot2, drive decoded label",
+    "CUE_PERM":"evaluation only: replace presented slot1 code1(w) by code1(P_cue(w)); K2, candidate readout codes, decoded label, and actuation remain unchanged; P_cue={-1:0,0:1,1:-1}",
+    "ACT_PERM":"evaluation only: cue/read normally to decoded u, then drive theta_star(P_act(u)); P_act={-1:1,0:-1,1:0}",
+    "LIVE_LIVE":"training both slot1 and slot2 receive the post-transition live label; evaluation uses NORMAL wires",
+    "SWAPPED":"training slot1=code1(live), slot2=code2(previous); evaluation present current cue to slot2 using code2(current), read slot1 against code1 candidates, and drive decoded label",
+    "NOLEARN":"K2 remains exactly zero; evaluation uses NORMAL wires",
+    "RANDOM_DRIVE":"do not query N2; choose target uniformly from [-1,0,1] and drive it directly"
+  },
+  "arm_manifest": [
+    {"id":"B_H_FWD","rule":"HEBB","dose":"HEBB_1","teach_map":"FWD","score_map":"FWD","wires":"NORMAL","artifact":"train","comparator":"primary"},
+    {"id":"B_E_FWD","rule":"EP_INSPIRED","dose":"EP_4","teach_map":"FWD","score_map":"FWD","wires":"NORMAL","artifact":"train","comparator":"primary"},
+    {"id":"B_H_REV","rule":"HEBB","dose":"HEBB_1","teach_map":"REV","score_map":"REV","wires":"NORMAL","artifact":"train","comparator":"reverse"},
+    {"id":"B_E_REV","rule":"EP_INSPIRED","dose":"EP_4","teach_map":"REV","score_map":"REV","wires":"NORMAL","artifact":"train","comparator":"reverse"},
+    {"id":"B_H_CUE","rule":"HEBB","dose":"INHERIT","teach_map":"FWD","score_map":"FWD","wires":"CUE_PERM","artifact":"copy_K2_from_B_H_FWD","comparator":"B_H_FWD"},
+    {"id":"B_E_CUE","rule":"EP_INSPIRED","dose":"INHERIT","teach_map":"FWD","score_map":"FWD","wires":"CUE_PERM","artifact":"copy_K2_from_B_E_FWD","comparator":"B_E_FWD"},
+    {"id":"B_H_ACT","rule":"HEBB","dose":"INHERIT","teach_map":"FWD","score_map":"FWD","wires":"ACT_PERM","artifact":"copy_K2_from_B_H_FWD","comparator":"B_H_FWD"},
+    {"id":"B_E_ACT","rule":"EP_INSPIRED","dose":"INHERIT","teach_map":"FWD","score_map":"FWD","wires":"ACT_PERM","artifact":"copy_K2_from_B_E_FWD","comparator":"B_E_FWD"},
+    {"id":"B_H_SCRAMBLE","rule":"HEBB","dose":"HEBB_SCRAMBLE_8","teach_map":"uniform_nonself_per_opportunity","score_map":"FWD","wires":"NORMAL","artifact":"train","comparator":"B_H_FWD"},
+    {"id":"B_H_LIVELIVE","rule":"HEBB","dose":"HEBB_1","teach_map":"FWD","score_map":"FWD","wires":"LIVE_LIVE","artifact":"train","comparator":"B_H_FWD"},
+    {"id":"B_E_LIVELIVE","rule":"EP_INSPIRED","dose":"EP_4","teach_map":"FWD","score_map":"FWD","wires":"LIVE_LIVE","artifact":"train","comparator":"B_E_FWD"},
+    {"id":"B_H_SWAP","rule":"HEBB","dose":"HEBB_1","teach_map":"FWD","score_map":"FWD","wires":"SWAPPED","artifact":"train","comparator":"B_H_FWD"},
+    {"id":"B_E_SWAP","rule":"EP_INSPIRED","dose":"EP_4","teach_map":"FWD","score_map":"FWD","wires":"SWAPPED","artifact":"train","comparator":"B_E_FWD"},
+    {"id":"B_CTL_NOLEARN","rule":"NONE","dose":"ZERO","teach_map":"NONE","score_map":"FWD","wires":"NOLEARN","artifact":"K2_zero","comparator":"B_H_FWD_and_B_E_FWD"},
+    {"id":"B_CTL_RANDOM","rule":"NONE","dose":"ZERO","teach_map":"NONE","score_map":"FWD","wires":"RANDOM_DRIVE","artifact":"no_K2_query","comparator":"B_H_FWD_and_B_E_FWD"}
+  ],
+  "scramble": {
+    "arm":"B_H_SCRAMBLE", "opportunities":24,
+    "sampler":"at each opportunity form candidates=sorted([-1,0,1] excluding current); use ARM scrambled_target integer 0 or 1 to choose; one kick; no retry",
+    "assignment_chance_designated_successor":0.5,
+    "required_successful_writes":24
+  },
+  "null_semantics": {
+    "random_drive":"uniform integer selects one of ordered [-1,0,1]; conditional assignment chance of the one designated successor is 1/3",
+    "random_delivery":"every unit requires >=29 of 30 commanded targets delivered; all ten units required for inference",
+    "scramble":"uniform over two ordered nonself targets; conditional assignment chance of designated successor is 1/2",
+    "warning":"assignment probabilities are not closed-loop output-fidelity distributions",
+    "forbidden":"binomial pooling of 300 serial transitions or pooling arms with different nulls"
+  },
+  "comparison_manifest": [
+    {"id":"CMP_H_RANDOM","left":"B_H_FWD","right":"B_CTL_RANDOM","statistic":"unit fidelity left-right","alternative":">0","mean_difference_min":0.50},
+    {"id":"CMP_E_RANDOM","left":"B_E_FWD","right":"B_CTL_RANDOM","statistic":"unit fidelity left-right","alternative":">0","mean_difference_min":0.50},
+    {"id":"CMP_H_CUE","left":"B_H_FWD","right":"B_H_CUE","statistic":"unit fidelity left-right","alternative":">0","mean_difference_min":0.50},
+    {"id":"CMP_E_CUE","left":"B_E_FWD","right":"B_E_CUE","statistic":"unit fidelity left-right","alternative":">0","mean_difference_min":0.50},
+    {"id":"CMP_H_ACT","left":"B_H_FWD","right":"B_H_ACT","statistic":"unit fidelity left-right","alternative":">0","mean_difference_min":0.50},
+    {"id":"CMP_E_ACT","left":"B_E_FWD","right":"B_E_ACT","statistic":"unit fidelity left-right","alternative":">0","mean_difference_min":0.50}
+  ],
+  "non_holm_gates": [
+    {"id":"G_PRIMARY_H","arm":"B_H_FWD","require":"mean>=0.90 and every unit>=0.80"},
+    {"id":"G_PRIMARY_E","arm":"B_E_FWD","require":"mean>=0.90 and every unit>=0.80"},
+    {"id":"G_REVERSE_H","arm":"B_H_REV","require":"mean own-map fidelity>=0.90"},
+    {"id":"G_REVERSE_E","arm":"B_E_REV","require":"mean own-map fidelity>=0.90"},
+    {"id":"G_SCRAMBLE","left":"B_H_FWD","right":"B_H_SCRAMBLE","require":"right mean<=0.55 and paired mean drop>=0.35"},
+    {"id":"G_LIVELIVE_H","left":"B_H_FWD","right":"B_H_LIVELIVE","require":"paired mean drop>=0.50"},
+    {"id":"G_LIVELIVE_E","left":"B_E_FWD","right":"B_E_LIVELIVE","require":"paired mean drop>=0.50"},
+    {"id":"G_SWAP_H","left":"B_H_FWD","right":"B_H_SWAP","require":"paired mean drop>=0.50; report reverse-map fidelity descriptively"},
+    {"id":"G_SWAP_E","left":"B_E_FWD","right":"B_E_SWAP","require":"paired mean drop>=0.50; report reverse-map fidelity descriptively"},
+    {"id":"G_NOLEARN_H","left":"B_H_FWD","right":"B_CTL_NOLEARN","require":"paired mean drop>=0.50"},
+    {"id":"G_NOLEARN_E","left":"B_E_FWD","right":"B_CTL_NOLEARN","require":"paired mean drop>=0.50"}
+  ],
+  "statistics": {
+    "valid_pairs_required_each_comparison":10,
+    "sign_test":"For each comparison count S=#units with D_u>0; D_u<=0, including ties, is failure. Under H0 P(D_u>0)<=0.5 for independent units, p=sum_{k=S}^{10} C(10,k)*0.5^10. This is an exact one-sided sign test of a nonpositive median/sign probability; it does not assume magnitude symmetry or use sign-flip exchangeability.",
+    "sign_test_assumptions":"ten independently seed-derived units; fixed arm pair and scoring; under the null each unit is no more likely to have positive than nonpositive paired difference",
+    "holm_family_ids":["CMP_E_ACT","CMP_E_CUE","CMP_E_RANDOM","CMP_H_ACT","CMP_H_CUE","CMP_H_RANDOM"],
+    "holm":"Sort by (raw_p, comparison_id); for ranks i=1..6 require raw_p_i<=0.05/(7-i), stopping at first failure. CONFIRMED requires all six rejected.",
+    "bootstrap":"For each comparison, use COMPARISON bootstrap stream to draw 100000 row-major resamples of 10 unit indices; compute paired mean each; NumPy quantile(method='linear') at 0.025 and 0.975; CONFIRMED requires lower bound>0.",
+    "comparison_pass":"ten valid pairs, observed mean>=comparison mean_difference_min, 95% bootstrap lower bound>0, and Holm-rejected exact sign-test p",
+    "descriptive_only":"any comparison with fewer than ten valid pairs; descriptive analysis cannot satisfy any confirmation gate"
+  },
+  "status_logic": {
+    "priority":["INVALID-ENVIRONMENT","INVALID-EXECUTION","INVALID-STRUCTURE","INVALID-WRITE","INVALID-NULL","NEGATIVE","CONFIRMED-TOY"],
+    "INVALID-ENVIRONMENT":"required interpreter/dependency mismatch",
+    "INVALID-EXECUTION":"missing/nonfinite arm artifact, seed/draw-count mismatch, or fewer than ten complete unit records for any required arm",
+    "INVALID-STRUCTURE":"symmetry/supplied-direction gate failure or any directed coupling",
+    "INVALID-WRITE":"any trained arm/unit misses its exact successful-write requirement; copied arms inherit source validity",
+    "INVALID-NULL":"any random unit has delivery<29/30, fewer than ten random paired units, or reconstructed random/scramble assignment stream differs",
+    "NEGATIVE":"all validity gates pass but any primary, reverse, six comparison, Holm, bootstrap, mean threshold, or non-Holm gate fails",
+    "CONFIRMED-TOY":"all ten units complete and valid for every required arm; environment/structure/write/null gates pass; all primary and reverse gates pass; all six comparison_pass rules pass including all-six Holm rejection; every non-Holm gate passes",
+    "random_floor_reconciliation":"8 or 9 valid random units are descriptive only and force INVALID-NULL; exactly 10 are required for inference and confirmation"
+  },
+  "execution": {
+    "executions_per_config":1, "retries":0, "extra_units":0, "extra_transitions":0,
+    "extra_opportunities":0, "amendment":"any changed byte or budget requires a new linked immutable config; predecessor retained"
+  },
+  "ownership": {
+    "execution_blocked_until_foundation_activation_and_atomic_lease":true,
+    "current_lease_claimed":false, "current_branch_claimed":false, "current_output_claimed":false
+  }
+}

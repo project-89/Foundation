@@ -1,0 +1,103 @@
+{
+  "candidate_execute_receipt_rule": "To satisfy v2 Candidate focused-receipt coverage without spending the one-shot cohort, the producer invokes the exact FABLE_B_EXECUTE argv with no /output mount. The runner must check the trusted mount token before reading config or initializing RNG, exit exactly 125, emit only a bounded preflight receipt, set passed=false, and create no output. Any other exit, config read, RNG draw, output, or simulation is INVALID-CANDIDATE. The sole execution begins only after the separate executor validates environment, lease token, exact config digest, empty mapped volume, and writes execution_started; executions_per_config remains one.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "experiments.lm_core.sandboxes.fable_two_slot.tests.test_runner"
+      ],
+      "command_id": "FABLE_B_QUALIFY",
+      "cwd": ".",
+      "environment_sha256": "42afa08fb7422a43966cd0904a6a238b74f188c7a4de7dfb79f6010865bc61be"
+    },
+    {
+      "argv": [
+        "python3",
+        "-u",
+        "experiments/lm_core/sandboxes/fable_two_slot/run.py",
+        "--config",
+        "experiments/lm_core/sandboxes/fable_two_slot/lane_b_config_v3.json",
+        "--out-dir",
+        "/output/lmw2-d9f11ce8c03a985028eed77585107f74/lane-b/54afa54a3aede273844d4769d481c8e86c262523f1637e7a86297cc0d1972d38"
+      ],
+      "command_id": "FABLE_B_EXECUTE",
+      "cwd": ".",
+      "environment_sha256": "42afa08fb7422a43966cd0904a6a238b74f188c7a4de7dfb79f6010865bc61be"
+    }
+  ],
+  "config_target": "experiments/lm_core/sandboxes/fable_two_slot/lane_b_config_v3.json",
+  "contract_target": "experiments/lm_core/sandboxes/fable_two_slot/execution_contract.json",
+  "environment": {
+    "bytes": 3233,
+    "path": "/tmp/FOUNDATION_V2_CANDIDATE_ENV_FABLE_LANE_B_V3.json",
+    "sha256": "eecdb9ef173be62589ab5630f43e02af95c681ae677028341c607f7da7d15197"
+  },
+  "environment_target": "experiments/lm_core/sandboxes/fable_two_slot/environment_contract.json",
+  "immutable_config": {
+    "bytes": 16786,
+    "path": "/tmp/COHERENCE_LATTICE_FABLE_SUCCESSOR_LANE_B_CONFIG_V3.json",
+    "sha256": "54afa54a3aede273844d4769d481c8e86c262523f1637e7a86297cc0d1972d38"
+  },
+  "lane": "two-slot-symmetric-successor-memory",
+  "output_contract": {
+    "allow_extra": false,
+    "max_file_bytes": 536870912,
+    "max_files": 10,
+    "max_total_bytes": 1073741824,
+    "required_paths": [
+      "LABEL.txt",
+      "command.json",
+      "config.json",
+      "environment.json",
+      "events.jsonl",
+      "manifest.json",
+      "nulls_and_failures.json",
+      "raw_arrays.npz",
+      "results.json",
+      "summary.md"
+    ]
+  },
+  "output_lease_mapping": {
+    "allocation_authority": "trusted Foundation v2 scheduler/executor after atomic activity claim only",
+    "authority_token_contract": "read-only trusted-executor file, absent during Candidate production, binding exact work_id, config_sha256, execution_id, container_path, volume_id, nonce_sha256, candidate_sha256, and WorkSpec object_sha256; every field must match before config read",
+    "authority_token_path": "/run/foundation-executor/lease.json",
+    "candidate_repository_relation": "outside Candidate Git tree; RunReceipt artifact paths are relative to this sealed volume",
+    "container_path": "/output/lmw2-d9f11ce8c03a985028eed77585107f74/lane-b/54afa54a3aede273844d4769d481c8e86c262523f1637e7a86297cc0d1972d38",
+    "current_lease_claimed": false,
+    "current_mount_claimed": false,
+    "preconditions": "dedicated empty quota-backed volume; container path and host volume must not exist for another execution; no shared /output root is accepted",
+    "volume_id_formula": "lowerhex(SHA256(UTF8(work_id)+'\\0'+UTF8(full_config_sha256)+'\\0'+UTF8(execution_id)+'\\0'+nonce128_raw_bytes))"
+  },
+  "resource_limits": {
+    "class": "experiment_light",
+    "cpus": 4,
+    "memory_bytes": 8589934592,
+    "network": "none",
+    "pids": 128,
+    "timeout_seconds": 21600
+  },
+  "run_id": "lowerhex(SHA256(UTF8(work_id)+'\\0lane=B\\0'+UTF8(full_config_sha256)+'\\0'+nonce128_raw_bytes)); nonce is generated once by the trusted coordinator after lease acquisition and enters the RunReceipt execution_id; collision stops",
+  "schema": "foundation-v2-fable-execution-contract-v1",
+  "source_provenance": {
+    "rule": "Provenance only. Pilot scripts/results are never executed, imported as outcomes, or scored.",
+    "wayfaring_commits": [
+      "a83bbee085ef683a1cd28044f3ea43159de1feef",
+      "bbcdab4baffac40423d07485bbbc4b3a8912c9ed"
+    ],
+    "wayfaring_trees": [
+      "3ade1631cd503aec20e781c1cabc487995dd3dfe",
+      "38afa7138bf67971751080f107c5825ad2bd25f6"
+    ]
+  },
+  "standing_label": "DEV-TIER / exploratory / not preregistered / no Foundation, N2, rung, or runtime credit",
+  "stop_rules": [
+    "Verify exact byte-identical V3 config digest before the first output byte; any mismatch is INVALID-EXECUTION and requires a linked successor config.",
+    "Exactly one execution, zero retries, zero extra units/transitions/opportunities. Failed kicks are logged with no write and no replacement; process/timeout/disk/nonfinite/seed/draw/write failure is terminal and preserved.",
+    "Any environment mismatch is INVALID-ENVIRONMENT. Any symmetry or supplied-direction gate miss is INVALID-STRUCTURE; no directed coupling is permitted.",
+    "Chance is 1/3 only for uniform three-target random assignment and 1/2 only for uniform nonself scramble; never pool those nulls or 300 serial transitions.",
+    "All six Holm comparisons require ten independent unit pairs. Fewer than ten is descriptive-only and cannot satisfy confirmation; eight or nine random units force INVALID-NULL.",
+    "The update is EP-inspired, not certified EP. Fixed previous/live slots, cue/readout, teacher, and actuation wires supply direction. Preserve every null and negative result."
+  ]
+}
