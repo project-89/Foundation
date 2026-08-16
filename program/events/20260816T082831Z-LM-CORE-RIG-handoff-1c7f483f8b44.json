@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-16T08:28:31.017123Z",
+  "branch": "codex/lmformal-0020-formal-review-20260816",
+  "commit": "d1f50f94f8438942a200f12de03cf39787bbd338",
+  "content_sha256": "1c7f483f8b44f7ce7b0f40188c318a3c943768e5455a55f6ddccf87c5e4f4429",
+  "id": "20260816T082831Z-LM-CORE-RIG-handoff-1c7f483f8b44",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct adjudicator may decide exact Candidate and preserve pending legacy gates."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260816T082450Z-fresh-lm-core-software-referee-8194d952",
+    "status": "complete",
+    "summary": "One bounded independent software PASS published for exact LMFORMAL-0020 Candidate 7b2c3185; legacy section-8 integration gates remain uncredited.",
+    "validation": [
+      "Read-only source, preregistration, receipt, cache, Candidate, theorem-boundary, no-sorry/new-axiom, and load-bearing sign/factor audit; no Lean, CI, cache, or experiment rerun."
+    ]
+  },
+  "schema_version": 1
+}
