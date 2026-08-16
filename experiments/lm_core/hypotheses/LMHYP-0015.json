@@ -1,0 +1,14 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0015", "domain_id": "formal_foundations", "subdomain_id": "readout_limits",
+  "title": "One real-linear three-dimensional observation cannot injectively read six coefficients",
+  "statement": "No real-linear map from a six-dimensional coefficient space to one three-dimensional observation is injective.",
+  "kind": "formal", "state": "supported", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Dimension surrogate only; it excludes neither nonlinear nor cue-conditioned, multi-time, or multi-observation readers and does not identify the actual SU(2) encoder."},
+  "strongest_falsifier": "Kernel rejection of the finite-dimensional non-injectivity declaration under its stated real-linear model.",
+  "synthesis_note": "The exact theorem already exists and is imported; the remaining work is verification/provenance adoption.",
+  "parent_hypothesis_ids": [], "competing_hypothesis_ids": [],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": ["Foundation.Rung0.no_single_secondOrder_reader_6_to_3"], "architecture_ids": ["WIRE"], "evidence": [
+    {"relation": "supports", "reference_type": "path", "reference": "Foundation/Rung0_Substrate/SU2ReadoutRank.lean", "note": "Existing imported Lean source proves the scoped dimension result; provenance is legacy-unlinked."}
+  ]}
+}

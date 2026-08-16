@@ -1,0 +1,26 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0002",
+  "domain_id": "living_mind",
+  "subdomain_id": "reciprocal_retention",
+  "title": "A lawful phase or trace reader can recover reciprocal memory",
+  "statement": "A task-facing reader that receives only canonical phase or retention trace can recover content written into the reciprocal carrier without raw-K, pristine-state, or answer access.",
+  "kind": "empirical",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 1, "statement": "A successful bounded reader supports task-readable static memory only after carrier and leakage controls pass."},
+  "strongest_falsifier": "A passing carrier-signal instrument paired with all preregistered lawful readers yields chance or nonconvergence while an oracle/raw-carrier reader succeeds.",
+  "synthesis_note": "RETENTION v1.7 was structurally valid but scientifically inconclusive because the functional reader almost never converged.",
+  "parent_hypothesis_ids": ["LMHYP-0001"],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": ["LMEXP-0001", "LMWORK-0012"],
+    "claim_ids": ["LM-RETENTION-CRITICAL"],
+    "lean_declarations": [],
+    "architecture_ids": ["RETENTION", "THOUGHT"],
+    "evidence": [
+      {"relation": "inconclusive", "reference_type": "path", "reference": "experiments/lm_core/dev/RETENTION_RESULT_RECEIPT_V1_7.json", "note": "The result token was INCONCLUSIVE_NONCONVERGENCE; it established neither retention nor non-retention."}
+    ]
+  }
+}

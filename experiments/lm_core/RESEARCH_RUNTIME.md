@@ -6,6 +6,12 @@ coordinator may exercise without changing the activation-bound authority kernel.
 
 The defaults are intentionally boring:
 
+- `researchctl hypotheses` validates and lists the domain/subdomain hypothesis
+  spine. Hypothesis state is reviewed synthesis, never a side effect of command
+  exit status. New registrations use manifest schema v2 and name exactly one
+  primary hypothesis plus any secondary test, control, replication, instrument,
+  discriminator, formalization, or verification links. Historical v1 manifests
+  remain readable but cannot be newly registered.
 - `researchctl register MANIFEST` compiles the concise, closed
   [`research_manifest.schema.json`](research_manifest.schema.json) input into a
   full v2 WorkSpec. It derives identity, custody roles, safe environment, and a
@@ -32,6 +38,8 @@ The defaults are intentionally boring:
 Typical use:
 
 ```console
+./researchctl hypotheses --domain living_mind --state open --json
+./researchctl hypotheses --id LMHYP-0004 --json
 ./researchctl register experiments/my_probe/experiment.json --dry-run --json
 ./researchctl register experiments/my_probe/experiment.json --json
 ./researchctl plan --work lmw2-0123456789abcdef0123456789abcdef

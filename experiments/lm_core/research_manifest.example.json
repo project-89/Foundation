@@ -29,7 +29,14 @@
     "priority": "P2",
     "resource_class": "experiment"
   },
-  "schema_version": 1,
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "test",
+      "role": "primary"
+    }
+  ],
+  "schema_version": 2,
   "write_paths": [
     "experiments/example_toy"
   ]

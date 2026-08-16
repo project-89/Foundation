@@ -1,0 +1,12 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0010", "domain_id": "living_mind", "subdomain_id": "continual_learning",
+  "title": "One changed relation can be selectively revised",
+  "statement": "A mismatch caused by a changed world relation can drive a bounded update that changes the targeted behavior while preserving four preregistered unchanged relations.",
+  "kind": "empirical", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 3, "statement": "Finite Nursery selective-revision evidence only."},
+  "strongest_falsifier": "The targeted relation cannot be corrected without changing a frozen unchanged relation or without accessing the private revision target.",
+  "synthesis_note": "Preregistered in the Nursery Growth Gate; no implementation or run has reached this predicate.",
+  "parent_hypothesis_ids": ["LMHYP-0009"], "competing_hypothesis_ids": [],
+  "links": {"work_ids": ["LMWORK-0016"], "claim_ids": [], "lean_declarations": [], "architecture_ids": ["WORLD", "TEMPORAL", "LEARNING", "RETENTION"], "evidence": []}
+}

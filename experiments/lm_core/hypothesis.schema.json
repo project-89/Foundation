@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/lm-core-hypothesis.schema.json",
+  "title": "Living Mind research hypothesis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "hypothesis_id", "domain_id", "subdomain_id",
+    "title", "statement", "kind", "state", "state_authority", "claim_ceiling",
+    "strongest_falsifier", "synthesis_note", "parent_hypothesis_ids",
+    "competing_hypothesis_ids", "links"
+  ],
+  "properties": {
+    "$schema": {"const": "../hypothesis.schema.json"},
+    "schema_version": {"const": 1},
+    "hypothesis_id": {"type": "string", "pattern": "^LMHYP-[0-9]{4}$"},
+    "domain_id": {"$ref": "#/$defs/name"},
+    "subdomain_id": {"$ref": "#/$defs/name"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 256},
+    "statement": {"type": "string", "minLength": 1, "maxLength": 8192},
+    "kind": {"enum": ["empirical", "formal", "architectural", "engineering"]},
+    "state": {"enum": ["open", "supported", "mixed", "refuted", "retired"]},
+    "state_authority": {"const": "reviewed_synthesis_only"},
+    "claim_ceiling": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_rung", "statement"],
+      "properties": {
+        "max_rung": {"type": "integer", "minimum": 0, "maximum": 9},
+        "statement": {"type": "string", "minLength": 1, "maxLength": 2048}
+      }
+    },
+    "strongest_falsifier": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "synthesis_note": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "parent_hypothesis_ids": {"$ref": "#/$defs/hypothesisIds"},
+    "competing_hypothesis_ids": {"$ref": "#/$defs/hypothesisIds"},
+    "links": {
+      "type": "object", "additionalProperties": false,
+      "required": ["work_ids", "claim_ids", "lean_declarations", "architecture_ids", "evidence"],
+      "properties": {
+        "work_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "claim_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "lean_declarations": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "architecture_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["relation", "reference_type", "reference", "note"],
+            "properties": {
+              "relation": {"enum": ["supports", "opposes", "inconclusive", "invalid", "instrument_only"]},
+              "reference_type": {"enum": ["path", "work", "claim", "lean_declaration"]},
+              "reference": {"type": "string", "minLength": 1, "maxLength": 1024},
+              "note": {"type": "string", "minLength": 1, "maxLength": 2048}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,63}$"},
+    "hypothesisIds": {
+      "type": "array", "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^LMHYP-[0-9]{4}$"}
+    }
+  }
+}
