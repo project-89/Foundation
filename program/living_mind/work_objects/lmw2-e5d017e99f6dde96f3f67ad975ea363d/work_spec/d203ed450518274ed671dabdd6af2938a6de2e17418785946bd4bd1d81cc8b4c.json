@@ -1,0 +1,104 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "e5d017e99f6dde96f3f67ad975ea363d816539475ccdc5e4bb25414de6bd826b",
+    "role": "author",
+    "session_id": "20260816T004534Z-codex-retention-sensitivity-v12-author-a6861d89"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "n2-steer-kint-03-development-observation-r2",
+      "max_rung": 0,
+      "statement": "This development run reports the preregistered K_int=0.3 steering panel under an LM-CORE-scoped output adapter, without promoting it beyond toy evidence."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "n2-static-steer",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "N2_STEER_KINT_03_R2_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "bash",
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/sandboxes/n2_steer/run_k03.py",
+        "--output",
+        "experiments/lm_core/sandboxes/n2_steer/artifacts/steer_integration_results_K0.3.json",
+        "--execute"
+      ],
+      "command_id": "RUN_N2_STEER_KINT_03_R2",
+      "cwd": ".",
+      "environment_sha256": "14bfcc27bda76ed63689be9681e0e060b50e3ee05fb0c9e3b76ddd27dcb465c9"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "d203ed450518274ed671dabdd6af2938a6de2e17418785946bd4bd1d81cc8b4c",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "6e29f11acb27c03bee2a266d9f43943f9fb00aa5",
+  "prepublication_tree": "e77575178fe7b0d3946fb8bef860cb8b16364626",
+  "question": {
+    "protocol_evidence_id": "STEER_INTEGRATION_PREREG_2026-07-17; prior launch-only custody failure lmw2-b7840a3209e9069d2076b4a64899b526",
+    "question_key": "n2-steer-kint-03-r2",
+    "statement": "At the preregistered secondary coupling K_int=0.3, does the content-addressed write pulse steer the two-ring substrate between certified decoder-distinct basins under the frozen development protocol?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/STEER_INTEGRATION_PREREG_2026-07-17.md",
+      "experiments/ep_kuramoto",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e5d017e99f6dde96f3f67ad975ea363d",
+      "experiments/lm_core/research_manifests/lmw2-e5d017e99f6dde96f3f67ad975ea363d.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/sandboxes/n2_steer",
+      "experiments/n2_strict_minima"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e5d017e99f6dde96f3f67ad975ea363d",
+      "experiments/lm_core/sandboxes/n2_steer/artifacts/steer_integration_results_K0.3.json"
+    ]
+  },
+  "work_id": "lmw2-e5d017e99f6dde96f3f67ad975ea363d"
+}
