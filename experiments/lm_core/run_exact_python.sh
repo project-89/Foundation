@@ -21,6 +21,12 @@ if [[ "${actual_sha256}" != "${python_sha256}" ]]; then
   exit 42
 fi
 
+# researchctl intentionally gives the child an isolated HOME. Rustup stores
+# the installed toolchains in the login account rather than that run home, so
+# derive the account home from the uid instead of trusting ambient HOME.
+login_home="$("${python_bin}" -I -B -c 'import os, pwd; print(pwd.getpwuid(os.getuid()).pw_dir)')"
+export RUSTUP_HOME="${login_home}/.rustup"
+
 "${python_bin}" -I -B -c \
   'import sys, numpy; assert sys.version_info[:3] == (3, 12, 11); assert numpy.__version__ == "2.2.6"'
 

@@ -38,6 +38,9 @@ class ResearchExecutorTests(unittest.TestCase):
 import json, os, pathlib, sys
 command = sys.argv[1]
 if command == 'session-start':
+    if not any(arg.startswith('program/living_mind/work_objects/lmw2-') and arg.endswith('/candidate') for arg in sys.argv):
+        print('missing Candidate publication lease', file=sys.stderr)
+        raise SystemExit(2)
     print('test-session')
     print('coord_home=/tmp/fake')
 elif command == 'handoff':

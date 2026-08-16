@@ -539,6 +539,13 @@ def execute_once(
         ]
         for path in write_scope:
             session_args.extend(["--path", path])
+        # The same producer session publishes the Candidate after committing
+        # the registered output and focused receipt. Lease that exact object
+        # namespace up front so a truthful publication does not make terminal
+        # handoff look like a scope escape.
+        session_args.extend([
+            "--path", f"program/living_mind/work_objects/{work_id}/candidate",
+        ])
         session_result = foundation(worktree, *session_args)
         session_id = session_result.stdout.splitlines()[0].strip()
         foundation(
