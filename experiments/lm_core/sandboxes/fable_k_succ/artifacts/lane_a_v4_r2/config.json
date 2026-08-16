@@ -1,0 +1,212 @@
+{
+  "schema": "fable-successor-lane-a-config-v4",
+  "standing_label": "DEV-TIER / exploratory / not preregistered / no Foundation, N2, rung, or runtime credit",
+  "pilot_informed_confirmatory_replication": true,
+  "provenance": {
+    "all_fields_selected_after_pilot_exposure": true,
+    "pilot_informed_sections": [
+      "/classifier", "/analytic_anchor", "/analytic_fold_matrix", "/physical_path",
+      "/python_write", "/python_replay", "/arm_manifest", "/control_manifest",
+      "/rust_fixtures", "/cross_rule_truth_table", "/decisions", "/statistics"
+    ],
+    "novel_guardrail_sections": ["/seed_schedule", "/execution", "/ownership"],
+    "custody_sections": ["/source", "/environment", "/pilot_exclusions"],
+    "rule": "No mechanics or threshold in this config is represented as prospectively chosen before the pilots. Confirmatory scoring uses only new units."
+  },
+  "source": {
+    "repository": "/Users/parzival/workspace/oneirocom/project89/wayfaring",
+    "subtree": "06_intelligence/coherence_lattice",
+    "base_commit": "e0851792824d77da04cacc55a62f63b58f560577",
+    "base_tree": "2a4b4f5a920675359e8231054c94c3d9c075c123"
+  },
+  "environment": {
+    "python": "CPython 3.12.11",
+    "numpy": "2.2.6",
+    "float": "IEEE-754 binary64",
+    "rng": "numpy.random.Generator(PCG64)",
+    "rustc": "1.90.0 (1159e78c4 2025-09-14)",
+    "cargo": "1.90.0 (840b83a10 2025-07-30)",
+    "rust_locked": true,
+    "mismatch_status": "INVALID-ENVIRONMENT"
+  },
+  "pilot_exclusions": {
+    "excluded_literal_seeds": [7, 9, 11, 21, 22, 31, 41, 51, 813],
+    "excluded_result_commits": [
+      "e0851792824d77da04cacc55a62f63b58f560577",
+      "a83bbee085ef683a1cd28044f3ea43159de1feef",
+      "bbcdab4baffac40423d07485bbbc4b3a8912c9ed"
+    ]
+  },
+  "seed_schedule": {
+    "namespace": "coherence-lattice-fable-successor-confirm-v3",
+    "unit_ids": [0,1,2,3,4,5,6,7,8,9],
+    "seed_pair_formula": "u63be(SHA256(UTF8(namespace+'\\0A\\0unit='+U+'\\0scope=PAIR\\0role='+ROLE+'\\0attempt='+ATTEMPT+'\\0counter='+COUNTER))[0:8])",
+    "seed_direction_formula": "u63be(SHA256(UTF8(namespace+'\\0A\\0unit='+U+'\\0scope=DIRECTION\\0direction='+DIRECTION+'\\0role='+ROLE+'\\0attempt='+ATTEMPT+'\\0counter='+COUNTER))[0:8])",
+    "seed_arm_formula": "u63be(SHA256(UTF8(namespace+'\\0A\\0unit='+U+'\\0scope=ARM\\0arm='+ARM_ID+'\\0role='+ROLE+'\\0attempt='+ATTEMPT+'\\0counter='+COUNTER))[0:8])",
+    "u63be": "interpret first 8 digest bytes as unsigned big-endian integer and bitwise-AND with 0x7fffffffffffffff",
+    "pair_streams": [
+      {"role":"initial_offset","attempt":"0..11","counter":0,"draws":"12 standard normals"},
+      {"role":"path_noise","attempt":"0..11","counter":0,"draws":"1200*12 standard normals in step-major,node-minor order"}
+    ],
+    "direction_streams": [
+      {"role":"replay_initial_offset","direction":"FWD or REV","attempt":0,"counter":0,"draws":"12 standard normals"},
+      {"role":"replay_noise","direction":"FWD or REV","attempt":0,"counter":0,"draws":"60000*12 standard normals in step-major,node-minor order; shared by all main arms of that direction"}
+    ],
+    "arm_streams": [
+      {"role":"shuffle_permutation","arm":"control arm ID","attempt":"accepted-path ordinal 0..9","counter":"shuffle ordinal 0..31","draws":"one PCG64 permutation of arange(600)"}
+    ],
+    "generator_rule": "Instantiate one fresh PCG64 generator per listed logical stream, consume exactly the listed draws, and never reuse it. No execution-order-dependent shared generator exists.",
+    "independent_unit": "unit_id; directions are paired interventions within unit; attempts, paths, arms, and time steps are not independent units"
+  },
+  "flow": "F_i=sum_j K_ij*sin(theta_j-theta_i)",
+  "integrator": "Euler-Maruyama theta<-theta+dt*F+sqrt(dt)*sigma*z",
+  "classifier": {
+    "group_resultant": "r_g=mean_{i in group g} exp(1j*theta_i)",
+    "group_phase": "psi_g=arg(r_g)",
+    "undefined_resultant_cutoff": 1e-12,
+    "a": "angle(exp(1j*(psi_1-psi_0)))",
+    "b": "angle(exp(1j*(psi_2-psi_1)))",
+    "c": "angle(exp(1j*(psi_0-psi_2)))",
+    "tolerance_radians": 0.7,
+    "magnitude_gate": "abs(abs(a)-2*pi/3)<=0.7 and abs(abs(b)-2*pi/3)<=0.7 and abs(abs(c)-2*pi/3)<=0.7",
+    "plus": "all abs(r_g)>=1e-12; magnitude_gate; a>0 and b>0 and c>0",
+    "minus": "all abs(r_g)>=1e-12; magnitude_gate; a<0 and b<0 and c<0",
+    "unlabeled": "every other case, including any zero edge, mixed signs, closure failure, nonfinite value, or weak resultant",
+    "mandatory_use_sites": ["path start acceptance","path final acceptance","last-100 path stability audit","replay residence labeling","replay unlabeled accounting"]
+  },
+  "analytic_anchor": {
+    "theta_initial": [0.25,1.0], "dt":0.0001, "one_step":1,
+    "relaxation_steps":20000, "sigma":0.0, "all_unlisted_K":0.0,
+    "wrapped_error": "e=angle(exp(1j*(theta_anchor-theta_mobile)))",
+    "distance_contraction": "e*de_dt, equal to one-half the derivative of e^2 away from the wrap cut",
+    "rows": [
+      {"id":"ANCHOR_IDENTITY","mobile_node":0,"anchored_node":1,"K_01":0.2,"K_10":0.0,"expected_mobile_velocity_sign":1,"expected_distance_contraction_sign":-1,"expected_identity":"K[0,1] makes node 0 respond toward anchored node 1"},
+      {"id":"ANCHOR_TRANSPOSE","mobile_node":1,"anchored_node":0,"K_01":0.0,"K_10":0.2,"expected_mobile_velocity_sign":-1,"expected_distance_contraction_sign":-1,"expected_identity":"K[1,0] makes node 1 respond toward anchored node 0"}
+    ],
+    "closed_form_residual_max":1e-12,
+    "mobile_velocity_signed_margin_min":1e-6,
+    "distance_contraction_signed_margin_min":1e-6,
+    "gate":"both rows must have the named responder, expected_mobile_velocity_sign*mobile_velocity>=1e-6, distance_contraction<=-1e-6, and max absolute observed-versus-closed-form residual<=1e-12"
+  },
+  "analytic_fold_matrix": {
+    "theta_initial":[0.25,1.0], "base_K_offdiagonal":1.0,
+    "antisymmetric_trace_01":0.2, "antisymmetric_trace_10":-0.2,
+    "bias":1.0,
+    "delta_velocity":"F_row-F_base at theta_initial",
+    "common_mode_delta":"(delta_velocity_node0+delta_velocity_node1)/2",
+    "relative_phase_velocity_delta":"delta_velocity_node1-delta_velocity_node0",
+    "rows": [
+      {"id":"FOLD_T0_FP","transpose":false,"fold_sign":1,"expected_responder_delta_sign_node0":1,"expected_responder_delta_sign_node1":1,"expected_common_mode_sign":1,"expected_relative_phase_velocity_delta":0.0},
+      {"id":"FOLD_T0_FN","transpose":false,"fold_sign":-1,"expected_responder_delta_sign_node0":-1,"expected_responder_delta_sign_node1":-1,"expected_common_mode_sign":-1,"expected_relative_phase_velocity_delta":0.0},
+      {"id":"FOLD_T1_FP","transpose":true,"fold_sign":1,"expected_responder_delta_sign_node0":-1,"expected_responder_delta_sign_node1":-1,"expected_common_mode_sign":-1,"expected_relative_phase_velocity_delta":0.0},
+      {"id":"FOLD_T1_FN","transpose":true,"fold_sign":-1,"expected_responder_delta_sign_node0":1,"expected_responder_delta_sign_node1":1,"expected_common_mode_sign":1,"expected_relative_phase_velocity_delta":0.0}
+    ],
+    "clamp_bounds":[0.0,10.0], "allowed_clamped_edge_fraction":0.0,
+    "responder_delta_signed_margin_min":1e-6,
+    "common_mode_signed_margin_min":1e-6,
+    "relative_phase_velocity_delta_abs_max":1e-12,
+    "closed_form_residual_max":1e-12,
+    "gate":"all four rows must have zero clamped edges; each node's expected sign times its delta velocity>=1e-6; expected_common_mode_sign*common_mode_delta>=1e-6; abs(relative_phase_velocity_delta)<=1e-12; max absolute observed-versus-closed-form residual<=1e-12"
+  },
+  "physical_path": {
+    "groups":[[0,1,2,3],[4,5,6,7],[8,9,10,11]],
+    "within_group_K":0.9, "between_group_K":-0.4, "diagonal_K":0.0,
+    "plus_group_phases":[0.0,2.0943951023931953,4.1887902047863905],
+    "minus_group_phases":[0.0,-2.0943951023931953,-4.1887902047863905],
+    "initial_offset_sd":0.05, "initial_settle_steps":400, "initial_settle_sigma":0.0,
+    "drive":"epsilon*sin(target_template-theta)", "drive_epsilon":1.0,
+    "drive_steps":400, "release_steps":800, "path_sigma":0.05, "dt":0.05,
+    "sampled_interval":"x_0 is the post-initial-settle/pre-drive state; integrate s=1..1200 with drive on s=1..400 and off s=401..1200; retain x_0 and every post-step x_s with even s in 2..1200, yielding exactly 601 snapshots and 600 adjacent pairs",
+    "attempts_per_direction_per_unit":12,
+    "acceptance":"classifier(x_0)==source; classifier(x_1200)==target; at least 90 of x_1101..x_1200 classify as target; all states finite",
+    "accepted_required_per_direction_per_unit":10,
+    "accepted_used":"first 10 accepted in attempt-index order",
+    "reverse":"independent opposite-source simulation using the same PAIR initial_offset and path_noise arrays; endpoint swap and array reversal forbidden",
+    "stop":"exactly 12 attempts; no replacement; fewer than 10 accepted marks unit PATH-INSUFFICIENT"
+  },
+  "python_write": {
+    "movement":"mean(abs(angle(exp(1j*(x_next-x_now)))))",
+    "movement_threshold":0.02, "eta":0.05, "decay_per_processed_pair":0.001,
+    "update":"Ksucc<-(1-0.001)*Ksucc+0.05*clip(kernel_sign*sin(x_next_j-x_now_i),0,inf)*movement when movement>=0.02; otherwise no decay and no write",
+    "diagonal_zero_after_each_accepted_path":true,
+    "path_antisymmetric_norm_min":0.1,
+    "forward_reverse_cosine_max_each_eligible_unit":-0.9,
+    "forward_reverse_cosine_median_max":-0.95
+  },
+  "python_replay": {
+    "effective_K":"base_K+fold_sign*antisymmetric_part(Ksucc_or_transpose)",
+    "initial":"source template plus DIRECTION replay_initial_offset*0.05, then 400 noiseless settle steps",
+    "dt":0.05, "sigma":1.15, "steps":60000,
+    "R_target":"target-labeled steps/(target-labeled+source-labeled steps)",
+    "signed_target_residence_difference":"D_arm=(2*R_target_arm-1)-(2*R_target_baseline-1), where baseline uses base_K and the same direction-level initial/noise arrays",
+    "unlabeled_fraction_max":0.3,
+    "expected_signed_margin_min":0.005
+  },
+  "arm_manifest": [
+    {"id":"A_PY_FWD_KP_FP_T0","direction":"FWD","kernel_sign":1,"fold_sign":1,"transpose":false,"expected_sign_D":-1},
+    {"id":"A_PY_FWD_KP_FP_T1","direction":"FWD","kernel_sign":1,"fold_sign":1,"transpose":true,"expected_sign_D":1},
+    {"id":"A_PY_FWD_KP_FN_T0","direction":"FWD","kernel_sign":1,"fold_sign":-1,"transpose":false,"expected_sign_D":1},
+    {"id":"A_PY_FWD_KP_FN_T1","direction":"FWD","kernel_sign":1,"fold_sign":-1,"transpose":true,"expected_sign_D":-1},
+    {"id":"A_PY_FWD_KN_FP_T0","direction":"FWD","kernel_sign":-1,"fold_sign":1,"transpose":false,"expected_sign_D":1},
+    {"id":"A_PY_FWD_KN_FP_T1","direction":"FWD","kernel_sign":-1,"fold_sign":1,"transpose":true,"expected_sign_D":-1},
+    {"id":"A_PY_FWD_KN_FN_T0","direction":"FWD","kernel_sign":-1,"fold_sign":-1,"transpose":false,"expected_sign_D":-1},
+    {"id":"A_PY_FWD_KN_FN_T1","direction":"FWD","kernel_sign":-1,"fold_sign":-1,"transpose":true,"expected_sign_D":1},
+    {"id":"A_PY_REV_KP_FP_T0","direction":"REV","kernel_sign":1,"fold_sign":1,"transpose":false,"expected_sign_D":-1},
+    {"id":"A_PY_REV_KP_FP_T1","direction":"REV","kernel_sign":1,"fold_sign":1,"transpose":true,"expected_sign_D":1},
+    {"id":"A_PY_REV_KP_FN_T0","direction":"REV","kernel_sign":1,"fold_sign":-1,"transpose":false,"expected_sign_D":1},
+    {"id":"A_PY_REV_KP_FN_T1","direction":"REV","kernel_sign":1,"fold_sign":-1,"transpose":true,"expected_sign_D":-1},
+    {"id":"A_PY_REV_KN_FP_T0","direction":"REV","kernel_sign":-1,"fold_sign":1,"transpose":false,"expected_sign_D":1},
+    {"id":"A_PY_REV_KN_FP_T1","direction":"REV","kernel_sign":-1,"fold_sign":1,"transpose":true,"expected_sign_D":-1},
+    {"id":"A_PY_REV_KN_FN_T0","direction":"REV","kernel_sign":-1,"fold_sign":-1,"transpose":false,"expected_sign_D":-1},
+    {"id":"A_PY_REV_KN_FN_T1","direction":"REV","kernel_sign":-1,"fold_sign":-1,"transpose":true,"expected_sign_D":1}
+  ],
+  "control_manifest": [
+    {"id":"A_CTL_NOMOTION","construction":"for each direction and kernel sign, replace each accepted 601-snapshot path by 601 copies of its x_0; process ten paths","threshold":"antisymmetric norm <=1e-12"},
+    {"id":"A_CTL_ENDPOINT","construction":"for each direction and kernel sign, process only pair (x_0,x_1200) from each of ten accepted paths, in path order, with the same update","threshold":"endpoint antisymmetric norm/path antisymmetric norm <=0.10 and path norm >=0.10"},
+    {"id":"A_CTL_SHUFFLE","construction":"for shuffle ordinal q=0..31 initialize one zero buffer; for accepted-path ordinal p=0..9 compute its 600 wrapped nodewise increments, apply the counter-seeded permutation addressed by (p,q), reconstruct from that path's x_0 by cumulative wrapped addition, and accumulate its 600 adjacent-pair updates into buffer q in p order; this yields exactly 32 buffers per unit/direction/kernel sign","threshold":"absolute cosine(shuffled antisymmetric buffer,path antisymmetric buffer) median across the 32 buffers <=0.20 and maximum across the 32 buffers <=0.50 for every eligible unit/direction/kernel sign"}
+  ],
+  "rust_common": {
+    "eta":0.05, "decay":0.001, "k_succ_max":5.0,
+    "operation_order":"multiply each active buffer entry by 0.999, then add 0.05 to each fired edge, capped at 5.0",
+    "numeric_tolerance":1e-7, "production_changes":false, "high_perf_lattice":false
+  },
+  "rust_fixtures": [
+    {"id":"R_MIG","src":[0,2,0,1],"dst":[2,0,1,0],"n_active":4,"ne_active":4,"prev":[0,0,1,1],"cur":[1,0,1,1],"initial":[0.1,0.2,0.3,0.4],"transitions":1,"fired":1,"fired_edges":["0->2"],"final":[0.1499,0.1998,0.2997,0.3996]},
+    {"id":"R_REV_MIG","src":[0,2,0,1],"dst":[2,0,1,0],"n_active":4,"ne_active":4,"prev":[0,0,1,1],"cur":[0,0,0,1],"initial":[0.1,0.2,0.3,0.4],"transitions":1,"fired":1,"fired_edges":["2->0"],"final":[0.0999,0.2498,0.2997,0.3996]},
+    {"id":"R_EDGE_TRANSPOSE","src":[2,0,1,0],"dst":[0,2,0,1],"n_active":4,"ne_active":4,"prev":[0,0,1,1],"cur":[1,0,1,1],"initial":[0.1,0.2,0.3,0.4],"transitions":1,"fired":1,"fired_edges":["0->2"],"final":[0.0999,0.2498,0.2997,0.3996]},
+    {"id":"R_LABEL_PERM","src":[0,2,0,1],"dst":[2,0,1,0],"n_active":4,"ne_active":4,"prev":[7,7,3,3],"cur":[3,7,3,3],"initial":[0.1,0.2,0.3,0.4],"transitions":1,"fired":1,"fired_edges":["0->2"],"final":[0.1499,0.1998,0.2997,0.3996]},
+    {"id":"R_NO_TRANSITION","src":[0,2,0,1],"dst":[2,0,1,0],"n_active":4,"ne_active":4,"prev":[0,0,1,1],"cur":[0,0,1,1],"initial":[0.1,0.2,0.3,0.4],"transitions":0,"fired":0,"fired_edges":[],"final":[0.0999,0.1998,0.2997,0.3996]},
+    {"id":"R_WHOLESALE","src":[0,0,0,1,1,1,2,2,2,3,3,3],"dst":[1,2,3,0,2,3,0,1,3,0,1,2],"n_active":4,"ne_active":12,"prev":[0,0,1,1],"cur":[1,1,0,0],"initial":[0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1],"transitions":4,"fired":4,"fired_edges":["0->1","1->0","2->3","3->2"],"final":[0.1499,0.0999,0.0999,0.1499,0.0999,0.0999,0.0999,0.0999,0.1499,0.0999,0.0999,0.1499],"antisymmetric_norm_max":1e-12}
+  ],
+  "cross_rule_truth_table": [
+    {"fixture":"R_MIG","rust_edge":"0->2","identity_meaning":"Python K[0,2]: node 0 responds toward node 2","transpose_meaning":"Python K[2,0]: node 2 responds toward node 0","required":"identity"},
+    {"fixture":"R_REV_MIG","rust_edge":"2->0","identity_meaning":"Python K[2,0]: node 2 responds toward node 0","transpose_meaning":"Python K[0,2]: node 0 responds toward node 2","required":"identity"},
+    {"fixture":"R_EDGE_TRANSPOSE","rust_edge":"0->2 at edge index 1","identity_meaning":"logical edge identity survives storage-order transpose","transpose_meaning":"would reverse logical responder/target","required":"identity"},
+    {"fixture":"R_LABEL_PERM","rust_edge":"0->2","identity_meaning":"mapping invariant to cluster-label names","transpose_meaning":"would reverse logical responder/target","required":"identity"},
+    {"fixture":"R_NO_TRANSITION","rust_edge":"none","identity_meaning":"nondiscriminating null","transpose_meaning":"nondiscriminating null","required":"null"},
+    {"fixture":"R_WHOLESALE","rust_edge":"symmetric reverse pairs","identity_meaning":"nondiscriminating symmetric output","transpose_meaning":"nondiscriminating symmetric output","required":"null"}
+  ],
+  "decisions": {
+    "python_status_values":["CALIBRATED","UNRESOLVED"],
+    "python_calibrated":"environment valid; both ANCHOR_IDENTITY and ANCHOR_TRANSPOSE pass every anchor responder/residual/margin requirement; all four FOLD rows pass every responder/common-mode/relative-phase/residual/zero-clamp requirement; >=8 eligible units; every eligible unit passes all control thresholds; for both kernel signs every eligible unit has forward/reverse cosine<=-0.90 and aggregate median<=-0.95; every one of 16 arms in every eligible unit satisfies expected_sign_D*D_arm>=0.005; every arm/unit unlabeled fraction<=0.30",
+    "python_unresolved":"any analytic-anchor row miss, analytic-fold row miss, or other requirement miss; no 8-of-10 sign exception",
+    "rust_status_values":["CHARACTERIZED","UNRESOLVED"],
+    "rust_characterized":"all six exact transition/fired/edge/final-buffer expectations pass within 1e-7 and wholesale asymmetry<=1e-12",
+    "cross_rule_values":["COMPATIBLE-MAPPING-IDENTITY","INCOMPATIBLE-SEMANTICS"],
+    "compatible_identity":"both ANCHOR_IDENTITY and ANCHOR_TRANSPOSE pass every responder/residual/margin requirement; all four FOLD rows pass every responder/common-mode/relative-phase/residual/zero-clamp requirement; all four discriminating Rust truth-table rows match identity and contradict transpose; both Rust null rows remain nondiscriminating",
+    "default":"UNRESOLVED or INCOMPATIBLE-SEMANTICS, as applicable"
+  },
+  "statistics": {
+    "lane_a_inferential_claim":"none; calibration is deterministic co-determination over unit-level thresholds",
+    "forbidden":"pooling attempts or time steps as independent observations"
+  },
+  "execution": {
+    "executions_per_config":1, "retries":0, "extra_units":0, "extra_attempts":0,
+    "extra_shuffles":0, "extra_steps":0,
+    "amendment":"any changed byte or budget requires a new linked immutable config; predecessor retained"
+  },
+  "ownership": {
+    "execution_blocked_until_foundation_activation_and_atomic_lease":true,
+    "current_lease_claimed":false, "current_branch_claimed":false, "current_output_claimed":false
+  }
+}
