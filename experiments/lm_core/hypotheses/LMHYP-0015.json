@@ -1,6 +1,7 @@
 {
   "$schema": "../hypothesis.schema.json", "schema_version": 1,
   "hypothesis_id": "LMHYP-0015", "domain_id": "formal_foundations", "subdomain_id": "readout_limits",
+  "definition_sha256": "ece0ae065dbd9d9726e309829f68b2dac9e7ff53e575fb6ad832d4a1449ef787",
   "title": "One real-linear three-dimensional observation cannot injectively read six coefficients",
   "statement": "No real-linear map from a six-dimensional coefficient space to one three-dimensional observation is injective.",
   "kind": "formal", "state": "supported", "state_authority": "reviewed_synthesis_only",
@@ -8,7 +9,7 @@
   "strongest_falsifier": "Kernel rejection of the finite-dimensional non-injectivity declaration under its stated real-linear model.",
   "synthesis_note": "The exact theorem already exists and is imported; the remaining work is verification/provenance adoption.",
   "parent_hypothesis_ids": [], "competing_hypothesis_ids": [],
-  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": ["Foundation.Rung0.no_single_secondOrder_reader_6_to_3"], "architecture_ids": ["WIRE"], "evidence": [
-    {"relation": "supports", "reference_type": "path", "reference": "Foundation/Rung0_Substrate/SU2ReadoutRank.lean", "note": "Existing imported Lean source proves the scoped dimension result; provenance is legacy-unlinked."}
+  "links": {"work_ids": ["lmw2-f4f0008bcaa5fe0f8f328e6cb0191509"], "claim_ids": [], "lean_declarations": ["Foundation.Rung0.no_single_secondOrder_reader_6_to_3"], "architecture_ids": ["WIRE"], "evidence": [
+    {"relation": "supports", "reference_type": "lean_declaration", "reference": "Foundation.Rung0.no_single_secondOrder_reader_6_to_3", "sha256": null, "bytes": null, "note": "The generated formal registry marks the scoped dimension declaration proven; provenance adoption remains separate."}
   ]}
 }

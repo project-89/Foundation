@@ -61,6 +61,7 @@ class ResearchRuntimeTests(unittest.TestCase):
             },
             "hypothesis_links": [{
                 "hypothesis_id": "LMHYP-0004",
+                "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
                 "relation": "test",
                 "role": "primary",
             }],
@@ -98,14 +99,14 @@ class ResearchRuntimeTests(unittest.TestCase):
         )
         research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
         manifest["hypothesis_links"] = [
-            {"hypothesis_id": "LMHYP-9999", "relation": "test", "role": "primary"}
+            {"hypothesis_id": "LMHYP-9999", "hypothesis_definition_sha256": "0" * 64, "relation": "test", "role": "primary"}
         ]
         with self.assertRaisesRegex(
             research_hypotheses.HypothesisError, "unknown hypothesis_ids"
         ):
             research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
         manifest["hypothesis_links"] = [
-            {"hypothesis_id": "LMHYP-0004", "relation": "test", "role": "secondary"}
+            {"hypothesis_id": "LMHYP-0004", "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588", "relation": "test", "role": "secondary"}
         ]
         with self.assertRaisesRegex(
             research_hypotheses.HypothesisError, "exactly one primary"
