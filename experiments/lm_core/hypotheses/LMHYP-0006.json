@@ -1,0 +1,25 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0006",
+  "definition_sha256": "01b72e00814817bbf7a89fb11ff96b1659545b1d748bc22334ef341296990322",
+  "domain_id": "living_mind",
+  "subdomain_id": "sequential_memory",
+  "title": "Successor memory has useful noise robustness and finite capacity",
+  "statement": "Learned successor structure retains above-control fidelity over a preregistered cue/dynamics-noise grid and degrades gradually as transition count and interference increase.",
+  "kind": "empirical",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Small-lattice robustness and capacity characterization only."},
+  "strongest_falsifier": "Matched forward and reverse fidelity collapses to scrambled-control levels under minimal noise or after adding a second nonconflicting transition.",
+  "synthesis_note": "A registered noise-grid work item exists, but no canonical reviewed result currently updates this hypothesis; capacity and interference remain unmeasured.",
+  "parent_hypothesis_ids": ["LMHYP-0004"],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": ["lmw2-d2a7c52e6621687c8301e841c74f1784"],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": ["RETENTION", "HOMEOSTAT"],
+    "evidence": []
+  }
+}

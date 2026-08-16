@@ -1,0 +1,15 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0016", "domain_id": "formal_foundations", "subdomain_id": "dynamical_systems",
+  "definition_sha256": "69e29d678d499dcef09db79a04feabd52c24c553b9c292b2931ed1176bc4fdd6",
+  "title": "Stuart-Landau reciprocal flow and normalized CLR share a controlled reduction seam",
+  "statement": "For the preregistered finite Cartesian Stuart-Landau model, the reciprocal state field admits the specified gradient/current decomposition and its fixed-amplitude normalized phase-alignment slice reduces to the declared CLR seam under explicit premises.",
+  "kind": "formal", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Private finite-model theorem only; no universal Stuart-Landau/CLR equivalence, empirical reproduction, or joint-potential claim."},
+  "strongest_falsifier": "The exact preregistered signs, ordered-pair factors, or normalized fixed-amplitude reduction fail in Lean without strengthening the frozen premises.",
+  "synthesis_note": "LMWORK-0053 preregistration is complete; packet amendment LMWORK-0054 and LMFORMAL-0020 registration remain outstanding.",
+  "parent_hypothesis_ids": ["LMHYP-0003"], "competing_hypothesis_ids": [],
+  "links": {"work_ids": ["LMWORK-0053"], "claim_ids": [], "lean_declarations": [], "architecture_ids": ["BODY"], "evidence": [
+    {"relation": "instrument_only", "reference_type": "path", "reference": "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md", "sha256": "3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7", "bytes": 9019, "note": "The exact proof seam is preregistered and reviewed; no new Lean source or proof is yet authorized."}
+  ]}
+}

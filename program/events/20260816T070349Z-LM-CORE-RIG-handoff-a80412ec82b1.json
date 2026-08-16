@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-16T07:03:49.030873Z",
+  "branch": "codex/addressed-bank-adoption-integrate-2026-08-15",
+  "commit": "9842a93d672cb34e8c2eccda1466563c027b0740",
+  "content_sha256": "a80412ec82b1dd961cb264a3d0d761b6b605ff0970fd602ce12309380d657c9b",
+  "id": "20260816T070349Z-LM-CORE-RIG-handoff-a80412ec82b1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-addressed-bank-integrator-v1",
+    "next_actions": [
+      "Independent decision maker publishes complete Decision"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260816T070242Z-codex-sol-45d6e66b",
+    "status": "complete",
+    "summary": "Converged AddressedBank Candidate and software PASS onto current-main ancestry without altering legacy Lean source.",
+    "validation": [
+      "Merge topology contains Candidate and Review; v2 projection PASS at decision_pending"
+    ]
+  },
+  "schema_version": 1
+}

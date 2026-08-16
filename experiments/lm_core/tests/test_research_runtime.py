@@ -10,6 +10,7 @@ import unittest
 from unittest import mock
 
 from experiments.lm_core.command_center import research_executor
+from experiments.lm_core.command_center import research_hypotheses
 from experiments.lm_core.command_center import research_registration as registration
 from experiments.lm_core.command_center import research_runtime as runtime
 
@@ -58,7 +59,13 @@ class ResearchRuntimeTests(unittest.TestCase):
                 "priority": "P2",
                 "resource_class": "experiment",
             },
-            "schema_version": 1,
+            "hypothesis_links": [{
+                "hypothesis_id": "LMHYP-0004",
+                "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+                "relation": "test",
+                "role": "primary",
+            }],
+            "schema_version": 2,
             "write_paths": ["experiments/toy"],
         }
         spec, projection = registration.compile_work_spec(
@@ -77,6 +84,112 @@ class ResearchRuntimeTests(unittest.TestCase):
         )
         self.assertIn(projection["receipt_root"], spec["scope"]["write_paths"])
         self.assertEqual(spec["controls"]["required_review_kinds"], ["software"])
+
+    def test_hypothesis_spine_validates_and_never_auto_promotes(self) -> None:
+        snapshot = research_hypotheses.snapshot(
+            PROJECT_ROOT, hypothesis_id="LMHYP-0004"
+        )
+        self.assertEqual(snapshot["count"], 1)
+        self.assertEqual(snapshot["hypotheses"][0]["state"], "open")
+        self.assertIn("never promotes", snapshot["state_semantics"])
+
+    def test_committed_manifest_is_bound_to_exact_work_spec_context(self) -> None:
+        manifest_path = sorted(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifests").glob("*.json")
+        )[0]
+        work_id = manifest_path.stem
+        work_spec_path = next(
+            (PROJECT_ROOT / "program/living_mind/work_objects" / work_id / "work_spec").glob("*.json")
+        )
+        work_spec = json.loads(work_spec_path.read_text())
+        manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        research_hypotheses._validate_manifest_work_spec_binding(
+            work_id, manifest_sha256, [work_spec]
+        )
+        bad_spec = json.loads(json.dumps(work_spec))
+        bad_spec["author"]["context_sha256"] = "0" * 64
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "context mismatch"
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, [bad_spec]
+            )
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "exactly one matching WorkSpec"
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, []
+            )
+
+    def test_unadjudicated_formal_links_do_not_promote_hypotheses(self) -> None:
+        snapshot = research_hypotheses.snapshot(PROJECT_ROOT)
+        self.assertEqual(
+            [row["hypothesis_id"] for row in snapshot["hypotheses"] if row["state"] == "supported"],
+            [],
+        )
+
+    def test_manifest_v2_requires_one_known_primary_hypothesis(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+        manifest["hypothesis_links"] = [
+            {"hypothesis_id": "LMHYP-9999", "hypothesis_definition_sha256": "0" * 64, "relation": "test", "role": "primary"}
+        ]
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "unknown hypothesis_ids"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+        manifest["hypothesis_links"] = [
+            {"hypothesis_id": "LMHYP-0004", "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588", "relation": "test", "role": "secondary"}
+        ]
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "exactly one primary"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+
+    def test_manifest_hypothesis_identity_is_content_bound_and_unique(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["hypothesis_links"][0]["hypothesis_definition_sha256"] = "0" * 64
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "definition digest mismatch"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["hypothesis_links"].append(dict(manifest["hypothesis_links"][0]))
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "repeats a hypothesis_id"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+
+    def test_v1_manifest_cannot_smuggle_hypothesis_links(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["schema_version"] = 1
+        path = self.root / "manifest.json"
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(registration.RegistrationError, "v1 forbids hypothesis_links"):
+            registration.load_manifest(path, PROJECT_ROOT)
+
+    def test_hypothesis_filters_fail_closed(self) -> None:
+        with self.assertRaisesRegex(research_hypotheses.HypothesisError, "unknown domain"):
+            research_hypotheses.snapshot(PROJECT_ROOT, domain="bogus")
+        with self.assertRaisesRegex(research_hypotheses.HypothesisError, "unknown subdomain"):
+            research_hypotheses.snapshot(PROJECT_ROOT, subdomain="bogus")
+
+    def test_hypotheses_cli_filter_is_available(self) -> None:
+        args = runtime.build_parser().parse_args([
+            "hypotheses", "--domain", "living_mind", "--state", "open", "--json"
+        ])
+        self.assertEqual(args.command, "hypotheses")
+        self.assertEqual(args.domain, "living_mind")
+        self.assertEqual(args.state, "open")
 
     def test_scientific_manifest_gets_full_review_and_executor_boundary(self) -> None:
         manifest = json.loads(

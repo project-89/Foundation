@@ -20,7 +20,11 @@ import subprocess
 import sys
 from typing import Any, Iterable
 
-from experiments.lm_core.command_center import research_executor, research_registration
+from experiments.lm_core.command_center import (
+    research_executor,
+    research_hypotheses,
+    research_registration,
+)
 
 
 REVIEW_LIMIT_PER_KIND = 2
@@ -615,6 +619,18 @@ def build_parser() -> argparse.ArgumentParser:
     budget.add_argument("--check", action="store_true", help="exit 42 when no review remains")
     budget.add_argument("--json", action="store_true")
 
+    hypotheses = sub.add_parser(
+        "hypotheses", help="list or validate the first-class research hypothesis spine"
+    )
+    hypotheses.add_argument("--id", dest="hypothesis_id")
+    hypotheses.add_argument("--domain")
+    hypotheses.add_argument("--subdomain")
+    hypotheses.add_argument(
+        "--state", choices=["open", "supported", "mixed", "refuted", "retired"]
+    )
+    hypotheses.add_argument("--check", action="store_true")
+    hypotheses.add_argument("--json", action="store_true")
+
     for name, state, help_text in (
         ("withdraw", "withdrawn", "operationally suppress work before a Candidate exists"),
         ("resume", "active", "resume operationally withdrawn work"),
@@ -717,6 +733,18 @@ def main(argv: list[str] | None = None) -> int:
                     raise ResearchRuntimeError("--check requires --kind")
                 return 0 if value["allowed"] else 42
             return 0
+        if args.command == "hypotheses":
+            value = research_hypotheses.snapshot(
+                repo_root,
+                hypothesis_id=args.hypothesis_id,
+                domain=args.domain,
+                subdomain=args.subdomain,
+                state=args.state,
+            )
+            if args.check:
+                value = {"count": value["count"], "status": "valid"}
+            _print(value, args.json)
+            return 0
         if args.command in {"withdraw", "resume"}:
             value = append_work_state(
                 repo_root,
@@ -794,6 +822,7 @@ def main(argv: list[str] | None = None) -> int:
         ResearchRuntimeError,
         research_executor.ExecutionError,
         research_registration.RegistrationError,
+        research_hypotheses.HypothesisError,
     ) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

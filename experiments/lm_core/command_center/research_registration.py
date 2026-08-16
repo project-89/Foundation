@@ -16,7 +16,7 @@ import subprocess
 import tempfile
 from typing import Any
 
-from experiments.lm_core.command_center import research_executor, work_objects
+from experiments.lm_core.command_center import research_executor, research_hypotheses, work_objects
 
 
 MANIFEST_SCHEMA = Path("experiments/lm_core/research_manifest.schema.json")
@@ -98,6 +98,10 @@ def load_manifest(path: Path, repo_root: Path) -> dict[str, Any]:
     if errors:
         raise RegistrationError("invalid research manifest: " + "; ".join(errors))
     assert isinstance(value, dict)
+    try:
+        research_hypotheses.validate_manifest_links(value, repo_root)
+    except research_hypotheses.HypothesisError as exc:
+        raise RegistrationError(f"invalid hypothesis links: {exc}") from exc
     return value
 
 
@@ -211,6 +215,7 @@ def compile_work_spec(
     projection = {
         "environment": environment,
         "experiment_type": experiment_type,
+        "hypothesis_links": manifest.get("hypothesis_links", []),
         "manifest_path": manifest_path,
         "receipt_root": receipt_root,
         "review_kinds": config["reviews"],
@@ -285,6 +290,8 @@ def register_manifest(
 ) -> dict[str, Any]:
     if dry_run:
         manifest = load_manifest(manifest_path, repo_root)
+        if manifest["schema_version"] != 2:
+            raise RegistrationError("new research registrations require manifest schema_version 2")
         authority_commit = _git(repo_root, "rev-parse", "HEAD")
         authority_tree = _git(repo_root, "rev-parse", "HEAD^{tree}")
         spec, projection = compile_work_spec(
@@ -315,6 +322,8 @@ def register_manifest(
     # The manifest bytes may come from an agent worktree, but the schema that
     # admits them is always canonical main's schema.
     manifest = load_manifest(manifest_path, publication_root)
+    if manifest["schema_version"] != 2:
+        raise RegistrationError("new research registrations require manifest schema_version 2")
     authority_commit = _git(publication_root, "rev-parse", "HEAD")
     authority_tree = _git(publication_root, "rev-parse", "HEAD^{tree}")
     packet = json.loads((publication_root / "program/packets/LM-CORE-RIG.json").read_text())

@@ -12,7 +12,20 @@ operational work. The experiment remains ordinary repository code: no agent
 needs to understand activation recovery, authority epochs, the legacy MCP
 broker, or the full program ledger to test one scoped hypothesis.
 
-## 1. Choose the experiment tier
+## 1. Choose the hypothesis and experiment tier
+
+Inspect the live spine first:
+
+```bash
+./researchctl hypotheses --json
+./researchctl hypotheses --domain living_mind --subdomain sequential_memory --json
+```
+
+Every new manifest (schema v2) names exactly one primary hypothesis and may
+name secondary hypotheses. The link says whether the work tests, replicates,
+controls, instruments, discriminates, formalizes, or verifies it. A green
+command records execution; it never changes hypothesis state. Support,
+opposition, or refutation requires an explicit result synthesis.
 
 | Type | Use it for | Default review | Credit boundary |
 |---|---|---|---|
@@ -28,8 +41,8 @@ status does not inflate merely because it was interesting.
 ## 2. Register one small manifest
 
 Copy [`research_manifest.example.json`](research_manifest.example.json), then
-state one question, one claim ceiling, exact read/write scope, scheduling class,
-and one top-level command. Preview it first:
+state one question, one primary hypothesis link, one claim ceiling, exact
+read/write scope, scheduling class, and one top-level command. Preview it first:
 
 ```bash
 ./researchctl register path/to/experiment.json --dry-run --json

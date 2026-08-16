@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-16T07:06:19.687024Z",
+  "branch": "codex/addressed-bank-adoption-integrate-2026-08-15",
+  "commit": "0b57b91e567c8897a96c6f863c58fff55f44ba0d",
+  "content_sha256": "69804abcdb6c5fe375e0cbdab4188d799623b2cef17099c06ebf745799564c98",
+  "id": "20260816T070619Z-LM-CORE-RIG-handoff-69804abcdb6c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-addressed-bank-decision-v1",
+    "next_actions": [
+      "Guard canonical main e4cbe09f and fast-forward to settled convergence tip"
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260816T070415Z-fresh-lm-core-evidence-adjudicator-d2ebd2a2",
+    "status": "complete",
+    "summary": "Completed AddressedBank legacy-source/toolchain adoption at Decision 42c1461a; no new theorem authorship or mechanism claim.",
+    "validation": [
+      "v2 closure PASS; exact Candidate and one independent software PASS; disposition complete"
+    ]
+  },
+  "schema_version": 1
+}

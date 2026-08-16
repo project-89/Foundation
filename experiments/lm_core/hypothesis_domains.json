@@ -1,0 +1,28 @@
+{
+  "$schema": "hypothesis_domains.schema.json",
+  "schema_version": 1,
+  "domains": [
+    {
+      "domain_id": "living_mind",
+      "title": "Living Mind",
+      "subdomains": [
+        {"subdomain_id": "reciprocal_retention", "title": "Reciprocal retention"},
+        {"subdomain_id": "sequential_memory", "title": "Sequential memory"},
+        {"subdomain_id": "temporal_credit", "title": "Temporal credit"},
+        {"subdomain_id": "continual_learning", "title": "Continual learning"},
+        {"subdomain_id": "agency", "title": "Agency and actuation"},
+        {"subdomain_id": "archive", "title": "Archive and consolidation"},
+        {"subdomain_id": "nursery_architecture", "title": "Nursery architecture"}
+      ]
+    },
+    {
+      "domain_id": "formal_foundations",
+      "title": "Formal foundations",
+      "subdomains": [
+        {"subdomain_id": "memory_capacity", "title": "Memory addressing and capacity"},
+        {"subdomain_id": "readout_limits", "title": "Readout limitations"},
+        {"subdomain_id": "dynamical_systems", "title": "Dynamical systems bridges"}
+      ]
+    }
+  ]
+}
