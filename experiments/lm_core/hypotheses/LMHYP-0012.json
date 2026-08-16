@@ -1,0 +1,12 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0012", "domain_id": "living_mind", "subdomain_id": "archive",
+  "title": "Self-experienced episodes can consolidate without truth leakage",
+  "statement": "ARCHIVE can select, persist, and replay only episodes experienced by its organism lineage, improving later behavior without external archive bootstrap or evaluator truth.",
+  "kind": "empirical", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 3, "statement": "Finite self-owned Nursery consolidation evidence only."},
+  "strongest_falsifier": "Replay gains vanish when external answers and evaluator-defined storage are removed, or archive ablation leaves behavior unchanged despite a claimed consolidation effect.",
+  "synthesis_note": "No autonomous archive result has been imported or integrated.",
+  "parent_hypothesis_ids": ["LMHYP-0008", "LMHYP-0009"], "competing_hypothesis_ids": [],
+  "links": {"work_ids": ["LMWORK-0016"], "claim_ids": ["LM-ARCHIVE-REPLAY"], "lean_declarations": [], "architecture_ids": ["ARCHIVE", "TEMPORAL", "AGENCY"], "evidence": []}
+}

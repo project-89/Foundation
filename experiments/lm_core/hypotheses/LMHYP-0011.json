@@ -1,0 +1,12 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0011", "domain_id": "living_mind", "subdomain_id": "agency",
+  "title": "Learned internal state can cause unscripted action",
+  "statement": "Memory-derived candidate evidence can pass through THOUGHT and AGENCY to the sole MOUTH actuator and causally change WORLD without a scripted policy or supplied answer.",
+  "kind": "architectural", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 3, "statement": "Bounded consequence-driven Nursery agency evidence only."},
+  "strongest_falsifier": "Behavior disappears when external scripting and direct target channels are removed, or action permutation does not change later world consequences.",
+  "synthesis_note": "The intended causal route is specified, but THOUGHT, AGENCY, MOUTH, and WORLD adapters remain no-op scaffolds.",
+  "parent_hypothesis_ids": ["LMHYP-0002", "LMHYP-0008"], "competing_hypothesis_ids": [],
+  "links": {"work_ids": ["LMWORK-0016"], "claim_ids": ["LM-AGENCY-VIABILITY", "LM-WORLD-ACTION-LOOP", "LM-MOUTH-LEARNED"], "lean_declarations": [], "architecture_ids": ["THOUGHT", "AGENCY", "MOUTH", "WORLD"], "evidence": []}
+}

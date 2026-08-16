@@ -1,0 +1,26 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0001",
+  "domain_id": "living_mind",
+  "subdomain_id": "reciprocal_retention",
+  "title": "A bounded reciprocal write creates a content-specific memory signal",
+  "statement": "A lawful bounded local update of reciprocal coupling K can create a content-specific signal distinguishable from no-write, cue-only, and wrong-content controls.",
+  "kind": "empirical",
+  "state": "mixed",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "At most bounded carrier-formation evidence; no delay retention, working memory, or integrated-organism claim."},
+  "strongest_falsifier": "Across a preregistered sensitivity ladder with a passing planted-signal instrument, every lawful write remains indistinguishable from matched no-write and wrong-content controls.",
+  "synthesis_note": "The frozen sparse 55-pair write was negative, while broader write sensitivity remains open; neither universal writability nor impossibility is established.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": ["LMWORK-0012", "LMWORK-0025", "LMWORK-0050"],
+    "claim_ids": ["LM-RETENTION-CRITICAL"],
+    "lean_declarations": ["Foundation.Rung0.rankOneWrite_readout_iff"],
+    "architecture_ids": ["RETENTION", "BODY", "LEARNING"],
+    "evidence": [
+      {"relation": "opposes", "reference_type": "path", "reference": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT.json", "note": "The exact sparse write failed its preregistered content-specific energy-signal bar on every seed."}
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0009", "domain_id": "living_mind", "subdomain_id": "continual_learning",
+  "title": "A persistent organism can learn B without erasing A",
+  "statement": "After learning relation family A and a real process restart, one organism lineage can learn family B while preserving A without checkpoint restoration.",
+  "kind": "empirical", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 3, "statement": "Finite Nursery cumulative-growth evidence only."},
+  "strongest_falsifier": "Every lawful B update that exceeds the learning threshold destroys preregistered A behavior or requires restoring an earlier checkpoint.",
+  "synthesis_note": "This is a central Nursery gate predicate; no integrated same-lineage result exists.",
+  "parent_hypothesis_ids": ["LMHYP-0001", "LMHYP-0002", "LMHYP-0008"], "competing_hypothesis_ids": [],
+  "links": {"work_ids": ["LMWORK-0016"], "claim_ids": ["LM-RETENTION-CRITICAL"], "lean_declarations": [], "architecture_ids": ["RETENTION", "LEARNING", "ARCHIVE"], "evidence": []}
+}

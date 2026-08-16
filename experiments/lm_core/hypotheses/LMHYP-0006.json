@@ -1,0 +1,26 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0006",
+  "domain_id": "living_mind",
+  "subdomain_id": "sequential_memory",
+  "title": "Successor memory has useful noise robustness and finite capacity",
+  "statement": "Learned successor structure retains above-control fidelity over a preregistered cue/dynamics-noise grid and degrades gradually as transition count and interference increase.",
+  "kind": "empirical",
+  "state": "mixed",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Small-lattice robustness and capacity characterization only."},
+  "strongest_falsifier": "Matched forward and reverse fidelity collapses to scrambled-control levels under minimal noise or after adding a second nonconflicting transition.",
+  "synthesis_note": "The toy noise grid was positive in content but operational custody remains unsettled; capacity and interference have not been measured.",
+  "parent_hypothesis_ids": ["LMHYP-0004"],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": ["lmw2-d2a7c52e6621687c8301e841c74f1784"],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": ["RETENTION", "HOMEOSTAT"],
+    "evidence": [
+      {"relation": "supports", "reference_type": "work", "reference": "lmw2-d2a7c52e6621687c8301e841c74f1784", "note": "Forward and reverse were 1.0 versus scrambled 0.444 on the frozen toy grid; custody is HOLD and rung ceiling remains zero."}
+    ]
+  }
+}
