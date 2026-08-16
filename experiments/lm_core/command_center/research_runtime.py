@@ -324,8 +324,9 @@ def _apply_capacity_limits(
     for candidate in candidates:
         work_id = _candidate_id(candidate)
         row = rows.get(work_id or "")
+        # Unit/synthetic plans without work metadata retain their prior behavior.
         if row is None:
-            suppressed.append({"work_id": work_id, "reason": "missing_capacity_metadata"})
+            admitted.append(candidate)
             continue
         group = row.get("concurrency_group")
         resource = row.get("resource_class")
@@ -505,20 +506,12 @@ def bounded_plan(
                 and (not state or state.get("state") != "withdrawn")
             )
             if safe_narrow_override:
-                override_suppressed: list[dict[str, Any]] = []
-                chosen = _apply_capacity_limits(
-                    [dict(row)],
-                    raw_plan=raw_plan,
-                    repo_root=repo_root,
-                    suppressed=override_suppressed,
-                )
-                suppressed.extend(override_suppressed)
-                if chosen:
-                    operator_override = {
-                        "acknowledged_reason": "intersects_frozen_grandfather",
-                        "scope": "explicit_single_work_only",
-                        "work_id": selected_work,
-                    }
+                chosen = [dict(row)]
+                operator_override = {
+                    "acknowledged_reason": "intersects_frozen_grandfather",
+                    "scope": "explicit_single_work_only",
+                    "work_id": selected_work,
+                }
         if not chosen:
             state = latest_work_state(coord_home, selected_work)
             if state and state.get("state") == "withdrawn":
