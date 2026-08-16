@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-16T00:37:11.841167Z",
+  "branch": "codex/register-c74f1784-d8960e3c",
+  "commit": "f4b004cebd1a724766a004226427f0fb300bfbf5",
+  "content_sha256": "cd5144134e7116f8a71ae7c6ecd76f7412a8b22d1db25474686bce26be98a648",
+  "id": "20260816T003711Z-LM-CORE-RIG-handoff-cd5144134e71",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-d2a7c52e6621687c8301e841c74f1784"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260816T003708Z-codex-retention-sensitivity-v12-author-e1d93030",
+    "status": "complete",
+    "summary": "Registered bounded research manifest FABLE_N2_NOISE_V1_001 (lmw2-d2a7c52e6621687c8301e841c74f1784).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
