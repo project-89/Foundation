@@ -1,0 +1,105 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "f4f0008bcaa5fe0f8f328e6cb01915090f25185cdff1403f5ee9d0654f979a38",
+    "role": "author",
+    "session_id": "20260816T050604Z-codex-retention-sensitivity-v12-author-8d3d1966"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "formal-su2-readout-rank-legacy-adoption-v1",
+      "max_rung": 0,
+      "statement": "At the authority-bound source tree and pinned toolchain, the already-existing theorem Foundation.Rung0.no_single_secondOrder_reader_6_to_3 compiles and proves only that no real-linear map from the six-dimensional coefficient surrogate Fin 6 to one three-dimensional observation surrogate Fin 3 is injective. This provenance result grants no theorem about an actual SU(2) encoder and no claim about nonlinear, cue-conditioned, multi-observation, multi-time, autoregressive, or learned readers."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [],
+  "display_id": "FORMAL_SU2_READOUT_RANK_ADOPTION_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "Foundation/Rung0_Substrate/SU2ReadoutRank.lean"
+      ],
+      "command_id": "CHECK_SU2_READOUT_RANK_EXACT",
+      "cwd": ".",
+      "environment_sha256": "b363bf7b1918d330aa0440211a618d3e570ada118566b6523b0514f968b1ed6f"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "2c6ac17e8fe0ce9547372a432a1df47d84eaf32b28b97e41d7b7d682ea0ab20f",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "08b881de13b2a79557b566c147f403840545af70",
+  "prepublication_tree": "7a213f5cfc57cb6f7ed08b322b1c89483cce0e93",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "FORMAL:SU2_READOUT_RANK:LINEAR_6_TO_3:LEGACY_ADOPTION_V1",
+    "statement": "At the registered authority tree, does the already-existing legacy-unlinked Foundation/Rung0_Substrate/SU2ReadoutRank.lean compile under the verified local Lean cache and expose exactly the six-to-three real-linear non-injectivity surrogate? This is provenance adoption and focused qualification of existing source, not new theorem authorship. It excludes identification with the actual SU(2) coefficient encoder or Lie algebra and excludes nonlinear, cue-conditioned, multi-time, multi-observation, autoregressive, learned, or empirical reader claims."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/SU2ReadoutRank.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f4f0008bcaa5fe0f8f328e6cb0191509",
+      "experiments/lm_core/research_manifests/lmw2-f4f0008bcaa5fe0f8f328e6cb0191509.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/su2_readout_rank_adoption_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f4f0008bcaa5fe0f8f328e6cb0191509"
+    ]
+  },
+  "work_id": "lmw2-f4f0008bcaa5fe0f8f328e6cb0191509"
+}

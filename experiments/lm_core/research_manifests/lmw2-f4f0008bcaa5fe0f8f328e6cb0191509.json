@@ -1,0 +1,43 @@
+{
+  "claim": {
+    "claim_id": "formal-su2-readout-rank-legacy-adoption-v1",
+    "max_rung": 0,
+    "statement": "At the authority-bound source tree and pinned toolchain, the already-existing theorem Foundation.Rung0.no_single_secondOrder_reader_6_to_3 compiles and proves only that no real-linear map from the six-dimensional coefficient surrogate Fin 6 to one three-dimensional observation surrogate Fin 3 is injective. This provenance result grants no theorem about an actual SU(2) encoder and no claim about nonlinear, cue-conditioned, multi-observation, multi-time, autoregressive, or learned readers."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "Foundation/Rung0_Substrate/SU2ReadoutRank.lean"
+    ],
+    "command_id": "CHECK_SU2_READOUT_RANK_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "FORMAL_SU2_READOUT_RANK_ADOPTION_V1",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "At the registered authority tree, does the already-existing legacy-unlinked Foundation/Rung0_Substrate/SU2ReadoutRank.lean compile under the verified local Lean cache and expose exactly the six-to-three real-linear non-injectivity surrogate? This is provenance adoption and focused qualification of existing source, not new theorem authorship. It excludes identification with the actual SU(2) coefficient encoder or Lie algebra and excludes nonlinear, cue-conditioned, multi-time, multi-observation, autoregressive, learned, or empirical reader claims.",
+  "question_key": "FORMAL:SU2_READOUT_RANK:LINEAR_6_TO_3:LEGACY_ADOPTION_V1",
+  "read_paths": [
+    "Foundation.lean",
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/SU2ReadoutRank.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain"
+  ],
+  "scheduling": {
+    "concurrency_group": "formalization",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 1,
+  "write_paths": [
+    "experiments/lm_core/formalization/su2_readout_rank_adoption_v1"
+  ]
+}
