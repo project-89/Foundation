@@ -10,8 +10,15 @@ The defaults are intentionally boring:
   [`research_manifest.schema.json`](research_manifest.schema.json) input into a
   full v2 WorkSpec. It derives identity, custody roles, safe environment, and a
   dedicated receipt root; `--dry-run` changes nothing.
+  Registration may be invoked from an agent worktree: manifest bytes come from
+  that caller, while authority, publication, and fast-forward use the one clean
+  symbolic-main worktree. Referenced experiment source must already exist on
+  that clean main snapshot.
 - `researchctl plan` selects nothing. Use `--work ID` for one explicit item or
   `--auto` to opt into at most three ready items.
+- After compatibility release, the planner reapplies global, resource-class,
+  and concurrency-group limits. Unknown custom groups default to one lane, so
+  compatibility cannot smuggle duplicate or heavy work around capacity.
 - Frozen legacy rows are historical provenance, not permanent occupancy. The
   planner releases a row with no live, unexpired legacy claim; a live claim
   restores its exact conflict. Malformed claim state fails closed.

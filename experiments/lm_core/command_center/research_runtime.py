@@ -266,6 +266,107 @@ def _candidate_id(candidate: dict[str, Any]) -> str | None:
     return value if isinstance(value, str) else None
 
 
+def _apply_capacity_limits(
+    candidates: list[dict[str, Any]],
+    *,
+    raw_plan: dict[str, Any],
+    repo_root: Path,
+    suppressed: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Reapply finite capacity after dormant-grandfather compatibility release."""
+    registry_path = repo_root / "program/living_mind/work_registry.json"
+    if not registry_path.is_file():
+        return candidates
+    try:
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ResearchRuntimeError(f"cannot load scheduler capacity registry: {exc}") from exc
+    group_limits = registry.get("concurrency_limits", {})
+    resource_limits = registry.get("resource_limits", {})
+    global_limit = registry.get("max_active_claims")
+    if (
+        not isinstance(group_limits, dict)
+        or not isinstance(resource_limits, dict)
+        or not isinstance(global_limit, int)
+        or global_limit < 1
+    ):
+        raise ResearchRuntimeError("scheduler capacity registry is malformed")
+
+    rows = {
+        row.get("work_id"): row
+        for row in raw_plan.get("work", [])
+        if isinstance(row, dict) and isinstance(row.get("work_id"), str)
+    }
+    active_ids = {
+        work_id
+        for work_id in raw_plan.get("active_work_ids", [])
+        if isinstance(work_id, str)
+    }
+    groups: dict[str, int] = {}
+    resources: dict[str, int] = {}
+    global_used = 0
+
+    def occupy(row: dict[str, Any]) -> None:
+        nonlocal global_used
+        group = row.get("concurrency_group")
+        resource = row.get("resource_class")
+        if isinstance(group, str):
+            groups[group] = groups.get(group, 0) + 1
+        if isinstance(resource, str):
+            resources[resource] = resources.get(resource, 0) + 1
+        global_used += 1
+
+    for work_id in sorted(active_ids):
+        if work_id in rows:
+            occupy(rows[work_id])
+
+    admitted: list[dict[str, Any]] = []
+    for candidate in candidates:
+        work_id = _candidate_id(candidate)
+        row = rows.get(work_id or "")
+        # Unit/synthetic plans without work metadata retain their prior behavior.
+        if row is None:
+            admitted.append(candidate)
+            continue
+        group = row.get("concurrency_group")
+        resource = row.get("resource_class")
+        if not isinstance(group, str) or not isinstance(resource, str):
+            suppressed.append({"work_id": work_id, "reason": "missing_capacity_metadata"})
+            continue
+        group_limit = group_limits.get(group, 1)
+        resource_limit = resource_limits.get(resource)
+        if (
+            not isinstance(group_limit, int)
+            or group_limit < 1
+            or not isinstance(resource_limit, int)
+            or resource_limit < 1
+        ):
+            suppressed.append({
+                "work_id": work_id,
+                "reason": "unknown_capacity_class",
+                "concurrency_group": group,
+                "resource_class": resource,
+            })
+            continue
+        saturated = None
+        if global_used >= global_limit:
+            saturated = {"dimension": "global", "limit": global_limit}
+        elif groups.get(group, 0) >= group_limit:
+            saturated = {"dimension": f"concurrency_group:{group}", "limit": group_limit}
+        elif resources.get(resource, 0) >= resource_limit:
+            saturated = {"dimension": f"resource_class:{resource}", "limit": resource_limit}
+        if saturated:
+            suppressed.append({
+                "work_id": work_id,
+                "reason": "capacity_saturated",
+                **saturated,
+            })
+            continue
+        admitted.append(candidate)
+        occupy(row)
+    return admitted
+
+
 def bounded_plan(
     raw_plan: dict[str, Any],
     *,
@@ -374,6 +475,13 @@ def bounded_plan(
                 ],
                 "compatibility": "dormant_grandfather_nonoccupying",
             })
+
+    available = _apply_capacity_limits(
+        available,
+        raw_plan=raw_plan,
+        repo_root=repo_root,
+        suppressed=suppressed,
+    )
 
     operator_override: dict[str, Any] | None = None
     if selected_work:

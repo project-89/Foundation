@@ -5,6 +5,7 @@ import json
 import datetime as dt
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from unittest import mock
 
@@ -131,6 +132,68 @@ class ResearchRuntimeTests(unittest.TestCase):
         )
         self.assertEqual(automatic["dispatch_mode"], "automatic_opt_in")
         self.assertEqual([row["work_id"] for row in automatic["launch_candidates"]], ids[:2])
+
+    def test_capacity_is_reapplied_after_compatibility_selection(self) -> None:
+        registry = self.root / "program/living_mind/work_registry.json"
+        registry.parent.mkdir(parents=True)
+        registry.write_text(json.dumps({
+            "concurrency_limits": {"formalization": 2},
+            "max_active_claims": 8,
+            "resource_limits": {"experiment_heavy": 1, "experiment_light": 4},
+        }))
+        ids = [f"lmw2-{index:032x}" for index in range(10, 15)]
+        rows = [
+            {"work_id": ids[0], "concurrency_group": "heavy-a", "resource_class": "experiment_heavy"},
+            {"work_id": ids[1], "concurrency_group": "heavy-b", "resource_class": "experiment_heavy"},
+            {"work_id": ids[2], "concurrency_group": "same-protocol", "resource_class": "experiment_light"},
+            {"work_id": ids[3], "concurrency_group": "same-protocol", "resource_class": "experiment_light"},
+            {"work_id": ids[4], "concurrency_group": "independent", "resource_class": "experiment_light"},
+        ]
+        raw = {
+            "active_work_ids": [],
+            "launch_candidates": [{"work_id": work_id} for work_id in ids],
+            "work": rows,
+        }
+        plan = runtime.bounded_plan(
+            raw,
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=None,
+            automatic=True,
+            auto_limit=8,
+        )
+        self.assertEqual(
+            [row["work_id"] for row in plan["launch_candidates"]],
+            [ids[0], ids[2], ids[4]],
+        )
+        capacity = {
+            row["work_id"]: row["dimension"]
+            for row in plan["suppressed_candidates"]
+            if row.get("reason") == "capacity_saturated"
+        }
+        self.assertEqual(capacity[ids[1]], "resource_class:experiment_heavy")
+        self.assertEqual(capacity[ids[3]], "concurrency_group:same-protocol")
+
+    def test_agent_worktree_resolves_unique_clean_symbolic_main(self) -> None:
+        main = self.root / "main-repo"
+        agent = self.root / "agent-worktree"
+        main.mkdir()
+        subprocess.run(["git", "init", "-b", "main"], cwd=main, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=main, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=main, check=True)
+        (main / "marker").write_text("base\n")
+        subprocess.run(["git", "add", "marker"], cwd=main, check=True)
+        subprocess.run(["git", "commit", "-m", "base"], cwd=main, check=True, capture_output=True)
+        subprocess.run(
+            ["git", "worktree", "add", "-b", "agent/test", str(agent), "main"],
+            cwd=main,
+            check=True,
+            capture_output=True,
+        )
+        self.assertEqual(registration.canonical_main_root(agent), main.resolve())
+        (main / "dirty").write_text("not clean\n")
+        with self.assertRaisesRegex(registration.RegistrationError, "clean main"):
+            registration.canonical_main_root(agent)
 
     def test_explicit_plan_selects_only_requested_ready_work(self) -> None:
         first = "lmw2-" + "1" * 32
