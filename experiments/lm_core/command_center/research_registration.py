@@ -153,7 +153,9 @@ def compile_work_spec(
     manifest_path = str(MANIFEST_ROOT / f"{work_id}.json")
     read_paths = sorted(set([*manifest["read_paths"], manifest_path, receipt_root]))
     write_paths = sorted(set([*manifest["write_paths"], receipt_root]))
-    environment = research_executor.safe_environment_profile()
+    environment = research_executor.safe_environment_profile(
+        formal=experiment_type == "formal"
+    )
     command = dict(manifest["command"])
     command["environment_sha256"] = environment["sha256"]
     dependencies = sorted(manifest.get("dependencies", []), key=lambda row: row["work_id"])
@@ -276,8 +278,8 @@ def register_manifest(
     model: str,
     dry_run: bool,
 ) -> dict[str, Any]:
-    manifest = load_manifest(manifest_path, repo_root)
     if dry_run:
+        manifest = load_manifest(manifest_path, repo_root)
         authority_commit = _git(repo_root, "rev-parse", "HEAD")
         authority_tree = _git(repo_root, "rev-parse", "HEAD^{tree}")
         spec, projection = compile_work_spec(
@@ -305,6 +307,9 @@ def register_manifest(
         }
 
     publication_root = canonical_main_root(repo_root)
+    # The manifest bytes may come from an agent worktree, but the schema that
+    # admits them is always canonical main's schema.
+    manifest = load_manifest(manifest_path, publication_root)
     authority_commit = _git(publication_root, "rev-parse", "HEAD")
     authority_tree = _git(publication_root, "rev-parse", "HEAD^{tree}")
     packet = json.loads((publication_root / "program/packets/LM-CORE-RIG.json").read_text())
@@ -373,6 +378,8 @@ def register_manifest(
         _foundation(worktree, "check", "--strict")
         if _git(publication_root, "rev-parse", "HEAD") != authority_commit:
             raise RegistrationError("main moved during registration; branch preserved for settlement")
+        if _git(publication_root, "branch", "--show-current") != "main":
+            raise RegistrationError("canonical worktree switched away from main during registration")
         if _git(publication_root, "status", "--porcelain"):
             raise RegistrationError("main became dirty during registration; branch preserved")
         _run(["git", "merge", "--ff-only", final_commit], cwd=publication_root)

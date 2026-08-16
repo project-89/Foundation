@@ -229,6 +229,24 @@ else:
         )
         self.assertFalse((worktree / ".lake").exists())
 
+    def test_formal_environment_binds_login_elan_without_changing_plain_profile(self) -> None:
+        plain = executor.safe_environment_profile()
+        formal = executor.safe_environment_profile(formal=True)
+        self.assertNotIn("ELAN_HOME", plain["variables"])
+        self.assertEqual(formal["variables"]["ELAN_HOME"], "$ELAN_HOME")
+        self.assertNotEqual(plain["sha256"], formal["sha256"])
+        run_root = self.root / "formal-environment"
+        run_root.mkdir()
+        with mock.patch.object(
+            executor.pwd,
+            "getpwuid",
+            return_value=mock.Mock(pw_dir=str(self.root / "login")),
+        ):
+            (self.root / "login/.elan").mkdir(parents=True)
+            actual, record = executor.safe_environment(run_root, formal=True)
+        self.assertEqual(actual["ELAN_HOME"], str((self.root / "login/.elan").resolve()))
+        self.assertEqual(record, formal)
+
     def test_environment_mismatch_is_operational_only(self) -> None:
         spec = self.spec(
             "lmw2-" + "6" * 32,

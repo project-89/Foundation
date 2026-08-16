@@ -99,6 +99,26 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertTrue(spec["controls"]["require_separate_executor"])
         self.assertFalse(projection["scientific_completion_supported"])
 
+    def test_formal_manifest_binds_elan_environment(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["experiment_type"] = "formal"
+        manifest["scheduling"]["resource_class"] = "formalization"
+        manifest["scheduling"]["concurrency_group"] = "formalization"
+        spec, _ = registration.compile_work_spec(
+            manifest,
+            repo_root=PROJECT_ROOT,
+            authority_commit="e" * 40,
+            authority_tree="f" * 40,
+            actor="author",
+            session_id="session",
+        )
+        self.assertEqual(
+            spec["exact_commands"][0]["environment_sha256"],
+            research_executor.safe_environment_profile(formal=True)["sha256"],
+        )
+
     def add_review(self, work_id: str, digest: str, kind: str, verdict: str) -> None:
         path = self.root / "program/living_mind/work_objects" / work_id / "review" / f"{digest}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -174,6 +194,61 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertEqual(capacity[ids[1]], "resource_class:experiment_heavy")
         self.assertEqual(capacity[ids[3]], "concurrency_group:same-protocol")
 
+        rowless = runtime.bounded_plan(
+            {
+                "active_work_ids": [ids[0]],
+                "launch_candidates": [{"work_id": "lmw2-" + "f" * 32}],
+                "work": [rows[0]],
+            },
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=None,
+            automatic=True,
+            auto_limit=8,
+        )
+        self.assertEqual(rowless["launch_candidates"], [])
+        self.assertEqual(rowless["suppressed_candidates"][0]["reason"], "missing_capacity_metadata")
+
+    def test_grandfather_acknowledgement_cannot_bypass_capacity(self) -> None:
+        registry = self.root / "program/living_mind/work_registry.json"
+        registry.parent.mkdir(parents=True)
+        registry.write_text(json.dumps({
+            "concurrency_limits": {"experiment": 3},
+            "max_active_claims": 1,
+            "resource_limits": {"experiment_light": 4},
+        }))
+        active = "lmw2-" + "1" * 32
+        selected = "lmw2-" + "2" * 32
+        raw = {
+            "active_work_ids": [active],
+            "launch_candidates": [],
+            "work": [
+                {
+                    "work_id": active,
+                    "concurrency_group": "active-group",
+                    "resource_class": "experiment_light",
+                },
+                {
+                    "work_id": selected,
+                    "concurrency_group": "selected-group",
+                    "resource_class": "experiment_light",
+                    "readiness_reasons": ["intersects_frozen_grandfather"],
+                    "active_conflict_ids": [],
+                    "incomplete_dependency_ids": [],
+                },
+            ],
+        }
+        with self.assertRaisesRegex(runtime.ResearchRuntimeError, "capacity_saturated"):
+            runtime.bounded_plan(
+                raw,
+                repo_root=self.root,
+                coord_home=self.coord,
+                selected_work=selected,
+                automatic=False,
+                auto_limit=1,
+                acknowledge_grandfather=True,
+            )
+
     def test_agent_worktree_resolves_unique_clean_symbolic_main(self) -> None:
         main = self.root / "main-repo"
         agent = self.root / "agent-worktree"
@@ -194,6 +269,30 @@ class ResearchRuntimeTests(unittest.TestCase):
         (main / "dirty").write_text("not clean\n")
         with self.assertRaisesRegex(registration.RegistrationError, "clean main"):
             registration.canonical_main_root(agent)
+
+    def test_nondry_registration_uses_canonical_schema_not_agent_schema(self) -> None:
+        manifest_path = self.root / "agent/manifest.json"
+        manifest_path.parent.mkdir(parents=True)
+        manifest_path.write_text("{}\n")
+        canonical = self.root / "canonical"
+        canonical.mkdir()
+        with mock.patch.object(
+            registration, "canonical_main_root", return_value=canonical
+        ), mock.patch.object(
+            registration,
+            "load_manifest",
+            side_effect=registration.RegistrationError("canonical schema rejected manifest"),
+        ) as load:
+            with self.assertRaisesRegex(registration.RegistrationError, "canonical schema"):
+                registration.register_manifest(
+                    repo_root=manifest_path.parent,
+                    manifest_path=manifest_path,
+                    actor=None,
+                    provider="other",
+                    model="test",
+                    dry_run=False,
+                )
+        load.assert_called_once_with(manifest_path, canonical)
 
     def test_explicit_plan_selects_only_requested_ready_work(self) -> None:
         first = "lmw2-" + "1" * 32

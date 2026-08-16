@@ -75,6 +75,9 @@ explicit forensic gates; focused experiment checks remain the default.
 Formalization runs use a separate resource class. Before opening producer
 custody, the broker verifies canonical `.lake` with `ci/lean_cache.py`, creates a
 copy-on-write clone in the isolated worktree, and verifies that clone again.
+Formal manifests separately bind the login-home Elan toolchain while keeping the
+child's ordinary `HOME` sanitized; non-formal environment identities do not
+change.
 There is no physical 13 GiB copy fallback and no network fallback. A missing,
 stale, or non-cloneable cache stops at preflight without spending command custody.
 The formal source itself must already be present in the registered clean-main

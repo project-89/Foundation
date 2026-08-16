@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import pwd
 import re
 import secrets
 import shutil
@@ -94,7 +95,7 @@ def choose_command(spec: dict[str, Any], command_id: str | None) -> dict[str, An
     return matches[0]
 
 
-def safe_environment_profile() -> dict[str, Any]:
+def safe_environment_profile(*, formal: bool = False) -> dict[str, Any]:
     """Return the public, path-independent execution environment contract."""
     public = {
         "GIT_CONFIG_NOSYSTEM": "1",
@@ -108,20 +109,36 @@ def safe_environment_profile() -> dict[str, Any]:
         "TMPDIR": "$RUN_TMP",
         "TZ": "UTC",
     }
+    if formal:
+        public["ELAN_HOME"] = "$ELAN_HOME"
     return {
         "variables": public,
         "sha256": hashlib.sha256(stable_json(public).encode()).hexdigest(),
     }
 
 
-def safe_environment(run_dir: Path) -> tuple[dict[str, str], dict[str, Any]]:
+def safe_environment(
+    run_dir: Path, *, formal: bool = False
+) -> tuple[dict[str, str], dict[str, Any]]:
     home = run_dir / "home"
     temp = run_dir / "tmp"
     home.mkdir(mode=0o700, exist_ok=True)
     temp.mkdir(mode=0o700, exist_ok=True)
-    public = safe_environment_profile()
+    public = safe_environment_profile(formal=formal)
+    login_home = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+    elan_home = login_home / ".elan"
+    if formal and (elan_home.is_symlink() or not elan_home.is_dir()):
+        raise ExecutionError("formal execution requires a regular login-home .elan toolchain")
     environment = {
-        key: (str(home) if key == "HOME" else str(temp) if key == "TMPDIR" else value)
+        key: (
+            str(home)
+            if key == "HOME"
+            else str(temp)
+            if key == "TMPDIR"
+            else str(elan_home)
+            if key == "ELAN_HOME"
+            else value
+        )
         for key, value in public["variables"].items()
     }
     return environment, public
@@ -610,7 +627,9 @@ def execute_once(
     cleanup: dict[str, Any] = {"activity_stopped": True, "handoff": True, "errors": []}
     candidate_seal: dict[str, Any] = {"status": "not_attempted"}
     lifecycle_errors: list[str] = []
-    environment, environment_record = safe_environment(run_dir)
+    environment, environment_record = safe_environment(
+        run_dir, formal=_needs_lean_cache(spec)
+    )
     lean_cache: dict[str, Any] = {"status": "not_prepared"}
     output_truncated = {"stdout": False, "stderr": False}
 
