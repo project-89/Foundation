@@ -1,0 +1,102 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "d2a7c52e6621687c8301e841c74f178421b63b9cd34f1b8166845350697e4e2d",
+    "role": "author",
+    "session_id": "20260816T003708Z-codex-retention-sensitivity-v12-author-e1d93030"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "fable-n2-noise-development-observation",
+      "max_rung": 0,
+      "statement": "The frozen toy cohort reports successor fidelity across the preregistered cue and dynamics-noise grid without claiming full-lattice robustness."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "fable-n2-noise",
+      "conflicts_with": [],
+      "priority": "P2",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [],
+  "display_id": "FABLE_N2_NOISE_V1_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "bash",
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/sandboxes/fable_n2_noise/run.py",
+        "--config",
+        "experiments/lm_core/sandboxes/fable_n2_noise/config_v1.json",
+        "--out-dir",
+        "experiments/lm_core/sandboxes/fable_n2_noise/artifacts/cohort_v1"
+      ],
+      "command_id": "RUN_FABLE_N2_NOISE_V1",
+      "cwd": ".",
+      "environment_sha256": "14bfcc27bda76ed63689be9681e0e060b50e3ee05fb0c9e3b76ddd27dcb465c9"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "d2790bad30fe4b802b91c8b0f86fc48dbf1aae5f4c9b0086bdc8f64421b0f961",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "16010710a63de038750e06a79c7756836826b5db",
+  "prepublication_tree": "694f9b39219437fe9ea8a84ac4c9b685c3e7e1f6",
+  "question": {
+    "protocol_evidence_id": "FABLE_N2_NOISE_CONFIG_V1",
+    "question_key": "fable-n2-noise-v1",
+    "statement": "Does the learned two-slot successor association retain fidelity across the frozen cue-noise and dynamics-noise grid, relative to reverse and scrambled controls?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2a7c52e6621687c8301e841c74f1784",
+      "experiments/lm_core/research_manifests/lmw2-d2a7c52e6621687c8301e841c74f1784.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/sandboxes/fable_n2_noise"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2a7c52e6621687c8301e841c74f1784",
+      "experiments/lm_core/sandboxes/fable_n2_noise/artifacts/cohort_v1"
+    ]
+  },
+  "work_id": "lmw2-d2a7c52e6621687c8301e841c74f1784"
+}
