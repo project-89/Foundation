@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-16T04:58:50.145715Z",
+  "branch": "codex/register-928ced40-d15cc0b6",
+  "commit": "f0a0fc1fa3c52c40f3b9b5d64c4f5d9bc65a1266",
+  "content_sha256": "2c0b4704448744ed1a7013be84995672ed19ef589b5de0e17a06d9ca4bb9bff6",
+  "id": "20260816T045850Z-LM-CORE-RIG-handoff-2c0b47044487",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-formal-addressed-bank-author-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-addb553be84a2effec424419928ced40"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260816T045844Z-codex-retention-sensitivity-v12-author-ca55fee3",
+    "status": "complete",
+    "summary": "Registered bounded research manifest FORMAL_ADDRESSED_BANK_ADOPTION_V1 (lmw2-addb553be84a2effec424419928ced40).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
