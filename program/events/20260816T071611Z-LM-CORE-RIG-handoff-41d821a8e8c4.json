@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-16T07:16:11.425984Z",
+  "branch": "codex/run-0fc22413-20260816t071544z-bea3dff9",
+  "commit": "8934599f9d961b977a1c1d6016b194968b2f6618",
+  "content_sha256": "41d821a8e8c4ff2a6f23ff8bb88949b3653ff919f3447514d6c10788dea683b1",
+  "id": "20260816T071611Z-LM-CORE-RIG-handoff-41d821a8e8c4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260816T071602Z-codex-retention-builder-v1-4-c9676147",
+    "status": "complete",
+    "summary": "researchctl run 20260816T071544Z-0fc22413-amend-stuart-landau-form-bea3dff9: passed",
+    "validation": [
+      "command=AMEND_STUART_LANDAU_FORMAL_SCOPE"
+    ]
+  },
+  "schema_version": 1
+}
