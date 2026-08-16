@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-16T00:44:28.576730Z",
+  "branch": "codex/register-c523aeac-92f26519",
+  "commit": "e010db00661b38b3fbd2d15446186efa45b62d8c",
+  "content_sha256": "ba3b562383fc85001d02bb10360573cff82ed58dbb36f8c4a0659e0f397ab943",
+  "id": "20260816T004428Z-LM-CORE-RIG-handoff-ba3b562383fc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-fd900f0c918c505bec4b3cc4c523aeac"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260816T004424Z-codex-retention-sensitivity-v12-author-41141b35",
+    "status": "complete",
+    "summary": "Registered bounded research manifest FABLE_K_SUCC_LANE_A_V4_R2_001 (lmw2-fd900f0c918c505bec4b3cc4c523aeac).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
