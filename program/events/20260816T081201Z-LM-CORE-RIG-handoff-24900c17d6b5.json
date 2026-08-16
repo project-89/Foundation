@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-16T08:12:01.464620Z",
+  "branch": "codex/lmformal-0020-source-integrate-20260816",
+  "commit": "5b0dd04f6e97d0b08f50aa7d8b5d036b31a13e3e",
+  "content_sha256": "24900c17d6b5f08c2b251197f043a10d276f237f5b0a776abf4b6a6e4b70a71d",
+  "id": "20260816T081201Z-LM-CORE-RIG-handoff-24900c17d6b5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-lmformal-0020-source-integrator-v1",
+    "next_actions": [
+      "Publish distinct source-staging Decision"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260816T081146Z-codex-sol-c3f952fd",
+    "status": "complete",
+    "summary": "Converged exact LMFORMAL-0020 source Candidate and independent source-only software PASS onto registration authority; no formal credit.",
+    "validation": [
+      "Reviewed v2 closure PASS at merge commit 5b0dd04f; no Lean or CI rerun"
+    ]
+  },
+  "schema_version": 1
+}
