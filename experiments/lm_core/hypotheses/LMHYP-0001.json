@@ -18,7 +18,7 @@
   "links": {
     "work_ids": ["LMWORK-0012", "LMWORK-0025", "LMWORK-0050"],
     "claim_ids": ["LM-RETENTION-CRITICAL"],
-    "lean_declarations": ["Foundation.Rung0.rankOneWrite_readout_iff"],
+    "lean_declarations": ["Foundation.Rung0.overlappingRankOneMemoryWrite_changes_readout"],
     "architecture_ids": ["RETENTION", "BODY", "LEARNING"],
     "evidence": [
       {"relation": "opposes", "reference_type": "path", "reference": "experiments/lm_core/dev/RETENTION_WRITE_READ_LOCALIZE_1_RESULT.json", "sha256": "1ea05878185a621da004ef94f12c7e843fc9312accfad45a62299add650553e2", "bytes": 4078, "note": "The exact sparse write failed its preregistered content-specific energy-signal bar on every seed."}

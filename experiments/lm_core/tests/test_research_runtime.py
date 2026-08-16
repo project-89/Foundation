@@ -113,6 +113,41 @@ class ResearchRuntimeTests(unittest.TestCase):
         ):
             research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
 
+    def test_manifest_hypothesis_identity_is_content_bound_and_unique(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["hypothesis_links"][0]["hypothesis_definition_sha256"] = "0" * 64
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "definition digest mismatch"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["hypothesis_links"].append(dict(manifest["hypothesis_links"][0]))
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "repeats a hypothesis_id"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+
+    def test_v1_manifest_cannot_smuggle_hypothesis_links(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["schema_version"] = 1
+        path = self.root / "manifest.json"
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(registration.RegistrationError, "invalid research manifest"):
+            registration.load_manifest(path, PROJECT_ROOT)
+
+    def test_hypothesis_filters_fail_closed(self) -> None:
+        with self.assertRaisesRegex(research_hypotheses.HypothesisError, "unknown domain"):
+            research_hypotheses.snapshot(PROJECT_ROOT, domain="bogus")
+        with self.assertRaisesRegex(research_hypotheses.HypothesisError, "unknown subdomain"):
+            research_hypotheses.snapshot(PROJECT_ROOT, subdomain="bogus")
+
     def test_hypotheses_cli_filter_is_available(self) -> None:
         args = runtime.build_parser().parse_args([
             "hypotheses", "--domain", "living_mind", "--state", "open", "--json"
