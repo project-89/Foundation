@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_SUBSTITUTION",
+      "description": "Compare the Candidate clean-parent seal, sole-parent source commit, inventory, receipt identity, and authority-bound AddressedBank source blob.",
+      "evidence_sha256": "3ba8ea5d47ddead21c709b56f45c343592e17b94e3f9cab642cd1b8522e91562",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ENVIRONMENT_SUBSTITUTION",
+      "description": "Compare focused-receipt argv, cwd, environment digest, exit code, and output digests with the exact WorkSpec command.",
+      "evidence_sha256": "3ba8ea5d47ddead21c709b56f45c343592e17b94e3f9cab642cd1b8522e91562",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEGACY_AUTHORSHIP_INFLATION",
+      "description": "Require the Candidate inventory to add only the focused receipt and forbid relabelling the pre-existing theorem source as newly authored.",
+      "evidence_sha256": "3ba8ea5d47ddead21c709b56f45c343592e17b94e3f9cab642cd1b8522e91562",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_SCOPE_INFLATION",
+      "description": "Inspect theorem hypotheses, source scope fences, and WorkSpec claim ceiling for learned-write, noise, retention, nonlinear-capacity, runtime, or empirical overclaim.",
+      "evidence_sha256": "3ba8ea5d47ddead21c709b56f45c343592e17b94e3f9cab642cd1b8522e91562",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "FORMAL_ADDRESSED_BANK_ADOPTION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260816T050158Z-codex-retention-builder-v1-4-4724e467"
+  },
+  "object_sha256": "9e32a4d15ade7994c60dd20b3902d1ba376cdb28fb3dde8f7b83bed621eced2e",
+  "object_type": "review",
+  "prepublication_commit": "355fc7013a79c2e7b70f5a6fc8f9e1bceca91161",
+  "prepublication_tree": "cbefd07cd5369fb477d9441fb9017fc1f7029641",
+  "punches": [],
+  "report": {
+    "bytes": 3084,
+    "path": "experiments/lm_core/formalization/addressed_bank_adoption_v1/ADDRESSED_BANK_ADOPTION_SOFTWARE_REVIEW_2026-08-15.md",
+    "sha256": "3ba8ea5d47ddead21c709b56f45c343592e17b94e3f9cab642cd1b8522e91562"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "3ba8ea5d47ddead21c709b56f45c343592e17b94e3f9cab642cd1b8522e91562",
+    "role": "software_reviewer",
+    "session_id": "20260816T065859Z-fresh-lm-core-software-referee-0c49a4b3"
+  },
+  "schema_version": 2,
+  "target_sha256": "538b39a839739a32f52d9e7343b5efd85dcab4cbb7fdfc79b96c619d9324355e",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-addb553be84a2effec424419928ced40",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c806e54f0852a676c0b65dd791e3bdcb9af64ae0265faa556edc0015a4203fd4"
+}
