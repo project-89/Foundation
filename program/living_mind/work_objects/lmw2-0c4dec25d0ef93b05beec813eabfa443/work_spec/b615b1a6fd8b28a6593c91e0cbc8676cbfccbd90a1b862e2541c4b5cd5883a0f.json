@@ -1,0 +1,119 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "0c4dec25d0ef93b05beec813eabfa443787cdd13ea4b66b05ccf4c5816414ef8",
+    "role": "author",
+    "session_id": "20260816T081622Z-codex-retention-sensitivity-v12-author-4cdfdcbe"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmformal-0020-reciprocal-gradient-clr-seam-v1",
+      "max_rung": 0,
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the preregistered finite Cartesian Stuart-Landau model has the proved reciprocal radial-plus-symmetric-coupling Euclidean gradient, exact rotation and antisymmetric directed residual decomposition, reciprocal zero-residual corollary, finite residual witnesses, normalized CLR unit-slice identities, and fixed-radius phase projection equal to (-1/2) • kuramotoGrad under the stated premises. This grants no invariant-manifold, convergence, stability, empirical, learning, capability, universal equivalence, or joint-potential claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-stuart-landau-lane-a",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "c31009f7340acc2ea2c8b14952eb47bb7fbb7917c1125a80bbd5e7aa4b811cf8",
+      "work_id": "lmw2-7cb9ea2f2174c5a80dd6f116953dfacd",
+      "work_spec_sha256": "c109ed640b944138b63a7ec404a2335d4027a7c379179d4570b6373570323b60"
+    }
+  ],
+  "display_id": "LMFORMAL_0020",
+  "exact_commands": [
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean"
+      ],
+      "command_id": "CHECK_LMFORMAL_0020_EXACT",
+      "cwd": ".",
+      "environment_sha256": "b363bf7b1918d330aa0440211a618d3e570ada118566b6523b0514f968b1ed6f"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "fbc9acd3359ff654df161320542418149b9a24b0",
+  "prepublication_tree": "4bb131dbf5f325fb4e7474ef6e2b8ce96e2dda80",
+  "question": {
+    "protocol_evidence_id": "STUART_LANDAU_CLR_SEAM_PREREG_V1:3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7",
+    "question_key": "FORMAL:STUART_LANDAU:RECIPROCAL_CLR_SEAM:V1",
+    "statement": "At the registered authority tree, does the exact preregistered LMFORMAL-0020 Lean source compile without sorry and prove only the reciprocal Stuart-Landau gradient/current decomposition, the normalized CLR unit-slice seam, and the fixed-radius projected Kuramoto identity with the ordered-energy factor (-1/2), under the explicit frozen premises?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/Bessel.lean",
+      "Foundation/Rung0_Substrate/CLR.lean",
+      "Foundation/Rung0_Substrate/Cancellation.lean",
+      "Foundation/Rung0_Substrate/Kuramoto.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+      "experiments/lm_core/hypotheses/LMHYP-0016.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c4dec25d0ef93b05beec813eabfa443",
+      "experiments/lm_core/research_manifests/lmw2-0c4dec25d0ef93b05beec813eabfa443.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd/decision/c31009f7340acc2ea2c8b14952eb47bb7fbb7917c1125a80bbd5e7aa4b811cf8.json",
+      "program/living_mind/work_objects/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd/work_spec/c109ed640b944138b63a7ec404a2335d4027a7c379179d4570b6373570323b60.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_0020",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c4dec25d0ef93b05beec813eabfa443"
+    ]
+  },
+  "work_id": "lmw2-0c4dec25d0ef93b05beec813eabfa443"
+}
