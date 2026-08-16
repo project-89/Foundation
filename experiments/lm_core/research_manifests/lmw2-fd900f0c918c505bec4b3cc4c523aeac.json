@@ -1,0 +1,41 @@
+{
+  "claim": {
+    "claim_id": "fable-k-succ-sign-path-development-observation-r2",
+    "max_rung": 0,
+    "statement": "The frozen small-lattice cohort reports whether successor-current signs and matched path controls behave as specified, without asserting runtime equivalence or integration readiness."
+  },
+  "command": {
+    "argv": [
+      "bash",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/sandboxes/fable_k_succ/run.py",
+      "--config",
+      "experiments/lm_core/sandboxes/fable_k_succ/lane_a_config_v4.json",
+      "--out-dir",
+      "experiments/lm_core/sandboxes/fable_k_succ/artifacts/lane_a_v4_r2",
+      "--execute"
+    ],
+    "command_id": "RUN_FABLE_K_SUCC_LANE_A_V4_R2",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "FABLE_K_SUCC_LANE_A_V4_R2_001",
+  "experiment_type": "toy",
+  "protocol_evidence_id": "COHERENCE_LATTICE_FABLE_SUCCESSOR_PREREG_REV4_2026-08-15; prior environment preflight lmw2-4c89018410b58653b48dba836ea80505",
+  "question": "Under the frozen small-lattice protocol and repaired rustup discovery, do successor-current sign, path, permutation, and matched-null controls support the proposed directional mechanism?",
+  "question_key": "fable-k-succ-lane-a-v4-r2",
+  "read_paths": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/sandboxes/fable_k_succ"
+  ],
+  "scheduling": {
+    "concurrency_group": "fable-k-succ",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 1,
+  "write_paths": [
+    "experiments/lm_core/sandboxes/fable_k_succ/artifacts/lane_a_v4_r2"
+  ]
+}
