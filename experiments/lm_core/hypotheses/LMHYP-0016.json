@@ -7,9 +7,9 @@
   "kind": "formal", "state": "open", "state_authority": "reviewed_synthesis_only",
   "claim_ceiling": {"max_rung": 0, "statement": "Private finite-model theorem only; no universal Stuart-Landau/CLR equivalence, empirical reproduction, or joint-potential claim."},
   "strongest_falsifier": "The exact preregistered signs, ordered-pair factors, or normalized fixed-amplitude reduction fail in Lean without strengthening the frozen premises.",
-  "synthesis_note": "LMWORK-0053 preregistration is complete; packet amendment LMWORK-0054 and LMFORMAL-0020 registration remain outstanding.",
+  "synthesis_note": "LMWORK-0054, source staging, and the exact direct-elaboration LMFORMAL-0020 slice are complete under Decision 7e3e2b3b; the hypothesis remains open because module build, standalone axiom reporting, hostile mutations, and umbrella/generated integration are still uncredited.",
   "parent_hypothesis_ids": ["LMHYP-0003"], "competing_hypothesis_ids": [],
-  "links": {"work_ids": ["LMWORK-0053"], "claim_ids": [], "lean_declarations": [], "architecture_ids": ["BODY"], "evidence": [
-    {"relation": "instrument_only", "reference_type": "path", "reference": "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md", "sha256": "3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7", "bytes": 9019, "note": "The exact proof seam is preregistered and reviewed; no new Lean source or proof is yet authorized."}
+  "links": {"work_ids": ["LMWORK-0053", "lmw2-083ad49a1b563b8d7420f66c0fc22413", "lmw2-7cb9ea2f2174c5a80dd6f116953dfacd", "lmw2-0c4dec25d0ef93b05beec813eabfa443"], "claim_ids": [], "lean_declarations": [], "architecture_ids": ["BODY"], "evidence": [
+    {"relation": "instrument_only", "reference_type": "path", "reference": "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md", "sha256": "3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7", "bytes": 9019, "note": "The exact proof seam underlying the completed direct-elaboration slice is preregistered and reviewed; this path remains protocol evidence rather than an epistemic outcome."}
   ]}
 }
