@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-16T01:20:31.088892Z",
+  "branch": "codex/research-mvp-parallel-holes-2026-08-15",
+  "commit": "dec5b3ee294106ad98d075fa0160f3e95b4dd35b",
+  "content_sha256": "f11f8beaca1a48c430da9ead8b6e8f2af062125e6fe47b21d008fd757be9eb68",
+  "id": "20260816T012031Z-LM-CORE-RIG-handoff-f11f8beaca1a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Independent bounded audit, then fast-forward main."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260816T011657Z-codex-retention-builder-v1-4-d967f1a7",
+    "status": "complete",
+    "summary": "Canonical-main agent registration and post-compatibility capacity enforcement implemented.",
+    "validation": [
+      "21/21 research runtime/executor tests PASS; py_compile PASS; diff-check PASS; unique-main and heavy/custom-group capacity regressions PASS."
+    ]
+  },
+  "schema_version": 1
+}
