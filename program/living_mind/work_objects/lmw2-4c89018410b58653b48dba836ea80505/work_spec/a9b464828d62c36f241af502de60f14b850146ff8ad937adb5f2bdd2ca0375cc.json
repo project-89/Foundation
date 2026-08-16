@@ -1,0 +1,103 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "4c89018410b58653b48dba836ea805050b33b14f3ff5e86847b2119ae8350201",
+    "role": "author",
+    "session_id": "20260816T003502Z-codex-retention-sensitivity-v12-author-42fee7e3"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "fable-k-succ-sign-path-development-observation",
+      "max_rung": 0,
+      "statement": "The frozen small-lattice cohort reports whether successor-current signs and matched path controls behave as specified, without asserting runtime equivalence or integration readiness."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "fable-k-succ",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [],
+  "display_id": "FABLE_K_SUCC_LANE_A_V4_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "bash",
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/sandboxes/fable_k_succ/run.py",
+        "--config",
+        "experiments/lm_core/sandboxes/fable_k_succ/lane_a_config_v4.json",
+        "--out-dir",
+        "experiments/lm_core/sandboxes/fable_k_succ/artifacts/lane_a_v4",
+        "--execute"
+      ],
+      "command_id": "RUN_FABLE_K_SUCC_LANE_A_V4",
+      "cwd": ".",
+      "environment_sha256": "14bfcc27bda76ed63689be9681e0e060b50e3ee05fb0c9e3b76ddd27dcb465c9"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "a9b464828d62c36f241af502de60f14b850146ff8ad937adb5f2bdd2ca0375cc",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "7c0a67bf737977c24271c35ca1300b0345f54479",
+  "prepublication_tree": "adacea9a4dcf0292bf9a69008ea8d22f236b3ad3",
+  "question": {
+    "protocol_evidence_id": "COHERENCE_LATTICE_FABLE_SUCCESSOR_PREREG_REV4_2026-08-15",
+    "question_key": "fable-k-succ-lane-a-v4",
+    "statement": "Under the frozen small-lattice protocol, do successor-current sign, path, permutation, and matched-null controls support the proposed directional mechanism?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4c89018410b58653b48dba836ea80505",
+      "experiments/lm_core/research_manifests/lmw2-4c89018410b58653b48dba836ea80505.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/sandboxes/fable_k_succ"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4c89018410b58653b48dba836ea80505",
+      "experiments/lm_core/sandboxes/fable_k_succ/artifacts/lane_a_v4"
+    ]
+  },
+  "work_id": "lmw2-4c89018410b58653b48dba836ea80505"
+}
