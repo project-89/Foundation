@@ -1,0 +1,87 @@
+{
+  "causal_inputs": [
+    "538b39a839739a32f52d9e7343b5efd85dcab4cbb7fdfc79b96c619d9324355e",
+    "9e32a4d15ade7994c60dd20b3902d1ba376cdb28fb3dde8f7b83bed621eced2e",
+    "c806e54f0852a676c0b65dd791e3bdcb9af64ae0265faa556edc0015a4203fd4"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "formal-addressed-bank-legacy-adoption-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-addb553be84a2effec424419928ced40"
+        ]
+      },
+      "statement": "The authority-bound legacy AddressedBank source compiles under the registered toolchain command and provides the existing exact orthonormal-cue scalar readout and finite-dimensional orthogonal-address cardinality ceiling; no new authorship, learned-write, dynamics, noise, retention, runtime, empirical, or rung-above-0 claim is granted."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "5a2246c2e2c616e31b1b286b0d4f95cea0385d0cd3b22b1d9b7cd809d0155293",
+    "role": "decision_maker",
+    "session_id": "20260816T070415Z-fresh-lm-core-evidence-adjudicator-d2ebd2a2"
+  },
+  "display_id": "FORMAL_ADDRESSED_BANK_ADOPTION_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260816T045844Z-codex-retention-sensitivity-v12-author-ca55fee3",
+      "20260816T050158Z-codex-retention-builder-v1-4-4724e467",
+      "20260816T065859Z-fresh-lm-core-software-referee-0c49a4b3"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "286a22481a3a2c5bc367b050b7cdef6c0562db24",
+  "integration_tree": "6897323bc93aa536d29204b9d3bf838d992abfc9",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-addb553be84a2effec424419928ced40",
+      "experiments/lm_core/research_manifests/lmw2-addb553be84a2effec424419928ced40.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/addressed_bank_adoption_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-addb553be84a2effec424419928ced40"
+    ]
+  },
+  "object_sha256": "42c1461a6b867f2ac060d2f6d11da51701270bb913ff499aafba3af4368c9869",
+  "object_type": "decision",
+  "prepublication_commit": "524454eebfb4e90f27e15496677933fc3bf8469b",
+  "prepublication_tree": "f0538d47719572d0d435e0d7ed40dd5cf0dee97e",
+  "report": {
+    "bytes": 1272,
+    "path": "experiments/lm_core/formalization/addressed_bank_adoption_v1/ADDRESSED_BANK_ADOPTION_DECISION_2026-08-15.md",
+    "sha256": "5a2246c2e2c616e31b1b286b0d4f95cea0385d0cd3b22b1d9b7cd809d0155293"
+  },
+  "review_sha256s": [
+    "9e32a4d15ade7994c60dd20b3902d1ba376cdb28fb3dde8f7b83bed621eced2e"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-addb553be84a2effec424419928ced40",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c806e54f0852a676c0b65dd791e3bdcb9af64ae0265faa556edc0015a4203fd4"
+}
