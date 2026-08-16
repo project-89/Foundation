@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-16T01:26:17.822263Z",
+  "branch": "codex/research-mvp-parallel-holes-2026-08-15",
+  "commit": "5cf3835821118d4ea370ad73b28097ddbf15ce15",
+  "content_sha256": "36b0123eb87b2bd6192bbb5509f31ac78fb2faee04cc6619e5b3a17d455a6aad",
+  "id": "20260816T012617Z-LM-CORE-RIG-handoff-36b0123eb87b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh exact research_runtime lease, reapply two bounded capacity assertions, rerun focused tests."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260816T012315Z-codex-retention-builder-v1-4-84906d90",
+    "status": "paused",
+    "summary": "Formal Elan and canonical-schema repairs complete; capacity fix deliberately restored pending exact runtime lease.",
+    "validation": [
+      "34 focused tests passed before capacity restoration; sanitized lake --version PASS; no unleased runtime change remains in session diff."
+    ]
+  },
+  "schema_version": 1
+}
