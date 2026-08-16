@@ -9,6 +9,14 @@
 **Revision:** adds Psyche as the person-scoped cognitive and attention layer; separates conversation, intention, proposal, institutional authority, and execution
 **Authority note:** this document explains the intended system. It does not grant a role, lease, scientific credit, execution authority, packet transition, or permission to merge. Machine records and reviewed code remain authoritative.
 
+**Current implementation note (2026-08-15):** the repository-agnostic research
+contract is now the concise manifest and `researchctl` workflow documented in
+[`../experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](../experiments/lm_core/RESEARCH_AGENT_GUIDE.md).
+Hermes should consume that interface for registration, planning, execution
+status, and stop requests. The gateway, remote transport, notifications, and
+dashboard described below remain future adapters; this design document is not
+an alternate experiment procedure.
+
 ---
 
 ## 1. Executive decision

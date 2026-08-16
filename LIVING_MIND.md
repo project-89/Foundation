@@ -14,19 +14,33 @@ It is an implementation brief, not a second ledger: Psyche may preserve
 person-scoped meaning, Hermes may coordinate attempts, and Foundation alone
 owns research identity, review, credit, and integration truth.
 
-Full scientific execution remains paused until the exact tested control-plane
-descendant is fast-forwarded to a clean symbolic `main` **and** a separately
-tested OS-enforced worker boundary exists. The current owner-writable
-coordination-bus pathname is an application-level integrity guardrail for a
-tool-denied worker, not cryptographic or host-level proof of authorship.
-Registered design, preregistration, review, and formal-candidate work may
-continue on scoped feature branches; they grant no experimental launch authority. Durable
-questions, dependencies, scopes, stop conditions, and registered commands live in
-[`program/living_mind/work_registry.json`](program/living_mind/work_registry.json).
-Live ownership remains in the existing Foundation coordination bus and never
-becomes scientific evidence.
+Ordinary bounded research now enters through the provider-neutral
+[`researchctl`](researchctl) runtime and the concise
+[`Research agent guide`](experiments/lm_core/RESEARCH_AGENT_GUIDE.md). It can
+register a small manifest, schedule nonconflicting work, execute one exact
+top-level experiment command in an isolated worktree, preserve a receipt, and
+seal a single-command Candidate. This operational ability is not scientific
+credit. Full scientific RunReceipt, independent Review, Decision, and rung
+closure remain separate authority steps, some of which are not yet automated.
 
-Workers begin here, not by sweeping the filesystem from memory:
+The coordination bus is an application-level custody guardrail, not
+cryptographic or host-level proof of authorship. Live sessions and activity are
+never scientific evidence. Durable v2 questions, scopes, dependencies, roles,
+commands, Reviews, and Decisions live under
+[`program/living_mind/work_objects/`](program/living_mind/work_objects/). The
+legacy registry remains frozen compatibility history rather than the ordinary
+experiment front door.
+
+Ordinary experiment workers begin with:
+
+```bash
+./researchctl register experiment.json --dry-run --json
+./researchctl plan --work WORK_ID
+./researchctl run --work WORK_ID --timeout 900 --json
+```
+
+Authority maintainers and readers inspecting existing work may use the lower
+level surface directly:
 
 ```bash
 ./foundationctl lm-work-list --json
@@ -46,37 +60,33 @@ worker instructions. A packet's `next_action` is lifecycle history, not worker
 authority: context bundles omit its prose, bind it by digest, and report any
 referenced work states so a completed task cannot be revived by a stale sentence.
 
-The local stdio MCP facade is documented at
+The legacy local stdio MCP facade is documented at
 [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md).
-Its eleven tools broker bounded reads, literal search, text patches,
+Its fixed tools broker bounded reads, literal search, text patches,
 source-bound creditless intake, a journaled creditless work submission,
 `registered_run`, and a creditless formal-candidate seal/receipt lookup. They
-can seal but cannot execute either a registered command or Lean. Execution belongs to the separate
-trusted Docker supervisor: it accepts only the sealed request, rechecks the
-authority tree and input blobs, applies the reviewed confinement projection,
-and emits an immutable, explicitly creditless receipt. A worker cannot choose
-argv, image, paths, environment, limits, or outputs and cannot mark itself
-complete. Fresh review and adjudication remain separate from execution.
+remain useful for restricted workers and future Hermes integration, but they are
+not the only route for trusted local experimental agents. `researchctl` is the
+current bounded local executor. Fresh review and adjudication remain separate
+from execution in both paths.
 
-## Scientific launch freeze
+## Confined scientific launch boundary
 
-No full Living Mind experiment may start from prose memory, a provider session,
-a side repository, a feature branch, or a detached commit. The current
-stabilization order is:
+No credit-bearing Living Mind experiment may start from prose memory, a provider
+session, a side repository, a feature branch, or a detached commit. Small toy,
+engineering, and formal experiments may run through registered `researchctl`
+work today. A result seeking scientific or capability credit additionally needs:
 
-1. exercise and independently review the eleven-tool broker and confined
-   executor canary;
-2. preserve distinct submission, review, adjudication, and evidence-admission
-   surfaces;
-3. operate the generated queue and 54-rung/18-adapter capability board;
-4. add embeddings only as recall candidates whose source objects are resolved
-   through Foundation; and
-5. resume parallel exploration from registered questions, with convergence
-   lanes promoting only reviewed artifacts into evidence, certificates, or Lean.
+1. an immutable preregistration and the strongest plausible null;
+2. a reviewed implementation and separate execution where required;
+3. raw result custody and an independent result review;
+4. a Decision that binds exact evidence and narrows claims when needed; and
+5. an integration or formal-registry step before capability or theorem credit.
 
-Codex remains the trusted coordinator until an external boundary can remove its
-ambient native tools. Claude workers may enter only through the fixed MCP-only
-launcher. Provider session memory is never authority.
+Codex or another trusted local coordinator may operate `researchctl`. Restricted
+remote workers may still enter through the MCP boundary. Provider session memory
+is never authority, and Hermes will integrate as another coordinator/transport
+over the same manifests and status—not as a second research ledger.
 
 ## Purpose and boundaries
 
@@ -180,60 +190,46 @@ future workers without letting an old launch context overwrite a newer idea.
 
 [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) is legacy background for the wider
 program, not the current Living Mind operating procedure. This doorway and the
-[`command-center contract`](experiments/lm_core/command_center/README.md) are
-the operational entry points; machine records remain authoritative over every
-prose view.
+[`Research agent guide`](experiments/lm_core/RESEARCH_AGENT_GUIDE.md) are the
+ordinary operating entry points. The command-center contract is the low-level
+authority/MCP reference; machine records remain authoritative over every prose
+view.
 
 ## One experiment from question to promotion
 
-This is the operating pipeline. The worker path stops at a creditless
-`submitted`, `paused`, or `blocked` release. It may ask that one registered
-command be sealed, but the separately installed trusted supervisor alone may
-execute it. Review and adjudication are trusted coordinator operations and are
-never worker self-service; promotion remains a distinct lifecycle decision.
+This is the current operating pipeline. Execution produces evidence; it never
+self-accepts or grants credit.
 
-1. **Intake or coordinator registration.** “Capture this” appends a creditless,
-   source-bound intake record and stops. “Register this research question” is a
-   separate human decision. Before registration, search the central evidence and all-ref audit,
-   then register one question, its dependencies, scopes, concurrency class,
-   falsifier, and stop conditions. Duplicate work is a registry error, not a
-   chat-discovery problem.
-2. **Claim and context.** The trusted coordinator opens a scoped Foundation
-   session and injects its immutable `FOUNDATION_SESSION_ID`; the constrained
-   worker claims one ready question on that existing session and receives a
-   content-addressed context bundle. In strict worker mode it uses only the
-   eleven MCP tools documented in
-   [`experiments/lm_core/command_center/README.md`](experiments/lm_core/command_center/README.md);
-   it receives no ambient shell or filesystem authority.
-3. **Preregister, then build.** Scientific protocols land alone before their
-   runner or result. Formal work states the exact theorem and axiom budget before
-   proof search. No criterion is tuned after seeing a scoring result.
-4. **Confined execution and raw custody.** After the separately tested OS
-   boundary exists, a trusted executor may run only a registered,
-   content-bound coordination-bus request in its reviewed environment and
-   publish immutable raw outputs and receipts. The current pathname check does
-   not prove authorship against another same-UID process and grants no full
-   scientific launch authority. A scientific request can be sealed only
-   from a clean symbolic `refs/heads/main` whose local tip equals `HEAD`; Git
-   `assume-unchanged` and `skip-worktree` promises are forbidden, and the
-   broker rechecks that authority immediately before publication.
-   `registered_run` only seals the request; it never launches the child. Every
-   receipt says `scientific_credit: false`.
-5. **Submission, not self-acceptance.** The worker releases the claim as
-   `submitted`, `paused`, or `blocked`. It cannot mark itself complete, write
-   evidence credit, adjudicate, or promote a packet.
-6. **Fresh review and adjudication.** A role-separated reviewer
-   may return FATAL. A trusted adjudicator decides the exact sealed submission;
-   rejected and narrowing evidence stays linked rather than disappearing. Until
-   this separately reviewed surface lands, a submission cannot satisfy a
-   dependency or receive credit.
-7. **Place at the rigor it earned (pending adjudication).** The accepted output
-   becomes a Lean node, a standalone certificate, a frozen empirical artifact, or an explicit
-   frontier/refutation. Integration and rung closure are separately tested and
-   recorded. Evidence admission and packet promotion remain separately scoped;
-   completion of a work item is not capability credit.
-8. **Regenerate and gate.** Render views from records, run
-   [`ci/check.sh`](ci/check.sh), and merge only the exact tested descendant.
+1. **Register.** Write one concise experiment manifest and run `researchctl
+   register`. The registrar derives a content-addressed WorkSpec, safe
+   environment, role separations, receipt scope, and current generated views.
+2. **Plan.** Select one explicit ready item, or opt into a bounded automatic
+   batch. Scope, resource, concurrency, dependency, and live-activity conflicts
+   decide what can run together.
+3. **Build and preregister at the appropriate tier.** Toy and engineering work
+   freeze their command and claim ceiling. Scientific work additionally freezes
+   protocol, selection budgets, controls, and strongest null before results.
+   Formal work states the theorem and axiom budget before proof search.
+4. **Run once in isolation.** `researchctl run` creates an isolated worktree,
+   Foundation session, v2 activity, bounded environment, timeout, disk floor,
+   and output cap. It executes the registered top-level command without retry
+   and preserves an operational receipt. Eligible single-command work also gets
+   a Candidate containing its source and focused receipt.
+5. **Review, do not recurse.** A role-separated reviewer attacks the exact
+   Candidate. One correction and recheck are available by default. A
+   control-plane defect becomes separate engineering work instead of expanding
+   the experiment review into a redesign campaign.
+6. **Adjudicate and place at the rigor earned.** Accepted output may become a
+   Lean node, standalone certificate, frozen empirical artifact, or explicit
+   frontier/refutation. This step is not yet fully automated for scientific
+   RunReceipts, Reviews, and Decisions.
+7. **Integrate deliberately.** Integration and rung closure are separately
+   tested and recorded. Full CI is for releases, authority changes, recovery,
+   or explicit forensic gates—not every toy run.
+
+A restricted remote worker may instead use the legacy MCP sealed-request path;
+that path remains creditless and does not execute commands itself. It is an
+alternate transport boundary, not the ordinary local research procedure.
 
 For recovery, inspect journaled command-center operations with
 `foundationctl lm-operation-list`; only a trusted coordinator may use

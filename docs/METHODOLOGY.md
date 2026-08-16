@@ -97,6 +97,12 @@ Lean declaration, cert, or frozen empirical artifact.
 
 ## 5. The session shape
 
+For a new bounded experiment, use the shorter provider-neutral loop in
+[`../experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](../experiments/lm_core/RESEARCH_AGENT_GUIDE.md):
+register a concise manifest, plan, run once, and independently review. The full
+packet/session shape below is for migration, authority edits, and lifecycle
+promotion; it should not be expanded inside an ordinary experiment review.
+
 ```
   start  → read AGENT.md → STATE.md → foundationctl status/sessions
   claim  → session-start on one packet + non-overlapping write scope in a worktree

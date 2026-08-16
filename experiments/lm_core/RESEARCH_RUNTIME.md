@@ -6,6 +6,10 @@ coordinator may exercise without changing the activation-bound authority kernel.
 
 The defaults are intentionally boring:
 
+- `researchctl register MANIFEST` compiles the concise, closed
+  [`research_manifest.schema.json`](research_manifest.schema.json) input into a
+  full v2 WorkSpec. It derives identity, custody roles, safe environment, and a
+  dedicated receipt root; `--dry-run` changes nothing.
 - `researchctl plan` selects nothing. Use `--work ID` for one explicit item or
   `--auto` to opt into at most three ready items.
 - Frozen legacy rows are historical provenance, not permanent occupancy. The
@@ -21,6 +25,8 @@ The defaults are intentionally boring:
 Typical use:
 
 ```console
+./researchctl register experiments/my_probe/experiment.json --dry-run --json
+./researchctl register experiments/my_probe/experiment.json --json
 ./researchctl plan --work lmw2-0123456789abcdef0123456789abcdef
 ./researchctl plan --work lmw2-0123456789abcdef0123456789abcdef \
   --acknowledge-grandfather
@@ -57,8 +63,23 @@ timeouts are mandatory. Run worktrees are preserved because they may contain
 experimental data. Full CI remains reserved for release, authority, recovery, or
 explicit forensic gates; focused experiment checks remain the default.
 
-The deliberate MVP boundary is narrow. Multi-command WorkSpecs are executed but
+Successful registration worktrees are different: they contain only bytes that
+have already been committed and fast-forwarded to `main`, so the registrar
+removes its own temporary worktree and branch. A failed registration worktree is
+preserved and reported for diagnosis. Registration never deletes experiment run
+worktrees or their data.
+
+The deliberate MVP boundary is narrow. The concise manifest therefore exposes
+one top-level command. That driver may perform a complete multi-step experiment;
+the boundary gives the run one timeout, receipt, and Candidate. Legacy
+multi-command WorkSpecs are executed one command at a time but
 their Candidate seal is deferred until a group executor can place every focused
 receipt in one Git tree. Review and Decision remain separate custody: the
 producer cannot review or approve its own Candidate. `researchctl status --json`
 reports whether the Candidate was published, deferred, or failed.
+
+Scientific registration is accepted so protocols can be queued, but autonomous
+scientific completion is not yet end-to-end: immutable scientific RunReceipt,
+independent Review publication, and Decision/adjudication are still manual
+Foundation steps. Toy, engineering, and focused formal experiments are not
+blocked by that missing promotion automation.

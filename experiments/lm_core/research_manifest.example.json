@@ -1,0 +1,36 @@
+{
+  "claim": {
+    "claim_id": "toy-directional-effect",
+    "max_rung": 1,
+    "statement": "The preregistered treatment changes the directional statistic relative to its strongest matched null on the small lattice."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "experiments/example_toy/run_experiment.py",
+      "--output",
+      "experiments/example_toy/artifacts/result.json"
+    ],
+    "command_id": "RUN_TOY_EXPERIMENT",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "TOY_DIRECTIONAL_EFFECT_001",
+  "experiment_type": "toy",
+  "protocol_evidence_id": null,
+  "question": "Does the treatment change the directional statistic beyond the strongest matched null on a small lattice?",
+  "question_key": "toy-directional-effect-v1",
+  "read_paths": [
+    "experiments/example_toy"
+  ],
+  "scheduling": {
+    "concurrency_group": "toy-lattice",
+    "conflicts_with": [],
+    "priority": "P2",
+    "resource_class": "experiment"
+  },
+  "schema_version": 1,
+  "write_paths": [
+    "experiments/example_toy"
+  ]
+}

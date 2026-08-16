@@ -4,6 +4,11 @@ For Living Mind navigation, begin at [`../LIVING_MIND.md`](../LIVING_MIND.md).
 This directory contains theory and historical documents; it is not a parallel
 status ledger.
 
+For current experiment design and execution, start at
+[`../experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](../experiments/lm_core/RESEARCH_AGENT_GUIDE.md).
+Individual experiment specs in this directory are inputs or history; they do not
+override a registered WorkSpec or current runtime receipt.
+
 The axiomatic spine and (incoming) migrated papers for the coherence-first
 derivation chain. As papers are cleaned, corrected, and reconciled against the
 Lean ledger, their canonical copies move here.

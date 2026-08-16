@@ -93,31 +93,37 @@ def choose_command(spec: dict[str, Any], command_id: str | None) -> dict[str, An
     return matches[0]
 
 
-def safe_environment(run_dir: Path) -> tuple[dict[str, str], dict[str, Any]]:
-    home = run_dir / "home"
-    temp = run_dir / "tmp"
-    home.mkdir(mode=0o700, exist_ok=True)
-    temp.mkdir(mode=0o700, exist_ok=True)
-    environment = {
+def safe_environment_profile() -> dict[str, Any]:
+    """Return the public, path-independent execution environment contract."""
+    public = {
         "GIT_CONFIG_NOSYSTEM": "1",
         "GIT_TERMINAL_PROMPT": "0",
-        "HOME": str(home),
+        "HOME": "$RUN_HOME",
         "LANG": "C",
         "LC_ALL": "C",
         "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONHASHSEED": "0",
-        "TMPDIR": str(temp),
+        "TMPDIR": "$RUN_TMP",
         "TZ": "UTC",
     }
-    public = {
-        key: ("$RUN_HOME" if key == "HOME" else "$RUN_TMP" if key == "TMPDIR" else value)
-        for key, value in environment.items()
-    }
-    return environment, {
+    return {
         "variables": public,
         "sha256": hashlib.sha256(stable_json(public).encode()).hexdigest(),
     }
+
+
+def safe_environment(run_dir: Path) -> tuple[dict[str, str], dict[str, Any]]:
+    home = run_dir / "home"
+    temp = run_dir / "tmp"
+    home.mkdir(mode=0o700, exist_ok=True)
+    temp.mkdir(mode=0o700, exist_ok=True)
+    public = safe_environment_profile()
+    environment = {
+        key: (str(home) if key == "HOME" else str(temp) if key == "TMPDIR" else value)
+        for key, value in public["variables"].items()
+    }
+    return environment, public
 
 
 def _foundationctl(worktree: Path) -> Path:

@@ -8,7 +8,12 @@ import tempfile
 import unittest
 from unittest import mock
 
+from experiments.lm_core.command_center import research_executor
+from experiments.lm_core.command_center import research_registration as registration
 from experiments.lm_core.command_center import research_runtime as runtime
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 
 class ResearchRuntimeTests(unittest.TestCase):
@@ -26,6 +31,72 @@ class ResearchRuntimeTests(unittest.TestCase):
         ])
         self.assertEqual(args.command, "run")
         self.assertEqual(args.command_id, "FOCUSED_PASS")
+
+    def test_registration_compiles_small_manifest_to_valid_single_command_spec(self) -> None:
+        manifest = {
+            "claim": {
+                "claim_id": "small-effect",
+                "max_rung": 1,
+                "statement": "The treatment beats the matched null.",
+            },
+            "command": {
+                "argv": ["python3", "experiments/toy/run.py"],
+                "command_id": "RUN_TOY",
+                "cwd": ".",
+            },
+            "dependencies": [],
+            "display_id": "TOY_SMALL_EFFECT_001",
+            "experiment_type": "toy",
+            "protocol_evidence_id": None,
+            "question": "Does the small treatment beat its matched null?",
+            "question_key": "toy-small-effect-v1",
+            "read_paths": ["experiments/toy"],
+            "scheduling": {
+                "concurrency_group": "toy",
+                "conflicts_with": [],
+                "priority": "P2",
+                "resource_class": "experiment",
+            },
+            "schema_version": 1,
+            "write_paths": ["experiments/toy"],
+        }
+        spec, projection = registration.compile_work_spec(
+            manifest,
+            repo_root=PROJECT_ROOT,
+            authority_commit="a" * 40,
+            authority_tree="b" * 40,
+            actor="author",
+            session_id="session",
+        )
+        self.assertEqual(spec["work_id"], registration.manifest_identity(manifest)[0])
+        self.assertEqual(len(spec["exact_commands"]), 1)
+        self.assertEqual(
+            spec["exact_commands"][0]["environment_sha256"],
+            research_executor.safe_environment_profile()["sha256"],
+        )
+        self.assertIn(projection["receipt_root"], spec["scope"]["write_paths"])
+        self.assertEqual(spec["controls"]["required_review_kinds"], ["software"])
+
+    def test_scientific_manifest_gets_full_review_and_executor_boundary(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["experiment_type"] = "scientific"
+        spec, projection = registration.compile_work_spec(
+            manifest,
+            repo_root=PROJECT_ROOT,
+            authority_commit="c" * 40,
+            authority_tree="d" * 40,
+            actor="author",
+            session_id="session",
+        )
+        self.assertEqual(spec["gate"], "scientific")
+        self.assertEqual(
+            spec["controls"]["required_review_kinds"],
+            ["contract", "prereg", "software", "result"],
+        )
+        self.assertTrue(spec["controls"]["require_separate_executor"])
+        self.assertFalse(projection["scientific_completion_supported"])
 
     def add_review(self, work_id: str, digest: str, kind: str, verdict: str) -> None:
         path = self.root / "program/living_mind/work_objects" / work_id / "review" / f"{digest}.json"

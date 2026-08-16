@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "claim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "max_rung": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "statement": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "statement",
+        "max_rung"
+      ],
+      "type": "object"
+    },
+    "command": {
+      "additionalProperties": false,
+      "properties": {
+        "argv": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "type": "array"
+        },
+        "command_id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{1,63}$",
+          "type": "string"
+        },
+        "cwd": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "required": [
+        "command_id",
+        "argv",
+        "cwd"
+      ],
+      "type": "object"
+    },
+    "dependencies": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "decision_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "work_id": {
+            "$ref": "#/$defs/workId"
+          },
+          "work_spec_sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "required": [
+          "work_id",
+          "work_spec_sha256",
+          "decision_sha256"
+        ],
+        "type": "object"
+      },
+      "maxItems": 256,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "display_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "type": "string"
+    },
+    "experiment_type": {
+      "enum": [
+        "toy",
+        "engineering",
+        "scientific",
+        "formal"
+      ]
+    },
+    "protocol_evidence_id": {
+      "oneOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "question": {
+      "maxLength": 8192,
+      "minLength": 1,
+      "type": "string"
+    },
+    "question_key": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "read_paths": {
+      "items": {
+        "$ref": "#/$defs/path"
+      },
+      "maxItems": 2048,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "scheduling": {
+      "additionalProperties": false,
+      "properties": {
+        "concurrency_group": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "conflicts_with": {
+          "items": {
+            "$ref": "#/$defs/workId"
+          },
+          "maxItems": 256,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "resource_class": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "priority",
+        "concurrency_group",
+        "resource_class",
+        "conflicts_with"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "write_paths": {
+      "items": {
+        "$ref": "#/$defs/path"
+      },
+      "maxItems": 2048,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "display_id",
+    "experiment_type",
+    "question_key",
+    "question",
+    "protocol_evidence_id",
+    "read_paths",
+    "write_paths",
+    "command",
+    "claim",
+    "scheduling",
+    "dependencies"
+  ],
+  "type": "object",
+  "$defs": {
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "workId": {
+      "pattern": "^lmw2-[0-9a-f]{32}$",
+      "type": "string"
+    }
+  }
+}

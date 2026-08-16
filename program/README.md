@@ -4,6 +4,11 @@ For Living Mind work, [`../LIVING_MIND.md`](../LIVING_MIND.md) is the stable
 human doorway. The validated records in this directory remain authoritative;
 the doorway only routes readers to them and never duplicates their status.
 
+For ordinary experiment registration and execution, use
+[`../experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](../experiments/lm_core/RESEARCH_AGENT_GUIDE.md).
+This document is the full authority and lifecycle reference; it is not required
+reading for every small experiment.
+
 The Foundation is the polished, executable record. The parent coherence-lattice
 repository is the mine: claims are brought here only after object identification,
 verification, honest re-tiering, and dependency placement.

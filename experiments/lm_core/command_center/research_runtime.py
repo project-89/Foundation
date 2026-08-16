@@ -20,7 +20,7 @@ import subprocess
 import sys
 from typing import Any, Iterable
 
-from experiments.lm_core.command_center import research_executor
+from experiments.lm_core.command_center import research_executor, research_registration
 
 
 REVIEW_LIMIT_PER_KIND = 2
@@ -442,6 +442,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    register = sub.add_parser(
+        "register", help="compile and register one concise experiment manifest"
+    )
+    register.add_argument("manifest", type=Path)
+    register.add_argument("--actor")
+    register.add_argument(
+        "--provider",
+        default="openai",
+        choices=["openai", "anthropic", "hermes", "human", "other"],
+    )
+    register.add_argument("--model", default="researchctl-registrar-v1")
+    register.add_argument("--dry-run", action="store_true")
+    register.add_argument("--json", action="store_true")
+
     plan = sub.add_parser("plan", help="show an explicit or opt-in automatic schedule")
     group = plan.add_mutually_exclusive_group()
     group.add_argument("--work", help="select exactly one ready work item")
@@ -521,6 +535,17 @@ def main(argv: list[str] | None = None) -> int:
     repo_root = args.repo_root.resolve()
     coord_home = default_coord_home(repo_root)
     try:
+        if args.command == "register":
+            value = research_registration.register_manifest(
+                repo_root=repo_root,
+                manifest_path=args.manifest.resolve(),
+                actor=args.actor,
+                provider=args.provider,
+                model=args.model,
+                dry_run=args.dry_run,
+            )
+            _print(value, args.json)
+            return 0
         if args.command == "plan":
             raw = foundation_json(repo_root, "lm-schedule", "--json")
             active_legacy = legacy_active_work_ids(coord_home)
@@ -626,7 +651,11 @@ def main(argv: list[str] | None = None) -> int:
             _print(value, args.json)
             return 0
         raise ResearchRuntimeError(f"unknown command: {args.command}")
-    except (ResearchRuntimeError, research_executor.ExecutionError) as exc:
+    except (
+        ResearchRuntimeError,
+        research_executor.ExecutionError,
+        research_registration.RegistrationError,
+    ) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 

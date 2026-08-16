@@ -1,5 +1,12 @@
 # Foundation command center MVP
 
+> **Specialist / low-level reference.** Ordinary experiment agents should use
+> [`../RESEARCH_AGENT_GUIDE.md`](../RESEARCH_AGENT_GUIDE.md) and `researchctl`.
+> This document preserves the legacy MCP broker, confinement work, and
+> Foundation authority-maintenance boundary. Its older execution freezes do not
+> prohibit the current bounded research runtime from running registered toy or
+> engineering commands.
+
 This directory is a development control surface, not a scientific result and
 not an operating-system sandbox. Foundation remains the court of record.
 
@@ -66,9 +73,10 @@ validation remain available and grant no execution authority.
 The content-addressed coordination-bus pathname check is only an
 application-level guardrail for a tool-denied worker. Because that path is
 owner-writable, it does not prove broker authorship or resist an arbitrary
-same-UID process. Full scientific execution therefore remains frozen until a
-separately tested OS-enforced worker boundary exists, in addition to the clean
-`main` requirement above.
+same-UID process. Full scientific execution **through this restricted MCP
+route** therefore remains frozen until a separately tested OS-enforced worker
+boundary exists, in addition to the clean `main` requirement above. Trusted
+local toy and engineering execution now uses the separate `researchctl` broker.
 
 The versioned first-generation boundary threat model and pure lifecycle
 validator are in

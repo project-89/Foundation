@@ -5,6 +5,11 @@
 > rig, generated views, and all-ref audit; do not reconstruct status from this
 > README.
 
+> **Running an experiment:** begin at the concise
+> [`Research agent guide`](experiments/lm_core/RESEARCH_AGENT_GUIDE.md) and use
+> `researchctl`. The long control-plane documents are specialist references,
+> not prerequisites for a toy, engineering, or focused formal experiment.
+
 *A machine-checked, drift-resistant derivation chain for the Coherence Lattice
 program—one substrate (oscillators + plastic coupling), one law (coherence ascent),
 and an escalation grid from which physics (EM, matter/α, the strong sector, gravity)

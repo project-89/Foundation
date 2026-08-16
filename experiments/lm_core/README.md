@@ -7,6 +7,11 @@ Program-wide Living Mind status lives at [`../../LIVING_MIND.md`](../../LIVING_M
 not in this directory. This README describes the bench and its implementation
 boundary only.
 
+Agents designing or running a new experiment should start with the concise
+[`RESEARCH_AGENT_GUIDE.md`](RESEARCH_AGENT_GUIDE.md), not reverse-engineer the
+bench or legacy command-center documentation. Registration and bounded
+execution use the provider-neutral `../../researchctl` entry point.
+
 This is the one modular bench for the Living Mind program. It starts with the
 boring bones that keep future experiments honest:
 

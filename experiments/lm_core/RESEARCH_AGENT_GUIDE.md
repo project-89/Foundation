@@ -1,0 +1,125 @@
+# Research agent guide
+
+This is the short, provider-neutral entrance for experimental work. Codex,
+Fable, Hermes, another agent, or a human follows the same four operations:
+
+```text
+register -> plan -> run -> independently review
+```
+
+Foundation keeps identity, evidence, and credit. `researchctl` performs bounded
+operational work. The experiment remains ordinary repository code: no agent
+needs to understand activation recovery, authority epochs, the legacy MCP
+broker, or the full program ledger to test one scoped hypothesis.
+
+## 1. Choose the experiment tier
+
+| Type | Use it for | Default review | Credit boundary |
+|---|---|---|---|
+| `toy` | A small lattice, mechanism probe, counterexample, or directional check. | One independent software/results sanity review. | Development evidence only. |
+| `engineering` | A tool, harness, adapter, metric, or implementation change. | Independent software review. | No scientific claim by itself. |
+| `formal` | A focused Lean definition, lemma, theorem, or formal counterexample. | Software/formal review; run the named focused Lean command. | Formal credit still comes from the compiled registry. |
+| `scientific` | A result intended to support or reject a scientific claim. | Contract, preregistration, software, and result review with a separate executor. | Full scientific completion remains partly manual in the current MVP. |
+
+Start with `toy` unless the result is intended to carry scientific credit. A
+toy can be promoted later through a new scientific registration; its original
+status does not inflate merely because it was interesting.
+
+## 2. Register one small manifest
+
+Copy [`research_manifest.example.json`](research_manifest.example.json), then
+state one question, one claim ceiling, exact read/write scope, scheduling class,
+and one top-level command. Preview it first:
+
+```bash
+./researchctl register path/to/experiment.json --dry-run --json
+./researchctl register path/to/experiment.json --json
+```
+
+The top-level command is the experiment driver. It may perform several internal
+steps—generate fixtures, run treatment and controls, compute the frozen metric,
+and write a result—as one bounded execution. Registration derives the work ID,
+safe environment digest, role separation, receipt directory, immutable
+WorkSpec, generated views, and clean-main integration. The input manifest is
+committed beside the WorkSpec.
+
+Registration is intentionally opinionated:
+
+- one command means one timeout, one attempt receipt, and one Candidate seal;
+- output files must remain inside declared write paths;
+- the command runs in an isolated Git worktree;
+- no automatic retry occurs;
+- failed commands remain evidence and can receive a FATAL review; and
+- a successful registration grants permission to try, not scientific truth.
+
+## 3. Schedule and run
+
+```bash
+./researchctl plan --work WORK_ID
+./researchctl run --work WORK_ID --timeout 900 --json
+./researchctl status --work WORK_ID --json
+```
+
+For bounded autonomy, a coordinator may select up to three ready, nonconflicting
+items by default:
+
+```bash
+./researchctl plan --auto --max-auto 3 --json
+```
+
+Parallelism is determined by path conflicts, declared conflicts, concurrency
+group, resource class, and current activity—not by agent brand. Separate
+worktrees keep unrelated toy, engineering, scientific, and formal jobs apart.
+Disk and compute remain physical limits.
+
+## 4. Review without building a review mill
+
+The default budget is two reviews per review kind: one attack and one corrected
+recheck. A review that finds a real defect is useful; it should not recursively
+redesign the control plane. Classify findings:
+
+- **experiment defect:** fix the experiment once, then recheck;
+- **claim narrowing:** preserve the result and lower its wording or tier;
+- **control-plane defect:** withdraw this work and open a separate engineering
+  task; do not repair the operating system inside the experiment review; or
+- **nonblocking improvement:** record it for later.
+
+```bash
+./researchctl review-budget --work WORK_ID --kind software --check
+./researchctl withdraw --work WORK_ID --actor coordinator --reason "bounded reason"
+```
+
+No experiment gets unlimited adversarial rounds. Authority-kernel changes,
+releases, and forensic recovery may use stronger gates because their blast
+radius is different.
+
+## Entry-point map
+
+| Entry point | Read when | Status |
+|---|---|---|
+| [`AGENT.md`](../../AGENT.md) | Starting any Foundation task. | Repository-wide operating rules. |
+| [`LIVING_MIND.md`](../../LIVING_MIND.md) | Locating authoritative Living Mind state and credit. | Canonical human doorway. |
+| This guide | Designing or running an ordinary experiment. | Canonical experimental workflow. |
+| [`RESEARCH_RUNTIME.md`](RESEARCH_RUNTIME.md) | Operating details, limits, receipts, and recovery. | Current runtime reference. |
+| [`research_manifest.schema.json`](research_manifest.schema.json) | Writing a registration manifest or integration. | Machine input contract. |
+| [`command_center/README.md`](command_center/README.md) | Maintaining legacy MCP, low-level Foundation authority, or confinement. | Specialist control-plane reference, not experiment onboarding. |
+| [`program/README.md`](../../program/README.md) | Editing claims, packets, durable events, or formal lifecycle authority. | Full low-level governance reference. |
+| `docs/HERMES*DESIGN*` | Integrating a future external coordinator/runtime. | Design proposals; not current execution authority. |
+| `generated/` and `program/living_mind/work_objects/` | Checking current truth. | Machine-derived/current authority. |
+
+When prose conflicts with machine state, machine state wins. When two prose
+entry points disagree, this guide governs ordinary experiments and
+`program/README.md` governs authority maintenance.
+
+## Current MVP boundary
+
+Ready now: concise registration, bounded scheduling, isolated one-shot
+execution, operational receipts, automatic single-command Candidate sealing,
+failure preservation, review budgets, stop/withdraw/resume, and concurrent
+nonconflicting work.
+
+Still missing: automatic publication of independent Reviews and Decisions,
+scientific RunReceipt/result completion, grouped multi-command Candidate
+sealing, a network service for remote agents, and Hermes repository transport.
+Those are adapters around this workflow, not reasons to stop toy or engineering
+experiments today.

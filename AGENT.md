@@ -1,13 +1,21 @@
 # AGENT.md — Operating Protocol for the Coherence-First Foundation
 
-*If you are an agent (or human) starting work here, read this first, in full. It is a **checklist**,
-not an essay. It encodes failures that actually happened in this repo — including nine corrections in
-a single day (2026-07-09), six of them the orchestrator's. The discipline is scar tissue. Follow it.*
+*This is the full Foundation governance and scientific-method checklist. Read it
+in full for authority, formal-registry, evidence-promotion, or control-plane
+work. For one ordinary toy, engineering, or focused formal experiment, read the
+routing block below and follow the shorter Research agent guide; consult the
+relevant scientific controls here rather than loading every historical scar.*
 
 > **Living Mind work has one doorway:** read [`LIVING_MIND.md`](LIVING_MIND.md)
 > before searching, designing, or reporting. It routes each question to its
 > authoritative machine source and to the all-ref discovery audit. A negative
 > search of one checkout is not a Foundation-wide finding.
+
+> **Ordinary experiments have a shorter doorway:** read
+> [`experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](experiments/lm_core/RESEARCH_AGENT_GUIDE.md)
+> and use `researchctl`. Toy, engineering, and focused formal work do not require
+> studying activation recovery, the legacy MCP broker, or authority-epoch design.
+> Those are control-plane maintenance concerns, not experiment prerequisites.
 
 > **→ Then read [`docs/HANDOFF_JUDGMENT_2026-07-06.md`](docs/HANDOFF_JUDGMENT_2026-07-06.md)** — the
 > distilled *judgment* (recurring traps, synthesis insights, roadmap, how to work with Michael). The
