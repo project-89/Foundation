@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-16T00:38:16.519104Z",
+  "branch": "codex/register-4899b526-87e0e51d",
+  "commit": "9b7d57f78edf44f0a991049e143c6210fc647184",
+  "content_sha256": "4fd2f21b646edfec7fd81fffdd2919a6adf3d6c99f8d0681d85567e624c9cc42",
+  "id": "20260816T003816Z-LM-CORE-RIG-handoff-4fd2f21b646e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-b7840a3209e9069d2076b4a64899b526"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260816T003812Z-codex-retention-sensitivity-v12-author-96f78776",
+    "status": "complete",
+    "summary": "Registered bounded research manifest N2_STEER_KINT_03_001 (lmw2-b7840a3209e9069d2076b4a64899b526).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
