@@ -4,6 +4,7 @@ import json
 import hashlib
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -167,6 +168,66 @@ else:
         self.assertEqual(code, 0)
         self.assertTrue(receipt["stdout_truncated"])
         self.assertEqual(receipt["stdout"]["bytes"], 1024)
+
+    def test_main_advance_does_not_reset_one_shot_receipt(self) -> None:
+        spec = self.spec(
+            "lmw2-" + "7" * 32,
+            "ONCE",
+            [sys.executable, "-c", "print('once')"],
+        )
+        code, _ = self.execute(spec)
+        self.assertEqual(code, 0)
+        (self.repo / "later.txt").write_text("unrelated main movement\n", encoding="utf-8")
+        subprocess.run(["git", "add", "later.txt"], cwd=self.repo, check=True)
+        subprocess.run(
+            ["git", "commit", "-m", "later authority"],
+            cwd=self.repo,
+            check=True,
+            capture_output=True,
+        )
+        self.commit = self.git("rev-parse", "HEAD")
+        self.tree = self.git("rev-parse", "HEAD^{tree}")
+        with self.assertRaisesRegex(executor.ExecutionError, "main advance does not reset"):
+            self.execute(spec)
+
+    def test_formal_cache_is_verified_and_cloned_copy_on_write(self) -> None:
+        source = self.repo / ".lake"
+        source.mkdir()
+        (source / "marker").write_text("verified\n", encoding="utf-8")
+        worktree = self.root / "formal-worktree"
+        worktree.mkdir()
+        spec = self.spec("lmw2-" + "8" * 32, "FORMAL", ["lake", "env", "lean", "X.lean"])
+        spec["controls"] = {"scheduling": {"resource_class": "formalization"}}
+
+        verifier_calls: list[Path] = []
+
+        def fake_run(argv, cwd, *, check=True):
+            verifier_calls.append(cwd)
+            return subprocess.CompletedProcess(argv, 0, stdout="Mathlib cache verified: key (8113 artifacts)\n", stderr="")
+
+        def fake_clone(cache_source: Path, cache_target: Path) -> str:
+            self.assertEqual(cache_source, source)
+            shutil.copytree(cache_source, cache_target)
+            return "test-clone"
+
+        with mock.patch.object(executor, "run_command", side_effect=fake_run), mock.patch.object(
+            executor, "_clone_tree_copy_on_write", side_effect=fake_clone
+        ):
+            result = executor.prepare_lean_cache(self.repo, worktree, spec)
+        self.assertEqual(result["status"], "verified_copy_on_write")
+        self.assertEqual(result["clone_method"], "test-clone")
+        self.assertEqual(verifier_calls, [self.repo, worktree])
+        self.assertEqual((worktree / ".lake/marker").read_text(), "verified\n")
+
+    def test_nonformal_run_does_not_touch_lean_cache(self) -> None:
+        spec = self.spec("lmw2-" + "9" * 32, "PLAIN", [sys.executable, "-c", "pass"])
+        worktree = self.root / "plain-worktree"
+        worktree.mkdir()
+        self.assertEqual(
+            executor.prepare_lean_cache(self.repo, worktree, spec),
+            {"status": "not_required"},
+        )
+        self.assertFalse((worktree / ".lake").exists())
 
     def test_environment_mismatch_is_operational_only(self) -> None:
         spec = self.spec(

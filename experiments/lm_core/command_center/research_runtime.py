@@ -277,6 +277,7 @@ def bounded_plan(
     acknowledge_grandfather: bool = False,
     release_dormant_grandfathers: bool = False,
     legacy_active_ids: set[str] | None = None,
+    allow_executed: bool = False,
 ) -> dict[str, Any]:
     if selected_work and automatic:
         raise ResearchRuntimeError("--work and --auto are mutually exclusive")
@@ -303,6 +304,14 @@ def bounded_plan(
             continue
         if budget["malformed_records"]:
             suppressed.append({"work_id": work_id, "reason": "malformed_review_record"})
+            continue
+        executed = research_executor.executed_command_ids(coord_home, work_id)
+        if executed and not allow_executed:
+            suppressed.append({
+                "work_id": work_id,
+                "reason": "command_already_executed",
+                "command_ids": executed,
+            })
             continue
         available.append(candidate)
 
@@ -345,6 +354,14 @@ def bounded_plan(
             budgets[row["work_id"]] = budget
             if budget["malformed_records"]:
                 suppressed.append({"work_id": row["work_id"], "reason": "malformed_review_record"})
+                continue
+            executed = research_executor.executed_command_ids(coord_home, row["work_id"])
+            if executed and not allow_executed:
+                suppressed.append({
+                    "work_id": row["work_id"],
+                    "reason": "command_already_executed",
+                    "command_ids": executed,
+                })
                 continue
             compatibility_released.update(conflicts)
             available.append({
@@ -611,6 +628,7 @@ def main(argv: list[str] | None = None) -> int:
                 acknowledge_grandfather=args.acknowledge_grandfather,
                 release_dormant_grandfathers=True,
                 legacy_active_ids=legacy_active_work_ids(coord_home),
+                allow_executed=args.allow_new_attempt,
             )
             show = foundation_json(repo_root, "lm-work-show", "--work", args.work, "--json")
             projection = show["projection"]

@@ -58,10 +58,21 @@ Candidate is explicitly deferred.
 
 Each run gets an isolated branch/worktree, a normal Foundation builder session,
 and a v2 running-activity record. It never retries unless `--allow-new-attempt` is
-explicit. Output defaults to 16 MiB per stream, free disk defaults to 5 GiB, and
+explicit. A later `main` commit does not reset that one-shot rule, and automatic
+planning suppresses work with an existing command receipt. Output defaults to
+16 MiB per stream, free disk defaults to 5 GiB, and
 timeouts are mandatory. Run worktrees are preserved because they may contain
 experimental data. Full CI remains reserved for release, authority, recovery, or
 explicit forensic gates; focused experiment checks remain the default.
+
+Formalization runs use a separate resource class. Before opening producer
+custody, the broker verifies canonical `.lake` with `ci/lean_cache.py`, creates a
+copy-on-write clone in the isolated worktree, and verifies that clone again.
+There is no physical 13 GiB copy fallback and no network fallback. A missing,
+stale, or non-cloneable cache stops at preflight without spending command custody.
+The formal source itself must already be present in the registered clean-main
+snapshot; agent authoring remains an ordinary, separately scoped engineering
+step before registration.
 
 Successful registration worktrees are different: they contain only bytes that
 have already been committed and fast-forwarded to `main`, so the registrar

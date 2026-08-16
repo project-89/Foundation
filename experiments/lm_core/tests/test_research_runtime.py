@@ -284,6 +284,46 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertEqual(second["kinds"]["software"]["remaining"], 0)
         self.assertTrue(second["kinds"]["contract"]["allowed"])
 
+    def test_completed_command_is_not_automatically_scheduled_after_main_moves(self) -> None:
+        work_id = "lmw2-" + "a" * 32
+        run_dir = self.coord / "research-runtime-v1" / "runs" / work_id / "run-1"
+        run_dir.mkdir(parents=True)
+        (run_dir / "receipt.json").write_text(
+            json.dumps({
+                "authority_commit": "0" * 40,
+                "command_id": "EXPERIMENT",
+                "outcome": "passed",
+                "work_id": work_id,
+            }),
+            encoding="utf-8",
+        )
+        raw = {"launch_candidates": [{"work_id": work_id}]}
+        plan = runtime.bounded_plan(
+            raw,
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=None,
+            automatic=True,
+            auto_limit=3,
+        )
+        self.assertEqual(plan["launch_candidates"], [])
+        self.assertEqual(plan["suppressed_candidates"], [{
+            "work_id": work_id,
+            "reason": "command_already_executed",
+            "command_ids": ["EXPERIMENT"],
+        }])
+
+        explicit_retry = runtime.bounded_plan(
+            raw,
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=work_id,
+            automatic=False,
+            auto_limit=1,
+            allow_executed=True,
+        )
+        self.assertEqual(explicit_retry["launch_candidates"], [{"work_id": work_id}])
+
     @mock.patch.object(runtime, "foundation_json", return_value={"verdict": "PASS"})
     @mock.patch.object(runtime, "git_value", side_effect=["c" * 40, "d" * 40])
     def test_withdrawal_is_append_only_and_suppresses_schedule(self, _git, _show) -> None:

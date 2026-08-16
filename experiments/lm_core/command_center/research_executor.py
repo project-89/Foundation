@@ -12,6 +12,7 @@ import secrets
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -272,15 +273,106 @@ def _drain_stream(stream: Any, path: Path, max_bytes: int, result: dict[str, boo
     result[key] = truncated
 
 
-def _prior_receipt_exists(runs_root: Path, command_id: str, authority_commit: str) -> bool:
+def _prior_receipt_exists(runs_root: Path, command_id: str) -> bool:
+    """Return whether this logical command has already consumed its one shot.
+
+    A main-branch advance does not make an experiment new.  Authority identity is
+    still recorded in each receipt, but retry permission is an explicit operator
+    choice rather than an accidental consequence of another registration commit.
+    """
     for path in runs_root.glob("*/receipt.json"):
         try:
             value = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if value.get("command_id") == command_id and value.get("authority_commit") == authority_commit:
+        if value.get("command_id") == command_id:
             return True
     return False
+
+
+def executed_command_ids(coord_home: Path, work_id: str) -> list[str]:
+    runs_root = coord_home / "research-runtime-v1" / "runs" / work_id
+    command_ids: set[str] = set()
+    for path in runs_root.glob("*/receipt.json"):
+        try:
+            value = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        command_id = value.get("command_id")
+        if isinstance(command_id, str) and command_id:
+            command_ids.add(command_id)
+    return sorted(command_ids)
+
+
+def _needs_lean_cache(spec: dict[str, Any]) -> bool:
+    scheduling = spec.get("controls", {}).get("scheduling", {})
+    return scheduling.get("resource_class") == "formalization"
+
+
+def _clone_tree_copy_on_write(source: Path, target: Path) -> str:
+    """Clone a large cache without silently falling back to a physical copy."""
+    attempts = (
+        (["cp", "-cR", str(source), str(target)], "clonefile"),
+        (["cp", "-a", "--reflink=always", str(source), str(target)], "reflink"),
+    )
+    failures: list[str] = []
+    for argv, method in attempts:
+        result = subprocess.run(
+            argv,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        if result.returncode == 0:
+            return method
+        failures.append(result.stderr.strip() or f"exit {result.returncode}")
+    raise ExecutionError(
+        "verified Lean cache cannot be cloned copy-on-write; refusing a physical "
+        f"Mathlib copy: {'; '.join(failures)}"
+    )
+
+
+def prepare_lean_cache(
+    repo_root: Path, worktree: Path, spec: dict[str, Any]
+) -> dict[str, Any]:
+    """Seed a formal run from the verified local cache, never from the network."""
+    if not _needs_lean_cache(spec):
+        return {"status": "not_required"}
+    source = repo_root / ".lake"
+    target = worktree / ".lake"
+    if source.is_symlink() or not source.is_dir():
+        raise ExecutionError("formal execution requires a regular verified canonical .lake cache")
+    if target.exists() or target.is_symlink():
+        raise ExecutionError("isolated formal worktree unexpectedly already contains .lake")
+    verifier = repo_root / "ci" / "lean_cache.py"
+    before = run_command(
+        [sys.executable, "-B", str(verifier), "--repo", str(repo_root), "verify"],
+        repo_root,
+        check=False,
+    )
+    if before.returncode != 0:
+        raise ExecutionError(
+            "canonical Lean cache failed verification: "
+            + (before.stderr.strip() or before.stdout.strip() or f"exit {before.returncode}")
+        )
+    method = _clone_tree_copy_on_write(source, target)
+    after = run_command(
+        [sys.executable, "-B", str(verifier), "--repo", str(worktree), "verify"],
+        worktree,
+        check=False,
+    )
+    if after.returncode != 0:
+        raise ExecutionError(
+            "copy-on-write Lean cache failed isolated verification: "
+            + (after.stderr.strip() or after.stdout.strip() or f"exit {after.returncode}")
+        )
+    return {
+        "clone_method": method,
+        "source_verification": before.stdout.strip(),
+        "status": "verified_copy_on_write",
+        "worktree_verification": after.stdout.strip(),
+    }
 
 
 def seal_candidate(
@@ -489,9 +581,9 @@ def execute_once(
     work_id = spec["work_id"]
     command_id = command["command_id"]
     runs_root = coord_home / "research-runtime-v1" / "runs" / work_id
-    if not allow_new_attempt and _prior_receipt_exists(runs_root, command_id, authority_commit):
+    if not allow_new_attempt and _prior_receipt_exists(runs_root, command_id):
         raise ExecutionError(
-            "this command already has a receipt at the current authority; "
+            "this command already has a receipt; a main advance does not reset one-shot custody; "
             "an explicit --allow-new-attempt is required"
         )
 
@@ -512,10 +604,14 @@ def execute_once(
     started_at = now()
     started_clock = time.monotonic()
     outcome, exit_code, term_signal = "launch_error", None, None
-    cleanup: dict[str, Any] = {"activity_stopped": False, "handoff": False, "errors": []}
+    # No cleanup is owed until the corresponding custody object exists.  This
+    # keeps a cache/preflight failure a launch_error instead of mislabelling it
+    # as a custody failure.
+    cleanup: dict[str, Any] = {"activity_stopped": True, "handoff": True, "errors": []}
     candidate_seal: dict[str, Any] = {"status": "not_attempted"}
     lifecycle_errors: list[str] = []
     environment, environment_record = safe_environment(run_dir)
+    lean_cache: dict[str, Any] = {"status": "not_prepared"}
     output_truncated = {"stdout": False, "stderr": False}
 
     atomic_json(state_path, {
@@ -529,6 +625,7 @@ def execute_once(
             ["git", "worktree", "add", "-b", branch, str(worktree), authority_commit],
             repo_root,
         )
+        lean_cache = prepare_lean_cache(repo_root, worktree, spec)
         write_scope = sorted(set(spec.get("scope", {}).get("write_paths", [])))
         if not write_scope:
             raise ExecutionError("registered execution requires at least one explicit write path")
@@ -548,6 +645,7 @@ def execute_once(
         ])
         session_result = foundation(worktree, *session_args)
         session_id = session_result.stdout.splitlines()[0].strip()
+        cleanup["handoff"] = False
         foundation(
             worktree, "lm-work-activity-start", "--work", work_id,
             "--object-sha", spec["object_sha256"], "--actor", actor,
@@ -555,6 +653,7 @@ def execute_once(
             "--ttl-hours", str(max(1.0, min(24.0, timeout_seconds / 3600 + 1))),
         )
         activity_started = True
+        cleanup["activity_stopped"] = False
         cwd = (worktree / command["cwd"]).resolve()
         if worktree.resolve() not in (cwd, *cwd.parents) or not cwd.is_dir():
             raise ExecutionError(f"registered cwd escapes or is absent: {command['cwd']}")
@@ -713,6 +812,7 @@ def execute_once(
         "finished_at": finished_at,
         "git_status": git_status,
         "lifecycle_errors": lifecycle_errors,
+        "lean_cache": lean_cache,
         "outcome": outcome,
         "receipt_kind": "operational_execution_v1",
         "run_id": run_id,
