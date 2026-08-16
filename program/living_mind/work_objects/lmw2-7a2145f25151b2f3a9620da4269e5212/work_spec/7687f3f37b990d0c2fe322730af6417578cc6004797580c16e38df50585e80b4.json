@@ -1,0 +1,102 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "7a2145f25151b2f3a9620da4269e52123ce60fada443ee8eedac183e018e89bb",
+    "role": "author",
+    "session_id": "20260816T003606Z-codex-retention-sensitivity-v12-author-1fbbe788"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "fable-two-slot-successor-development-observation",
+      "max_rung": 0,
+      "statement": "The frozen small-lattice cohort reports two-slot successor fidelity and matched controls without claiming N2 revival, certified EP, or runtime integration."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "fable-two-slot",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [],
+  "display_id": "FABLE_TWO_SLOT_LANE_B_V3_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "bash",
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/sandboxes/fable_two_slot/run.py",
+        "--config",
+        "experiments/lm_core/sandboxes/fable_two_slot/lane_b_config_v3.json",
+        "--out-dir",
+        "experiments/lm_core/sandboxes/fable_two_slot/artifacts/lane_b_v3"
+      ],
+      "command_id": "RUN_FABLE_TWO_SLOT_LANE_B_V3",
+      "cwd": ".",
+      "environment_sha256": "14bfcc27bda76ed63689be9681e0e060b50e3ee05fb0c9e3b76ddd27dcb465c9"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "7687f3f37b990d0c2fe322730af6417578cc6004797580c16e38df50585e80b4",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "dd83c70a7236f57857d04ddcdb1b1ed6713ae09b",
+  "prepublication_tree": "5d8677bdc4689c30028315845f2718dfbe0eaef0",
+  "question": {
+    "protocol_evidence_id": "COHERENCE_LATTICE_FABLE_SUCCESSOR_LANE_B_CONFIG_V3",
+    "question_key": "fable-two-slot-lane-b-v3",
+    "statement": "Under the frozen toy protocol, does the symmetric two-slot association recover forward and reverse successor mappings while failing the preregistered scramble, live-live, slot-swap, no-learning, and random controls?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7a2145f25151b2f3a9620da4269e5212",
+      "experiments/lm_core/research_manifests/lmw2-7a2145f25151b2f3a9620da4269e5212.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/sandboxes/fable_two_slot"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7a2145f25151b2f3a9620da4269e5212",
+      "experiments/lm_core/sandboxes/fable_two_slot/artifacts/lane_b_v3"
+    ]
+  },
+  "work_id": "lmw2-7a2145f25151b2f3a9620da4269e5212"
+}
