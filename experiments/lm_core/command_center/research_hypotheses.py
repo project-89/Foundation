@@ -19,6 +19,8 @@ DOMAIN_REGISTRY = Path("experiments/lm_core/hypothesis_domains.json")
 DOMAIN_SCHEMA = Path("experiments/lm_core/hypothesis_domains.schema.json")
 HYPOTHESIS_ROOT = Path("experiments/lm_core/hypotheses")
 MANIFEST_ROOT = Path("experiments/lm_core/research_manifests")
+MANIFEST_SCHEMA = Path("experiments/lm_core/research_manifest.schema.json")
+WORK_OBJECT_ROOT = Path("program/living_mind/work_objects")
 
 
 class HypothesisError(RuntimeError):
@@ -43,6 +45,22 @@ def _load_json(path: Path) -> Any:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise HypothesisError(f"cannot read hypothesis record {path}: {exc}") from exc
+
+
+def _validate_manifest_work_spec_binding(
+    work_id: str,
+    manifest_sha256: str,
+    work_specs: list[dict[str, Any]],
+) -> None:
+    if len(work_specs) != 1:
+        raise HypothesisError(
+            f"research manifest {work_id} requires exactly one matching WorkSpec"
+        )
+    work_spec = work_specs[0]
+    if work_spec.get("work_id") != work_id:
+        raise HypothesisError(f"research manifest/WorkSpec work_id mismatch: {work_id}")
+    if work_spec.get("author", {}).get("context_sha256") != manifest_sha256:
+        raise HypothesisError(f"research manifest/WorkSpec context mismatch: {work_id}")
 
 
 def load_registry(repo_root: Path) -> dict[str, dict[str, Any]]:
@@ -167,6 +185,8 @@ def load_registry(repo_root: Path) -> dict[str, dict[str, Any]]:
 def validate_manifest_links(manifest: dict[str, Any], repo_root: Path) -> None:
     """Require one primary hypothesis for every v2 research manifest."""
     if manifest.get("schema_version") != 2:
+        if "hypothesis_links" in manifest:
+            raise HypothesisError("research manifest v1 forbids hypothesis_links")
         return
     records = load_registry(repo_root)
     links = manifest.get("hypothesis_links", [])
@@ -210,14 +230,29 @@ def snapshot(
         if domain and subdomain not in domain_map[domain]:
             raise HypothesisError(f"subdomain {subdomain} is not in domain {domain}")
     linked_manifests: dict[str, list[dict[str, str]]] = {key: [] for key in records}
+    manifest_schema = _load_json(repo_root / MANIFEST_SCHEMA)
     for path in sorted((repo_root / MANIFEST_ROOT).glob("*.json")):
         value = _load_json(path)
+        errors = work_objects.schema_errors(value, manifest_schema)
+        if errors:
+            raise HypothesisError(f"invalid committed research manifest {path}: {'; '.join(errors)}")
         if value.get("schema_version") == 2:
             validate_manifest_links(value, repo_root)
-        raw = (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
+        raw = path.read_bytes()
+        stable_raw = (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
+        if raw != stable_raw:
+            raise HypothesisError(f"research manifest is not Foundation-stable JSON: {path}")
         expected_work_id = "lmw2-" + hashlib.sha256(raw).hexdigest()[:32]
         if path.stem != expected_work_id:
             raise HypothesisError(f"research manifest filename/identity mismatch: {path}")
+        work_spec_paths = sorted(
+            (repo_root / WORK_OBJECT_ROOT / path.stem / "work_spec").glob("*.json")
+        )
+        _validate_manifest_work_spec_binding(
+            path.stem,
+            hashlib.sha256(raw).hexdigest(),
+            [_load_json(item) for item in work_spec_paths],
+        )
         for link in value.get("hypothesis_links", []):
             target = link.get("hypothesis_id")
             if target in linked_manifests:

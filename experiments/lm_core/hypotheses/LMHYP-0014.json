@@ -4,12 +4,10 @@
   "definition_sha256": "ddb3696605a98c556ff2fd10819217b96916c8fcaf55b2473d64efc60c691b21",
   "title": "Orthonormal addressed banks have exact readout and a dimension ceiling",
   "statement": "For an orthonormal cue bank, the declared linear readout recovers stored coefficients exactly, and the number of mutually orthonormal stored cues is bounded by ambient finite dimension.",
-  "kind": "formal", "state": "supported", "state_authority": "reviewed_synthesis_only",
+  "kind": "formal", "state": "open", "state_authority": "reviewed_synthesis_only",
   "claim_ceiling": {"max_rung": 0, "statement": "Linear interference-free addressing under orthonormal-code premises; not learned write, noise robustness, or empirical retention."},
   "strongest_falsifier": "Kernel rejection of the declaration under its explicit finite-dimensional orthonormal premises.",
-  "synthesis_note": "The theorem already exists and is imported; the remaining work is verification/provenance adoption, not new theorem discovery.",
+  "synthesis_note": "The theorem exists and is imported, and a provenance verification run passed; synthesis state remains open pending content-bound adjudication.",
   "parent_hypothesis_ids": [], "competing_hypothesis_ids": [],
-  "links": {"work_ids": ["lmw2-addb553be84a2effec424419928ced40"], "claim_ids": [], "lean_declarations": ["Foundation.Rung0.cue_conditioned_linear_addressing", "Foundation.Rung0.orthonormal_address_capacity_le_finrank"], "architecture_ids": ["RETENTION"], "evidence": [
-    {"relation": "supports", "reference_type": "lean_declaration", "reference": "Foundation.Rung0.cue_conditioned_linear_addressing", "sha256": null, "bytes": null, "note": "The generated formal registry marks the exact scoped declaration proven; provenance adoption remains separate."}
-  ]}
+  "links": {"work_ids": ["lmw2-addb553be84a2effec424419928ced40"], "claim_ids": [], "lean_declarations": ["Foundation.Rung0.cue_conditioned_linear_addressing", "Foundation.Rung0.orthonormal_address_capacity_le_finrank"], "architecture_ids": ["RETENTION"], "evidence": []}
 }

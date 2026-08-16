@@ -93,6 +93,41 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertEqual(snapshot["hypotheses"][0]["state"], "open")
         self.assertIn("never promotes", snapshot["state_semantics"])
 
+    def test_committed_manifest_is_bound_to_exact_work_spec_context(self) -> None:
+        manifest_path = sorted(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifests").glob("*.json")
+        )[0]
+        work_id = manifest_path.stem
+        work_spec_path = next(
+            (PROJECT_ROOT / "program/living_mind/work_objects" / work_id / "work_spec").glob("*.json")
+        )
+        work_spec = json.loads(work_spec_path.read_text())
+        manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        research_hypotheses._validate_manifest_work_spec_binding(
+            work_id, manifest_sha256, [work_spec]
+        )
+        bad_spec = json.loads(json.dumps(work_spec))
+        bad_spec["author"]["context_sha256"] = "0" * 64
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "context mismatch"
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, [bad_spec]
+            )
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "exactly one matching WorkSpec"
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, []
+            )
+
+    def test_unadjudicated_formal_links_do_not_promote_hypotheses(self) -> None:
+        snapshot = research_hypotheses.snapshot(PROJECT_ROOT)
+        self.assertEqual(
+            [row["hypothesis_id"] for row in snapshot["hypotheses"] if row["state"] == "supported"],
+            [],
+        )
+
     def test_manifest_v2_requires_one_known_primary_hypothesis(self) -> None:
         manifest = json.loads(
             (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
@@ -139,7 +174,7 @@ class ResearchRuntimeTests(unittest.TestCase):
         manifest["schema_version"] = 1
         path = self.root / "manifest.json"
         path.write_text(json.dumps(manifest))
-        with self.assertRaisesRegex(registration.RegistrationError, "invalid research manifest"):
+        with self.assertRaisesRegex(registration.RegistrationError, "v1 forbids hypothesis_links"):
             registration.load_manifest(path, PROJECT_ROOT)
 
     def test_hypothesis_filters_fail_closed(self) -> None:

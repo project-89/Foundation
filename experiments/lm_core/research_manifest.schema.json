@@ -210,10 +210,6 @@
     {
       "if": {"properties": {"schema_version": {"const": 2}}, "required": ["schema_version"]},
       "then": {"required": ["hypothesis_links"]}
-    },
-    {
-      "if": {"properties": {"schema_version": {"const": 1}}, "required": ["schema_version"]},
-      "then": {"not": {"required": ["hypothesis_links"]}}
     }
   ],
   "$defs": {

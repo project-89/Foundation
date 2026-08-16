@@ -8,11 +8,11 @@
   "title": "Directed current is a distinct carrier from reciprocal memory",
   "statement": "An antisymmetric directed current can act on phase dynamics outside the reciprocal energy while remaining a typed state component distinct from symmetric reciprocal memory.",
   "kind": "formal",
-  "state": "supported",
+  "state": "open",
   "state_authority": "reviewed_synthesis_only",
   "claim_ceiling": {"max_rung": 0, "statement": "Formal architectural separation only; no learned sequence, empirical efficacy, or runtime integration claim."},
   "strongest_falsifier": "A kernel-checked contradiction in the finite phase model, or proof that the typed directed component necessarily collapses into the reciprocal energy contribution.",
-  "synthesis_note": "The gradient/current decomposition, power accounting, and typed current-memory separation are kernel-checked.",
+  "synthesis_note": "The relevant gradient/current declarations are kernel-checked, but no content-bound synthesis adjudication has promoted this hypothesis.",
   "parent_hypothesis_ids": [],
   "competing_hypothesis_ids": [],
   "links": {
@@ -20,8 +20,6 @@
     "claim_ids": ["LM-ROUTING-DIRECTIONAL"],
     "lean_declarations": ["Foundation.Rung0.directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym", "Foundation.Rung0.directedCurrentMatrix_antisymmetric", "Foundation.Rung0.reciprocalMemoryMatrix_symmetric"],
     "architecture_ids": ["BODY", "WIRE", "RETENTION"],
-    "evidence": [
-      {"relation": "supports", "reference_type": "lean_declaration", "reference": "Foundation.Rung0.directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym", "sha256": null, "bytes": null, "note": "The registered kernel declaration gives the exact reciprocal-gradient plus antisymmetric-current split."}
-    ]
+    "evidence": []
   }
 }

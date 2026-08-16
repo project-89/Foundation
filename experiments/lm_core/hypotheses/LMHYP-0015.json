@@ -4,12 +4,10 @@
   "definition_sha256": "ece0ae065dbd9d9726e309829f68b2dac9e7ff53e575fb6ad832d4a1449ef787",
   "title": "One real-linear three-dimensional observation cannot injectively read six coefficients",
   "statement": "No real-linear map from a six-dimensional coefficient space to one three-dimensional observation is injective.",
-  "kind": "formal", "state": "supported", "state_authority": "reviewed_synthesis_only",
+  "kind": "formal", "state": "open", "state_authority": "reviewed_synthesis_only",
   "claim_ceiling": {"max_rung": 0, "statement": "Dimension surrogate only; it excludes neither nonlinear nor cue-conditioned, multi-time, or multi-observation readers and does not identify the actual SU(2) encoder."},
   "strongest_falsifier": "Kernel rejection of the finite-dimensional non-injectivity declaration under its stated real-linear model.",
-  "synthesis_note": "The exact theorem already exists and is imported; the remaining work is verification/provenance adoption.",
+  "synthesis_note": "The exact theorem exists and is imported, and a provenance verification run passed; synthesis state remains open pending content-bound adjudication.",
   "parent_hypothesis_ids": [], "competing_hypothesis_ids": [],
-  "links": {"work_ids": ["lmw2-f4f0008bcaa5fe0f8f328e6cb0191509"], "claim_ids": [], "lean_declarations": ["Foundation.Rung0.no_single_secondOrder_reader_6_to_3"], "architecture_ids": ["WIRE"], "evidence": [
-    {"relation": "supports", "reference_type": "lean_declaration", "reference": "Foundation.Rung0.no_single_secondOrder_reader_6_to_3", "sha256": null, "bytes": null, "note": "The generated formal registry marks the scoped dimension declaration proven; provenance adoption remains separate."}
-  ]}
+  "links": {"work_ids": ["lmw2-f4f0008bcaa5fe0f8f328e6cb0191509"], "claim_ids": [], "lean_declarations": ["Foundation.Rung0.no_single_secondOrder_reader_6_to_3"], "architecture_ids": ["WIRE"], "evidence": []}
 }
