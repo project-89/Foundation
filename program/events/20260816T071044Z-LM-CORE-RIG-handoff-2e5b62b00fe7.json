@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-16T07:10:44.242201Z",
+  "branch": "codex/run-b0191509-20260816t050834z-68075940",
+  "commit": "8198b4d86e86a97ce25516f969381c29be563dfd",
+  "content_sha256": "2e5b62b00fe752b0b79afdfb5c334a94160241a758c32ead8c2e2c9e92e8e2e9",
+  "id": "20260816T071044Z-LM-CORE-RIG-handoff-2e5b62b00fe7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Integrator may fast-forward canonical main to this terminal branch tip if canonical main remains the bound ancestor and clean."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260816T070853Z-fresh-lm-core-evidence-adjudicator-034efad3",
+    "status": "complete",
+    "summary": "COMPLETE: the exact SU2ReadoutRank legacy-verification Candidate and independent software PASS satisfy the engineering gate at integration commit 735fe82488898f24d6b01fd3041c5c59484d66d7; Decision f91e5251d9d953b60a4ce6f35c888b9fb431d1d3231b82077b51a57879c0fd74 grants only the registered six-to-three real-linear surrogate provenance claim.",
+    "validation": [
+      "Decision object check PASS; stage complete; no blockers; AddressedBank main 4c06ed13084db9a514ab708f4cac431749994044 is an ancestor; exact proof command was not rerun."
+    ]
+  },
+  "schema_version": 1
+}
