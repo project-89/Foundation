@@ -1,14 +1,13 @@
 {
   "$schema": "../hypothesis.schema.json", "schema_version": 1,
   "hypothesis_id": "LMHYP-0007", "domain_id": "living_mind", "subdomain_id": "agency",
+  "definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
   "title": "Content-addressed memory can steer the substrate",
   "statement": "A query-derived content address can select and steer toward a stored target without direct per-site delivery of that target.",
-  "kind": "empirical", "state": "mixed", "state_authority": "reviewed_synthesis_only",
+  "kind": "empirical", "state": "open", "state_authority": "reviewed_synthesis_only",
   "claim_ceiling": {"max_rung": 0, "statement": "Toy steering evidence only; no learned agency or general content-addressing claim."},
   "strongest_falsifier": "Direct full-state forcing succeeds while the preregistered content-addressed attention arm stays below threshold across valid swap and non-disturbance controls.",
-  "synthesis_note": "At K_int=0.3 direct coordinate forcing was perfect, but actual softmax attention scored 24/126 and no valid swap targets existed.",
+  "synthesis_note": "A registered steering work item exists, but no canonical reviewed result currently updates this hypothesis.",
   "parent_hypothesis_ids": ["LMHYP-0005"], "competing_hypothesis_ids": [],
-  "links": {"work_ids": ["lmw2-e5d017e99f6dde96f3f67ad975ea363d"], "claim_ids": ["LM-N2-STEERING"], "lean_declarations": [], "architecture_ids": ["N2", "AGENCY"], "evidence": [
-    {"relation": "opposes", "reference_type": "work", "reference": "lmw2-e5d017e99f6dde96f3f67ad975ea363d", "note": "The intended attention mechanism fell below its frozen failure threshold; direct full-state forcing is only an instrument-positive boundary."}
-  ]}
+  "links": {"work_ids": ["lmw2-e5d017e99f6dde96f3f67ad975ea363d"], "claim_ids": ["LM-N2-STEERING"], "lean_declarations": [], "architecture_ids": ["N2", "AGENCY"], "evidence": []}
 }

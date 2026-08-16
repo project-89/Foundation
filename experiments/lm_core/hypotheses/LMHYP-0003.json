@@ -2,6 +2,7 @@
   "$schema": "../hypothesis.schema.json",
   "schema_version": 1,
   "hypothesis_id": "LMHYP-0003",
+  "definition_sha256": "c4e581a85673b08b89cdc184f8f60527e04bebb36e41590b33050945b451287b",
   "domain_id": "living_mind",
   "subdomain_id": "sequential_memory",
   "title": "Directed current is a distinct carrier from reciprocal memory",
@@ -17,10 +18,10 @@
   "links": {
     "work_ids": ["LMFORMAL-0007", "LMFORMAL-0008", "LMFORMAL-0017", "LMFORMAL-0018"],
     "claim_ids": ["LM-ROUTING-DIRECTIONAL"],
-    "lean_declarations": ["Foundation.Rung0.decompose_nonreciprocal_flow", "Foundation.Rung0.gainControlledNonreciprocalFlow", "Foundation.Rung0.CurrentMemoryState"],
+    "lean_declarations": ["Foundation.Rung0.directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym", "Foundation.Rung0.directedCurrentMatrix_antisymmetric", "Foundation.Rung0.reciprocalMemoryMatrix_symmetric"],
     "architecture_ids": ["BODY", "WIRE", "RETENTION"],
     "evidence": [
-      {"relation": "supports", "reference_type": "work", "reference": "LMFORMAL-0017", "note": "The accepted formal work separates typed reciprocal memory from typed directed current."}
+      {"relation": "supports", "reference_type": "lean_declaration", "reference": "Foundation.Rung0.directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym", "sha256": null, "bytes": null, "note": "The registered kernel declaration gives the exact reciprocal-gradient plus antisymmetric-current split."}
     ]
   }
 }

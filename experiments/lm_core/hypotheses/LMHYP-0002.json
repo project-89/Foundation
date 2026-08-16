@@ -2,6 +2,7 @@
   "$schema": "../hypothesis.schema.json",
   "schema_version": 1,
   "hypothesis_id": "LMHYP-0002",
+  "definition_sha256": "40a8fa818b7556f27e0d3d2135d42712283a3695a68cc007e7bb22bb907d8395",
   "domain_id": "living_mind",
   "subdomain_id": "reciprocal_retention",
   "title": "A lawful phase or trace reader can recover reciprocal memory",
@@ -20,7 +21,7 @@
     "lean_declarations": [],
     "architecture_ids": ["RETENTION", "THOUGHT"],
     "evidence": [
-      {"relation": "inconclusive", "reference_type": "path", "reference": "experiments/lm_core/dev/RETENTION_RESULT_RECEIPT_V1_7.json", "note": "The result token was INCONCLUSIVE_NONCONVERGENCE; it established neither retention nor non-retention."}
+      {"relation": "inconclusive", "reference_type": "path", "reference": "experiments/lm_core/dev/RETENTION_RESULT_RECEIPT_V1_7.json", "sha256": "93c102fbe3e6be809b9e6122c72594847532c236552bfd0174f94acb1198c7e9", "bytes": 5682, "note": "The result token was INCONCLUSIVE_NONCONVERGENCE; it established neither retention nor non-retention."}
     ]
   }
 }

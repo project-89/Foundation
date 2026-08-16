@@ -101,9 +101,10 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["hypothesis_id", "role", "relation"],
+        "required": ["hypothesis_id", "hypothesis_definition_sha256", "role", "relation"],
         "properties": {
           "hypothesis_id": {"type": "string", "pattern": "^LMHYP-[0-9]{4}$"},
+          "hypothesis_definition_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
           "role": {"enum": ["primary", "secondary"]},
           "relation": {"enum": ["test", "replicate", "control", "instrument", "discriminate", "formalize", "verify"]}
         }
@@ -209,6 +210,10 @@
     {
       "if": {"properties": {"schema_version": {"const": 2}}, "required": ["schema_version"]},
       "then": {"required": ["hypothesis_links"]}
+    },
+    {
+      "if": {"properties": {"schema_version": {"const": 1}}, "required": ["schema_version"]},
+      "then": {"not": {"required": ["hypothesis_links"]}}
     }
   ],
   "$defs": {

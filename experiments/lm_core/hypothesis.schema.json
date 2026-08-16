@@ -5,7 +5,7 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "$schema", "schema_version", "hypothesis_id", "domain_id", "subdomain_id",
+    "$schema", "schema_version", "hypothesis_id", "definition_sha256", "domain_id", "subdomain_id",
     "title", "statement", "kind", "state", "state_authority", "claim_ceiling",
     "strongest_falsifier", "synthesis_note", "parent_hypothesis_ids",
     "competing_hypothesis_ids", "links"
@@ -14,6 +14,7 @@
     "$schema": {"const": "../hypothesis.schema.json"},
     "schema_version": {"const": 1},
     "hypothesis_id": {"type": "string", "pattern": "^LMHYP-[0-9]{4}$"},
+    "definition_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "domain_id": {"$ref": "#/$defs/name"},
     "subdomain_id": {"$ref": "#/$defs/name"},
     "title": {"type": "string", "minLength": 1, "maxLength": 256},
@@ -45,11 +46,13 @@
           "type": "array",
           "items": {
             "type": "object", "additionalProperties": false,
-            "required": ["relation", "reference_type", "reference", "note"],
+            "required": ["relation", "reference_type", "reference", "sha256", "bytes", "note"],
             "properties": {
               "relation": {"enum": ["supports", "opposes", "inconclusive", "invalid", "instrument_only"]},
               "reference_type": {"enum": ["path", "work", "claim", "lean_declaration"]},
               "reference": {"type": "string", "minLength": 1, "maxLength": 1024},
+              "sha256": {"oneOf": [{"type": "string", "pattern": "^[0-9a-f]{64}$"}, {"type": "null"}]},
+              "bytes": {"oneOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]},
               "note": {"type": "string", "minLength": 1, "maxLength": 2048}
             }
           }
