@@ -57,6 +57,7 @@ import Foundation.Rung0_Substrate.NullBroadcast
 import Foundation.Rung0_Substrate.RetentionPlasticity
 import Foundation.Rung0_Substrate.CurrentMemorySeparation
 import Foundation.Rung0_Substrate.AddressedBank
+import Foundation.Rung0_Substrate.StuartLandauReciprocalCLR
 import Foundation.Rung0_Substrate.GduPrecondition
 import Foundation.Rung0_Substrate.BondQuadrature
 import Foundation.Rung0_Substrate.GaugeRooting
