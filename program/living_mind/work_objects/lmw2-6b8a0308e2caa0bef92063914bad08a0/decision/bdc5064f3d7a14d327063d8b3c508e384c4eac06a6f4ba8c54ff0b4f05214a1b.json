@@ -1,0 +1,90 @@
+{
+  "causal_inputs": [
+    "32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0",
+    "b1ed81ac563e729bf9a303a8449a5ccf226b6a4bad0c6fed178a08c11af5892d",
+    "c4b96f9958d89f58f976dd1b414bc49bacfeda5f37aecbc9e875fdd32f356a84"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "formal-next-path-scope-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0006.json",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/hypotheses/LMHYP-0013.json",
+          "experiments/lm_core/hypotheses/LMHYP-0016.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "LM-CORE-RIG authorizes Foundation.lean integration and four exact new Rung-0 formal source paths; this grants no theorem, proof, experiment, synthesis, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "665c379565127add43394905a0fb332dd8879cc2da0ba4ac3113d356baa0fe28",
+    "role": "decision_maker",
+    "session_id": "20260817T200419Z-fresh-lm-core-evidence-adjudicator-6127741e"
+  },
+  "display_id": "LMWORK_FORMAL_NEXT_PATHS_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260817T191619Z-codex-retention-sensitivity-v12-author-8ea931ba",
+      "20260817T191828Z-codex-retention-builder-v1-4-dbda0e29",
+      "20260817T200122Z-fresh-lm-core-software-referee-f60fc2d9"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "1a8515ea7fe331abc928fe9981f9dca3767a3cb5",
+  "integration_tree": "d134c2c652dc6ddf3babdcf66d6711539e1c1bb0",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0006.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0016.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6b8a0308e2caa0bef92063914bad08a0",
+      "experiments/lm_core/research_manifests/lmw2-6b8a0308e2caa0bef92063914bad08a0.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6b8a0308e2caa0bef92063914bad08a0",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b",
+  "object_type": "decision",
+  "prepublication_commit": "44beda6c4dad2e4c684ed9a2a3bb3b59184e328b",
+  "prepublication_tree": "cdc713cce3fa8f8127c0a8680b79089b43327cf2",
+  "report": {
+    "bytes": 775,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6b8a0308e2caa0bef92063914bad08a0/FORMAL_NEXT_PATH_SCOPE_DECISION_2026-08-17.md",
+    "sha256": "665c379565127add43394905a0fb332dd8879cc2da0ba4ac3113d356baa0fe28"
+  },
+  "review_sha256s": [
+    "b1ed81ac563e729bf9a303a8449a5ccf226b6a4bad0c6fed178a08c11af5892d"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-6b8a0308e2caa0bef92063914bad08a0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0"
+}
