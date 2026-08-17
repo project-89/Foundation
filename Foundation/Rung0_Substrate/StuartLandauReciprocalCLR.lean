@@ -349,10 +349,16 @@ theorem directedDiffusiveResidual_eq_zero_of_symmetric {n : ℕ}
   simp [directedDiffusiveResidual, antisymPart, hK]
 
 /-- Zero intrinsic frequency and zero nonisochronicity kill the rotational residual. -/
-theorem rotationResidual_zero (z : SLState n) :
+theorem rotationResidual_zero {n : ℕ} (z : SLState n) :
     rotationResidual (fun _ => 0) (fun _ => 0) z = 0 := by
   ext p
   simp [rotationResidual]
+
+/-- The sign convention is pinned: `J(1,0)=(0,1)` on the one-site carrier. -/
+theorem slJ_xAxis_one_site :
+    let z : SLState 1 := EuclideanSpace.single (0, 0) (1 : ℝ)
+    slJ z (0, 1) = 1 := by
+  simp [slJ]
 
 /-- Under reciprocal coupling and `omega=c=0`, the declared field is pointwise negative gradient. -/
 theorem slFlow_eq_neg_grad_of_symmetric {n : ℕ} (μ : Fin n → ℝ)
@@ -562,5 +568,42 @@ theorem unitRadiusProjectedFlow_eq_neg_half_kuramotoGrad
     {n : ℕ} (K : Fin n → Fin n → ℝ) (phi : EuclideanSpace ℝ (Fin n)) :
     fixedRadiusProjectedFlow K 1 phi = (-1 / 2 : ℝ) • kuramotoGrad K phi :=
   fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad K 1 (by norm_num) phi
+
+/-! ### Registry nodes — exact finite Stuart–Landau/CLR seam, with scope fences. -/
+
+def node_slPotential_hasGradientAt : NodeMeta :=
+  { decl := ``slPotential_hasGradientAt, rung := 0, kind := .proven,
+    title := "STUART–LANDAU RECIPROCAL POTENTIAL: the frozen radial plus ordered-pair 1/4 coupling potential has exactly the declared Euclidean gradient; SCOPE: finite Cartesian field identity only — no convergence, stability, or invariant-slice claim",
+    paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §2" }
+
+def node_slFlow_eq_neg_grad_add_residuals : NodeMeta :=
+  { decl := ``slFlow_eq_neg_grad_add_residuals, rung := 0, kind := .proven,
+    title := "STUART–LANDAU GRADIENT/CURRENT SPLIT: full finite Cartesian flow equals negative reciprocal gradient plus exact rotational and antisymmetric directed residuals; SCOPE: pointwise decomposition, not a joint potential or descent theorem",
+    paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §2" }
+
+def node_slFlow_eq_neg_grad_of_symmetric : NodeMeta :=
+  { decl := ``slFlow_eq_neg_grad_of_symmetric, rung := 0, kind := .proven,
+    title := "RECIPROCAL ZERO-RESIDUAL SLICE: symmetric coupling with omega=c=0 reduces the declared finite Stuart–Landau field exactly to Euclidean gradient flow; SCOPE: vector-field identity only",
+    paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §2" }
+
+def node_slJ_xAxis_one_site : NodeMeta :=
+  { decl := ``slJ_xAxis_one_site, rung := 0, kind := .proven,
+    title := "STUART–LANDAU ROTATION SIGN: the one-site Cartesian x-axis carrier satisfies J(1,0)=(0,1); SCOPE: finite convention witness preventing silent sign reversal",
+    paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §2 hostile control" }
+
+def node_normalizedAlignment_unitVec : NodeMeta :=
+  { decl := ``normalizedAlignment_unitVec, rung := 0, kind := .proven,
+    title := "NORMALIZED CARTESIAN ALIGNMENT: unit planar carriers reduce exactly to cos(phi-psi); SCOPE: normalized nonzero-carrier observable, not amplitude-weighted coherence or a learned CLR law",
+    paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §3" }
+
+def node_amplitudeWeighted_plane_off_unit_witness : NodeMeta :=
+  { decl := ``amplitudeWeighted_plane_off_unit_witness, rung := 0, kind := .proven,
+    title := "OFF-UNIT CLR BOUNDARY: an explicit planar witness separates amplitude-weighted coherence 4 from normalized alignment 1; SCOPE: prevents silent substitution of observables away from the unit slice",
+    paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §3" }
+
+def node_fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad : NodeMeta :=
+  { decl := ``fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad, rung := 0, kind := .proven,
+    title := "FIXED-RADIUS PHASE PROJECTION: the reciprocal diffusive tangent projection equals (-1/2) times the ordered-energy Kuramoto gradient under positive common radius; SCOPE: projection identity, not invariant-manifold or full-system equivalence",
+    paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §4" }
 
 end Foundation.Rung0
