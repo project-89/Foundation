@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-17T21:16:07.305869Z",
+  "branch": "codex/register-256d5751-98c52144",
+  "commit": "349381302890a395454390a2547a8eb12f6b1e70",
+  "content_sha256": "2aebe7b302b4ac201af14124503205a914dd34953566b1125f620b86d2acb3f0",
+  "id": "20260817T211607Z-LM-CORE-RIG-handoff-2aebe7b302b4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "researchctl plan --work lmw2-4d50dd966cfbe3e4c3c231e4256d5751"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260817T211554Z-codex-retention-sensitivity-v12-author-5bb3c8d5",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_0021_R2 (lmw2-4d50dd966cfbe3e4c3c231e4256d5751).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
