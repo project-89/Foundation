@@ -1,0 +1,80 @@
+{
+  "claim": {
+    "claim_id": "formal-next-path-scope-v1",
+    "max_rung": 0,
+    "statement": "LM-CORE-RIG authorizes Foundation.lean integration and four exact new Rung-0 formal source paths; this grants no theorem, proof, experiment, synthesis, or capability credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='8164e386bc9d2a4a01ff508a3fc175888eb11a9639506b3cf90cfe2cdde5a5c2' and len(raw)==6106; d=json.loads(raw); add=['Foundation.lean','Foundation/Rung0_Substrate/AddressedTransitionBank.lean','Foundation/Rung0_Substrate/AddressedBankRobustness.lean','Foundation/Rung0_Substrate/SelectiveMemoryUpdate.lean','Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean']; assert all(x not in d['write_scope'] for x in add); d['write_scope'].extend(add); out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.formal-next.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+    ],
+    "command_id": "AMEND_FORMAL_NEXT_PATH_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMWORK_FORMAL_NEXT_PATHS_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "69e29d678d499dcef09db79a04feabd52c24c553b9c292b2931ed1176bc4fdd6",
+      "hypothesis_id": "LMHYP-0016",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "01b72e00814817bbf7a89fb11ff96b1659545b1d748bc22334ef341296990322",
+      "hypothesis_id": "LMHYP-0006",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "FORMAL_NEXT_QUEUE_V1",
+  "question": "Can LM-CORE-RIG add only Foundation.lean and the four exact next formal source paths needed for Stuart-Landau integration, directed transition banks, overlapping-cue robustness, selective non-erasing updates, and Nursery transaction invariants?",
+  "question_key": "CONTROL:LM_CORE_RIG:FORMAL_NEXT_PATH_SCOPE:V1",
+  "read_paths": [
+    "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/hypotheses/LMHYP-0006.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "experiments/lm_core/hypotheses/LMHYP-0016.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-formal-next",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}
