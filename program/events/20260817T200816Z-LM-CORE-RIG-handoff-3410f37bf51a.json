@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-17T20:08:16.061185Z",
+  "branch": "codex/formal-next-scope-review-20260817",
+  "commit": "35dbc0a44c68b8e1e06bb9ac9a198c360167488a",
+  "content_sha256": "3410f37bf51a36feee3e5a605a21abfb2aa254db528eb7fb632dc5de9c123399",
+  "id": "20260817T200816Z-LM-CORE-RIG-handoff-3410f37bf51a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Land the already validated byte-identical formal theorem bundle."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260817T200419Z-fresh-lm-core-evidence-adjudicator-6127741e",
+    "status": "complete",
+    "summary": "Completed formal-next path-scope Decision bdc5064f; scope only, no theorem or experiment credit.",
+    "validation": [
+      "lm-work-object-check PASS; stage complete; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}
