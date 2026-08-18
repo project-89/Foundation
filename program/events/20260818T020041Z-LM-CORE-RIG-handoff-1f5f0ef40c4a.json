@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-18T02:00:41.789877Z",
+  "branch": "codex/run-66181fdd-20260818t015845z-0fefe656",
+  "commit": "113e029b1ac722a70e9743a299f3178b68854948",
+  "content_sha256": "1f5f0ef40c4a9b101193c170f1256048465c03a8ffc95d56ac1ff90ef4d00f9b",
+  "id": "20260818T020041Z-LM-CORE-RIG-handoff-1f5f0ef40c4a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260818T020007Z-codex-retention-builder-v1-4-849b849b",
+    "status": "complete",
+    "summary": "researchctl run 20260818T015845Z-66181fdd-check-formal-nursery-tra-0fefe656: passed",
+    "validation": [
+      "command=CHECK_FORMAL_NURSERY_TRANSACTION_INVARIANTS_MODULE_BUILD"
+    ]
+  },
+  "schema_version": 1
+}
