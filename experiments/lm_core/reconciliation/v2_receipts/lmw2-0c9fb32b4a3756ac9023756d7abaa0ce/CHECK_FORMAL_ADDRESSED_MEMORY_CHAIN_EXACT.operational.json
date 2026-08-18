@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "lake",
+    "--no-cache",
+    "build",
+    "Foundation.Rung0_Substrate.AddressedTransitionBank",
+    "Foundation.Rung0_Substrate.AddressedBankRobustness",
+    "Foundation.Rung0_Substrate.SelectiveMemoryUpdate"
+  ],
+  "authority_commit": "27d9ebd822255dcb6507dfde12a5cc318e3c426e",
+  "authority_tree": "09d700e3b6767a7c623b4c8e9693b42016d72881",
+  "command_id": "CHECK_FORMAL_ADDRESSED_MEMORY_CHAIN_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "7bd5dfa82dc192ad0caecae09362fae9f6f7e82893202485395f1aa010cd8960",
+    "role": "producer",
+    "session_id": "20260818T015536Z-codex-retention-builder-v1-4-097efc89"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 612,
+    "sha256": "12f13cde371b5564a6ebe552026dca69b30f72a73e538ca30b97a9e9ad9ab142"
+  },
+  "work_id": "lmw2-0c9fb32b4a3756ac9023756d7abaa0ce",
+  "work_spec_sha256": "4fe362ad344073e69ac39d019caf4648726a705fbeb52303897b856cd22a16f6"
+}
