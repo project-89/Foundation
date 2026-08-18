@@ -245,7 +245,21 @@ else:
             (self.root / "login/.elan").mkdir(parents=True)
             actual, record = executor.safe_environment(run_root, formal=True)
         self.assertEqual(actual["ELAN_HOME"], str((self.root / "login/.elan").resolve()))
+        self.assertEqual(
+            actual["PATH"],
+            f"{(self.root / 'login/.elan').resolve()}/bin:{executor.BASE_EXECUTION_PATH}",
+        )
         self.assertEqual(record, formal)
+
+    def test_environment_profile_ignores_inherited_path(self) -> None:
+        with mock.patch.dict(os.environ, {"PATH": "/hostile/agent/path"}):
+            plain = executor.safe_environment_profile()
+            formal = executor.safe_environment_profile(formal=True)
+        with mock.patch.dict(os.environ, {"PATH": "/different/coordinator/path"}):
+            self.assertEqual(executor.safe_environment_profile(), plain)
+            self.assertEqual(executor.safe_environment_profile(formal=True), formal)
+        self.assertEqual(plain["variables"]["PATH"], executor.BASE_EXECUTION_PATH)
+        self.assertEqual(formal["variables"]["PATH"], executor.FORMAL_EXECUTION_PATH)
 
     def test_environment_mismatch_is_operational_only(self) -> None:
         spec = self.spec(

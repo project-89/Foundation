@@ -24,6 +24,10 @@ class ExecutionError(RuntimeError):
     pass
 
 
+BASE_EXECUTION_PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+FORMAL_EXECUTION_PATH = f"$ELAN_HOME/bin:{BASE_EXECUTION_PATH}"
+
+
 def stable_json(value: Any) -> str:
     return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
@@ -103,7 +107,7 @@ def safe_environment_profile(*, formal: bool = False) -> dict[str, Any]:
         "HOME": "$RUN_HOME",
         "LANG": "C",
         "LC_ALL": "C",
-        "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+        "PATH": FORMAL_EXECUTION_PATH if formal else BASE_EXECUTION_PATH,
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONHASHSEED": "0",
         "TMPDIR": "$RUN_TMP",
@@ -129,18 +133,18 @@ def safe_environment(
     elan_home = login_home / ".elan"
     if formal and (elan_home.is_symlink() or not elan_home.is_dir()):
         raise ExecutionError("formal execution requires a regular login-home .elan toolchain")
-    environment = {
-        key: (
-            str(home)
-            if key == "HOME"
-            else str(temp)
-            if key == "TMPDIR"
-            else str(elan_home)
-            if key == "ELAN_HOME"
-            else value
-        )
-        for key, value in public["variables"].items()
-    }
+    environment = {}
+    for key, value in public["variables"].items():
+        if key == "HOME":
+            environment[key] = str(home)
+        elif key == "TMPDIR":
+            environment[key] = str(temp)
+        elif key == "ELAN_HOME":
+            environment[key] = str(elan_home)
+        elif key == "PATH":
+            environment[key] = value.replace("$ELAN_HOME", str(elan_home))
+        else:
+            environment[key] = value
     return environment, public
 
 
