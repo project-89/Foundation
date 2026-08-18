@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-18T01:49:36.680241Z",
+  "branch": "codex/register-7abaa0ce-7280e6a2",
+  "commit": "21709408b41f79eabdebd0b9bf9d3da81edee6da",
+  "content_sha256": "a78a456736bcd71a820fd8d0d53c1112f1c8540066fb2011809f46170d5ee92d",
+  "id": "20260818T014936Z-LM-CORE-RIG-handoff-a78a456736bc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "researchctl plan --work lmw2-0c9fb32b4a3756ac9023756d7abaa0ce"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260818T014926Z-codex-retention-sensitivity-v12-author-473c9947",
+    "status": "complete",
+    "summary": "Registered bounded research manifest FORMAL_ADDRESSED_MEMORY_CHAIN_V1 (lmw2-0c9fb32b4a3756ac9023756d7abaa0ce).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
