@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-18T01:51:04.450220Z",
+  "branch": "codex/register-66181fdd-947ad6f8",
+  "commit": "26e6d3e218696a31ee6c7d539eee0705c3eeb38c",
+  "content_sha256": "402fbfd382c62e6c13ce45893e0f44bdc96ad3b74ecd8568c8a89a6e02d19bfc",
+  "id": "20260818T015104Z-LM-CORE-RIG-handoff-402fbfd382c6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "researchctl plan --work lmw2-b30f4e0d499b082e34c4666766181fdd"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260818T015052Z-codex-retention-sensitivity-v12-author-0291ac57",
+    "status": "complete",
+    "summary": "Registered bounded research manifest FORMAL_NURSERY_TRANSACTION_INVARIANTS_V1 (lmw2-b30f4e0d499b082e34c4666766181fdd).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
