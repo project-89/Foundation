@@ -1,0 +1,70 @@
+{
+  "claim": {
+    "claim_id": "formal-addressed-memory-chain-v1",
+    "max_rung": 0,
+    "statement": "At the authority-bound source tree and pinned Lean toolchain, the exact addressed-transition, deterministic query-error, and selective-update modules build together. The proved slice assumes supplied finite orthonormal cues, labels, successor map, and update; it grants no learned dynamics, noise distribution, biological retention, empirical fidelity, or capability claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.AddressedTransitionBank",
+      "Foundation.Rung0_Substrate.AddressedBankRobustness",
+      "Foundation.Rung0_Substrate.SelectiveMemoryUpdate"
+    ],
+    "command_id": "CHECK_FORMAL_ADDRESSED_MEMORY_CHAIN_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b",
+      "work_id": "lmw2-6b8a0308e2caa0bef92063914bad08a0",
+      "work_spec_sha256": "32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0"
+    }
+  ],
+  "display_id": "FORMAL_ADDRESSED_MEMORY_CHAIN_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "formalize",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "01b72e00814817bbf7a89fb11ff96b1659545b1d748bc22334ef341296990322",
+      "hypothesis_id": "LMHYP-0006",
+      "relation": "formalize",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "FORMAL_NEXT_REGISTERED_V1:aa1db9e33026a2baed90e477c79847f85d6b8c48",
+  "question": "Do the exact finite addressed-memory modules build together and establish only supplied-map successor readout, deterministic query-error bounds, and orthogonal-cue selective-update preservation?",
+  "question_key": "FORMAL:ADDRESSED_MEMORY:CHAIN:V1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate/AddressedBank.lean",
+    "Foundation/Rung0_Substrate/AddressedBankRobustness.lean",
+    "Foundation/Rung0_Substrate/AddressedTransitionBank.lean",
+    "Foundation/Rung0_Substrate/SelectiveMemoryUpdate.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/hypotheses/LMHYP-0006.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/decision/bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b.json",
+    "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/work_spec/32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-addressed-memory",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/formal_addressed_memory_chain_v1"
+  ]
+}
