@@ -1,0 +1,112 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "b30f4e0d499b082e34c4666766181fdd859f5f158fdac351fe56e7e8c43b08f3",
+    "role": "author",
+    "session_id": "20260818T015052Z-codex-retention-sensitivity-v12-author-0291ac57"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "formal-nursery-transaction-invariants-v1",
+      "max_rung": 0,
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the typed Nursery checkpoint reference model elaborates its restart, answer-learning separation, and unique consequence-owner invariants. This grants no serializer equivalence, runtime atomicity, crash recovery, organism intelligence, empirical, or capability claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-nursery-transaction",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b",
+      "work_id": "lmw2-6b8a0308e2caa0bef92063914bad08a0",
+      "work_spec_sha256": "32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0"
+    }
+  ],
+  "display_id": "FORMAL_NURSERY_TRANSACTION_INVARIANTS_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "lake",
+        "--no-cache",
+        "build",
+        "Foundation.Rung0_Substrate.NurseryTransactionInvariants"
+      ],
+      "command_id": "CHECK_FORMAL_NURSERY_TRANSACTION_INVARIANTS_MODULE_BUILD",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "e5d2b2b0cb5f4c55b901f6f55c2029cf6f6607750f9330482eb2894b970284ec",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "17a6a7b55dff59120f4b13a8ffece7f8679412d3",
+  "prepublication_tree": "5d60cf824e31a5c92c120289922fd6ea6b84abad",
+  "question": {
+    "protocol_evidence_id": "FORMAL_NEXT_REGISTERED_V1:aa1db9e33026a2baed90e477c79847f85d6b8c48",
+    "question_key": "FORMAL:NURSERY:TRANSACTION_INVARIANTS:V1",
+    "statement": "Does the exact typed Nursery checkpoint reference model elaborate restart preservation, answer-learning separation, and unique consequence-owner invariants while retaining the stated runtime exclusions?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b30f4e0d499b082e34c4666766181fdd",
+      "experiments/lm_core/research_manifests/lmw2-b30f4e0d499b082e34c4666766181fdd.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/decision/bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b.json",
+      "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/work_spec/32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/formal_nursery_transaction_invariants_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b30f4e0d499b082e34c4666766181fdd"
+    ]
+  },
+  "work_id": "lmw2-b30f4e0d499b082e34c4666766181fdd"
+}
