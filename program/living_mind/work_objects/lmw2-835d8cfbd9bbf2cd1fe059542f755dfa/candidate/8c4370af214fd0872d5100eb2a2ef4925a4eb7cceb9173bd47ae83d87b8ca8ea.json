@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "404dd1822dc3d0b8f6b03fe16e918c6290655778",
+  "candidate_tree": "bea13c5d9afcfc0f7d099bfa2f9c674604714ca9",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa/STAGE_LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "8955a776dfdf46db40170f2e8b567988f324864b",
+    "candidate_parent_tree": "4b2ec321961e134e4691f10661308904856a8c4d",
+    "is_clean": true,
+    "main_commit": "8955a776dfdf46db40170f2e8b567988f324864b",
+    "main_tree": "4b2ec321961e134e4691f10661308904856a8c4d",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 7534,
+      "change": "added",
+      "git_blob": "5353293d0cfa951951c16e763effafa151e5a977",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "sha256": "3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70"
+    },
+    {
+      "bytes": 5450,
+      "change": "added",
+      "git_blob": "7c2f67757731b4f05b01e877fff43c02c1d3c6de",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa/STAGE_LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE.operational.json",
+      "sha256": "f723f5903789eb7477f192f58e4dcfda81d43f472fd7c9e91ba93d365d8e2b49"
+    }
+  ],
+  "display_id": "LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE_STAGE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "e594b1b0984f029dd9c81843cf300a21fbb06b8101763633f852a1d35347244a",
+      "command_id": "STAGE_LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 5450,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa/STAGE_LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE.operational.json",
+      "receipt_sha256": "f723f5903789eb7477f192f58e4dcfda81d43f472fd7c9e91ba93d365d8e2b49",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "8c4370af214fd0872d5100eb2a2ef4925a4eb7cceb9173bd47ae83d87b8ca8ea",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "a39f3851db4bc60f23fdd825beb6298a4a0a718bb95d258b7b29db5f12a6fb82"
+  ],
+  "prepublication_commit": "404dd1822dc3d0b8f6b03fe16e918c6290655778",
+  "prepublication_tree": "bea13c5d9afcfc0f7d099bfa2f9c674604714ca9",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "995d5de43114c253ce6dc143ddf4f0ba73e2395e7ad1c68351b1594497154669",
+    "role": "producer",
+    "session_id": "20260819T202855Z-codex-retention-builder-v1-4-3e6e2924"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-835d8cfbd9bbf2cd1fe059542f755dfa",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a39f3851db4bc60f23fdd825beb6298a4a0a718bb95d258b7b29db5f12a6fb82"
+}
