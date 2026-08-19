@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T18:21:42.310609Z",
+  "branch": "codex/lohe-continuum-formal-decision-20260819",
+  "commit": "e675e48fb5cac5a44bdebc361df2e221d1ed18aa",
+  "content_sha256": "6874cf3ea391467c463df2654bfea228c45937a0a11f2e8dd9fcf2832d32ad04",
+  "id": "20260819T182142Z-LM-CORE-RIG-handoff-6874cf3ea391",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Restart the distinct adjudicator on clean prepublication ancestry with both bounded receipt and Decision-object paths leased; publish one equivalent COMPLETE v2 Decision and close normally."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T181520Z-fresh-lm-core-evidence-adjudicator-2df9838d",
+    "status": "failed",
+    "summary": "Adjudication evidence checks passed and bounded report was committed, but the initial session lease omitted the broker-owned Decision object path. A first unmerged Decision publication was withdrawn from the branch after handoff preflight; no Lean, CI, Review, registry, or canonical-main mutation occurred. Restart with exact receipt and Decision-object write scopes.",
+    "validation": [
+      "Current branch projection returned to decision_pending; net branch diff from session base contains only the in-lease decision report."
+    ]
+  },
+  "schema_version": 1
+}
