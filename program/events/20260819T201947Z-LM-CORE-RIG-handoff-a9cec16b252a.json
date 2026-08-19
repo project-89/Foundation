@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T20:19:47.579242Z",
+  "branch": "main",
+  "commit": "f6eac5c97d88313938425976c48bec2214bb7c29",
+  "content_sha256": "a9cec16b252a174045d20b548f4baacc8a19f5371eb75509e1f6f1928dbca96c",
+  "id": "20260819T201947Z-LM-CORE-RIG-handoff-a9cec16b252a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Independent producer claims each work and executes its sole sealed source command exactly once."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T201700Z-codex-retention-sensitivity-v12-author-255df260",
+    "status": "complete",
+    "summary": "Registered exact content-sealed source-stage WorkSpecs for OnlineAddressedLearning and AddressedBankInterference; no source command or Lean/CI rerun.",
+    "validation": [
+      "Both artifact SHA/length pairs verified; packet scope exact; canonical paths absent before registration."
+    ]
+  },
+  "schema_version": 1
+}
