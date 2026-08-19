@@ -1,0 +1,101 @@
+{
+  "causal_inputs": [
+    "9d2b84412cec38d74dd0a66856a761ec7410380005897bb6169455397c08f03b",
+    "a76534c8b3af41bafd57e8eeb5bba5c6d65d36788b9f5e0a072ee0ef5ed11605",
+    "c352146ec39acb58653cf4249aa8dd222b845745a70e0914af136bb0439bc398"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-lohe-noninjective-ambient-flow-obstruction-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean",
+          "ci/lean_cache.py",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0028.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6d051cd52ead33222093fbd8d7b4d9b0",
+          "experiments/lm_core/research_manifests/lmw2-6d051cd52ead33222093fbd8d7b4d9b0.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-916df5b19b76645f16a188bfed9bef3a/decision/8772ec12a2207a312cbc87555af40ec822d1561f269a31aabfac535509e75c75.json",
+          "program/living_mind/work_objects/lmw2-916df5b19b76645f16a188bfed9bef3a/work_spec/3c69c81586b95e323f4472e3ca1d4578e4d778d3c4cc06bd84ccfab150c90dd9.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-a8e32efcd2d0b51859e4.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_lohe_obstruction_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6d051cd52ead33222093fbd8d7b4d9b0"
+        ]
+      },
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, every time slice of a genuine two-sided Flow is injective; hence a genuinely non-injective block on the same ambient space cannot equal that slice, and explicit factorization through a non-injective normalization is one sufficient no-restoring-bypass premise. This grants no claim that merely containing normalization makes a residual block non-injective, no claim that local Lipschitz regularity alone supplies global or backward existence, no trained-transformer identification, and no obstruction to quotient-manifold, differential-algebraic, hybrid/reset, or discrete-map representations."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "a131f3da2b74406821ab1f0a0b612ed80538f660da6f1ee6751b64cf70ce7b75",
+    "role": "decision_maker",
+    "session_id": "20260819T153755Z-fresh-lm-core-evidence-adjudicator-c6ac3355"
+  },
+  "display_id": "LMFORMAL_LOHE_OBSTRUCTION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T152945Z-codex-retention-sensitivity-v12-author-7072606d",
+      "20260819T153215Z-codex-retention-builder-v1-4-e3b43df9",
+      "20260819T153524Z-fresh-lm-core-software-referee-bf85434e"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "9d9f258b769f67bd5737ef37732128ba547bb386",
+  "integration_tree": "e333172e20c6262ff77cdda503321ddb308f688a",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean",
+      "ci/lean_cache.py",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0028.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6d051cd52ead33222093fbd8d7b4d9b0",
+      "experiments/lm_core/research_manifests/lmw2-6d051cd52ead33222093fbd8d7b4d9b0.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-916df5b19b76645f16a188bfed9bef3a/decision/8772ec12a2207a312cbc87555af40ec822d1561f269a31aabfac535509e75c75.json",
+      "program/living_mind/work_objects/lmw2-916df5b19b76645f16a188bfed9bef3a/work_spec/3c69c81586b95e323f4472e3ca1d4578e4d778d3c4cc06bd84ccfab150c90dd9.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-a8e32efcd2d0b51859e4.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_lohe_obstruction_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6d051cd52ead33222093fbd8d7b4d9b0"
+    ]
+  },
+  "object_sha256": "29637a00ba20e9c66d2ba460dc17dee68cb31b761374bbe08714cee5db4394bb",
+  "object_type": "decision",
+  "prepublication_commit": "60cfe1b77f6ae12f6b845838531fe81fcbbacbd7",
+  "prepublication_tree": "a3ec5c541bc124d42e5b4c57f97f5a9761fcf324",
+  "report": {
+    "bytes": 1199,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6d051cd52ead33222093fbd8d7b4d9b0/NORMALIZATION_FLOW_OBSTRUCTION_FORMAL_DECISION_2026-08-19.md",
+    "sha256": "a131f3da2b74406821ab1f0a0b612ed80538f660da6f1ee6751b64cf70ce7b75"
+  },
+  "review_sha256s": [
+    "9d2b84412cec38d74dd0a66856a761ec7410380005897bb6169455397c08f03b"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-6d051cd52ead33222093fbd8d7b4d9b0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a76534c8b3af41bafd57e8eeb5bba5c6d65d36788b9f5e0a072ee0ef5ed11605"
+}
