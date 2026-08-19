@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "WORKSPEC_AND_SOURCE_SUBSTITUTION",
+      "description": "Bind the corrected WorkSpec, complete 64-hex source digest, byte count, source declarations, and exclusion of the older malformed authorization and Candidate.",
+      "evidence_sha256": "dc6461011ba51e28c720cb6b73c74a0592679064fffd77648421ac5cfce584ca",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COW_AND_RECEIPT_SUBSTITUTION",
+      "description": "Bind Candidate parent/tree, clean-main seal, sole changed path, registered argv and environment, authority tree, durable receipt, exit code, and output hashes.",
+      "evidence_sha256": "dc6461011ba51e28c720cb6b73c74a0592679064fffd77648421ac5cfce584ca",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNSOUND_PROOF_ESCAPE",
+      "description": "Inspect the exact frozen source for sorry, admit, new axiom, unsafe declarations, or another visible escape from kernel-checked elaboration.",
+      "evidence_sha256": "dc6461011ba51e28c720cb6b73c74a0592679064fffd77648421ac5cfce584ca",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_SCOPE_INFLATION",
+      "description": "Restrict PASS to exact discrete retraction, tangent sphere preservation, and quadratic geometric defect; exclude ODE truncation, exact flow, continuum, LayerNorm, trained-model, empirical, integration, and capability claims.",
+      "evidence_sha256": "dc6461011ba51e28c720cb6b73c74a0592679064fffd77648421ac5cfce584ca",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_V2",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T170637Z-codex-retention-builder-v1-4-167dc573"
+  },
+  "object_sha256": "1d3544a6b95366aee92648e8ff2ca8592b90c76b78e14ae0064af91d705d1ca1",
+  "object_type": "review",
+  "prepublication_commit": "fb20fcc552a8995692fcebcd41a0d2bff8645273",
+  "prepublication_tree": "7554a130258d7a7258814ec379ff8c7b731ce4ec",
+  "punches": [],
+  "report": {
+    "bytes": 2928,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a106f0a48e98e99f1335c23d87389449/NORMALIZED_RESIDUAL_RETRACTION_V2_FORMAL_REVIEW_2026-08-19.md",
+    "sha256": "dc6461011ba51e28c720cb6b73c74a0592679064fffd77648421ac5cfce584ca"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "dc6461011ba51e28c720cb6b73c74a0592679064fffd77648421ac5cfce584ca",
+    "role": "software_reviewer",
+    "session_id": "20260819T171313Z-fresh-lm-core-software-referee-cc1c3508"
+  },
+  "schema_version": 2,
+  "target_sha256": "7c92443b2944b1c42ac43062446c8faa6bb2891e63658603c2850d40f3c37075",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-a106f0a48e98e99f1335c23d87389449",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070"
+}
