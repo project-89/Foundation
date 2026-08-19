@@ -7630,6 +7630,7 @@ def _validate_program_impl(
                     ):
                         errors.append(f"{label}: artifact receipt {receipt_id} does not match packet artifact")
     errors.extend(detect_cycle(packet_edges, "packet"))
+    errors.extend(intake_guardian_errors(packets, policy))
 
     actual_legacy_history = {
         f"{packet_id}:{index}": record_sha256(item)
@@ -9551,6 +9552,42 @@ def packet_scope_allows(requested: str, allowed_patterns: list[str]) -> bool:
     return False
 
 
+def intake_guardian_errors(
+    packets: dict[str, dict[str, Any]], policy: dict[str, Any]
+) -> list[str]:
+    """Keep one usable, least-privilege path for creating future packets.
+
+    A registry can otherwise validate perfectly after every packet with broad
+    ``program/`` custody has retired, leaving no lawful way to add the next
+    packet.  Guardians live in an initial or active stage, bind an author, and
+    cover the packet directory itself (not merely their own control file).
+    Keeping this derived rather than keyed to one packet id permits a reviewed
+    successor to replace OPS-INTAKE without weakening the invariant.
+    """
+    eligible_stages = set(policy.get("initial_stages", [])) | set(
+        policy.get("active_stages", [])
+    )
+    guardians = []
+    for packet in packets.values():
+        roles = packet.get("roles", {})
+        scopes = packet.get("write_scope", [])
+        if (
+            packet.get("stage") in eligible_stages
+            and isinstance(roles, dict)
+            and isinstance(roles.get("author"), str)
+            and bool(roles["author"].strip())
+            and isinstance(scopes, list)
+            and packet_scope_allows("program/packets", scopes)
+        ):
+            guardians.append(packet.get("id"))
+    if guardians:
+        return []
+    return [
+        "control-plane bootstrap unavailable: retain at least one initial/active "
+        "packet with an assigned author and write custody over program/packets"
+    ]
+
+
 def packet_role_write_scopes(
     packet: dict[str, Any], role: str, policy: dict[str, Any]
 ) -> list[str] | None:
@@ -9631,6 +9668,11 @@ def cmd_session_start(args: argparse.Namespace) -> int:
     if not (0.0 < args.ttl_hours <= 168.0):
         raise ProgramError("--ttl-hours must be > 0 and <= 168")
     packet = context["packets"][args.packet]
+    if not context["policy"].get("transitions", {}).get(packet.get("stage"), []):
+        raise ProgramError(
+            f"packet {args.packet} is terminal at stage {packet.get('stage')!r}; "
+            "it cannot issue new sessions"
+        )
     assigned = packet.get("roles", {}).get(args.role, "")
     if not assigned:
         raise ProgramError(

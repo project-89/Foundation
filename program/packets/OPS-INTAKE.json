@@ -1,0 +1,53 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [],
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "history": [
+    {
+      "actor": "foundation-intake-author",
+      "at": "2026-08-19T02:56:00.000000Z",
+      "event_id": "20260819T025600Z-OPS-INTAKE-decision-cda5b6dcbd0b",
+      "initial": true,
+      "reason": "Install one standing, least-privilege intake guardian so packet creation cannot disappear when ordinary control packets retire.",
+      "stage": "scout"
+    }
+  ],
+  "id": "OPS-INTAKE",
+  "lane": "operations",
+  "next_action": "Receive quarantined external intake, preserve its provenance, and mint narrowly scoped child packets without granting scientific or execution credit.",
+  "objective": "Keep a permanent front door for external research intake while separating registry custody from scientific implementation and adjudication.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "adjudicator": "fresh-foundation-intake-adjudicator",
+    "auditor": "fresh-foundation-intake-auditor",
+    "author": "foundation-intake-author",
+    "builder": "foundation-intake-builder",
+    "built_rig_referee": "fresh-foundation-intake-built-referee",
+    "executor": "foundation-intake-executor",
+    "integrator": "foundation-intake-integrator",
+    "orchestrator": "michael",
+    "referee": "fresh-foundation-intake-referee",
+    "scout": "foundation-intake-scout"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "At least one initial or active packet always retains author custody over program/packets.",
+    "The standing guardian can record claims, hypotheses, manifests, packets, intake documents, and immutable events but cannot edit Lean sources or scientific result paths.",
+    "Scientific implementation and execution remain delegated to narrower child packets with their own roles and reviews.",
+    "Retiring or narrowing the final packet-creation guardian fails strict prospective validation."
+  ],
+  "title": "Standing external research intake guardian",
+  "work_kind": "operations",
+  "write_scope": [
+    "docs/intake",
+    "experiments/lm_core/hypotheses",
+    "experiments/lm_core/hypothesis_domains.json",
+    "experiments/lm_core/research_manifests",
+    "program/claims",
+    "program/events",
+    "program/packets"
+  ]
+}

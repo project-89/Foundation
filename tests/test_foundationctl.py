@@ -6294,6 +6294,76 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertFalse(CTL.packet_scope_allows("generated/registry.yaml", allowed))
         self.assertFalse(CTL.packet_scope_allows("experiments", allowed))
 
+    def test_intake_guardian_requires_live_directory_custody(self):
+        policy = {
+            "initial_stages": ["scout", "proposed"],
+            "active_stages": ["proposed", "building"],
+        }
+        guardian = {
+            "id": "OPS-INTAKE",
+            "stage": "scout",
+            "roles": {"author": "foundation-intake-author"},
+            "write_scope": ["program/packets", "program/events"],
+        }
+        self.assertEqual(
+            CTL.intake_guardian_errors({"OPS-INTAKE": guardian}, policy), []
+        )
+
+        retired = copy.deepcopy(guardian)
+        retired["stage"] = "retired"
+        self.assertIn(
+            "control-plane bootstrap unavailable",
+            CTL.intake_guardian_errors({"OPS-INTAKE": retired}, policy)[0],
+        )
+
+        self_only = copy.deepcopy(guardian)
+        self_only["write_scope"] = ["program/packets/OPS-INTAKE.json"]
+        self.assertIn(
+            "control-plane bootstrap unavailable",
+            CTL.intake_guardian_errors({"OPS-INTAKE": self_only}, policy)[0],
+        )
+
+        unassigned = copy.deepcopy(guardian)
+        unassigned["roles"] = {"author": ""}
+        self.assertIn(
+            "control-plane bootstrap unavailable",
+            CTL.intake_guardian_errors({"OPS-INTAKE": unassigned}, policy)[0],
+        )
+
+    def test_terminal_packet_cannot_issue_new_session(self):
+        context = {
+            "packets": {
+                "OPS-INTAKE": {
+                    "id": "OPS-INTAKE",
+                    "stage": "retired",
+                    "roles": {"author": "foundation-intake-author"},
+                    "write_scope": ["program/packets"],
+                }
+            },
+            "policy": {
+                "roles": ["author"],
+                "transitions": {"retired": []},
+            },
+        }
+        request = SimpleNamespace(
+            packet="OPS-INTAKE",
+            role="author",
+            actor="foundation-intake-author",
+            provider="other",
+            model=None,
+            mode="read",
+            ttl_hours=1.0,
+            allow_main=False,
+            allow_dirty=False,
+            recovery_note=None,
+            path=[],
+        )
+        with mock.patch.object(
+            CTL, "validate_program", return_value=([], [], context)
+        ):
+            with self.assertRaisesRegex(CTL.ProgramError, "terminal at stage 'retired'"):
+                CTL.cmd_session_start(request)
+
     def test_ci_cert_discovery_ignores_comments(self):
         script = """
         # certs/fake/comment_only.py
