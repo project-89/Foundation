@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T19:11:28.327916Z",
+  "branch": "codex/lohe-umbrella-review-20260819",
+  "commit": "ebcdb30f9a28ae92de69db0e5069d977ede9ef23",
+  "content_sha256": "fcd5e82dff654c28c7216294fe8d7513ac3b8f7b6710dcf7428601c87712eb73",
+  "id": "20260819T191128Z-LM-CORE-RIG-handoff-fcd5e82dff65",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Distinct decision maker adjudicates Review 19d53733 and, if accepted, guarded-merges Candidate content."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T190707Z-fresh-lm-core-software-referee-3371e105",
+    "status": "complete",
+    "summary": "Independent software Review PASS for exact Transformer-Lohe umbrella V3 Candidate 5c306951; Review 19d53733 published on preserved sibling branch codex/lohe-umbrella-review-published-20260819. No Lean or CI rerun.",
+    "validation": [
+      "Candidate/dependencies/topology/imports/source digests/runtime receipt/15 registry rows/allowlist/rung/V1-V2 non-credit independently audited PASS."
+    ]
+  },
+  "schema_version": 1
+}
