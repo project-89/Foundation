@@ -4,7 +4,7 @@ Disposition: **COMPLETE**, limited to integration visibility.
 
 I accept WorkSpec `a54fc34c42d6664a5d7db52f4fd87fd1ce22ffef674e098753b63ad0e4fe3dfc`, Candidate `5c306951abcbe597d2fce5b7c58f1bfc1e2afdfc98d64e6fa7d47ec19a380370`, and the sole applicable terminal Review `19d537331fc2882c2867b6736d0dcf50649c30607064a847e31663e1eb93f88d`.
 
-The accepted integration identity is review-publication commit `b417337fa5ca3378f4580c7f75827006052115eb`, tree `7bdbc3a2f8b34732b755c211248cdf74e8fa13df`. Its ancestry contains Candidate content commit `45cd5e1b0a9c7d8ed637e63434a0cdb0d4bcc0d6`, Candidate publication commit `8b5929b58c6a5b5ebc683384fb7b4af2d0132608`, the review report, and the Review object. The Candidate was made from exact clean main parent `18095282504f268f50d5633ab5e573007614b4d8`.
+The accepted integration identity is review-publication commit `b417337fa5ca3378f4580c7f75827006052115eb`, tree `50de78e939254cb24484971a54ab79878cd561a0`. Its ancestry contains Candidate content commit `45cd5e1b0a9c7d8ed637e63434a0cdb0d4bcc0d6`, Candidate publication commit `8b5929b58c6a5b5ebc683384fb7b4af2d0132608`, the review report, and the Review object. The Candidate was made from exact clean main parent `18095282504f268f50d5633ab5e573007614b4d8`.
 
 ## Credit granted
 
@@ -15,4 +15,3 @@ This is integration visibility only. It does not grant an exact ambient ODE or c
 ## Rejected substitutions
 
 V1 `lmw2-f90b37e2f665dfd80ea02b0f738c360c`, V2 `lmw2-9a86d369c0cdda8f3967b89aae6ce967`, and failed syntax Candidate `f25b746e…` are not causal inputs and receive no credit. No Lean build or broad CI was rerun during adjudication; this decision relies on the exact reviewed receipt and the independent evidence audit.
-
