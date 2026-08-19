@@ -1,0 +1,69 @@
+{
+  "claim": {
+    "claim_id": "lmhyp-0024-lohe-continuous-depth-limit-conditional-v1",
+    "max_rung": 0,
+    "statement": "At exact source SHA-256 c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1 and 8210 bytes under the pinned Lean toolchain, the module proves the encoded quadratic geometric retraction defect, conditional nonautonomous one-step error recurrence, discrete Gronwall estimate, O(1/N) terminal bound under h=1/N, and terminal-distance convergence under explicit uniform stability and local quadratic-defect premises. This grants no exact-solution construction, transformer-field regularity, identification with an ODE solution, generic LayerNorm theorem, trained-model regime claim, empirical validation, integration, or capability credit."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.LoheContinuousDepthLimit"
+    ],
+    "command_id": "CHECK_LOHE_CONTINUOUS_DEPTH_LIMIT_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a",
+      "work_id": "lmw2-a106f0a48e98e99f1335c23d87389449",
+      "work_spec_sha256": "e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070"
+    },
+    {
+      "decision_sha256": "9b688cec948875827403c33bb336b7284b033693f80d29faf6e5620d0b29e0c4",
+      "work_id": "lmw2-514c1dbd3d7c1b59aeeea68d99922fac",
+      "work_spec_sha256": "8960ce52e94bd899cbe5f46ad061ad94a3b93504e16e4d3a38b1ec1238e9b035"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_CONTINUOUS_DEPTH_LIMIT_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "7df782d8350f797fe1756fe5195dd1914f9fde8243db08ec9eceb248bdc95b83",
+      "hypothesis_id": "LMHYP-0024",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18:RSCH-0be7342e81f5102a8ee2",
+  "question": "Does the exact frozen LoheContinuousDepthLimit module build under the pinned Lean toolchain and establish only the conditional geometric-defect, nonautonomous one-step recurrence, discrete Gronwall, inverse-depth endpoint bound, and terminal convergence statements encoded in those bytes?",
+  "question_key": "FORMAL:LMHYP-0024:LOHE_CONTINUOUS_DEPTH_LIMIT:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+    "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+    "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+    "ci/lean_cache.py",
+    "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+    "experiments/lm_core/hypotheses/LMHYP-0024.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/work_spec/e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070.json",
+    "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/decision/e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a.json",
+    "program/living_mind/work_objects/lmw2-514c1dbd3d7c1b59aeeea68d99922fac/work_spec/8960ce52e94bd899cbe5f46ad061ad94a3b93504e16e4d3a38b1ec1238e9b035.json",
+    "program/living_mind/work_objects/lmw2-514c1dbd3d7c1b59aeeea68d99922fac/decision/9b688cec948875827403c33bb336b7284b033693f80d29faf6e5620d0b29e0c4.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-lohe-continuum-qualification",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_lohe_continuous_depth_limit_v1"
+  ]
+}
