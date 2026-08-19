@@ -1,0 +1,53 @@
+{
+  "claim": {
+    "claim_id": "n-endpoint-arrow-blind-nogo",
+    "max_rung": 0,
+    "statement": "For any kernel f (even or odd), an endpoint-pair write rule evaluated on a mirror (involutive) transition between splay states produces an exactly symmetric write matrix; a finite path-sampled witness with the same kernel produces an asymmetric write. Algebraic no-go about write rules only: no claim about which rule learns, no biological claim, no engine-conformance claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.EndpointArrowBlind"
+    ],
+    "command_id": "BUILD_ENDPOINT_ARROW_BLIND",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_ENDPOINT_ARROW_BLIND_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Is the arrow of a basin transition provably absent from endpoint phase snapshots \u2014 forcing any order-writing rule to read the path?",
+  "question_key": "endpoint-arrow-blind-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-B",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0004",
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "relation": "formalize",
+      "role": "primary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0003",
+      "hypothesis_definition_sha256": "c4e581a85673b08b89cdc184f8f60527e04bebb36e41590b33050945b451287b",
+      "relation": "control",
+      "role": "secondary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/EndpointArrowBlind.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Prepared outside foundation/ by the wayfaring session (Claude Fable 5, 2026-08-17) from FOUNDATION_INTAKE_LEDGER_2026-08-17.md entry F-2. Mathlib-only imports; fully disjoint sources from formal-A. Requires the bounded source-staging lane first. Sibling (NOT duplicate) of NullBroadcast.lean's structural nulls \u2014 dedup verified at pin. Empirical support (support, not proof): wayfaring dish e0851792, antisym norms 6e-16 (cos) / 4e-15 (sin) on mirror transitions. Registering operator: validate against schema at HEAD; strip this block if unknown keys are rejected."
+  }
+}

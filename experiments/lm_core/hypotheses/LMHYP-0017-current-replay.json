@@ -1,0 +1,28 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0017",
+  "definition_sha256": "5093ee8091c68106229c63a60a5a4e212daa929654c5d608300ea63605530f05",
+  "domain_id": "living_mind",
+  "subdomain_id": "sequential_memory",
+  "title": "Learned current replays taught direction",
+  "statement": "A path-STDP-written antisymmetric current, folded at bounded gain into effective coupling, biases basin residence in the direction determined by teaching, with sign fixed by the pinned write-fold convention.",
+  "kind": "empirical",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {
+    "max_rung": 0,
+    "statement": "Residence-bias direction-keying only; no efficacy, capacity, or composition claim."
+  },
+  "strongest_falsifier": "Across seeds and topologies with the sign convention pinned, forward- and reverse-taught currents produce statistically indistinguishable residence distributions.",
+  "synthesis_note": "Ledger F-16. Prereq: F-15 follow-semantics sign pin. Support (not proof): wayfaring dish e0851792, 3/3-seed ordering fwd>none>rev, dose-dependent. | PROVENANCE: research_registry/FOUNDATION_INTAKE_LEDGER_2026-08-17.md (wayfaring 06e4dbee/c02bca66) | ID assigned from next-free block at pin 27d9ebd (0001-0016 exist there); RENUMBER at registration if the live spine has advanced. | definition_sha256 SELF-DECLARED: sha256(canonical-json of {domain_id,subdomain_id,title,statement,kind,claim_ceiling,strongest_falsifier}, sort_keys, compact) - Foundation's recipe not reproducible from pin; registering tool MUST recompute.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": [],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": [],
+    "evidence": []
+  }
+}
