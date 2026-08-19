@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T21:01:56.711226Z",
+  "branch": "codex/register-5749a01b-ea21b957",
+  "commit": "029b08d9e1e3ce607488d60ead4aff37bca921f3",
+  "content_sha256": "60f03252ed46fcaf967f30c1b1bb32367c2a3f5c40c9ece8d67c67bb369c3c5d",
+  "id": "20260819T210156Z-LM-CORE-RIG-handoff-60f03252ed46",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-ff041c45c764beaa3a0024665749a01b"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T210130Z-codex-retention-sensitivity-v12-author-3469facd",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_LOHE_STABILITY_LTE_QUALIFICATION_001 (lmw2-ff041c45c764beaa3a0024665749a01b).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
