@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T18:24:59.779263Z",
+  "branch": "codex/lohe-continuum-formal-decision-final-20260819",
+  "commit": "d98b87e0dee7a0da0a79098a30ba6477bd9a2256",
+  "content_sha256": "1e8da00ada10a5a9da5cf75fccaaf2dfcda3a145c42447f1eacc15b7036b1a66",
+  "id": "20260819T182459Z-LM-CORE-RIG-handoff-1e8da00ada10",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Guarded fast-forward main to this branch tip, refresh deterministic generated views if required, and run strict control-plane validation; do not rerun Lean for adjudication."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T182341Z-fresh-lm-core-evidence-adjudicator-3e251d71",
+    "status": "complete",
+    "summary": "Published COMPLETE Decision 83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67 for LMHYP-0024 formal qualification. Credit is bounded to conditional geometric retraction defect, supplied stability/local quadratic defect, discrete Gronwall, O(1/N), and convergence to a supplied reference. No ODE existence, inferred LTE, transformer-field regularity, trained-transformer convergence, empirical, integration, or capability claim.",
+    "validation": [
+      "lm-work-show PASS at stage complete with no blockers; sole Review cff5346a retained; old unmerged Decision introduction has no surviving branch ref; no Lean, broad CI, or duplicate Review rerun."
+    ]
+  },
+  "schema_version": 1
+}
