@@ -17,6 +17,7 @@ import Foundation.Rung0_Substrate.GeneralizedDirectedLoheField
 namespace Foundation.Rung0
 
 open Foundation.Meta
+open NormedSpace
 open scoped RealInnerProductSpace
 
 section RetractionEuler
@@ -54,8 +55,11 @@ theorem add_smul_ne_zero_of_unit_tangent
     (hx : inner ℝ x x = 1) (hu : inner ℝ u x = 0) :
     x + h • u ≠ 0 := by
   intro hzero
-  have hi := congrArg (fun y : E => inner ℝ y x) hzero
-  simp [inner_add_left, hx, hu] at hi
+  have hi : inner ℝ (x + h • u) x = 1 := by
+    rw [inner_add_left, inner_smul_left, hx, hu]
+    norm_num
+  rw [hzero] at hi
+  simp at hi
 
 /-- Retraction Euler preserves the unit sphere for a tangent field, for every finite step size.
 This is a discrete normalization fact, not an accuracy or continuous-flow statement. -/
