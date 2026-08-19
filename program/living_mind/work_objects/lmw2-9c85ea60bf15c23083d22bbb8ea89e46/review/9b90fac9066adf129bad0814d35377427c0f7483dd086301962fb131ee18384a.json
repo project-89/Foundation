@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PACKET_FIELD_DRIFT",
+      "description": "Require every LM-CORE-RIG field except write_scope to equal the exact authority parent.",
+      "evidence_sha256": "b34972060417df80450d86ca24a30c5af0d51783caa9d08948eb7527367c58af",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PATH_INJECTION_DUPLICATION_OR_REORDER",
+      "description": "Require the registered three paths exactly once in the registered append order.",
+      "evidence_sha256": "b34972060417df80450d86ca24a30c5af0d51783caa9d08948eb7527367c58af",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_CANDIDATE_OR_TOPOLOGY_SUBSTITUTION",
+      "description": "Bind parent bytes, focused receipt, Candidate inventory, and linear publication topology.",
+      "evidence_sha256": "b34972060417df80450d86ca24a30c5af0d51783caa9d08948eb7527367c58af",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_OR_CREDIT_SMUGGLING",
+      "description": "Reject Lean source, generated views, experiments, authority drift, or theorem and scientific credit.",
+      "evidence_sha256": "b34972060417df80450d86ca24a30c5af0d51783caa9d08948eb7527367c58af",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_LEARNING_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T194445Z-codex-retention-builder-v1-4-66730dd2"
+  },
+  "object_sha256": "9b90fac9066adf129bad0814d35377427c0f7483dd086301962fb131ee18384a",
+  "object_type": "review",
+  "prepublication_commit": "4d0e8d0067dabb7cc7a1ac684973ec93d2787f14",
+  "prepublication_tree": "f991a399bc1541b4c133e1352ad0199c13a310ff",
+  "punches": [],
+  "report": {
+    "bytes": 2275,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/NURSERY_LEARNING_FORMAL_SCOPE_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "b34972060417df80450d86ca24a30c5af0d51783caa9d08948eb7527367c58af"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "b34972060417df80450d86ca24a30c5af0d51783caa9d08948eb7527367c58af",
+    "role": "software_reviewer",
+    "session_id": "20260819T194923Z-fresh-lm-core-software-referee-001c7da4"
+  },
+  "schema_version": 2,
+  "target_sha256": "bd01702a7a9f89604c8b15f089609387929f0ba6a8e02bc5d79db2c2b7d6aac5",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9c85ea60bf15c23083d22bbb8ea89e46",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "bce27395ae2f2c2a15b3af8d9ce74ec71e44b2e198fc170d06f12cd0d9bb6dba"
+}
