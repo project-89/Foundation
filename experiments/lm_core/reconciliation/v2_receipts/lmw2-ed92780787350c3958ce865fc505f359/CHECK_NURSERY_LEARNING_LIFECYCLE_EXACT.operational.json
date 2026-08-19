@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,pathlib,subprocess;A={'Foundation/Rung0_Substrate/OnlineAddressedLearning.lean':(7534,'3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70'),'Foundation/Rung0_Substrate/AddressedBankInterference.lean':(8935,'0d11b240ed926d8079aa365ba7253db5fc93732829f0779dd175ad2ff614cb0e'),'Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean':(10743,'043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb')};assert all(len((b:=pathlib.Path(p).read_bytes()))==n and hashlib.sha256(b).hexdigest()==h for p,(n,h) in A.items());subprocess.run(['lake','--no-cache','build','Foundation.Rung0_Substrate.OnlineAddressedLearning','Foundation.Rung0_Substrate.AddressedBankInterference','Foundation.Rung0_Substrate.NurseryTransactionLifecycle'],check=True)"
+  ],
+  "authority_commit": "16f44ba628af2ce627f67186b6d3e019bf9feeba",
+  "authority_tree": "22ae584d29f5201bd355d2e9de04b13b995bea9f",
+  "command_id": "CHECK_NURSERY_LEARNING_LIFECYCLE_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3d51f0612a383d1976c1aa67f978c46d60145391446f133f6bd4459c19f08fce",
+    "role": "producer",
+    "session_id": "20260819T210657Z-codex-retention-builder-v1-4-ca59b5c4"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 620,
+    "sha256": "96076f7e9627f451f25a47ef1717a1766564e48da7f19f96f53f87000b70b26c"
+  },
+  "work_id": "lmw2-ed92780787350c3958ce865fc505f359",
+  "work_spec_sha256": "835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6"
+}
