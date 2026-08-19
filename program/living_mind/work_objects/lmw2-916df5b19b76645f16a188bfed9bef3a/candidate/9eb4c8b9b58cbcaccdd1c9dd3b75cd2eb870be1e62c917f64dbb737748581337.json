@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "10a4ea887a559a01bc65b846b33fe4947291ed0a",
+  "candidate_tree": "3b51010bd5cf6ec602765d00d0a900593697b5d4",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a/STAGE_LMFORMAL_LOHE_OBSTRUCTION_SOURCE.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "114302aee75a1ed431b6125a4f54748c6db0f975",
+    "candidate_parent_tree": "fba0eb2cf02c1412e1a07ee6d0c8c67f7f00c923",
+    "is_clean": true,
+    "main_commit": "114302aee75a1ed431b6125a4f54748c6db0f975",
+    "main_tree": "fba0eb2cf02c1412e1a07ee6d0c8c67f7f00c923",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 5370,
+      "change": "added",
+      "git_blob": "ddecd9cede5801acc1440fd9bde1e6297f071414",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean",
+      "sha256": "aa3e86178954706951c5d76de2879db68971c1492ff05a8ad5fc3dc48ac3a1b4"
+    },
+    {
+      "bytes": 4593,
+      "change": "added",
+      "git_blob": "66a6a5d3f48b3c6ccaa977bad5e4539a109d793a",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a/STAGE_LMFORMAL_LOHE_OBSTRUCTION_SOURCE.operational.json",
+      "sha256": "b328777ae2cd86cdb51fd81d0bc8d30686c26e796472c301bac7b57e3578ec89"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_OBSTRUCTION_SOURCE_STAGE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "2880d571f2142d298ee193841a77425dfee1703999aa0c107af79f8057251c1d",
+      "command_id": "STAGE_LMFORMAL_LOHE_OBSTRUCTION_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 4593,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a/STAGE_LMFORMAL_LOHE_OBSTRUCTION_SOURCE.operational.json",
+      "receipt_sha256": "b328777ae2cd86cdb51fd81d0bc8d30686c26e796472c301bac7b57e3578ec89",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "9eb4c8b9b58cbcaccdd1c9dd3b75cd2eb870be1e62c917f64dbb737748581337",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "3c69c81586b95e323f4472e3ca1d4578e4d778d3c4cc06bd84ccfab150c90dd9"
+  ],
+  "prepublication_commit": "10a4ea887a559a01bc65b846b33fe4947291ed0a",
+  "prepublication_tree": "3b51010bd5cf6ec602765d00d0a900593697b5d4",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "88d2b20ba25d85fed1a9555ca0fc277284a73aaadf36535871bac71618e8dd14",
+    "role": "producer",
+    "session_id": "20260819T151406Z-codex-retention-builder-v1-4-48a2aae0"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-916df5b19b76645f16a188bfed9bef3a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3c69c81586b95e323f4472e3ca1d4578e4d778d3c4cc06bd84ccfab150c90dd9"
+}
