@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T19:20:27.907245Z",
+  "branch": "codex/lohe-umbrella-decision-20260819",
+  "commit": "ec2bef280de253d57e4416bf9489eeb65a16303d",
+  "content_sha256": "5029dff07f35cd75fcffb24e68fc690dbc2c2424615ed3cf417e05789d24e775",
+  "id": "20260819T192027Z-LM-CORE-RIG-handoff-5029dff07f35",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "none"
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T191405Z-fresh-lm-core-evidence-adjudicator-05228aa8",
+    "status": "complete",
+    "summary": "Published Decision 6037669fe53701d52b4f513d4fb06dbd79bcb184172d05f3f04b486702f5981d for Transformer-Lohe umbrella V3; guarded fast-forward landed candidate/review/report/Decision chain on canonical main and refreshed operational views.",
+    "validation": [
+      "foundationctl lm-work-object-check PASS; canonical ./foundationctl check PASS: 31 claims, 20 packets, 1185 events, 18 organs, 355 Lean nodes; no Lean or CI rerun during adjudication."
+    ]
+  },
+  "schema_version": 1
+}
