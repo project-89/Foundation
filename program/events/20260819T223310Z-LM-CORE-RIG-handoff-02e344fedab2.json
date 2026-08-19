@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-19T22:33:10.741194Z",
+  "branch": "codex/run-963f8c31-20260819t220207z-16a41763",
+  "commit": "5d013a31451da22ee812f0870c31eb29fef62142",
+  "content_sha256": "02e344fedab26f42171c959d5ba0873086020e308e93ad1d054d1d748e9d72dd",
+  "id": "20260819T223310Z-LM-CORE-RIG-handoff-02e344fedab2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260819T220222Z-codex-retention-builder-v1-4-7407fdb2",
+    "status": "failed",
+    "summary": "researchctl run 20260819T220207Z-963f8c31-integrate-frontier-umbre-16a41763: timeout",
+    "validation": [
+      "command=INTEGRATE_FRONTIER_UMBRELLA_CORRECTED"
+    ]
+  },
+  "schema_version": 1
+}
