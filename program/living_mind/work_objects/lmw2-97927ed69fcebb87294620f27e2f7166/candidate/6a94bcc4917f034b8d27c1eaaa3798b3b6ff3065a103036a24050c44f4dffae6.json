@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "7281c8a1aa486355ba43f9842f6e76a4ab071ad1",
+  "candidate_tree": "5ba8dc4e98092b17ff2d8c5a3534d4442d1f0a48",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166/STAGE_LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_SOURCE.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "e5c9af280767cd92ed22fb4595745ec12d5adcd0",
+    "candidate_parent_tree": "1a227759dde1ff53805fdd0584485b904b2751f0",
+    "is_clean": true,
+    "main_commit": "e5c9af280767cd92ed22fb4595745ec12d5adcd0",
+    "main_tree": "1a227759dde1ff53805fdd0584485b904b2751f0",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 4345,
+      "change": "added",
+      "git_blob": "fc704999da63ac62a1e09520bb32adedb1f4fa51",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+      "sha256": "8d984ba4f446a93a70d849c9299bc4ee643c7abb3bc8a09e74e4394b2c9fa0b9"
+    },
+    {
+      "bytes": 4310,
+      "change": "added",
+      "git_blob": "c6fb4f7f80dc85d7b94fe2202d2159017b561adb",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166/STAGE_LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_SOURCE.operational.json",
+      "sha256": "761aec453b9c3e0a2d15c82f0b8b7be461e6214b9b0abe075e2e197416221764"
+    }
+  ],
+  "display_id": "LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_SOURCE_STAGE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "a068bef9bb9bdcd9cf4e132c9bd8f815e1007a8de7beeab840b02fd1f2061887",
+      "command_id": "STAGE_LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 4310,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166/STAGE_LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_SOURCE.operational.json",
+      "receipt_sha256": "761aec453b9c3e0a2d15c82f0b8b7be461e6214b9b0abe075e2e197416221764",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "6a94bcc4917f034b8d27c1eaaa3798b3b6ff3065a103036a24050c44f4dffae6",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350"
+  ],
+  "prepublication_commit": "7281c8a1aa486355ba43f9842f6e76a4ab071ad1",
+  "prepublication_tree": "5ba8dc4e98092b17ff2d8c5a3534d4442d1f0a48",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "0c8180a9fa185643239c2a94b91e56e63601697da42f25ec2f33ec6a66a2273e",
+    "role": "producer",
+    "session_id": "20260819T152024Z-codex-retention-builder-v1-4-4bd00121"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-97927ed69fcebb87294620f27e2f7166",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350"
+}
