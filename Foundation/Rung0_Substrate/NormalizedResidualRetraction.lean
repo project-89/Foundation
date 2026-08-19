@@ -78,6 +78,65 @@ theorem normalizedResidualUpdate_zero_step
   rw [normalizedResidualUpdate_eq_retractionEuler]
   simpa using sphereRetraction_zero x hx
 
+/-! ### Quadratic geometric defect of the retraction step -/
+
+/-- Orthogonality removes the linear cross term from the squared norm of a tangent Euler step. -/
+theorem norm_sq_add_smul_of_unit_tangent
+    (x u : E) (h : ℝ)
+    (hx : inner ℝ x x = 1) (hu : inner ℝ u x = 0) :
+    ‖x + h • u‖ ^ 2 = 1 + h ^ 2 * ‖u‖ ^ 2 := by
+  calc
+    ‖x + h • u‖ ^ 2 = inner ℝ (x + h • u) (x + h • u) :=
+      (real_inner_self_eq_norm_sq _).symm
+    _ = 1 + h ^ 2 * ‖u‖ ^ 2 := by
+      have hux : inner ℝ x u = 0 := by
+        rw [real_inner_comm]
+        exact hu
+      rw [inner_add_add_self]
+      simp only [real_inner_smul_left, real_inner_smul_right, hx, hu, hux,
+        real_inner_self_eq_norm_sq, mul_zero, add_zero]
+      simp [norm_smul, mul_pow, sq_abs]
+
+/-- For a nonzero vector, normalization changes only its radial length. -/
+theorem norm_normalize_sub_self (y : E) (hy : y ≠ 0) :
+    ‖normalize y - y‖ = |1 - ‖y‖| := by
+  have hn : 0 < ‖y‖ := norm_pos_iff.mpr hy
+  have hsub : normalize y - y = (‖y‖⁻¹ - 1) • y := by
+    simp [NormedSpace.normalize, sub_smul]
+  rw [hsub, norm_smul]
+  have hdiv : ‖y‖⁻¹ - 1 = (1 - ‖y‖) / ‖y‖ := by
+    field_simp
+  rw [hdiv, Real.norm_eq_abs, abs_div, abs_of_pos hn]
+  field_simp
+
+/-- The sphere retraction differs from its ambient tangent Euler state by at most
+`(1/2) h² ‖u‖²`.  This is a geometric one-step defect bound, not an ODE local truncation theorem:
+no exact continuous flow appears in the statement. -/
+theorem sphereRetraction_euler_defect_le
+    (x u : E) (h : ℝ)
+    (hx : inner ℝ x x = 1) (hu : inner ℝ u x = 0) :
+    ‖sphereRetraction x (h • u) - (x + h • u)‖ ≤
+      (1 / 2 : ℝ) * h ^ 2 * ‖u‖ ^ 2 := by
+  have hne := add_smul_ne_zero_of_unit_tangent x u h hx hu
+  have hsq := norm_sq_add_smul_of_unit_tangent x u h hx hu
+  have hq : 0 ≤ h ^ 2 * ‖u‖ ^ 2 :=
+    mul_nonneg (sq_nonneg h) (sq_nonneg ‖u‖)
+  have hn : 1 ≤ ‖x + h • u‖ := by
+    nlinarith [norm_nonneg (x + h • u)]
+  rw [sphereRetraction, norm_normalize_sub_self _ hne,
+    abs_of_nonpos (by linarith : 1 - ‖x + h • u‖ ≤ 0)]
+  nlinarith [sq_nonneg (‖x + h • u‖ - 1)]
+
+/-- The concrete normalized residual update has the same quadratic defect from its ambient Euler
+state whenever the model write is tangent at a unit state. -/
+theorem normalizedResidualUpdate_euler_defect_le
+    (h : ℝ) (F : E → E) (x : E)
+    (hx : inner ℝ x x = 1) (hF : inner ℝ (F x) x = 0) :
+    ‖normalizedResidualUpdate h F x - (x + h • F x)‖ ≤
+      (1 / 2 : ℝ) * h ^ 2 * ‖F x‖ ^ 2 := by
+  rw [normalizedResidualUpdate_eq_retractionEuler]
+  exact sphereRetraction_euler_defect_le x (F x) h hx hF
+
 end RetractionEuler
 
 section DirectedLoheStep
@@ -108,6 +167,18 @@ theorem norm_generalizedDirectedLoheRetractionStep
   exact norm_sphereRetraction _ _
     (add_smul_ne_zero_of_unit_tangent _ _ _ hi
       (generalizedDirectedLoheField_tangent a B x i hi))
+
+/-- A generalized directed Lohe retraction step has quadratic geometric defect from its ambient
+tangent Euler state.  This still makes no comparison with an exact ODE flow. -/
+theorem generalizedDirectedLoheRetractionStep_euler_defect_le
+    (a : (ι → E) → ι → ι → ℝ) (B : ι → ι → E →L[ℝ] E)
+    (h : ℝ) (x : ι → E) (i : ι)
+    (hi : inner ℝ (x i) (x i) = 1) :
+    ‖generalizedDirectedLoheRetractionStep a B h x i -
+        (x i + h • generalizedDirectedLoheField a B x i)‖ ≤
+      (1 / 2 : ℝ) * h ^ 2 * ‖generalizedDirectedLoheField a B x i‖ ^ 2 := by
+  exact sphereRetraction_euler_defect_le _ _ h hi
+    (generalizedDirectedLoheField_tangent a B x i hi)
 
 end DirectedLoheStep
 
