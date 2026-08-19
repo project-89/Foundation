@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-19T20:30:43.513380Z",
+  "branch": "codex/run-7f53d537-20260819t203014z-ee46d541",
+  "commit": "563d46a73306035914bbb616adfe688d8f0ab1bf",
+  "content_sha256": "4f655030a2e7c0027ff339da2e0a111f2563f611712756ddcd1266562af85f9b",
+  "id": "20260819T203043Z-LM-CORE-RIG-handoff-4f655030a2e7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260819T203030Z-codex-retention-builder-v1-4-ec422f1c",
+    "status": "complete",
+    "summary": "researchctl run 20260819T203014Z-7f53d537-stage-lmformal-addressed-ee46d541: passed",
+    "validation": [
+      "command=STAGE_LMFORMAL_ADDRESSED_BANK_INTERFERENCE_SOURCE"
+    ]
+  },
+  "schema_version": 1
+}
