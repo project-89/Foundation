@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation.lean':'c08108ee7017a312f0348396c05d232af92157ac8b465d0013889187876d35a3','generated/registry.yaml':'f8e4d07474c45b5f674e80f2d0993d9c2fe18117be5863a5b44291d0ab97bff9','Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean':'29d51c84d7dd334c7d41fd1a88c9bdc083467eb033e68fea0e136ee40ae94a77','Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean':'368b8dc669b46810c1c39fc4f5f122070b02c08bfe973118da39535791c9ff3c','Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean':'c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1','Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean':'aa3e86178954706951c5d76de2879db68971c1492ff05a8ad5fc3dc48ac3a1b4','Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean':'8d984ba4f446a93a70d849c9299bc4ee643c7abb3bc8a09e74e4394b2c9fa0b9'};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(H(p)==h for p,h in A.items());p=P('Foundation.lean');b=p.read_bytes();n=b'import Foundation.Rung0_Substrate.FoldCurrentIntegrity\n';z=b'import Foundation.Rung0_Substrate.GeneralizedDirectedLoheField\nimport Foundation.Rung0_Substrate.NormalizedResidualRetraction\nimport Foundation.Rung0_Substrate.LoheContinuousDepthLimit\nimport Foundation.Rung0_Substrate.NormalizationFlowObstruction\nimport Foundation.Rung0_Substrate.ValueCurrentResidualPowerBridge\n';assert b.count(n)==1 and all(x+b'\n' not in b for x in z.splitlines());t=p.with_name('.'+p.name+'.lohe-umbrella.tmp');f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(b.replace(n,n+z,1));f.flush();os.fsync(f.fileno());os.fchmod(f.fileno(),0o644);f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d);subprocess.run(['lake','--no-cache','build','Foundation'],check=True);subprocess.run(['lake','env','lean','--run','Tools/GenViews.lean'],check=True);s=P('generated/registry.yaml').read_text();D='generalizedDirectedLoheField_tangent transformerAttentionWrite_eq_directedMatrixCoupling tangentialAttention_eq_generalizedDirectedLoheField generalizedDirectedLoheField_linearIsometryEquiv tangentialAttention_commonIsometry normalizedResidualUpdate_eq_retractionEuler norm_normalizedResidualUpdate_of_tangent norm_generalizedDirectedLoheRetractionStep normalizedResidualUpdate_geometricDefect_le endpointError_le_inv_depth nonautonomous_residualDepth_terminalDist_tendsto_zero flowTime_injective noninjectiveBlock_ne_flowTime normalizationFactoredBlock_ne_flowTime currentIntegrityDominates_residualPower_groundedRelaxation'.split();B=['  - decl: Foundation.Rung0.'+x+'\n' for x in D];assert all(s.count(x)==1 for x in B);assert all('    rung: 0\n    kind: proven\n' in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] and '    sorry: false\n' in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] for x in B);q=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in q.splitlines()}=={'Foundation.lean','generated/registry.yaml'};print('LOHE_UMBRELLA_OK: Foundation built; GenViews passed; 15 exact Rung-0 proven sorry-free nodes; diff scope exact')"
+  ],
+  "authority_commit": "3a00b15a7678a2d4f6130b7c4d6f2f3a11e2d5e4",
+  "authority_tree": "ee75b5007e2948de358cd35c2aa0dc93620da6c7",
+  "command_id": "INTEGRATE_TRANSFORMER_LOHE_UMBRELLA",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "b6f62e644330c86d35545f6739e9902d77a2b3f9e153d020fb6855e1adab29a6",
+    "role": "producer",
+    "session_id": "20260819T184024Z-codex-retention-builder-v1-4-1e5dfa52"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 2355,
+    "sha256": "e1de5a1084459edaaedfcc60ed0350c707da89f80e7e3fab705f2dbf7fdc5f79"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-9a86d369c0cdda8f3967b89aae6ce967",
+  "work_spec_sha256": "e38a08b31a7e8a8c96ba8c3681efcddac4a648635b1b92efff12b596ef008ef1"
+}
