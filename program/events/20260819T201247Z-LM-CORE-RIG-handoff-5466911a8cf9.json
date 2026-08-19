@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T20:12:47.358434Z",
+  "branch": "main",
+  "commit": "77236298e2354bad2fbd5560ecdf41f9def204c1",
+  "content_sha256": "5466911a8cf9e0a0fc2e73eee60040f75391e1154865f0914d9a6ffb0041c400",
+  "id": "20260819T201247Z-LM-CORE-RIG-handoff-5466911a8cf9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct decision maker may adjudicate the bounded correction source stage."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T200918Z-fresh-lm-core-software-referee-31cecb06",
+    "status": "complete",
+    "summary": "PASS: source custody only for Candidate 6e2816fc; Review 1c7a31a0 published; no Lean or CI rerun.",
+    "validation": [
+      "Review 1c7a31a057df1e78acc059464396dd43a535c604c51fbaedeb13943e2b67d312 published on canonical main."
+    ]
+  },
+  "schema_version": 1
+}
