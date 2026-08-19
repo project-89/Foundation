@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute the corrected source and focused receipt identities and bind them to the exact Candidate inventory.",
+      "evidence_sha256": "6d540953fc11452905cc0ea00ad947716ea29de4151b5c5f26fe7f2e213f8ab9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_THEOREM_SMUGGLING",
+      "description": "Require exactly the authorized source plus receipt and audit the six-theorem, two-NodeMeta patch spine.",
+      "evidence_sha256": "6d540953fc11452905cc0ea00ad947716ea29de4151b5c5f26fe7f2e213f8ab9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PLACEHOLDER_OR_PROOF_ESCAPE",
+      "description": "Inspect the exact source for sorry, admit, new axiom, unsafe, IO, or option-based proof escape without rerunning Lean.",
+      "evidence_sha256": "6d540953fc11452905cc0ea00ad947716ea29de4151b5c5f26fe7f2e213f8ab9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREMISE_ERASURE_OR_CLAIM_EXPANSION",
+      "description": "Require explicit unit, tangent, nonnegative-step, pointwise Lipschitz, integrability, exact-trajectory, and variation premises and reject trained-model or existence claims.",
+      "evidence_sha256": "6d540953fc11452905cc0ea00ad947716ea29de4151b5c5f26fe7f2e213f8ab9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_ATTEMPT_CREDIT_LAUNDERING",
+      "description": "Confirm failed gen0 WorkSpec 3c428907 has no Candidate, performed no mutation, and is not a causal input.",
+      "evidence_sha256": "6d540953fc11452905cc0ea00ad947716ea29de4151b5c5f26fe7f2e213f8ab9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAN_OR_THEOREM_CREDIT_LAUNDERING",
+      "description": "Keep the PASS at source custody only; no Lean or CI rerun, build qualification, theorem credit, or scientific promotion.",
+      "evidence_sha256": "6d540953fc11452905cc0ea00ad947716ea29de4151b5c5f26fe7f2e213f8ab9",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_STABILITY_LTE_SOURCE_CORRECTION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T200101Z-codex-retention-builder-v1-4-fd1687f6"
+  },
+  "object_sha256": "1c7a31a057df1e78acc059464396dd43a535c604c51fbaedeb13943e2b67d312",
+  "object_type": "review",
+  "prepublication_commit": "b47495dac1485cd6f033c216308397307fcc7c7b",
+  "prepublication_tree": "4de4ab5479f442c6a3cedba5bcbd69dead2f8f59",
+  "punches": [],
+  "report": {
+    "bytes": 3349,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-20e0d7333c75e6281a7f9cd5dba03376/LOHE_STABILITY_LTE_SOURCE_CORRECTION_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "6d540953fc11452905cc0ea00ad947716ea29de4151b5c5f26fe7f2e213f8ab9"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6d540953fc11452905cc0ea00ad947716ea29de4151b5c5f26fe7f2e213f8ab9",
+    "role": "software_reviewer",
+    "session_id": "20260819T200918Z-fresh-lm-core-software-referee-31cecb06"
+  },
+  "schema_version": 2,
+  "target_sha256": "6e2816fc8091985265ad5dee62ac9ca572095e923003014f7691d0afd40ac71c",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-20e0d7333c75e6281a7f9cd5dba03376",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "048916aca63e7f51db183ae7b3e82037c18f2e04ec32414a4758e0dd1b46656c"
+}
