@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "tension-protection-v1",
+    "max_rung": 0,
+    "statement": "Barrier constant as explicit function of cycle weight, connecting CycleBarrier and CycleWinding; consolidation-knob reading only."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.TensionProtection"
+    ],
+    "command_id": "BUILD_TENSIONPROTECTION",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_TENSION_PROTECTION_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Is the winding-basin escape barrier an explicit increasing function of uniform cycle stiffness?",
+  "question_key": "tension-protection-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-C",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0001",
+      "hypothesis_definition_sha256": "7512fee4795eed23f2b0e855b21591b2b81f1dd42807864a013e576e0aab7d9b",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/TensionProtection.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Ledger F-25. Prepared by wayfaring session 2026-08-17; source-staging lane required first; strip this block if schema at HEAD rejects unknown keys; proposed-hypothesis digests (LMHYP-0017..0021) are self-declared, recompute at registration."
+  }
+}

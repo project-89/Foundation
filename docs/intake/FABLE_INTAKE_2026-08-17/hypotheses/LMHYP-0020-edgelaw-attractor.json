@@ -1,0 +1,28 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0020",
+  "definition_sha256": "ecb0f15d64ecacca94979d40be5da4662f6a1a74519ec6a0b4e50aa550002843",
+  "domain_id": "living_mind",
+  "subdomain_id": "substrate_geometry",
+  "title": "The coupled CLR+Fiedler+vortex fixed point at K_BKT is an attractor",
+  "statement": "The coupled coherence-lattice flow with Fiedler grounding and vortex fugacity has the K_BKT operating point as a dynamical attractor, closing the dynamics half of the Edge-Law/KKT pinning derivation.",
+  "kind": "formal",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {
+    "max_rung": 0,
+    "statement": "Attractor status of the operating point only; does NOT derive the value 2/pi (which remains imported)."
+  },
+  "strongest_falsifier": "The linearized coupled flow at the operating point has an unstable direction, or trajectories from an open neighborhood provably escape.",
+  "synthesis_note": "Ledger F-29 = COHERENCE_FIRST_FOUNDATION.md section-9 second keystone. Bare bulk CLR provably repels (certs/clr_repulsion); the coupled system is the open question. | PROVENANCE: research_registry/FOUNDATION_INTAKE_LEDGER_2026-08-17.md (wayfaring 06e4dbee/c02bca66) | ID assigned from next-free block at pin 27d9ebd (0001-0016 exist there); RENUMBER at registration if the live spine has advanced. | definition_sha256 SELF-DECLARED: sha256(canonical-json of {domain_id,subdomain_id,title,statement,kind,claim_ceiling,strongest_falsifier}, sort_keys, compact) - Foundation's recipe not reproducible from pin; registering tool MUST recompute.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": [],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": [],
+    "evidence": []
+  }
+}
