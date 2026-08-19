@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T19:52:48.518305Z",
+  "branch": "codex/nursery-learning-scope-review-20260819",
+  "commit": "4d0e8d0067dabb7cc7a1ac684973ec93d2787f14",
+  "content_sha256": "c288b5a9f27900b94239bd89bef07cd9631823a5772d2ab9b1e502797ad9156a",
+  "id": "20260819T195248Z-LM-CORE-RIG-handoff-c288b5a9f279",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct adjudicator may settle only exact Candidate bd01702a7a9f89604c8b15f089609387929f0ba6a8e02bc5d79db2c2b7d6aac5 through Review 9b90fac9066adf129bad0814d35377427c0f7483dd086301962fb131ee18384a."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T194923Z-fresh-lm-core-software-referee-001c7da4",
+    "status": "complete",
+    "summary": "Independent bounded software PASS Review 9b90fac9066adf129bad0814d35377427c0f7483dd086301962fb131ee18384a published on the preserved decision branch; no Lean, CI, source, theorem, or scientific credit.",
+    "validation": [
+      "LM-CORE-RIG non-write_scope fields unchanged; exact three paths appended once/in order; packet e72a28fd0c6fdfcc085f321393d2c3a33b0db00a0b0475d4202e479afd378b31/6918; work-object check PASS."
+    ]
+  },
+  "schema_version": 1
+}
