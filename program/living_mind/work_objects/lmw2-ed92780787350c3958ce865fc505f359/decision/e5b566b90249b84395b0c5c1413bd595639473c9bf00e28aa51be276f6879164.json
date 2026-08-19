@@ -1,0 +1,121 @@
+{
+  "causal_inputs": [
+    "04853ae34d6b2fc61605312eadd874f6f0c07e63f5e3f2564ecca50ade71e933",
+    "2d5cdb2bb84cc4ad208974239175aea1cd22ec90022f88c0e8233de4fc3f8d59",
+    "835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-nursery-online-interference-transaction-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+          "Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean",
+          "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+          "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+          "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+          "Foundation/Rung0_Substrate/SelectiveMemoryUpdate.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0008.json",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0013.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-ed92780787350c3958ce865fc505f359",
+          "experiments/lm_core/research_manifests/lmw2-ed92780787350c3958ce865fc505f359.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-69f30227b1e129250af952747f53d537/decision/c0f600f4d968b345c79c756e673e10cd3bf4b13cb3d755e1e20acb5861bc4a5f.json",
+          "program/living_mind/work_objects/lmw2-69f30227b1e129250af952747f53d537/work_spec/053412067be21b182ed1b7495c1a69ae5bd3d9e7b5b740838bb3f98b31d45fc2.json",
+          "program/living_mind/work_objects/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa/decision/ec3bffb4d5f9bf09434feac5929e8e9dcd784d86f607c9c70cfbb206f8853322.json",
+          "program/living_mind/work_objects/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa/work_spec/a39f3851db4bc60f23fdd825beb6298a4a0a718bb95d258b7b29db5f12a6fb82.json",
+          "program/living_mind/work_objects/lmw2-dd7ed2ab62c39821dfd9e055a7419d23/decision/90a89366db7d1bd0544076dee3fd4dabe4e9e26369eb50d9fd61c798a0cabb98.json",
+          "program/living_mind/work_objects/lmw2-dd7ed2ab62c39821dfd9e055a7419d23/work_spec/aaac1880438d5061057d52bb9c26b100c407d1e2e4230d9b4f69cebdd0dc61ca.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_nursery_learning_lifecycle_qualification_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-ed92780787350c3958ce865fc505f359"
+        ]
+      },
+      "statement": "At exact source identities OnlineAddressedLearning SHA-256 3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70/7534 bytes, AddressedBankInterference SHA-256 0d11b240ed926d8079aa365ba7253db5fc93732829f0779dd175ad2ff614cb0e/8935 bytes, and NurseryTransactionLifecycle SHA-256 043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb/10743 bytes under the pinned Lean toolchain: the deterministic unit-cue delta rule has its exact error factor, nonexpansive/strict-contraction/exact-correction/expansion regimes and exact collateral/orthogonal-preservation laws; a finite supplied cue bank has exact Gram/crosstalk and update-readout identities, an absolute crosstalk bound, and identical-cue, orthonormal-cue, and zero-write hostile controls; and the pure typed Nursery reference state has begin/abort/commit field laws plus stale/wrong-owner rejection and valid compare-and-swap commit. This grants no changing-data or continual convergence, cue discovery, stochastic or overcapacity associative-memory law, empirical learning, serializer/filesystem/scheduler/concurrent-executor refinement, runtime atomicity, or Nursery capability claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "4c0b6161a21fd73662bc7ed7237d8b49387bad0ff3a47f56d1e63feaf811946f",
+    "role": "decision_maker",
+    "session_id": "20260819T212003Z-fresh-lm-core-evidence-adjudicator-377780de"
+  },
+  "display_id": "LMFORMAL_NURSERY_LEARNING_LIFECYCLE_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T210254Z-codex-retention-sensitivity-v12-author-2f14d381",
+      "20260819T210657Z-codex-retention-builder-v1-4-ca59b5c4",
+      "20260819T211220Z-fresh-lm-core-software-referee-025d1c95"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "c6ee7eff454e14eff4ccf6c38e8e5314b44680c9",
+  "integration_tree": "72d784d62892db426f9b9bf4f65bff4016c8d560",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "Foundation/Rung0_Substrate/SelectiveMemoryUpdate.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0008.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ed92780787350c3958ce865fc505f359",
+      "experiments/lm_core/research_manifests/lmw2-ed92780787350c3958ce865fc505f359.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-69f30227b1e129250af952747f53d537/decision/c0f600f4d968b345c79c756e673e10cd3bf4b13cb3d755e1e20acb5861bc4a5f.json",
+      "program/living_mind/work_objects/lmw2-69f30227b1e129250af952747f53d537/work_spec/053412067be21b182ed1b7495c1a69ae5bd3d9e7b5b740838bb3f98b31d45fc2.json",
+      "program/living_mind/work_objects/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa/decision/ec3bffb4d5f9bf09434feac5929e8e9dcd784d86f607c9c70cfbb206f8853322.json",
+      "program/living_mind/work_objects/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa/work_spec/a39f3851db4bc60f23fdd825beb6298a4a0a718bb95d258b7b29db5f12a6fb82.json",
+      "program/living_mind/work_objects/lmw2-dd7ed2ab62c39821dfd9e055a7419d23/decision/90a89366db7d1bd0544076dee3fd4dabe4e9e26369eb50d9fd61c798a0cabb98.json",
+      "program/living_mind/work_objects/lmw2-dd7ed2ab62c39821dfd9e055a7419d23/work_spec/aaac1880438d5061057d52bb9c26b100c407d1e2e4230d9b4f69cebdd0dc61ca.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_nursery_learning_lifecycle_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ed92780787350c3958ce865fc505f359"
+    ]
+  },
+  "object_sha256": "e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164",
+  "object_type": "decision",
+  "prepublication_commit": "1f1857795ea82abc5d8be25cbd37131344cb7616",
+  "prepublication_tree": "5553017a0fd7d5234c468344023cbccbff3aba61",
+  "report": {
+    "bytes": 2245,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ed92780787350c3958ce865fc505f359/NURSERY_LEARNING_LIFECYCLE_QUALIFICATION_DECISION_2026-08-19.md",
+    "sha256": "4c0b6161a21fd73662bc7ed7237d8b49387bad0ff3a47f56d1e63feaf811946f"
+  },
+  "review_sha256s": [
+    "2d5cdb2bb84cc4ad208974239175aea1cd22ec90022f88c0e8233de4fc3f8d59"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-ed92780787350c3958ce865fc505f359",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6"
+}
