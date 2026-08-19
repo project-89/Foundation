@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-19T18:41:02.908654Z",
+  "branch": "codex/run-ae6ce967-20260819t183915z-c3d3c834",
+  "commit": "4e340bd44010c47d21055b75585cbb7b86a0bd21",
+  "content_sha256": "3535a6dde0c7b9ea6bc3888e31d6ebebefe451b292b446c06a63cbccdf6151bd",
+  "id": "20260819T184102Z-LM-CORE-RIG-handoff-3535a6dde0c7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260819T184024Z-codex-retention-builder-v1-4-1e5dfa52",
+    "status": "failed",
+    "summary": "researchctl run 20260819T183915Z-ae6ce967-integrate-transformer-lo-c3d3c834: failed",
+    "validation": [
+      "command=INTEGRATE_TRANSFORMER_LOHE_UMBRELLA"
+    ]
+  },
+  "schema_version": 1
+}
