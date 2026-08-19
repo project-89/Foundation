@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute WorkSpec and Candidate digests and bind the exact focused and immutable runtime receipt identities.",
+      "evidence_sha256": "16affb09ff835fd17d0984691bae3249a0e9bf2481449b86fec8b05baa223e7b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_PATH_SMUGGLING",
+      "description": "Require the clean-main candidate commit to add exactly the single WorkSpec-authorized focused receipt.",
+      "evidence_sha256": "16affb09ff835fd17d0984691bae3249a0e9bf2481449b86fec8b05baa223e7b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PLACEHOLDER_AXIOM_OR_UNSAFE_ESCAPE",
+      "description": "Search the exact source for sorry, admit, new axiom, unsafe, and effectful escape without rerunning Lean.",
+      "evidence_sha256": "16affb09ff835fd17d0984691bae3249a0e9bf2481449b86fec8b05baa223e7b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OVERBROAD_NORMALIZATION_OR_ODE_CLAIM",
+      "description": "Require an actual two-sided Flow plus whole-block noninjectivity or explicit no-restoring-bypass factorization, not mere normalization presence or local Lipschitz regularity.",
+      "evidence_sha256": "16affb09ff835fd17d0984691bae3249a0e9bf2481449b86fec8b05baa223e7b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TRANSFORMER_OR_ALTERNATIVE_REPRESENTATION_OVERREACH",
+      "description": "Preserve the trained-transformer, quotient-manifold, differential-algebraic, hybrid/reset, discrete-map, and scientific-promotion boundaries.",
+      "evidence_sha256": "16affb09ff835fd17d0984691bae3249a0e9bf2481449b86fec8b05baa223e7b",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_OBSTRUCTION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T153215Z-codex-retention-builder-v1-4-e3b43df9"
+  },
+  "object_sha256": "9d2b84412cec38d74dd0a66856a761ec7410380005897bb6169455397c08f03b",
+  "object_type": "review",
+  "prepublication_commit": "e071e307ac64d5261a1e3a37120508d70ac6cc1b",
+  "prepublication_tree": "616bdb05ebb183ad46336d76d414075bd8384e16",
+  "punches": [],
+  "report": {
+    "bytes": 3050,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6d051cd52ead33222093fbd8d7b4d9b0/NORMALIZATION_FLOW_OBSTRUCTION_FORMAL_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "16affb09ff835fd17d0984691bae3249a0e9bf2481449b86fec8b05baa223e7b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "16affb09ff835fd17d0984691bae3249a0e9bf2481449b86fec8b05baa223e7b",
+    "role": "software_reviewer",
+    "session_id": "20260819T153524Z-fresh-lm-core-software-referee-bf85434e"
+  },
+  "schema_version": 2,
+  "target_sha256": "c352146ec39acb58653cf4249aa8dd222b845745a70e0914af136bb0439bc398",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6d051cd52ead33222093fbd8d7b4d9b0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a76534c8b3af41bafd57e8eeb5bba5c6d65d36788b9f5e0a072ee0ef5ed11605"
+}
