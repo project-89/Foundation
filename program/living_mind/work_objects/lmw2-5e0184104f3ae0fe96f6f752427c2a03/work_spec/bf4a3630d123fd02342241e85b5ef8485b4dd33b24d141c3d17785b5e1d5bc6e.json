@@ -1,0 +1,115 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "5e0184104f3ae0fe96f6f752427c2a033e0e01269767db863ab9d18744e86359",
+    "role": "author",
+    "session_id": "20260819T234337Z-codex-retention-sensitivity-v12-author-4304533b"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "protected-innovation-formal-qualification-v1",
+      "max_rung": 0,
+      "statement": "At exact source SHA-256 458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c (5849 bytes) and the pinned Lean toolchain, ProtectedInnovationUpdate elaborates under a verified clonefile copy-on-write cache. The formal module states only its explicit addressed-bank protection, target-improvement, collateral-bound, and protected-update hypotheses and conclusions. This grants no Foundation import or registry visibility, no empirical continual-learning guarantee, no convergence beyond stated assumptions, no nonlinear or noisy capacity theorem, no runtime refinement, and no Nursery capability or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "protected-innovation-formal",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "lean"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e",
+      "work_id": "lmw2-4fe8fe1471a7a8d00f0a4a706e67a337",
+      "work_spec_sha256": "98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f"
+    }
+  ],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_QUALIFICATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess;P=pathlib.Path;p=P('Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean');b=p.read_bytes();assert len(b)==5849 and hashlib.sha256(b).hexdigest()=='458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c';C=P('/Users/parzival/.codex/worktrees/lm-hermes-controls');Z=P('.lake');assert not Z.exists();subprocess.run(['/bin/cp','-cR',str(C/'.lake'),str(Z)],check=True);subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.ProtectedInnovationUpdate'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True)"
+      ],
+      "command_id": "CHECK_PROTECTED_INNOVATION_EXACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "bf4a3630d123fd02342241e85b5ef8485b4dd33b24d141c3d17785b5e1d5bc6e",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "8bb1d0ae12262c9161fd2d1102a8c4cad9923c07",
+  "prepublication_tree": "177313909246621036a0fb0fefdd401bb39d91ee",
+  "question": {
+    "protocol_evidence_id": "PROTECTED_INNOVATION_FORMAL_QUALIFICATION_458D056E_5849",
+    "question_key": "FORMAL:PROTECTED_INNOVATION_UPDATE:QUALIFICATION:V1",
+    "statement": "At the exact promoted source bytes and pinned Lean toolchain, does ProtectedInnovationUpdate elaborate under a verified clonefile copy-on-write cache without widening its source-stage claims?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5e0184104f3ae0fe96f6f752427c2a03",
+      "experiments/lm_core/research_manifests/lmw2-5e0184104f3ae0fe96f6f752427c2a03.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/decision/38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e.json",
+      "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/work_spec/98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_protected_innovation_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5e0184104f3ae0fe96f6f752427c2a03"
+    ]
+  },
+  "work_id": "lmw2-5e0184104f3ae0fe96f6f752427c2a03"
+}
