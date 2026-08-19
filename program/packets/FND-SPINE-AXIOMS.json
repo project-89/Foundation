@@ -1,0 +1,32 @@
+{
+  "id": "FND-SPINE-AXIOMS",
+  "title": "Land the six spine axioms as assumed Lean nodes",
+  "lane": "foundation",
+  "claim_ids": [
+    "FND-SCALE-SUBSTRATE-INVARIANCE"
+  ],
+  "stage": "scout",
+  "priority": "P0",
+  "work_kind": "formal",
+  "objective": "Convert A_H, A_phi, A_a, A_K, A_bound, G from prose (COHERENCE_FIRST_FOUNDATION.md sections 3/8) into kind:=assumed Lean nodes filling the reserved AXIOM_ALLOWLIST slots, making the true import count CI-checked.",
+  "success_criteria": [
+    "Six assumed nodes land allowlist-clean",
+    "registry import count reflects ~7 not 1",
+    "A_bound available as premise for the z<6 growth-ceiling lane"
+  ],
+  "prerequisites": [],
+  "roles": {},
+  "write_scope": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "artifacts": [],
+  "history": [
+    {
+      "stage": "scout",
+      "at": "2026-08-18T09:00:00Z",
+      "actor": "claude-fable",
+      "reason": "Intake from FOUNDATION_INTAKE_LEDGER_2026-08-17.md; draft prepared outside foundation/, adopt via leased session."
+    }
+  ],
+  "next_action": "Foundation operator: adopt via leased session-start, assign roles, advance stage per policy."
+}
