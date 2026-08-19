@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T15:28:26.987381Z",
+  "branch": "codex/value-current-source-review-20260819",
+  "commit": "abc676ca8ed605acd5e6bb15475896b0b43dbf8d",
+  "content_sha256": "954ad9204602e3bf812920871fa2028fb1d0e88d2ea55edb4e70b63fd09180d0",
+  "id": "20260819T152826Z-LM-CORE-RIG-handoff-954ad9204602",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Restore the identical sealed Review object, then obtain one distinct adjudicator Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T152412Z-fresh-lm-core-software-referee-a8f1c72c",
+    "status": "complete",
+    "summary": "Independent source-custody software audit completed with PASS; exact Review digest 0cb5a8d16f54305c098b8d25a337c84ac5ac9731c97c6ad2ec5afb905f8090fc is sealed.",
+    "validation": [
+      "Exact source 8d984b/4345B, receipt, Candidate, scope, forbidden-token, and scientific-boundary checks PASS; no Lean rerun."
+    ]
+  },
+  "schema_version": 1
+}
