@@ -1,0 +1,13 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0028", "definition_sha256": "c5c3b602b074a09f8a08ea6241e957211f4cf3d5114efd63f4456432777da3a8",
+  "domain_id": "geometric_compression", "subdomain_id": "transformer_dynamics",
+  "title": "Non-injective transformer block obstructs exact ambient ODE flow representation",
+  "statement": "If a transformer block is genuinely non-injective—for example because it factors through a non-injective normalization without an injectivity-restoring bypass—then it cannot equal a time slice of a genuine two-sided flow on the unquotiented ambient residual space.",
+  "kind": "formal", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Factor-through or block-level noninjectivity obstruction only; a residual bypass may restore injectivity, and quotient-manifold, differential-algebraic, hybrid, and discrete-map representations remain possible."},
+  "strongest_falsifier": "A genuinely non-injective block satisfying the frozen factor-through premise equals a time slice of the declared genuine two-sided ambient flow.",
+  "synthesis_note": "Corrects the overbroad LMHYP-0026 wording: the presence of a non-injective normalization is insufficient when another path can restore injectivity.",
+  "parent_hypothesis_ids": [], "competing_hypothesis_ids": ["LMHYP-0026"],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": [], "architecture_ids": [], "evidence": []}
+}

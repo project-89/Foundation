@@ -9,7 +9,7 @@ The proposed destination is narrower:
 > Lohe-type map; under explicit residual-depth scaling and regularity hypotheses, a sequence of
 > such maps may converge to a nonautonomous generalized Lohe flow.
 
-The six proposal files in this directory are intentionally independent backlog entries:
+The proposal files in this directory are intentionally independent backlog entries:
 
 1. exact tangential-attention/Lohe-field correspondence;
 2. normalized residual addition as a retraction-Euler step;
@@ -18,7 +18,12 @@ The six proposal files in this directory are intentionally independent backlog e
 5. the non-injective-normalization obstruction to an ambient ODE flow; and
 6. the still-conditional value-current/nonreciprocal-power bridge.
 
-All six are unadjudicated, creditless, and execution-disabled until separately scoped into a
+Proposal 7 is the corrected form of proposal 5. A residual bypass can restore injectivity, so the
+mere presence of non-injective normalization is not sufficient. The formal lane must assume the
+block itself is non-injective or explicitly factors through the normalization without an
+injectivity-restoring path. Proposal 5 remains immutable intake history and must not be promoted.
+
+All proposals are unadjudicated, creditless, and execution-disabled until separately scoped into a
 WorkSpec. The empirical R24 receipt and `FoldCurrentIntegrity.lean` remain evidence and formal
 infrastructure, not proof that transformers implement Lohe dynamics.
 
