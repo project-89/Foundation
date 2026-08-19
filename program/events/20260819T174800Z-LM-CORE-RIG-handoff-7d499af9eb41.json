@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T17:48:00.375261Z",
+  "branch": "codex/lohe-continuum-source-review-20260819",
+  "commit": "130647ce91a07f758f34d440690d859fd3e5a741",
+  "content_sha256": "7d499af9eb4191eebdf615ddd1b21eb95cf8cbc2cfd2ada3a1bce8d44b69f8d8",
+  "id": "20260819T174800Z-LM-CORE-RIG-handoff-7d499af9eb41",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct decision maker may adjudicate Review 3b8d1ef1b76bb4166dd2cf1452347aa812c78edfc8851567ccd5383e49713f0c at source-custody rung only."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T174325Z-fresh-lm-core-software-referee-3d7f3597",
+    "status": "complete",
+    "summary": "Independent source-stage software review PASS; exact 8210-byte LoheContinuousDepthLimit source and receipt identity verified, mathematical claim boundaries intact, no Lean or CI rerun.",
+    "validation": [
+      "Review object check PASS on preserved publication branch codex/lohe-continuum-source-review-published-20260819; no theorem, ODE solution, regularity, LayerNorm, trained-model, empirical, integration, or capability credit granted."
+    ]
+  },
+  "schema_version": 1
+}
