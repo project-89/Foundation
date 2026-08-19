@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute the exact source and focused-receipt identities and bind the Candidate inventory.",
+      "evidence_sha256": "dd3cd8949bb25eb23e9a715835b0bf6c7f93482ce9546701e3dd6368b38a433b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_SCOPE_SMUGGLING",
+      "description": "Require the candidate source commit to contain exactly one authorized source plus its authorized receipt.",
+      "evidence_sha256": "dd3cd8949bb25eb23e9a715835b0bf6c7f93482ce9546701e3dd6368b38a433b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PLACEHOLDER_UNSAFE_OR_EFFECTFUL_ESCAPE",
+      "description": "Search the exact source for sorry, admit, axiom, unsafe, and IO without executing Lean.",
+      "evidence_sha256": "dd3cd8949bb25eb23e9a715835b0bf6c7f93482ce9546701e3dd6368b38a433b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNCONDITIONAL_COVARIANCE_OR_INVARIANCE",
+      "description": "Require explicit common-isometry weight preservation and learned-operator transport intertwining hypotheses.",
+      "evidence_sha256": "dd3cd8949bb25eb23e9a715835b0bf6c7f93482ce9546701e3dd6368b38a433b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTINUOUS_OR_TRAINED_TRANSFORMER_OVERCLAIM",
+      "description": "Keep the identity at one discrete state and reject exact integration, continuous-limit, empirical, MLP, and trained-transformer conclusions.",
+      "evidence_sha256": "dd3cd8949bb25eb23e9a715835b0bf6c7f93482ce9546701e3dd6368b38a433b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAN_OR_THEOREM_CREDIT_LAUNDERING",
+      "description": "Keep the PASS at source custody only; no Lean rerun, elaboration claim, theorem credit, or scientific promotion.",
+      "evidence_sha256": "dd3cd8949bb25eb23e9a715835b0bf6c7f93482ce9546701e3dd6368b38a433b",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_FIELD_SOURCE_STAGE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T152120Z-codex-retention-builder-v1-4-f7cae41c"
+  },
+  "object_sha256": "87bafe3ee2c291d34ec09f103eac80b6d5cf5b10891657892923a23ed58391bf",
+  "object_type": "review",
+  "prepublication_commit": "cb93ce7fb839a9e577d1e172100e0e729fa42f41",
+  "prepublication_tree": "1711a3b399774050ef2d21cc91dfd20316641eec",
+  "punches": [],
+  "report": {
+    "bytes": 3521,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c497b9c161552b97623687647a0ea18/GENERALIZED_DIRECTED_LOHE_FIELD_SOURCE_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "dd3cd8949bb25eb23e9a715835b0bf6c7f93482ce9546701e3dd6368b38a433b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "dd3cd8949bb25eb23e9a715835b0bf6c7f93482ce9546701e3dd6368b38a433b",
+    "role": "software_reviewer",
+    "session_id": "20260819T152618Z-fresh-lm-core-software-referee-569e0d8d"
+  },
+  "schema_version": 2,
+  "target_sha256": "b52701b3aa9d44431cbe4ca1de2076565e36e17b031f14afe2041c8716786333",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6c497b9c161552b97623687647a0ea18",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "80f79fa08fbf8d9857ee38c4df8f06e031963d0d49591eeb93492199431d3b3a"
+}
