@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T15:29:51.786207Z",
+  "branch": "codex/register-d7b4d9b0-9e69a7fb",
+  "commit": "5ff9db54d16bcc02da46885904696480d8c1e92e",
+  "content_sha256": "bcd64d52abc25e1a0cb97d2824a1e73a240d99b89120acac26bc3400695b5199",
+  "id": "20260819T152951Z-LM-CORE-RIG-handoff-bcd64d52abc2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-6d051cd52ead33222093fbd8d7b4d9b0"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T152945Z-codex-retention-sensitivity-v12-author-7072606d",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_LOHE_OBSTRUCTION_001 (lmw2-6d051cd52ead33222093fbd8d7b4d9b0).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

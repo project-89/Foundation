@@ -5390,6 +5390,11 @@
       "id": "20260819T152552Z-LM-CORE-RIG-handoff-415d214ee424",
       "kind": "handoff",
       "path": "program/events/20260819T152552Z-LM-CORE-RIG-handoff-415d214ee424.json"
+    },
+    {
+      "id": "20260819T152951Z-LM-CORE-RIG-handoff-bcd64d52abc2",
+      "kind": "handoff",
+      "path": "program/events/20260819T152951Z-LM-CORE-RIG-handoff-bcd64d52abc2.json"
     }
   ],
   "evidence": {
@@ -14947,6 +14952,17 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/research_manifests/lmw2-6c497b9c161552b97623687647a0ea18.json",
       "sha256": "6c497b9c161552b97623687647a0ea18ad45664ae24377809995d2f737365bc6",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 3200,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "0def2a7b055074172347c3d122b5a7395e0a9871",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/research_manifests/lmw2-6d051cd52ead33222093fbd8d7b4d9b0.json",
+      "sha256": "6d051cd52ead33222093fbd8d7b4d9b0fe34b79e7cacb016a3cf5fa8841104d1",
       "tracked_at_head": true
     },
     {
@@ -26197,6 +26213,16 @@
       "event_id": "20260819T152552Z-LM-CORE-RIG-handoff-415d214ee424",
       "ledger_record_ids": [],
       "path": "program/events/20260819T152552Z-LM-CORE-RIG-handoff-415d214ee424.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "bcd64d52abc25e1a0cb97d2824a1e73a240d99b89120acac26bc3400695b5199",
+      "event_id": "20260819T152951Z-LM-CORE-RIG-handoff-bcd64d52abc2",
+      "ledger_record_ids": [],
+      "path": "program/events/20260819T152951Z-LM-CORE-RIG-handoff-bcd64d52abc2.json"
     },
     {
       "bytes": 1050005,
