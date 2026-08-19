@@ -66,6 +66,7 @@ import Foundation.Rung0_Substrate.StuartLandauEnergyRate
 import Foundation.Rung0_Substrate.StuartLandauNoPotential
 import Foundation.Rung0_Substrate.GduPrecondition
 import Foundation.Rung0_Substrate.BondQuadrature
+import Foundation.Rung0_Substrate.FoldCurrentIntegrity
 import Foundation.Rung0_Substrate.GaugeRooting
 import Foundation.Rung0_Substrate.GaugeCycleExactness
 import Foundation.Rung0_Substrate.MotherPrimitive
