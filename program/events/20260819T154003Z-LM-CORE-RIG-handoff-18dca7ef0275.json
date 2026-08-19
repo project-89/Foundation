@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-19T15:40:03.238425Z",
+  "branch": "codex/run-896ff91e-20260819t153816z-6e5cf66a",
+  "commit": "0290b18195a0886eb6c5454d544472876a6353c0",
+  "content_sha256": "18dca7ef0275d6fbba3037c597b3c7db8418787e0935a4545caf61db84cb6353",
+  "id": "20260819T154003Z-LM-CORE-RIG-handoff-18dca7ef0275",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260819T153923Z-codex-retention-builder-v1-4-e867130e",
+    "status": "complete",
+    "summary": "researchctl run 20260819T153816Z-896ff91e-check-generalized-direct-6e5cf66a: passed",
+    "validation": [
+      "command=CHECK_GENERALIZED_DIRECTED_LOHE_FIELD_EXACT"
+    ]
+  },
+  "schema_version": 1
+}
