@@ -19,7 +19,7 @@ import Foundation.Rung0_Substrate.NormalizedResidualRetraction
 
 namespace Foundation.Rung0
 
-open Filter Finset Real
+open Filter Finset Real NormedSpace
 open Foundation.Meta
 open scoped RealInnerProductSpace Topology
 
@@ -40,6 +40,143 @@ theorem normalizedResidualUpdate_geometricDefect_le
   exact normalizedResidualUpdate_euler_defect_le h F x hx hF
 
 end RetractionInput
+
+/-! ## Concrete one-step stability of normalized residual updates -/
+
+section RetractionStability
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- Radial normalization is nonexpansive on the exterior of the Hilbert unit ball. -/
+theorem norm_normalize_sub_normalize_le_of_one_le
+    (y z : E) (hy : 1 ≤ ‖y‖) (hz : 1 ≤ ‖z‖) :
+    ‖normalize y - normalize z‖ ≤ ‖y - z‖ := by
+  have hy0 : 0 < ‖y‖ := lt_of_lt_of_le zero_lt_one hy
+  have hz0 : 0 < ‖z‖ := lt_of_lt_of_le zero_lt_one hz
+  have hyne : y ≠ 0 := norm_pos_iff.mp hy0
+  have hzne : z ≠ 0 := norm_pos_iff.mp hz0
+  have hc : inner ℝ y z ≤ ‖y‖ * ‖z‖ := real_inner_le_norm y z
+  have hab : 1 ≤ ‖y‖ * ‖z‖ := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hy) (sub_nonneg.mpr hz)]
+  have hsquares :
+      ‖normalize y - normalize z‖ ^ 2 ≤ ‖y - z‖ ^ 2 := by
+    rw [norm_sub_sq_real, norm_sub_sq_real]
+    rw [norm_normalize hyne, norm_normalize hzne]
+    simp only [one_pow]
+    simp only [NormedSpace.normalize, real_inner_smul_left, real_inner_smul_right]
+    field_simp
+    nlinarith [sq_nonneg (‖y‖ - ‖z‖)]
+  nlinarith [sq_nonneg (‖normalize y - normalize z‖),
+    sq_nonneg (‖y - z‖), norm_nonneg (normalize y - normalize z),
+    norm_nonneg (y - z)]
+
+/-- A unit base state plus a tangent Euler increment remains outside the unit ball. -/
+theorem one_le_norm_add_smul_of_unit_tangent
+    (x u : E) (h : ℝ)
+    (hx : inner ℝ x x = 1) (hu : inner ℝ u x = 0) :
+    1 ≤ ‖x + h • u‖ := by
+  have hsquare := norm_sq_add_smul_of_unit_tangent x u h hx hu
+  have hq : 0 ≤ h ^ 2 * ‖u‖ ^ 2 := mul_nonneg (sq_nonneg h) (sq_nonneg ‖u‖)
+  nlinarith [norm_nonneg (x + h • u)]
+
+/-- A nonnegative normalized residual step inherits the ambient Euler stability factor from a
+pointwise Lipschitz bound on its tangent field. This supplies the `hstable` premise used below;
+it does not infer a Lipschitz constant for any trained transformer field. -/
+theorem normalizedResidualUpdate_dist_le_of_lipschitz
+    (h L : ℝ) (F : E → E) (x z : E)
+    (hx : inner ℝ x x = 1) (hz : inner ℝ z z = 1)
+    (hFx : inner ℝ (F x) x = 0) (hFz : inner ℝ (F z) z = 0)
+    (hh : 0 ≤ h)
+    (hLip : ‖F x - F z‖ ≤ L * ‖x - z‖) :
+    dist (normalizedResidualUpdate h F x) (normalizedResidualUpdate h F z) ≤
+      (1 + h * L) * dist x z := by
+  rw [dist_eq_norm, dist_eq_norm]
+  unfold normalizedResidualUpdate
+  apply (norm_normalize_sub_normalize_le_of_one_le _ _
+    (one_le_norm_add_smul_of_unit_tangent x (F x) h hx hFx)
+    (one_le_norm_add_smul_of_unit_tangent z (F z) h hz hFz)).trans
+  calc
+    ‖(x + h • F x) - (z + h • F z)‖ = ‖(x - z) + h • (F x - F z)‖ := by
+      congr 1
+      module
+    _ ≤ ‖x - z‖ + ‖h • (F x - F z)‖ := norm_add_le _ _
+    _ = ‖x - z‖ + h * ‖F x - F z‖ := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hh]
+    _ ≤ ‖x - z‖ + h * (L * ‖x - z‖) := by gcongr
+    _ = (1 + h * L) * ‖x - z‖ := by ring
+
+end RetractionStability
+
+/-! ## ODE local truncation comparison under explicit solution premises -/
+
+section ODELocalError
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- The Euler error of a supplied exact integral solution is the integral of its field
+variation. This does not construct the solution or prove its regularity. -/
+theorem ode_integral_euler_error_eq
+    (field : ℝ → E → E) (curve : ℝ → E) (t h : ℝ)
+    (hfield : IntervalIntegrable (fun s ↦ field s (curve s)) MeasureTheory.volume t (t + h))
+    (hexact : curve (t + h) = curve t + ∫ s in t..t + h, field s (curve s)) :
+    curve (t + h) - (curve t + h • field t (curve t)) =
+      ∫ s in t..t + h, (field s (curve s) - field t (curve t)) := by
+  rw [hexact]
+  rw [intervalIntegral.integral_sub hfield intervalIntegrable_const,
+    intervalIntegral.integral_const]
+  simp only [add_sub_add_left_eq_sub]
+  module
+
+/-- Linear along-trajectory variation of a supplied exact integral solution gives the standard
+quadratic ambient Euler local error. -/
+theorem ode_ambientEuler_localError_le
+    (field : ℝ → E → E) (curve : ℝ → E) (t h K : ℝ)
+    (hh : 0 ≤ h)
+    (hfield : IntervalIntegrable (fun s ↦ field s (curve s)) MeasureTheory.volume t (t + h))
+    (hexact : curve (t + h) = curve t + ∫ s in t..t + h, field s (curve s))
+    (hvariation : ∀ s ∈ Set.Ioc t (t + h),
+      ‖field s (curve s) - field t (curve t)‖ ≤ K * (s - t)) :
+    ‖curve (t + h) - (curve t + h • field t (curve t))‖ ≤
+      (K / 2) * h ^ 2 := by
+  rw [ode_integral_euler_error_eq field curve t h hfield hexact]
+  have hb : IntervalIntegrable (fun s : ℝ ↦ K * (s - t)) MeasureTheory.volume t (t + h) :=
+    (continuous_const.mul (continuous_id.sub continuous_const)).intervalIntegrable _ _
+  calc
+    ‖∫ s in t..t + h, (field s (curve s) - field t (curve t))‖ ≤
+        ∫ s in t..t + h, K * (s - t) :=
+      intervalIntegral.norm_integral_le_of_norm_le (by linarith)
+        (Filter.Eventually.of_forall hvariation) hb
+    _ = (K / 2) * h ^ 2 := by
+      simp [intervalIntegral.integral_const_mul]
+      ring
+
+/-- True local comparison with a supplied exact ODE trajectory: the normalized step's error is
+the sum of its geometric retraction defect and the ambient Euler truncation error. Existence,
+regularity constants, and trained-model applicability remain bridge obligations. -/
+theorem normalizedResidualUpdate_ode_localError_le
+    (field : ℝ → E → E) (curve : ℝ → E) (t h K : ℝ)
+    (hh : 0 ≤ h)
+    (hunit : inner ℝ (curve t) (curve t) = 1)
+    (htangent : inner ℝ (field t (curve t)) (curve t) = 0)
+    (hfield : IntervalIntegrable (fun s ↦ field s (curve s)) MeasureTheory.volume t (t + h))
+    (hexact : curve (t + h) = curve t + ∫ s in t..t + h, field s (curve s))
+    (hvariation : ∀ s ∈ Set.Ioc t (t + h),
+      ‖field s (curve s) - field t (curve t)‖ ≤ K * (s - t)) :
+    ‖normalizedResidualUpdate h (field t) (curve t) - curve (t + h)‖ ≤
+      (1 / 2 : ℝ) * h ^ 2 * ‖field t (curve t)‖ ^ 2 + (K / 2) * h ^ 2 := by
+  calc
+    ‖normalizedResidualUpdate h (field t) (curve t) - curve (t + h)‖ ≤
+        ‖normalizedResidualUpdate h (field t) (curve t) -
+            (curve t + h • field t (curve t))‖ +
+          ‖(curve t + h • field t (curve t)) - curve (t + h)‖ :=
+      norm_sub_le_norm_sub_add_norm_sub _ _ _
+    _ ≤ (1 / 2 : ℝ) * h ^ 2 * ‖field t (curve t)‖ ^ 2 + (K / 2) * h ^ 2 := by
+      gcongr
+      · exact normalizedResidualUpdate_euler_defect_le h (field t) (curve t) hunit htangent
+      · rw [norm_sub_rev]
+        exact ode_ambientEuler_localError_le field curve t h K hh hfield hexact hvariation
+
+end ODELocalError
 
 /-! ## Nonautonomous one-step error -/
 
@@ -170,6 +307,16 @@ def node_normalizedResidualUpdate_geometricDefect_le : NodeMeta :=
   { decl := ``normalizedResidualUpdate_geometricDefect_le, rung := 0, kind := .proven,
     title := "Normalized residual retraction has a quadratic geometric defect; no ODE LTE claim",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0024 prerequisite" }
+
+def node_normalizedResidualUpdate_dist_le_of_lipschitz : NodeMeta :=
+  { decl := ``normalizedResidualUpdate_dist_le_of_lipschitz, rung := 0, kind := .proven,
+    title := "A tangent-field Lipschitz bound gives the normalized residual step the Euler stability factor",
+    paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0024 stability frontier" }
+
+def node_normalizedResidualUpdate_ode_localError_le : NodeMeta :=
+  { decl := ``normalizedResidualUpdate_ode_localError_le, rung := 0, kind := .proven,
+    title := "A supplied exact integral trajectory with linear field variation gives quadratic normalized-step local error",
+    paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0024 local-error frontier" }
 
 def node_endpointError_le_inv_depth : NodeMeta :=
   { decl := ``endpointError_le_inv_depth, rung := 0, kind := .proven,
