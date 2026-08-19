@@ -10,6 +10,7 @@ import unittest
 from unittest import mock
 
 from experiments.lm_core.command_center import research_executor
+from experiments.lm_core.command_center import research_backlog
 from experiments.lm_core.command_center import research_hypotheses
 from experiments.lm_core.command_center import research_registration as registration
 from experiments.lm_core.command_center import research_runtime as runtime
@@ -33,6 +34,67 @@ class ResearchRuntimeTests(unittest.TestCase):
         ])
         self.assertEqual(args.command, "run")
         self.assertEqual(args.command_id, "FOCUSED_PASS")
+
+    def test_backlog_compiles_creditless_content_addressed_proposal(self) -> None:
+        proposal = {
+            "domain_id": "geometric_compression",
+            "subdomain_id": "transformer_dynamics",
+            "work_kind": "formal",
+            "priority": "P1",
+            "title": "Tangential attention correspondence",
+            "summary": "Prove the exact algebraic field correspondence.",
+            "hypothesis_ids": ["LMHYP-0022"],
+            "success_criteria": ["The tangent-field identity elaborates."],
+            "risks": ["Do not claim exact continuous integration."],
+            "suggested_read_paths": ["Foundation/Rung0_Substrate"],
+            "suggested_write_paths": [
+                "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean"
+            ],
+        }
+        path = self.root / "proposal.json"
+        path.write_text(json.dumps(proposal), encoding="utf-8")
+        result = research_backlog.add_proposal(
+            PROJECT_ROOT, path, actor="agent", provider="openai", dry_run=True
+        )
+        self.assertRegex(result["proposal_id"], r"^RSCH-[0-9a-f]{20}$")
+        self.assertEqual(result["status"], "dry_run")
+        self.assertFalse((PROJECT_ROOT / result["path"]).exists())
+
+        proposal["suggested_write_paths"] = ["../escape"]
+        path.write_text(json.dumps(proposal), encoding="utf-8")
+        with self.assertRaisesRegex(research_backlog.BacklogError, "unsafe"):
+            research_backlog.add_proposal(
+                PROJECT_ROOT, path, actor="agent", provider="openai", dry_run=True
+            )
+
+    def test_backlog_cli_is_a_distinct_nonexecuting_command(self) -> None:
+        args = runtime.build_parser().parse_args(["backlog", "check", "--json"])
+        self.assertEqual(args.command, "backlog")
+        self.assertEqual(args.backlog_command, "check")
+
+    def test_status_surfaces_backlog_without_making_it_executable(self) -> None:
+        with (
+            mock.patch.object(runtime, "default_coord_home", return_value=self.coord),
+            mock.patch.object(runtime, "all_latest_states", return_value={}),
+            mock.patch.object(
+                research_executor, "execution_status", return_value={"runs": []}
+            ),
+            mock.patch.object(
+                research_backlog,
+                "snapshot",
+                return_value={
+                    "count": 6,
+                    "authority": "unadjudicated_only",
+                    "execution_authorized": False,
+                    "proposals": [],
+                },
+            ),
+            mock.patch.object(runtime, "_print") as emit,
+        ):
+            self.assertEqual(runtime.main(["--repo-root", str(PROJECT_ROOT), "status"]), 0)
+        value = emit.call_args.args[0]
+        self.assertEqual(value["research_backlog"]["count"], 6)
+        self.assertFalse(value["research_backlog"]["execution_authorized"])
 
     def test_registration_compiles_small_manifest_to_valid_single_command_spec(self) -> None:
         manifest = {

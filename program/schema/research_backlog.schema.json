@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/research-backlog.schema.json",
+  "title": "Creditless append-only research backlog proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schema_version", "proposal_id", "content_sha256", "authority",
+    "credit", "execution_authorized", "status", "submitted_at", "submitted_by",
+    "domain_id", "subdomain_id", "work_kind", "priority", "title", "summary",
+    "hypothesis_links", "success_criteria", "risks", "suggested_read_paths",
+    "suggested_write_paths"
+  ],
+  "properties": {
+    "$schema": {"const": "../schema/research_backlog.schema.json"},
+    "schema_version": {"const": 1},
+    "proposal_id": {"type": "string", "pattern": "^RSCH-[0-9a-f]{20}$"},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "authority": {"const": "unadjudicated_agent_proposal"},
+    "credit": {"const": false},
+    "execution_authorized": {"const": false},
+    "status": {"const": "queued_for_scoping"},
+    "submitted_at": {"type": "string", "format": "date-time"},
+    "submitted_by": {
+      "type": "object", "additionalProperties": false,
+      "required": ["actor", "provider", "commit", "tree"],
+      "properties": {
+        "actor": {"type": "string", "minLength": 1, "maxLength": 256},
+        "provider": {"enum": ["anthropic", "fable", "hermes", "human", "openai", "other"]},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "tree": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    },
+    "domain_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,63}$"},
+    "subdomain_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,63}$"},
+    "work_kind": {"enum": ["architectural", "engineering", "empirical", "formal"]},
+    "priority": {"enum": ["P0", "P1", "P2", "P3"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 256},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 16384},
+    "hypothesis_links": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["hypothesis_id", "definition_sha256"],
+        "properties": {
+          "hypothesis_id": {"type": "string", "pattern": "^LMHYP-[0-9]{4}$"},
+          "definition_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "success_criteria": {"$ref": "#/$defs/strings"},
+    "risks": {"$ref": "#/$defs/strings"},
+    "suggested_read_paths": {"$ref": "#/$defs/paths"},
+    "suggested_write_paths": {"$ref": "#/$defs/paths"}
+  },
+  "$defs": {
+    "strings": {
+      "type": "array", "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 4096}
+    },
+    "paths": {
+      "type": "array", "uniqueItems": true,
+      "items": {
+        "type": "string", "minLength": 1, "maxLength": 1024,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "c23392f5005ab3953dd6e2f488fc57e31043f2d543a535a4035d9508ff4eea4d",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "748975453d0b0708eea368347c1ada3d0e0f1d5e529315a7bfc8b2c4faaf8bde",
+      "hypothesis_id": "LMHYP-0022"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-c23392f5005ab3953dd6",
+  "risks": [
+    "Do not claim that ordinary transformers exactly integrate the classical continuous Lohe equation.",
+    "Keep directed matrix-valued attention transport distinct from scalar reciprocal coupling."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "transformer_dynamics",
+  "submitted_at": "2026-08-19T04:01:55.447058Z",
+  "submitted_by": {
+    "actor": "geometric-compression-intake",
+    "commit": "9939ec71beced8dfe0a25743b6026dc5cc0610a4",
+    "provider": "human",
+    "tree": "84b3d5d761c1a346211cd3ea409c055e238852a4"
+  },
+  "success_criteria": [
+    "Define a directed matrix-coupled Lohe field on normalized token states.",
+    "Prove tangency to the sphere and the appropriate common-rotation or gauge law.",
+    "Prove the exact algebraic equality between projected attention write and the generalized coupling term under an explicit Q/K/V/O mapping."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/BondQuadrature.lean",
+    "Foundation/Rung0_Substrate/BridgeLohe.lean",
+    "Foundation/Rung0_Substrate/NonreciprocalFlow.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean"
+  ],
+  "summary": "Formalize the exact Rung-1 structural correspondence: softmax attention weights with value/output transport form a state-dependent directed matrix coupling, and projecting the write orthogonally to each normalized token gives a generalized Lohe tangent field.",
+  "title": "Generalized directed Lohe field for tangential attention",
+  "work_kind": "formal"
+}

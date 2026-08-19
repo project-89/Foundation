@@ -21,6 +21,7 @@ import sys
 from typing import Any, Iterable
 
 from experiments.lm_core.command_center import (
+    research_backlog,
     research_executor,
     research_hypotheses,
     research_registration,
@@ -631,6 +632,25 @@ def build_parser() -> argparse.ArgumentParser:
     hypotheses.add_argument("--check", action="store_true")
     hypotheses.add_argument("--json", action="store_true")
 
+    backlog = sub.add_parser(
+        "backlog", help="add, list, or validate creditless proposed research work"
+    )
+    backlog_sub = backlog.add_subparsers(dest="backlog_command", required=True)
+    backlog_add = backlog_sub.add_parser(
+        "add", help="compile one concise proposal into an inert content-addressed record"
+    )
+    backlog_add.add_argument("proposal", type=Path)
+    backlog_add.add_argument("--actor", required=True)
+    backlog_add.add_argument(
+        "--provider", default="openai", choices=sorted(research_backlog.PROVIDERS)
+    )
+    backlog_add.add_argument("--dry-run", action="store_true")
+    backlog_add.add_argument("--json", action="store_true")
+    backlog_list = backlog_sub.add_parser("list", help="list queued proposals")
+    backlog_list.add_argument("--json", action="store_true")
+    backlog_check = backlog_sub.add_parser("check", help="validate the complete backlog")
+    backlog_check.add_argument("--json", action="store_true")
+
     for name, state, help_text in (
         ("withdraw", "withdrawn", "operationally suppress work before a Candidate exists"),
         ("resume", "active", "resume operationally withdrawn work"),
@@ -745,6 +765,21 @@ def main(argv: list[str] | None = None) -> int:
                 value = {"count": value["count"], "status": "valid"}
             _print(value, args.json)
             return 0
+        if args.command == "backlog":
+            if args.backlog_command == "add":
+                value = research_backlog.add_proposal(
+                    repo_root,
+                    args.proposal.resolve(),
+                    actor=args.actor,
+                    provider=args.provider,
+                    dry_run=args.dry_run,
+                )
+            else:
+                value = research_backlog.snapshot(repo_root)
+                if args.backlog_command == "check":
+                    value = {"count": value["count"], "status": "valid"}
+            _print(value, args.json)
+            return 0
         if args.command in {"withdraw", "resume"}:
             value = append_work_state(
                 repo_root,
@@ -762,7 +797,13 @@ def main(argv: list[str] | None = None) -> int:
                 operational: Any = latest_work_state(coord_home, args.work)
             else:
                 operational = all_latest_states(coord_home)
+            backlog_state = research_backlog.snapshot(repo_root)
             value = {
+                "research_backlog": {
+                    "count": backlog_state["count"],
+                    "authority": backlog_state["authority"],
+                    "execution_authorized": backlog_state["execution_authorized"],
+                },
                 "execution_runs": research_executor.execution_status(coord_home, args.work),
                 "operational_state": operational,
             }
@@ -823,6 +864,7 @@ def main(argv: list[str] | None = None) -> int:
         research_executor.ExecutionError,
         research_registration.RegistrationError,
         research_hypotheses.HypothesisError,
+        research_backlog.BacklogError,
     ) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

@@ -1,0 +1,28 @@
+{
+  "domain_id": "geometric_compression",
+  "hypothesis_ids": [
+    "LMHYP-0022"
+  ],
+  "priority": "P0",
+  "risks": [
+    "Do not claim that ordinary transformers exactly integrate the classical continuous Lohe equation.",
+    "Keep directed matrix-valued attention transport distinct from scalar reciprocal coupling."
+  ],
+  "subdomain_id": "transformer_dynamics",
+  "success_criteria": [
+    "Define a directed matrix-coupled Lohe field on normalized token states.",
+    "Prove tangency to the sphere and the appropriate common-rotation or gauge law.",
+    "Prove the exact algebraic equality between projected attention write and the generalized coupling term under an explicit Q/K/V/O mapping."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/BondQuadrature.lean",
+    "Foundation/Rung0_Substrate/BridgeLohe.lean",
+    "Foundation/Rung0_Substrate/NonreciprocalFlow.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean"
+  ],
+  "summary": "Formalize the exact Rung-1 structural correspondence: softmax attention weights with value/output transport form a state-dependent directed matrix coupling, and projecting the write orthogonally to each normalized token gives a generalized Lohe tangent field.",
+  "title": "Generalized directed Lohe field for tangential attention",
+  "work_kind": "formal"
+}

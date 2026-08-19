@@ -1,0 +1,13 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0024", "definition_sha256": "7df782d8350f797fe1756fe5195dd1914f9fde8243db08ec9eceb248bdc95b83",
+  "domain_id": "geometric_compression", "subdomain_id": "transformer_dynamics",
+  "title": "Residual-depth scaling converges to a nonautonomous generalized Lohe flow",
+  "statement": "Under explicit uniform regularity, boundedness, and residual scaling h=1/L, the normalized discrete transformer trajectory converges as depth L grows to the corresponding nonautonomous generalized directed Lohe equation with local forcing.",
+  "kind": "formal", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Conditional numerical-analysis limit only; ordinary finite pretrained networks are not asserted to occupy the asymptotic regime."},
+  "strongest_falsifier": "A sequence satisfying the frozen scaling and regularity premises has a nonvanishing trajectory error or converges to a different limiting equation.",
+  "synthesis_note": "The continuum claim is separated from the exact discrete correspondence so finite-layer models cannot inherit asymptotic credit.",
+  "parent_hypothesis_ids": ["LMHYP-0023"], "competing_hypothesis_ids": [],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": [], "architecture_ids": [], "evidence": []}
+}

@@ -1,0 +1,28 @@
+{
+  "domain_id": "geometric_compression",
+  "hypothesis_ids": [
+    "LMHYP-0027"
+  ],
+  "priority": "P1",
+  "risks": [
+    "Do not assert that the R24 value-current proxy equals nonreciprocalResidualPower without a bridge hypothesis or proof.",
+    "Do not replace the grounded work operator with a full-graph Fiedler value."
+  ],
+  "subdomain_id": "causal_geometry",
+  "success_criteria": [
+    "Expose the proxy-to-residual-power relation as an explicit named assumption or independently proved bound.",
+    "Derive the conditional disruptive-injection conclusion from CurrentIntegrityDominates and the bridge assumption.",
+    "Preserve the exact grounded-relaxation eigenvalue and its coercivity boundary."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+    "Foundation/Rung0_Substrate/NonreciprocalFlow.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean"
+  ],
+  "summary": "Close the remaining conditional seam between the R24 value-current proxy and the harmful nonreciprocal residual-power channel without laundering an empirical correlation into an equality theorem.",
+  "title": "Value-current to residual-power bridge",
+  "work_kind": "formal"
+}
