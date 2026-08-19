@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-19T18:04:37.758057Z",
+  "branch": "codex/run-b03c266b-20260819t180233z-b2e5ccd3",
+  "commit": "6bccb432c8afe3c56d1eeb1b428a43058a271519",
+  "content_sha256": "32b0e4c12bb6f86b8533ec7fad50bb3221540b3bacab60316f77e43fcb5f10d9",
+  "id": "20260819T180437Z-LM-CORE-RIG-handoff-32b0e4c12bb6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260819T180344Z-codex-retention-builder-v1-4-7efc4793",
+    "status": "complete",
+    "summary": "researchctl run 20260819T180233Z-b03c266b-check-lohe-continuous-de-b2e5ccd3: passed",
+    "validation": [
+      "command=CHECK_LOHE_CONTINUOUS_DEPTH_LIMIT_EXACT"
+    ]
+  },
+  "schema_version": 1
+}
