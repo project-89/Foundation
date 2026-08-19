@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T21:35:12.149148Z",
+  "branch": "codex/register-55ab7dae-7ee1e9a9",
+  "commit": "1d8079b71abb00a8726f3b9a8faac79fc6420c62",
+  "content_sha256": "219a25ec7262bf056d08ac6f62c31660c7ab48aa2c8be4c16ff8b5c2a0dc67d5",
+  "id": "20260819T213512Z-LM-CORE-RIG-handoff-219a25ec7262",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-bfb07bc584c7417896c2761f55ab7dae"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T213442Z-codex-retention-sensitivity-v12-author-c720540f",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_FRONTIER_UMBRELLA_INTEGRATION_001 (lmw2-bfb07bc584c7417896c2761f55ab7dae).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
