@@ -1,0 +1,19 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0018",
+  "definition_sha256": "078e73b0631ce4308ce968ca4e75d7b86e2f890f3314e3b081ba68086e6ecb5f",
+  "domain_id": "living_mind",
+  "subdomain_id": "sequential_memory",
+  "title": "Non-abelian holonomy is an order-sensitive memory readout",
+  "statement": "For a Lohe/SU(2) oscillator network, the path-ordered holonomy of a taught loop distinguishes traversal orders that abelian edge-sum readouts provably cannot, and the distinction is readable from network state.",
+  "kind": "empirical",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Order-sensitivity of the holonomy readout only; nothing about learning rules or capacity."},
+  "strongest_falsifier": "Holonomies of forward- and reverse-taught loops are conjugate or indistinguishable under every readout the network exposes at matched noise.",
+  "synthesis_note": "Fable intake ledger F-23 proposes this empirical lane after a separate path-order witness. No learning, capacity, or readable-network-state result has yet been registered.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": [], "architecture_ids": [], "evidence": []}
+}
