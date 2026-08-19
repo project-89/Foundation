@@ -67,6 +67,11 @@ import Foundation.Rung0_Substrate.StuartLandauNoPotential
 import Foundation.Rung0_Substrate.GduPrecondition
 import Foundation.Rung0_Substrate.BondQuadrature
 import Foundation.Rung0_Substrate.FoldCurrentIntegrity
+import Foundation.Rung0_Substrate.GeneralizedDirectedLoheField
+import Foundation.Rung0_Substrate.NormalizedResidualRetraction
+import Foundation.Rung0_Substrate.LoheContinuousDepthLimit
+import Foundation.Rung0_Substrate.NormalizationFlowObstruction
+import Foundation.Rung0_Substrate.ValueCurrentResidualPowerBridge
 import Foundation.Rung0_Substrate.GaugeRooting
 import Foundation.Rung0_Substrate.GaugeCycleExactness
 import Foundation.Rung0_Substrate.MotherPrimitive
