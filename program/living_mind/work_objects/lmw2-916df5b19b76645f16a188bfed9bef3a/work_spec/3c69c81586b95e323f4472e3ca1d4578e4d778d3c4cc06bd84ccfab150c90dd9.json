@@ -1,0 +1,109 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "916df5b19b76645f16a188bfed9bef3a21a2da9d0f44e26e5f44e1929b28a7a2",
+    "role": "author",
+    "session_id": "20260819T151135Z-codex-retention-sensitivity-v12-author-ec5814de"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmformal-lohe-obstruction-source-stage-only",
+      "max_rung": 0,
+      "statement": "Exactly one source file with SHA-256 aa3e86178954706951c5d76de2879db68971c1492ff05a8ad5fc3dc48ac3a1b4 and 5370 bytes is staged at the packet-authorized path; this is implementation custody, not a Lean elaboration PASS, theorem credit, transformer identification, or scientific promotion."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-lohe-obstruction-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0",
+      "work_id": "lmw2-abf8e357714c12755e28f775840b85fc",
+      "work_spec_sha256": "95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_OBSTRUCTION_SOURCE_STAGE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean');assert not p.exists();raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==5370 and hashlib.sha256(raw).hexdigest()=='aa3e86178954706951c5d76de2879db68971c1492ff05a8ad5fc3dc48ac3a1b4';t=p.with_name('.'+p.name+'.lmformal-lohe-obstruction.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.link(t,p);os.unlink(t);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+        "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"
+      ],
+      "command_id": "STAGE_LMFORMAL_LOHE_OBSTRUCTION_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "3c69c81586b95e323f4472e3ca1d4578e4d778d3c4cc06bd84ccfab150c90dd9",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "562b99e460ce8d48b8c6d4e93689e6ed4c401ea7",
+  "prepublication_tree": "e68fb9b19dc48901852ef99e6ef0ef4287a86df5",
+  "question": {
+    "protocol_evidence_id": "LMHYP-0028:c5c3b602b074a09f8a08ea6241e957211f4cf3d5114efd63f4456432777da3a8",
+    "question_key": "CONTROL:LMFORMAL_LOHE_OBSTRUCTION_001:SOURCE_STAGE:V1",
+    "statement": "Can the exact corrected normalization-flow obstruction Lean source bytes be introduced at the single packet-authorized path without touching any other source or granting formal theorem credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0028.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a",
+      "experiments/lm_core/research_manifests/lmw2-916df5b19b76645f16a188bfed9bef3a.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/decision/dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/work_spec/95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-a8e32efcd2d0b51859e4.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a"
+    ]
+  },
+  "work_id": "lmw2-916df5b19b76645f16a188bfed9bef3a"
+}
