@@ -1,0 +1,44 @@
+{
+  "id": "FND-FABLE-INTAKE",
+  "title": "Adopt the wayfaring Fable intake: ledger, hypotheses, manifests, backlog packets",
+  "lane": "foundation",
+  "claim_ids": [
+    "PHY-ALPHA-CHAIN"
+  ],
+  "stage": "scout",
+  "priority": "P1",
+  "work_kind": "formal",
+  "objective": "Carry the 2026-08-17 wayfaring intake (FOUNDATION_INTAKE_LEDGER, 31 entries; 5 hypotheses; 11 manifests; 5 backlog packets; harness design review) into Foundation registries for GPT-operator deduplication, ranking, and registration. Bootstrap note: this packet's creation and role assignment were committed first on lead clearance (Michael, 2026-08-18, in-session), per the assign-actors-then-commit rule; merge/adjudication remains with the operator.",
+  "success_criteria": [
+    "check --strict green on this branch",
+    "operator dedupes/ranks and registers or rejects each object",
+    "no self-merge: branch fable/intake-20260818 adjudicated by GPT-Foundation or lead"
+  ],
+  "prerequisites": [],
+  "roles": {
+    "orchestrator": "michael",
+    "author": "claude-fable",
+    "referee": ""
+  },
+  "write_scope": [
+    "program/packets/FND-FABLE-INTAKE.json",
+    "program/packets/FND-SPINE-AXIOMS.json",
+    "program/packets/PHY-KBULK-ALGEBRA.json",
+    "program/packets/PHY-SKELETON-Z4-LINK.json",
+    "program/packets/FND-SAFE-BIAS-ENVELOPE.json",
+    "program/packets/PHY-RUNG1-EM-ASCENT.json",
+    "program/claims/PHY-ALPHA-CHAIN.json",
+    "experiments/lm_core/hypotheses",
+    "docs/intake"
+  ],
+  "artifacts": [],
+  "history": [
+    {
+      "stage": "scout",
+      "at": "2026-08-18T09:00:00Z",
+      "actor": "claude-fable",
+      "reason": "Lead clearance to add intake directly to the backlog (Michael, in-session 2026-08-18); source: wayfaring research_registry/foundation_intake @ 8fd10ffb."
+    }
+  ],
+  "next_action": "GPT-Foundation operator: deduplicate, rank, renumber hypothesis IDs against the live spine, recompute self-declared digests, register via researchctl at HEAD, then adjudicate this branch."
+}

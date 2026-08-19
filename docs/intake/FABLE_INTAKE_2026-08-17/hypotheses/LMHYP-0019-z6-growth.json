@@ -1,0 +1,28 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0019",
+  "definition_sha256": "b0bc8923307c7417566055f8878f654b675f8dc67e6321ee61e31e7f5b3e5a18",
+  "domain_id": "living_mind",
+  "subdomain_id": "substrate_geometry",
+  "title": "Growth under finite capacity forbids coordination >= 6",
+  "statement": "Under the proven spawn-argmin growth rule and a finite per-node coupling capacity axiom (A_bound), sustainable growth admits no coordination z >= 6, supplying the undischarged ceiling premise of the conditional z=4 selector.",
+  "kind": "formal",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {
+    "max_rung": 0,
+    "statement": "Ceiling-existence under stated growth+capacity premises; does not claim z=4 emergence from first principles."
+  },
+  "strongest_falsifier": "A growth trajectory satisfying spawn-argmin and A_bound sustains a z>=6 coordination indefinitely, in simulation or by constructed counterexample.",
+  "synthesis_note": "Ledger F-5. Prereq: FND-SPINE-AXIOMS lands A_bound. Dedup: capital-max FROZEN-REFUTED; synchronized energy proven unable to supply the ceiling. | PROVENANCE: research_registry/FOUNDATION_INTAKE_LEDGER_2026-08-17.md (wayfaring 06e4dbee/c02bca66) | ID assigned from next-free block at pin 27d9ebd (0001-0016 exist there); RENUMBER at registration if the live spine has advanced. | definition_sha256 SELF-DECLARED: sha256(canonical-json of {domain_id,subdomain_id,title,statement,kind,claim_ceiling,strongest_falsifier}, sort_keys, compact) - Foundation's recipe not reproducible from pin; registering tool MUST recompute.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": [],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": [],
+    "evidence": []
+  }
+}
