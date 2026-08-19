@@ -1,0 +1,107 @@
+{
+  "causal_inputs": [
+    "0649529487ac9114cc9402585eb1d7c228ac8ae9e8ababfdc74f07c7e1aec246",
+    "25cb474cd2fd8eee8a5b8b321fd2d2f057e8d4b0f0f08bb896d384633edd9f66",
+    "3f5b319151a7b48cd390345d50cfd4c22b09957caefddf9661206e57e891a8e6"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-value-current-residual-grounded-relaxation-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+          "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+          "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+          "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+          "ci/lean_cache.py",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0027.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d",
+          "experiments/lm_core/research_manifests/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-97927ed69fcebb87294620f27e2f7166/decision/6e05d576609e3f5944afc8bafe532546e2f05ac57d18209ea1ab8d6f6ee85262.json",
+          "program/living_mind/work_objects/lmw2-97927ed69fcebb87294620f27e2f7166/work_spec/904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-3c0bf946b459b584012d.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_value_current_residual_bridge_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d"
+        ]
+      },
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the LMHYP-0027 module elaborates explicit asymmetric model-specific bridge predicates and proves that those premises plus CurrentIntegrityDominates imply nonreciprocalResidualPower(path) <= nonreciprocalResidualPower(native) and foldGroundedGap(native) <= foldGroundedGap(path). This grants no empirical proxy equality, bridge-premise discharge, unsigned damage bound, full-graph Fiedler substitution, transformer/Lohe identification, stability, convergence, capability, or scientific promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "7777893da1abc5fe83228ed5fb6d3ef563a8ccd0e1b354633c3449897df1687e",
+    "role": "decision_maker",
+    "session_id": "20260819T155032Z-fresh-lm-core-evidence-adjudicator-228ffb82"
+  },
+  "display_id": "LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T153833Z-codex-retention-sensitivity-v12-author-aeed8c6d",
+      "20260819T154141Z-codex-retention-builder-v1-4-5ae43b04",
+      "20260819T154638Z-fresh-lm-core-software-referee-918e68cf"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "140fbe9d1cbe9fab23b081d1d74446e1cc1ddc8c",
+  "integration_tree": "dbf0f381b7cdee0a2e7187418067e0f4dcf3c18a",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+      "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+      "ci/lean_cache.py",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d",
+      "experiments/lm_core/research_manifests/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-97927ed69fcebb87294620f27e2f7166/decision/6e05d576609e3f5944afc8bafe532546e2f05ac57d18209ea1ab8d6f6ee85262.json",
+      "program/living_mind/work_objects/lmw2-97927ed69fcebb87294620f27e2f7166/work_spec/904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-3c0bf946b459b584012d.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_value_current_residual_bridge_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d"
+    ]
+  },
+  "object_sha256": "b6fe12d3aba0a0bae960e8b4edd845d58ca96ec71a24fb95f256cceee3344e75",
+  "object_type": "decision",
+  "prepublication_commit": "595c505de644a89a9694929d5e64b1c1f2c8ad8f",
+  "prepublication_tree": "f257f4436b4c5772b5eaadef27f9583e39eeb1ae",
+  "report": {
+    "bytes": 1312,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d/VALUE_CURRENT_RESIDUAL_POWER_BRIDGE_FORMAL_DECISION_2026-08-19.md",
+    "sha256": "7777893da1abc5fe83228ed5fb6d3ef563a8ccd0e1b354633c3449897df1687e"
+  },
+  "review_sha256s": [
+    "3f5b319151a7b48cd390345d50cfd4c22b09957caefddf9661206e57e891a8e6"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "25cb474cd2fd8eee8a5b8b321fd2d2f057e8d4b0f0f08bb896d384633edd9f66"
+}

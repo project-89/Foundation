@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T15:52:46.127997Z",
+  "branch": "codex/value-current-formal-review-20260819",
+  "commit": "088aaaa1fa0e766b27d4a5eea3c8773032f9491d",
+  "content_sha256": "139662db9af169f51c2f3782e0118b482ebb1661952cce293b8e20c10b1650ab",
+  "id": "20260819T155246Z-LM-CORE-RIG-handoff-139662db9af1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Integrator may guarded-settle the reviewed descendant after convergence with current main."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T155032Z-fresh-lm-core-evidence-adjudicator-228ffb82",
+    "status": "complete",
+    "summary": "Distinct completion Decision b6fe12d3aba0 published for the exact value-current/residual-power formal Candidate; claim remains within the registered Rung-0 ceiling.",
+    "validation": [
+      "Work-object check PASS: stage complete, blockers empty, exact Candidate 0649529487ac, Review 3f5b319151a7, and Decision b6fe12d3aba0."
+    ]
+  },
+  "schema_version": 1
+}
