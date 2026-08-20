@@ -1,0 +1,115 @@
+{
+  "causal_inputs": [
+    "2ed817c5daff88a38d6d8877620bff91bec22cbaf8b88845d6c757c1228fd38b",
+    "95ecd9ab1b8326d6b81091f511c4abda406a249318d9830c87bcc6107a5be347",
+    "fb2660aced48a7322661e7e4c12862079de554c7b39c7de6a8fbac9b41e15f3f"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "calibrated-device-learning-bridge-formal-qualification-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean",
+          "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+          "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+          "Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean",
+          "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+          "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+          "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0007.json",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/hypotheses/LMHYP-0013.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-068c6a0f3075562881b131610dd90b59",
+          "experiments/lm_core/research_manifests/lmw2-068c6a0f3075562881b131610dd90b59.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/decision/f4593fac73d64cbed172a65941c33b4b2a4ecc98d81dc1bc0b03f6c957159f7e.json",
+          "program/living_mind/work_objects/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/work_spec/5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_calibrated_device_learning_bridge_qualification_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-068c6a0f3075562881b131610dd90b59"
+        ]
+      },
+      "statement": "Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, the exact CalibratedDeviceLearningBridge.lean artifact SHA-256 d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8 / 22,901 bytes elaborates in one focused absolute Lake build, contains none of the whole-word tokens sorry, admit, axiom, or unsafe, and its calibrated leaf-closure, fail-closed abort, exact-restoration, robust-capital, update-refinement, and durable-control declarations report no axioms beyond propext, Classical.choice, and Quot.sound. This is conditional Rung-0 kernel qualification of exact bytes only. It proves that supplied fresh calibration and independently justified write, score, residual, energy, capital, and restoration enclosures can be compiled into the canonical receipts consumed by PhysicalNurseryGrowthRefinement. It grants no truth to those supplied enclosures; no automatic receipt construction; no source custody, umbrella import, registry visibility, full-project or CI qualification; no device, skyrmion, material, decoder-identifiability, metrology, thermodynamic, Landauer, safety, empirical, universal-physics, continual-learning, Living Mind, Nursery-capability, or architecture-rung credit. Invalid calibration quarantines, decoded equality becomes physical equality only under decoder injectivity, and every physical-conformance premise remains external."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "35983ee61026f270ad90051cac61331962512009d4aa08cf6e575660ee95aaed",
+    "role": "decision_maker",
+    "session_id": "20260820T204312Z-fresh-lm-core-evidence-adjudicator-4d674299"
+  },
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T201925Z-codex-retention-sensitivity-v12-author-9cd0da19",
+      "20260820T202652Z-codex-retention-builder-v1-4-d06006c2",
+      "20260820T202927Z-fresh-lm-core-software-referee-3d7a6660"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "eb9ad82b7ed6d39a0e8a58cfd0c0185cc611bc51",
+  "integration_tree": "163ebbdb7972b5452af4b5f7382e6d1e1aea275a",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean",
+      "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+      "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+      "Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean",
+      "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+      "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+      "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0007.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-068c6a0f3075562881b131610dd90b59",
+      "experiments/lm_core/research_manifests/lmw2-068c6a0f3075562881b131610dd90b59.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/decision/f4593fac73d64cbed172a65941c33b4b2a4ecc98d81dc1bc0b03f6c957159f7e.json",
+      "program/living_mind/work_objects/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/work_spec/5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_calibrated_device_learning_bridge_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-068c6a0f3075562881b131610dd90b59"
+    ]
+  },
+  "object_sha256": "331cba69a38ddf4800e95f3a7a69a7eadd8ac8f3f5712e64ceb5a4447686fdf6",
+  "object_type": "decision",
+  "prepublication_commit": "0630b9b7b0f324a6e02e3411f916f5cf9e881fd4",
+  "prepublication_tree": "f6c9aed52dcd9526949aed1879aec7a0843028fe",
+  "report": {
+    "bytes": 6704,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-068c6a0f3075562881b131610dd90b59/CALIBRATED_DEVICE_LEARNING_BRIDGE_FORMAL_DECISION_2026-08-20.md",
+    "sha256": "35983ee61026f270ad90051cac61331962512009d4aa08cf6e575660ee95aaed"
+  },
+  "review_sha256s": [
+    "fb2660aced48a7322661e7e4c12862079de554c7b39c7de6a8fbac9b41e15f3f"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-068c6a0f3075562881b131610dd90b59",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2ed817c5daff88a38d6d8877620bff91bec22cbaf8b88845d6c757c1228fd38b"
+}
