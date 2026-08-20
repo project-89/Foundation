@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T09:44:16.104714Z",
+  "branch": "codex/review-41d4683b-20260820-umbrella",
+  "commit": "1cef8c317b638c587be1f703d2cf0f812c58c49d",
+  "content_sha256": "90956c9fcae8a59727383038c28a022026d6905b80d8a3f908cadd97db2c9c5b",
+  "id": "20260820T094416Z-LM-CORE-RIG-handoff-90956c9fcae8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct evidence adjudicator publishes exactly one Decision and performs guarded canonical settlement/currentness; no Lean or CI rerun."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T093923Z-fresh-lm-core-software-referee-221cb104",
+    "status": "complete",
+    "summary": "Independent umbrella integration review PASS; Review 180e35f0bbf639d1c05e1f1c3d2d589d54962f44247e51d674f710ae754f05a9 published and object-check clean at decision_pending.",
+    "validation": [
+      "Exact Candidate topology, source seals, execution receipt, COW cache, full Foundation build evidence, 394-to-403 nine-row GenViews delta, and integration-only claim ceiling audited; no blockers."
+    ]
+  },
+  "schema_version": 1
+}
