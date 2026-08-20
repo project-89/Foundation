@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T00:51:21.924423Z",
+  "branch": "codex/run-f163dada-20260820t004905z-34b32c94",
+  "commit": "d86945efa825c9366a13fd0825970e542925f00a",
+  "content_sha256": "ad66e375ea3f1f94f5aac8df7ef9b71449fd536dc2ec373c5749702455685baa",
+  "id": "20260820T005121Z-LM-CORE-RIG-handoff-ad66e375ea3f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T005014Z-codex-retention-builder-v1-4-1db36935",
+    "status": "complete",
+    "summary": "researchctl run 20260820T004905Z-f163dada-check-nursery-frontier-b-34b32c94: passed",
+    "validation": [
+      "command=CHECK_NURSERY_FRONTIER_BUNDLE_EXACT"
+    ]
+  },
+  "schema_version": 1
+}
