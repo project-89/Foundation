@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PARENT_OR_AMENDED_SOURCE_SUBSTITUTION",
+      "description": "Bind the exact 458d056e... parent and 2ecbfa18... amended source identities and the registered reversible transformation.",
+      "evidence_sha256": "7e1c3f3565e7b52e8cafefb6951579e3e16f35fe735b2ef228510f22079170b0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "THEOREM_OR_PROOF_BYTE_DRIFT",
+      "description": "Require removal of the Meta import/open and registration block to recover the qualified parent bytes exactly.",
+      "evidence_sha256": "7e1c3f3565e7b52e8cafefb6951579e3e16f35fe735b2ef228510f22079170b0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NODE_DECLARATION_OR_BOUNDARY_MISMATCH",
+      "description": "Audit six NodeMeta declarations against existing theorem names and honest Rung-0 proven titles, including the one-way outside-span result and hostile controls.",
+      "evidence_sha256": "7e1c3f3565e7b52e8cafefb6951579e3e16f35fe735b2ef228510f22079170b0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REGISTRY_OR_CAPABILITY_CREDIT_EXPANSION",
+      "description": "Keep Foundation import, generated-registry visibility, new theorem content, empirical continual learning, runtime refinement, and Nursery capability outside the grant.",
+      "evidence_sha256": "7e1c3f3565e7b52e8cafefb6951579e3e16f35fe735b2ef228510f22079170b0",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_NODEMETA_AMENDMENT_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T003319Z-codex-retention-builder-v1-4-5ef250bb"
+  },
+  "object_sha256": "c1a2296739646f5e9498a159c3fe125c93a2f32cf61ac4691ca66f3d6d3c68a3",
+  "object_type": "review",
+  "prepublication_commit": "23950d5b80dcb9b66e732e19e956f057d855d33f",
+  "prepublication_tree": "9fa8c1bc8bef4e6d1fcb76a3ef6bd15e3d890901",
+  "punches": [],
+  "report": {
+    "bytes": 2670,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/PROTECTED_INNOVATION_NODEMETA_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "7e1c3f3565e7b52e8cafefb6951579e3e16f35fe735b2ef228510f22079170b0"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7e1c3f3565e7b52e8cafefb6951579e3e16f35fe735b2ef228510f22079170b0",
+    "role": "software_reviewer",
+    "session_id": "20260820T003522Z-fresh-lm-core-software-referee-0bc016be"
+  },
+  "schema_version": 2,
+  "target_sha256": "37ce8c3d738856223122c65b4da028d43a2add2dcec5d84f2a6088fcd3c02b38",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-a39ab2e38a0fc51b5140f580f4d4fd79",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e9c4e3fcdfa33d96a45a98a417c26cb5ae76cddf3ae986b55ddb924e26328fd4"
+}
