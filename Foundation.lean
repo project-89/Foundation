@@ -95,6 +95,7 @@ import Foundation.Rung0_Substrate.NetworkComposition
 import Foundation.Rung0_Substrate.BoundedNonsettling
 import Foundation.Rung0_Substrate.UniversalCoherenceProduction
 import Foundation.Rung0_Substrate.CertifiedCoherenceGrowth
+import Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac
