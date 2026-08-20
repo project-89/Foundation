@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T03:51:34.846504Z",
+  "branch": "main",
+  "commit": "bdacf7d6c2621d0168397288f7ebfc54eadf36fd",
+  "content_sha256": "5f60055baa7a7bd686c37cf53469cd8dd197720cb36c90de9693999f54fa1c8f",
+  "id": "20260820T035134Z-LM-CORE-RIG-handoff-5f60055baa7a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Author and producer register/promote exact scratch source SHA 34033982 / 9176 bytes under the now-authorized path."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T034829Z-fresh-lm-core-evidence-adjudicator-a26345a4",
+    "status": "complete",
+    "summary": "Completed RegularizedProtectedInnovation packet-scope adjudication at Decision c4e34596 after independent PASS Review 1ec73503; credit is limited to exact path scope.",
+    "validation": [
+      "Review lineage merged; Decision object-check PASS complete; no Lean/CI adjudication rerun; canonical clean."
+    ]
+  },
+  "schema_version": 1
+}
