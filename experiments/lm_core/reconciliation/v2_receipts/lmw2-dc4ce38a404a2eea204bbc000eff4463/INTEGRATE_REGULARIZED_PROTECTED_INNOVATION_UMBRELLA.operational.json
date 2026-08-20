@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation.lean':('9850af48f91530210fce74dbd2c521d193626ddc6b57c479a4ddac92751ef4c5',4890),'generated/registry.yaml':('c2bd22d68bdc503c776bbe26b67081383e722b2283716c880988ebca4a7e41c5',152565),'Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean':('34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636',9176)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());p=P('Foundation.lean');s=p.read_text();old='import Foundation.Rung0_Substrate.SequentialAddressedLearning\\nimport Foundation.Rung0_Substrate.NurseryTransactionLifecycle';new='import Foundation.Rung0_Substrate.SequentialAddressedLearning\\nimport Foundation.Rung0_Substrate.RegularizedProtectedInnovation\\nimport Foundation.Rung0_Substrate.NurseryTransactionLifecycle';assert s.count(old)==1 and 'import Foundation.Rung0_Substrate.RegularizedProtectedInnovation' not in s;t=p.with_name(p.name+'.regularized.tmp');t.write_text(s.replace(old,new));os.replace(t,p);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E);r=P('generated/registry.yaml').read_text();nl=chr(10);assert 'node_count: 380'+nl in r;D='regularizedProtectedInnovationUpdate_preserves_readout abs_regularizedProtectedInnovationGain_le addressedTargetError_after_regularizedProtectedInnovation'.split();B=['  - decl: Foundation.Rung0.'+x+nl for x in D];assert all(r.count(x)==1 for x in B);assert all('    rung: 0'+nl+'    kind: proven'+nl in r[r.index(x):r.find('  - decl:',r.index(x)+1) if r.find('  - decl:',r.index(x)+1)>=0 else len(r)] and '    sorry: false'+nl in r[r.index(x):r.find('  - decl:',r.index(x)+1) if r.find('  - decl:',r.index(x)+1)>=0 else len(r)] for x in B);g=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in g.splitlines()}=={'Foundation.lean','generated/registry.yaml'}"
+  ],
+  "authority_commit": "f936ef41654872ef4e3db931240a9e10ba1c8e5f",
+  "authority_tree": "f1a256bc437c1aed4221c11d8f011b6a0b636073",
+  "command_id": "INTEGRATE_REGULARIZED_PROTECTED_INNOVATION_UMBRELLA",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3ffce316c06f53695ae7c4789363ff3e9d8134d52cbb407462be2ead6d1545ef",
+    "role": "producer",
+    "session_id": "20260820T043719Z-codex-retention-builder-v1-4-0c1061da"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 44724,
+    "sha256": "53b4d92e7af3959074c79692e1b358ca7dac133534c54746d4fb27d6896b21ba"
+  },
+  "work_id": "lmw2-dc4ce38a404a2eea204bbc000eff4463",
+  "work_spec_sha256": "64d40c1e71e6ea46e56fd7afff64da4d7080bd8fa7a91c1f1cb2978beb31d6ee"
+}
