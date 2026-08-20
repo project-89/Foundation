@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib\nspec=[('/Users/parzival/.codex/worktrees/f5a8/foundation/.codex-scratch/universal_coherence_algebra/UniversalCoherenceProduction.lean','Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean',30927,'f955116076195ccd5d36bf1ed9c8a664b829d04535fcec5b20f9c84a689514a7'),('/Users/parzival/.codex/worktrees/f5a8/foundation/_scratch_hybrid_nursery_coherence_20260820/CertifiedCoherenceGrowth.lean','Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean',24384,'8c5de949738f1b7d68d33d029d10640c0c28fa28658772d94167ca41a396ba4f')]\nrows=[]\nfor source,destination,size,digest in spec:\n b=pathlib.Path(source).read_bytes();p=pathlib.Path(destination);t=p.with_name(p.name+'.universal-coherence-sealed.tmp');assert len(b)==size and hashlib.sha256(b).hexdigest()==digest,'source seal';assert not p.exists(),'destination exists';assert not t.exists(),'stale temporary';rows.append((b,p,t,size,digest))\npublished=[]\ntry:\n for b,p,t,size,digest in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,size,digest in rows:os.replace(t,p);published.append((p,size,digest))\nexcept BaseException:\n for b,p,t,size,digest in rows:\n  if t.exists():t.unlink()\n for p,size,digest in reversed(published):\n  if p.exists():\n   out=p.read_bytes()\n   if len(out)==size and hashlib.sha256(out).hexdigest()==digest:p.unlink()\n raise\nfor b,p,t,size,digest in rows:\n out=p.read_bytes();assert len(out)==size and hashlib.sha256(out).hexdigest()==digest,'destination seal'\nprint('UNIVERSAL_COHERENCE_SOURCE_BUNDLE_OK: exactly two sealed source paths; source custody only; no compile, theorem, or physics credit')"
+  ],
+  "authority_commit": "48db8ba1d8e1e43eadc3e0f52e1013024bd28671",
+  "authority_tree": "a145e448b34a22e3afaad47b592e30aa37427bf3",
+  "command_id": "PROMOTE_UNIVERSAL_COHERENCE_SOURCE_BUNDLE_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "1540fd0506559986405504ee965bc342b56cd5b6f41eeffa807ee2d4c12c473d",
+    "role": "producer",
+    "session_id": "20260820T082841Z-codex-retention-builder-v1-4-bba146c7"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 131,
+    "sha256": "b98a7584e42029346d34dd49a1eebb49af6ff2cf6ac489689066559e71ca2cb2"
+  },
+  "work_id": "lmw2-86b941da4d95a89b66e3b747cd1387d0",
+  "work_spec_sha256": "2750d6794da57a01b74c7d3415bdfed940c5db6416abcdf73cc101af1087e640"
+}
