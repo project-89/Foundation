@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "authority_preimage": "8b46993fec925e832cddf303dacf4e641c8bac42",
+  "program": {
+    "proposal_id": "RSCH-9942a6758e56c60ff598",
+    "content_sha256": "9942a6758e56c60ff5987c04bd9e8431b1c3b51023f91a7a94feb610e8e6d3fc",
+    "title": "Experimental hardware bridge-law closure program"
+  },
+  "v2_dependency_order": [
+    {
+      "lane": "state_observation",
+      "proposal_id": "RSCH-9f721c268ef95b53b61d",
+      "content_sha256": "9f721c268ef95b53b61dbae2a2fb5539a8e81e7d4d3657371d93c16ed3e25d5a",
+      "depends_on": []
+    },
+    {
+      "lane": "control_write_update",
+      "proposal_id": "RSCH-bec40e883785b115f52a",
+      "content_sha256": "bec40e883785b115f52ad416b617e4a8cdca674ce47f0c436df3b618fa819234",
+      "depends_on": ["RSCH-9f721c268ef95b53b61d"]
+    },
+    {
+      "lane": "coupling_current_identification",
+      "proposal_id": "RSCH-b1e9df3f3e8c84968e71",
+      "content_sha256": "b1e9df3f3e8c84968e7173a92820880220946b5508a8d560cba1b80e6b909175",
+      "depends_on": ["RSCH-9f721c268ef95b53b61d", "RSCH-bec40e883785b115f52a"]
+    },
+    {
+      "lane": "protected_no_forgetting",
+      "proposal_id": "RSCH-9680c0deb51e53d9cafc",
+      "content_sha256": "9680c0deb51e53d9cafce7a88cd142f7acd5e4511b30fbf425835fb4bfec2fb8",
+      "depends_on": ["RSCH-9f721c268ef95b53b61d", "RSCH-bec40e883785b115f52a"]
+    },
+    {
+      "lane": "relaxation_spectral_recovery",
+      "proposal_id": "RSCH-5c0001e27698fd60b64f",
+      "content_sha256": "5c0001e27698fd60b64f3f545e99e29a434db6c352fd8c5e1e50c07d9d935df6",
+      "depends_on": ["RSCH-9f721c268ef95b53b61d", "RSCH-b1e9df3f3e8c84968e71"]
+    },
+    {
+      "lane": "energy_accounting",
+      "proposal_id": "RSCH-3dd4ecb850523c889bc8",
+      "content_sha256": "3dd4ecb850523c889bc8c4015ae02d218e8462f3195b97475231389bfc3c7a60",
+      "depends_on": ["RSCH-bec40e883785b115f52a"]
+    },
+    {
+      "lane": "drift_calibration",
+      "proposal_id": "RSCH-b33a9162b031847155f1",
+      "content_sha256": "b33a9162b031847155f199d0c3d8fe95caaea46d640d3ec6de7f43b02521cf32",
+      "depends_on": ["RSCH-9f721c268ef95b53b61d"]
+    },
+    {
+      "lane": "transaction_rollback",
+      "proposal_id": "RSCH-33b31c49a03c7949c657",
+      "content_sha256": "33b31c49a03c7949c657d80b62d8377aee536935ff5decb9ebc0b4cf28849137",
+      "depends_on": [
+        "RSCH-bec40e883785b115f52a",
+        "RSCH-9680c0deb51e53d9cafc",
+        "RSCH-3dd4ecb850523c889bc8",
+        "RSCH-b33a9162b031847155f1"
+      ]
+    }
+  ],
+  "global_claim_ceiling": {
+    "credit": false,
+    "execution_authorized": false,
+    "statement": "These are unadjudicated measurement-conditional intake records. They grant no theorem, device-law, energy, static-topology, continual-learning, rollback, Nursery-capability, or architecture-rung credit."
+  },
+  "adjudication": {
+    "status": "pending_distinct_review",
+    "decision_sha256": null
+  }
+}
