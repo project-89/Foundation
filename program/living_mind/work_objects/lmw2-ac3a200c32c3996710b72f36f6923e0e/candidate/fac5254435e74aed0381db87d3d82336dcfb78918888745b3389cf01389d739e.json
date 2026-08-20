@@ -1,0 +1,78 @@
+{
+  "candidate_commit": "fdf3c6a73f9a11add2f9e6438b3c156d906aa4c2",
+  "candidate_tree": "113446bcd3f0363723bd63884ed9c5b4bdd18066",
+  "changed_paths": [
+    "Foundation.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac3a200c32c3996710b72f36f6923e0e/INTEGRATE_R28_FIVE_MODULE_UMBRELLA_EXACT.operational.json",
+    "generated/registry.yaml"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "19df32a262026528de71cf04e59ae9d7314f368c",
+    "candidate_parent_tree": "ad368a9800c4c60d726ae6d0dd1a53ae8f62f122",
+    "is_clean": true,
+    "main_commit": "19df32a262026528de71cf04e59ae9d7314f368c",
+    "main_tree": "ad368a9800c4c60d726ae6d0dd1a53ae8f62f122",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 5273,
+      "change": "modified",
+      "git_blob": "a39b3a28bb04ae1e3ee474156689a11fc424401f",
+      "mode": "100644",
+      "path": "Foundation.lean",
+      "sha256": "ffcf7d37548afd4e728c3a3c001bf226e1581d3333769b18e44a3d33c46f6195"
+    },
+    {
+      "bytes": 5116,
+      "change": "added",
+      "git_blob": "1bcbb97ad268e06d9f7f9d0c471ea9fbb0978009",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac3a200c32c3996710b72f36f6923e0e/INTEGRATE_R28_FIVE_MODULE_UMBRELLA_EXACT.operational.json",
+      "sha256": "86ceafe03c5bdbd6abd7cf245e071d663ca6f98d7cc97e0b5385fd7a142edf65"
+    },
+    {
+      "bytes": 157976,
+      "change": "modified",
+      "git_blob": "46ae5d5c72c6f9e3cc4c980266594991e7e70103",
+      "mode": "100644",
+      "path": "generated/registry.yaml",
+      "sha256": "b505535a2e7ea1bfc41ee1d56c50a13efe766064d667b7b6eaede19f09ba4ac7"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_LEAN_UMBRELLA_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "55c63af6ee1fbdaba5fc54e904911681cf4ef785289ef1d44b7e69f393f8f1ce",
+      "command_id": "INTEGRATE_R28_FIVE_MODULE_UMBRELLA_EXACT",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 5116,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac3a200c32c3996710b72f36f6923e0e/INTEGRATE_R28_FIVE_MODULE_UMBRELLA_EXACT.operational.json",
+      "receipt_sha256": "86ceafe03c5bdbd6abd7cf245e071d663ca6f98d7cc97e0b5385fd7a142edf65",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 45338,
+      "stdout_sha256": "be89ab0230f5930c5df6a45e2d0c1a0599e67fc92482b4063768fb7e3c658d6e"
+    }
+  ],
+  "object_sha256": "fac5254435e74aed0381db87d3d82336dcfb78918888745b3389cf01389d739e",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "1d0d8380b32bde3385a6a2c8d5d8dea11f7d70d81354203cb21c705bbc6cc4a0"
+  ],
+  "prepublication_commit": "fdf3c6a73f9a11add2f9e6438b3c156d906aa4c2",
+  "prepublication_tree": "113446bcd3f0363723bd63884ed9c5b4bdd18066",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "9c21d885d06e3ced123cc1a958fcab24c144d2a1aeb41edc6fb297e68eaee27c",
+    "role": "producer",
+    "session_id": "20260820T062243Z-codex-retention-builder-v1-4-fe9aae3d"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-ac3a200c32c3996710b72f36f6923e0e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1d0d8380b32bde3385a6a2c8d5d8dea11f7d70d81354203cb21c705bbc6cc4a0"
+}
