@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T20:00:52.499004Z",
+  "branch": "codex/review-42b3fd14-20260820-source",
+  "commit": "b6eac6cdce238345358a0e427fb895c8ab766032",
+  "content_sha256": "fe719bfdd8396a7ce25fe22ba59826f91de20c290f90de1a42eb051a3700aeef",
+  "id": "20260820T200052Z-LM-CORE-RIG-handoff-fe719bfdd839",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A genuinely distinct evidence adjudicator may inspect the reviewed source lineage and publish the sole Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T195203Z-fresh-lm-core-software-referee-2bf57b92",
+    "status": "complete",
+    "summary": "PASS software Review 33dc550b5c7c49f8ec4d59c42584f51698b1830e421cae6dc4da5ce47a82548a published for exact-source Candidate d0bcbe22eb921a1c4370fde4776a50b285ff17f311550688501054a69c50564a. Exact 22,901-byte source and source-plus-receipt topology verified; calibration is fail closed; physical restoration requires decoder injectivity; one conditional capstone only; empirical and formal credit remain external. No Lean/CI rerun and no adjudication performed.",
+    "validation": [
+      "lm-work-object-check PASS; stage decision_pending; merge_state clean; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}
