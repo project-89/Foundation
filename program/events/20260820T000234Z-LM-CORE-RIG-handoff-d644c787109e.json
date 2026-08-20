@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T00:02:34.503405Z",
+  "branch": "codex/protected-innovation-formal-review-20260819",
+  "commit": "da6422b8f07349abb850c2119ecac7fe0f98825f",
+  "content_sha256": "d644c787109e4b667b2340e448c490cf23c80fa2be74031f3a75cf866a8d933d",
+  "id": "20260820T000234Z-LM-CORE-RIG-handoff-d644c787109e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision-maker publishes the bounded formal Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T000028Z-fresh-lm-core-software-referee-e9d30bc6",
+    "status": "complete",
+    "summary": "Independent ProtectedInnovation formal qualification audit PASS; published exactly one Review with no Lean/CI rerun, adjudication, or merge.",
+    "validation": [
+      "Review 48265fe6066a93aeb8e2b8da05ed993a78ad25d5fc5858a5714862c89c9038aa; object-check PASS; projection decision_pending with no blockers."
+    ]
+  },
+  "schema_version": 1
+}
