@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "AUTHORITY_CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Bind the exact clean authority, WorkSpec, Candidate, focused receipt, operational receipt, captured streams, source hashes, and producer custody.",
+      "evidence_sha256": "9756fd5986192071e8a4d3588848ceb6327749cbbe682ff580cdd72b6fdb8e7f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_PREDECESSOR_CREDIT_LAUNDERING",
+      "description": "Require the predecessor runtime receipt to retain its failed outcome, empty stdout, and credit=false status while distinguishing its already-landed import bytes from successful Lean evidence.",
+      "evidence_sha256": "9756fd5986192071e8a4d3588848ceb6327749cbbe682ff580cdd72b6fdb8e7f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COW_BUILD_OR_REGISTRY_FALSE_POSITIVE",
+      "description": "Audit verified clonefile copy-on-write cache identity, the pinned full Foundation build, GenViews 368-to-377 result, and nine exact Rung-0 proven sorry-free nodes.",
+      "evidence_sha256": "9756fd5986192071e8a4d3588848ceb6327749cbbe682ff580cdd72b6fdb8e7f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_DRIFT_SCOPE_ESCAPE_OR_CLAIM_EXPANSION",
+      "description": "Require exact Foundation and source hashes, a registry-plus-focused-receipt Candidate diff, empty stderr, and the explicit scientific and capability claim ceiling.",
+      "evidence_sha256": "9756fd5986192071e8a4d3588848ceb6327749cbbe682ff580cdd72b6fdb8e7f",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_FRONTIER_UMBRELLA_INTEGRATION_CORRECTION_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T011939Z-codex-retention-builder-v1-4-85b5992a"
+  },
+  "object_sha256": "d7e018ca482c73df095550d13bc8fe7f96fc50b15878f9b626a0a1b04138a0e0",
+  "object_type": "review",
+  "prepublication_commit": "51e0362ff4ae5d26069cbca88df02da9b1b02efc",
+  "prepublication_tree": "4991512322162f99690a50b5fae37a604239d54e",
+  "punches": [],
+  "report": {
+    "bytes": 4436,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f/NURSERY_FRONTIER_UMBRELLA_CORRECTED_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "9756fd5986192071e8a4d3588848ceb6327749cbbe682ff580cdd72b6fdb8e7f"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "9756fd5986192071e8a4d3588848ceb6327749cbbe682ff580cdd72b6fdb8e7f",
+    "role": "software_reviewer",
+    "session_id": "20260820T013059Z-fresh-lm-core-software-referee-1416aa4e"
+  },
+  "schema_version": 2,
+  "target_sha256": "3e342df93e3c3cfb292090575379b5de96ba3f797db181b4a501a2faad26e895",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "40b3f812a6308393633d60755407730207c2043eb023aa5ee98547aa118c19f9"
+}
