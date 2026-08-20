@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T19:35:47.669366Z",
+  "branch": "codex/decision-ac7af38d-20260820-scope",
+  "commit": "de93ba4250a8f3b2488e6d9837316e69f5b15288",
+  "content_sha256": "4895f338a6db02ce38036fcc7c9fa215bb1ba47b6e0b49eabd7b5015f3617dfa",
+  "id": "20260820T193547Z-LM-CORE-RIG-handoff-4895f338a6db",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Any CalibratedDeviceLearningBridge source, formal proof, integration, or device conformance requires its own separately registered gate; this Decision grants scope permission only."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T193124Z-fresh-lm-core-evidence-adjudicator-ccc0a3a3",
+    "status": "complete",
+    "summary": "Completed the exact CalibratedDeviceLearningBridge one-path packet-scope adjudication.",
+    "validation": [
+      "Decision 832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0; WorkSpec 85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66; Candidate cddc3434973e53ac3ed2d42b00bb5d1055280a3c378da4d570a92f7af243b863; sole PASS Review 8d4369495fb11abd10f64e058944854a99438eccd7bbde9d123385363af7bac1; external receipt self-digest 5e2fa099272916400cfa84c56e9a25d43b1d723c20479749fa4084ae0b67e105; exact write_scope 71-to-72 append with all other packet fields equal; closure PASS/stage complete; no Lean, CI, or source work."
+    ]
+  },
+  "schema_version": 1
+}
