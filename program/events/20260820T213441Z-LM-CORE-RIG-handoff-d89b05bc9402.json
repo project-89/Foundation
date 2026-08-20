@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T21:34:41.324717Z",
+  "branch": "codex/review-7cfa546f-20260820-umbrella",
+  "commit": "ea36abcd107d2e6f3d650950a8885d13d1e78c49",
+  "content_sha256": "d89b05bc9402f22470f75de807704c66e255e5989eb33f97c284d81e854c5537",
+  "id": "20260820T213441Z-LM-CORE-RIG-handoff-d89b05bc9402",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A genuinely distinct evidence adjudicator may inspect the reviewed corrected-umbrella lineage and publish the sole Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T212543Z-fresh-lm-core-software-referee-efd51944",
+    "status": "complete",
+    "summary": "PASS software Review 1ea5cef304bc3a216f362652e9466c4bf6256deb45f2b8a9b266e6b538575a5c published for corrected umbrella Candidate 3ece50c0a1249a927d162308417fe5d89401bf3862396857ba3b01b55aef841b. Receipt-only topology, exact import/source/412-node poststate, COW 8113 cache, complete 8605-job Foundation build and GenViews, empty stderr, narrow ceiling, and failed predecessor parser scar with explicit no-credit custody verified. No Lean/CI rerun and no adjudication performed.",
+    "validation": [
+      "lm-work-object-check PASS; stage decision_pending; merge_state clean; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}
