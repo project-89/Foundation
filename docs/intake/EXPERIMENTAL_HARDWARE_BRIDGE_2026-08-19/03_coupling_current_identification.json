@@ -1,0 +1,26 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0003", "LMHYP-0017", "LMHYP-0027"],
+  "priority": "P0",
+  "risks": [
+    "Observed phase order or correlated motion does not identify directed coupling or current.",
+    "The value-current proxy must not be equated with nonreciprocal residual power without a separately tested bridge bound."
+  ],
+  "subdomain_id": "sequential_memory",
+  "success_criteria": [
+    "Identify signed directed couplings and currents from frozen perturbation experiments rather than passive correlation alone.",
+    "Predict held-out rotate, damp, disconnect, and redirect interventions including current direction and downstream effect.",
+    "Compare reciprocal, directed, null, and unconstrained alternatives and retain the bridge only if the directed law wins prospectively."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+    "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/coupling_current"
+  ],
+  "summary": "Identify physical directed coupling and current channels through interventions, while preserving the explicit conditional seam between measured value current and harmful residual-power injection.",
+  "title": "Hardware coupling and directed-current identification",
+  "work_kind": "empirical"
+}

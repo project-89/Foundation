@@ -1,0 +1,26 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0001", "LMHYP-0004", "LMHYP-0007"],
+  "priority": "P0",
+  "risks": [
+    "Commanded control is not delivered control; actuator dynamics, latency, clipping, and hysteresis must remain in the error term.",
+    "A one-step fit does not establish the update law under repeated writes or distribution shift."
+  ],
+  "subdomain_id": "agency",
+  "success_criteria": [
+    "Freeze the map from control packets to delivered physical writes and the corresponding formal update approximation.",
+    "Bound one-step and accumulated update error across held-out amplitudes, timings, directions, and repeated-write sequences.",
+    "Show that ablated or permuted controls fail the preregistered directional predictions."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/control_update"
+  ],
+  "summary": "Estimate whether delivered hardware control and write operations approximate the declared formal update map, with actuator error, finite step size, latency, and cumulative drift measured explicitly.",
+  "title": "Hardware control-to-write update approximation",
+  "work_kind": "empirical"
+}

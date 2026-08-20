@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-foundation-intake-referee",
+  "at": "2026-08-20T03:23:46.660136Z",
+  "branch": "codex/hardware-bridge-intake-20260819",
+  "commit": "b8dc59d61c3b786695910a1d651a116ea2ad80d8",
+  "content_sha256": "782611b60a118e6d858c2c3a1e25a93e90b5fb447baa3c5154390663af8108b5",
+  "id": "20260820T032346Z-OPS-INTAKE-handoff-782611b60a11",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260820T032203Z-fresh-foundation-intake-referee-ee02d948",
+    "status": "complete",
+    "summary": "PASS design review recorded for creditless hardware bridge intake",
+    "validation": [
+      "researchctl backlog check valid; foundationctl check --strict PASS; exact eight-lane traceability and hypothesis digests audited"
+    ]
+  },
+  "schema_version": 1
+}

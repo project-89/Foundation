@@ -1,0 +1,37 @@
+{
+  "actor": "fresh-foundation-intake-adjudicator",
+  "at": "2026-08-20T03:29:40.000000Z",
+  "branch": "codex/hardware-bridge-intake-20260819",
+  "commit": "978df6ee157215ff0d872851616aa138e75a59d5",
+  "content_sha256": "d7d49c3df5f877703d09a660e79aea982c6e383938e6c9e6d9a29def677344b7",
+  "id": "20260820T032940Z-OPS-INTAKE-decision-d7d49c3df5f8",
+  "kind": "decision",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "credit": false,
+    "decision": "adopt_creditless_research_backlog_intake",
+    "decision_record": "docs/intake/EXPERIMENTAL_HARDWARE_BRIDGE_2026-08-19/ADOPTION_DECISION.json",
+    "decision_record_sha256": "ea7cb7989ce4f127bf64229413054f98db7fe6faf211f430a10eb517862f5f36",
+    "execution_authorized": false,
+    "outcome": "adopted_creditless_for_scoping",
+    "proposal_ids": [
+      "RSCH-33b31c49a03c7949c657",
+      "RSCH-3dd4ecb850523c889bc8",
+      "RSCH-5c0001e27698fd60b64f",
+      "RSCH-9680c0deb51e53d9cafc",
+      "RSCH-9942a6758e56c60ff598",
+      "RSCH-9f721c268ef95b53b61d",
+      "RSCH-b1e9df3f3e8c84968e71",
+      "RSCH-b33a9162b031847155f1",
+      "RSCH-bec40e883785b115f52a"
+    ],
+    "review_event_content_sha256": "4f210d6c90d2c1b7819c1a4fb3c5bbc9cf59c2446db0c8e4fa0e0d6c0165a925",
+    "review_event_id": "20260820T032341Z-OPS-INTAKE-referee-4f210d6c90d2",
+    "role": "adjudicator",
+    "session": "20260820T032933Z-fresh-foundation-intake-adjudicator-4a289b61",
+    "source_authority_preimage": "8b46993fec925e832cddf303dacf4e641c8bac42",
+    "source_commit": "7686ac42c970af7137d8704fa317fa456bffde51",
+    "summary": "Adopt one parent and eight measurement-conditional hardware bridge lanes into queued scoping only; preserve falsifiable gates and deny theorem, device-law, topology, nominal-energy, Nursery-capability, and architecture-rung credit."
+  },
+  "schema_version": 1
+}
