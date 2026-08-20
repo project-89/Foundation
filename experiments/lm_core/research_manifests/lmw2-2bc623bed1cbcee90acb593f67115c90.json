@@ -1,0 +1,67 @@
+{
+  "claim": {
+    "claim_id": "physical-nursery-growth-source-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope appends exactly eight absent Physical Nursery growth source paths, in the declared order. This precursor grants no source, theorem, Lean, build, test, CI, physical-applicability, device-refinement, energy-accounting, transaction-safety, Nursery-capability, continual-learning, coherence, thermodynamic, empirical, integration, or architecture-rung credit. Any later implementation must keep rank-to-physical-rho, ideal-to-device update, observation, energy, restoration, and rollback bridges explicit and separately discharged."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert len(raw)==7595 and hashlib.sha256(raw).hexdigest()=='1e7c8d4d9cb77a54a744f8504551c3093ee840ac95224a644af3e83cb5c2f587';d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;add=['Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean','Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean','Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean','Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean','Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean','Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean','Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean','Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean'];before_scope=list(d['write_scope']);before_other={k:v for k,v in d.items() if k!='write_scope'};assert all(before_scope.count(x)==0 for x in add);d['write_scope']=before_scope+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();t=p.with_name(p.name+'.physical-nursery-growth-scope.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);post=p.read_bytes();z=json.loads(post);assert {k:v for k,v in z.items() if k!='write_scope'}==before_other;assert z['write_scope']==before_scope+add;assert all(z['write_scope'].count(x)==1 for x in add);assert (json.dumps(z,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==post;print('PHYSICAL_NURSERY_GROWTH_SCOPE_OK: exactly eight ordered paths; scope only; no source, Lean, CI, scientific, physical, or capability credit; sha256='+hashlib.sha256(post).hexdigest())"
+    ],
+    "command_id": "AMEND_PHYSICAL_NURSERY_GROWTH_SOURCE_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_SCOPE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "4aff74fabccaaa72f1212552d0895056535ffcb3f681471d25905a70980a3bcb",
+      "hypothesis_id": "LMHYP-0019",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "PHYSICAL_NURSERY_GROWTH_SCOPE_V1",
+  "question": "Can LM-CORE-RIG append exactly the eight declared Physical Nursery growth source paths, in order, while granting no source, Lean, CI, scientific, physical-device, capability, integration, or architecture-rung credit?",
+  "question_key": "CONTROL:LM_CORE_RIG:PHYSICAL_NURSERY_GROWTH_SOURCE_SCOPE:V1",
+  "read_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "experiments/lm_core/hypotheses/LMHYP-0019.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_cutover.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-physical-nursery-growth",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}
