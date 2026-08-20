@@ -1,0 +1,71 @@
+{
+  "claim": {
+    "claim_id": "r28-five-module-umbrella-integration",
+    "max_rung": 0,
+    "statement": "Import exactly once into Foundation, in dependency order, TopOneMarginStability, TransitiveTriadResidualAlgebra, AttentionResidualJacobianBridge, SelectionFlowCommutation, and CandidateIndependentBypassObstruction at their exact formally qualified hashes. A pinned full Foundation build and GenViews refresh must advance the registry exactly from 380 to 394 nodes and expose exactly fourteen unique Rung-0 proven sorry-free declarations. Credit is limited to visibility of conditional Rung-0 algebra/stability theorems under supplied margins, currents, phases, operators, receipts, and intertwining hypotheses. R28 remains evidence/input only. No threshold may be selected from R27/R28. No empirical theorem, R27 rescue, replacement selection, trained-transformer identification, causal efficacy, Nursery capability, universal bypass claim, or architecture-rung credit is granted."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation.lean':('73f224ad26b48d09451a0cb2d79161948c09d29dfac819d5d69f1ef8afb7cdf8',4955),'generated/registry.yaml':('2c98fe1620c34bc7682e47910afdad190bc9dcbe6feda0a80eb89a05c6909cea',153674),'Foundation/Rung0_Substrate/TopOneMarginStability.lean':('8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728',5208),'Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean':('e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f',4553),'Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean':('756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a',5217),'Foundation/Rung0_Substrate/SelectionFlowCommutation.lean':('f12876de5ddc38e8f38dc68fd60b6ec971f1ba3a5306eacbde386a528f10269d',4822),'Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean':('85ea4a713a6a62adfd6ef65f72c82af4e16fa9e1505e4ceca634bbf09d9f7cec',3601)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());p=P('Foundation.lean');s=p.read_text();nl=chr(10);anchor='import Foundation.Rung0_Substrate.GeneralizedDirectedLoheField'+nl;add=''.join('import Foundation.Rung0_Substrate.'+x+nl for x in ['TopOneMarginStability','TransitiveTriadResidualAlgebra','AttentionResidualJacobianBridge','SelectionFlowCommutation','CandidateIndependentBypassObstruction']);assert s.count(anchor)==1 and all(('import Foundation.Rung0_Substrate.'+x) not in s for x in ['TopOneMarginStability','TransitiveTriadResidualAlgebra','AttentionResidualJacobianBridge','SelectionFlowCommutation','CandidateIndependentBypassObstruction']);t=p.with_name(p.name+'.r28-umbrella.tmp');t.write_text(s.replace(anchor,anchor+add));os.replace(t,p);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E);r=P('generated/registry.yaml').read_text();assert 'node_count: 394'+nl in r;D=['topOne_stable_of_winnerMargin','topOneSelector_invariant','marginAuthorizedTopOne_abstains','transitiveTriadResidualPower_closedForm','transitiveTriadResidualPower_commonRotation','transitiveTriad_armDifference_decomposition','attentionResidualJacobianWrite_eq_directedMatrixCoupling','tangentialAttentionResidualJacobianWrite_eq_generalizedDirectedLoheField','attentionResidualJacobianWrite_commonIsometry','channelMargin_preserves_residualSign','pairedTopOneSelector_invariant','selectionFlow_commutes_of_winnerMargins','candidateIndependentBypass_strictTopOne_iff','candidateIndependentBypass_selector_obstruction'];B=['  - decl: Foundation.Rung0.'+x+nl for x in D];assert all(r.count(x)==1 for x in B);assert all('    rung: 0'+nl+'    kind: proven'+nl in r[r.index(x):r.find('  - decl:',r.index(x)+1) if r.find('  - decl:',r.index(x)+1)>=0 else len(r)] and '    sorry: false'+nl in r[r.index(x):r.find('  - decl:',r.index(x)+1) if r.find('  - decl:',r.index(x)+1)>=0 else len(r)] for x in B);g=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in g.splitlines()}=={'Foundation.lean','generated/registry.yaml'};print('R28_UMBRELLA_OK: five imports; registry 380->394; fourteen unique proven Rung-0 nodes; no threshold selected')"
+    ],
+    "command_id": "INTEGRATE_R28_FIVE_MODULE_UMBRELLA_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "6b56689e4bc1ff68edfe2e39c1db9dbae87cbfe5d2741b92b80f74a9490003bf",
+      "work_id": "lmw2-26b796298031634dde0fbd4d287ba800",
+      "work_spec_sha256": "1a3041f6ff78c1406e65ed7a84330014a84661856b58e005839e313238a597b6"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_LEAN_UMBRELLA_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+      "hypothesis_id": "LMHYP-0027",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "08c852dc9fe5c66aaa99605e1a6183d6d15faf24bb1cb3264f0d31673b7c6715",
+      "hypothesis_id": "LMHYP-0025",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "R28_FORMAL_DECISION_AND_EXACT_SOURCE_HASHES",
+  "question": "Can the five formally qualified R28-derived modules be imported once into Foundation and expose exactly fourteen proven Rung-0 registry nodes?",
+  "question_key": "FORMAL:R28_FIVE_MODULE_UMBRELLA:IMPORT_REGISTRY:V1",
+  "read_paths": [
+    "Foundation.lean",
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+    "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+    "Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean",
+    "Foundation/Rung0_Substrate/SelectionFlowCommutation.lean",
+    "Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean",
+    "Tools/GenViews.lean",
+    "generated/registry.yaml",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-26b796298031634dde0fbd4d287ba800/work_spec/1a3041f6ff78c1406e65ed7a84330014a84661856b58e005839e313238a597b6.json",
+    "program/living_mind/work_objects/lmw2-26b796298031634dde0fbd4d287ba800/decision/6b56689e4bc1ff68edfe2e39c1db9dbae87cbfe5d2741b92b80f74a9490003bf.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-r28-five-module-umbrella",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation.lean",
+    "generated/registry.yaml",
+    "experiments/lm_core/formalization/lmformal_r28_lean_umbrella_001"
+  ]
+}
