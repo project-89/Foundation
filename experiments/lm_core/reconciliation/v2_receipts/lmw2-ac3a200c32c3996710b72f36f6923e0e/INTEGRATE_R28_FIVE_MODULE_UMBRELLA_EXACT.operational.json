@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation.lean':('73f224ad26b48d09451a0cb2d79161948c09d29dfac819d5d69f1ef8afb7cdf8',4955),'generated/registry.yaml':('2c98fe1620c34bc7682e47910afdad190bc9dcbe6feda0a80eb89a05c6909cea',153674),'Foundation/Rung0_Substrate/TopOneMarginStability.lean':('8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728',5208),'Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean':('e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f',4553),'Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean':('756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a',5217),'Foundation/Rung0_Substrate/SelectionFlowCommutation.lean':('f12876de5ddc38e8f38dc68fd60b6ec971f1ba3a5306eacbde386a528f10269d',4822),'Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean':('85ea4a713a6a62adfd6ef65f72c82af4e16fa9e1505e4ceca634bbf09d9f7cec',3601)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());p=P('Foundation.lean');s=p.read_text();nl=chr(10);anchor='import Foundation.Rung0_Substrate.GeneralizedDirectedLoheField'+nl;add=''.join('import Foundation.Rung0_Substrate.'+x+nl for x in ['TopOneMarginStability','TransitiveTriadResidualAlgebra','AttentionResidualJacobianBridge','SelectionFlowCommutation','CandidateIndependentBypassObstruction']);assert s.count(anchor)==1 and all(('import Foundation.Rung0_Substrate.'+x) not in s for x in ['TopOneMarginStability','TransitiveTriadResidualAlgebra','AttentionResidualJacobianBridge','SelectionFlowCommutation','CandidateIndependentBypassObstruction']);t=p.with_name(p.name+'.r28-umbrella.tmp');t.write_text(s.replace(anchor,anchor+add));os.replace(t,p);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E);r=P('generated/registry.yaml').read_text();assert 'node_count: 394'+nl in r;D=['topOne_stable_of_winnerMargin','topOneSelector_invariant','marginAuthorizedTopOne_abstains','transitiveTriadResidualPower_closedForm','transitiveTriadResidualPower_commonRotation','transitiveTriad_armDifference_decomposition','attentionResidualJacobianWrite_eq_directedMatrixCoupling','tangentialAttentionResidualJacobianWrite_eq_generalizedDirectedLoheField','attentionResidualJacobianWrite_commonIsometry','channelMargin_preserves_residualSign','pairedTopOneSelector_invariant','selectionFlow_commutes_of_winnerMargins','candidateIndependentBypass_strictTopOne_iff','candidateIndependentBypass_selector_obstruction'];B=['  - decl: Foundation.Rung0.'+x+nl for x in D];assert all(r.count(x)==1 for x in B);assert all('    rung: 0'+nl+'    kind: proven'+nl in r[r.index(x):r.find('  - decl:',r.index(x)+1) if r.find('  - decl:',r.index(x)+1)>=0 else len(r)] and '    sorry: false'+nl in r[r.index(x):r.find('  - decl:',r.index(x)+1) if r.find('  - decl:',r.index(x)+1)>=0 else len(r)] for x in B);g=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in g.splitlines()}=={'Foundation.lean','generated/registry.yaml'};print('R28_UMBRELLA_OK: five imports; registry 380->394; fourteen unique proven Rung-0 nodes; no threshold selected')"
+  ],
+  "authority_commit": "19df32a262026528de71cf04e59ae9d7314f368c",
+  "authority_tree": "ad368a9800c4c60d726ae6d0dd1a53ae8f62f122",
+  "command_id": "INTEGRATE_R28_FIVE_MODULE_UMBRELLA_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "9c21d885d06e3ced123cc1a958fcab24c144d2a1aeb41edc6fb297e68eaee27c",
+    "role": "producer",
+    "session_id": "20260820T062243Z-codex-retention-builder-v1-4-fe9aae3d"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 45338,
+    "sha256": "be89ab0230f5930c5df6a45e2d0c1a0599e67fc92482b4063768fb7e3c658d6e"
+  },
+  "work_id": "lmw2-ac3a200c32c3996710b72f36f6923e0e",
+  "work_spec_sha256": "1d0d8380b32bde3385a6a2c8d5d8dea11f7d70d81354203cb21c705bbc6cc4a0"
+}
