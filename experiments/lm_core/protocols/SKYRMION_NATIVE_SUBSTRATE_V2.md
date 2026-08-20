@@ -3,8 +3,9 @@
 ## Progressive build, experiment, and evidence specification
 
 **Status:** registered engineering draft  
-**Work:** `lmw2-761921bbeb211b25b795116fde1ca2d7`  
-**WorkSpec:** `7adb46b12203b1b70c90c95e1b05d783948cfd38858cccd1469652bda36bff94`  
+**Work:** `lmw2-9e3cd2260b08b46da0ef490243fb7a08`
+
+**WorkSpec:** `3ff3fe6cb594d3cc10423980e9361c71489dd03600a804403174fca7cad1b7d1`
 **Claim ceiling:** documentation and planning only; this document is not evidence that a device works  
 **Target:** an honest path from simulation and visible magnetic-domain surrogates to a measured skyrmion reservoir and, only after that, experimentally programmable in-situ learning
 
