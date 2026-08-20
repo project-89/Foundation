@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T08:34:46.603015Z",
+  "branch": "codex/review-cd1387d0-20260820-source",
+  "commit": "6ebb61cb80672239183ec407a8e6fd33086f166c",
+  "content_sha256": "30819d5e0c7a2a5c274df74b85a720d1cd9e49f098e205533b953b7c9ce7c370",
+  "id": "20260820T083446Z-LM-CORE-RIG-handoff-30819d5e0c7a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct decision maker adjudicates Review 431701c83f090974ce4f0d37e066627a49ad06dd12392e5977228519fa1ec201."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T083036Z-fresh-lm-core-software-referee-c43dbe29",
+    "status": "complete",
+    "summary": "PASS software Review 431701c83f090974ce4f0d37e066627a49ad06dd12392e5977228519fa1ec201 published and object-check validated for the exact two-source universal coherence bundle; hostile controls, restricted PAS capstone, boundaries, NodeMeta honesty, and no-escape source inspection passed. No Lean/CI.",
+    "validation": [
+      "exact source/receipt seals PASS; foundationctl lm-work-object-check PASS; no Lean/CI"
+    ]
+  },
+  "schema_version": 1
+}
