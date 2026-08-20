@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "RECEIPT_OR_OUTPUT_SUBSTITUTION",
+      "description": "Recompute the authoritative supervisor receipt digest and bind the exact focused receipt, stdout, stderr, exit status, and custody lifecycle.",
+      "evidence_sha256": "41a7df77c5c922adb8b9522f1aeda7e89db6101c1c44e7c511ae29d3862ba46c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_OR_DEPENDENCY_SUBSTITUTION",
+      "description": "Require the exact two source byte seals and the completed source-bundle Decision dependency.",
+      "evidence_sha256": "41a7df77c5c922adb8b9522f1aeda7e89db6101c1c44e7c511ae29d3862ba46c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_OR_TOOLCHAIN_DRIFT",
+      "description": "Require verified clonefile copy-on-write cache identity, pinned Lean and Mathlib identities, and clean supervised execution.",
+      "evidence_sha256": "41a7df77c5c922adb8b9522f1aeda7e89db6101c1c44e7c511ae29d3862ba46c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TARGET_OR_SCOPE_WIDENING",
+      "description": "Bind qualification to the exact two requested module targets and reject full-project, CI, registry, import, or integration credit.",
+      "evidence_sha256": "41a7df77c5c922adb8b9522f1aeda7e89db6101c1c44e7c511ae29d3862ba46c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ELABORATION_TO_KERNEL_OR_FULL_PROJECT_PROMOTION",
+      "description": "Treat the focused successful Lake build as exact module qualification only, without promoting it to broader kernel, project, or CI closure.",
+      "evidence_sha256": "41a7df77c5c922adb8b9522f1aeda7e89db6101c1c44e7c511ae29d3862ba46c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONDITIONAL_TO_UNIVERSAL_PHYSICS_OR_CAPABILITY_PROMOTION",
+      "description": "Preserve explicit premises and hostile controls; reject unconditional ascent, thermodynamic, deployed-PAS, NPD, empirical, capability, or architecture claims.",
+      "evidence_sha256": "41a7df77c5c922adb8b9522f1aeda7e89db6101c1c44e7c511ae29d3862ba46c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_UNIVERSAL_COHERENCE_TWO_MODULE_QUALIFICATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T085645Z-codex-retention-builder-v1-4-8a7c656d"
+  },
+  "object_sha256": "3e0fa5d647082a683f38f3ef4ceea965bd7654f53aca2ecf7e7b2ff352585fda",
+  "object_type": "review",
+  "prepublication_commit": "3bf37f66edb6a0a975daeb31be627f576ad3fcab",
+  "prepublication_tree": "c39f1d104fbc4c1cc06c812052ad413f4f8ab81d",
+  "punches": [],
+  "report": {
+    "bytes": 7572,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a0b6ff15810b26c7ee867c9311d05836/UNIVERSAL_COHERENCE_TWO_MODULE_FORMAL_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "41a7df77c5c922adb8b9522f1aeda7e89db6101c1c44e7c511ae29d3862ba46c"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "41a7df77c5c922adb8b9522f1aeda7e89db6101c1c44e7c511ae29d3862ba46c",
+    "role": "software_reviewer",
+    "session_id": "20260820T090149Z-fresh-lm-core-software-referee-7ee8d184"
+  },
+  "schema_version": 2,
+  "target_sha256": "4bcb3b5b008bf84776f067ce37ef6cea2727d3ac29e0080ebc1bd66116febdbd",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-a0b6ff15810b26c7ee867c9311d05836",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "23247449d0b5499d31c794c5a27bfd52424a2e336f367711ea0eca775464c5cc"
+}
