@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PACKET_PREIMAGE_OR_COLLATERAL_MUTATION",
+      "description": "Bind the exact byte preimage and reject any packet mutation outside the authorized write-scope append.",
+      "evidence_sha256": "d024adaa555b534deddb2a557cb44c17c22b9e4e4204868dd4f1106c3b3d0754",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PATH_COUNT_ORDER_OR_DUPLICATION",
+      "description": "Require exactly five named source paths appended once each and in WorkSpec order.",
+      "evidence_sha256": "d024adaa555b534deddb2a557cb44c17c22b9e4e4204868dd4f1106c3b3d0754",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_CANDIDATE_SUBSTITUTION",
+      "description": "Recompute the Candidate and runtime receipt self-digests and bind the command, environment, inventory, and clean-parent seal.",
+      "evidence_sha256": "d024adaa555b534deddb2a557cb44c17c22b9e4e4204868dd4f1106c3b3d0754",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EMPIRICAL_HASH_TO_THRESHOLD_PROMOTION",
+      "description": "Keep all R28 hashes evidence-only and enforce the explicit prohibition on selecting a threshold from R27 or R28 outcomes.",
+      "evidence_sha256": "d024adaa555b534deddb2a557cb44c17c22b9e4e4204868dd4f1106c3b3d0754",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_LEAN_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T050506Z-codex-retention-builder-v1-4-8fad084e"
+  },
+  "object_sha256": "c679b0395fd91a9822e9165459a39f894bfad3175381dedce678040085c7a8c0",
+  "object_type": "review",
+  "prepublication_commit": "c33f6f918172952d9467f6f7474891232007e4f2",
+  "prepublication_tree": "47269fa6171abac4da6fe18acb62e43a60658941",
+  "punches": [],
+  "report": {
+    "bytes": 3352,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-79b98fddfb0a462a9de3f3e226412806/R28_LEAN_SOURCE_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "d024adaa555b534deddb2a557cb44c17c22b9e4e4204868dd4f1106c3b3d0754"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "d024adaa555b534deddb2a557cb44c17c22b9e4e4204868dd4f1106c3b3d0754",
+    "role": "software_reviewer",
+    "session_id": "20260820T050804Z-fresh-lm-core-software-referee-f648b275"
+  },
+  "schema_version": 2,
+  "target_sha256": "0d199ec6d9efe7e7326007bf7ab6fa5c6dd566f8d4aacd1fa488224c12128b7d",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-79b98fddfb0a462a9de3f3e226412806",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "660b1ef54eac97922f4e0f61c92916036011e85c2df3b25f204dae93093c7d84"
+}
