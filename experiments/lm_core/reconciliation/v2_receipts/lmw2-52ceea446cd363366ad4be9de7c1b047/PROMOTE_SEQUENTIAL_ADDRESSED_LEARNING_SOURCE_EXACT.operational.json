@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import base64,hashlib,os,pathlib,sys,zlib;X=sys.argv[1]+sys.argv[2];b=zlib.decompress(base64.b85decode(X));assert len(b)==13478 and hashlib.sha256(b).hexdigest()=='558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71';p=pathlib.Path('Foundation/Rung0_Substrate/SequentialAddressedLearning.lean');assert not p.exists();t=p.with_name(p.name+'.sealed.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(b);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);assert len(p.read_bytes())==13478 and hashlib.sha256(p.read_bytes()).hexdigest()=='558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71'",
+    "c-qYy+in}j^?ko$n!Jz-DJyxT;R2-0Bm!(nm1qNnq0*z>A$O4FE<HPIg-!w(MNv4fMbWncMPK>}L0<a-{s?_Z&p9)*J4<rOm6Wtq0-4;MIrrO~IeOF&E{b%{j#wTluEUt!zW*!B#hXH;TJnVPC{iNNMZ^-pRVrcajnr{gXqGAXcb=s@=`X}0Q!6GE&kH3EgJ2TNoXun+SePxASuS#>W5E)hMgS^HML*YK$s&<x&Qt;G5Gt*isqCFd*-~X%gjz&>nWouWu4R_8;rYoSV<$R*w{Hoi60k$2QVRg4g<8PpT+5Knc&PJ15FA(}#WLa=wg8lha26Ku2uNHM06=^Tdy>^-*i!&RLt@ExHe(~kXMlqZfjW^3g(M8wO>Fp73h2d^BZR;mS$P<X2ss3b72_6tnyH1s50oxsvSP3sSL95<?^U@iVw$VD&>++k&3KY$OcyH60YRFj?}W-KQ87<cGSwMkBc@m?Zu*GJQ3(sKS1gRPEJun_?sG2FK*wCONWPVk)mT`-hExM}JVK=lr80$k@ui1Oq(aSCpqw#LUy<ZCDzN|rc~GQb%+tAuVC@88AP2sR;|$bC@=UeL5|(Se0-1cfOk^na09oP*0$uehB=8B04CToIk`Atg(HlxHR#`De(*le1@E{eb00U3SwBK5O0UhY9A~FarkI&A>tP^D*Z(t)UU_-I&0{O>aJUy!(_~0}K9}#F}Wm2ygR{*<M0v9FcU_wQrb9@z8TQSN?WD3Lsn{#okc#rUM<Pl5|{zpAVGAC<U^?>C9IR_bo9fRDIh@{3%GG74^#ONH99Dx0E6f10-i!>BHc8$z{j8OGCZb>a_CCI>2ZDi$qpocFKj!3gK&k`BY`yQg<!D*p#)P2a8{8}Q{=&Rt#T!BLt3BW}OS6cIo5h-8`zG9#`uCAq4T%l7WC|vL`2net@@brfc#6YDvxKZ*LzJhA5i(ID=tyq|FNpBZC5-b)NllqSW386@7_MGcDk=O3)mna1SdiY#uzU487$fN0Hah(HQS{$B{oQ5tmKC|L!vGd$9e^PStf&x<zq<kUrB@e~M{vcZd|LbH1xs}~Hm+D65!T`#H;4R3GUxN>Q_mU0RWVI9rKd@J)ATSXD(Z>+(z5+X5vX@uv6%Zm6kQEi7z9jUwfBHMT34%xcK6~0ScJ?r8r6!0+ayAnbG{~;V8LX2WGSC7jGJ|MPr4~YBsGnMR(`+`aPz4NrIv;-u*(zioe~Q>D0>*&OF6$VF4H-Up3E$%oKS|_@IKekh*in}a2+B634rHg{C84!=x(JRSHNv9hon43wtf&jb4W2+S1$Z$;AQneqjdpMmq`h3kn7U!FAowLyT13*iq8BD|0P`g*h}4l~+9P#BiWpNAzX!|BkStFgtwlP^l4$FOl9xLAX_;0%<xgD(sZ#~0fZHpd-Ea@P?X|Lx-HM7|lU<)GKn2!;?3&CJ>@z?|;AbT(9fWxBP*dnah4|0?PEe!0Mnl+0Lu>sQ8p6N`l`OqyEC2<RLl}lo1=-`(HgLFvUyH;9xUcKw#(?RY%#U|e6L8F{g;)=7HmE^y1<4GPv<+VSqg;yhU#W4}>f+w6DD^q~*J*fj#5zYVBz_M6v)dp4u}eX;qZvybma}n8xzn^*Y?o_qt5$oE?`5Vgj8XU4#ql%wjW{&ni$guMvYF=KU~-f7mod);)YKX?{^;=FfW6qP#Aj0F+Eouwf%nXEUdv7+tHr8R4~DM7-%_&g(AgABVoHQfX}`%v)*}ir#9t$ueT+#At!a#`7|o6t4;90Da<bcp5avJkmyOn!jm$4^*>JQK)X2|viO}ZAGDIad=-bg;akRE~w0HB!VL<|Dx3BdQjOElJy#4SmYokr8N9F2KX@ybg-(~C{4Y!JGc*o>9MAEUc)e4Fs3fuqw>8^3xa#TsC(^~9Zk8<G2r)`Y@G!bKrQ?H2LgvgA|8Ak35X=Hi1GY7_mgFry#w^5zCvh_<k@?6?OlV7!d{F(WM>r)ZJK?B~5->{EAqg3u!%MLNxcqjX+wNY`NWBXwNwm*aL4o3<(kMYo*L5SEm&{N2ONRAzjLKEqcm@x`!<=No40&V;j^T+`BV7Gt%ix)DgXB2k_?3siZ=a!k@0N{J}>Z)f2{^Ymj13k9Pu)zS&mAYEvvOp76l-Mi{xU)*t4O({u+t*!-i5PRwx>n*<^Me`-DYiBk9dy|1@*HTXdhIn;B!u;{<6vTTJwP{c<GbdJ66-=N?jm?NKhU}}uSsKLiVeIaOQnv=Q;5j{>x>Zw7qziW7_f~cw",
+    ";z5iW#xi*Ehu(cDX^rC=;>Cv#5L<kyJZbm!{n)RbB7D2GDROlH!e}mu?55v`401`0fO}sS!XH}G*>lC=qtw9(qhr*n2ak^H8DL!ak@27&1}l73hekJv3`Rh@J&^^lfR?H%SV(tpkRD+Rl`LjG-$=V+lI<nmX|?LyB)NOLwGqwHqi_hRY^g+x;5mOLTc%&=1GmJt7SIF8wci6am5Pi>UF$M;}ojaDMYVB5J2o9*aU3>Qrc^>xn3oU_+f#<2;Zq=Yl>=-ZCOinP0}PKn3!eymrgn$0jN4rm@?hc(uJasVpSPGy$Xho4mWX@co`#j#_^5cMDZP&nwQi?7XbD#cH0EUPFWV3K5PiF5%o;%Vh$owx;mlQK5@G^>AKDTgZRk(um}LrJv>+c@Znd8gllHt0$<%^9vIyyxImV(fx(73b6D93aw_C_DN>6S<eMlBI%mda=l3kuTqbrKlyNyW6AjqX`ma}01CQ3ONwb#KT|wI<!>e+o^F|qakJv-K-Q$Ib33(FM;QP9+y)ekz=)SX740Si)u-#_SlA4FsNL%35$f?J7|EIMI*OhsX!fErz6E#JHnt}bg0`eLfYqo?x)AG2u;nFn#R2Z~52nCyB_YRP`NM=*<W=egL{7sLfaY*0bX_kt0O}GY1a93Y+p14<@6c%dIG*6u8*|K~+k5Mkb$R=vp4|$dE?9G@-Wfl(|ckY^Mc#`}VQcY~HQ3nwG-aA%$4f(}SOeWX(o3@q5zhwH^k$|wmv`>Tm&byJ#*Il$uPl>M-mLtua+1HQe<xP_-oGRQq&g}q2!^a1m*}uYjK{`9S)*Tc{p-AeN)9!ZLTu!?i-`yAF4X5|z<^^5FEK<{8!A7n?$Z;WRy+GGVrGG%du;0DuZ##Gy5MB0&-M;_Z7HUYfW)Uo4e_&r2Nm(l06)VnMM5SO{VQS6=)EmdLm1Z+ilpws!W#nJZnvstCNa_9(dTHddY`P>R-hDU*)n1)#?6baM+Z1E+u1My~1nh4?@|f)rWE$Zx$Mz|e8zt8+0U9})8hUESnO35s3-elcxj9&Ft)kltnXYlW?#qszfnD*Lxy?UlZNO#N^KNb$$y>irur~=&G{vT!3E6&*UK9zvxw5xKd7Rz&hwa@IZm`{&CtG!x$h~FDn&!Pa!UIOZ+qEytaORoXf`4Pv^VYEnn>S2U0FVfJpJ7(6W6L4m)$Z)odyUgB@OT=q-4dp5&{1ovuJ~yT1ErE(&aB_c)2PXyo$84;+;3_<F-47G^92rfig|37&_UsY_GVSWUuHKBJUk{Et%dKDL9cZz`o)8-HRcvXBA6bIp-s_yO~$|d<9n#@L0SX>r)})D;jz20k#Bu37=nemJ3zcgT%SuDma$x7p$pY9PK%j~LGl*kZ2rg*O#sT=IT$S8)|=k#QsrIZ|EoWB_7=eR^s%NAxT*PEH4Pf>34dv4-?;f(uflgkbL&CXA$q41J=~2vs>++aJH~R>gux*2Lse~3BImkL)`r~BgsGFTw%j_NiSXtUFLu`QSC8R1Yb^7?jbk>CVlqG)Q(F~q(10J}gOUx$eQDURwG)<aG2Gc3gY|31M&G=TQ?55XUFvFQzje>Cn4j2}&U*KoW{u|x{N2O)HhR{~(p>#+J1#!z|Au|~>8I?Nr;((3GtDAF)6Xi(&G@+;MaN38N0XgmE@^<0<U#|kr0oFDBDj6pewGk4a0)wcgwmWgzJn7@n4lbAzitnv#}v-Z!>*$q`$ncT_;yHR>8S~uTIz(<^U2x8<m<Dq&Q6EV*xBi`lhZMKasG5T8DFyFv**uWOvVH6F4|11(-ET0usWOJ?5&-cU2RTWK4vt(JSc~c-E=Vl!-e&+`EoQLhw^h$!6$~FC0~N~AwS-q2Vl&kZ*Xph^w=;Mdk9{ge!_n671pYkv0GWKK-@)9U!I(vOvdbT{JR(9)5!_wYxwl(#rX1)U5t;<UXCw*Kd3H&szHMKg#X%jf4)B0kJsN(+4#ZfbGj3<8n<KSTke3&wRzLE&!(OoRgcO6bsAB#)8dMW#ZoF68YOC(7Cb3OtTt3WGyIsMDlDKZ<5+L?%bBd)jX0a3a<Ij^zFSsBI~Cp%#$7aie0F*{xp;9rIe9r|=ND&_@$qE*)beS(bl^3T{9@2{OiFw3^<Jeu`^Ozn!{TT=x@W&CA9d#69-7)yH2nR9%uAPd)oQ78e|o-1-BdqD2AYod$wq^Nhzf>T=?>Oy&hAs8i&<7g8`fa{rboJ>xWVfQm;Gy=#<_PW015@cV|ac-21D(~_4)Vz0QT=(Fa"
+  ],
+  "authority_commit": "8e8f59caff2b40eb41cc714d0724e46e98ff6ca5",
+  "authority_tree": "5830148d83d753d61c6c943d1c386fe32f20d9ef",
+  "command_id": "PROMOTE_SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "55fd96654dd1cfe4a834b4dbf7b667dab81d1c0252d51d95dfbbb84447418a07",
+    "role": "producer",
+    "session_id": "20260820T002456Z-codex-retention-builder-v1-4-6584ad88"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-52ceea446cd363366ad4be9de7c1b047",
+  "work_spec_sha256": "28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626"
+}
