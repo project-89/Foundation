@@ -1,0 +1,114 @@
+{
+  "candidate_commit": "977cbcf4c78fcd143c3b4d7f9e91b2b0ac48dc99",
+  "candidate_tree": "d1f221e5c933f4a7fec0a1772ea7782af599e782",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+    "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e/PROMOTE_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_EXACT.operational.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "d7b85c2c27ccc4391c77b95f9d661da599b984c2",
+    "candidate_parent_tree": "be294f324fed4a66b559d2dde90cb3e29d6bb3e4",
+    "is_clean": true,
+    "main_commit": "d7b85c2c27ccc4391c77b95f9d661da599b984c2",
+    "main_tree": "be294f324fed4a66b559d2dde90cb3e29d6bb3e4",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 30591,
+      "change": "added",
+      "git_blob": "aa0357a8bfc5d7f16c6d3990b177b9cd141f43ab",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+      "sha256": "d3f6ad0764bf9936b6f28749a3774836ca5756bd6f19c917320f763aaa239edc"
+    },
+    {
+      "bytes": 15357,
+      "change": "added",
+      "git_blob": "e546e1062db0f501de86dac4f6c6b05363325c85",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+      "sha256": "30622314b4b75f6c2ac54594a70c05d5f5bbc10bcecefac640e05b58f121b216"
+    },
+    {
+      "bytes": 60592,
+      "change": "added",
+      "git_blob": "045a6eb4b6006d18cd64082e58ca060bf4e603fb",
+      "mode": "100644",
+      "path": "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "sha256": "53a4f73c3dc5acbdd248be981d0ac9ec8274e0771c72cac4da8209f1fcbc4d7e"
+    },
+    {
+      "bytes": 16231,
+      "change": "added",
+      "git_blob": "27c6fa527e9ba37321315e99003a2a6a14c90c93",
+      "mode": "100644",
+      "path": "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "sha256": "dbd1fd540b82713f59fc0a3b49ebb4017364ab7cc54240838faaa0d2710a15ae"
+    },
+    {
+      "bytes": 10524425,
+      "change": "added",
+      "git_blob": "9e14ae3d54f73e849bbfab0dd9a7c58b8b55fbcd",
+      "mode": "100644",
+      "path": "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "sha256": "b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3"
+    },
+    {
+      "bytes": 5216,
+      "change": "added",
+      "git_blob": "6d632219e4d57c09899ed7432ba617d016f4720b",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e/PROMOTE_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_EXACT.operational.json",
+      "sha256": "7a2aae9785205f0a191776c4a8bca5c317676b403b36cc380fe6762153626f58"
+    },
+    {
+      "bytes": 43858,
+      "change": "added",
+      "git_blob": "f6885e4711a00ca84129c1dfa882c018a40bbbe0",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+      "sha256": "f3bdc6d915bf2887d910101d294c175347341db244345fcc8ba903e90cec6abd"
+    }
+  ],
+  "display_id": "LMFORMAL_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "406a8c1a134100cce5ad64e9b902603a4e001b0e835cbe556224646bb790707a",
+      "command_id": "PROMOTE_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_EXACT",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 5216,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e/PROMOTE_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_EXACT.operational.json",
+      "receipt_sha256": "7a2aae9785205f0a191776c4a8bca5c317676b403b36cc380fe6762153626f58",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 370,
+      "stdout_sha256": "37b3c9d2b68b948f988f51b819843e610dd0f7d3dfde633d69ff5b84cd1c3f00"
+    }
+  ],
+  "object_sha256": "91aa8058dafe1834f76f4e39992a0b6cd0d8f01e1855b90efbfb1c923169983b",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc"
+  ],
+  "prepublication_commit": "977cbcf4c78fcd143c3b4d7f9e91b2b0ac48dc99",
+  "prepublication_tree": "d1f221e5c933f4a7fec0a1772ea7782af599e782",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "f68e11b14353b0292c787dfbe39a34960449406e5f87bee11de3afde7965a934",
+    "role": "producer",
+    "session_id": "20260821T051454Z-codex-retention-builder-v1-4-8d28db55"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-617020f92a2c612eb76655207573552e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc"
+}
