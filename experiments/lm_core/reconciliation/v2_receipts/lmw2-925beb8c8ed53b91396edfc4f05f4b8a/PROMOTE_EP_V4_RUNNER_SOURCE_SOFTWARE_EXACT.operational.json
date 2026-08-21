@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess,sys\nC='04e6873f26ed0d5b95f0126e1f7e344a15cf54c4';R=pathlib.Path('experiments/lm_core/two_slot_delay_covariance_v4');S=[('README.md',5491,'5da90e0892a301f51081f5d213a42e1c540048b068aa85a91842062c5e69c885'),('common.py',44259,'b5baed512ad2312845bb944da38128023e6bdabad260eddc3baeadfb6073f1bf'),('execution_authorization.schema.json',4078,'4b21665693a033296e67ba9d1a17d38d4b3f93383cb40398bbd992a1e4af3b63'),('model.py',25018,'63637fd85f5883a549a5457259ab7a7ea2af02afee2fe2922e7a3eb551cf787a'),('requirements-science.lock',146,'5b3bc030f9324578bdec68908e193a32bd654680e3b016b0b20837257282705f'),('runner.py',55138,'cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa'),('tests/__init__.py',60,'b0c99f57073a097011ce9d63d650d98c48ffa7adf09d32371f60b234690743d0'),('tests/test_v4_runner.py',23315,'d3cab1aff3f387cb5413ec115e6116ba70620567ad5090f3b5ad9f1746917a52'),('validate_results.py',98886,'1594857be096f83d389a4f2e5c8915864e88de6fd0e31e7b8566d4d445d4d3c6')]\nassert subprocess.check_output(['git','rev-parse',C],text=True).strip()==C and len(S)==9 and len({n for n,_,_ in S})==9\nrows=[]\nfor n,z,h in S:\n p=R/n;t=p.with_name(p.name+'.ep-v4-runner-sealed.tmp');b=subprocess.check_output(['git','show',f'{C}:{p.as_posix()}']);assert len(b)==z and hashlib.sha256(b).hexdigest()==h,'source seal';assert not p.exists() and not t.exists(),'destination/stale temp exists';rows.append((b,p,t,z,h))\npub=[];dirs=[]\ntry:\n for b,p,t,z,h in rows:\n  if not p.parent.exists():p.parent.mkdir();dirs.append(p.parent)\n for b,p,t,z,h in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,z,h in rows:os.replace(t,p);pub.append((p,z,h))\n env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1'\n for a in ([sys.executable,'-B',str(R/'check_freeze.py'),'--hostile-self-test'],[sys.executable,'-B','-m','unittest','discover','-s',str(R/'tests'),'-v']):\n  q=subprocess.run(a,text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0,'static/synthetic check failed'\nexcept BaseException:\n for b,p,t,z,h in rows:\n  if t.exists():t.unlink()\n for p,z,h in reversed(pub):\n  if p.exists() and len(p.read_bytes())==z and hashlib.sha256(p.read_bytes()).hexdigest()==h:p.unlink()\n for d in reversed(dirs):\n  if d.exists():d.rmdir()\n raise\nfor b,p,t,z,h in rows:assert len(p.read_bytes())==z and hashlib.sha256(p.read_bytes()).hexdigest()==h,'destination seal'\nprint('EP_V4_RUNNER_SOURCE_SOFTWARE_OK: nine exact artifacts; static hostile checker plus disposable synthetic tests only; scientific units, RNG, results, authorization, and credit remain absent')"
+  ],
+  "authority_commit": "7a1c8c7e9718f352c5baafa8b44d5321a93068db",
+  "authority_tree": "5c01cd75c48b191ac3bbea2607d3e41e91170c14",
+  "command_id": "PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_EXACT",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "db41d706b99655513b6b68a3fda597d0090aace2e8351955edd49aca39869392",
+    "role": "producer",
+    "session_id": "20260821T071837Z-codex-retention-builder-v1-4-c24f244b"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 9580,
+    "sha256": "49f866bc76f4937f9b4a14ce60fbf9966cd48cc3afa21b58410a20f1a9a687ea"
+  },
+  "stdout": {
+    "bytes": 301,
+    "sha256": "f5831e93012c367d07c557c79e01817ab8a78e0d23bd3ed470a479098975462c"
+  },
+  "work_id": "lmw2-925beb8c8ed53b91396edfc4f05f4b8a",
+  "work_spec_sha256": "2cf33718e8b89827ec2467c2d5329ad9ef609541b41ad2bfd147e7a49eb580ca"
+}
