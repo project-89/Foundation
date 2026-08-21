@@ -88,32 +88,94 @@ EXPECTED_EP_EVENT_FIELDS = [
     "telemetry_record_sha256",
 ]
 
+LEDGER_GENESIS_PREIMAGE = b"two-slot-delay-covariance-v4-ledger-genesis-v1\0"
+EXPECTED_LEDGER_GENESIS_SHA256 = "84b4a8371e4f08eb8a7f21c3a1dd38dae9bad0c87dae2927405e0af1bc0784ab"
+EXPECTED_CUE_PERMUTATION = {
+    "map": {"-2": -1, "-1": -2, "0": 1, "1": 2, "2": 0},
+    "properties_required": [
+        "bijection on labels_in_order",
+        "no fixed point",
+        "not an automorphism of the directed forward cycle: cue_perm(forward_map(w)) != forward_map(cue_perm(w)) for at least one w",
+    ],
+    "retained_source": "w=labels_in_order[source_index]; source_index, query counter, scientific source, and scored target remain keyed to w",
+    "presented_cue": "cue_perm(w) is clamped into logical P",
+    "scored_target": "forward_map(w), not forward_map(cue_perm(w))",
+    "query_equation": "for source_index i and query_replica q: (retained_source,presented_P,scored_target)=(labels_in_order[i],cue_perm(labels_in_order[i]),forward_map(labels_in_order[i]))",
+    "mutation": "evaluation cue only; learned matrix, candidate codes, decoded label, score map, and actuation remain unchanged",
+}
+EXPECTED_LIVE_LIVE = {
+    "source": "w=labels_in_order[source_index]",
+    "scientific_forward_target": "y=forward_map(w)",
+    "normal_slot_equation": "(P_label,L_label)=(w,y)",
+    "live_live_slot_equation": "(P_label,L_label)=(y,y)",
+    "teacher_equation": "command and validate the teacher transition w->y before the write",
+    "query_and_score_equation": "query remains normal: clamp w at P, read L, and score against y=forward_map(w)",
+}
+EXPECTED_COUNTER_BINDINGS = {
+    "coordinate_domains": "source_index i in 0..4 with w=labels_in_order[i]; pass p in 0..7; query_replica q in 0..9; slot_index s(P)=0 and s(L)=1",
+    "code_offset": "counter=5*s+i",
+    "teacher_training_initial": "counter=5*p+i",
+    "training_initial": "counter=5*p+i",
+    "hebb_langevin": "counter=5*p+i",
+    "ep_free_langevin": "counter=5*p+i",
+    "ep_signed_langevin": "counter=5*p+i",
+    "teacher_query_initial": "counter=10*i+q",
+    "query_student_initial": "counter=10*i+q",
+    "query_student_langevin": "counter=10*i+q",
+    "unit_bootstrap": "counter=0; unit='ALL'; owner=comparison_id from statistics.bootstrap_comparison_ids",
+    "bijection_rule": "each formula is a bijection from its frozen coordinate product onto that role's half-open counter interval; no alternate counter derivation is allowed",
+}
+EXPECTED_TELEMETRY_RECORD_HASH = {
+    "stored_field": "telemetry_record_sha256",
+    "preimage_source": "the exact object whose field-name set is learning.eight_debt_telemetry.required_ep_event_fields",
+    "omitted_fields": ["telemetry_record_sha256"],
+    "omission_rule": "omit telemetry_record_sha256 before canonicalization; null, empty-string, zero, or fixed-point placeholders are forbidden",
+    "equation": "telemetry_record_sha256=SHA256(RFC8785(telemetry_record without telemetry_record_sha256))",
+}
+EXPECTED_WRITE_EVENT_HASH = {
+    "stored_field": "event_sha256",
+    "preimage_source": "the exact object whose field-name set is write_ledger.required_per_event",
+    "omitted_fields": ["event_sha256"],
+    "included_chain_field": "previous_event_sha256",
+    "omission_rule": "omit event_sha256 before canonicalization; null, empty-string, zero, or fixed-point placeholders are forbidden",
+    "equation": "event_sha256=SHA256(RFC8785(write event without event_sha256))",
+}
+EXPECTED_LEDGER_HASH_CHAIN = {
+    "partition": "one independent chain for each ordered (unit_id,arm_id) with arm_id in trained_arm_ids",
+    "event_order": "ordinal=5*pass+source_index, with pass in 0..7 and source_label=labels_in_order[source_index] for source_index in 0..4",
+    "genesis_preimage": "UTF8('two-slot-delay-covariance-v4-ledger-genesis-v1\\0'), including exactly one terminal NUL byte",
+    "genesis_sha256": EXPECTED_LEDGER_GENESIS_SHA256,
+    "first_link": "the ordinal-0 event has previous_event_sha256 equal to genesis_sha256",
+    "successor_link": "for ordinal n in 1..39, previous_event_sha256 equals event_sha256 of ordinal n-1",
+    "event_hash_binding": "event_sha256 is computed by canonical_hashing.write_event_hash",
+}
+
 # Filled from the reviewed v2 nested contract.  Keeping these values in executable source means a
 # mutant cannot bless itself merely by rewriting the JSON's adjacent seal table.
 EXPECTED_CONTRACT_SEALS: dict[str, str] = {
     "/adjoint_witness": "9d3fdf09df631e79cc1e7339d35a12d84d4a69385e37fdf728002ed711fe6d42",
     "/arms": "792209eafb3ed23a2fd0c4f4a2a80248d04a103606a19b0818ea5493aee9eaae",
     "/authority": "dde19a9d95dd27c21c342a4f6146f0db03e31e48796d5efe4cdb46c5fae1601c",
-    "/canonical_hashing": "cfd81240e3a7851af84aa267072ef93b39e088ba2a49bfe118d7a9ceb044ca34",
+    "/canonical_hashing": "1c6895034c81228497e6fdfa340a0452175ba8062cc178efa19c484d9c8fdc4a",
     "/claim_ceiling": "4673c03d1c7b8dd20e92e22ff1d377682d1c6f56593b53930680ead029fec4c6",
     "/comparison_ids": "3e3980b43d834ec0b467f7b940e15190d225d115fcac98519965bd268a189043",
     "/environment_contract": "1437b430d992706018ce90a30f4113a6a1eb1c73bfff82b4b2439877ea07a125",
     "/evaluation": "1ccc65203408287e06f592d75c093904535b5ccbd460dbb1a017ec99318e73d1",
-    "/frozen_interventions": "bc40314f19f80e197dd7d0ce3afbc0979be0f30796e4750fb32271a3e1e1e747",
+    "/frozen_interventions": "96aee8a9d82f3bf88494fa2b2018b9554fa874170295190f609487b8e94dcb15",
     "/gates": "8be80b962e76181a13fa55ae4594dac2412c8c7bae90190313a0f03102ba900c",
     "/learning": "b3c75da73355fbd70e32c46a939f4ba327d943fdd3291ffaab72e266b8aa1c5d",
     "/learning/eight_debt_telemetry": "9355eaf100e8ba5986119cb8423b83ecef3f1fb9fabb24cde767e34ebeec39bc",
     "/lineage": "826edf189fb6d940a0684e39c55eba5499193f96fda9ad3c44a658a4183724f3",
-    "/operational_dynamics": "71c3e3d68e9a127a0602e35cde7a60e5e369a71bc5802acb88371997cb38069e",
+    "/operational_dynamics": "f1b116d66f3f6e36bbd59ca610401e51f583f7ddf2f06f1441eb3f9238b677ac",
     "/ports_and_covariance": "9c7b346c472c318865631a0fe51a728149f6ea0a87e732823709756f435cb047",
     "/provenance": "dd18d947945ad0d6490aacd788448bf7e8c67129955f2fc0b9a8a979c275fb38",
-    "/seed_contract": "02121267d4797b85258fc3757cc0ee740bf4051f7d4e7163a8c82f33b98ad582",
+    "/seed_contract": "bc16b4e405b88fb693bca5d2fb566bb8ff609b10e6e79aea014c713d69334bbb",
     "/state_space": "a6e3d9df3efd2ed0179d84333f09e965c3effab6f624d16cc607e762d2624391",
     "/statistics": "691f7cb3790ccd04c6c69b4d259d170ff23e8ab21d803817101d5f2b19eb42d3",
     "/status_logic": "e6fa58a3785499ff59d0417bbaa08ddbf6c2404a337be56a43a8e01740e4e938",
     "/status_priority": "4a07977caf380252e4628a19927ff2064feff62adf55c2d8d4a80dc76d45638e",
     "/theorem_binding": "d02cbc0da95715a121614ac4072f5218d1012f1d24b29bcce061c2f82de1bfc6",
-    "/write_ledger": "f68d11628ad8214ce9108a1f3366f4760c2a4bca25f38873ab3b53c2bcb830d1",
+    "/write_ledger": "e966a29cf0549d2474867ab128213f53bfd0ba961665df5d541cda3e11fe51a9",
 }
 
 
@@ -306,7 +368,11 @@ def check_maps(freeze: dict[str, Any]) -> None:
         require(forward[str(reverse[str(label)])] == label, "forward is not reverse inverse")
     require(state["chance_fidelity"] == 1 / len(labels), "chance is not exact 1/label_count")
 
-    cue = freeze["frozen_interventions"]["cue_permutation"]["map"]
+    interventions = freeze["frozen_interventions"]
+    require(set(interventions) == {"cue_permutation", "live_live", "time_shuffle"}, "intervention schema drifted")
+    require(interventions["cue_permutation"] == EXPECTED_CUE_PERMUTATION, "cue control mapping drifted")
+    require(interventions["live_live"] == EXPECTED_LIVE_LIVE, "live/live control mapping drifted")
+    cue = interventions["cue_permutation"]["map"]
     require(set(cue) == keys and set(cue.values()) == set(labels), "cue permutation is not bijective")
     require(all(cue[str(label)] != label for label in labels), "cue permutation has a fixed point")
     noncommuting = [
@@ -337,6 +403,12 @@ def check_operational_contract(freeze: dict[str, Any]) -> None:
     learning = freeze["learning"]
     ep = learning["centered_ep"]
     require(student["thermal_inverse_temperature_beta"] > 0, "thermal beta must be positive")
+    require(student["cue_jitter_sd"] == 0.0, "uncustodied cue jitter must remain disabled")
+    require(
+        student["cue_jitter_rule"]
+        == "Exactly zero in training and query; no jitter RNG role, manifest row, draw, transform, or covariance action exists.",
+        "zero-jitter custody rule drifted",
+    )
     require(ep["thermal_inverse_temperature_beta"] == student["thermal_inverse_temperature_beta"], "beta drift")
     require(ep["nudge"] > 0 and ep["step_size"] > 0, "nudge and step must be positive")
     require(ep["phase_energy"]["free"] == "H", "free phase energy drift")
@@ -402,6 +474,12 @@ def check_arms_and_gates(freeze: dict[str, Any]) -> None:
     for arm_id in ["V4_H_READ_ONLY", "V4_E_READ_ONLY", "V4_H_CUE_PERM", "V4_E_CUE_PERM"]:
         require(by_id[arm_id]["rule"] == "COPY", f"{arm_id} must copy, not retrain")
         require(by_id[arm_id]["artifact"].startswith("COPY_"), f"{arm_id} lacks source lineage")
+    for arm_id in ["V4_H_LIVE_LIVE", "V4_E_LIVE_LIVE"]:
+        require(by_id[arm_id]["teach"] == "FWD", f"{arm_id} teacher mapping drifted")
+        require(by_id[arm_id]["train_ports"] == "LIVE_LIVE", f"{arm_id} slot mapping drifted")
+        require(by_id[arm_id]["read_ports"] == "NORMAL", f"{arm_id} query mapping drifted")
+    for arm_id in ["V4_H_CUE_PERM", "V4_E_CUE_PERM"]:
+        require(by_id[arm_id]["read_ports"] == "CUE_PERM_ONLY", f"{arm_id} cue mapping drifted")
 
     comparisons = freeze["comparison_ids"]
     require(len(comparisons) == len(set(comparisons)), "duplicate comparison ID")
@@ -434,6 +512,21 @@ def check_arms_and_gates(freeze: dict[str, Any]) -> None:
         }
         <= event_fields,
         "write event omits stage/RNG/nudge/loss/telemetry/canonical hashes",
+    )
+    require(len(event_fields) == len(freeze["write_ledger"]["required_per_event"]), "duplicate write-event field")
+    canonical = freeze["canonical_hashing"]
+    require(canonical["telemetry_record_hash"] == EXPECTED_TELEMETRY_RECORD_HASH, "telemetry hash preimage drifted")
+    require(canonical["write_event_hash"] == EXPECTED_WRITE_EVENT_HASH, "event hash preimage drifted")
+    require(
+        canonical["artifact_retention_rule"]
+        == "Hash references never substitute for the underlying immutable raw artifact.",
+        "hash references may replace raw artifacts",
+    )
+    ledger_chain = freeze["write_ledger"]["hash_chain"]
+    require(ledger_chain == EXPECTED_LEDGER_HASH_CHAIN, "ledger hash-chain contract drifted")
+    require(
+        hashlib.sha256(LEDGER_GENESIS_PREIMAGE).hexdigest() == ledger_chain["genesis_sha256"],
+        "ledger genesis digest is not its frozen preimage",
     )
     require("No reverse-map behavior is required" in freeze["gates"]["one_sided_destructive"], "one-sided gate launders reverse")
     require("Only when" in freeze["gates"]["conditional_adjoint"], "adjoint gate is not conditional")
@@ -599,6 +692,18 @@ def hostile_mutant_self_test(freeze: dict[str, Any]) -> int:
         ("HOLM_ORDERING", "/statistics/holm/ordering", "sort by arm order"),
         ("BOOTSTRAP_STREAM", "/statistics/comparison_contracts/0/bootstrap_stream", "shared/bootstrap"),
         ("TERMINAL_DEPENDENCY", "/statistics/comparison_contracts/0/required_for_tokens", ["SUPPORTED-TOY"]),
+        ("CUE_JITTER_NONZERO", "/operational_dynamics/student/cue_jitter_sd", 0.1),
+        ("TELEMETRY_SELF_HASH", "/canonical_hashing/telemetry_record_hash/omitted_fields/0", "NONE"),
+        ("EVENT_SELF_HASH", "/canonical_hashing/write_event_hash/omitted_fields/0", "NONE"),
+        ("LEDGER_GENESIS", "/write_ledger/hash_chain/genesis_sha256", "0" * 64),
+        ("LEDGER_CHAIN", "/write_ledger/hash_chain/successor_link", "chains may skip events"),
+        ("LIVE_LIVE_EQUATION", "/frozen_interventions/live_live/live_live_slot_equation", "(P_label,L_label)=(w,y)"),
+        ("CUE_PRESENTED", "/frozen_interventions/cue_permutation/presented_cue", "w is clamped into logical P"),
+        ("CUE_RETAINED", "/frozen_interventions/cue_permutation/retained_source", "source becomes cue_perm(w)"),
+        ("CUE_SCORED_TARGET", "/frozen_interventions/cue_permutation/scored_target", "forward_map(cue_perm(w))"),
+        ("COUNTER_PASS_LABEL", "/seed_contract/counter_bindings/training_initial", "counter=p+i"),
+        ("COUNTER_QUERY", "/seed_contract/counter_bindings/query_student_initial", "counter=i+q"),
+        ("COUNTER_CODE_OFFSET", "/seed_contract/counter_bindings/code_offset", "counter=s+i"),
     ]
     rejected = 0
     for mutant_id, path, replacement in mutants:
@@ -632,6 +737,40 @@ def check_seed_manifest(freeze: dict[str, Any]) -> tuple[int, str]:
     units = seed["unit_ids"]
     require(len(units) == 24 and len(units) == len(set(units)), "unit schedule is not 24 unique units")
     require(units == list(range(1000, 1024)), "unit schedule drifted")
+    require(seed["counter_bindings"] == EXPECTED_COUNTER_BINDINGS, "counter-coordinate bindings drifted")
+    role_intervals: dict[str, set[tuple[int, int]]] = {}
+    for stream in seed["stream_contracts"]:
+        for role in stream["roles"]:
+            role_intervals.setdefault(role["role"], set()).add(
+                (role["counter_start"], role["counter_stop_exclusive"])
+            )
+    expected_intervals = {
+        "code_offset": (0, 10),
+        "teacher_training_initial": (0, 40),
+        "training_initial": (0, 40),
+        "hebb_langevin": (0, 40),
+        "ep_free_langevin": (0, 40),
+        "ep_signed_langevin": (0, 40),
+        "teacher_query_initial": (0, 50),
+        "query_student_initial": (0, 50),
+        "query_student_langevin": (0, 50),
+        "unit_bootstrap": (0, 1),
+    }
+    require(set(role_intervals) == set(expected_intervals), "seed role set drifted")
+    for role, interval in expected_intervals.items():
+        require(role_intervals[role] == {interval}, f"counter interval drifted: {role}")
+    require(all("jitter" not in role.lower() for role in role_intervals), "jitter RNG role exists while jitter is zero")
+
+    labels = freeze["state_space"]["labels_in_order"]
+    passes = freeze["learning"]["passes_per_edge"]
+    query_replicas = freeze["evaluation"]["queries_per_unit_arm"] // len(labels)
+    require({5 * slot + index for slot in range(2) for index in range(len(labels))} == set(range(10)),
+            "code-offset counter formula is not bijective")
+    require({5 * pass_ + index for pass_ in range(passes) for index in range(len(labels))} == set(range(40)),
+            "pass/label counter formula is not bijective")
+    require(query_replicas == 10, "query replica count drifted")
+    require({10 * index + query for index in range(len(labels)) for query in range(query_replicas)} == set(range(50)),
+            "label/query counter formula is not bijective")
     rows = expand_seed_rows(freeze)
     row_ids = [row["row_id"] for row in rows]
     values = [row["u63"] for row in rows]
@@ -672,6 +811,12 @@ def check_prose_and_lean(freeze: dict[str, Any]) -> None:
         "nonzero novelty",
         "protected-rank growth",
         "The adjoint does not get a crown for free",
+        "Cue jitter is exactly zero",
+        "(P_label,L_label)=(y,y)",
+        "(retained_source,presented_P,scored_target)=(w,cue_perm(w),forward_map(w))",
+        "Hashes cannot eat their own tails",
+        EXPECTED_LEDGER_GENESIS_SHA256,
+        "5*p+i",
     ]:
         require(phrase in prose, f"prereg prose missing required seam: {phrase}")
     lean = LEAN.read_text(encoding="utf-8")

@@ -102,7 +102,19 @@
         "no fixed point",
         "not an automorphism of the directed forward cycle: cue_perm(forward_map(w)) != forward_map(cue_perm(w)) for at least one w"
       ],
+      "retained_source": "w=labels_in_order[source_index]; source_index, query counter, scientific source, and scored target remain keyed to w",
+      "presented_cue": "cue_perm(w) is clamped into logical P",
+      "scored_target": "forward_map(w), not forward_map(cue_perm(w))",
+      "query_equation": "for source_index i and query_replica q: (retained_source,presented_P,scored_target)=(labels_in_order[i],cue_perm(labels_in_order[i]),forward_map(labels_in_order[i]))",
       "mutation": "evaluation cue only; learned matrix, candidate codes, decoded label, score map, and actuation remain unchanged"
+    },
+    "live_live": {
+      "source": "w=labels_in_order[source_index]",
+      "scientific_forward_target": "y=forward_map(w)",
+      "normal_slot_equation": "(P_label,L_label)=(w,y)",
+      "live_live_slot_equation": "(P_label,L_label)=(y,y)",
+      "teacher_equation": "command and validate the teacher transition w->y before the write",
+      "query_and_score_equation": "query remains normal: clamp w at P, read L, and score against y=forward_map(w)"
     },
     "time_shuffle": {
       "pass_shift_schedule": [2, 3, 4, 2, 4, 3, 4, 2],
@@ -146,7 +158,8 @@
       "query_steps": 800,
       "previous_cue_strength": 6.0,
       "live_hebb_clamp_strength": 6.0,
-      "cue_jitter_sd": 0.1,
+      "cue_jitter_sd": 0.0,
+      "cue_jitter_rule": "Exactly zero in training and query; no jitter RNG role, manifest row, draw, transform, or covariance action exists.",
       "initial_matrix": "exactly zero"
     }
   },
@@ -387,6 +400,15 @@
       "previous_event_sha256",
       "event_sha256"
     ],
+    "hash_chain": {
+      "partition": "one independent chain for each ordered (unit_id,arm_id) with arm_id in trained_arm_ids",
+      "event_order": "ordinal=5*pass+source_index, with pass in 0..7 and source_label=labels_in_order[source_index] for source_index in 0..4",
+      "genesis_preimage": "UTF8('two-slot-delay-covariance-v4-ledger-genesis-v1\\0'), including exactly one terminal NUL byte",
+      "genesis_sha256": "84b4a8371e4f08eb8a7f21c3a1dd38dae9bad0c87dae2927405e0af1bc0784ab",
+      "first_link": "the ordinal-0 event has previous_event_sha256 equal to genesis_sha256",
+      "successor_link": "for ordinal n in 1..39, previous_event_sha256 equals event_sha256 of ordinal n-1",
+      "event_hash_binding": "event_sha256 is computed by canonical_hashing.write_event_hash"
+    },
     "acceptance": "For every trained arm/unit, observed write IDs equal the expected set exactly; no missing, duplicate, extra, retried, replacement, or out-of-stage writes; all event hashes form one continuous chain; RNG row references and before/after states replay exactly.",
     "failed_teacher_transition": "Log the opportunity with write_applied=false; do not retry; the trained arm/unit is INVALID-WRITE.",
     "copied_or_zero_artifact": "Exactly zero TRAIN writes and an exact source-artifact or zero-matrix canonical SHA-256 lineage.",
@@ -398,7 +420,22 @@
     "array_encoding": "ASCII 'F64LEv1\\0', then rank as u64 big-endian, each dimension as u64 big-endian, then C-contiguous IEEE-754 little-endian float64 payload; reject NaN, infinity, negative zero, or noncanonical shape",
     "logical_canonicalization": "Before canonical hashing, map physical indices back to logical P indices 0..15 followed by logical L indices 0..15 using Pi^-1 when applicable.",
     "json_encoding": "RFC 8785 JSON Canonicalization Scheme UTF-8 bytes",
-    "telemetry_hash_rule": "Hash the complete stage record after validating all required fields; hash references never substitute for the underlying immutable raw artifact.",
+    "telemetry_record_hash": {
+      "stored_field": "telemetry_record_sha256",
+      "preimage_source": "the exact object whose field-name set is learning.eight_debt_telemetry.required_ep_event_fields",
+      "omitted_fields": ["telemetry_record_sha256"],
+      "omission_rule": "omit telemetry_record_sha256 before canonicalization; null, empty-string, zero, or fixed-point placeholders are forbidden",
+      "equation": "telemetry_record_sha256=SHA256(RFC8785(telemetry_record without telemetry_record_sha256))"
+    },
+    "write_event_hash": {
+      "stored_field": "event_sha256",
+      "preimage_source": "the exact object whose field-name set is write_ledger.required_per_event",
+      "omitted_fields": ["event_sha256"],
+      "included_chain_field": "previous_event_sha256",
+      "omission_rule": "omit event_sha256 before canonicalization; null, empty-string, zero, or fixed-point placeholders are forbidden",
+      "equation": "event_sha256=SHA256(RFC8785(write event without event_sha256))"
+    },
+    "artifact_retention_rule": "Hash references never substitute for the underlying immutable raw artifact.",
     "covariance_hash_rule": "Normal and simultaneous canonical hashes must be byte-identical at each initial, free, minus, plus, sample, delta, and K-after stage; a tolerance is allowed only for separately reported raw noncanonical phase traces and must be frozen by the reviewed successor before execution."
   },
   "seed_contract": {
@@ -414,6 +451,20 @@
     "generator_rule": "Instantiate one fresh PCG64 generator from u63 for each manifest row, consume exactly draw_count draws of draw_distribution, record PCG64 state hashes before and after, and never reuse, skip, preview, reject, or replace a row.",
     "covariance_rng_rule": "COVARIANCE_PAIR rows are consumed once into a base logical array. The normal arm receives that array; the simultaneous arm receives exactly Pi(base_array). It is forbidden to instantiate a second generator for the simultaneous arm.",
     "unit_shared_transform_rule": "UNIT_SHARED query arrays are base logical arrays. Arms consume the same array, with only their explicitly frozen intervention transform; simultaneous covariance uses Pi and canonical unpermutation.",
+    "counter_bindings": {
+      "coordinate_domains": "source_index i in 0..4 with w=labels_in_order[i]; pass p in 0..7; query_replica q in 0..9; slot_index s(P)=0 and s(L)=1",
+      "code_offset": "counter=5*s+i",
+      "teacher_training_initial": "counter=5*p+i",
+      "training_initial": "counter=5*p+i",
+      "hebb_langevin": "counter=5*p+i",
+      "ep_free_langevin": "counter=5*p+i",
+      "ep_signed_langevin": "counter=5*p+i",
+      "teacher_query_initial": "counter=10*i+q",
+      "query_student_initial": "counter=10*i+q",
+      "query_student_langevin": "counter=10*i+q",
+      "unit_bootstrap": "counter=0; unit='ALL'; owner=comparison_id from statistics.bootstrap_comparison_ids",
+      "bijection_rule": "each formula is a bijection from its frozen coordinate product onto that role's half-open counter interval; no alternate counter derivation is allowed"
+    },
     "stream_contracts": [
       {
         "scope": "UNIT_SHARED",
@@ -704,16 +755,16 @@
       "/theorem_binding": "d02cbc0da95715a121614ac4072f5218d1012f1d24b29bcce061c2f82de1bfc6",
       "/environment_contract": "1437b430d992706018ce90a30f4113a6a1eb1c73bfff82b4b2439877ea07a125",
       "/state_space": "a6e3d9df3efd2ed0179d84333f09e965c3effab6f624d16cc607e762d2624391",
-      "/frozen_interventions": "bc40314f19f80e197dd7d0ce3afbc0979be0f30796e4750fb32271a3e1e1e747",
-      "/operational_dynamics": "71c3e3d68e9a127a0602e35cde7a60e5e369a71bc5802acb88371997cb38069e",
+      "/frozen_interventions": "96aee8a9d82f3bf88494fa2b2018b9554fa874170295190f609487b8e94dcb15",
+      "/operational_dynamics": "f1b116d66f3f6e36bbd59ca610401e51f583f7ddf2f06f1441eb3f9238b677ac",
       "/learning": "b3c75da73355fbd70e32c46a939f4ba327d943fdd3291ffaab72e266b8aa1c5d",
       "/learning/eight_debt_telemetry": "9355eaf100e8ba5986119cb8423b83ecef3f1fb9fabb24cde767e34ebeec39bc",
       "/ports_and_covariance": "9c7b346c472c318865631a0fe51a728149f6ea0a87e732823709756f435cb047",
       "/adjoint_witness": "9d3fdf09df631e79cc1e7339d35a12d84d4a69385e37fdf728002ed711fe6d42",
       "/arms": "792209eafb3ed23a2fd0c4f4a2a80248d04a103606a19b0818ea5493aee9eaae",
-      "/write_ledger": "f68d11628ad8214ce9108a1f3366f4760c2a4bca25f38873ab3b53c2bcb830d1",
-      "/canonical_hashing": "cfd81240e3a7851af84aa267072ef93b39e088ba2a49bfe118d7a9ceb044ca34",
-      "/seed_contract": "02121267d4797b85258fc3757cc0ee740bf4051f7d4e7163a8c82f33b98ad582",
+      "/write_ledger": "e966a29cf0549d2474867ab128213f53bfd0ba961665df5d541cda3e11fe51a9",
+      "/canonical_hashing": "1c6895034c81228497e6fdfa340a0452175ba8062cc178efa19c484d9c8fdc4a",
+      "/seed_contract": "bc16b4e405b88fb693bca5d2fb566bb8ff609b10e6e79aea014c713d69334bbb",
       "/evaluation": "1ccc65203408287e06f592d75c093904535b5ccbd460dbb1a017ec99318e73d1",
       "/comparison_ids": "3e3980b43d834ec0b467f7b940e15190d225d115fcac98519965bd268a189043",
       "/statistics": "691f7cb3790ccd04c6c69b4d259d170ff23e8ab21d803817101d5f2b19eb42d3",
