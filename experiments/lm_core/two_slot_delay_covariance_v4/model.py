@@ -8,11 +8,10 @@ default execution and never opens the frozen seed manifest on import.
 from __future__ import annotations
 
 import hashlib
-import json
 import math
+import stat
 import struct
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from common import (
@@ -51,6 +50,18 @@ TRAINED_ARMS = (
     "V4_H_TIME_SHUFFLE",
     "V4_E_TIME_SHUFFLE",
 )
+SEMANTIC_TRAINING_ARMS = (
+    "V4_H_FWD",
+    "V4_E_FWD",
+    "V4_H_REV",
+    "V4_E_REV",
+    "V4_H_TRAIN_ONLY",
+    "V4_E_TRAIN_ONLY",
+    "V4_H_LIVE_LIVE",
+    "V4_E_LIVE_LIVE",
+    "V4_H_TIME_SHUFFLE",
+    "V4_E_TIME_SHUFFLE",
+)
 SCORED_ARMS = (
     "V4_H_FWD",
     "V4_E_FWD",
@@ -79,6 +90,60 @@ class SeedDraw:
     blob: dict[str, Any]
     state_before_sha256: str
     state_after_sha256: str
+
+
+def validate_scientific_seed_plan(freeze: Mapping[str, Any]) -> dict[str, Any]:
+    """Prove the runner's pure row-ID plan equals the frozen manifest census."""
+
+    arms = {arm["id"]: arm for arm in freeze["arms"]}
+    planned: list[str] = []
+    for unit in freeze["seed_contract"]["unit_ids"]:
+        for role, stop in (
+            ("code_offset", 10),
+            ("teacher_training_initial", 40),
+            ("teacher_query_initial", 50),
+            ("query_student_initial", 50),
+            ("query_student_langevin", 50),
+        ):
+            planned.extend(
+                f"{unit}/UNIT_SHARED/SHARED/{role}/{counter}"
+                for counter in range(stop)
+            )
+        for arm_id in SEMANTIC_TRAINING_ARMS:
+            arm = arms[arm_id]
+            scope, owner = arm["seed_scope"], arm["seed_owner"]
+            for counter in range(40):
+                planned.append(f"{unit}/{scope}/{owner}/training_initial/{counter}")
+                if arm["rule"] == "HEBB":
+                    planned.append(f"{unit}/{scope}/{owner}/hebb_langevin/{counter}")
+                elif arm["rule"] == "CENTERED_EP":
+                    planned.append(f"{unit}/{scope}/{owner}/ep_free_langevin/{counter}")
+                    planned.append(f"{unit}/{scope}/{owner}/ep_signed_langevin/{counter}")
+                else:
+                    raise V4Error(f"seed plan encountered unsupported rule: {arm['rule']}")
+    planned.extend(
+        f"ALL/COMPARISON/{comparison_id}/unit_bootstrap/0"
+        for comparison_id in freeze["statistics"]["bootstrap_comparison_ids"]
+    )
+    require(len(planned) == len(set(planned)) == 28824, "runner seed plan is not 28,824 unique rows")
+
+    manifest_ids: list[str] = []
+    for number, line in enumerate(MANIFEST_PATH.read_bytes().splitlines(keepends=True), 1):
+        require(line.endswith(b"\n"), f"seed manifest line {number} lacks newline")
+        row = parse_json_bytes(line, f"seed manifest line {number}")
+        require(isinstance(row, dict) and isinstance(row.get("row_id"), str), "seed manifest row ID is malformed")
+        manifest_ids.append(row["row_id"])
+    require(
+        len(manifest_ids) == len(set(manifest_ids)) == 28824,
+        "seed manifest is not 28,824 unique rows",
+    )
+    require(set(planned) == set(manifest_ids), "runner seed plan differs from frozen manifest")
+    ordered = sorted(planned)
+    return {
+        "planned_rows": len(ordered),
+        "planned_row_ids_sha256": jcs_sha256(ordered),
+        "scientific_seed_instantiated": False,
+    }
 
 
 def _i64le_bytes(array: Any) -> bytes:
@@ -115,6 +180,43 @@ class ScientificSeedBank:
             authorization.lease_claim_path.exists()
             and not authorization.lease_claim_path.is_symlink(),
             "lease receipt disappeared before seed-bank opening",
+        )
+        lease_keys = {
+            "schema",
+            "authorization_id",
+            "authorization_sha256",
+            "lease_id",
+            "work_id",
+            "work_spec_sha256",
+            "decision_sha256",
+            "output_directory",
+            "seed_manifest_sha256",
+            "authority",
+            "path",
+            "sha256",
+            "bytes",
+        }
+        require(set(lease_consumption) == lease_keys, "lease receipt fields drifted")
+        lease_info = authorization.lease_claim_path.stat(follow_symlinks=False)
+        require(
+            stat.S_ISREG(lease_info.st_mode)
+            and lease_info.st_nlink == 1
+            and lease_info.st_mode & 0o222 == 0,
+            "lease receipt is not a sealed singly linked regular file",
+        )
+        lease_preimage = {
+            key: lease_consumption[key]
+            for key in lease_consumption
+            if key not in {"path", "sha256", "bytes"}
+        }
+        lease_raw = jcs_bytes(lease_preimage) + b"\n"
+        require(
+            lease_consumption["path"]
+            == authorization.value["lease"]["lease_claim_path"]
+            and lease_consumption["sha256"] == sha256_bytes(lease_raw)
+            and lease_consumption["bytes"] == len(lease_raw)
+            and authorization.lease_claim_path.read_bytes() == lease_raw,
+            "lease receipt bytes differ from the consumed authority",
         )
         self.store = store
         raw = MANIFEST_PATH.read_bytes()

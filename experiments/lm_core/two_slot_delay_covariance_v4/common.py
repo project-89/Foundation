@@ -110,8 +110,11 @@ def parse_json_bytes(raw: bytes, label: str) -> Any:
 def load_json(path: Path, label: str) -> dict[str, Any]:
     require(path.is_absolute(), f"{label} path must be absolute")
     require(path.exists() and not path.is_symlink(), f"{label} must be a present non-symlink")
-    mode = path.stat(follow_symlinks=False).st_mode
-    require(stat.S_ISREG(mode), f"{label} must be a regular file")
+    info = path.stat(follow_symlinks=False)
+    require(
+        stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
+        f"{label} must be a singly linked regular file",
+    )
     value = parse_json_bytes(path.read_bytes(), label)
     require(isinstance(value, dict), f"{label} must be a JSON object")
     return value
@@ -317,6 +320,7 @@ def strict_relative_path(root: Path, text: str, label: str) -> Path:
     relative = Path(text)
     require(not relative.is_absolute(), f"{label} must be repository-relative")
     require(".." not in relative.parts, f"{label} may not contain '..'")
+    require(relative.as_posix() == text, f"{label} must use one normalized POSIX spelling")
     root = root.resolve(strict=True)
     cursor = root
     for component in relative.parts:
@@ -388,6 +392,115 @@ def _validate_governance_object(path: Path, expected_type: str, expected_sha: st
         f"{expected_type} working bytes differ from HEAD",
     )
     return value
+
+
+def _load_work_objects_module() -> Any:
+    """Load the frozen v2 authority checker without trusting ``sys.path``."""
+
+    path = ROOT / "experiments/lm_core/command_center/work_objects.py"
+    spec = importlib.util.spec_from_file_location("v4_governance_work_objects", path)
+    require(spec is not None and spec.loader is not None, "cannot load Living Mind v2 authority checker")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _validate_authorization_candidate_binding(
+    authorization_relative: str,
+    authorization_raw: bytes,
+    value: Mapping[str, Any],
+    work: Mapping[str, Any],
+    decision: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Require the exact external authorization to be a decided Candidate payload."""
+
+    module = _load_work_objects_module()
+    try:
+        checked = module.check_work(
+            ROOT,
+            str(value["work_id"]),
+            object_sha=str(value["decision_sha256"]),
+            verify_git=True,
+        )
+    except Exception as exc:
+        raise V4Error(f"execution-authority closure is invalid: {exc}") from exc
+    projection = checked.get("projection", {})
+    require(checked.get("verdict") == "PASS", "execution-authority closure did not pass")
+    require(projection.get("stage") == "complete", "execution-authority work is not complete")
+    require(projection.get("blockers") == [], "execution-authority closure has blockers")
+    launch = projection.get("launch_context", {})
+    require(
+        launch.get("decision_sha256") == value["decision_sha256"],
+        "execution-authority Decision is not the active terminal Decision",
+    )
+    candidate_sha = launch.get("candidate_sha256")
+    require(HEX64.fullmatch(candidate_sha or "") is not None, "execution-authority Candidate is absent")
+    candidate_path = (
+        ROOT
+        / "program/living_mind/work_objects"
+        / str(value["work_id"])
+        / "candidate"
+        / f"{candidate_sha}.json"
+    )
+    candidate = _validate_governance_object(candidate_path, "candidate", str(candidate_sha))
+    require(
+        candidate.get("work_spec_sha256") == value["work_spec_sha256"],
+        "authorization Candidate binds another WorkSpec",
+    )
+    inventory = [
+        row
+        for row in candidate.get("content_inventory", [])
+        if isinstance(row, dict) and row.get("path") == authorization_relative
+    ]
+    require(len(inventory) == 1, "authorization receipt is not one exact Candidate inventory path")
+    row = inventory[0]
+    require(
+        row.get("sha256") == sha256_bytes(authorization_raw)
+        and row.get("bytes") == len(authorization_raw)
+        and row.get("mode") == "100644"
+        and row.get("change") in {"added", "modified"},
+        "authorization Candidate inventory seal differs from supplied bytes",
+    )
+    candidate_commit = candidate.get("candidate_commit")
+    integration_commit = decision.get("integration_commit")
+    require(HEX40.fullmatch(candidate_commit or "") is not None, "authorization Candidate commit is invalid")
+    require(HEX40.fullmatch(integration_commit or "") is not None, "authorization Decision has no integration commit")
+    shown = subprocess.run(
+        ["git", "show", f"{candidate_commit}:{authorization_relative}"],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    require(
+        shown.returncode == 0 and shown.stdout == authorization_raw,
+        "authorization Candidate bytes differ from supplied receipt",
+    )
+    ancestral = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", str(candidate_commit), str(integration_commit)],
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    require(ancestral.returncode == 0, "authorization Candidate is not integrated by its Decision")
+    head_copy = subprocess.run(
+        ["git", "show", f"HEAD:{authorization_relative}"],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    require(
+        head_copy.returncode == 0 and head_copy.stdout == authorization_raw,
+        "authorization receipt is not tracked byte-exact at HEAD",
+    )
+    write_scope = set(work.get("scope", {}).get("write_paths", []))
+    require(
+        authorization_relative in write_scope,
+        "WorkSpec does not write-authorize its authorization receipt",
+    )
+    return candidate
 
 
 @dataclass(frozen=True)
@@ -475,6 +588,14 @@ def validate_authorization(
     ]
     require(len(work_claims) == 1 and work_claims[0].get("max_rung") == 0, "execution WorkSpec lacks the exact Rung-0 authority claim")
     decision_path = strict_relative_path(ROOT, value["decision_path"], "decision_path")
+    expected_decision_path = (
+        ROOT
+        / "program/living_mind/work_objects"
+        / value["work_id"]
+        / "decision"
+        / f"{value['decision_sha256']}.json"
+    )
+    require(decision_path == expected_decision_path, "Decision path is not the canonical content-addressed path")
     decision = _validate_governance_object(decision_path, "decision", value["decision_sha256"])
     require(decision.get("work_id") == value["work_id"], "authorization Decision work_id mismatch")
     require(decision.get("work_spec_sha256") == value["work_spec_sha256"], "Decision does not bind WorkSpec")
@@ -578,6 +699,13 @@ def validate_authorization(
         "authorization lease",
     )
     require(SAFE_ID.fullmatch(lease["lease_id"] or "") is not None, "invalid lease ID")
+    require(
+        isinstance(lease["not_before_utc"], str)
+        and isinstance(lease["expires_at_utc"], str)
+        and lease["not_before_utc"].endswith("Z")
+        and lease["expires_at_utc"].endswith("Z"),
+        "lease timestamps must use canonical UTC Z spelling",
+    )
     try:
         not_before = datetime.fromisoformat(lease["not_before_utc"].replace("Z", "+00:00"))
         expires = datetime.fromisoformat(lease["expires_at_utc"].replace("Z", "+00:00"))
@@ -585,6 +713,10 @@ def validate_authorization(
         raise V4Error("lease timestamps are not ISO-8601") from exc
     now = datetime.now(timezone.utc)
     require(not_before.tzinfo is not None and expires.tzinfo is not None, "lease timestamps must be timezone-aware")
+    require(
+        not_before.utcoffset().total_seconds() == 0 and expires.utcoffset().total_seconds() == 0,
+        "lease timestamps must be UTC",
+    )
     if not post_execution:
         require(not_before <= now < expires, "execution lease is not currently live")
     require(expires > not_before and (expires - not_before).total_seconds() <= 172800, "lease window exceeds 48 hours")
@@ -597,7 +729,13 @@ def validate_authorization(
         require(output.exists() and not output.is_symlink(), "authorized output path is unavailable")
         require(claim.exists() and not claim.is_symlink(), "one-shot lease consumption receipt is unavailable")
         require(stat.S_ISDIR(output.stat(follow_symlinks=False).st_mode), "authorized output is not a directory")
-        require(stat.S_ISREG(claim.stat(follow_symlinks=False).st_mode), "lease consumption receipt is not regular")
+        claim_info = claim.stat(follow_symlinks=False)
+        require(
+            stat.S_ISREG(claim_info.st_mode)
+            and claim_info.st_nlink == 1
+            and claim_info.st_mode & 0o222 == 0,
+            "lease consumption receipt is not a sealed singly linked regular file",
+        )
         expected_claim = {
             "schema": LEASE_SCHEMA,
             "authorization_id": value["authorization_id"],
@@ -631,6 +769,13 @@ def validate_authorization(
         value["decision_path"],
     }
     require(required_reads <= read_scope, "WorkSpec read scope omits a bound execution input")
+    _validate_authorization_candidate_binding(
+        authorization_relative,
+        raw,
+        value,
+        work,
+        decision,
+    )
     ceilings = value["claim_ceiling"]
     require(
         ceilings
@@ -671,6 +816,11 @@ def consume_lease(authorization: Authorization) -> dict[str, Any]:
         handle.write(raw)
         handle.flush()
         os.fsync(handle.fileno())
+    info = path.lstat()
+    require(
+        stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
+        "lease consumption receipt is not a singly linked regular file",
+    )
     require(path.read_bytes() == raw, "lease consumption receipt changed after publication")
     return {**claim, "path": str(path.relative_to(ROOT)), "sha256": sha256_bytes(raw), "bytes": len(raw)}
 
@@ -690,6 +840,11 @@ def publish_no_replace(path: Path, raw: bytes, *, mode: int = 0o444) -> None:
         handle.write(raw)
         handle.flush()
         os.fsync(handle.fileno())
+    info = path.lstat()
+    require(
+        stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
+        f"published path is not a singly linked regular file: {path}",
+    )
     require(path.read_bytes() == raw, f"published bytes changed: {path}")
 
 
@@ -705,22 +860,45 @@ class AppendOnlyStore:
         self.blobs.mkdir()
         self.chunks.mkdir()
         self.index = self.root / "chunk-index.jsonl"
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_APPEND
+        if hasattr(os, "O_NOFOLLOW"):
+            flags |= os.O_NOFOLLOW
+        descriptor = os.open(self.index, flags, 0o600)
+        try:
+            info = os.fstat(descriptor)
+            require(
+                stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
+                "chunk index is not a singly linked regular file",
+            )
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
         self.previous_index_sha256 = INDEX_GENESIS_SHA256
         self.sequence = 0
         self.max_bytes = max_bytes
         self.total_payload_bytes = 0
+        self.sealed = False
 
     def _charge(self, size: int) -> None:
         self.total_payload_bytes += size
         require(self.total_payload_bytes <= self.max_bytes, "output quota exceeded")
 
     def put_blob(self, payload: bytes, *, kind: str) -> dict[str, Any]:
+        require(not self.sealed, "append-only store is already sealed")
         require(SAFE_ID.fullmatch(kind) is not None, "invalid blob kind")
         digest = sha256_bytes(payload)
         relative = Path("blobs") / f"{digest}.bin"
         path = self.root / relative
         if path.exists():
-            require(not path.is_symlink() and path.read_bytes() == payload, "content-addressed blob collision")
+            info = path.stat(follow_symlinks=False)
+            require(
+                not path.is_symlink()
+                and stat.S_ISREG(info.st_mode)
+                and info.st_nlink == 1
+                and info.st_mode & 0o222 == 0
+                and path.read_bytes() == payload,
+                "content-addressed blob collision",
+            )
         else:
             self._charge(len(payload))
             publish_no_replace(path, payload)
@@ -730,6 +908,7 @@ class AppendOnlyStore:
         return self.put_blob(f64le_bytes(array), kind=kind)
 
     def append_chunk(self, body: Mapping[str, Any]) -> dict[str, Any]:
+        require(not self.sealed, "append-only store is already sealed")
         require("chunk_sha256" not in body and "sequence" not in body, "chunk body contains reserved field")
         core = {
             "schema": CHUNK_SCHEMA,
@@ -755,24 +934,57 @@ class AppendOnlyStore:
         index_record = {**index_core, "index_sha256": index_sha}
         index_raw = jcs_bytes(index_record) + b"\n"
         self._charge(len(index_raw))
-        with self.index.open("ab", buffering=0) as handle:
-            handle.write(index_raw)
-            os.fsync(handle.fileno())
+        flags = os.O_WRONLY | os.O_APPEND
+        if hasattr(os, "O_NOFOLLOW"):
+            flags |= os.O_NOFOLLOW
+        descriptor = os.open(self.index, flags)
+        try:
+            info = os.fstat(descriptor)
+            require(
+                stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
+                "chunk index changed type while appending",
+            )
+            written = 0
+            while written < len(index_raw):
+                count = os.write(descriptor, index_raw[written:])
+                require(count > 0, "short chunk-index write")
+                written += count
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
         self.previous_index_sha256 = index_sha
         self.sequence += 1
         return {"path": relative.as_posix(), "sha256": chunk_sha, "bytes": len(raw), "index_sha256": index_sha}
 
     def seal_index(self) -> dict[str, Any]:
+        require(not self.sealed, "chunk index was already sealed")
         require(self.index.exists() and not self.index.is_symlink(), "chunk index is unavailable")
-        os.chmod(self.index, 0o444, follow_symlinks=False)
-        with self.index.open("rb") as handle:
-            os.fsync(handle.fileno())
+        flags = os.O_RDONLY
+        if hasattr(os, "O_NOFOLLOW"):
+            flags |= os.O_NOFOLLOW
+        descriptor = os.open(self.index, flags)
+        try:
+            info = os.fstat(descriptor)
+            require(
+                stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
+                "chunk index changed type before sealing",
+            )
+            os.fchmod(descriptor, 0o444)
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+        self.sealed = True
         raw = self.index.read_bytes()
         return {"path": "chunk-index.jsonl", "sha256": sha256_bytes(raw), "bytes": len(raw)}
 
 
 def read_jsonl(path: Path, label: str) -> list[dict[str, Any]]:
     require(path.exists() and not path.is_symlink(), f"{label} is missing or symlinked")
+    info = path.stat(follow_symlinks=False)
+    require(
+        stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_mode & 0o222 == 0,
+        f"{label} is not a sealed singly linked regular file",
+    )
     rows: list[dict[str, Any]] = []
     with path.open("rb") as handle:
         for number, raw in enumerate(handle, 1):
@@ -793,6 +1005,11 @@ def verify_blob(root: Path, descriptor: Mapping[str, Any], *, expected_kind: str
     require(path.parent == root / "blobs", "blob is outside the content-addressed store")
     require(path.name == f"{descriptor['sha256']}.bin", "blob path is not content-addressed")
     require(path.exists() and not path.is_symlink(), "blob is missing or symlinked")
+    info = path.stat(follow_symlinks=False)
+    require(
+        stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_mode & 0o222 == 0,
+        "blob is not a sealed singly linked regular file",
+    )
     raw = path.read_bytes()
     require(len(raw) == descriptor["bytes"], "blob byte count mismatch")
     require(sha256_bytes(raw) == descriptor["sha256"], "blob digest mismatch")

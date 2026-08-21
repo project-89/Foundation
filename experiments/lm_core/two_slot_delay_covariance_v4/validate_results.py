@@ -17,9 +17,7 @@ from __future__ import annotations
 
 import argparse
 import copy
-import json
 import math
-import os
 import stat
 import sys
 from dataclasses import dataclass
@@ -39,7 +37,6 @@ from common import (
     f64le_bytes,
     jcs_bytes,
     jcs_sha256,
-    load_json,
     parse_f64le,
     parse_i64le,
     parse_json_bytes,
@@ -63,10 +60,18 @@ from model import (
     SWAP,
     TRAINED_ARMS,
     adjoint_witness,
-    exact_reciprocity,
     codebook_from_offsets,
+    decode_slot,
+    ep_update,
+    exact_reciprocity,
+    hebb_update,
+    live_loss,
     slot_swap_matrix,
     slot_swap_unordered_observables,
+    student_langevin,
+    teacher_transition,
+    unordered_observables,
+    validate_scientific_seed_plan,
 )
 
 
@@ -120,7 +125,12 @@ def exact_keys(value: Mapping[str, Any], expected: Iterable[str], label: str, *,
 
 def canonical_json_file(path: Path, label: str, *, token: str) -> dict[str, Any]:
     stage_require(path.exists() and not path.is_symlink(), token, f"{label} is unavailable")
-    stage_require(stat.S_ISREG(path.stat(follow_symlinks=False).st_mode), token, f"{label} is not regular")
+    info = path.stat(follow_symlinks=False)
+    stage_require(
+        stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_mode & 0o222 == 0,
+        token,
+        f"{label} is not a sealed singly linked regular file",
+    )
     raw = path.read_bytes()
     try:
         value = parse_json_bytes(raw, label)
@@ -194,11 +204,18 @@ def load_chunk_corpus(root: Path, freeze: Mapping[str, Any]) -> ChunkCorpus:
         chunks.append(chunk)
         previous = record["index_sha256"]
 
-    actual_chunk_paths = {
-        path.relative_to(root).as_posix()
-        for path in (root / "chunks").iterdir()
-        if path.is_file() and not path.is_symlink()
-    }
+    chunk_entries = list((root / "chunks").iterdir())
+    for path in chunk_entries:
+        info = path.stat(follow_symlinks=False)
+        stage_require(
+            not path.is_symlink()
+            and stat.S_ISREG(info.st_mode)
+            and info.st_nlink == 1
+            and info.st_mode & 0o222 == 0,
+            token,
+            "chunk directory contains an unsealed, non-regular, linked, or symlinked entry",
+        )
+    actual_chunk_paths = {path.relative_to(root).as_posix() for path in chunk_entries}
     stage_require(
         actual_chunk_paths == {record["chunk_path"] for record in index_rows},
         token,
@@ -290,18 +307,34 @@ def verify_all_blobs(root: Path, corpus: ChunkCorpus) -> dict[str, dict[str, Any
         for descriptor in iter_blob_descriptors(chunk):
             digest = descriptor["sha256"]
             if digest in descriptors:
-                stage_require(descriptors[digest] == descriptor, token, "one blob digest has inconsistent descriptors")
+                first = descriptors[digest]
+                stage_require(
+                    all(first[field] == descriptor[field] for field in ("path", "sha256", "bytes")),
+                    token,
+                    "one blob digest has inconsistent content identity",
+                )
+                # `kind` is use-site metadata, not part of content identity.
+                # Zero states and unchanged writes intentionally reuse one blob
+                # under several honest semantic roles.
                 continue
             try:
                 verify_blob(root, descriptor)
             except V4Error as exc:
                 raise StageError(token, str(exc)) from exc
             descriptors[digest] = descriptor
-    actual = {
-        path.stem
-        for path in (root / "blobs").iterdir()
-        if path.is_file() and not path.is_symlink() and path.suffix == ".bin"
-    }
+    blob_entries = list((root / "blobs").iterdir())
+    for path in blob_entries:
+        info = path.stat(follow_symlinks=False)
+        stage_require(
+            not path.is_symlink()
+            and stat.S_ISREG(info.st_mode)
+            and info.st_nlink == 1
+            and info.st_mode & 0o222 == 0
+            and path.suffix == ".bin",
+            token,
+            "blob directory contains a non-content-addressed or linked entry",
+        )
+    actual = {path.stem for path in blob_entries}
     stage_require(actual == set(descriptors), token, "blob store contains unreferenced or missing objects")
     return descriptors
 
@@ -442,6 +475,357 @@ def _expected_target(arm_id: str, source: int, pass_index: int, freeze: Mapping[
     return FORWARD[source]
 
 
+def _seed_f64(
+    root: Path,
+    seed_receipts: Mapping[str, Mapping[str, Any]],
+    row_id: str,
+    shape: tuple[int, ...],
+) -> Any:
+    require(row_id in seed_receipts, f"seed receipt is absent: {row_id}")
+    return load_f64_descriptor(root, seed_receipts[row_id]["raw_array"], shape)
+
+
+def _require_exact_array(
+    root: Path,
+    descriptor: Mapping[str, Any],
+    expected: Any,
+    label: str,
+) -> None:
+    import numpy as np
+
+    expected_array = np.asarray(expected, dtype=np.float64)
+    observed = load_f64_descriptor(root, descriptor, expected_array.shape)
+    require(np.array_equal(observed, expected_array), f"{label} differs from deterministic replay")
+
+
+def _replay_training_step(
+    root: Path,
+    unit: int,
+    arm_id: str,
+    ordinal: int,
+    event: Mapping[str, Any],
+    stage: Mapping[str, Any],
+    arm_contract: Mapping[str, Any],
+    logical_codes: Any,
+    expected_before: Any,
+    freeze: Mapping[str, Any],
+    seed_receipts: Mapping[str, Mapping[str, Any]],
+    telemetry: Mapping[str, Any],
+) -> Any:
+    """Re-derive one accepted write from frozen seeds and equations."""
+
+    import numpy as np
+
+    expected_stage_fields = {
+        "ordinal",
+        "K_before_raw",
+        "K_before_canonical",
+        "delta_raw",
+        "delta_canonical",
+        "K_after_raw",
+        "K_after_canonical",
+        "teacher_before",
+        "teacher_after",
+        "canonical_stage_artifacts",
+        "physical_stage_artifacts",
+        "physical_swap",
+        "telemetry",
+    }
+    require(set(stage) == expected_stage_fields, "training stage artifact keys drifted")
+    pass_index, source_index = divmod(ordinal, 5)
+    source = LABELS[source_index]
+    commanded = _expected_target(arm_id, source, pass_index, freeze)
+    teacher_row = f"{unit}/UNIT_SHARED/SHARED/teacher_training_initial/{ordinal}"
+    teacher_noise = _seed_f64(root, seed_receipts, teacher_row, (10,))
+    teacher = teacher_transition(source, commanded, teacher_noise, freeze)
+    _require_exact_array(root, stage["teacher_before"], teacher["before"], "teacher pre-write state")
+    _require_exact_array(root, stage["teacher_after"], teacher["after"], "teacher post-release state")
+    if arm_contract["teach"] == "PASS_SHUFFLED":
+        teacher_valid = (
+            teacher["decoded"] == commanded
+            and teacher["decoded"] != source
+            and teacher["decoded"] != FORWARD[source]
+        )
+    else:
+        teacher_valid = teacher["decoded"] == commanded and teacher["decoded"] != source
+    require(teacher_valid, "deterministic teacher replay fails its frozen validation predicate")
+    require(
+        event["decoded_post_release_target"] == teacher["decoded"]
+        and event["teacher_valid"] is teacher_valid
+        and event["write_applied"] is teacher_valid,
+        "write receipt differs from deterministic teacher replay",
+    )
+
+    scope = arm_contract["seed_scope"]
+    owner = arm_contract["seed_owner"]
+    initial_row = f"{unit}/{scope}/{owner}/training_initial/{ordinal}"
+    initial = _seed_f64(root, seed_receipts, initial_row, (32,))
+    student = freeze["operational_dynamics"]["student"]
+    canonical_stage = stage["canonical_stage_artifacts"]
+    require(isinstance(canonical_stage, dict), "canonical stage artifacts are not an object")
+    require(np.array_equal(load_f64_descriptor(root, stage["K_before_canonical"], (32, 32)), expected_before), "K_before differs from replay state")
+
+    if arm_contract["rule"] == "HEBB":
+        expected_artifacts = {"training_initial", "terminal", "delta", "noise"}
+        require(set(canonical_stage) == expected_artifacts, "Hebb stage artifact set drifted")
+        noise_row = f"{unit}/{scope}/{owner}/hebb_langevin/{ordinal}"
+        noise = _seed_f64(
+            root,
+            seed_receipts,
+            noise_row,
+            (student["hebb_relax_steps"] * 32,),
+        )
+        p_label, l_label = (
+            (commanded, commanded)
+            if arm_contract["train_ports"] == "LIVE_LIVE"
+            else (source, commanded)
+        )
+        terminal, samples = student_langevin(
+            initial,
+            expected_before,
+            noise,
+            dt=student["dt"],
+            beta=student["thermal_inverse_temperature_beta"],
+            clamp_indices=slice(0, 16),
+            clamp_code=logical_codes[0, LABELS.index(p_label)],
+            clamp_strength=student["previous_cue_strength"],
+            secondary_clamp_indices=slice(16, 32),
+            secondary_clamp_code=logical_codes[1, LABELS.index(l_label)],
+            secondary_clamp_strength=student["live_hebb_clamp_strength"],
+        )
+        require(samples.size == 0, "Hebb replay unexpectedly sampled")
+        proposal, delta = hebb_update(expected_before, terminal, freeze)
+        _require_exact_array(root, canonical_stage["training_initial"], initial, "Hebb initial")
+        _require_exact_array(root, canonical_stage["noise"], noise, "Hebb noise")
+        _require_exact_array(root, canonical_stage["terminal"], terminal, "Hebb terminal")
+        _require_exact_array(root, canonical_stage["delta"], delta, "Hebb delta")
+    else:
+        expected_artifacts = {
+            "loss_target",
+            "free_start",
+            "free_terminal",
+            "minus_start",
+            "plus_start",
+            "minus_terminal",
+            "plus_terminal",
+            "free_samples",
+            "minus_samples",
+            "plus_samples",
+            "free_loss_samples",
+            "minus_loss_samples",
+            "plus_loss_samples",
+            "free_observables",
+            "minus_observables",
+            "plus_observables",
+            "measured_contrast",
+            "implemented_direction",
+            "nominal_ep_write",
+            "physical_after",
+            "free_noise",
+            "signed_noise",
+        }
+        require(set(canonical_stage) == expected_artifacts, "EP stage artifact set drifted")
+        free_row = f"{unit}/{scope}/{owner}/ep_free_langevin/{ordinal}"
+        signed_row = f"{unit}/{scope}/{owner}/ep_signed_langevin/{ordinal}"
+        phase_draws = student["ep_total_steps_per_phase"] * 32
+        free_noise = _seed_f64(root, seed_receipts, free_row, (phase_draws,))
+        signed_noise = _seed_f64(root, seed_receipts, signed_row, (phase_draws,))
+        p_label = commanded if arm_contract["train_ports"] == "LIVE_LIVE" else source
+        target_code = logical_codes[1, LABELS.index(commanded)]
+        free_terminal, free_samples = student_langevin(
+            initial,
+            expected_before,
+            free_noise,
+            dt=student["dt"],
+            beta=student["thermal_inverse_temperature_beta"],
+            clamp_indices=slice(0, 16),
+            clamp_code=logical_codes[0, LABELS.index(p_label)],
+            clamp_strength=student["previous_cue_strength"],
+            burn_in=student["ep_burn_in_steps_per_phase"],
+            sample_count=student["ep_samples_per_phase"],
+            sample_stride=student["ep_sample_stride_steps"],
+        )
+        ep = freeze["learning"]["centered_ep"]
+        minus_terminal, minus_samples = student_langevin(
+            free_terminal.copy(),
+            expected_before,
+            signed_noise,
+            dt=student["dt"],
+            beta=student["thermal_inverse_temperature_beta"],
+            clamp_indices=slice(0, 16),
+            clamp_code=logical_codes[0, LABELS.index(p_label)],
+            clamp_strength=student["previous_cue_strength"],
+            loss_code=target_code,
+            signed_nudge=ep["nudge"],
+            burn_in=student["ep_burn_in_steps_per_phase"],
+            sample_count=student["ep_samples_per_phase"],
+            sample_stride=student["ep_sample_stride_steps"],
+        )
+        plus_terminal, plus_samples = student_langevin(
+            free_terminal.copy(),
+            expected_before,
+            signed_noise,
+            dt=student["dt"],
+            beta=student["thermal_inverse_temperature_beta"],
+            clamp_indices=slice(0, 16),
+            clamp_code=logical_codes[0, LABELS.index(p_label)],
+            clamp_strength=student["previous_cue_strength"],
+            loss_code=target_code,
+            signed_nudge=-ep["nudge"],
+            burn_in=student["ep_burn_in_steps_per_phase"],
+            sample_count=student["ep_samples_per_phase"],
+            sample_stride=student["ep_sample_stride_steps"],
+        )
+        free_observables = unordered_observables(free_samples)
+        minus_observables = unordered_observables(minus_samples)
+        plus_observables = unordered_observables(plus_samples)
+        proposal, delta, contrast = ep_update(
+            expected_before,
+            minus_observables,
+            plus_observables,
+            freeze,
+        )
+        expected_arrays = {
+            "loss_target": target_code,
+            "free_start": initial,
+            "free_terminal": free_terminal,
+            "minus_start": free_terminal,
+            "plus_start": free_terminal,
+            "minus_terminal": minus_terminal,
+            "plus_terminal": plus_terminal,
+            "free_samples": free_samples,
+            "minus_samples": minus_samples,
+            "plus_samples": plus_samples,
+            "free_loss_samples": live_loss(free_samples, target_code),
+            "minus_loss_samples": live_loss(minus_samples, target_code),
+            "plus_loss_samples": live_loss(plus_samples, target_code),
+            "free_observables": free_observables,
+            "minus_observables": minus_observables,
+            "plus_observables": plus_observables,
+            "measured_contrast": contrast,
+            "implemented_direction": delta,
+            "nominal_ep_write": delta,
+            "physical_after": proposal,
+            "free_noise": free_noise,
+            "signed_noise": signed_noise,
+        }
+        for name, expected in expected_arrays.items():
+            _require_exact_array(root, canonical_stage[name], expected, f"EP {name}")
+        common_input = jcs_sha256(
+            {
+                "free_terminal": canonical_stage["free_terminal"]["sha256"],
+                "signed_noise": canonical_stage["signed_noise"]["sha256"],
+                "clamp_code": sha256_bytes(f64le_bytes(logical_codes[0, LABELS.index(p_label)])),
+                "K_before": stage["K_before_canonical"]["sha256"],
+                "nudge_force_definition": sha256_bytes(NUDGE_FORCE_DEFINITION.encode("utf-8")),
+            }
+        )
+        require(
+            telemetry.get("minus_nonnudge_inputs_sha256") == common_input
+            and telemetry.get("plus_nonnudge_inputs_sha256") == common_input,
+            "EP paired non-nudge input receipt differs from replay",
+        )
+
+    _require_exact_array(root, stage["delta_canonical"], delta, "write delta")
+    _require_exact_array(root, stage["K_after_canonical"], proposal, "write after-state")
+    require(exact_reciprocity(proposal), "replayed proposal is not exactly reciprocal")
+    return proposal
+
+
+def _replay_query(
+    root: Path,
+    unit: int,
+    arm_id: str,
+    counter: int,
+    query: Mapping[str, Any],
+    arm_contract: Mapping[str, Any],
+    physical_coupling: Any,
+    evaluation_codes: Any,
+    initial_canonical: Any,
+    initial_raw: Any,
+    noise_canonical: Any,
+    noise_raw: Any,
+    terminal_raw: Any,
+    freeze: Mapping[str, Any],
+    seed_receipts: Mapping[str, Mapping[str, Any]],
+    *,
+    covariance_derived: bool,
+) -> dict[str, Any]:
+    """Re-derive a direct query, or bind a covariance-derived query to its seeds."""
+
+    import numpy as np
+
+    source_index, _replica = divmod(counter, 10)
+    source = LABELS[source_index]
+    presented = CUE_PERM[source] if arm_contract["read_ports"] == "CUE_PERM_ONLY" else source
+    row_ids = [
+        f"{unit}/UNIT_SHARED/SHARED/query_student_initial/{counter}",
+        f"{unit}/UNIT_SHARED/SHARED/query_student_langevin/{counter}",
+        f"{unit}/UNIT_SHARED/SHARED/teacher_query_initial/{counter}",
+    ]
+    initial_seed = _seed_f64(root, seed_receipts, row_ids[0], (32,))
+    student = freeze["operational_dynamics"]["student"]
+    noise_seed = _seed_f64(
+        root,
+        seed_receipts,
+        row_ids[1],
+        (student["query_steps"] * 32,),
+    )
+    teacher_seed = _seed_f64(root, seed_receipts, row_ids[2], (10,))
+    artifacts = query["artifacts"]
+    require(np.array_equal(initial_canonical, initial_seed), "query initial differs from frozen seed replay")
+    require(np.array_equal(noise_canonical, noise_seed), "query noise differs from frozen seed replay")
+
+    if arm_contract["read_ports"] == "SWAPPED":
+        clamp_slice, read_slice = slice(16, 32), slice(0, 16)
+        clamp_code = evaluation_codes[1, LABELS.index(presented)]
+        read_codes = evaluation_codes[0]
+    else:
+        clamp_slice, read_slice = slice(0, 16), slice(16, 32)
+        clamp_code = evaluation_codes[0, LABELS.index(presented)]
+        read_codes = evaluation_codes[1]
+    if not covariance_derived:
+        terminal, samples = student_langevin(
+            initial_raw,
+            physical_coupling,
+            noise_raw,
+            dt=student["dt"],
+            beta=student["thermal_inverse_temperature_beta"],
+            clamp_indices=clamp_slice,
+            clamp_code=clamp_code,
+            clamp_strength=student["previous_cue_strength"],
+        )
+        require(samples.size == 0, "query replay unexpectedly sampled")
+        require(np.array_equal(terminal_raw, terminal), "query terminal differs from deterministic replay")
+
+    decoded, tie, scores = decode_slot(terminal_raw[read_slice], read_codes)
+    require(
+        query["decoded_label"] == decoded
+        and query["tie"] is tie
+        and query["scores"] == scores,
+        "query scores or decode differ from retained terminal state",
+    )
+    teacher = teacher_transition(
+        source,
+        None if decoded == 99 else decoded,
+        teacher_seed,
+        freeze,
+    )
+    _require_exact_array(root, artifacts["teacher_before"], teacher["before"], "query teacher before-state")
+    _require_exact_array(root, artifacts["teacher_after"], teacher["after"], "query teacher after-state")
+    require(query["teacher_decoded"] == teacher["decoded"], "query teacher decode differs from replay")
+    delivered = decoded != 99 and teacher["decoded"] == decoded
+    return {
+        "decoded": decoded,
+        "tie": tie,
+        "scores": scores,
+        "teacher_decoded": teacher["decoded"],
+        "delivered": delivered,
+        "forward_correct": bool(delivered and teacher["decoded"] == FORWARD[source]),
+        "reverse_correct": bool(delivered and teacher["decoded"] == REVERSE[source]),
+    }
+
+
 def ledger_defect_code(
     root: Path,
     unit: int,
@@ -468,8 +852,21 @@ def ledger_defect_code(
         return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
     required_fields = set(freeze["write_ledger"]["required_per_event"])
     arm_contract = {arm["id"]: arm for arm in freeze["arms"]}[arm_id]
+    try:
+        offset_rows = [
+            f"{unit}/UNIT_SHARED/SHARED/code_offset/{counter}"
+            for counter in range(10)
+        ]
+        offsets = [
+            float(_seed_f64(root, seed_receipts, row_id, (1,))[0])
+            for row_id in offset_rows
+        ]
+        logical_codes = codebook_from_offsets(offsets)
+    except (KeyError, V4Error):
+        return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
     previous = LEDGER_GENESIS_SHA256
     previous_after: str | None = None
+    replay_coupling = np.zeros((32, 32), dtype=np.float64)
     for ordinal, (event, stage) in enumerate(zip(ledger, artifacts)):
         pass_index, source_index = divmod(ordinal, 5)
         source = LABELS[source_index]
@@ -492,6 +889,8 @@ def ledger_defect_code(
         if jcs_sha256(_without(event, "event_sha256")) != event.get("event_sha256"):
             return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
         if not event.get("teacher_valid") or not event.get("write_applied"):
+            return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
+        if event.get("reciprocity_exact") is not True:
             return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
         if event.get("decoded_post_release_target") != event.get("commanded_teacher_target"):
             return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
@@ -669,6 +1068,23 @@ def ledger_defect_code(
             }
             if any(telemetry.get(field) != expected for field, expected in unavailable_fields.items()):
                 return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
+        try:
+            replay_coupling = _replay_training_step(
+                root,
+                unit,
+                arm_id,
+                ordinal,
+                event,
+                stage,
+                arm_contract,
+                logical_codes,
+                replay_coupling,
+                freeze,
+                seed_receipts,
+                telemetry,
+            )
+        except (KeyError, TypeError, ValueError, V4Error):
+            return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
         if previous_after is not None and event["K_before_canonical_sha256"] != previous_after:
             return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
         if ordinal == 0 and not np.array_equal(before, np.zeros((32, 32), dtype=np.float64)):
@@ -680,6 +1096,12 @@ def ledger_defect_code(
         previous = event["event_sha256"]
     artifact = chunk.get("artifact", {})
     if artifact.get("canonical_matrix", {}).get("sha256") != previous_after:
+        return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
+    try:
+        final = load_f64_descriptor(root, artifact["canonical_matrix"], (32, 32))
+    except (KeyError, V4Error):
+        return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
+    if not np.array_equal(final, replay_coupling):
         return "INVALID-WRITE-SENTINEL" if sentinel_mode else "INVALID-WRITE"
     return None
 
@@ -835,10 +1257,28 @@ def validate_unit_arms(
 
             expected_training_swap = contract["train_ports"] == "SWAPPED"
             expected_evaluation_swap = arm_id in {"V4_H_SIMULTANEOUS", "V4_E_SIMULTANEOUS"}
+            expected_execution_mode = (
+                "exact_slot_permutation_of_covariance_base"
+                if expected_evaluation_swap
+                else "direct"
+            )
+            stage_require(
+                chunk["execution_mode"] == expected_execution_mode,
+                "INVALID-EXECUTION",
+                "unit-arm execution mode drift",
+            )
             stage_require(codebook["training_global_swap"] is expected_training_swap, "INVALID-EXECUTION", "training codebook swap flag drift")
             stage_require(codebook["evaluation_global_swap"] is expected_evaluation_swap, "INVALID-EXECUTION", "evaluation codebook swap flag drift")
             stage_require(np.array_equal(training_codes, logical_codes[::-1] if expected_training_swap else logical_codes), "INVALID-EXECUTION", "training raw codebook is not Pi(logical)")
             stage_require(np.array_equal(evaluation_codes, logical_codes[::-1] if expected_evaluation_swap else logical_codes), "INVALID-EXECUTION", "evaluation raw codebook is not Pi(logical)")
+            try:
+                physical_coupling = load_f64_descriptor(
+                    root,
+                    chunk["artifact"]["physical_matrix"],
+                    (32, 32),
+                )
+            except (KeyError, V4Error) as exc:
+                raise StageError("INVALID-EXECUTION", str(exc)) from exc
             queries = chunk["queries"]
             stage_require(isinstance(queries, list) and len(queries) == 50, "INVALID-EXECUTION", "query census is not 50")
             forward = reverse = 0
@@ -923,6 +1363,16 @@ def validate_unit_arms(
                 stage_require(query["student_initial_sha256"] == seed_receipts[expected_rng_rows[0]]["raw_array"]["sha256"], "INVALID-EXECUTION", "query initial seed digest mismatch")
                 stage_require(query["student_noise_sha256"] == seed_receipts[expected_rng_rows[1]]["raw_array"]["sha256"], "INVALID-EXECUTION", "query noise seed digest mismatch")
                 stage_require(query["teacher_initial_noise_sha256"] == seed_receipts[expected_rng_rows[2]]["raw_array"]["sha256"], "INVALID-EXECUTION", "query teacher seed digest mismatch")
+                stage_require(
+                    artifacts["student_initial_canonical"] == seed_receipts[expected_rng_rows[0]]["raw_array"],
+                    "INVALID-EXECUTION",
+                    "query canonical initial descriptor differs from seed receipt",
+                )
+                stage_require(
+                    artifacts["student_noise_canonical"] == seed_receipts[expected_rng_rows[1]]["raw_array"],
+                    "INVALID-EXECUTION",
+                    "query canonical noise descriptor differs from seed receipt",
+                )
                 if expected_evaluation_swap:
                     expected_noise = noise_canonical.reshape((-1, 32))[:, list(SWAP)].reshape(noise_canonical.shape)
                     stage_require(np.array_equal(initial_raw, initial_canonical[list(SWAP)]), "INVALID-EXECUTION", "simultaneous query initial is not Pi(base)")
@@ -934,6 +1384,34 @@ def validate_unit_arms(
                     stage_require(np.array_equal(noise_raw, noise_canonical), "INVALID-EXECUTION", "direct query noise raw/canonical mismatch")
                     stage_require(np.array_equal(terminal_raw, terminal_canonical), "INVALID-EXECUTION", "direct query terminal raw/canonical mismatch")
                     stage_require(artifacts["physical_coordinate_map"] == "identity", "INVALID-EXECUTION", "direct query coordinate receipt drift")
+                try:
+                    replayed = _replay_query(
+                        root,
+                        unit,
+                        arm_id,
+                        counter,
+                        query,
+                        contract,
+                        physical_coupling,
+                        evaluation_codes,
+                        initial_canonical,
+                        initial_raw,
+                        noise_canonical,
+                        noise_raw,
+                        terminal_raw,
+                        freeze,
+                        seed_receipts,
+                        covariance_derived=expected_evaluation_swap,
+                    )
+                except (KeyError, TypeError, ValueError, V4Error) as exc:
+                    raise StageError("INVALID-EXECUTION", f"query replay failed: {unit}/{arm_id}/{counter}: {exc}") from exc
+                stage_require(
+                    replayed["delivered"] is expected_delivered
+                    and replayed["forward_correct"] is expected_forward
+                    and replayed["reverse_correct"] is expected_reverse,
+                    "INVALID-EXECUTION",
+                    "query outcomes differ from deterministic trajectory/teacher replay",
+                )
                 canonical_queries.append(
                     {
                         "counter": query["counter"],
@@ -1264,8 +1742,17 @@ def output_file_inventory(root: Path, *, exclude: set[str]) -> list[dict[str, An
         if relative in exclude:
             continue
         require(not path.is_symlink(), f"output contains symlink: {relative}")
-        if path.is_file():
-            rows.append({"path": relative, "sha256": sha256_file(path), "bytes": path.stat().st_size})
+        info = path.stat(follow_symlinks=False)
+        if stat.S_ISDIR(info.st_mode):
+            require(relative in {"blobs", "chunks"}, f"output contains unexpected directory: {relative}")
+            continue
+        require(
+            stat.S_ISREG(info.st_mode)
+            and info.st_nlink == 1
+            and info.st_mode & 0o222 == 0,
+            f"output contains an unsealed, non-regular, or multiply linked entry: {relative}",
+        )
+        rows.append({"path": relative, "sha256": sha256_file(path), "bytes": info.st_size})
     return rows
 
 
@@ -1342,6 +1829,7 @@ def validate_and_finalize(
     )
     static = validate_static_contract(hostile=True)
     freeze = static["freeze"]
+    seed_plan = validate_scientific_seed_plan(freeze)
     base = {
         "schema": RESULT_SCHEMA,
         "authorization_sha256": authorization.sha256,
@@ -1366,6 +1854,8 @@ def validate_and_finalize(
                 "lease_consumption_sha256",
                 "freeze_sha256",
                 "manifest_sha256",
+                "runner_seed_plan_rows",
+                "runner_seed_plan_sha256",
                 "hostile_contract_mutants_rejected",
                 "credit",
             },
@@ -1377,11 +1867,24 @@ def validate_and_finalize(
         except (AttributeError, ValueError) as exc:
             raise StageError("INVALID-EXECUTION", "execution start timestamp is invalid") from exc
         stage_require(start["schema"] == "two-slot-delay-covariance-v4-execution-start-v1", "INVALID-EXECUTION", "execution-start schema drift")
-        stage_require(started.tzinfo is not None, "INVALID-EXECUTION", "execution-start timestamp lacks timezone")
+        stage_require(
+            isinstance(start["started_at_utc"], str)
+            and start["started_at_utc"].endswith("Z")
+            and started.tzinfo is not None
+            and started.utcoffset().total_seconds() == 0,
+            "INVALID-EXECUTION",
+            "execution-start timestamp is not canonical UTC Z",
+        )
         stage_require(start["authorization_sha256"] == authorization.sha256, "INVALID-EXECUTION", "execution start authorization mismatch")
         stage_require(start["lease_consumption_sha256"] == sha256_file(authorization.lease_claim_path), "INVALID-EXECUTION", "execution start lease receipt mismatch")
         stage_require(start["freeze_sha256"] == authorization.value["bindings"]["freeze_sha256"], "INVALID-EXECUTION", "execution start freeze mismatch")
         stage_require(start["manifest_sha256"] == static["manifest_sha256"], "INVALID-EXECUTION", "execution start manifest mismatch")
+        stage_require(
+            start["runner_seed_plan_rows"] == seed_plan["planned_rows"]
+            and start["runner_seed_plan_sha256"] == seed_plan["planned_row_ids_sha256"],
+            "INVALID-EXECUTION",
+            "execution start seed-plan receipt mismatch",
+        )
         stage_require(start["hostile_contract_mutants_rejected"] == 36 and start["credit"] is False, "INVALID-EXECUTION", "execution start hostile/credit receipt drift")
         corpus = load_chunk_corpus(root, freeze)
         stage_require(corpus.raw_index["authorization_sha256"] == authorization.sha256, "INVALID-EXECUTION", "raw index does not bind authorization")

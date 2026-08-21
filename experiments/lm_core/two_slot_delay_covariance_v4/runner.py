@@ -11,10 +11,9 @@ from __future__ import annotations
 
 import argparse
 import copy
-import hashlib
-import json
 import os
 import sys
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping
@@ -22,16 +21,18 @@ from typing import Any, Mapping
 from common import (
     AppendOnlyStore,
     LEDGER_GENESIS_SHA256,
-    ROOT,
     V4Error,
     consume_lease,
     f64le_bytes,
     jcs_bytes,
     jcs_sha256,
     parse_f64le,
+    parse_i64le,
+    parse_json_bytes,
     publish_no_replace,
     require,
     sha256_bytes,
+    strict_relative_path,
     utc_now_text,
     validate_authorization,
     validate_static_contract,
@@ -43,7 +44,7 @@ from model import (
     LABELS,
     REVERSE,
     SCORED_ARMS,
-    SWAP,
+    SEMANTIC_TRAINING_ARMS,
     TRAINED_ARMS,
     UNLABELED,
     ScientificSeedBank,
@@ -61,6 +62,7 @@ from model import (
     student_langevin,
     teacher_transition,
     unordered_observables,
+    validate_scientific_seed_plan,
 )
 
 
@@ -765,9 +767,10 @@ def execute_scientific(
         expected_output=out_dir,
         verify_runtime_environment=True,
     )
-    lease = consume_lease(authorization)
     static = validate_static_contract(hostile=True)
     freeze = static["freeze"]
+    seed_plan = validate_scientific_seed_plan(freeze)
+    lease = consume_lease(authorization)
     store = AppendOnlyStore(authorization.output_path, authorization.value["bindings"]["max_output_bytes"])
     publish_no_replace(
         store.root / "execution-start.json",
@@ -779,6 +782,8 @@ def execute_scientific(
                 "lease_consumption_sha256": lease["sha256"],
                 "freeze_sha256": authorization.value["bindings"]["freeze_sha256"],
                 "manifest_sha256": authorization.value["bindings"]["seed_manifest_sha256"],
+                "runner_seed_plan_rows": seed_plan["planned_rows"],
+                "runner_seed_plan_sha256": seed_plan["planned_row_ids_sha256"],
                 "hostile_contract_mutants_rejected": static["hostile_mutants_rejected"],
                 "credit": False,
             }
@@ -795,18 +800,7 @@ def execute_scientific(
         codes_blob = store_array(store, codes, "unit-codebook")
         computations: dict[str, TrainingComputation] = {}
         # Covariance pairs are computed exactly once in logical coordinates.
-        for arm_id in (
-            "V4_H_FWD",
-            "V4_E_FWD",
-            "V4_H_REV",
-            "V4_E_REV",
-            "V4_H_TRAIN_ONLY",
-            "V4_E_TRAIN_ONLY",
-            "V4_H_LIVE_LIVE",
-            "V4_E_LIVE_LIVE",
-            "V4_H_TIME_SHUFFLE",
-            "V4_E_TIME_SHUFFLE",
-        ):
+        for arm_id in SEMANTIC_TRAINING_ARMS:
             computations[arm_id] = train_semantic_arm(unit, arms[arm_id], codes, shared, bank, store, freeze)
         materialized: dict[str, dict[str, Any]] = {}
         for arm_id in TRAINED_ARMS:
@@ -975,11 +969,153 @@ def _load_matrix_for_execution(root: Path, descriptor: Mapping[str, Any]) -> Any
     return np.frombuffer(raw, dtype="<f8").reshape(shape).copy()
 
 
+RUNTIME_HOSTILE_ATTACK_IDS = (
+    "duplicate-json-key",
+    "nonfinite-json-token",
+    "inexact-jcs-integer",
+    "negative-zero-jcs",
+    "negative-zero-f64",
+    "nonfinite-f64",
+    "truncated-f64-envelope",
+    "truncated-i64-envelope",
+    "path-traversal",
+    "nonnormalized-path",
+    "no-replace-collision",
+    "output-quota-overrun",
+    "append-after-seal",
+    "reserved-chunk-field",
+    "hardlinked-blob",
+    "unauthorized-scientific-seed-bank",
+    "synthetic-seed-reuse",
+    "oversized-synthetic-draw",
+    "incomplete-write-sentinel",
+    "one-ulp-asymmetry-sentinel",
+)
+
+
+def synthetic_custody_hostile_self_test(freeze: Mapping[str, Any]) -> dict[str, Any]:
+    """Exercise runtime/custody rejection paths without opening scientific seeds."""
+
+    import numpy as np
+    from validate_results import ledger_defect_code
+
+    rejected: list[str] = []
+
+    def must_reject(attack_id: str, attack: Any) -> None:
+        try:
+            attack()
+        except V4Error:
+            rejected.append(attack_id)
+        else:
+            raise V4Error(f"synthetic hostile attack survived: {attack_id}")
+
+    must_reject(
+        "duplicate-json-key",
+        lambda: parse_json_bytes(b'{"same":1,"same":2}', "synthetic duplicate-key mutant"),
+    )
+    must_reject(
+        "nonfinite-json-token",
+        lambda: parse_json_bytes(b'{"value":NaN}', "synthetic nonfinite mutant"),
+    )
+    must_reject("inexact-jcs-integer", lambda: jcs_bytes(2**53))
+    must_reject("negative-zero-jcs", lambda: jcs_bytes(-0.0))
+    must_reject(
+        "negative-zero-f64",
+        lambda: f64le_bytes(np.asarray([-0.0], dtype=np.float64)),
+    )
+    must_reject(
+        "nonfinite-f64",
+        lambda: f64le_bytes(np.asarray([np.inf], dtype=np.float64)),
+    )
+    f64_payload = f64le_bytes(np.asarray([1.0], dtype=np.float64))
+    must_reject("truncated-f64-envelope", lambda: parse_f64le(f64_payload[:-1]))
+    must_reject("truncated-i64-envelope", lambda: parse_i64le(b"I64LEv1\0"))
+
+    with tempfile.TemporaryDirectory(prefix="v4-synthetic-hostile-") as temporary:
+        root = Path(temporary).resolve()
+        must_reject(
+            "path-traversal",
+            lambda: strict_relative_path(root, "../escape", "synthetic path mutant"),
+        )
+        must_reject(
+            "nonnormalized-path",
+            lambda: strict_relative_path(root, "nested//alias", "synthetic path mutant"),
+        )
+
+        publication = root / "no-replace.bin"
+        publish_no_replace(publication, b"first")
+        must_reject("no-replace-collision", lambda: publish_no_replace(publication, b"second"))
+
+        quota = AppendOnlyStore(root / "synthetic-quota", 1)
+        must_reject("output-quota-overrun", lambda: quota.put_blob(b"12", kind="synthetic-quota"))
+
+        sealed = AppendOnlyStore(root / "synthetic-sealed", 1024 * 1024)
+        sealed.append_chunk({"kind": "synthetic-before-seal"})
+        sealed.seal_index()
+        must_reject("append-after-seal", lambda: sealed.append_chunk({"kind": "synthetic-after-seal"}))
+
+        reserved = AppendOnlyStore(root / "synthetic-reserved", 1024 * 1024)
+        must_reject(
+            "reserved-chunk-field",
+            lambda: reserved.append_chunk({"kind": "synthetic", "sequence": 17}),
+        )
+
+        hardlinked = AppendOnlyStore(root / "synthetic-hardlink", 1024 * 1024)
+        descriptor = hardlinked.put_blob(b"hardlink-mutant", kind="synthetic-hardlink")
+        source = hardlinked.root / descriptor["path"]
+        os.link(source, hardlinked.root / "hardlink-alias.bin")
+        must_reject("hardlinked-blob", lambda: verify_blob(hardlinked.root, descriptor))
+
+        unauthorized = AppendOnlyStore(root / "synthetic-no-authority", 1024 * 1024)
+        must_reject(
+            "unauthorized-scientific-seed-bank",
+            lambda: ScientificSeedBank(None, {}, unauthorized),  # type: ignore[arg-type]
+        )
+
+        synthetic = SyntheticSeedBank(
+            AppendOnlyStore(root / "synthetic-reuse", 1024 * 1024)
+        )
+        synthetic.draw("reuse", 0, 1, "normal")
+        must_reject("synthetic-seed-reuse", lambda: synthetic.draw("reuse", 0, 1, "normal"))
+        must_reject(
+            "oversized-synthetic-draw",
+            lambda: synthetic.draw("oversized", 1, 4097, "normal"),
+        )
+
+        sentinel_chunk = {"training_ledger": [], "training_raw_artifacts": []}
+        defect = ledger_defect_code(
+            root,
+            0,
+            "V4_H_FWD",
+            sentinel_chunk,
+            freeze,
+            {},
+            sentinel_mode=True,
+        )
+        require(defect == "INVALID-WRITE-SENTINEL", "incomplete-write sentinel survived")
+        rejected.append("incomplete-write-sentinel")
+
+        asymmetric = np.zeros((32, 32), dtype=np.float64)
+        asymmetric[0, 16] = np.nextafter(asymmetric[0, 16], np.inf)
+        require(not exact_reciprocity(asymmetric), "one-ulp asymmetry sentinel survived")
+        rejected.append("one-ulp-asymmetry-sentinel")
+
+    require(tuple(rejected) == RUNTIME_HOSTILE_ATTACK_IDS, "runtime hostile census/order drifted")
+    return {
+        "runtime_hostile_attacks_rejected": len(rejected),
+        "runtime_hostile_attack_ids": rejected,
+        "scientific_seed_instantiated": False,
+        "scientific_unit_ids": [],
+    }
+
+
 def synthetic_self_test(out_dir: Path) -> dict[str, Any]:
     """Exercise mechanics and custody on tiny disposable streams only."""
 
     require("synthetic" in out_dir.name.lower(), "synthetic output name must say synthetic")
     static = validate_static_contract(hostile=True)
+    seed_plan = validate_scientific_seed_plan(static["freeze"])
+    custody = synthetic_custody_hostile_self_test(static["freeze"])
     store = AppendOnlyStore(out_dir.resolve(strict=False), 64 * 1024 * 1024)
     bank = SyntheticSeedBank(store)
     offsets = [float(bank.draw("code_offset", index, 1, "uniform").array[0]) for index in range(10)]
@@ -1010,12 +1146,15 @@ def synthetic_self_test(out_dir: Path) -> dict[str, Any]:
             "scientific_seed_instantiated": False,
             "scientific_unit_ids": [],
             "hostile_contract_mutants_rejected": static["hostile_mutants_rejected"],
+            "runtime_hostile_attacks_rejected": custody["runtime_hostile_attacks_rejected"],
+            "runtime_hostile_attack_ids": custody["runtime_hostile_attack_ids"],
             "codebook": store_array(store, codes, "synthetic-codebook"),
             "terminal": store_array(store, terminal, "synthetic-terminal"),
             "proposal": store_array(store, proposal, "synthetic-proposal"),
             "delta": store_array(store, delta, "synthetic-delta"),
         }
     )
+    sealed_chunk_index = store.seal_index()
     result = {
         "schema": "two-slot-delay-covariance-v4-synthetic-self-test-v1",
         "status": "PASS",
@@ -1024,6 +1163,11 @@ def synthetic_self_test(out_dir: Path) -> dict[str, Any]:
         "scientific_unit_ids": [],
         "synthetic_namespace": bank.namespace,
         "hostile_contract_mutants_rejected": 36,
+        "runtime_hostile_attacks_rejected": custody["runtime_hostile_attacks_rejected"],
+        "runtime_hostile_attack_ids": custody["runtime_hostile_attack_ids"],
+        "runner_seed_plan_rows": seed_plan["planned_rows"],
+        "runner_seed_plan_sha256": seed_plan["planned_row_ids_sha256"],
+        "sealed_chunk_index": sealed_chunk_index,
         "chunk": chunk,
     }
     publish_no_replace(store.root / "synthetic-results.json", jcs_bytes(result) + b"\n")
