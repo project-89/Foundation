@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,subprocess,sys\nP=pathlib.Path\nH=lambda b:hashlib.sha256(b).hexdigest()\nN=P('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree');NC='8bee79321b74b7a88d967b08220792a22757684e';NT='5d87735b46440fcd99d3645fc62b3c921b32d58f'\nB=P('/private/tmp/joint-bkt-scientific-runner.AAbn7G/worktree');BC='008dfa8cf6edf4cb241010451791c4ad19876623';BT='964e00bfd2a4f6676ba8c6e154c2a318b12c16f1'\nfor root,commit,tree in ((N,NC,NT),(B,BC,BT)):\n assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()==commit,'source head'\n assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD^{tree}'],text=True).strip()==tree,'source tree'\n assert subprocess.check_output(['git','-C',str(root),'status','--porcelain'],text=True)=='','source worktree dirty'\nF='6e4d707cdb8e46e31088245af34ea5f3e857e0e9';FT='dacaabe1482d1e67b3598a6c8c696415785ab022'\nassert subprocess.check_output(['git','rev-parse',F],text=True).strip()==F and subprocess.check_output(['git','rev-parse',F+'^{tree}'],text=True).strip()==FT\nCP='program/living_mind/work_objects/lmw2-afbbb58b3015f9fc79ee9cef56beb5df/candidate/9f17b01fac306b86c0b3bbe025ba0c2af0d6418f594bc0ca59478a4e118f59d2.json'\nRP='experiments/lm_core/reconciliation/v2_receipts/lmw2-afbbb58b3015f9fc79ee9cef56beb5df/PROMOTE_POWERLAW_BKT_SOURCE_PREREG_BUNDLE_EXACT.operational.json'\nWP='program/living_mind/work_objects/lmw2-afbbb58b3015f9fc79ee9cef56beb5df/work_spec/612edeff89eeb42a57f0a5c5943531eebf3af4f6cb35e27eb5e4543cd7537bc5.json'\nMP='experiments/lm_core/research_manifests/lmw2-afbbb58b3015f9fc79ee9cef56beb5df.json'\ncb=subprocess.check_output(['git','show',F+':'+CP]);rb=subprocess.check_output(['git','show',F+':'+RP]);wb=subprocess.check_output(['git','show',F+':'+WP]);mb=subprocess.check_output(['git','show',F+':'+MP])\nassert len(cb)==2943 and H(cb)=='f05da90d45d314a33f3154edbbc5abafcce364b975f5691d304ac94b6ff78971'\nassert len(rb)==6647 and H(rb)=='f5d10fe7760d2e12325a5c2a14d07c1c198cce6900aa17387b1a76441b625a84'\nassert len(wb)==12563 and H(wb)=='3752ff4e95a012c1f2b3c0147445a1715c46a33176cb8b552bcd905e2ffd03d1'\nassert len(mb)==11216 and H(mb)=='afbbb58b3015f9fc79ee9cef56beb5dfda7d4d5ff2246d1d3edd15fca1aaab89'\n",
+    "cj=json.loads(cb);rj=json.loads(rb);wj=json.loads(wb)\nassert cj['object_sha256']=='9f17b01fac306b86c0b3bbe025ba0c2af0d6418f594bc0ca59478a4e118f59d2' and cj['work_spec_sha256']=='612edeff89eeb42a57f0a5c5943531eebf3af4f6cb35e27eb5e4543cd7537bc5'\nassert cj['focused_receipts'][0]['passed'] is False and cj['focused_receipts'][0]['exit_code']==1 and cj['focused_receipts'][0]['receipt_sha256']=='f5d10fe7760d2e12325a5c2a14d07c1c198cce6900aa17387b1a76441b625a84'\nassert cj['changed_paths']==[RP] and len(cj['content_inventory'])==1\nassert rj['passed'] is False and rj['exit_code']==1 and rj['work_spec_sha256']=='612edeff89eeb42a57f0a5c5943531eebf3af4f6cb35e27eb5e4543cd7537bc5'\nassert rj['stderr']=={'bytes':911,'sha256':'32893641a6431fbdb40cb82bf9ecc9075e18ae4f644b081b6012343413022602'} and rj['stdout']=={'bytes':0,'sha256':'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}\nassert wj['object_sha256']=='612edeff89eeb42a57f0a5c5943531eebf3af4f6cb35e27eb5e4543cd7537bc5'\nCD=B/'experiments/lm_core/critical_memory_bkt'\nCHECKER_CODE=\"import runpy,sys;root=sys.argv[1];sys.path.insert(0,root);runpy.run_path(root+'/check_prereg.py',run_name='__main__')\"\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\nchecker=subprocess.run([sys.executable,'-I','-B','-c',CHECKER_CODE,str(CD)],cwd=str(B),text=True,capture_output=True,env=env,check=False)\nif checker.stdout:print(checker.stdout,end='')\nif checker.stderr:print(checker.stderr,end='',file=sys.stderr)\nassert checker.returncode==0 and 'PREREG SEMANTIC CHECK PASSED' in checker.stdout and 'mutants_rejected=32/32' in checker.stdout and 'execution_authorized=false' in checker.stdout,'hermetic successor checker failed'\n",
+    "spec=[(N/'Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean',P('Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean'),5050,'3bdebaeb17ef8bd354227835d10bdfffa66e021ccfc850888a86d2a045da2dcc'),(N/'Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean',P('Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean'),8919,'64af6adad0e186a8e23cea2b1f7e489a9a99c0a228031a757ca995692790cb9d'),(N/'Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean',P('Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean'),15551,'fc781b2943bb1f69a1acf82137cf4a94075d040345f6533765e87fd2242672f7'),(N/'Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean',P('Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean'),14370,'f15bd48fd486d03645bdb21a5d2d63288a5f8e2fbf15a7def2b972695d597f23'),(B/'docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md',P('docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md'),28667,'4836939079e4d995c603e3362126ad8bb93ce1aca714a37aaa94e6dc10281782'),(B/'experiments/lm_core/critical_memory_bkt/joint_prereg.json',P('experiments/lm_core/critical_memory_bkt/joint_prereg.json'),38976,'73fd57c016c7d5cabc1f78e9b785b6baf0851e97e9d30fe6b9e0a8eb3710a23d'),(B/'experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json',P('experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json'),3479,'edd271775c73274259ea10f5b6bc08dad22a00966f24aaf9e46ec6dd53050723'),(B/'experiments/lm_core/critical_memory_bkt/check_prereg.py',P('experiments/lm_core/critical_memory_bkt/check_prereg.py'),75864,'74f910f279059636d34ca615de9716c521d82b94929eb82660fd39e53a16c8ed')]\nassert len(spec)==8 and len({str(x[0]) for x in spec})==8 and len({str(x[1]) for x in spec})==8\nrows=[]\nfor source,destination,size,digest in spec:\n assert source.is_file() and not source.is_symlink(),'source type'\n b=source.read_bytes();t=destination.with_name(destination.name+'.powerlaw-bkt-hermetic-successor.tmp')\n assert len(b)==size and H(b)==digest,'source seal'\n assert not destination.exists() and not destination.is_symlink(),'destination exists'\n assert not t.exists() and not t.is_symlink(),'stale temporary'\n rows.append((b,destination,t,size,digest))\npublished=[];created_dirs=[]\n",
+    "try:\n for b,p,t,size,digest in rows:\n  if not p.parent.exists():\n   assert p.parent==P('experiments/lm_core/critical_memory_bkt') and p.parent.parent.is_dir() and not p.parent.parent.is_symlink(),'destination ancestry'\n   p.parent.mkdir();created_dirs.append(p.parent)\n  assert p.parent.is_dir() and not p.parent.is_symlink(),'destination parent'\n for b,p,t,size,digest in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,size,digest in rows:os.replace(t,p);published.append((p,size,digest))\nexcept BaseException:\n for b,p,t,size,digest in rows:\n  if t.exists() and not t.is_symlink():t.unlink()\n for p,size,digest in reversed(published):\n  if p.is_file() and not p.is_symlink():\n   out=p.read_bytes()\n   if len(out)==size and H(out)==digest:p.unlink()\n for directory in reversed(created_dirs):\n  if directory.is_dir() and not directory.is_symlink():directory.rmdir()\n raise\nfor b,p,t,size,digest in rows:\n out=p.read_bytes();assert p.is_file() and not p.is_symlink() and len(out)==size and H(out)==digest,'destination seal'\nprint('POWERLAW_BKT_HERMETIC_SUCCESSOR_OK: failed predecessor bound credit-false; exactly eight sealed artifacts; isolated runpy checker 32/32 and execution_authorized=false; no Lean, runner, science, result, memory, learning, or capability credit')"
+  ],
+  "authority_commit": "cf0631184049120eb8558efea6bb9fad27924770",
+  "authority_tree": "964a308c73dfef6b99361e309e2b856622ce2c66",
+  "command_id": "PROMOTE_POWERLAW_BKT_SOURCE_PREREG_HERMETIC_SUCCESSOR",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "f345e2bb02f073b65d910198b6bb329c9413792e725ac70d71ff5a39c91eb18d",
+    "role": "producer",
+    "session_id": "20260821T085237Z-codex-retention-builder-v1-4-b1552455"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 739,
+    "sha256": "405ddb0e2d54863a9be4139f5a9bce21d8107e4045aa8658230e716ec0229a76"
+  },
+  "work_id": "lmw2-29ed10b0bc219b869e60c2fb0c876791",
+  "work_spec_sha256": "d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937"
+}
