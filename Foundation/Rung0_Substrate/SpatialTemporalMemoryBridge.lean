@@ -1,4 +1,5 @@
 import Foundation.Rung0_Substrate.FiniteTorusPowerEnvelope
+import Foundation.Meta
 import Foundation.Rung0_Substrate.NestedDepth
 import Foundation.Rung0_Substrate.PersistenceQualifiedRichness
 import Foundation.Rung0_Substrate.PowerLawMemoryHorizon
@@ -30,6 +31,7 @@ namespace Foundation.Rung0.SpatialTemporalMemoryBridge
 
 open Filter
 open Foundation.Rung0
+open Foundation.Meta
 open Foundation.Rung0.PowerLawMemoryHorizon
 open Foundation.Rung0.PersistenceQualifiedRichness
 
@@ -309,6 +311,15 @@ theorem forgetConnectedTaskSignal_not_injective :
   have hsample := congrArg
     (fun observation => connectedTaskSignalValue observation.connectedTaskSignal 0) heq
   norm_num [connectedTaskSignalValue, zeroObservation, oneObservation] at hsample
+
+/-! ## Theorem-graph registration -/
+
+def node_joint_scaling_yields_unbounded_connectedTaskSignalHorizon : NodeMeta :=
+  { decl := ``joint_scaling_yields_unbounded_connectedTaskSignalHorizon
+    rung := 0
+    kind := .proven
+    title := "CONDITIONAL SPATIAL-TO-TASK HORIZON: supplied dynamic scaling, carrier lower envelope, and task-readability bridge yield unbounded cutoff horizons; not fixed-capacity or NPD-caused memory"
+    paper := "SpatialTemporalMemoryBridge.lean; PowerLawMemoryHorizon.lean" }
 
 end
 end Foundation.Rung0.SpatialTemporalMemoryBridge

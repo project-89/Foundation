@@ -18,10 +18,12 @@ device realizes any coordinate, or that arbitrary physical dynamics increase coh
 
 import Foundation.Rung0_Substrate.ProtectedSubspaceGrowth
 import Foundation.Rung0_Substrate.UniversalCoherenceProduction
+import Foundation.Meta
 
 namespace Foundation.Rung0.PersistenceQualifiedRichness
 
 open Foundation.Rung0
+open Foundation.Meta
 open Foundation.Rung0.UniversalCoherence
 open Foundation.Rung0.ProtectedSubspaceGrowth
 
@@ -201,6 +203,15 @@ theorem CompensatedRichnessReceipt.capital_nondec
     capital r.alignmentBefore (scalarRichness r.weights r.before) ≤
       capital r.alignmentAfter (scalarRichness r.weights r.after) :=
   capital_mono_of_compensation r.compensation
+
+/-! ## Theorem-graph registration -/
+
+def node_compensatedRichnessReceipt_capital_nondec : NodeMeta :=
+  { decl := ``CompensatedRichnessReceipt.capital_nondec
+    rung := 0
+    kind := .proven
+    title := "COMPENSATED QUALIFIED RICHNESS: supplied coordinatewise richness evidence plus exact cross-sector compensation makes C = I rho nondecreasing; no dynamics or NPD-to-learning bridge"
+    paper := "PersistenceQualifiedRichness.lean; UniversalCoherenceProduction.lean" }
 
 end
 end Foundation.Rung0.PersistenceQualifiedRichness

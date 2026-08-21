@@ -19,12 +19,14 @@ mixing, a barrier-to-rate law, total-entropy metrology, calibration truth, or an
 -/
 
 import Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge
+import Foundation.Meta
 import Foundation.Rung0_Substrate.LangevinEstimatorRefinement
 import Foundation.Rung0_Substrate.PersistenceQualifiedRichness
 
 namespace Foundation.Rung0.ThermalEpochCapitalLegality
 
 open Foundation.Rung0
+open Foundation.Meta
 open Foundation.Rung0.CertifiedCoherenceGrowth
 open Foundation.Rung0.LangevinEstimatorRefinement
 open Foundation.Rung0.PersistenceQualifiedRichness
@@ -466,6 +468,15 @@ theorem pas_drop_legal_of_exact_compensation
       capital alignmentBefore richnessBefore ≤
         capital alignmentAfter richnessAfter :=
   ⟨hpasDrop, capital_mono_of_compensation hcomp⟩
+
+/-! ## Theorem-graph registration -/
+
+def node_accepted_settles_canonical_transaction : NodeMeta :=
+  { decl := ``ThermalEpochCertificateVerdict.accepted_settles_canonical_transaction
+    rung := 0
+    kind := .proven
+    title := "ACCEPTED THERMAL EPOCH SETTLES CANONICAL NURSERY: a fully supplied accepted certificate and decoder produce a canonical commit with protected retention; no device-conformance, mixing, or Kramers theorem"
+    paper := "ThermalEpochCapitalLegality.lean; CalibratedDeviceLearningBridge.lean" }
 
 end
 end Foundation.Rung0.ThermalEpochCapitalLegality

@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Analysis.PSeries
+import Foundation.Meta
 
 /-!
 # Power-law persistence horizons
@@ -11,6 +12,7 @@ or a BKT operating point.
 
 namespace Foundation.Rung0.PowerLawMemoryHorizon
 
+open Foundation.Meta
 open Filter Finset
 open scoped BigOperators Topology
 
@@ -101,5 +103,14 @@ theorem powerLaw_memoryHorizon_tendsto_atTop
   convert hscaled using 1
   funext N
   simp only [memoryHorizon, powerLawKernel, base, div_eq_mul_inv, one_mul, mul_sum]
+
+/-! ## Theorem-graph registration -/
+
+def node_powerLaw_memoryHorizon_tendsto_atTop : NodeMeta :=
+  { decl := ``powerLaw_memoryHorizon_tendsto_atTop
+    rung := 0
+    kind := .proven
+    title := "POWER-LAW PERSISTENCE HORIZON: a positive shifted power kernel with exponent at most one has a divergent integrated cutoff horizon; persistence only, not task memory or finite-substrate capacity"
+    paper := "PowerLawMemoryHorizon.lean" }
 
 end Foundation.Rung0.PowerLawMemoryHorizon

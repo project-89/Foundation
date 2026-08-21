@@ -1,5 +1,6 @@
 import Foundation.Rung0_Substrate.GreenLog
 import Foundation.Rung0_Substrate.McBryanSpencer
+import Foundation.Meta
 
 /-!
 # Finite-torus Green power envelopes
@@ -31,6 +32,7 @@ for the cosine-XY correlation, and not task memory.
 namespace Foundation.Rung0.FiniteTorusPowerEnvelope
 
 open Foundation.Rung0 Real
+open Foundation.Meta
 open scoped BigOperators
 
 noncomputable section
@@ -303,6 +305,15 @@ theorem spatialCorrelation_le_power
     (greenKernel_le_power_of_log_lower bridge.stiffness_pos
       (separation_pos_of_inScalingWindow hwindow)
       (greenLog.lower point hwindow))
+
+/-! ## Theorem-graph registration -/
+
+def node_greenKernel_power_sandwich : NodeMeta :=
+  { decl := ``greenKernel_power_sandwich
+    rung := 0
+    kind := .proven
+    title := "FINITE-TORUS GREEN POWER SANDWICH: a supplied continuum log-band receipt yields a two-sided finite-window envelope for the normalized Gaussian Green kernel; not an interacting XY lower bound or BKT theorem"
+    paper := "FiniteTorusPowerEnvelope.lean; GreenLog.lean" }
 
 end
 end Foundation.Rung0.FiniteTorusPowerEnvelope

@@ -30,12 +30,14 @@ temporal discovery, device dynamics, settle theorem, noisy addressing, causal de
 capacity beyond orthogonal linear addresses, planning, or physical learning claim.
 -/
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Foundation.Meta
 import Foundation.Rung0_Substrate.AddressedTransitionBank
 import Foundation.Rung0_Substrate.Cancellation
 import Foundation.Rung0_Substrate.FiniteTempEP
 
 namespace Foundation.Rung0
 
+open Foundation.Meta
 open scoped BigOperators
 
 section TwoSlotCarrier
@@ -326,5 +328,14 @@ theorem antisymmetricSuccessorWeight_inert_in_KuramotoEnergy
     kuramotoGrad_antisym_eq_zero A hA φ⟩
 
 end AntisymmetricObstruction
+
+/-! ## Theorem-graph registration -/
+
+def node_reciprocalTwoSlotSuccessorRepresentation : NodeMeta :=
+  { decl := ``reciprocalTwoSlotSuccessorRepresentation
+    rung := 0
+    kind := .proven
+    title := "RECIPROCAL TWO-SLOT SUCCESSOR REPRESENTATION: a supplied linear successor map is read directionally through typed clamp/read ports while the carrier remains reciprocal; realization only, not learning or autonomous directionality"
+    paper := "ReciprocalTwoSlotSuccessorRepresentation.lean; AddressedTransitionBank.lean" }
 
 end Foundation.Rung0
