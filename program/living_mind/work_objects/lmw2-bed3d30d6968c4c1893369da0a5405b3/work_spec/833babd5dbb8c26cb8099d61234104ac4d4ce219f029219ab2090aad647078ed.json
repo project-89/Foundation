@@ -1,0 +1,105 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "bed3d30d6968c4c1893369da0a5405b3755f1b305b234d48de2f85a4f43c99e2",
+    "role": "author",
+    "session_id": "20260821T041136Z-codex-retention-sensitivity-v12-author-f689398a"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "open-seams-descendant-source-path-scope-only",
+      "max_rung": 0,
+      "statement": "The LM-CORE-RIG packet write scope appends exactly eight absent Rung-0 Lean source paths and four absent preregistration document paths, in the declared order. This precursor grants no source, theorem, Lean, build, checker, experiment, BKT, QLRO, temporal-memory, EP-refinement, sequence-learning, NPD, richness, Langevin, basin-escape, thermal, Nursery, capability, integration, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "packet-scope-open-seams-descendants",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_OPEN_SEAMS_DESCENDANT_SCOPE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert (len(raw),hashlib.sha256(raw).hexdigest())==(8207,'1395e077aa7a5b38390b4dcb5906283422a1a3f98e5794db05e371ee69cfd8b3');d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;add=['Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean','Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean','Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean','Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean','Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean','Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean','Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean','Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean','docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md','docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json','docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl','docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md'];before=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};assert len(add)==len(set(add))==12 and all(x not in before for x in add);d['write_scope']=before+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (len(out),hashlib.sha256(out).hexdigest())==(9046,'1d2e32593511228fb5de61086a94cf00c6a1a07f2a9947a4f4ebbdc55687a7e7');t=p.with_name(p.name+'.open-seams-scope.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+add and all(z['write_scope'].count(x)==1 for x in add);print('OPEN_SEAMS_SCOPE_OK: exactly twelve ordered paths; scope only; no source, formal, empirical, physical, or capability credit; sha256='+hashlib.sha256(p.read_bytes()).hexdigest())"
+      ],
+      "command_id": "AMEND_OPEN_SEAMS_DESCENDANT_SOURCE_SCOPE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "da84b3212f85e8e7bc16a25eae2d858e4456a785",
+  "prepublication_tree": "34680ea64b769fcb2f13830f5db8a53378ff9a70",
+  "question": {
+    "protocol_evidence_id": "SEQUENTIAL_CRITICAL_OPEN_SEAMS_SCOPE_V1",
+    "question_key": "CONTROL:LM_CORE_RIG:SEQUENTIAL_CRITICAL_OPEN_SEAMS_SOURCE_SCOPE:V1",
+    "statement": "Can LM-CORE-RIG append exactly the eight adopted open-seam Lean source paths and four frozen preregistration document paths while granting only future path authority and no source, formal, empirical, physical, capability, integration, or architecture credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/ADOPTION_DECISION.json",
+      "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/TRACEABILITY.json",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0020.json",
+      "experiments/lm_core/hypotheses/LMHYP-0021.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3",
+      "experiments/lm_core/research_manifests/lmw2-bed3d30d6968c4c1893369da0a5405b3.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "work_id": "lmw2-bed3d30d6968c4c1893369da0a5405b3"
+}
