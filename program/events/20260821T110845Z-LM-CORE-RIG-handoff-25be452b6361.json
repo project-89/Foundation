@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-21T11:08:45.207774Z",
+  "branch": "codex/run-5ea11cc8-20260821t110514z-f1c640b2",
+  "commit": "4a9928ed9a48b92cebbf656bfa3e786b3cdfb99f",
+  "content_sha256": "25be452b6361a18a590f926ba0d2e0c934d3cf6c928804e73bf3ba0b1c78ed60",
+  "id": "20260821T110845Z-LM-CORE-RIG-handoff-25be452b6361",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260821T110634Z-codex-retention-builder-v1-4-99a0aac3",
+    "status": "complete",
+    "summary": "researchctl run 20260821T110514Z-5ea11cc8-check-langevin-thermal-t-f1c640b2: passed",
+    "validation": [
+      "command=CHECK_LANGEVIN_THERMAL_TWO_MODULE_FORMAL_EXACT"
+    ]
+  },
+  "schema_version": 1
+}
