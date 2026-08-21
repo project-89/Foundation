@@ -8,11 +8,13 @@ the experiment.
 
 from __future__ import annotations
 
+import ast
 import copy
 import hashlib
 import json
 import math
 from pathlib import Path
+import re
 from typing import Any, Callable
 
 
@@ -54,6 +56,89 @@ def recursive_seed_values(value: Any) -> set[int]:
     return found
 
 
+def require_exact_keys(value: Any, expected: set[str], path: str) -> None:
+    require(isinstance(value, dict), f"{path} must be an object")
+    require(set(value) == expected, f"{path} keys changed")
+
+
+def python_rng_argument_expressions(raw: str) -> list[str]:
+    tree = ast.parse(raw)
+    found: list[tuple[int, str]] = []
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "default_rng"
+        ):
+            require(len(node.args) == 1, "default_rng call must have exactly one positional seed")
+            expression = ast.get_source_segment(raw, node.args[0])
+            require(expression is not None, "could not recover default_rng seed expression")
+            found.append((node.lineno, expression))
+    return [expression for _, expression in sorted(found)]
+
+
+def python_keyword_seed_expressions(raw: str) -> list[str]:
+    tree = ast.parse(raw)
+    found: list[tuple[int, str]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            for keyword in node.keywords:
+                if keyword.arg == "seed":
+                    expression = ast.get_source_segment(raw, keyword.value)
+                    require(expression is not None, "could not recover indirect seed expression")
+                    found.append((node.lineno, expression))
+    return [expression for _, expression in sorted(found)]
+
+
+def expand_seed_audit(audits: list[dict[str, Any]]) -> tuple[list[int], list[dict[str, Any]]]:
+    literal_values: set[int] = set()
+    ranges: list[dict[str, Any]] = []
+    expanded: set[int] = set()
+    for audit in audits:
+        literal_values.update(audit["literal_values"])
+        expanded.update(audit["literal_values"])
+        for interval in audit["ranges"]:
+            require(interval["start_inclusive"] < interval["stop_exclusive"], "empty seed interval")
+            ranges.append(interval)
+            expanded.update(range(interval["start_inclusive"], interval["stop_exclusive"]))
+    return sorted(expanded), sorted(
+        ranges,
+        key=lambda item: (item["start_inclusive"], item["stop_exclusive"], item["source_expression"]),
+    )
+
+
+def scientific_predicates(
+    joint_exists: bool,
+    unresolved_exists: bool,
+    spatial: bool,
+    temporal: bool,
+    helicity: bool,
+) -> dict[str, bool]:
+    no_beta_set = not joint_exists and not unresolved_exists
+    channel_count = int(spatial) + int(temporal) + int(helicity)
+    return {
+        "JOINT-COMPATIBLE": joint_exists,
+        "Z-CENSORED": not joint_exists and unresolved_exists,
+        "SPATIAL-ONLY": no_beta_set and spatial and not temporal and not helicity,
+        "TEMPORAL-ONLY": no_beta_set and temporal and not spatial and not helicity,
+        "HELICITY-ONLY": no_beta_set and helicity and not spatial and not temporal,
+        "NULL": no_beta_set and channel_count == 0,
+        "PARTIAL": no_beta_set and channel_count >= 2,
+    }
+
+
+def validate_scientific_partition() -> None:
+    for joint_exists in (False, True):
+        for unresolved_exists in (False, True):
+            for spatial in (False, True):
+                for temporal in (False, True):
+                    for helicity in (False, True):
+                        truth = scientific_predicates(
+                            joint_exists, unresolved_exists, spatial, temporal, helicity
+                        )
+                        require(sum(truth.values()) == 1, "scientific token partition is not exact")
+
+
 def validate_schema_envelope(data: dict[str, Any], schema: dict[str, Any]) -> None:
     require(schema.get("$id") == "critical-memory-bkt-joint-prereg-v2", "schema id changed")
     require(schema.get("type") == "object", "schema root must be an object")
@@ -76,6 +161,273 @@ def validate_schema_envelope(data: dict[str, Any], schema: dict[str, Any]) -> No
             require(isinstance(data[field], str), f"schema type failed: {field}")
 
 
+def validate_nested_shape(data: dict[str, Any]) -> None:
+    require_exact_keys(data["claim_ceiling"], {"tier", "permits", "forbids"}, "claim_ceiling")
+
+    provenance = data["provenance_and_freshness"]
+    require_exact_keys(
+        provenance,
+        {
+            "census_scope", "predecessor_artifacts", "bound_artifact_seed_audit",
+            "prior_seed_universe", "fresh_unit_seeds", "initialization_codes",
+            "trajectory_stream_codes", "trajectory_seed_formula", "explicit_trajectory_seeds",
+            "analysis_seeds", "synthetic_calibration_seeds", "all_new_seed_values",
+            "collision_count", "seed_census_sha256", "freshness_rule",
+        },
+        "provenance_and_freshness",
+    )
+    for item in provenance["predecessor_artifacts"]:
+        expected = {"path", "sha256", "bytes", "role"}
+        if item["path"].endswith("_results.json"):
+            expected.add("seed_values")
+        require_exact_keys(item, expected, f"predecessor_artifacts[{item.get('path', '?')}]")
+    for audit in provenance["bound_artifact_seed_audit"]:
+        require_exact_keys(
+            audit,
+            {
+                "path", "audit_kind", "literal_values", "ranges",
+                "default_rng_argument_expressions", "indirect_seed_expressions",
+            },
+            f"bound_artifact_seed_audit[{audit.get('path', '?')}]",
+        )
+        for interval in audit["ranges"]:
+            require_exact_keys(
+                interval,
+                {"start_inclusive", "stop_exclusive", "source_expression"},
+                "bound_artifact_seed_audit.range",
+            )
+    prior = provenance["prior_seed_universe"]
+    require_exact_keys(
+        prior,
+        {
+            "literal_values", "dynamic_ranges", "expanded_count", "expanded_sha256",
+            "expanded_hash_encoding",
+        },
+        "prior_seed_universe",
+    )
+    for interval in prior["dynamic_ranges"]:
+        require_exact_keys(
+            interval,
+            {"start_inclusive", "stop_exclusive", "source_path", "source_expression"},
+            "prior_seed_universe.dynamic_ranges",
+        )
+    require_exact_keys(provenance["initialization_codes"], {"ordered", "disordered"}, "initialization_codes")
+    require_exact_keys(provenance["trajectory_stream_codes"], {"anneal", "production"}, "trajectory_stream_codes")
+    require_exact_keys(
+        provenance["analysis_seeds"],
+        {
+            "stationarity", "spatial_block_bootstrap", "temporal_block_bootstrap",
+            "paired_dynamic_bootstrap", "helicity_bootstrap", "connected_task_null_bootstrap",
+        },
+        "analysis_seeds",
+    )
+
+    require_exact_keys(
+        data["physical_object"],
+        {
+            "model", "dynamics", "noise_D", "bare_coupling_relation", "green_stiffness_role",
+            "renormalized_stiffness_symbol", "universal_comparison_value", "comparison_value_role",
+        },
+        "physical_object",
+    )
+    cohort = data["fresh_cohort"]
+    require_exact_keys(
+        cohort,
+        {
+            "sizes_L", "betas", "critical_window_betas", "unit_seeds",
+            "ordered_and_disordered_initializations", "initialization_pairing", "dt",
+            "anneal_steps", "burn_steps_by_L", "production_samples", "sample_stride",
+        },
+        "fresh_cohort",
+    )
+    require_exact_keys(cohort["burn_steps_by_L"], {"32", "48", "64", "96", "128"}, "burn_steps_by_L")
+    require_exact_keys(
+        data["same_chain_contract"],
+        {"required", "unit", "observables_from_identical_admitted_samples", "coupled_censoring", "rule"},
+        "same_chain_contract",
+    )
+    require_exact_keys(
+        data["gauge_contract"],
+        {
+            "phase_gauge", "r_gauge_min", "minimum_valid_origin_fraction_per_lag", "signed_acf",
+            "absolute_value_forbidden", "negative_lags_or_values_policy", "failure",
+        },
+        "gauge_contract",
+    )
+    require_exact_keys(
+        data["correlated_error_contract"],
+        {
+            "resampling_unit", "time_dependence", "block_length_rule", "covariance_estimator",
+            "covariance_regularizer", "likelihood",
+        },
+        "correlated_error_contract",
+    )
+
+    spatial = data["spatial_channel"]
+    require_exact_keys(
+        spatial,
+        {"observable", "distance", "fit_windows", "models", "all_amplitudes_free", "nonpositive_policy", "classification"},
+        "spatial_channel",
+    )
+    for window in spatial["fit_windows"]:
+        require_exact_keys(window, {"id", "r_min", "r_max", "minimum_points"}, "spatial.fit_window")
+    require_exact_keys(
+        spatial["classification"],
+        {
+            "delta_aicc_against_every_alternative_min", "eta_bounds", "bootstrap_replicates",
+            "bootstrap_valid_fraction_min", "window_eta_max_difference", "criterion",
+        },
+        "spatial.classification",
+    )
+
+    temporal = data["temporal_channel"]
+    require_exact_keys(
+        temporal,
+        {"observable", "estimator", "lag_windows", "models", "nonpositive_policy", "classification", "bidirectional_calibration"},
+        "temporal_channel",
+    )
+    for window in temporal["lag_windows"]:
+        require_exact_keys(
+            window,
+            {"id", "lag_min_samples", "lag_max_fraction_of_record", "minimum_time_origins"},
+            "temporal.lag_window",
+        )
+    require_exact_keys(
+        temporal["classification"],
+        {
+            "delta_aicc_against_every_alternative_min", "alpha_bounds", "bootstrap_replicates",
+            "bootstrap_valid_fraction_min", "window_alpha_max_difference", "criterion",
+        },
+        "temporal.classification",
+    )
+    require_exact_keys(
+        temporal["bidirectional_calibration"],
+        {
+            "required_before_unblinding", "planted_power_alphas", "planted_exponential_taus",
+            "planted_signed_damped_cosines", "planted_low_magnetization_failures",
+            "absolute_exponent_error_max", "correct_family_rate_min",
+            "time_shuffle_false_power_rate_max", "negative_value_retention_required",
+            "gauge_censor_recovery_required",
+        },
+        "temporal.bidirectional_calibration",
+    )
+
+    relaxation = data["relaxation_and_censoring"]
+    require_exact_keys(
+        relaxation,
+        {
+            "predicate_id", "crossing_levels_q", "crossing_definition", "absent_crossing",
+            "forbid_cap_imputation", "z_model", "fit", "critical_window_total_cells",
+            "critical_window_max_censored_cells", "critical_window_max_censor_fraction",
+            "cell_admissible", "beta_admissible", "z_resolved_requirements",
+            "single_source_rule", "failure_map",
+        },
+        "relaxation_and_censoring",
+    )
+    require_exact_keys(
+        relaxation["z_resolved_requirements"],
+        {
+            "critical_censor_cap_passes", "beta_must_be_in_critical_window",
+            "minimum_admissible_sizes", "minimum_exact_crossing_sizes_per_q",
+            "minimum_total_exact_or_right_censored_sizes_per_q", "joint_fit_converged",
+            "bootstrap_replicates", "bootstrap_valid_fraction_min", "z_ci_bounds",
+            "z_ci_max_width", "q_specific_difference_from_shared_max",
+        },
+        "z_resolved_requirements",
+    )
+    require_exact_keys(relaxation["failure_map"], set(EXPECTED_FAILURE_MAP), "failure_map")
+
+    require_exact_keys(
+        data["dynamic_scaling_equivalence"],
+        {
+            "relation", "status", "paired_resampling", "bootstrap_replicates",
+            "bootstrap_valid_fraction_min", "equivalence_ci_level", "equivalence_margin",
+            "maximum_ci_width", "pass_rule", "same_beta_required", "beta_colocation_tolerance",
+        },
+        "dynamic_scaling_equivalence",
+    )
+    helicity = data["helicity_channel"]
+    require_exact_keys(
+        helicity,
+        {
+            "observable", "primary_free_amplitude_surface", "free_parameters", "fit_bounds",
+            "bootstrap_replicates", "bootstrap_valid_fraction_min", "minimum_sizes",
+            "compatibility_label", "compatibility_rule", "maximum_ci_width_for_compatibility",
+            "comparison_to_two_over_pi", "anti_smuggling_synthetic_amplitudes",
+        },
+        "helicity_channel",
+    )
+    require_exact_keys(helicity["fit_bounds"], {"Acrit", "C", "S", "Q", "beta_c"}, "helicity.fit_bounds")
+
+    require_exact_keys(
+        data["stationarity_and_censoring"],
+        {
+            "blocks_per_trajectory", "diagnostics", "split_half_standardized_difference_max",
+            "absolute_drift_over_record_in_sd_max", "rank_normalized_rhat_max", "bulk_ess_min",
+            "minimum_admitted_unit_seeds_per_cell", "initialization_pair_standardized_difference_max",
+            "cell_rule", "global_rule",
+        },
+        "stationarity_and_censoring",
+    )
+    require_exact_keys(
+        data["off_critical_controls"],
+        {
+            "hot_betas", "hot_prediction", "cold_betas", "cold_prediction",
+            "negative_instrument_controls", "control_outcomes_are_reported_not_relabelled",
+        },
+        "off_critical_controls",
+    )
+    require_exact_keys(
+        data["connected_task_signal_optional"],
+        {
+            "enters_primary_token", "observed_metric", "null_baseline", "connected_signal",
+            "nonnegative_receipt_rule", "clipping_or_absolute_value_forbidden", "failure", "ceiling",
+        },
+        "connected_task_signal_optional",
+    )
+    require_exact_keys(data["secondary_only"], {"optional_observables", "rule"}, "secondary_only")
+
+    records = data["semantic_record_contract"]
+    require_exact_keys(
+        records,
+        {
+            "trajectory_primary_key", "required_raw_fields", "required_receipts",
+            "adjudication_record_contract", "unknown_fields", "missing_or_duplicate_primary_key",
+            "nonfinite_numeric",
+        },
+        "semantic_record_contract",
+    )
+    record_adjudication = records["adjudication_record_contract"]
+    require_exact_keys(
+        record_adjudication,
+        {
+            "required_fields", "allowed_fields", "beta_map_domain", "scientific_truth_domain",
+            "terminal_rule", "witness_rule",
+        },
+        "semantic_record_contract.adjudication_record_contract",
+    )
+
+    adjudication = data["adjudication"]
+    require_exact_keys(
+        adjudication,
+        {
+            "invalid_reason_priority", "scientific_token_set", "beta_quantifiers", "definitions",
+            "deterministic_algorithm", "tokens_mutually_exclusive_and_exhaustive",
+            "no_posthoc_threshold_or_window_changes",
+        },
+        "adjudication",
+    )
+    require_exact_keys(
+        adjudication["beta_quantifiers"],
+        {
+            "critical_beta_domain", "joint_passing_beta", "unresolved_colocation_beta",
+            "joint_witness_selection", "z_censored_witness_selection", "global_channel_flags",
+        },
+        "adjudication.beta_quantifiers",
+    )
+    require_exact_keys(adjudication["definitions"], set(EXPECTED_SCIENTIFIC_TOKENS), "adjudication.definitions")
+
+
 EXPECTED_MUTANTS = [
     "MUT_EXECUTION_AUTHORITY_TRUE",
     "MUT_PRIOR_SEED_COLLISION",
@@ -90,6 +442,13 @@ EXPECTED_MUTANTS = [
     "MUT_HELICITY_CONFIRMED_LANGUAGE",
     "MUT_CLIP_CONNECTED_TASK_SIGNAL",
     "MUT_DROP_REQUIRED_RECEIPT",
+    "MUT_TERMINAL_MAP_VALUE",
+    "MUT_UNKNOWN_NESTED_OVERRIDE",
+    "MUT_HELICITY_COMPATIBILITY_WEAKENING",
+    "MUT_ABSENT_CROSSING_AS_EXACT",
+    "MUT_CLAIM_PERMIT_RIGOROUS_BKT",
+    "MUT_MULTI_BETA_TOKEN_OVERLAP",
+    "MUT_DROP_ADJUDICATION_FIELD",
 ]
 
 
@@ -105,8 +464,8 @@ EXPECTED_INVALID_REASONS = [
 
 
 EXPECTED_SCIENTIFIC_TOKENS = [
-    "Z-CENSORED",
     "JOINT-COMPATIBLE",
+    "Z-CENSORED",
     "SPATIAL-ONLY",
     "TEMPORAL-ONLY",
     "HELICITY-ONLY",
@@ -115,9 +474,171 @@ EXPECTED_SCIENTIFIC_TOKENS = [
 ]
 
 
+EXPECTED_CLAIM_PERMITS = [
+    "finite-size evidence for colocated spatial and signed temporal algebraic envelopes",
+    "an empirical paired-bootstrap equivalence test of alpha and eta divided by z",
+    "an empirical compatibility comparison between a free helicity amplitude and two over pi",
+]
+
+
+EXPECTED_CLAIM_FORBIDS = [
+    "a rigorous BKT theorem or an infinite-volume XY lower bound",
+    "a proof of the Nelson-Kosterlitz jump",
+    "identifying bare beta with Green-kernel or renormalized stiffness",
+    "identifying autocorrelation or connected task signal with semantic or protected memory",
+    "unbounded capacity in a fixed finite substrate",
+    "protected-rank growth, novelty acquisition, or task generalization",
+    "claiming that NPD or effective rank increased or caused memory",
+]
+
+
+EXPECTED_FAILURE_MAP = {
+    "critical_censor_cap_failed": "INVALID-CENSOR-CAP",
+    "colocated_spatial_temporal_but_Z_RESOLVED_V2_false": "Z-CENSORED",
+    "no_colocated_spatial_temporal_beta": "continue channel adjudication",
+}
+
+
+EXPECTED_ABSENT_CROSSING = "right-censored at the maximum admitted lag"
+EXPECTED_HELICITY_RULE = (
+    "the free Acrit 95% paired-unit-bootstrap CI contains 0.6366197723675814 "
+    "and its full width is at most 0.12"
+)
+
+
+EXPECTED_BETA_QUANTIFIERS = {
+    "critical_beta_domain": [1.1, 1.12, 1.14, 1.18],
+    "joint_passing_beta": (
+        "beta is in the critical domain; spatial POWER and temporal POWER both pass at beta; "
+        "Z_RESOLVED_V2 passes at beta; paired dynamic equivalence passes at beta; and a "
+        "HELICITY-COMPATIBLE-WITH-2PI location lies within absolute beta distance 0.04"
+    ),
+    "unresolved_colocation_beta": (
+        "beta is in the critical domain; spatial POWER and temporal POWER both pass at beta; "
+        "and Z_RESOLVED_V2 is false at beta"
+    ),
+    "joint_witness_selection": (
+        "the minimum numeric joint_passing_beta, or null when the set is empty"
+    ),
+    "z_censored_witness_selection": (
+        "the minimum numeric unresolved_colocation_beta only when the joint_passing_beta set "
+        "is empty, otherwise null"
+    ),
+    "global_channel_flags": (
+        "S,T,H mean respectively that any spatial POWER flag, any temporal POWER flag, or any "
+        "HELICITY-COMPATIBLE-WITH-2PI flag passes anywhere in its frozen analysis domain"
+    ),
+}
+
+
+EXPECTED_SCIENTIFIC_DEFINITIONS = {
+    "JOINT-COMPATIBLE": (
+        "valid and within the critical censor cap; the joint_passing_beta set is nonempty"
+    ),
+    "Z-CENSORED": (
+        "valid and within the critical censor cap; the joint_passing_beta set is empty and the "
+        "unresolved_colocation_beta set is nonempty"
+    ),
+    "SPATIAL-ONLY": "valid; both beta sets are empty; S is true; T and H are false",
+    "TEMPORAL-ONLY": "valid; both beta sets are empty; T is true; S and H are false",
+    "HELICITY-ONLY": "valid; both beta sets are empty; H is true; S and T are false",
+    "NULL": "valid; both beta sets are empty; S, T, and H are all false",
+    "PARTIAL": (
+        "valid; both beta sets are empty and at least two of S, T, and H are true; this includes "
+        "non-colocation, resolved dynamic non-equivalence, fit-window instability, and "
+        "free-helicity incompatibility"
+    ),
+}
+
+
+EXPECTED_ADJUDICATION_ALGORITHM = (
+    "emit the first present invalid reason in invalid_reason_priority; otherwise compute the two "
+    "beta sets and S,T,H, require exactly one of the seven disjoint scientific definitions to be "
+    "true, and emit that unique token"
+)
+
+
+EXPECTED_ADJUDICATION_FIELDS = [
+    "invalid_reasons_present",
+    "critical_censor_count",
+    "critical_censor_fraction",
+    "spatial_power_by_beta",
+    "temporal_power_by_beta",
+    "Z_RESOLVED_V2_by_beta",
+    "dynamic_equivalence_by_beta",
+    "helicity_compatibility_locations",
+    "joint_passing_betas",
+    "unresolved_colocation_betas",
+    "has_spatial_power",
+    "has_temporal_power",
+    "has_helicity_compatibility",
+    "joint_witness_beta_or_null",
+    "z_censored_witness_beta_or_null",
+    "scientific_predicate_truth",
+    "terminal_token",
+]
+
+
+EXPECTED_ARTIFACT_LITERALS = {
+    "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md": [42, 43, 44, 101, 102, 103],
+    "docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md": [101, 102, 103],
+    "docs/HELICITY_V3_PREREG_2026-07-05.md": [101, 102, 103],
+    "docs/HELICITY_V4_PREREG_2026-07-08.md": [101, 102, 103, 104],
+    "experiments/ep_kuramoto/edge_memory_v2.py": [
+        0, 1, 2, 101, 102, 103, 801, 802, 803, 1001, 1002, 1003,
+        1040, 1070, 1100, 1160, 1250, 1401, 1402, 1403, 1601, 1602, 1603, 9999,
+    ],
+    "experiments/ep_kuramoto/helicity_v3.py": [0, 7, 101, 102, 103, 1601, 1602, 1603],
+    "experiments/ep_kuramoto/helicity_v4.py": [
+        0, 1, 2, 3, 101, 102, 103, 104, 1601, 1602, 1603, 1604, 20260708,
+    ],
+    "experiments/ep_kuramoto/edge_memory_v2_results.json": [101, 102, 103],
+    "experiments/ep_kuramoto/helicity_v3_results.json": [101, 102, 103],
+    "experiments/ep_kuramoto/helicity_v4_results.json": [101, 102, 103, 104],
+}
+
+
+EXPECTED_RUNNER_RNG_ARGUMENTS = {
+    "experiments/ep_kuramoto/edge_memory_v2.py": [
+        "seed + 700", "seed + 900", "seed + 1300", "seed + 1500", "seed",
+        "9999", "0", "1", "2", "seed",
+    ],
+    "experiments/ep_kuramoto/helicity_v3.py": ["seed + 1500", "0", "7"],
+    "experiments/ep_kuramoto/helicity_v4.py": [
+        "seed + 1500", "RNG_BOOT_SEED", "RNG_BOOT_SEED", "0", "seed",
+    ],
+}
+
+
+EXPECTED_RUNNER_INDIRECT_SEEDS = {
+    "experiments/ep_kuramoto/edge_memory_v2.py": [
+        "1000 + int(al * 1000)", "2000 + abs(hash(kind)) % 1000",
+        "101", "101", "101", "101",
+    ],
+    "experiments/ep_kuramoto/helicity_v3.py": ["101", "101", "101"],
+    "experiments/ep_kuramoto/helicity_v4.py": ["1", "2", "3"],
+}
+
+
+EXPECTED_PROCESS_HASH_RANGE = {
+    "start_inclusive": 2000,
+    "stop_exclusive": 3000,
+    "source_expression": "2000 + abs(hash(kind)) % 1000",
+}
+
+
+# Final defense-in-depth lock for the complete frozen semantic payload.  Explicit checks above
+# provide local failure messages; this digest makes every remaining nested value fail closed too.
+EXPECTED_PREREG_CANONICAL_SHA256 = (
+    "c218104ef7860d4cb48627c58fbdb11228acd58828069d138899fccdc1eedd43"
+)
+
+
 def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) -> None:
     validate_schema_envelope(data, schema)
+    validate_nested_shape(data)
 
+    require(data["prereg_id"] == "LM-BKT-ST-JOINT-2026-08-20-V2", "prereg id changed")
     require(data["status"] == "DRAFT_UNEXECUTED", "status must remain unexecuted")
     require(data["execution_authorized"] is False, "execution must remain unauthorized")
     require(data["frozen_by_commit_before_execution"] is True, "commit freeze gate missing")
@@ -125,29 +646,123 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
         set(data["hypothesis_bindings"]) == {"LMHYP-0006", "LMHYP-0020", "LMHYP-0021"},
         "hypothesis bindings changed",
     )
+    claim = data["claim_ceiling"]
+    require(claim["tier"] == "EMPIRICAL", "claim tier changed")
+    require(claim["permits"] == EXPECTED_CLAIM_PERMITS, "claim permit set changed")
+    require(claim["forbids"] == EXPECTED_CLAIM_FORBIDS, "claim prohibition set changed")
 
     provenance = data["provenance_and_freshness"]
+    require(
+        provenance["census_scope"]
+        == "every numeric RNG initializer or seed domain declared by all ten bound predecessor artifacts: documentation and result seed labels are enumerated; every runner default_rng argument and indirect seed call is inventoried; the process-salted 2000 + abs(hash(kind)) % 1000 stream is conservatively expanded to the full integer interval 2000..2999",
+        "seed census scope changed",
+    )
     artifacts = provenance["predecessor_artifacts"]
     require(len(artifacts) == 10, "predecessor provenance table must contain exactly ten artifacts")
     require(len({item["path"] for item in artifacts}) == len(artifacts), "duplicate provenance path")
-    declared_result_seed_union: set[int] = set()
+    require({item["path"] for item in artifacts} == set(EXPECTED_ARTIFACT_LITERALS),
+            "bound predecessor artifact set changed")
+    audits = provenance["bound_artifact_seed_audit"]
+    require(len(audits) == 10, "bound seed audit must contain exactly ten artifacts")
+    require(len({item["path"] for item in audits}) == len(audits), "duplicate seed-audit path")
+    require({item["path"] for item in audits} == set(EXPECTED_ARTIFACT_LITERALS),
+            "seed-audit artifact set is incomplete")
+    audit_by_path = {item["path"]: item for item in audits}
+
     for item in artifacts:
         require(len(item["sha256"]) == 64, f"bad provenance digest: {item['path']}")
         require(item["bytes"] > 0, f"bad provenance byte count: {item['path']}")
+        audit = audit_by_path[item["path"]]
+        require(audit["literal_values"] == EXPECTED_ARTIFACT_LITERALS[item["path"]],
+                f"seed literals incomplete: {item['path']}")
+        is_runner = item["path"] in EXPECTED_RUNNER_RNG_ARGUMENTS
+        is_result = item["path"].endswith("_results.json")
+        expected_kind = (
+            "PYTHON_RNG_INVENTORY" if is_runner else
+            "RESULT_SEED_KEYS" if is_result else
+            "DOCUMENT_LITERAL"
+        )
+        require(audit["audit_kind"] == expected_kind, f"seed audit kind changed: {item['path']}")
+        require(
+            audit["default_rng_argument_expressions"]
+            == EXPECTED_RUNNER_RNG_ARGUMENTS.get(item["path"], []),
+            f"default_rng inventory changed: {item['path']}",
+        )
+        require(
+            audit["indirect_seed_expressions"]
+            == EXPECTED_RUNNER_INDIRECT_SEEDS.get(item["path"], []),
+            f"indirect seed inventory changed: {item['path']}",
+        )
+        expected_ranges = (
+            [EXPECTED_PROCESS_HASH_RANGE]
+            if item["path"] == "experiments/ep_kuramoto/edge_memory_v2.py"
+            else []
+        )
+        require(audit["ranges"] == expected_ranges, f"dynamic seed ranges changed: {item['path']}")
+
         artifact_path = ROOT / item["path"]
         if check_files:
             raw = artifact_path.read_bytes()
             require(len(raw) == item["bytes"], f"provenance bytes changed: {item['path']}")
             require(sha256_bytes(raw) == item["sha256"], f"provenance hash changed: {item['path']}")
-            if item["path"].endswith("_results.json"):
+            if is_result:
                 observed = sorted(recursive_seed_values(json.loads(raw)))
                 require(observed == item.get("seed_values"), f"result seed census changed: {item['path']}")
-        declared_result_seed_union.update(item.get("seed_values", []))
-    require(sorted(declared_result_seed_union) == provenance["prior_seed_union"], "prior seed union incomplete")
+                require(observed == audit["literal_values"], f"result audit seed set changed: {item['path']}")
+            elif is_runner:
+                source = raw.decode("utf-8")
+                require(
+                    python_rng_argument_expressions(source)
+                    == audit["default_rng_argument_expressions"],
+                    f"runner default_rng call inventory changed: {item['path']}",
+                )
+                require(
+                    python_keyword_seed_expressions(source)
+                    == audit["indirect_seed_expressions"],
+                    f"runner indirect seed call inventory changed: {item['path']}",
+                )
+            else:
+                source = raw.decode("utf-8")
+                for literal in audit["literal_values"]:
+                    require(
+                        re.search(rf"(?<!\d){literal}(?!\d)", source) is not None,
+                        f"documented seed literal missing: {item['path']}:{literal}",
+                    )
+
+    prior = provenance["prior_seed_universe"]
+    expanded_prior, audit_ranges = expand_seed_audit(audits)
+    audit_literal_union = sorted({value for audit in audits for value in audit["literal_values"]})
+    require(prior["literal_values"] == audit_literal_union, "prior literal universe is incomplete")
+    expected_prior_ranges = [
+        {
+            **EXPECTED_PROCESS_HASH_RANGE,
+            "source_path": "experiments/ep_kuramoto/edge_memory_v2.py",
+        }
+    ]
+    require(prior["dynamic_ranges"] == expected_prior_ranges, "prior dynamic range universe changed")
+    require(audit_ranges == [EXPECTED_PROCESS_HASH_RANGE], "seed audit range expansion changed")
+    require(prior["expanded_count"] == len(expanded_prior), "prior expanded seed count changed")
+    require(
+        prior["expanded_hash_encoding"]
+        == "SHA-256 of the compact JSON array of sorted unique expanded integer values",
+        "prior seed hash encoding changed",
+    )
+    require(
+        prior["expanded_sha256"] == sha256_bytes(canonical_json(expanded_prior)),
+        "prior expanded seed digest changed",
+    )
 
     fresh_units = provenance["fresh_unit_seeds"]
     init_codes = provenance["initialization_codes"]
     stream_codes = provenance["trajectory_stream_codes"]
+    require(fresh_units == [271, 277, 281, 283], "fresh unit seeds changed")
+    require(init_codes == {"ordered": 0, "disordered": 1}, "initialization codes changed")
+    require(stream_codes == {"anneal": 1, "production": 2}, "trajectory stream codes changed")
+    require(
+        provenance["trajectory_seed_formula"]
+        == "fresh_unit_seed*1000 + initialization_code*100 + trajectory_stream_code",
+        "trajectory seed formula text changed",
+    )
     derived = sorted(
         unit * 1000 + init_code * 100 + stream_code
         for unit in fresh_units
@@ -155,18 +770,30 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
         for stream_code in stream_codes.values()
     )
     require(sorted(provenance["explicit_trajectory_seeds"]) == derived, "trajectory seed formula mismatch")
+    require(provenance["synthetic_calibration_seeds"] == list(range(880001, 880011)),
+            "synthetic calibration seed manifest changed")
+    analysis_seed_order = [
+        "stationarity", "spatial_block_bootstrap", "temporal_block_bootstrap",
+        "paired_dynamic_bootstrap", "helicity_bootstrap", "connected_task_null_bootstrap",
+    ]
+    require(
+        [provenance["analysis_seeds"][name] for name in analysis_seed_order]
+        == list(range(99082001, 99082007)),
+        "analysis seed manifest changed",
+    )
     expected_new = (
         list(fresh_units)
         + list(provenance["explicit_trajectory_seeds"])
         + list(provenance["synthetic_calibration_seeds"])
-        + list(provenance["analysis_seeds"].values())
+        + [provenance["analysis_seeds"][name] for name in analysis_seed_order]
     )
     require(provenance["all_new_seed_values"] == expected_new, "all-new seed manifest incomplete")
     require(len(expected_new) == len(set(expected_new)), "new seed manifest contains a collision")
-    require(set(expected_new).isdisjoint(provenance["prior_seed_union"]), "new/prior seed collision")
-    require(provenance["collision_count"] == 0, "collision count must be zero")
+    collision_count = len(set(expected_new).intersection(expanded_prior))
+    require(provenance["collision_count"] == collision_count, "collision count receipt is wrong")
+    require(collision_count == 0, "new/prior seed collision")
     census_payload = {
-        "prior_seed_union": provenance["prior_seed_union"],
+        "prior_seed_values": expanded_prior,
         "all_new_seed_values": provenance["all_new_seed_values"],
     }
     require(
@@ -262,6 +889,8 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
     require(len(relaxation["crossing_levels_q"]) == 3, "tau crossing levels changed")
     require(math.isclose(relaxation["crossing_levels_q"][-1], math.exp(-1), abs_tol=1e-15),
             "e^-1 crossing changed")
+    require(relaxation["absent_crossing"] == EXPECTED_ABSENT_CROSSING,
+            "absent crossing ceased to be right-censored")
     require(relaxation["forbid_cap_imputation"] is True, "record-cap imputation admitted")
     total_cells = len(cohort["sizes_L"]) * len(cohort["critical_window_betas"])
     require(relaxation["critical_window_total_cells"] == total_cells, "critical-window cell count inconsistent")
@@ -282,11 +911,7 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
     require(zreq["z_ci_max_width"] <= 1.0, "z CI-width gate weakened")
     require("no second minimum-size or censor rule exists" in relaxation["single_source_rule"],
             "second z predicate admitted")
-    require(set(relaxation["failure_map"]) == {
-        "critical_censor_cap_failed",
-        "colocated_spatial_temporal_but_Z_RESOLVED_V2_false",
-        "no_colocated_spatial_temporal_beta",
-    }, "z failure map changed")
+    require(relaxation["failure_map"] == EXPECTED_FAILURE_MAP, "z failure map changed")
 
     scaling = data["dynamic_scaling_equivalence"]
     require(scaling["relation"] == "delta_dynamic = alpha - eta/z", "dynamic contrast changed")
@@ -307,6 +932,16 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
             "helicity containment label changed")
     require(helicity["maximum_ci_width_for_compatibility"] == 0.12,
             "helicity compatibility width changed")
+    require(helicity["compatibility_rule"] == EXPECTED_HELICITY_RULE,
+            "helicity compatibility rule changed")
+    require(helicity["bootstrap_replicates"] == 2000, "helicity bootstrap changed")
+    require(helicity["bootstrap_valid_fraction_min"] == 0.9,
+            "helicity bootstrap-validity gate changed")
+    require(helicity["minimum_sizes"] == 4, "helicity minimum-size gate changed")
+    require(
+        helicity["anti_smuggling_synthetic_amplitudes"] == [0.5, 0.6366197723675814, 0.8],
+        "helicity anti-smuggling amplitudes changed",
+    )
     forbidden_helicity_words = {"CONFIRMED", "CONVERGED", "EQUAL", "PROVEN"}
     comparison_upper = helicity["comparison_to_two_over_pi"].upper()
     require(all(word not in comparison_upper for word in forbidden_helicity_words),
@@ -356,21 +991,48 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
     }
     require(set(records["required_receipts"]) == expected_receipts, "semantic receipt set incomplete")
     require(records["unknown_fields"] == "forbidden in adjudication records", "unknown fields admitted")
+    record_adjudication = records["adjudication_record_contract"]
+    require(record_adjudication["required_fields"] == EXPECTED_ADJUDICATION_FIELDS,
+            "adjudication required-field contract changed")
+    require(record_adjudication["allowed_fields"] == EXPECTED_ADJUDICATION_FIELDS,
+            "adjudication allowed-field contract changed")
+    require(record_adjudication["scientific_truth_domain"] == EXPECTED_SCIENTIFIC_TOKENS,
+            "adjudication truth domain changed")
+    require(
+        record_adjudication["beta_map_domain"]
+        == "every by-beta map has exactly the four keys 1.10, 1.12, 1.14, 1.18 and no others",
+        "adjudication beta-map domain changed",
+    )
+    require(
+        record_adjudication["terminal_rule"]
+        == "after validity passes, scientific_predicate_truth contains exactly one true value and terminal_token equals that value; unknown or duplicate fields are INVALID-SCHEMA",
+        "adjudication terminal rule changed",
+    )
+    require(
+        record_adjudication["witness_rule"]
+        == "joint_witness_beta_or_null is the smallest joint_passing_beta when nonempty, otherwise null; z_censored_witness_beta_or_null is the smallest unresolved_colocation_beta only when joint_passing_betas is empty, otherwise null",
+        "adjudication witness rule changed",
+    )
 
     require(data["validation_mutants"] == EXPECTED_MUTANTS, "mutation battery manifest changed")
     adjudication = data["adjudication"]
     require(adjudication["invalid_reason_priority"] == EXPECTED_INVALID_REASONS,
             "invalid-reason priority changed")
-    require(adjudication["scientific_decision_order"] == EXPECTED_SCIENTIFIC_TOKENS,
-            "scientific decision priority changed")
-    require(set(adjudication["definitions"]) == set(EXPECTED_SCIENTIFIC_TOKENS),
-            "scientific token definitions incomplete")
+    require(adjudication["scientific_token_set"] == EXPECTED_SCIENTIFIC_TOKENS,
+            "scientific token set changed")
+    require(adjudication["beta_quantifiers"] == EXPECTED_BETA_QUANTIFIERS,
+            "multi-beta quantifiers changed")
+    require(adjudication["definitions"] == EXPECTED_SCIENTIFIC_DEFINITIONS,
+            "scientific token definitions changed")
+    require(adjudication["deterministic_algorithm"] == EXPECTED_ADJUDICATION_ALGORITHM,
+            "adjudication algorithm changed")
+    validate_scientific_partition()
     require(adjudication["tokens_mutually_exclusive_and_exhaustive"] is True,
             "adjudication is not exhaustive")
     require(adjudication["no_posthoc_threshold_or_window_changes"] is True,
             "post-hoc model/window changes admitted")
 
-    forbidden_claims = " ".join(data["claim_ceiling"]["forbids"])
+    forbidden_claims = " ".join(claim["forbids"])
     for phrase in [
         "rigorous BKT theorem",
         "protected memory",
@@ -379,6 +1041,10 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
         "NPD",
     ]:
         require(phrase in forbidden_claims, f"claim ceiling missing: {phrase}")
+    require(
+        sha256_bytes(canonical_json(data)) == EXPECTED_PREREG_CANONICAL_SHA256,
+        "frozen canonical prereg payload changed",
+    )
 
 
 def mutation_functions() -> list[tuple[str, Callable[[dict[str, Any]], None]]]:
@@ -386,7 +1052,7 @@ def mutation_functions() -> list[tuple[str, Callable[[dict[str, Any]], None]]]:
         data["execution_authorized"] = True
 
     def prior_collision(data: dict[str, Any]) -> None:
-        data["provenance_and_freshness"]["prior_seed_union"].append(271)
+        data["provenance_and_freshness"]["prior_seed_universe"]["literal_values"].append(271)
 
     def trajectory_formula(data: dict[str, Any]) -> None:
         data["provenance_and_freshness"]["explicit_trajectory_seeds"][0] += 1
@@ -421,6 +1087,38 @@ def mutation_functions() -> list[tuple[str, Callable[[dict[str, Any]], None]]]:
     def drop_receipt(data: dict[str, Any]) -> None:
         data["semantic_record_contract"]["required_receipts"].pop()
 
+    def terminal_map_value(data: dict[str, Any]) -> None:
+        data["relaxation_and_censoring"]["failure_map"]["critical_censor_cap_failed"] = (
+            "Z-CENSORED"
+        )
+
+    def unknown_nested_override(data: dict[str, Any]) -> None:
+        data["adjudication"]["terminal_override"] = "JOINT-COMPATIBLE"
+
+    def weaken_helicity(data: dict[str, Any]) -> None:
+        data["helicity_channel"]["compatibility_rule"] = (
+            "the free Acrit interval contains 0.6366197723675814"
+        )
+
+    def exact_absent_crossing(data: dict[str, Any]) -> None:
+        data["relaxation_and_censoring"]["absent_crossing"] = (
+            "exactly imputed at the maximum admitted lag"
+        )
+
+    def permit_rigorous_bkt(data: dict[str, Any]) -> None:
+        data["claim_ceiling"]["permits"].append("a rigorous BKT theorem")
+
+    def overlap_multi_beta_tokens(data: dict[str, Any]) -> None:
+        data["adjudication"]["definitions"]["Z-CENSORED"] = (
+            "valid and within the critical censor cap; the unresolved_colocation_beta set is "
+            "nonempty"
+        )
+
+    def drop_adjudication_field(data: dict[str, Any]) -> None:
+        data["semantic_record_contract"]["adjudication_record_contract"][
+            "required_fields"
+        ].pop()
+
     functions = [
         authority,
         prior_collision,
@@ -435,6 +1133,13 @@ def mutation_functions() -> list[tuple[str, Callable[[dict[str, Any]], None]]]:
         confirm_helicity,
         clip_task,
         drop_receipt,
+        terminal_map_value,
+        unknown_nested_override,
+        weaken_helicity,
+        exact_absent_crossing,
+        permit_rigorous_bkt,
+        overlap_multi_beta_tokens,
+        drop_adjudication_field,
     ]
     return list(zip(EXPECTED_MUTANTS, functions, strict=True))
 

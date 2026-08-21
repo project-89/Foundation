@@ -30,7 +30,7 @@
     ]
   },
   "provenance_and_freshness": {
-    "census_scope": "all declared predecessor preregistrations, verdicts, runners, and result JSON files listed below; seed keys are recursively enumerated from result JSON and checked against source/prereg literals",
+    "census_scope": "every numeric RNG initializer or seed domain declared by all ten bound predecessor artifacts: documentation and result seed labels are enumerated; every runner default_rng argument and indirect seed call is inventoried; the process-salted 2000 + abs(hash(kind)) % 1000 stream is conservatively expanded to the full integer interval 2000..2999",
     "predecessor_artifacts": [
       {
         "path": "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md",
@@ -96,7 +96,108 @@
         "seed_values": [101, 102, 103, 104]
       }
     ],
-    "prior_seed_union": [101, 102, 103, 104],
+    "bound_artifact_seed_audit": [
+      {
+        "path": "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md",
+        "audit_kind": "DOCUMENT_LITERAL",
+        "literal_values": [42, 43, 44, 101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md",
+        "audit_kind": "DOCUMENT_LITERAL",
+        "literal_values": [101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "docs/HELICITY_V3_PREREG_2026-07-05.md",
+        "audit_kind": "DOCUMENT_LITERAL",
+        "literal_values": [101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "docs/HELICITY_V4_PREREG_2026-07-08.md",
+        "audit_kind": "DOCUMENT_LITERAL",
+        "literal_values": [101, 102, 103, 104],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "experiments/ep_kuramoto/edge_memory_v2.py",
+        "audit_kind": "PYTHON_RNG_INVENTORY",
+        "literal_values": [0, 1, 2, 101, 102, 103, 801, 802, 803, 1001, 1002, 1003, 1040, 1070, 1100, 1160, 1250, 1401, 1402, 1403, 1601, 1602, 1603, 9999],
+        "ranges": [
+          {
+            "start_inclusive": 2000,
+            "stop_exclusive": 3000,
+            "source_expression": "2000 + abs(hash(kind)) % 1000"
+          }
+        ],
+        "default_rng_argument_expressions": ["seed + 700", "seed + 900", "seed + 1300", "seed + 1500", "seed", "9999", "0", "1", "2", "seed"],
+        "indirect_seed_expressions": ["1000 + int(al * 1000)", "2000 + abs(hash(kind)) % 1000", "101", "101", "101", "101"]
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v3.py",
+        "audit_kind": "PYTHON_RNG_INVENTORY",
+        "literal_values": [0, 7, 101, 102, 103, 1601, 1602, 1603],
+        "ranges": [],
+        "default_rng_argument_expressions": ["seed + 1500", "0", "7"],
+        "indirect_seed_expressions": ["101", "101", "101"]
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v4.py",
+        "audit_kind": "PYTHON_RNG_INVENTORY",
+        "literal_values": [0, 1, 2, 3, 101, 102, 103, 104, 1601, 1602, 1603, 1604, 20260708],
+        "ranges": [],
+        "default_rng_argument_expressions": ["seed + 1500", "RNG_BOOT_SEED", "RNG_BOOT_SEED", "0", "seed"],
+        "indirect_seed_expressions": ["1", "2", "3"]
+      },
+      {
+        "path": "experiments/ep_kuramoto/edge_memory_v2_results.json",
+        "audit_kind": "RESULT_SEED_KEYS",
+        "literal_values": [101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v3_results.json",
+        "audit_kind": "RESULT_SEED_KEYS",
+        "literal_values": [101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v4_results.json",
+        "audit_kind": "RESULT_SEED_KEYS",
+        "literal_values": [101, 102, 103, 104],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      }
+    ],
+    "prior_seed_universe": {
+      "literal_values": [0, 1, 2, 3, 7, 42, 43, 44, 101, 102, 103, 104, 801, 802, 803, 1001, 1002, 1003, 1040, 1070, 1100, 1160, 1250, 1401, 1402, 1403, 1601, 1602, 1603, 1604, 9999, 20260708],
+      "dynamic_ranges": [
+        {
+          "start_inclusive": 2000,
+          "stop_exclusive": 3000,
+          "source_path": "experiments/ep_kuramoto/edge_memory_v2.py",
+          "source_expression": "2000 + abs(hash(kind)) % 1000"
+        }
+      ],
+      "expanded_count": 1032,
+      "expanded_sha256": "3063cb26fd6a554f5b0df6d997503fcba448e8309d919f32727833f65435ed37",
+      "expanded_hash_encoding": "SHA-256 of the compact JSON array of sorted unique expanded integer values"
+    },
     "fresh_unit_seeds": [271, 277, 281, 283],
     "initialization_codes": {
       "ordered": 0,
@@ -173,8 +274,8 @@
       99082006
     ],
     "collision_count": 0,
-    "seed_census_sha256": "90c0178dd37ba4217030dbd7b6dc2458a03df7fff9f4ff7ab402601ae5e610a8",
-    "freshness_rule": "the explicit seed census is exhaustive for this design; no seed may be previewed, rejected, replaced, or derived outside the listed formulas and manifests"
+    "seed_census_sha256": "0ab8931f96fbb101a1218a4d45b0bc967d243cd7cc7e7794e8646c14296a4896",
+    "freshness_rule": "the expanded bound-artifact RNG universe and every new unit, trajectory, calibration, and analysis stream are exhaustive for this design; no seed may be previewed, rejected, replaced, or derived outside the listed formulas and manifests"
   },
   "physical_object": {
     "model": "finite periodic square-lattice cosine XY model",
@@ -492,6 +593,50 @@
       "helicity_compatibility_receipt",
       "adjudication_receipt"
     ],
+    "adjudication_record_contract": {
+      "required_fields": [
+        "invalid_reasons_present",
+        "critical_censor_count",
+        "critical_censor_fraction",
+        "spatial_power_by_beta",
+        "temporal_power_by_beta",
+        "Z_RESOLVED_V2_by_beta",
+        "dynamic_equivalence_by_beta",
+        "helicity_compatibility_locations",
+        "joint_passing_betas",
+        "unresolved_colocation_betas",
+        "has_spatial_power",
+        "has_temporal_power",
+        "has_helicity_compatibility",
+        "joint_witness_beta_or_null",
+        "z_censored_witness_beta_or_null",
+        "scientific_predicate_truth",
+        "terminal_token"
+      ],
+      "allowed_fields": [
+        "invalid_reasons_present",
+        "critical_censor_count",
+        "critical_censor_fraction",
+        "spatial_power_by_beta",
+        "temporal_power_by_beta",
+        "Z_RESOLVED_V2_by_beta",
+        "dynamic_equivalence_by_beta",
+        "helicity_compatibility_locations",
+        "joint_passing_betas",
+        "unresolved_colocation_betas",
+        "has_spatial_power",
+        "has_temporal_power",
+        "has_helicity_compatibility",
+        "joint_witness_beta_or_null",
+        "z_censored_witness_beta_or_null",
+        "scientific_predicate_truth",
+        "terminal_token"
+      ],
+      "beta_map_domain": "every by-beta map has exactly the four keys 1.10, 1.12, 1.14, 1.18 and no others",
+      "scientific_truth_domain": ["JOINT-COMPATIBLE", "Z-CENSORED", "SPATIAL-ONLY", "TEMPORAL-ONLY", "HELICITY-ONLY", "NULL", "PARTIAL"],
+      "terminal_rule": "after validity passes, scientific_predicate_truth contains exactly one true value and terminal_token equals that value; unknown or duplicate fields are INVALID-SCHEMA",
+      "witness_rule": "joint_witness_beta_or_null is the smallest joint_passing_beta when nonempty, otherwise null; z_censored_witness_beta_or_null is the smallest unresolved_colocation_beta only when joint_passing_betas is empty, otherwise null"
+    },
     "unknown_fields": "forbidden in adjudication records",
     "missing_or_duplicate_primary_key": "INVALID-SCHEMA",
     "nonfinite_numeric": "INVALID-SCHEMA"
@@ -509,7 +654,14 @@
     "MUT_WIDEN_DYNAMIC_EQUIVALENCE_AFTER_FREEZE",
     "MUT_HELICITY_CONFIRMED_LANGUAGE",
     "MUT_CLIP_CONNECTED_TASK_SIGNAL",
-    "MUT_DROP_REQUIRED_RECEIPT"
+    "MUT_DROP_REQUIRED_RECEIPT",
+    "MUT_TERMINAL_MAP_VALUE",
+    "MUT_UNKNOWN_NESTED_OVERRIDE",
+    "MUT_HELICITY_COMPATIBILITY_WEAKENING",
+    "MUT_ABSENT_CROSSING_AS_EXACT",
+    "MUT_CLAIM_PERMIT_RIGOROUS_BKT",
+    "MUT_MULTI_BETA_TOKEN_OVERLAP",
+    "MUT_DROP_ADJUDICATION_FIELD"
   ],
   "adjudication": {
     "invalid_reason_priority": [
@@ -521,25 +673,33 @@
       "INVALID-STATIONARITY",
       "INVALID-CENSOR-CAP"
     ],
-    "scientific_decision_order": [
-      "Z-CENSORED",
+    "scientific_token_set": [
       "JOINT-COMPATIBLE",
+      "Z-CENSORED",
       "SPATIAL-ONLY",
       "TEMPORAL-ONLY",
       "HELICITY-ONLY",
       "NULL",
       "PARTIAL"
     ],
-    "definitions": {
-      "Z-CENSORED": "valid and within the critical censor cap; spatial and temporal power flags colocate at a critical-window beta, but the single Z_RESOLVED_V2 predicate is false",
-      "JOINT-COMPATIBLE": "valid; at one critical-window beta spatial and temporal power flags colocate, Z_RESOLVED_V2 passes, paired dynamic equivalence passes, and HELICITY-COMPATIBLE-WITH-2PI colocates within beta tolerance",
-      "SPATIAL-ONLY": "valid; at least one spatial power flag passes while no temporal power or helicity compatibility flag passes",
-      "TEMPORAL-ONLY": "valid; at least one temporal power flag passes while no spatial power or helicity compatibility flag passes",
-      "HELICITY-ONLY": "valid; helicity compatibility passes while no spatial or temporal power flag passes",
-      "NULL": "valid; no spatial power, temporal power, or helicity compatibility flag passes",
-      "PARTIAL": "every other valid case, including two channels without the third, non-colocation, dynamic non-equivalence, fit-window instability, or a resolved free helicity amplitude incompatible with two over pi"
+    "beta_quantifiers": {
+      "critical_beta_domain": [1.1, 1.12, 1.14, 1.18],
+      "joint_passing_beta": "beta is in the critical domain; spatial POWER and temporal POWER both pass at beta; Z_RESOLVED_V2 passes at beta; paired dynamic equivalence passes at beta; and a HELICITY-COMPATIBLE-WITH-2PI location lies within absolute beta distance 0.04",
+      "unresolved_colocation_beta": "beta is in the critical domain; spatial POWER and temporal POWER both pass at beta; and Z_RESOLVED_V2 is false at beta",
+      "joint_witness_selection": "the minimum numeric joint_passing_beta, or null when the set is empty",
+      "z_censored_witness_selection": "the minimum numeric unresolved_colocation_beta only when the joint_passing_beta set is empty, otherwise null",
+      "global_channel_flags": "S,T,H mean respectively that any spatial POWER flag, any temporal POWER flag, or any HELICITY-COMPATIBLE-WITH-2PI flag passes anywhere in its frozen analysis domain"
     },
-    "deterministic_algorithm": "emit the first present invalid reason in invalid_reason_priority; otherwise emit the first true scientific condition in scientific_decision_order",
+    "definitions": {
+      "JOINT-COMPATIBLE": "valid and within the critical censor cap; the joint_passing_beta set is nonempty",
+      "Z-CENSORED": "valid and within the critical censor cap; the joint_passing_beta set is empty and the unresolved_colocation_beta set is nonempty",
+      "SPATIAL-ONLY": "valid; both beta sets are empty; S is true; T and H are false",
+      "TEMPORAL-ONLY": "valid; both beta sets are empty; T is true; S and H are false",
+      "HELICITY-ONLY": "valid; both beta sets are empty; H is true; S and T are false",
+      "NULL": "valid; both beta sets are empty; S, T, and H are all false",
+      "PARTIAL": "valid; both beta sets are empty and at least two of S, T, and H are true; this includes non-colocation, resolved dynamic non-equivalence, fit-window instability, and free-helicity incompatibility"
+    },
+    "deterministic_algorithm": "emit the first present invalid reason in invalid_reason_priority; otherwise compute the two beta sets and S,T,H, require exactly one of the seven disjoint scientific definitions to be true, and emit that unique token",
     "tokens_mutually_exclusive_and_exhaustive": true,
     "no_posthoc_threshold_or_window_changes": true
   },
