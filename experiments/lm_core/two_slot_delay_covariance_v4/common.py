@@ -28,6 +28,7 @@ from typing import Any, Iterable, Mapping
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 FREEZE_PATH = ROOT / "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json"
+PREREG_PATH = ROOT / "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md"
 MANIFEST_PATH = ROOT / "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl"
 CHECKER_PATH = HERE / "check_freeze.py"
 RUNNER_PATH = HERE / "runner.py"
@@ -35,10 +36,16 @@ VALIDATOR_PATH = HERE / "validate_results.py"
 MODEL_PATH = HERE / "model.py"
 LOCK_PATH = HERE / "requirements-science.lock"
 AUTH_SCHEMA_PATH = HERE / "execution_authorization.schema.json"
+README_PATH = HERE / "README.md"
+TEST_INIT_PATH = HERE / "tests/__init__.py"
+TEST_PATH = HERE / "tests/test_v4_runner.py"
+EXACT_RUNTIME_PATH = ROOT / "experiments/lm_core/run_exact_python.sh"
 
-AUTH_SCHEMA = "two-slot-delay-covariance-v4-execution-authorization-v1"
-AUTH_CLAIM_ID = "two-slot-delay-covariance-v4-scientific-execution-authority-v1"
-LEASE_SCHEMA = "two-slot-delay-covariance-v4-lease-consumption-v1"
+AUTH_SCHEMA = "two-slot-delay-covariance-v4-engineering-authority-envelope-v2"
+AUTH_CLAIM_ID = "two-slot-delay-covariance-v4-engineering-authority-envelope-v2"
+AUTH_SUCCESSOR_CLAIM_ID = "two-slot-ep-v4-noncircular-authorization-source-successor-only"
+SCIENTIFIC_CLAIM_ID = "two-slot-delay-covariance-v4-scientific-execution-v2"
+LEASE_SCHEMA = "two-slot-delay-covariance-v4-lease-consumption-v2"
 CHUNK_SCHEMA = "two-slot-delay-covariance-v4-raw-chunk-v1"
 CHUNK_INDEX_SCHEMA = "two-slot-delay-covariance-v4-chunk-index-v1"
 RESULT_SCHEMA = "two-slot-delay-covariance-v4-results-v1"
@@ -60,6 +67,69 @@ EXPECTED_ENVIRONMENT = {
     "thread_count": 1,
     "blas_threads": 1,
 }
+RUNNER_SOURCE_AUTHORITY = {
+    "work_id": "lmw2-932e54ed8357e50f44547afe454726fc",
+    "work_spec_sha256": "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac",
+    "decision_sha256": "a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592",
+}
+FORMAL_BASIS_AUTHORITY = {
+    "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+    "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e",
+    "decision_sha256": "0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de",
+}
+REQUIRED_BASE_AUTHORITIES = [RUNNER_SOURCE_AUTHORITY, FORMAL_BASIS_AUTHORITY]
+FAILED_PREDECESSOR = {
+    "work_id": "lmw2-925beb8c8ed53b91396edfc4f05f4b8a",
+    "work_spec_sha256": "2cf33718e8b89827ec2467c2d5329ad9ef609541b41ad2bfd147e7a49eb580ca",
+    "candidate_sha256": "e436057d94aa1243d28db4035bbb775830d4d5c83923263c0e905c0b40f9e16a",
+    "candidate_file_sha256": "9ad715e14144efb8c2aef03a80c3c0407a9747b59947c2abef7a376c4b7ae854",
+    "focused_receipt_sha256": "b5316b8e11c9a5ee2b1c7b541fbaee31bfa0b5dbb45be6438be36e5b97a68549",
+    "closed_tip": "2f6247e4b5ccadc3d298b1bbc3692d69360bfab3",
+    "credit": False,
+    "failure": "ambient Python 3.14 lacked NumPy; eight of fourteen synthetic tests failed",
+}
+EXACT_RUNTIME = {
+    "wrapper_path": "experiments/lm_core/run_exact_python.sh",
+    "wrapper_sha256": "1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6",
+    "wrapper_bytes": 1433,
+    "python_sha256": "7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2",
+}
+SCIENTIFIC_REQUIRED_REVIEWS = ["contract", "prereg", "software", "result"]
+OUTPUT_ROOT_RELATIVE = "experiments/lm_core/results/two_slot_delay_covariance_v4"
+LEASE_ROOT_RELATIVE = "experiments/lm_core/execution_leases/two_slot_delay_covariance_v4"
+MAX_LEASE_SECONDS = 172800
+MAX_OUTPUT_BYTES = 16_000_000_000
+RESEARCH_ENVIRONMENT_SHA256 = "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+LAUNCH_ENV_KEYS = (
+    "EP_V4_ENGINEERING_DECISION_SHA256",
+    "EP_V4_SCIENTIFIC_DISPLAY_ID",
+    "EP_V4_LEASE_ID",
+    "EP_V4_LEASE_NONCE",
+    "EP_V4_LEASE_NOT_BEFORE_UTC",
+    "EP_V4_LEASE_EXPIRES_AT_UTC",
+)
+THREAD_ENVIRONMENT = {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+}
+SCIENTIFIC_LAUNCHER = (
+    "import pathlib,runpy,sys;root=pathlib.Path.cwd();"
+    "auth=(root/sys.argv[1]).resolve();out=(root/sys.argv[3]).resolve();"
+    "sys.argv=[sys.argv[0],'--scientific','--authorization',str(auth),"
+    "'--authorization-sha256',sys.argv[2],'--out-dir',str(out)];"
+    "runpy.run_path(str(root/'experiments/lm_core/two_slot_delay_covariance_v4/runner.py'),"
+    "run_name='__main__')"
+)
+ENGINEERING_CLAIM_MAXIMUM = (
+    "A credit-false static engineering envelope for at most one later governed V4 "
+    "scientific WorkSpec; this envelope alone authorizes no execution or scientific seed use."
+)
+SCIENTIFIC_CLAIM_MAXIMUM = (
+    "One governed execution of the frozen finite five-label reciprocal two-slot toy."
+)
 
 
 class V4Error(RuntimeError):
@@ -405,66 +475,346 @@ def _load_work_objects_module() -> Any:
     return module
 
 
-def _validate_authorization_candidate_binding(
+def _decision_path(identity: Mapping[str, Any]) -> str:
+    return (
+        "program/living_mind/work_objects/"
+        f"{identity['work_id']}/decision/{identity['decision_sha256']}.json"
+    )
+
+
+def _work_spec_path(work_id: str, work_spec_sha256: str) -> Path:
+    return (
+        ROOT
+        / "program/living_mind/work_objects"
+        / work_id
+        / "work_spec"
+        / f"{work_spec_sha256}.json"
+    )
+
+
+def _expected_bindings(static: Mapping[str, Any]) -> dict[str, Any]:
+    freeze = static["freeze"]
+    implementation_paths = (
+        README_PATH,
+        Path(__file__).resolve(),
+        AUTH_SCHEMA_PATH,
+        MODEL_PATH,
+        RUNNER_PATH,
+        TEST_INIT_PATH,
+        TEST_PATH,
+        VALIDATOR_PATH,
+        CHECKER_PATH,
+    )
+    return {
+        "freeze_path": str(FREEZE_PATH.relative_to(ROOT)),
+        "freeze_sha256": sha256_file(FREEZE_PATH),
+        "prereg_path": str(PREREG_PATH.relative_to(ROOT)),
+        "prereg_sha256": sha256_file(PREREG_PATH),
+        "seed_manifest_path": str(MANIFEST_PATH.relative_to(ROOT)),
+        "seed_manifest_sha256": static["manifest_sha256"],
+        "seed_manifest_rows": static["manifest_rows"],
+        "seed_namespace": freeze["seed_contract"]["namespace"],
+        "unit_ids": freeze["seed_contract"]["unit_ids"],
+        "implementation_sha256_by_path": {
+            str(path.relative_to(ROOT)): sha256_file(path) for path in implementation_paths
+        },
+        "lock_path": str(LOCK_PATH.relative_to(ROOT)),
+        "lock_sha256": sha256_file(LOCK_PATH),
+        "raw_phase_tolerance": 1e-12,
+        "max_output_bytes": MAX_OUTPUT_BYTES,
+    }
+
+
+def _validate_source_authority_identities(value: Any) -> list[dict[str, str]]:
+    require(isinstance(value, list) and len(value) == 3, "engineering envelope must bind exactly three source authorities")
+    identities: list[dict[str, str]] = []
+    for index, row in enumerate(value):
+        require(isinstance(row, dict), f"source authority[{index}] is not an object")
+        _exact_keys(row, {"work_id", "work_spec_sha256", "decision_sha256"}, f"source authority[{index}]")
+        require(WORK_ID.fullmatch(row["work_id"] or "") is not None, f"source authority[{index}] work_id is invalid")
+        require(HEX64.fullmatch(row["work_spec_sha256"] or "") is not None, f"source authority[{index}] WorkSpec is invalid")
+        require(HEX64.fullmatch(row["decision_sha256"] or "") is not None, f"source authority[{index}] Decision is invalid")
+        identities.append(dict(row))
+    require(
+        identities == sorted(identities, key=lambda row: row["work_id"]),
+        "source authorities are not deterministically ordered",
+    )
+    require(len({row["work_id"] for row in identities}) == 3, "source authority work IDs are not unique")
+    require(
+        all(base in identities for base in REQUIRED_BASE_AUTHORITIES),
+        "engineering envelope omits the frozen runner or formal authority",
+    )
+    return identities
+
+
+def _validate_engineering_envelope(value: Mapping[str, Any]) -> dict[str, Any]:
+    """Validate the acyclic static envelope; it deliberately contains no own Decision."""
+
+    circular = {
+        "work_id",
+        "work_spec_sha256",
+        "decision_sha256",
+        "decision_path",
+        "candidate_sha256",
+        "review_sha256",
+    }
+    require(not (set(value) & circular), "engineering envelope contains circular future authority")
+    _exact_keys(
+        value,
+        {
+            "schema",
+            "engineering_authority_only",
+            "execution_authorized",
+            "scientific_seed_use_authorized",
+            "credit",
+            "one_shot",
+            "envelope_id",
+            "required_claim_id",
+            "required_source_authorities",
+            "failed_predecessor",
+            "launch_nonce_sha256",
+            "bindings",
+            "exact_runtime",
+            "environment",
+            "launch_policy",
+            "claim_ceiling",
+            "envelope_sha256",
+        },
+        "engineering authority envelope",
+    )
+    require(value["schema"] == AUTH_SCHEMA, "wrong engineering envelope schema")
+    require(value["engineering_authority_only"] is True, "envelope is not engineering-only")
+    require(value["execution_authorized"] is False, "engineering envelope falsely self-authorizes execution")
+    require(
+        value["scientific_seed_use_authorized"] is False,
+        "engineering envelope falsely self-authorizes scientific seeds",
+    )
+    require(value["credit"] is False, "engineering envelope cannot grant scientific credit")
+    require(value["one_shot"] is True, "engineering envelope is not one-shot")
+    require(SAFE_ID.fullmatch(value["envelope_id"] or "") is not None, "invalid envelope ID")
+    require(value["required_claim_id"] == AUTH_CLAIM_ID, "wrong engineering authority claim ID")
+    _validate_source_authority_identities(value["required_source_authorities"])
+    require(value["failed_predecessor"] == FAILED_PREDECESSOR, "failed predecessor scar drifted")
+    require(
+        HEX64.fullmatch(value["launch_nonce_sha256"] or "") is not None,
+        "launch nonce commitment is not lowercase SHA-256",
+    )
+    embedded = value["envelope_sha256"]
+    require(HEX64.fullmatch(embedded or "") is not None, "invalid embedded envelope digest")
+    preimage = dict(value)
+    preimage.pop("envelope_sha256")
+    require(jcs_sha256(preimage) == embedded, "engineering envelope self-digest mismatch")
+
+    static = validate_static_contract(hostile=True)
+    bindings = value["bindings"]
+    _exact_keys(
+        bindings,
+        {
+            "freeze_path",
+            "freeze_sha256",
+            "prereg_path",
+            "prereg_sha256",
+            "seed_manifest_path",
+            "seed_manifest_sha256",
+            "seed_manifest_rows",
+            "seed_namespace",
+            "unit_ids",
+            "implementation_sha256_by_path",
+            "lock_path",
+            "lock_sha256",
+            "raw_phase_tolerance",
+            "max_output_bytes",
+        },
+        "engineering envelope bindings",
+    )
+    require(bindings == _expected_bindings(static), "engineering envelope static bindings drifted")
+    require(value["exact_runtime"] == EXACT_RUNTIME, "engineering envelope exact runtime drifted")
+    require(
+        EXACT_RUNTIME_PATH.is_file()
+        and not EXACT_RUNTIME_PATH.is_symlink()
+        and stat.S_IMODE(EXACT_RUNTIME_PATH.stat().st_mode) == 0o755
+        and EXACT_RUNTIME_PATH.stat().st_size == EXACT_RUNTIME["wrapper_bytes"]
+        and sha256_file(EXACT_RUNTIME_PATH) == EXACT_RUNTIME["wrapper_sha256"],
+        "exact runtime wrapper bytes drifted",
+    )
+    require(value["environment"] == EXPECTED_ENVIRONMENT, "engineering envelope environment drifted")
+    require(
+        value["launch_policy"]
+        == {
+            "scientific_claim_id": SCIENTIFIC_CLAIM_ID,
+            "scientific_gate": "scientific",
+            "resource_class": "experiment_heavy",
+            "required_review_kinds": SCIENTIFIC_REQUIRED_REVIEWS,
+            "require_immutable_run_receipt": True,
+            "require_separate_executor": True,
+            "max_lease_seconds": MAX_LEASE_SECONDS,
+            "lease_nonce_hex_bytes": 32,
+            "output_root": OUTPUT_ROOT_RELATIVE,
+            "lease_claim_root": LEASE_ROOT_RELATIVE,
+            "max_output_bytes": MAX_OUTPUT_BYTES,
+        },
+        "engineering envelope launch policy drifted",
+    )
+    freeze = static["freeze"]
+    require(
+        value["claim_ceiling"]
+        == {
+            "engineering_maximum": ENGINEERING_CLAIM_MAXIMUM,
+            "scientific_maximum": SCIENTIFIC_CLAIM_MAXIMUM,
+            "forbidden": freeze["claim_ceiling"]["forbidden"],
+        },
+        "engineering envelope claim ceiling drifted",
+    )
+    return dict(value)
+
+
+def _validate_engineering_authority_records(
     authorization_relative: str,
     authorization_raw: bytes,
     value: Mapping[str, Any],
     work: Mapping[str, Any],
+    candidate: Mapping[str, Any],
     decision: Mapping[str, Any],
-) -> dict[str, Any]:
-    """Require the exact external authorization to be a decided Candidate payload."""
+) -> None:
+    """Bind the envelope to a completed engineering lineage without self-reference."""
 
-    module = _load_work_objects_module()
-    try:
-        checked = module.check_work(
-            ROOT,
-            str(value["work_id"]),
-            object_sha=str(value["decision_sha256"]),
-            verify_git=True,
+    work_id = str(work.get("work_id"))
+    work_sha = str(work.get("object_sha256"))
+    decision_sha = str(decision.get("object_sha256"))
+    candidate_sha = str(candidate.get("object_sha256"))
+    require(work.get("gate") == "engineering", "authority envelope WorkSpec is not engineering")
+    controls = work.get("controls", {})
+    require(controls.get("require_clean_main_candidate") is True, "authority WorkSpec lacks clean-main custody")
+    require(controls.get("require_immutable_run_receipt") is False, "authority WorkSpec is not static engineering")
+    require(controls.get("require_separate_executor") is False, "authority WorkSpec incorrectly claims a scientific executor")
+    require(controls.get("required_review_kinds") == ["software"], "authority WorkSpec review policy drifted")
+    require(
+        controls.get("scheduling", {}).get("resource_class") == "infrastructure",
+        "authority WorkSpec resource class is not infrastructure",
+    )
+    source_authorities = _validate_source_authority_identities(value["required_source_authorities"])
+    require(work.get("dependencies") == source_authorities, "authority WorkSpec dependencies drifted")
+    successor_authorities = [row for row in source_authorities if row not in REQUIRED_BASE_AUTHORITIES]
+    require(len(successor_authorities) == 1, "authority envelope has no unique source-successor Decision")
+    successor = successor_authorities[0]
+    for identity in source_authorities:
+        source_work = _validate_governance_object(
+            _work_spec_path(identity["work_id"], identity["work_spec_sha256"]),
+            "work_spec",
+            identity["work_spec_sha256"],
         )
-    except Exception as exc:
-        raise V4Error(f"execution-authority closure is invalid: {exc}") from exc
-    projection = checked.get("projection", {})
-    require(checked.get("verdict") == "PASS", "execution-authority closure did not pass")
-    require(projection.get("stage") == "complete", "execution-authority work is not complete")
-    require(projection.get("blockers") == [], "execution-authority closure has blockers")
-    launch = projection.get("launch_context", {})
+        source_decision_path = (
+            ROOT
+            / "program/living_mind/work_objects"
+            / identity["work_id"]
+            / "decision"
+            / f"{identity['decision_sha256']}.json"
+        )
+        source_decision = _validate_governance_object(
+            source_decision_path,
+            "decision",
+            identity["decision_sha256"],
+        )
+        require(source_work.get("work_id") == identity["work_id"], "source authority WorkSpec work_id mismatch")
+        require(source_decision.get("work_id") == identity["work_id"], "source authority Decision work_id mismatch")
+        require(
+            source_decision.get("work_spec_sha256") == identity["work_spec_sha256"]
+            and source_decision.get("disposition") == "complete",
+            "source authority Decision is not complete for its WorkSpec",
+        )
+        module = _load_work_objects_module()
+        try:
+            checked_source = module.check_work(
+                ROOT,
+                identity["work_id"],
+                object_sha=identity["decision_sha256"],
+                verify_git=True,
+            )
+        except Exception as exc:
+            raise V4Error(f"source-authority closure is invalid: {exc}") from exc
+        require(
+            checked_source.get("verdict") == "PASS"
+            and checked_source.get("projection", {}).get("stage") == "complete"
+            and checked_source.get("projection", {}).get("blockers") == [],
+            "source-authority closure is not complete and clean",
+        )
+        if identity == successor:
+            effects = [
+                effect
+                for effect in source_decision.get("credit_effects", [])
+                if isinstance(effect, dict)
+                and effect.get("claim_id") == AUTH_SUCCESSOR_CLAIM_ID
+                and effect.get("effect") == "grant"
+            ]
+            require(len(effects) == 1, "source-successor Decision lacks the exact authorization-source claim")
+            required_successor_paths = {
+                str(README_PATH.relative_to(ROOT)),
+                str(Path(__file__).resolve().relative_to(ROOT)),
+                str(AUTH_SCHEMA_PATH.relative_to(ROOT)),
+                str(TEST_PATH.relative_to(ROOT)),
+            }
+            require(
+                required_successor_paths <= set(effects[0].get("scope", {}).get("write_paths", [])),
+                "source-successor Decision scope omits a corrected authorization artifact",
+            )
+            integration_commit = str(source_decision.get("integration_commit"))
+            require(HEX40.fullmatch(integration_commit) is not None, "source-successor integration commit is invalid")
+            for relative in required_successor_paths:
+                shown_source = subprocess.run(
+                    ["git", "show", f"{integration_commit}:{relative}"],
+                    cwd=ROOT,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    check=False,
+                )
+                require(
+                    shown_source.returncode == 0 and shown_source.stdout == (ROOT / relative).read_bytes(),
+                    f"source-successor integration bytes drifted: {relative}",
+                )
+    claims = work.get("claim_ceiling", [])
     require(
-        launch.get("decision_sha256") == value["decision_sha256"],
-        "execution-authority Decision is not the active terminal Decision",
+        claims
+        == [{"claim_id": AUTH_CLAIM_ID, "max_rung": 0, "statement": ENGINEERING_CLAIM_MAXIMUM}],
+        "authority WorkSpec claim ceiling drifted",
     )
-    candidate_sha = launch.get("candidate_sha256")
-    require(HEX64.fullmatch(candidate_sha or "") is not None, "execution-authority Candidate is absent")
-    candidate_path = (
-        ROOT
-        / "program/living_mind/work_objects"
-        / str(value["work_id"])
-        / "candidate"
-        / f"{candidate_sha}.json"
-    )
-    candidate = _validate_governance_object(candidate_path, "candidate", str(candidate_sha))
-    require(
-        candidate.get("work_spec_sha256") == value["work_spec_sha256"],
-        "authorization Candidate binds another WorkSpec",
-    )
+    require(candidate.get("work_id") == work_id, "authority Candidate work_id mismatch")
+    require(candidate.get("work_spec_sha256") == work_sha, "authority Candidate WorkSpec mismatch")
+    require(decision.get("work_id") == work_id, "authority Decision work_id mismatch")
+    require(decision.get("work_spec_sha256") == work_sha, "authority Decision WorkSpec mismatch")
+    require(decision.get("disposition") == "complete", "authority Decision is not complete")
+    require(candidate_sha in decision.get("causal_inputs", []), "authority Decision omits Candidate causality")
+    effects = [
+        row
+        for row in decision.get("credit_effects", [])
+        if isinstance(row, dict)
+        and row.get("claim_id") == AUTH_CLAIM_ID
+        and row.get("effect") == "grant"
+    ]
+    require(len(effects) == 1, "authority Decision does not grant exactly one engineering claim")
+    require(effects[0].get("scope") == work.get("scope"), "authority Decision scope differs from WorkSpec")
+
     inventory = [
         row
         for row in candidate.get("content_inventory", [])
         if isinstance(row, dict) and row.get("path") == authorization_relative
     ]
-    require(len(inventory) == 1, "authorization receipt is not one exact Candidate inventory path")
+    require(len(inventory) == 1, "engineering envelope is not one exact Candidate inventory path")
     row = inventory[0]
     require(
         row.get("sha256") == sha256_bytes(authorization_raw)
         and row.get("bytes") == len(authorization_raw)
         and row.get("mode") == "100644"
         and row.get("change") in {"added", "modified"},
-        "authorization Candidate inventory seal differs from supplied bytes",
+        "engineering envelope Candidate seal differs from supplied bytes",
     )
-    candidate_commit = candidate.get("candidate_commit")
-    integration_commit = decision.get("integration_commit")
-    require(HEX40.fullmatch(candidate_commit or "") is not None, "authorization Candidate commit is invalid")
-    require(HEX40.fullmatch(integration_commit or "") is not None, "authorization Decision has no integration commit")
+    require(
+        authorization_relative in set(work.get("scope", {}).get("write_paths", [])),
+        "authority WorkSpec does not write-authorize the engineering envelope",
+    )
+    candidate_commit = str(candidate.get("candidate_commit"))
+    integration_commit = str(decision.get("integration_commit"))
+    require(HEX40.fullmatch(candidate_commit) is not None, "authority Candidate commit is invalid")
+    require(HEX40.fullmatch(integration_commit) is not None, "authority Decision integration commit is invalid")
     shown = subprocess.run(
         ["git", "show", f"{candidate_commit}:{authorization_relative}"],
         cwd=ROOT,
@@ -472,35 +822,316 @@ def _validate_authorization_candidate_binding(
         stderr=subprocess.PIPE,
         check=False,
     )
-    require(
-        shown.returncode == 0 and shown.stdout == authorization_raw,
-        "authorization Candidate bytes differ from supplied receipt",
-    )
+    require(shown.returncode == 0 and shown.stdout == authorization_raw, "authority Candidate bytes differ")
     ancestral = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", str(candidate_commit), str(integration_commit)],
+        ["git", "merge-base", "--is-ancestor", candidate_commit, integration_commit],
         cwd=ROOT,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
         check=False,
     )
-    require(ancestral.returncode == 0, "authorization Candidate is not integrated by its Decision")
-    head_copy = subprocess.run(
-        ["git", "show", f"HEAD:{authorization_relative}"],
-        cwd=ROOT,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        check=False,
+    require(ancestral.returncode == 0, "authority Candidate is not integrated by its Decision")
+    module = _load_work_objects_module()
+    try:
+        checked = module.check_work(ROOT, work_id, object_sha=decision_sha, verify_git=True)
+    except Exception as exc:
+        raise V4Error(f"engineering-authority closure is invalid: {exc}") from exc
+    projection = checked.get("projection", {})
+    launch = projection.get("launch_context", {})
+    require(checked.get("verdict") == "PASS", "engineering-authority closure did not pass")
+    require(projection.get("stage") == "complete", "engineering-authority work is not complete")
+    require(projection.get("blockers") == [], "engineering-authority closure has blockers")
+    require(launch.get("candidate_sha256") == candidate_sha, "engineering Candidate is not active")
+    require(launch.get("decision_sha256") == decision_sha, "engineering Decision is not active")
+
+
+def _discover_engineering_authority(
+    authorization_relative: str,
+    authorization_raw: bytes,
+    value: Mapping[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """Find the sole completed Candidate/Decision that adopted these exact envelope bytes."""
+
+    candidates: list[tuple[dict[str, Any], Path]] = []
+    root = ROOT / "program/living_mind/work_objects"
+    for path in sorted(root.glob("lmw2-*/candidate/*.json")):
+        raw_candidate = load_json(path.resolve(), "candidate")
+        inventory = raw_candidate.get("content_inventory", [])
+        if any(
+            isinstance(row, dict)
+            and row.get("path") == authorization_relative
+            and row.get("sha256") == sha256_bytes(authorization_raw)
+            and row.get("bytes") == len(authorization_raw)
+            for row in inventory
+        ):
+            candidate_sha = str(raw_candidate.get("object_sha256"))
+            candidates.append((_validate_governance_object(path.resolve(), "candidate", candidate_sha), path))
+    require(len(candidates) == 1, "engineering envelope has no unique governed Candidate")
+    candidate, _ = candidates[0]
+    work_id = str(candidate.get("work_id"))
+    work_sha = str(candidate.get("work_spec_sha256"))
+    require(WORK_ID.fullmatch(work_id) is not None, "engineering Candidate work_id is invalid")
+    require(HEX64.fullmatch(work_sha) is not None, "engineering Candidate WorkSpec is invalid")
+    work = _validate_governance_object(_work_spec_path(work_id, work_sha), "work_spec", work_sha)
+
+    module = _load_work_objects_module()
+    try:
+        checked = module.check_work(ROOT, work_id, verify_git=True)
+    except Exception as exc:
+        raise V4Error(f"engineering-authority closure is invalid: {exc}") from exc
+    projection = checked.get("projection", {})
+    decision_sha = str(projection.get("launch_context", {}).get("decision_sha256"))
+    require(HEX64.fullmatch(decision_sha) is not None, "engineering authority has no terminal Decision")
+    decision_path = root / work_id / "decision" / f"{decision_sha}.json"
+    decision = _validate_governance_object(decision_path, "decision", decision_sha)
+    _validate_engineering_authority_records(
+        authorization_relative,
+        authorization_raw,
+        value,
+        work,
+        candidate,
+        decision,
+    )
+    return work, candidate, decision
+
+
+@dataclass(frozen=True)
+class ScientificLaunch:
+    engineering_decision_sha256: str
+    scientific_display_id: str
+    lease_id: str
+    nonce: str
+    not_before_utc: str
+    expires_at_utc: str
+
+
+def _scientific_launch_from_environment(environment: Mapping[str, str] | None = None) -> ScientificLaunch:
+    source = os.environ if environment is None else environment
+    missing = [key for key in LAUNCH_ENV_KEYS if not source.get(key)]
+    require(not missing, f"scientific WorkSpec launch environment is incomplete: {missing}")
+    return ScientificLaunch(
+        engineering_decision_sha256=str(source["EP_V4_ENGINEERING_DECISION_SHA256"]),
+        scientific_display_id=str(source["EP_V4_SCIENTIFIC_DISPLAY_ID"]),
+        lease_id=str(source["EP_V4_LEASE_ID"]),
+        nonce=str(source["EP_V4_LEASE_NONCE"]),
+        not_before_utc=str(source["EP_V4_LEASE_NOT_BEFORE_UTC"]),
+        expires_at_utc=str(source["EP_V4_LEASE_EXPIRES_AT_UTC"]),
+    )
+
+
+def _validate_launch_identity(
+    launch: ScientificLaunch,
+    engineering_decision: Mapping[str, Any],
+    scientific_work: Mapping[str, Any],
+) -> None:
+    require(
+        HEX64.fullmatch(launch.engineering_decision_sha256) is not None,
+        "invalid engineering Decision identity",
     )
     require(
-        head_copy.returncode == 0 and head_copy.stdout == authorization_raw,
-        "authorization receipt is not tracked byte-exact at HEAD",
+        launch.engineering_decision_sha256 == engineering_decision.get("object_sha256"),
+        "scientific WorkSpec names the wrong engineering Decision",
     )
-    write_scope = set(work.get("scope", {}).get("write_paths", []))
+    require(SAFE_ID.fullmatch(launch.scientific_display_id) is not None, "invalid scientific display ID")
     require(
-        authorization_relative in write_scope,
-        "WorkSpec does not write-authorize its authorization receipt",
+        scientific_work.get("display_id") == launch.scientific_display_id,
+        "wrong scientific WorkSpec display ID",
     )
-    return candidate
+
+
+def _validate_lease(
+    launch: ScientificLaunch,
+    value: Mapping[str, Any],
+    *,
+    expected_output: Path | None,
+    post_execution: bool,
+) -> tuple[dict[str, str], Path, Path]:
+    require(SAFE_ID.fullmatch(launch.lease_id) is not None, "invalid lease ID")
+    require(HEX64.fullmatch(launch.nonce) is not None, "lease nonce must be 32 lowercase-hex bytes")
+    require(
+        sha256_bytes(launch.nonce.encode("ascii")) == value["launch_nonce_sha256"],
+        "lease nonce does not open the engineering envelope commitment",
+    )
+    require(launch.lease_id == f"ep-v4-{launch.nonce}", "lease ID is not derived from its nonce")
+    require(
+        launch.not_before_utc.endswith("Z") and launch.expires_at_utc.endswith("Z"),
+        "lease timestamps must use canonical UTC Z spelling",
+    )
+    try:
+        not_before = datetime.fromisoformat(launch.not_before_utc.replace("Z", "+00:00"))
+        expires = datetime.fromisoformat(launch.expires_at_utc.replace("Z", "+00:00"))
+    except (TypeError, ValueError) as exc:
+        raise V4Error("lease timestamps are not ISO-8601") from exc
+    require(not_before.tzinfo is not None and expires.tzinfo is not None, "lease timestamps must be timezone-aware")
+    require(
+        not_before.utcoffset().total_seconds() == 0 and expires.utcoffset().total_seconds() == 0,
+        "lease timestamps must be UTC",
+    )
+    require(
+        expires > not_before and (expires - not_before).total_seconds() <= MAX_LEASE_SECONDS,
+        "lease window exceeds 48 hours",
+    )
+    if not post_execution:
+        require(not_before <= datetime.now(timezone.utc) < expires, "execution lease is not currently live")
+    lease = {
+        "lease_id": launch.lease_id,
+        "nonce": launch.nonce,
+        "not_before_utc": launch.not_before_utc,
+        "expires_at_utc": launch.expires_at_utc,
+        "output_directory": f"{OUTPUT_ROOT_RELATIVE}/{launch.nonce}",
+        "lease_claim_path": f"{LEASE_ROOT_RELATIVE}/{launch.nonce}.json",
+    }
+    output = strict_relative_path(ROOT, lease["output_directory"], "output_directory")
+    claim = strict_relative_path(ROOT, lease["lease_claim_path"], "lease_claim_path")
+    require(output != claim and output not in claim.parents and claim not in output.parents, "output and lease claim paths overlap")
+    if expected_output is not None:
+        require(output == expected_output.resolve(strict=False), "CLI output path differs from scientific WorkSpec")
+    return lease, output, claim
+
+
+def _expected_scientific_argv(
+    launch: ScientificLaunch,
+    authorization_relative: str,
+    authorization_sha256: str,
+    output_relative: str,
+) -> list[str]:
+    launch_environment = {
+        "EP_V4_ENGINEERING_DECISION_SHA256": launch.engineering_decision_sha256,
+        "EP_V4_SCIENTIFIC_DISPLAY_ID": launch.scientific_display_id,
+        "EP_V4_LEASE_ID": launch.lease_id,
+        "EP_V4_LEASE_NONCE": launch.nonce,
+        "EP_V4_LEASE_NOT_BEFORE_UTC": launch.not_before_utc,
+        "EP_V4_LEASE_EXPIRES_AT_UTC": launch.expires_at_utc,
+    }
+    return [
+        "/usr/bin/env",
+        *(f"{key}={launch_environment[key]}" for key in LAUNCH_ENV_KEYS),
+        *(f"{key}={value}" for key, value in THREAD_ENVIRONMENT.items()),
+        EXACT_RUNTIME["wrapper_path"],
+        "-c",
+        SCIENTIFIC_LAUNCHER,
+        authorization_relative,
+        authorization_sha256,
+        output_relative,
+    ]
+
+
+def _validate_scientific_work_spec(
+    work: Mapping[str, Any],
+    launch: ScientificLaunch,
+    engineering_work: Mapping[str, Any],
+    engineering_decision: Mapping[str, Any],
+    authorization_relative: str,
+    authorization_sha256: str,
+    value: Mapping[str, Any],
+    lease: Mapping[str, str],
+) -> None:
+    _validate_launch_identity(launch, engineering_decision, work)
+    require(work.get("gate") == "scientific", "launch WorkSpec is not scientific")
+    controls = work.get("controls", {})
+    require(controls.get("require_clean_main_candidate") is True, "scientific WorkSpec lacks clean-main custody")
+    require(controls.get("require_immutable_run_receipt") is True, "scientific WorkSpec lacks an immutable RunReceipt")
+    require(controls.get("require_separate_executor") is True, "scientific WorkSpec lacks a separate executor")
+    require(
+        controls.get("required_review_kinds") == SCIENTIFIC_REQUIRED_REVIEWS,
+        "scientific WorkSpec review policy drifted",
+    )
+    require(
+        controls.get("scheduling", {}).get("resource_class") == "experiment_heavy",
+        "scientific WorkSpec is not scheduler-classed experiment_heavy",
+    )
+    engineering_dependency = {
+        "work_id": engineering_work["work_id"],
+        "work_spec_sha256": engineering_work["object_sha256"],
+        "decision_sha256": engineering_decision["object_sha256"],
+    }
+    require(work.get("dependencies") == [engineering_dependency], "scientific WorkSpec does not depend only on the engineering Decision")
+    claims = work.get("claim_ceiling", [])
+    require(
+        claims
+        == [{"claim_id": SCIENTIFIC_CLAIM_ID, "max_rung": 0, "statement": SCIENTIFIC_CLAIM_MAXIMUM}],
+        "scientific WorkSpec claim ceiling drifted",
+    )
+    scientific_work_id = str(work.get("work_id"))
+    scientific_work_spec_sha256 = str(work.get("object_sha256"))
+    require(WORK_ID.fullmatch(scientific_work_id) is not None, "scientific WorkSpec work_id is invalid")
+    require(HEX64.fullmatch(scientific_work_spec_sha256) is not None, "scientific WorkSpec digest is invalid")
+    receipt_root = f"experiments/lm_core/reconciliation/v2_receipts/{scientific_work_id}"
+    require(
+        set(work.get("scope", {}).get("write_paths", []))
+        == {lease["output_directory"], lease["lease_claim_path"], receipt_root},
+        "scientific WorkSpec write scope is not the exact output/lease/receipt envelope",
+    )
+    bindings = value["bindings"]
+    required_reads = {
+        authorization_relative,
+        bindings["freeze_path"],
+        bindings["prereg_path"],
+        bindings["seed_manifest_path"],
+        bindings["lock_path"],
+        EXACT_RUNTIME["wrapper_path"],
+        *bindings["implementation_sha256_by_path"],
+        _decision_path(
+            {
+                "work_id": engineering_work["work_id"],
+                "decision_sha256": engineering_decision["object_sha256"],
+            }
+        ),
+    }
+    require(
+        required_reads <= set(work.get("scope", {}).get("read_paths", [])),
+        "scientific WorkSpec read scope omits a bound launch input",
+    )
+    commands = work.get("exact_commands", [])
+    require(len(commands) == 1, "scientific WorkSpec must have exactly one command")
+    command = commands[0]
+    require(command.get("cwd") == ".", "scientific WorkSpec cwd drifted")
+    require(command.get("command_id") == "RUN_EP_V4_SCIENTIFIC_EXACT", "scientific command ID drifted")
+    require(command.get("environment_sha256") == RESEARCH_ENVIRONMENT_SHA256, "scientific executor environment drifted")
+    require(
+        command.get("argv")
+        == _expected_scientific_argv(
+            launch,
+            authorization_relative,
+            authorization_sha256,
+            lease["output_directory"],
+        ),
+        "scientific WorkSpec exact command does not bind the authority/lease/output tuple",
+    )
+
+
+def _discover_scientific_work_spec(
+    launch: ScientificLaunch,
+    engineering_work: Mapping[str, Any],
+    engineering_decision: Mapping[str, Any],
+    authorization_relative: str,
+    authorization_sha256: str,
+    value: Mapping[str, Any],
+    lease: Mapping[str, str],
+) -> dict[str, Any]:
+    """Select one later WorkSpec without asking it to embed its own digest."""
+
+    matches: list[dict[str, Any]] = []
+    root = ROOT / "program/living_mind/work_objects"
+    for path in sorted(root.glob("lmw2-*/work_spec/*.json")):
+        raw = load_json(path.resolve(), "work_spec")
+        if raw.get("display_id") != launch.scientific_display_id:
+            continue
+        work_sha = str(raw.get("object_sha256"))
+        work = _validate_governance_object(path.resolve(), "work_spec", work_sha)
+        _validate_scientific_work_spec(
+            work,
+            launch,
+            engineering_work,
+            engineering_decision,
+            authorization_relative,
+            authorization_sha256,
+            value,
+            lease,
+        )
+        matches.append(work)
+    require(len(matches) == 1, "scientific display ID does not select one exact WorkSpec")
+    return matches[0]
 
 
 @dataclass(frozen=True)
@@ -514,6 +1145,24 @@ class Authorization:
     lease_claim_path: Path
 
 
+def _lease_claim(authorization: Authorization) -> dict[str, Any]:
+    return {
+        "schema": LEASE_SCHEMA,
+        "authorization_id": authorization.value["authorization_id"],
+        "authorization_sha256": authorization.sha256,
+        "lease_id": authorization.value["lease"]["lease_id"],
+        "lease_nonce": authorization.value["lease"]["nonce"],
+        "engineering_work_id": authorization.value["engineering_work_id"],
+        "engineering_work_spec_sha256": authorization.value["engineering_work_spec_sha256"],
+        "engineering_decision_sha256": authorization.value["decision_sha256"],
+        "work_id": authorization.value["work_id"],
+        "work_spec_sha256": authorization.value["work_spec_sha256"],
+        "output_directory": authorization.value["lease"]["output_directory"],
+        "seed_manifest_sha256": authorization.value["bindings"]["seed_manifest_sha256"],
+        "authority": "engineering-decision-plus-scientific-work-spec-one-shot-no-credit",
+    }
+
+
 def validate_authorization(
     authorization_path: Path,
     authorization_sha256: str,
@@ -522,147 +1171,67 @@ def validate_authorization(
     verify_runtime_environment: bool = True,
     post_execution: bool = False,
 ) -> Authorization:
-    """Validate a distinct, governed, content-bound execution authorization.
+    """Validate an acyclic engineering envelope plus a live scientific WorkSpec.
 
-    The authorization is not self-authority.  It must bind a complete v2 Decision
-    for a prior execution-authority WorkSpec.  That Decision must grant the exact
-    claim ID below, and the WorkSpec must cover every read/write path used here.
+    The tracked envelope never names its own future Candidate, Review, or Decision.
+    Its completed engineering Decision is discovered from exact Candidate custody.
+    A later scientific WorkSpec then names that already-complete Decision and binds
+    the one-shot nonce, lease interval, exact command, output, and RunReceipt policy.
     """
 
     require(HEX64.fullmatch(authorization_sha256) is not None, "authorization SHA-256 must be lowercase hex")
     authorization_path = authorization_path.resolve(strict=True)
     raw = authorization_path.read_bytes()
-    require(sha256_bytes(raw) == authorization_sha256, "authorization file SHA-256 mismatch")
-    value = load_json(authorization_path, "execution authorization")
-    _exact_keys(
-        value,
-        {
-            "schema",
-            "execution_authorized",
-            "scientific_seed_use_authorized",
-            "credit",
-            "one_shot",
-            "authorization_id",
-            "work_id",
-            "work_spec_sha256",
-            "decision_sha256",
-            "decision_path",
-            "required_claim_id",
-            "lease",
-            "bindings",
-            "environment",
-            "claim_ceiling",
-            "receipt_sha256",
-        },
-        "execution authorization",
+    require(sha256_bytes(raw) == authorization_sha256, "engineering envelope file SHA-256 mismatch")
+    envelope = _validate_engineering_envelope(load_json(authorization_path, "engineering authority envelope"))
+    try:
+        authorization_relative = authorization_path.relative_to(ROOT).as_posix()
+    except ValueError as exc:
+        raise V4Error("engineering authority envelope must be a repository-scoped governed path") from exc
+    head_copy = subprocess.run(
+        ["git", "show", f"HEAD:{authorization_relative}"],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
     )
-    require(value["schema"] == AUTH_SCHEMA, "wrong authorization schema")
-    require(value["execution_authorized"] is True, "execution is not authorized")
-    require(value["scientific_seed_use_authorized"] is True, "scientific seed use is not authorized")
-    require(value["credit"] is False, "execution authorization cannot grant scientific credit")
-    require(value["one_shot"] is True, "authorization is not one-shot")
-    require(SAFE_ID.fullmatch(value["authorization_id"] or "") is not None, "invalid authorization ID")
-    require(WORK_ID.fullmatch(value["work_id"] or "") is not None, "invalid authorization work ID")
-    for key in ("work_spec_sha256", "decision_sha256"):
-        require(HEX64.fullmatch(value[key] or "") is not None, f"invalid {key}")
-    require(value["required_claim_id"] == AUTH_CLAIM_ID, "wrong authorization claim ID")
-    embedded = value["receipt_sha256"]
-    require(HEX64.fullmatch(embedded or "") is not None, "invalid embedded authorization digest")
-    preimage = dict(value)
-    preimage.pop("receipt_sha256")
-    require(jcs_sha256(preimage) == embedded, "authorization self-digest mismatch")
-
-    work_path = ROOT / "program/living_mind/work_objects" / value["work_id"] / "work_spec" / f"{value['work_spec_sha256']}.json"
-    work = _validate_governance_object(work_path, "work_spec", value["work_spec_sha256"])
-    require(work.get("work_id") == value["work_id"], "authorization WorkSpec work_id mismatch")
-    controls = work.get("controls", {})
-    require(controls.get("require_clean_main_candidate") is True, "execution WorkSpec does not require clean-main Candidate")
-    require(controls.get("require_immutable_run_receipt") is True, "execution WorkSpec does not require an immutable run receipt")
-    require(controls.get("require_separate_executor") is True, "execution WorkSpec does not require a separate executor")
-    scheduling = controls.get("scheduling", {})
-    require(scheduling.get("resource_class") == "experiment_heavy", "execution WorkSpec is not scheduler-classed experiment_heavy")
-    work_claims = [
-        item
-        for item in work.get("claim_ceiling", [])
-        if isinstance(item, dict) and item.get("claim_id") == AUTH_CLAIM_ID
-    ]
-    require(len(work_claims) == 1 and work_claims[0].get("max_rung") == 0, "execution WorkSpec lacks the exact Rung-0 authority claim")
-    decision_path = strict_relative_path(ROOT, value["decision_path"], "decision_path")
-    expected_decision_path = (
-        ROOT
-        / "program/living_mind/work_objects"
-        / value["work_id"]
-        / "decision"
-        / f"{value['decision_sha256']}.json"
+    require(head_copy.returncode == 0 and head_copy.stdout == raw, "engineering envelope is not tracked byte-exact at HEAD")
+    engineering_work, _, engineering_decision = _discover_engineering_authority(
+        authorization_relative,
+        raw,
+        envelope,
     )
-    require(decision_path == expected_decision_path, "Decision path is not the canonical content-addressed path")
-    decision = _validate_governance_object(decision_path, "decision", value["decision_sha256"])
-    require(decision.get("work_id") == value["work_id"], "authorization Decision work_id mismatch")
-    require(decision.get("work_spec_sha256") == value["work_spec_sha256"], "Decision does not bind WorkSpec")
-    require(decision.get("disposition") == "complete", "authorization Decision is not complete")
-    effects = decision.get("credit_effects")
-    require(isinstance(effects, list), "authorization Decision has no credit_effects")
-    matching_effects = [
-        effect for effect in effects
-        if isinstance(effect, dict)
-        and effect.get("claim_id") == AUTH_CLAIM_ID
-        and effect.get("effect") == "grant"
-    ]
-    require(len(matching_effects) == 1, "Decision does not grant exactly one execution-authority claim")
-    require(matching_effects[0].get("scope") == work.get("scope"), "Decision execution-authority scope differs from WorkSpec")
-
-    bindings = value["bindings"]
-    _exact_keys(
-        bindings,
-        {
-            "freeze_path",
-            "freeze_sha256",
-            "seed_manifest_path",
-            "seed_manifest_sha256",
-            "seed_manifest_rows",
-            "seed_namespace",
-            "unit_ids",
-            "implementation_sha256_by_path",
-            "lock_path",
-            "lock_sha256",
-            "raw_phase_tolerance",
-            "max_output_bytes",
-        },
-        "authorization bindings",
+    launch = _scientific_launch_from_environment()
+    lease, output, claim = _validate_lease(
+        launch,
+        envelope,
+        expected_output=expected_output,
+        post_execution=post_execution,
     )
-    static = validate_static_contract(hostile=True)
-    freeze = static["freeze"]
-    expected_bindings = {
-        "freeze_path": str(FREEZE_PATH.relative_to(ROOT)),
-        "freeze_sha256": sha256_file(FREEZE_PATH),
-        "seed_manifest_path": str(MANIFEST_PATH.relative_to(ROOT)),
-        "seed_manifest_sha256": static["manifest_sha256"],
-        "seed_manifest_rows": static["manifest_rows"],
-        "seed_namespace": freeze["seed_contract"]["namespace"],
-        "unit_ids": freeze["seed_contract"]["unit_ids"],
-        "implementation_sha256_by_path": {
-            str(path.relative_to(ROOT)): sha256_file(path)
-            for path in (
-                Path(__file__).resolve(),
-                MODEL_PATH,
-                RUNNER_PATH,
-                VALIDATOR_PATH,
-                CHECKER_PATH,
-                AUTH_SCHEMA_PATH,
-            )
-        },
-        "lock_path": str(LOCK_PATH.relative_to(ROOT)),
-        "lock_sha256": sha256_file(LOCK_PATH),
-    }
-    for key, expected in expected_bindings.items():
-        require(bindings.get(key) == expected, f"authorization binding mismatch: {key}")
-    tolerance = bindings["raw_phase_tolerance"]
-    require(type(tolerance) is float and 0.0 <= tolerance <= 1e-12, "raw phase tolerance is not frozen in [0,1e-12]")
-    quota = bindings["max_output_bytes"]
-    require(type(quota) is int and quota == 16_000_000_000, "output quota must be exactly 16,000,000,000 bytes")
+    work = _discover_scientific_work_spec(
+        launch,
+        engineering_work,
+        engineering_decision,
+        authorization_relative,
+        authorization_sha256,
+        envelope,
+        lease,
+    )
+    module = _load_work_objects_module()
+    try:
+        checked = module.check_work(
+            ROOT,
+            str(work["work_id"]),
+            object_sha=str(work["object_sha256"]),
+            verify_git=True,
+        )
+    except Exception as exc:
+        raise V4Error(f"scientific WorkSpec closure is invalid: {exc}") from exc
+    projection = checked.get("projection", {})
+    require(checked.get("verdict") == "PASS", "scientific WorkSpec closure did not pass")
+    require(projection.get("stage") == "execution_ready", "scientific WorkSpec is not execution-ready")
+    require(projection.get("blockers") == [], "scientific WorkSpec closure has blockers")
 
-    environment = value["environment"]
-    require(environment == EXPECTED_ENVIRONMENT, "authorization environment differs from frozen environment")
     if verify_runtime_environment:
         import platform
         import numpy as np
@@ -683,48 +1252,32 @@ def validate_authorization(
             "TZ": "UTC",
             "LANG": "C",
             "LC_ALL": "C",
-            "OMP_NUM_THREADS": "1",
-            "OPENBLAS_NUM_THREADS": "1",
-            "MKL_NUM_THREADS": "1",
-            "VECLIB_MAXIMUM_THREADS": "1",
-            "NUMEXPR_NUM_THREADS": "1",
+            **THREAD_ENVIRONMENT,
         }
         mismatch = {key: os.environ.get(key) for key, expected in required_env.items() if os.environ.get(key) != expected}
         require(not mismatch, f"INVALID-ENVIRONMENT variables: {mismatch!r}")
 
-    lease = value["lease"]
-    _exact_keys(
-        lease,
-        {"lease_id", "not_before_utc", "expires_at_utc", "output_directory", "lease_claim_path"},
-        "authorization lease",
+    runtime_value = dict(envelope)
+    runtime_value.update(
+        {
+            "authorization_id": envelope["envelope_id"],
+            "engineering_work_id": engineering_work["work_id"],
+            "engineering_work_spec_sha256": engineering_work["object_sha256"],
+            "work_id": work["work_id"],
+            "work_spec_sha256": work["object_sha256"],
+            "decision_sha256": launch.engineering_decision_sha256,
+            "lease": lease,
+        }
     )
-    require(SAFE_ID.fullmatch(lease["lease_id"] or "") is not None, "invalid lease ID")
-    require(
-        isinstance(lease["not_before_utc"], str)
-        and isinstance(lease["expires_at_utc"], str)
-        and lease["not_before_utc"].endswith("Z")
-        and lease["expires_at_utc"].endswith("Z"),
-        "lease timestamps must use canonical UTC Z spelling",
+    authorization = Authorization(
+        authorization_path,
+        authorization_sha256,
+        runtime_value,
+        work,
+        engineering_decision,
+        output,
+        claim,
     )
-    try:
-        not_before = datetime.fromisoformat(lease["not_before_utc"].replace("Z", "+00:00"))
-        expires = datetime.fromisoformat(lease["expires_at_utc"].replace("Z", "+00:00"))
-    except (TypeError, ValueError) as exc:
-        raise V4Error("lease timestamps are not ISO-8601") from exc
-    now = datetime.now(timezone.utc)
-    require(not_before.tzinfo is not None and expires.tzinfo is not None, "lease timestamps must be timezone-aware")
-    require(
-        not_before.utcoffset().total_seconds() == 0 and expires.utcoffset().total_seconds() == 0,
-        "lease timestamps must be UTC",
-    )
-    if not post_execution:
-        require(not_before <= now < expires, "execution lease is not currently live")
-    require(expires > not_before and (expires - not_before).total_seconds() <= 172800, "lease window exceeds 48 hours")
-    output = strict_relative_path(ROOT, lease["output_directory"], "output_directory")
-    claim = strict_relative_path(ROOT, lease["lease_claim_path"], "lease_claim_path")
-    require(output != claim and output not in claim.parents and claim not in output.parents, "output and lease claim paths overlap")
-    if expected_output is not None:
-        require(output == expected_output.resolve(strict=False), "CLI output path differs from authorized output")
     if post_execution:
         require(output.exists() and not output.is_symlink(), "authorized output path is unavailable")
         require(claim.exists() and not claim.is_symlink(), "one-shot lease consumption receipt is unavailable")
@@ -736,74 +1289,22 @@ def validate_authorization(
             and claim_info.st_mode & 0o222 == 0,
             "lease consumption receipt is not a sealed singly linked regular file",
         )
-        expected_claim = {
-            "schema": LEASE_SCHEMA,
-            "authorization_id": value["authorization_id"],
-            "authorization_sha256": authorization_sha256,
-            "lease_id": value["lease"]["lease_id"],
-            "work_id": value["work_id"],
-            "work_spec_sha256": value["work_spec_sha256"],
-            "decision_sha256": value["decision_sha256"],
-            "output_directory": value["lease"]["output_directory"],
-            "seed_manifest_sha256": value["bindings"]["seed_manifest_sha256"],
-            "authority": "single_frozen_v4_execution_only_no_scientific_credit",
-        }
-        require(claim.read_bytes() == jcs_bytes(expected_claim) + b"\n", "lease consumption receipt differs from authorization")
+        require(claim.read_bytes() == jcs_bytes(_lease_claim(authorization)) + b"\n", "lease consumption receipt differs")
     else:
         require(not output.exists(), "authorized output path already exists")
         require(not claim.exists(), "one-shot lease was already consumed")
-    output_scope = work.get("scope", {}).get("write_paths", [])
-    require(lease["output_directory"] in output_scope, "WorkSpec does not write-authorize output directory")
-    require(lease["lease_claim_path"] in output_scope, "WorkSpec does not write-authorize lease claim")
-    read_scope = set(work.get("scope", {}).get("read_paths", []))
-    try:
-        authorization_relative = authorization_path.relative_to(ROOT).as_posix()
-    except ValueError as exc:
-        raise V4Error("execution authorization must be a repository-scoped governed path") from exc
-    required_reads = {
-        authorization_relative,
-        bindings["freeze_path"],
-        bindings["seed_manifest_path"],
-        bindings["lock_path"],
-        *bindings["implementation_sha256_by_path"],
-        value["decision_path"],
-    }
-    require(required_reads <= read_scope, "WorkSpec read scope omits a bound execution input")
-    _validate_authorization_candidate_binding(
-        authorization_relative,
-        raw,
-        value,
-        work,
-        decision,
-    )
-    ceilings = value["claim_ceiling"]
-    require(
-        ceilings
-        == {
-            "maximum": "One governed execution of the frozen finite five-label reciprocal two-slot toy.",
-            "forbidden": freeze["claim_ceiling"]["forbidden"],
-        },
-        "authorization claim ceiling drifted",
-    )
-    return Authorization(authorization_path, authorization_sha256, value, work, decision, output, claim)
+    return authorization
 
 
 def consume_lease(authorization: Authorization) -> dict[str, Any]:
-    claim = {
-        "schema": LEASE_SCHEMA,
-        "authorization_id": authorization.value["authorization_id"],
-        "authorization_sha256": authorization.sha256,
-        "lease_id": authorization.value["lease"]["lease_id"],
-        "work_id": authorization.value["work_id"],
-        "work_spec_sha256": authorization.value["work_spec_sha256"],
-        "decision_sha256": authorization.value["decision_sha256"],
-        "output_directory": authorization.value["lease"]["output_directory"],
-        "seed_manifest_sha256": authorization.value["bindings"]["seed_manifest_sha256"],
-        "authority": "single_frozen_v4_execution_only_no_scientific_credit",
-    }
+    claim = _lease_claim(authorization)
     raw = jcs_bytes(claim) + b"\n"
     path = authorization.lease_claim_path
-    require(path.parent.exists() and not path.parent.is_symlink(), "lease-claim parent is unavailable")
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    require(
+        path.parent.is_dir() and not path.parent.is_symlink(),
+        "lease-claim parent is unavailable",
+    )
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
@@ -822,7 +1323,11 @@ def consume_lease(authorization: Authorization) -> dict[str, Any]:
         "lease consumption receipt is not a singly linked regular file",
     )
     require(path.read_bytes() == raw, "lease consumption receipt changed after publication")
-    return {**claim, "path": str(path.relative_to(ROOT)), "sha256": sha256_bytes(raw), "bytes": len(raw)}
+    try:
+        relative = path.relative_to(ROOT).as_posix()
+    except ValueError:
+        relative = str(path)
+    return {**claim, "path": relative, "sha256": sha256_bytes(raw), "bytes": len(raw)}
 
 
 def publish_no_replace(path: Path, raw: bytes, *, mode: int = 0o444) -> None:
