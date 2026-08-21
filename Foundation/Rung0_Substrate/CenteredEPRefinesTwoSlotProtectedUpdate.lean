@@ -574,14 +574,7 @@ theorem centeredFiniteTempEP_conditionalResidualDecomposition
 
 end ProtectedUpdateRefinement
 
-/-! ### Scratch theorem-graph records — no registration or credit -/
-
-def node_protectedTwoSlot_finiteTempEP : NodeMeta :=
-  { decl := ``protectedTwoSlot_finiteTempEP
-    rung := 0
-    kind := .proven
-    title := "PROTECTED RECIPROCAL EP PATH: exact finite-Gibbs EP differentiates a scalar path along protected innovation while every carrier remains reciprocal and every supplied old readout is fixed; no physical settle or gain-alignment claim"
-    paper := "CenteredEPRefinesTwoSlotProtectedUpdate.lean; FiniteTempEP.lean; ReciprocalTwoSlotSuccessorRepresentation.lean" }
+/-! ## Theorem-graph registration -/
 
 def node_centeredFiniteTempEP_conditionalResidualDecomposition : NodeMeta :=
   { decl := ``centeredFiniteTempEP_conditionalResidualDecomposition

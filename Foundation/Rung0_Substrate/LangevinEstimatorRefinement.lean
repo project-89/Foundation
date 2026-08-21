@@ -31,12 +31,14 @@ here.  Consequently the final barrier/escape theorem composes:
 No proof escape or unchecked declaration is used.
 -/
 import Mathlib
+import Foundation.Meta
 import Foundation.Rung0_Substrate.CycleBarrier
 import Foundation.Rung0_Substrate.FiniteTempEP
 
 namespace Foundation.Rung0.LangevinEstimatorRefinement
 
 open Foundation.Rung0
+open Foundation.Meta
 
 /-! ## Typed estimator scope -/
 
@@ -367,5 +369,14 @@ theorem quadraticBarrier_conditionally_bounds_escape
     positiveLowerEscapeBarrier_of_ballQuadraticLower H gamma m r hm hr hy hquad
   exact ⟨hpositive, hpath,
     escapeProbability_le_arrheniusBudget rateReceipt barrierBridge⟩
+
+/-! ## Theorem-graph registration -/
+
+def node_stagedEstimatorReceipt_observed_error_le_total : NodeMeta :=
+  { decl := ``StagedEstimatorReceipt.observed_error_le_total
+    rung := 0
+    kind := .proven
+    title := "STAGED THERMAL ESTIMATOR BUDGET: device error from its typed target is bounded by six supplied burn-in, sampling, discretization, nudge, settling, and device allowances; no mixing theorem"
+    paper := "LangevinEstimatorRefinement.lean; FiniteTempEP.lean" }
 
 end Foundation.Rung0.LangevinEstimatorRefinement
