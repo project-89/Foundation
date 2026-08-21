@@ -1,0 +1,104 @@
+{
+  "claim": {
+    "claim_id": "powerlaw-bkt-four-module-formal-qualification-only",
+    "max_rung": 0,
+    "statement": "Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, exact PowerLawMemoryHorizon.lean SHA-256 3bdebaeb17ef8bd354227835d10bdfffa66e021ccfc850888a86d2a045da2dcc / 5,050 bytes, PersistenceQualifiedRichness.lean SHA-256 64af6adad0e186a8e23cea2b1f7e489a9a99c0a228031a757ca995692790cb9d / 8,919 bytes, FiniteTorusPowerEnvelope.lean SHA-256 fc781b2943bb1f69a1acf82137cf4a94075d040345f6533765e87fd2242672f7 / 15,551 bytes, and SpatialTemporalMemoryBridge.lean SHA-256 f15bd48fd486d03645bdb21a5d2d63288a5f8e2fbf15a7def2b972695d597f23 / 14,370 bytes elaborate together in exactly one focused four-target `lake --no-cache build`. All four exact files contain none of the forbidden whole-word source tokens sorry, admit, axiom, or unsafe, and a focused `#print axioms` audit of all thirty theorem declarations, including the four theorem-graph registrations and every load-bearing theorem in the files, reports no axioms beyond propext, Classical.choice, and Quot.sound. Qualification is conditional Rung-0 kernel compilation of these exact bytes only. PowerLawMemoryHorizon proves divergence of an ideal finite-cutoff integrated persistence horizon for a supplied positive shifted power kernel with exponent at most one, not task memory or finite capacity. PersistenceQualifiedRichness proves typed coordinate bookkeeping, one-step protected-rank growth under explicit orthonormal nonzero-innovation premises, and nondecreasing C = I rho only under an explicit cross-sector compensation receipt; it does not prove that NPD, persistence, or dynamics causes learning. FiniteTorusPowerEnvelope derives a conditional Gaussian Green-kernel power sandwich from supplied finite-torus mode and continuum-log-band receipts, not a BKT transition or a matching lower bound for interacting cosine-XY correlations. SpatialTemporalMemoryBridge derives an unbounded family of connected task-signal cutoff horizons only from supplied dynamic-scaling, temporal-carrier, positive-amplitude, positive-gain, and task-readability receipts, while formally recording that carrier coordinates alone do not determine task signal; it does not prove fixed-device capacity, empirical memory, or semantic learning. The command is source-read-only and the eventual Candidate must be operational-receipt-only. This grants no additional source custody, no Foundation umbrella import or theorem-registry discovery, no full-project or CI qualification, no BKT, QLRO, critical-point, temporal-memory, persistence-as-memory, empirical, experiment, frozen-seed, task-success, NPD-causation, NPD-to-learning, richness-causes-learning, device, Physical Nursery, Living Mind, integration, safety, capability, or architecture-rung credit. Every analytic, physical, statistical, task-readability, capacity, and causal premise remains an explicit later obligation."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,os,pathlib,re,subprocess,tempfile\nP=pathlib.Path\nH=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest()\nA={'Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean':('3bdebaeb17ef8bd354227835d10bdfffa66e021ccfc850888a86d2a045da2dcc',5050),'Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean':('64af6adad0e186a8e23cea2b1f7e489a9a99c0a228031a757ca995692790cb9d',8919),'Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean':('fc781b2943bb1f69a1acf82137cf4a94075d040345f6533765e87fd2242672f7',15551),'Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean':('f15bd48fd486d03645bdb21a5d2d63288a5f8e2fbf15a7def2b972695d597f23',14370)}\nT=['Foundation.Rung0_Substrate.PowerLawMemoryHorizon','Foundation.Rung0_Substrate.PersistenceQualifiedRichness','Foundation.Rung0_Substrate.FiniteTorusPowerEnvelope','Foundation.Rung0_Substrate.SpatialTemporalMemoryBridge']\nN0='Foundation.Rung0.PowerLawMemoryHorizon.';N1='Foundation.Rung0.PersistenceQualifiedRichness.';N2='Foundation.Rung0.FiniteTorusPowerEnvelope.';N3='Foundation.Rung0.SpatialTemporalMemoryBridge.'\nD=[N0+x for x in ['memoryHorizon_mono','memoryHorizon_le_of_pointwise','geometric_memoryHorizon_le','powerLawKernel_nonneg','powerLaw_memoryHorizon_lower','powerLaw_memoryHorizon_tendsto_atTop']]\nD += [N1+x for x in ['scalarRichness_mono','protectedRankOfSubspace_mono','protectedRank_extended_eq_succ','capital_difference_eq_sector_exchange','capital_mono_of_compensation','CompensatedRichnessReceipt.richness_nondec','CompensatedRichnessReceipt.capital_nondec']]\nD += [N2+x for x in ['torusVolume_pos','normalizedGreenDiff_nonneg','normalizedGreenDiff_ge_continuum','normalizedGreenDiff_le_continuum','separation_pos_of_inScalingWindow','greenKernel_le_power_of_log_lower','power_le_greenKernel_of_log_upper','greenKernel_power_sandwich','spatialCorrelation_le_power']]\nD += [N3+x for x in ['connectedTaskSignalValue_nonneg','temporal_exponent_le_one','marginalStiffness_eq_two_over_pi','carrierHorizon_power_lower','connectedTaskSignalHorizon_power_lower','joint_scaling_yields_unbounded_connectedTaskSignalHorizon','recursivePhaseDepthOfNPD_le','forgetConnectedTaskSignal_not_injective']]\n",
+      "assert not subprocess.check_output(['git','status','--porcelain'],text=True)\nassert len(A)==4 and len(T)==4 and len(D)==30 and all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items())\nfor p in A: assert re.search(rb'\\b(?:sorry|admit|axiom|unsafe)\\b',P(p).read_bytes()) is None,('forbidden source token',p)\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink();assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True)\nE=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake'\nsubprocess.run([L,'--no-cache','build',*T],check=True,env=E)\nS='import Foundation.Rung0_Substrate.PowerLawMemoryHorizon\\nimport Foundation.Rung0_Substrate.PersistenceQualifiedRichness\\nimport Foundation.Rung0_Substrate.FiniteTorusPowerEnvelope\\nimport Foundation.Rung0_Substrate.SpatialTemporalMemoryBridge\\n\\n'+'\\n'.join('#print axioms '+d for d in D)+'\\n'\n",
+      "Q=None\ntry:\n with tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='powerlaw_bkt_four_module_axiom_audit_',delete=False,encoding='utf-8') as f:f.write(S);Q=f.name\n R=subprocess.run([L,'env','lean',Q],check=True,env=E,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nfinally:\n if Q is not None:P(Q).unlink(missing_ok=True)\nassert R.stderr=='';O=R.stdout;assert 'sorryAx' not in O and all((\"'\"+d+\"'\") in O for d in D)\nB=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',O,re.S);W={'propext','Classical.choice','Quot.sound'}\nfor b in B: assert {x.strip() for x in re.sub(r'\\s+',' ',b).split(',') if x.strip()}<=W\nassert len(B)+O.count('does not depend on any axioms')==len(D)\nassert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items())\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nprint(O,end='');print('POWERLAW_BKT_FOUR_MODULE_FORMAL_OK: four exact modules elaborate in one focused build; all 30 theorem declarations pass forbidden-token and focused axiom audits; conditional Rung-0 kernel qualification only; Candidate remains receipt-only')"
+    ],
+    "command_id": "CHECK_POWERLAW_BKT_FOUR_MODULE_FORMAL_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7",
+      "work_id": "lmw2-29ed10b0bc219b869e60c2fb0c876791",
+      "work_spec_sha256": "d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937"
+    }
+  ],
+  "display_id": "LMFORMAL_POWERLAW_BKT_FOUR_MODULE_QUALIFICATION_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "58601654d56532ad9625ad76d0ab3b23d3a4a03f149cb800d77821499de82b17",
+      "hypothesis_id": "LMHYP-0021",
+      "relation": "formalize",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020",
+      "relation": "formalize",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "formalize",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "POWERLAW_BKT_FOUR_MODULE_FORMAL_3BDEBAEB_64AF6ADA_FC781B29_F15BD48F",
+  "question": "Do the exact four settled Lane B Lean modules elaborate together in one focused build under the pinned Lean toolchain and verified formalization-runner copy-on-write cache, with whole-word forbidden-token and all-thirty-theorem focused axiom audits, without widening their conditional Rung-0 claims into BKT, memory, NPD-causation, task, experiment, or capability credit?",
+  "question_key": "FORMAL:POWERLAW_BKT:PINNED_FOUR_MODULE_BUNDLE:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/AddressedBank.lean",
+    "Foundation/Rung0_Substrate/Ascent.lean",
+    "Foundation/Rung0_Substrate/BandEdge.lean",
+    "Foundation/Rung0_Substrate/Bessel.lean",
+    "Foundation/Rung0_Substrate/BesselDeriv.lean",
+    "Foundation/Rung0_Substrate/Capital.lean",
+    "Foundation/Rung0_Substrate/CLR.lean",
+    "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+    "Foundation/Rung0_Substrate/Fiedler.lean",
+    "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+    "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+    "Foundation/Rung0_Substrate/GibbsEntropy.lean",
+    "Foundation/Rung0_Substrate/GreenLog.lean",
+    "Foundation/Rung0_Substrate/KKT.lean",
+    "Foundation/Rung0_Substrate/Kuramoto.lean",
+    "Foundation/Rung0_Substrate/LaSalle.lean",
+    "Foundation/Rung0_Substrate/McBryanSpencer.lean",
+    "Foundation/Rung0_Substrate/NestedDepth.lean",
+    "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+    "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+    "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean",
+    "Foundation/Rung0_Substrate/R0Interval.lean",
+    "Foundation/Rung0_Substrate/R0Monotone.lean",
+    "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+    "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+    "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+    "Foundation/Rung0_Substrate/VortexMarginality.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0020.json",
+    "experiments/lm_core/hypotheses/LMHYP-0021.json",
+    "experiments/lm_core/research_manifests/lmw2-29ed10b0bc219b869e60c2fb0c876791.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/decision/9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7.json",
+    "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/work_spec/d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-powerlaw-bkt-four-module-bundle",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_powerlaw_bkt_four_module_qualification_001"
+  ]
+}
