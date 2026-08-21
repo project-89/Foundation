@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,subprocess,sys\nP=pathlib.Path\nH=lambda b:hashlib.sha256(b).hexdigest()\nBASE='197aec37e81994db528b45caf7acbf210d39ac1f';BT='a9c3a56a11ad389a7d312fb008f1ae2dba9a7879'\nassert subprocess.check_output(['git','rev-parse',BASE],text=True).strip()==BASE and subprocess.check_output(['git','rev-parse',BASE+'^{tree}'],text=True).strip()==BT\nsys.path.insert(0,'experiments/lm_core/two_slot_delay_covariance_v4');import common\nT=P('experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json');assert not T.exists()\nS=common.validate_static_contract(hostile=True);assert S['manifest_rows']==28824 and S['manifest_sha256']=='b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3' and S['hostile_mutants_rejected']==36 and S['scientific_seed_instantiated'] is False\nA=[{'work_id':'lmw2-58df77480a9c86b51ee0bbc5960c8c7f','work_spec_sha256':'760cadee99b0e1f0cacd7eba94049dc45632bd2925f22078082f84f8008b3b74','decision_sha256':'79648b1b939475adf0eda4afde890a17408f33ff1c78bfffe3a52aa2cf0240fc'},common.RUNNER_SOURCE_AUTHORITY,common.FORMAL_BASIS_AUTHORITY]\nfor a in A:\n w=common._validate_governance_object(common._work_spec_path(a['work_id'],a['work_spec_sha256']),'work_spec',a['work_spec_sha256']);d=common._validate_governance_object(P('program/living_mind/work_objects')/a['work_id']/'decision'/f\"{a['decision_sha256']}.json\",'decision',a['decision_sha256']);assert w['work_id']==a['work_id'] and d['work_id']==a['work_id'] and d['work_spec_sha256']==a['work_spec_sha256'] and d['disposition']=='complete'\nV={'schema':common.AUTH_SCHEMA,'engineering_authority_only':True,'execution_authorized':False,'scientific_seed_use_authorized':False,'credit':False,'one_shot':True,'envelope_id':'EP_V4_ENGINEERING_AUTHORITY_001','required_claim_id':common.AUTH_CLAIM_ID,'required_source_authorities':A,'failed_predecessor':common.FAILED_PREDECESSOR,'launch_nonce_sha256':'59ef9792edc1db99a11224b8851b2df3d68dad817165163c623d525c9f1a7369','bindings':common._expected_bindings(S),'exact_runtime':common.EXACT_RUNTIME,'environment':common.EXPECTED_ENVIRONMENT,'launch_policy':{'scientific_claim_id':common.SCIENTIFIC_CLAIM_ID,'scientific_gate':'scientific','resource_class':'experiment_heavy','required_review_kinds':common.SCIENTIFIC_REQUIRED_REVIEWS,'require_immutable_run_receipt':True,'require_separate_executor':True,'max_lease_seconds':common.MAX_LEASE_SECONDS,'lease_nonce_hex_bytes':32,'output_root':common.OUTPUT_ROOT_RELATIVE,'lease_claim_root':common.LEASE_ROOT_RELATIVE,'max_output_bytes':common.MAX_OUTPUT_BYTES},'claim_ceiling':{'engineering_maximum':common.ENGINEERING_CLAIM_MAXIMUM,'scientific_maximum':common.SCIENTIFIC_CLAIM_MAXIMUM,'forbidden':S['freeze']['claim_ceiling']['forbidden']}}\nV['envelope_sha256']=common.jcs_sha256(V);assert V['envelope_sha256']=='a3d1d8df6f48619c4f0e1e642fcc9685c664263e90b7d2274a72d281f65f2c8f';common._validate_engineering_envelope(V)\nraw=(json.dumps(V,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert len(raw)==6662 and H(raw)=='76eecef4a70979c0c26066e03b6d22ce12a890bbbcd5afe3a11c50c11d6cbac9'\n",
+    "try:\n fd=os.open(T,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n with os.fdopen(fd,'wb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\n assert len(T.read_bytes())==6662 and H(T.read_bytes())=='76eecef4a70979c0c26066e03b6d22ce12a890bbbcd5afe3a11c50c11d6cbac9'\n changed=subprocess.check_output(['git','diff','--name-only'],text=True).splitlines();assert changed==[T.as_posix()],changed\nexcept BaseException:\n if T.exists():T.unlink()\n raise\nprint(json.dumps({'status':'PASS','schema':common.AUTH_SCHEMA,'envelope_sha256':V['envelope_sha256'],'file_sha256':H(raw),'bytes':len(raw),'manifest_rows':S['manifest_rows'],'hostile_mutants_rejected':S['hostile_mutants_rejected'],'scientific_seed_instantiated':False,'execution_performed':False,'lease_created':False,'result_created':False,'credit':False},sort_keys=True))"
+  ],
+  "authority_commit": "f0664611d7a13fc813ef6283f8686b74ad063e6e",
+  "authority_tree": "1eae176314cbaf915fe9b32f0d7cbc7963e413e1",
+  "command_id": "MINT_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_EXACT",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "1117ebb853f8e065dd9f3754a4bfc051ff838ceaffe1eee5422e3cadee81cbf5",
+    "role": "producer",
+    "session_id": "20260821T120218Z-codex-retention-builder-v1-4-cf973926"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 1085,
+    "sha256": "67a8343c54d8793964c4b7f4cbaf3b86b05513a78db23ed1dcf0b92dc1b3ac3d"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-ebf4810b9b93fab70beea91c4750b0fc",
+  "work_spec_sha256": "a80cdc190b720518fb1a575c3586a936c6964c3e2ac583cca1621aa61ff2f97b"
+}
