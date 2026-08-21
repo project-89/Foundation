@@ -4,7 +4,7 @@ Date: 2026-08-20
 
 Authority preimage: `d33adfd6f74096ec34f03d4066704b26233ae522`
 
-Status: unadjudicated, creditless, execution-disabled intake
+Status: adopted for creditless scoping; execution remains disabled
 
 This intake turns the disconnected underside of the Living Mind into one dependency-ordered closure program. It does **not** claim that the missing bridges are already true.
 
@@ -35,3 +35,5 @@ The dependency graph and exact content identities are in `TRACEABILITY.json`.
 ## Claim ceiling
 
 Every `RSCH-*` object in this intake has `credit: false` and `execution_authorized: false`. These records grant no theorem, BKT, QLRO, memory, EP-refinement, sequence-learning, NPD, basin-escape, device, Nursery, Living Mind, capability, or architecture-rung credit. Each executable descendant requires a distinct WorkSpec, Candidate, independent Review, and Decision after intake adoption.
+
+Distinct review and adoption are recorded in `REVIEW.md` and `ADOPTION_DECISION.json`. Adoption preserves the questions and their falsifiers; it does not answer them or authorize their execution.
