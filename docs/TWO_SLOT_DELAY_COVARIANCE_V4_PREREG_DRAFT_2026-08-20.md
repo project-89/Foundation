@@ -53,7 +53,8 @@ Each unordered-pair update is computed once in canonical logical order and mirro
 computed directed entries followed by averaging are forbidden.
 
 All five logical edges are trained for eight passes. Held-out means fresh initial phases, thermal
-increments, jitter, and teacher traces—not an unseen edge.
+increments, and teacher traces—not an unseen edge. Cue jitter is exactly zero in training and query,
+so there is no jitter stream, draw, transform, or hidden covariance action.
 
 The exact operational constants are in the JSON. The load-bearing EP values are not left to an
 implementer’s mood:
@@ -141,14 +142,33 @@ The controls are:
 - no write;
 - incomplete-write and one-ulp asymmetry validator mutants.
 
+Their label mappings are equations, not implementation folklore. For source index `i`, let
+`w=labels_in_order[i]` and `y=forward_map(w)`. Normal training uses `(P,L)=(w,y)`. The live/live
+control commands and validates the same teacher transition `w->y` but trains with
+
+```text
+(P_label,L_label)=(y,y).
+```
+
+It is queried normally—clamp `w` at `P`, read `L`, and score against `y`. Thus it removes the typed
+previous/live pairing without quietly changing the scientific target.
+
 The cue permutation is frozen as
 
 ```text
 -2 -> -1,  -1 -> -2,  0 -> 1,  1 -> 2,  2 -> 0
 ```
 
-It is a fixed-point-free bijection and not an automorphism of the directed successor cycle. Only the
-query cue changes; learned matrices, candidate codes, decoded labels, scoring, and actuation do not.
+It is a fixed-point-free bijection and not an automorphism of the directed successor cycle. For every
+source `w` and query replica, the exact control tuple is
+
+```text
+(retained_source,presented_P,scored_target)=(w,cue_perm(w),forward_map(w)).
+```
+
+The retained source, query counter, and target never become `cue_perm(w)` or
+`forward_map(cue_perm(w))`. Only the presented cue changes; learned matrices, candidate codes,
+decoded labels, scoring, and actuation do not.
 
 The time-shuffle pass shifts are exactly `[2,3,4,2,4,3,4,2]` in label-index space. On each pass they
 map the five sources bijectively to the five targets, never to self and never to the designated forward
@@ -169,6 +189,17 @@ predicate hash, stage, seed-manifest digest, RNG row IDs and before/after state 
 loss and telemetry hashes, raw and canonical `K_before`, `delta`, and `K_after` hashes, reciprocity,
 write bit, and hash-chain links. Copied/read-only arms have zero training writes and exact source
 lineage.
+
+Hashes cannot eat their own tails. `telemetry_record_sha256` is SHA-256 of the RFC-8785 canonical
+telemetry object with `telemetry_record_sha256` omitted. `event_sha256` is SHA-256 of the canonical
+write event with `event_sha256` omitted and `previous_event_sha256` retained. Null, empty, zero, and
+fixed-point placeholders are forbidden in either preimage.
+
+Each `(unit_id,trained_arm_id)` has its own 40-event chain ordered by
+`ordinal=5*pass+source_index`. Its frozen genesis preimage is the UTF-8 string
+`two-slot-delay-covariance-v4-ledger-genesis-v1` followed by exactly one NUL byte, whose SHA-256 is
+`84b4a8371e4f08eb8a7f21c3a1dd38dae9bad0c87dae2927405e0af1bc0784ab`. Ordinal zero points to this
+genesis; every later event points to the immediately preceding `event_sha256`.
 
 Canonical float arrays use a frozen tagged little-endian encoding with shape prefixes; NaN, infinity,
 negative zero, and shape ambiguity are rejected. Slot-swapped artifacts are unpermuted to logical
@@ -224,6 +255,11 @@ The message grammar and unsigned-big-endian `u63(SHA-256)` rule are exact in the
 distribution, and draw count is closed. The JSONL manifest contains the resulting rows, sorted and
 sealed at 28,824 rows by SHA-256
 `b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3`.
+
+Counters are bijective coordinate encodings. With pass `p`, source index `i`, query replica `q`, and
+slot indices `s(P)=0`, `s(L)=1`, code offsets use `5*s+i`; every training initial/Langevin role uses
+`5*p+i`; every teacher/student query role uses `10*i+q`; and a comparison bootstrap uses counter zero
+under unit `ALL` and its comparison-ID owner. No alternate counter derivation is permitted.
 
 A seed-only check may verify grammar, values, uniqueness, pilot exclusions, row completeness, and
 digest. It may not instantiate the oscillator, settle, sample, score, preview, discard, or replace a
