@@ -113,38 +113,46 @@ theorem CompensatedCoherenceEpoch.asCertifiedStep
 
 /-! ## Speculative hot branch and cold reconsolidation receipts -/
 
-/-- A declared energy ledger tied to the actual before/after states through explicit energy-change
-and work observables.  The observables and inequalities remain measured bridge facts; this
-structure does not identify them with heat, free energy, or Landauer work. -/
-structure StateBoundedEnergyReceipt {S : Type*} (before after : S) where
-  accounted : EnergyAccountedStep
+/-- Frozen accounting channels shared by every leg of one thermal epoch.  Keeping the channels
+outside the receipts prevents each leg from choosing a convenient energy, work, or entropy
+observable after seeing its endpoint. -/
+structure ThermalEpochChannels (S : Type*) where
   deviceEnergy : S → ℝ
   workCost : S → S → ℝ
+  entropyProduction : S → S → ℝ
+
+/-- A declared energy ledger tied to fixed before/after states and the epoch's frozen accounting
+channels.  The inequalities remain measured bridge facts; this structure does not identify them
+with heat, free energy, or Landauer work. -/
+structure StateBoundedEnergyReceipt {S : Type*}
+    (channels : ThermalEpochChannels S) (before after : S) where
+  accounted : EnergyAccountedStep
+  workCost_nonnegative : 0 ≤ channels.workCost before after
   energyChange_le :
-    deviceEnergy after - deviceEnergy before ≤ accounted.ledger.total
-  workCost_le : workCost before after ≤ accounted.ledger.total
+    channels.deviceEnergy after - channels.deviceEnergy before ≤ accounted.ledger.total
+  workCost_le : channels.workCost before after ≤ accounted.ledger.total
 
 /-- A hot exploratory observation.  There is intentionally no capital-legality or learning-credit
 field.  Calibration, energy and total-entropy signs are externally supplied accounting facts. -/
-structure HotExplorationRecord {S : Type*} (before observed : S) where
+structure HotExplorationRecord {S : Type*}
+    (channels : ThermalEpochChannels S) (before observed : S) where
   calibration : ValidCalibration
-  accounting : StateBoundedEnergyReceipt before observed
-  totalEntropyProduction : ℝ
-  totalEntropyProduction_nonnegative : 0 ≤ totalEntropyProduction
+  accounting : StateBoundedEnergyReceipt channels before observed
+  entropyProduction_nonnegative : 0 ≤ channels.entropyProduction before observed
 
 /-- Cold endpoint evidence required before speculative thermal work can be committed. -/
 structure ColdReconsolidationReceipt
     {S EstimatorState : Type*}
+    (channels : ThermalEpochChannels S)
     (phaseAlignment structuralRichness protectedMeasure : S → ℝ)
-    (before after : S)
+    (before hotObserved after : S)
     (scope : ThermalTargetScope EstimatorState)
     (target observed tolerance : ℝ) where
   calibration : ValidCalibration
   estimator : StagedEstimatorReceipt scope target observed
   estimatorWithinTolerance : estimator.budget.total ≤ tolerance
-  accounting : StateBoundedEnergyReceipt before after
-  totalEntropyProduction : ℝ
-  totalEntropyProduction_nonnegative : 0 ≤ totalEntropyProduction
+  accounting : StateBoundedEnergyReceipt channels hotObserved after
+  entropyProduction_nonnegative : 0 ≤ channels.entropyProduction hotObserved after
   protectedRetention : protectedMeasure before ≤ protectedMeasure after
   alignmentAfter_nonnegative : 0 ≤ phaseAlignment after
   richnessBefore_nonnegative : 0 ≤ structuralRichness before
@@ -165,21 +173,23 @@ structure ColdReconsolidationReceipt
 
 theorem ColdReconsolidationReceipt.estimatorError_le
     {S EstimatorState : Type*}
+    {channels : ThermalEpochChannels S}
     {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
-    {before after : S} {scope : ThermalTargetScope EstimatorState}
+    {before hotObserved after : S} {scope : ThermalTargetScope EstimatorState}
     {target observed tolerance : ℝ}
-    (receipt : ColdReconsolidationReceipt phaseAlignment structuralRichness
-      protectedMeasure before after scope target observed tolerance) :
+    (receipt : ColdReconsolidationReceipt channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance) :
     |observed - target| ≤ tolerance :=
   acceptedEstimator_error_le receipt.estimator receipt.estimatorWithinTolerance
 
 theorem ColdReconsolidationReceipt.capitalLegal
     {S EstimatorState : Type*}
+    {channels : ThermalEpochChannels S}
     {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
-    {before after : S} {scope : ThermalTargetScope EstimatorState}
+    {before hotObserved after : S} {scope : ThermalTargetScope EstimatorState}
     {target observed tolerance : ℝ}
-    (receipt : ColdReconsolidationReceipt phaseAlignment structuralRichness
-      protectedMeasure before after scope target observed tolerance) :
+    (receipt : ColdReconsolidationReceipt channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance) :
     CapitalLegal (stateCapital phaseAlignment structuralRichness) before after := by
   exact capitalLegal_of_calibratedIntervalMargin
     (stateCapital phaseAlignment structuralRichness) before after
@@ -189,171 +199,248 @@ theorem ColdReconsolidationReceipt.capitalLegal
 /-- The same endpoint is also legal by the independent mechanistic compensation receipt. -/
 theorem ColdReconsolidationReceipt.capitalLegal_of_compensation
     {S EstimatorState : Type*}
+    {channels : ThermalEpochChannels S}
     {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
-    {before after : S} {scope : ThermalTargetScope EstimatorState}
+    {before hotObserved after : S} {scope : ThermalTargetScope EstimatorState}
     {target observed tolerance : ℝ}
-    (receipt : ColdReconsolidationReceipt phaseAlignment structuralRichness
-      protectedMeasure before after scope target observed tolerance) :
+    (receipt : ColdReconsolidationReceipt channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance) :
     CapitalLegal (stateCapital phaseAlignment structuralRichness) before after := by
   unfold CapitalLegal stateCapital
   exact capital_mono_of_compensation receipt.endpointCompensation
 
 theorem ColdReconsolidationReceipt.escapeProbability_le
     {S EstimatorState : Type*}
+    {channels : ThermalEpochChannels S}
     {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
-    {before after : S} {scope : ThermalTargetScope EstimatorState}
+    {before hotObserved after : S} {scope : ThermalTargetScope EstimatorState}
     {target observed tolerance : ℝ}
-    (receipt : ColdReconsolidationReceipt phaseAlignment structuralRichness
-      protectedMeasure before after scope target observed tolerance) :
+    (receipt : ColdReconsolidationReceipt channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance) :
     1 - receipt.survivalProbability ≤ receipt.escapeBudget :=
   receipt.hazard.escapeProbability_le_budget receipt.rateTimeWithinEscapeBudget
 
 /-! ## Fail-closed thermal transaction gate -/
 
-/-- A commit carries both hot accounting and the complete cold reconsolidation receipt.  A
-rejection carries only the hot record and canonical physical-restore evidence. -/
-inductive ThermalEpochGateResult
+/-- A fixed decoder and two reflected observables connect physical endpoints to the learned state
+installed by the canonical Nursery transaction.  The adapter is explicit data; neither
+injectivity nor device truth is inferred. -/
+structure ThermalLearnedStateAdapter
+    (S Learned : Type*)
+    (phaseAlignment structuralRichness protectedMeasure : S → ℝ) where
+  decode : S → Learned
+  learnedCapital : Learned → ℝ
+  learnedProtected : Learned → ℝ
+  capital_reflects : ∀ state,
+    learnedCapital (decode state) =
+      stateCapital phaseAlignment structuralRichness state
+  protected_reflects : ∀ state,
+    learnedProtected (decode state) = protectedMeasure state
+
+/-- Accepted evidence carries a causally chained hot leg `before → hotObserved` and cold leg
+`hotObserved → after`.  Rejection carries only the hot leg and canonical physical-restore
+evidence.  This is a certificate verdict, not a second transaction outcome. -/
+inductive ThermalEpochCertificateVerdict
     {S EstimatorState : Type*}
+    (channels : ThermalEpochChannels S)
     (phaseAlignment structuralRichness protectedMeasure : S → ℝ)
     (before hotObserved after : S)
     (scope : ThermalTargetScope EstimatorState)
     (target observed tolerance : ℝ) where
-  | committed
-      (hot : HotExplorationRecord before hotObserved)
-      (cold : ColdReconsolidationReceipt phaseAlignment structuralRichness
-        protectedMeasure before after scope target observed tolerance)
+  | accepted
+      (hot : HotExplorationRecord channels before hotObserved)
+      (cold : ColdReconsolidationReceipt channels phaseAlignment structuralRichness
+        protectedMeasure before hotObserved after scope target observed tolerance)
   | rejected
-      (hot : HotExplorationRecord before hotObserved)
+      (hot : HotExplorationRecord channels before hotObserved)
       (restore : PhysicalRestoreEvidence before hotObserved)
 
-namespace ThermalEpochGateResult
+namespace ThermalEpochCertificateVerdict
 
-def kind
+/-- Equality-bound evidence that a verdict is the accepted constructor. -/
+structure AcceptedEvidence
     {S EstimatorState : Type*}
-    {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
-    {before hotObserved after : S}
-    {scope : ThermalTargetScope EstimatorState}
-    {target observed tolerance : ℝ} :
-    ThermalEpochGateResult phaseAlignment structuralRichness protectedMeasure
-      before hotObserved after scope target observed tolerance → OutcomeKind
-  | .committed _ _ => .committed
-  | .rejected _ (.exact _) => .restored
-  | .rejected _ .unavailable => .quarantined
-
-/-- Only the committed constructor can expose capital, retention, estimator, energy, entropy, and
-escape-budget credit.  No property of the speculative hot endpoint is used as growth evidence. -/
-theorem certifiedCredit_of_committed
-    {S EstimatorState : Type*}
+    {channels : ThermalEpochChannels S}
     {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
     {before hotObserved after : S}
     {scope : ThermalTargetScope EstimatorState}
     {target observed tolerance : ℝ}
-    (result : ThermalEpochGateResult phaseAlignment structuralRichness protectedMeasure
-      before hotObserved after scope target observed tolerance)
-    (hcommitted : result.kind = .committed) :
+    (result : ThermalEpochCertificateVerdict channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance) where
+  hot : HotExplorationRecord channels before hotObserved
+  cold : ColdReconsolidationReceipt channels phaseAlignment structuralRichness
+    protectedMeasure before hotObserved after scope target observed tolerance
+  result_eq : result = .accepted hot cold
+
+/-- Equality-bound evidence that a verdict is the rejected constructor. -/
+structure RejectedEvidence
+    {S EstimatorState : Type*}
+    {channels : ThermalEpochChannels S}
+    {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
+    {before hotObserved after : S}
+    {scope : ThermalTargetScope EstimatorState}
+    {target observed tolerance : ℝ}
+    (result : ThermalEpochCertificateVerdict channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance) where
+  hot : HotExplorationRecord channels before hotObserved
+  restore : PhysicalRestoreEvidence before hotObserved
+  result_eq : result = .rejected hot restore
+
+/-- Total translation from the thermal certificate verdict into the canonical transaction
+semantics.  The dependent physical endpoint is `after` for acceptance and `hotObserved` for
+rejection. -/
+def settleCanonical
+    {S EstimatorState Learned Identity Metadata Owner : Type*}
+    {channels : ThermalEpochChannels S}
+    {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
+    {before hotObserved after : S}
+    {scope : ThermalTargetScope EstimatorState}
+    {target observed tolerance : ℝ}
+    (adapter : ThermalLearnedStateAdapter S Learned
+      phaseAlignment structuralRichness protectedMeasure)
+    (base : NurseryTxnState Identity Learned Metadata Owner)
+    (owner : Owner) (hfree : base.checkpoint.consequenceOwner = none)
+    (result : ThermalEpochCertificateVerdict channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance) :
+    Σ observedPhysical : S,
+      TransactionalGrowthOutcome
+        (NurseryTxnState Identity Learned Metadata Owner) S before observedPhysical :=
+  match result with
+  | .accepted _ _ =>
+      ⟨after, commitOutcome base owner hfree (adapter.decode after) before after⟩
+  | .rejected _ restore =>
+      ⟨hotObserved, settleAbort base owner hfree before hotObserved restore⟩
+
+/-- Only equality-bound accepted evidence exposes capital, retention, estimator, fixed-channel
+energy/work, entropy, and constant-hazard credit.  No property of the speculative hot endpoint is
+used as learning or capital evidence. -/
+theorem certifiedCredit_of_accepted
+    {S EstimatorState : Type*}
+    {channels : ThermalEpochChannels S}
+    {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
+    {before hotObserved after : S}
+    {scope : ThermalTargetScope EstimatorState}
+    {target observed tolerance : ℝ}
+    {result : ThermalEpochCertificateVerdict channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance}
+    (evidence : AcceptedEvidence result) :
     CapitalLegal (stateCapital phaseAlignment structuralRichness) before after ∧
       CertifiedStep (stateCapital phaseAlignment structuralRichness) before after ∧
       |observed - target| ≤ tolerance ∧
       protectedMeasure before ≤ protectedMeasure after ∧
-      (∃ hotAccounting : StateBoundedEnergyReceipt before hotObserved,
-        ∃ coldAccounting : StateBoundedEnergyReceipt before after,
-          hotAccounting.accounted.ledger.total ≤ hotAccounting.accounted.budget ∧
-          coldAccounting.accounted.ledger.total ≤ coldAccounting.accounted.budget) ∧
-      (∃ hotEntropy coldEntropy : ℝ, 0 ≤ hotEntropy ∧ 0 ≤ coldEntropy) ∧
-      (∃ survival escapeBudget : ℝ,
-        1 - survival ≤ escapeBudget) := by
-  cases result with
-  | committed hot cold =>
-      refine ⟨cold.capitalLegal, CertifiedStep.commit cold.capitalLegal,
-        cold.estimatorError_le, cold.protectedRetention, ?_, ?_, ?_⟩
-      · exact ⟨hot.accounting, cold.accounting,
-          hot.accounting.accounted.withinBudget,
-          cold.accounting.accounted.withinBudget⟩
-      · exact ⟨hot.totalEntropyProduction, cold.totalEntropyProduction,
-          hot.totalEntropyProduction_nonnegative,
-          cold.totalEntropyProduction_nonnegative⟩
-      · exact ⟨cold.survivalProbability, cold.escapeBudget,
-          cold.escapeProbability_le⟩
-  | rejected hot restore =>
-      cases restore <;> simp [kind] at hcommitted
+      channels.deviceEnergy after - channels.deviceEnergy before ≤
+        evidence.hot.accounting.accounted.ledger.total +
+          evidence.cold.accounting.accounted.ledger.total ∧
+      channels.workCost before hotObserved + channels.workCost hotObserved after ≤
+        evidence.hot.accounting.accounted.ledger.total +
+          evidence.cold.accounting.accounted.ledger.total ∧
+      evidence.hot.accounting.accounted.ledger.total ≤
+        evidence.hot.accounting.accounted.budget ∧
+      evidence.cold.accounting.accounted.ledger.total ≤
+        evidence.cold.accounting.accounted.budget ∧
+      0 ≤ channels.entropyProduction before hotObserved ∧
+      0 ≤ channels.entropyProduction hotObserved after ∧
+      1 - evidence.cold.survivalProbability ≤
+        evidence.cold.hazard.rate * evidence.cold.hazard.horizon ∧
+      evidence.cold.hazard.rate * evidence.cold.hazard.horizon ≤
+        evidence.cold.escapeBudget := by
+  refine ⟨evidence.cold.capitalLegal,
+    CertifiedStep.commit evidence.cold.capitalLegal,
+    evidence.cold.estimatorError_le, evidence.cold.protectedRetention, ?_, ?_,
+    evidence.hot.accounting.accounted.withinBudget,
+    evidence.cold.accounting.accounted.withinBudget,
+    evidence.hot.entropyProduction_nonnegative,
+    evidence.cold.entropyProduction_nonnegative,
+    evidence.cold.hazard.escapeProbability_le_rate_mul_horizon,
+    evidence.cold.rateTimeWithinEscapeBudget⟩
+  · have hhot := evidence.hot.accounting.energyChange_le
+    have hcold := evidence.cold.accounting.energyChange_le
+    linarith
+  · exact add_le_add evidence.hot.accounting.workCost_le
+      evidence.cold.accounting.workCost_le
 
-/-- A committed thermal gate can be installed through the canonical Nursery transaction
-constructor once the learned-state capital reflects the certified physical endpoint capital.
-The commit is derived; it is not a proof field of the thermal verdict. -/
-theorem committed_settles_canonical_transaction
+/-- An accepted thermal certificate settles through the total canonical translation.  The
+installed learned state is exactly the adapter's decoding of `after`, and protected retention is
+reflected into the learned state rather than left solely on the physical carrier. -/
+theorem accepted_settles_canonical_transaction
     {S EstimatorState Learned Identity Metadata Owner : Type*}
+    {channels : ThermalEpochChannels S}
     {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
     {before hotObserved after : S}
     {scope : ThermalTargetScope EstimatorState}
     {target observed tolerance : ℝ}
-    (result : ThermalEpochGateResult phaseAlignment structuralRichness protectedMeasure
-      before hotObserved after scope target observed tolerance)
-    (hcommitted : result.kind = .committed)
-    (learnedCapital : Learned → ℝ)
+    {result : ThermalEpochCertificateVerdict channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance}
+    (evidence : AcceptedEvidence result)
+    (adapter : ThermalLearnedStateAdapter S Learned
+      phaseAlignment structuralRichness protectedMeasure)
     (base : NurseryTxnState Identity Learned Metadata Owner)
     (owner : Owner) (hfree : base.checkpoint.consequenceOwner = none)
-    (learnedAfter : Learned)
-    (hreflectBefore :
-      learnedCapital base.checkpoint.learnedState =
-        stateCapital phaseAlignment structuralRichness before)
-    (hreflectAfter :
-      learnedCapital learnedAfter =
-        stateCapital phaseAlignment structuralRichness after) :
-    let outcome := commitOutcome base owner hfree learnedAfter before after
-    outcome.kind = .committed ∧
-      CertifiedStep (nurseryLearnedCapital learnedCapital)
-        base outcome.logicalState := by
-  dsimp
-  constructor
-  · exact commitOutcome_kind base owner hfree learnedAfter before after
+    (hbase : base.checkpoint.learnedState = adapter.decode before) :
+    let settled := settleCanonical adapter base owner hfree result
+    settled.1 = after ∧
+      settled.2.kind = .committed ∧
+      CertifiedStep (nurseryLearnedCapital adapter.learnedCapital)
+        base settled.2.logicalState ∧
+      adapter.learnedProtected base.checkpoint.learnedState ≤
+        adapter.learnedProtected settled.2.logicalState.checkpoint.learnedState := by
+  rw [evidence.result_eq]
+  dsimp [settleCanonical]
+  refine ⟨rfl, commitOutcome_kind base owner hfree (adapter.decode after) before after,
+    ?_, ?_⟩
   · exact PhysicalNurseryGrowthRefinement.committedOutcome_certifiedStep
-      learnedCapital (stateCapital phaseAlignment structuralRichness)
-      base owner hfree before after learnedAfter hreflectBefore hreflectAfter
-      (certifiedCredit_of_committed result hcommitted).1
+      adapter.learnedCapital (stateCapital phaseAlignment structuralRichness)
+      base owner hfree before after (adapter.decode after)
+      (by rw [hbase, adapter.capital_reflects])
+      (adapter.capital_reflects after)
+      evidence.cold.capitalLegal
+  · change adapter.learnedProtected base.checkpoint.learnedState ≤
+      adapter.learnedProtected (adapter.decode after)
+    rw [hbase, adapter.protected_reflects, adapter.protected_reflects]
+    exact evidence.cold.protectedRetention
 
-theorem rejected_kind_ne_committed
-    {S EstimatorState : Type*}
+/-- A rejected verdict is also settled through the same total canonical translation.  Rejection
+always rolls the durable logical state back exactly; physical release still requires the indexed
+restore equality, otherwise the observation is quarantined. -/
+theorem rejected_settles_canonical_transaction
+    {S Learned Identity Metadata Owner : Type*}
+    {EstimatorState : Type*}
+    {channels : ThermalEpochChannels S}
     {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
     {before hotObserved after : S}
     {scope : ThermalTargetScope EstimatorState}
     {target observed tolerance : ℝ}
-    (hot : HotExplorationRecord before hotObserved)
-    (restore : PhysicalRestoreEvidence before hotObserved) :
-    (ThermalEpochGateResult.rejected
-      (phaseAlignment := phaseAlignment)
-      (structuralRichness := structuralRichness)
-      (protectedMeasure := protectedMeasure)
-      (after := after) (scope := scope)
-      (target := target) (observed := observed) (tolerance := tolerance)
-      hot restore).kind ≠ .committed := by
-  cases restore <;> simp [kind]
-
-/-- Rejection always gives exact durable logical rollback.  Physical restoration is released only
-by an equality-bearing receipt; missing evidence produces quarantine. -/
-theorem rejected_settles_transaction
-    {S Learned Identity Metadata Owner : Type*}
-    (capitalMeasure : Learned → ℝ)
+    {result : ThermalEpochCertificateVerdict channels phaseAlignment structuralRichness
+      protectedMeasure before hotObserved after scope target observed tolerance}
+    (evidence : RejectedEvidence result)
+    (adapter : ThermalLearnedStateAdapter S Learned
+      phaseAlignment structuralRichness protectedMeasure)
     (base : NurseryTxnState Identity Learned Metadata Owner)
     (owner : Owner) (hfree : base.checkpoint.consequenceOwner = none)
-    (before hotObserved : S)
-    (restore : PhysicalRestoreEvidence before hotObserved) :
-    let outcome := settleAbort base owner hfree before hotObserved restore
-    CertifiedStep (nurseryLearnedCapital capitalMeasure) base outcome.logicalState ∧
-      (match restore with
-      | .exact _ => outcome.kind = .restored ∧ hotObserved = before
-      | .unavailable => outcome.kind = .quarantined) := by
-  dsimp
-  constructor
-  · exact settleAbort_certifiedRollback capitalMeasure base owner hfree
-      before hotObserved restore
-  · cases restore with
-    | exact receipt =>
-        exact ⟨settleAbort_exact_kind base owner hfree before hotObserved receipt,
-          receipt.exactRestore⟩
-    | unavailable =>
-        exact settleAbort_unavailable_kind base owner hfree before hotObserved
+    : let settled := settleCanonical adapter base owner hfree result
+      settled.1 = hotObserved ∧
+      settled.2.logicalState = base ∧
+      CertifiedStep (nurseryLearnedCapital adapter.learnedCapital)
+        base settled.2.logicalState ∧
+      (match evidence.restore with
+      | .exact _ => settled.2.kind = .restored ∧ hotObserved = before
+      | .unavailable => settled.2.kind = .quarantined) := by
+  cases evidence with
+  | mk hot restore hresult =>
+      subst result
+      dsimp [settleCanonical]
+      refine ⟨rfl,
+        settleAbort_logicalState_eq_base base owner hfree before hotObserved restore,
+        settleAbort_certifiedRollback adapter.learnedCapital base owner hfree
+          before hotObserved restore, ?_⟩
+      cases restore with
+      | exact receipt =>
+          exact ⟨settleAbort_exact_kind base owner hfree before hotObserved receipt,
+            receipt.exactRestore⟩
+      | unavailable =>
+          exact settleAbort_unavailable_kind base owner hfree before hotObserved
 
-end ThermalEpochGateResult
+end ThermalEpochCertificateVerdict
 
 /-! ## Hostile controls -/
 
