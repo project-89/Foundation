@@ -1,0 +1,27 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0004", "LMHYP-0005", "LMHYP-0007", "LMHYP-0013", "LMHYP-0017"],
+  "priority": "P1",
+  "risks": [
+    "A correct next-basin prediction is not useful if no non-oracular actuator can select the target basin.",
+    "Bulk full-state actuation can hide the absence of a sparse native steering mechanism.",
+    "A basin transition receives no learning credit without selection margin, energy, write-error, destination, and rollback receipts."
+  ],
+  "subdomain_id": "sequential_memory",
+  "success_criteria": [
+    "Freeze one teacher lattice, one student predictor, one actuator class, basin labels, and a held-out transition bank before execution.",
+    "Require the student to predict the next basin and a goal-blind bounded actuator to commit it above matrix, random, time-swap, band-only, no-actuation, and bulk-actuation controls.",
+    "Emit Physical Nursery-compatible receipts for selection margin, actuation sparsity, energy, write error, destination correctness, protected retention, and exact rollback or quarantine."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "docs/STEER_INTEGRATION_2026-07-17.md",
+    "experiments/ep_kuramoto/n2_steering_results.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/basin_label_successor_commit_v1"
+  ],
+  "summary": "Join sequence prediction to physical action: a reciprocal two-slot learner predicts the next basin, then a bounded non-oracular actuator must realize that transition or fail closed. This is one-step kernel following, not planning or autonomous co-adaptation.",
+  "title": "Basin-label successor prediction and transactional commit",
+  "work_kind": "empirical"
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "0f25e89370750078fdd6a8323a4e44b93192f6ee78eab9e359c353b31d8138b4",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "01b72e00814817bbf7a89fb11ff96b1659545b1d748bc22334ef341296990322",
+      "hypothesis_id": "LMHYP-0006"
+    },
+    {
+      "definition_sha256": "f69ed43afecad30ea0a2f189ed7566e94cc67d4f3342d97ad8ab33cd4e24246c",
+      "hypothesis_id": "LMHYP-0017"
+    },
+    {
+      "definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-0f25e89370750078fdd6",
+  "risks": [
+    "A fitted Arrhenius slope on one projected coordinate is not a high-dimensional Eyring-Kramers theorem.",
+    "Energy barrier, quasipotential, hazard, escape probability, and expected lifetime are different objects and require explicit bridges.",
+    "The existing barrier theorems are conditional and do not identify the deployed basin, saddle, committor, or reaction coordinate."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "substrate_geometry",
+  "submitted_at": "2026-08-21T00:02:48.808842Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Derive finite-horizon budgets from a verified rate receipt while keeping the high-dimensional Eyring-Kramers prefactor as an explicit premise until it is genuinely proved.",
+    "Formalize basin, boundary, all-path barrier, quasipotential, hazard interval, finite-horizon survival or escape probability, and expected-lifetime bounds as separately typed objects.",
+    "Reject certificates when a lower-energy bypass exists, hazards are nonstationary, or a rate interval depends on an unverified reaction coordinate or prefactor."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/CycleBarrier.lean",
+    "Foundation/Rung0_Substrate/CycleWinding.lean",
+    "docs/BASIN_CREDIT_T_2026-07-04.md",
+    "experiments/ep_vehicle/basin_credit_test.py"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/BasinEscapeBudget.lean",
+    "certs/basin_escape"
+  ],
+  "summary": "Turn the existing conditional topological barrier into a typed escape budget without inventing a Kramers law. A concrete all-path barrier and a separately verified hazard or rate receipt may yield survival and lifetime bounds; sampled chords and fitted slopes may not.",
+  "title": "Barrier-to-escape budget bridge",
+  "work_kind": "formal"
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "5767eaa77b9aa223864e03b84a4454cf583aa12eff69ce4f0c07b99eebf3bb4c",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "36f9432222b380c26db9a06681babd855a683b271789b625c1dd2986fde18ab6",
+      "hypothesis_id": "LMHYP-0005"
+    },
+    {
+      "definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "hypothesis_id": "LMHYP-0007"
+    },
+    {
+      "definition_sha256": "078e73b0631ce4308ce968ca4e75d7b86e2f890f3314e3b081ba68086e6ecb5f",
+      "hypothesis_id": "LMHYP-0018"
+    }
+  ],
+  "priority": "P1",
+  "proposal_id": "RSCH-5767eaa77b9aa223864e",
+  "risks": [
+    "A holonomy that encodes order is not useful sequence memory until a content-derived query can select a basepoint or loop and a held-out reader can decode the successor.",
+    "Frame holonomy, temporal-credit path ordering, and runtime trajectory order are distinct objects.",
+    "U(1) edge sums are abelian and cannot witness traversal order; nonabelian order sensitivity must not be inferred from an abelian winding observable."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "sequential_memory",
+  "submitted_at": "2026-08-21T00:02:47.359308Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Either construct a content-addressed query-to-loop or query-to-basepoint map with gauge-invariant nonabelian readout, or close the lane negatively with a precise obstruction.",
+    "Prove the abelian order-blind obstruction and separate GL tangent transport, SU(2) frame holonomy, temporal-credit path ordering, and runtime basin order as different typed objects.",
+    "Specify a held-out, subfactorial reader criterion that distinguishes stored relational order from enumerated path lookup, a supplied direction channel, or endpoint backpropagation in disguise."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/GaugeRooting.lean",
+    "docs/BRIDGE_TEST_2026-07-04.md",
+    "docs/EP_GAP_LEDGER_2026-07-03.md",
+    "docs/READOUT_DERIVATION_2026-07-08.md",
+    "experiments/lm_core/protocols/SU2_AUTOREGRESSIVE_RELATIONAL_READER_V1.md"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/AddressedHolonomySequentialMemory.lean"
+  ],
+  "summary": "Resolve the holonomy fork rather than romanticizing it. Prove the U(1) and endpoint-credit obstructions, keep tangent transport and frame holonomy distinct, and require a concrete nonabelian content-addressed reader before holonomy can re-enter the sequence-memory path.",
+  "title": "Holonomy and addressing boundary for sequence memory",
+  "work_kind": "formal"
+}

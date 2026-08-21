@@ -1,0 +1,28 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0003", "LMHYP-0004", "LMHYP-0005", "LMHYP-0007"],
+  "priority": "P0",
+  "risks": [
+    "The directed successor semantics come from typed previous/live ports and clamping, not from an asymmetric learned matrix.",
+    "A supplied transition map and supplied orthogonal codes prove representability, not temporal learning or discovery.",
+    "Nonbijective transitions can make reverse readout ambiguous even when the forward port is exact."
+  ],
+  "subdomain_id": "sequential_memory",
+  "success_criteria": [
+    "Prove that a reciprocal block matrix with off-diagonal blocks T and transpose T realizes the supplied directed next map under typed previous-clamp and live-read ports.",
+    "Prove that simultaneous slot and port exchange is conjugacy and preserves semantics, while a one-sided train-only or read-only swap destroys the stated oriented readout under explicit nondegeneracy premises.",
+    "Characterize reverse ambiguity for noninjective successor maps and state the finite addressing and capacity ceiling."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/AddressedTransitionBank.lean",
+    "Foundation/Rung0_Substrate/Cancellation.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "experiments/lm_core/sandboxes/fable_n2_noise"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean"
+  ],
+  "summary": "Formalize the key reconciliation: a symmetric reciprocal carrier can represent an oriented successor relation when direction lives in typed previous/live ports. The theorem must also explain why simultaneous slot exchange is harmless covariance and why one-sided exchange is the destructive control.",
+  "title": "Reciprocal two-slot successor representation",
+  "work_kind": "formal"
+}

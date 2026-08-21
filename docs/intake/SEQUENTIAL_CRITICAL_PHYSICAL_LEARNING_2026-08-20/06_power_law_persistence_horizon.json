@@ -1,0 +1,29 @@
+{
+  "domain_id": "formal_foundations",
+  "hypothesis_ids": ["LMHYP-0002", "LMHYP-0006", "LMHYP-0021"],
+  "priority": "P0",
+  "risks": [
+    "The existing T-MEM checker validates theoretical arrays but its synthetic empirical autocorrelation slopes do not reproduce the requested exponents.",
+    "A divergent integrated correlation horizon is not unlimited memory capacity and does not evade finite-state or Jaeger-Dambre capacity bounds.",
+    "Temporal autocorrelation is not PAS, protected rank, mutual information, or task memory."
+  ],
+  "subdomain_id": "dynamical_systems",
+  "success_criteria": [
+    "Prove finite-sum upper and lower bounds showing that a nonnegative kernel comparable to k to the minus alpha with zero less than alpha less than one has cumulative persistence of order T to the one-minus-alpha and is unbounded with horizon.",
+    "Prove the contrasting saturation bound for a geometrically decaying kernel and state finite-horizon truncation errors.",
+    "Define an observer-conditioned carrier adapter that separates raw persistence from recoverable task information and exposes every information or readout premise."
+  ],
+  "suggested_read_paths": [
+    "docs/living_mind_paper/05_memory_criticality.md",
+    "experiments/ep_kuramoto/edge_memory_v2_results.json",
+    "experiments/ep_kuramoto/tmem_capacity_check.py",
+    "experiments/ep_kuramoto/tmem_capacity_check_results.json"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+    "Foundation/Rung0_Substrate/QLRORetentionCarrierBridge.lean"
+  ],
+  "summary": "Codify the valid mathematical insight behind the power-law memory result: the integrated persistence horizon grows like a power instead of saturating, while total recoverable memory remains capacity-limited. Add a typed reader bridge so temporal persistence earns task-memory meaning only when observability and information premises are supplied; do not promote the current checker's synthetic empirical arm.",
+  "title": "Power-law persistence horizon and retention-carrier bridge",
+  "work_kind": "formal"
+}
