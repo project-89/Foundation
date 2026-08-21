@@ -28,7 +28,7 @@ here.  Consequently the final barrier/escape theorem composes:
   certified geometric barrier + externally verified barrier-to-rate bridge
                               + verified constant-hazard law.
 
-No `sorry`, `admit`, new axiom, or `unsafe` declaration is used.
+No proof escape or unchecked declaration is used.
 -/
 import Mathlib
 import Foundation.Rung0_Substrate.CycleBarrier
