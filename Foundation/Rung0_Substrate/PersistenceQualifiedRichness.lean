@@ -90,7 +90,9 @@ def RichnessCoordinates.ComponentwiseLE
   before.protectedRank.value ≤ after.protectedRank.value ∧
   before.temporalHorizon.value ≤ after.temporalHorizon.value
 
-/-- A dimensionless scalar richness only after the caller freezes all six weights. -/
+/-- A weighted scalarization only after the caller freezes all six weights.  Its units and any
+normalization are supplied by those weights; this definition does not make heterogeneous axes
+commensurate by itself. -/
 def scalarRichness (w : RichnessWeights) (x : RichnessCoordinates) : ℝ :=
   w.canonDepth * x.canonDepth.value +
   w.spectralGapDepth * x.spectralGapDepth.value +

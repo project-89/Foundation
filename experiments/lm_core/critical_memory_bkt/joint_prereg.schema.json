@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "critical-memory-bkt-joint-prereg-v2",
+  "title": "Critical-memory BKT joint preregistration semantic envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "schema_path",
+    "prereg_id",
+    "title",
+    "status",
+    "execution_authorized",
+    "frozen_by_commit_before_execution",
+    "design_parent_commit",
+    "hypothesis_bindings",
+    "claim_ceiling",
+    "provenance_and_freshness",
+    "physical_object",
+    "fresh_cohort",
+    "same_chain_contract",
+    "gauge_contract",
+    "correlated_error_contract",
+    "spatial_channel",
+    "temporal_channel",
+    "relaxation_and_censoring",
+    "dynamic_scaling_equivalence",
+    "helicity_channel",
+    "stationarity_and_censoring",
+    "off_critical_controls",
+    "connected_task_signal_optional",
+    "secondary_only",
+    "semantic_record_contract",
+    "validation_mutants",
+    "adjudication",
+    "planned_outputs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "critical-memory-bkt-joint-prereg-v2"
+    },
+    "schema_path": {
+      "const": "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json"
+    },
+    "prereg_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "DRAFT_UNEXECUTED"
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "frozen_by_commit_before_execution": {
+      "const": true
+    },
+    "design_parent_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "hypothesis_bindings": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "claim_ceiling": {
+      "type": "object"
+    },
+    "provenance_and_freshness": {
+      "type": "object"
+    },
+    "physical_object": {
+      "type": "object"
+    },
+    "fresh_cohort": {
+      "type": "object"
+    },
+    "same_chain_contract": {
+      "type": "object"
+    },
+    "gauge_contract": {
+      "type": "object"
+    },
+    "correlated_error_contract": {
+      "type": "object"
+    },
+    "spatial_channel": {
+      "type": "object"
+    },
+    "temporal_channel": {
+      "type": "object"
+    },
+    "relaxation_and_censoring": {
+      "type": "object"
+    },
+    "dynamic_scaling_equivalence": {
+      "type": "object"
+    },
+    "helicity_channel": {
+      "type": "object"
+    },
+    "stationarity_and_censoring": {
+      "type": "object"
+    },
+    "off_critical_controls": {
+      "type": "object"
+    },
+    "connected_task_signal_optional": {
+      "type": "object"
+    },
+    "secondary_only": {
+      "type": "object"
+    },
+    "semantic_record_contract": {
+      "type": "object"
+    },
+    "validation_mutants": {
+      "type": "array",
+      "minItems": 13,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^MUT_[A-Z0-9_]+$"
+      }
+    },
+    "adjudication": {
+      "type": "object"
+    },
+    "planned_outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

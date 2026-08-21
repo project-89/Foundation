@@ -10,20 +10,20 @@ import Foundation.Rung0_Substrate.VortexMarginality
 This module prevents a useful scaling story from becoming an illicit identification.
 
 The spatial exponent `eta`, dynamic exponent `z`, temporal exponent `alpha`, finite persistence
-horizon, task readout, structural NPD, effective rank, and protected semantic rank are represented
-by different types.  Their bridges are explicit receipts:
+horizon, connected task signal, structural NPD, effective rank, and protected semantic rank are
+represented by different types.  Their bridges are explicit receipts:
 
 * `SpatialDynamicTemporalLaw` records, rather than derives, the dynamic-scaling premise
   `alpha = eta / z`;
 * `PowerLawTemporalReceipt` records a lower temporal carrier envelope;
-* `TaskReadabilityBridge` records that a task-facing readout can recover a fixed fraction of that
-  carrier signal.
+* `TaskReadabilityBridge` records that a null-subtracted, nonnegative task signal can recover a
+  fixed fraction of that carrier signal.
 
-Conditional on all three, `joint_scaling_yields_unbounded_task_horizon` proves divergence of an
-idealized family of finite task-readout horizons when `eta <= z`.  It does **not** prove finite
-device capacity, BKT dynamics, semantic memory, protected-rank growth, or that NPD creates a
-readout.  The final non-injectivity theorem proves why the task bridge cannot be omitted: identical
-carrier coordinates can carry different task readouts.
+Conditional on all three, `joint_scaling_yields_unbounded_connectedTaskSignalHorizon` proves
+divergence of an idealized family of finite connected-signal horizons when `eta <= z`.  It does
+**not** prove finite device capacity, BKT dynamics, semantic memory, protected-rank growth, or that
+NPD creates a readout.  The final non-injectivity theorem proves why the task bridge cannot be
+omitted: identical carrier coordinates can carry different task signals.
 -/
 
 namespace Foundation.Rung0.SpatialTemporalMemoryBridge
@@ -62,10 +62,20 @@ structure TemporalDecayExponent where
   value : ℝ
 deriving DecidableEq
 
-/-- A task-facing fidelity curve.  It is deliberately not definitionally a physical
-autocorrelation curve. -/
-structure TaskReadout where
-  fidelity : ℕ → ℝ
+/-- A task-facing connected signal with its null baseline exposed.  Nonnegativity is a receipt about
+the *null-subtracted* signal, not an assumption that raw accuracy/fidelity is additive memory. -/
+structure ConnectedTaskSignal where
+  observed : ℕ → ℝ
+  nullBaseline : ℕ → ℝ
+  connected_nonneg : ∀ k, 0 ≤ observed k - nullBaseline k
+
+/-- The connected/null-subtracted task signal. -/
+def connectedTaskSignalValue (task : ConnectedTaskSignal) (k : ℕ) : ℝ :=
+  task.observed k - task.nullBaseline k
+
+theorem connectedTaskSignalValue_nonneg (task : ConnectedTaskSignal) (k : ℕ) :
+    0 ≤ connectedTaskSignalValue task k :=
+  task.connected_nonneg k
 
 /-- A nonnegative physical persistence carrier. -/
 structure TemporalCarrier where
@@ -94,17 +104,16 @@ structure PowerLawTemporalReceipt
 
 /-- A readout bridge says how much of the carrier is operationally readable by a task.  This is
 the premise that carrier autocorrelation alone cannot supply. -/
-structure TaskReadabilityBridge (carrier : TemporalCarrier) (task : TaskReadout) where
+structure TaskReadabilityBridge (carrier : TemporalCarrier) (task : ConnectedTaskSignal) where
   gain : ℝ
   gain_nonneg : 0 ≤ gain
-  task_nonneg : ∀ k, 0 ≤ task.fidelity k
-  readable : ∀ k, gain * carrier.kernel k ≤ task.fidelity k
+  readable : ∀ k, gain * carrier.kernel k ≤ connectedTaskSignalValue task k
 
 def carrierHorizon (carrier : TemporalCarrier) (N : ℕ) : TemporalHorizon :=
   ⟨memoryHorizon carrier.kernel N⟩
 
-def taskHorizon (task : TaskReadout) (N : ℕ) : TemporalHorizon :=
-  ⟨memoryHorizon task.fidelity N⟩
+def connectedTaskSignalHorizon (task : ConnectedTaskSignal) (N : ℕ) : TemporalHorizon :=
+  ⟨memoryHorizon (connectedTaskSignalValue task) N⟩
 
 theorem temporal_exponent_le_one
     (law : SpatialDynamicTemporalLaw)
@@ -143,17 +152,18 @@ theorem carrierHorizon_power_lower
     receipt.exponent_nonneg N).trans
       (memoryHorizon_le_of_pointwise receipt.lower N)
 
-/-- The readout receipt transports a physical power envelope to a task-facing finite horizon. -/
-theorem taskHorizon_power_lower
-    {carrier : TemporalCarrier} {task : TaskReadout}
+/-- The readout receipt transports a physical power envelope to a null-subtracted task-signal
+finite horizon. -/
+theorem connectedTaskSignalHorizon_power_lower
+    {carrier : TemporalCarrier} {task : ConnectedTaskSignal}
     {temporal : TemporalDecayExponent}
     (receipt : PowerLawTemporalReceipt carrier temporal)
     (bridge : TaskReadabilityBridge carrier task) (N : ℕ) :
     (bridge.gain * receipt.amplitude) * (N : ℝ) /
-        (N : ℝ) ^ temporal.value ≤ (taskHorizon task N).value := by
+        (N : ℝ) ^ temporal.value ≤ (connectedTaskSignalHorizon task N).value := by
   have hpointwise : ∀ k,
       powerLawKernel (bridge.gain * receipt.amplitude) temporal.value k ≤
-        task.fidelity k := by
+        connectedTaskSignalValue task k := by
     intro k
     calc
       powerLawKernel (bridge.gain * receipt.amplitude) temporal.value k =
@@ -162,7 +172,7 @@ theorem taskHorizon_power_lower
         ring
       _ ≤ bridge.gain * carrier.kernel k :=
         mul_le_mul_of_nonneg_left (receipt.lower k) bridge.gain_nonneg
-      _ ≤ task.fidelity k := bridge.readable k
+      _ ≤ connectedTaskSignalValue task k := bridge.readable k
   exact (powerLaw_memoryHorizon_lower
     (mul_nonneg bridge.gain_nonneg receipt.amplitude_nonneg)
     receipt.exponent_nonneg N).trans
@@ -171,14 +181,14 @@ theorem taskHorizon_power_lower
 /-- Conditional composition of spatial scaling, dynamic scaling, carrier persistence, and task
 readability.  The conclusion concerns an unbounded *family of cutoffs*; it is not a claim of
 unbounded capacity in a fixed finite substrate. -/
-theorem joint_scaling_yields_unbounded_task_horizon
-    {carrier : TemporalCarrier} {task : TaskReadout}
+theorem joint_scaling_yields_unbounded_connectedTaskSignalHorizon
+    {carrier : TemporalCarrier} {task : ConnectedTaskSignal}
     (law : SpatialDynamicTemporalLaw)
     (receipt : PowerLawTemporalReceipt carrier law.temporal)
     (bridge : TaskReadabilityBridge carrier task)
     (hspatial_dynamic : law.spatial.value ≤ law.dynamic.value)
     (hamplitude : 0 < receipt.amplitude) (hgain : 0 < bridge.gain) :
-    Tendsto (fun N => (taskHorizon task N).value) atTop atTop := by
+    Tendsto (fun N => (connectedTaskSignalHorizon task N).value) atTop atTop := by
   have hpower : Tendsto
       (memoryHorizon
         (powerLawKernel (bridge.gain * receipt.amplitude) law.temporal.value))
@@ -188,7 +198,7 @@ theorem joint_scaling_yields_unbounded_task_horizon
   apply tendsto_atTop_mono (fun N => ?_) hpower
   have hpointwise : ∀ k,
       powerLawKernel (bridge.gain * receipt.amplitude) law.temporal.value k ≤
-        task.fidelity k := by
+        connectedTaskSignalValue task k := by
     intro k
     calc
       powerLawKernel (bridge.gain * receipt.amplitude) law.temporal.value k =
@@ -197,7 +207,7 @@ theorem joint_scaling_yields_unbounded_task_horizon
         ring
       _ ≤ bridge.gain * carrier.kernel k :=
         mul_le_mul_of_nonneg_left (receipt.lower k) bridge.gain_nonneg
-      _ ≤ task.fidelity k := bridge.readable k
+      _ ≤ connectedTaskSignalValue task k := bridge.readable k
   exact memoryHorizon_le_of_pointwise hpointwise N
 
 /-! ## NPD and rank stay orthogonal to the scaling bridge -/
@@ -222,7 +232,7 @@ structure CriticalMemoryCoordinates where
   recursivePhaseDepth : RecursivePhaseDepth
   effectiveRank : EffectiveRank
   protectedRank : ProtectedRank
-  taskReadout : TaskReadout
+  connectedTaskSignal : ConnectedTaskSignal
 
 /-- Everything observable about the carrier in this interface, excluding task readability. -/
 structure CarrierCoordinates where
@@ -236,7 +246,7 @@ structure CarrierCoordinates where
   effectiveRank : EffectiveRank
   protectedRank : ProtectedRank
 
-def forgetTask (observation : CriticalMemoryCoordinates) : CarrierCoordinates where
+def forgetConnectedTaskSignal (observation : CriticalMemoryCoordinates) : CarrierCoordinates where
   bareCoupling := observation.bareCoupling
   renormalizedStiffness := observation.renormalizedStiffness
   spatialDecay := observation.spatialDecay
@@ -247,11 +257,13 @@ def forgetTask (observation : CriticalMemoryCoordinates) : CarrierCoordinates wh
   effectiveRank := observation.effectiveRank
   protectedRank := observation.protectedRank
 
-/-- **Task-readability obstruction.** Carrier coordinates do not determine task readout.  Two
+/-- **Task-readability obstruction.** Carrier coordinates do not determine a connected task signal. Two
 records can agree on `eta`, `z`, `alpha`, temporal horizon, NPD, effective rank, and protected rank,
-yet differ maximally at the first task-readout sample.  Any theorem transporting critical carrier
-persistence to task memory therefore needs a readout premise such as `TaskReadabilityBridge`. -/
-theorem forgetTask_not_injective : ¬ Function.Injective forgetTask := by
+yet differ maximally at the first connected-signal sample.  Any theorem transporting critical carrier
+persistence to an operational task signal therefore needs a readout premise such as
+`TaskReadabilityBridge`. -/
+theorem forgetConnectedTaskSignal_not_injective :
+    ¬ Function.Injective forgetConnectedTaskSignal := by
   let carrier : CarrierCoordinates :=
     { bareCoupling := ⟨0⟩
       renormalizedStiffness := ⟨0⟩
@@ -272,7 +284,10 @@ theorem forgetTask_not_injective : ¬ Function.Injective forgetTask := by
       recursivePhaseDepth := carrier.recursivePhaseDepth
       effectiveRank := carrier.effectiveRank
       protectedRank := carrier.protectedRank
-      taskReadout := ⟨fun _ => 0⟩ }
+      connectedTaskSignal :=
+        { observed := fun _ => 0
+          nullBaseline := fun _ => 0
+          connected_nonneg := fun _ => by norm_num } }
   let oneObservation : CriticalMemoryCoordinates :=
     { bareCoupling := carrier.bareCoupling
       renormalizedStiffness := carrier.renormalizedStiffness
@@ -283,13 +298,17 @@ theorem forgetTask_not_injective : ¬ Function.Injective forgetTask := by
       recursivePhaseDepth := carrier.recursivePhaseDepth
       effectiveRank := carrier.effectiveRank
       protectedRank := carrier.protectedRank
-      taskReadout := ⟨fun _ => 1⟩ }
+      connectedTaskSignal :=
+        { observed := fun _ => 1
+          nullBaseline := fun _ => 0
+          connected_nonneg := fun _ => by norm_num } }
   intro hinjective
   have heq : zeroObservation = oneObservation := by
     apply hinjective
     rfl
-  have hsample := congrArg (fun observation => observation.taskReadout.fidelity 0) heq
-  norm_num [zeroObservation, oneObservation] at hsample
+  have hsample := congrArg
+    (fun observation => connectedTaskSignalValue observation.connectedTaskSignal 0) heq
+  norm_num [connectedTaskSignalValue, zeroObservation, oneObservation] at hsample
 
 end
 end Foundation.Rung0.SpatialTemporalMemoryBridge
