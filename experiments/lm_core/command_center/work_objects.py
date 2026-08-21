@@ -1372,7 +1372,18 @@ def _validate_run_receipt_semantics(
     environment = list(receipt.get("environment", []))
     if environment != sorted(environment, key=lambda row: str(row.get("name"))):
         raise ForensicRequired("RunReceipt environment is not deterministically ordered")
-    environment_sha = sha256_bytes(stable_json_bytes(environment))
+    names = [str(row.get("name")) for row in environment]
+    if names != sorted(set(names)):
+        raise ForensicRequired("RunReceipt environment names are not sorted/unique")
+    public_environment: dict[str, str] = {}
+    for row in environment:
+        value = row.get("value")
+        if not isinstance(value, str):
+            raise ForensicRequired("RunReceipt environment value is absent")
+        if row.get("value_sha256") != sha256_bytes(value.encode("utf-8")):
+            raise ForensicRequired("RunReceipt environment value digest mismatch")
+        public_environment[str(row["name"])] = value
+    environment_sha = sha256_bytes(stable_json_bytes(public_environment))
     if execution.get("environment_sha256") != environment_sha:
         raise ForensicRequired("RunReceipt environment digest mismatch")
     matches = [
@@ -1384,6 +1395,21 @@ def _validate_run_receipt_semantics(
     ]
     if len(matches) != 1:
         raise ForensicRequired("RunReceipt does not bind one preregistered exact command")
+    if execution.get("command_sha256") != sha256_bytes(stable_json_bytes(matches[0])):
+        raise ForensicRequired("RunReceipt exact-command digest mismatch")
+    for field, roots in (
+        ("inputs", spec.get("scope", {}).get("read_paths", [])),
+        ("outputs", spec.get("scope", {}).get("write_paths", [])),
+    ):
+        artifacts = list(receipt.get(field, []))
+        paths = [str(row.get("path")) for row in artifacts]
+        if paths != sorted(set(paths)):
+            raise ForensicRequired(f"RunReceipt {field} paths are not sorted/unique")
+        if any(not _path_within(path, roots) for path in paths):
+            raise ForensicRequired(f"RunReceipt {field} escape WorkSpec scope")
+    manifest_path = str(receipt.get("sealed_manifest", {}).get("path"))
+    if not _path_within(manifest_path, spec.get("scope", {}).get("write_paths", [])):
+        raise ForensicRequired("RunReceipt sealed manifest escapes WorkSpec write scope")
 
 
 def _validate_terminal_decision(
@@ -1417,6 +1443,13 @@ def _validate_terminal_decision(
                 raise ForensicRequired("scientific complete Decision lacks preregistration gates")
             if not receipts:
                 raise ForensicRequired("scientific complete Decision lacks RunReceipt")
+            if any(
+                row.get("exit", {}).get("exit_code") != 0
+                or row.get("exit", {}).get("signal") is not None
+                or row.get("exit", {}).get("timed_out") is not False
+                for row in receipts
+            ):
+                raise ForensicRequired("scientific complete Decision includes a failed execution")
             passed_receipts = {
                 str(row["target_sha256"])
                 for row in reviews_by_kind.get("result", [])
