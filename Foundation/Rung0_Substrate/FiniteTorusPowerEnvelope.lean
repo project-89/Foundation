@@ -266,6 +266,13 @@ theorem greenKernel_power_sandwich
     power_le_greenKernel_of_log_upper hstiffness hr (receipt.upper point hwindow),
     greenKernel_le_power_of_log_lower hstiffness hr (receipt.lower point hwindow)⟩
 
+/-- The stiffness role used by the Gaussian/Green correlation envelope.  It is intentionally not a
+bare lattice coupling.  Identifying this coefficient with a measured helicity/renormalized
+stiffness requires a separate physical receipt. -/
+structure XYGreenStiffness where
+  value : ℝ
+deriving DecidableEq
+
 /-- Explicit missing cosine-XY seam.
 
 For McBryan--Spencer this bound is obtained only after the contour-shift identity and the optimal
@@ -273,11 +280,11 @@ Green-profile/Dirichlet-energy calculation are supplied.  Keeping it as a struct
 Gaussian Green kernel from being silently renamed as the interacting cosine-XY correlation. -/
 structure SpatialCorrelationGreenReceipt {ι X : Type*}
     (system : CertifiedFiniteTorusModes ι) (location : X → ℝ × ℝ) where
-  stiffness : ℝ
-  stiffness_pos : 0 < stiffness
+  stiffness : XYGreenStiffness
+  stiffness_pos : 0 < stiffness.value
   correlation : X → ℝ
   bounded_by_green : ∀ point,
-    |correlation point| ≤ greenKernel system stiffness (location point)
+    |correlation point| ≤ greenKernel system stiffness.value (location point)
 
 /-- Conditional McBryan--Spencer/Green composition: a supplied correlation-to-Green receipt plus
 the supplied Green logarithm yields an explicit spatial power upper envelope.  There is no lower
@@ -289,9 +296,9 @@ theorem spatialCorrelation_le_power
     (bridge : SpatialCorrelationGreenReceipt system location)
     (point : X) (hwindow : InScalingWindow system (separation point)) :
     |bridge.correlation point| ≤
-      Real.exp (greenLog.lowerDefect / bridge.stiffness) *
+      Real.exp (greenLog.lowerDefect / bridge.stiffness.value) *
         (separation point) ^
-          (-greenLog.lowerCoefficient / bridge.stiffness) := by
+          (-greenLog.lowerCoefficient / bridge.stiffness.value) := by
   exact (bridge.bounded_by_green point).trans
     (greenKernel_le_power_of_log_lower bridge.stiffness_pos
       (separation_pos_of_inScalingWindow hwindow)

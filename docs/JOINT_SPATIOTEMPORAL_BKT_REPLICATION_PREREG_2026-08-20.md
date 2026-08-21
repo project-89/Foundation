@@ -1,393 +1,387 @@
-# JOINT SPATIAL–TEMPORAL BKT REPLICATION PREREGISTRATION
+# JOINT SPATIAL-TEMPORAL BKT REPLICATION PREREGISTRATION V2
 
-**Preregistration ID:** `LM-BKT-ST-JOINT-2026-08-20`
+**Preregistration ID:** `LM-BKT-ST-JOINT-2026-08-20-V2`
 
 **Date:** 2026-08-20
 
-**Status:** **DRAFT · UNEXECUTED · EXECUTION NOT AUTHORIZED**
+**Status:** **DRAFT - UNEXECUTED - EXECUTION NOT AUTHORIZED**
 
-**Machine-readable freeze:**
+**Machine contract:**
 `experiments/lm_core/critical_memory_bkt/joint_prereg.json`
 
-**Structural checker:**
+**Closed schema:**
+`experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json`
+
+**Semantic checker:**
 `experiments/lm_core/critical_memory_bkt/check_prereg.py`
 
-This is the missing one-body experiment. Spatial correlation, temporal correlation, relaxation
-time, helicity, energy, vortex density, and global order are all read from the **same fresh
-trajectories**. It asks whether the power-law memory signal and the spatial BKT/QLRO signal actually
-cohabit the same finite-size operating region, and whether their exponents satisfy a separately
-tested dynamic-scaling relation.
+The machine JSON is authoritative if this narrative disagrees with it. The checker validates the
+frozen design, provenance, seed census, semantic invariants, and mutation tests. It neither runs nor
+authorizes the experiment.
 
-It does not assume that spatial QLRO implies temporal memory. It does not rename autocorrelation as
-semantic memory. It does not force the helicity amplitude to `2/π`. It does not turn a censored
-relaxation crossing into the end of the record and call that a measurement.
-
-The machine JSON is authoritative wherever prose and JSON disagree. The checker validates the
-design surface only; it does not authorize or run the experiment.
+This is a same-chain finite-size test of whether spatial algebraic order, signed temporal
+persistence, critical slowing, and a free-amplitude helicity fingerprint coexist in the same
+physical trajectories. It tests the dynamic-scaling relation only after independent estimation. It
+does not equate carrier autocorrelation with semantic memory, bare coupling with stiffness, or a
+finite-size compatibility interval with a rigorous BKT theorem.
 
 ---
 
-## 1. Why this run exists
+## 1. Purpose and hypothesis bindings
 
-The existing record contains real but separate pieces:
+The existing record contains separate temporal, helicity, and analytic results. Separate runs
+cannot show that their signals occur at the same bare coupling, on the same samples, under the same
+censoring decision. This run binds the following already registered hypotheses without creating or
+mutating governance:
 
-- `EDGE_MEMORY_V2` found a calibrated temporal power-marginal phase on fresh chains.
-- the helicity programs separately localized and probed the lattice edge;
-- the formal Green and McBryan–Spencer work concerns spatial equilibrium correlations;
-- `PowerLawMemoryHorizon.lean` proves what a temporal power envelope buys in integrated
-  persistence;
-- `SpatialTemporalMemoryBridge.lean` makes the dynamic-scaling and task-readability bridges
-  explicit.
+- `LMHYP-0006`: critical temporal retention carrier;
+- `LMHYP-0020`: spatial BKT/QLRO bridge;
+- `LMHYP-0021`: spatial-temporal dynamic-scaling bridge.
 
-Separate runs cannot establish that the spatial and temporal effects occur on the same physical
-sample, at the same bare coupling, with a common dynamic exponent. Nor can they distinguish a real
-absence of a crossing from a trajectory too short to observe it. This run repairs those seams.
-
-Hypothesis bindings are frozen to:
-
-- `LMHYP-0006` — critical temporal retention carrier;
-- `LMHYP-0020` — spatial BKT/QLRO bridge;
-- `LMHYP-0021` — spatial–temporal dynamic-scaling bridge.
-
-No hypothesis identifier is created or mutated here. This scratch artifact supplies an executable
-design for the already registered intake descendant
-`docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/05a_spatial_temporal_bkt_joint_replication.json`.
-
----
-
-## 2. Object dictionary: same number is not the same object
-
-| Name | Symbol | Role |
-|---|---:|---|
-| Bare lattice control | `β = K/D`, here `D=1` | knob on the square-lattice Langevin model |
-| Spatial exponent | `η` | fitted from equal-time `G_L(r)` |
-| Dynamic exponent | `z` | fitted from censored `τ_q(L) ∼ L^z` |
-| Temporal exponent | `α` | fitted independently from co-rotating `C_L(t)` |
-| Helicity/stiffness read | `g=βΥ̃=Υ/D` | renormalized response observable |
-| Universal comparison | `2/π` | post-fit comparison for free helicity amplitude only |
-| Persistence horizon | `Σ_{t<T} C(t)` | finite integrated carrier persistence |
-| Task readout | task-specific fidelity | **not measured by carrier autocorrelation** |
-| NPD | coherence-gated recursive graph depth | optional structural diagnostic only |
-| Effective rank | spectrum-dependent coordinate | optional diagnostic only |
-| Protected rank | dimension of a certified protected memory span | requires its own learning protocol |
-
-The tested scaling relation is
+The testable relation is
 
 \[
-\alpha \stackrel{?}{=} \frac{\eta}{z}.
+\delta_{\rm dyn}=\alpha-\frac{\eta}{z}.
 \]
 
-It is never imposed in the spatial, temporal, or relaxation fits. Equality is adjudicated only
-after all three estimates and uncertainties exist.
+It is never imposed in a spatial, temporal, or relaxation fit.
 
 ---
 
-## 3. Fresh physical cohort
+## 2. Claim ceiling
 
-The model is the periodic two-dimensional cosine XY lattice with overdamped Langevin dynamics,
-Euler–Maruyama step `dt=0.02`, noise `D=1`, and therefore bare `K=β`.
+A successful run may report finite-size evidence for colocated spatial and signed temporal
+algebraic envelopes, paired-bootstrap equivalence of `alpha` and `eta/z`, and empirical
+compatibility of a freely fitted helicity amplitude with `2/pi`.
 
-Frozen cohort:
+It may not claim:
 
-- sizes `L = {32,48,64,96,128}`;
-- bare couplings
-  `β = {0.80,0.95,1.05,1.10,1.12,1.14,1.18,1.30,1.60}`;
-- fresh seeds `{271,277,281,283}`, disjoint from prior `{101,102,103,104}`;
-- ordered and disordered initializations for every `(L,β,seed)`;
-- `30,000` anneal steps;
-- burn schedule `{80k,120k,180k,300k,480k}` by increasing `L`;
-- `12,000` production samples at stride `10`.
+- a rigorous BKT transition, an infinite-volume XY lower bound, or the exact
+  Nelson-Kosterlitz jump;
+- that bare `beta`, the typed Green-envelope coefficient, and renormalized helicity response are
+  the same physical object;
+- that autocorrelation or a connected task signal is semantic or protected memory;
+- unbounded capacity in finite matter, protected-rank growth, novelty acquisition, or task
+  generalization;
+- that NPD or effective rank increased, or caused persistence.
 
-Both initialization trajectories must independently pass stationarity and then agree at their
-endpoints within the frozen standardized tolerance. Their admitted samples are pooled **within the
-seed**; the ordered/disordered pair, not an individual frame, is the seed-bootstrap unit.
-
-The schedule is deliberately finite. A slow cell that cannot equilibrate or cannot show its
-crossing is censored. It is not silently converted into short memory.
+The formal finite-torus result remains conditional on its Green-envelope premise. The missing
+logarithmic Green estimate and interacting contour-shift receipt remain explicit analytic seams.
 
 ---
 
-## 4. The same-chain covenant
+## 3. Provenance and exhaustive freshness census
 
-Every admitted trajectory emits all of the following from identical production samples:
+The frozen predecessor table is:
 
-1. spatial `G_L(r)`;
-2. temporal `C_L(t)`;
-3. all `τ_q(L)` values derived from that `C_L(t)`;
-4. helicity moments;
-5. energy;
-6. vortex density;
-7. global order `r`.
+| Artifact | SHA256 | Bytes | Prior result seeds |
+|---|---|---:|---|
+| `docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md` | `321accc9f861ee1ebe082c9af5e35bb7c2a1785a202f7495683dad182c90dadd` | 22343 | - |
+| `docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md` | `c28567fdd203e49eda8b6b180fb1ec6bbd9a60708b11cf7280321efd62189313` | 3853 | - |
+| `docs/HELICITY_V3_PREREG_2026-07-05.md` | `1e01927ea2a0719c54ebcf675572bd3ffe0f992f8bbb446faf2cae1a83d71c17` | 17982 | - |
+| `docs/HELICITY_V4_PREREG_2026-07-08.md` | `810b1f014805b98acc41dacce7f0a3053bc5980b2c62555bf0c003ac986e9cc1` | 23365 | - |
+| `experiments/ep_kuramoto/edge_memory_v2.py` | `3c5f4c571058ca37c4139d1f8a6dec7c5b3dbf9aaddfe717de63b322f02f3422` | 63559 | - |
+| `experiments/ep_kuramoto/helicity_v3.py` | `467c7c3cf5b1e60437c692c7e611446a28f31f4bec2afe93dcab81e60e33c279` | 37084 | - |
+| `experiments/ep_kuramoto/helicity_v4.py` | `9f654763375654237715d8f79995625bd347b012b2f1d644b9759ce3a3793720` | 49538 | - |
+| `experiments/ep_kuramoto/edge_memory_v2_results.json` | `6401396fa5e2298f333cb82eff68f32473de7c37d275540059054bb2029b01af` | 117703 | `101,102,103` |
+| `experiments/ep_kuramoto/helicity_v3_results.json` | `8573695d6bd509eb02c77070ca9766139359d7c5fcaf81390703697e7a3270f3` | 126403 | `101,102,103` |
+| `experiments/ep_kuramoto/helicity_v4_results.json` | `8cd674a9e451fbd986a81c2ded85c508933f2d4b7d55afcb65ae853c1e044f40` | 518673 | `101,102,103,104` |
 
-The trajectory identifier includes model version, `L`, `β`, seed, initialization, integrator,
-`dt`, anneal, burn, sample count, stride, and an append-only sample-chunk digest.
-
-**Coupled censoring is mandatory.** If a trajectory is rejected for stationarity, every observable
-from that trajectory is rejected together. It is forbidden to keep its attractive spatial curve
-while dropping its ugly helicity trace, or vice versa.
-
-This is the load-bearing experimental bridge: colocation means the observables survived together
-on the same matter, not merely that two different runs produced compatible plots.
-
----
-
-## 5. Spatial channel: `G_L(r)` and `η`
-
-For each admitted production frame,
+The recursive predecessor-result census yields prior union `{101,102,103,104}`. Fresh unit seeds
+are `{271,277,281,283}`. Ordered/disordered initialization codes are `0/1`; anneal/production stream
+codes are `1/2`; every trajectory seed is
 
 \[
-G_L(r)=\left\langle
-\cos\!\left(\theta_x-\theta_{x+r}\right)
-\right\rangle_{x,\,\mathrm{axis},\,\mathrm{time}}.
+1000\,s_{\rm unit}+100\,c_{\rm init}+c_{\rm stream}.
 \]
 
-Distances use the torus chord
-
-\[
-d_L(r)=\frac{L}{\pi}\sin\left(\frac{\pi r}{L}\right),
-\]
-
-over the frozen window `r=2,…,floor(L/4)`, requiring at least seven positive points.
-
-Two free-amplitude families compete:
-
-\[
-G_{\rm power}(r)=A_s d_L(r)^{-\eta},\qquad
-G_{\rm exp}(r)=A_e e^{-d_L(r)/\xi}.
-\]
-
-The spatial power flag requires:
-
-- `AICc_exp − AICc_power ≥ 6`;
-- the seed-bootstrap 95% interval for `η` lies inside `[0.02,0.50]`;
-- all positivity/window gates pass.
-
-This is a finite-window algebraic classification. It is not a mathematical lower-bound theorem for
-the infinite-volume XY model.
+The JSON enumerates all 16 trajectory seeds, six analysis seeds `99082001...99082006`, and ten
+synthetic seeds `880001...880010`. Its canonical seed-census digest is
+`90c0178dd37ba4217030dbd7b6dc2458a03df7fff9f4ff7ab402601ae5e610a8`; collision count is zero.
+No unlisted seed may be previewed, rejected, substituted, or derived by another formula.
 
 ---
 
-## 6. Temporal channel: `C_L(t)`, `α`, and the finite horizon
+## 4. Typed physical dictionary
 
-The zero-mode-safe observable is the co-rotating single-site autocorrelation
+| Object | Role | Forbidden identification |
+|---|---|---|
+| `beta` with `D=1` | bare simulation knob, so `K_bare=beta` | not automatically a Green or renormalized stiffness |
+| `XYGreenStiffness` | typed coefficient in the conditional finite-torus Green envelope | not automatically bare `beta` |
+| `g=beta*Upsilon_tilde=Upsilon/D` | measured renormalized helicity response | not automatically the Green coefficient |
+| `2/pi` | post-fit compatibility comparator | never a fit target, prior, parameter bound, or theorem premise |
+| `eta` | equal-time spatial-envelope exponent | distinct from `alpha` and `z` |
+| `alpha` | signed temporal-envelope exponent | distinct from task behavior |
+| `z` | shared finite-size relaxation exponent | resolved only by `Z_RESOLVED_V2` |
+| connected task signal | observed held-out score minus matched permutation-null score | not semantic memory, protected rank, novelty, or capacity |
+| NPD/effective/protected rank | optional, separately measured coordinates | none may be inferred from another coordinate |
+
+Any scalarization of heterogeneous richness axes requires explicit normalization and units in its
+weights. No raw sum receives an intrinsic interpretation.
+
+---
+
+## 5. Fresh physical cohort and same-chain covenant
+
+The model is the periodic two-dimensional cosine XY lattice with overdamped Langevin
+Euler-Maruyama dynamics, `D=1`, and `dt=0.02`.
+
+- `L={32,48,64,96,128}`;
+- `beta={0.80,0.95,1.05,1.10,1.12,1.14,1.18,1.30,1.60}`;
+- critical window `{1.10,1.12,1.14,1.18}`;
+- fresh unit seeds `{271,277,281,283}`;
+- ordered and disordered starts for every cell;
+- 30,000 anneal steps;
+- burns `{80k,120k,180k,300k,480k}` by increasing `L`;
+- 12,000 production samples at stride 10.
+
+Both starts must independently pass stationarity and endpoint agreement. Their admitted samples
+are pooled within the unit seed; the ordered/disordered pair is the resampling unit.
+
+Every admitted trajectory emits, from identical samples, `G_L(r)`, signed `C_L(t)`, all crossing
+times, helicity, energy, vortex density, global order, and magnetization magnitude. If a trajectory
+is censored, every channel from it is censored. Cherry-picking one observable from rejected matter
+is forbidden.
+
+---
+
+## 6. Stationarity and the low-magnetization gauge gate
+
+Each trajectory has four production blocks. Energy, vortex density, helicity, global order, and
+magnetization magnitude must satisfy the frozen split-half, drift, rank-normalized `R-hat`, bulk
+ESS, and ordered/disordered endpoint thresholds in the JSON. At least three of four unit-seed pairs
+must survive for an `(L,beta)` cell.
+
+The instantaneous circular-mean phase is defined at a temporal endpoint only when magnetization
+magnitude is at least `r_gauge_min=0.1`. Every primary-fit lag requires at least 80% gauge-valid
+origins. Failure emits `GAUGE-CENSORED` for that cell and enters the same critical-window censor
+cap.
+
+Temporal correlation is signed. Negative values and sign crossings are retained in place. Dropping,
+clipping, reflecting, or taking absolute values is forbidden.
+
+---
+
+## 7. Correlated-error contract
+
+Time dependence is handled by a stationary moving-block bootstrap inside each trajectory, followed
+by paired unit-seed resampling. Block length is
+`ceil(2*tau_int_max/sample_stride)`, clipped to `[20,floor(production_samples/10)]` and frozen before
+model comparison.
+
+For each observable/window, one bootstrap covariance matrix is used unchanged for every competing
+model. The fixed regularizer is
+
+\[
+\Sigma_{\rm reg}=\Sigma+10^{-8}\frac{\operatorname{tr}(\Sigma)}{p}I.
+\]
+
+A nonfinite or non-positive-definite regularized covariance makes the fit unresolved. All fits use
+original-scale generalized least squares. Diagonal fits, independent-point AIC, and opportunistic
+log transforms are forbidden.
+
+---
+
+## 8. Spatial channel
+
+The signed equal-time observable and torus chord are
+
+\[
+G_L(r)=\langle\cos(\theta_x-\theta_{x+r})\rangle,
+\qquad
+d_L(r)=\frac{L}{\pi}\sin\frac{\pi r}{L}.
+\]
+
+The frozen windows are `PRIMARY: 2...floor(L/4)`, `INNER: 2...floor(L/5)`, and
+`OUTER: 3...floor(L/4)`, with 7, 5, and 6 minimum points respectively. Six free-amplitude families
+compete: power, exponential, stretched exponential, power with cutoff, exponential with offset,
+and power with offset.
+
+No nonpositive point is removed. Power is ineligible unless its simultaneous 95% lower confidence
+band is strictly positive at every distance in the relevant fit window. A spatial power flag
+requires, in all three windows, power beating every alternative by `Delta AICc>=6`, 2,000 bootstrap
+replicates with at least 90% valid, `eta` in `[0.02,0.50]`, and maximum cross-window `eta` difference
+`0.08`.
+
+---
+
+## 9. Signed temporal channel
+
+The gauge-qualified co-rotating observable is
 
 \[
 C_L(t)=\left\langle
-\cos\!\left(
-[\theta_i(s+t)-\phi(s+t)]-[\theta_i(s)-\phi(s)]
-\right)
-\right\rangle_{i,s},
+\cos\big((\theta_i(s+t)-\phi(s+t))-(\theta_i(s)-\phi(s))\big)
+\right\rangle.
 \]
 
-where `φ(s)` is the instantaneous circular mean. The estimator uses the exact number of available
-time origins at every lag: no zero padding and no biased fixed-denominator tail.
+Every lag uses its exact number of gauge-valid origins: no zero padding and no fixed-denominator
+tail. The frozen windows are `PRIMARY` from lag 2 through one quarter record, `EARLY` from lag 2
+through one eighth record, and `LATE` from lag 4 through one quarter record, with the frozen
+minimum-origin counts in the JSON.
 
-Fits use lags from two sample intervals through one quarter of the admitted record, with at least
-500 time origins. Two free families compete:
+Five families compete on signed original-scale data: power, exponential, stretched exponential,
+power with cutoff, and damped cosine. Power is ineligible if the simultaneous 95% lower band is
+nonpositive anywhere in a window. A temporal power flag requires power to beat every alternative
+by `Delta AICc>=6` in every window, 2,000 bootstrap replicates with at least 90% valid, `alpha` in
+`[0.01,1.25]`, and maximum cross-window `alpha` difference `0.10`.
 
-\[
-C_{\rm power}(t)=A_t(1+t/t_0)^{-\alpha},\qquad
-C_{\rm exp}(t)=B_t e^{-t/\tau}.
-\]
-
-The temporal power flag requires:
-
-- `AICc_exp − AICc_power ≥ 6`;
-- the seed-bootstrap 95% interval for `α` lies inside `[0.01,1.25]`.
-
-Before real-data unblinding, the exact estimator and classifier must pass the frozen synthetic
-battery:
-
-- planted powers `α={0.04,0.25,0.75,1.20}`;
-- planted exponentials `τ={8,32,128}`;
-- absolute exponent error at most `0.05`;
-- correct-family rate at least `0.90`;
-- temporal block-shuffle false-power rate at most `0.10`.
-
-The reported integrated horizon is always finite-cutoff
-
-\[
-H_T=\sum_{t<T} C_L(t).
-\]
-
-No finite simulation earns an “infinite memory” token.
+Before unblinding, calibration must distinguish planted powers, exponentials, and signed damped
+cosines; preserve negative values; recover planted low-magnetization gauge failures; attain absolute
+power-exponent error at most `0.05`; attain correct-family rate at least `0.90`; and keep the
+time-shuffle false-power rate at most `0.10`.
 
 ---
 
-## 7. Relaxation channel: censored `τ(L)` and `z`
+## 10. One relaxation predicate and a capped censor budget
 
-For each `q∈{0.8,0.6,e^{-1}}`, define `τ_q` by the first bracketing interval in which
-`C_L(t)` crosses `q C_L(0)`.
+For `q={0.8,0.6,e^-1}`, `tau_q` is the first bracket in which signed `C_L(t)` crosses downward
+through `q*C_L(0)`. Absence of a crossing is right-censored at the last admitted lag; replacing it
+with the cap as an exact time is forbidden.
 
-- An observed crossing contributes its bracketing interval.
-- An absent crossing is **right-censored** at the maximum admitted lag.
-- Replacing an absent crossing by the record cap is forbidden.
-
-The joint censored model is
+There is exactly one resolution predicate: `Z_RESOLVED_V2`. It fits
 
 \[
-\tau_q(L)=a_q L^z,
+\tau_q(L)=a_qL^z
 \]
 
-with one shared `z` and a free amplitude `a_q` for each level. The fit uses interval/right-censored
-likelihood and seed-pair bootstrap. At least three sizes are required; four are preferred. Resolved
-level-specific estimates must agree with the shared estimate within
-`max(0.35, 2 SE_q)`.
+with one shared `z`, free `a_q`, joint interval/right-censored likelihood, and paired bootstrap. The
+critical window contains 20 `(L,beta)` cells. At most five cells, and at most 25%, may be censored.
+Failure of that cap is `INVALID-CENSOR-CAP`.
 
-If spatial and temporal power flags colocate but fewer than three sizes supply usable relaxation
-information, the result is **`Z-CENSORED`**, not a failed scaling law.
+`Z_RESOLVED_V2` additionally requires a critical-window beta, at least four admissible sizes, at
+least three exact-crossing sizes and four exact-or-right-censored sizes for every `q`, convergence,
+2,000 bootstraps with at least 90% valid, a `z` interval within `[0.25,6]` of width at most `1.0`, and
+every q-specific estimate within `0.35` of the shared estimate. No second size or censor rule may be
+used anywhere.
+
+If spatial and temporal flags colocate but this sole predicate is false, the scientific token is
+`Z-CENSORED`. If the critical censor cap itself fails, the run is invalid.
 
 ---
 
-## 8. Dynamic-scaling test
+## 11. Paired dynamic-scaling equivalence
 
-After independent fits, test
+The same unit-seed/start pairs and within-trajectory blocks are resampled jointly across `G`, `C`,
+and `tau`. Every one of 2,000 replicates refits `eta`, `alpha`, and `z`, then computes
+`delta_dyn=alpha-eta/z`. At least 90% of replicates must be valid.
 
-\[
-\left|\alpha-\frac{\eta}{z}\right|
-\le
-\max\!\left(
-0.05,
-2\sqrt{
-SE_\alpha^2+
-(SE_\eta/z)^2+
-(\eta SE_z/z^2)^2}
-\right).
-\]
-
-The spatial and temporal transition-region estimates must colocate within `|Δβ|≤0.04`. Neither
-the relation nor the colocation tolerance may be changed after seeing the fresh cohort.
-
-A pass says that this observable is empirically compatible with the frozen dynamic-scaling bridge.
-It does not say `z` is universal, and it does not turn carrier persistence into task readability.
+Equivalence passes only when the paired 90% bootstrap interval lies wholly inside `[-0.08,0.08]`
+and has full width at most `0.10`. Spatial and temporal estimates must be at the same beta; helicity
+colocation tolerance is `|Delta beta|<=0.04`. A standard-error plug-in approximation is not the
+primary test.
 
 ---
 
-## 9. Helicity channel: free amplitude, no `2/π` magnet
+## 12. Free-amplitude helicity compatibility
 
-The same production frames supply the helicity response
-
-\[
-g(L,\beta)=\beta\widetilde{\Upsilon}=\Upsilon/D.
-\]
-
-The primary surface is
+The same samples yield the renormalized response `g(L,beta)=beta*Upsilon_tilde`. The primary surface
+is
 
 \[
-g(L,\beta)=
-A_{\rm crit}\!\left(1+\frac{1}{2(\log L+C)}\right)
+g(L,\beta)=A_{\rm crit}\left(1+\frac{1}{2(\log L+C)}\right)
 +S(\beta-\beta_c)+Q(\beta-\beta_c)^2,
 \]
 
-with **all five parameters** `Acrit,C,S,Q,βc` free. Frozen broad physical bounds appear in the JSON.
-The universal number `2/π` appears nowhere in the fit, locator, prior, or bound. Only after the
-free-amplitude seed bootstrap is complete is the 95% interval for `Acrit` compared with `2/π`.
+with `Acrit,C,S,Q,beta_c` all free under the broad frozen bounds in the JSON. `2/pi` is not used to
+locate, fit, constrain, or initialize the surface. At least four sizes and 2,000 paired-unit
+bootstrap replicates with at least 90% valid are required.
 
-Resolution requires at least four sizes and a 95% interval width no larger than `0.22`. Synthetic
-amplitudes `{0.50,2/π,0.80}` must be recovered without snapping to the universal value.
-
-This is an empirical universality fingerprint. The exact jump value for the interacting model
-remains outside the Lean theorem and outside what a finite simulation can prove.
-
----
-
-## 10. Stationarity, censoring, and anti-oracle gates
-
-Each trajectory is split into four production blocks. Energy, vortex density, helicity, and global
-order must satisfy:
-
-- split-half standardized difference `≤0.25`;
-- absolute linear drift across the record `≤0.10` pooled standard deviations;
-- rank-normalized `R-hat≤1.05` across seed/start chains;
-- bulk ESS `≥400`;
-- ordered/disordered endpoint difference `≤0.25` pooled standard deviations.
-
-At least three admitted seed pairs are required per `(L,β)` cell. Fewer than four uncensored sizes
-makes a `β` unresolved for joint finite-size adjudication.
-
-Calibration, provenance, same-chain identity, or coupled-censor failure emits **`INVALID`**. Ordinary
-stationarity failure censors the affected trajectory/cell; it is never counted as evidence for an
-exponential short-memory phase.
-
-Analysis windows, thresholds, exclusions, model families, and the token decision order are frozen
-before execution. No manual “pretty interval” may replace them.
+The exact label is `HELICITY-COMPATIBLE-WITH-2PI`. It is earned only when the free `Acrit` 95%
+interval contains `2/pi` and has full width at most `0.12`. Synthetic amplitudes
+`{0.50,2/pi,0.80}` test against snapping. Interval containment is compatibility, not confirmation,
+equivalence, or proof of the universal jump.
 
 ---
 
-## 11. Off-critical and instrument controls
+## 13. Optional connected task signal
 
-The hot controls `β={0.80,0.95}` are expected to favor finite spatial correlation length,
-exponential temporal decay, and saturating integrated horizon. They are scientific controls, not
-excuses to invalidate an inconvenient result.
+Raw task score does not define a persistence horizon. If an optional task channel is run, it uses a
+preregistered held-out score paired with the identical-query, identical-seed, identical-lag,
+identical-readout label-permutation null:
 
-The cold controls `β={1.30,1.60}` may remain algebraic throughout the low-temperature QLRO phase.
-They are positive phase controls, not transition-specific negatives. Treating the deep-cold phase
-as if it must be exponential would bake the desired edge story into the test.
+\[
+S_{\rm task}(k)=S_{\rm observed}(k)-S_{\rm null}(k).
+\]
 
-Instrument negatives are:
+A `ConnectedTaskSignal` receipt exists only if the paired simultaneous 95% lower band is
+nonnegative at every preregistered lag. Clipping and absolute values are forbidden. Otherwise the
+signed observations remain in the record, the token is `NO-CONNECTED-TASK-SIGNAL`, and no
+task-signal horizon is computed. This optional channel never enters the primary adjudication.
 
-- temporal time-origin block shuffle;
-- spatial site permutation;
-- planted exponential synthetic processes.
-
-Control outcomes are reported verbatim. They are never relabelled after the real curves are seen.
-
----
-
-## 12. Frozen mutually exclusive outcomes
-
-The machine applies this decision order:
-
-1. **`INVALID`** — calibration, same-chain, coupled-censor, or global stationarity contract failed.
-2. **`Z-CENSORED`** — spatial and temporal power colocated, but the relaxation ladder could not
-   resolve `z` without cap imputation.
-3. **`JOINT-CONFIRMED`** — valid; spatial and temporal power colocated; `z` resolved; the independent
-   `α≈η/z` test passed; and the colocated free-amplitude helicity edge had an `Acrit` interval
-   containing `2/π`.
-4. **`SPATIAL-ONLY`** — only the spatial primary channel passed.
-5. **`TEMPORAL-ONLY`** — only the temporal primary channel passed.
-6. **`HELICITY-ONLY`** — only the helicity primary channel passed.
-7. **`NULL`** — none of the three primary channels passed.
-8. **`PARTIAL`** — every remaining valid case: two channels without the third, non-colocation,
-   dynamic-scaling mismatch, or a resolved free helicity amplitude excluding `2/π`.
-
-This priority makes the tokens exhaustive and mutually exclusive. All component booleans and
-intervals are still reported, so `PARTIAL` cannot hide which plank broke.
+Even a valid connected-signal horizon is observer- and task-specific. It is not semantic memory,
+protected retention, rank growth, novelty, capacity, or generalization.
 
 ---
 
-## 13. Output and custody contract
+## 14. Controls
 
-A future runner must write:
+Hot cells `beta={0.80,0.95}` should favor non-power alternatives when gauge-admissible; low
+magnetization is gauge censoring, not manufactured exponential evidence. Cold cells
+`beta={1.30,1.60}` may remain algebraic throughout QLRO and are not transition-negative controls.
 
-- append-only raw sample chunks or an append-only cryptographic chunk manifest;
-- exact code, prereg, environment, and parameter hashes;
-- per-trajectory stationarity and censor receipts;
-- a same-chain identity/coupled-censor receipt;
-- spatial, temporal, relaxation, dynamic-scaling, and helicity fit receipts;
-- all bootstrap distributions or deterministic reconstruction seeds;
-- the frozen primary token plus every secondary diagnostic.
-
-No verdict file may exist before the prereg commit. This document currently authorizes **no run**.
+Instrument controls are time-origin block shuffling of signed `C`, site permutation of signed `G`,
+planted exponentials and signed damped oscillations, and planted low-magnetization failures. Their
+outcomes are reported verbatim and never relabelled.
 
 ---
 
-## 14. Honest ceiling
+## 15. Closed record semantics and hostile mutants
 
-Even `JOINT-CONFIRMED` would establish only a strong empirical bridge on this finite lattice:
-spatial algebraic order, temporal algebraic persistence, critical slowing, and a compatible
-free-amplitude helicity fingerprint coexist on the same trajectories and satisfy the preregistered
-dynamic relation within uncertainty.
+The primary key contains prereg, code, and environment hashes plus `L`, `beta`, unit seed,
+initialization, anneal seed, and production seed. Raw records must include the sample-chunk hash
+chain, sample count/stride, all diagnostic series, helicity moments, signed spatial/temporal
+correlations, and gauge-valid origin counts.
 
-It would not prove:
+Eleven receipts are mandatory: provenance, seed census, same-chain, stationarity, gauge, coupled
+censor, model comparison, `Z_RESOLVED_V2`, paired dynamic equivalence, helicity compatibility, and
+adjudication. Unknown adjudication fields, duplicate or missing primary keys, and nonfinite numeric
+values map to `INVALID-SCHEMA`.
 
-- the rigorous BKT transition or exact Nelson–Kosterlitz jump;
-- a two-sided infinite-volume XY correlation theorem;
-- the missing finite-torus logarithmic Green and contour-shift premises in Lean;
-- semantic memory, protected-rank growth, or task readability;
-- growth of NPD or effective rank;
-- unlimited capacity in fixed finite matter.
+The checker must reject all 13 frozen semantic mutants: unauthorized execution, prior-seed
+collision, trajectory-formula mismatch, census-digest mismatch, nonpositive-point deletion,
+absolute-valued ACF, disabled gauge, cap imputation, a second z predicate, widened dynamic margin,
+helicity confirmation language, clipped task signal, and a missing receipt.
 
-Those are other tunnels in the warren. This experiment’s job is smaller and load-bearing: find out
-whether space, time, and stiffness are singing from the same piece of matter—or merely rhyming in
-separate notebooks.
+---
+
+## 16. Deterministic outcomes
+
+Invalid reasons are checked first, in this exact order:
+
+1. `INVALID-SCHEMA`
+2. `INVALID-PROVENANCE`
+3. `INVALID-SEED`
+4. `INVALID-CALIBRATION`
+5. `INVALID-SAME-CHAIN`
+6. `INVALID-STATIONARITY`
+7. `INVALID-CENSOR-CAP`
+
+Otherwise the first true scientific condition is emitted:
+
+1. `Z-CENSORED`
+2. `JOINT-COMPATIBLE`
+3. `SPATIAL-ONLY`
+4. `TEMPORAL-ONLY`
+5. `HELICITY-ONLY`
+6. `NULL`
+7. `PARTIAL`
+
+`JOINT-COMPATIBLE` means that spatial and temporal power flags colocate at a critical-window beta,
+`Z_RESOLVED_V2` passes, paired dynamic equivalence passes, and helicity compatibility colocates.
+`PARTIAL` absorbs every other valid mixture. Tokens are exhaustive and mutually exclusive; all
+component receipts remain visible.
+
+---
+
+## 17. Custody and stopping rule
+
+A future authorized runner must produce append-only raw chunks and a cryptographic chunk chain,
+complete provenance and seed census, per-trajectory stationarity/gauge/coupled-censor receipts,
+correlated-error model receipts, the sole z receipt, paired dynamic and helicity receipts, and the
+frozen token plus every secondary diagnostic.
+
+This package has not executed the experiment. Its load-bearing contribution is a falsifiable bridge:
+space, signed time, slowing, and stiffness must survive together on the same matter under one
+auditable censor law. If one plank breaks, the record says exactly which plank broke. The rest of
+the castle does not get to borrow the missing beam.
