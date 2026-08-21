@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-21T09:46:08.375632Z",
+  "branch": "codex/review-ep-v4-noncircular-auth-source-20260821",
+  "commit": "e43687dabf7fd0b85a17012a87b63448f4ea1b45",
+  "content_sha256": "70ce20ef8b8136a0610460dc24387b7f7ab1346b2056c1bc5f3da0e6f9f0c3dd",
+  "id": "20260821T094608Z-LM-CORE-RIG-handoff-70ce20ef8b81",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Independent decision maker may publish the bounded terminal Decision; do not infer execution, empirical, EP, device, Nursery, or Living Mind credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260821T093533Z-fresh-lm-core-software-referee-ce657a60",
+    "status": "complete",
+    "summary": "Published sole independent PASS software Review ef6c563c22548e8629d83a4e2e2792e34acdcd9c8d40c7cc392a907ec3a35082 for EP V4 non-circular authorization source Candidate fbf978627b31fbaad9554abb4a35c98268a3a964b8c52ec36e2d481ed769968d; no punches; source/receipt custody only.",
+    "validation": [
+      "lm-work-object-check PASS: 19 objects, blockers empty, stage decision_pending; no checker/tests/science/seeds/Lean/CI rerun."
+    ]
+  },
+  "schema_version": 1
+}
