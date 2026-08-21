@@ -1,0 +1,228 @@
+{
+  "schema_version": "critical-memory-bkt-joint-prereg-v1",
+  "prereg_id": "LM-BKT-ST-JOINT-2026-08-20",
+  "title": "Same-chain spatial QLRO, temporal persistence, dynamic scaling, and free-amplitude helicity replication",
+  "status": "DRAFT_UNEXECUTED",
+  "execution_authorized": false,
+  "frozen_by_commit_before_execution": true,
+  "hypothesis_bindings": [
+    "LMHYP-0006",
+    "LMHYP-0020",
+    "LMHYP-0021"
+  ],
+  "claim_ceiling": {
+    "tier": "EMPIRICAL",
+    "permits": [
+      "finite-size evidence for colocated spatial and temporal algebraic envelopes",
+      "an empirical dynamic-scaling test alpha approximately eta divided by z",
+      "an empirical free-amplitude helicity comparison with two over pi"
+    ],
+    "forbids": [
+      "a rigorous BKT theorem",
+      "a proof of the Nelson-Kosterlitz jump",
+      "identifying bare beta with renormalized stiffness",
+      "identifying autocorrelation with semantic or protected memory",
+      "unbounded capacity in a fixed finite substrate",
+      "claiming that NPD, effective rank, or protected rank increased"
+    ]
+  },
+  "physical_object": {
+    "model": "finite periodic square-lattice cosine XY model",
+    "dynamics": "overdamped Langevin Euler-Maruyama",
+    "noise_D": 1.0,
+    "bare_coupling_relation": "K = beta because D = 1",
+    "renormalized_stiffness_symbol": "g = beta * Upsilon_tilde = Upsilon / D",
+    "universal_comparison_value": 0.6366197723675814,
+    "comparison_value_role": "adjudication only; never a fit target, prior, bound, or beta value"
+  },
+  "fresh_cohort": {
+    "sizes_L": [32, 48, 64, 96, 128],
+    "betas": [0.8, 0.95, 1.05, 1.1, 1.12, 1.14, 1.18, 1.3, 1.6],
+    "seeds": [271, 277, 281, 283],
+    "excluded_prior_seeds": [101, 102, 103, 104],
+    "ordered_and_disordered_initializations": true,
+    "initialization_pairing": "each seed deterministically generates both starts; both trajectories must pass individual stationarity and endpoint-agreement gates, then their admitted samples are pooled within seed and the seed pair is the bootstrap unit",
+    "dt": 0.02,
+    "anneal_steps": 30000,
+    "burn_steps_by_L": {
+      "32": 80000,
+      "48": 120000,
+      "64": 180000,
+      "96": 300000,
+      "128": 480000
+    },
+    "production_samples": 12000,
+    "sample_stride": 10
+  },
+  "same_chain_contract": {
+    "required": true,
+    "unit": "one admitted trajectory identified by model, L, beta, seed, and initialization; the ordered/disordered pair is the resampling unit",
+    "observables_from_identical_admitted_samples": [
+      "G_L(r)",
+      "C_L(t)",
+      "tau_q(L)",
+      "helicity",
+      "energy",
+      "vortex_density",
+      "global_order_r"
+    ],
+    "coupled_censoring": true,
+    "rule": "if a chain is censored, all of its spatial, temporal, relaxation, helicity, and diagnostic observations are censored together"
+  },
+  "spatial_channel": {
+    "observable": "G_L(r) = mean over production origins, sites, and both axes of cos(theta_x - theta_(x+r))",
+    "distance": "torus chord d_L(r) = (L/pi) * sin(pi*r/L)",
+    "fit_window": {
+      "r_min": 2,
+      "r_max": "floor(L/4)",
+      "minimum_positive_points": 7
+    },
+    "power_model": "A_s * d_L(r)^(-eta)",
+    "exponential_model": "A_e * exp(-d_L(r)/xi)",
+    "all_amplitudes_free": true,
+    "classification": {
+      "criterion": "power AICc beats exponential AICc by at least 6 and eta 95% bootstrap CI lies inside [0.02, 0.50]",
+      "delta_aicc_min": 6.0,
+      "eta_bounds": [0.02, 0.5],
+      "seed_bootstrap_replicates": 1000
+    }
+  },
+  "temporal_channel": {
+    "observable": "C_L(t) = mean over sites and time origins of cos((theta_i(s+t)-phi(s+t))-(theta_i(s)-phi(s))), with phi the instantaneous circular mean",
+    "estimator": "unbiased lag normalization; no padding zeros and no replacement of absent crossings by the record cap",
+    "lag_window": {
+      "lag_min_samples": 2,
+      "lag_max_fraction_of_record": 0.25,
+      "minimum_time_origins": 500
+    },
+    "power_model": "A_t * (1+t/t0)^(-alpha), with A_t and t0 free",
+    "exponential_model": "B_t * exp(-t/tau), with B_t and tau free",
+    "classification": {
+      "criterion": "power AICc beats exponential AICc by at least 6 and alpha 95% bootstrap CI lies inside [0.01, 1.25]",
+      "delta_aicc_min": 6.0,
+      "alpha_bounds": [0.01, 1.25],
+      "seed_bootstrap_replicates": 1000
+    },
+    "bidirectional_calibration": {
+      "required_before_unblinding": true,
+      "planted_power_alphas": [0.04, 0.25, 0.75, 1.2],
+      "planted_exponential_taus": [8, 32, 128],
+      "absolute_exponent_error_max": 0.05,
+      "correct_family_rate_min": 0.9,
+      "time_shuffle_false_power_rate_max": 0.1
+    }
+  },
+  "relaxation_channel": {
+    "crossing_levels_q": [0.8, 0.6, 0.36787944117144233],
+    "crossing_definition": "first bracketing interval in which C_L(t) crosses q*C_L(0)",
+    "absent_crossing": "right-censored at the maximum admitted lag",
+    "forbid_cap_imputation": true,
+    "z_model": "tau_q(L) = a_q * L^z with one shared z and free a_q",
+    "fit": "interval/right-censored likelihood with seed bootstrap",
+    "minimum_sizes_for_z": 3,
+    "preferred_sizes_for_z": 4,
+    "z_bounds": [0.25, 6.0],
+    "level_agreement": "all resolved q-specific z estimates differ from the shared estimate by at most max(0.35, 2*SE_q)",
+    "censor_token": "Z-CENSORED"
+  },
+  "dynamic_scaling_test": {
+    "relation": "alpha = eta / z",
+    "status": "tested premise; never imposed during any fit",
+    "pass_rule": "abs(alpha - eta/z) <= max(0.05, 2*sqrt(SE_alpha^2 + (SE_eta/z)^2 + (eta*SE_z/z^2)^2))",
+    "same_beta_required": true,
+    "beta_colocation_tolerance": 0.04
+  },
+  "helicity_channel": {
+    "observable": "g(L,beta) = beta * Upsilon_tilde from the same admitted production samples",
+    "primary_free_amplitude_surface": "g(L,beta) = Acrit*(1 + 1/(2*(log(L)+C))) + S*(beta-beta_c) + Q*(beta-beta_c)^2",
+    "free_parameters": [
+      "Acrit",
+      "C",
+      "S",
+      "Q",
+      "beta_c"
+    ],
+    "fit_bounds": {
+      "Acrit": [0.35, 0.95],
+      "C": [-0.5, 60.0],
+      "S": [0.0, 4.0],
+      "Q": [-6.0, 6.0],
+      "beta_c": [1.04, 1.2]
+    },
+    "comparison_to_two_over_pi": "only after fitting: the 95% seed-bootstrap CI for free Acrit is compared with 0.6366197723675814",
+    "bootstrap_replicates": 1000,
+    "minimum_sizes": 4,
+    "maximum_ci_width_for_resolution": 0.22,
+    "anti_smuggling_synthetic_amplitudes": [0.5, 0.6366197723675814, 0.8]
+  },
+  "stationarity_and_censoring": {
+    "blocks_per_chain": 4,
+    "diagnostics": [
+      "energy",
+      "vortex_density",
+      "helicity",
+      "global_order_r"
+    ],
+    "split_half_standardized_difference_max": 0.25,
+    "absolute_drift_over_record_in_sd_max": 0.1,
+    "rank_normalized_rhat_max": 1.05,
+    "bulk_ess_min": 400,
+    "minimum_admitted_seeds_per_cell": 3,
+    "initialization_pair_standardized_difference_max": 0.25,
+    "cell_rule": "fewer than 3 admitted seeds makes the entire L,beta cell censored",
+    "beta_rule": "fewer than 4 uncensored sizes makes that beta unresolved for joint finite-size adjudication",
+    "global_rule": "failure of calibration, same-chain identity, or coupled censoring emits INVALID; stationarity failures censor rather than count as short memory"
+  },
+  "off_critical_controls": {
+    "hot_betas": [0.8, 0.95],
+    "hot_prediction": "spatial and temporal exponential models should dominate and integrated horizons should saturate with L",
+    "cold_betas": [1.3, 1.6],
+    "cold_prediction": "spatial power behavior may persist throughout the QLRO phase; cold cells are not treated as a transition-specific negative control",
+    "negative_instrument_controls": [
+      "time-origin block shuffle for C_L(t)",
+      "site permutation for G_L(r)",
+      "planted exponential synthetic chains"
+    ],
+    "control_outcomes_are_reported_not_relabelled": true
+  },
+  "secondary_only": {
+    "optional_observables": [
+      "NPD",
+      "effective rank",
+      "protected rank",
+      "task-readout fidelity"
+    ],
+    "rule": "none enters the primary token; protected rank and task readability require independent operational protocols and may not be inferred from criticality"
+  },
+  "adjudication": {
+    "decision_order": [
+      "INVALID",
+      "Z-CENSORED",
+      "JOINT-CONFIRMED",
+      "SPATIAL-ONLY",
+      "TEMPORAL-ONLY",
+      "HELICITY-ONLY",
+      "NULL",
+      "PARTIAL"
+    ],
+    "definitions": {
+      "INVALID": "calibration, same-chain, coupled-censor, or global stationarity contract fails",
+      "Z-CENSORED": "spatial and temporal power channels colocate but fewer than 3 sizes supply non-cap-imputed relaxation information",
+      "JOINT-CONFIRMED": "valid; spatial and temporal power regimes colocate; z resolves; alpha versus eta/z passes; and the free-amplitude helicity edge colocates with Acrit CI containing two over pi",
+      "SPATIAL-ONLY": "valid; spatial power passes while temporal power and free-amplitude helicity do not",
+      "TEMPORAL-ONLY": "valid; temporal power passes while spatial power and free-amplitude helicity do not",
+      "HELICITY-ONLY": "valid; the helicity edge resolves while spatial and temporal power channels do not",
+      "NULL": "valid; none of the three primary channels passes",
+      "PARTIAL": "valid residual case, including two channels without the third, non-colocation, failed dynamic-scaling relation, or resolved free amplitude excluding two over pi"
+    },
+    "tokens_mutually_exclusive_by_priority": true,
+    "no_posthoc_threshold_changes": true
+  },
+  "planned_outputs": [
+    "raw per-chain append-only samples or cryptographic chunk manifest",
+    "per-chain stationarity and censor receipts",
+    "same-chain identity receipt",
+    "spatial, temporal, z, dynamic-scaling, and helicity fit receipts",
+    "frozen primary token and all secondary diagnostics"
+  ]
+}
