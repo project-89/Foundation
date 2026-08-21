@@ -1,0 +1,163 @@
+{
+  "schema": "two-slot-delay-covariance-v4-prereg-draft-v1",
+  "status": "DRAFT_NO_EXECUTION_AUTHORITY",
+  "authority": {
+    "execution_authorized": false,
+    "credit": false,
+    "required_successor": "distinct governed WorkSpec, reviewed frozen implementation, execution lease, Candidate, independent results Review, and Decision"
+  },
+  "lineage": {
+    "backlog_proposal": "RSCH-d52f196559117e4cef6f",
+    "original_parent_repository": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice",
+    "original_pilot_commits": [
+      "a83bbee085ef683a1cd28044f3ea43159de1feef",
+      "bbcdab4baffac40423d07485bbbc4b3a8912c9ed"
+    ],
+    "invalid_v3_candidate": "66e22fa7",
+    "invalid_v3_status": "INVALID-WRITE",
+    "invalid_v3_scar": {
+      "scramble_required_writes_per_unit": 24,
+      "scramble_observed_writes_per_unit": [23, 23, 24, 24, 23, 24, 24, 24, 23, 23],
+      "simultaneous_swap_hebb_mean_fidelity": 1.0,
+      "simultaneous_swap_ep_mean_fidelity": 0.93,
+      "interpretation": "simultaneous train-and-read slot exchange was covariance, not a destructive null"
+    }
+  },
+  "freshness": {
+    "namespace": "two-slot-delay-covariance-v4-20260820-frozen",
+    "unit_ids": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023],
+    "seed_formula": "u63be(SHA256(UTF8(namespace+'\\0unit='+unit+'\\0scope='+scope+'\\0arm='+arm_or_NONE+'\\0role='+role+'\\0counter='+counter))[0:8])",
+    "excluded_literal_seeds": [7, 17, 27],
+    "excluded_namespaces": [
+      "coherence-lattice-fable-successor-confirm-v3",
+      "fable-n2-noise-v1"
+    ],
+    "selection_rule": "No generated seed may be scored, previewed, rejected, or replaced before the one-shot Candidate. Preflight may verify derivation, uniqueness, and noncollision only.",
+    "logical_streams": {
+      "shared": ["code_offset", "teacher_initial", "evaluation_initial", "query_initial", "query_noise"],
+      "per_arm": ["training_relax", "ep_free_relax", "ep_minus_relax", "ep_plus_relax"],
+      "per_comparison": ["unit_bootstrap"]
+    },
+    "stream_counter_counts": {
+      "shared": {"code_offset": 10, "teacher_initial": 1, "evaluation_initial": 1, "query_initial": 50, "query_noise": 50},
+      "per_arm": {"training_relax": 40, "ep_free_relax": 40, "ep_minus_relax": 40, "ep_plus_relax": 40},
+      "per_comparison": {"unit_bootstrap": 1}
+    }
+  },
+  "state_space": {
+    "labels_in_order": [-2, -1, 0, 1, 2],
+    "forward_map": {"-2": -1, "-1": 0, "0": 1, "1": 2, "2": -2},
+    "reverse_map": {"-2": 2, "-1": -2, "0": -1, "1": 0, "2": 1},
+    "chance_fidelity": 0.2,
+    "teacher_lattice": {
+      "nodes": 10,
+      "topology": "reciprocal nearest-neighbor ring",
+      "state_code": "theta_star(w)=2*pi*w*arange(10)/10",
+      "transition_delay": "exactly one teacher transition",
+      "teacher_validation": "decoded post-release label must equal the commanded successor and differ from the previous label; otherwise the opportunity records no write and the arm is INVALID-WRITE"
+    },
+    "student_lattice": {
+      "previous_slot_nodes": 16,
+      "live_slot_nodes": 16,
+      "total_nodes": 32,
+      "coupling": "one reciprocal 32x32 real matrix",
+      "codes": "five frozen phase codes per slot, with offsets derived only from the fresh shared streams"
+    }
+  },
+  "ports": {
+    "normal_train": "clamp previous label b_t into typed P slot; clamp/nudge live label b_(t+1) into typed L slot",
+    "normal_read": "clamp current label b_t into typed P slot; read only typed L slot",
+    "simultaneous_covariance": "exchange P/L coordinates during training AND exchange clamp/read ports during evaluation; canonically unpermute outputs before comparison",
+    "train_only_swap": "exchange P/L coordinates during training; retain normal P-clamp/L-read evaluation",
+    "read_only_swap": "retain normal training; evaluate by L-clamp/P-read",
+    "fixed_delay_rule": "No arm may infer, relabel, optimize, or dynamically select port identity. P always denotes the previous-register role and L the live-register role except in the three named intervention arms."
+  },
+  "learning": {
+    "passes_per_edge": 8,
+    "expected_writes_per_trained_arm_unit": 40,
+    "hebb": "bounded reciprocal cross-slot association update",
+    "centered_ep": {
+      "convention": "(observable_minus-observable_plus)/(2*nudge)",
+      "claim": "EP-shaped finite-nudge device update, not certified equality to the protected ridge gain",
+      "required_telemetry": ["free", "minus", "plus", "settle", "calibration", "observation", "projection", "device_write", "alignment_residual"]
+    },
+    "reciprocity_construction": "Compute each unordered pair update once and mirror it to both K[i,j] and K[j,i]. Post-hoc symmetrization of independently computed directed entries is forbidden.",
+    "reciprocity_gate": "After initialization and every accepted write: array_equal(K,K.T), diagonal exactly zero, finite entries, and cross-block K_PL=array_transpose(K_LP). Any failure is INVALID-RECIPROCITY before scoring."
+  },
+  "write_ledger": {
+    "write_id": "unit/arm/pass/source_label",
+    "expected_set": "Cartesian product of unit, trained arm, pass 0..7, and source label in [-2,-1,0,1,2]",
+    "required_per_event": ["write_id", "previous_label", "live_label", "teacher_valid", "K_before_sha256", "delta_sha256", "K_after_sha256", "reciprocity_exact", "write_applied"],
+    "acceptance": "For every ordinary trained arm/unit, observed write IDs equal the expected set exactly: no missing, duplicate, extra, retried, or replacement write; all hashes form one continuous chain.",
+    "failed_teacher_transition": "log opportunity with write_applied=false; do not retry; ordinary trained arm becomes INVALID-WRITE",
+    "copied_or_read_intervention": "zero writes and an exact source-artifact SHA-256 lineage",
+    "incomplete_write_sentinel": "delete exactly the lexicographically last expected write from a disposable mutant; validator must emit INVALID-WRITE-SENTINEL and the mutant is forbidden from scientific comparisons"
+  },
+  "arms": [
+    {"id": "V4_H_FWD", "rule": "HEBB", "teach": "FWD", "train_ports": "NORMAL", "read_ports": "NORMAL", "role": "primary"},
+    {"id": "V4_E_FWD", "rule": "CENTERED_EP", "teach": "FWD", "train_ports": "NORMAL", "read_ports": "NORMAL", "role": "primary"},
+    {"id": "V4_H_REV", "rule": "HEBB", "teach": "REV", "train_ports": "NORMAL", "read_ports": "NORMAL", "role": "reverse_positive_control"},
+    {"id": "V4_E_REV", "rule": "CENTERED_EP", "teach": "REV", "train_ports": "NORMAL", "read_ports": "NORMAL", "role": "reverse_positive_control"},
+    {"id": "V4_H_SIMULTANEOUS", "rule": "HEBB", "teach": "FWD", "train_ports": "SWAPPED", "read_ports": "SWAPPED", "role": "covariance_preservation_control"},
+    {"id": "V4_E_SIMULTANEOUS", "rule": "CENTERED_EP", "teach": "FWD", "train_ports": "SWAPPED", "read_ports": "SWAPPED", "role": "covariance_preservation_control"},
+    {"id": "V4_H_TRAIN_ONLY", "rule": "HEBB", "teach": "FWD", "train_ports": "SWAPPED", "read_ports": "NORMAL", "role": "adjoint_destructive_control"},
+    {"id": "V4_E_TRAIN_ONLY", "rule": "CENTERED_EP", "teach": "FWD", "train_ports": "SWAPPED", "read_ports": "NORMAL", "role": "adjoint_destructive_control"},
+    {"id": "V4_H_READ_ONLY", "rule": "HEBB", "teach": "FWD", "train_ports": "NORMAL", "read_ports": "SWAPPED", "role": "adjoint_destructive_control"},
+    {"id": "V4_E_READ_ONLY", "rule": "CENTERED_EP", "teach": "FWD", "train_ports": "NORMAL", "read_ports": "SWAPPED", "role": "adjoint_destructive_control"},
+    {"id": "V4_H_LIVE_LIVE", "rule": "HEBB", "teach": "FWD", "train_ports": "LIVE_LIVE", "read_ports": "NORMAL", "role": "delay_role_control"},
+    {"id": "V4_E_LIVE_LIVE", "rule": "CENTERED_EP", "teach": "FWD", "train_ports": "LIVE_LIVE", "read_ports": "NORMAL", "role": "delay_role_control"},
+    {"id": "V4_H_TIME_SHUFFLE", "rule": "HEBB", "teach": "BALANCED_SHUFFLED_LIVE", "train_ports": "NORMAL", "read_ports": "NORMAL", "role": "temporal_pairing_control"},
+    {"id": "V4_E_TIME_SHUFFLE", "rule": "CENTERED_EP", "teach": "BALANCED_SHUFFLED_LIVE", "train_ports": "NORMAL", "read_ports": "NORMAL", "role": "temporal_pairing_control"},
+    {"id": "V4_H_CUE_PERM", "rule": "COPY_V4_H_FWD", "teach": "NONE", "train_ports": "NONE", "read_ports": "CUE_PERM_ONLY", "role": "address_control"},
+    {"id": "V4_E_CUE_PERM", "rule": "COPY_V4_E_FWD", "teach": "NONE", "train_ports": "NONE", "read_ports": "CUE_PERM_ONLY", "role": "address_control"},
+    {"id": "V4_NO_WRITE", "rule": "NONE", "teach": "NONE", "train_ports": "NONE", "read_ports": "NORMAL", "role": "learning_control"},
+    {"id": "V4_INCOMPLETE_WRITE_SENTINEL", "rule": "MUTANT_ONLY", "teach": "FWD", "train_ports": "NORMAL", "read_ports": "FORBIDDEN", "role": "validator_control"}
+  ],
+  "evaluation": {
+    "queries_per_unit_arm": 50,
+    "query_starts": "balanced ten queries from each of the five labels, permuted only by the fresh shared query stream",
+    "held_out": "all query initial phases, jitter, and teacher evaluation traces are disjoint from training streams",
+    "unit_of_inference": "unit_id; fifty queries are repeated observations and may not be pooled as 1200 independent trials",
+    "tie_or_unlabeled": "incorrect and retained",
+    "generalization_ceiling": "new starts and new physical/noise realizations on a five-state cycle; every logical edge was trained, so this is not unseen-edge, arbitrary-map, or autonomous sequence discovery"
+  },
+  "gates": {
+    "chance_reference": "exact five-label assignment chance 1/5; no threshold is selected from v3 scored fidelity",
+    "primary": "For each H/E forward arm: all 24 unit records valid; unit-level bootstrap 95% lower bound on mean fidelity exceeds 0.2; exact one-sided sign test of unit fidelity>0.2 survives Holm correction.",
+    "reverse_positive": "Each reverse arm passes the same chance gate against its declared reverse map.",
+    "simultaneous_covariance": "After canonical slot unpermutation, every query decoded label, tie flag, and commanded teacher label equals its paired normal arm; every canonicalized K hash and write-ledger logical record agrees, allowing only a separately derived floating-point trace tolerance for raw phase arrays.",
+    "one_sided_adjoint": "For each train-only and read-only arm, paired unit reverse-map fidelity exceeds forward-map fidelity with a Holm-corrected exact sign test and a unit-bootstrap 95% lower bound above zero; reverse-map fidelity also exceeds chance.",
+    "other_destructive": "Each live-live, time-shuffle, cue-permutation, and no-write comparison has a paired unit-bootstrap 95% lower bound for primary-minus-control fidelity above zero and a Holm-corrected exact sign test.",
+    "write_and_reciprocity": "All ordinary arms pass complete-write, continuous-hash-chain, exact reciprocity, finite-array, seed-replay, and environment gates before any scientific comparison.",
+    "sentinels": "The incomplete-write mutant must be rejected as INVALID-WRITE-SENTINEL and an asymmetric-entry mutant must be rejected as INVALID-RECIPROCITY. Failure to reject either makes the Candidate INVALID-VALIDATOR."
+  },
+  "comparison_ids": [
+    "PRIMARY_H_VS_CHANCE",
+    "PRIMARY_E_VS_CHANCE",
+    "REVERSE_H_VS_CHANCE",
+    "REVERSE_E_VS_CHANCE",
+    "TRAIN_ONLY_H_REVERSE_VS_FORWARD",
+    "TRAIN_ONLY_E_REVERSE_VS_FORWARD",
+    "READ_ONLY_H_REVERSE_VS_FORWARD",
+    "READ_ONLY_E_REVERSE_VS_FORWARD",
+    "H_FWD_VS_LIVE_LIVE",
+    "E_FWD_VS_LIVE_LIVE",
+    "H_FWD_VS_TIME_SHUFFLE",
+    "E_FWD_VS_TIME_SHUFFLE",
+    "H_FWD_VS_CUE_PERM",
+    "E_FWD_VS_CUE_PERM",
+    "H_FWD_VS_NO_WRITE",
+    "E_FWD_VS_NO_WRITE"
+  ],
+  "status_priority": [
+    "INVALID-ENVIRONMENT",
+    "INVALID-SEED",
+    "INVALID-EXECUTION",
+    "INVALID-WRITE",
+    "INVALID-RECIPROCITY",
+    "INVALID-VALIDATOR",
+    "NEGATIVE",
+    "SUPPORTED-TOY"
+  ],
+  "claim_ceiling": "At most: a reciprocal two-slot toy learns a supplied one-step association on a five-state teacher lattice, with order carried by frozen previous/live ports, and the prescribed interventions behave as conjugacy or adjoint controls. No unseen-edge generalization, causal delay acquisition, EP-to-ridge equality, asymmetric current learning, N2 revival, hardware, Nursery, Living Mind, capability, or rung credit."
+}
