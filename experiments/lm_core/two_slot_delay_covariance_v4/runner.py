@@ -28,12 +28,14 @@ from common import (
     f64le_bytes,
     jcs_bytes,
     jcs_sha256,
+    parse_f64le,
     publish_no_replace,
     require,
     sha256_bytes,
     utc_now_text,
     validate_authorization,
     validate_static_contract,
+    verify_blob,
 )
 from model import (
     CUE_PERM,
@@ -54,6 +56,7 @@ from model import (
     hebb_update,
     live_loss,
     slot_swap_matrix,
+    slot_swap_unordered_observables,
     slot_swap_vector,
     student_langevin,
     teacher_transition,
@@ -139,6 +142,89 @@ def preload_unit_shared(unit: int, bank: ScientificSeedBank) -> dict[str, list[A
 
 def store_array(store: AppendOnlyStore, array: Any, kind: str) -> dict[str, Any]:
     return store.put_f64(array, kind=kind)
+
+
+def load_f64_artifact(root: Path, descriptor: Mapping[str, Any]) -> Any:
+    import numpy as np
+
+    payload = verify_blob(root, descriptor)
+    shape, raw = parse_f64le(payload)
+    return np.frombuffer(raw, dtype="<f8").reshape(shape).copy()
+
+
+def _swap_flat_steps(array: Any) -> Any:
+    import numpy as np
+
+    value = np.asarray(array, dtype=np.float64)
+    require(value.ndim == 1 and value.size % 32 == 0, "flattened phase/noise bank is not divisible into 32-vectors")
+    return slot_swap_vector(value.reshape((-1, 32))).reshape(value.shape)
+
+
+def materialize_physical_stage_artifacts(
+    store: AppendOnlyStore,
+    artifacts: Mapping[str, Mapping[str, Any]],
+    *,
+    physical_swap: bool,
+) -> dict[str, dict[str, Any]]:
+    """Retain raw physical arrays while preserving canonical logical artifacts."""
+
+    if not physical_swap:
+        return {name: dict(descriptor) for name, descriptor in artifacts.items()}
+    matrix_names = {
+        "delta",
+        "measured_contrast",
+        "implemented_direction",
+        "nominal_ep_write",
+        "physical_after",
+    }
+    vector_names = {
+        "training_initial",
+        "terminal",
+        "free_start",
+        "free_terminal",
+        "minus_start",
+        "plus_start",
+        "minus_terminal",
+        "plus_terminal",
+    }
+    sample_names = {"free_samples", "minus_samples", "plus_samples"}
+    flattened_names = {"noise", "free_noise", "signed_noise"}
+    observable_names = {"free_observables", "minus_observables", "plus_observables"}
+    physical: dict[str, dict[str, Any]] = {}
+    for name, descriptor in artifacts.items():
+        value = load_f64_artifact(store.root, descriptor)
+        if name in matrix_names:
+            transformed = slot_swap_matrix(value)
+        elif name in vector_names or name in sample_names:
+            transformed = slot_swap_vector(value)
+        elif name in flattened_names:
+            transformed = _swap_flat_steps(value)
+        elif name in observable_names:
+            transformed = slot_swap_unordered_observables(value)
+        else:
+            # Port-local target codes and scalar loss arrays retain their value;
+            # their physical slot is stated by the surrounding swapped arm.
+            transformed = value
+        physical[name] = store_array(store, transformed, f"physical-swapped-{name}")
+    return physical
+
+
+def simultaneous_query_records(
+    base_records: list[dict[str, Any]],
+    store: AppendOnlyStore,
+) -> list[dict[str, Any]]:
+    """Materialize Pi(base) raw query arrays without a second RNG or solver."""
+
+    records = copy.deepcopy(base_records)
+    for record in records:
+        artifacts = record["artifacts"]
+        for stem in ("student_initial", "student_noise", "student_terminal"):
+            canonical = artifacts[f"{stem}_canonical"]
+            value = load_f64_artifact(store.root, canonical)
+            transformed = _swap_flat_steps(value) if stem == "student_noise" else slot_swap_vector(value)
+            artifacts[f"{stem}_raw"] = store_array(store, transformed, f"simultaneous-{stem}-raw")
+        artifacts["physical_coordinate_map"] = "Pi(P,L)=(L,P); canonical descriptors are Pi^-1(raw)"
+    return records
 
 
 def _ep_telemetry(
@@ -556,7 +642,20 @@ def materialize_training(
                 "K_after_canonical_sha256": event["K_after_canonical_sha256"],
             }
         )
-        raw_phase_artifacts.append({"ordinal": ordinal, **descriptors, "scientific_stage_artifacts": step.stage_artifacts, "telemetry": step.telemetry_blob})
+        raw_phase_artifacts.append(
+            {
+                "ordinal": ordinal,
+                **descriptors,
+                "canonical_stage_artifacts": step.stage_artifacts,
+                "physical_stage_artifacts": materialize_physical_stage_artifacts(
+                    store,
+                    step.stage_artifacts,
+                    physical_swap=physical_swap,
+                ),
+                "physical_swap": physical_swap,
+                "telemetry": step.telemetry_blob,
+            }
+        )
     final_raw = slot_swap_matrix(computation.final_canonical) if physical_swap else computation.final_canonical
     artifact = {
         "physical_matrix": store_array(store, final_raw, "learned-matrix-physical"),
@@ -617,10 +716,17 @@ def evaluate_arm(
         r_correct = bool(delivered and teacher["decoded"] == REVERSE[source])
         forward_correct += int(f_correct)
         reverse_correct += int(r_correct)
+        terminal_artifact = store_array(store, terminal, "query-student-terminal")
         artifacts = {
-            "student_terminal": store_array(store, terminal, "query-student-terminal"),
+            "student_initial_canonical": initial_row.blob,
+            "student_initial_raw": initial_row.blob,
+            "student_noise_canonical": noise_row.blob,
+            "student_noise_raw": noise_row.blob,
+            "student_terminal_canonical": terminal_artifact,
+            "student_terminal_raw": terminal_artifact,
             "teacher_before": store_array(store, teacher["before"], "query-teacher-before"),
             "teacher_after": store_array(store, teacher["after"], "query-teacher-after"),
+            "physical_coordinate_map": "identity",
         }
         records.append(
             {
@@ -743,7 +849,7 @@ def execute_scientific(
             if arm_id in {"V4_H_SIMULTANEOUS", "V4_E_SIMULTANEOUS"}:
                 base_id = "V4_H_FWD" if arm_id.startswith("V4_H") else "V4_E_FWD"
                 base_records, forward_fidelity, reverse_fidelity = query_cache[base_id]
-                queries = copy.deepcopy(base_records)
+                queries = simultaneous_query_records(base_records, store)
                 execution_mode = "exact_slot_permutation_of_covariance_base"
             else:
                 artifact = materialized[arm_id]["artifact"]
@@ -768,10 +874,22 @@ def execute_scientific(
                         "tie": record["tie"],
                         "teacher_decoded": record["teacher_decoded"],
                         "delivered": record["delivered"],
+                        "rng_manifest_row_ids": record["rng_manifest_row_ids"],
+                        "student_initial_canonical_sha256": record["artifacts"]["student_initial_canonical"]["sha256"],
+                        "student_noise_canonical_sha256": record["artifacts"]["student_noise_canonical"]["sha256"],
+                        "student_terminal_canonical_sha256": record["artifacts"]["student_terminal_canonical"]["sha256"],
+                        "teacher_command": record["teacher_command"],
                     }
                     for record in queries
                 ],
             }
+            training_global_swap = arms[arm_id]["train_ports"] == "SWAPPED"
+            evaluation_global_swap = arm_id in {"V4_H_SIMULTANEOUS", "V4_E_SIMULTANEOUS"}
+            swapped_codes_blob = (
+                store_array(store, codes[::-1].copy(), "unit-codebook-physical-swapped")
+                if training_global_swap or evaluation_global_swap
+                else codes_blob
+            )
             body = {
                 "kind": "unit-arm",
                 "unit_id": unit,
@@ -779,7 +897,13 @@ def execute_scientific(
                 "rule": arms[arm_id]["rule"],
                 "role": arms[arm_id]["role"],
                 "execution_mode": execution_mode,
-                "codebook": codes_blob,
+                "codebook": {
+                    "canonical": codes_blob,
+                    "training_raw": swapped_codes_blob if training_global_swap else codes_blob,
+                    "evaluation_raw": swapped_codes_blob if evaluation_global_swap else codes_blob,
+                    "training_global_swap": training_global_swap,
+                    "evaluation_global_swap": evaluation_global_swap,
+                },
                 "artifact": materialized[arm_id]["artifact"],
                 "training_ledger": materialized[arm_id]["ledger"],
                 "training_raw_artifacts": materialized[arm_id]["trace"].get("raw_stage_artifacts", []),
@@ -788,21 +912,42 @@ def execute_scientific(
                 "reverse_fidelity": reverse_fidelity,
                 "adjoint_witness": witness,
                 "canonical_complete_trace_sha256": jcs_sha256(canonical_trace),
+                "canonical_complete_trace": canonical_trace,
                 "claim_ceiling": "finite_five_label_toy_only_no_credit",
             }
             reference = store.append_chunk(body)
             unit_chunk_refs.append({"unit_id": unit, "arm_id": arm_id, **reference})
+    # Bootstrap streams are frozen scientific rows too.  Materialize every one
+    # exactly once after all unit trajectories are sealed; the independent
+    # validator alone interprets these arrays as resample indices.
+    bootstrap_rows: list[dict[str, Any]] = []
+    for comparison_id in freeze["statistics"]["bootstrap_comparison_ids"]:
+        draw = bank.draw(
+            seed_row_id("ALL", "COMPARISON", comparison_id, "unit_bootstrap", 0)
+        )
+        bootstrap_rows.append(
+            {
+                "comparison_id": comparison_id,
+                "row_id": draw.row_id,
+                "array": draw.blob,
+                "state_before_sha256": draw.state_before_sha256,
+                "state_after_sha256": draw.state_after_sha256,
+            }
+        )
     bank.assert_complete()
     seed_refs: list[dict[str, Any]] = []
     for batch in bank.consumption_chunks():
         seed_refs.append(store.append_chunk({"kind": "seed-consumption", "receipts": batch}))
+    sealed_chunk_index = store.seal_index()
     raw_index = {
         "schema": "two-slot-delay-covariance-v4-raw-index-v1",
         "authorization_sha256": authorization.sha256,
         "unit_arm_chunks": unit_chunk_refs,
         "seed_consumption_chunks": seed_refs,
+        "bootstrap_rows": bootstrap_rows,
         "chunk_count": store.sequence,
         "final_chunk_index_sha256": store.previous_index_sha256,
+        "sealed_chunk_index": sealed_chunk_index,
         "seed_rows_consumed": len(bank.consumed),
         "seed_manifest_sha256": static["manifest_sha256"],
         "credit": False,

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "two-slot-delay-covariance-v4-execution-authorization-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "execution_authorized",
+    "scientific_seed_use_authorized",
+    "credit",
+    "one_shot",
+    "authorization_id",
+    "work_id",
+    "work_spec_sha256",
+    "decision_sha256",
+    "decision_path",
+    "required_claim_id",
+    "lease",
+    "bindings",
+    "environment",
+    "claim_ceiling",
+    "receipt_sha256"
+  ],
+  "properties": {
+    "schema": {"const": "two-slot-delay-covariance-v4-execution-authorization-v1"},
+    "execution_authorized": {"const": true},
+    "scientific_seed_use_authorized": {"const": true},
+    "credit": {"const": false},
+    "one_shot": {"const": true},
+    "authorization_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "work_id": {"type": "string", "pattern": "^lmw2-[0-9a-f]{32}$"},
+    "work_spec_sha256": {"$ref": "#/$defs/sha256"},
+    "decision_sha256": {"$ref": "#/$defs/sha256"},
+    "decision_path": {"type": "string", "minLength": 1},
+    "required_claim_id": {"const": "two-slot-delay-covariance-v4-scientific-execution-authority-v1"},
+    "lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lease_id", "not_before_utc", "expires_at_utc", "output_directory", "lease_claim_path"],
+      "properties": {
+        "lease_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+        "not_before_utc": {"type": "string", "format": "date-time"},
+        "expires_at_utc": {"type": "string", "format": "date-time"},
+        "output_directory": {"type": "string", "minLength": 1},
+        "lease_claim_path": {"type": "string", "minLength": 1}
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "freeze_path",
+        "freeze_sha256",
+        "seed_manifest_path",
+        "seed_manifest_sha256",
+        "seed_manifest_rows",
+        "seed_namespace",
+        "unit_ids",
+        "implementation_sha256_by_path",
+        "lock_path",
+        "lock_sha256",
+        "raw_phase_tolerance",
+        "max_output_bytes"
+      ],
+      "properties": {
+        "freeze_path": {"type": "string", "minLength": 1},
+        "freeze_sha256": {"$ref": "#/$defs/sha256"},
+        "seed_manifest_path": {"type": "string", "minLength": 1},
+        "seed_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "seed_manifest_rows": {"const": 28824},
+        "seed_namespace": {"const": "two-slot-delay-covariance-v4-20260820-frozen-v2"},
+        "unit_ids": {
+          "type": "array",
+          "minItems": 24,
+          "maxItems": 24,
+          "uniqueItems": true,
+          "items": {"type": "integer", "minimum": 1000, "maximum": 1023}
+        },
+        "implementation_sha256_by_path": {
+          "type": "object",
+          "minProperties": 6,
+          "additionalProperties": {"$ref": "#/$defs/sha256"}
+        },
+        "lock_path": {"type": "string", "minLength": 1},
+        "lock_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_phase_tolerance": {"type": "number", "minimum": 0.0, "maximum": 1e-12},
+        "max_output_bytes": {"const": 16000000000}
+      }
+    },
+    "environment": {
+      "const": {
+        "python_implementation": "CPython",
+        "python_version": "3.12.11",
+        "numpy_version": "2.2.6",
+        "float_model": "IEEE-754 binary64",
+        "rng": "numpy.random.Generator(PCG64)",
+        "thread_count": 1,
+        "blas_threads": 1
+      }
+    },
+    "claim_ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maximum", "forbidden"],
+      "properties": {
+        "maximum": {"const": "One governed execution of the frozen finite five-label reciprocal two-slot toy."},
+        "forbidden": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "receipt_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

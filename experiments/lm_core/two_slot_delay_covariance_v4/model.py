@@ -16,15 +16,16 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from common import (
-    ARRAY_MAGIC,
     AppendOnlyStore,
     Authorization,
+    I64_ARRAY_MAGIC,
     MANIFEST_PATH,
     V4Error,
     f64le_bytes,
     jcs_bytes,
     jcs_sha256,
     parse_json_bytes,
+    pcg64_state_sha256,
     require,
     sha256_bytes,
 )
@@ -85,7 +86,7 @@ def _i64le_bytes(array: Any) -> bytes:
 
     value = np.asarray(array, dtype="<i8", order="C")
     require(value.flags.c_contiguous, "integer array is not C-contiguous")
-    header = bytearray(b"I64LEv1\0")
+    header = bytearray(I64_ARRAY_MAGIC)
     header.extend(struct.pack(">Q", value.ndim))
     for dimension in value.shape:
         header.extend(struct.pack(">Q", dimension))
@@ -153,7 +154,7 @@ class ScientificSeedBank:
         import numpy as np
 
         generator = np.random.Generator(np.random.PCG64(row["u63"]))
-        before = sha256_bytes(jcs_bytes(generator.bit_generator.state))
+        before = pcg64_state_sha256(generator.bit_generator.state)
         count = row["draw_count"]
         distribution = row["draw_distribution"]
         if distribution == "uniform_float64_[0,2pi)":
@@ -173,7 +174,7 @@ class ScientificSeedBank:
             kind = "seed-i64-bootstrap"
         else:
             raise V4Error(f"unsupported frozen draw distribution: {distribution}")
-        after = sha256_bytes(jcs_bytes(generator.bit_generator.state))
+        after = pcg64_state_sha256(generator.bit_generator.state)
         blob = self.store.put_blob(payload, kind=kind)
         receipt = {
             "row_id": row_id,
@@ -219,7 +220,7 @@ class SyntheticSeedBank:
         import numpy as np
 
         generator = np.random.Generator(np.random.PCG64(seed))
-        before = sha256_bytes(jcs_bytes(generator.bit_generator.state))
+        before = pcg64_state_sha256(generator.bit_generator.state)
         if distribution == "normal":
             array = generator.standard_normal(count, dtype=np.float64)
             blob = self.store.put_blob(f64le_bytes(array), kind="synthetic-f64-normal")
@@ -231,7 +232,7 @@ class SyntheticSeedBank:
             blob = self.store.put_blob(_i64le_bytes(array), kind="synthetic-i64")
         else:
             raise V4Error("unknown synthetic distribution")
-        after = sha256_bytes(jcs_bytes(generator.bit_generator.state))
+        after = pcg64_state_sha256(generator.bit_generator.state)
         return SeedDraw(row_id, array, blob, before, after)
 
 
@@ -450,6 +451,23 @@ def symmetric_from_unordered(values: Any) -> Any:
             matrix[right, left] = flat[cursor]
             cursor += 1
     return matrix
+
+
+def slot_swap_unordered_observables(values: Any) -> Any:
+    """Express canonical unordered-pair observations in swapped physical indices."""
+
+    import numpy as np
+
+    rows = np.asarray(values, dtype=np.float64)
+    require(rows.ndim == 2 and rows.shape[1] == 496, "observable bank must have shape (samples,496)")
+    pairs = [(left, right) for left in range(32) for right in range(left + 1, 32)]
+    pair_index = {pair: index for index, pair in enumerate(pairs)}
+    permutation = []
+    for physical_left, physical_right in pairs:
+        logical_left = SWAP[physical_left]
+        logical_right = SWAP[physical_right]
+        permutation.append(pair_index[tuple(sorted((logical_left, logical_right)))])
+    return rows[:, np.asarray(permutation)]
 
 
 def hebb_update(coupling: Any, terminal: Any, freeze: Mapping[str, Any]) -> tuple[Any, Any]:

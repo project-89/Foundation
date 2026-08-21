@@ -17,6 +17,7 @@ import os
 import re
 import stat
 import struct
+import subprocess
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -31,7 +32,9 @@ MANIFEST_PATH = ROOT / "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_20
 CHECKER_PATH = HERE / "check_freeze.py"
 RUNNER_PATH = HERE / "runner.py"
 VALIDATOR_PATH = HERE / "validate_results.py"
+MODEL_PATH = HERE / "model.py"
 LOCK_PATH = HERE / "requirements-science.lock"
+AUTH_SCHEMA_PATH = HERE / "execution_authorization.schema.json"
 
 AUTH_SCHEMA = "two-slot-delay-covariance-v4-execution-authorization-v1"
 AUTH_CLAIM_ID = "two-slot-delay-covariance-v4-scientific-execution-authority-v1"
@@ -45,6 +48,7 @@ HEX64 = re.compile(r"[0-9a-f]{64}")
 WORK_ID = re.compile(r"lmw2-[0-9a-f]{32}")
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
 ARRAY_MAGIC = b"F64LEv1\0"
+I64_ARRAY_MAGIC = b"I64LEv1\0"
 LEDGER_GENESIS_SHA256 = "84b4a8371e4f08eb8a7f21c3a1dd38dae9bad0c87dae2927405e0af1bc0784ab"
 INDEX_GENESIS_SHA256 = hashlib.sha256(b"two-slot-delay-covariance-v4-chunk-index-v1\0").hexdigest()
 EXPECTED_ENVIRONMENT = {
@@ -216,6 +220,35 @@ def jcs_sha256(value: Any) -> str:
     return sha256_bytes(jcs_bytes(value))
 
 
+def pcg64_state_sha256(value: Mapping[str, Any]) -> str:
+    """Hash a PCG64 state without smuggling 128-bit integers into JSON.
+
+    RFC 8785 numbers are IEEE-754 values and therefore cannot losslessly carry
+    PCG64's 128-bit state and increment.  The successor runner freezes those two
+    words as zero-padded 32-nybble lowercase hexadecimal strings before JCS.
+    """
+
+    _exact_keys(value, {"bit_generator", "state", "has_uint32", "uinteger"}, "PCG64 state")
+    require(value["bit_generator"] == "PCG64", "wrong bit-generator state")
+    inner = value["state"]
+    require(isinstance(inner, dict), "PCG64 inner state is not an object")
+    _exact_keys(inner, {"state", "inc"}, "PCG64 inner state")
+    state_word = inner["state"]
+    increment = inner["inc"]
+    require(type(state_word) is int and 0 <= state_word < 2**128, "PCG64 state word is outside u128")
+    require(type(increment) is int and 0 <= increment < 2**128, "PCG64 increment is outside u128")
+    require(type(value["has_uint32"]) is int and value["has_uint32"] in {0, 1}, "PCG64 has_uint32 invalid")
+    require(type(value["uinteger"]) is int and 0 <= value["uinteger"] < 2**32, "PCG64 uinteger invalid")
+    normalized = {
+        "bit_generator": "PCG64",
+        "state_u128_hex": f"{state_word:032x}",
+        "increment_u128_hex": f"{increment:032x}",
+        "has_uint32": value["has_uint32"],
+        "uinteger": value["uinteger"],
+    }
+    return jcs_sha256(normalized)
+
+
 def f64le_bytes(array: Any) -> bytes:
     """Encode a NumPy array under the exact frozen F64LEv1 contract."""
 
@@ -259,12 +292,37 @@ def parse_f64le(payload: bytes) -> tuple[tuple[int, ...], bytes]:
     return shape, raw
 
 
+def parse_i64le(payload: bytes) -> tuple[tuple[int, ...], bytes]:
+    """Validate the frozen little-endian signed-integer array envelope."""
+
+    require(payload.startswith(I64_ARRAY_MAGIC), "integer blob has wrong magic")
+    cursor = len(I64_ARRAY_MAGIC)
+    require(len(payload) >= cursor + 8, "integer blob is truncated before rank")
+    rank = struct.unpack(">Q", payload[cursor : cursor + 8])[0]
+    cursor += 8
+    require(rank <= 8, "integer blob rank is implausible")
+    require(len(payload) >= cursor + 8 * rank, "integer blob is truncated before shape")
+    shape = tuple(
+        struct.unpack(">Q", payload[cursor + 8 * index : cursor + 8 * (index + 1)])[0]
+        for index in range(rank)
+    )
+    cursor += 8 * rank
+    count = math.prod(shape)
+    require(len(payload) == cursor + 8 * count, "integer blob byte count disagrees with shape")
+    return shape, payload[cursor:]
+
+
 def strict_relative_path(root: Path, text: str, label: str) -> Path:
     require(isinstance(text, str) and text, f"{label} must be a non-empty path string")
     relative = Path(text)
     require(not relative.is_absolute(), f"{label} must be repository-relative")
     require(".." not in relative.parts, f"{label} may not contain '..'")
-    resolved = (root / relative).resolve(strict=False)
+    root = root.resolve(strict=True)
+    cursor = root
+    for component in relative.parts:
+        cursor = cursor / component
+        require(not cursor.is_symlink(), f"{label} traverses a symlink")
+    resolved = cursor.resolve(strict=False)
     require(root == resolved or root in resolved.parents, f"{label} escapes repository")
     return resolved
 
@@ -308,6 +366,27 @@ def _validate_governance_object(path: Path, expected_type: str, expected_sha: st
     require(value.get("object_sha256") == expected_sha, f"{expected_type} embedded digest mismatch")
     require(governance_object_sha256(value) == expected_sha, f"{expected_type} object digest mismatch")
     require(path.name == f"{expected_sha}.json", f"{expected_type} path is not content-addressed")
+    try:
+        relative = path.relative_to(ROOT).as_posix()
+    except ValueError as exc:
+        raise V4Error(f"{expected_type} object is outside the Foundation repository") from exc
+    tracked = subprocess.run(
+        ["git", "cat-file", "-e", f"HEAD:{relative}"],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    )
+    require(tracked.returncode == 0, f"{expected_type} object is not tracked at HEAD")
+    committed = subprocess.run(
+        ["git", "show", f"HEAD:{relative}"],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    )
+    require(
+        committed.returncode == 0 and committed.stdout == path.read_bytes(),
+        f"{expected_type} working bytes differ from HEAD",
+    )
     return value
 
 
@@ -383,6 +462,18 @@ def validate_authorization(
     work_path = ROOT / "program/living_mind/work_objects" / value["work_id"] / "work_spec" / f"{value['work_spec_sha256']}.json"
     work = _validate_governance_object(work_path, "work_spec", value["work_spec_sha256"])
     require(work.get("work_id") == value["work_id"], "authorization WorkSpec work_id mismatch")
+    controls = work.get("controls", {})
+    require(controls.get("require_clean_main_candidate") is True, "execution WorkSpec does not require clean-main Candidate")
+    require(controls.get("require_immutable_run_receipt") is True, "execution WorkSpec does not require an immutable run receipt")
+    require(controls.get("require_separate_executor") is True, "execution WorkSpec does not require a separate executor")
+    scheduling = controls.get("scheduling", {})
+    require(scheduling.get("resource_class") == "experiment_heavy", "execution WorkSpec is not scheduler-classed experiment_heavy")
+    work_claims = [
+        item
+        for item in work.get("claim_ceiling", [])
+        if isinstance(item, dict) and item.get("claim_id") == AUTH_CLAIM_ID
+    ]
+    require(len(work_claims) == 1 and work_claims[0].get("max_rung") == 0, "execution WorkSpec lacks the exact Rung-0 authority claim")
     decision_path = strict_relative_path(ROOT, value["decision_path"], "decision_path")
     decision = _validate_governance_object(decision_path, "decision", value["decision_sha256"])
     require(decision.get("work_id") == value["work_id"], "authorization Decision work_id mismatch")
@@ -397,6 +488,7 @@ def validate_authorization(
         and effect.get("effect") == "grant"
     ]
     require(len(matching_effects) == 1, "Decision does not grant exactly one execution-authority claim")
+    require(matching_effects[0].get("scope") == work.get("scope"), "Decision execution-authority scope differs from WorkSpec")
 
     bindings = value["bindings"]
     _exact_keys(
@@ -429,7 +521,14 @@ def validate_authorization(
         "unit_ids": freeze["seed_contract"]["unit_ids"],
         "implementation_sha256_by_path": {
             str(path.relative_to(ROOT)): sha256_file(path)
-            for path in (Path(__file__).resolve(), RUNNER_PATH, VALIDATOR_PATH)
+            for path in (
+                Path(__file__).resolve(),
+                MODEL_PATH,
+                RUNNER_PATH,
+                VALIDATOR_PATH,
+                CHECKER_PATH,
+                AUTH_SCHEMA_PATH,
+            )
         },
         "lock_path": str(LOCK_PATH.relative_to(ROOT)),
         "lock_sha256": sha256_file(LOCK_PATH),
@@ -439,7 +538,7 @@ def validate_authorization(
     tolerance = bindings["raw_phase_tolerance"]
     require(type(tolerance) is float and 0.0 <= tolerance <= 1e-12, "raw phase tolerance is not frozen in [0,1e-12]")
     quota = bindings["max_output_bytes"]
-    require(type(quota) is int and 4_000_000_000 <= quota <= 16_000_000_000, "output quota must be 4-16 GB")
+    require(type(quota) is int and quota == 16_000_000_000, "output quota must be exactly 16,000,000,000 bytes")
 
     environment = value["environment"]
     require(environment == EXPECTED_ENVIRONMENT, "authorization environment differs from frozen environment")
@@ -497,6 +596,21 @@ def validate_authorization(
     if post_execution:
         require(output.exists() and not output.is_symlink(), "authorized output path is unavailable")
         require(claim.exists() and not claim.is_symlink(), "one-shot lease consumption receipt is unavailable")
+        require(stat.S_ISDIR(output.stat(follow_symlinks=False).st_mode), "authorized output is not a directory")
+        require(stat.S_ISREG(claim.stat(follow_symlinks=False).st_mode), "lease consumption receipt is not regular")
+        expected_claim = {
+            "schema": LEASE_SCHEMA,
+            "authorization_id": value["authorization_id"],
+            "authorization_sha256": authorization_sha256,
+            "lease_id": value["lease"]["lease_id"],
+            "work_id": value["work_id"],
+            "work_spec_sha256": value["work_spec_sha256"],
+            "decision_sha256": value["decision_sha256"],
+            "output_directory": value["lease"]["output_directory"],
+            "seed_manifest_sha256": value["bindings"]["seed_manifest_sha256"],
+            "authority": "single_frozen_v4_execution_only_no_scientific_credit",
+        }
+        require(claim.read_bytes() == jcs_bytes(expected_claim) + b"\n", "lease consumption receipt differs from authorization")
     else:
         require(not output.exists(), "authorized output path already exists")
         require(not claim.exists(), "one-shot lease was already consumed")
@@ -504,7 +618,12 @@ def validate_authorization(
     require(lease["output_directory"] in output_scope, "WorkSpec does not write-authorize output directory")
     require(lease["lease_claim_path"] in output_scope, "WorkSpec does not write-authorize lease claim")
     read_scope = set(work.get("scope", {}).get("read_paths", []))
+    try:
+        authorization_relative = authorization_path.relative_to(ROOT).as_posix()
+    except ValueError as exc:
+        raise V4Error("execution authorization must be a repository-scoped governed path") from exc
     required_reads = {
+        authorization_relative,
         bindings["freeze_path"],
         bindings["seed_manifest_path"],
         bindings["lock_path"],
@@ -635,12 +754,21 @@ class AppendOnlyStore:
         index_sha = jcs_sha256(index_core)
         index_record = {**index_core, "index_sha256": index_sha}
         index_raw = jcs_bytes(index_record) + b"\n"
+        self._charge(len(index_raw))
         with self.index.open("ab", buffering=0) as handle:
             handle.write(index_raw)
             os.fsync(handle.fileno())
         self.previous_index_sha256 = index_sha
         self.sequence += 1
         return {"path": relative.as_posix(), "sha256": chunk_sha, "bytes": len(raw), "index_sha256": index_sha}
+
+    def seal_index(self) -> dict[str, Any]:
+        require(self.index.exists() and not self.index.is_symlink(), "chunk index is unavailable")
+        os.chmod(self.index, 0o444, follow_symlinks=False)
+        with self.index.open("rb") as handle:
+            os.fsync(handle.fileno())
+        raw = self.index.read_bytes()
+        return {"path": "chunk-index.jsonl", "sha256": sha256_bytes(raw), "bytes": len(raw)}
 
 
 def read_jsonl(path: Path, label: str) -> list[dict[str, Any]]:
