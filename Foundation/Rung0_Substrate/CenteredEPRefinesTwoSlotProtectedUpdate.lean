@@ -267,7 +267,7 @@ noncomputable def epDeviceWriteResidual
   physicalAfter - (before + (-stepSize * observedContrast) • implementedDirection)
 
 /-- **Exact obstruction/refinement decomposition.**  The physical write differs from the ideal
-regularized protected update by exactly seven named debts: device write, projection, EP-to-local
+regularized protected update by exactly eight named debts: device write, projection, EP-to-local
 gain alignment, finite nudge, finite settling, finite sampling, calibration, and observation.
 
 The five scalar estimator errors are passed separately rather than collapsed into an unexplained

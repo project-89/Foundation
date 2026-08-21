@@ -9,6 +9,7 @@ prose seams, and byte-exact seed manifest.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -21,6 +22,99 @@ PREREG = ROOT / "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md"
 LEAN = ROOT / "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean"
 SEED_ROW_SCHEMA = "two-slot-delay-covariance-v4-seed-row-v1"
 SEED_PREFIX = "two-slot-delay-covariance-v4-seed-v2"
+
+EXPECTED_EP_EVENT_FIELDS = [
+    "thermal_beta",
+    "nudge",
+    "step_size",
+    "weight_decay",
+    "loss_id",
+    "loss_definition_sha256",
+    "loss_target_sha256",
+    "free_loss_samples_sha256",
+    "minus_loss_samples_sha256",
+    "plus_loss_samples_sha256",
+    "nudge_force_definition_sha256",
+    "minus_nonnudge_inputs_sha256",
+    "plus_nonnudge_inputs_sha256",
+    "free_start_state_sha256",
+    "minus_start_state_sha256",
+    "plus_start_state_sha256",
+    "free_terminal_state_sha256",
+    "minus_terminal_state_sha256",
+    "plus_terminal_state_sha256",
+    "free_sample_array_sha256",
+    "minus_sample_array_sha256",
+    "plus_sample_array_sha256",
+    "sample_count",
+    "sample_stride",
+    "local_observable_definition_sha256",
+    "free_observable_samples_sha256",
+    "minus_observable_samples_sha256",
+    "plus_observable_samples_sha256",
+    "measured_contrast_sha256",
+    "measured_contrast_status",
+    "exact_gradient_value_or_null",
+    "exact_gradient_status",
+    "exact_gradient_source_sha256_or_null",
+    "ideal_gain_value_or_null",
+    "ideal_gain_status",
+    "ideal_gain_chart_sha256_or_null",
+    "ideal_innovation_sha256_or_null",
+    "ideal_innovation_status",
+    "implemented_direction_sha256",
+    "implemented_direction_status",
+    "nominal_ep_write_sha256",
+    "physical_after_sha256",
+    "device_write_residual_sha256_or_null",
+    "device_write_residual_norm_or_null",
+    "device_write_residual_status",
+    "projection_residual_sha256_or_null",
+    "projection_residual_norm_or_null",
+    "projection_residual_status",
+    "alignment_residual_or_null",
+    "alignment_residual_status",
+    "nudge_error_or_null",
+    "nudge_error_status",
+    "settle_error_or_null",
+    "settle_error_status",
+    "sampling_error_or_null",
+    "sampling_error_status",
+    "calibration_error_or_null",
+    "calibration_error_status",
+    "observation_error_or_null",
+    "observation_error_status",
+    "debt_status_record_sha256",
+    "telemetry_record_sha256",
+]
+
+# Filled from the reviewed v2 nested contract.  Keeping these values in executable source means a
+# mutant cannot bless itself merely by rewriting the JSON's adjacent seal table.
+EXPECTED_CONTRACT_SEALS: dict[str, str] = {
+    "/adjoint_witness": "9d3fdf09df631e79cc1e7339d35a12d84d4a69385e37fdf728002ed711fe6d42",
+    "/arms": "792209eafb3ed23a2fd0c4f4a2a80248d04a103606a19b0818ea5493aee9eaae",
+    "/authority": "dde19a9d95dd27c21c342a4f6146f0db03e31e48796d5efe4cdb46c5fae1601c",
+    "/canonical_hashing": "cfd81240e3a7851af84aa267072ef93b39e088ba2a49bfe118d7a9ceb044ca34",
+    "/claim_ceiling": "4673c03d1c7b8dd20e92e22ff1d377682d1c6f56593b53930680ead029fec4c6",
+    "/comparison_ids": "3e3980b43d834ec0b467f7b940e15190d225d115fcac98519965bd268a189043",
+    "/environment_contract": "1437b430d992706018ce90a30f4113a6a1eb1c73bfff82b4b2439877ea07a125",
+    "/evaluation": "1ccc65203408287e06f592d75c093904535b5ccbd460dbb1a017ec99318e73d1",
+    "/frozen_interventions": "bc40314f19f80e197dd7d0ce3afbc0979be0f30796e4750fb32271a3e1e1e747",
+    "/gates": "8be80b962e76181a13fa55ae4594dac2412c8c7bae90190313a0f03102ba900c",
+    "/learning": "b3c75da73355fbd70e32c46a939f4ba327d943fdd3291ffaab72e266b8aa1c5d",
+    "/learning/eight_debt_telemetry": "9355eaf100e8ba5986119cb8423b83ecef3f1fb9fabb24cde767e34ebeec39bc",
+    "/lineage": "826edf189fb6d940a0684e39c55eba5499193f96fda9ad3c44a658a4183724f3",
+    "/operational_dynamics": "71c3e3d68e9a127a0602e35cde7a60e5e369a71bc5802acb88371997cb38069e",
+    "/ports_and_covariance": "9c7b346c472c318865631a0fe51a728149f6ea0a87e732823709756f435cb047",
+    "/provenance": "dd18d947945ad0d6490aacd788448bf7e8c67129955f2fc0b9a8a979c275fb38",
+    "/seed_contract": "02121267d4797b85258fc3757cc0ee740bf4051f7d4e7163a8c82f33b98ad582",
+    "/state_space": "a6e3d9df3efd2ed0179d84333f09e965c3effab6f624d16cc607e762d2624391",
+    "/statistics": "691f7cb3790ccd04c6c69b4d259d170ff23e8ab21d803817101d5f2b19eb42d3",
+    "/status_logic": "e6fa58a3785499ff59d0417bbaa08ddbf6c2404a337be56a43a8e01740e4e938",
+    "/status_priority": "4a07977caf380252e4628a19927ff2064feff62adf55c2d8d4a80dc76d45638e",
+    "/theorem_binding": "d02cbc0da95715a121614ac4072f5218d1012f1d24b29bcce061c2f82de1bfc6",
+    "/write_ledger": "f68d11628ad8214ce9108a1f3366f4760c2a4bca25f38873ab3b53c2bcb830d1",
+}
 
 
 class FreezeError(RuntimeError):
@@ -37,6 +131,38 @@ def load_freeze() -> dict[str, Any]:
         value = json.load(handle)
     require(isinstance(value, dict), "freeze root must be an object")
     return value
+
+
+def path_value(value: Any, path: str | list[str]) -> Any:
+    parts = path if isinstance(path, list) else [part for part in path.split("/") if part]
+    current = value
+    for part in parts:
+        current = current[int(part)] if isinstance(current, list) else current[part]
+    return current
+
+
+def set_path_value(value: Any, path: str, replacement: Any) -> None:
+    parts = [part for part in path.split("/") if part]
+    parent = path_value(value, parts[:-1])
+    final = parts[-1]
+    if isinstance(parent, list):
+        parent[int(final)] = replacement
+    else:
+        parent[final] = replacement
+
+
+def contract_digest(value: Any) -> str:
+    payload = json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def calculated_contract_seals(freeze: dict[str, Any]) -> dict[str, str]:
+    return {
+        path: contract_digest(path_value(freeze, path))
+        for path in freeze["contract_seals"]["paths"]
+    }
 
 
 def seed_message(
@@ -70,8 +196,8 @@ def expand_seed_rows(freeze: dict[str, Any]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for contract in seed["stream_contracts"]:
         owners = (
-            freeze[contract["owners_from"]]
-            if "owners_from" in contract
+            path_value(freeze, contract["owners_from_path"])
+            if "owners_from_path" in contract
             else contract["owners"]
         )
         row_units: Iterable[int | str] = ["ALL"] if contract["scope"] == "COMPARISON" else units
@@ -150,10 +276,12 @@ def check_topology(freeze: dict[str, Any]) -> None:
         "seed_contract",
         "evaluation",
         "comparison_ids",
+        "statistics",
         "gates",
         "status_priority",
         "status_logic",
         "claim_ceiling",
+        "contract_seals",
     }
     require(set(freeze) == expected_top, "top-level keys are not schema-closed")
     require(freeze["schema"] == "two-slot-delay-covariance-v4-prereg-draft-v2", "wrong schema")
@@ -246,35 +374,21 @@ def check_operational_contract(freeze: dict[str, Any]) -> None:
         "eight-debt order changed",
     )
     require(residuals["required_bound_ids"] == debts, "residual bound IDs and telemetry debts differ")
-    required_telemetry = {
-        "thermal_beta",
-        "nudge",
-        "step_size",
-        "loss_id",
-        "nudge_force_definition_sha256",
-        "minus_nonnudge_inputs_sha256",
-        "plus_nonnudge_inputs_sha256",
-        "free_sample_array_sha256",
-        "minus_sample_array_sha256",
-        "plus_sample_array_sha256",
-        "exact_gradient_value_or_null",
-        "ideal_gain_value_or_null",
-        "implemented_direction_sha256",
-        "nominal_ep_write_sha256",
-        "physical_after_sha256",
-        "device_write_residual_sha256_or_null",
-        "device_write_residual_norm_or_null",
-        "projection_residual_sha256_or_null",
-        "projection_residual_norm_or_null",
-        "alignment_residual_or_null",
-        "nudge_error_or_null",
-        "settle_error_or_null",
-        "sampling_error_or_null",
-        "calibration_error_or_null",
-        "observation_error_or_null",
-    }
-    present = set(learning["eight_debt_telemetry"]["required_ep_event_fields"])
-    require(required_telemetry <= present, "EP telemetry omits load-bearing fields")
+    telemetry = learning["eight_debt_telemetry"]
+    require(
+        telemetry["required_ep_event_fields"] == EXPECTED_EP_EVENT_FIELDS,
+        "EP telemetry field list is not exact",
+    )
+    require(
+        len(telemetry["required_ep_event_fields"])
+        == len(set(telemetry["required_ep_event_fields"])),
+        "EP telemetry contains duplicate field names",
+    )
+    require(
+        telemetry["status_vocabulary"]
+        == ["MEASURED", "CERTIFIED_REFERENCE", "CERTIFIED_PROTECTED_CHART", "UNAVAILABLE"],
+        "telemetry status vocabulary drifted",
+    )
 
 
 def check_arms_and_gates(freeze: dict[str, Any]) -> None:
@@ -323,6 +437,193 @@ def check_arms_and_gates(freeze: dict[str, Any]) -> None:
     )
     require("No reverse-map behavior is required" in freeze["gates"]["one_sided_destructive"], "one-sided gate launders reverse")
     require("Only when" in freeze["gates"]["conditional_adjoint"], "adjoint gate is not conditional")
+
+
+def check_statistics_and_status(freeze: dict[str, Any]) -> None:
+    stats = freeze["statistics"]
+    comparisons = stats["comparison_contracts"]
+    comparison_ids = freeze["comparison_ids"]
+    require([item["id"] for item in comparisons] == comparison_ids, "comparison contract order drifted")
+    require(len(comparison_ids) == len(set(comparison_ids)), "comparison IDs are not unique")
+    comparison_keys = {
+        "id",
+        "left_endpoint",
+        "right_endpoint",
+        "direction",
+        "family_id",
+        "p_value_rule",
+        "tie_zero_rule",
+        "bootstrap_stream",
+        "conditional_gate",
+        "required_for_tokens",
+    }
+    require(all(set(item) == comparison_keys for item in comparisons), "comparison schema is not closed")
+
+    families = stats["family_contracts"]
+    family_keys = {"id", "alpha", "method", "members", "conditional_gate"}
+    require(all(set(family) == family_keys for family in families), "family schema is not closed")
+    family_ids = [family["id"] for family in families]
+    require(len(family_ids) == len(set(family_ids)), "family IDs are not unique")
+    by_family = {family["id"]: family for family in families}
+    flattened = [member for family in families for member in family["members"]]
+    require(len(flattened) == len(set(flattened)), "comparison appears in multiple families")
+    require(set(flattened) == set(comparison_ids), "families do not partition comparisons")
+
+    covariance_ids = {"COV_H_NORMAL_SIMULTANEOUS", "COV_E_NORMAL_SIMULTANEOUS"}
+    directional_ids = [item["id"] for item in comparisons if item["id"] not in covariance_ids]
+    require(stats["bootstrap_comparison_ids"] == directional_ids, "bootstrap comparison order drifted")
+    for item in comparisons:
+        require(item["id"] in by_family[item["family_id"]]["members"], "comparison/family mismatch")
+        if item["id"] in covariance_ids:
+            require(item["direction"] == "BYTE_EXACT_EQUALITY", "covariance direction is not exact")
+            require(item["p_value_rule"] == "NONE", "covariance comparison has a p-value")
+            require(item["tie_zero_rule"] == "ANY_BYTE_MISMATCH_FAILURE", "covariance mismatch rule drifted")
+            require(item["bootstrap_stream"] is None, "covariance comparison consumes bootstrap RNG")
+        else:
+            require(item["direction"] == "LEFT_GT_RIGHT", "directional comparison direction drifted")
+            require(item["p_value_rule"] == "EXACT_ONE_SIDED_SIGN_24_V1", "p-value rule drifted")
+            require(item["tie_zero_rule"] == "D_LE_ZERO_FAILURE", "tie/zero rule drifted")
+            require(
+                item["bootstrap_stream"]
+                == f"ALL/COMPARISON/{item['id']}/unit_bootstrap/0",
+                "bootstrap stream does not bind comparison ID",
+            )
+    for family in families:
+        if family["id"] == "FAMILY_COVARIANCE_EXACT":
+            require(family["alpha"] is None, "exact covariance family has alpha")
+            require(family["method"] == "BYTE_EXACT_CANONICAL_EQUALITY", "covariance family method drifted")
+        else:
+            require(family["alpha"] == 0.05, "statistical family alpha drifted")
+            require(
+                family["method"]
+                == "EXACT_ONE_SIDED_SIGN_24_V1_PLUS_PAIRED_UNIT_BOOTSTRAP_100000_V1",
+                "statistical family method drifted",
+            )
+    require(stats["holm"]["family_alpha"] == 0.05, "Holm alpha drifted")
+    require(stats["holm"]["ordering"] == "Sort ascending by (raw_p,comparison_id UTF-8 byte order).", "Holm ordering drifted")
+    require(stats["sign_test"]["success"] == "D_u>0", "sign-test direction drifted")
+    require("D_u<=0" in stats["sign_test"]["tie_zero_negative"], "zero/tie convention drifted")
+    require(stats["bootstrap"]["resamples"] == 100000, "bootstrap count drifted")
+    require(stats["bootstrap"]["sample_size"] == 24, "bootstrap sample size drifted")
+
+    base_families = stats["terminal_dependencies"]["BASE_SUPPORT_FAMILIES"]
+    adjoint_families = stats["terminal_dependencies"]["ADJOINT_SUPPORT_FAMILIES"]
+    require(
+        base_families
+        == [
+            "FAMILY_PRIMARY_AND_REVERSE_CHANCE",
+            "FAMILY_ONE_SIDED_FORWARD_DAMAGE",
+            "FAMILY_OTHER_DESTRUCTIVE",
+            "FAMILY_COVARIANCE_EXACT",
+        ],
+        "base terminal dependencies drifted",
+    )
+    require(adjoint_families == ["FAMILY_OPTIONAL_ADJOINT"], "adjoint family dependency drifted")
+    require(stats["terminal_dependencies"]["ADJOINT_SUPPORT_GATES"] == ["ALL_ADJOINT_WITNESSES"], "adjoint gate dependency drifted")
+
+    priority = freeze["status_priority"]
+    expected_priority = [
+        "INVALID-ENVIRONMENT",
+        "INVALID-SEED",
+        "INVALID-EXECUTION",
+        "INVALID-WRITE",
+        "INVALID-RECIPROCITY",
+        "INVALID-VALIDATOR",
+        "SUPPORTED-ADJOINT-TOY",
+        "SUPPORTED-TOY",
+        "NEGATIVE",
+    ]
+    require(priority == expected_priority, "terminal first-true priority drifted")
+    logic = freeze["status_logic"]
+    require(set(logic["predicates"]) == set(priority), "terminal predicate set differs from priority")
+    require("first token" in logic["selection_rule"], "terminal selection is not first-true")
+    require(logic["predicates"]["SUPPORTED-ADJOINT-TOY"] == "adjoint_support", "strong token predicate drifted")
+    require(logic["predicates"]["SUPPORTED-TOY"] == "base_support AND NOT adjoint_support", "base token is not exclusive")
+
+    # Exhaust all Boolean gate receipts.  The executable decision model must choose exactly one token.
+    for mask in range(1 << 9):
+        env, seed, execution, write, reciprocal, sentinels, base, witness, adjoint_family = [
+            bool(mask & (1 << bit)) for bit in range(9)
+        ]
+        all_valid = env and seed and execution and write and reciprocal and sentinels
+        base_support = all_valid and base
+        adjoint_support = base_support and witness and adjoint_family
+        truth = {
+            "INVALID-ENVIRONMENT": not env,
+            "INVALID-SEED": env and not seed,
+            "INVALID-EXECUTION": env and seed and not execution,
+            "INVALID-WRITE": env and seed and execution and not write,
+            "INVALID-RECIPROCITY": env and seed and execution and write and not reciprocal,
+            "INVALID-VALIDATOR": env and seed and execution and write and reciprocal and not sentinels,
+            "SUPPORTED-ADJOINT-TOY": adjoint_support,
+            "SUPPORTED-TOY": base_support and not adjoint_support,
+            "NEGATIVE": all_valid and not base,
+        }
+        selected = [token for token in priority if truth[token]]
+        require(len(selected) == 1, f"terminal predicates are not exclusive/exhaustive for mask {mask}")
+
+
+def check_contract_seals(freeze: dict[str, Any]) -> None:
+    declared = freeze["contract_seals"]
+    require(
+        declared["canonicalization"]
+        == "SHA256(UTF8(json.dumps(value,sort_keys=true,separators=(',',':'),ensure_ascii=false)))",
+        "contract-seal canonicalization drifted",
+    )
+    require(declared["paths"] == EXPECTED_CONTRACT_SEALS, "declared contract seals differ from checker")
+    require(calculated_contract_seals(freeze) == EXPECTED_CONTRACT_SEALS, "nested contract digest mismatch")
+
+
+def hostile_mutant_self_test(freeze: dict[str, Any]) -> int:
+    mutants: list[tuple[str, str, Any]] = [
+        ("READ_ONLY_PORT", "/ports_and_covariance/read_only_swap", "evaluate normally"),
+        ("PAIRED_RNG", "/seed_contract/covariance_rng_rule", "derive a second seed"),
+        ("COVARIANCE_TUPLE", "/ports_and_covariance/covariance_pairs/0/normal_arm", "V4_H_REV"),
+        ("COVARIANCE_ARM_OWNER", "/arms/0/seed_owner", "V4_H_FWD"),
+        ("SHUFFLE_VALIDATION", "/state_space/teacher_lattice/teacher_validation_shuffled", "validate forward"),
+        ("CUE_MAP", "/frozen_interventions/cue_permutation/map/-2", -2),
+        ("SHUFFLE_SCHEDULE", "/frozen_interventions/time_shuffle/pass_shift_schedule/0", 1),
+        ("ADJOINT_WITNESS", "/adjoint_witness/per_unit_witness", "transpose means reverse"),
+        ("CLAIM_CEILING", "/claim_ceiling/forbidden/5", "rank growth allowed"),
+        ("GATE_REVERSE", "/gates/one_sided_destructive", "reverse behavior required"),
+        ("STATUS_PRIORITY", "/status_priority/6", "SUPPORTED-TOY"),
+        ("TELEMETRY_FIELD", "/learning/eight_debt_telemetry/required_ep_event_fields/6", "target_hash_removed"),
+        ("WRITE_STAGE", "/write_ledger/write_stage", "POST_HOC"),
+        ("CANONICAL_HASH", "/canonical_hashing/logical_canonicalization", "physical order"),
+        ("FAMILY_ALPHA", "/statistics/family_contracts/0/alpha", 0.1),
+        ("COMPARISON_ENDPOINT", "/statistics/comparison_contracts/0/left_endpoint", "wrong_endpoint"),
+        ("COMPARISON_DIRECTION", "/statistics/comparison_contracts/0/direction", "TWO_SIDED"),
+        ("COMPARISON_FAMILY", "/statistics/comparison_contracts/0/family_id", "FAMILY_OTHER_DESTRUCTIVE"),
+        ("P_VALUE_RULE", "/statistics/comparison_contracts/0/p_value_rule", "ASYMPTOTIC_T_TEST"),
+        ("ZERO_CONVENTION", "/statistics/comparison_contracts/0/tie_zero_rule", "DROP_ZERO"),
+        ("HOLM_ORDERING", "/statistics/holm/ordering", "sort by arm order"),
+        ("BOOTSTRAP_STREAM", "/statistics/comparison_contracts/0/bootstrap_stream", "shared/bootstrap"),
+        ("TERMINAL_DEPENDENCY", "/statistics/comparison_contracts/0/required_for_tokens", ["SUPPORTED-TOY"]),
+    ]
+    rejected = 0
+    for mutant_id, path, replacement in mutants:
+        mutant = copy.deepcopy(freeze)
+        set_path_value(mutant, path, replacement)
+        try:
+            check_contract_seals(mutant)
+        except FreezeError:
+            rejected += 1
+        else:
+            raise FreezeError(f"hostile mutant survived: {mutant_id}")
+
+    # A mutant that edits its adjacent JSON seal must still fail the checker's independent seal table.
+    self_resealed = copy.deepcopy(freeze)
+    set_path_value(self_resealed, "/statistics/holm/family_alpha", 0.1)
+    self_resealed["contract_seals"]["paths"]["/statistics"] = contract_digest(
+        self_resealed["statistics"]
+    )
+    try:
+        check_contract_seals(self_resealed)
+    except FreezeError:
+        rejected += 1
+    else:
+        raise FreezeError("self-resealed statistics mutant survived")
+    return rejected
 
 
 def check_seed_manifest(freeze: dict[str, Any]) -> tuple[int, str]:
@@ -379,6 +680,8 @@ def check_prose_and_lean(freeze: dict[str, Any]) -> None:
     require("centeredFiniteTempEP_refines_protectedTwoSlotUpdate" not in lean, "old laundering name remains")
     require("centeredEP_exactly_refines_regularizedProtectedUpdate" not in lean, "old exact name remains")
     require("sorry" not in lean, "Lean file contains sorry")
+    require("exactly eight named debts" in lean, "Lean eight-debt comment missing")
+    require("exactly seven named debts" not in lean, "Lean debt count still says seven")
     require(
         freeze["theorem_binding"]["capstone_declaration"].split(".")[-1]
         == "centeredFiniteTempEP_conditionalResidualDecomposition",
@@ -391,6 +694,8 @@ def validate(freeze: dict[str, Any]) -> None:
     check_maps(freeze)
     check_operational_contract(freeze)
     check_arms_and_gates(freeze)
+    check_statistics_and_status(freeze)
+    check_contract_seals(freeze)
     rows, digest = check_seed_manifest(freeze)
     check_prose_and_lean(freeze)
     print(
@@ -409,10 +714,21 @@ def validate(freeze: dict[str, Any]) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
         "--emit-seed-manifest",
         action="store_true",
         help="write only the deterministically derived logical seed manifest; never run the model",
+    )
+    modes.add_argument(
+        "--print-contract-seals",
+        action="store_true",
+        help="print deterministic nested-contract digests without validating or running the model",
+    )
+    modes.add_argument(
+        "--hostile-self-test",
+        action="store_true",
+        help="validate the freeze and require every frozen hostile contract mutant to be rejected",
     )
     return parser.parse_args()
 
@@ -422,6 +738,20 @@ def main() -> int:
     freeze = load_freeze()
     if args.emit_seed_manifest:
         emit_manifest(freeze)
+    elif args.print_contract_seals:
+        print(json.dumps(calculated_contract_seals(freeze), indent=2, sort_keys=True))
+    elif args.hostile_self_test:
+        validate(freeze)
+        print(
+            json.dumps(
+                {
+                    "hostile_mutants": hostile_mutant_self_test(freeze),
+                    "hostile_self_test": "PASS",
+                    "execution_performed": False,
+                },
+                sort_keys=True,
+            )
+        )
     else:
         validate(freeze)
     return 0
