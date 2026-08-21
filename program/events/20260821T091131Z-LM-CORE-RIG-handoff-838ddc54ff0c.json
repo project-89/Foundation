@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T09:11:31.520898Z",
+  "branch": "codex/decision-lane-b-hermetic-custody-20260821",
+  "commit": "7b6d947bc078c9e8cd77df2fc7a37da2761264e6",
+  "content_sha256": "838ddc54ff0ca198b7f630cc44ca91c340059bef2970a41adda00d26ddea192c",
+  "id": "20260821T091131Z-LM-CORE-RIG-handoff-838ddc54ff0c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit this closed custody event and rendered views, seal the deterministic post-introduction inventory tail, verify currentness, then guarded-settle with canonical detach, exact CAS, and reattach."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T090515Z-fresh-lm-core-evidence-adjudicator-9a0c2bb6",
+    "status": "complete",
+    "summary": "Published the sole COMPLETE Lane B hermetic source/prereg Decision 9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7 from sealed evidence only. Credit is limited to custody of four Lean and four prereg/checker artifacts plus donor-head static/synthetic checker qualification. Failed predecessor 9f17b01f remains failed and credit-false. Promoted joint_analysis is absent, so check_prereg.py is not a standalone executable capability. No Lean compilation, BKT, QLRO, memory, persistence, learning, NPD, task, device, Nursery, capability, integration, safety, or architecture credit.",
+    "validation": [
+      "Exact lm-work-object-check PASS: 8 objects, stage complete, merge_state clean, blockers empty, projection 3075c753432780082e433ce88ad217fb7c810bc46ca742710bcd483c81cdd718; no checker, Lean, CI, science, seed, or analysis rerun."
+    ]
+  },
+  "schema_version": 1
+}
