@@ -216,16 +216,20 @@
         "thermal_beta",
         "nudge",
         "step_size",
+        "weight_decay",
         "loss_id",
         "loss_definition_sha256",
         "loss_target_sha256",
+        "free_loss_samples_sha256",
+        "minus_loss_samples_sha256",
+        "plus_loss_samples_sha256",
         "nudge_force_definition_sha256",
         "minus_nonnudge_inputs_sha256",
         "plus_nonnudge_inputs_sha256",
         "free_start_state_sha256",
-        "free_terminal_state_sha256",
         "minus_start_state_sha256",
         "plus_start_state_sha256",
+        "free_terminal_state_sha256",
         "minus_terminal_state_sha256",
         "plus_terminal_state_sha256",
         "free_sample_array_sha256",
@@ -233,27 +237,48 @@
         "plus_sample_array_sha256",
         "sample_count",
         "sample_stride",
+        "local_observable_definition_sha256",
+        "free_observable_samples_sha256",
+        "minus_observable_samples_sha256",
+        "plus_observable_samples_sha256",
         "measured_contrast_sha256",
+        "measured_contrast_status",
         "exact_gradient_value_or_null",
         "exact_gradient_status",
+        "exact_gradient_source_sha256_or_null",
         "ideal_gain_value_or_null",
         "ideal_gain_status",
+        "ideal_gain_chart_sha256_or_null",
         "ideal_innovation_sha256_or_null",
+        "ideal_innovation_status",
         "implemented_direction_sha256",
+        "implemented_direction_status",
         "nominal_ep_write_sha256",
         "physical_after_sha256",
         "device_write_residual_sha256_or_null",
         "device_write_residual_norm_or_null",
+        "device_write_residual_status",
         "projection_residual_sha256_or_null",
         "projection_residual_norm_or_null",
+        "projection_residual_status",
         "alignment_residual_or_null",
+        "alignment_residual_status",
         "nudge_error_or_null",
+        "nudge_error_status",
         "settle_error_or_null",
+        "settle_error_status",
         "sampling_error_or_null",
+        "sampling_error_status",
         "calibration_error_or_null",
-        "observation_error_or_null"
+        "calibration_error_status",
+        "observation_error_or_null",
+        "observation_error_status",
+        "debt_status_record_sha256",
+        "telemetry_record_sha256"
       ],
-      "null_rule": "A null debt value must carry status UNAVAILABLE and cannot pass a refinement bound. Null is not zero."
+      "field_set_rule": "The event field-name set must equal required_ep_event_fields exactly: no missing, renamed, duplicate, or extra field.",
+      "null_rule": "A null value or hash must carry its paired status UNAVAILABLE and cannot pass a refinement bound. Null is not zero.",
+      "status_vocabulary": ["MEASURED", "CERTIFIED_REFERENCE", "CERTIFIED_PROTECTED_CHART", "UNAVAILABLE"]
     }
   },
   "ports_and_covariance": {
@@ -437,7 +462,7 @@
       },
       {
         "scope": "COMPARISON",
-        "owners_from": "comparison_ids",
+        "owners_from_path": ["statistics", "bootstrap_comparison_ids"],
         "roles": [
           {"role": "unit_bootstrap", "counter_start": 0, "counter_stop_exclusive": 1, "draw_distribution": "integer_[0,24)_row_major", "draw_count": 2400000}
         ]
@@ -447,8 +472,8 @@
       "path": "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
       "line_encoding": "one sorted compact JSON object per line with sort_keys=true,separators=(',',':'), UTF-8, final newline",
       "sort_key": ["unit_sort", "scope", "owner", "role", "counter"],
-      "row_count": 28822,
-      "sha256": "acbdb4c305f1b22ee8e7003f4cf3a67a0d73e41de74533e15b0651e14954bc9a"
+      "row_count": 28824,
+      "sha256": "b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3"
     },
     "selection_rule": "The manifest may be derived and checked without model execution. No seed may be simulated, scored, previewed, rejected, or replaced before the one-shot Candidate."
   },
@@ -476,6 +501,10 @@
     "TRAIN_ONLY_E_ADJOINT_IF_WITNESSED",
     "READ_ONLY_H_ADJOINT_IF_WITNESSED",
     "READ_ONLY_E_ADJOINT_IF_WITNESSED",
+    "TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED",
+    "TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED",
+    "READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED",
+    "READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED",
     "H_FWD_VS_LIVE_LIVE",
     "E_FWD_VS_LIVE_LIVE",
     "H_FWD_VS_TIME_SHUFFLE",
@@ -485,16 +514,137 @@
     "H_FWD_VS_NO_WRITE",
     "E_FWD_VS_NO_WRITE"
   ],
+  "statistics": {
+    "unit_count": 24,
+    "unit_of_inference": "unit_id",
+    "complete_case_rule": "Every comparison requires all 24 preregistered paired units. A missing, nonfinite, invalid, or selectively omitted endpoint is INVALID-EXECUTION, never a reduced analysis set.",
+    "difference_rule": "For directional comparisons D_u=left_endpoint_u-right_endpoint_u in the declared endpoint order.",
+    "sign_test": {
+      "id": "EXACT_ONE_SIDED_SIGN_24_V1",
+      "success": "D_u>0",
+      "tie_zero_negative": "D_u<=0 is a failure, including exact zero and ties",
+      "p_value": "If S=#units with D_u>0, raw_p=sum_{k=S}^{24} binom(24,k)*2^-24.",
+      "alternative": "P(D_u>0)>1/2",
+      "missing": "INVALID-EXECUTION"
+    },
+    "bootstrap": {
+      "id": "PAIRED_UNIT_BOOTSTRAP_100000_V1",
+      "resamples": 100000,
+      "sample_size": 24,
+      "statistic": "mean(D_u)",
+      "quantiles": [0.025, 0.975],
+      "numpy_method": "linear",
+      "pass": "lower_0.025_bound>0",
+      "stream_row": "ALL/COMPARISON/{comparison_id}/unit_bootstrap/0"
+    },
+    "holm": {
+      "id": "HOLM_WITHIN_FROZEN_FAMILY_V1",
+      "family_alpha": 0.05,
+      "ordering": "Sort ascending by (raw_p,comparison_id UTF-8 byte order).",
+      "rank_rule": "For a family of m members and ranks i=1..m, require raw_p_i<=0.05/(m-i+1); stop at the first failure.",
+      "family_pass": "Every member is rejected by the sequential rule and every member's bootstrap lower bound is >0.",
+      "cross_family_rule": "No comparison moves between families and no family is pooled post hoc."
+    },
+    "family_contracts": [
+      {
+        "id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE",
+        "alpha": 0.05,
+        "method": "EXACT_ONE_SIDED_SIGN_24_V1_PLUS_PAIRED_UNIT_BOOTSTRAP_100000_V1",
+        "members": ["PRIMARY_H_VS_CHANCE", "PRIMARY_E_VS_CHANCE", "REVERSE_H_VS_CHANCE", "REVERSE_E_VS_CHANCE"],
+        "conditional_gate": null
+      },
+      {
+        "id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE",
+        "alpha": 0.05,
+        "method": "EXACT_ONE_SIDED_SIGN_24_V1_PLUS_PAIRED_UNIT_BOOTSTRAP_100000_V1",
+        "members": ["TRAIN_ONLY_H_FORWARD_DROP", "TRAIN_ONLY_E_FORWARD_DROP", "READ_ONLY_H_FORWARD_DROP", "READ_ONLY_E_FORWARD_DROP"],
+        "conditional_gate": null
+      },
+      {
+        "id": "FAMILY_OPTIONAL_ADJOINT",
+        "alpha": 0.05,
+        "method": "EXACT_ONE_SIDED_SIGN_24_V1_PLUS_PAIRED_UNIT_BOOTSTRAP_100000_V1",
+        "members": ["TRAIN_ONLY_H_ADJOINT_IF_WITNESSED", "TRAIN_ONLY_E_ADJOINT_IF_WITNESSED", "READ_ONLY_H_ADJOINT_IF_WITNESSED", "READ_ONLY_E_ADJOINT_IF_WITNESSED", "TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED", "READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED"],
+        "conditional_gate": "ALL_ADJOINT_WITNESSES"
+      },
+      {
+        "id": "FAMILY_OTHER_DESTRUCTIVE",
+        "alpha": 0.05,
+        "method": "EXACT_ONE_SIDED_SIGN_24_V1_PLUS_PAIRED_UNIT_BOOTSTRAP_100000_V1",
+        "members": ["H_FWD_VS_LIVE_LIVE", "E_FWD_VS_LIVE_LIVE", "H_FWD_VS_TIME_SHUFFLE", "E_FWD_VS_TIME_SHUFFLE", "H_FWD_VS_CUE_PERM", "E_FWD_VS_CUE_PERM", "H_FWD_VS_NO_WRITE", "E_FWD_VS_NO_WRITE"],
+        "conditional_gate": null
+      },
+      {
+        "id": "FAMILY_COVARIANCE_EXACT",
+        "alpha": null,
+        "method": "BYTE_EXACT_CANONICAL_EQUALITY",
+        "members": ["COV_H_NORMAL_SIMULTANEOUS", "COV_E_NORMAL_SIMULTANEOUS"],
+        "conditional_gate": null
+      }
+    ],
+    "comparison_contracts": [
+      {"id": "PRIMARY_H_VS_CHANCE", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/PRIMARY_H_VS_CHANCE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "PRIMARY_E_VS_CHANCE", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/PRIMARY_E_VS_CHANCE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "REVERSE_H_VS_CHANCE", "left_endpoint": "unit_reverse_fidelity(V4_H_REV)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/REVERSE_H_VS_CHANCE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "REVERSE_E_VS_CHANCE", "left_endpoint": "unit_reverse_fidelity(V4_E_REV)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/REVERSE_E_VS_CHANCE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "COV_H_NORMAL_SIMULTANEOUS", "left_endpoint": "canonical_complete_trace(V4_H_FWD)", "right_endpoint": "canonical_unpermute_complete_trace(V4_H_SIMULTANEOUS)", "direction": "BYTE_EXACT_EQUALITY", "family_id": "FAMILY_COVARIANCE_EXACT", "p_value_rule": "NONE", "tie_zero_rule": "ANY_BYTE_MISMATCH_FAILURE", "bootstrap_stream": null, "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "COV_E_NORMAL_SIMULTANEOUS", "left_endpoint": "canonical_complete_trace(V4_E_FWD)", "right_endpoint": "canonical_unpermute_complete_trace(V4_E_SIMULTANEOUS)", "direction": "BYTE_EXACT_EQUALITY", "family_id": "FAMILY_COVARIANCE_EXACT", "p_value_rule": "NONE", "tie_zero_rule": "ANY_BYTE_MISMATCH_FAILURE", "bootstrap_stream": null, "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "TRAIN_ONLY_H_FORWARD_DROP", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_TRAIN_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_H_FORWARD_DROP/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "TRAIN_ONLY_E_FORWARD_DROP", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_TRAIN_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_E_FORWARD_DROP/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "READ_ONLY_H_FORWARD_DROP", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_READ_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_H_FORWARD_DROP/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "READ_ONLY_E_FORWARD_DROP", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_READ_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_E_FORWARD_DROP/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "TRAIN_ONLY_H_ADJOINT_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_H_TRAIN_ONLY)", "right_endpoint": "unit_forward_fidelity(V4_H_TRAIN_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_H_ADJOINT_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "TRAIN_ONLY_E_ADJOINT_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_E_TRAIN_ONLY)", "right_endpoint": "unit_forward_fidelity(V4_E_TRAIN_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_E_ADJOINT_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "READ_ONLY_H_ADJOINT_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_H_READ_ONLY)", "right_endpoint": "unit_forward_fidelity(V4_H_READ_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_H_ADJOINT_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "READ_ONLY_E_ADJOINT_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_E_READ_ONLY)", "right_endpoint": "unit_forward_fidelity(V4_E_READ_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_E_ADJOINT_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_H_TRAIN_ONLY)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_E_TRAIN_ONLY)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_H_READ_ONLY)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_E_READ_ONLY)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "H_FWD_VS_LIVE_LIVE", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_LIVE_LIVE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/H_FWD_VS_LIVE_LIVE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "E_FWD_VS_LIVE_LIVE", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_LIVE_LIVE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/E_FWD_VS_LIVE_LIVE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "H_FWD_VS_TIME_SHUFFLE", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_TIME_SHUFFLE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/H_FWD_VS_TIME_SHUFFLE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "E_FWD_VS_TIME_SHUFFLE", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_TIME_SHUFFLE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/E_FWD_VS_TIME_SHUFFLE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "H_FWD_VS_CUE_PERM", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_CUE_PERM)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/H_FWD_VS_CUE_PERM/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "E_FWD_VS_CUE_PERM", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_CUE_PERM)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/E_FWD_VS_CUE_PERM/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "H_FWD_VS_NO_WRITE", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_NO_WRITE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/H_FWD_VS_NO_WRITE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "E_FWD_VS_NO_WRITE", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_NO_WRITE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/E_FWD_VS_NO_WRITE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]}
+    ],
+    "bootstrap_comparison_ids": [
+      "PRIMARY_H_VS_CHANCE", "PRIMARY_E_VS_CHANCE", "REVERSE_H_VS_CHANCE", "REVERSE_E_VS_CHANCE",
+      "TRAIN_ONLY_H_FORWARD_DROP", "TRAIN_ONLY_E_FORWARD_DROP", "READ_ONLY_H_FORWARD_DROP", "READ_ONLY_E_FORWARD_DROP",
+      "TRAIN_ONLY_H_ADJOINT_IF_WITNESSED", "TRAIN_ONLY_E_ADJOINT_IF_WITNESSED", "READ_ONLY_H_ADJOINT_IF_WITNESSED", "READ_ONLY_E_ADJOINT_IF_WITNESSED",
+      "TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED", "READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED",
+      "H_FWD_VS_LIVE_LIVE", "E_FWD_VS_LIVE_LIVE", "H_FWD_VS_TIME_SHUFFLE", "E_FWD_VS_TIME_SHUFFLE",
+      "H_FWD_VS_CUE_PERM", "E_FWD_VS_CUE_PERM", "H_FWD_VS_NO_WRITE", "E_FWD_VS_NO_WRITE"
+    ],
+    "terminal_dependencies": {
+      "BASE_SUPPORT_FAMILIES": ["FAMILY_PRIMARY_AND_REVERSE_CHANCE", "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "FAMILY_OTHER_DESTRUCTIVE", "FAMILY_COVARIANCE_EXACT"],
+      "ADJOINT_SUPPORT_FAMILIES": ["FAMILY_OPTIONAL_ADJOINT"],
+      "ADJOINT_SUPPORT_GATES": ["ALL_ADJOINT_WITNESSES"]
+    }
+  },
   "gates": {
+    "gate_id_contract": {
+      "ENVIRONMENT_VALID": "Exact interpreter, dependency, lock/container, thread, implementation, and validator identities match the governed successor.",
+      "SEED_MANIFEST_VALID": "Seed manifest bytes, digest, row set, u63 values, uniqueness, exclusions, draw counts, and RNG replay all pass.",
+      "EXECUTION_COMPLETE": "Every required unit, arm, endpoint, stage, telemetry field, and immutable raw artifact is present and finite.",
+      "WRITE_LEDGER_VALID": "Every trained arm has its exact 40-event ledger and copied/zero arms have exact zero-write lineage.",
+      "RECIPROCITY_VALID": "Every initial and post-write matrix passes exact reciprocal, diagonal, finite, and canonical-block checks.",
+      "VALIDATOR_SENTINELS_REJECTED": "Both frozen hostile mutants are rejected under their exact expected invalid labels before scoring.",
+      "BASE_SUPPORT_FAMILIES": "Every family named by statistics.terminal_dependencies.BASE_SUPPORT_FAMILIES passes.",
+      "ALL_ADJOINT_WITNESSES": "Every required learned block passes the frozen per-unit adjoint witness before query scoring.",
+      "ADJOINT_SUPPORT_FAMILIES": "Every family named by statistics.terminal_dependencies.ADJOINT_SUPPORT_FAMILIES passes under ALL_ADJOINT_WITNESSES."
+    },
     "chance_reference": "Exact five-label assignment chance is 1/5; no scored V3 fidelity supplies a threshold.",
     "validity_first": "All 24 unit records, manifest rows, draw counts, environment, write ledgers, canonical hashes, exact reciprocity checks, teacher validations, and sentinels pass before scientific scoring.",
     "primary": "For each H/E forward arm, the unit-bootstrap 95% lower bound on mean forward fidelity exceeds 0.2 and the exact one-sided unit sign test of fidelity>0.2 survives its frozen Holm family.",
     "reverse_positive": "Each separately trained reverse arm passes the same chance gate against reverse_map. This demonstrates learnability of a supplied reverse teacher, not that a learned forward block's adjoint is reverse.",
     "simultaneous_covariance": "For each explicit COV_* comparison, after canonical unpermutation every query decoded label, tie flag, commanded teacher label, write logical record, RNG row reference, stage telemetry hash, delta hash, and K hash is byte-identical to the paired normal arm. Any mismatch makes the covariance gate fail; no non-significance substitute is allowed.",
     "one_sided_destructive": "For each train-only and read-only arm, paired unit normal-minus-control forward fidelity has a 95% bootstrap lower bound above zero and a Holm-corrected exact one-sided sign test. No reverse-map behavior is required for SUPPORTED-TOY.",
-    "conditional_adjoint": "Only when every source artifact passes the frozen per-unit adjoint witness may the four *_ADJOINT_IF_WITNESSED comparisons be tested. Each then requires reverse fidelity above chance and reverse-minus-forward fidelity above zero by the frozen unit-level gates. These gates are required only for SUPPORTED-ADJOINT-TOY.",
+    "conditional_adjoint": "Only when every source artifact passes the frozen per-unit adjoint witness may the eight conditional adjoint comparisons be tested: four reverse-minus-forward and four reverse-minus-chance endpoints. These gates are required only for SUPPORTED-ADJOINT-TOY.",
     "other_destructive": "For live-live, time-shuffle, cue-permutation, and no-write, paired unit normal-minus-control forward fidelity has a 95% bootstrap lower bound above zero and a Holm-corrected exact one-sided sign test.",
-    "bootstrap": "For each comparison, consume its manifest unit_bootstrap stream as 100000 row-major resamples of 24 unit indices and use NumPy quantile(method='linear') at 0.025 and 0.975.",
+    "bootstrap": "For each directional comparison in statistics.bootstrap_comparison_ids, consume its exact manifest unit_bootstrap row as 100000 row-major resamples of 24 unit indices and use NumPy quantile(method='linear') at 0.025 and 0.975. Exact covariance comparisons consume no bootstrap stream.",
     "sentinels": "The incomplete-write mutant must be rejected as INVALID-WRITE-SENTINEL and the one-ulp asymmetric-entry mutant as INVALID-RECIPROCITY. Failure to reject either is INVALID-VALIDATOR."
   },
   "status_priority": [
@@ -504,15 +654,28 @@
     "INVALID-WRITE",
     "INVALID-RECIPROCITY",
     "INVALID-VALIDATOR",
-    "NEGATIVE",
+    "SUPPORTED-ADJOINT-TOY",
     "SUPPORTED-TOY",
-    "SUPPORTED-ADJOINT-TOY"
+    "NEGATIVE"
   ],
   "status_logic": {
-    "SUPPORTED-TOY": "All validity, primary, reverse-positive, exact simultaneous-covariance, one-sided-destructive, and other-destructive gates pass. This token makes no learned-adjoint reverse claim.",
-    "SUPPORTED-ADJOINT-TOY": "SUPPORTED-TOY plus every frozen learned-adjoint witness and all four conditional reverse-query comparisons pass.",
-    "NEGATIVE": "All validity gates pass but any gate required for SUPPORTED-TOY fails; failed optional adjoint witnesses alone leave the strongest possible label at SUPPORTED-TOY.",
-    "fail_closed": "Validity labels preempt every scientific label in listed priority order."
+    "selection_rule": "Evaluate status_priority from left to right and emit exactly the first token whose predicate is true. Emit no second token.",
+    "all_validity": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND EXECUTION_COMPLETE AND WRITE_LEDGER_VALID AND RECIPROCITY_VALID AND VALIDATOR_SENTINELS_REJECTED",
+    "base_support": "all_validity AND BASE_SUPPORT_FAMILIES",
+    "adjoint_support": "base_support AND ALL_ADJOINT_WITNESSES AND ADJOINT_SUPPORT_FAMILIES",
+    "predicates": {
+      "INVALID-ENVIRONMENT": "NOT ENVIRONMENT_VALID",
+      "INVALID-SEED": "ENVIRONMENT_VALID AND NOT SEED_MANIFEST_VALID",
+      "INVALID-EXECUTION": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND NOT EXECUTION_COMPLETE",
+      "INVALID-WRITE": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND EXECUTION_COMPLETE AND NOT WRITE_LEDGER_VALID",
+      "INVALID-RECIPROCITY": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND EXECUTION_COMPLETE AND WRITE_LEDGER_VALID AND NOT RECIPROCITY_VALID",
+      "INVALID-VALIDATOR": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND EXECUTION_COMPLETE AND WRITE_LEDGER_VALID AND RECIPROCITY_VALID AND NOT VALIDATOR_SENTINELS_REJECTED",
+      "SUPPORTED-ADJOINT-TOY": "adjoint_support",
+      "SUPPORTED-TOY": "base_support AND NOT adjoint_support",
+      "NEGATIVE": "all_validity AND NOT BASE_SUPPORT_FAMILIES"
+    },
+    "exhaustiveness": "Under total Boolean gate receipts, exactly one predicate is true: the first failed validity predicate, else adjoint support, else base-only support, else negative.",
+    "adjoint_failure_semantics": "If base_support is true but either ALL_ADJOINT_WITNESSES or ADJOINT_SUPPORT_FAMILIES is false, SUPPORTED-TOY is the unique terminal token and carries no learned-adjoint claim."
   },
   "claim_ceiling": {
     "maximum": "A reciprocal two-slot toy learns a supplied one-step association on a five-state teacher lattice, order is carried by frozen previous/live ports, simultaneous slot exchange is covariant under paired randomness, and named one-sided/control interventions reduce forward fidelity. A stronger adjoint statement is allowed only under the frozen learned-block witness.",
@@ -531,5 +694,33 @@
       "Nursery event",
       "Living Mind, capability, or rung credit"
     ]
+  },
+  "contract_seals": {
+    "canonicalization": "SHA256(UTF8(json.dumps(value,sort_keys=true,separators=(',',':'),ensure_ascii=false)))",
+    "paths": {
+      "/authority": "dde19a9d95dd27c21c342a4f6146f0db03e31e48796d5efe4cdb46c5fae1601c",
+      "/lineage": "826edf189fb6d940a0684e39c55eba5499193f96fda9ad3c44a658a4183724f3",
+      "/provenance": "dd18d947945ad0d6490aacd788448bf7e8c67129955f2fc0b9a8a979c275fb38",
+      "/theorem_binding": "d02cbc0da95715a121614ac4072f5218d1012f1d24b29bcce061c2f82de1bfc6",
+      "/environment_contract": "1437b430d992706018ce90a30f4113a6a1eb1c73bfff82b4b2439877ea07a125",
+      "/state_space": "a6e3d9df3efd2ed0179d84333f09e965c3effab6f624d16cc607e762d2624391",
+      "/frozen_interventions": "bc40314f19f80e197dd7d0ce3afbc0979be0f30796e4750fb32271a3e1e1e747",
+      "/operational_dynamics": "71c3e3d68e9a127a0602e35cde7a60e5e369a71bc5802acb88371997cb38069e",
+      "/learning": "b3c75da73355fbd70e32c46a939f4ba327d943fdd3291ffaab72e266b8aa1c5d",
+      "/learning/eight_debt_telemetry": "9355eaf100e8ba5986119cb8423b83ecef3f1fb9fabb24cde767e34ebeec39bc",
+      "/ports_and_covariance": "9c7b346c472c318865631a0fe51a728149f6ea0a87e732823709756f435cb047",
+      "/adjoint_witness": "9d3fdf09df631e79cc1e7339d35a12d84d4a69385e37fdf728002ed711fe6d42",
+      "/arms": "792209eafb3ed23a2fd0c4f4a2a80248d04a103606a19b0818ea5493aee9eaae",
+      "/write_ledger": "f68d11628ad8214ce9108a1f3366f4760c2a4bca25f38873ab3b53c2bcb830d1",
+      "/canonical_hashing": "cfd81240e3a7851af84aa267072ef93b39e088ba2a49bfe118d7a9ceb044ca34",
+      "/seed_contract": "02121267d4797b85258fc3757cc0ee740bf4051f7d4e7163a8c82f33b98ad582",
+      "/evaluation": "1ccc65203408287e06f592d75c093904535b5ccbd460dbb1a017ec99318e73d1",
+      "/comparison_ids": "3e3980b43d834ec0b467f7b940e15190d225d115fcac98519965bd268a189043",
+      "/statistics": "691f7cb3790ccd04c6c69b4d259d170ff23e8ab21d803817101d5f2b19eb42d3",
+      "/gates": "8be80b962e76181a13fa55ae4594dac2412c8c7bae90190313a0f03102ba900c",
+      "/status_priority": "4a07977caf380252e4628a19927ff2064feff62adf55c2d8d4a80dc76d45638e",
+      "/status_logic": "e6fa58a3785499ff59d0417bbaa08ddbf6c2404a337be56a43a8e01740e4e938",
+      "/claim_ceiling": "4673c03d1c7b8dd20e92e22ff1d377682d1c6f56593b53930680ead029fec4c6"
+    }
   }
 }

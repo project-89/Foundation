@@ -126,8 +126,8 @@ and the canonical block hash is retained. Failure is scientific information, not
 cannot be transmuted into a reverse-cycle claim.
 
 `SUPPORTED-TOY` requires the destructive forward tests but says nothing categorical about learned
-adjoints. `SUPPORTED-ADJOINT-TOY` additionally requires all unit witnesses and the four conditional
-reverse-query comparisons.
+adjoints. `SUPPORTED-ADJOINT-TOY` additionally requires all unit witnesses and eight conditional
+comparisons: four reverse-minus-forward endpoints and four reverse-minus-chance endpoints.
 
 ## 6. Controls with exact wounds
 
@@ -197,6 +197,9 @@ device refinement. Its eight debts are retained separately:
 Every EP write logs free, minus, plus, sampling, nudge, loss, calibration, observation, projection,
 and device-write stage hashes. Minus and plus begin from byte-identical copies of the free terminal
 state and reuse the same signed-phase Gaussian increment array; nudge sign is the only changed input.
+The machine-readable list is closed: the event field-name set must equal it exactly, including all
+loss/target, start/terminal, sample/observable, contrast/status, innovation/direction, and residual
+hashes. An extra field is as invalid as a missing one; it cannot become a side channel.
 
 `null` never means zero. Because this toy has no certified exact Gibbs reference and no protected
 parameter chart, `exactGradient`, `idealGain`, nudge error, and alignment residual remain explicitly
@@ -219,8 +222,8 @@ unit / scope / owner / role / counter / distribution / draw_count / u63
 The message grammar and unsigned-big-endian `u63(SHA-256)` rule are exact in the JSON. Scopes are
 `UNIT_SHARED`, `COVARIANCE_PAIR`, `ARM`, and `COMPARISON`; every owner, role, counter interval,
 distribution, and draw count is closed. The JSONL manifest contains the resulting rows, sorted and
-sealed at 28,822 rows by SHA-256
-`acbdb4c305f1b22ee8e7003f4cf3a67a0d73e41de74533e15b0651e14954bc9a`.
+sealed at 28,824 rows by SHA-256
+`b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3`.
 
 A seed-only check may verify grammar, values, uniqueness, pilot exclusions, row completeness, and
 digest. It may not instantiate the oscillator, settle, sample, score, preview, discard, or replace a
@@ -229,14 +232,24 @@ seed. One fresh PCG64 generator is used per manifest row and consumes exactly th
 ## 10. Inference and terminal labels
 
 Each unit contributes one fidelity per arm from 50 balanced queries—ten per label. Those queries are
-repeated observations, not 1,200 independent trials. Gates use unit-level bootstrap intervals and
-exact one-sided sign tests with frozen Holm families. Ties and unlabeled outcomes remain incorrect.
+repeated observations, not 1,200 independent trials. Every directional comparison freezes its left
+and right endpoint, `left-right` direction, family ID, and unique bootstrap stream. A unit is a sign
+success only when `D_u>0`; zero and ties fail. Missing or selectively omitted endpoints make execution
+invalid rather than shrinking the cohort.
+
+The four Holm families are frozen at `alpha=0.05`: primary/reverse chance (4), one-sided forward damage
+(4), optional witness-gated adjoint (8), and other destructive controls (8). Within each family, sort
+by `(raw_p, comparison_id)` and apply Holm in that order. The exact covariance family has two bytewise
+comparisons, no alpha, p-value, or bootstrap RNG. Directional comparisons use 100,000 paired resamples
+of 24 unit IDs; their 2.5% lower mean-difference bound must be strictly positive.
 
 The primary lower confidence bound must exceed exact chance `1/5`; it is not copied from V3 fidelity.
 Covariance is exact canonical equality. One-sided controls are judged first by forward-fidelity damage,
 not by an assumed reverse decode. The optional adjoint token has its own witness and gates.
 
-Fail-closed labels are ordered:
+Terminal selection is deterministic: evaluate this list from top to bottom and emit exactly the first
+true token. The stronger token precedes the base token, and the base predicate explicitly excludes the
+stronger predicate:
 
 ```text
 INVALID-ENVIRONMENT
@@ -245,9 +258,9 @@ INVALID-EXECUTION
 INVALID-WRITE
 INVALID-RECIPROCITY
 INVALID-VALIDATOR
-NEGATIVE
-SUPPORTED-TOY
 SUPPORTED-ADJOINT-TOY
+SUPPORTED-TOY
+NEGATIVE
 ```
 
 ## 11. Required lifecycle
