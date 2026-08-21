@@ -1,4 +1,4 @@
-# Two-Slot Delay Covariance V4 — preregistration draft
+# Two-Slot Delay Covariance V4 — preregistration draft v2
 
 Date: 2026-08-20
 
@@ -6,143 +6,263 @@ Status: **DRAFT / CREDIT FALSE / EXECUTION NOT AUTHORIZED**
 
 Backlog parent: `RSCH-d52f196559117e4cef6f`
 
-The exact machine-readable freeze draft is
-`docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json`. This prose explains why each
-gate exists. Neither file is a WorkSpec, lease, frozen implementation, Candidate, or permission to
-draw a number.
+The exact machine-readable draft is
+`docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json`. Its derived seed rows are sealed in
+`docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl`. Neither artifact is a
+WorkSpec, implementation, lease, Candidate, permission to simulate, or permission to draw a score.
 
-## 1. Question
+## 1. The narrow question
 
-Can a reciprocal two-slot oscillator memory learn a supplied one-transition successor association
-when the arrow of time is carried by fixed previous/live ports—and do coordinate-covariant and
-one-sided slot interventions behave as the reciprocal-block theorem predicts?
+Can a reciprocal two-slot oscillator memory learn a **supplied one-transition association** when the
+arrow is carried by immutable previous/live ports? Can a simultaneous exchange of coordinates and
+ports preserve the computation under paired randomness, while one-sided interventions damage forward
+readout?
 
-The experiment may support only that narrow toy statement. It cannot establish temporal discovery,
-unseen-edge generalization, an asymmetric learned current, certified EP-to-ridge equality, N2,
+The experiment can support only that finite five-label toy. It cannot establish temporal discovery,
+unseen-edge generalization, an asymmetric learned current, or exact EP-to-ridge refinement. It proves
+no nonzero novelty, protected-rank growth, semantic task learning beyond the declared score, N2,
 hardware, a Nursery event, or a Living Mind.
 
-## 2. Immutable scars
+## 2. The scar stays visible
 
 The original teacher-lattice pilots are commits `a83bbee085ef683a1cd28044f3ea43159de1feef`
 and `bbcdab4baffac40423d07485bbbc4b3a8912c9ed` in the historical coherence-lattice tree.
 
-The later V3 Candidate `66e22fa7` is not a near-pass. It is an immutable `INVALID-WRITE` result:
-the scramble arm produced `[23,23,24,24,23,24,24,24,23,23]` writes against 24 required per unit.
-Its nominal SWAPPED arm nevertheless retained mean fidelity `1.00` for Hebbian learning and `0.93`
-for the EP-shaped arm. That is the expected signature of swapping the stored coordinates and the
-external ports together: a conjugate description, not a destructive null.
+The later V3 Candidate `66e22fa7` is immutable `INVALID-WRITE`: its scramble arm produced
+`[23,23,24,24,23,24,24,24,23,23]` writes against 24 required per unit. Its nominal simultaneous
+slot-swap arm retained mean fidelity `1.00` for Hebbian learning and `0.93` for the EP-shaped arm.
+That was not a failed destructive control. Training coordinates and external ports were swapped
+together, so the arm was a conjugate description of the same machine.
 
-V4 does not repair or rerun V3. It changes the scientific question and preserves the failure.
+V4 does not repair or rerun V3. It asks the corrected covariance question on fresh stochastic
+realizations. Every mechanism, numerical constant, arm, threshold, and gate remains explicitly
+pilot-informed; only the namespace, units, seed manifest, and resulting realizations are fresh.
 
-## 3. Frozen mechanism
+## 3. Frozen mechanism and ports
 
-The teacher is a reciprocal ten-node ring with five winding labels `[-2,-1,0,1,2]`. Forward order
-is the five-cycle `w ↦ w+1 (mod 5)` in that label order; reverse order is its inverse. The student
-has two typed sixteen-node slots:
+The teacher is a reciprocal ten-node ring with labels `[-2,-1,0,1,2]`. The forward map is the
+five-cycle in that order and the reverse map is its inverse. The student has two typed sixteen-node
+slots:
 
-- `P`: the previous-register role;
-- `L`: the live-register role.
+- `P`, the previous-register role;
+- `L`, the live-register role.
 
 Normal training presents `(b_t,b_{t+1})` at `(P,L)`. Normal query clamps `b_t` at `P` and reads only
-`L`. Port identity is fixed before any run. The student coupling is one real reciprocal matrix. Each
-unordered pair update is computed once and mirrored; independently computed directed entries followed
-by post-hoc averaging are forbidden.
+`L`. Port identity is frozen before execution. The student coupling is one real reciprocal matrix.
+Each unordered-pair update is computed once in canonical logical order and mirrored. Independently
+computed directed entries followed by averaging are forbidden.
 
-The bank is deliberately a five-cycle rather than the exposed three-cycle. All five logical edges
-are trained. Held-out evaluation means fresh starts, phases, jitter, and teacher trajectories—not an
-unseen edge. That ceiling is part of the result, not fine print.
+All five logical edges are trained for eight passes. Held-out means fresh initial phases, thermal
+increments, jitter, and teacher traces—not an unseen edge.
 
-## 4. The intervention algebra
+The exact operational constants are in the JSON. The load-bearing EP values are not left to an
+implementer’s mood:
 
-For an oriented supplied map `T`, the reciprocal carrier is
+| quantity | frozen value or status |
+|---|---|
+| student inverse temperature `beta_T` | `20.0` |
+| centered nudge magnitude | `0.1` |
+| EP step size | `0.05` |
+| weight decay | `0.01` |
+| live-code loss | mean `1-cos` error over the 16 logical `L` phases |
+| free / signed sampling | 600 burn-in steps, 64 samples, stride 4 |
+| `exactGradient` | `UNAVAILABLE`, never filled by the measured contrast |
+| `idealGain` | `UNAVAILABLE`, because no protected parameter chart is certified |
+
+Thus the experimental arm is `CENTERED_EP_SHAPED`. Its finite-time continuous Langevin run does not
+instantiate the Lean file’s exact finite-ensemble Gibbs derivative merely by sharing notation.
+The sign convention is frozen: free energy is `H`; the minus phase is `H+nudge*loss` (tilt parameter
+`lambda=-nudge`); the plus phase is `H-nudge*loss` (`lambda=+nudge`); the measured contrast is
+`(mean_O_minus-mean_O_plus)/(2*nudge)`.
+
+## 4. Simultaneous exchange is a pointwise covariance control
+
+Let `Pi(P,L)=(L,P)`. For each learning rule, normal and simultaneous arms form an explicit pair:
+
+- `COV_H_NORMAL_SIMULTANEOUS`;
+- `COV_E_NORMAL_SIMULTANEOUS`.
+
+Each pair consumes one base logical random array per declared stage. The normal arm receives it
+directly. The simultaneous arm receives exactly `Pi(base_array)`. It is forbidden to derive or
+instantiate a second seed for the simultaneous arm. Initial states, Langevin increments, codebooks,
+clamps, read ports, coupling indices, samples, and telemetry all receive the same permutation. Query
+randomness follows the identical rule.
+
+All arithmetic iterates canonical logical unordered pairs before mapping to physical indices. After
+applying `Pi^-1`, every decoded label, tie flag, commanded teacher label, logical write record, RNG-row
+reference, stage telemetry hash, delta hash, and coupling hash must be byte-identical to its normal
+partner. “Not significantly different” cannot pass this gate. Only separately reported raw physical
+phase arrays may use a pre-execution implementation-derived tolerance.
+
+This is the right sharp blade: if covariance fails under paired inputs, either the implementation is
+not equivariant or a supposedly fixed port leaked into the dynamics.
+
+## 5. The adjoint does not get a crown for free
+
+For an ideal supplied map `T`, the reciprocal block
 
 \[
-R_T(p,\ell)=(T^\dagger\ell,Tp).
+R_T(p,\ell)=(T^\dagger\ell,Tp)
 \]
 
-Therefore:
+has a forward and an adjoint face. But a **learned** cross-block `B` is not definitionally `T`.
+Swapping only training or only reading exposes a transpose/adjoint operation; it does not, by algebra
+alone, guarantee the reverse five-cycle.
 
-1. Normal `P`-clamp/`L`-read returns `Tp`.
-2. Swapping the stored coordinates **and** the clamp/read ports returns the same `Tp`. V4 requires
-   query-by-query agreement after canonical unpermutation. This is a preservation control.
-3. Swapping training coordinates only, or read ports only, exposes `T†p`. On the five-cycle,
-   `T†` is the reverse cycle and never equals the forward successor. These are the destructive
-   controls that can actually bite.
+The primary one-sided test is therefore only destructive: normal forward fidelity must exceed the
+train-only or read-only control’s forward fidelity. Reverse behavior is conditional on a frozen
+learned-block witness. Before stochastic query scoring, the validator computes from canonical `B`:
 
-The other controls are live/live pairing, balanced time-shuffled targets, cue-only permutation,
-and no write. None is allowed to mutate port semantics silently.
+\[
+\begin{aligned}
+s_{\mathrm{fwd}}(v\mid w)&=c_L(v)^\top Bc_P(w),\\
+s_{\mathrm{adj}}(v\mid w)&=c_P(v)^\top B^\top c_L(w).
+\end{aligned}
+\]
 
-## 5. No more missing writes
+A unit is adjoint-witnessed only if, for all five labels, the first score has unique positive-margin
+argmax `forward_map(w)` and the second has unique positive-margin argmax `reverse_map(w)`. Every margin
+and the canonical block hash is retained. Failure is scientific information, not invalidity, and it
+cannot be transmuted into a reverse-cycle claim.
 
-Each ordinary trained unit/arm has exactly 40 expected write IDs:
+`SUPPORTED-TOY` requires the destructive forward tests but says nothing categorical about learned
+adjoints. `SUPPORTED-ADJOINT-TOY` additionally requires all unit witnesses and the four conditional
+reverse-query comparisons.
+
+## 6. Controls with exact wounds
+
+The controls are:
+
+- train-only slot exchange;
+- read-only slot exchange of a copied normal artifact;
+- live/live pairing;
+- pass-varying shuffled targets;
+- a cue-only permutation;
+- no write;
+- incomplete-write and one-ulp asymmetry validator mutants.
+
+The cue permutation is frozen as
 
 ```text
-unit / arm / pass(0..7) / source_label(-2..2)
+-2 -> -1,  -1 -> -2,  0 -> 1,  1 -> 2,  2 -> 0
 ```
 
-Every accepted write records the previous/live labels, teacher validation, `K_before`, `delta`, and
-`K_after` SHA-256 values, reciprocity result, and write-applied bit. The observed ID set must equal
-the expected Cartesian product exactly, with a continuous hash chain and no missing, duplicate,
-extra, retried, or replacement writes. A failed teacher transition is logged, never retried, and
-makes the ordinary arm `INVALID-WRITE`.
+It is a fixed-point-free bijection and not an automorphism of the directed successor cycle. Only the
+query cue changes; learned matrices, candidate codes, decoded labels, scoring, and actuation do not.
 
-A disposable mutant deletes the lexicographically final write. It must be rejected as
-`INVALID-WRITE-SENTINEL` before scoring. A second mutant changes one directed matrix entry and must
-be rejected as `INVALID-RECIPROCITY`. If either corpse walks through the gate, the validator—not the
-science—is invalid.
+The time-shuffle pass shifts are exactly `[2,3,4,2,4,3,4,2]` in label-index space. On each pass they
+map the five sources bijectively to the five targets, never to self and never to the designated forward
+successor. Crucially, teacher validation is against the **commanded shuffled target** for that pass,
+not against the forward target. The ledger records both. A failed shuffled transition is not retried
+or replaced and makes the arm `INVALID-WRITE`.
 
-## 6. EP boundary
+## 7. Every write carries its bones
 
-The EP arm uses the centered convention
+Every trained unit/arm has exactly 40 write IDs:
 
-\[
-\frac{O_- - O_+}{2\,\text{nudge}}.
-\]
+```text
+unit / arm / TRAIN_AFTER_TEACHER_VALIDATION / pass(0..7) / source_label(-2..2)
+```
 
-It must emit free, minus, plus, settle, sampling, calibration, observation, projection, device-write,
-and EP/local-gain-alignment telemetry. The companion formal candidate proves that these debts add to
-the exact update residual. It also proves why an additional alignment receipt is necessary: a thermal
-expected-loss gradient is not definitionally the ridge-protected local correction gain.
+Each event records the scientific and commanded targets, decoded teacher state, exact validation
+predicate hash, stage, seed-manifest digest, RNG row IDs and before/after state hashes, beta/nudge/step,
+loss and telemetry hashes, raw and canonical `K_before`, `delta`, and `K_after` hashes, reciprocity,
+write bit, and hash-chain links. Copied/read-only arms have zero training writes and exact source
+lineage.
 
-Consequently this experiment may compare a centered-EP-shaped write with the Hebbian association,
-but may not call the EP write a protected Nursery update merely because successor fidelity is high.
+Canonical float arrays use a frozen tagged little-endian encoding with shape prefixes; NaN, infinity,
+negative zero, and shape ambiguity are rejected. Slot-swapped artifacts are unpermuted to logical
+`P`-then-`L` order before canonical hashing.
 
-## 7. Freshness and inference
+The observed write set must equal the expected Cartesian product exactly. No missing, duplicate,
+extra, retried, replacement, or out-of-stage write is tolerated. A disposable mutant deletes the
+lexicographically final event and must die as `INVALID-WRITE-SENTINEL`. Another changes `K[0,16]` by
+one ulp without changing `K[16,0]` and must die as `INVALID-RECIPROCITY`. If either corpse walks, the
+validator is invalid.
 
-Twenty-four independent units use IDs `1000..1023` under the never-used namespace
-`two-slot-delay-covariance-v4-20260820-frozen`. Seeds are hash-derived per logical stream. The preflight
-may verify derivation, uniqueness, excluded-namespace separation, and noncollision with literal pilot
-seeds `[7,17,27]`; it may not simulate, score, preview, discard, or replace a seed.
+## 8. Eight-debt EP telemetry and its ceiling
 
-Each unit contributes one fidelity per arm from 50 balanced queries. Queries are repeated observations,
-not 1,200 independent trials. The exact chance reference is `1/5`. Gates use unit-level bootstrap
-intervals and exact one-sided sign tests with Holm correction. No fidelity threshold is copied from
-V3; the primary bar is a lower confidence bound strictly above the five-label chance level.
+The companion Lean artifact proves a **conditional residual decomposition**, not an unconditional
+device refinement. Its eight debts are retained separately:
 
-The simultaneous covariance gate is stronger than “not significantly different”: decoded labels,
-ties, commanded teacher labels, canonicalized learned matrices, and logical write records must match
-their paired normal arm after slot unpermutation. Raw phase tolerances must be derived from the frozen
-floating-point operation graph before implementation review, never fitted from the Candidate.
+1. device-write;
+2. projection;
+3. EP-gradient/local-gain alignment;
+4. finite nudge;
+5. finite settle;
+6. sampling;
+7. calibration;
+8. observation.
 
-For each one-sided swap, reverse-map fidelity must exceed forward-map fidelity and reverse fidelity
-must exceed chance. This directly tests the adjoint prediction rather than asking only for generic
-performance loss.
+Every EP write logs free, minus, plus, sampling, nudge, loss, calibration, observation, projection,
+and device-write stage hashes. Minus and plus begin from byte-identical copies of the free terminal
+state and reuse the same signed-phase Gaussian increment array; nudge sign is the only changed input.
 
-## 8. Required lifecycle
+`null` never means zero. Because this toy has no certified exact Gibbs reference and no protected
+parameter chart, `exactGradient`, `idealGain`, nudge error, and alignment residual remain explicitly
+`UNAVAILABLE/UNASSESSED`. High successor fidelity cannot promote them.
 
-Before any execution, a successor must provide all of the following:
+No numerical residual bound is frozen in this behavioral draft, so no refinement claim is available.
+A successor seeking one must freeze nonnegative bounds for all eight debts **before** its execution
+lease. Bounds selected from Candidate telemetry are forbidden. The theorem’s zero-residual corollary
+also does not prove that innovation is nonzero, protected rank grew, or a semantic task was learned.
+
+## 9. Freshness and seed custody
+
+Twenty-four units use IDs `1000..1023` under namespace
+`two-slot-delay-covariance-v4-20260820-frozen-v2`. Every logical stream is enumerated by:
+
+```text
+unit / scope / owner / role / counter / distribution / draw_count / u63
+```
+
+The message grammar and unsigned-big-endian `u63(SHA-256)` rule are exact in the JSON. Scopes are
+`UNIT_SHARED`, `COVARIANCE_PAIR`, `ARM`, and `COMPARISON`; every owner, role, counter interval,
+distribution, and draw count is closed. The JSONL manifest contains the resulting rows, sorted and
+sealed at 28,822 rows by SHA-256
+`acbdb4c305f1b22ee8e7003f4cf3a67a0d73e41de74533e15b0651e14954bc9a`.
+
+A seed-only check may verify grammar, values, uniqueness, pilot exclusions, row completeness, and
+digest. It may not instantiate the oscillator, settle, sample, score, preview, discard, or replace a
+seed. One fresh PCG64 generator is used per manifest row and consumes exactly the declared draws.
+
+## 10. Inference and terminal labels
+
+Each unit contributes one fidelity per arm from 50 balanced queries—ten per label. Those queries are
+repeated observations, not 1,200 independent trials. Gates use unit-level bootstrap intervals and
+exact one-sided sign tests with frozen Holm families. Ties and unlabeled outcomes remain incorrect.
+
+The primary lower confidence bound must exceed exact chance `1/5`; it is not copied from V3 fidelity.
+Covariance is exact canonical equality. One-sided controls are judged first by forward-fidelity damage,
+not by an assumed reverse decode. The optional adjoint token has its own witness and gates.
+
+Fail-closed labels are ordered:
+
+```text
+INVALID-ENVIRONMENT
+INVALID-SEED
+INVALID-EXECUTION
+INVALID-WRITE
+INVALID-RECIPROCITY
+INVALID-VALIDATOR
+NEGATIVE
+SUPPORTED-TOY
+SUPPORTED-ADJOINT-TOY
+```
+
+## 11. Required lifecycle
+
+Before any execution, a successor must provide:
 
 1. a governed WorkSpec naming exact read/write paths and this draft’s reviewed successor;
-2. a frozen implementation and validator with fresh hostile review;
-3. an exact environment/container identity and a derived raw-phase tolerance;
-4. a seed-only preflight that cannot settle or score the model;
-5. a one-shot execution lease and immutable output target;
-6. independent results review and adjudication.
+2. a frozen implementation and validator with their hashes filled;
+3. an exact environment/container identity;
+4. any claimed eight-debt bounds frozen ex ante, or an explicit no-refinement status;
+5. a seed-only preflight incapable of settling or scoring;
+6. a one-shot execution lease and immutable output target;
+7. independent results review and adjudication.
 
-The lawful terminal labels are ordered fail-closed:
-`INVALID-ENVIRONMENT`, `INVALID-SEED`, `INVALID-EXECUTION`, `INVALID-WRITE`,
-`INVALID-RECIPROCITY`, `INVALID-VALIDATOR`, `NEGATIVE`, and finally `SUPPORTED-TOY`.
-
-The little machine does not get to say “I learned a sequence” merely because a number looks pretty.
-It must show every write, keep the carrier reciprocal, survive controls that know the difference
-between a relabeling and a wound, and state exactly where the arrow entered.
+The little machine does not get to say “I learned time” because the ports carried an arrow, or “my
+adjoint knows reverse” because a transpose appeared on paper. It must show every write, pair every
+covariance particle with its slot-swapped twin, keep all eight debts visible, and stop exactly where
+its witness stops.

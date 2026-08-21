@@ -1,23 +1,26 @@
 /-
-Rung 0 scratch candidate — CENTERED EP REFINES A PROTECTED TWO-SLOT UPDATE.
+Rung 0 scratch candidate — CENTERED EP CONDITIONAL RESIDUAL DECOMPOSITION FOR A
+PROTECTED TWO-SLOT UPDATE.
 
 This file closes one precise algebraic seam and leaves the physical seams named.  A scalar
-parameter moves a learned readout only along the protected innovation.  Its previous/live carrier
-is reciprocal because the forward functional is paired with its adjoint.  Exact finite-ensemble
-equilibrium propagation therefore supplies the loss derivative along a direction that preserves
-every protected readout.
+parameter moves a learned readout only along a supplied protected innovation.  Its previous/live
+carrier is reciprocal because the forward functional is paired with its adjoint.  Exact
+finite-ensemble equilibrium propagation supplies the loss derivative along that supplied path.
 
 That derivative is NOT silently identified with the ridge-protected correction gain.  Their
 gradient-descent mismatch is `epProtectedAlignmentResidual`.  The observed centered contrast is
 also split, exactly, into finite-nudge, finite-settle, sampling, calibration, and observation
 defects.  A projected physical direction adds a projection residual, and the final device write
-adds a device residual.  The capstone is an equality decomposition and a quantitative norm bound;
-exact refinement is obtained only when every named residual vanishes.
+adds a device residual.  The capstone is a conditional equality decomposition and a quantitative
+norm bound.  It is not an unconditional physical-refinement theorem.  Exact equality with the
+regularized update follows only from separately supplied zero-residual hypotheses.
 
 SCOPE: finite Gibbs ensemble, supplied protected orthonormal family, supplied telemetry stages,
 and a supplied physical write.  No theorem below proves settling, sampling concentration,
-calibration, projection hardware, write conformance, target-error contraction, delay acquisition,
-sequence discovery, continuum Langevin EP, or a deployed Nursery event.
+calibration, projection hardware, write conformance, nonzero innovation, protected-rank growth,
+task success, delay acquisition, sequence discovery, continuum Langevin EP, or a deployed Nursery
+event.  The retention/error corollary is conditional on the actual residual budget; it does not
+turn that budget into a device certificate.
 -/
 import Mathlib
 import Foundation.Meta
@@ -421,9 +424,10 @@ theorem centeredEP_protectedRetention_and_targetError_le
         calibrationError observationError)
       hcue hlambda hrefine
 
-/-- Exact refinement is earned only when alignment, finite-estimator, projection, and physical
-write residuals all vanish. -/
-theorem centeredEP_exactly_refines_regularizedProtectedUpdate
+/-- Conditional zero-residual corollary.  Equality is earned only when the observed contrast is the
+exact gradient, the exact gradient has the separately supplied ridge-gain alignment, and the
+physical write follows the exact protected direction. -/
+theorem centeredEP_exactRefinement_of_zeroResiduals
     (cue : ι → V) (before newCue physicalAfter : V)
     (target lambda stepSize measuredContrast exactGradient : ℝ)
     (hcontrast : measuredContrast = exactGradient)
@@ -438,14 +442,16 @@ theorem centeredEP_exactly_refines_regularizedProtectedUpdate
 
 variable {κ : Type*} [Fintype κ] [Nonempty κ] [FiniteDimensional ℝ V]
 
-/-- **Centered finite-temperature EP refinement capstone.**
+/-- **Centered finite-temperature EP conditional residual decomposition.**
 
 For the reciprocal two-slot energy parameterized along the protected innovation, exact finite-Gibbs
-EP identifies the zero-nudge expected-loss gradient.  The supplied physical telemetry then refines
-the ridge-protected addressed update by the exact residual equation and quantitative bound below.
-The `epProtectedAlignmentResidual` remains unless a separate receipt shows that gradient descent on
-the supplied thermal loss implements the desired ridge correction. -/
-theorem centeredFiniteTempEP_refines_protectedTwoSlotUpdate
+EP identifies the zero-nudge expected-loss gradient.  Supplied physical telemetry then gives the
+exact residual equation and quantitative bound below relative to the ridge-protected addressed
+update.  The `epProtectedAlignmentResidual` remains unless a separate receipt shows that gradient
+descent on the supplied thermal loss implements the desired ridge correction.  Nothing in this
+statement supplies or bounds any physical residual, establishes nonzero novelty, grows protected
+rank, or proves task success. -/
+theorem centeredFiniteTempEP_conditionalResidualDecomposition
     (β nudge : ℝ) (cue : ι → V) (before newCue : V)
     (ensemble : κ → V × ℝ) (loss : κ → ℝ) (K₀ : ℝ)
     (trace : CenteredEPScalarTelemetry)
@@ -577,11 +583,11 @@ def node_protectedTwoSlot_finiteTempEP : NodeMeta :=
     title := "PROTECTED RECIPROCAL EP PATH: exact finite-Gibbs EP differentiates a scalar path along protected innovation while every carrier remains reciprocal and every supplied old readout is fixed; no physical settle or gain-alignment claim"
     paper := "CenteredEPRefinesTwoSlotProtectedUpdate.lean; FiniteTempEP.lean; ReciprocalTwoSlotSuccessorRepresentation.lean" }
 
-def node_centeredFiniteTempEP_refines_protectedTwoSlotUpdate : NodeMeta :=
-  { decl := ``centeredFiniteTempEP_refines_protectedTwoSlotUpdate
+def node_centeredFiniteTempEP_conditionalResidualDecomposition : NodeMeta :=
+  { decl := ``centeredFiniteTempEP_conditionalResidualDecomposition
     rung := 0
     kind := .proven
-    title := "CENTERED EP / PROTECTED UPDATE REFINEMENT: exact finite-Gibbs derivative plus supplied telemetry gives an exact residual identity and norm budget with separate alignment, nudge, settle, sampling, calibration, observation, projection, and device-write debts"
+    title := "CENTERED EP CONDITIONAL RESIDUAL DECOMPOSITION: exact finite-Gibbs derivative plus supplied telemetry gives an exact identity and norm budget with separate alignment, nudge, settle, sampling, calibration, observation, projection, and device-write debts; no residual bound, novelty, rank-growth, or task theorem"
     paper := "CenteredEPRefinesTwoSlotProtectedUpdate.lean; EngineRuntimeBridge.lean; ApproximateProtectedRetention.lean" }
 
 end Foundation.Rung0
