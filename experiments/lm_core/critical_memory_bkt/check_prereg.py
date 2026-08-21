@@ -17,6 +17,11 @@ from pathlib import Path
 import re
 from typing import Any, Callable
 
+try:
+    from . import joint_analysis
+except ImportError:
+    import joint_analysis  # type: ignore[no-redef]
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -139,8 +144,135 @@ def validate_scientific_partition() -> None:
                         require(sum(truth.values()) == 1, "scientific token partition is not exact")
 
 
+def validate_nested_offset_calibration() -> None:
+    """Deterministic, seedless V3 calibration of repaired nested-model gates."""
+    x = [float(index) for index in range(1, 13)]
+    covariance = [
+        [1e-6 if row == column else 0.0 for column in range(len(x))]
+        for row in range(len(x))
+    ]
+    pure = joint_analysis.compare_models(
+        x, [0.8*value**-0.25 for value in x], covariance, channel="spatial"
+    )
+    require(pure["winner"] == "POWER", "seedless exact-power calibration did not select POWER")
+    require(
+        pure["power_margin_against_best_nonnested_alternative"] >= 6.0,
+        "seedless exact-power calibration cannot pass the repaired nonnested AICc gate",
+    )
+    require(
+        abs(pure["nested_power_with_offset"]["parameters"]["c"]) <= 1e-12,
+        "seedless exact-power calibration did not recover c=0",
+    )
+    pure_equivalence = joint_analysis.nested_offset_equivalence_receipt(
+        [-0.005 + 0.0005*index for index in range(21)]
+    )
+    require(pure_equivalence["passed"] is True,
+            "seedless c=0 equivalence calibration cannot pass")
+    for planted in (-0.06, 0.06):
+        receipt = joint_analysis.compare_models(
+            x,
+            [0.8*value**-0.25 + planted for value in x],
+            covariance,
+            channel="spatial",
+        )
+        require(receipt["winner"] == "POWER_WITH_OFFSET",
+                "seedless planted-offset calibration did not select POWER_WITH_OFFSET")
+        fitted = receipt["nested_power_with_offset"]["parameters"]["c"]
+        require(fitted*planted > 0.0 and abs(fitted) > 0.03,
+                "seedless planted-offset calibration did not recover offset direction")
+        samples = [planted-0.005 + 0.0005*index for index in range(21)]
+        equivalence = joint_analysis.nested_offset_equivalence_receipt(samples)
+        require(equivalence["passed"] is False,
+                "seedless planted-offset calibration incorrectly passed equivalence")
+        if planted > 0:
+            require(equivalence["offset_ci"][0] > 0.0,
+                    "positive planted-offset interval crosses zero")
+        else:
+            require(equivalence["offset_ci"][1] < 0.0,
+                    "negative planted-offset interval crosses zero")
+
+    for channel in ("spatial", "temporal"):
+        if channel == "spatial":
+            pure_values = [0.8*value**-0.25 for value in x]
+        else:
+            pure_values = [0.8*(1.0+value)**-0.25 for value in x]
+        pure_receipt = joint_analysis.compare_models(
+            x, pure_values, covariance, channel=channel
+        )
+        require(pure_receipt["winner"] == "POWER",
+                f"seedless {channel} zero-cutoff calibration did not select POWER")
+        pure_kappa = pure_receipt["nested_power_with_cutoff"]["parameters"]["kappa"]
+        require(abs(pure_kappa) <= 1e-12,
+                f"seedless {channel} zero-cutoff calibration did not recover kappa=0")
+        pure_cutoff_equivalence = joint_analysis.nested_cutoff_equivalence_receipt(
+            [0.00001*index/20.0 for index in range(21)],
+            window_max=max(x),
+            channel=channel,
+        )
+        require(pure_cutoff_equivalence["passed"] is True,
+                f"seedless {channel} zero-cutoff equivalence cannot pass")
+        for attenuation in (0.08, 0.16):
+            if channel == "spatial":
+                planted_values = [
+                    0.8*value**-0.25*math.exp(-attenuation*value/max(x))
+                    for value in x
+                ]
+            else:
+                planted_values = [
+                    0.8*(1.0+value)**-0.25*math.exp(-attenuation*value/max(x))
+                    for value in x
+                ]
+            planted_receipt = joint_analysis.compare_models(
+                x, planted_values, covariance, channel=channel
+            )
+            require(planted_receipt["winner"] == "POWER_WITH_CUTOFF",
+                    f"seedless {channel} planted-cutoff calibration did not select cutoff")
+            fitted_kappa = planted_receipt["nested_power_with_cutoff"]["parameters"]["kappa"]
+            require(fitted_kappa*max(x) > 0.03,
+                    f"seedless {channel} planted cutoff was absorbed into POWER")
+            kappa_center = attenuation/max(x)
+            kappa_samples = [
+                kappa_center + (index-10)*0.0001/max(x)
+                for index in range(21)
+            ]
+            cutoff_equivalence = joint_analysis.nested_cutoff_equivalence_receipt(
+                kappa_samples, window_max=max(x), channel=channel
+            )
+            require(cutoff_equivalence["passed"] is False,
+                    f"seedless {channel} planted cutoff incorrectly passed equivalence")
+            require(cutoff_equivalence["attenuation_ci"][0] > 0.03,
+                    f"seedless {channel} planted-cutoff interval did not clear margin")
+
+
+def validate_helicity_anti_smuggling_calibration() -> None:
+    """The free surface recovers planted amplitudes without a 2/pi start."""
+    planted = (0.5, 2.0 / math.pi, 0.8)
+    for amplitude in planted:
+        rows = []
+        for L in (32, 48, 64, 96, 128):
+            for beta in (1.05, 1.10, 1.12, 1.14, 1.18):
+                value = (
+                    amplitude * (1.0 + 1.0 / (2.0 * (math.log(L) + 4.0)))
+                    + 1.2 * (beta - 1.12)
+                    - 0.5 * (beta - 1.12) ** 2
+                )
+                rows.append({"L": L, "beta": beta, "g": value})
+        receipt = joint_analysis.fit_helicity_surface(rows)
+        require(receipt["optimizer_initial_amplitudes"] == [0.45, 0.65, 0.85],
+                "helicity fitter changed its anti-smuggling starts")
+        require(receipt.get("optimizer_initial_amplitudes_executed") is True,
+                "helicity fitter merely reported but did not execute its starts")
+        require(receipt.get("profiled_linear_grid_guard_executed") is True,
+                "helicity fitter lost its deterministic profiled grid guard")
+        require(all(abs(value - 2.0/math.pi) > 1e-12
+                    for value in receipt["optimizer_initial_amplitudes"]),
+                "helicity fitter initialized at two over pi")
+        require(abs(receipt["parameters"]["Acrit"] - amplitude) <= 0.015,
+                "helicity fitter failed a planted anti-smuggling amplitude")
+
+
 def validate_schema_envelope(data: dict[str, Any], schema: dict[str, Any]) -> None:
-    require(schema.get("$id") == "critical-memory-bkt-joint-prereg-v2", "schema id changed")
+    require(schema.get("$id") == "critical-memory-bkt-joint-prereg-v3", "schema id changed")
     require(schema.get("type") == "object", "schema root must be an object")
     require(schema.get("additionalProperties") is False, "schema must reject unknown top-level fields")
     required = schema.get("required")
@@ -162,6 +294,17 @@ def validate_schema_envelope(data: dict[str, Any], schema: dict[str, Any]) -> No
 
 
 def validate_nested_shape(data: dict[str, Any]) -> None:
+    require_exact_keys(
+        data["pre_execution_design_correction"],
+        {
+            "correction_id", "status", "trigger", "replaced_rule", "replacement_rule",
+            "additional_static_closures",
+            "science_seed_rng_initializations_before_correction",
+            "scientific_outputs_examined_before_correction",
+            "requires_new_prereg_software_and_execution_governance_seals",
+        },
+        "pre_execution_design_correction",
+    )
     require_exact_keys(data["claim_ceiling"], {"tier", "permits", "forbids"}, "claim_ceiling")
 
     provenance = data["provenance_and_freshness"]
@@ -257,8 +400,9 @@ def validate_nested_shape(data: dict[str, Any]) -> None:
     require_exact_keys(
         data["correlated_error_contract"],
         {
-            "resampling_unit", "time_dependence", "block_length_rule", "covariance_estimator",
-            "covariance_regularizer", "likelihood",
+            "resampling_unit", "time_dependence", "spatial_sufficient_statistic_rule",
+            "block_length_rule", "covariance_estimator", "covariance_regularizer",
+            "likelihood",
         },
         "correlated_error_contract",
     )
@@ -266,7 +410,7 @@ def validate_nested_shape(data: dict[str, Any]) -> None:
     spatial = data["spatial_channel"]
     require_exact_keys(
         spatial,
-        {"observable", "distance", "fit_windows", "models", "all_amplitudes_free", "nonpositive_policy", "classification"},
+        {"observable", "distance", "fit_windows", "models", "all_amplitudes_free", "nonpositive_policy", "classification", "beta_level_classification"},
         "spatial_channel",
     )
     for window in spatial["fit_windows"]:
@@ -274,16 +418,47 @@ def validate_nested_shape(data: dict[str, Any]) -> None:
     require_exact_keys(
         spatial["classification"],
         {
-            "delta_aicc_against_every_alternative_min", "eta_bounds", "bootstrap_replicates",
+            "nonnested_alternatives_for_delta_aicc",
+            "delta_aicc_against_every_nonnested_alternative_min",
+            "nested_power_with_offset_rule", "nested_power_with_cutoff_rule",
+            "eta_bounds", "bootstrap_replicates",
             "bootstrap_valid_fraction_min", "window_eta_max_difference", "criterion",
         },
         "spatial.classification",
+    )
+    require_exact_keys(
+        spatial["classification"]["nested_power_with_offset_rule"],
+        {
+            "model", "exact_nesting_point", "paired_bootstrap_ci_level",
+            "offset_equivalence_margin_abs", "maximum_offset_ci_width", "pass_rule",
+            "planted_calibration_offsets", "calibration_rule",
+        },
+        "spatial.classification.nested_power_with_offset_rule",
+    )
+    require_exact_keys(
+        spatial["classification"]["nested_power_with_cutoff_rule"],
+        {
+            "model", "parameterization", "exact_nesting_point", "equivalence_coordinate",
+            "paired_bootstrap_ci_level", "maximum_equivalent_attenuation",
+            "maximum_attenuation_ci_width", "pass_rule",
+            "planted_calibration_attenuations", "calibration_rule",
+        },
+        "spatial.classification.nested_power_with_cutoff_rule",
+    )
+    require_exact_keys(
+        spatial["beta_level_classification"],
+        {"domain", "total_size_cells_per_beta", "minimum_passing_size_cells", "rule"},
+        "spatial.beta_level_classification",
     )
 
     temporal = data["temporal_channel"]
     require_exact_keys(
         temporal,
-        {"observable", "estimator", "lag_windows", "models", "nonpositive_policy", "classification", "bidirectional_calibration"},
+        {
+            "observable", "estimator", "evaluated_lag_samples", "lag_grid_rule",
+            "origin_bootstrap_rule", "lag_windows", "models", "nonpositive_policy",
+            "classification", "beta_level_classification", "bidirectional_calibration",
+        },
         "temporal_channel",
     )
     for window in temporal["lag_windows"]:
@@ -295,10 +470,27 @@ def validate_nested_shape(data: dict[str, Any]) -> None:
     require_exact_keys(
         temporal["classification"],
         {
-            "delta_aicc_against_every_alternative_min", "alpha_bounds", "bootstrap_replicates",
+            "nonnested_alternatives_for_delta_aicc",
+            "delta_aicc_against_every_nonnested_alternative_min",
+            "nested_power_with_cutoff_rule", "alpha_bounds", "bootstrap_replicates",
             "bootstrap_valid_fraction_min", "window_alpha_max_difference", "criterion",
         },
         "temporal.classification",
+    )
+    require_exact_keys(
+        temporal["beta_level_classification"],
+        {"domain", "total_size_cells_per_beta", "minimum_passing_size_cells", "rule"},
+        "temporal.beta_level_classification",
+    )
+    require_exact_keys(
+        temporal["classification"]["nested_power_with_cutoff_rule"],
+        {
+            "model", "parameterization", "exact_nesting_point", "equivalence_coordinate",
+            "paired_bootstrap_ci_level", "maximum_equivalent_attenuation",
+            "maximum_attenuation_ci_width", "pass_rule",
+            "planted_calibration_attenuations", "calibration_rule",
+        },
+        "temporal.classification.nested_power_with_cutoff_rule",
     )
     require_exact_keys(
         temporal["bidirectional_calibration"],
@@ -340,7 +532,8 @@ def validate_nested_shape(data: dict[str, Any]) -> None:
     require_exact_keys(
         data["dynamic_scaling_equivalence"],
         {
-            "relation", "status", "paired_resampling", "bootstrap_replicates",
+            "relation", "status", "paired_resampling", "cross_size_exponent_aggregation",
+            "bootstrap_replicates",
             "bootstrap_valid_fraction_min", "equivalence_ci_level", "equivalence_margin",
             "maximum_ci_width", "pass_rule", "same_beta_required", "beta_colocation_tolerance",
         },
@@ -351,9 +544,12 @@ def validate_nested_shape(data: dict[str, Any]) -> None:
         helicity,
         {
             "observable", "primary_free_amplitude_surface", "free_parameters", "fit_bounds",
+            "optimizer_initial_amplitudes", "stationarity_series",
             "bootstrap_replicates", "bootstrap_valid_fraction_min", "minimum_sizes",
+            "minimum_admitted_cells",
             "compatibility_label", "compatibility_rule", "maximum_ci_width_for_compatibility",
             "comparison_to_two_over_pi", "anti_smuggling_synthetic_amplitudes",
+            "anti_smuggling_rule",
         },
         "helicity_channel",
     )
@@ -449,6 +645,25 @@ EXPECTED_MUTANTS = [
     "MUT_CLAIM_PERMIT_RIGOROUS_BKT",
     "MUT_MULTI_BETA_TOKEN_OVERLAP",
     "MUT_DROP_ADJUDICATION_FIELD",
+    "MUT_HIDE_PREEXECUTION_DESIGN_CORRECTION",
+    "MUT_REINTRODUCE_NESTED_MODELS_IN_AICC_GATE",
+    "MUT_DROP_NESTED_OFFSET_EQUIVALENCE",
+    "MUT_WIDEN_NESTED_OFFSET_EQUIVALENCE",
+    "MUT_DROP_SPATIAL_CUTOFF_EQUIVALENCE",
+    "MUT_WIDEN_SPATIAL_CUTOFF_EQUIVALENCE",
+    "MUT_DROP_TEMPORAL_CUTOFF_EQUIVALENCE",
+    "MUT_WIDEN_TEMPORAL_CUTOFF_EQUIVALENCE",
+    "MUT_TEMPORAL_LAG_GRID_CHANGED",
+    "MUT_TEMPORAL_ARTIFICIAL_BLOCK_JOIN",
+    "MUT_SHARED_Z_POINT_SSE",
+    "MUT_HELICITY_STARTS_AT_TWO_OVER_PI",
+]
+
+
+EXPECTED_TEMPORAL_LAGS = [
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 18, 21, 24, 28, 33, 38,
+    45, 52, 61, 72, 84, 98, 114, 134, 156, 182, 213, 249, 291, 340, 397,
+    464, 542, 633, 739, 864, 1009, 1179, 1378, 1610, 1881, 2198, 2568, 3000,
 ]
 
 
@@ -630,7 +845,7 @@ EXPECTED_PROCESS_HASH_RANGE = {
 # Final defense-in-depth lock for the complete frozen semantic payload.  Explicit checks above
 # provide local failure messages; this digest makes every remaining nested value fail closed too.
 EXPECTED_PREREG_CANONICAL_SHA256 = (
-    "c218104ef7860d4cb48627c58fbdb11228acd58828069d138899fccdc1eedd43"
+    "b55fa0ee16b7528d3bfc3c24c38be2d9d1d40f394850fede85d3d978f4dfbd15"
 )
 
 
@@ -638,10 +853,34 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
     validate_schema_envelope(data, schema)
     validate_nested_shape(data)
 
-    require(data["prereg_id"] == "LM-BKT-ST-JOINT-2026-08-20-V2", "prereg id changed")
+    require(data["prereg_id"] == "LM-BKT-ST-JOINT-2026-08-20-V3", "prereg id changed")
     require(data["status"] == "DRAFT_UNEXECUTED", "status must remain unexecuted")
     require(data["execution_authorized"] is False, "execution must remain unauthorized")
     require(data["frozen_by_commit_before_execution"] is True, "commit freeze gate missing")
+    require(
+        data["design_parent_commit"] == "8bee79321b74b7a88d967b08220792a22757684e",
+        "V3 prospective-correction parent changed",
+    )
+    correction = data["pre_execution_design_correction"]
+    require(correction["correction_id"] == "BKT-V3-NESTED-POWER-EXTENSIONS-001",
+            "pre-execution correction id changed")
+    require(correction["status"] == "PROSPECTIVE_BEFORE_EXECUTION",
+            "pre-execution correction status changed")
+    require(correction["science_seed_rng_initializations_before_correction"] == 0,
+            "correction no longer predates science RNG initialization")
+    require(correction["scientific_outputs_examined_before_correction"] is False,
+            "correction no longer predates scientific output examination")
+    require(correction["requires_new_prereg_software_and_execution_governance_seals"] is True,
+            "V3 successor-governance requirement removed")
+    require("exactly contains POWER at c=0" in correction["trigger"] and "kappa=1/xi" in correction["trigger"],
+            "exact-nesting trigger changed")
+    require("three genuinely nonnested alternatives" in correction["replacement_rule"],
+            "prospective replacement rule changed")
+    require(correction["additional_static_closures"] == [
+        "beta-level spatial and temporal POWER flags are prospectively fixed at at least 4 passing size cells of 5 over all 9 frozen betas",
+        "Z_RESOLVED_V2 uses every stationarity-and-gauge-admissible temporal size and is not conditioned on either channel POWER flag",
+        "data-dependent numerical nonconvergence emits a typed unresolved false predicate while custody, provenance, or replay faults remain terminal-invalid",
+    ], "pre-execution static closure list changed")
     require(
         set(data["hypothesis_bindings"]) == {"LMHYP-0006", "LMHYP-0020", "LMHYP-0021"},
         "hypothesis bindings changed",
@@ -840,6 +1079,11 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
 
     correlation = data["correlated_error_contract"]
     require("moving-block bootstrap" in correlation["time_dependence"], "correlated time errors ignored")
+    require(
+        "once for each original physical frame" in correlation["spatial_sufficient_statistic_rule"]
+        and "operationally forbidden" in correlation["spatial_sufficient_statistic_rule"],
+        "spatial bootstrap sufficient-statistic rule changed",
+    )
     require("used unchanged for every competing model" in correlation["covariance_estimator"],
             "model-specific covariance oracle admitted")
     require("original-scale generalized least squares" in correlation["likelihood"], "GLS contract missing")
@@ -859,9 +1103,63 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
             "spatial windows changed")
     require("no point is removed" in spatial["nonpositive_policy"], "spatial nonpositive points may be dropped")
     require("log transforms are forbidden" in spatial["nonpositive_policy"], "spatial log-oracle admitted")
-    require(spatial["classification"]["delta_aicc_against_every_alternative_min"] >= 6,
-            "spatial model-separation gate weakened")
-    require(spatial["classification"]["bootstrap_replicates"] == 2000, "spatial bootstrap changed")
+    spatial_classification = spatial["classification"]
+    expected_nonnested = {
+        "EXPONENTIAL", "STRETCHED_EXPONENTIAL", "EXPONENTIAL_WITH_OFFSET",
+    }
+    require(set(spatial_classification["nonnested_alternatives_for_delta_aicc"]) == expected_nonnested,
+            "spatial nonnested comparison set changed")
+    require("POWER_WITH_OFFSET" not in spatial_classification["nonnested_alternatives_for_delta_aicc"],
+            "exactly nested offset model reentered the AICc separation gate")
+    require("POWER_WITH_CUTOFF" not in spatial_classification["nonnested_alternatives_for_delta_aicc"],
+            "zero-boundary cutoff model reentered the AICc separation gate")
+    require(spatial_classification["delta_aicc_against_every_nonnested_alternative_min"] == 6.0,
+            "spatial nonnested model-separation gate changed")
+    nested_offset = spatial_classification["nested_power_with_offset_rule"]
+    require(nested_offset["model"] == "POWER_WITH_OFFSET", "nested offset model changed")
+    require(nested_offset["exact_nesting_point"] == "c=0", "nested offset point changed")
+    require(nested_offset["paired_bootstrap_ci_level"] == 0.9,
+            "nested offset interval level changed")
+    require(nested_offset["offset_equivalence_margin_abs"] == 0.03,
+            "nested offset equivalence margin changed")
+    require(nested_offset["maximum_offset_ci_width"] == 0.04,
+            "nested offset maximum interval width changed")
+    require(nested_offset["planted_calibration_offsets"] == [0.0, -0.06, 0.06],
+            "nested offset calibration set changed")
+    require("wholly inside [-0.03,0.03]" in nested_offset["pass_rule"],
+            "nested offset equivalence rule weakened")
+    require("entirely on the planted side of zero" in nested_offset["calibration_rule"],
+            "nested offset bidirectional calibration weakened")
+    spatial_cutoff = spatial_classification["nested_power_with_cutoff_rule"]
+    require(spatial_cutoff["model"] == "POWER_WITH_CUTOFF", "spatial cutoff model changed")
+    require("kappa=1/xi" in spatial_cutoff["parameterization"],
+            "spatial cutoff parameterization changed")
+    require(spatial_cutoff["exact_nesting_point"] == "kappa=0",
+            "spatial cutoff nesting point changed")
+    require(spatial_cutoff["equivalence_coordinate"] == "end-window attenuation h=kappa*d_max",
+            "spatial cutoff equivalence coordinate changed")
+    require(spatial_cutoff["paired_bootstrap_ci_level"] == 0.9,
+            "spatial cutoff interval level changed")
+    require(spatial_cutoff["maximum_equivalent_attenuation"] == 0.03,
+            "spatial cutoff equivalence margin changed")
+    require(spatial_cutoff["maximum_attenuation_ci_width"] == 0.04,
+            "spatial cutoff interval width changed")
+    require(spatial_cutoff["planted_calibration_attenuations"] == [0.0, 0.08, 0.16],
+            "spatial cutoff calibration set changed")
+    require("wholly inside [0,0.03]" in spatial_cutoff["pass_rule"],
+            "spatial cutoff equivalence rule weakened")
+    require("lower bound greater than 0.03" in spatial_cutoff["calibration_rule"],
+            "spatial cutoff calibration weakened")
+    require(spatial_classification["bootstrap_replicates"] == 2000, "spatial bootstrap changed")
+    spatial_beta = spatial["beta_level_classification"]
+    require(
+        spatial_beta["domain"] == "all 9 frozen beta values"
+        and spatial_beta["total_size_cells_per_beta"] == 5
+        and spatial_beta["minimum_passing_size_cells"] == 4
+        and "at least 4 of its 5 size cells" in spatial_beta["rule"],
+        "spatial beta-level channel quantifier changed",
+    )
+    validate_nested_offset_calibration()
 
     temporal = data["temporal_channel"]
     required_temporal_models = {
@@ -874,11 +1172,57 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
     require(set(temporal["models"]) == required_temporal_models, "temporal alternative family incomplete")
     require([window["id"] for window in temporal["lag_windows"]] == ["PRIMARY", "EARLY", "LATE"],
             "temporal windows changed")
+    require(temporal["evaluated_lag_samples"] == EXPECTED_TEMPORAL_LAGS,
+            "temporal evaluation grid changed")
+    require("complete temporal evaluation domain" in temporal["lag_grid_rule"],
+            "temporal grid admitted implicit lags")
+    require("true endpoint separation" in temporal["origin_bootstrap_rule"]
+            and "artificial block joins" in temporal["origin_bootstrap_rule"],
+            "temporal bootstrap may correlate across artificial block joins")
+    require(
+        "floor(start*n_lag/n_full)" in temporal["origin_bootstrap_rule"]
+        and "preserving cross-lag pairing" in temporal["origin_bootstrap_rule"],
+        "temporal bootstrap lost its shared normalized block-start mapping",
+    )
     require("signed values are retained" in temporal["nonpositive_policy"], "signed ACF points may be dropped")
     require("absolute value" in temporal["estimator"], "absolute-value prohibition missing")
-    require(temporal["classification"]["delta_aicc_against_every_alternative_min"] >= 6,
-            "temporal model-separation gate weakened")
-    require(temporal["classification"]["bootstrap_replicates"] == 2000, "temporal bootstrap changed")
+    temporal_classification = temporal["classification"]
+    temporal_beta = temporal["beta_level_classification"]
+    require(
+        temporal_beta["domain"] == "all 9 frozen beta values"
+        and temporal_beta["total_size_cells_per_beta"] == 5
+        and temporal_beta["minimum_passing_size_cells"] == 4
+        and "at least 4 of its 5 size cells" in temporal_beta["rule"],
+        "temporal beta-level channel quantifier changed",
+    )
+    require(set(temporal_classification["nonnested_alternatives_for_delta_aicc"]) == {
+        "EXPONENTIAL", "STRETCHED_EXPONENTIAL", "DAMPED_COSINE",
+    }, "temporal nonnested comparison set changed")
+    require("POWER_WITH_CUTOFF" not in temporal_classification["nonnested_alternatives_for_delta_aicc"],
+            "temporal zero-boundary cutoff reentered the AICc separation gate")
+    require(temporal_classification["delta_aicc_against_every_nonnested_alternative_min"] == 6.0,
+            "temporal nonnested model-separation gate changed")
+    temporal_cutoff = temporal_classification["nested_power_with_cutoff_rule"]
+    require(temporal_cutoff["model"] == "POWER_WITH_CUTOFF", "temporal cutoff model changed")
+    require("kappa=1/tau_c" in temporal_cutoff["parameterization"],
+            "temporal cutoff parameterization changed")
+    require(temporal_cutoff["exact_nesting_point"] == "kappa=0",
+            "temporal cutoff nesting point changed")
+    require(temporal_cutoff["equivalence_coordinate"] == "end-window attenuation h=kappa*t_max",
+            "temporal cutoff equivalence coordinate changed")
+    require(temporal_cutoff["paired_bootstrap_ci_level"] == 0.9,
+            "temporal cutoff interval level changed")
+    require(temporal_cutoff["maximum_equivalent_attenuation"] == 0.03,
+            "temporal cutoff equivalence margin changed")
+    require(temporal_cutoff["maximum_attenuation_ci_width"] == 0.04,
+            "temporal cutoff interval width changed")
+    require(temporal_cutoff["planted_calibration_attenuations"] == [0.0, 0.08, 0.16],
+            "temporal cutoff calibration set changed")
+    require("wholly inside [0,0.03]" in temporal_cutoff["pass_rule"],
+            "temporal cutoff equivalence rule weakened")
+    require("lower bound greater than 0.03" in temporal_cutoff["calibration_rule"],
+            "temporal cutoff calibration weakened")
+    require(temporal_classification["bootstrap_replicates"] == 2000, "temporal bootstrap changed")
     calibration = temporal["bidirectional_calibration"]
     require(calibration["required_before_unblinding"] is True, "calibration moved after unblinding")
     require(calibration["negative_value_retention_required"] is True, "negative-value mutant unguarded")
@@ -891,6 +1235,10 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
             "e^-1 crossing changed")
     require(relaxation["absent_crossing"] == EXPECTED_ABSENT_CROSSING,
             "absent crossing ceased to be right-censored")
+    require("lognormal interval/right-censored likelihood" in relaxation["fit"]
+            and "both bracketing bounds" in relaxation["fit"]
+            and "survival probabilities" in relaxation["fit"],
+            "shared-z fit is not the frozen censoring likelihood")
     require(relaxation["forbid_cap_imputation"] is True, "record-cap imputation admitted")
     total_cells = len(cohort["sizes_L"]) * len(cohort["critical_window_betas"])
     require(relaxation["critical_window_total_cells"] == total_cells, "critical-window cell count inconsistent")
@@ -918,6 +1266,11 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
     require("never imposed" in scaling["status"], "dynamic relation leaked into fitting")
     require("jointly resample the same unit-seed" in scaling["paired_resampling"],
             "dynamic bootstrap is not paired")
+    require(
+        "equal-weight arithmetic mean" in scaling["cross_size_exponent_aggregation"]
+        and "alpha_mean - eta_mean/shared_z" in scaling["cross_size_exponent_aggregation"],
+        "dynamic cross-size aggregation is under-specified",
+    )
     require(scaling["bootstrap_replicates"] == 2000, "dynamic bootstrap changed")
     require(scaling["equivalence_ci_level"] == 0.9, "dynamic equivalence CI changed")
     require(scaling["equivalence_margin"] == 0.08, "dynamic equivalence margin changed")
@@ -938,16 +1291,31 @@ def validate(data: dict[str, Any], schema: dict[str, Any], check_files: bool) ->
     require(helicity["bootstrap_valid_fraction_min"] == 0.9,
             "helicity bootstrap-validity gate changed")
     require(helicity["minimum_sizes"] == 4, "helicity minimum-size gate changed")
+    require(helicity["minimum_admitted_cells"] == 20,
+            "helicity minimum-cell gate changed")
     require(
         helicity["anti_smuggling_synthetic_amplitudes"] == [0.5, 0.6366197723675814, 0.8],
         "helicity anti-smuggling amplitudes changed",
     )
+    require(helicity["optimizer_initial_amplitudes"] == [0.45, 0.65, 0.85],
+            "helicity optimizer starts changed")
+    require(
+        "center both lattice-current components" in helicity["stationarity_series"]
+        and "mean equals the reported" in helicity["stationarity_series"],
+        "helicity stationarity series is not centered on the reported observable",
+    )
+    require(all(abs(value-2.0/math.pi) > 1e-12
+                for value in helicity["optimizer_initial_amplitudes"]),
+            "helicity optimizer was initialized at two over pi")
+    require("only the post-fit interval-containment receipt" in helicity["anti_smuggling_rule"],
+            "helicity comparison leaked into fitting")
     forbidden_helicity_words = {"CONFIRMED", "CONVERGED", "EQUAL", "PROVEN"}
     comparison_upper = helicity["comparison_to_two_over_pi"].upper()
     require(all(word not in comparison_upper for word in forbidden_helicity_words),
             "helicity containment was promoted beyond compatibility")
     require(any(abs(x - 0.8) < 1e-12 for x in helicity["anti_smuggling_synthetic_amplitudes"]),
             "helicity anti-smuggling control missing")
+    validate_helicity_anti_smuggling_calibration()
 
     stationarity = data["stationarity_and_censoring"]
     require(set(stationarity["diagnostics"]) == {
@@ -1119,6 +1487,63 @@ def mutation_functions() -> list[tuple[str, Callable[[dict[str, Any]], None]]]:
             "required_fields"
         ].pop()
 
+    def hide_preexecution_correction(data: dict[str, Any]) -> None:
+        data["pre_execution_design_correction"]["scientific_outputs_examined_before_correction"] = True
+
+    def reintroduce_nested_models_aicc(data: dict[str, Any]) -> None:
+        data["spatial_channel"]["classification"]["nonnested_alternatives_for_delta_aicc"].append(
+            "POWER_WITH_OFFSET"
+        )
+        data["temporal_channel"]["classification"]["nonnested_alternatives_for_delta_aicc"].append(
+            "POWER_WITH_CUTOFF"
+        )
+
+    def drop_nested_offset_equivalence(data: dict[str, Any]) -> None:
+        data["spatial_channel"]["classification"]["nested_power_with_offset_rule"]["pass_rule"] = (
+            "POWER_WITH_OFFSET is ignored"
+        )
+
+    def widen_nested_offset_equivalence(data: dict[str, Any]) -> None:
+        data["spatial_channel"]["classification"]["nested_power_with_offset_rule"][
+            "offset_equivalence_margin_abs"
+        ] = 0.3
+
+    def drop_spatial_cutoff_equivalence(data: dict[str, Any]) -> None:
+        data["spatial_channel"]["classification"]["nested_power_with_cutoff_rule"]["pass_rule"] = (
+            "POWER_WITH_CUTOFF is ignored"
+        )
+
+    def widen_spatial_cutoff_equivalence(data: dict[str, Any]) -> None:
+        data["spatial_channel"]["classification"]["nested_power_with_cutoff_rule"][
+            "maximum_equivalent_attenuation"
+        ] = 0.3
+
+    def drop_temporal_cutoff_equivalence(data: dict[str, Any]) -> None:
+        data["temporal_channel"]["classification"]["nested_power_with_cutoff_rule"]["pass_rule"] = (
+            "POWER_WITH_CUTOFF is ignored"
+        )
+
+    def widen_temporal_cutoff_equivalence(data: dict[str, Any]) -> None:
+        data["temporal_channel"]["classification"]["nested_power_with_cutoff_rule"][
+            "maximum_equivalent_attenuation"
+        ] = 0.3
+
+    def temporal_lag_grid_changed(data: dict[str, Any]) -> None:
+        data["temporal_channel"]["evaluated_lag_samples"][-1] = 2999
+
+    def temporal_artificial_block_join(data: dict[str, Any]) -> None:
+        data["temporal_channel"]["origin_bootstrap_rule"] = (
+            "concatenate resampled phase blocks and score every join as physical time"
+        )
+
+    def shared_z_point_sse(data: dict[str, Any]) -> None:
+        data["relaxation_and_censoring"]["fit"] = (
+            "point-estimate least squares with a hinge penalty"
+        )
+
+    def helicity_starts_at_two_over_pi(data: dict[str, Any]) -> None:
+        data["helicity_channel"]["optimizer_initial_amplitudes"][1] = 2.0/math.pi
+
     functions = [
         authority,
         prior_collision,
@@ -1140,6 +1565,18 @@ def mutation_functions() -> list[tuple[str, Callable[[dict[str, Any]], None]]]:
         permit_rigorous_bkt,
         overlap_multi_beta_tokens,
         drop_adjudication_field,
+        hide_preexecution_correction,
+        reintroduce_nested_models_aicc,
+        drop_nested_offset_equivalence,
+        widen_nested_offset_equivalence,
+        drop_spatial_cutoff_equivalence,
+        widen_spatial_cutoff_equivalence,
+        drop_temporal_cutoff_equivalence,
+        widen_temporal_cutoff_equivalence,
+        temporal_lag_grid_changed,
+        temporal_artificial_block_join,
+        shared_z_point_sse,
+        helicity_starts_at_two_over_pi,
     ]
     return list(zip(EXPECTED_MUTANTS, functions, strict=True))
 

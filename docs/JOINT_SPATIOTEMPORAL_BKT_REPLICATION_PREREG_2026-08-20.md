@@ -1,6 +1,6 @@
-# JOINT SPATIAL-TEMPORAL BKT REPLICATION PREREGISTRATION V2
+# JOINT SPATIAL-TEMPORAL BKT REPLICATION PREREGISTRATION V3
 
-**Preregistration ID:** `LM-BKT-ST-JOINT-2026-08-20-V2`
+**Preregistration ID:** `LM-BKT-ST-JOINT-2026-08-20-V3`
 
 **Date:** 2026-08-20
 
@@ -19,6 +19,37 @@ The machine JSON is authoritative if this narrative disagrees with it. The JSON 
 unknown top-level fields. The checker exact-closes every nested key and frozen load-bearing value,
 verifies a canonical whole-prereg digest, and validates provenance, the seed census, semantic
 invariants, and mutation tests. It neither runs nor authorizes the experiment.
+
+### Prospective V3 correction before execution
+
+V3 replaces mathematically impossible V2 gates before any scientific RNG initialization or
+scientific-output examination. `POWER_WITH_OFFSET`, defined by `A*d^(-eta)+c`, exactly contains
+`POWER` at `c=0`. `POWER_WITH_CUTOFF` also contains `POWER` on the zero-cutoff boundary when written
+as `A*d^(-eta)*exp(-kappa*d)` or `A*(1+t/t0)^(-alpha)*exp(-kappa*t)`, with `kappa=0`.
+Requiring the smaller model to beat either nested extension by `Delta AICc>=6` is therefore not a
+coherent general gate: even a noiseless power law can incur only the finite AICc parameter penalty,
+which is below six for ordinary window sizes. No threshold was chosen from BKT data; none has been
+generated.
+
+The prospective replacement is frozen as follows:
+
+- retain `Delta AICc>=6` against the three genuinely nonnested alternatives in each channel;
+- fit `POWER_WITH_OFFSET` in every window and require its paired 90% bootstrap interval for `c` to
+  lie wholly inside `[-0.03,0.03]`, with full width at most `0.04`;
+- before unblinding, require a planted `c=0` power to pass and planted `c=+/-0.06` powers to fail
+  equivalence with their fitted intervals entirely on the planted side of zero;
+- reparameterize each power-with-cutoff family by `kappa>=0`; require the paired 90% interval for
+  dimensionless end-window attenuation (`kappa*d_max` or `kappa*t_max`) to lie wholly inside
+  `[0,0.03]`, with full width at most `0.04`; require planted attenuations `0.08` and `0.16` to fail
+  with lower interval bounds above `0.03`;
+- require fresh preregistration, software, and execution-governance seals for V3. All V2 seals are
+  obsolete for execution.
+
+The same pre-execution static audit also closes three previously implicit choices without looking
+at BKT output: beta-level channel flags require at least four passing size cells of five over all
+nine betas; `Z_RESOLVED_V2` uses all stationarity/gauge-admissible temporal sizes independently of
+channel POWER labels; and numerical nonconvergence emits a typed unresolved false predicate rather
+than being confused with a custody/provenance `RUN_INVALID` failure.
 
 This is a same-chain finite-size test of whether spatial algebraic order, signed temporal
 persistence, critical slowing, and a free-amplitude helicity fingerprint coexist in the same
@@ -169,9 +200,9 @@ ESS, and ordered/disordered endpoint thresholds in the JSON. At least three of f
 must survive for an `(L,beta)` cell.
 
 The instantaneous circular-mean phase is defined at a temporal endpoint only when magnetization
-magnitude is at least `r_gauge_min=0.1`. Every primary-fit lag requires at least 80% gauge-valid
-origins. Failure emits `GAUGE-CENSORED` for that cell and enters the same critical-window censor
-cap.
+magnitude is at least `r_gauge_min=0.1`. Every explicitly evaluated lag requires at least 80%
+gauge-valid origins. Failure emits `GAUGE-CENSORED` for that cell and enters the same
+critical-window censor cap.
 
 Temporal correlation is signed. Negative values and sign crossings are retained in place. Dropping,
 clipping, reflecting, or taking absolute values is forbidden.
@@ -183,7 +214,24 @@ clipping, reflecting, or taking absolute values is forbidden.
 Time dependence is handled by a stationary moving-block bootstrap inside each trajectory, followed
 by paired unit-seed resampling. Block length is
 `ceil(2*tau_int_max/sample_stride)`, clipped to `[20,floor(production_samples/10)]` and frozen before
-model comparison.
+model comparison. `tau_int` is recorded in Euler-Maruyama integration-step units, so division by
+the stride converts it back to stored-sample units.
+
+Temporal estimation uses exactly 47 preregistered integer lags from 0 through 3,000, listed in the
+JSON. Fits use only listed lags inside each window; crossing intervals join consecutive listed lags
+without interpolation onto an unregistered dense grid. Moving blocks resample the original
+per-origin signed site-mean contributions at each lag, preserving each physical endpoint
+separation. Concatenating phase blocks and scoring correlations across artificial joins is
+forbidden. A paired replicate draws block starts on the full-record origin coordinate and maps
+each start to a lag's actual origin domain by `floor(start*n_lag/n_full)` before circular blocking.
+Thus every lag gets a proper contiguous contribution-series bootstrap while the normalized starts
+remain paired across lags.
+
+For the spatial channel, the implementation computes the signed all-site/two-axis correlation
+vector once for each original physical frame. Moving blocks resample and average those exact
+per-frame sufficient statistics. This is algebraically identical to recomputing every site-pair
+cosine after resampling, but removes the catastrophic bootstrap replicate multiplier; mixing or
+approximating the per-frame vectors is forbidden.
 
 For each observable/window, one bootstrap covariance matrix is used unchanged for every competing
 model. The fixed regularizer is
@@ -215,9 +263,14 @@ and power with offset.
 
 No nonpositive point is removed. Power is ineligible unless its simultaneous 95% lower confidence
 band is strictly positive at every distance in the relevant fit window. A spatial power flag
-requires, in all three windows, power beating every alternative by `Delta AICc>=6`, 2,000 bootstrap
-replicates with at least 90% valid, `eta` in `[0.02,0.50]`, and maximum cross-window `eta` difference
-`0.08`.
+requires, in all three windows, power beating each of the three genuinely nonnested alternatives by
+`Delta AICc>=6`; passing the separate nested `POWER_WITH_OFFSET` and `POWER_WITH_CUTOFF`
+equivalence gates above; 2,000 bootstrap replicates with at least 90% valid; `eta` in
+`[0.02,0.50]`; and maximum cross-window `eta` difference `0.08`.
+
+That rule classifies one `(L,beta)` cell. A beta-level spatial POWER flag is then true iff at
+least four of the five frozen size cells pass it. This quantifier is evaluated at all nine frozen
+betas, including the report-only hot and cold control locations.
 
 ---
 
@@ -238,9 +291,13 @@ minimum-origin counts in the JSON.
 
 Five families compete on signed original-scale data: power, exponential, stretched exponential,
 power with cutoff, and damped cosine. Power is ineligible if the simultaneous 95% lower band is
-nonpositive anywhere in a window. A temporal power flag requires power to beat every alternative
-by `Delta AICc>=6` in every window, 2,000 bootstrap replicates with at least 90% valid, `alpha` in
-`[0.01,1.25]`, and maximum cross-window `alpha` difference `0.10`.
+nonpositive anywhere in a window. A temporal power flag requires power to beat the three genuinely
+nonnested alternatives by `Delta AICc>=6` in every window; pass the separate zero-cutoff boundary
+equivalence gate above; retain at least 90% of 2,000 bootstrap replicates; keep `alpha` in
+`[0.01,1.25]`; and limit the cross-window `alpha` difference to `0.10`.
+
+That rule classifies one `(L,beta)` cell. A beta-level temporal POWER flag is true iff at least
+four of the five frozen size cells pass it, again over all nine frozen betas.
 
 Before unblinding, calibration must distinguish planted powers, exponentials, and signed damped
 cosines; preserve negative values; recover planted low-magnetization gauge failures; attain absolute
@@ -265,6 +322,11 @@ with one shared `z`, free `a_q`, joint interval/right-censored likelihood, and p
 critical window contains 20 `(L,beta)` cells. At most five cells, and at most 25%, may be censored.
 Failure of that cap is `INVALID-CENSOR-CAP`.
 
+`Z_RESOLVED_V2` uses every stationarity/gauge-admissible temporal cell at the beta; it is not
+conditioned on either spatial or temporal POWER classification. The later dynamic-equivalence
+contrast uses only sizes where the independently classified spatial and temporal POWER flags
+colocate.
+
 `Z_RESOLVED_V2` additionally requires a critical-window beta, at least four admissible sizes, at
 least three exact-crossing sizes and four exact-or-right-censored sizes for every `q`, convergence,
 2,000 bootstraps with at least 90% valid, a `z` interval within `[0.25,6]` of width at most `1.0`, and
@@ -283,6 +345,12 @@ passes the full joint test. Thus an unresolved beta cannot mask a different beta
 The same unit-seed/start pairs and within-trajectory blocks are resampled jointly across `G`, `C`,
 and `tau`. Every one of 2,000 replicates refits `eta`, `alpha`, and `z`, then computes
 `delta_dyn=alpha-eta/z`. At least 90% of replicates must be valid.
+
+When four or five colocated sizes are admitted at one beta, the replicate uses the equal-weight
+arithmetic mean of its independently refitted `eta` values across those sizes and the equal-weight
+arithmetic mean of its independently refitted `alpha` values across exactly the same sizes. Its
+registered contrast is therefore `alpha_mean-eta_mean/shared_z`; no size weighting is fitted or
+chosen after inspection.
 
 Equivalence passes only when the paired 90% bootstrap interval lies wholly inside `[-0.08,0.08]`
 and has full width at most `0.10`. Spatial and temporal estimates must be at the same beta; helicity
@@ -304,6 +372,11 @@ g(L,\beta)=A_{\rm crit}\left(1+\frac{1}{2(\log L+C)}\right)
 with `Acrit,C,S,Q,beta_c` all free under the broad frozen bounds in the JSON. `2/pi` is not used to
 locate, fit, constrain, or initialize the surface. At least four sizes and 2,000 paired-unit
 bootstrap replicates with at least 90% valid are required.
+
+The helicity stationarity series centers both lattice-current components by their full-trajectory
+means before forming each frame's fluctuation contribution. Its series mean therefore equals the
+reported finite-temperature helicity exactly; a bond-cosine-only or uncentered-current proxy cannot
+admit a trajectory.
 
 The exact label is `HELICITY-COMPATIBLE-WITH-2PI`. It is earned only when the free `Acrit` 95%
 interval contains `2/pi` and has full width at most `0.12`. Synthetic amplitudes
@@ -360,13 +433,24 @@ censor, model comparison, `Z_RESOLVED_V2`, paired dynamic equivalence, helicity 
 adjudication. Unknown adjudication fields, duplicate or missing primary keys, and nonfinite numeric
 values map to `INVALID-SCHEMA`.
 
-The checker must reject all 20 frozen semantic mutants: unauthorized execution, prior-seed
+The cohort analysis carries an exact eleven-entry receipt index. The first ten entries resolve to
+embedded analysis records; the eleventh resolves only to the separately sealed
+`adjudication.json`. Both valid and invalid adjudications retain exactly the frozen 17 fields. An
+invalid record sets all seven scientific predicate values false, so diagnostic channel values
+cannot leak scientific credit through a validity failure.
+
+The checker must reject all 32 frozen semantic mutants: unauthorized execution, prior-seed
 collision, trajectory-formula mismatch, census-digest mismatch, nonpositive-point deletion,
 absolute-valued ACF, disabled gauge, cap imputation, a second z predicate, widened dynamic margin,
 helicity confirmation language, clipped task signal, a missing receipt, a changed terminal-map
 value, an unknown nested override, weakened helicity compatibility, exact imputation of an absent
 crossing, permission to claim a rigorous BKT theorem, overlapping multi-beta scientific tokens,
-and a dropped adjudication field.
+and a dropped adjudication field, plus eight V3 guards covering a hidden prospective correction,
+reintroduction of nested extensions into the nonnested AICc gate, dropped or widened spatial-offset
+equivalence, dropped or widened spatial-cutoff equivalence, and dropped or widened temporal-cutoff
+equivalence, plus changes to the temporal lag grid, artificial block-join correlations, replacement
+of the interval/right-censored likelihood by point SSE, and a helicity optimizer initialized at
+`2/pi`.
 
 ---
 
@@ -397,12 +481,28 @@ spatial (`S`), temporal (`T`), and helicity (`H`) flags partition the outcome in
 two of `S,T,H`; the three single-channel cases require exactly their named flag; `NULL` requires
 none. The checker exhaustively evaluates all 32 Boolean combinations and requires exactly one of
 the seven predicates to be true. There is no scientific first-match priority to hide overlap.
+Here `S` and `T` range over the beta-level flags across all nine frozen betas, not only the four
+critical-window entries retained in the joint-colocation maps.
 
 ---
 
 ## 17. Custody and stopping rule
 
-A future authorized runner must produce append-only raw chunks and a cryptographic chunk chain,
+The successor runner must refuse before output creation or RNG construction unless a governed
+pre-unblinding calibration receipt is already PASS and an exact prospective execution request has
+been Git-bound by a distinct engineering Candidate, independently software-reviewed, and closed by
+an external COMPLETE Living Mind v2 authorization Decision. The request binds the execution-ready
+scientific WorkSpec/Candidate, V3 preregistration and checker, successor contract, authorization
+schema, runner, analysis, result validator, Foundation closure inputs, calibration receipt,
+environment, output volume, and one-shot lease request. The later envelope and trusted lease repeat
+those identities exactly. A COMPLETE scientific Decision is deliberately post-run because v2
+requires it to follow the RunReceipt and result Reviews; it is never used circularly to authorize
+its own experiment. The request's volume identifier is derived only from identities already fixed
+before that request: the authorization work ID, scientific WorkSpec/Candidate, execution ID, and
+nonce digest. The later engineering Decision is bound independently by the envelope, lease, and
+spent global claim; putting its digest into the pre-Decision volume hash is forbidden as circular.
+
+An authorized execution must produce append-only raw chunks and a cryptographic chunk chain,
 complete provenance and seed census, per-trajectory stationarity/gauge/coupled-censor receipts,
 correlated-error model receipts, the sole z receipt, paired dynamic and helicity receipts, and the
 frozen token plus every secondary diagnostic.
@@ -411,3 +511,20 @@ This package has not executed the experiment. Its load-bearing contribution is a
 space, signed time, slowing, and stiffness must survive together on the same matter under one
 auditable censor law. If one plank breaks, the record says exactly which plank broke. The rest of
 the castle does not get to borrow the missing beam.
+
+### Prospective implementation-scale receipt
+
+The V3 successor projects 360 trajectories, 137,520,000 Euler-Maruyama lattice steps,
+1,200,844,800,000 site updates, 17,280 raw chunks, and a minimum of 212.585 GiB of phase payload.
+The independent validator deterministically repeats all 137,520,000 steps, so execution plus
+validation requires 2,401,689,600,000 site updates before counting analysis. Under the
+all-cells-admitted upper envelope, execution plus full validator replay also evaluates
+13,468,583,682,048 signed spatial/temporal site-pair terms and performs up to 229,632,000,000
+spatial, 564,929,040,000 temporal, and 8,640,000,000 helicity-record bootstrap aggregations.
+
+Those are exact operation-count receipts, not a runtime claim. A simulator-throughput input may
+project only the dynamics portion; no official wall-clock claim is available without a separately
+measured analysis benchmark. The engineering authorization must judge the disclosed operation
+counts and bind an environment/resource plan capable of both the run and its full replay. Synthetic
+development tests receive no runtime or empirical credit, and no frozen science seed may be
+instantiated merely to obtain a benchmark.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "critical-memory-bkt-joint-prereg-v2",
+  "$id": "critical-memory-bkt-joint-prereg-v3",
   "title": "Critical-memory BKT joint preregistration closed top-level envelope",
   "x-semantic-closure": "Every nested key and frozen load-bearing value is exact-asserted by check_prereg.py; the checker also verifies a canonical whole-prereg digest.",
   "type": "object",
@@ -14,6 +14,7 @@
     "execution_authorized",
     "frozen_by_commit_before_execution",
     "design_parent_commit",
+    "pre_execution_design_correction",
     "hypothesis_bindings",
     "claim_ceiling",
     "provenance_and_freshness",
@@ -38,13 +39,13 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "critical-memory-bkt-joint-prereg-v2"
+      "const": "critical-memory-bkt-joint-prereg-v3"
     },
     "schema_path": {
       "const": "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json"
     },
     "prereg_id": {
-      "const": "LM-BKT-ST-JOINT-2026-08-20-V2"
+      "const": "LM-BKT-ST-JOINT-2026-08-20-V3"
     },
     "title": {
       "type": "string",
@@ -62,6 +63,9 @@
     "design_parent_commit": {
       "type": "string",
       "pattern": "^[0-9a-f]{40}$"
+    },
+    "pre_execution_design_correction": {
+      "type": "object"
     },
     "hypothesis_bindings": {
       "type": "array",
@@ -124,7 +128,7 @@
     },
     "validation_mutants": {
       "type": "array",
-      "minItems": 20,
+      "minItems": 32,
       "uniqueItems": true,
       "items": {
         "type": "string",

@@ -1,12 +1,27 @@
 {
-  "schema_version": "critical-memory-bkt-joint-prereg-v2",
+  "schema_version": "critical-memory-bkt-joint-prereg-v3",
   "schema_path": "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json",
-  "prereg_id": "LM-BKT-ST-JOINT-2026-08-20-V2",
+  "prereg_id": "LM-BKT-ST-JOINT-2026-08-20-V3",
   "title": "Same-chain spatial QLRO, signed temporal persistence, dynamic-scaling equivalence, and free-amplitude helicity compatibility",
   "status": "DRAFT_UNEXECUTED",
   "execution_authorized": false,
   "frozen_by_commit_before_execution": true,
-  "design_parent_commit": "b6c7b0eb9ceff5c0b97184036199d8d5db339874",
+  "design_parent_commit": "8bee79321b74b7a88d967b08220792a22757684e",
+  "pre_execution_design_correction": {
+    "correction_id": "BKT-V3-NESTED-POWER-EXTENSIONS-001",
+    "status": "PROSPECTIVE_BEFORE_EXECUTION",
+    "trigger": "POWER_WITH_OFFSET exactly contains POWER at c=0 and POWER_WITH_CUTOFF contains POWER at the kappa=1/xi boundary kappa=0, so requiring POWER to beat either nested extension by delta AICc at least 6 is structurally impossible for ordinary window sizes even on an exact power law",
+    "replaced_rule": "delta AICc at least 6 against every spatial and temporal alternative including nested POWER_WITH_OFFSET and POWER_WITH_CUTOFF extensions",
+    "replacement_rule": "delta AICc at least 6 against the three genuinely nonnested alternatives in each channel, while POWER_WITH_OFFSET and POWER_WITH_CUTOFF are adjudicated by predeclared paired-bootstrap equivalence intervals for c and dimensionless end-window cutoff attenuation",
+    "additional_static_closures": [
+      "beta-level spatial and temporal POWER flags are prospectively fixed at at least 4 passing size cells of 5 over all 9 frozen betas",
+      "Z_RESOLVED_V2 uses every stationarity-and-gauge-admissible temporal size and is not conditioned on either channel POWER flag",
+      "data-dependent numerical nonconvergence emits a typed unresolved false predicate while custody, provenance, or replay faults remain terminal-invalid"
+    ],
+    "science_seed_rng_initializations_before_correction": 0,
+    "scientific_outputs_examined_before_correction": false,
+    "requires_new_prereg_software_and_execution_governance_seals": true
+  },
   "hypothesis_bindings": [
     "LMHYP-0006",
     "LMHYP-0020",
@@ -329,12 +344,13 @@
     "signed_acf": true,
     "absolute_value_forbidden": true,
     "negative_lags_or_values_policy": "retain every signed estimate; never drop, clip, reflect, or take absolute value",
-    "failure": "if any primary temporal-fit lag has insufficient gauge-valid origins, the cell is GAUGE-CENSORED and enters the same critical-window censor cap"
+    "failure": "if any explicitly evaluated temporal lag has insufficient gauge-valid origins, the cell is GAUGE-CENSORED and enters the same critical-window censor cap"
   },
   "correlated_error_contract": {
     "resampling_unit": "ordered/disordered trajectory pair within a unit seed",
     "time_dependence": "stationary moving-block bootstrap within each trajectory before paired unit-seed resampling",
-    "block_length_rule": "ceil(2*tau_int_max/sample_stride), clipped to [20, floor(production_samples/10)] and frozen before model comparison",
+    "spatial_sufficient_statistic_rule": "compute the signed all-site/two-axis spatial correlation vector once for each original physical frame, then moving-block resample and average those exact per-frame vectors; recomputing site-pair cosines inside every bootstrap replicate is mathematically equivalent but operationally forbidden",
+    "block_length_rule": "tau_int_max is recorded in Euler-Maruyama integration-step units; block length in stored-sample units is ceil(2*tau_int_max/sample_stride), clipped to [20, floor(production_samples/10)] and frozen before model comparison",
     "covariance_estimator": "one covariance matrix per observable/window from the moving-block bootstrap, used unchanged for every competing model",
     "covariance_regularizer": "Sigma_reg = Sigma + 1e-8*(trace(Sigma)/p)*I; nonfinite or nonpositive-definite Sigma_reg makes the fit unresolved",
     "likelihood": "original-scale generalized least squares; diagonal least squares and independent-point AIC are forbidden"
@@ -373,17 +389,49 @@
     "all_amplitudes_free": true,
     "nonpositive_policy": "no point is removed; log transforms are forbidden; POWER is ineligible unless the simultaneous 95% lower confidence band is strictly positive at every primary-window distance",
     "classification": {
-      "delta_aicc_against_every_alternative_min": 6.0,
+      "nonnested_alternatives_for_delta_aicc": ["EXPONENTIAL", "STRETCHED_EXPONENTIAL", "EXPONENTIAL_WITH_OFFSET"],
+      "delta_aicc_against_every_nonnested_alternative_min": 6.0,
+      "nested_power_with_offset_rule": {
+        "model": "POWER_WITH_OFFSET",
+        "exact_nesting_point": "c=0",
+        "paired_bootstrap_ci_level": 0.9,
+        "offset_equivalence_margin_abs": 0.03,
+        "maximum_offset_ci_width": 0.04,
+        "pass_rule": "the paired 90% bootstrap CI for c lies wholly inside [-0.03,0.03] and has full width at most 0.04 in every frozen window",
+        "planted_calibration_offsets": [0.0, -0.06, 0.06],
+        "calibration_rule": "the c=0 synthetic power passes offset equivalence and each abs(c)=0.06 synthetic fails equivalence with the fitted 90% CI entirely on the planted side of zero"
+      },
+      "nested_power_with_cutoff_rule": {
+        "model": "POWER_WITH_CUTOFF",
+        "parameterization": "A*d^(-eta)*exp(-kappa*d) with kappa=1/xi and kappa>=0",
+        "exact_nesting_point": "kappa=0",
+        "equivalence_coordinate": "end-window attenuation h=kappa*d_max",
+        "paired_bootstrap_ci_level": 0.9,
+        "maximum_equivalent_attenuation": 0.03,
+        "maximum_attenuation_ci_width": 0.04,
+        "pass_rule": "the paired 90% bootstrap CI for h lies wholly inside [0,0.03] and has full width at most 0.04 in every frozen window",
+        "planted_calibration_attenuations": [0.0, 0.08, 0.16],
+        "calibration_rule": "the h=0 synthetic power passes cutoff equivalence and each positive planted attenuation fails equivalence with the fitted 90% CI lower bound greater than 0.03"
+      },
       "eta_bounds": [0.02, 0.5],
       "bootstrap_replicates": 2000,
       "bootstrap_valid_fraction_min": 0.9,
       "window_eta_max_difference": 0.08,
-      "criterion": "POWER passes all three frozen windows, beats every alternative by delta AICc at least 6 in each window, retains positive simultaneous bands, and all eta estimates satisfy the bounds and window-stability limit"
+      "criterion": "POWER passes all three frozen windows, beats every genuinely nonnested alternative by delta AICc at least 6 in each window, passes the frozen POWER_WITH_OFFSET c-equivalence and POWER_WITH_CUTOFF end-window attenuation-equivalence rules in each window, retains positive simultaneous bands, and all eta estimates satisfy the bounds and window-stability limit"
+    },
+    "beta_level_classification": {
+      "domain": "all 9 frozen beta values",
+      "total_size_cells_per_beta": 5,
+      "minimum_passing_size_cells": 4,
+      "rule": "spatial POWER passes at a beta iff at least 4 of its 5 size cells pass the complete per-cell spatial classification"
     }
   },
   "temporal_channel": {
     "observable": "signed C_L(t) = mean over gauge-valid sites/time origins of cos((theta_i(s+t)-phi(s+t))-(theta_i(s)-phi(s)))",
-    "estimator": "unbiased lag normalization using the exact number of gauge-valid origins; no zero padding, absolute value, sign clipping, point deletion, or record-cap replacement",
+    "estimator": "unbiased lag normalization using the exact number of gauge-valid origins at the explicit frozen lag grid; no zero padding, absolute value, sign clipping, point deletion, interpolation, or record-cap replacement",
+    "evaluated_lag_samples": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 18, 21, 24, 28, 33, 38, 45, 52, 61, 72, 84, 98, 114, 134, 156, 182, 213, 249, 291, 340, 397, 464, 542, 633, 739, 864, 1009, 1179, 1378, 1610, 1881, 2198, 2568, 3000],
+    "lag_grid_rule": "the listed 47 integer lags are the complete temporal evaluation domain; window fits use only listed lags within their declared bounds and crossing intervals bracket consecutive listed lags",
+    "origin_bootstrap_rule": "for each listed lag, moving blocks resample the original gauge-valid per-origin signed site-mean contributions while preserving the true endpoint separation; a replicate draws shared block starts on the full-record origin coordinate and maps each start by floor(start*n_lag/n_full) into that lag's true origin domain before circular blocking, preserving cross-lag pairing without concatenating phase blocks or treating artificial block joins as physical time",
     "lag_windows": [
       {
         "id": "PRIMARY",
@@ -413,12 +461,31 @@
     },
     "nonpositive_policy": "signed values are retained in original scale; POWER is ineligible if the simultaneous 95% lower band is nonpositive anywhere in a fit window; a sign crossing is reported and never moved",
     "classification": {
-      "delta_aicc_against_every_alternative_min": 6.0,
+      "nonnested_alternatives_for_delta_aicc": ["EXPONENTIAL", "STRETCHED_EXPONENTIAL", "DAMPED_COSINE"],
+      "delta_aicc_against_every_nonnested_alternative_min": 6.0,
+      "nested_power_with_cutoff_rule": {
+        "model": "POWER_WITH_CUTOFF",
+        "parameterization": "A*(1+t/t0)^(-alpha)*exp(-kappa*t) with kappa=1/tau_c and kappa>=0",
+        "exact_nesting_point": "kappa=0",
+        "equivalence_coordinate": "end-window attenuation h=kappa*t_max",
+        "paired_bootstrap_ci_level": 0.9,
+        "maximum_equivalent_attenuation": 0.03,
+        "maximum_attenuation_ci_width": 0.04,
+        "pass_rule": "the paired 90% bootstrap CI for h lies wholly inside [0,0.03] and has full width at most 0.04 in every frozen window",
+        "planted_calibration_attenuations": [0.0, 0.08, 0.16],
+        "calibration_rule": "the h=0 synthetic temporal power passes cutoff equivalence and each positive planted attenuation fails equivalence with the fitted 90% CI lower bound greater than 0.03"
+      },
       "alpha_bounds": [0.01, 1.25],
       "bootstrap_replicates": 2000,
       "bootstrap_valid_fraction_min": 0.9,
       "window_alpha_max_difference": 0.1,
-      "criterion": "POWER passes every frozen lag window, beats every alternative by delta AICc at least 6, satisfies the gauge and positivity bands, and all alpha estimates satisfy bounds and window stability"
+      "criterion": "POWER passes every frozen lag window, beats every genuinely nonnested alternative by delta AICc at least 6, passes the frozen POWER_WITH_CUTOFF end-window attenuation-equivalence rule, satisfies the gauge and positivity bands, and all alpha estimates satisfy bounds and window stability"
+    },
+    "beta_level_classification": {
+      "domain": "all 9 frozen beta values",
+      "total_size_cells_per_beta": 5,
+      "minimum_passing_size_cells": 4,
+      "rule": "temporal POWER passes at a beta iff at least 4 of its 5 size cells pass the complete per-cell temporal classification"
     },
     "bidirectional_calibration": {
       "required_before_unblinding": true,
@@ -440,7 +507,7 @@
     "absent_crossing": "right-censored at the maximum admitted lag",
     "forbid_cap_imputation": true,
     "z_model": "tau_q(L) = a_q*L^z with one shared z and free a_q",
-    "fit": "joint interval/right-censored likelihood with paired unit-seed bootstrap",
+    "fit": "joint lognormal interval/right-censored likelihood with one shared z, free q-specific log-amplitudes, and one profiled common log-scale; interval probabilities use both bracketing bounds and right-censored observations use survival probabilities",
     "critical_window_total_cells": 20,
     "critical_window_max_censored_cells": 5,
     "critical_window_max_censor_fraction": 0.25,
@@ -470,6 +537,7 @@
     "relation": "delta_dynamic = alpha - eta/z",
     "status": "tested after independent fits; never imposed during any model fit",
     "paired_resampling": "jointly resample the same unit-seed initialization pairs and their within-trajectory blocks across G, C, and tau; refit eta, alpha, and z in every replicate",
+    "cross_size_exponent_aggregation": "within each valid paired replicate at one beta, delta_dynamic uses the equal-weight arithmetic mean of the independently refitted eta estimates across the admitted colocated sizes and the equal-weight arithmetic mean of the independently refitted alpha estimates across exactly those same sizes, followed by alpha_mean - eta_mean/shared_z",
     "bootstrap_replicates": 2000,
     "bootstrap_valid_fraction_min": 0.9,
     "equivalence_ci_level": 0.9,
@@ -496,14 +564,18 @@
       "Q": [-6.0, 6.0],
       "beta_c": [1.04, 1.2]
     },
+    "optimizer_initial_amplitudes": [0.45, 0.65, 0.85],
+    "stationarity_series": "center both lattice-current components by their full-trajectory means before squaring each per-frame current fluctuation; the stationarity-series mean equals the reported finite-temperature helicity exactly",
     "bootstrap_replicates": 2000,
     "bootstrap_valid_fraction_min": 0.9,
     "minimum_sizes": 4,
+    "minimum_admitted_cells": 20,
     "compatibility_label": "HELICITY-COMPATIBLE-WITH-2PI",
     "compatibility_rule": "the free Acrit 95% paired-unit-bootstrap CI contains 0.6366197723675814 and its full width is at most 0.12",
     "maximum_ci_width_for_compatibility": 0.12,
     "comparison_to_two_over_pi": "compatibility only after fitting; interval inclusion is reported as compatibility and nothing stronger",
-    "anti_smuggling_synthetic_amplitudes": [0.5, 0.6366197723675814, 0.8]
+    "anti_smuggling_synthetic_amplitudes": [0.5, 0.6366197723675814, 0.8],
+    "anti_smuggling_rule": "before unblinding, the free fitter must recover all three planted amplitudes without initializing Acrit at 0.6366197723675814; only the post-fit interval-containment receipt may compare with that value"
   },
   "stationarity_and_censoring": {
     "blocks_per_trajectory": 4,
@@ -661,7 +733,19 @@
     "MUT_ABSENT_CROSSING_AS_EXACT",
     "MUT_CLAIM_PERMIT_RIGOROUS_BKT",
     "MUT_MULTI_BETA_TOKEN_OVERLAP",
-    "MUT_DROP_ADJUDICATION_FIELD"
+    "MUT_DROP_ADJUDICATION_FIELD",
+    "MUT_HIDE_PREEXECUTION_DESIGN_CORRECTION",
+    "MUT_REINTRODUCE_NESTED_MODELS_IN_AICC_GATE",
+    "MUT_DROP_NESTED_OFFSET_EQUIVALENCE",
+    "MUT_WIDEN_NESTED_OFFSET_EQUIVALENCE",
+    "MUT_DROP_SPATIAL_CUTOFF_EQUIVALENCE",
+    "MUT_WIDEN_SPATIAL_CUTOFF_EQUIVALENCE",
+    "MUT_DROP_TEMPORAL_CUTOFF_EQUIVALENCE",
+    "MUT_WIDEN_TEMPORAL_CUTOFF_EQUIVALENCE",
+    "MUT_TEMPORAL_LAG_GRID_CHANGED",
+    "MUT_TEMPORAL_ARTIFICIAL_BLOCK_JOIN",
+    "MUT_SHARED_Z_POINT_SSE",
+    "MUT_HELICITY_STARTS_AT_TWO_OVER_PI"
   ],
   "adjudication": {
     "invalid_reason_priority": [
