@@ -113,11 +113,22 @@ theorem CompensatedCoherenceEpoch.asCertifiedStep
 
 /-! ## Speculative hot branch and cold reconsolidation receipts -/
 
+/-- A declared energy ledger tied to the actual before/after states through explicit energy-change
+and work observables.  The observables and inequalities remain measured bridge facts; this
+structure does not identify them with heat, free energy, or Landauer work. -/
+structure StateBoundedEnergyReceipt {S : Type*} (before after : S) where
+  accounted : EnergyAccountedStep
+  deviceEnergy : S → ℝ
+  workCost : S → S → ℝ
+  energyChange_le :
+    deviceEnergy after - deviceEnergy before ≤ accounted.ledger.total
+  workCost_le : workCost before after ≤ accounted.ledger.total
+
 /-- A hot exploratory observation.  There is intentionally no capital-legality or learning-credit
 field.  Calibration, energy and total-entropy signs are externally supplied accounting facts. -/
 structure HotExplorationRecord {S : Type*} (before observed : S) where
   calibration : ValidCalibration
-  energy : EnergyAccountedStep
+  accounting : StateBoundedEnergyReceipt before observed
   totalEntropyProduction : ℝ
   totalEntropyProduction_nonnegative : 0 ≤ totalEntropyProduction
 
@@ -131,7 +142,7 @@ structure ColdReconsolidationReceipt
   calibration : ValidCalibration
   estimator : StagedEstimatorReceipt scope target observed
   estimatorWithinTolerance : estimator.budget.total ≤ tolerance
-  energy : EnergyAccountedStep
+  accounting : StateBoundedEnergyReceipt before after
   totalEntropyProduction : ℝ
   totalEntropyProduction_nonnegative : 0 ≤ totalEntropyProduction
   protectedRetention : protectedMeasure before ≤ protectedMeasure after
@@ -140,6 +151,13 @@ structure ColdReconsolidationReceipt
   endpointCompensation : CapitalCompensates
     (phaseAlignment before) (phaseAlignment after)
     (structuralRichness before) (structuralRichness after)
+  beforeCapitalMeasurement : CalibratedScalarMeasurement calibration
+    (stateCapital phaseAlignment structuralRichness before)
+  afterCapitalMeasurement : CalibratedScalarMeasurement calibration
+    (stateCapital phaseAlignment structuralRichness after)
+  capitalIntervalMargin :
+    beforeCapitalMeasurement.raw + beforeCapitalMeasurement.totalError ≤
+      afterCapitalMeasurement.raw - afterCapitalMeasurement.totalError
   survivalProbability : ℝ
   escapeBudget : ℝ
   hazard : ConstantHazardRateReceipt survivalProbability
@@ -156,6 +174,20 @@ theorem ColdReconsolidationReceipt.estimatorError_le
   acceptedEstimator_error_le receipt.estimator receipt.estimatorWithinTolerance
 
 theorem ColdReconsolidationReceipt.capitalLegal
+    {S EstimatorState : Type*}
+    {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
+    {before after : S} {scope : ThermalTargetScope EstimatorState}
+    {target observed tolerance : ℝ}
+    (receipt : ColdReconsolidationReceipt phaseAlignment structuralRichness
+      protectedMeasure before after scope target observed tolerance) :
+    CapitalLegal (stateCapital phaseAlignment structuralRichness) before after := by
+  exact capitalLegal_of_calibratedIntervalMargin
+    (stateCapital phaseAlignment structuralRichness) before after
+    receipt.calibration receipt.beforeCapitalMeasurement
+    receipt.afterCapitalMeasurement receipt.capitalIntervalMargin
+
+/-- The same endpoint is also legal by the independent mechanistic compensation receipt. -/
+theorem ColdReconsolidationReceipt.capitalLegal_of_compensation
     {S EstimatorState : Type*}
     {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
     {before after : S} {scope : ThermalTargetScope EstimatorState}
@@ -223,9 +255,10 @@ theorem certifiedCredit_of_committed
       CertifiedStep (stateCapital phaseAlignment structuralRichness) before after ∧
       |observed - target| ≤ tolerance ∧
       protectedMeasure before ≤ protectedMeasure after ∧
-      (∃ hotEnergy coldEnergy : EnergyAccountedStep,
-        hotEnergy.ledger.total ≤ hotEnergy.budget ∧
-        coldEnergy.ledger.total ≤ coldEnergy.budget) ∧
+      (∃ hotAccounting : StateBoundedEnergyReceipt before hotObserved,
+        ∃ coldAccounting : StateBoundedEnergyReceipt before after,
+          hotAccounting.accounted.ledger.total ≤ hotAccounting.accounted.budget ∧
+          coldAccounting.accounted.ledger.total ≤ coldAccounting.accounted.budget) ∧
       (∃ hotEntropy coldEntropy : ℝ, 0 ≤ hotEntropy ∧ 0 ≤ coldEntropy) ∧
       (∃ survival escapeBudget : ℝ,
         1 - survival ≤ escapeBudget) := by
@@ -233,8 +266,9 @@ theorem certifiedCredit_of_committed
   | committed hot cold =>
       refine ⟨cold.capitalLegal, CertifiedStep.commit cold.capitalLegal,
         cold.estimatorError_le, cold.protectedRetention, ?_, ?_, ?_⟩
-      · exact ⟨hot.energy, cold.energy, hot.energy.withinBudget,
-          cold.energy.withinBudget⟩
+      · exact ⟨hot.accounting, cold.accounting,
+          hot.accounting.accounted.withinBudget,
+          cold.accounting.accounted.withinBudget⟩
       · exact ⟨hot.totalEntropyProduction, cold.totalEntropyProduction,
           hot.totalEntropyProduction_nonnegative,
           cold.totalEntropyProduction_nonnegative⟩
