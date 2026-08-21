@@ -66,12 +66,17 @@
           "pattern": "^[A-Z_][A-Z0-9_]{0,127}$",
           "type": "string"
         },
+        "value": {
+          "maxLength": 4096,
+          "type": "string"
+        },
         "value_sha256": {
           "$ref": "#/$defs/sha256"
         }
       },
       "required": [
         "name",
+        "value",
         "value_sha256"
       ],
       "type": "object"

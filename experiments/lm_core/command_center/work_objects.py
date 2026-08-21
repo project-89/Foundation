@@ -65,6 +65,92 @@ SCHEMA_RELATIVES["work_activation"] = PurePosixPath(
 SCHEMA_RELATIVES["work_cutover"] = PurePosixPath(
     "program/living_mind/work_cutover.schema.json"
 )
+AUTHORITY_SUCCESSOR_SCHEMA_RELATIVE = PurePosixPath(
+    "program/living_mind/work_authority_successor.schema.json"
+)
+AUTHORITY_SUCCESSOR_ROOT_RELATIVE = PurePosixPath(
+    "program/living_mind/work_authority_successors"
+)
+PUBLISHER_AUTHORITY_TRANSITION_ID = "scientific-result-publisher-c2946ec0-v1"
+PUBLISHER_AUTHORITY_CLAIM_ID = "scientific-result-publisher-authority-cutover-v1"
+PUBLISHER_DONOR_COMMIT = "c2946ec063d1c5b648d5a72056d3856a9bfaf788"
+PUBLISHER_DONOR_TREE = "4125044a66243eaecc1761572410ae9bb840dd90"
+PUBLISHER_DONOR_INVENTORY_SHA256 = (
+    "c6f1be1e8aff8a6ffdf042b9de70bd51a540097104a8b404f9c5fef24ae2c98d"
+)
+PUBLISHER_SOURCE_QUALIFICATION = {
+    "work_id": "lmw2-dcf5d363003954f2ae3c890a9fe24feb",
+    "work_spec_sha256": (
+        "8898aba4921f6105b67f50d6be60a8975b025bc0ac3f572491128a0d79ccacb8"
+    ),
+    "candidate_sha256": (
+        "f31c76d53f5742dc23d426528e72c6b412b1804fe3b6cff3d2ff29fae5b03740"
+    ),
+    "review_sha256": (
+        "0d06fe7c6f052f33f67a88118d541cc48abeb2089ceb9097a295586394c12f68"
+    ),
+    "decision_sha256": (
+        "1c97e450a739e5b1df37e0a4e0d8cc9512096fd6539d0db2357cb2a916feecab"
+    ),
+    "donor_commit": PUBLISHER_DONOR_COMMIT,
+    "donor_tree": PUBLISHER_DONOR_TREE,
+    "inventory_sha256": PUBLISHER_DONOR_INVENTORY_SHA256,
+}
+PUBLISHER_DONOR_POSTIMAGES = {
+    "experiments/lm_core/RESEARCH_RUNTIME.md": (
+        "ac70852108a087ec80c4121760d5a0f4baeb576ee94eb418684429de73688b3f",
+        9_770,
+    ),
+    "experiments/lm_core/command_center/research_executor.py": (
+        "0944c4a06bbc8c8ce8f4bbffe2f7682e0a244aaf2e58cac346e0e125aebcb341",
+        44_695,
+    ),
+    "experiments/lm_core/command_center/research_registration.py": (
+        "54ff8ccaf7f21bb12649550c0b9b0bbf81c87b16093579e58c4b65c7c8454abe",
+        17_469,
+    ),
+    "experiments/lm_core/command_center/research_runtime.py": (
+        "e34c98a34801b53eb79cdcb92d21cd5fda8ff1f111aabb5c04f17c44d7188b6c",
+        36_951,
+    ),
+    "experiments/lm_core/command_center/scientific_result_publisher.py": (
+        "011c2df3fc8cabf313f3e5f274cbfb0d778f0162999c479a223085ec3960a059",
+        118_404,
+    ),
+    "experiments/lm_core/tests/fixtures/work_objects/run_receipt.valid.json": (
+        "050d17de803b58e6c4432c0cf80709409e0651a58934366ee584bcb6a75c9d53",
+        2_766,
+    ),
+    "experiments/lm_core/tests/test_research_executor.py": (
+        "a520cec52d4e012d4b46780ef486d7685626ff45446affd983960a62c84b1055",
+        17_054,
+    ),
+    "experiments/lm_core/tests/test_research_runtime.py": (
+        "64e31ab18d811589de69a2f314e2f3913dddc31addb4ed8ca8e6e594d8e227d5",
+        32_931,
+    ),
+    "experiments/lm_core/tests/test_scientific_result_publisher.py": (
+        "88508e72b695968e8838bd66fb1ae19effc84e9b130a8d4b12fb9ea329f51380",
+        43_105,
+    ),
+    "experiments/lm_core/tests/test_work_objects.py": (
+        "54a93f32ad309fcff7428e0273d856bad4593949a895636ddf1f2880f9c2e11c",
+        62_244,
+    ),
+    "program/living_mind/run_receipt.schema.json": (
+        "a228da5a34a707b1f55835e7b03949053f5afef0fb1ca09df0d233825dc11715",
+        8_261,
+    ),
+}
+PUBLISHER_AUTHORITY_DYNAMIC_PATHS = frozenset({
+    "experiments/lm_core/command_center/work_objects.py",
+    "experiments/lm_core/tests/test_work_authority_successor.py",
+    AUTHORITY_SUCCESSOR_SCHEMA_RELATIVE.as_posix(),
+})
+PUBLISHER_AUTHORITY_DESTINATION_PATHS = frozenset({
+    *PUBLISHER_DONOR_POSTIMAGES,
+    *PUBLISHER_AUTHORITY_DYNAMIC_PATHS,
+})
 MESSAGE_MAX_BYTES = 65_536
 MESSAGE_BODY_MAX_BYTES = 32_768
 MESSAGE_MAX_ATTACHMENTS = 8
@@ -444,7 +530,462 @@ def _validate_blob_binding(
             raise ForensicRequired(f"activation-bound authority file drifted: {relative}")
 
 
+def _load_authority_successor_schema(root: Path) -> dict[str, Any]:
+    value = read_stable_json_no_follow(root, AUTHORITY_SUCCESSOR_SCHEMA_RELATIVE)
+    if not isinstance(value, dict):
+        raise ForensicRequired("authority-successor schema is not an object")
+    return value
+
+
+def _head_path_history(root: Path, relative: str) -> list[str]:
+    return [
+        line
+        for line in _git(
+            root,
+            "log",
+            "HEAD",
+            "--full-history",
+            "--format=%H",
+            "--",
+            relative,
+        ).splitlines()
+        if line
+    ]
+
+
+def _load_authority_successor_file(root: Path) -> dict[str, Any] | None:
+    directory = root / AUTHORITY_SUCCESSOR_ROOT_RELATIVE
+    try:
+        info = directory.lstat()
+    except FileNotFoundError:
+        if _head_path_history(root, AUTHORITY_SUCCESSOR_ROOT_RELATIVE.as_posix()):
+            raise ForensicRequired(
+                "authority-successor certificate is missing after its HEAD-ancestral introduction"
+            )
+        return None
+    except OSError as exc:
+        raise ForensicRequired(f"cannot inspect authority-successor root: {exc}") from exc
+    if not stat.S_ISDIR(info.st_mode) or directory.is_symlink():
+        raise ForensicRequired("authority-successor root is not a regular directory")
+    try:
+        paths = sorted(directory.iterdir())
+    except OSError as exc:
+        raise ForensicRequired(f"cannot enumerate authority-successor root: {exc}") from exc
+    if len(paths) != 1:
+        raise ForensicRequired(
+            f"authority-successor root contains {len(paths)} certificates instead of one"
+        )
+    path = paths[0]
+    try:
+        info = path.lstat()
+    except OSError as exc:
+        raise ForensicRequired(f"cannot inspect authority-successor certificate: {exc}") from exc
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ForensicRequired(
+            "authority-successor certificate is not a singly linked regular file"
+        )
+    value = read_stable_json_no_follow(
+        root, PurePosixPath(path.relative_to(root).as_posix())
+    )
+    if not isinstance(value, dict):
+        raise ForensicRequired("authority-successor certificate is not an object")
+    digest = value.get("object_sha256")
+    if SHA256_RE.fullmatch(str(digest)) is None or path.name != f"{digest}.json":
+        raise ForensicRequired("authority-successor filename is not its claimed digest")
+    return value
+
+
+def _git_blob_identity_at(
+    root: Path, revision: str, relative: str
+) -> dict[str, Any] | None:
+    listed = subprocess.run(
+        ["git", "ls-tree", revision, "--", relative],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=False,
+    )
+    if listed.returncode != 0:
+        detail = listed.stderr.strip() or listed.stdout.strip()
+        raise ForensicRequired(
+            f"cannot inspect authority-transition blob {relative}: {detail}"
+        )
+    if not listed.stdout.strip():
+        return None
+    match = re.fullmatch(
+        r"([0-7]{6}) blob ([0-9a-f]{40,64})\t(.+)\n?", listed.stdout
+    )
+    if match is None or match.group(3) != relative:
+        raise ForensicRequired(
+            f"authority-transition path is not one regular blob: {relative}"
+        )
+    raw = _git_show_bytes(root, revision, relative)
+    return {
+        "mode": match.group(1),
+        "git_blob": match.group(2),
+        "sha256": sha256_bytes(raw),
+        "bytes": len(raw),
+    }
+
+
+def _blob_identity(value: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "mode": value.get("mode"),
+        "git_blob": value.get("git_blob"),
+        "sha256": value.get("sha256"),
+        "bytes": value.get("bytes"),
+    }
+
+
+def _validate_current_transition_blob(
+    root: Path, relative: str, expected: Mapping[str, Any]
+) -> None:
+    if _git_blob_identity_at(root, "HEAD", relative) != _blob_identity(expected):
+        raise ForensicRequired(f"authority-transition HEAD blob drifted: {relative}")
+    path = root / relative
+    try:
+        info = path.lstat()
+        raw = read_bytes_no_follow(root, PurePosixPath(relative))
+    except (OSError, WorkObjectError) as exc:
+        raise ForensicRequired(
+            f"authority-transition current file is unavailable: {relative}: {exc}"
+        ) from exc
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ForensicRequired(
+            f"authority-transition current file is not singly linked: {relative}"
+        )
+    if len(raw) != expected.get("bytes") or sha256_bytes(raw) != expected.get("sha256"):
+        raise ForensicRequired(f"authority-transition current bytes drifted: {relative}")
+
+
+def _validate_no_head_deletion(root: Path, relative: str, label: str) -> None:
+    deleted = _git(
+        root,
+        "log",
+        "HEAD",
+        "--full-history",
+        "--format=%H",
+        "--diff-filter=D",
+        "--",
+        relative,
+    )
+    if deleted:
+        raise ForensicRequired(f"{label} was deleted or replaced: {relative}")
+
+
+def _complete_work_binding(
+    root: Path, binding: Mapping[str, Any]
+) -> dict[str, Any]:
+    identity_keys = {
+        "work_id",
+        "work_spec_sha256",
+        "candidate_sha256",
+        "review_sha256",
+        "decision_sha256",
+    }
+    if not identity_keys.issubset(binding):
+        raise ForensicRequired("authority-transition Work binding is incomplete")
+    work_id = str(binding["work_id"])
+    records = load_affected_objects(
+        root, work_id, verify_git=True, require_active=False
+    )
+    closures = validate_dependency_closure(records, work_id)
+    validate_git_causality(root, records)
+    closure = closures[work_id]
+    candidate = closure.get("candidate")
+    decision = closure.get("decision")
+    reviews = list(closure.get("reviews", []))
+    actual = {
+        "work_id": work_id,
+        "work_spec_sha256": closure["work_spec"].get("object_sha256"),
+        "candidate_sha256": None if candidate is None else candidate.get("object_sha256"),
+        "review_sha256": (
+            reviews[0].get("object_sha256") if len(reviews) == 1 else None
+        ),
+        "decision_sha256": None if decision is None else decision.get("object_sha256"),
+    }
+    expected = {key: binding.get(key) for key in identity_keys}
+    if actual != expected:
+        raise ForensicRequired("authority-transition Work binding differs from active closure")
+    projection = project_work(records, work_id)
+    if (
+        projection.get("stage") != "complete"
+        or projection.get("blockers") != []
+        or decision is None
+        or decision.get("disposition") != "complete"
+    ):
+        raise ForensicRequired("authority-transition Work is not unblocked and complete")
+    return closure
+
+
+def _validate_transition_envelope(
+    root: Path,
+    certificate: Mapping[str, Any],
+    cutover: Mapping[str, Any],
+    parent: str,
+) -> None:
+    envelope_identity = certificate.get("cutover_envelope", {})
+    envelope_path = str(envelope_identity.get("path", ""))
+    candidate = cutover["candidate"]
+    candidate_commit = str(candidate["candidate_commit"])
+    expected_prefix = (
+        "experiments/lm_core/reconciliation/work_authority_successor_staging/"
+        f"{cutover['work_id']}"
+    )
+    if envelope_path != f"{expected_prefix}/envelope.json":
+        raise ForensicRequired("authority-transition envelope path is not the fixed staging path")
+    candidate_envelope = _git_blob_identity_at(root, candidate_commit, envelope_path)
+    if candidate_envelope != _blob_identity(envelope_identity):
+        raise ForensicRequired("authority-transition envelope differs from Candidate Git")
+    if _git_blob_identity_at(root, parent, envelope_path) != candidate_envelope:
+        raise ForensicRequired("authority-transition envelope is absent or changed at cutover parent")
+    _validate_current_transition_blob(root, envelope_path, envelope_identity)
+    _validate_no_head_deletion(root, envelope_path, "authority-transition envelope")
+    raw = _git_show_bytes(root, candidate_commit, envelope_path)
+    envelope = parse_json_bytes(raw)
+    if not isinstance(envelope, dict):
+        raise ForensicRequired("authority-transition envelope is not an object")
+    exact_keys = {
+        "schema_version",
+        "object_type",
+        "transition_id",
+        "source_qualification",
+        "destinations",
+        "credit",
+        "object_sha256",
+    }
+    if set(envelope) != exact_keys:
+        raise ForensicRequired("authority-transition envelope has a non-closed shape")
+    if (
+        envelope.get("schema_version") != 1
+        or envelope.get("object_type") != "work_authority_transition_envelope"
+        or envelope.get("transition_id") != PUBLISHER_AUTHORITY_TRANSITION_ID
+        or envelope.get("source_qualification") != PUBLISHER_SOURCE_QUALIFICATION
+        or envelope.get("destinations") != certificate.get("destinations")
+        or envelope.get("credit")
+        != {
+            "activation_only": True,
+            "capability": False,
+            "empirical": False,
+            "scientific": False,
+        }
+        or envelope.get("object_sha256") != object_sha256(envelope)
+    ):
+        raise ForensicRequired("authority-transition envelope semantics are invalid")
+    inventory = list(candidate.get("content_inventory", []))
+    by_path = {str(row.get("path")): row for row in inventory}
+    sources = [dict(row.get("source", {})) for row in certificate["destinations"]]
+    staged_paths = [str(row.get("path", "")) for row in sources]
+    receipt_paths = sorted(
+        str(row.get("receipt_path", ""))
+        for row in candidate.get("focused_receipts", [])
+    )
+    if len(receipt_paths) != len(set(receipt_paths)) or any(not path for path in receipt_paths):
+        raise ForensicRequired("authority-transition focused receipt paths are invalid")
+    expected_paths = sorted([envelope_path, *staged_paths, *receipt_paths])
+    if candidate.get("changed_paths") != expected_paths or sorted(by_path) != expected_paths:
+        raise ForensicRequired(
+            "authority-transition Candidate must contain only receipts, envelope, and staged payload"
+        )
+    if len(by_path) != len(inventory):
+        raise ForensicRequired("authority-transition Candidate inventory paths are duplicated")
+    expected_candidate_identities = [dict(envelope_identity), *sources]
+    for identity in expected_candidate_identities:
+        relative = str(identity.get("path", ""))
+        item = by_path.get(relative)
+        if (
+            item is None
+            or item.get("change") != "added"
+            or _blob_identity(item) != _blob_identity(identity)
+        ):
+            raise ForensicRequired(
+                f"authority-transition staged identity differs from Candidate: {relative}"
+            )
+        if relative != envelope_path and not relative.startswith(f"{expected_prefix}/payload/"):
+            raise ForensicRequired(
+                f"authority-transition payload escapes fixed staging root: {relative}"
+            )
+        candidate_identity = _git_blob_identity_at(root, candidate_commit, relative)
+        if candidate_identity != _blob_identity(identity):
+            raise ForensicRequired(
+                f"authority-transition staged blob differs from Candidate Git: {relative}"
+            )
+        if _git_blob_identity_at(root, parent, relative) != candidate_identity:
+            raise ForensicRequired(
+                f"authority-transition staged blob is absent or changed at parent: {relative}"
+            )
+        _validate_current_transition_blob(root, relative, identity)
+        _validate_no_head_deletion(root, relative, "authority-transition evidence")
+
+
+def validate_authority_successor(
+    root: Path,
+    certificate: Mapping[str, Any],
+    root_activation: Mapping[str, Any],
+) -> dict[str, Any]:
+    value = dict(certificate)
+    errors = schema_errors(value, _load_authority_successor_schema(root))
+    if errors:
+        raise ForensicRequired(
+            "invalid authority-successor certificate: " + "; ".join(errors)
+        )
+    if (
+        value.get("object_sha256") != object_sha256(value)
+        or value.get("transition_id") != PUBLISHER_AUTHORITY_TRANSITION_ID
+        or value.get("source_qualification") != PUBLISHER_SOURCE_QUALIFICATION
+    ):
+        raise ForensicRequired("authority-successor identity or digest is invalid")
+    root_raw = stable_json_bytes(dict(root_activation))
+    root_binding = value.get("root_activation", {})
+    if root_binding != {
+        "path": ACTIVATION_RELATIVE.as_posix(),
+        "object_sha256": root_activation.get("object_sha256"),
+        "sha256": sha256_bytes(root_raw),
+        "bytes": len(root_raw),
+    }:
+        raise ForensicRequired("authority-successor does not preserve the root activation")
+    relative = (
+        AUTHORITY_SUCCESSOR_ROOT_RELATIVE / f"{value['object_sha256']}.json"
+    ).as_posix()
+    introductions = _path_introductions(root, relative)
+    if len(introductions) != 1:
+        raise ForensicRequired(
+            f"authority-successor certificate has {len(introductions)} Git introductions"
+        )
+    introduction = introductions[0]
+    if subprocess.run(
+        ["git", "merge-base", "--is-ancestor", introduction, "HEAD"],
+        cwd=root,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    ).returncode != 0:
+        raise ForensicRequired("authority-successor introduction is outside HEAD ancestry")
+    parent = str(value["pre_transition_commit"])
+    ancestry = _git(root, "rev-list", "--parents", "-n", "1", introduction).split()
+    if len(ancestry) != 2 or ancestry[1] != parent:
+        raise ForensicRequired(
+            "authority-successor introduction is not a sole-parent child of its bound parent"
+        )
+    if _git(root, "rev-parse", f"{parent}^{{tree}}") != value.get("pre_transition_tree"):
+        raise ForensicRequired("authority-successor parent tree differs from its binding")
+    if _git_show_bytes(root, introduction, relative) != stable_json_bytes(value):
+        raise ForensicRequired("authority-successor introduction bytes differ")
+    _validate_no_head_deletion(root, relative, "authority-successor certificate")
+
+    source_binding = dict(value["source_qualification"])
+    source_closure = _complete_work_binding(root, source_binding)
+    cutover_binding = dict(value["cutover_authority"])
+    cutover = _complete_work_binding(root, cutover_binding)
+    source_spec = source_closure["work_spec"]
+    source_decision = source_closure["decision"]
+    cutover_spec = cutover["work_spec"]
+    cutover_candidate = cutover["candidate"]
+    cutover_review = cutover["reviews"][0]
+    cutover_decision = cutover["decision"]
+    expected_dependency = {
+        "work_id": source_binding["work_id"],
+        "work_spec_sha256": source_binding["work_spec_sha256"],
+        "decision_sha256": source_binding["decision_sha256"],
+    }
+    if (
+        source_spec.get("gate") != "engineering"
+        or cutover_spec.get("gate") != "engineering"
+        or cutover_spec.get("dependencies") != [expected_dependency]
+        or cutover_spec.get("controls", {}).get("required_review_kinds")
+        != ["software"]
+        or cutover_review.get("review_kind") != "software"
+        or cutover_review.get("verdict") != "PASS"
+        or cutover_review.get("target_sha256")
+        != cutover_candidate.get("object_sha256")
+    ):
+        raise ForensicRequired(
+            "authority-successor lacks the exact qualification dependency and software gate"
+        )
+    claims = list(cutover_spec.get("claim_ceiling", []))
+    if (
+        len(claims) != 1
+        or claims[0].get("claim_id") != PUBLISHER_AUTHORITY_CLAIM_ID
+        or claims[0].get("max_rung") != 0
+        or any(
+            effect.get("claim_id") != PUBLISHER_AUTHORITY_CLAIM_ID
+            for effect in cutover_decision.get("credit_effects", [])
+        )
+    ):
+        raise ForensicRequired("authority-successor exceeds its rung-0 activation claim")
+    for record in (source_decision, cutover_decision):
+        object_path = object_relative_path(record).as_posix()
+        if _git_show_bytes(root, parent, object_path) != stable_json_bytes(record):
+            raise ForensicRequired(
+                "authority-successor Decision was not immutable before the transition"
+            )
+    _require_ancestor(
+        root,
+        str(cutover_candidate["candidate_commit"]),
+        parent,
+        "authority-transition Candidate to cutover parent",
+    )
+    _validate_transition_envelope(root, value, cutover, parent)
+
+    destinations = list(value.get("destinations", []))
+    destination_paths = [str(row.get("path", "")) for row in destinations]
+    if (
+        destination_paths != sorted(PUBLISHER_AUTHORITY_DESTINATION_PATHS)
+        or len(destination_paths) != len(set(destination_paths))
+    ):
+        raise ForensicRequired("authority-successor destination set is not the frozen set")
+    actual_diff: dict[str, str] = {}
+    diff = _git(root, "diff", "--name-status", "--no-renames", parent, introduction)
+    for line in diff.splitlines() if diff else []:
+        try:
+            status_code, path = line.split("\t", 1)
+        except ValueError as exc:
+            raise ForensicRequired("authority-successor transition diff is malformed") from exc
+        if status_code not in {"A", "M"} or path in actual_diff:
+            raise ForensicRequired("authority-successor transition diff is not add/modify exact")
+        actual_diff[path] = status_code
+    expected_diff = {relative: "A"}
+    for row in destinations:
+        destination = str(row["path"])
+        before = _git_blob_identity_at(root, parent, destination)
+        after = _git_blob_identity_at(root, introduction, destination)
+        expected_before = row.get("preimage")
+        expected_after = _blob_identity(row["postimage"])
+        if before != expected_before or after != expected_after:
+            raise ForensicRequired(
+                f"authority-successor pre/postimage differs: {destination}"
+            )
+        expected_change = "A" if before is None else "M"
+        if row.get("change") != ("added" if before is None else "modified"):
+            raise ForensicRequired(
+                f"authority-successor change label differs: {destination}"
+            )
+        expected_diff[destination] = expected_change
+        _validate_current_transition_blob(root, destination, row["postimage"])
+        source_raw = _git_show_bytes(
+            root, str(cutover_candidate["candidate_commit"]), str(row["source"]["path"])
+        )
+        destination_raw = _git_show_bytes(root, introduction, destination)
+        if source_raw != destination_raw:
+            raise ForensicRequired(
+                f"authority-successor destination differs from reviewed source: {destination}"
+            )
+        donor = PUBLISHER_DONOR_POSTIMAGES.get(destination)
+        if donor is not None and donor != (
+            row["postimage"].get("sha256"),
+            row["postimage"].get("bytes"),
+        ):
+            raise ForensicRequired(
+                f"authority-successor donor postimage differs: {destination}"
+            )
+    if actual_diff != expected_diff:
+        raise ForensicRequired("authority-successor transition diff has extra or missing paths")
+    return value
+
+
 def validate_activation(root: Path, certificate: Mapping[str, Any]) -> dict[str, Any]:
+    successor = _load_authority_successor_file(root)
     value = dict(certificate)
     errors = schema_errors(value, load_schema(root, "work_activation"))
     if errors:
@@ -521,7 +1062,10 @@ def validate_activation(root: Path, certificate: Mapping[str, Any]) -> dict[str,
             binding,
             expected_path=expected_path,
             revision=str(parent),
-            require_current=name not in {"packet", "policy", "registry"},
+            require_current=(
+                name not in {"packet", "policy", "registry"}
+                and not (successor is not None and name == "authority_module")
+            ),
         )
     descriptor = read_stable_json_no_follow(root, CUTOVER_RELATIVE)
     if (
@@ -549,6 +1093,7 @@ def validate_activation(root: Path, certificate: Mapping[str, Any]) -> dict[str,
             binding,
             expected_path=SCHEMA_RELATIVES[key].as_posix(),
             revision=str(parent),
+            require_current=not (successor is not None and key == "run_receipt"),
         )
     grandfathers = value.get("grandfathered_legacy_rows", [])
     if not isinstance(grandfathers, list):  # pragma: no cover - schema guard
@@ -564,6 +1109,8 @@ def validate_activation(root: Path, certificate: Mapping[str, Any]) -> dict[str,
     expected_roots = activation_roots(root, str(parent), grandfathers)
     if value.get("roots") != expected_roots:
         raise ForensicRequired("activation Merkle roots differ from bound parent tree")
+    if successor is not None:
+        validate_authority_successor(root, successor, value)
     return value
 
 
@@ -1372,7 +1919,18 @@ def _validate_run_receipt_semantics(
     environment = list(receipt.get("environment", []))
     if environment != sorted(environment, key=lambda row: str(row.get("name"))):
         raise ForensicRequired("RunReceipt environment is not deterministically ordered")
-    environment_sha = sha256_bytes(stable_json_bytes(environment))
+    names = [str(row.get("name")) for row in environment]
+    if names != sorted(set(names)):
+        raise ForensicRequired("RunReceipt environment names are not sorted/unique")
+    public_environment: dict[str, str] = {}
+    for row in environment:
+        value = row.get("value")
+        if not isinstance(value, str):
+            raise ForensicRequired("RunReceipt environment value is absent")
+        if row.get("value_sha256") != sha256_bytes(value.encode("utf-8")):
+            raise ForensicRequired("RunReceipt environment value digest mismatch")
+        public_environment[str(row["name"])] = value
+    environment_sha = sha256_bytes(stable_json_bytes(public_environment))
     if execution.get("environment_sha256") != environment_sha:
         raise ForensicRequired("RunReceipt environment digest mismatch")
     matches = [
@@ -1384,6 +1942,21 @@ def _validate_run_receipt_semantics(
     ]
     if len(matches) != 1:
         raise ForensicRequired("RunReceipt does not bind one preregistered exact command")
+    if execution.get("command_sha256") != sha256_bytes(stable_json_bytes(matches[0])):
+        raise ForensicRequired("RunReceipt exact-command digest mismatch")
+    for field, roots in (
+        ("inputs", spec.get("scope", {}).get("read_paths", [])),
+        ("outputs", spec.get("scope", {}).get("write_paths", [])),
+    ):
+        artifacts = list(receipt.get(field, []))
+        paths = [str(row.get("path")) for row in artifacts]
+        if paths != sorted(set(paths)):
+            raise ForensicRequired(f"RunReceipt {field} paths are not sorted/unique")
+        if any(not _path_within(path, roots) for path in paths):
+            raise ForensicRequired(f"RunReceipt {field} escape WorkSpec scope")
+    manifest_path = str(receipt.get("sealed_manifest", {}).get("path"))
+    if not _path_within(manifest_path, spec.get("scope", {}).get("write_paths", [])):
+        raise ForensicRequired("RunReceipt sealed manifest escapes WorkSpec write scope")
 
 
 def _validate_terminal_decision(
@@ -1417,6 +1990,13 @@ def _validate_terminal_decision(
                 raise ForensicRequired("scientific complete Decision lacks preregistration gates")
             if not receipts:
                 raise ForensicRequired("scientific complete Decision lacks RunReceipt")
+            if any(
+                row.get("exit", {}).get("exit_code") != 0
+                or row.get("exit", {}).get("signal") is not None
+                or row.get("exit", {}).get("timed_out") is not False
+                for row in receipts
+            ):
+                raise ForensicRequired("scientific complete Decision includes a failed execution")
             passed_receipts = {
                 str(row["target_sha256"])
                 for row in reviews_by_kind.get("result", [])
