@@ -1,0 +1,83 @@
+{
+  "causal_inputs": [
+    "0d06fe7c6f052f33f67a88118d541cc48abeb2089ceb9097a295586394c12f68",
+    "8898aba4921f6105b67f50d6be60a8975b025bc0ac3f572491128a0d79ccacb8",
+    "f31c76d53f5742dc23d426528e72c6b412b1804fe3b6cff3d2ff29fae5b03740"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "scientific-result-publisher-exact-source-qualification-only-scarbound-v2",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf5d363003954f2ae3c890a9fe24feb",
+          "experiments/lm_core/research_manifests/lmw2-dcf5d363003954f2ae3c890a9fe24feb.json",
+          "foundationctl",
+          "program/living_mind",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf5d363003954f2ae3c890a9fe24feb"
+        ]
+      },
+      "statement": "Receipt-only rung-0 qualification of exact donor commit c2946ec063d1c5b648d5a72056d3856a9bfaf788 / tree 4125044a66243eaecc1761572410ae9bb840dd90, a direct child of f0664611d7a13fc813ef6283f8686b74ad063e6e, is complete for exactly twelve regular-file postimages reconstructing to compact-inventory SHA-256 c6f1be1e8aff8a6ffdf042b9de70bd51a540097104a8b404f9c5fef24ae2c98d and the sealed disposable transcript of exactly 92 passing static/synthetic software tests. Candidate f31c76d53f5742dc23d426528e72c6b412b1804fe3b6cff3d2ff29fae5b03740 changes only its focused operational receipt; its integration identity 3b31cf3296a8c98033291bc9e2b94b5748b4a8d9 / c09f38e5caa6048e7cd30184e59e7a669f455123 is not the donor source. The failed predecessor custody scar remains preserved and was not retried. This grants no canonical source install, activation, cutover, authority mutation, scientific execution, official scientific RunReceipt, seed, result, EP authorization, experiment, empirical conclusion, safety, promotion, integration, Nursery, Living Mind, architecture-rung, or capability credit. A distinct activation-aware Work, independent Review, and Decision are required before canonical source moves."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "93706d0aacce71264bc441fbb6186b49e7bd61ce3c1adbcbae976aa346c932b4",
+    "role": "decision_maker",
+    "session_id": "20260821T160710Z-fresh-lm-core-evidence-adjudicator-d16de79d"
+  },
+  "display_id": "LMEXP_SCIENTIFIC_RESULT_PUBLISHER_SOURCE_QUAL_002",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T151417Z-codex-retention-sensitivity-v12-author-bd2cbe6e",
+      "20260821T152827Z-codex-retention-builder-v1-4-fcd8bddb",
+      "20260821T154501Z-fresh-lm-core-software-referee-3266e680"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "3b31cf3296a8c98033291bc9e2b94b5748b4a8d9",
+  "integration_tree": "c09f38e5caa6048e7cd30184e59e7a669f455123",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf5d363003954f2ae3c890a9fe24feb",
+      "experiments/lm_core/research_manifests/lmw2-dcf5d363003954f2ae3c890a9fe24feb.json",
+      "foundationctl",
+      "program/living_mind",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf5d363003954f2ae3c890a9fe24feb"
+    ]
+  },
+  "object_sha256": "1c97e450a739e5b1df37e0a4e0d8cc9512096fd6539d0db2357cb2a916feecab",
+  "object_type": "decision",
+  "prepublication_commit": "dedb173cdbc0e9a2b4e9aa74abf9316a6ddf00dc",
+  "prepublication_tree": "bc08eb3d365cca484a86d0df99c4af517d6dd7bd",
+  "report": {
+    "bytes": 6251,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf5d363003954f2ae3c890a9fe24feb/SCIENTIFIC_RESULT_PUBLISHER_SOURCE_SCARBOUND_V2_DECISION_2026-08-21.md",
+    "sha256": "93706d0aacce71264bc441fbb6186b49e7bd61ce3c1adbcbae976aa346c932b4"
+  },
+  "review_sha256s": [
+    "0d06fe7c6f052f33f67a88118d541cc48abeb2089ceb9097a295586394c12f68"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-dcf5d363003954f2ae3c890a9fe24feb",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8898aba4921f6105b67f50d6be60a8975b025bc0ac3f572491128a0d79ccacb8"
+}
