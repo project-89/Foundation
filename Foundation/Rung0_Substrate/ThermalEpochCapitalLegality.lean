@@ -243,6 +243,40 @@ theorem certifiedCredit_of_committed
   | rejected hot restore =>
       cases restore <;> simp [kind] at hcommitted
 
+/-- A committed thermal gate can be installed through the canonical Nursery transaction
+constructor once the learned-state capital reflects the certified physical endpoint capital.
+The commit is derived; it is not a proof field of the thermal verdict. -/
+theorem committed_settles_canonical_transaction
+    {S EstimatorState Learned Identity Metadata Owner : Type*}
+    {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
+    {before hotObserved after : S}
+    {scope : ThermalTargetScope EstimatorState}
+    {target observed tolerance : ℝ}
+    (result : ThermalEpochGateResult phaseAlignment structuralRichness protectedMeasure
+      before hotObserved after scope target observed tolerance)
+    (hcommitted : result.kind = .committed)
+    (learnedCapital : Learned → ℝ)
+    (base : NurseryTxnState Identity Learned Metadata Owner)
+    (owner : Owner) (hfree : base.checkpoint.consequenceOwner = none)
+    (learnedAfter : Learned)
+    (hreflectBefore :
+      learnedCapital base.checkpoint.learnedState =
+        stateCapital phaseAlignment structuralRichness before)
+    (hreflectAfter :
+      learnedCapital learnedAfter =
+        stateCapital phaseAlignment structuralRichness after) :
+    let outcome := commitOutcome base owner hfree learnedAfter before after
+    outcome.kind = .committed ∧
+      CertifiedStep (nurseryLearnedCapital learnedCapital)
+        base outcome.logicalState := by
+  dsimp
+  constructor
+  · exact commitOutcome_kind base owner hfree learnedAfter before after
+  · exact PhysicalNurseryGrowthRefinement.committedOutcome_certifiedStep
+      learnedCapital (stateCapital phaseAlignment structuralRichness)
+      base owner hfree before after learnedAfter hreflectBefore hreflectAfter
+      (certifiedCredit_of_committed result hcommitted).1
+
 theorem rejected_kind_ne_committed
     {S EstimatorState : Type*}
     {phaseAlignment structuralRichness protectedMeasure : S → ℝ}
