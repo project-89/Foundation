@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T05:41:29.696354Z",
+  "branch": "codex/decision-lane-a-source-prereg-20260821",
+  "commit": "284e15e2b67257ab2bf538c58bdd34bf93f66046",
+  "content_sha256": "56f4124626f1f1c3b94e0eecfe9f764372dcecabd9e228d9cb7c6cec2821811b",
+  "id": "20260821T054129Z-LM-CORE-RIG-handoff-56f4124626f1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Restore the identical report and unique Decision bytes by reverting these additive recovery reverts under a fresh exact lease that covers receipt, Decision, and generated views; then validate and settle without rewriting history."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T053414Z-fresh-lm-core-evidence-adjudicator-df968b64",
+    "status": "complete",
+    "summary": "Adjudication judgment completed and exact Decision e57eeb3b... was published once, but the first custody close correctly refused because this narrow lease omitted the Decision-object directory. Additive recovery temporarily restored the session-base tree; this handoff claims no Decision publication custody and authorizes no duplicate publication.",
+    "validation": [
+      "Pre- and post-publication v2 object checks passed; recovery tree exactly equals session base b7fd8944; no Lean, CI, checker, seed, model, or experiment run."
+    ]
+  },
+  "schema_version": 1
+}
