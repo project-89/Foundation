@@ -1,0 +1,109 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "df36945d21d8535a2a9eae7f715d13139f4923fa5d5d2bfcabfd0d8dc8a1ffad",
+    "role": "author",
+    "session_id": "20260821T051718Z-codex-retention-sensitivity-v12-author-2761c298"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "langevin-thermal-legality-source-bundle-custody-only",
+      "max_rung": 0,
+      "statement": "Introduce exactly two absent Rung-0 Lean source artifacts byte-for-byte from clean NodeMeta successor 8bee79321b74b7a88d967b08220792a22757684e / tree 5d87735b46440fcd99d3645fc62b3c921b32d58f: LangevinEstimatorRefinement.lean SHA-256 1a1ad1245755533c05c3a305864892ee7c1237b1252cc7b8d4a3797144a098aa / 19,244 bytes and ThermalEpochCapitalLegality.lean SHA-256 1742080ea81d6d7fca5591ba261544ff3da6264c5a31164615b266f9c00c3cd4 / 24,863 bytes. This grants exact source custody only. It grants no Lean parse, elaboration, compilation, no-sorry, axiom, kernel, theorem, proof, NodeMeta, Foundation import, generated registry, estimator calibration, Langevin mixing, basin-to-global equivalence, barrier-to-rate or Kramers physics, thermodynamic interpretation, energy accounting, hot-exploration safety, CertifiedCoherenceEpoch wiring, Physical Nursery integration, empirical, capability, or architecture-rung credit. Every stochastic, measurement, barrier, legality, compensation, and transaction premise remains an explicit later obligation."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "open-seams-langevin-thermal-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "65725171e13b97da65928bb4525e4700f70fcf4a14f796e157624fcf6852ada6",
+      "work_id": "lmw2-bed3d30d6968c4c1893369da0a5405b3",
+      "work_spec_sha256": "833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed"
+    }
+  ],
+  "display_id": "LMFORMAL_LANGEVIN_THERMAL_LEGALITY_SOURCE_BUNDLE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib\nspec=[('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean','Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean',19244,'1a1ad1245755533c05c3a305864892ee7c1237b1252cc7b8d4a3797144a098aa'),('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean','Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean',24863,'1742080ea81d6d7fca5591ba261544ff3da6264c5a31164615b266f9c00c3cd4')]\nassert len(spec)==2 and len({x[0] for x in spec})==2 and len({x[1] for x in spec})==2\nrows=[]\nfor source,destination,size,digest in spec:\n b=pathlib.Path(source).read_bytes();p=pathlib.Path(destination);t=p.with_name(p.name+'.langevin-thermal-sealed.tmp');assert len(b)==size and hashlib.sha256(b).hexdigest()==digest,'source seal';assert p.parent.is_dir(),'destination parent';assert not p.exists(),'destination exists';assert not t.exists(),'stale temporary';rows.append((b,p,t,size,digest))\npublished=[]\ntry:\n for b,p,t,size,digest in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,size,digest in rows:os.replace(t,p);published.append((p,size,digest))\nexcept BaseException:\n for b,p,t,size,digest in rows:\n  if t.exists():t.unlink()\n for p,size,digest in reversed(published):\n  if p.exists():\n   out=p.read_bytes()\n   if len(out)==size and hashlib.sha256(out).hexdigest()==digest:p.unlink()\n raise\nfor b,p,t,size,digest in rows:\n out=p.read_bytes();assert len(out)==size and hashlib.sha256(out).hexdigest()==digest,'destination seal'\nprint('LANGEVIN_THERMAL_LEGALITY_SOURCE_BUNDLE_OK: exactly two sealed source artifacts; no Lean, stochastic-physics, thermodynamic, integration, or capability credit')"
+      ],
+      "command_id": "PROMOTE_LANGEVIN_THERMAL_LEGALITY_SOURCE_BUNDLE_EXACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "911d2302c88de82627831880f1af9479e21a7e9095da4887f5af9c785a7e8f62",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "d7b85c2c27ccc4391c77b95f9d661da599b984c2",
+  "prepublication_tree": "be294f324fed4a66b559d2dde90cb3e29d6bb3e4",
+  "question": {
+    "protocol_evidence_id": "OPEN_SEAMS_LANGEVIN_THERMAL_TWO_SOURCE_SEALS_8BEE7932",
+    "question_key": "SOURCE:OPEN_SEAMS:LANGEVIN_THERMAL_LEGALITY:SEALED_BUNDLE:V1",
+    "statement": "Can exactly the staged Langevin-estimator and thermal epoch-capital legality source artifacts be introduced byte-for-byte after the pending scope Decision, while granting only source custody and no formal, stochastic-physics, thermodynamic, capability, integration, or architecture credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-df36945d21d8535a2a9eae7f715d1313",
+      "experiments/lm_core/research_manifests/lmw2-df36945d21d8535a2a9eae7f715d1313.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/candidate/5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/review/79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/work_spec/833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+      "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-df36945d21d8535a2a9eae7f715d1313"
+    ]
+  },
+  "work_id": "lmw2-df36945d21d8535a2a9eae7f715d1313"
+}
