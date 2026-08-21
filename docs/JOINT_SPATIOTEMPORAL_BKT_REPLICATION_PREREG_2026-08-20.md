@@ -9,15 +9,16 @@
 **Machine contract:**
 `experiments/lm_core/critical_memory_bkt/joint_prereg.json`
 
-**Closed schema:**
+**Closed top-level schema:**
 `experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json`
 
 **Semantic checker:**
 `experiments/lm_core/critical_memory_bkt/check_prereg.py`
 
-The machine JSON is authoritative if this narrative disagrees with it. The checker validates the
-frozen design, provenance, seed census, semantic invariants, and mutation tests. It neither runs nor
-authorizes the experiment.
+The machine JSON is authoritative if this narrative disagrees with it. The JSON schema rejects
+unknown top-level fields. The checker exact-closes every nested key and frozen load-bearing value,
+verifies a canonical whole-prereg digest, and validates provenance, the seed census, semantic
+invariants, and mutation tests. It neither runs nor authorizes the experiment.
 
 This is a same-chain finite-size test of whether spatial algebraic order, signed temporal
 persistence, critical slowing, and a free-amplitude helicity fingerprint coexist in the same
@@ -87,18 +88,33 @@ The frozen predecessor table is:
 | `experiments/ep_kuramoto/helicity_v3_results.json` | `8573695d6bd509eb02c77070ca9766139359d7c5fcaf81390703697e7a3270f3` | 126403 | `101,102,103` |
 | `experiments/ep_kuramoto/helicity_v4_results.json` | `8cd674a9e451fbd986a81c2ded85c508933f2d4b7d55afcb65ae853c1e044f40` | 518673 | `101,102,103,104` |
 
-The recursive predecessor-result census yields prior union `{101,102,103,104}`. Fresh unit seeds
-are `{271,277,281,283}`. Ordered/disordered initialization codes are `0/1`; anneal/production stream
-codes are `1/2`; every trajectory seed is
+The exhaustive predecessor census binds all ten artifacts, not only result-file `seed` keys. For
+documentation it verifies every declared numeric seed literal. For each Python runner it parses
+every `default_rng(...)` argument and every `seed=...` call. The distinct literal universe is
+
+```text
+0,1,2,3,7,42,43,44,101,102,103,104,801,802,803,
+1001,1002,1003,1040,1070,1100,1160,1250,1401,1402,1403,
+1601,1602,1603,1604,9999,20260708
+```
+
+The process-salted legacy expression `2000 + abs(hash(kind)) % 1000` is conservatively expanded
+to every integer in `2000...2999`. Thus the predecessor universe contains 1,032 distinct values;
+the SHA256 of its compact sorted JSON array is
+`3063cb26fd6a554f5b0df6d997503fcba448e8309d919f32727833f65435ed37`.
+
+Fresh unit seeds are `{271,277,281,283}`. Ordered/disordered initialization codes are `0/1`;
+anneal/production stream codes are `1/2`; every trajectory seed is
 
 \[
 1000\,s_{\rm unit}+100\,c_{\rm init}+c_{\rm stream}.
 \]
 
 The JSON enumerates all 16 trajectory seeds, six analysis seeds `99082001...99082006`, and ten
-synthetic seeds `880001...880010`. Its canonical seed-census digest is
-`90c0178dd37ba4217030dbd7b6dc2458a03df7fff9f4ff7ab402601ae5e610a8`; collision count is zero.
-No unlisted seed may be previewed, rejected, substituted, or derived by another formula.
+synthetic seeds `880001...880010`: 36 new seed values in all. The SHA256 of the canonical object
+containing the expanded predecessor universe and the complete new manifest is
+`0ab8931f96fbb101a1218a4d45b0bc967d243cd7cc7e7794e8646c14296a4896`; exhaustive collision count
+is zero. No unlisted seed may be previewed, rejected, substituted, or derived by another formula.
 
 ---
 
@@ -255,8 +271,10 @@ least three exact-crossing sizes and four exact-or-right-censored sizes for ever
 every q-specific estimate within `0.35` of the shared estimate. No second size or censor rule may be
 used anywhere.
 
-If spatial and temporal flags colocate but this sole predicate is false, the scientific token is
-`Z-CENSORED`. If the critical censor cap itself fails, the run is invalid.
+If spatial and temporal flags colocate but this sole predicate is false, that beta enters the
+`unresolved_colocation_beta` set. It earns `Z-CENSORED` only if no beta in the critical domain
+passes the full joint test. Thus an unresolved beta cannot mask a different beta that earns
+`JOINT-COMPATIBLE`. If the critical censor cap itself fails, the run is invalid.
 
 ---
 
@@ -331,17 +349,24 @@ outcomes are reported verbatim and never relabelled.
 The primary key contains prereg, code, and environment hashes plus `L`, `beta`, unit seed,
 initialization, anneal seed, and production seed. Raw records must include the sample-chunk hash
 chain, sample count/stride, all diagnostic series, helicity moments, signed spatial/temporal
-correlations, and gauge-valid origin counts.
+correlations, and gauge-valid origin counts. Adjudication records admit exactly the 17 frozen
+fields in the JSON: four by-beta maps, the two beta sets and their deterministic witnesses, the
+three global channel flags, censor counts, invalid reasons, helicity locations, the seven-entry
+truth map, and one terminal token. Missing, duplicate, or additional adjudication fields fail
+closed.
 
 Eleven receipts are mandatory: provenance, seed census, same-chain, stationarity, gauge, coupled
 censor, model comparison, `Z_RESOLVED_V2`, paired dynamic equivalence, helicity compatibility, and
 adjudication. Unknown adjudication fields, duplicate or missing primary keys, and nonfinite numeric
 values map to `INVALID-SCHEMA`.
 
-The checker must reject all 13 frozen semantic mutants: unauthorized execution, prior-seed
+The checker must reject all 20 frozen semantic mutants: unauthorized execution, prior-seed
 collision, trajectory-formula mismatch, census-digest mismatch, nonpositive-point deletion,
 absolute-valued ACF, disabled gauge, cap imputation, a second z predicate, widened dynamic margin,
-helicity confirmation language, clipped task signal, and a missing receipt.
+helicity confirmation language, clipped task signal, a missing receipt, a changed terminal-map
+value, an unknown nested override, weakened helicity compatibility, exact imputation of an absent
+crossing, permission to claim a rigorous BKT theorem, overlapping multi-beta scientific tokens,
+and a dropped adjudication field.
 
 ---
 
@@ -357,20 +382,21 @@ Invalid reasons are checked first, in this exact order:
 6. `INVALID-STATIONARITY`
 7. `INVALID-CENSOR-CAP`
 
-Otherwise the first true scientific condition is emitted:
+Otherwise the checker forms two sets over the exact critical domain
+`{1.10,1.12,1.14,1.18}`:
 
-1. `Z-CENSORED`
-2. `JOINT-COMPATIBLE`
-3. `SPATIAL-ONLY`
-4. `TEMPORAL-ONLY`
-5. `HELICITY-ONLY`
-6. `NULL`
-7. `PARTIAL`
+- `joint_passing_betas`: spatial and temporal power colocate, `Z_RESOLVED_V2` passes, paired dynamic
+  equivalence passes, and a helicity-compatible location lies within `|Delta beta|<=0.04`;
+- `unresolved_colocation_betas`: spatial and temporal power colocate but `Z_RESOLVED_V2` is false.
 
-`JOINT-COMPATIBLE` means that spatial and temporal power flags colocate at a critical-window beta,
-`Z_RESOLVED_V2` passes, paired dynamic equivalence passes, and helicity compatibility colocates.
-`PARTIAL` absorbs every other valid mixture. Tokens are exhaustive and mutually exclusive; all
-component receipts remain visible.
+`JOINT-COMPATIBLE` is true iff the first set is nonempty; its witness is the smallest numeric beta
+in that set. `Z-CENSORED` is true iff the joint set is empty and the unresolved set is nonempty;
+its witness is the smallest numeric unresolved beta. Only when both sets are empty do the global
+spatial (`S`), temporal (`T`), and helicity (`H`) flags partition the outcome into
+`SPATIAL-ONLY`, `TEMPORAL-ONLY`, `HELICITY-ONLY`, `NULL`, or `PARTIAL`. `PARTIAL` requires at least
+two of `S,T,H`; the three single-channel cases require exactly their named flag; `NULL` requires
+none. The checker exhaustively evaluates all 32 Boolean combinations and requires exactly one of
+the seven predicates to be true. There is no scientific first-match priority to hide overlap.
 
 ---
 
