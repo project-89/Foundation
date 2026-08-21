@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T13:00:00.876135Z",
+  "branch": "codex/decision-ep-v4-engineering-envelope-20260821",
+  "commit": "1ed54163a61be34bcb7765aee757377dfb0ef0b4",
+  "content_sha256": "c042f04bbe49163b3dd7d90754e9f5815db78045aa3ee4525ba9f9d91e599798",
+  "id": "20260821T130000Z-LM-CORE-RIG-handoff-c042f04bbe49",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "No action inside this Work; any scientific execution requires a separately governed scientific WorkSpec, executor, lease, and immutable RunReceipt."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T125147Z-fresh-lm-core-evidence-adjudicator-f98436d2",
+    "status": "complete",
+    "summary": "Published bounded Decision 86dfe87de0907c605ab899b1c73fe6e3dd079de8edc986cdf972bc2a21858b8e granting exact EP V4 engineering-envelope custody only; preserved both failed-predecessor scars and every no-execution/no-science ceiling.",
+    "validation": [
+      "Sealed audit only; sole PASS Review 319c304704ee45c60d372ae06cc85995f70c117cbd27528fd10013f4f221d627; post-Decision lm-work-object-check PASS with 24 objects, stage complete, blockers empty, next none, projection 89b7d6c3b236e71ca90eacd7dc2fcb9d3e8212b619b1a57a60b9f13ee432c7b9; no rerun."
+    ]
+  },
+  "schema_version": 1
+}
