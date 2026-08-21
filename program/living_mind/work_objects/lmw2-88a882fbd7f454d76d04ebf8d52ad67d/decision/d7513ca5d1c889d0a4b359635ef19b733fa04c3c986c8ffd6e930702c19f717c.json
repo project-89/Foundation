@@ -1,0 +1,143 @@
+{
+  "causal_inputs": [
+    "1ec3c5e74f550e706aca79d4c0959c1cd8d8624395d14668acb5387284086c3d",
+    "781c607c82d0c827be23acf1397d54e26576d54e7afb1a74245e67537d342b8b",
+    "e522beb581d0765b2140fed71d85bd1e7811efad9fd220f2609acc0c8554532d"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "joint-bkt-runner-six-file-source-software-custody-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md",
+          "experiments/lm_core/__init__.py",
+          "experiments/lm_core/command_center/__init__.py",
+          "experiments/lm_core/command_center/work_objects.py",
+          "experiments/lm_core/critical_memory_bkt/check_prereg.py",
+          "experiments/lm_core/critical_memory_bkt/joint_prereg.json",
+          "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0020.json",
+          "experiments/lm_core/hypotheses/LMHYP-0021.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-88a882fbd7f454d76d04ebf8d52ad67d",
+          "experiments/lm_core/research_manifests/lmw2-88a882fbd7f454d76d04ebf8d52ad67d.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/candidate.schema.json",
+          "program/living_mind/decision.schema.json",
+          "program/living_mind/review.schema.json",
+          "program/living_mind/run_receipt.schema.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_activation.schema.json",
+          "program/living_mind/work_cutover.json",
+          "program/living_mind/work_cutover.schema.json",
+          "program/living_mind/work_message.schema.json",
+          "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/candidate/e455f7047450757b59f051d7323da74fb8b126036965678ec429589213247baa.json",
+          "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/decision/1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6.json",
+          "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/review/47a10a12417f567f75790c34f26012f0d7e4626ae3953e450945cb7d44c513e4.json",
+          "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/work_spec/58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07.json",
+          "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/decision/9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7.json",
+          "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/work_spec/d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937.json",
+          "program/living_mind/work_spec.schema.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/critical_memory_bkt/execution_authorization.schema.json",
+          "experiments/lm_core/critical_memory_bkt/implementation_contract.json",
+          "experiments/lm_core/critical_memory_bkt/joint_analysis.py",
+          "experiments/lm_core/critical_memory_bkt/joint_runner.py",
+          "experiments/lm_core/critical_memory_bkt/validate_result.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-88a882fbd7f454d76d04ebf8d52ad67d",
+          "experiments/lm_core/tests/test_joint_critical_memory_bkt_runner.py"
+        ]
+      },
+      "statement": "Grant only exact custody of the six new joint-BKT runner, analysis, validator, test, implementation-contract, and execution-authorization-schema artifacts sealed by Candidate 781c607c82d0c827be23acf1397d54e26576d54e7afb1a74245e67537d342b8b, totaling 340,150 bytes, plus the retained credit-false static/synthetic qualification evidence: sealed CPython 3.12.11 and NumPy 2.2.6, 32/32 preregistration mutants rejected with execution_authorized=false, 63/63 disposable synthetic tests, and successful development RNG seed set exactly {424242, 515151}. This is source/software custody only. It creates no scientific execution authorization, lease, official trajectory, scientific seed, persistent corpus, RunReceipt, result validation, empirical BKT/QLRO, temporal power law, task memory, dynamic scaling, persistence, learning, NPD causation, device, metrology, Physical Nursery, Living Mind, safety, integration, capability, or architecture-rung credit. The projected 2,401,689,600,000 combined site updates and at least 212.58544921875 GiB phase payload remain a refusal boundary, not execution evidence."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "5847c53e983385ff949b9671ecdba92f571db275c485c23f3c61c736041c1930",
+    "role": "decision_maker",
+    "session_id": "20260821T155323Z-fresh-lm-core-evidence-adjudicator-6d0e3eb0"
+  },
+  "display_id": "LMEXP_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T144459Z-codex-retention-sensitivity-v12-author-b61f7d1f",
+      "20260821T150110Z-codex-retention-builder-v1-4-d76a90e6",
+      "20260821T153349Z-fresh-lm-core-software-referee-7e83b7a2"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "073f523ae9a9eaffd1e18839b91fd0829bb32780",
+  "integration_tree": "6a12870618c8a78e4ddf43c77b6495cbf36407c6",
+  "narrowed_scope": {
+    "read_paths": [
+      "docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md",
+      "experiments/lm_core/__init__.py",
+      "experiments/lm_core/command_center/__init__.py",
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/critical_memory_bkt/check_prereg.py",
+      "experiments/lm_core/critical_memory_bkt/joint_prereg.json",
+      "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0020.json",
+      "experiments/lm_core/hypotheses/LMHYP-0021.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-88a882fbd7f454d76d04ebf8d52ad67d",
+      "experiments/lm_core/research_manifests/lmw2-88a882fbd7f454d76d04ebf8d52ad67d.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/candidate.schema.json",
+      "program/living_mind/decision.schema.json",
+      "program/living_mind/review.schema.json",
+      "program/living_mind/run_receipt.schema.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_activation.schema.json",
+      "program/living_mind/work_cutover.json",
+      "program/living_mind/work_cutover.schema.json",
+      "program/living_mind/work_message.schema.json",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/candidate/e455f7047450757b59f051d7323da74fb8b126036965678ec429589213247baa.json",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/decision/1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6.json",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/review/47a10a12417f567f75790c34f26012f0d7e4626ae3953e450945cb7d44c513e4.json",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/work_spec/58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07.json",
+      "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/decision/9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7.json",
+      "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/work_spec/d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937.json",
+      "program/living_mind/work_spec.schema.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/critical_memory_bkt/execution_authorization.schema.json",
+      "experiments/lm_core/critical_memory_bkt/implementation_contract.json",
+      "experiments/lm_core/critical_memory_bkt/joint_analysis.py",
+      "experiments/lm_core/critical_memory_bkt/joint_runner.py",
+      "experiments/lm_core/critical_memory_bkt/validate_result.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-88a882fbd7f454d76d04ebf8d52ad67d",
+      "experiments/lm_core/tests/test_joint_critical_memory_bkt_runner.py"
+    ]
+  },
+  "object_sha256": "d7513ca5d1c889d0a4b359635ef19b733fa04c3c986c8ffd6e930702c19f717c",
+  "object_type": "decision",
+  "prepublication_commit": "377c7d7bbc62030a970332344425a768a77caf35",
+  "prepublication_tree": "79b3c99c911ac946d68102ca0b864e378dad70f1",
+  "report": {
+    "bytes": 6671,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-88a882fbd7f454d76d04ebf8d52ad67d/JOINT_BKT_RUNNER_SOURCE_SOFTWARE_DECISION_2026-08-21.md",
+    "sha256": "5847c53e983385ff949b9671ecdba92f571db275c485c23f3c61c736041c1930"
+  },
+  "review_sha256s": [
+    "e522beb581d0765b2140fed71d85bd1e7811efad9fd220f2609acc0c8554532d"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-88a882fbd7f454d76d04ebf8d52ad67d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1ec3c5e74f550e706aca79d4c0959c1cd8d8624395d14668acb5387284086c3d"
+}
