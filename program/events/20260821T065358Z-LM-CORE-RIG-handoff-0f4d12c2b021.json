@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-21T06:53:58.737160Z",
+  "branch": "codex/register-f05f4b8a-efcb90b6",
+  "commit": "f112d2db915b7952fa64d3103dc20bd7924c13c1",
+  "content_sha256": "0f4d12c2b021bfd6df35750fa22001e73d2d42d20c6a6b9d9da5dc70c18ef10c",
+  "id": "20260821T065358Z-LM-CORE-RIG-handoff-0f4d12c2b021",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-925beb8c8ed53b91396edfc4f05f4b8a"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260821T065319Z-codex-retention-sensitivity-v12-author-2159d3ae",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMEXP_TWO_SLOT_EP_V4_RUNNER_SOURCE_SOFTWARE_001 (lmw2-925beb8c8ed53b91396edfc4f05f4b8a).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
