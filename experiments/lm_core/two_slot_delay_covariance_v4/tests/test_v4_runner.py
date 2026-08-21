@@ -84,6 +84,95 @@ class V4RunnerSyntheticTests(unittest.TestCase):
             self.assertEqual(exit_code, 2)
             self.assertFalse(output.exists())
 
+    def test_engineering_envelope_rejects_circular_self_reference(self) -> None:
+        with self.assertRaisesRegex(common.V4Error, "circular future authority"):
+            common._validate_engineering_envelope(
+                {"decision_sha256": "0" * 64}
+            )
+        launch = common.ScientificLaunch(
+            engineering_decision_sha256="1" * 64,
+            scientific_display_id="LMEXP_EP_V4_SCIENTIFIC_001",
+            lease_id="ep-v4-" + "2" * 64,
+            nonce="2" * 64,
+            not_before_utc="2026-08-21T00:00:00Z",
+            expires_at_utc="2026-08-22T00:00:00Z",
+        )
+        argv = common._expected_scientific_argv(
+            launch,
+            "experiments/lm_core/authorization/envelope.json",
+            "3" * 64,
+            common.OUTPUT_ROOT_RELATIVE + "/" + launch.nonce,
+        )
+        self.assertFalse(any("SCIENTIFIC_WORK_ID" in token for token in argv))
+        self.assertFalse(any("SCIENTIFIC_WORK_SPEC_SHA256" in token for token in argv))
+
+    def test_launch_rejects_wrong_engineering_decision(self) -> None:
+        launch = common.ScientificLaunch(
+            engineering_decision_sha256="1" * 64,
+            scientific_display_id="LMEXP_EP_V4_SCIENTIFIC_001",
+            lease_id="ep-v4-" + "4" * 64,
+            nonce="4" * 64,
+            not_before_utc="2026-08-21T00:00:00Z",
+            expires_at_utc="2026-08-22T00:00:00Z",
+        )
+        with self.assertRaisesRegex(common.V4Error, "wrong engineering Decision"):
+            common._validate_launch_identity(
+                launch,
+                {"object_sha256": "5" * 64},
+                {
+                    "display_id": launch.scientific_display_id,
+                },
+            )
+
+    def test_launch_rejects_wrong_scientific_work_spec(self) -> None:
+        launch = common.ScientificLaunch(
+            engineering_decision_sha256="1" * 64,
+            scientific_display_id="LMEXP_EP_V4_SCIENTIFIC_001",
+            lease_id="ep-v4-" + "4" * 64,
+            nonce="4" * 64,
+            not_before_utc="2026-08-21T00:00:00Z",
+            expires_at_utc="2026-08-22T00:00:00Z",
+        )
+        with self.assertRaisesRegex(common.V4Error, "wrong scientific WorkSpec display ID"):
+            common._validate_launch_identity(
+                launch,
+                {"object_sha256": launch.engineering_decision_sha256},
+                {"display_id": "LMEXP_EP_V4_SCIENTIFIC_WRONG"},
+            )
+
+    def test_one_shot_lease_rejects_replay(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="v4-lease-replay-") as temporary:
+            root = Path(temporary)
+            nonce = "7" * 64
+            value = {
+                "authorization_id": "synthetic-envelope",
+                "engineering_work_id": "lmw2-" + "1" * 32,
+                "engineering_work_spec_sha256": "2" * 64,
+                "work_id": "lmw2-" + "3" * 32,
+                "work_spec_sha256": "4" * 64,
+                "decision_sha256": "5" * 64,
+                "lease": {
+                    "lease_id": f"ep-v4-{nonce}",
+                    "nonce": nonce,
+                    "output_directory": "synthetic-output",
+                    "lease_claim_path": "synthetic-lease.json",
+                },
+                "bindings": {"seed_manifest_sha256": "6" * 64},
+            }
+            authorization = common.Authorization(
+                path=root / "synthetic-envelope.json",
+                sha256="8" * 64,
+                value=value,
+                work_spec={},
+                decision={},
+                output_path=root / "synthetic-output",
+                lease_claim_path=root / "synthetic-lease.json",
+            )
+            first = common.consume_lease(authorization)
+            self.assertEqual(first["lease_nonce"], nonce)
+            with self.assertRaisesRegex(common.V4Error, "one-shot lease cannot be consumed"):
+                common.consume_lease(authorization)
+
     def test_scientific_seed_bank_refuses_non_authorization(self) -> None:
         with tempfile.TemporaryDirectory(prefix="v4-fake-seed-bank-") as temporary:
             store = common.AppendOnlyStore(Path(temporary) / "output", 1024 * 1024)
