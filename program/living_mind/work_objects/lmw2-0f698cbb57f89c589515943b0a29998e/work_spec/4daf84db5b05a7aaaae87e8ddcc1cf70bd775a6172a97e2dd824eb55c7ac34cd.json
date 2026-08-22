@@ -1,0 +1,133 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "0f698cbb57f89c589515943b0a29998e3c5d7ebfda6876f1960c185d235e5d53",
+    "role": "author",
+    "session_id": "20260822T172734Z-codex-retention-sensitivity-v12-author-efb39b46"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "two-slot-ep-v4-noncircular-authorization-source-successor-only",
+      "max_rung": 0,
+      "statement": "Preserve the exact credit-false failed scientific Work lmw2-155d4326b8a5c2acb5ec4daab6ef5f19 / WorkSpec ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f / Candidate 7ca51c8afbfdc98d39dddc14df7c7141f5ceb653003b0324a091c7a1f9425759 / contract Review 04917362bd895a5f4a861058f152d325428e3c0b976508c6a9a93c6263b33a08 / prereg Review e34db8bc0923fcbe2395e548008208b4ae03e55e5dfb3946b30f9e45ba4252da / software Review bee4a5150fecffa42e8b832c9e544180ef826c13b2a0584448c9247be99c4469, together with run 20260822T170756Z-b6ef5f19-run-ep-v4-scientific-exa-19ca1a9a, external runtime receipt file SHA-256 65d98dc8f033f15c8db9a1cd5d1769719ec8482ff81c5a3159bcfdcf63336776 / embedded receipt 7f4fd08053854c4f2e0c3033d0018a0761c6cd6c51fc3613e478777f6a17b46a, consumed lease SHA-256 800155d7b9b6f757a59718d22847b44f6f6df2ac67a18ce4fb96c0106d760b50, execution-start SHA-256 7844b54fd56ecf97ac302dbf9187665ae99ea60eab94c38213089448344e90f0, empty chunk index SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, first materialized 32-byte seed blob SHA-256 575c7d59b42d0b9e418adecd9e7d130fde330015e9d5b6b41cfc6aec85b998cc, and closed tip/tree cf8f250120af0ea811f69547b49e8c4a6bf71f61 / 5e9ce1742ff6fdc56d462e1d113df5cdeca6d8c7. The failure occurred after exactly one frozen RNG draw was materialized, when the seed-row receipt attempted to JCS-encode an unsigned 63-bit integer outside the exact binary64 range; no chunk receipt, complete corpus, publisher journal, evidence commit, or RunReceipt exists. Install exactly three donor postimages from 09533a02b690d02eb7643049fb21a552499a6523: model.py SHA-256 4ce222b0de3da5d84d612b6f0fd41a80c0a174f4836c5c06af18e57de86fb50a, validate_results.py SHA-256 f50a172b4a325566638db070cbcf1bb90f662505452a9121e3c5c612a06e5595, and tests/test_v4_runner.py SHA-256 4daab069f0cae0c6572eef8929f69939f912b82a8812f4181e575a92f4bf3f52. The repair requires the original manifest u63 to remain an unsigned 63-bit integer, supplies that unchanged integer to PCG64, and converts it losslessly to canonical decimal text only inside the JCS receipt digest preimage. The independent result validator uses the same closed helper. Focused coverage proves exact round trip for all 28,824 frozen rows and rejects float, string, bool, negative, and out-of-range inputs. README.md, common.py, execution_authorization.schema.json, runner.py, engineering envelope, preregistration, scientific mechanism, seeds, launcher, publisher, and every other source remain byte-identical. This grants only credit-false source custody and static/synthetic software qualification. It grants no nonce, lease, scientific execution, retry, result, evidence, EP finding, capability, integration, or architecture credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "two-slot-ep-v4-jcs-u63-source-repair",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "4732a2816ccbfbd8df6a54b88f0addb3c9cd1cfc1560e9324919c88067fd0e06",
+      "work_id": "lmw2-b9854f5957c8725a375a84917d0582fc",
+      "work_spec_sha256": "ecbc51bc4c06f3d810ffa629a848340f4dee6d317bdc95bd789d121ebe705635"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_JCS_U63_SOURCE_REPAIR_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import base64,sys,zlib;exec(compile(zlib.decompress(base64.b85decode(''.join(sys.argv[1:]))),'jcs_u63_source_repair.py','exec'))",
+        "c-pmFZFk$avHq@Kp~EkcT1f^-00ec8Z%>+NyJ@p=j+5PO>-zHG)m9^kx+G=CoBF@s0r;vHJG<RopEfH3gTY`hn0aPEF4x;EFNe3HxLqyfU|Bu>yT~@p@2qHkZAIB9DoRndzjtz*XUY^Uaq&<L27~v*^JduWJ^Xj@Ei|meT52)O#r?dQcvjqskg^f9jc2#!vtHhqq8yC}e}4I40Yd^T4WW!^q#|Vy(=5hRCf1S|OBPB&!ccH#aNtLzA1@bv7=vDJV<M7}hYUwT6M<qPwGkl;;a`RoiLD9-uP@$RT)H7Bp;07IC|QCu3XO~zi4aMw46&dzBuOF|4WoKUJ5{8iPh%TlVmM)mR0<^tH;gAC#grs6;R+`#7<}{c&D+K6^v8?Kzqx^{^?f+Slxh-%Omab0D3qi|5iNvd#!`!uy;13h_ls9<sIj3AnGPdkG(}RY1WSwzH!_k$$BHTyYpx;#KS2c%!v@JDGMFgN8MZCgS1;eae)Ia}N57I-35pdLR$Ac5b(CnW6(-uoD#ip`s*GebLMW0b3PGa@R<Xb~At8-vC+p?nhc}BKKLF1!gCYC{D%+H~P-QR&J(C2-5$v7j2^G{5*guRYx0r@H3MmP>i4=$%Gm5xkA`wZXSjZyj_J;?Pisv>rxw&y1O+>Wh64V|>R!I{^2{n{(gm{R!B*LJ`P-xOtMhRguLN)=ja@GTLiiTs6+45fG#_^QK5YPri)+lR%&~VA4P$j^aV2+FhyHYrkp#a$lAzURPiKR&rMZgMx=i}h=`*%*SAqp9Y5`M%niYfc&wAtKgzS~UAc6vvqg<6_TxwK0)HJ`;4CrV&gc`$hO_Tt0hwPT|!w;@G1M8YB?IL4MG6y_v};fe?*Z46Dg8Pi%QHHk7fCZV+qc9t?tSZJ`uIMT4E+9<)mTH;{vEttc_H{ZBHaI9}~u|6|*AXjnLTLTUW|L64WchgrFmy7A;o4-tN#YSh=PE{zw7%U@<6`DC;0%zsThxcz^{=;#6``zO2@6*Nm^aqmu_0@;;dlsc1F228fwE%;8|MJaciVz5Yd2#U($luS@y&jEcxhb;ModK6H7-(aMH_LML2a(?tb8tlYWC&FAp>sEG++--18<9WEhce4n(D;p56=pn~{?AZ8l%^Q|#|@hM?Oxi3*gv|z+?2a~({pMwb!*h8G~1QiT{*f6VDexx^wVGasn6m6<H3JFb}}r@=kokxzBA()h_>9e3k5S!WonlzGjg637C9Lf%b(1AxZISJVdW`nC9E^uw6B(%Plf*t%g5c)>qT#DR=eie$~p2;CA}yLQ@i%rhxE;d%f(+tjuvD}9rN)Jws^S7s$ei%7HRRYc2kYUlc5cEn?hJKbi&SuUmVF}aEkAD7q1rwe9zCl^qzmyvvHhVk6(<NU~NjFMJa|lU)pki4u~Dil5!(->X*B}u9eyN5aW0{9s1e6ZJR1xx_O+V0((C>O|`)=rrx0KPOg^4ZMw<Q+-z4u^)|}KI4?+Vb3jUzfvfPF@-Ew$YEQi6Tkt!Za<=}Ym-)zzI7eBG&}3M36y8K8U=&NxPxh&@nEn#`Twr?~n}bd3I@`VT4D3qW6d+qx%r4R&FE8G`{Rf;A|Mco|@$zHyu=x9{x6R3c@GZ(RA7!w<;39o@@y*5Cw--MK<L)q3Z2wd9Z76)VHiZIHFSERwHrvAfI2k9^s7hy*boa~h*3nq)sk)&s@x2USjm6OUpOxvRcI4_7c#Nu^nKR5y=4`cN?EdQR`+Qj%Zw-e%cC{;RN8>%t#luD&GCtmlz9~8ztL&zxa84}9&D|9Cq%hzX9C-0$9{0FyJ4rJ9<1qN&FJ*4bW6+X&KflL$ZSos4mBNn;rqg9H6&vtLptYJ2G=IBz`MP2f1W(H4p^hi2aMDT1s;)!PI+V1>-MNBYQON~>QJIxkZqDzpZ~3We-+8p~$>^!mZ*eYGtDtf1mF2q$B*;Bji_Ov+=S@Tj4%gZ7)%C!FWw~8|Q#ULCl^Q)7`M7chXyNnL<jb{>YO8gsvfP|OkTD`xw`s$!2*$IURVGIjO8Y|<&BnEPKj(4o#A;`t*A1AhGNFsku;AeM?%9n2P3UC-UgIHM>RMq{sO-%6KFdErZ!=X<nswV(tF$F)@MHk{P&u}%c@$o^^oM$yi7gx_P)p5WGOW&@8#x~I+~(mxFDjlmw6ufWn}X{T%e>`3To&Hr>^95)+nHeCVC!U<!vA0yhrF)P^`KB9PxCA*>k$6*7J+Y8%hghp%WQLY7lPAO20TF#zz~nAVWbscFuFohAe>{~8n+Xxoo(hlY0>kMUDuw69Axs}MwLYeX1&IWtx<pzN1eNC5z}gUx7^&M>*YqDdD@!8*_R%ae>`j1?6rG{|5%yZq-CB&N!&dJoJN2?i2@*qDTZt#(NxA32^Jy9inKOdFcc#|&cZ~Y)rnS|Dj5SBhBngUd^mO0Gp-S_0_7|r?wVh>)Rs-#-sT-gOAR^Yy`@GP1M<`nV<=QUAxV${6bt}35!OOOBI7WLVjU-m2}L9%k0ZsArJN_09xt_>`e3PbiUMYJw>0;^Zow6gwz1BKu3j{gytqDEcNEd6zr~QzAcBRBLSrQ)VJ_>^Dw3Flam-_knWeD*p^8IFrDRyRjF<6<Sf<s9EpCM9lCkT34O9u$@4EhKij%94P;d2AGi4Mch>}_@Ba1>RG{-UIDpbOg<?zH3NPMW|6w-fcna~l5j8)7^{mkm?wDDl=P3rf%uD+S%)cRxGUw?v>P|C)L8XamBkr*irnt-JzkmsWW#l{*5nV5;W)RC5oFgOZ~bE|}opILvK<aQc(tbJSxa%<-|ov(WwRKC=^C}?na)yLJ9kY+U*j&g|H<?_x{S;?dY(KWB79=qsUYiI@lYYpDEA3vLj+%OvdI{5z8=vy=MBv(Nl_kwH3p<kJCyla|zDOHWCqHI^!1az;C8HCcpAyp5IoB{QK@cz72fBFe*sNz^L$jv&tGsVu@<>yh*nBllD&7H~h(j8kL?ccxr@FCa}!Z-JVQ)j??8|k_EzJp!A@?5Un<_CTg;1pC_d!UGUrv>P9xB;3va|l4=9ci^Wk4+Hn",
+        "%ThxHZ&?GCt=HMc<t;AxA3<6>Is%#i4WVsXkxqdW5Lv%Mknb7>J#G#aWV?;_xB<pypv6t~aEDvu=SndpKn~vq>8t}4eXBSdUVi_sSwub0ah}!d=nw=X_$J?om0xrZN7PuQnYe~Cm1h9|(<}z$-|LzTNs>Tf7%-|64uRdGC;}XyAY>#0D@`?ySrX&KC{B22Eys$A2-8F=tCeNoY*`#L;8dlflaul|pl(h{)9aWF8B0JE;6ed@B*aEYfp`E-I01iz4Y(^7DoKnKL`3kIBuWZKz;{WF4be%cl<}f4gbqY0N^SCdR(>vzL})uEL(Ci;70e<PgCatR3j%^en1oad8^>|PA$kgiwFRgkktT|$BxW+vv9^o=c0vh%LK`qswkuDI&~(7a3AiK3N5&nK$8O&%clTu@)@FWK);aW^RZ+zGSw{|T_Gu#UuKT9dIN8TRZ7}<eurJTmv(|S#9{5d8Pq@=(x%5oqy3HbL)?abC`&4c{dw%y2ryenPThs7%b=N(f^^ZM{L2QZDh$8^g6imW~2B`?nl12z~fntUgQvgILwkl#cG6Zl}90St8u_R0cM>2pxfa5V0|F+fnB9JEC>#a2x?8^yBNeStWu8G3^UX>fYbp9V4r!Q<C2~g!^shbfP2@6|QajL7xd+cgrm$Dy|?j`Og_q=xo{W$sJ3+P#Re-Zrk)dyGcGB+lN(aIQIRF+?7@r(cn*xbOu4+_Wx*8;|r_t~^qW#v>uD0u)+eJApzt6RAGIKVc$THf52Q#buCcaGW*Zp!9qt)01bnwd0phIw$g`0L`;$HnX5@n4%4gI+<hHt#D(ded&pa<eRMn~m8cJ7r;e1W(!bpn+13z^U6uxIKe+t#D*|v1~tHHZ;c}=LA6)dY&rlRK=gF3Vpy}+}XhM!<%By*SH*)fR0%`!^Bmqo*q4&3MpL+n8(jpSF3Xg)~9ZR>pjkTY3<bSgy+1;rqw~3!k$(w;F71=X7%77T`jFz;?on>7b-u$0(MmU+GP1!te#m@@TWfwPZdneXQOrw=A<h)m8LlR*X9XIFuL6eo`b=lzR9UWRweFjb|1Lf_?K$2kMl3}s-D>U{YqWGmek|!MNcrUq5NS_V7aga@i>u0syNXk#vF4MLy}8qj6z{~WMhIQp#U$!NC4J>JV>~!N(k*H80<T(=8DQ+XVno3R@j?&FcA689klfzs`JP$T-PqV2(GWt^;O^q!FD!Tl`Cyvs!^GJGMibkT{)edJ6JNl!q+~M`z{x*{R9BlYuZxeWt}xtw_<M>uAKYs;@zvoIY8Ti-?+3v*3C@5u-UJ0?g?C|YzwXg+=?q|r;es@A;Y?|+P*~uZm=U552{<L-)^eTrn)&=L+CH6%baX*_Qh+oPL3-VcOcj)@}N<a7xMhjBLZ04pR!);Ny>xinjP?`p@-bM`Cy+>9K*@wfEp;(u}mbhF^vTU2+nmFa(6>ZEVE48P$(7)uwz54OqfD|j&;nCq^QN818*0{bJkLy_4aY<Nn0o$xvU`Ogh&d=hBBjU5(~gIp_VqmJZ6jvlO#qkWP}8i9`O)Ih$n>bh!B$?+miz_RP*^cIn?cL^J(hIybP;DB<v9VK&~>GI?w5^qGPIJ4VefDHIj)TfV8wxIx(>ZNvt+e<P>RKMUzQ_l~qhYB12`8aHVG8T7rt@GlIE(pTV_rPli!A=^hW#ZO?VwTex!)S^fb0o7;oB*k74NT4wcZ<C!SZZB_sm7$3Nl)Y*S?Nm_+!1AwF{;kz4Gcg5)d{dn(aRSai&b?xwnpew`o<T)Q+jq2sq)4{ZG7JSp$mv({9HAkWAJH1O?&mN;^Oly4IucM32!>CiZn{nJ#)SK+Zt!fm!y7=z>+r`I4!^@Qidg8biaMWuE8LMgSHQJ79hG}ze(A>iGC26Wizr0EZaIVG!K_~oRFK*0sTUWLob+54$yETMnfBu`?xb+cr=6F(v?xMav)(zQuTLQ{G+8uXQTpzq96<y{<IV}K0Pu&K4Yn>09LjbAfc(8SKjQq~%>i(;~kM?1{YFTbz{?)1>D4W+Fx=hoZr|!CJPYZQk*{f-3*p0f1;tolBhf~=?OLpRlyf?DCZR&`dH8giqJyO^gN8%=G3n<l=)TqBoh<YW|+P8~cd7D9adT6Ymt6nvAuj4^r8bH>~;`?gII6nrFlYK(9$_ijoUAF_hzi&NBQZBd9Ut`GA6b_Bf`$+nLuFDwb!|<T50XKDpu10MKM0Hj(cPY(rm&@v#Q{ugBSJ?aZ7Znt~!n)=9WXgWPpvpeKDosC09Urp*|MGKKG=-ic7EQ)C@27jGX!`Yx`4g9J?(eZ@j9@_J5`?Lo;ITn^*O6AvqN&%S$<s8wg|;5%a6yfSs}N#;NbBXsM;6$i%F4s_#<VW)aE$k8sq<*5cVmtCE=g$o+SkVP=6PyJ8#ujFt$#nEY;a#TmA+8y=?|5it+y*vy4p&<b#;Y9hg0dIb}4lQ<_W55B{{?>?Mmfqh%h;9G#~<JN&ZEj{Q<QbH973$9pn!B3C8`9cADZuz2uOtua%}YGkm@{(;a<(<L*l{p2=hDwQIOG@|8rrTW^bzYo7REw<*s7ow>-9elid3yG~$=xk&}cygaX8<on|=_}9jT>y7hy^)1nfDASKf!GU-Ux@g3znH)x+ud`@^QdLK5s{2>1`bH;TWB^U3PLrwEWZG#my(4F?vb&mXU4bDa33h-!)C4g^rJ@u|4CzJa-fh;_V9Sw_hzUU@<<K2QfYahQ3Zq0~0aU^u;R@R!CB&EMl?g*v0XL8-Qw<q2!y%+AfV&A694RDlOe`b=Oi=}#E#`*C+HhteMG-;ofc+PXy8|0{a4KzJo?mCeIcFdorU~IRmIfsZl6xKTM7W|XRXo9zGh#T`hFOhFgiY-3eVHbj5DNcBig{K^$bpr+8OL!biHJf9WGv!Zq8KTuES3_|9L7S5D50T9aEMI=%LP>k#0;eg{gvx1-3vtiUwCq0Vq@}Ztr1M-_7q7;1v5O7QV<-|FpfjSiA}T#jaJye{^=O9N66x$$Uw%XBN|GjLe67uVvp`=;@0Y47Dp_xNWpe1M&r;J3yMfA",
+        "OOhyo#4nUQ6rAJGLb`=vL)|;!mPi{}8a8XaZsA~elb5Y@THQSOU$<g1+?e~i$^W_)6=v*CK!*|Qbo}6!w|kWiSU&e6)xrI5P425hja+r{=&0*fv>cq2CyQDB^|Z(NmqxC~gE!1h$xt)%6E%vcWjN~U$pGkio8`jilYXtPfZ@}$Dy{Un5_q=Rzg02av8aBhYF4hd!I2y;=V=)pzs1yb9lhsSy~Nrj2JI_gRUM-pIcc_L(rE9*w%2bwHVN$B@U%D3zxf3w(w}(#Tz=5w(=w^whxO%z=Vnd6HeXiEPRvu4ry80zQ)={6b^HDu;C**(q4$%JU+f_+7cXCbx0tP6AP+dgiNfG}M5MH(92}KI61*XtXRY9L3oe*QzyUx6z$}y)MKY!od>J_KB<#KH@yjKtF3O#E0!f5r;C*zgIU+jINf=4aLPjN_R&k{XLtKOZMUp{3iy$a*8IhPne2EMqze<u0N7gypPd@XTRT!knq66k$iHWdCxIl_yO)-rPNsJV6NU)M&qQH9^tuZJtA(%lJ0XGlI!;wy6^Q&a+e7XDVL}TR~Y^)WNDkKp^uUJPBXis2ktmYcDgTYZFX?P5K2^$^8lEOHpi2QZh+T1KR2F3u2>~dTKAa|8*O{c9;5TV`mKO@{Gv7!)w5QR+*5#l@{DrPa(01RBEkXmawG4Ke{mqwOFeHnG8inEVDUZfx1UVKbnFW$cVNBZjGhnJUcUcP&^aP{l=my65AU((l?FTeSix-Ukih)+XQ+qsq+TTKaqa1>*RJ&6Ut5xLJ-q$J3F6hwrKm7*jhh)3KCA&>@I&?gmN-MQwTRY9xC&w5a|!W(G|qw5Vs7^_f26a?EA5Dh`5$WR-`L`e%MDUP{CaNrX6O;4PNFpLnVMnwrj0?}j-<nBk#>ZaZ~qSj^XzXH|s=--Z>e-rB96NSzPRbjXKR>5dUS-MzOxvTr!xv>0eZ`MNAP?b@)4`4`e;%=)Ki<(=HeNcPlUd^dFyPD^32#<mv$fbY$@USUwO}SJb9qr81`phrS?%SHdt}sQq%8FuTiXw&BnYxcqQV5{IHSoF=n;{;$p^o##-}XS=@3x3$<`DU*i{E4J>cb+N8}pN?6*ryUW<?1(%Cs;mJN2suQC<XfbGqJ@V&kh{5qr_^aP+CCpVu#yy*NUI&B=22R}hUw{>kJn_EuF}XXTBlbjIBz%q~>+K8gZOjrQ5O8^r3{t@cwWXcXJhC4W`zqiJ;Ot~0@2)o{5fN9}C0s$Ao;M|~ay&(fJZZ|Ele+okj3p{P5?{e=K7^y@gB1wh*&!^6Yf^;h2yxwO@tXXFuErOH}?)hw?0K(oHX9erP(02;4|`t}NreP5sT$4VVSYGKhy<bE0^{Q_A21ROqu!tNcAZ8`k2D9pnDgvdUB8q2i+^s9)@-KHL);rU+CqwC*o4&ZQoRpZ#Vuy22G?!THbKO4DctCbY$(*bs`=c<`KA!l#8V@aPt%QbyZV~1Gz1oUkOb-=fO5tW-elNSbnZ&MN(&kr^B#1ed0_2tzG5q$67%7EMP7a1MPt}kEvtF#k6^;d0uf?O;MGZ<7SzE^N+ZgEZ&zV<8sZ7KZFeS+TI)qyX-MXY;ozEV^A^GlTdLR<%YAr8PstPksZ&6`?VC(K&h_)=*v{b-9u^WUJv(*s#g#kl!zP<7}{bE+&f{|$;bH9Bi_SicWe2f4bniqUfj*OS3PMZYTLKOWX4A@Tix_OnR-"
+      ],
+      "command_id": "PRESERVE_FAILED_EP_V4_RUN_AND_REPAIR_JCS_U63_RECEIPTS",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "1be4564d0c3ce06d6715b9ff471b62ba422a86e1",
+  "prepublication_tree": "61b68f74a9282613ad4a074bdea262dea61c47fc",
+  "question": {
+    "protocol_evidence_id": "EP_V4_JCS_U63_FAILED_RUN_65D98DC8_SCAR_CF8F2501_SOURCE_REPAIR_09533A02",
+    "question_key": "ENGINEERING:TWO_SLOT_DELAY_COVARIANCE_V4:JCS_U63_SEED_RECEIPT_REPAIR:FAILED_RUN_SCAR:V1",
+    "statement": "Can the exact credit-false spent-lease partial-output scientific run 20260822T170756Z-b6ef5f19-run-ep-v4-scientific-exa-19ca1a9a be preserved byte-for-byte, and can its sole claim-invalidating seed-row receipt failure be repaired by losslessly encoding the frozen unsigned 63-bit seed as a canonical decimal string only inside the JCS receipt preimage, without changing the original seed integer supplied to PCG64, any RNG draw, scientific mechanism, claim, preregistration, launcher, runner, or publisher?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e",
+      "experiments/lm_core/research_manifests/lmw2-0f698cbb57f89c589515943b0a29998e.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/candidate/7ca51c8afbfdc98d39dddc14df7c7141f5ceb653003b0324a091c7a1f9425759.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/04917362bd895a5f4a861058f152d325428e3c0b976508c6a9a93c6263b33a08.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/bee4a5150fecffa42e8b832c9e544180ef826c13b2a0584448c9247be99c4469.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/e34db8bc0923fcbe2395e548008208b4ae03e55e5dfb3946b30f9e45ba4252da.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/work_spec/ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f.json",
+      "program/living_mind/work_objects/lmw2-b9854f5957c8725a375a84917d0582fc/decision/4732a2816ccbfbd8df6a54b88f0addb3c9cd1cfc1560e9324919c88067fd0e06.json",
+      "program/living_mind/work_objects/lmw2-b9854f5957c8725a375a84917d0582fc/work_spec/ecbc51bc4c06f3d810ffa629a848340f4dee6d317bdc95bd789d121ebe705635.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py"
+    ]
+  },
+  "work_id": "lmw2-0f698cbb57f89c589515943b0a29998e"
+}
