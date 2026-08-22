@@ -27,6 +27,10 @@ GENERATED_PATHS = (
     "generated/living_mind_status.md",
     "generated/living_mind_inventory.json",
 )
+SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS = {
+    "TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_53A4F73C_"
+    "PREREG_DBD1FD54_MANIFEST_28824_B824FF56"
+}
 TYPE_CONFIG: dict[str, dict[str, Any]] = {
     "toy": {
         "gate": "engineering",
@@ -219,7 +223,11 @@ def compile_work_spec(
         "manifest_path": manifest_path,
         "receipt_root": receipt_root,
         "review_kinds": config["reviews"],
-        "scientific_completion_supported": experiment_type != "scientific",
+        "scientific_completion_supported": (
+            experiment_type != "scientific"
+            or manifest.get("protocol_evidence_id")
+            in SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS
+        ),
         "work_id": work_id,
         "work_spec_sha256": validated["object_sha256"],
     }
