@@ -1,0 +1,81 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "/usr/bin/env",
+    "EP_V4_ENGINEERING_DECISION_SHA256=86dfe87de0907c605ab899b1c73fe6e3dd079de8edc986cdf972bc2a21858b8e",
+    "EP_V4_SCIENTIFIC_DISPLAY_ID=LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_001",
+    "EP_V4_LEASE_ID=ep-v4-e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4",
+    "EP_V4_LEASE_NONCE=e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4",
+    "EP_V4_LEASE_NOT_BEFORE_UTC=2026-08-22T07:20:00Z",
+    "EP_V4_LEASE_EXPIRES_AT_UTC=2026-08-24T07:20:00Z",
+    "OMP_NUM_THREADS=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "VECLIB_MAXIMUM_THREADS=1",
+    "NUMEXPR_NUM_THREADS=1",
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import pathlib,runpy,sys;root=pathlib.Path.cwd();auth=(root/sys.argv[1]).resolve();out=(root/sys.argv[3]).resolve();sys.argv=[sys.argv[0],'--scientific','--authorization',str(auth),'--authorization-sha256',sys.argv[2],'--out-dir',str(out)];runpy.run_path(str(root/'experiments/lm_core/two_slot_delay_covariance_v4/runner.py'),run_name='__main__')",
+    "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+    "76eecef4a70979c0c26066e03b6d22ce12a890bbbcd5afe3a11c50c11d6cbac9",
+    "experiments/lm_core/results/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4"
+  ],
+  "argv_sha256": "efd220729c83f4136e199aa401103c1b4be8f202d8b85a18b3fc6cef41e1e0a2",
+  "authority_commit": "dbf788781b7b168ed681bc89b4611a670e46fad3",
+  "authority_tree": "eb76d93815acf8f13f660eaa222624f51c0e7719",
+  "candidate_files": [],
+  "command_id": "RUN_EP_V4_SCIENTIFIC_EXACT",
+  "credit": false,
+  "cwd": ".",
+  "exit_code": 1,
+  "failure_boundary": "runner_module_import_before_authorization_validation",
+  "lease": {
+    "consumed": false,
+    "exists": false,
+    "path": "experiments/lm_core/execution_leases/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4.json"
+  },
+  "object_type": "preexecution_failure_receipt",
+  "outcome": "failed",
+  "output": {
+    "exists": false,
+    "path": "experiments/lm_core/results/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4"
+  },
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "role": "producer",
+    "session_id": "20260822T073306Z-codex-retention-builder-v1-4-415ac869"
+  },
+  "receipt_kind": "scientific_launcher_preexecution_failure_v1",
+  "rng": {
+    "initialized": false,
+    "proof": "traceback stops at runner.py module import of common before execute_scientific or any seed/RNG initialization"
+  },
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 485,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.stderr",
+    "sha256": "b5feaeb3068c2016fb05361144839979644d59799cceb5a26e576d554a3fe3e3"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-9bf88b31d4c6c3882c54e555a57d6f85",
+  "work_spec_sha256": "59173e7056e8dadfb930aee623021e5373ffdcc347efcc70cf03b3f8473000d2"
+}
