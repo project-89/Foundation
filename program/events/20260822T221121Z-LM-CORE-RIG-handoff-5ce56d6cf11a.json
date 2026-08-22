@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-22T22:11:21.451394Z",
+  "branch": "main",
+  "commit": "5a7e87d398786d031d830be4b4170fc87de3418a",
+  "content_sha256": "5ce56d6cf11a97da07204db00ca85fb616dc62619623d4c158481d78a24775a3",
+  "id": "20260822T221121Z-LM-CORE-RIG-handoff-5ce56d6cf11a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Advance the warm dedicated _004 Candidate checkout by fast-forward and perform the sole readiness invocation."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260822T221111Z-codex-sol-cec38b1d",
+    "status": "complete",
+    "summary": "Integrated immutable paused-custody event as an honest correction scar. Its dry-only/unregistered sentence remains unchanged and is superseded only by authoritative registered WorkSpec _004 and later correction records.",
+    "validation": [
+      "merge 5a7e87d3 contains d87d7818 and bf7910fd; only program/events scar entered main"
+    ]
+  },
+  "schema_version": 1
+}
