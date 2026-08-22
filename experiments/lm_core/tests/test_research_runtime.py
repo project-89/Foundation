@@ -35,6 +35,24 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertEqual(args.command, "run")
         self.assertEqual(args.command_id, "FOCUSED_PASS")
 
+    def test_scientific_result_publication_commands_have_exact_identity_only(self) -> None:
+        work_id = "lmw2-" + "9" * 32
+        for command in ("publish-result", "recover-result"):
+            args = runtime.build_parser().parse_args([
+                command,
+                "--work",
+                work_id,
+                "--run",
+                "sealed-run-001",
+                "--actor",
+                "result-publisher",
+            ])
+            self.assertEqual(args.command, command)
+            self.assertEqual(args.work, work_id)
+            self.assertEqual(args.run, "sealed-run-001")
+            self.assertFalse(hasattr(args, "path"))
+            self.assertFalse(hasattr(args, "sha256"))
+
     def test_backlog_compiles_creditless_content_addressed_proposal(self) -> None:
         proposal = {
             "domain_id": "geometric_compression",
@@ -273,6 +291,18 @@ class ResearchRuntimeTests(unittest.TestCase):
         )
         self.assertTrue(spec["controls"]["require_separate_executor"])
         self.assertFalse(projection["scientific_completion_supported"])
+        manifest["protocol_evidence_id"] = next(
+            iter(registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS)
+        )
+        _, supported = registration.compile_work_spec(
+            manifest,
+            repo_root=PROJECT_ROOT,
+            authority_commit="c" * 40,
+            authority_tree="d" * 40,
+            actor="author",
+            session_id="session",
+        )
+        self.assertTrue(supported["scientific_completion_supported"])
 
     def test_formal_manifest_binds_elan_environment(self) -> None:
         manifest = json.loads(
