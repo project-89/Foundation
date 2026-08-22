@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T15:28:22.437337Z",
+  "branch": "codex/review-ep-v4-envelope-003-20260822",
+  "commit": "a6e40215138e70a86b35cc6136ed8c5b98eb9423",
+  "content_sha256": "828e2678c623b0036732521a2049e70b2c000e78646a6125055f6e1412d560c7",
+  "id": "20260822T152822Z-LM-CORE-RIG-handoff-828e2678c623",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision-maker may adjudicate only the exact static envelope Candidate with all no-execution, no-seed, no-result, and credit-false ceilings preserved."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T152217Z-fresh-lm-core-software-referee-eecdb676",
+    "status": "complete",
+    "summary": "Published PASS software Review 29c18598b62d5c455c1e0f21cac81e86c1acc530c7c14937c20047caa19d4061 for EP V4 static engineering envelope _003. Exact two-path Candidate, self/file seals, fresh public commitment, source Decision/scar binding, corrected model/test bindings, unchanged remaining boundary, and sealed 36/19 evidence passed P0 review. No reveal accessed; no tests or science rerun; no Decision or credit.",
+    "validation": [
+      "Review object-check PASS; 43 objects; stage=decision_pending; blockers=[]; projection=10a694dd47bc48057bb3ae4870d2d84722fc89dc7145944f6598cc8ee0c1ac35; report SHA-256 8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7 / 9443 bytes."
+    ]
+  },
+  "schema_version": 1
+}
