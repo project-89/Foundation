@@ -1,0 +1,24 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-22T05:54:32.831810Z",
+  "branch": "codex/publisher-proposal-inventory-refresh-20260822",
+  "commit": "3d318f2fd4061b0e3858f6970d7298a538f345ba",
+  "content_sha256": "3e7f7f21b66f0169836f248cab7e2da0e3abbd42a42509e3b8b4561cd0be9cdf",
+  "id": "20260822T055432Z-LM-CORE-RIG-handoff-3e7f7f21b66f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260822T055327Z-codex-sol-412d30c7",
+    "status": "complete",
+    "summary": "Deterministic Living Mind inventory projection refresh for publisher cutover proposal release; canonical target is the inventory-only commit, while this closure event remains off-main.",
+    "validation": [
+      "living-mind-only render: only generated/living_mind_inventory.json changed; PROGRAM VIEWS CURRENT at inventory commit"
+    ]
+  },
+  "schema_version": 1
+}
