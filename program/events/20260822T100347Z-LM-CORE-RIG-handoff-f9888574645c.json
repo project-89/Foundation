@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T10:03:47.825963Z",
+  "branch": "codex/review-ep-v4-runner-import-bootstrap-20260822",
+  "commit": "71fe87a3d2dcd1e1cd6d91ec2728f07dbe77b3ce",
+  "content_sha256": "f9888574645c1ec881dbc24bfe7a6a7bb10cb6e61fb1d37da7e785ec24cf230b",
+  "id": "20260822T100347Z-LM-CORE-RIG-handoff-f9888574645c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision-maker may adjudicate the exact WorkSpec, Candidate, and PASS Review under the same runner-only rung-0 ceiling."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T095817Z-fresh-lm-core-software-referee-8f08aba7",
+    "status": "complete",
+    "summary": "Published PASS software Review 6946e93932b88d3993f7ad5dea8888388d4d10e879557c628990eefcac5fe522 for the exact seven-line EP V4 runner import-bootstrap Candidate. Exact donor postimage, scar, unchanged launcher, receipts, expected envelope-binding rejection, and no lease/output/RNG/science boundary passed P0 review. No tests, launcher, science, or seeds were rerun; no Decision or credit granted.",
+    "validation": [
+      "Review object-check PASS; 27 objects; stage=decision_pending; blockers=[]; projection=d86c107eec2a3fd6efae1245d8394a1e227585050960e1d462b8e2565a971d4b; report SHA-256 334697ffd1f3ffee7c1cc86217b43ebe62d1acb3995fb56fed8c4bfdb1cac822 / 7704 bytes."
+    ]
+  },
+  "schema_version": 1
+}
