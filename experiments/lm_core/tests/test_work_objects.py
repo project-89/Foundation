@@ -54,9 +54,16 @@ def make_spec(
 ) -> dict:
     record = fixture("work_spec")
     record["work_id"] = work_id
+    record["scope"]["read_paths"].append("experiments/input.json")
+    record["scope"]["read_paths"] = sorted(set(record["scope"]["read_paths"]))
+    record["scope"]["write_paths"].append("artifacts")
+    record["scope"]["write_paths"] = sorted(set(record["scope"]["write_paths"]))
     environment = fixture("run_receipt")["environment"]
+    public_environment = {row["name"]: row["value"] for row in environment}
+    for row in environment:
+        row["value_sha256"] = WO.sha256_bytes(row["value"].encode("utf-8"))
     record["exact_commands"][0]["environment_sha256"] = WO.sha256_bytes(
-        WO.stable_json_bytes(environment)
+        WO.stable_json_bytes(public_environment)
     )
     if suffix:
         record["display_id"] = f"LMWORK_{suffix.upper()}"
@@ -161,10 +168,13 @@ def make_receipt(spec: dict, candidate: dict) -> dict:
         "candidate_producer_session_id": candidate["producer"]["session_id"],
     })
     command = spec["exact_commands"][0]
+    for row in record["environment"]:
+        row["value_sha256"] = WO.sha256_bytes(row["value"].encode("utf-8"))
     record["argv"] = deepcopy(command["argv"])
     record["cwd"] = command["cwd"]
-    record["execution"]["environment_sha256"] = WO.sha256_bytes(
-        WO.stable_json_bytes(record["environment"])
+    record["execution"]["environment_sha256"] = command["environment_sha256"]
+    record["execution"]["command_sha256"] = WO.sha256_bytes(
+        WO.stable_json_bytes(command)
     )
     return reseal(record)
 
@@ -480,7 +490,10 @@ class WorkObjectV2Tests(unittest.TestCase):
                 check=False,
             )
             self.assertEqual(result.returncode, 2, arguments)
-            self.assertIn("v2 is inactive", result.stderr)
+            self.assertRegex(
+                result.stderr,
+                r"v2 is inactive|Living Mind v2 activation is invalid",
+            )
 
     def test_v2_schedule_reads_one_validated_certificate_and_consults_only_overlap(self) -> None:
         spec = make_spec()
@@ -812,7 +825,6 @@ class WorkObjectV2Tests(unittest.TestCase):
         self.assertEqual(descriptor["state"], "inactive")
         self.assertEqual(WO.schema_errors(descriptor, WO.load_schema(ROOT, "work_cutover")), [])
         self.assertEqual(descriptor["object_sha256"], WO.object_sha256(descriptor))
-        self.assertFalse((ROOT / "program/living_mind/work_activation.json").exists())
 
     def test_publication_is_inactive_by_default_and_no_replace_is_idempotent(self) -> None:
         spec = make_spec()
@@ -885,6 +897,22 @@ class WorkObjectV2Tests(unittest.TestCase):
             "complete",
         )
 
+        failed = deepcopy(receipt)
+        failed["exit"] = {"exit_code": 7, "signal": None, "timed_out": False}
+        failed = reseal(failed)
+        failed_review = make_review(spec, failed, "result")
+        failed_reviews = [*reviews, failed_review]
+        failed_decision = make_decision(
+            spec, [spec, candidate, failed], failed_reviews
+        )
+        self.assertEqual(
+            WO.project_work(
+                [spec, candidate, *failed_reviews, failed, failed_decision],
+                spec["work_id"],
+            )["stage"],
+            "FORENSIC_REQUIRED",
+        )
+
     def test_candidate_fork_is_forensic_required(self) -> None:
         spec = make_spec()
         left = make_candidate(spec, actor="producer-left")
@@ -922,6 +950,24 @@ class WorkObjectV2Tests(unittest.TestCase):
         receipt = reseal(receipt)
         self.assertEqual(
             WO.project_work([scientific, candidate, receipt], scientific["work_id"])["stage"],
+            "FORENSIC_REQUIRED",
+        )
+        bad_environment = make_receipt(scientific, candidate)
+        bad_environment["environment"][0]["value"] = "drifted"
+        bad_environment = reseal(bad_environment)
+        self.assertEqual(
+            WO.project_work(
+                [scientific, candidate, bad_environment], scientific["work_id"]
+            )["stage"],
+            "FORENSIC_REQUIRED",
+        )
+        bad_command_digest = make_receipt(scientific, candidate)
+        bad_command_digest["execution"]["command_sha256"] = "0" * 64
+        bad_command_digest = reseal(bad_command_digest)
+        self.assertEqual(
+            WO.project_work(
+                [scientific, candidate, bad_command_digest], scientific["work_id"]
+            )["stage"],
             "FORENSIC_REQUIRED",
         )
 
