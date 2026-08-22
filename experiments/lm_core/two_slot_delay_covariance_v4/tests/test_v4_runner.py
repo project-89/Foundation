@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 HERE = Path(__file__).resolve().parents[1]
@@ -178,6 +179,96 @@ class V4RunnerSyntheticTests(unittest.TestCase):
             store = common.AppendOnlyStore(Path(temporary) / "output", 1024 * 1024)
             with self.assertRaises(common.V4Error):
                 model.ScientificSeedBank(None, {}, store)  # type: ignore[arg-type]
+
+    def test_scientific_seed_bank_requires_exact_v2_lease_receipt(self) -> None:
+        import numpy as np
+
+        with tempfile.TemporaryDirectory(prefix="v4-v2-lease-receipt-") as temporary:
+            root = Path(temporary)
+            manifest = root / "seed-manifest.jsonl"
+            row = {
+                "counter": 0,
+                "draw_count": 1,
+                "draw_distribution": "standard_normal_float64",
+                "namespace": "synthetic-v2-lease-contract",
+                "owner": "SHARED",
+                "role": "contract_probe",
+                "row_id": "synthetic/v2-lease/0",
+                "schema": "two-slot-delay-covariance-v4-seed-row-v1",
+                "scope": "UNIT_SHARED",
+                "u63": 17,
+                "unit": 0,
+            }
+            manifest_raw = common.jcs_bytes(row) + b"\n"
+            manifest.write_bytes(manifest_raw)
+            nonce = "7" * 64
+            value = {
+                "authorization_id": "synthetic-envelope",
+                "engineering_work_id": "lmw2-" + "1" * 32,
+                "engineering_work_spec_sha256": "2" * 64,
+                "work_id": "lmw2-" + "3" * 32,
+                "work_spec_sha256": "4" * 64,
+                "decision_sha256": "5" * 64,
+                "lease": {
+                    "lease_id": f"ep-v4-{nonce}",
+                    "nonce": nonce,
+                    "output_directory": "synthetic-output",
+                    "lease_claim_path": str(root / "synthetic-lease.json"),
+                },
+                "bindings": {
+                    "seed_manifest_sha256": common.sha256_bytes(manifest_raw),
+                    "seed_manifest_rows": 1,
+                },
+            }
+            authorization = common.Authorization(
+                path=root / "synthetic-envelope.json",
+                sha256="8" * 64,
+                value=value,
+                work_spec={},
+                decision={},
+                output_path=root / "synthetic-output",
+                lease_claim_path=root / "synthetic-lease.json",
+            )
+            consumed = common.consume_lease(authorization)
+            store = common.AppendOnlyStore(root / "output", 1024 * 1024)
+            with (
+                mock.patch.object(model, "MANIFEST_PATH", manifest),
+                mock.patch.object(
+                    np.random,
+                    "PCG64",
+                    side_effect=AssertionError("scientific RNG instantiated"),
+                ),
+            ):
+                bank = model.ScientificSeedBank(authorization, consumed, store)
+                self.assertEqual(set(bank.rows), {row["row_id"]})
+                self.assertEqual(bank.consumed, {})
+
+                obsolete = dict(consumed)
+                obsolete["decision_sha256"] = obsolete.pop(
+                    "engineering_decision_sha256"
+                )
+                structural_mutants = [
+                    obsolete,
+                    {key: value for key, value in consumed.items() if key != "lease_nonce"},
+                    {**consumed, "unexpected": "field"},
+                ]
+                for mutant in structural_mutants:
+                    with self.assertRaisesRegex(common.V4Error, "lease receipt fields drifted"):
+                        model.ScientificSeedBank(authorization, mutant, store)
+
+                for key in (
+                    "engineering_decision_sha256",
+                    "engineering_work_id",
+                    "engineering_work_spec_sha256",
+                    "lease_nonce",
+                ):
+                    mutant = dict(consumed)
+                    mutant[key] = "wrong"
+                    with self.assertRaisesRegex(
+                        common.V4Error,
+                        "lease receipt fields differ from the consumed authority",
+                    ):
+                        model.ScientificSeedBank(authorization, mutant, store)
 
     def test_synthetic_runs_are_byte_deterministic_and_seed_disjoint(self) -> None:
         with tempfile.TemporaryDirectory(prefix="v4-synthetic-test-") as temporary:
