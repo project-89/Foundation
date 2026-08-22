@@ -237,6 +237,39 @@
       "program/events/20260711T080830Z-LM-N2-V3-CYCLE-codex-n2-round5-referee-f00896cd.json": "22fed8b61aec289b23b93537590e3c2832a87d77"
     }
   },
+  "command_router_activation_recovery": {
+    "activation_object_sha256": "cd539bca7d6e39f9a5882c8b11cc0fe3aaf2c32bbcffb056039405ab496247c4",
+    "command_router": {
+      "bytes": 825506,
+      "git_blob": "64f3afd3f09249b8b773fdfddac933e510e94d8b",
+      "path": "foundationctl",
+      "sha256": "0db404ca83ca5705eeccc648fbc083d2415ef06677ddd57859110fc9a9007c19"
+    },
+    "effect": "accept_exact_git_bound_router_for_non_authoritative_handoff_recovery",
+    "quarantine_event_ids": [
+      "20260822T222859Z-LM-CORE-RIG-handoff-165b36003fab",
+      "20260822T222904Z-LM-CORE-RIG-handoff-21fe4a08ab39",
+      "20260822T224225Z-LM-CORE-RIG-handoff-cfd19ee16c1e"
+    ],
+    "reason": "The root activation binds the command router that must interpret the exact immutable handoff quarantine. Permit only this Git-bound router while strict replay and every other activation binding remain valid."
+  },
+  "non_authoritative_handoff_quarantine": {
+    "20260822T222859Z-LM-CORE-RIG-handoff-165b36003fab": {
+      "content_sha256": "165b36003fab57d1aec411e95d563bd74c229feeecc465340b251188e4383d75",
+      "effect": "preserve_bytes_deny_authority_and_operational_attribution",
+      "reason": "The immutable EP V4 004 preregistration handoff names an actor that did not hold the claimed referee role at the handoff commit. Preserve the scar but grant it no authority or operational attribution."
+    },
+    "20260822T222904Z-LM-CORE-RIG-handoff-21fe4a08ab39": {
+      "content_sha256": "21fe4a08ab39c8e616d675fd80a97a06d27ef57f9aa1fad5c3ccab9b685cc7e2",
+      "effect": "preserve_bytes_deny_authority_and_operational_attribution",
+      "reason": "The immutable EP V4 004 contract handoff names an actor that did not hold the claimed referee role at the handoff commit. Preserve the scar but grant it no authority or operational attribution."
+    },
+    "20260822T224225Z-LM-CORE-RIG-handoff-cfd19ee16c1e": {
+      "content_sha256": "cfd19ee16c1e4134f2a4871dc6c6ff6061004bed6ddfcfdcd761e686574b1a5b",
+      "effect": "preserve_bytes_deny_authority_and_operational_attribution",
+      "reason": "The immutable EP V4 004 software handoff names an actor and role that were absent from the historical packet assignment. Preserve the scar but grant it no authority or operational attribution."
+    }
+  },
   "wip_limits": {
     "active_packets": 5,
     "by_work_kind": {

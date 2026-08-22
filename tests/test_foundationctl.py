@@ -6694,6 +6694,145 @@ class ProgramValidationTests(unittest.TestCase):
                 (field, errors),
             )
 
+    def test_non_authoritative_handoff_quarantine_is_exact_and_visible(self):
+        errors, warnings, context = CTL.validate_program(strict=True)
+        self.assertEqual((errors, warnings), ([], []))
+        expected = {
+            "20260822T222859Z-LM-CORE-RIG-handoff-165b36003fab",
+            "20260822T222904Z-LM-CORE-RIG-handoff-21fe4a08ab39",
+            "20260822T224225Z-LM-CORE-RIG-handoff-cfd19ee16c1e",
+        }
+        self.assertEqual(context["non_authoritative_handoff_ids"], expected)
+        accepted, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
+            context["policy"], context["events"]
+        )
+        self.assertEqual((accepted, quarantine_errors), (expected, []))
+        for event_id in expected:
+            event = context["events"][event_id]
+            self.assertEqual(event["kind"], "handoff")
+            self.assertEqual(
+                event["content_sha256"],
+                context["policy"]["non_authoritative_handoff_quarantine"][
+                    event_id
+                ]["content_sha256"],
+            )
+        for work_id in CTL.living_mind_work_index(
+            context["living_mind_work_registry"]
+        ):
+            disposition = CTL.living_mind_work_disposition(work_id, context)
+            self.assertTrue(
+                expected.isdisjoint(disposition["handoff_event_ids"]),
+                (work_id, disposition["handoff_event_ids"]),
+            )
+
+    def test_non_authoritative_handoff_quarantine_rejects_broadening(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        base_policy = context["policy"]
+        events = context["events"]
+        first_id = sorted(base_policy["non_authoritative_handoff_quarantine"])[0]
+
+        wrong_hash = copy.deepcopy(base_policy)
+        wrong_hash["non_authoritative_handoff_quarantine"][first_id][
+            "content_sha256"
+        ] = "0" * 64
+        accepted, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
+            wrong_hash, events
+        )
+        self.assertNotIn(first_id, accepted)
+        self.assertTrue(
+            any("content SHA-256 mismatch" in error for error in quarantine_errors),
+            quarantine_errors,
+        )
+
+        unknown = copy.deepcopy(base_policy)
+        unknown["non_authoritative_handoff_quarantine"]["*"] = {
+            "content_sha256": "0" * 64,
+            "effect": CTL.NON_AUTHORITATIVE_HANDOFF_EFFECT,
+            "reason": "wildcards are forbidden",
+        }
+        _, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
+            unknown, events
+        )
+        self.assertTrue(
+            any("event does not exist" in error for error in quarantine_errors),
+            quarantine_errors,
+        )
+
+        valid_handoff = next(
+            event
+            for event in events.values()
+            if event.get("kind") == "handoff"
+            and isinstance(event.get("payload", {}).get("role"), str)
+            and (
+                packet := CTL.packet_record_for_event_role(event)
+            ) is not None
+            and packet.get("roles", {}).get(event["payload"]["role"])
+            == event.get("actor")
+        )
+        unnecessary = copy.deepcopy(base_policy)
+        unnecessary["non_authoritative_handoff_quarantine"][valid_handoff["id"]] = {
+            "content_sha256": valid_handoff["content_sha256"],
+            "effect": CTL.NON_AUTHORITATIVE_HANDOFF_EFFECT,
+            "reason": "must be rejected because authority is valid",
+        }
+        _, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
+            unnecessary, events
+        )
+        self.assertTrue(
+            any(
+                "historically authorized handoff cannot be quarantined" in error
+                for error in quarantine_errors
+            ),
+            quarantine_errors,
+        )
+
+    def test_non_authoritative_handoff_quarantine_removal_fails_closed(self):
+        real_read_json = CTL.read_json
+        policy = copy.deepcopy(real_read_json(CTL.POLICY_PATH))
+        removed_id = sorted(policy["non_authoritative_handoff_quarantine"])[0]
+        del policy["non_authoritative_handoff_quarantine"][removed_id]
+
+        def read_without_one_quarantine(path):
+            return policy if path == CTL.POLICY_PATH else real_read_json(path)
+
+        with mock.patch.object(
+            CTL, "read_json", side_effect=read_without_one_quarantine
+        ):
+            errors, _, _ = CTL.validate_program(strict=True)
+        self.assertTrue(
+            any(
+                removed_id in error
+                and "was not historically assigned packet role" in error
+                for error in errors
+            ),
+            errors,
+        )
+
+    def test_command_router_activation_recovery_is_not_a_general_bypass(self):
+        self.assertIsNone(
+            CTL.command_router_activation_recovery(
+                CTL.V2WorkObjectError("activation-bound authority file drifted: another-file")
+            )
+        )
+
+    def test_command_router_activation_recovery_rejects_identity_drift(self):
+        policy = copy.deepcopy(CTL.read_json(CTL.POLICY_PATH))
+        policy["command_router_activation_recovery"]["command_router"]["sha256"] = "0" * 64
+        original_read_json = CTL.read_json
+
+        def read_wrong_recovery(path):
+            return policy if path == CTL.POLICY_PATH else original_read_json(path)
+
+        with mock.patch.object(CTL, "read_json", side_effect=read_wrong_recovery):
+            self.assertIsNone(
+                CTL.command_router_activation_recovery(
+                    CTL.V2WorkObjectError(
+                        "activation-bound authority file drifted: foundationctl"
+                    )
+                )
+            )
+
     def test_post_anchor_event_cannot_backdate_out_of_enforcement(self):
         event = {
             "at": "2000-01-01T00:00:00Z",

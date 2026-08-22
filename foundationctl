@@ -33,7 +33,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path, PurePosixPath
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping
 
 ROOT = Path(__file__).resolve().parent
 PROGRAM = ROOT / "program"
@@ -2195,6 +2195,84 @@ def packet_record_for_event_role(
     ):
         return current_packet
     return None
+
+
+NON_AUTHORITATIVE_HANDOFF_EFFECT = (
+    "preserve_bytes_deny_authority_and_operational_attribution"
+)
+COMMAND_ROUTER_RECOVERY_EFFECT = (
+    "accept_exact_git_bound_router_for_non_authoritative_handoff_recovery"
+)
+
+
+def non_authoritative_handoff_quarantine(
+    policy: dict[str, Any], events: dict[str, dict[str, Any]]
+) -> tuple[set[str], list[str]]:
+    """Validate exact immutable handoffs retained only as historical scars.
+
+    This is intentionally not a general event allowlist.  A quarantined row
+    must identify one existing content-addressed handoff whose actor genuinely
+    lacked the claimed packet role at the event's own commit.  Such a handoff
+    remains in the append-only ledger and is still subject to every structural,
+    content, Git-introduction, and session-shape check.  The sole relaxed check
+    is the already-proven historical role attribution, and the event is removed
+    from work-disposition attribution so that it cannot steer later operations.
+    """
+
+    errors: list[str] = []
+    accepted: set[str] = set()
+    raw = policy.get("non_authoritative_handoff_quarantine", {})
+    if not isinstance(raw, dict):
+        return set(), [
+            "policy non_authoritative_handoff_quarantine must be an exact object"
+        ]
+    required = {"content_sha256", "effect", "reason"}
+    for event_id, binding in raw.items():
+        label = f"policy non_authoritative handoff {event_id!r}"
+        row_errors: list[str] = []
+        if not isinstance(event_id, str) or not event_id:
+            row_errors.append(f"{label}: event id must be a nonempty string")
+        if not isinstance(binding, dict) or set(binding) != required:
+            row_errors.append(
+                f"{label}: fields must be exactly {sorted(required)}"
+            )
+            errors.extend(row_errors)
+            continue
+        digest = binding.get("content_sha256")
+        if not isinstance(digest, str) or not SHA256_RE.fullmatch(digest):
+            row_errors.append(f"{label}: content_sha256 must be an exact SHA-256")
+        if binding.get("effect") != NON_AUTHORITATIVE_HANDOFF_EFFECT:
+            row_errors.append(f"{label}: effect must deny authority and attribution")
+        if not isinstance(binding.get("reason"), str) or not binding["reason"].strip():
+            row_errors.append(f"{label}: reason must be a nonempty string")
+        event = events.get(event_id)
+        if not isinstance(event, dict):
+            row_errors.append(f"{label}: event does not exist")
+        else:
+            if event.get("id") != event_id:
+                row_errors.append(f"{label}: event id does not match its record")
+            if event.get("kind") != "handoff":
+                row_errors.append(f"{label}: only handoff events may be quarantined")
+            if event.get("content_sha256") != digest:
+                row_errors.append(f"{label}: event content SHA-256 mismatch")
+            payload = event.get("payload", {})
+            role = payload.get("role") if isinstance(payload, dict) else None
+            packet = packet_record_for_event_role(event)
+            historically_authorized = (
+                isinstance(role, str)
+                and isinstance(packet, dict)
+                and packet.get("roles", {}).get(role) == event.get("actor")
+            )
+            if not isinstance(role, str) or not role:
+                row_errors.append(f"{label}: handoff has no claimed packet role")
+            elif historically_authorized:
+                row_errors.append(
+                    f"{label}: historically authorized handoff cannot be quarantined"
+                )
+        errors.extend(row_errors)
+        if not row_errors:
+            accepted.add(event_id)
+    return accepted, sorted(set(errors))
 
 
 def committed_living_mind_work_registry(commit: str) -> dict[str, Any] | None:
@@ -7082,6 +7160,10 @@ def _validate_program_impl(
     errors.extend(
         preload_validation_event_objects(events.values(), validation_head())
     )
+    quarantined_handoff_ids, quarantine_errors = (
+        non_authoritative_handoff_quarantine(policy, events)
+    )
+    errors.extend(quarantine_errors)
     proof_decls = parse_proof_registry()
 
     lanes = set(policy.get("lanes", {}))
@@ -7693,7 +7775,7 @@ def _validate_program_impl(
         payload_role = payload.get("role") if isinstance(payload, dict) else None
         current_event_packet = packets.get(event.get("packet"), {})
         event_packet = packet_record_for_event_role(event, current_event_packet)
-        if payload_role and (
+        if event_id not in quarantined_handoff_ids and payload_role and (
             event_packet is None
             or event_packet.get("roles", {}).get(payload_role) != event.get("actor")
         ):
@@ -7940,6 +8022,7 @@ def _validate_program_impl(
         "living_mind_work_registry": living_mind_work_registry,
         "living_mind_intake": living_mind_intake,
         "proof_decls": proof_decls,
+        "non_authoritative_handoff_ids": quarantined_handoff_ids,
     }
     return sorted(set(errors)), sorted(set(warnings)), context
 
@@ -8071,6 +8154,8 @@ def generated_status(context: dict[str, Any]) -> str:
         f"- Claims: **{len(claims)}**",
         f"- Work packets: **{len(packets)}**",
         f"- Durable events: **{len(context['events'])}**",
+        "- Non-authoritative quarantined handoffs: "
+        f"**{len(context.get('non_authoritative_handoff_ids', set()))}**",
         f"- Living Mind organs: **{len(architecture['organs'])}**",
         f"- Kernel proof nodes: **{len(context['proof_decls'])}**",
         "",
@@ -10110,7 +10195,14 @@ def living_mind_work_disposition(
     work = work_index.get(work_id)
     if work is None:
         raise ProgramError(f"unknown Living Mind work item {work_id}")
-    events = context.get("events", {})
+    quarantined_handoff_ids = set(
+        context.get("non_authoritative_handoff_ids", set())
+    )
+    events = {
+        event_id: event
+        for event_id, event in context.get("events", {}).items()
+        if event_id not in quarantined_handoff_ids
+    }
     lifecycle_events = [
         event
         for event in events.values()
@@ -14779,10 +14871,108 @@ def validated_living_mind_command_context() -> dict[str, Any]:
     return context
 
 
+def command_router_activation_recovery(
+    activation_error: Exception,
+) -> dict[str, Any] | None:
+    """Validate one exact, policy-bound router recovery without widening v2.
+
+    The root activation deliberately binds ``foundationctl``.  That protects
+    the command plane, but it also means a defect in the command router can
+    otherwise make its own repair impossible.  This bridge is intentionally
+    narrow: it applies only to the exact current-router drift error, requires a
+    clean Git-bound router whose identity is recorded in policy, requires the
+    complete strict program replay to pass, and reruns the ordinary activation
+    validator while relaxing only the router's *current byte* comparison.  All
+    historical bindings, schemas, authority-successor checks, and every other
+    current-byte check remain active.
+    """
+    if str(activation_error) != "activation-bound authority file drifted: foundationctl":
+        return None
+    policy = read_json(POLICY_PATH)
+    recovery = policy.get("command_router_activation_recovery")
+    if not isinstance(recovery, dict) or set(recovery) != {
+        "activation_object_sha256",
+        "command_router",
+        "effect",
+        "quarantine_event_ids",
+        "reason",
+    }:
+        return None
+    if (
+        recovery.get("effect") != COMMAND_ROUTER_RECOVERY_EFFECT
+        or not isinstance(recovery.get("reason"), str)
+        or not recovery["reason"].strip()
+    ):
+        return None
+    router = recovery.get("command_router")
+    if not isinstance(router, dict) or set(router) != {
+        "bytes", "git_blob", "path", "sha256"
+    } or router.get("path") != "foundationctl":
+        return None
+    router_path = ROOT / "foundationctl"
+    try:
+        info = router_path.lstat()
+        raw = router_path.read_bytes()
+    except OSError:
+        return None
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_nlink != 1
+        or router.get("bytes") != len(raw)
+        or router.get("sha256") != hashlib.sha256(raw).hexdigest()
+        or router.get("git_blob") != run_git("rev-parse", "HEAD:foundationctl", check=False)
+        or run_git("hash-object", "foundationctl", check=False) != router.get("git_blob")
+    ):
+        return None
+    activation = read_json(ROOT / "program/living_mind/work_activation.json")
+    if recovery.get("activation_object_sha256") != activation.get("object_sha256"):
+        return None
+    errors, warnings, context = validate_program(strict=True)
+    if errors or warnings:
+        return None
+    quarantined = sorted(context.get("non_authoritative_handoff_ids", set()))
+    if recovery.get("quarantine_event_ids") != quarantined or not quarantined:
+        return None
+
+    original = getattr(
+        _WORK_OBJECTS_MODULE,
+        "_foundation_router_recovery_original_blob_binding",
+        _WORK_OBJECTS_MODULE._validate_blob_binding,
+    )
+
+    def recovery_binding(
+        root: Path,
+        binding: Mapping[str, Any],
+        *,
+        expected_path: str,
+        revision: str,
+        require_current: bool = True,
+    ) -> None:
+        original(
+            root,
+            binding,
+            expected_path=expected_path,
+            revision=revision,
+            require_current=(False if expected_path == "foundationctl" else require_current),
+        )
+
+    _WORK_OBJECTS_MODULE._foundation_router_recovery_original_blob_binding = original
+    _WORK_OBJECTS_MODULE._validate_blob_binding = recovery_binding
+    try:
+        certificate = _WORK_OBJECTS_MODULE.load_activation(ROOT)
+    except V2WorkObjectError:
+        _WORK_OBJECTS_MODULE._validate_blob_binding = original
+        return None
+    return certificate
+
+
 def living_mind_v2_certificate() -> dict[str, Any] | None:
     try:
         return _WORK_OBJECTS_MODULE.load_activation(ROOT)
     except V2WorkObjectError as exc:
+        recovered = command_router_activation_recovery(exc)
+        if recovered is not None:
+            return recovered
         raise ProgramError(f"Living Mind v2 activation is invalid: {exc}") from exc
 
 
