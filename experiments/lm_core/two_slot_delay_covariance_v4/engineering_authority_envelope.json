@@ -8,7 +8,7 @@
       "experiments/lm_core/two_slot_delay_covariance_v4/common.py": "af6edcd7d804d9d923b86265b45fc8cd4608dd0e0b64d9635bc8b34785443e04",
       "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json": "65ed231a98a0c81d5157e49eba7241cb29ceb1edd194a941689a52a52513d97e",
       "experiments/lm_core/two_slot_delay_covariance_v4/model.py": "63637fd85f5883a549a5457259ab7a7ea2af02afee2fe2922e7a3eb551cf787a",
-      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py": "cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py": "ed1c939f7dc6bc2438577d33d80a1fefd8d8b313250be870dc01927b5d1ccc4b",
       "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py": "b0c99f57073a097011ce9d63d650d98c48ffa7adf09d32371f60b234690743d0",
       "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py": "0354b754abe7c4d77359d52044a6a82a5053f14835ddf1faf776827d2b19ccda",
       "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py": "1594857be096f83d389a4f2e5c8915864e88de6fd0e31e7b8566d4d445d4d3c6"
@@ -72,7 +72,7 @@
   "credit": false,
   "engineering_authority_only": true,
   "envelope_id": "EP_V4_ENGINEERING_AUTHORITY_001",
-  "envelope_sha256": "a3d1d8df6f48619c4f0e1e642fcc9685c664263e90b7d2274a72d281f65f2c8f",
+  "envelope_sha256": "94cc696c3cdaf964babe65d22a985d37583c999cd145ac2f9dedc99744645f78",
   "environment": {
     "blas_threads": 1,
     "float_model": "IEEE-754 binary64",
@@ -122,9 +122,9 @@
   "required_claim_id": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2",
   "required_source_authorities": [
     {
-      "decision_sha256": "79648b1b939475adf0eda4afde890a17408f33ff1c78bfffe3a52aa2cf0240fc",
-      "work_id": "lmw2-58df77480a9c86b51ee0bbc5960c8c7f",
-      "work_spec_sha256": "760cadee99b0e1f0cacd7eba94049dc45632bd2925f22078082f84f8008b3b74"
+      "decision_sha256": "eeb1bf89cd5f357b345782b853494b7460f8281f7a280276a53e4a88a29b17ac",
+      "work_id": "lmw2-5a16216535164f22fd742e04258c0165",
+      "work_spec_sha256": "9668e0d19aeaeb2ab300b7907e693f2a159cf6e8d24472cddefd41241421f039"
     },
     {
       "decision_sha256": "a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592",
