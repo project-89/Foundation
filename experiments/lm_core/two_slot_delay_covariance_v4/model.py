@@ -27,6 +27,7 @@ from common import (
     pcg64_state_sha256,
     require,
     sha256_bytes,
+    _lease_claim,
 )
 
 
@@ -181,21 +182,8 @@ class ScientificSeedBank:
             and not authorization.lease_claim_path.is_symlink(),
             "lease receipt disappeared before seed-bank opening",
         )
-        lease_keys = {
-            "schema",
-            "authorization_id",
-            "authorization_sha256",
-            "lease_id",
-            "work_id",
-            "work_spec_sha256",
-            "decision_sha256",
-            "output_directory",
-            "seed_manifest_sha256",
-            "authority",
-            "path",
-            "sha256",
-            "bytes",
-        }
+        expected_claim = _lease_claim(authorization)
+        lease_keys = {*expected_claim, "path", "sha256", "bytes"}
         require(set(lease_consumption) == lease_keys, "lease receipt fields drifted")
         lease_info = authorization.lease_claim_path.stat(follow_symlinks=False)
         require(
@@ -209,6 +197,10 @@ class ScientificSeedBank:
             for key in lease_consumption
             if key not in {"path", "sha256", "bytes"}
         }
+        require(
+            lease_preimage == expected_claim,
+            "lease receipt fields differ from the consumed authority",
+        )
         lease_raw = jcs_bytes(lease_preimage) + b"\n"
         require(
             lease_consumption["path"]
