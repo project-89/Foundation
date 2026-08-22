@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-22T22:07:52.841481Z",
+  "branch": "main",
+  "commit": "972255161520da3e0292c97eb5d16256cf29abb3",
+  "content_sha256": "65fa67f532ae18690d1091f5ce0f45d3ac2a98e01ff5a15e999715c958ab166f",
+  "id": "20260822T220752Z-LM-CORE-RIG-handoff-65fa67f532ae",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "From clean registered descendant, invoke sole readiness command once and seal the failed focused receipt as Candidate."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260822T220632Z-codex-sol-2d03c3f0",
+    "status": "complete",
+    "summary": "Settled the one stale deterministic Living Mind inventory projection after scientific Work _004 registration. Preserved immutable paused handoff event 20260822T200747Z-LM-CORE-RIG-handoff-df1e2ab08a82.json unchanged; its unregistered statement remains a correction scar while authoritative WorkSpec _004 remains registered.",
+    "validation": [
+      "foundationctl render --living-mind-only completed deterministically at registered main 99c4ea3f; only generated/living_mind_inventory.json changed before settlement commit 972255161520da3e0292c97eb5d16256cf29abb3"
+    ]
+  },
+  "schema_version": 1
+}
