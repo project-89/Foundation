@@ -159,6 +159,23 @@ def _i64le_bytes(array: Any) -> bytes:
     return bytes(header) + value.tobytes(order="C")
 
 
+def seed_row_receipt_preimage(row: Mapping[str, Any]) -> dict[str, Any]:
+    """Encode the 63-bit seed losslessly inside V4's closed JCS domain."""
+
+    u63 = row.get("u63")
+    require(
+        isinstance(u63, int) and not isinstance(u63, bool) and 0 <= u63 < 2**63,
+        "seed-row u63 is not an unsigned 63-bit integer",
+    )
+    preimage = dict(row)
+    preimage["u63"] = str(u63)
+    return preimage
+
+
+def seed_row_receipt_sha256(row: Mapping[str, Any]) -> str:
+    return jcs_sha256(seed_row_receipt_preimage(row))
+
+
 class ScientificSeedBank:
     """Single-use materialization of every frozen manifest row.
 
@@ -272,7 +289,7 @@ class ScientificSeedBank:
         blob = self.store.put_blob(payload, kind=kind)
         receipt = {
             "row_id": row_id,
-            "row_sha256": jcs_sha256(row),
+            "row_sha256": seed_row_receipt_sha256(row),
             "u63_sha256": sha256_bytes(str(row["u63"]).encode("ascii")),
             "draw_distribution": distribution,
             "draw_count": count,

@@ -1,0 +1,89 @@
+{
+  "credit": false,
+  "failed_authority_objects": {
+    "candidate": {
+      "bytes": 2858,
+      "object_sha256": "7ca51c8afbfdc98d39dddc14df7c7141f5ceb653003b0324a091c7a1f9425759",
+      "path": "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/candidate/7ca51c8afbfdc98d39dddc14df7c7141f5ceb653003b0324a091c7a1f9425759.json",
+      "raw_sha256": "3d1026d36602c39ddd90e2500ea9aff9dd9b72937d799e2a3ab873c80f5889f5"
+    },
+    "contract_review": {
+      "bytes": 3353,
+      "object_sha256": "04917362bd895a5f4a861058f152d325428e3c0b976508c6a9a93c6263b33a08",
+      "path": "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/04917362bd895a5f4a861058f152d325428e3c0b976508c6a9a93c6263b33a08.json",
+      "raw_sha256": "8db8041af32efbc143003dc3b1427787116f50af2c7255bb61ab68f6834f6dc4"
+    },
+    "prereg_review": {
+      "bytes": 3330,
+      "object_sha256": "e34db8bc0923fcbe2395e548008208b4ae03e55e5dfb3946b30f9e45ba4252da",
+      "path": "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/e34db8bc0923fcbe2395e548008208b4ae03e55e5dfb3946b30f9e45ba4252da.json",
+      "raw_sha256": "5d6cecd89b5fdb3f025ad817cde5bf02f8d816949e5b856e15f6ad343efc6fbd"
+    },
+    "software_review": {
+      "bytes": 3710,
+      "object_sha256": "bee4a5150fecffa42e8b832c9e544180ef826c13b2a0584448c9247be99c4469",
+      "path": "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/bee4a5150fecffa42e8b832c9e544180ef826c13b2a0584448c9247be99c4469.json",
+      "raw_sha256": "90caccf705ed2d03470cdfdbf02910e0907efeb124e78bd3dbc46dd9688fcad7"
+    },
+    "work_spec": {
+      "bytes": 9397,
+      "object_sha256": "ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f",
+      "path": "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/work_spec/ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f.json",
+      "raw_sha256": "8538264c0af1510999d5b7f0a630b62dde8a60709a9ae32fd9dc85cb708b9a94"
+    }
+  },
+  "failed_run": {
+    "branch": "codex/run-b6ef5f19-20260822t170756z-19ca1a9a",
+    "closed_parent": "1be4564d0c3ce06d6715b9ff471b62ba422a86e1",
+    "closed_tip": "cf8f250120af0ea811f69547b49e8c4a6bf71f61",
+    "closed_tree": "5e9ce1742ff6fdc56d462e1d113df5cdeca6d8c7",
+    "exit_code": 2,
+    "handoff_path": "program/events/20260822T171248Z-LM-CORE-RIG-handoff-c2b2703227c0.json",
+    "run_id": "20260822T170756Z-b6ef5f19-run-ep-v4-scientific-exa-19ca1a9a",
+    "runtime_receipt_file_sha256": "65d98dc8f033f15c8db9a1cd5d1769719ec8482ff81c5a3159bcfdcf63336776",
+    "runtime_receipt_sha256": "7f4fd08053854c4f2e0c3033d0018a0761c6cd6c51fc3613e478777f6a17b46a",
+    "stderr_sha256": "a6f0c73f12694a1692925daf77738430a61dfb72b0d4c4c976b9d7df64d5b098",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work_id": "lmw2-155d4326b8a5c2acb5ec4daab6ef5f19",
+    "work_spec_sha256": "ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f"
+  },
+  "partial_output": {
+    "chunk_index_bytes": 0,
+    "chunk_index_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "consumed_lease_sha256": "800155d7b9b6f757a59718d22847b44f6f6df2ac67a18ce4fb96c0106d760b50",
+    "execution_start_sha256": "7844b54fd56ecf97ac302dbf9187665ae99ea60eab94c38213089448344e90f0",
+    "first_seed_blob_bytes": 32,
+    "first_seed_blob_sha256": "575c7d59b42d0b9e418adecd9e7d130fde330015e9d5b6b41cfc6aec85b998cc",
+    "inventory": [
+      [
+        "blobs",
+        "dir"
+      ],
+      [
+        "blobs/575c7d59b42d0b9e418adecd9e7d130fde330015e9d5b6b41cfc6aec85b998cc.bin",
+        32
+      ],
+      [
+        "chunk-index.jsonl",
+        0
+      ],
+      [
+        "chunks",
+        "dir"
+      ],
+      [
+        "execution-start.json",
+        630
+      ]
+    ]
+  },
+  "proof_boundary": {
+    "complete_corpus": false,
+    "evidence_commit": false,
+    "first_rng_draw_materialized": true,
+    "publisher_invoked": false,
+    "run_receipt": false,
+    "scientific_credit": false
+  },
+  "schema": "two-slot-delay-covariance-v4-failed-run-scar-v1"
+}

@@ -141,6 +141,35 @@ class V4RunnerSyntheticTests(unittest.TestCase):
                 {"display_id": "LMEXP_EP_V4_SCIENTIFIC_WRONG"},
             )
 
+    def test_seed_row_receipt_uses_lossless_jcs_safe_u63(self) -> None:
+        u63 = (2**63) - 1
+        row = {"row_id": "synthetic/u63/max", "u63": u63}
+        with self.assertRaisesRegex(common.V4Error, "exact binary64 range"):
+            common.jcs_bytes(row)
+
+        preimage = model.seed_row_receipt_preimage(row)
+        self.assertEqual(preimage, {"row_id": row["row_id"], "u63": str(u63)})
+        self.assertEqual(int(preimage["u63"]), u63)
+        self.assertEqual(
+            model.seed_row_receipt_sha256(row),
+            common.jcs_sha256(preimage),
+        )
+
+        frozen_rows = [
+            common.parse_json_bytes(line, "frozen seed row")
+            for line in common.MANIFEST_PATH.read_bytes().splitlines()
+        ]
+        self.assertTrue(any(frozen["u63"] > (2**53) - 1 for frozen in frozen_rows))
+        for frozen in frozen_rows:
+            encoded = model.seed_row_receipt_preimage(frozen)
+            self.assertEqual(int(encoded["u63"]), frozen["u63"])
+            self.assertEqual(model.seed_row_receipt_sha256(frozen), common.jcs_sha256(encoded))
+
+        for unsafe in (float(u63), str(u63), True, -1, 2**63):
+            with self.subTest(unsafe=repr(unsafe)):
+                with self.assertRaisesRegex(common.V4Error, "unsigned 63-bit integer"):
+                    model.seed_row_receipt_preimage({"row_id": row["row_id"], "u63": unsafe})
+
     def test_one_shot_lease_rejects_replay(self) -> None:
         with tempfile.TemporaryDirectory(prefix="v4-lease-replay-") as temporary:
             root = Path(temporary)
