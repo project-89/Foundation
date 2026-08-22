@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "RECEIPT_ONLY_CANDIDATE_HIDES_SOURCE_MUTATION",
+      "description": "Require the Candidate to add exactly one focused receipt and require a zero diff over all five governed authorization-source paths.",
+      "evidence_sha256": "4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FIVE_FILE_BYTE_OR_TYPE_SUBSTITUTION",
+      "description": "Bind every governed path at parent, Candidate, and closed tip by SHA-256, bytes, mode, regular-file status, nonsymlink status, and single-link status.",
+      "evidence_sha256": "4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREDECESSOR_RUNNER_DECISION_SUBSTITUTION",
+      "description": "Recompute exact Decision e0c63b8f, bind its Work/WorkSpec and complete disposition, and require its integration commit/tree to be ancestral.",
+      "evidence_sha256": "4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_LINEAGE_OR_CUSTODY_SUBSTITUTION",
+      "description": "Recompute WorkSpec/Candidate identities, focused and retained receipt seals, semantic receipt digest, linear ancestry, untruncated streams, and clean producer handoff.",
+      "evidence_sha256": "4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_36_18_EVIDENCE_PROMOTED_TO_REVIEW_RERUN",
+      "description": "Treat 36-hostile and 18-test PASS only as immutable producer evidence and perform no independent test, checker, launcher, science, RNG, or seed rerun.",
+      "evidence_sha256": "4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FIVE_FILE_CUSTODY_NARROWED_TO_RUNNER_ONLY",
+      "description": "Require a later Decision's narrowed and claim-grant source write scopes to retain exactly README.md, common.py, execution_authorization.schema.json, runner.py, and tests/test_v4_runner.py, plus the receipt root and no additional source path.",
+      "evidence_sha256": "4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENGINEERING_CUSTODY_TO_SCIENCE_PROMOTION",
+      "description": "Require absent output and lease roots, absent scientific Candidate, no RNG or seed execution, no result, and no scientific or capability credit.",
+      "evidence_sha256": "4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_AUTHORIZATION_SOURCE_CUSTODY_SUCCESSOR_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T104434Z-codex-retention-builder-v1-4-6e906e65"
+  },
+  "object_sha256": "ffde23b62b81d789761e89c65e9955f5209409dbf9f6c6558f8650a5663a2914",
+  "object_type": "review",
+  "prepublication_commit": "63285120e53c85af9f54fbaba2849b95d2ab1182",
+  "prepublication_tree": "8f1c164ef793236cc8366cb07e079f74c75cdfd5",
+  "punches": [],
+  "report": {
+    "bytes": 8732,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5a16216535164f22fd742e04258c0165/EP_V4_AUTHORIZATION_SOURCE_CUSTODY_SUCCESSOR_SOFTWARE_REVIEW_2026-08-22.md",
+    "sha256": "4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975",
+    "role": "software_reviewer",
+    "session_id": "20260822T104946Z-fresh-lm-core-software-referee-ad531d4b"
+  },
+  "schema_version": 2,
+  "target_sha256": "cc7063060b77223b781618c7a25b04105d76393ae460102a5ff34e991b14f08e",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-5a16216535164f22fd742e04258c0165",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "9668e0d19aeaeb2ab300b7907e693f2a159cf6e8d24472cddefd41241421f039"
+}
