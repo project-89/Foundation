@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-22T15:03:30.933076Z",
+  "branch": "codex/register-7d0582fc-7fd081fa",
+  "commit": "46b56af294edee89348ac9ae9f1f76f73da14395",
+  "content_sha256": "389f62a1c057d3eb9182684862597bed6e93fbdeff8909e5a040657c8c149c03",
+  "id": "20260822T150330Z-LM-CORE-RIG-handoff-389f62a1c057",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-b9854f5957c8725a375a84917d0582fc"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260822T150236Z-codex-retention-sensitivity-v12-author-cf2c459e",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_003 (lmw2-b9854f5957c8725a375a84917d0582fc).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
