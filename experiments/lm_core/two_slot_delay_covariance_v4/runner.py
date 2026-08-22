@@ -18,6 +18,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping
 
+# The governed launcher executes this file through ``runpy.run_path`` from the
+# repository root, which does not add the script directory to ``sys.path``.
+# Bootstrap only this frozen local-module directory before importing siblings.
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
 from common import (
     AppendOnlyStore,
     LEDGER_GENESIS_SHA256,
