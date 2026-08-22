@@ -66,6 +66,7 @@ from model import (
     exact_reciprocity,
     hebb_update,
     live_loss,
+    seed_row_receipt_sha256,
     slot_swap_matrix,
     slot_swap_unordered_observables,
     student_langevin,
@@ -422,7 +423,7 @@ def validate_seed_receipts(root: Path, corpus: ChunkCorpus, freeze: Mapping[str,
             stage_require(row_id in expected_rows, token, f"undeclared seed receipt: {row_id}")
             stage_require(row_id not in receipts, token, f"seed row reused: {row_id}")
             row = expected_rows[row_id]
-            stage_require(receipt["row_sha256"] == jcs_sha256(row), token, "seed-row digest mismatch")
+            stage_require(receipt["row_sha256"] == seed_row_receipt_sha256(row), token, "seed-row digest mismatch")
             stage_require(receipt["u63_sha256"] == sha256_bytes(str(row["u63"]).encode("ascii")), token, "u63 receipt mismatch")
             stage_require(receipt["draw_distribution"] == row["draw_distribution"], token, "seed distribution receipt mismatch")
             stage_require(receipt["draw_count"] == row["draw_count"], token, "seed draw-count receipt mismatch")
