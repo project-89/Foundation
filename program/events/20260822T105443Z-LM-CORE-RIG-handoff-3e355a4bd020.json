@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T10:54:43.451355Z",
+  "branch": "codex/review-ep-v4-source-custody-successor-20260822",
+  "commit": "82f845c4cb023b2ad8e5977b66a115b68edbbe59",
+  "content_sha256": "3e355a4bd020efcff107474d9d232bcd07b1b8afa9a5b249aeaeee2c024b9549",
+  "id": "20260822T105443Z-LM-CORE-RIG-handoff-3e355a4bd020",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision-maker may adjudicate only if both narrowed and claim-grant write scope preserve the receipt root plus exactly the five governed source paths; runner-only scope is insufficient."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T104946Z-fresh-lm-core-software-referee-ad531d4b",
+    "status": "complete",
+    "summary": "Published PASS software Review ffde23b62b81d789761e89c65e9955f5209409dbf9f6c6558f8650a5663a2914 for the receipt-only EP V4 five-file source-custody successor. One-path Candidate, zero source delta, exact five files, predecessor Decision, sealed 36/18 evidence, and absent science/lease/RNG/output passed P0 review. No tests or science rerun; no Decision or credit.",
+    "validation": [
+      "Review object-check PASS; 31 objects; stage=decision_pending; blockers=[]; projection=77d05bea72ccad6db51303e77ae44a7158fbe6585f01ef8ed5418d4e40598016; report SHA-256 4d21288b5d19f089c8966a3383527f1415f6d849ebb3139c69b670a598a76975 / 8732 bytes."
+    ]
+  },
+  "schema_version": 1
+}
