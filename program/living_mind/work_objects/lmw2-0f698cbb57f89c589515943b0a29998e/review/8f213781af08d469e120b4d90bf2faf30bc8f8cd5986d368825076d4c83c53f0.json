@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_PATH_SCOPE_SUBSTITUTION",
+      "description": "Require the exact fourteen-path delta split into three source postimages, one focused receipt, and ten spent-run scar files, with no other V4 source delta.",
+      "evidence_sha256": "0f11f7d3f2a154bb1b40a5dcd0b029a6375d498696fd917159df5fb88d1c398a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DONOR_OR_SOURCE_POSTIMAGE_SUBSTITUTION",
+      "description": "Bind model.py, validate_results.py, and tests/test_v4_runner.py to donor 09533a02 and exact SHA-256, byte, Git-blob, and mode identities.",
+      "evidence_sha256": "0f11f7d3f2a154bb1b40a5dcd0b029a6375d498696fd917159df5fb88d1c398a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "JCS_U63_PRECISION_OR_DOMAIN_ESCAPE",
+      "description": "Require a validated unsigned 63-bit integer, canonical decimal text only in the JCS receipt preimage, and rejection of float, string, Boolean, negative, and out-of-range inputs.",
+      "evidence_sha256": "0f11f7d3f2a154bb1b40a5dcd0b029a6375d498696fd917159df5fb88d1c398a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_REPAIR_CHANGES_RNG_OR_VALIDATOR_DOMAIN",
+      "description": "Verify unchanged PCG64 input from the original manifest integer and shared receipt-digest helper use by producer and validator.",
+      "evidence_sha256": "0f11f7d3f2a154bb1b40a5dcd0b029a6375d498696fd917159df5fb88d1c398a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SPENT_RUN_SCAR_OR_PROOF_BOUNDARY_SUBSTITUTION",
+      "description": "Recompute all ten scar seals, including spent lease and first seed blob, while preserving empty index, absent terminal corpus/publisher/RunReceipt, and false credit.",
+      "evidence_sha256": "0f11f7d3f2a154bb1b40a5dcd0b029a6375d498696fd917159df5fb88d1c398a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_1_20_36_EVIDENCE_PROMOTED_TO_REVIEW_RERUN",
+      "description": "Treat focused 1, synthetic 20, and hostile 36 PASS only as immutable producer evidence and perform no test, RNG, launcher, envelope, publisher, or science rerun.",
+      "evidence_sha256": "0f11f7d3f2a154bb1b40a5dcd0b029a6375d498696fd917159df5fb88d1c398a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENGINEERING_REPAIR_PROMOTED_TO_SCIENCE_OR_AUTHORITY",
+      "description": "Keep fresh nonce, lease, envelope, retry, execution, corpus, publisher, result, evidence, architecture, device, and capability credit outside the verdict.",
+      "evidence_sha256": "0f11f7d3f2a154bb1b40a5dcd0b029a6375d498696fd917159df5fb88d1c398a",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_JCS_U63_SOURCE_REPAIR_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T173620Z-codex-retention-builder-v1-4-30319ccd"
+  },
+  "object_sha256": "8f213781af08d469e120b4d90bf2faf30bc8f8cd5986d368825076d4c83c53f0",
+  "object_type": "review",
+  "prepublication_commit": "e7195e0dbf572e8f0325ab6b35f6025b3d0d3da2",
+  "prepublication_tree": "91013b346caa3396191b693c94cca23c982088d9",
+  "punches": [],
+  "report": {
+    "bytes": 8511,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/EP_V4_JCS_U63_SOURCE_REPAIR_SOFTWARE_REVIEW_2026-08-22.md",
+    "sha256": "0f11f7d3f2a154bb1b40a5dcd0b029a6375d498696fd917159df5fb88d1c398a"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "0f11f7d3f2a154bb1b40a5dcd0b029a6375d498696fd917159df5fb88d1c398a",
+    "role": "software_reviewer",
+    "session_id": "20260822T174600Z-fresh-lm-core-software-referee-be620127"
+  },
+  "schema_version": 2,
+  "target_sha256": "07536b2102a91112d31a7da5f0b44ae72c1c186f0426438b8d7ee65887834eae",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0f698cbb57f89c589515943b0a29998e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd"
+}
