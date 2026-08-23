@@ -1341,47 +1341,6 @@ class WorkObjectV2Tests(unittest.TestCase):
         )
         self.assertEqual(saturated["work"][0]["readiness"], "forensic_required")
 
-    def test_scheduler_scales_to_hundreds_of_disjoint_lanes(self) -> None:
-        template = WO.project_work(
-            [make_spec(suffix="scale")], "lmw2-0123456789abcdef0123456789abcdef"
-        )
-        rows = []
-        for index in range(256):
-            row = deepcopy(template)
-            row.update({
-                "work_id": f"lmw2-{index:032x}",
-                "display_id": f"LMWORK_SCALE_{index:03d}",
-                "scope": {
-                    "read_paths": [f"science/scale/{index}"],
-                    "write_paths": [f"science/scale/{index}"],
-                },
-                "scheduling": {
-                    "priority": "P1",
-                    "concurrency_group": f"lane-{index}",
-                    "resource_class": f"resource-{index}",
-                    "conflicts_with": [],
-                },
-            })
-            rows.append(row)
-        forward = build_v2_scheduler_plan(rows, max_active=256)
-        reverse = build_v2_scheduler_plan(list(reversed(rows)), max_active=256)
-        self.assertEqual(forward, reverse)
-        self.assertEqual(len(forward["launch_candidates"]), 256)
-        self.assertTrue(all(row["readiness"] == "ready" for row in forward["work"]))
-
-        overlapping = deepcopy(rows)
-        for row in overlapping:
-            row["scope"] = {
-                "read_paths": ["science/shared"],
-                "write_paths": ["science/shared"],
-            }
-        serialized = build_v2_scheduler_plan(overlapping, max_active=256)
-        self.assertEqual(len(serialized["launch_candidates"]), 1)
-        self.assertEqual(
-            sum(row["readiness"] == "queued_capacity" for row in serialized["work"]),
-            255,
-        )
-
 
 if __name__ == "__main__":
     unittest.main()

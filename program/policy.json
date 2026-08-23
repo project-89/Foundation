@@ -271,14 +271,14 @@
     }
   },
   "wip_limits": {
-    "active_packets": 64,
+    "active_packets": 5,
     "by_work_kind": {
-      "empirical": 16,
-      "formal": 32,
-      "operations": 16,
-      "synthesis": 16
+      "empirical": 3,
+      "formal": 2,
+      "operations": 2,
+      "synthesis": 2
     },
-    "running_verdicts": 16
+    "running_verdicts": 1
   },
   "source_of_truth": {
     "proof_nodes": "generated/registry.yaml",
