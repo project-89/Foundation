@@ -2439,6 +2439,8 @@ class ProgramValidationTests(unittest.TestCase):
         ), mock.patch.object(
             CTL, "validated_living_mind_command_context", return_value=context
         ), mock.patch.object(
+            CTL, "living_mind_v2_active", return_value=False
+        ), mock.patch.object(
             CTL, "active_work_claims", return_value=[]
         ), mock.patch.object(
             CTL, "submitted_work_reservations", return_value=[reservation]
