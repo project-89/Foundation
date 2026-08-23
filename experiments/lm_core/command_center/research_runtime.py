@@ -24,7 +24,6 @@ from experiments.lm_core.command_center import (
     research_backlog,
     research_executor,
     research_hypotheses,
-    research_intake,
     research_registration,
     scientific_result_publisher,
 )
@@ -634,25 +633,6 @@ def build_parser() -> argparse.ArgumentParser:
     hypotheses.add_argument("--check", action="store_true")
     hypotheses.add_argument("--json", action="store_true")
 
-    intake = sub.add_parser(
-        "intake", help="canonical creditless intake and research-direction ledger"
-    )
-    intake_sub = intake.add_subparsers(dest="intake_command", required=True)
-    intake_add = intake_sub.add_parser(
-        "add", help="compile one concise proposal into the canonical inert intake"
-    )
-    intake_add.add_argument("proposal", type=Path)
-    intake_add.add_argument("--actor", required=True)
-    intake_add.add_argument(
-        "--provider", default="openai", choices=sorted(research_backlog.PROVIDERS)
-    )
-    intake_add.add_argument("--dry-run", action="store_true")
-    intake_add.add_argument("--json", action="store_true")
-    intake_list = intake_sub.add_parser("list", help="list the unified intake census")
-    intake_list.add_argument("--json", action="store_true")
-    intake_check = intake_sub.add_parser("check", help="validate the unified intake census")
-    intake_check.add_argument("--json", action="store_true")
-
     backlog = sub.add_parser(
         "backlog", help="add, list, or validate creditless proposed research work"
     )
@@ -817,25 +797,6 @@ def main(argv: list[str] | None = None) -> int:
                     value = {"count": value["count"], "status": "valid"}
             _print(value, args.json)
             return 0
-        if args.command == "intake":
-            if args.intake_command == "add":
-                value = research_backlog.add_proposal(
-                    repo_root,
-                    args.proposal.resolve(),
-                    actor=args.actor,
-                    provider=args.provider,
-                    dry_run=args.dry_run,
-                )
-            else:
-                value = research_intake.snapshot(repo_root)
-                if args.intake_command == "check":
-                    value = {
-                        "count": value["count"],
-                        "snapshot_sha256": value["snapshot_sha256"],
-                        "status": "valid",
-                    }
-            _print(value, args.json)
-            return 0
         if args.command in {"withdraw", "resume"}:
             value = append_work_state(
                 repo_root,
@@ -853,20 +814,13 @@ def main(argv: list[str] | None = None) -> int:
                 operational: Any = latest_work_state(coord_home, args.work)
             else:
                 operational = all_latest_states(coord_home)
-            backlog_state = research_intake.snapshot(repo_root)
-            intake_summary = {
-                "count": backlog_state["count"],
-                "snapshot_sha256": backlog_state.get("snapshot_sha256"),
-                "authority": "unified_creditless_intake",
-                "action_authorized": False,
-                "execution_authorized": False,
-                "credit": False,
-            }
+            backlog_state = research_backlog.snapshot(repo_root)
             value = {
-                "research_intake": intake_summary,
-                # Compatibility name for existing clients.  It is the same
-                # unified census, not a second backlog.
-                "research_backlog": intake_summary,
+                "research_backlog": {
+                    "count": backlog_state["count"],
+                    "authority": backlog_state["authority"],
+                    "execution_authorized": backlog_state["execution_authorized"],
+                },
                 "execution_runs": research_executor.execution_status(coord_home, args.work),
                 "operational_state": operational,
             }
@@ -950,7 +904,6 @@ def main(argv: list[str] | None = None) -> int:
         research_registration.RegistrationError,
         research_hypotheses.HypothesisError,
         research_backlog.BacklogError,
-        research_intake.IntakeError,
         scientific_result_publisher.PublicationError,
     ) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

@@ -7,10 +7,12 @@ backlog without rewriting provenance.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
-from typing import Any, Iterable
+import sys
+from typing import Any, Iterable, Mapping
 
 from experiments.lm_core.command_center import research_backlog, work_objects
 
@@ -354,3 +356,60 @@ def snapshot(repo_root: Path) -> dict[str, Any]:
     if errors:
         raise IntakeError("unified intake snapshot is invalid: " + "; ".join(errors))
     return result
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="researchctl intake",
+        description="canonical creditless research-intake ledger",
+    )
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd(), help=argparse.SUPPRESS)
+    commands = parser.add_subparsers(dest="intake_command", required=True)
+    add = commands.add_parser(
+        "add", help="compile one concise direction into immutable inert intake"
+    )
+    add.add_argument("proposal", type=Path)
+    add.add_argument("--actor", required=True)
+    add.add_argument("--provider", default="openai", choices=sorted(research_backlog.PROVIDERS))
+    add.add_argument("--dry-run", action="store_true")
+    add.add_argument("--json", action="store_true")
+    listing = commands.add_parser("list", help="list the unified intake census")
+    listing.add_argument("--json", action="store_true")
+    check = commands.add_parser("check", help="validate the unified intake census")
+    check.add_argument("--json", action="store_true")
+    return parser
+
+
+def _print(value: Mapping[str, Any], as_json: bool) -> None:
+    if as_json:
+        print(work_objects.stable_json(value), end="")
+        return
+    for key, item in value.items():
+        print(f"{key}: {item}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    repo_root = args.repo_root.resolve()
+    try:
+        if args.intake_command == "add":
+            value = research_backlog.add_proposal(
+                repo_root,
+                args.proposal.resolve(),
+                actor=args.actor,
+                provider=args.provider,
+                dry_run=args.dry_run,
+            )
+        else:
+            value = snapshot(repo_root)
+            if args.intake_command == "check":
+                value = {
+                    "count": value["count"],
+                    "snapshot_sha256": value["snapshot_sha256"],
+                    "status": "valid",
+                }
+        _print(value, args.json)
+        return 0
+    except (IntakeError, research_backlog.BacklogError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
