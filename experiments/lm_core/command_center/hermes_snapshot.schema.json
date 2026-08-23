@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundation.local/schema/hermes-snapshot-v1",
+  "additionalProperties": false,
+  "properties": {
+    "authority": { "$ref": "#/$defs/authority" },
+    "cards": {
+      "items": { "$ref": "#/$defs/card" },
+      "type": "array"
+    },
+    "execution_authorized": { "const": false },
+    "kind": { "const": "foundation_hermes_snapshot" },
+    "plan_sha256": { "type": ["string", "null"] },
+    "projection_only": { "const": true },
+    "schema_version": { "const": 1 },
+    "scientific_credit": { "const": false },
+    "snapshot_sha256": { "$ref": "#/$defs/sha256" }
+  },
+  "required": [
+    "authority",
+    "cards",
+    "execution_authorized",
+    "kind",
+    "plan_sha256",
+    "projection_only",
+    "schema_version",
+    "scientific_credit",
+    "snapshot_sha256"
+  ],
+  "type": "object",
+  "$defs": {
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": { "type": "string" },
+        "clean": { "type": "boolean" },
+        "commit": { "pattern": "^[0-9a-f]{40}$", "type": "string" },
+        "tree": { "pattern": "^[0-9a-f]{40}$", "type": "string" }
+      },
+      "required": ["branch", "clean", "commit", "tree"],
+      "type": "object"
+    },
+    "card": {
+      "additionalProperties": false,
+      "properties": {
+        "authority_domain": { "const": "foundation" },
+        "card_key": { "type": "string" },
+        "display_id": { "type": ["string", "null"] },
+        "external_state": {
+          "enum": ["triage", "todo", "ready", "running", "blocked", "done", "archived"]
+        },
+        "foundation_state": {
+          "additionalProperties": false,
+          "properties": {
+            "blockers": { "items": { "type": "string" }, "type": "array" },
+            "next_action": { "type": ["string", "null"] },
+            "next_role": { "type": ["string", "null"] },
+            "readiness": { "type": "string" },
+            "readiness_reasons": { "items": { "type": "string" }, "type": "array" },
+            "stage": { "type": "string" }
+          },
+          "required": ["blockers", "next_action", "next_role", "readiness", "readiness_reasons", "stage"],
+          "type": "object"
+        },
+        "generation": { "minimum": 0, "type": "integer" },
+        "idempotency_key": { "type": "string" },
+        "priority": { "type": ["string", "null"] },
+        "profile_hint": { "type": ["string", "null"] },
+        "projection_only": { "const": true },
+        "projection_sha256": { "$ref": "#/$defs/sha256" },
+        "question": { "type": ["string", "null"] },
+        "resource_class": { "type": ["string", "null"] },
+        "scientific_credit": { "const": false },
+        "scope": {
+          "additionalProperties": false,
+          "properties": {
+            "read_count": { "minimum": 0, "type": "integer" },
+            "sha256": { "$ref": "#/$defs/sha256" },
+            "write_paths": { "items": { "type": "string" }, "type": "array" }
+          },
+          "required": ["read_count", "sha256", "write_paths"],
+          "type": "object"
+        },
+        "work_id": { "pattern": "^lmw2-[0-9a-f]{32}$", "type": "string" },
+        "work_spec_sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "required": [
+        "authority_domain", "card_key", "display_id", "external_state",
+        "foundation_state", "generation", "idempotency_key", "priority",
+        "profile_hint", "projection_only", "projection_sha256", "question",
+        "resource_class", "scientific_credit", "scope", "work_id",
+        "work_spec_sha256"
+      ],
+      "type": "object"
+    },
+    "sha256": { "pattern": "^[0-9a-f]{64}$", "type": "string" }
+  }
+}

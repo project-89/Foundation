@@ -118,6 +118,7 @@ radius is different.
 | [`command_center/README.md`](command_center/README.md) | Maintaining legacy MCP, low-level Foundation authority, or confinement. | Specialist control-plane reference, not experiment onboarding. |
 | [`program/README.md`](../../program/README.md) | Editing claims, packets, durable events, or formal lifecycle authority. | Full low-level governance reference. |
 | `docs/HERMES*DESIGN*` | Integrating a future external coordinator/runtime. | Design proposals; not current execution authority. |
+| [`../../docs/HERMES_FOUNDATION_ADAPTER_CONTRACT_2026-08-22.md`](../../docs/HERMES_FOUNDATION_ADAPTER_CONTRACT_2026-08-22.md) | Connecting a board or process foreman to current Foundation work. | Implemented read-only projection and trusted-launch preparation contract. |
 | `generated/` and `program/living_mind/work_objects/` | Checking current truth. | Machine-derived/current authority. |
 
 When prose conflicts with machine state, machine state wins. When two prose
