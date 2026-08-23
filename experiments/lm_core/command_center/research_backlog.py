@@ -131,18 +131,26 @@ def add_proposal(
     if provider not in PROVIDERS:
         raise BacklogError(f"unsupported provider {provider!r}")
     proposal = _load(proposal_path)
-    required = {
+    required = {"domain_id", "subdomain_id", "summary", "title"}
+    allowed = {
         "domain_id", "hypothesis_ids", "priority", "risks", "subdomain_id",
         "success_criteria", "suggested_read_paths", "suggested_write_paths",
         "summary", "title", "work_kind",
     }
-    if not isinstance(proposal, dict) or set(proposal) != required:
+    if (
+        not isinstance(proposal, dict)
+        or not required.issubset(proposal)
+        or not set(proposal).issubset(allowed)
+    ):
         raise BacklogError(
-            "proposal fields must be exactly: " + ", ".join(sorted(required))
+            "proposal requires domain_id, subdomain_id, title, and summary; "
+            "optional fields are: " + ", ".join(sorted(allowed - required))
         )
-    if proposal["priority"] not in PRIORITIES:
+    priority = proposal.get("priority", "P2")
+    work_kind = proposal.get("work_kind", "architectural")
+    if priority not in PRIORITIES:
         raise BacklogError("priority must be P0, P1, P2, or P3")
-    if proposal["work_kind"] not in WORK_KINDS:
+    if work_kind not in WORK_KINDS:
         raise BacklogError("invalid work_kind")
     if not isinstance(proposal["title"], str) or not proposal["title"].strip():
         raise BacklogError("title must be nonblank")
@@ -150,7 +158,10 @@ def add_proposal(
         raise BacklogError("summary must be nonblank")
 
     hypotheses = research_hypotheses.load_registry(repo_root)
-    hypothesis_ids = _string_array(proposal["hypothesis_ids"], "hypothesis_ids", nonempty=True)
+    # Intake is where a hypothesis may first be noticed.  Requiring an already
+    # registered hypothesis here loses exactly the early signal this ledger is
+    # meant to preserve.
+    hypothesis_ids = _string_array(proposal.get("hypothesis_ids", []), "hypothesis_ids")
     unknown = sorted(set(hypothesis_ids) - hypotheses.keys())
     if unknown:
         raise BacklogError("unknown hypothesis_ids: " + ", ".join(unknown))
@@ -180,8 +191,8 @@ def add_proposal(
         },
         "domain_id": proposal["domain_id"],
         "subdomain_id": proposal["subdomain_id"],
-        "work_kind": proposal["work_kind"],
-        "priority": proposal["priority"],
+        "work_kind": work_kind,
+        "priority": priority,
         "title": proposal["title"].strip(),
         "summary": proposal["summary"].strip(),
         "hypothesis_links": [
@@ -192,14 +203,14 @@ def add_proposal(
             for item in hypothesis_ids
         ],
         "success_criteria": _string_array(
-            proposal["success_criteria"], "success_criteria", nonempty=True
+            proposal.get("success_criteria", []), "success_criteria"
         ),
-        "risks": _string_array(proposal["risks"], "risks"),
+        "risks": _string_array(proposal.get("risks", []), "risks"),
         "suggested_read_paths": _safe_paths(
-            proposal["suggested_read_paths"], "suggested_read_paths"
+            proposal.get("suggested_read_paths", []), "suggested_read_paths"
         ),
         "suggested_write_paths": _safe_paths(
-            proposal["suggested_write_paths"], "suggested_write_paths"
+            proposal.get("suggested_write_paths", []), "suggested_write_paths"
         ),
     }
     digest = record_sha256(record)

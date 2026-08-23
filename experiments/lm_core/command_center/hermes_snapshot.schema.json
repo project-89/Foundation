@@ -9,6 +9,16 @@
       "type": "array"
     },
     "execution_authorized": { "const": false },
+    "intake_cards": {
+      "items": { "$ref": "#/$defs/intake_card" },
+      "type": "array"
+    },
+    "intake_snapshot_sha256": {
+      "oneOf": [
+        { "$ref": "#/$defs/sha256" },
+        { "type": "null" }
+      ]
+    },
     "kind": { "const": "foundation_hermes_snapshot" },
     "plan_sha256": { "type": ["string", "null"] },
     "projection_only": { "const": true },
@@ -20,6 +30,8 @@
     "authority",
     "cards",
     "execution_authorized",
+    "intake_cards",
+    "intake_snapshot_sha256",
     "kind",
     "plan_sha256",
     "projection_only",
@@ -93,6 +105,60 @@
         "resource_class", "scientific_credit", "scope", "work_id",
         "work_spec_sha256"
       ],
+      "type": "object"
+    },
+    "intake_card": {
+      "additionalProperties": false,
+      "properties": {
+        "action_authorized": { "const": false },
+        "adoption": { "type": ["object", "null"] },
+        "authority": { "type": "string" },
+        "authority_domain": { "const": "foundation_intake" },
+        "card_key": { "type": "string", "pattern": "^intake:.*$" },
+        "content_sha256": { "$ref": "#/$defs/sha256" },
+        "domain_id": { "type": ["string", "null"] },
+        "execution_authorized": { "const": false },
+        "external_state": { "enum": ["triage", "todo"] },
+        "hypothesis_ids": { "items": { "type": "string" }, "type": "array" },
+        "idempotency_key": { "type": "string", "pattern": "^intake:.*$" },
+        "intake_id": { "type": "string" },
+        "intake_projection_sha256": { "$ref": "#/$defs/sha256" },
+        "legacy_sources": { "items": { "$ref": "#/$defs/source" }, "type": "array" },
+        "priority": { "type": ["string", "null"] },
+        "projection_only": { "const": true },
+        "projection_sha256": { "$ref": "#/$defs/sha256" },
+        "risks": { "items": { "type": "string" }, "type": "array" },
+        "scientific_credit": { "const": false },
+        "source": { "$ref": "#/$defs/source" },
+        "status": { "type": "string" },
+        "subdomain_id": { "type": ["string", "null"] },
+        "success_criteria": { "items": { "type": "string" }, "type": "array" },
+        "suggested_read_paths": { "items": { "type": "string" }, "type": "array" },
+        "suggested_write_paths": { "items": { "type": "string" }, "type": "array" },
+        "summary": { "type": "string" },
+        "title": { "type": "string" },
+        "work_kind": { "type": "string" }
+      },
+      "required": [
+        "action_authorized", "adoption", "authority", "authority_domain",
+        "card_key", "content_sha256", "domain_id", "execution_authorized",
+        "external_state", "hypothesis_ids", "idempotency_key", "intake_id",
+        "intake_projection_sha256", "legacy_sources", "priority",
+        "projection_only", "projection_sha256", "risks", "scientific_credit",
+        "source", "status", "subdomain_id", "success_criteria",
+        "suggested_read_paths", "suggested_write_paths", "summary", "title",
+        "work_kind"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "origin_id": { "type": "string" },
+        "path": { "type": "string" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "required": ["path", "sha256"],
       "type": "object"
     },
     "sha256": { "pattern": "^[0-9a-f]{64}$", "type": "string" }

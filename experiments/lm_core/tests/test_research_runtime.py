@@ -12,6 +12,7 @@ from unittest import mock
 from experiments.lm_core.command_center import research_executor
 from experiments.lm_core.command_center import research_backlog
 from experiments.lm_core.command_center import research_hypotheses
+from experiments.lm_core.command_center import research_intake
 from experiments.lm_core.command_center import research_registration as registration
 from experiments.lm_core.command_center import research_runtime as runtime
 
@@ -90,6 +91,45 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertEqual(args.command, "backlog")
         self.assertEqual(args.backlog_command, "check")
 
+    def test_intake_is_canonical_and_accepts_pre_hypothesis_insight(self) -> None:
+        args = runtime.build_parser().parse_args(["intake", "check", "--json"])
+        self.assertEqual(args.command, "intake")
+        self.assertEqual(args.intake_command, "check")
+        proposal = {
+            "domain_id": "living_mind",
+            "subdomain_id": "nursery_architecture",
+            "work_kind": "architectural",
+            "priority": "P2",
+            "title": "An insight before its hypothesis",
+            "summary": "Preserve the direction before formal scoping exists.",
+            "hypothesis_ids": [],
+            "success_criteria": ["A later scout can decide whether it is falsifiable."],
+            "risks": ["Do not execute or credit the intake."],
+            "suggested_read_paths": [],
+            "suggested_write_paths": [],
+        }
+        path = self.root / "early.json"
+        path.write_text(json.dumps(proposal), encoding="utf-8")
+        result = research_backlog.add_proposal(
+            PROJECT_ROOT, path, actor="scout", provider="openai", dry_run=True
+        )
+        self.assertRegex(result["proposal_id"], r"^RSCH-[0-9a-f]{20}$")
+
+    def test_intake_minimum_card_defaults_without_inventing_authority(self) -> None:
+        proposal = {
+            "domain_id": "living_mind",
+            "subdomain_id": "nursery_architecture",
+            "title": "A small signal from the workshop floor",
+            "summary": "Save it now; scope and test it later.",
+        }
+        path = self.root / "minimum-intake.json"
+        path.write_text(json.dumps(proposal), encoding="utf-8")
+        result = research_backlog.add_proposal(
+            PROJECT_ROOT, path, actor="scout", provider="openai", dry_run=True
+        )
+        self.assertEqual(result["status"], "dry_run")
+        self.assertRegex(result["proposal_id"], r"^RSCH-[0-9a-f]{20}$")
+
     def test_status_surfaces_backlog_without_making_it_executable(self) -> None:
         with (
             mock.patch.object(runtime, "default_coord_home", return_value=self.coord),
@@ -98,11 +138,10 @@ class ResearchRuntimeTests(unittest.TestCase):
                 research_executor, "execution_status", return_value={"runs": []}
             ),
             mock.patch.object(
-                research_backlog,
+                research_intake,
                 "snapshot",
                 return_value={
                     "count": 6,
-                    "authority": "unadjudicated_only",
                     "execution_authorized": False,
                     "proposals": [],
                 },
