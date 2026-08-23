@@ -117,7 +117,7 @@ def plan_rows() -> tuple[dict[str, object], dict[str, dict[str, object]]]:
             "active_conflict_ids": [],
             "incomplete_dependency_ids": [],
             "next_action": None,
-            "next_role": None,
+            "next_role": "none",
             "priority": "P1",
             "readiness": "terminal",
             "readiness_reasons": ["stage_complete"],

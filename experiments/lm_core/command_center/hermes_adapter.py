@@ -269,8 +269,13 @@ def build_snapshot(
         spec = specs.get(work_id)
         if not isinstance(work_id, str) or spec is None:
             raise AdapterError(f"schedule row has no exact active WorkSpec: {work_id}")
-        role = row.get("next_role")
-        binding = role_binding(packet, role) if isinstance(role, str) else None
+        raw_role = row.get("next_role")
+        role = (
+            raw_role
+            if isinstance(raw_role, str) and raw_role not in {"", "none"}
+            else None
+        )
+        binding = role_binding(packet, role) if role is not None else None
         scope = spec.get("scope", {})
         scheduling = spec.get("controls", {}).get("scheduling", {})
         stage = str(row.get("stage"))
