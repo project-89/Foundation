@@ -8875,8 +8875,8 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
 
     def test_formal_projection_is_identical_across_pinned_generated_only_descendants(self):
         _errors, _warnings, context = CTL.validate_program(strict=True)
-        parent = "9079404602c4262a8cc50ea410d44a7e524b3b94"
-        head = "8a81ce30d569336ba4ad028a7d169667b11a8ac9"
+        parent = "2acbfb6ed14948de9670cae06eb9696210062ed1"
+        head = "4448ea2a6e243a6a20df29faeb1475b03301a8eb"
         changed_paths = set(
             CTL.run_git("diff", "--name-only", parent, head).splitlines()
         )
@@ -8887,7 +8887,6 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
                 "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
                 "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
                 "generated/living_mind_inventory.json",
-                "generated/living_mind_status.md",
                 "generated/program_graph.json",
                 "generated/program_status.md",
             },
