@@ -1640,7 +1640,7 @@ class ProgramValidationTests(unittest.TestCase):
             for root in roots:
                 root.mkdir()
             with mock.patch.object(
-                CTL, "validate_program", return_value=([], [], context)
+                CTL, "focused_session_start_context", return_value=context
             ), mock.patch.object(
                 CTL, "coord_home", return_value=home
             ), mock.patch.object(
@@ -1666,6 +1666,142 @@ class ProgramValidationTests(unittest.TestCase):
                     CTL.ProgramError, "write-scope collision"
                 ):
                     CTL.cmd_session_start(args(["experiments/lm_core/a/child"]))
+
+    def test_session_start_hot_path_does_not_replay_global_registry(self):
+        packet = {
+            "write_scope": ["*"],
+            "roles": {"author": "worker"},
+            "role_write_scope": {},
+        }
+        context = {
+            "packets": {"LM-TEST": packet},
+            "policy": {"roles": ["author"], "role_scoped_write_roles": []},
+        }
+        args = SimpleNamespace(
+            actor="worker",
+            provider="other",
+            model="test",
+            packet="LM-TEST",
+            role="author",
+            mode="read",
+            path=None,
+            ttl_hours=1.0,
+            allow_main=False,
+            allow_dirty=False,
+            recovery_note="",
+        )
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text) / "coord"
+        ), mock.patch.object(
+            CTL, "focused_session_start_context", return_value=context
+        ) as focused, mock.patch.object(
+            CTL, "validate_program", side_effect=AssertionError("global replay entered hot path")
+        ), mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: (
+                "" if parts[:2] == ("status", "--porcelain")
+                else "codex/test" if parts[:2] == ("branch", "--show-current")
+                else "1" * 40 if parts[:2] == ("rev-parse", "HEAD")
+                else ""
+            ),
+        ), redirect_stdout(StringIO()):
+            CTL.cmd_session_start(args)
+        focused.assert_called_once_with("LM-TEST")
+
+    def test_launch_preflight_is_read_only_and_fail_closed(self):
+        work_id = "lmw2-" + "1" * 32
+        spec_sha = "2" * 64
+        command = {
+            "argv": [sys.executable, "-c", "pass"],
+            "command_id": "TEST_EXACT",
+            "cwd": ".",
+            "environment_sha256": "3" * 64,
+        }
+        spec = {
+            "object_type": "work_spec",
+            "object_sha256": spec_sha,
+            "work_id": work_id,
+            "gate": "engineering",
+            "exact_commands": [command],
+            "controls": {"require_clean_main_candidate": True},
+            "scope": {"write_paths": ["experiments/lm_core/preflight-test"]},
+        }
+        checked = {
+            "verdict": "PASS",
+            "projection": {
+                "work_spec_sha256": spec_sha,
+                "stage": "registered",
+                "next_role": "producer",
+            },
+        }
+        packet_context = {
+            "packets": {
+                "LM-CORE-RIG": {
+                    "roles": {"builder": "builder"},
+                    "write_scope": ["*"],
+                    "role_write_scope": {},
+                }
+            },
+            "policy": {"roles": ["builder"], "role_scoped_write_roles": []},
+        }
+        args = SimpleNamespace(
+            work=work_id,
+            command="TEST_EXACT",
+            actor="builder",
+            min_free_gb=0.0,
+            no_seal_candidate=False,
+        )
+        with mock.patch.object(CTL, "require_living_mind_v2"), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "check_work", return_value=checked
+        ), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "load_affected_objects", return_value=[spec]
+        ), mock.patch.object(
+            CTL, "focused_session_start_context", return_value=packet_context
+        ), mock.patch.object(
+            CTL, "v2_activity_projection", return_value={"active": [], "diagnostics": []}
+        ), mock.patch.object(
+            CTL, "active_sessions", return_value=[]
+        ), mock.patch.object(
+            CTL, "recorded_command_attempts", return_value=[]
+        ) as attempts, mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: (
+                "main" if parts[:2] == ("branch", "--show-current")
+                else "" if parts[:2] == ("status", "--porcelain")
+                else "4" * 40 if parts == ("rev-parse", "HEAD")
+                else "5" * 40 if parts == ("rev-parse", "HEAD^{tree}")
+                else ""
+            ),
+        ), redirect_stdout(StringIO()) as output:
+            self.assertEqual(CTL.cmd_lm_run_preflight(args), 0)
+        result = json.loads(output.getvalue())
+        self.assertFalse(result["dispatch_authorized"])
+        self.assertFalse(result["credit"])
+        self.assertEqual(result["command_id"], "TEST_EXACT")
+        attempts.assert_called_once_with(work_id, "TEST_EXACT")
+
+        with mock.patch.object(CTL, "require_living_mind_v2"), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "check_work", return_value=checked
+        ), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "load_affected_objects", return_value=[spec]
+        ), mock.patch.object(
+            CTL, "focused_session_start_context", return_value=packet_context
+        ), mock.patch.object(
+            CTL, "v2_activity_projection", return_value={"active": [], "diagnostics": []}
+        ), mock.patch.object(CTL, "active_sessions", return_value=[]), mock.patch.object(
+            CTL, "recorded_command_attempts", return_value=["already-sealed"]
+        ), mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: (
+                "main" if parts[:2] == ("branch", "--show-current")
+                else "" if parts[:2] == ("status", "--porcelain")
+                else "4" * 40
+            ),
+        ), self.assertRaisesRegex(CTL.ProgramError, "already has recorded attempt"):
+            CTL.cmd_lm_run_preflight(args)
 
     def _living_mind_work_fixture(self):
         claims, claim_errors = CTL.load_records(CTL.CLAIMS_DIR)

@@ -240,10 +240,10 @@
   "command_router_activation_recovery": {
     "activation_object_sha256": "cd539bca7d6e39f9a5882c8b11cc0fe3aaf2c32bbcffb056039405ab496247c4",
     "command_router": {
-      "bytes": 825506,
-      "git_blob": "64f3afd3f09249b8b773fdfddac933e510e94d8b",
+      "bytes": 836888,
+      "git_blob": "eb61412b400881db8aa06d10ca6930ebb8c8bd9e",
       "path": "foundationctl",
-      "sha256": "0db404ca83ca5705eeccc648fbc083d2415ef06677ddd57859110fc9a9007c19"
+      "sha256": "c50aedd4342f65848c37937414618bebdf8ce037a22a33e1b3667c37cb103557"
     },
     "effect": "accept_exact_git_bound_router_for_non_authoritative_handoff_recovery",
     "quarantine_event_ids": [
@@ -271,14 +271,14 @@
     }
   },
   "wip_limits": {
-    "active_packets": 5,
+    "active_packets": 64,
     "by_work_kind": {
-      "empirical": 3,
-      "formal": 2,
-      "operations": 2,
-      "synthesis": 2
+      "empirical": 16,
+      "formal": 32,
+      "operations": 16,
+      "synthesis": 16
     },
-    "running_verdicts": 1
+    "running_verdicts": 16
   },
   "source_of_truth": {
     "proof_nodes": "generated/registry.yaml",

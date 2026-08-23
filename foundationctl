@@ -9705,12 +9705,66 @@ def safe_name(value: str) -> str:
     return cleaned
 
 
-def cmd_session_start(args: argparse.Namespace) -> int:
-    errors, _, context = validate_program(strict=False)
+def committed_control_json(path: Path, label: str) -> Any:
+    """Read one clean HEAD-bound control file for a focused hot-path check."""
+    try:
+        relative = path.relative_to(ROOT).as_posix()
+        info = path.lstat()
+        raw = path.read_bytes()
+    except (OSError, ValueError) as exc:
+        raise ProgramError(f"focused authority file is unavailable: {label}") from exc
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ProgramError(f"focused authority file is not a singly linked regular file: {label}")
+    head = run_git("rev-parse", "HEAD")
+    committed = committed_file_bytes(head, relative)
+    if committed is None or committed != raw:
+        raise ProgramError(
+            f"focused authority file differs from clean HEAD: {label}; commit it before custody"
+        )
+    return read_json(path)
+
+
+def focused_session_start_context(packet_id: str) -> dict[str, Any]:
+    """Validate only the authority closure needed to acquire local custody.
+
+    Session acquisition is preparation, not canonical settlement or scientific
+    credit.  It therefore validates the current policy, packet schema, selected
+    packet, actor-role map, and lease boundary without replaying unrelated
+    claims/events.  Mutations and settlement retain their existing full or
+    prospective validation gates.
+    """
+    policy = committed_control_json(POLICY_PATH, "program/policy.json")
+    roles = policy.get("roles") if isinstance(policy, dict) else None
+    scoped_roles = policy.get("role_scoped_write_roles") if isinstance(policy, dict) else None
+    if (
+        not isinstance(roles, list)
+        or not roles
+        or any(not isinstance(role, str) or not role for role in roles)
+        or len(roles) != len(set(roles))
+        or not isinstance(scoped_roles, list)
+        or any(role not in roles for role in scoped_roles)
+    ):
+        raise ProgramError("focused policy role authority is malformed")
+    schema = committed_control_json(PACKET_SCHEMA_PATH, "program/schema/packet.schema.json")
+    packet_file = packet_path(packet_id)
+    packet = committed_control_json(packet_file, f"program/packets/{packet_id}.json")
+    if not isinstance(packet, dict) or packet.get("id") != packet_id:
+        raise ProgramError(f"focused packet identity is invalid: {packet_id}")
+    errors = schema_errors(packet, schema, str(packet_file.relative_to(ROOT)))
     if errors:
-        raise ProgramError("program registry is invalid; run ./foundationctl check")
-    if args.packet not in context["packets"]:
-        raise ProgramError(f"unknown packet {args.packet}")
+        raise ProgramError("focused packet validation failed: " + " | ".join(errors[:8]))
+    packet_roles = packet.get("roles")
+    if (
+        not isinstance(packet_roles, dict)
+        or any(role not in roles for role in packet_roles)
+        or any(not isinstance(actor, str) for actor in packet_roles.values())
+    ):
+        raise ProgramError(f"focused packet role authority is malformed: {packet_id}")
+    return {"packets": {packet_id: packet}, "policy": policy}
+
+
+def cmd_session_start(args: argparse.Namespace) -> int:
+    context = focused_session_start_context(args.packet)
     if args.role not in context["policy"]["roles"]:
         raise ProgramError(f"unknown role {args.role}")
     if not (0.0 < args.ttl_hours <= 168.0):
@@ -15564,6 +15618,185 @@ def v2_schedule_projection() -> dict[str, Any]:
     return result
 
 
+def recorded_command_attempts(work_id: str, command_id: str) -> list[str]:
+    """Return sealed/preparing run ids for one command without changing state."""
+    root = coord_home() / "research-runtime-v1" / "runs" / work_id
+    if not root.exists():
+        return []
+    if root.is_symlink() or not root.is_dir():
+        raise ProgramError("research attempt registry is not a regular directory")
+    found: list[str] = []
+    for run_dir in sorted(root.iterdir()):
+        if run_dir.is_symlink() or not run_dir.is_dir():
+            raise ProgramError("research attempt registry contains an unsafe run path")
+        for name in ("receipt.json", "state.json"):
+            path = run_dir / name
+            if not path.exists():
+                continue
+            try:
+                info = path.lstat()
+            except OSError as exc:
+                raise ProgramError(f"cannot inspect research attempt record: {path}") from exc
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                raise ProgramError(f"unsafe research attempt record: {path}")
+            value = read_json(path)
+            if isinstance(value, dict) and value.get("command_id") == command_id:
+                found.append(run_dir.name)
+                break
+    return found
+
+
+def cmd_lm_run_preflight(args: argparse.Namespace) -> int:
+    """Validate one exact launch closure without session, attempt, or credit."""
+    if not V2_WORK_ID_RE.fullmatch(args.work):
+        raise ProgramError("lm-run-preflight requires a Living Mind v2 work id")
+    require_living_mind_v2()
+    try:
+        checked = _WORK_OBJECTS_MODULE.check_work(ROOT, args.work, verify_git=True)
+        records = _WORK_OBJECTS_MODULE.load_affected_objects(
+            ROOT, args.work, verify_git=True
+        )
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"launch preflight work closure failed: {exc}") from exc
+    if checked.get("verdict") != "PASS":
+        raise ProgramError("launch preflight requires a PASS work closure")
+    projection = checked["projection"]
+    spec_sha = projection.get("work_spec_sha256")
+    specs = [
+        row
+        for row in records
+        if row.get("object_type") == "work_spec"
+        and row.get("object_sha256") == spec_sha
+    ]
+    if len(specs) != 1:
+        raise ProgramError("launch preflight cannot resolve the exact WorkSpec")
+    spec = specs[0]
+    commands = [
+        row
+        for row in spec.get("exact_commands", [])
+        if isinstance(row, dict)
+        and (args.command is None or row.get("command_id") == args.command)
+    ]
+    if len(commands) != 1:
+        raise ProgramError("launch preflight requires one exact command selection")
+    command = commands[0]
+    command_id = command.get("command_id")
+    if not isinstance(command_id, str) or not command_id:
+        raise ProgramError("launch preflight command identity is malformed")
+    gate = spec.get("gate")
+    role = "executor" if gate == "scientific" else "builder"
+    if gate == "scientific":
+        if projection.get("stage") != "execution_ready":
+            raise ProgramError("scientific launch preflight requires execution_ready")
+        if not args.no_seal_candidate:
+            raise ProgramError("scientific launch preflight requires --no-seal-candidate")
+    elif projection.get("stage") != "registered" or projection.get("next_role") != "producer":
+        raise ProgramError("producer launch preflight requires registered/producer stage")
+    packet_context = focused_session_start_context("LM-CORE-RIG")
+    packet = packet_context["packets"]["LM-CORE-RIG"]
+    assigned = packet.get("roles", {}).get(role)
+    if assigned != args.actor:
+        raise ProgramError(
+            f"launch actor mismatch: packet assigns {role} to {assigned}, not {args.actor}"
+        )
+    write_scope = spec.get("scope", {}).get("write_paths", [])
+    if not isinstance(write_scope, list) or not write_scope:
+        raise ProgramError("launch preflight requires a nonempty exact write scope")
+    checked_scopes = [checked_scope(scope) for scope in write_scope]
+    packet_scopes = packet.get("write_scope", [])
+    role_scopes = packet_role_write_scopes(packet, role, packet_context["policy"])
+    for scope in checked_scopes:
+        if not packet_scope_allows(scope, packet_scopes):
+            raise ProgramError(f"launch write scope escapes packet authority: {scope}")
+        if role_scopes is not None and not packet_scope_allows(scope, role_scopes):
+            raise ProgramError(f"launch write scope escapes {role} authority: {scope}")
+    branch = run_git("branch", "--show-current") or "DETACHED"
+    dirty = run_git("status", "--porcelain")
+    if spec.get("controls", {}).get("require_clean_main_candidate") and (
+        branch != "main" or dirty
+    ):
+        raise ProgramError("launch preflight requires a clean symbolic main")
+    cwd_text = command.get("cwd")
+    argv = command.get("argv")
+    if (
+        not isinstance(cwd_text, str)
+        or not isinstance(argv, list)
+        or not argv
+        or any(not isinstance(item, str) or not item for item in argv)
+    ):
+        raise ProgramError("launch command topology is malformed")
+    cwd = (ROOT / cwd_text).resolve()
+    if ROOT.resolve() not in (cwd, *cwd.parents) or not cwd.is_dir():
+        raise ProgramError("launch command cwd escapes or is absent")
+    executable = argv[0]
+    if os.path.isabs(executable):
+        executable_path = Path(executable)
+    elif "/" in executable:
+        executable_path = (cwd / executable).resolve()
+    else:
+        located = shutil.which(executable)
+        executable_path = Path(located) if located else Path("/__missing__")
+    if not executable_path.is_file() or not os.access(executable_path, os.X_OK):
+        raise ProgramError(f"launch executable is absent or not executable: {executable}")
+    if not isinstance(command.get("environment_sha256"), str) or not SHA256_RE.fullmatch(
+        command["environment_sha256"]
+    ):
+        raise ProgramError("launch environment identity is malformed")
+    if args.min_free_gb < 0:
+        raise ProgramError("--min-free-gb must not be negative")
+    minimum = int(args.min_free_gb * 1024**3)
+    free = min(shutil.disk_usage(ROOT).free, shutil.disk_usage(tempfile.gettempdir()).free)
+    if free < minimum:
+        raise ProgramError(
+            f"launch disk gate failed: free={free} required={minimum}"
+        )
+    activity = v2_activity_projection(records, work_id=args.work)
+    if activity["active"]:
+        raise ProgramError("launch Work already has active custody/activity")
+    collisions: list[str] = []
+    for session in active_sessions(coord_home(), expire=False):
+        if session.get("mode") != "write":
+            continue
+        if any(
+            scopes_overlap(left, right)
+            for left in checked_scopes
+            for right in session.get("write_scope", [])
+        ):
+            collisions.append(session["id"])
+    if collisions:
+        raise ProgramError(f"launch write scope collides with active sessions: {collisions}")
+    attempts = recorded_command_attempts(args.work, command_id)
+    if attempts:
+        raise ProgramError(
+            f"launch command already has recorded attempt(s): {attempts}"
+        )
+    capability = {
+        "actor": args.actor,
+        "authority_commit": run_git("rev-parse", "HEAD"),
+        "authority_tree": run_git("rev-parse", "HEAD^{tree}"),
+        "command_id": command_id,
+        "command_sha256": hashlib.sha256(
+            canonical_compact_json_bytes(command)
+        ).hexdigest(),
+        "credit": False,
+        "dispatch_authorized": False,
+        "free_bytes": free,
+        "gate": gate,
+        "min_free_bytes": minimum,
+        "no_seal_candidate": args.no_seal_candidate,
+        "role": role,
+        "schema_version": 1,
+        "work_id": args.work,
+        "work_spec_sha256": spec_sha,
+        "write_scope": checked_scopes,
+    }
+    capability["preflight_sha256"] = hashlib.sha256(
+        canonical_compact_json_bytes(capability)
+    ).hexdigest()
+    print(stable_json(capability), end="")
+    return 0
+
+
 def cmd_lm_work_list(args: argparse.Namespace) -> int:
     context = validated_living_mind_command_context()
     registry = context["living_mind_work_registry"]
@@ -17793,6 +18026,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     lm_v2_activity_list.add_argument("--work")
     lm_v2_activity_list.set_defaults(func=cmd_lm_work_activity_list)
+
+    lm_v2_run_preflight = sub.add_parser(
+        "lm-run-preflight",
+        help="validate one exact v2 launch without creating custody or an attempt",
+    )
+    lm_v2_run_preflight.add_argument("--work", required=True)
+    lm_v2_run_preflight.add_argument("--command")
+    lm_v2_run_preflight.add_argument("--actor", required=True)
+    lm_v2_run_preflight.add_argument("--min-free-gb", type=float, default=5.0)
+    lm_v2_run_preflight.add_argument("--no-seal-candidate", action="store_true")
+    lm_v2_run_preflight.set_defaults(func=cmd_lm_run_preflight)
 
     lm_list = sub.add_parser("lm-work-list", help="list registered Living Mind work with live ownership")
     lm_list.add_argument(

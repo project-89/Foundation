@@ -102,22 +102,22 @@
     }
   ],
   "concurrency_limits": {
-    "experiment": 3,
-    "formalization": 2,
-    "infrastructure": 1,
-    "review": 2
+    "experiment": 16,
+    "formalization": 32,
+    "infrastructure": 8,
+    "review": 32
   },
   "id": "LM-WORK-REGISTRY",
-  "max_active_claims": 8,
+  "max_active_claims": 64,
   "resource_limits": {
-    "design": 4,
-    "experiment_heavy": 1,
-    "experiment_light": 4,
-    "formalization": 2,
-    "hardware": 1,
-    "infrastructure": 1,
-    "integration": 1,
-    "review": 2
+    "design": 32,
+    "experiment_heavy": 4,
+    "experiment_light": 16,
+    "formalization": 32,
+    "hardware": 4,
+    "infrastructure": 8,
+    "integration": 8,
+    "review": 32
   },
   "scheduler_policy": {
     "manual_only_work_ids": [
