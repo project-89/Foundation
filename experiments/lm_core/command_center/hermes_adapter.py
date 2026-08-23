@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 from typing import Any, Mapping
 
-from experiments.lm_core.command_center import research_runtime
+from experiments.lm_core.command_center import research_intake, research_runtime
 
 
 SCHEMA_VERSION = 1
@@ -255,6 +255,65 @@ def role_binding(packet: Mapping[str, Any], work_role: str) -> dict[str, str]:
     }
 
 
+def build_intake_cards(intake_record: Mapping[str, Any] | None) -> list[dict[str, Any]]:
+    """Project inert research intake beside, but never into, executable Work."""
+    if intake_record is None:
+        return []
+    rows = intake_record.get("proposals")
+    if not isinstance(rows, list):
+        raise AdapterError("Foundation intake snapshot lacks proposal rows")
+    cards: list[dict[str, Any]] = []
+    for row in rows:
+        if not isinstance(row, Mapping):
+            raise AdapterError("Foundation intake contains a malformed row")
+        intake_id = row.get("intake_id")
+        intake_sha256 = row.get("intake_projection_sha256")
+        if not isinstance(intake_id, str) or not intake_id:
+            raise AdapterError("Foundation intake identity is malformed")
+        if not isinstance(intake_sha256, str) or not SHA256_RE.fullmatch(intake_sha256):
+            raise AdapterError(f"Foundation intake digest is malformed: {intake_id}")
+        if any(row.get(field) is not False for field in (
+            "action_authorized", "execution_authorized", "credit"
+        )):
+            raise AdapterError(f"Foundation intake exceeds its inert ceiling: {intake_id}")
+        status = row.get("status")
+        card = {
+            "action_authorized": False,
+            "adoption": row.get("adoption"),
+            "authority": row.get("authority"),
+            "authority_domain": "foundation_intake",
+            "card_key": f"intake:{intake_id}:{intake_sha256}",
+            "content_sha256": row.get("content_sha256"),
+            "domain_id": row.get("domain_id"),
+            "execution_authorized": False,
+            "external_state": "todo" if status == "adopted_for_scoping" else "triage",
+            "hypothesis_ids": row.get("hypothesis_ids", []),
+            "idempotency_key": f"intake:{intake_id}:{intake_sha256}",
+            "intake_id": intake_id,
+            "intake_projection_sha256": intake_sha256,
+            "legacy_sources": row.get("legacy_sources", []),
+            "priority": row.get("priority"),
+            "projection_only": True,
+            "risks": row.get("risks", []),
+            "scientific_credit": False,
+            "source": row.get("source"),
+            "status": status,
+            "subdomain_id": row.get("subdomain_id"),
+            "success_criteria": row.get("success_criteria", []),
+            "suggested_read_paths": row.get("suggested_read_paths", []),
+            "suggested_write_paths": row.get("suggested_write_paths", []),
+            "summary": row.get("summary"),
+            "title": row.get("title"),
+            "work_kind": row.get("work_kind"),
+        }
+        card["projection_sha256"] = sha256_json(card)
+        cards.append(card)
+    keys = [card["card_key"] for card in cards]
+    if len(keys) != len(set(keys)):
+        raise AdapterError("Foundation intake card keys are not unique")
+    return sorted(cards, key=lambda card: card["card_key"])
+
+
 def build_snapshot(
     *,
     plan: Mapping[str, Any],
@@ -262,6 +321,7 @@ def build_snapshot(
     packet: Mapping[str, Any],
     authority_record: Mapping[str, Any],
     active_legacy_work_ids: set[str] | None = None,
+    intake_record: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     rows = plan.get("work")
     if not isinstance(rows, list):
@@ -341,6 +401,10 @@ def build_snapshot(
         "authority": dict(authority_record),
         "cards": sorted(cards, key=lambda card: card["card_key"]),
         "execution_authorized": False,
+        "intake_cards": build_intake_cards(intake_record),
+        "intake_snapshot_sha256": (
+            intake_record.get("snapshot_sha256") if intake_record is not None else None
+        ),
         "kind": "foundation_hermes_snapshot",
         "plan_sha256": plan.get("plan_sha256"),
         "projection_only": True,
@@ -364,6 +428,7 @@ def snapshot(repo_root: Path) -> dict[str, Any]:
         active_legacy_work_ids=research_runtime.legacy_active_work_ids(
             research_runtime.default_coord_home(repo_root)
         ),
+        intake_record=research_intake.snapshot(repo_root),
     )
 
 
@@ -387,10 +452,11 @@ def load_snapshot(path: Path, repo_root: Path) -> dict[str, Any]:
     if value.get("authority") != current:
         raise AdapterError("cached Hermes snapshot authority is stale")
     cards = value.get("cards")
-    if not isinstance(cards, list):
+    intake_cards = value.get("intake_cards")
+    if not isinstance(cards, list) or not isinstance(intake_cards, list):
         raise AdapterError("cached Hermes snapshot cards are malformed")
     keys: set[str] = set()
-    for card in cards:
+    for card in [*cards, *intake_cards]:
         if not isinstance(card, dict):
             raise AdapterError("cached Hermes snapshot contains a malformed card")
         key = card.get("card_key")
@@ -540,7 +606,11 @@ def prepare_launch(
 def reconcile(
     snapshot_record: Mapping[str, Any], external_cards: list[Mapping[str, Any]]
 ) -> dict[str, Any]:
-    expected = {card["card_key"]: card for card in snapshot_record.get("cards", [])}
+    expected_cards = [
+        *snapshot_record.get("cards", []),
+        *snapshot_record.get("intake_cards", []),
+    ]
+    expected = {card["card_key"]: card for card in expected_cards}
     observed: dict[str, Mapping[str, Any]] = {}
     for card in external_cards:
         if not isinstance(card, Mapping):

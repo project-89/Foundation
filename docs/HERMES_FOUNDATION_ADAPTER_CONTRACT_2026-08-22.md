@@ -24,6 +24,7 @@ internals.
 | Concern | Current owner | Adapter behaviour |
 |---|---|---|
 | Work identity, generation, dependencies, scope, readiness | Foundation v2 objects and scheduler | Project exactly; never edit |
+| Research intake and backlog directions | Unified `researchctl intake` projection | Mirror as inert triage/todo cards; never launch |
 | Exact producer/executor command | WorkSpec + `researchctl` | Prepare one preflighted invocation |
 | Review, Decision, integration roles | Foundation projection | Prepare an official-harness agent bundle |
 | Actor identity | Current packet role map | Derive automatically; no actor CLI argument |
@@ -46,7 +47,7 @@ role is the registered producer or executor.
 ./foundation-hermes-adapter snapshot --output /private/tmp/foundation-snapshot.json
 ```
 
-The snapshot is deterministic and content-addressed. Each card carries:
+The snapshot is deterministic and content-addressed. Executable `cards` carry:
 
 - Foundation Work and WorkSpec identity;
 - exact generation and projection digest;
@@ -55,6 +56,16 @@ The snapshot is deterministic and content-addressed. Each card carries:
 - profile hint and resource class;
 - read-count, exact write paths, and scope digest; and
 - explicit `projection_only=true` and `scientific_credit=false` ceilings.
+
+The same snapshot contains a separate `intake_cards` array. These are backlog
+cards assembled by `researchctl intake list` from the native content-addressed
+intake plus preserved legacy intake surfaces. An intake card contains its
+provenance, status, priority, research direction, suggested paths, and exact
+projection digest, but always carries `action_authorized=false`,
+`execution_authorized=false`, and `scientific_credit=false`. Hermes may place
+unadjudicated cards in **Triage** and adopted cards in **Todo**. It must never
+pass an intake card to `prepare`; scoping and Work registration are separate
+Foundation operations.
 
 Hermes should use `card_key` as the immutable projection identity and
 `idempotency_key` for card creation. The human-friendly Hermes card ID remains
@@ -139,7 +150,7 @@ or unrestricted host paths.
 Hermes can take over implementation and operation after it supplies a small
 transport adapter satisfying these tests:
 
-1. Poll `snapshot`; idempotently upsert cards by `card_key`.
+1. Poll `snapshot`; idempotently upsert executable and intake cards by `card_key`.
 2. Store `projection_sha256` and never infer authority from column position.
 3. Run `reconcile` periodically and apply only its external actions.
 4. Allocate one isolated profile home and worktree per running worker.
@@ -155,6 +166,8 @@ transport adapter satisfying these tests:
 9. Reclaim a stale Hermes process only after checking Foundation session,
    activity, attempt, and receipt state.
 10. Keep one canonical Foundation integrator; queue settlements behind it.
+11. Treat intake as memory, not permission: a board move may request scoping,
+    but only a newly registered Foundation Work can become dispatchable.
 
 The initial operating envelope should remain 10–20 mostly read-only or Lean
 workers. The pure scheduler and projection tests cover 256 disjoint lanes, but

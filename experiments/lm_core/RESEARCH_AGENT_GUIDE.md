@@ -12,6 +12,36 @@ operational work. The experiment remains ordinary repository code: no agent
 needs to understand activation recovery, authority epochs, the legacy MCP
 broker, or the full program ledger to test one scoped hypothesis.
 
+## Save an insight before it becomes an experiment
+
+Intake is the canonical research inbox. Any agent or human can preserve a
+question, observation, possible mechanism, formalization direction, or future
+experiment without pretending it is ready to execute. A hypothesis link is
+helpful but optional at intake time.
+
+Create a concise proposal JSON containing only `title`, `summary`, `domain_id`,
+and `subdomain_id`. `work_kind` (default `architectural`), `priority` (default
+`P2`), and the arrays
+`hypothesis_ids`, `success_criteria`, `risks`, `suggested_read_paths`, and
+`suggested_write_paths` are optional. Preview and add it with:
+
+```bash
+./researchctl intake add path/to/proposal.json \
+  --actor AGENT_OR_HUMAN_ID --provider openai --dry-run --json
+./researchctl intake add path/to/proposal.json \
+  --actor AGENT_OR_HUMAN_ID --provider openai --json
+./researchctl intake list --json
+./researchctl intake check --json
+```
+
+The add operation compiles the proposal into an immutable, content-addressed
+record under `program/research_backlog/`. The unified list also projects
+preserved historical intake without rewriting it. Every intake record is
+explicitly `action_authorized=false`, `execution_authorized=false`, and
+`credit=false`. Promotion into executable Work remains a separate scoping and
+registration act. The older `researchctl backlog` spelling remains a
+compatibility alias; new callers should use `researchctl intake`.
+
 ## 1. Choose the hypothesis and experiment tier
 
 Inspect the live spine first:
@@ -113,6 +143,7 @@ radius is different.
 | [`AGENT.md`](../../AGENT.md) | Starting any Foundation task. | Repository-wide operating rules. |
 | [`LIVING_MIND.md`](../../LIVING_MIND.md) | Locating authoritative Living Mind state and credit. | Canonical human doorway. |
 | This guide | Designing or running an ordinary experiment. | Canonical experimental workflow. |
+| `./researchctl intake` | Saving or triaging a research insight before execution scope exists. | Canonical inert research inbox. |
 | [`RESEARCH_RUNTIME.md`](RESEARCH_RUNTIME.md) | Operating details, limits, receipts, and recovery. | Current runtime reference. |
 | [`research_manifest.schema.json`](research_manifest.schema.json) | Writing a registration manifest or integration. | Machine input contract. |
 | [`command_center/README.md`](command_center/README.md) | Maintaining legacy MCP, low-level Foundation authority, or confinement. | Specialist control-plane reference, not experiment onboarding. |

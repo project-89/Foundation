@@ -87,6 +87,48 @@ def authority() -> dict[str, object]:
     }
 
 
+def intake() -> dict[str, object]:
+    row: dict[str, object] = {
+        "action_authorized": False,
+        "adoption": None,
+        "authority": "unadjudicated_agent_proposal",
+        "content_sha256": "4" * 64,
+        "credit": False,
+        "domain_id": "living_mind",
+        "execution_authorized": False,
+        "hypothesis_ids": [],
+        "intake_id": "RSCH-1234567890abcdef1234",
+        "legacy_sources": [],
+        "priority": "P2",
+        "risks": ["Do not confuse a card with evidence."],
+        "source": {
+            "origin_id": "RSCH-1234567890abcdef1234",
+            "path": "program/research_backlog/RSCH-1234567890abcdef1234.json",
+            "sha256": "5" * 64,
+        },
+        "status": "queued_for_scoping",
+        "subdomain_id": "ideas",
+        "success_criteria": [],
+        "suggested_read_paths": [],
+        "suggested_write_paths": [],
+        "summary": "Preserve a useful research direction.",
+        "title": "Unsorted spark",
+        "work_kind": "architectural",
+    }
+    row["intake_projection_sha256"] = HA.sha256_json(row)
+    result: dict[str, object] = {
+        "action_authorized": False,
+        "count": 1,
+        "credit": False,
+        "execution_authorized": False,
+        "kind": "foundation_research_intake_snapshot",
+        "proposals": [row],
+        "schema_version": 1,
+    }
+    result["snapshot_sha256"] = HA.sha256_json(result)
+    return result
+
+
 def plan_rows() -> tuple[dict[str, object], dict[str, dict[str, object]]]:
     specs = {spec["work_id"]: spec for spec in (make_spec(1), make_spec(2), make_spec(3))}
     rows = [
@@ -138,6 +180,7 @@ class HermesAdapterTests(unittest.TestCase):
             specs=self.specs,
             packet=packet(),
             authority_record=authority(),
+            intake_record=intake(),
         )
 
     def test_snapshot_is_deterministic_and_projection_only(self) -> None:
@@ -148,6 +191,7 @@ class HermesAdapterTests(unittest.TestCase):
             specs=self.specs,
             packet=packet(),
             authority_record=authority(),
+            intake_record=intake(),
         )
         self.assertEqual(self.snapshot, second)
         self.assertFalse(self.snapshot["execution_authorized"])
@@ -156,6 +200,32 @@ class HermesAdapterTests(unittest.TestCase):
         self.assertEqual(cards[make_spec(1)["work_id"]]["external_state"], "ready")
         self.assertEqual(cards[make_spec(2)["work_id"]]["profile_hint"], "software-referee")
         self.assertEqual(cards[make_spec(3)["work_id"]]["external_state"], "done")
+        self.assertEqual(len(self.snapshot["intake_cards"]), 1)
+        intake_card = self.snapshot["intake_cards"][0]
+        self.assertEqual(intake_card["external_state"], "triage")
+        self.assertFalse(intake_card["action_authorized"])
+        self.assertFalse(intake_card["execution_authorized"])
+        self.assertFalse(intake_card["scientific_credit"])
+
+    def test_intake_cards_reconcile_but_cannot_be_prepared_for_launch(self) -> None:
+        intake_card = self.snapshot["intake_cards"][0]
+        reconciliation = HA.reconcile(self.snapshot, [])
+        projected = [
+            action for action in reconciliation["actions"]
+            if action.get("card", {}).get("card_key") == intake_card["card_key"]
+        ]
+        self.assertEqual(projected[0]["action"], "upsert_external_projection")
+        with self.assertRaisesRegex(HA.AdapterError, "one exact projected card"):
+            HA.prepare_launch(
+                repo_root=ROOT,
+                snapshot_record=self.snapshot,
+                work_id=make_spec(9)["work_id"],
+                provider="openai",
+                model="gpt-test",
+                profile=None,
+                min_free_gb=0.0,
+                execute_preflight=False,
+            )
 
     def test_dormant_grandfather_is_ready_but_live_claim_blocks(self) -> None:
         work_id = make_spec(1)["work_id"]
@@ -276,7 +346,7 @@ class HermesAdapterTests(unittest.TestCase):
                 "external_state": card["external_state"],
                 "projection_sha256": card["projection_sha256"],
             }
-            for card in self.snapshot["cards"]
+            for card in [*self.snapshot["cards"], *self.snapshot["intake_cards"]]
         ]
         self.assertEqual(HA.reconcile(self.snapshot, exact)["actions"], [])
         orphan = {
