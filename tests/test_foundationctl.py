@@ -1803,6 +1803,47 @@ class ProgramValidationTests(unittest.TestCase):
         ), self.assertRaisesRegex(CTL.ProgramError, "already has recorded attempt"):
             CTL.cmd_lm_run_preflight(args)
 
+    def test_v2_scheduler_projects_hundreds_of_disjoint_lanes_deterministically(self):
+        rows = [
+            {
+                "work_id": f"lmw2-{index:032x}",
+                "display_id": f"LMWORK_SCALE_{index:03d}",
+                "stage": "registered",
+                "next_action": "publish_candidate",
+                "next_role": "producer",
+                "dependencies": [],
+                "scope": {
+                    "read_paths": [f"science/scale/{index}"],
+                    "write_paths": [f"science/scale/{index}"],
+                },
+                "scheduling": {
+                    "priority": "P1",
+                    "concurrency_group": f"lane-{index}",
+                    "resource_class": f"resource-{index}",
+                    "conflicts_with": [],
+                },
+            }
+            for index in range(256)
+        ]
+        forward = CTL.build_v2_scheduler_plan(rows, max_active=256)
+        reverse = CTL.build_v2_scheduler_plan(list(reversed(rows)), max_active=256)
+        self.assertEqual(forward, reverse)
+        self.assertEqual(len(forward["launch_candidates"]), 256)
+        self.assertTrue(all(row["readiness"] == "ready" for row in forward["work"]))
+
+        overlapping = copy.deepcopy(rows)
+        for row in overlapping:
+            row["scope"] = {
+                "read_paths": ["science/shared"],
+                "write_paths": ["science/shared"],
+            }
+        serialized = CTL.build_v2_scheduler_plan(overlapping, max_active=256)
+        self.assertEqual(len(serialized["launch_candidates"]), 1)
+        self.assertEqual(
+            sum(row["readiness"] == "queued_capacity" for row in serialized["work"]),
+            255,
+        )
+
     def _living_mind_work_fixture(self):
         claims, claim_errors = CTL.load_records(CTL.CLAIMS_DIR)
         packets, packet_errors = CTL.load_records(CTL.PACKETS_DIR)

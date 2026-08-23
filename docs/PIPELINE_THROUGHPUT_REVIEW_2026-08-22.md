@@ -239,3 +239,33 @@ hot path. The existing full-replay suite remains mandatory at settlement.
 The governing principle is simple: locks guard shared truth; they do not guard
 the existence of other locks. Preserve the receipt, narrow the critical path,
 and let the workers move.
+
+## First throughput tranche implemented
+
+The first bounded implementation tranche landed the two changes that fit the
+existing command-router recovery authority without altering frozen scientific
+or scheduler semantics:
+
+- `session-start` now validates the clean committed policy, packet schema, and
+  selected packet/role closure. It no longer replays every historical claim,
+  packet, event, and Lean declaration merely to acquire local custody. Mutation
+  and canonical settlement retain their full validators.
+- `lm-run-preflight` performs one read-only launch audit before custody or run
+  creation: exact Work closure, actor/role assignment, command/cwd/executable,
+  environment identity, write authority and collisions, clean-main control,
+  disk headroom, active activity, and prior attempts. Its output explicitly
+  grants no dispatch or credit.
+- focused unit tests prove the custody hot path cannot fall back into global
+  replay, preflight refuses a recorded attempt, and the pure scheduler handles
+  256 disjoint lanes deterministically while serializing 256 overlapping lanes
+  to one launch.
+
+On the 2026-08-22 tree, the focused custody authority check took about 0.05
+seconds versus about 17.4 seconds for strict replay (roughly 350x faster).
+
+The production capacity raise was deliberately not smuggled through this
+tranche. `work_registry.json`, the scheduler/runtime, and their authority tests
+are activation-bound. The pure scheduler is already proven at 256 lanes, but
+raising the effective production ceiling from eight to 64 and then beyond 64
+requires one explicit authority-successor upgrade. This is now a finite,
+well-scoped follow-up rather than an excuse to keep the ordinary hot path slow.
