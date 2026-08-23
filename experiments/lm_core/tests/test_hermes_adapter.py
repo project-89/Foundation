@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -156,6 +157,36 @@ class HermesAdapterTests(unittest.TestCase):
         self.assertEqual(cards[make_spec(2)["work_id"]]["profile_hint"], "software-referee")
         self.assertEqual(cards[make_spec(3)["work_id"]]["external_state"], "done")
 
+    def test_dormant_grandfather_is_ready_but_live_claim_blocks(self) -> None:
+        work_id = make_spec(1)["work_id"]
+        modified = copy.deepcopy(self.plan)
+        row = modified["work"][0]
+        row["readiness"] = "forensic_required"
+        row["readiness_reasons"] = ["intersects_frozen_grandfather"]
+        row["grandfather_conflict_ids"] = ["LMWORK-OLD"]
+        dormant = HA.build_snapshot(
+            plan=modified,
+            specs=self.specs,
+            packet=packet(),
+            authority_record=authority(),
+            active_legacy_work_ids=set(),
+        )
+        card = next(card for card in dormant["cards"] if card["work_id"] == work_id)
+        self.assertEqual(card["external_state"], "ready")
+        self.assertTrue(card["foundation_state"]["dispatchable"])
+        self.assertTrue(card["foundation_state"]["operator_acknowledgement_required"])
+
+        held = HA.build_snapshot(
+            plan=modified,
+            specs=self.specs,
+            packet=packet(),
+            authority_record=authority(),
+            active_legacy_work_ids={"LMWORK-OLD"},
+        )
+        card = next(card for card in held["cards"] if card["work_id"] == work_id)
+        self.assertEqual(card["external_state"], "blocked")
+        self.assertFalse(card["foundation_state"]["dispatchable"])
+
     def test_exact_command_bundle_derives_identity_and_requires_preflight(self) -> None:
         with mock.patch.object(HA, "packet_record", return_value=packet()), mock.patch.object(
             HA, "active_work_specs", return_value=self.specs
@@ -269,6 +300,25 @@ class HermesAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(HA.AdapterError, "unique"):
             HA.reconcile(self.snapshot, [card, card])
 
+    def test_cached_snapshot_is_fast_authority_bound_and_self_verifying(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "snapshot.json"
+            path.write_text(HA.stable_json(self.snapshot), encoding="utf-8")
+            with mock.patch.object(HA, "authority", return_value=authority()):
+                self.assertEqual(HA.load_snapshot(path, ROOT), self.snapshot)
+
+                forged = copy.deepcopy(self.snapshot)
+                forged["cards"][0]["external_state"] = "done"
+                path.write_text(HA.stable_json(forged), encoding="utf-8")
+                with self.assertRaisesRegex(HA.AdapterError, "self-digest"):
+                    HA.load_snapshot(path, ROOT)
+
+                path.write_text(HA.stable_json(self.snapshot), encoding="utf-8")
+                moved = {**authority(), "commit": "d" * 40}
+                with mock.patch.object(HA, "authority", return_value=moved):
+                    with self.assertRaisesRegex(HA.AdapterError, "stale"):
+                        HA.load_snapshot(path, ROOT)
+
     def test_contract_schemas_accept_reference_outputs(self) -> None:
         snapshot_schema = json.loads(
             (ROOT / "experiments/lm_core/command_center/hermes_snapshot.schema.json").read_text()
@@ -297,6 +347,35 @@ class HermesAdapterTests(unittest.TestCase):
             (ROOT / "experiments/lm_core/command_center/hermes_reconciliation.schema.json").read_text()
         )
         self.assertEqual(WO.schema_errors(reconciliation, reconciliation_schema), [])
+        process_event = {
+            "attempt_id": "hermes-attempt-1",
+            "card_key": self.snapshot["cards"][0]["card_key"],
+            "event_id": "hermes-event-1",
+            "event_type": "heartbeat",
+            "execution_id": "provider-execution-1",
+            "exit_code": None,
+            "foundation_authority": {
+                "commit": self.snapshot["authority"]["commit"],
+                "tree": self.snapshot["authority"]["tree"],
+            },
+            "foundation_mutation_authorized": False,
+            "kind": "foundation_hermes_process_event",
+            "launch_bundle_sha256": "9" * 64,
+            "observed_at": "2026-08-22T00:00:00Z",
+            "pid": 42,
+            "process_status": "running",
+            "projection_only": True,
+            "projection_sha256": self.snapshot["cards"][0]["projection_sha256"],
+            "provider_receipt_sha256": None,
+            "schema_version": 1,
+            "scientific_credit": False,
+            "work_id": self.snapshot["cards"][0]["work_id"],
+            "work_spec_sha256": self.snapshot["cards"][0]["work_spec_sha256"],
+        }
+        process_schema = json.loads(
+            (ROOT / "experiments/lm_core/command_center/hermes_process_event.schema.json").read_text()
+        )
+        self.assertEqual(WO.schema_errors(process_event, process_schema), [])
 
     def test_snapshot_scales_to_256_cards_without_state_aliasing(self) -> None:
         specs = {f"lmw2-{index:032x}": make_spec(index) for index in range(256)}

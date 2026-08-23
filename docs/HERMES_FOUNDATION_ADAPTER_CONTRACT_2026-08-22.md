@@ -64,6 +64,7 @@ presentation state.
 
 ```bash
 ./foundation-hermes-adapter prepare \
+  --snapshot /private/tmp/foundation-snapshot.json \
   --work lmw2-0123456789abcdef0123456789abcdef \
   --provider openai \
   --model gpt-5 \
@@ -94,10 +95,17 @@ immediately before process creation. The launch bundle itself says
 `foundation_mutation_authorized_by_bundle=false`; it is a checked instruction,
 not a capability token.
 
+`--snapshot` reuses a prior projection without replaying the full scheduler.
+The adapter accepts it only when its stable-JSON self-digest, every card digest,
+clean branch, commit, and tree still match the live checkout. One poll can
+therefore feed many preparations cheaply; any canonical movement invalidates
+the cache and forces one fresh projection.
+
 ### Reconcile a board projection
 
 ```bash
 ./foundation-hermes-adapter reconcile \
+  --snapshot /private/tmp/foundation-snapshot.json \
   --cards /private/tmp/hermes-cards.json \
   --output /private/tmp/reconciliation.json
 ```
@@ -120,6 +128,7 @@ reset toward Foundation truth. Reconciliation always carries
 - [`hermes_launch_bundle.schema.json`](../experiments/lm_core/command_center/hermes_launch_bundle.schema.json)
 - [`hermes_external_cards.schema.json`](../experiments/lm_core/command_center/hermes_external_cards.schema.json)
 - [`hermes_reconciliation.schema.json`](../experiments/lm_core/command_center/hermes_reconciliation.schema.json)
+- [`hermes_process_event.schema.json`](../experiments/lm_core/command_center/hermes_process_event.schema.json)
 
 All records use Foundation stable JSON and SHA-256 content identities. No card
 or launch bundle may contain credentials, OAuth tokens, private nonce reveals,
@@ -134,11 +143,13 @@ transport adapter satisfying these tests:
 2. Store `projection_sha256` and never infer authority from column position.
 3. Run `reconcile` periodically and apply only its external actions.
 4. Allocate one isolated profile home and worktree per running worker.
-5. Call `prepare --preflight` just before dispatch.
+5. Call `prepare --snapshot ... --preflight` just before dispatch. Regenerate
+   once if the cached authority has moved.
 6. Launch the official provider harness using the bundle's injected identity;
    do not let the worker construct identity or argv.
 7. Record Hermes attempt ID, PID/session, heartbeat, exit, and delivery receipt
-   as process facts linked to the Foundation card key.
+   as process facts linked to the Foundation card key, conforming to
+   `hermes_process_event.schema.json`.
 8. On completion, refresh the Foundation snapshot. Never mark scientific PASS
    because a process exited zero.
 9. Reclaim a stale Hermes process only after checking Foundation session,
@@ -161,8 +172,8 @@ These are explicit, finite gaps—not reasons to delay the read-only Hermes pilo
   a checkpointed incremental projection is a later performance improvement.
 - The invocation-boundary lifecycle still needs an explicit distinction
   between pre-command custody failure and a consumed command attempt.
-- Hermes process receipts and heartbeats have schemas here only as future
-  transport facts; Foundation does not yet ingest them as authority.
+- Hermes process receipts and heartbeats are typed transport facts, but
+  Foundation deliberately does not ingest them as research authority.
 
 The adapter is ready for a read-only board and supervised dispatch pilot. The
 missing Hermes transport should be ordinary integration work, not an excuse to

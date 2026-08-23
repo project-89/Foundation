@@ -20,6 +20,8 @@ import sys
 from pathlib import Path
 from typing import Any, Mapping
 
+from experiments.lm_core.command_center import research_runtime
+
 
 SCHEMA_VERSION = 1
 WORK_ID_RE = re.compile(r"lmw2-[0-9a-f]{32}")
@@ -219,7 +221,7 @@ def active_work_specs(repo_root: Path) -> dict[str, dict[str, Any]]:
     return specs
 
 
-def external_state(stage: str, readiness: str) -> str:
+def external_state(stage: str, readiness: str, *, dispatchable: bool = False) -> str:
     if readiness == "active":
         return "running"
     if stage == "complete":
@@ -228,8 +230,10 @@ def external_state(stage: str, readiness: str) -> str:
         return "archived"
     if stage in {"blocked", "FORENSIC_REQUIRED"} or readiness.startswith("blocked"):
         return "blocked"
-    if readiness in {"ready", "forensic_required"}:
-        return "ready" if readiness == "ready" else "blocked"
+    if dispatchable or readiness == "ready":
+        return "ready"
+    if readiness == "forensic_required":
+        return "blocked"
     if readiness == "queued_capacity":
         return "todo"
     return "todo"
@@ -257,11 +261,13 @@ def build_snapshot(
     specs: Mapping[str, Mapping[str, Any]],
     packet: Mapping[str, Any],
     authority_record: Mapping[str, Any],
+    active_legacy_work_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     rows = plan.get("work")
     if not isinstance(rows, list):
         raise AdapterError("Foundation schedule lacks work rows")
     cards: list[dict[str, Any]] = []
+    live_legacy = active_legacy_work_ids or set()
     for row in rows:
         if not isinstance(row, dict):
             raise AdapterError("Foundation schedule contains a malformed row")
@@ -280,11 +286,22 @@ def build_snapshot(
         scheduling = spec.get("controls", {}).get("scheduling", {})
         stage = str(row.get("stage"))
         readiness = str(row.get("readiness"))
+        readiness_reasons = row.get("readiness_reasons", [])
+        legacy_conflicts = set(row.get("grandfather_conflict_ids", []))
+        dormant_grandfather_only = bool(
+            readiness_reasons == ["intersects_frozen_grandfather"]
+            and not row.get("active_conflict_ids")
+            and not row.get("incomplete_dependency_ids")
+            and not legacy_conflicts.intersection(live_legacy)
+        )
+        dispatchable = readiness == "ready" or dormant_grandfather_only
         card = {
             "authority_domain": "foundation",
             "card_key": f"{work_id}:{spec['object_sha256']}",
             "display_id": spec.get("display_id"),
-            "external_state": external_state(stage, readiness),
+            "external_state": external_state(
+                stage, readiness, dispatchable=dispatchable
+            ),
             "foundation_state": {
                 "blockers": sorted(
                     [
@@ -294,9 +311,11 @@ def build_snapshot(
                 ),
                 "next_action": row.get("next_action"),
                 "next_role": role,
+                "operator_acknowledgement_required": dormant_grandfather_only,
                 "readiness": readiness,
-                "readiness_reasons": row.get("readiness_reasons", []),
+                "readiness_reasons": readiness_reasons,
                 "stage": stage,
+                "dispatchable": dispatchable,
             },
             "generation": spec.get("generation"),
             "idempotency_key": f"{work_id}:{spec['object_sha256']}:{role or 'terminal'}",
@@ -342,7 +361,55 @@ def snapshot(repo_root: Path) -> dict[str, Any]:
         specs=active_work_specs(repo_root),
         packet=packet_record(repo_root),
         authority_record=authority_record,
+        active_legacy_work_ids=research_runtime.legacy_active_work_ids(
+            research_runtime.default_coord_home(repo_root)
+        ),
     )
+
+
+def load_snapshot(path: Path, repo_root: Path) -> dict[str, Any]:
+    """Load a cached projection only while its exact Foundation authority is live."""
+    value = read_json(path, stable=True)
+    if not isinstance(value, dict):
+        raise AdapterError("cached Hermes snapshot is not an object")
+    if value.get("kind") != "foundation_hermes_snapshot":
+        raise AdapterError("cached Hermes snapshot has the wrong kind")
+    if value.get("schema_version") != SCHEMA_VERSION:
+        raise AdapterError("cached Hermes snapshot has an unsupported schema version")
+    claimed_sha256 = value.get("snapshot_sha256")
+    unsigned = dict(value)
+    unsigned.pop("snapshot_sha256", None)
+    if not isinstance(claimed_sha256, str) or sha256_json(unsigned) != claimed_sha256:
+        raise AdapterError("cached Hermes snapshot self-digest is invalid")
+    current = authority(repo_root)
+    if not current["clean"]:
+        raise AdapterError("cached Hermes snapshot requires a clean Foundation checkout")
+    if value.get("authority") != current:
+        raise AdapterError("cached Hermes snapshot authority is stale")
+    cards = value.get("cards")
+    if not isinstance(cards, list):
+        raise AdapterError("cached Hermes snapshot cards are malformed")
+    keys: set[str] = set()
+    for card in cards:
+        if not isinstance(card, dict):
+            raise AdapterError("cached Hermes snapshot contains a malformed card")
+        key = card.get("card_key")
+        projection_sha256 = card.get("projection_sha256")
+        unsigned_card = dict(card)
+        unsigned_card.pop("projection_sha256", None)
+        if not isinstance(key, str) or not key or key in keys:
+            raise AdapterError("cached Hermes snapshot card keys are invalid")
+        if (
+            not isinstance(projection_sha256, str)
+            or sha256_json(unsigned_card) != projection_sha256
+        ):
+            raise AdapterError(f"cached Hermes card self-digest is invalid: {key}")
+        keys.add(key)
+    return value
+
+
+def resolve_snapshot(path: Path | None, repo_root: Path) -> dict[str, Any]:
+    return load_snapshot(path.resolve(), repo_root) if path is not None else snapshot(repo_root)
 
 
 def _agent_prompt(card: Mapping[str, Any], binding: Mapping[str, str]) -> str:
@@ -541,9 +608,19 @@ def build_parser() -> argparse.ArgumentParser:
     prepare.add_argument("--profile")
     prepare.add_argument("--min-free-gb", type=float, default=5.0)
     prepare.add_argument("--preflight", action="store_true")
+    prepare.add_argument(
+        "--snapshot",
+        type=Path,
+        help="reuse an exact clean-HEAD-bound snapshot instead of replaying the scheduler",
+    )
     prepare.add_argument("--output", type=Path)
     reconcile_cmd = sub.add_parser("reconcile", help="compare external cards to Foundation truth")
     reconcile_cmd.add_argument("--cards", type=Path, required=True)
+    reconcile_cmd.add_argument(
+        "--snapshot",
+        type=Path,
+        help="reuse an exact clean-HEAD-bound snapshot instead of replaying the scheduler",
+    )
     reconcile_cmd.add_argument("--output", type=Path)
     return parser
 
@@ -552,10 +629,11 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     repo_root = args.repo_root.resolve()
     try:
-        snap = snapshot(repo_root)
         if args.command == "snapshot":
+            snap = snapshot(repo_root)
             write_output(snap, args.output)
         elif args.command == "prepare":
+            snap = resolve_snapshot(args.snapshot, repo_root)
             bundle = prepare_launch(
                 repo_root=repo_root,
                 snapshot_record=snap,
@@ -568,6 +646,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             write_output(bundle, args.output)
         elif args.command == "reconcile":
+            snap = resolve_snapshot(args.snapshot, repo_root)
             value = read_json(args.cards.resolve())
             cards = value.get("cards") if isinstance(value, dict) else value
             if not isinstance(cards, list):

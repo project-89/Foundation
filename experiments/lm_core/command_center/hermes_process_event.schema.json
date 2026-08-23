@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundation.local/schema/hermes-process-event-v1",
+  "additionalProperties": false,
+  "properties": {
+    "attempt_id": { "minLength": 1, "type": "string" },
+    "card_key": { "minLength": 1, "type": "string" },
+    "event_id": { "minLength": 1, "type": "string" },
+    "event_type": {
+      "enum": ["claimed", "started", "heartbeat", "finished", "crashed", "stopped"]
+    },
+    "execution_id": { "type": ["string", "null"] },
+    "exit_code": { "type": ["integer", "null"] },
+    "foundation_authority": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": { "pattern": "^[0-9a-f]{40}$", "type": "string" },
+        "tree": { "pattern": "^[0-9a-f]{40}$", "type": "string" }
+      },
+      "required": ["commit", "tree"],
+      "type": "object"
+    },
+    "foundation_mutation_authorized": { "const": false },
+    "kind": { "const": "foundation_hermes_process_event" },
+    "launch_bundle_sha256": { "$ref": "#/$defs/sha256" },
+    "observed_at": { "minLength": 1, "type": "string" },
+    "pid": { "minimum": 1, "type": ["integer", "null"] },
+    "process_status": {
+      "enum": ["claimed", "running", "passed", "failed", "crashed", "stopped"]
+    },
+    "projection_only": { "const": true },
+    "projection_sha256": { "$ref": "#/$defs/sha256" },
+    "provider_receipt_sha256": {
+      "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }]
+    },
+    "schema_version": { "const": 1 },
+    "scientific_credit": { "const": false },
+    "work_id": { "pattern": "^lmw2-[0-9a-f]{32}$", "type": "string" },
+    "work_spec_sha256": { "$ref": "#/$defs/sha256" }
+  },
+  "required": [
+    "attempt_id", "card_key", "event_id", "event_type", "execution_id",
+    "exit_code", "foundation_authority", "foundation_mutation_authorized",
+    "kind", "launch_bundle_sha256", "observed_at", "pid",
+    "process_status", "projection_only", "projection_sha256",
+    "provider_receipt_sha256", "schema_version", "scientific_credit",
+    "work_id", "work_spec_sha256"
+  ],
+  "type": "object",
+  "$defs": {
+    "sha256": { "pattern": "^[0-9a-f]{64}$", "type": "string" }
+  }
+}
