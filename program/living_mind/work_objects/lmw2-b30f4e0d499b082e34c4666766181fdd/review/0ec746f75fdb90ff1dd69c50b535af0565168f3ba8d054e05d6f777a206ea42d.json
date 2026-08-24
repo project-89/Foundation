@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OBJECT_OR_EXTRA_PATH_SUBSTITUTION",
+      "description": "Bind exact dependency, authority-bound source, WorkSpec and Candidate self-digests, clean-parent topology, and sole in-scope receipt identity.",
+      "evidence_sha256": "f346258d27de55368dfd300cbd5a87b43a574a5be02d227761c5fabff82c2478",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ENVIRONMENT_RECEIPT_OR_LOG_SUBSTITUTION",
+      "description": "Bind exact registered Lake argv and environment to the focused/external receipts, preserved streams, matching Candidate seal, and clean handoff.",
+      "evidence_sha256": "f346258d27de55368dfd300cbd5a87b43a574a5be02d227761c5fabff82c2478",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FOCUSED_BUILD_TO_RUNTIME_QUALIFICATION",
+      "description": "Credit exactly the named formal module build and deny full-project, serializer, runtime atomicity, crash-recovery, or integration qualification.",
+      "evidence_sha256": "f346258d27de55368dfd300cbd5a87b43a574a5be02d227761c5fabff82c2478",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REFERENCE_MODEL_TO_LIVING_CAPABILITY_CREDIT",
+      "description": "Enforce the typed restart/answer-learning/consequence-owner rung-0 ceiling and deny organism intelligence, empirical, capability, safety, or higher-rung claims.",
+      "evidence_sha256": "f346258d27de55368dfd300cbd5a87b43a574a5be02d227761c5fabff82c2478",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "FORMAL_NURSERY_TRANSACTION_INVARIANTS_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260818T020007Z-codex-retention-builder-v1-4-849b849b"
+  },
+  "object_sha256": "0ec746f75fdb90ff1dd69c50b535af0565168f3ba8d054e05d6f777a206ea42d",
+  "object_type": "review",
+  "prepublication_commit": "fcc3d81e4a760a3ea5e3336eea6d601173eec3b4",
+  "prepublication_tree": "84f33aa2c4e0c2924eb2c171deb96c3dfbe8f611",
+  "punches": [],
+  "report": {
+    "bytes": 3843,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b30f4e0d499b082e34c4666766181fdd/FORMAL_NURSERY_TRANSACTION_INVARIANTS_SOFTWARE_REVIEW_2026-08-23.md",
+    "sha256": "f346258d27de55368dfd300cbd5a87b43a574a5be02d227761c5fabff82c2478"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "f346258d27de55368dfd300cbd5a87b43a574a5be02d227761c5fabff82c2478",
+    "role": "software_reviewer",
+    "session_id": "20260824T022722Z-fresh-lm-core-software-referee-dfce83e5"
+  },
+  "schema_version": 2,
+  "target_sha256": "662a63bb4e32153d74ef4f3125c79a884b8dab7c5c56344439a6b1d20e067479",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-b30f4e0d499b082e34c4666766181fdd",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e5d2b2b0cb5f4c55b901f6f55c2029cf6f6607750f9330482eb2894b970284ec"
+}
