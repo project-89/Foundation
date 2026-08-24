@@ -1,0 +1,71 @@
+{
+  "claim": {
+    "claim_id": "two-slot-ep-v4-policy-bound-router-adapter-source-only",
+    "max_rung": 0,
+    "statement": "Install exactly common.py and tests/test_v4_runner.py from donor commit 50fe2b15c6ddfb4f6259586a262f288c1826f7a0 / tree 52bcf82e67de42457a802d8d42cc6c86866c9746. The source replaces four direct work_objects.check_work calls, which bypassed the policy-bound activation recovery bridge and spent scientific successor 005 at readiness, with one cached subprocess adapter to the exact Git-bound foundationctl lm-work-object-check command. The focused mocked-router test binds argv, target object identity, PASS JSON custody, and cache behavior. This static engineering source patch runs no frozen seed, scientific RNG, model execution, lease, output, RunReceipt, publisher, result, envelope mint, scientific claim, or capability credit. The spent 005 boundary and its exact failure handoff remain immutable and no retry is authorized."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,os,pathlib,subprocess,sys\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();DONOR='50fe2b15c6ddfb4f6259586a262f288c1826f7a0';DT='52bcf82e67de42457a802d8d42cc6c86866c9746';ROWS=[('common.py', 65984, 'af6edcd7d804d9d923b86265b45fc8cd4608dd0e0b64d9635bc8b34785443e04', 67649, 'aeb9f0cc011404b66b0b705189aab6544ea2bb993cb2a65cb9fc146da0d344e9'), ('tests/test_v4_runner.py', 32598, '4daab069f0cae0c6572eef8929f69939f912b82a8812f4181e575a92f4bf3f52', 34029, '96fdaaa865194ab0cedc3db990dae22a089a35486a5430548d6dc83ac75a3402')]\nassert subprocess.check_output(['git','rev-parse',DONOR],text=True).strip()==DONOR\nassert subprocess.check_output(['git','rev-parse',DONOR+'^{tree}'],text=True).strip()==DT\nR=P('experiments/lm_core/two_slot_delay_covariance_v4'); staged=[]; published=[]\nfor n,oz,oh,nz,nh in ROWS:\n p=R/n;old=p.read_bytes();new=subprocess.check_output(['git','show',DONOR+':'+p.as_posix()]);assert (len(old),H(old))==(oz,oh) and (len(new),H(new))==(nz,nh);t=p.with_name(p.name+'.router-adapter.tmp');assert not t.exists();staged.append((p,t,old,new,nz,nh))\ntry:\n for p,t,old,new,nz,nh in staged:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(new);f.flush();os.fsync(f.fileno())\n for p,t,old,new,nz,nh in staged:os.replace(t,p);published.append((p,old))\n env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\n q=subprocess.run([sys.executable,'-I','-B','-m','unittest','discover','-s',str(R/'tests'),'-p','test_v4_runner.py','-k','governance_check_uses_policy_bound_foundationctl_router','-v'],text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0 and 'Ran 1 test' in q.stderr and q.stderr.rstrip().endswith('OK')\n expected=sorted(str((R/n).as_posix()) for n,_,_,_,_ in ROWS);changed=sorted(subprocess.check_output(['git','diff','--name-only'],text=True).splitlines());assert changed==expected,(changed,expected)\nexcept BaseException:\n for p,t,old,new,nz,nh in staged:\n  if t.exists():t.unlink()\n for p,old in reversed(published):\n  t=p.with_name(p.name+'.router-adapter-restore.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(old);f.flush();os.fsync(f.fileno())\n  os.replace(t,p)\n raise\nfor p,t,old,new,nz,nh in staged:assert (len(p.read_bytes()),H(p.read_bytes()))==(nz,nh) and not t.exists()\nprint('EP_V4_POLICY_BOUND_ROUTER_ADAPTER_OK: two exact files; one focused mocked-router unit test; no seed, science, lease, output, RunReceipt, envelope, or credit')"
+    ],
+    "command_id": "PROMOTE_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "f3797e169f584414ecbe3f08dc8889fec25afc1c3dbee928fd0cce59f7c8fd8b",
+      "work_id": "lmw2-0f698cbb57f89c589515943b0a29998e",
+      "work_spec_sha256": "4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "EP_V4_POLICY_BOUND_ROUTER_ADAPTER_50FE2B15_FOCUSED_STATIC_ONLY",
+  "question": "Can the EP V4 authorization layer replace its four direct Living Mind v2 checker calls with one cached adapter to the exact policy-bound foundationctl lm-work-object-check route, preserving all authority semantics while allowing the already-reviewed activation recovery bridge to validate current clean Git bytes, with one focused mocked-router unit test and no envelope, seed, lease, output, scientific execution, result, or credit?",
+  "question_key": "SOURCE:TWO_SLOT_EP_V4:POLICY_BOUND_FOUNDATIONCTL_AUTHORITY_ADAPTER:V1",
+  "read_paths": [
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+    "experiments/lm_core/command_center/work_objects.py",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+    "foundationctl",
+    "program/events/20260824T063313Z-LM-CORE-RIG-handoff-6c8c0c69f9af.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_objects/lmw2-0f698cbb57f89c589515943b0a29998e/decision/f3797e169f584414ecbe3f08dc8889fec25afc1c3dbee928fd0cce59f7c8fd8b.json",
+    "program/living_mind/work_objects/lmw2-0f698cbb57f89c589515943b0a29998e/work_spec/4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd.json",
+    "program/packets/LM-CORE-RIG.json",
+    "program/policy.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "two-slot-ep-v4-policy-bound-router-adapter-source",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+  ]
+}
