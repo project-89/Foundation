@@ -1,0 +1,49 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SCIENTIFIC_007_DENY_EFFECT_FALSELY_REJECTED",
+      "description": "Statically inspect whether the registered attestation payload accepts the lawful deny effect in the sealed scientific-007 blocked Decision without executing the command.",
+      "evidence_sha256": "289a3e6c455819fc3e6aeab7bb5c7689ace745d464c61fd2dba5dc596520a3d1",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_NONCIRCULAR_AUTH_SOURCE_ATTESTATION_003",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T092333Z-codex-retention-builder-v1-4-814b0e2f"
+  },
+  "object_sha256": "1c25cec3290618b5a7e661e221c5ae2b87cc6d79e3e75fe01de7a8c3d5193ea2",
+  "object_type": "review",
+  "prepublication_commit": "e693915caa35e00211b5a8570c2b67a87271ed12",
+  "prepublication_tree": "5d3199369d28f4126448a0c41a00262d92e4aa89",
+  "punches": [
+    {
+      "description": "The registered payload requires scientific-007 blocked Decision d008a0ac to have an empty credit_effects list, but that immutable Decision lawfully contains one deny effect; the command therefore fails deterministically and cannot attest the source surface.",
+      "evidence_sha256": "289a3e6c455819fc3e6aeab7bb5c7689ace745d464c61fd2dba5dc596520a3d1",
+      "punch_id": "SCIENTIFIC_007_DENY_EFFECT_FALSELY_REJECTED",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 3576,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8/EP_V4_SOURCE_ATTESTATION_003_SOFTWARE_REVIEW_FATAL_2026-08-24.md",
+    "sha256": "289a3e6c455819fc3e6aeab7bb5c7689ace745d464c61fd2dba5dc596520a3d1"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-ep-v4-source-attestation-003-software-referee",
+    "context_sha256": "289a3e6c455819fc3e6aeab7bb5c7689ace745d464c61fd2dba5dc596520a3d1",
+    "role": "software_reviewer",
+    "session_id": "20260824T093145Z-fresh-ep-v4-source-attestation-003-software-referee-31604562"
+  },
+  "schema_version": 2,
+  "target_sha256": "31604562b4c77e510682efb161811a5d0af2feef0e2e5bdb8d565bb6531bffd2",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-38edeebb227a64b7cf77e34e692b6ca8",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "14c544096da1fa929dc73a0311101e15c668219b257a2fe28bfa3bde7007b4ad"
+}
