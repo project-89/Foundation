@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_AND_LINEAGE_SUBSTITUTION",
+      "description": "Require the exact Work, WorkSpec, Candidate, closed producer tip/tree, authority commit/tree, and exact Candidate cardinality predicates from the hard-redacted bundle.",
+      "evidence_sha256": "b27466257c70fe1f9ff8b5037bd62dad8f3c2b2858471edee27f775a228e4526",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_008_NON_IDENTITY_DRIFT",
+      "description": "Require exact envelope file/self digests and the true predecessor non-identity-equality predicate.",
+      "evidence_sha256": "b27466257c70fe1f9ff8b5037bd62dad8f3c2b2858471edee27f775a228e4526",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_AUTHORITY_CARDINALITY_OR_SUBSTITUTION",
+      "description": "Require the true exact-three-source-authority predicate under unchanged non-identity envelope fields.",
+      "evidence_sha256": "b27466257c70fe1f9ff8b5037bd62dad8f3c2b2858471edee27f775a228e4526",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FRESH_COMMITMENT_REVEAL_OR_TRANSPLANT",
+      "description": "Accept only digest representation of the fresh commitment and refuse nonce reveal or nonce-derived basename access.",
+      "evidence_sha256": "b27466257c70fe1f9ff8b5037bd62dad8f3c2b2858471edee27f775a228e4526",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC008_SCAR_ERASURE_OR_RETRY_LAUNDERING",
+      "description": "Require the exact blocked-closure scar digest, true closure/prior-scar predicates, false credential preservation, and false retry authority.",
+      "evidence_sha256": "b27466257c70fe1f9ff8b5037bd62dad8f3c2b2858471edee27f775a228e4526",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OUTPUT_OR_AUTHORITY_WIDENING",
+      "description": "Require green digest-only receipt predicates while preserving zero retry, credit, execution, science, seed, nonce, lease, output, and result authority.",
+      "evidence_sha256": "b27466257c70fe1f9ff8b5037bd62dad8f3c2b2858471edee27f775a228e4526",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_009",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T125934Z-codex-retention-builder-v1-4-1eb31188"
+  },
+  "object_sha256": "8c0a465f1c48ef04ed83de0d117067b12b3c0da41e25eebc79601f99139cfe98",
+  "object_type": "review",
+  "prepublication_commit": "81996a5c467ed183ed1ac508fc9eedb48d084910",
+  "prepublication_tree": "60975e8a38de2a8606c1ba2a77fad8e9a80f64cf",
+  "punches": [],
+  "report": {
+    "bytes": 4044,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a56b15692adfc4a4c8ae1629dc6a4f9a/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_009_SOFTWARE_REVIEW_PASS_2026-08-24.md",
+    "sha256": "b27466257c70fe1f9ff8b5037bd62dad8f3c2b2858471edee27f775a228e4526"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "8429bf7f1b37ae5ee96c7356ce55f280b666b32f10b00df942428a5f44efe27e",
+    "role": "software_reviewer",
+    "session_id": "20260824T130713Z-fresh-lm-core-software-referee-e2649c8f"
+  },
+  "schema_version": 2,
+  "target_sha256": "e2649c8f40f53299dff741c0ef57c3ab5c777e23535c28f02ada8f235642609c",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-a56b15692adfc4a4c8ae1629dc6a4f9a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b21fe82e6f18d0802d9ff04120416898e95300c916e14d288c2f6a1f89b89928"
+}
