@@ -57,6 +57,65 @@ class V4RunnerSyntheticTests(unittest.TestCase):
             self.assertEqual(invoked.call_count, 1)
         common._ROUTER_WORK_CHECK_CACHE.clear()
 
+    def test_governance_check_discovers_engineering_decision_before_target(self) -> None:
+        work_id = "lmw2-" + "3" * 32
+        work_sha = "4" * 64
+        candidate_sha = "5" * 64
+        decision_sha = "6" * 64
+        authorization_relative = "experiments/lm_core/authorization/test-envelope.json"
+        authorization_raw = b"test-envelope\n"
+        candidate_path = (
+            common.ROOT
+            / "program/living_mind/work_objects"
+            / work_id
+            / "candidate"
+            / f"{candidate_sha}.json"
+        )
+        candidate = {
+            "content_inventory": [{
+                "bytes": len(authorization_raw),
+                "path": authorization_relative,
+                "sha256": common.sha256_bytes(authorization_raw),
+            }],
+            "object_sha256": candidate_sha,
+            "work_id": work_id,
+            "work_spec_sha256": work_sha,
+        }
+        work = {"object_sha256": work_sha, "work_id": work_id}
+        decision = {"object_sha256": decision_sha, "work_id": work_id}
+        checked = {
+            "object_sha256": None,
+            "projection": {"launch_context": {"decision_sha256": decision_sha}},
+            "verdict": "PASS",
+            "work_id": work_id,
+        }
+
+        def governed_object(_path, expected_type, _expected_sha):
+            return {"candidate": candidate, "work_spec": work, "decision": decision}[expected_type]
+
+        with (
+            mock.patch.object(common.Path, "glob", return_value=[candidate_path]),
+            mock.patch.object(common, "load_json", return_value=candidate),
+            mock.patch.object(common, "_validate_governance_object", side_effect=governed_object),
+            mock.patch.object(common, "_check_work_via_foundationctl", return_value=checked) as routed,
+            mock.patch.object(common, "_validate_engineering_authority_records") as validated,
+        ):
+            observed = common._discover_engineering_authority(
+                authorization_relative,
+                authorization_raw,
+                {"envelope_sha256": "7" * 64},
+            )
+        self.assertEqual(observed, (work, candidate, decision))
+        routed.assert_called_once_with(work_id)
+        validated.assert_called_once_with(
+            authorization_relative,
+            authorization_raw,
+            {"envelope_sha256": "7" * 64},
+            work,
+            candidate,
+            decision,
+        )
+
     def test_static_contract_and_all_hostile_mutants(self) -> None:
         receipt = common.validate_static_contract(hostile=True)
         self.assertEqual(receipt["manifest_rows"], 28824)

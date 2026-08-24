@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import ast,hashlib,os,pathlib,subprocess,sys\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();DONOR='af7d80dae521102029cc8a2abf583fb9dbb56db5';DT='fef24f16dd4ac2d5efea526f9638ac97a0a7ed57';ROWS=[('common.py', 67649, 'aeb9f0cc011404b66b0b705189aab6544ea2bb993cb2a65cb9fc146da0d344e9', 67624, 'c4196de84a4884c079e1bb838c9900cf8925976137440a858c6198c5aa784242'), ('tests/test_v4_runner.py', 34029, '96fdaaa865194ab0cedc3db990dae22a089a35486a5430548d6dc83ac75a3402', 36477, 'd4b40f5c3b837152146ad7646a1bd3511437fcc7e9e57a1966e1464abe418e9e')]\nassert subprocess.check_output(['git','rev-parse',DONOR],text=True).strip()==DONOR and subprocess.check_output(['git','rev-parse',DONOR+'^{tree}'],text=True).strip()==DT\nR=P('experiments/lm_core/two_slot_delay_covariance_v4'); staged=[]; published=[]\nfor n,oz,oh,nz,nh in ROWS:\n p=R/n;old=p.read_bytes();new=subprocess.check_output(['git','show',DONOR+':'+p.as_posix()]);assert (len(old),H(old))==(oz,oh) and (len(new),H(new))==(nz,nh);t=p.with_name(p.name+'.router-successor.tmp');assert not t.exists();staged.append((p,t,old,new,nz,nh))\ntry:\n for p,t,old,new,nz,nh in staged:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(new);f.flush();os.fsync(f.fileno())\n for p,t,old,new,nz,nh in staged:os.replace(t,p);published.append((p,old))\n tree=ast.parse((R/'common.py').read_text(),filename='common.py');f=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_discover_engineering_authority');calls=[n for n in ast.walk(f) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='_check_work_via_foundationctl'];assert len(calls)==1 and len(calls[0].args)==1 and calls[0].keywords==[]\n env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\n q=subprocess.run([sys.executable,'-I','-B','-m','unittest','discover','-s',str(R/'tests'),'-p','test_v4_runner.py','-k','governance_check','-v'],text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0 and 'Ran 2 tests' in q.stderr and q.stderr.rstrip().endswith('OK')\n expected=sorted(str((R/n).as_posix()) for n,_,_,_,_ in ROWS);changed=sorted(subprocess.check_output(['git','diff','--name-only'],text=True).splitlines());assert changed==expected,(changed,expected)\nexcept BaseException:\n for p,t,old,new,nz,nh in staged:\n  if t.exists():t.unlink()\n for p,old in reversed(published):\n  t=p.with_name(p.name+'.router-successor-restore.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(old);f.flush();os.fsync(f.fileno())\n  os.replace(t,p)\n raise\nfor p,t,old,new,nz,nh in staged:assert (len(p.read_bytes()),H(p.read_bytes()))==(nz,nh) and not t.exists()\nprint('EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SUCCESSOR_OK: exact caller ordering plus two focused mocked-router tests; no seed, science, lease, output, RunReceipt, envelope, or credit')"
+  ],
+  "authority_commit": "33e9d5c1782f12d952f4cf24aaf91ae9d22138d1",
+  "authority_tree": "4f582d54c641e013349cf980be2e06dbf5dcb804",
+  "command_id": "PROMOTE_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_SUCCESSOR",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "5f594efae1268080d2742041a9452452b9a93e257f761274c2b5f852e68961cc",
+    "role": "producer",
+    "session_id": "20260824T071853Z-codex-retention-builder-v1-4-19a31601"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 448,
+    "sha256": "b93b55bfda69c9b5ac2367d4729df6be8c1109bb06fdad03917cee81695946be"
+  },
+  "stdout": {
+    "bytes": 173,
+    "sha256": "f2333fd9571353c13309b68e9e79b5c4a013f3a5e09e9de6127755e42cb460bf"
+  },
+  "work_id": "lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+  "work_spec_sha256": "1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3"
+}
