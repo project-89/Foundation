@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DISPATCH_LAUNDERING",
+      "description": "Test whether a scheduler refusal before executor dispatch could be represented as scientific execution.",
+      "evidence_sha256": "89635b292d8a41f01c959270160f26416cd2c54ca0d6ed396d84896af10fcf27",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "ACKNOWLEDGEMENT_ERASURE",
+      "description": "Test whether the required explicit single-work dormant-grandfather acknowledgement was present on the spent invocation.",
+      "evidence_sha256": "89635b292d8a41f01c959270160f26416cd2c54ca0d6ed396d84896af10fcf27",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "GENERIC_CAPACITY_MISCLASSIFICATION",
+      "description": "Distinguish generic active-work pressure from the exact frozen-grandfather compatibility selection failure.",
+      "evidence_sha256": "89635b292d8a41f01c959270160f26416cd2c54ca0d6ed396d84896af10fcf27",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_EXECUTION_STATE",
+      "description": "Require lease, output, RNG, RunReceipt, execution-start, and execution-status effects all to remain absent.",
+      "evidence_sha256": "89635b292d8a41f01c959270160f26416cd2c54ca0d6ed396d84896af10fcf27",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETRY_LAUNDERING",
+      "description": "Require exactly one governed invocation and an explicit denial of retry authority.",
+      "evidence_sha256": "89635b292d8a41f01c959270160f26416cd2c54ca0d6ed396d84896af10fcf27",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROTECTED_TRANSCRIPT_DISCLOSURE",
+      "description": "Require every protected raw surface and protected-value emission predicate to remain absent.",
+      "evidence_sha256": "89635b292d8a41f01c959270160f26416cd2c54ca0d6ed396d84896af10fcf27",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_009",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T133240Z-codex-retention-builder-v1-4-1a23fa2f"
+  },
+  "object_sha256": "d95750fbb8b788df89965ae9724081dfc1114f251b444f2289893cf5c5a061b4",
+  "object_type": "review",
+  "prepublication_commit": "2778a55db59d7c690fe83c387dd5b196d43dc6f3",
+  "prepublication_tree": "c614d7c03949a77123cbf2eb9d3a2fb83a777ce5",
+  "punches": [
+    {
+      "description": "The sole governed invocation was deterministically refused before executor dispatch because the explicit single-work dormant-grandfather acknowledgement was absent; retry authority and every scientific execution effect are false.",
+      "evidence_sha256": "89635b292d8a41f01c959270160f26416cd2c54ca0d6ed396d84896af10fcf27",
+      "punch_id": "P0_DETERMINISTIC_PREDISPATCH_REFUSAL",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 3991,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e6b3786425268be64b74464e21141d5/EP_V4_SCIENTIFIC_009_SCHEDULER_REFUSAL_SOFTWARE_REVIEW_FATAL_2026-08-24.md",
+    "sha256": "d78e732540d7a9dc3fdb32438a74eb24f61bb0d16bf65cc89b384b601fc52fa3"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-ep-v4-009-fatal-software-referee",
+    "context_sha256": "d78e732540d7a9dc3fdb32438a74eb24f61bb0d16bf65cc89b384b601fc52fa3",
+    "role": "software_reviewer",
+    "session_id": "20260824T144639Z-fresh-ep-v4-009-fatal-software-referee-762fd838"
+  },
+  "schema_version": 2,
+  "target_sha256": "56e766e7a88c34adec374d5cf0a6c205d89377b03527e370fc79b68770ca39e6",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-9e6b3786425268be64b74464e21141d5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "171d647ebfa3f249cb19e22147ec6073dad472de0a61bdae3ff1d1488d575f1b"
+}
