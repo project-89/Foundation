@@ -57,7 +57,7 @@ class V4RunnerSyntheticTests(unittest.TestCase):
             self.assertEqual(invoked.call_count, 1)
         common._ROUTER_WORK_CHECK_CACHE.clear()
 
-    def test_engineering_authority_discovers_decision_before_targeted_check(self) -> None:
+    def test_governance_check_discovers_engineering_decision_before_target(self) -> None:
         work_id = "lmw2-" + "3" * 32
         work_sha = "4" * 64
         candidate_sha = "5" * 64
