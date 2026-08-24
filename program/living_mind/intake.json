@@ -439,6 +439,93 @@
         "Ground-truth labels, target symbols, enumerated plans, or post-outcome truth may leak the answer into abstraction, action, revision, or composition.",
         "Physical-carrier corruption must collapse grounded behavior or the substrate is decorative."
       ]
+    },
+    {
+      "action_authorized": false,
+      "atoms": [
+        {
+          "id": "LMINTAKE-0003-A01",
+          "kind": "formalization_proposal",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [
+              "Foundation.Rung0.attentionResidualJacobianWrite_eq_directedMatrixCoupling",
+              "Foundation.Rung0.channelMargin_preserves_residualSign",
+              "Foundation.Rung0.pairedTopOneSelector_invariant",
+              "Foundation.Rung0.selectionFlow_commutes_of_winnerMargins"
+            ],
+            "organ_ids": [],
+            "rung_ids": [],
+            "work_ids": []
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 3900,
+              "byte_start": 0,
+              "sha256": "869b30a01cc0b39c358e8d6c8ff13331d63cd9f68203c07062d4c5d75af8e109"
+            }
+          ],
+          "text": "Formalize query-dependent selection/flow commutation: stable native/path winners plus explicit serial and bypass perturbation enclosures imply residual-sign stability when total flow error is smaller than the absolute reference residual; optionally derive the scalar flow radius from attention, value-transport, residual-Jacobian, and state error receipts."
+        },
+        {
+          "id": "LMINTAKE-0003-A02",
+          "kind": "negative_scope",
+          "mapping_suggestions": {
+            "claim_ids": [],
+            "formal_declarations": [],
+            "organ_ids": [],
+            "rung_ids": [],
+            "work_ids": []
+          },
+          "relations": {
+            "contradicts": [],
+            "duplicate_of": []
+          },
+          "source_spans": [
+            {
+              "byte_end": 3900,
+              "byte_start": 0,
+              "sha256": "869b30a01cc0b39c358e8d6c8ff13331d63cd9f68203c07062d4c5d75af8e109"
+            }
+          ],
+          "text": "Do not infer from this intake that R29 passed, that measured compression proxies satisfy the formal error bounds, that the residual certificate proves useful retrieval, or that a transformer exactly integrates a continuous Lohe equation."
+        }
+      ],
+      "authority": "user_supplied_unadjudicated",
+      "credit": false,
+      "execution_authorized": false,
+      "id": "LMINTAKE-0003",
+      "recorded_at": "2026-08-24T19:46:21.059146Z",
+      "recorded_by": {
+        "actor": "codex-sol",
+        "claim_id": "20260824T194426Z-LMWORK-0010-75bdca73",
+        "execution_id": "fold-flow-intake-20260824",
+        "session": "20260824T194249Z-codex-sol-d573bcd4",
+        "work_id": "LMWORK-0010"
+      },
+      "source": {
+        "bytes": 3900,
+        "commit": "d26492dc47c8a33badb11c5dff2c06fdb482519d",
+        "git_blob_oid": "c0b0e2a72d123ce4f30b3f9ee0b38c5f19736843",
+        "path": "experiments/lm_core/intake/QUERY_DEPENDENT_FLOW_AUTHORIZER_FORMALIZATION_PROPOSAL_2026-08-22.md",
+        "provenance_label": "user_supplied",
+        "repository": "FOUNDATION",
+        "sha256": "869b30a01cc0b39c358e8d6c8ff13331d63cd9f68203c07062d4c5d75af8e109",
+        "tree": "0199c0010b761f661855899be3a4bdf5fd9bccc6"
+      },
+      "status": "queued_for_human_scoping",
+      "summary": "Preserve a program-lead-authorized request for a query-dependent two-lock selection/flow authorizer theorem bundle motivated by R29, without granting formal, empirical, execution, or promotion credit.",
+      "supplied_answer_risks": [
+        "A candidate-independent bypass factor is presented as if it could change retrieval ordering.",
+        "An empirical proxy is identified with a formal current or Jacobian norm without a receipt-bound bridge.",
+        "R29 data are reused to choose R30 thresholds after the fact.",
+        "Stable candidate selection is conflated with stable query-dependent residual dynamics.",
+        "The attention residual Jacobian structural bridge is inflated into exact continuous-time Lohe integration."
+      ]
     }
   ],
   "schema_version": 1
