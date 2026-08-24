@@ -1,0 +1,199 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "cc1068d752205b9992c66e010c1ba781ff28a3881d101ddcbaa5fe01ef1077b3",
+    "role": "author",
+    "session_id": "20260824T105850Z-codex-retention-sensitivity-v12-author-1495f0f2"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2",
+      "max_rung": 0,
+      "statement": "A credit-false static engineering envelope for at most one later governed V4 scientific WorkSpec; this envelope alone authorizes no execution or scientific seed use."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "two-slot-ep-v4-engineering-authority-envelope-008",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "2905b6e4d2320662fafb0b2794933da30ce93e68d37e8f60e4dee1864f33aaab",
+      "work_id": "lmw2-38edeebb227a64b7cf77e34e692b6ca8",
+      "work_spec_sha256": "7ff6c7c86974b4f28b3d3866c20fc0863f1697088b7c951ef8657f972b221619"
+    },
+    {
+      "decision_sha256": "a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592",
+      "work_id": "lmw2-932e54ed8357e50f44547afe454726fc",
+      "work_spec_sha256": "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac"
+    },
+    {
+      "decision_sha256": "0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de",
+      "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+      "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_008",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import base64,sys,zlib;exec(compile(zlib.decompress(base64.b85decode(''.join(sys.argv[1:]))),'ep_v4_envelope008.py','exec'))",
+        "c-qZd+j8Q_mVK|U@I2WS<96%nGF9ORV}T6EN*Y;6q)v1=bOT+1V}U`MIsZOu3ygts)#;hj9Wf6C2z1HZm$ld0nIy$x{<1vty)wF1E@Q8Z^TfYQ%lYhbUS2M|WpiAv{Kd;Wh|2P^tjbU3?e2%G-|&7Ftiy}X-yUvrukb_f%>TN(%~ctDl6rmNf4+*NO_)rha)}ccUX{<iu)O`R^Jue(UXmi3Ez4i?;yIYVM87WA^XD?3FQ3CG_bPn%>b)f1EQp?8m0zRTG?_)XW;T8HR?B$)k}Rv|X!aWA^F?$;<39g-b{?(g)82hQ@f<b7YZg?!>)u28x8D67eP0BHokxW|3G}Yu-Q&0We&$Q8eiY5ICAKW9(;AHhvuky_?pR>I*;)7LY1ADI1$$zr=EThVUDIB4an93l<c`L5Z*8P}X=u}>k>0Jm8GH4UUU{F;^X?LN*3aGXA|K0a&aIxv5_)D&G^CE;ra{eXmhsw-xzx{GttSlhem=0K8&_+`yv}o8Pb*fNxuFHJ;TW<}Fnn)j+?rN~mKTQOro1o&R}1rAvVNQA!XLLw*Aa7nX2zkOzxsKr_ViB0EO)|Z`TP9$w!y2gl|Z*EZ+l(+C~cNwiM<BJ=rw!@UonT$m(7W*+a(|86E3wRKJG8Lqo%IilGuIg$sBb%)@ZcyonbOa?vjCaw;4FbhFf<Mw^-`xT*P;>q4(B29jQ$3=7w&j-03FViepxERHGhYoTH6l@rtLNwITInX4$Em!e$y*jd%OfT=VFmod-p}bRAU)s#fXSt<;zM`J-&gzSydLy(Nq#GxznbO7jVeF6P)>amk*9>F||Han7aX<jq%)v$onx5l02Dd10ok7^;S4CvMtP23nX6ER4yzgO7R`zp-KUsAgJ#S2yEnPhgrMF!D<sV@?^yKT-{y!Iy5#i(&G3H{XpN@iC6qE^O#K_9}cZUVU98yH@T~O9-XbB#<_*VYijJ&L)nUdATv>8v6x9OmX26^YI-KF{iGhrzW0Lrgc<SnE606W2Q|NjB(8nONP^jKMaM}nQCZl*mJ5H<b#@Tj5@%$+wnjf;dj0nSaHgnZp`YbV5Gz9J+}UoILRa3PQ$Ue@FjJ^$F|_<t;!oOwy~P1HTlGMI&b+zIU_O0&Ww~|DO0%BP6x0zvpOP^M#8|cVe6oR4^sF*g>MrB=euMJ9WSjT4YWLFRv$0qpT*$E!<_k3=C$-G&hFoQ(G$2ds*JRsAjWe;f<K%g{4taatDmrfuiauO7*0nq;3IBzWTtZgK9Yb5siC<sVqS5rk?iUtg%xhXtakh-kGTpRb>)tGtKcDPa@KW*8^lOGa5$ceu@naEYADPKWLGn4SDRw2-NJR;Y@iPn4xbn`Y)aUr1#4V`{KzUM^+cEaAsGVylXEuI?V9psEVdSYkqcw-W<P$OA~vkNz<3e&EH<=EHnh$LzEFW57(d5Yhw4B#fVXbJtuO{Itq0DqMtlKhF=D+}8TC*aSa&khSZ3V+HREsIyYNHz13zeHf}AXvW7IsI)~xP`1~8Bni2Iu39djy%HF97B|Hy8^Qbuz`ydaiTplxngLkSq0xYlqp(DB>TpFEGETY3)F7}V4Pb8$Af&mM~kidO@9$x}0?7-1HdSZXLP@SoLf)Gk&uxMX3TDF^P~iA)<+$nlMlqBcl|NO)uvoi!^)xIPnm(=C2Zp7!;wL=Ar#%WaHfy0zWEi>t6fFt!(%)6O;`Fe%UJ_s3#`no+*vcyqkOJ>wX7DmAqu1^!5V<gl@J(+qJn6dCFP@-StDyIKt2WHq;p3O<w={4~(om@oK*<t9!1Y2<U*tnMjBidc5|!864;>b72ip=-RTrVH-apt)~Ydbc*T-RpjDqc!GIxlZ_h=02ltzdOq8haYhts`>lz&Ds_0pS$84@8Da%==}_w1-Ly#{U>hIsa@0{w;=puh<9+Fq9-6<WkkKeot}(rL`=|k(;E32bEmUL?Ujutw(R&IrjwxP%7}wGACn(V_}#7=tfP3;y7{BksouxPa@R2@KH}MP+&lnI{-13l*j=;RV#ATzH#6I^yRFVB>*{v*27c^GkJg>?X!X{Q#iB;dD-XC@?V?VNB@wZg7w(t|W4Zqt%8f6pfd(7h|LojDUP<-6CjikzmIfPxutP`fseuPI!*6kleA<8)6g&-)Z+-9{;#3)7cQ$aq$?AsN$lzvGV|$0!-;Y&|kykZrwYBSgA31fiY;x*e+~(Aic$8C*W8{?8#LF6ETt7N)<;#oQPekc}&n3XX1@dy?KG6Kz{vNBe4#jhMeB3!X?wuSPC&$B+<I%}6KRFIgj;ANb+3~S;GCu2MeAdbMtdsFsC*!kD#%G<3&pH{ObuvEdWPIt#_|lW{r6=P{jji9i0^ZxLZQk@#)Pe=o3D?O>(pZFdTiw<0k(DduE5u1fzfr74dcF)Dp~?T@Q#%C?W!`wWbWuA3X*5ON5${WT`th}N92PeCOFQrB?rV?$-|yQ?UuHs2Z>`*?HaLx$<NFz64RuV--TSt~?%P|eo|y}`z<s+R_|Vb<Pf7<>8(cH5kMG?@{ZQ#$4D}f2=GVZ|sbAboQActvgP%IB6`oo39$4y8P0{nhbBt*q+4M{i^H?3^Nr4&)4Qe76l;b$Q?~8teI|}NGIl~-gs4o~h>gb;T9@Xd=`2Ok_;Fhvo<M~vVnmW|e%|+1EWV?!v>v{@KU2|tW-SWO{${n@|oxJuM&aE725H58E)CHP%O4k50<E<@4@S?>ld;xpgxE}th2-jh2%;C{t;Mp6DgO%LLm%WE@LG}yB!)Ykxf)73b{e3vD?&w|={7Qs>o4J!u*WLrh<*?W%>=?TXPBBr~u&<go_4}B6t>7#8r~le}Xahq`_{St4fCs9?N4CB?<jAwb^F(lz{tmm^R2yD;dWhdc!u`YN0PBFWh#`)cK|R5Fn;hJEwT(@1Cp-twMLdnBh%?E35@Clv_&>!TagAd?26Dc{d<3%d+r7ZGr--",
+        "i#^F5vCz(^WfFNk9ubN(3qF=bqz_a5BX*Yk{j;8$yg`$`lW?L7Sc{)UHp`$aId9OT^ndWtw$WBd!;Pl%on2Xb#3%#f4SK4+8d_3iMWh92Ytqgtv!i-`WVF8t;funjbayPNAtJ{7$Oa}GZgLD9NKPLLf}h*8RS%zL!-iMt{u@%+>q!;cchN&BGQv;|+zRt+b75VrFx7<i7k2&s;PFZjrr9d;paLd@AF&btCPq1>7yR~O+!KB2nY@YV+tTzrSU#XC-nr95l6U1kr*A{WMjJuroQV2*5X0TsNcYulapw^5dl9Q%gqMY4bH%ms&Tt)aP&_|Sm#xy8kXAM4=7#Yke(P#IV~iIWzok>NT^QJW=jOK3?OHJkb&&@h@!eW4Arrc{f-`wV%YcQO0k!Ps-yOl>&qF;4e^3v7aXg{`_-(<ghcr-@6Pc1+xeIP$s~>(dAv=Sje`5wox#;tv|*fb$iq=#Sg#SZ?s4iATE5NR;X^<%ir*C7kf{*7tp?EsxPg4>|P&4l#8dk*_3mLU<QQZ|C;v#}u3{?Q9Ottq|AEv;CR9gq~UfUstZ)T0UkWVgQ^Fm>MMUa45jO_u0YN%sFB$cDtkrnw%lK9M-=)0(OL3y(W<EKC<ik+>ZPVEv!IEE4&^F(D?ATA;PE1K<iWk@O_?kvjH?U_4~LLKzlRj(mU{fusO$AGt17PM{8d6GdCTA2ZKi+@+KMhLRv0wB@xxctv>~$Ha<FMjrq^FJ+2@34=DG?lC7Y2fM@RJm8kUrP9EO#Xui;NIq49Fxa5|dFnuJs1@tS;uW)m2nJMv9H*IGI@j~bTRvXag;H7mRdX@U0h6+8qVbq%{%p4r|#19|#kbv>u<vnbem&Emh2WS#p2ku-0->5c!d7BIH4>8hUDRLdyNSgLY)8(;C`Q~6uur1SV@Mv)AqMN(v9kkpO{25uO4cAP9{;r3_qt$_h_qrc*)HHlgK24cU+<JuEKg=IsTLI1j4RVST(C@f2w6Qd#o+)$>^pG^H20HZ!5GT;kJPnYW)7sF7;Pl`+nxTTjRSb&Lfc6Jo;2qcLTy?FE#1C{6>i8>aMF!2Z2pav<t6b9KT9{+3B2+uL0QG))>Ok*p5Qi!BnQ9c&BY~>W$;Q1yt+1~durYqy)b6`pZ~PHb{c2*cy9Ayf{)W?i-fPARd>CA$n|c^muLEqc+bZ~5?m6Kcxc}<nzR1xk)WL_6b{$bZ>Qq~d>8`(mdeS97W=GsiV&ZnLq<^6CAIxJv7d^x&?30p4?*e-}qU%5prQMWzT1-QplFuyzc5s2)JrTMVez4&uj+}$ehfQ3>{lE%i=zUysh%pTxop`$*xvz^*djfog>wyWpj&oNV)jZ8MMx9BBTi}9Oz<<zl`2E0dA$W!djZNJ4WR0QX5;CX`sPCgdYpc**vg=SUk5fECgB#TV*gtS^-}FvJEN*y;mouasMP3eNm&Q+;JRK>9&f?=byNQ8;sn=~0CreLb*07LE4r-dkQO|}F(_j}w4Ri;v0Jf}q66Pr(FH#zdn+BqR7t@9cD_8-XLw=ZvtHl|key+qT_YHgApS|{_&4SC>Q7$(eR<b9E>loNJ0l#<+x4QnvJuhIL>o9S*UIM)6*3bceu#fuglecGsvp0P*#H2Eo`YOdF#g|bZoD04*mWT^dzk(qi!6_eheH`lhyldXwxh*k#Xp5*nhd3|o`#pHQ<H`P9aDbNZFY$igzx!i7vcr1oj=Q3Vd<I8a`oLoF$P#v;8cBUY(u(WG{)gPE>DQ31$SaB+cihJP8|-_-cGT#fTtj$X*b?}sJeHQ=b!KB<XMLz`TC4B@*ef5eyHFj#wX<WLz+T<ij#nRjk8@?a#Q5Lz@Znf$!XUnjwP4$~IqpApTXV#c6dm@dB(`uH{s6rrw%#=L!oB}r^i#%1T6B5Ht?_$x*ta><!(%A~*BUkBJQ_!JR9~SvoBH?qo!@5r-e`u{X|&&-8^eCkcTL~;(b@Kmp%V}K#-nAJ4k`C$r0*IV6~Xeoew#S|opT?|<Jj-WgMi{t+G}>q!9MbTbPxwr^Sv=^xWaKw?@?V$STRD)>;aqZB$iTr+V)^soe8LKwX1h(TEiPy47?@=7Yp-&PU{4?4)w>drr_zoTd5nP4j#qY4x`_ETl(XmdbEIxu#bznZKU7=s2e;DQ(z!4*ARf2sIAZdQb#$C#ck~fU>h!;a!i-H>A?0WYI1=4p=P8pa1(q{qiWDwQ=fG}Yaqa2oP*CXt^?1qh{IqGR#*(0etoYpEWQ~$?PC57^Y8Z<OEH4jWQ&H2pYT6$SjA04{N4rU=%DuGsexJp9)nuh0sqAqbnpg;D~1IQsAZ^CWIw#Dp*o-*F>xD-L({N?dc-H|zA`ZTWgmCNW*OGK<$&sl1)n%Wh5DZOyha@n7;!Mi&6x)NO?9U*KJw8Ab+n(Mc8aui2j6TOzN(>~*Zl$<5L~^B+6X>hch(GZ;?@Y9wp-8|KAy8-1vohQCCvoXFw}1s^|qUSw}x@F4sW6kP*0?_I;rXFhSw4I(=wUXLa45SlhPU@t*69PyQy-z7E9o7aL_wi`-BZU0xxJC(M=lr)0(0~T++-ximzjCBBDOidTE{`-cipf4-mWBkb3jrEr><LECW9>o<8uA%+`pL6OIM_qYdFJ=zE>GK|ci_-asSN;FRF~9bteux*D$#ziV12qICe8KXI-",
+        "Bt?j1UK6aBc4mbobZ5N|0dLKXSa6@8q>gD|9_;ifv+g`bB*QjUvK0^e|q;c$epMRSS=eOsVXCLl|d5MDgEJ*UiTPE|_uhHW9Re3H0@1^|pZQskYAly8ctAIA>%wK+`A5XW!{D_8wYO0`?p#6|JpbheId*EkM!~i_B;mRrGe<mSaYoytRmK@<iq%nmCEnRUyssY!Gkm|H;B~u`=Afdu|0E&bZM0)mWKu>zGy!vCPF3c3NS#^t{3_wOYjsVXiz#IpB<$zKmmq>5R%@L9rQE*PnLk>&uJU}*ANJfKVOHI038K9waK+F4i2pJNd!m0!L<QOtZKEO1!;cKKZEo;)Y8>B{@VQ!cwi<v~S0Q1vGib1YhZIqEALVdfX#U;5=*zw@URDfE^A4#SU;SOaBa)ITB))Q#!38ae9Y*B&417%0L&@u(2p|nkn$(!#FsKP-",
+        "By>^}N<D{WV5@c3W?rjCW5t`P%48R-r_dX(u`@RJGPQ`z+6pK>MKr<M%9Cz)XRvv7Z!$DcP6{zSjb*b;x_zl#M3BF{ikm;cJ8*xWpcQjM|2k60STi*LIL)oDg1i`dHkVn!&Gd2cF60h$nNEB+N0WNXxVu;TH;(97HOVavKbyG;Yn(W!mS)Hel{|A!&r*t|cS%mQ|cJ0|$P~1tF5`AHDFf(3{eNQbza{|BAq29_sx%V>pv9WdUXgdrFCGyaX5yvv5Bjntj0BNTT;BQEGl}iNmJ(PLK2xqt^xJTRzv<&Y$eB<gPl{vK4$IZCZN6y*@TT6bnHK5<f6!@hCWNzuEWUomQ>|&y(@gBB?fiJ?CWVdX-x)1rJk>w9I#Q^3CjCnfnSuq54;LVbyp~VGJAx7K23iyxkg0_!2RAS*v_!n~r#V}B2Q5LOCaEpFUTL(C8R{@Q{JM0qtg+6PxKE$q`uc)nb6q9sKau|<h3c4q;n%XkJqm)zpp_~KPNG9t&&`H=gZ6jXooEJl24*c588@51c#P=EDEVqc>b!3pJquf3!cZI!fq{3mzvhLP{W*LONwZWF#af;Hue9yk~-yg0IoVL$cpnLEK=uym@me(Cox*YRR7;S-|C1%i4<ai1?opWk)BkxG+8`OfR`!Vc+5^5;S0oD3L^<fBK;8^bxMJNoSCr)QWc0!$y4GmNfIggsP;VJR}G>utP#n6H2x)~b|wbBew&<>~@D0s7Nt8=)`V=L1oT3(<fvkzNaZ><o@pQfcoV}k@0KR8FiwIbeWYX;<RU;4p4-?w>C?v2e4TAbVZ^>I6k=H5+csbByq$f#wh!4K(ZgF1?OHLZXPp!+7MF17qJP+3rD3p7z0%Cub*-(hS9Ei)h&2{ZX|-FyJ{|GbXu+63;x9fzk93^Jr6?x^a9wmpGA2+f#**`Tg#P{azk0sq}8h88BY1%z8e+UkNlqB=K%1SdW*1brMyU;>BZ6CqEi*5ux}E&L1r9oHMVPs>CLf5rsf<opk>`>;Oq6ugJ9D9yot?lz#d3UXEfnFaPDx9c!7AQ^ZXeAgcQNa7h5#it3G7{^RQT&Gje@c=ce8yn5Gyb<a`P{Fp~Hzw*FaGtgtIurwtV_GJlF2u0ix@ostceQbUB>PY1zuh7ej*q1F$2{R(k_%1yRo^Ye9^uA*`K8HU<GU@$KgJbm$s(skM)g<+ACpF?2X_+cUG5f;TCl4Dyn$WUh|kI`Y)IO6j(8AxVS)qFwL2bALv~P$^H@?+eWN%LXwE-w8BA$g4mdBK=Rj`i;J$=$MMvQU#jKknJ|&}B!Wa>sSW_#PNoLM;PTO))Ru74b)P@7R$M4KKmZR_Wv5}y(ZEJzrNiD0ar#D-EVW;6vM%ZQa)ZVw?-1~OyC+*xvtVjFp7MPEN8Dnli)h>y{?Y2}L`I~UQFB{Z$m))6N_Vn%6x@PHCw^y{3?9%ehX*;d3g<zKdi)EOd)ZT6xY}$g&whh{j{?^7jmb<k55`4`-JU9BGHY~`*^bR<HSO%wSTH+cwfCgXG#Bt0<MmDXE)J<4wg7=T`n*lx-)a0K(+D-u;qD~D-YD<vJBuyc8b8vm!hw{eiz?a?JuxLvkr@TgO#@M9}Vs8Yz>KC-74e=q9U1^Eey+3WIz}J!u-q7D|)4$mq<;&@^)Jbase3h1ZfR~Wr7G$xORfs9%0&tVsAXd}*5mDn1hj<|tXp1y$CB}V=hBwuLNUagn0O+bweZ1A+XYIW=ZlN|D9=R_fZmLJ;9Vd1iYWao@k7GtlNjcOJVo$_%8};~kKWu$ehy~yzI0R||I4reWVCQZ@T**km*{Ovj(Kgd|>RMS%e5%o(Rt%g3ch^xjk+Y22Vm0E)IgN!jwV{zKjFv}fX#siXLXUOJz1Df(9{9iG$1<-DmYW*RN%g^?r5>GlUJo%&OGVW3f<mdooOCp}3UU0DThmvQwj0>}w%y5pvk)g^vHfI@%>GDh<2%+Hi~X*d+tzTjnLq`%NBPm#Lt(r1Q2DM6K9)>i3+XmCr!gY$YvB5p@1C~xq+vz*hg^g|GPP+3X?aXrscGvAx5A=X+Dxg<#j62$D(bpSOOUAHROiT#GPVCG9-F_u9Jh>`ZAJ~ZmbSJV6Yj}oO=F`a>4Wyk;dLK#i=x+T9R-E}e>rqOPu}KCM}VrQEv0K}n(`D{!b0xUAv7fNx`1W^A3@Cow)C?mmvr!Ms^bMew&8C38Z8+|4<_Qg`Fm0QG57ob(89%-$F#+(OZ<M-Y=OmdX{#P|{iLxYu%2)G5Qptv@SyE>Bl5+rS0Z@hyY1Lh=w%5$u8HHj)Hk7aB)Eq`F+%lw?OG=E0JK~Rjiy1n9{c{o`_o^xcKp6Fbi%l)WYih>Vjyp~NC11OE$ToCY4{#-+iasQIC%c($XC9Dnz~))e%;Pj`GCu9Ijx8K1Rj%t&t%>VH5BvNEe#^p!0l(?MS8y8#n}cpgV@2`YUs5Tnp|hd=OJZtOv|p|Y|tdgOf3Tjp|0rP)zE*uaS!g8{|FuPAO{fpsH<W3z#b{_`8MJM`D7V#!+EIPj&U0GR3SbB|10pL0zE}7=`|~Q`xfcHSdOl#XXeu1Y7j@LX;PEd5+~kO({_$Q^A{Et4|e?VekT0w{GZ>blNl_d@Gtz6pU{#5S-tThx%DOR{YVTwU;T2U$k$3M64i<DC6Xpe7$`S^_(k+RMNqF5|K`gVf6@xnFTr2baFr$#?@OqJ%8e&|5x%rMH4x+*34@SDzZG2vp%{L-j%2mvN7s{y>Rn@0s-U)R=+BbT_4z+Pl~s8~|FFDDW@YrUybvzS<;#Wn`SYj!0A8Z}_OG$*H=50l@Bi;u=i59FpUc?0J^!M%!YG`45pQl33ATzRFotjwD!y>-2a*~JH-UV89Yxo2=-v3<#Ba%pC<Rh55hU?iKL3PU-",
+        "Cmf#9vbBH)l1}s&wjOx%8Sq6ypoJ}_HcnyKi}T&o_*%c!n4_Yd4`MMX8QRm+9c(YE?TVoJSk%Y?%#j^w0x<)ema}XU(RsSrGKrQC9|`)zpq{;%c#I5IOFWaTi<T~LVJa?LYOFwF7WAK5I6;ccuR}F<A%R~3(MuL35(|R2_AoerLT%COkOUw2j#8xvWhO7(LK+z=IHacWwE%W3)aapex7+nbU{b-;Xlu>-V6dCT;as?{Sau*_~L!4lkj$4Ug6Z)1-`$;=fSgM4%j3A@8<Kp*}1c}A3Njw$4g;;EeM}6TYBypzMq86#gp*zeC?lqKJ&`6$=Au%8bK8`^Zhotn&hi8#>43JvYG`K_$tYx+5F-&-3nj7M2p-DqGk-3$AJs3yanzbUXX|2hL?G9b`X(QyNJB{S;U_u+y6HQ^P-r~KApXK`6{}lV7zLac=2%vEu+m61N^qV?CKepC84*Bo(~h~?YfKRrWj!md$TDb2SE=PU%dZm`YMQ{AbXy#mW$Q$;_v6vWO;sho|nInDN20&<(Fa}CX*xzn}hi>j$XFkN1GsDh0!nN5^?Ljgy+9s(%`m{a8)kyWSL_`C5?9H=(l0KjpHp~KVM$#e!4vU1%uyRd@$&j)oef3B6^udzfg!bqe{wO$iU@t{(|FcVe%zZ1L;PY_-f#J;f)&Hge_kdg-G#&NlTI<;o4Ji>O<#FJO7=myj;D^C{6z3R`|Cb?u*e)5KUULpj@}U2!VI4Twe!X6iAbsiJ&S<>*iWfgz(1?U%;EoizX(*Rk0{9{_7mpUardXujjwrJw4&d;3Wz%l&@VcFC!do&G<|hjkDgYdcKb&^6T^V-|y#N_c?zUXun^cH|X=-NpF~h698k&5}#p<{iDkui72$AO%$wf{_cl=HZFb6qG|^jWdsEAV50K&0u#8zTs~9%*aXpHdDez4JIzO6H~{RsENF6ghol6bpU#rW$B6m$=-br{(U@I)-lJxNm~RP9P)Xo*(SY9P0|0yb=0_lg3o(F0`1(o*?~i-&k}~@AKlq;VJp"
+      ],
+      "command_id": "MINT_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_008_EXACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "4def7f4940bb65ab94f578be50e4597208144796d39240e98c69241c973c2819",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "240be054e7d8bf83ce9805756154d4b228b933c2",
+  "prepublication_tree": "6f1dd8d7408479b96c57a8d9327b2f3e63dd7589",
+  "question": {
+    "protocol_evidence_id": "EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_008_EXACT_CLAIM_G1_SCIENCE007_SCARS",
+    "question_key": "AUTHORITY:TWO_SLOT_EP_V4:ENGINEERING_ENVELOPE:008:EXACT_CLAIM_SOURCE_G1:SCIENTIFIC007_NONCE_SCAR",
+    "statement": "Can fresh credit-false envelope 008 replace the scientifically unusable 007 authority with the exact-claim four-path generation-1 source Decision, bind scientific007 nonce exposure and every source-attestation recovery scar, refresh the private nonce commitment, and retain the frozen no-execution/no-science ceiling?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/ep_v4_scars",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/consumed-lease.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/empty-chunk-index.jsonl",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/execution-start.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-run-scar.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-runtime-receipt.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-runtime-state.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-stderr.txt",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-stdout.txt",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/first-seed-blob.bin",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/handoff-event.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c8e3b08326737a8adf42902343ebc457/EP_V4_SCIENTIFIC_004_CONTRACT_REVIEW_2026-08-22.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c8e3b08326737a8adf42902343ebc457/EP_V4_SCIENTIFIC_004_PREREGISTRATION_REVIEW_2026-08-22.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c8e3b08326737a8adf42902343ebc457/EP_V4_SCIENTIFIC_004_SOFTWARE_REVIEW_2026-08-22.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c8e3b08326737a8adf42902343ebc457/RUN_EP_V4_SCIENTIFIC_EXACT.operational.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-cc1068d752205b9992c66e010c1ba781",
+      "experiments/lm_core/research_manifests/lmw2-0f698cbb57f89c589515943b0a29998e.json",
+      "experiments/lm_core/research_manifests/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19.json",
+      "experiments/lm_core/research_manifests/lmw2-b9854f5957c8725a375a84917d0582fc.json",
+      "experiments/lm_core/research_manifests/lmw2-c8e3b08326737a8adf42902343ebc457.json",
+      "experiments/lm_core/research_manifests/lmw2-cc1068d752205b9992c66e010c1ba781.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+      "program/events/20260822T200747Z-LM-CORE-RIG-handoff-df1e2ab08a82.json",
+      "program/events/20260822T221121Z-LM-CORE-RIG-handoff-5ce56d6cf11a.json",
+      "program/events/20260822T222859Z-LM-CORE-RIG-handoff-165b36003fab.json",
+      "program/events/20260822T222904Z-LM-CORE-RIG-handoff-21fe4a08ab39.json",
+      "program/events/20260822T224225Z-LM-CORE-RIG-handoff-cfd19ee16c1e.json",
+      "program/events/20260824T063313Z-LM-CORE-RIG-handoff-6c8c0c69f9af.json",
+      "program/living_mind/work_objects/lmw2-0f698cbb57f89c589515943b0a29998e/candidate/07536b2102a91112d31a7da5f0b44ae72c1c186f0426438b8d7ee65887834eae.json",
+      "program/living_mind/work_objects/lmw2-0f698cbb57f89c589515943b0a29998e/decision/f3797e169f584414ecbe3f08dc8889fec25afc1c3dbee928fd0cce59f7c8fd8b.json",
+      "program/living_mind/work_objects/lmw2-0f698cbb57f89c589515943b0a29998e/review/8f213781af08d469e120b4d90bf2faf30bc8f8cd5986d368825076d4c83c53f0.json",
+      "program/living_mind/work_objects/lmw2-0f698cbb57f89c589515943b0a29998e/work_spec/4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/candidate/7ca51c8afbfdc98d39dddc14df7c7141f5ceb653003b0324a091c7a1f9425759.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/04917362bd895a5f4a861058f152d325428e3c0b976508c6a9a93c6263b33a08.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/bee4a5150fecffa42e8b832c9e544180ef826c13b2a0584448c9247be99c4469.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/e34db8bc0923fcbe2395e548008208b4ae03e55e5dfb3946b30f9e45ba4252da.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/work_spec/ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f.json",
+      "program/living_mind/work_objects/lmw2-38edeebb227a64b7cf77e34e692b6ca8",
+      "program/living_mind/work_objects/lmw2-6e8c3e024b249a487d8f9b55d1002bce",
+      "program/living_mind/work_objects/lmw2-932e54ed8357e50f44547afe454726fc/decision/a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592.json",
+      "program/living_mind/work_objects/lmw2-932e54ed8357e50f44547afe454726fc/work_spec/db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac.json",
+      "program/living_mind/work_objects/lmw2-af9efdc4bf952e9948cf1195df07fc06/candidate/9b05d4b6dea10c30f4e63c5e882e81e50b3be59eb78ab79d4e5f8f75dbb8bfd9.json",
+      "program/living_mind/work_objects/lmw2-af9efdc4bf952e9948cf1195df07fc06/decision/6dacc02c775db6bcf340deae83320a3ae34cf2a70900398bc8a5369a5295afd9.json",
+      "program/living_mind/work_objects/lmw2-af9efdc4bf952e9948cf1195df07fc06/review/4f2013f10293af2aed30ae0fc327700c69d5223bc71e612c16fe500efcfe1840.json",
+      "program/living_mind/work_objects/lmw2-af9efdc4bf952e9948cf1195df07fc06/work_spec/eee958f1d66744b64e16191f105796beccbb507aff6b8398408e73a0f47ef5e4.json",
+      "program/living_mind/work_objects/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7",
+      "program/living_mind/work_objects/lmw2-b9854f5957c8725a375a84917d0582fc/candidate/2f10b886207bf6225b2700ec8337ccc91a94ec3ffc04ce2789a13dfc1534d9ab.json",
+      "program/living_mind/work_objects/lmw2-b9854f5957c8725a375a84917d0582fc/decision/4732a2816ccbfbd8df6a54b88f0addb3c9cd1cfc1560e9324919c88067fd0e06.json",
+      "program/living_mind/work_objects/lmw2-b9854f5957c8725a375a84917d0582fc/review/29c18598b62d5c455c1e0f21cac81e86c1acc530c7c14937c20047caa19d4061.json",
+      "program/living_mind/work_objects/lmw2-b9854f5957c8725a375a84917d0582fc/work_spec/ecbc51bc4c06f3d810ffa629a848340f4dee6d317bdc95bd789d121ebe705635.json",
+      "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/decision/0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de.json",
+      "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/work_spec/c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e.json",
+      "program/living_mind/work_objects/lmw2-c8e3b08326737a8adf42902343ebc457/candidate/28fe6bd10f415412bc253bc3127b80b35a07c4b9c1d9568afa01a6248c72c87f.json",
+      "program/living_mind/work_objects/lmw2-c8e3b08326737a8adf42902343ebc457/review/31610ae6eb31cdcb90021c9396fb098fb32c37e01c1d437707bb7b69a4fe768d.json",
+      "program/living_mind/work_objects/lmw2-c8e3b08326737a8adf42902343ebc457/review/3d54b49e2d6d46f3a70f99e114b35e3e4fe3bfb33c197014fcb36881f5bf0925.json",
+      "program/living_mind/work_objects/lmw2-c8e3b08326737a8adf42902343ebc457/review/89b6dbbe31b5c8aa9473fc3d617d9721c7236e3e5fa9a0af6f696e52de2ad1be.json",
+      "program/living_mind/work_objects/lmw2-c8e3b08326737a8adf42902343ebc457/work_spec/b8d0bb0bd41b1e95fa3b1c7943b7b0048635b09899305484eb691fdee6e4a0de.json",
+      "program/living_mind/work_objects/lmw2-d2daec704898979e695bce5db8d4f4f1/decision/c06aad6ad8829665c601c9e3fd68e0ee29afa486aa632b5d2b7f8caab80a567d.json",
+      "program/living_mind/work_objects/lmw2-d2daec704898979e695bce5db8d4f4f1/review/e67c1debc374ac049013d6272e24f3882e99c8a81a9b5c50f33931a7d00e1b36.json",
+      "program/living_mind/work_objects/lmw2-e2c4e2d48f3b68df9fface0dece0982f/candidate/e9930f1838efcb77ff9b854ca738d96396cbba58e3357977188facf4b14aec48.json",
+      "program/living_mind/work_objects/lmw2-e2c4e2d48f3b68df9fface0dece0982f/decision/8399763b77dbd51cbf3cc1e690b2fdbadb80a41c0b4d621ff78e085cccf78aff.json",
+      "program/living_mind/work_objects/lmw2-e2c4e2d48f3b68df9fface0dece0982f/review/ea43fdf7b375ce059715b9bad695c78418b87301b8b5cad803ecea3142e1cfbd.json",
+      "program/living_mind/work_objects/lmw2-e2c4e2d48f3b68df9fface0dece0982f/work_spec/1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/policy.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/ep_v4_scars/envelope_008_successor/scar.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-cc1068d752205b9992c66e010c1ba781",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+    ]
+  },
+  "work_id": "lmw2-cc1068d752205b9992c66e010c1ba781"
+}
