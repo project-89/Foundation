@@ -1,0 +1,49 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "UNTRACKED_SCAR_OMITTED_FROM_DIFF_INVENTORY",
+      "description": "Audit the exact failed Candidate for both required postimages and determine whether the line-11 inventory census can observe the newly created untracked scientific-005 scar.",
+      "evidence_sha256": "a3a7d86e3c0167ae883da168897f9cf96b17ad876e94c9719949fb126c89b6db",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_006",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T075240Z-codex-retention-builder-v1-4-68606ba7"
+  },
+  "object_sha256": "4f2013f10293af2aed30ae0fc327700c69d5223bc71e612c16fe500efcfe1840",
+  "object_type": "review",
+  "prepublication_commit": "9ab769806f8650cda24a71c4764138efdd8fa12c",
+  "prepublication_tree": "74c031fe27152eaf78ad1d7a55ba66aaa3ec0139",
+  "punches": [
+    {
+      "description": "The line-11 inventory assertion uses git diff --name-only, which omits the newly untracked required scar; rollback restored the prior envelope and removed the scar, leaving neither envelope-006 nor scar authority in the Candidate.",
+      "evidence_sha256": "a3a7d86e3c0167ae883da168897f9cf96b17ad876e94c9719949fb126c89b6db",
+      "punch_id": "UNTRACKED_SCAR_OMITTED_FROM_DIFF_INVENTORY",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 2390,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-af9efdc4bf952e9948cf1195df07fc06/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_006_SOFTWARE_REVIEW_FATAL_2026-08-24.md",
+    "sha256": "a3a7d86e3c0167ae883da168897f9cf96b17ad876e94c9719949fb126c89b6db"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "a3a7d86e3c0167ae883da168897f9cf96b17ad876e94c9719949fb126c89b6db",
+    "role": "software_reviewer",
+    "session_id": "20260824T075928Z-fresh-lm-core-software-referee-9b05d4b6"
+  },
+  "schema_version": 2,
+  "target_sha256": "9b05d4b6dea10c30f4e63c5e882e81e50b3be59eb78ab79d4e5f8f75dbb8bfd9",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-af9efdc4bf952e9948cf1195df07fc06",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "eee958f1d66744b64e16191f105796beccbb507aff6b8398408e73a0f47ef5e4"
+}
