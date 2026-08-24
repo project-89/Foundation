@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "MODIFIED_UNTRACKED_CENSUS",
+      "description": "Require the immutable encoded producer source to census both modified and untracked files and to bind exactly the scar and envelope postimages.",
+      "evidence_sha256": "55634adcd609fa945fc3ee7931d694ed76ca4b41eb66ebaf328644075973ed60",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_LINEAGE_AND_THREE_PATH_SUBSTITUTION",
+      "description": "Bind the exact WorkSpec, Candidate, clean parent, Candidate commit/tree, green receipt, and exact three-path content inventory.",
+      "evidence_sha256": "55634adcd609fa945fc3ee7931d694ed76ca4b41eb66ebaf328644075973ed60",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_CLAIM_SOURCE_AUTHORITY_OR_FOUR_PATH_DRIFT",
+      "description": "Require the COMPLETE generation-1 Decision's exact frozen authorization-source claim and all four required write paths, plus unchanged runner and formal dependencies.",
+      "evidence_sha256": "55634adcd609fa945fc3ee7931d694ed76ca4b41eb66ebaf328644075973ed60",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_FILE_OR_SELF_DIGEST_SUBSTITUTION",
+      "description": "Reproduce the envelope file digest, canonical self-digest, frozen bindings, identity, and negative authority booleans from sealed bytes.",
+      "evidence_sha256": "55634adcd609fa945fc3ee7931d694ed76ca4b41eb66ebaf328644075973ed60",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCAR_ERASURE_RETRY_LAUNDERING_OR_POISON_ANCESTRY",
+      "description": "Require the exact successor scar, burned and retry-forbidden scientific boundary, source recovery chain, earlier scars, and non-ancestry of both quarantined poison tips.",
+      "evidence_sha256": "55634adcd609fa945fc3ee7931d694ed76ca4b41eb66ebaf328644075973ed60",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIVATE_NONCE_ACCESS_OR_CREDIT_WIDENING",
+      "description": "Audit only the public commitment shape and frozen credit-false ceiling without accessing a reveal, execution path, seed, lease, output, RNG, or result.",
+      "evidence_sha256": "55634adcd609fa945fc3ee7931d694ed76ca4b41eb66ebaf328644075973ed60",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_008",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T110933Z-codex-retention-builder-v1-4-12832bbd"
+  },
+  "object_sha256": "6354acc83e103265a86b4e00c3df30e520bb5fcdee4303c8cdd48c69d116382a",
+  "object_type": "review",
+  "prepublication_commit": "5f820d1be1a8bdbc302bf9d2cc21b402e7469e16",
+  "prepublication_tree": "f6984ba1a5d0cda1e9eb47e1a01b23291cb3e85e",
+  "punches": [],
+  "report": {
+    "bytes": 5472,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-cc1068d752205b9992c66e010c1ba781/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_008_RECOVERY_SOFTWARE_REVIEW_PASS_2026-08-24.md",
+    "sha256": "55634adcd609fa945fc3ee7931d694ed76ca4b41eb66ebaf328644075973ed60"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-ep-v4-envelope008-recovery-software-referee",
+    "context_sha256": "55634adcd609fa945fc3ee7931d694ed76ca4b41eb66ebaf328644075973ed60",
+    "role": "software_reviewer",
+    "session_id": "20260824T112736Z-fresh-ep-v4-envelope008-recovery-software-referee-855c4d87"
+  },
+  "schema_version": 2,
+  "target_sha256": "855c4d870195bff1c9264720b35fe08fcdbd860dfac070e31858414b97a7309d",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-cc1068d752205b9992c66e010c1ba781",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4def7f4940bb65ab94f578be50e4597208144796d39240e98c69241c973c2819"
+}
