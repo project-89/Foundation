@@ -1,0 +1,35 @@
+{
+  "credit": false,
+  "envelope_008": {
+    "candidate_sha256": "855c4d870195bff1c9264720b35fe08fcdbd860dfac070e31858414b97a7309d",
+    "decision_sha256": "c5a9ae318081b3aadea46d31f3bccf232ce0d1ce42db176decf6fe5a4d385e14",
+    "reason": "its launch commitment was burned by the scientific008 preregistration-review transcript exposure",
+    "review_sha256": "6354acc83e103265a86b4e00c3df30e520bb5fcdee4303c8cdd48c69d116382a",
+    "scientific_use": false,
+    "work_id": "lmw2-cc1068d752205b9992c66e010c1ba781",
+    "work_spec_sha256": "4def7f4940bb65ab94f578be50e4597208144796d39240e98c69241c973c2819"
+  },
+  "execution_authorized": false,
+  "preserved_prior_scar_sha256_by_path": {
+    "experiments/lm_core/reconciliation/ep_v4_scars/envelope_008_successor/scar.json": "2ffa7d4d48a27079a5c03828c131b9e6cd1d76e359be6ff5a664b50598a256e6",
+    "experiments/lm_core/reconciliation/ep_v4_scars/scientific_008_transcript_exposure/scar.json": "28f9dd13738c8e62cab2923931480b52c4d46ba6c55a9beeb20c9c5bf5e6a6b0"
+  },
+  "schema": "ep-v4-envelope-009-successor-scar-v1",
+  "scientific_008": {
+    "candidate_sha256": "ef3f5715696b380745bcd8fd54fa03777aca49b87c8e3531ff718ee9af4888cd",
+    "credential_burned": true,
+    "decision_sha256": "41ec41e6ce70d52b2c95d571c6e9395292e649cfd0aac33e3724343b0d86320a",
+    "exposure_scar_sha256": "28f9dd13738c8e62cab2923931480b52c4d46ba6c55a9beeb20c9c5bf5e6a6b0",
+    "lease_created": false,
+    "output_created": false,
+    "protected_value_preserved": false,
+    "retry_authorized": false,
+    "review_sha256": "200d900d33c91aeb28c7cf9d58cc57804eb8bb586cb250983d008c54e0cde14d",
+    "run_receipt_created": false,
+    "scientific_execution_started": false,
+    "scientific_rng_instantiated": false,
+    "work_id": "lmw2-59b7a775235d89b50cbcb3b716b3ef79",
+    "work_spec_sha256": "fe5b71334c6dc00cfb24ec269e19348c73d208cf5a2003e2b7367b506d940770"
+  },
+  "scientific_seed_use_authorized": false
+}
