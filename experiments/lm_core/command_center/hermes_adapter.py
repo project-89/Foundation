@@ -20,7 +20,11 @@ import sys
 from pathlib import Path
 from typing import Any, Mapping
 
-from experiments.lm_core.command_center import research_intake, research_runtime
+from experiments.lm_core.command_center import (
+    research_executor,
+    research_intake,
+    research_runtime,
+)
 
 
 SCHEMA_VERSION = 1
@@ -322,12 +326,16 @@ def build_snapshot(
     authority_record: Mapping[str, Any],
     active_legacy_work_ids: set[str] | None = None,
     intake_record: Mapping[str, Any] | None = None,
+    operational_states: Mapping[str, Mapping[str, Any]] | None = None,
+    executed_command_ids_by_work: Mapping[str, list[str]] | None = None,
 ) -> dict[str, Any]:
     rows = plan.get("work")
     if not isinstance(rows, list):
         raise AdapterError("Foundation schedule lacks work rows")
     cards: list[dict[str, Any]] = []
     live_legacy = active_legacy_work_ids or set()
+    work_states = operational_states or {}
+    executed_commands = executed_command_ids_by_work or {}
     for row in rows:
         if not isinstance(row, dict):
             raise AdapterError("Foundation schedule contains a malformed row")
@@ -355,25 +363,54 @@ def build_snapshot(
             and not legacy_conflicts.intersection(live_legacy)
         )
         dispatchable = readiness == "ready" or dormant_grandfather_only
+        operational = work_states.get(work_id)
+        operational_state = (
+            operational.get("state") if isinstance(operational, Mapping) else None
+        )
+        command_ids = sorted(set(executed_commands.get(work_id, [])))
+        recovery_required = bool(
+            operational_state != "withdrawn"
+            and command_ids
+            and role in EXACT_COMMAND_ROLES
+            and stage not in TERMINAL_STAGES
+        )
+        runtime_blockers: list[str] = []
+        if operational_state == "withdrawn":
+            dispatchable = False
+            runtime_blockers.append("operationally_withdrawn")
+        elif recovery_required:
+            dispatchable = False
+            runtime_blockers.append("command_already_executed")
+        projected_external_state = external_state(
+            stage, readiness, dispatchable=dispatchable
+        )
+        if operational_state == "withdrawn":
+            projected_external_state = "archived"
+        elif recovery_required:
+            projected_external_state = "blocked"
         card = {
             "authority_domain": "foundation",
             "card_key": f"{work_id}:{spec['object_sha256']}",
             "display_id": spec.get("display_id"),
-            "external_state": external_state(
-                stage, readiness, dispatchable=dispatchable
-            ),
+            "external_state": projected_external_state,
             "foundation_state": {
                 "blockers": sorted(
                     [
                         *row.get("incomplete_dependency_ids", []),
                         *row.get("active_conflict_ids", []),
+                        *runtime_blockers,
                     ]
                 ),
+                "executed_command_ids": command_ids,
                 "next_action": row.get("next_action"),
                 "next_role": role,
-                "operator_acknowledgement_required": dormant_grandfather_only,
+                "operational_state": operational_state,
+                "operator_acknowledgement_required": bool(
+                    dormant_grandfather_only and dispatchable
+                ),
                 "readiness": readiness,
                 "readiness_reasons": readiness_reasons,
+                "recovery_required": recovery_required,
                 "stage": stage,
                 "dispatchable": dispatchable,
             },
@@ -420,15 +457,27 @@ def snapshot(repo_root: Path) -> dict[str, Any]:
     if not authority_record["clean"]:
         raise AdapterError("Hermes snapshot requires a clean Foundation checkout")
     plan = run_json(["./foundationctl", "lm-schedule", "--json"], repo_root, timeout=900)
+    coord_home = research_runtime.default_coord_home(repo_root)
+    operational_states = {
+        row["work_id"]: row
+        for row in research_runtime.all_latest_states(coord_home)
+        if isinstance(row.get("work_id"), str)
+    }
+    executed_command_ids_by_work: dict[str, list[str]] = {}
+    for row in research_executor.execution_status(coord_home):
+        work_id = row.get("work_id")
+        command_id = row.get("command_id")
+        if isinstance(work_id, str) and isinstance(command_id, str) and command_id:
+            executed_command_ids_by_work.setdefault(work_id, []).append(command_id)
     return build_snapshot(
         plan=plan,
         specs=active_work_specs(repo_root),
         packet=packet_record(repo_root),
         authority_record=authority_record,
-        active_legacy_work_ids=research_runtime.legacy_active_work_ids(
-            research_runtime.default_coord_home(repo_root)
-        ),
+        active_legacy_work_ids=research_runtime.legacy_active_work_ids(coord_home),
         intake_record=research_intake.snapshot(repo_root),
+        operational_states=operational_states,
+        executed_command_ids_by_work=executed_command_ids_by_work,
     )
 
 

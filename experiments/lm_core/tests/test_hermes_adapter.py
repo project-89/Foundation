@@ -257,6 +257,52 @@ class HermesAdapterTests(unittest.TestCase):
         self.assertEqual(card["external_state"], "blocked")
         self.assertFalse(card["foundation_state"]["dispatchable"])
 
+    def test_runtime_withdrawal_archives_even_when_pure_schedule_is_ready(self) -> None:
+        work_id = make_spec(1)["work_id"]
+        snap = HA.build_snapshot(
+            plan=self.plan,
+            specs=self.specs,
+            packet=packet(),
+            authority_record=authority(),
+            operational_states={work_id: {"state": "withdrawn", "work_id": work_id}},
+        )
+        card = next(card for card in snap["cards"] if card["work_id"] == work_id)
+        self.assertEqual(card["external_state"], "archived")
+        self.assertFalse(card["foundation_state"]["dispatchable"])
+        self.assertEqual(card["foundation_state"]["operational_state"], "withdrawn")
+        self.assertFalse(card["foundation_state"]["recovery_required"])
+        self.assertIn("operationally_withdrawn", card["foundation_state"]["blockers"])
+
+    def test_consumed_exact_command_requires_recovery_instead_of_redispatch(self) -> None:
+        work_id = make_spec(1)["work_id"]
+        snap = HA.build_snapshot(
+            plan=self.plan,
+            specs=self.specs,
+            packet=packet(),
+            authority_record=authority(),
+            executed_command_ids_by_work={work_id: ["BUILD_EXACT"]},
+        )
+        card = next(card for card in snap["cards"] if card["work_id"] == work_id)
+        self.assertEqual(card["external_state"], "blocked")
+        self.assertFalse(card["foundation_state"]["dispatchable"])
+        self.assertTrue(card["foundation_state"]["recovery_required"])
+        self.assertEqual(card["foundation_state"]["executed_command_ids"], ["BUILD_EXACT"])
+        self.assertIn("command_already_executed", card["foundation_state"]["blockers"])
+
+    def test_prior_producer_attempt_does_not_block_the_next_review_role(self) -> None:
+        work_id = make_spec(2)["work_id"]
+        snap = HA.build_snapshot(
+            plan=self.plan,
+            specs=self.specs,
+            packet=packet(),
+            authority_record=authority(),
+            executed_command_ids_by_work={work_id: ["BUILD_EXACT"]},
+        )
+        card = next(card for card in snap["cards"] if card["work_id"] == work_id)
+        self.assertEqual(card["external_state"], "ready")
+        self.assertTrue(card["foundation_state"]["dispatchable"])
+        self.assertFalse(card["foundation_state"]["recovery_required"])
+
     def test_exact_command_bundle_derives_identity_and_requires_preflight(self) -> None:
         with mock.patch.object(HA, "packet_record", return_value=packet()), mock.patch.object(
             HA, "active_work_specs", return_value=self.specs
