@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-24T06:19:15.129932Z",
+  "branch": "main",
+  "commit": "13684785e5ec1e0a082219f5344ee1a6cced03bf",
+  "content_sha256": "f533003dd7e4921de8785052d08516a83810018757b0d67cb70b4d1b5bcd4946",
+  "id": "20260824T061915Z-LM-CORE-RIG-handoff-f533003dd7e4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Produce exactly one readiness Candidate from the exact registered main; expected exit 2 before lease/output/RNG."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260824T061845Z-codex-sol-d74ab1ec",
+    "status": "complete",
+    "summary": "Settled the stale deterministic Living Mind inventory after fresh EP V4 scientific 005 registration. No Candidate, lease, output, RNG, or science occurred.",
+    "validation": [
+      "Registration lmw2-47af8be615f504d184a8f979d322c15b and WorkSpec 53d9c83f0c16d05337074da1eef4c3da765fff7e8bbcb128fb5d98063ed4b309 are authoritative."
+    ]
+  },
+  "schema_version": 1
+}
