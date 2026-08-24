@@ -1,0 +1,61 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "FROZEN_SOURCE_CLAIM_AND_SCOPE_MISSING",
+      "description": "Inspect envelope 007 and its bound source Decision for the exact frozen authorization-source claim and required four-path scope.",
+      "evidence_sha256": "3f226ff57586233956ab89aae3f693dc2f9a375ab20bd484ef41a91f169ba2d2",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "LAUNCH_NONCE_TRANSCRIPT_EXPOSURE",
+      "description": "Determine whether the scientific-007 launch credential retained private bearer status after the reported transcript exposure.",
+      "evidence_sha256": "3f226ff57586233956ab89aae3f693dc2f9a375ab20bd484ef41a91f169ba2d2",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_007",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T084827Z-codex-retention-builder-v1-4-b5a2943e"
+  },
+  "object_sha256": "20815709411d4bd8401b2658a0dd28b0d0807baa0a41602655d52cc7e432e6f3",
+  "object_type": "review",
+  "prepublication_commit": "0ab35df56240f99c6751c3cb247d013a7e230aa7",
+  "prepublication_tree": "008c74b71c04d96455e5d28de37b3e49835ad24d",
+  "punches": [
+    {
+      "description": "Envelope 007 binds Decision 8399763b, whose grant uses a different claim and omits README and the authorization schema from the frozen four-path write scope; readiness therefore cannot become execution_ready.",
+      "evidence_sha256": "3f226ff57586233956ab89aae3f693dc2f9a375ab20bd484ef41a91f169ba2d2",
+      "punch_id": "FROZEN_SOURCE_CLAIM_AND_SCOPE_MISSING",
+      "severity": "P0"
+    },
+    {
+      "description": "The scientific-007 bearer launch nonce was exposed in an internal transcript and is burned, making any scientific use of this Work unsafe.",
+      "evidence_sha256": "3f226ff57586233956ab89aae3f693dc2f9a375ab20bd484ef41a91f169ba2d2",
+      "punch_id": "LAUNCH_NONCE_TRANSCRIPT_EXPOSURE",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 3548,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7/EP_V4_SCIENTIFIC_007_SOFTWARE_REVIEW_FATAL_2026-08-24.md",
+    "sha256": "3f226ff57586233956ab89aae3f693dc2f9a375ab20bd484ef41a91f169ba2d2"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-ep-v4-scientific-007-software-referee",
+    "context_sha256": "3f226ff57586233956ab89aae3f693dc2f9a375ab20bd484ef41a91f169ba2d2",
+    "role": "software_reviewer",
+    "session_id": "20260824T090310Z-fresh-ep-v4-scientific-007-software-referee-af619c3b"
+  },
+  "schema_version": 2,
+  "target_sha256": "af619c3b4a1aca37099fe5284ec507cd3cac68ec76479d8d241c2ae63ec85bf4",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-b3ab1eb9ac012d82186f95d4c7d155b7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1333dcf8a44f688e7501a080a56c7225054fd61ed85e707dd94cfaa40739e030"
+}
