@@ -1,0 +1,197 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "b3ab1eb9ac012d82186f95d4c7d155b7f204dd7154494b4238b804fe43eae6be",
+    "role": "author",
+    "session_id": "20260824T084246Z-codex-retention-sensitivity-v12-author-16244d31"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "two-slot-delay-covariance-v4-scientific-execution-v2",
+      "max_rung": 0,
+      "statement": "One governed execution of the frozen finite five-label reciprocal two-slot toy."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": true,
+    "require_separate_executor": true,
+    "required_review_kinds": [
+      "contract",
+      "prereg",
+      "software",
+      "result"
+    ],
+    "scheduling": {
+      "concurrency_group": "two-slot-ep-v4-scientific-007",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "dcb39fd736af52754b6959eefc35456e20de36a5aecb8ed36855deb6c10590f1",
+      "work_id": "lmw2-6e8c3e024b249a487d8f9b55d1002bce",
+      "work_spec_sha256": "bd8e8cf2f83a57b980382b4d7b15a43875c01c250cf22d9d63de03b89b5ee561"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_007",
+  "exact_commands": [
+    {
+      "argv": [
+        "/usr/bin/env",
+        "EP_V4_ENGINEERING_DECISION_SHA256=dcb39fd736af52754b6959eefc35456e20de36a5aecb8ed36855deb6c10590f1",
+        "EP_V4_SCIENTIFIC_DISPLAY_ID=LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_007",
+        "EP_V4_LEASE_ID=ep-v4-44c26ca91282c80133502f20777ca394cbf61c6d4cfdff9ee9e13bfee393d055",
+        "EP_V4_LEASE_NONCE=44c26ca91282c80133502f20777ca394cbf61c6d4cfdff9ee9e13bfee393d055",
+        "EP_V4_LEASE_NOT_BEFORE_UTC=2026-08-24T08:00:00Z",
+        "EP_V4_LEASE_EXPIRES_AT_UTC=2026-08-26T08:00:00Z",
+        "OMP_NUM_THREADS=1",
+        "OPENBLAS_NUM_THREADS=1",
+        "MKL_NUM_THREADS=1",
+        "VECLIB_MAXIMUM_THREADS=1",
+        "NUMEXPR_NUM_THREADS=1",
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import pathlib,runpy,sys;root=pathlib.Path.cwd();auth=(root/sys.argv[1]).resolve();out=(root/sys.argv[3]).resolve();sys.argv=[sys.argv[0],'--scientific','--authorization',str(auth),'--authorization-sha256',sys.argv[2],'--out-dir',str(out)];runpy.run_path(str(root/'experiments/lm_core/two_slot_delay_covariance_v4/runner.py'),run_name='__main__')",
+        "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+        "759dedf7188424d4efbe608d4b06bc25d08c366ee63da8bafb93412c2cf02163",
+        "experiments/lm_core/results/two_slot_delay_covariance_v4/44c26ca91282c80133502f20777ca394cbf61c6d4cfdff9ee9e13bfee393d055"
+      ],
+      "command_id": "RUN_EP_V4_SCIENTIFIC_EXACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "scientific",
+  "generation": 0,
+  "object_sha256": "1333dcf8a44f688e7501a080a56c7225054fd61ed85e707dd94cfaa40739e030",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "590d18b52b66b6ba3cda74a2752fee9ba8b26dfa",
+  "prepublication_tree": "070d170e98015c5cb26c19e506a2e89c0e89c250",
+  "question": {
+    "protocol_evidence_id": "TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_53A4F73C_PREREG_DBD1FD54_MANIFEST_28824_B824FF56_SUCCESSOR_007_RECOVERY_ONCE",
+    "question_key": "SCIENCE:TWO_SLOT_DELAY_COVARIANCE_V4:PREREGISTERED_EXECUTION:V4:SUCCESSOR_007:ONE_INJECTED_PUBLISHER_RECOVERY",
+    "statement": "What result does the one already-preregistered finite five-label reciprocal two-slot EP V4 execution produce under its exact frozen seeds, runtime, validator, and claim ceiling, using fresh successor authority 007 after preserving every 003/004/005/006 source/envelope failure and correction scar? After successful evidence commit, publication must inject exactly one in-memory _commit_run_receipt failure, then perform exactly one same-actor recover-result roll-forward without rerunning science."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "contract_reviewer",
+      "prereg_reviewer",
+      "software_reviewer",
+      "executor",
+      "result_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "contract_reviewer"
+      },
+      {
+        "left_role": "author",
+        "right_role": "prereg_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "result_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "result_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/RESEARCH_RUNTIME.md",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure/receipt.json",
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure/scar.json",
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure/state.json",
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_005_readiness_failure/scar.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/consumed-lease.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/empty-chunk-index.jsonl",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/execution-start.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-run-scar.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-runtime-receipt.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-runtime-state.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-stderr.txt",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-stdout.txt",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/first-seed-blob.bin",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/handoff-event.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6e8c3e024b249a487d8f9b55d1002bce/MINT_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_007_EXACT.operational.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-891870d06e264a82a55e4487528c46b7/MINT_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_005_EXACT.operational.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7",
+      "experiments/lm_core/research_manifests/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19.json",
+      "experiments/lm_core/research_manifests/lmw2-6e8c3e024b249a487d8f9b55d1002bce.json",
+      "experiments/lm_core/research_manifests/lmw2-891870d06e264a82a55e4487528c46b7.json",
+      "experiments/lm_core/research_manifests/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+      "program/events/20260822T200747Z-LM-CORE-RIG-handoff-df1e2ab08a82.json",
+      "program/events/20260822T221121Z-LM-CORE-RIG-handoff-5ce56d6cf11a.json",
+      "program/events/20260822T222859Z-LM-CORE-RIG-handoff-165b36003fab.json",
+      "program/events/20260822T222904Z-LM-CORE-RIG-handoff-21fe4a08ab39.json",
+      "program/events/20260822T224225Z-LM-CORE-RIG-handoff-cfd19ee16c1e.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/candidate/7ca51c8afbfdc98d39dddc14df7c7141f5ceb653003b0324a091c7a1f9425759.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/04917362bd895a5f4a861058f152d325428e3c0b976508c6a9a93c6263b33a08.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/bee4a5150fecffa42e8b832c9e544180ef826c13b2a0584448c9247be99c4469.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/review/e34db8bc0923fcbe2395e548008208b4ae03e55e5dfb3946b30f9e45ba4252da.json",
+      "program/living_mind/work_objects/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/work_spec/ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f.json",
+      "program/living_mind/work_objects/lmw2-6e8c3e024b249a487d8f9b55d1002bce/candidate/e32b0a289696143e51a19ae334ed83764d37ee3dcac98caad7a8eafc7e2351c0.json",
+      "program/living_mind/work_objects/lmw2-6e8c3e024b249a487d8f9b55d1002bce/decision/dcb39fd736af52754b6959eefc35456e20de36a5aecb8ed36855deb6c10590f1.json",
+      "program/living_mind/work_objects/lmw2-6e8c3e024b249a487d8f9b55d1002bce/review/5cc1c7414a601634fa174d7c58dc97eca7aee7a877543a0b0d5852551ffa2ea9.json",
+      "program/living_mind/work_objects/lmw2-6e8c3e024b249a487d8f9b55d1002bce/work_spec/bd8e8cf2f83a57b980382b4d7b15a43875c01c250cf22d9d63de03b89b5ee561.json",
+      "program/living_mind/work_objects/lmw2-891870d06e264a82a55e4487528c46b7/candidate/20acf0b1dffb7c34d41bcf66f01e3e4e5046a79c05285a766329965b6761a391.json",
+      "program/living_mind/work_objects/lmw2-891870d06e264a82a55e4487528c46b7/decision/a01c5df2242780b485bcce9a6d3c2b3313f8e421db76dc8b539c27dec29e371c.json",
+      "program/living_mind/work_objects/lmw2-891870d06e264a82a55e4487528c46b7/review/c936e358c672c2adf578039c78d33e5245ca7eba7eef29a7cf52c41f0a4b9bf3.json",
+      "program/living_mind/work_objects/lmw2-891870d06e264a82a55e4487528c46b7/work_spec/b91ae6d36e3d5da351a044b8faaa5062c16df603fa518efc85c326fbe7ac76e6.json",
+      "program/living_mind/work_objects/lmw2-b13f8fd522b1a0cb78e4d215df30dff0/candidate/f66d57f87a7ac9df074622f3251518560c972947bd15340b9e0fac1b0a2c9d9b.json",
+      "program/living_mind/work_objects/lmw2-b13f8fd522b1a0cb78e4d215df30dff0/decision/ab7e34210d46c3c2b4565fde91fade6826c8f65b1f8e33a1e4254cca2be24b02.json",
+      "program/living_mind/work_objects/lmw2-b13f8fd522b1a0cb78e4d215df30dff0/review/d01ff9b691acaf90f71880e1509d82fbcb186d378743f83dbc5d3cd3b9385891.json",
+      "program/living_mind/work_objects/lmw2-b13f8fd522b1a0cb78e4d215df30dff0/work_spec/aa7ab460f417af3ae2f002f6e4a845b86822ac894239db6c5d4005aaad9f4379.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/policy.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/execution_leases/two_slot_delay_covariance_v4/44c26ca91282c80133502f20777ca394cbf61c6d4cfdff9ee9e13bfee393d055.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7",
+      "experiments/lm_core/results/two_slot_delay_covariance_v4/44c26ca91282c80133502f20777ca394cbf61c6d4cfdff9ee9e13bfee393d055"
+    ]
+  },
+  "work_id": "lmw2-b3ab1eb9ac012d82186f95d4c7d155b7"
+}
