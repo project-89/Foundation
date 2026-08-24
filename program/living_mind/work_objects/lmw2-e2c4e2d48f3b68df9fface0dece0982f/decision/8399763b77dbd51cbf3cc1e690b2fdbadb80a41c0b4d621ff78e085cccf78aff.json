@@ -1,0 +1,81 @@
+{
+  "causal_inputs": [
+    "1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3",
+    "e9930f1838efcb77ff9b854ca738d96396cbba58e3357977188facf4b14aec48",
+    "ea43fdf7b375ce059715b9bad695c78418b87301b8b5cad803ecea3142e1cfbd"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-ep-v4-policy-bound-router-adapter-source-successor-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+          "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+          "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+        ]
+      },
+      "statement": "Grant only credit-false rung-0 source custody for the exact reviewed policy-bound router adapter correction, its focused tests-as-source, and governed receipt record. The blocked 001 Work, Candidate, FATAL Review, and Decision remain immutable and retry-forbidden. This grants no envelope, launch authority, readiness, private reveal, seed use, lease, output, RNG, RunReceipt, execution, result, empirical finding, science, architecture, capability, device, Nursery, or scientific credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "8100f1f30f2faa43befccaeb64a34e7e847a7714168a3d6bc43c4920c5670292",
+    "role": "decision_maker",
+    "session_id": "20260824T073356Z-fresh-lm-core-evidence-adjudicator-e9930f18"
+  },
+  "display_id": "LMEXP_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_002",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260824T070834Z-codex-retention-sensitivity-v12-author-fd0c2024",
+      "20260824T071853Z-codex-retention-builder-v1-4-19a31601",
+      "20260824T072512Z-fresh-lm-core-software-referee-35905418"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "92f53512467678b26088c9a3f6aa335fe55cff78",
+  "integration_tree": "d2061d19f3ac6c3643b67300f4c9193329cce1fe",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+    ]
+  },
+  "object_sha256": "8399763b77dbd51cbf3cc1e690b2fdbadb80a41c0b4d621ff78e085cccf78aff",
+  "object_type": "decision",
+  "prepublication_commit": "6fab479f4278ee602d192f311a59cc8a84747e27",
+  "prepublication_tree": "16e749b7f3cf115d2bad11bc8dbeb259aefa8abe",
+  "report": {
+    "bytes": 2550,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e2c4e2d48f3b68df9fface0dece0982f/EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_SUCCESSOR_DECISION_2026-08-24.md",
+    "sha256": "8100f1f30f2faa43befccaeb64a34e7e847a7714168a3d6bc43c4920c5670292"
+  },
+  "review_sha256s": [
+    "ea43fdf7b375ce059715b9bad695c78418b87301b8b5cad803ecea3142e1cfbd"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3"
+}
