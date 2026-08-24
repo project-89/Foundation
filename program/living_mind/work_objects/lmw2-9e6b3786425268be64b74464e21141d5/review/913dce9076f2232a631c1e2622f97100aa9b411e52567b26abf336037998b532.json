@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "POST_OUTPUT_PREREGISTRATION_SUBSTITUTION",
+      "description": "Require the frozen preregistration identities and exact refusal evidence to predate scientific execution, with no lease, output, RNG, or RunReceipt.",
+      "evidence_sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEED_UNIT_LABEL_THRESHOLD_OR_ENDPOINT_DRIFT",
+      "description": "Require exact seed cardinality, unit corpus, label domain and order, terminal priority, and digest-bound preregistration artifacts.",
+      "evidence_sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ASYMMETRIC_FAMILY_OR_BEST_ARM_SELECTION",
+      "description": "Require every frozen family member symmetrically and reject any best-arm or post-observation selection escape.",
+      "evidence_sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "WEAK_NULL_OR_TERMINAL_TOKEN_ESCAPE",
+      "description": "Require deterministic first-true terminal ordering and a closed strongest-null downgrade.",
+      "evidence_sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEPENDENCY_OR_ENVELOPE_SUBSTITUTION",
+      "description": "Bind the exact dependency count, completed engineering authority, and engineering envelope digest.",
+      "evidence_sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILURE_OR_RECOVERY_TIMING_DRIFT",
+      "description": "Require the one injected publication failure only after evidence commit and exactly one same-actor recovery.",
+      "evidence_sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_EVIDENCE_PROMOTED_TO_SCIENCE",
+      "description": "Bind the exact readiness refusal and false lease, output, RNG, and RunReceipt predicates.",
+      "evidence_sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREREG_REVIEW_PROMOTED_TO_RESULT_OR_CAPABILITY",
+      "description": "Keep execution, result, empirical, capability, architecture, integration, safety, Nursery, and Living Mind credit closed.",
+      "evidence_sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_009",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T133240Z-codex-retention-builder-v1-4-1a23fa2f"
+  },
+  "object_sha256": "913dce9076f2232a631c1e2622f97100aa9b411e52567b26abf336037998b532",
+  "object_type": "review",
+  "prepublication_commit": "644cd07b1021ddaf8abef9652f7fa5302a9e52ca",
+  "prepublication_tree": "8f1eeb4e849387006e4b927492e28ff2bc964af5",
+  "punches": [],
+  "report": {
+    "bytes": 4841,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e6b3786425268be64b74464e21141d5/EP_V4_SCIENTIFIC_009_PREREGISTRATION_FINAL_REVIEW_2026-08-24.md",
+    "sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493"
+  },
+  "review_kind": "prereg",
+  "reviewer": {
+    "actor_id": "fresh-ep-v4-009-prereg-final-referee",
+    "context_sha256": "f9b6cd6866f6d254d3028884e66655923a9f8b77f861d5affe046c4ab9b5c493",
+    "role": "prereg_reviewer",
+    "session_id": "20260824T141522Z-fresh-ep-v4-009-prereg-final-referee-71d09c4e"
+  },
+  "schema_version": 2,
+  "target_sha256": "56e766e7a88c34adec374d5cf0a6c205d89377b03527e370fc79b68770ca39e6",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9e6b3786425268be64b74464e21141d5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "171d647ebfa3f249cb19e22147ec6073dad472de0a61bdae3ff1d1488d575f1b"
+}
