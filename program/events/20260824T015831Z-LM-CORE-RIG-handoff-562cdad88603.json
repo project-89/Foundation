@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-24T01:58:31.666780Z",
+  "branch": "codex/review-recovery-addressed-memory-20260823",
+  "commit": "bd66665a82ea28bb11bc1e505eb4110c6a26f053",
+  "content_sha256": "562cdad886039ecf60339e28d52e991b5759eb903cb9da28a0bbc80e1709bd7a",
+  "id": "20260824T015831Z-LM-CORE-RIG-handoff-562cdad88603",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260824T015701Z-fresh-lm-core-software-referee-54f17940",
+    "status": "complete",
+    "summary": "Independent sealed-evidence software PASS published for FORMAL_ADDRESSED_MEMORY_CHAIN_V1; ready for distinct Decision.",
+    "validation": [
+      "lm-work-object-check PASS stage=decision_pending review=c0a8819ed4374360545ba2fb06c352df95f4d36b7dceba4cd6d2e4be0d09f3a1"
+    ]
+  },
+  "schema_version": 1
+}
