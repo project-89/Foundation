@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "FROZEN_CLAIM_OR_FOUR_PATH_SCOPE_DRIFT",
+      "description": "Require the active generation-1 WorkSpec to retain the exact frozen authorization-source claim and all four required source paths in grant-capable write scope.",
+      "evidence_sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "GENERATION_ONE_CORRECTION_BROADENED",
+      "description": "Compare decoded generation-0 and generation-1 payloads statically and require the failed scientific-007 predicate to change from false empty effects to its exact single deny effect while binding only the immutable failed-generation correction lineage.",
+      "evidence_sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC_007_DENY_EFFECT_OR_BURNED_BOUNDARY_ERASED",
+      "description": "Require exact preservation of scientific-007's blocked Decision, sole deny effect, source-claim mismatch, burned credential, and zero-retry boundary.",
+      "evidence_sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_ROUTER_RECEIPT_REPLACED_BY_TEST_RERUN",
+      "description": "Require the attestation to bind the exact passed corrected-router receipt and contain no focused-test invocation or scientific execution.",
+      "evidence_sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREDISPATCH_REFUSAL_SCAR_DROPPED",
+      "description": "Require the exact scar-bound predispatch refusal to preserve zero session, activity, command, Candidate, lease, output, scientific RNG, and RunReceipt creation before the authorized successor attempt.",
+      "evidence_sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POISON_LINEAGE_REINTRODUCED",
+      "description": "Require the poison Review and blocked-Decision commits to remain non-ancestors while only the valid recovery Review and corrected Decision authorize generation 1.",
+      "evidence_sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_BYTES_OR_CANDIDATE_INVENTORY_DRIFT",
+      "description": "Bind all four current source blobs to the corrected source integration commit and require the Candidate delta to contain exactly one passed operational receipt.",
+      "evidence_sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATIC_ATTESTATION_LAUNDERED_INTO_SCIENCE_OR_CREDIT",
+      "description": "Keep envelope, readiness, reveal, seed, execution custody, result, scientific, integration, architecture, and capability credit outside this rung-0 static PASS.",
+      "evidence_sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_NONCIRCULAR_AUTH_SOURCE_ATTESTATION_003",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T103315Z-codex-retention-builder-v1-4-64417860"
+  },
+  "object_sha256": "b54246c17f44276d4d14634080fcfb4959237cea12b830907a02d954dedb9abf",
+  "object_type": "review",
+  "prepublication_commit": "c17b8596d3879dae826bdd21d41eec2889a67361",
+  "prepublication_tree": "a357053cf47cc8b2eda47b3dd373bae4bc8969a5",
+  "punches": [],
+  "report": {
+    "bytes": 6100,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8/EP_V4_SOURCE_ATTESTATION_G1_SOFTWARE_REVIEW_PASS_2026-08-24.md",
+    "sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-ep-v4-source-attestation-g1-software-referee",
+    "context_sha256": "03407bf2232cfb365e85ed3ca6000e0960775799e7cf79b0f3ebcbc7a354e65f",
+    "role": "software_reviewer",
+    "session_id": "20260824T104110Z-fresh-ep-v4-source-attestation-g1-software-referee-d6d4d5bd"
+  },
+  "schema_version": 2,
+  "target_sha256": "d6d4d5bd3916a8921b1665954e438650f50652ed41c6fbcaf0c4375afec17353",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-38edeebb227a64b7cf77e34e692b6ca8",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "7ff6c7c86974b4f28b3d3866c20fc0863f1697088b7c951ef8657f972b221619"
+}
