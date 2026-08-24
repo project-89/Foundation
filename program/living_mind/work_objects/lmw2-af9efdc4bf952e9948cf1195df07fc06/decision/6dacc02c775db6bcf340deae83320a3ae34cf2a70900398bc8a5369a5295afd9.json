@@ -1,0 +1,73 @@
+{
+  "causal_inputs": [
+    "4f2013f10293af2aed30ae0fc327700c69d5223bc71e612c16fe500efcfe1840",
+    "9b05d4b6dea10c30f4e63c5e882e81e50b3be59eb78ab79d4e5f8f75dbb8bfd9",
+    "eee958f1d66744b64e16191f105796beccbb507aff6b8398408e73a0f47ef5e4"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-ep-v4-engineering-authority-envelope-006-only",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-af9efdc4bf952e9948cf1195df07fc06"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-af9efdc4bf952e9948cf1195df07fc06"
+        ]
+      },
+      "statement": "Deny the sole rung-0 envelope claim: the exact red Candidate contains only the failed operational receipt; rollback left envelope 006 and the required scientific-005 readiness-failure scar without authority. Grant no engineering-envelope, execution, scientific, result, empirical, capability, integration, safety, architecture-rung, correction, supersession, or retry credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "983d67fb1b18f3e6b90bb559257d03701ddbb1c12b79fb2daf9206394ab19757",
+    "role": "decision_maker",
+    "session_id": "20260824T080353Z-fresh-lm-core-evidence-adjudicator-9b05d4b6"
+  },
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_006",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260824T074145Z-codex-retention-sensitivity-v12-author-881b4bb9",
+      "20260824T075240Z-codex-retention-builder-v1-4-68606ba7",
+      "20260824T075928Z-fresh-lm-core-software-referee-9b05d4b6"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-af9efdc4bf952e9948cf1195df07fc06"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-af9efdc4bf952e9948cf1195df07fc06"
+    ]
+  },
+  "object_sha256": "6dacc02c775db6bcf340deae83320a3ae34cf2a70900398bc8a5369a5295afd9",
+  "object_type": "decision",
+  "prepublication_commit": "8ce9468f50d138d7e022c26355c9d1d493927c27",
+  "prepublication_tree": "b45e04ff52dbac7123a8de6cbd0f9d9aa4182921",
+  "report": {
+    "bytes": 2595,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-af9efdc4bf952e9948cf1195df07fc06/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_006_BLOCKED_DECISION_2026-08-24.md",
+    "sha256": "983d67fb1b18f3e6b90bb559257d03701ddbb1c12b79fb2daf9206394ab19757"
+  },
+  "review_sha256s": [
+    "4f2013f10293af2aed30ae0fc327700c69d5223bc71e612c16fe500efcfe1840"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-af9efdc4bf952e9948cf1195df07fc06",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "eee958f1d66744b64e16191f105796beccbb507aff6b8398408e73a0f47ef5e4"
+}
