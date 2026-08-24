@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-24T06:11:03.223134Z",
+  "branch": "main",
+  "commit": "718bd76d8602d8e9734c1ae1a73aefb7c2ebede9",
+  "content_sha256": "b68542e8d37c61f045394f3d4b76eccd2eac1b4b6eb3e6630d0ed277220657fc",
+  "id": "20260824T061103Z-LM-CORE-RIG-handoff-b68542e8d37c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Register only the fresh scientific 005 successor bound to this exact engineering Decision, then produce readiness Candidate and three independent preregistration Reviews."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260824T061003Z-codex-sol-e7a6f5de",
+    "status": "complete",
+    "summary": "Settled independently adjudicated EP V4 engineering envelope 005 Decision a01c5df2242780b485bcce9a6d3c2b3313f8e421db76dc8b539c27dec29e371c on canonical main at 718bd76d8602d8e9734c1ae1a73aefb7c2ebede9; no scientific execution or reveal.",
+    "validation": [
+      "Official Decision object publication PASS; foundationctl check --strict PASS."
+    ]
+  },
+  "schema_version": 1
+}
