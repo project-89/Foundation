@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-24T09:00:10.808003Z",
+  "branch": "codex/ep-v4-007-candidate-b3ab1eb9",
+  "commit": "f9a6ee26ae85e32f70ad159985bccf4137a998c4",
+  "content_sha256": "4fa85d3ef6bd450eab068388a73e009c194c976a1be7bf5b9709c1d694b0ecfd",
+  "id": "20260824T090010Z-LM-CORE-RIG-handoff-4fa85d3ef6bd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Create a fresh exact-claim source attestation, then fresh envelope/scientific 008 with a new nonce; never retry scientific 007."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260824T084827Z-codex-retention-builder-v1-4-b5a2943e",
+    "status": "failed",
+    "summary": "Archived EP V4 scientific 007 after its sole readiness command rejected the source-successor Decision claim and a process-health transcript exposed the registered launch nonce. No lease, output, RNG, RunReceipt, or scientific execution occurred; nonce 007 is permanently burned.",
+    "validation": [
+      "Red Candidate seals stderr at 189 bytes / SHA-256 13ad99384ba5e9416f054e3ea40e7446effd1daab65a47ebe20148f96e815c14 and empty stdout; no lease or output exists."
+    ]
+  },
+  "schema_version": 1
+}
