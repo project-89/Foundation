@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-24T06:41:44.962591Z",
+  "branch": "codex/register-b8d4f4f1-ab212c86",
+  "commit": "276d994f878353f4ea7bfdb6b435ec28f719f0b8",
+  "content_sha256": "562cf4746225c4b5d7ca02a913f809482048419b54f1fae3ee07ba991f8bb50d",
+  "id": "20260824T064144Z-LM-CORE-RIG-handoff-562cf4746225",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "researchctl plan --work lmw2-d2daec704898979e695bce5db8d4f4f1"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260824T064008Z-codex-retention-sensitivity-v12-author-62709677",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMEXP_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_001 (lmw2-d2daec704898979e695bce5db8d4f4f1).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
