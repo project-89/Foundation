@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "5cc1c7414a601634fa174d7c58dc97eca7aee7a877543a0b0d5852551ffa2ea9",
+    "bd8e8cf2f83a57b980382b4d7b15a43875c01c250cf22d9d63de03b89b5ee561",
+    "e32b0a289696143e51a19ae334ed83764d37ee3dcac98caad7a8eafc7e2351c0"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-ep-v4-engineering-authority-envelope-007-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6e8c3e024b249a487d8f9b55d1002bce",
+          "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/ep_v4_scars/scientific_005_readiness_failure/scar.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6e8c3e024b249a487d8f9b55d1002bce",
+          "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+        ]
+      },
+      "statement": "Grant only the reviewed credit-false static EP V4 engineering envelope 007 and its immutable spent/blocked/corrected scars at rung 0. This grants no execution, science, scientific seed use, retry, private reveal, lease, output, RNG, RunReceipt, result, empirical finding, architecture, Nursery, device, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "51e172f260ba5eac7208dc4b8f511b4b3ba9c0824bbe4e9deb0bf331780e7062",
+    "role": "decision_maker",
+    "session_id": "20260824T090000Z-fresh-lm-core-evidence-adjudicator-e32b0a28"
+  },
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_007",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260824T080956Z-codex-retention-sensitivity-v12-author-a1d7f07c",
+      "20260824T082043Z-codex-retention-builder-v1-4-8f04523e",
+      "20260824T083118Z-fresh-lm-core-software-referee-e32b0a28"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "065551c36b8a00ae1e682facd92a88a87661b7d5",
+  "integration_tree": "fb44e3c549edd881a4df02a6a395366fba902708",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6e8c3e024b249a487d8f9b55d1002bce",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_005_readiness_failure/scar.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6e8c3e024b249a487d8f9b55d1002bce",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+    ]
+  },
+  "object_sha256": "dcb39fd736af52754b6959eefc35456e20de36a5aecb8ed36855deb6c10590f1",
+  "object_type": "decision",
+  "prepublication_commit": "6ce5ee032489aed0be5287f127bd061468b2af87",
+  "prepublication_tree": "700556806e2a48d55260e5f9e0f15000520a68ba",
+  "report": {
+    "bytes": 2649,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6e8c3e024b249a487d8f9b55d1002bce/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_007_DECISION_2026-08-24.md",
+    "sha256": "51e172f260ba5eac7208dc4b8f511b4b3ba9c0824bbe4e9deb0bf331780e7062"
+  },
+  "review_sha256s": [
+    "5cc1c7414a601634fa174d7c58dc97eca7aee7a877543a0b0d5852551ffa2ea9"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-6e8c3e024b249a487d8f9b55d1002bce",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "bd8e8cf2f83a57b980382b4d7b15a43875c01c250cf22d9d63de03b89b5ee561"
+}
