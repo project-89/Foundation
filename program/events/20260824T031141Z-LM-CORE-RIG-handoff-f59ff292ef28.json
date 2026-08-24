@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-24T03:11:41.349330Z",
+  "branch": "codex/decision-formal-nursery-transaction-v1-recovery-20260823",
+  "commit": "92118f6ad675ccb26e887b8eff1c5a0bf344e1a0",
+  "content_sha256": "f59ff292ef280485dd76d28213ca5b9b91f453a42e60af94e9242aa92c00ba0b",
+  "id": "20260824T031141Z-LM-CORE-RIG-handoff-f59ff292ef28",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260824T030554Z-fresh-lm-core-evidence-adjudicator-413845e8",
+    "status": "complete",
+    "summary": "Completed formal Nursery transaction invariants adjudication at the exact rung-0 reference-model claim ceiling.",
+    "validation": [
+      "Decision 1f1285fe2550f625411fd2fc181937d65e78c3999e72ba835122492ce9f284dd object-check PASS; projection stage complete; no blockers."
+    ]
+  },
+  "schema_version": 1
+}
