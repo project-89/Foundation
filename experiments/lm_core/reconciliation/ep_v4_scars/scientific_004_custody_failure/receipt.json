@@ -1,0 +1,95 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "/usr/bin/env",
+    "EP_V4_ENGINEERING_DECISION_SHA256=ab7e34210d46c3c2b4565fde91fade6826c8f65b1f8e33a1e4254cca2be24b02",
+    "EP_V4_SCIENTIFIC_DISPLAY_ID=LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_004",
+    "EP_V4_LEASE_ID=ep-v4-801d5ecf5269e6b66125ad449c5a96810eec753497af7858843e383d5abb59bd",
+    "EP_V4_LEASE_NONCE=801d5ecf5269e6b66125ad449c5a96810eec753497af7858843e383d5abb59bd",
+    "EP_V4_LEASE_NOT_BEFORE_UTC=2026-08-22T19:50:00Z",
+    "EP_V4_LEASE_EXPIRES_AT_UTC=2026-08-24T19:50:00Z",
+    "OMP_NUM_THREADS=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "VECLIB_MAXIMUM_THREADS=1",
+    "NUMEXPR_NUM_THREADS=1",
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import pathlib,runpy,sys;root=pathlib.Path.cwd();auth=(root/sys.argv[1]).resolve();out=(root/sys.argv[3]).resolve();sys.argv=[sys.argv[0],'--scientific','--authorization',str(auth),'--authorization-sha256',sys.argv[2],'--out-dir',str(out)];runpy.run_path(str(root/'experiments/lm_core/two_slot_delay_covariance_v4/runner.py'),run_name='__main__')",
+    "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+    "ae824b1baa2aa46dafac32e75ad2406e39520207d083b68ae14fa3d243fe0814",
+    "experiments/lm_core/results/two_slot_delay_covariance_v4/801d5ecf5269e6b66125ad449c5a96810eec753497af7858843e383d5abb59bd"
+  ],
+  "authority_commit": "b8b708179ca58ac6607b2ba671ce7166a94bb710",
+  "authority_tree": "e2e54e10ae15c63d7118f3bf611c28a13defe3ad",
+  "branch": "codex/run-43ebc457-20260822t230156z-16476b51",
+  "candidate_seal": {
+    "status": "not_attempted"
+  },
+  "cleanup": {
+    "activity_stopped": true,
+    "errors": [
+      "command failed (2): /var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260822T230156Z-43ebc457-run-ep-v4-scientific-exa-16476b51/worktree/foundationctl session-start --actor foundation-ci --provider openai --model researchctl-executor-v1 --packet LM-CORE-RIG --role executor --mode write --ttl-hours 49.0 --path experiments/lm_core/execution_leases/two_slot_delay_covariance_v4/801d5ecf5269e6b66125ad449c5a96810eec753497af7858843e383d5abb59bd.json --path experiments/lm_core/reconciliation/v2_receipts/lmw2-c8e3b08326737a8adf42902343ebc457 --path experiments/lm_core/results/two_slot_delay_covariance_v4/801d5ecf5269e6b66125ad449c5a96810eec753497af7858843e383d5abb59bd: ERROR: program registry is invalid; run ./foundationctl check"
+    ],
+    "handoff": true
+  },
+  "command_id": "RUN_EP_V4_SCIENTIFIC_EXACT",
+  "command_outcome": "launch_error",
+  "credit": false,
+  "cwd": ".",
+  "duration_seconds": 21.661474,
+  "executor": {
+    "actor_id": "foundation-ci",
+    "context_sha256": "bc09c7658f9dfd2ef6d079ae8dbd224e7168ad6a81ec9d7f679d4c1ecc9861b0",
+    "execution_id": "20260822T230156Z-43ebc457-run-ep-v4-scientific-exa-16476b51",
+    "role": "executor",
+    "session_id": null
+  },
+  "exit_code": null,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "finished_at": "2026-08-22T23:02:18.463231Z",
+  "git_status": [],
+  "lean_cache": {
+    "status": "not_required"
+  },
+  "lifecycle_errors": [],
+  "model": "researchctl-executor-v1",
+  "outcome": "custody_error",
+  "provider": "openai",
+  "receipt_kind": "operational_execution_v2",
+  "receipt_sha256": "5d5d89e3477629d7445457815b198278f242c25033eaeed4b18df8ac0e805de9",
+  "resources": {
+    "cpu_seconds": 21.012316,
+    "peak_rss_bytes": 579059712,
+    "wall_seconds": 21.661488
+  },
+  "run_id": "20260822T230156Z-43ebc457-run-ep-v4-scientific-exa-16476b51",
+  "schema_version": 2,
+  "session_id": null,
+  "signal": null,
+  "source_commit_after": "b8b708179ca58ac6607b2ba671ce7166a94bb710",
+  "source_tree_after": "e2e54e10ae15c63d7118f3bf611c28a13defe3ad",
+  "started_at": "2026-08-22T23:01:56.974809Z",
+  "stderr": null,
+  "stderr_truncated": false,
+  "stdout": null,
+  "stdout_truncated": false,
+  "timeout_seconds": 172800.0,
+  "work_id": "lmw2-c8e3b08326737a8adf42902343ebc457",
+  "work_spec_sha256": "b8d0bb0bd41b1e95fa3b1c7943b7b0048635b09899305484eb691fdee6e4a0de",
+  "worktree": "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260822T230156Z-43ebc457-run-ep-v4-scientific-exa-16476b51/worktree"
+}
