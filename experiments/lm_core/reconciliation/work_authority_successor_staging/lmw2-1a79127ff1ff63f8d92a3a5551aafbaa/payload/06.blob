@@ -1,0 +1,88 @@
+{
+  "argv": [
+    "python3",
+    "experiments/example.py",
+    "--seed",
+    "7"
+  ],
+  "candidate_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "custody_separation": {
+    "actor_is_distinct": true,
+    "candidate_producer_actor_id": "agent-producer",
+    "candidate_producer_session_id": "session-producer",
+    "session_is_distinct": true
+  },
+  "cwd": ".",
+  "display_id": "LMWORK_9001",
+  "environment": [
+    {
+      "name": "PYTHONHASHSEED",
+      "value": "0",
+      "value_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+    }
+  ],
+  "execution": {
+    "command_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+    "completed_at": "2026-08-14T14:01:00Z",
+    "environment_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+    "execution_id": "execution-001",
+    "started_at": "2026-08-14T14:00:00Z"
+  },
+  "executor": {
+    "actor_id": "agent-executor",
+    "context_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "execution_id": "execution-001",
+    "role": "executor",
+    "session_id": "session-executor"
+  },
+  "exit": {
+    "exit_code": 0,
+    "signal": null,
+    "timed_out": false
+  },
+  "inputs": [
+    {
+      "bytes": 12,
+      "media_type": "application/json",
+      "path": "experiments/input.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "object_sha256": "51cff9de2891f25e6cf0ad79c005bb5f62a1dfbdf475779698e6fea3c7f68101",
+  "object_type": "run_receipt",
+  "outputs": [
+    {
+      "bytes": 64,
+      "media_type": "application/json",
+      "path": "artifacts/result.json",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "prepublication_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "prepublication_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "resources": {
+    "cpu_seconds": 1.5,
+    "peak_rss_bytes": 1048576,
+    "wall_seconds": 2.0
+  },
+  "schema_version": 2,
+  "sealed_manifest": {
+    "bytes": 240,
+    "media_type": "application/json",
+    "path": "artifacts/manifest.json",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "stderr": {
+    "bytes": 0,
+    "media_type": "text/plain; charset=utf-8",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 3,
+    "media_type": "text/plain; charset=utf-8",
+    "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+  },
+  "work_id": "lmw2-0123456789abcdef0123456789abcdef",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+}

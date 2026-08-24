@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "IMPORT_COUNT_ORDER_OR_COLLATERAL_MUTATION",
+      "description": "Require exactly five once-only imports in dependency order and no unrelated Foundation import change.",
+      "evidence_sha256": "1e7ae65947a60536ee8b6e08ce44701ebaca3fb36cc5f86a469a9877754823c9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REGISTRY_COUNT_DUPLICATION_OR_EXISTING_NODE_DRIFT",
+      "description": "Parse registry blocks and require exactly fourteen expected additions from 380 to 394 with no removed or changed existing node.",
+      "evidence_sha256": "1e7ae65947a60536ee8b6e08ce44701ebaca3fb36cc5f86a469a9877754823c9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NODEMETA_RUNG_KIND_OR_SORRY_INFLATION",
+      "description": "Require every added declaration to occur once with Rung 0, proven kind, and sorry false.",
+      "evidence_sha256": "1e7ae65947a60536ee8b6e08ce44701ebaca3fb36cc5f86a469a9877754823c9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FULL_BUILD_OR_GENVIEWS_TRANSCRIPT_SUBSTITUTION",
+      "description": "Bind the complete successful Foundation build, GenViews result, exact output hashes, clean exit, and verified copy-on-write cache.",
+      "evidence_sha256": "1e7ae65947a60536ee8b6e08ce44701ebaca3fb36cc5f86a469a9877754823c9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FORMAL_VISIBILITY_TO_EMPIRICAL_OR_THRESHOLD_PROMOTION",
+      "description": "Keep registry visibility within the conditional Rung-0 ceiling and reject R27/R28 threshold, replacement, or capability inflation.",
+      "evidence_sha256": "1e7ae65947a60536ee8b6e08ce44701ebaca3fb36cc5f86a469a9877754823c9",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_LEAN_UMBRELLA_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T062243Z-codex-retention-builder-v1-4-fe9aae3d"
+  },
+  "object_sha256": "d6bdde11a79a16fd4709fcdf1130155769d34df5a6c8fd743d56a5799d20e138",
+  "object_type": "review",
+  "prepublication_commit": "84f9b756ca0bce66aacb2e76dec4a95694efe762",
+  "prepublication_tree": "57cabe647aa32162a2c1e205995a472493bdf381",
+  "punches": [],
+  "report": {
+    "bytes": 5292,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac3a200c32c3996710b72f36f6923e0e/R28_FIVE_MODULE_UMBRELLA_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "1e7ae65947a60536ee8b6e08ce44701ebaca3fb36cc5f86a469a9877754823c9"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "1e7ae65947a60536ee8b6e08ce44701ebaca3fb36cc5f86a469a9877754823c9",
+    "role": "software_reviewer",
+    "session_id": "20260820T063008Z-fresh-lm-core-software-referee-edc3e1ad"
+  },
+  "schema_version": 2,
+  "target_sha256": "fac5254435e74aed0381db87d3d82336dcfb78918888745b3389cf01389d739e",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-ac3a200c32c3996710b72f36f6923e0e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1d0d8380b32bde3385a6a2c8d5d8dea11f7d70d81354203cb21c705bbc6cc4a0"
+}

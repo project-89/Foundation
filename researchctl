@@ -1,7 +1,33 @@
 #!/usr/bin/env python3
-"""Thin entry point for the bounded research coordinator."""
+"""Thin entry point for the bounded research coordinator and inert intake."""
 
-from experiments.lm_core.command_center.research_runtime import main
+import sys
+
+from experiments.lm_core.command_center import research_intake, research_runtime
+
+
+def _primary_command(argv: list[str]) -> tuple[str | None, int | None]:
+    index = 0
+    while index < len(argv):
+        argument = argv[index]
+        if argument == "--repo-root":
+            index += 2
+            continue
+        if argument.startswith("--repo-root="):
+            index += 1
+            continue
+        if argument.startswith("-"):
+            return None, None
+        return argument, index
+    return None, None
+
+
+def main() -> int:
+    argv = sys.argv[1:]
+    command, index = _primary_command(argv)
+    if command == "intake" and index is not None:
+        return research_intake.main([*argv[:index], *argv[index + 1:]])
+    return research_runtime.main(argv)
 
 
 if __name__ == "__main__":

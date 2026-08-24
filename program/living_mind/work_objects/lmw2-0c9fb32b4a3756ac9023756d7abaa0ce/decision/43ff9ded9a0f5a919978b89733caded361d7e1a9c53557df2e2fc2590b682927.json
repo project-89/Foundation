@@ -1,0 +1,103 @@
+{
+  "causal_inputs": [
+    "4fe362ad344073e69ac39d019caf4648726a705fbeb52303897b856cd22a16f6",
+    "9fbc3294a37e657c06997c708a28b82cd3ea9d71835e9179d2aee15d2cb6f4d3",
+    "c0a8819ed4374360545ba2fb06c352df95f4d36b7dceba4cd6d2e4be0d09f3a1"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "formal-addressed-memory-chain-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/AddressedBankRobustness.lean",
+          "Foundation/Rung0_Substrate/AddressedTransitionBank.lean",
+          "Foundation/Rung0_Substrate/SelectiveMemoryUpdate.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0006.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c9fb32b4a3756ac9023756d7abaa0ce",
+          "experiments/lm_core/research_manifests/lmw2-0c9fb32b4a3756ac9023756d7abaa0ce.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/decision/bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b.json",
+          "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/work_spec/32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/formal_addressed_memory_chain_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c9fb32b4a3756ac9023756d7abaa0ce"
+        ]
+      },
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the exact addressed-transition, deterministic query-error, and selective-update modules build together. The proved slice assumes supplied finite orthonormal cues, labels, successor map, and update; it grants no learned dynamics, noise distribution, biological retention, empirical fidelity, or capability claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "bfc5dd9ffa3cf3470cdf650d09bf9f37e06ee60608ee191b0bd1efb7d0d5d7e4",
+    "role": "decision_maker",
+    "session_id": "20260824T023355Z-fresh-lm-core-evidence-adjudicator-2695b884"
+  },
+  "display_id": "FORMAL_ADDRESSED_MEMORY_CHAIN_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260818T014926Z-codex-retention-sensitivity-v12-author-473c9947",
+      "20260818T015536Z-codex-retention-builder-v1-4-097efc89",
+      "20260824T015701Z-fresh-lm-core-software-referee-54f17940"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "bd66665a82ea28bb11bc1e505eb4110c6a26f053",
+  "integration_tree": "5d550a8efe4f820ae2f328a997e5b36c6c8a8403",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/AddressedBankRobustness.lean",
+      "Foundation/Rung0_Substrate/AddressedTransitionBank.lean",
+      "Foundation/Rung0_Substrate/SelectiveMemoryUpdate.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0006.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c9fb32b4a3756ac9023756d7abaa0ce",
+      "experiments/lm_core/research_manifests/lmw2-0c9fb32b4a3756ac9023756d7abaa0ce.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/decision/bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b.json",
+      "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/work_spec/32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/formal_addressed_memory_chain_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c9fb32b4a3756ac9023756d7abaa0ce"
+    ]
+  },
+  "object_sha256": "43ff9ded9a0f5a919978b89733caded361d7e1a9c53557df2e2fc2590b682927",
+  "object_type": "decision",
+  "prepublication_commit": "d7fc8b804310f6fb6a91cda7a831d2efd6bf826e",
+  "prepublication_tree": "5cbab2ab82899e6cbb988986067786d23b95c387",
+  "report": {
+    "bytes": 1454,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c9fb32b4a3756ac9023756d7abaa0ce/FORMAL_ADDRESSED_MEMORY_CHAIN_DECISION_2026-08-23.md",
+    "sha256": "bfc5dd9ffa3cf3470cdf650d09bf9f37e06ee60608ee191b0bd1efb7d0d5d7e4"
+  },
+  "review_sha256s": [
+    "c0a8819ed4374360545ba2fb06c352df95f4d36b7dceba4cd6d2e4be0d09f3a1"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-0c9fb32b4a3756ac9023756d7abaa0ce",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4fe362ad344073e69ac39d019caf4648726a705fbeb52303897b856cd22a16f6"
+}

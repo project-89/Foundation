@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "ema-recency-bound-v1",
+    "max_rung": 0,
+    "statement": "Linear-readout margin bound and balanced-storage condition eta << 1/P only."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.EmaRecencyBound"
+    ],
+    "command_id": "BUILD_EMARECENCYBOUND",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_EMA_RECENCY_BOUND_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Does EMA Hebbian storage at rate eta degrade older patterns' retrieval margin as (1-eta)^k?",
+  "question_key": "ema-recency-bound-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-D",
+    "conflicts_with": [],
+    "priority": "P2",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0001",
+      "hypothesis_definition_sha256": "7512fee4795eed23f2b0e855b21591b2b81f1dd42807864a013e576e0aab7d9b",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/EmaRecencyBound.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Ledger F-18. Prepared by wayfaring session 2026-08-17; source-staging lane required first; strip this block if schema at HEAD rejects unknown keys; proposed-hypothesis digests (LMHYP-0017..0021) are self-declared, recompute at registration."
+  }
+}

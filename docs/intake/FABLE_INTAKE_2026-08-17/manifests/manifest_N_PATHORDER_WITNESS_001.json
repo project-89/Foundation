@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "pathorder-witness-v1",
+    "max_rung": 0,
+    "statement": "Existence witness on the existing PlaquetteCurvature generators only; no memory-capacity or learning claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.PathOrderWitness"
+    ],
+    "command_id": "BUILD_PATHORDERWITNESS",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_PATHORDER_WITNESS_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Do two edge-paths with identical edge multisets have distinct path-ordered so(3) products?",
+  "question_key": "pathorder-witness-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-C",
+    "conflicts_with": [],
+    "priority": "P2",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0018",
+      "hypothesis_definition_sha256": "944c1b5a083610f992726b0e7a76948fa785c77b8475b6847de1c937c2df3d44",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/PathOrderWitness.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Ledger F-22. Prepared by wayfaring session 2026-08-17; source-staging lane required first; strip this block if schema at HEAD rejects unknown keys; proposed-hypothesis digests (LMHYP-0017..0021) are self-declared, recompute at registration."
+  }
+}

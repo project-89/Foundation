@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "41898f42c08b88044440b42b60eaef81ef215e31",
+  "candidate_tree": "9a021b2bb744d5c5ffb92b45d27890ba04fafeb1",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-c15c589eca7b6e96ac3615d392577d48/STAGE_NORMALIZED_RESIDUAL_RETRACTION_SOURCE.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "32345ec7c0f220641135efd1eaaed37ead4553f3",
+    "candidate_parent_tree": "2fa8e57a0cc86d128007fc8795dfa0bfe3913184",
+    "is_clean": true,
+    "main_commit": "32345ec7c0f220641135efd1eaaed37ead4553f3",
+    "main_tree": "2fa8e57a0cc86d128007fc8795dfa0bfe3913184",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 5720,
+      "change": "added",
+      "git_blob": "2ca8f25156459b60fbc23208f8dcc412b8705083",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "sha256": "1f3b35361ea9660fbe30ccbea92dec3ebaf96e5906424f3f1dbb03a7556c03b0"
+    },
+    {
+      "bytes": 4543,
+      "change": "added",
+      "git_blob": "545452754c830f5185b4eeb42324090b86eb6816",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c15c589eca7b6e96ac3615d392577d48/STAGE_NORMALIZED_RESIDUAL_RETRACTION_SOURCE.operational.json",
+      "sha256": "64f2640f1e23bb964582d31bb8802645df29853387de5c90b651579e317bec2d"
+    }
+  ],
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_SOURCE_STAGE_V1",
+  "focused_receipts": [
+    {
+      "argv_sha256": "212e402e64dd1d6566f5b10c9c806ffa9196f5e79b01340911dff1193ecd56a6",
+      "command_id": "STAGE_NORMALIZED_RESIDUAL_RETRACTION_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 4543,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c15c589eca7b6e96ac3615d392577d48/STAGE_NORMALIZED_RESIDUAL_RETRACTION_SOURCE.operational.json",
+      "receipt_sha256": "64f2640f1e23bb964582d31bb8802645df29853387de5c90b651579e317bec2d",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "42372413a80962df90be304ca91d53a619fe0e0139a6b6a014aa6053869fde69",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "446b7a1d969586708640ed885bfde4602bb6d474d90abf4fadac0cd62f6ee3cd"
+  ],
+  "prepublication_commit": "41898f42c08b88044440b42b60eaef81ef215e31",
+  "prepublication_tree": "9a021b2bb744d5c5ffb92b45d27890ba04fafeb1",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a2928073422623a22d166cdceaf10f1b685458c30b5de2dfc3a1889acb83b868",
+    "role": "producer",
+    "session_id": "20260819T155950Z-codex-retention-builder-v1-4-30fe753a"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-c15c589eca7b6e96ac3615d392577d48",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "446b7a1d969586708640ed885bfde4602bb6d474d90abf4fadac0cd62f6ee3cd"
+}

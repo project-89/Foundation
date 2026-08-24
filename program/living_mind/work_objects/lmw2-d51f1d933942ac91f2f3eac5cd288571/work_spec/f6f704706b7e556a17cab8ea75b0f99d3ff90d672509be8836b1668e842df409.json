@@ -1,0 +1,129 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "d51f1d933942ac91f2f3eac5cd288571d92c4fff20e1780030bf683fd5ce1780",
+    "role": "author",
+    "session_id": "20260820T172615Z-codex-retention-sensitivity-v12-author-448732f4"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "physical-nursery-growth-eight-module-formal-qualification-only",
+      "max_rung": 0,
+      "statement": "Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, the exact eight Physical Nursery source artifacts elaborate together in one focused absolute Lake build: NurseryGrowthCertificate.lean SHA-256 e1997b95d7d33f44d7a2c2572b7ea2bcaea206b2c081778adbc8a55036827369 / 12,338 bytes; ProtectedSubspaceGrowth.lean SHA-256 b0a3c7724440b5a46e7f0686a8907855eb1a33afec191925002ea7e538977ea4 / 14,170 bytes; ApproximateProtectedRetention.lean SHA-256 75cd806991c917f604d1c887dc120f2ada2d4104244deaaaa557ab355facf9f3 / 11,194 bytes; MarginStablePhysicalSelection.lean SHA-256 ac1d8b21f71301ff3c85816020dd7223bf33cef71f5a7a7f4b5ab79cfca6d5f1 / 5,107 bytes; BoundedPhysicalUpdateRefinement.lean SHA-256 3424956e063b9f65af11f98e37a038665cf69b0d1efc176b74a021518fc2b4a7 / 5,396 bytes; EnergyAccountedLearningStep.lean SHA-256 29dd11cab54786d0fc2af9a87a4ab2a251c0c26d658adc56ecadda7660a35dd0 / 4,512 bytes; TransactionalGrowthSemantics.lean SHA-256 c83978d3a3914c3724d1427e79aaea0fcced61dc250f0a855434ea939c8c7eb2 / 9,257 bytes; PhysicalNurseryGrowthRefinement.lean SHA-256 6452ef38ad19e27c6fe2ddd3b8398c71ee1c4f59292ad783355ec57922d2eb31 / 71,400 bytes. The exact files contain none of the tokens sorry, admit, axiom, or unsafe, and a focused #print axioms audit of all eight registered theorem declarations plus the heterogeneous one-step, certificate-gate, finite shadow/core, all-committed finite-trace, and bounded-local-write capstones reports no axioms beyond propext, Classical.choice, and Quot.sound. Qualification is conditional Rung-0 kernel compilation of these exact bytes only. The accepted finite headline explicitly requires every indexed transaction outcome to be committed; mixed restored or quarantined dispositions receive no rank-growth credit. This grants no source custody, Foundation umbrella import, generated-registry discovery, full-project or CI qualification, automatic certificate construction, gate completeness, unconditional rollback of physical matter, restoration without an ExactPhysicalRestoreReceipt, cross-substrate metric identification, device or skyrmion conformance, physical measurement calibration, empirical validation, energy-to-thermodynamic or Landauer interpretation, universal physics, infinite-horizon convergence, deployed continual learning, Living Mind or Nursery capability, safety certification, or architecture-rung credit. Every selection margin, perturbation bound, refinement receipt, observation bound, novelty margin, rank adapter, capital reflection, transaction invariant, energy ledger, and physical bridge remains an explicit premise rather than a verified property of hardware."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-physical-nursery-growth-eight-module-bundle",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "655bf0e193626fa777dd6d209442b2f8592152f697e28c376f20239c35943b6f",
+      "work_id": "lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f",
+      "work_spec_sha256": "e97dae23c099092bc1eab39934fb67669a674c2317033e12d77af0a59910fac2"
+    }
+  ],
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_EIGHT_MODULE_QUALIFICATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,re,subprocess,tempfile\nP=pathlib.Path\nH=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest()\nB='Foundation/Rung0_Substrate/'\nR=[('NurseryGrowthCertificate','e1997b95d7d33f44d7a2c2572b7ea2bcaea206b2c081778adbc8a55036827369',12338),('ProtectedSubspaceGrowth','b0a3c7724440b5a46e7f0686a8907855eb1a33afec191925002ea7e538977ea4',14170),('ApproximateProtectedRetention','75cd806991c917f604d1c887dc120f2ada2d4104244deaaaa557ab355facf9f3',11194),('MarginStablePhysicalSelection','ac1d8b21f71301ff3c85816020dd7223bf33cef71f5a7a7f4b5ab79cfca6d5f1',5107),('BoundedPhysicalUpdateRefinement','3424956e063b9f65af11f98e37a038665cf69b0d1efc176b74a021518fc2b4a7',5396),('EnergyAccountedLearningStep','29dd11cab54786d0fc2af9a87a4ab2a251c0c26d658adc56ecadda7660a35dd0',4512),('TransactionalGrowthSemantics','c83978d3a3914c3724d1427e79aaea0fcced61dc250f0a855434ea939c8c7eb2',9257),('PhysicalNurseryGrowthRefinement','6452ef38ad19e27c6fe2ddd3b8398c71ee1c4f59292ad783355ec57922d2eb31',71400)]\nA={B+n+'.lean':(h,z) for n,h,z in R}\nT=[p[:-5].replace('/','.') for p in A]\np='Foundation.Rung0.PhysicalNursery.';c='Foundation.Rung0.PhysicalNurseryGrowthRefinement.'\nD=[p+x for x in ['coherenceIntervalCertificate_certifiedStep','observedTargetError_le_regularizedFactor_add','physicalCandidatePair_eq_ideal_of_scoreError','finiteTrace_shadowing_le','energyChange_le_accumulatedLedger']]+['Foundation.Rung0.ProtectedSubspaceGrowth.physicalCapital_mono_of_rankBridge','Foundation.Rung0.TransactionalGrowthSemantics.settleAbort_unavailable_kind']+[c+x for x in ['physicalNurseryCertificateGate','heterogeneousSingleStep','physicalNursery_finiteTrace_core','physicalNursery_committedFiniteTrace','exactFiniteSuppliedNovelPrefixStream_boundedLocalWrites']]\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nassert len(A)==8 and len(T)==8 and all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items())\nfor p in A: assert re.search(rb'\\b(?:sorry|admit|axiom|unsafe)\\b',P(p).read_bytes()) is None,('forbidden source token',p)\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink();assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True)\nE=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake'\nsubprocess.run([L,'--no-cache','build',*T],check=True,env=E)\nS='import Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement\\n\\n'+'\\n'.join('#print axioms '+d for d in D)+'\\n'\nwith tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='physical_nursery_axiom_audit_',dir=os.environ['TMPDIR'],delete=False,encoding='utf-8') as f:f.write(S);Q=f.name\nR=subprocess.run([L,'env','lean',Q],check=True,env=E,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nassert R.stderr=='';O=R.stdout;assert 'sorryAx' not in O and all((\"'\"+d+\"'\") in O for d in D)\nB=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',O,re.S);W={'propext','Classical.choice','Quot.sound'}\nfor b in B: assert {x.strip() for x in re.sub(r'\\s+',' ',b).split(',') if x.strip()}<=W\nassert len(B)+O.count('does not depend on any axioms')==len(D)\nassert all(len(P(q).read_bytes())==z and H(q)==h for q,(h,z) in A.items())\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nprint(O,end='');print('PHYSICAL_NURSERY_GROWTH_EIGHT_MODULE_FORMAL_OK: eight exact modules elaborate in one focused build; focused source-token and axiom audits passed; conditional Rung-0 kernel qualification only')"
+      ],
+      "command_id": "CHECK_PHYSICAL_NURSERY_GROWTH_EIGHT_MODULE_FORMAL_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "f6f704706b7e556a17cab8ea75b0f99d3ff90d672509be8836b1668e842df409",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "6ee7c6a7c919a48b024a70be46a1c60c50699e9e",
+  "prepublication_tree": "c65a7ed8969a0a1bc685727bd16ef017c2f7a31d",
+  "question": {
+    "protocol_evidence_id": "PHYSICAL_NURSERY_GROWTH_EIGHT_MODULE_FORMAL_6452EF38",
+    "question_key": "FORMAL:PHYSICAL_NURSERY_GROWTH:EIGHT_MODULE_PINNED_BUNDLE:V1",
+    "statement": "Do the exact eight Physical Nursery growth sources elaborate together in one focused build under the pinned Lean toolchain and verified formalization-runner copy-on-write cache, with a focused no-sorry and axiom audit, without widening their explicit conditional Rung-0 claims?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+      "Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean",
+      "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+      "Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean",
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+      "Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean",
+      "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+      "Foundation/Rung0_Substrate/SelectionFlowCommutation.lean",
+      "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+      "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0019.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d51f1d933942ac91f2f3eac5cd288571",
+      "experiments/lm_core/research_manifests/lmw2-d51f1d933942ac91f2f3eac5cd288571.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f/decision/655bf0e193626fa777dd6d209442b2f8592152f697e28c376f20239c35943b6f.json",
+      "program/living_mind/work_objects/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f/work_spec/e97dae23c099092bc1eab39934fb67669a674c2317033e12d77af0a59910fac2.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_physical_nursery_growth_eight_module_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d51f1d933942ac91f2f3eac5cd288571"
+    ]
+  },
+  "work_id": "lmw2-d51f1d933942ac91f2f3eac5cd288571"
+}

@@ -1,0 +1,25 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0002", "LMHYP-0007"],
+  "priority": "P0",
+  "risks": [
+    "A convenient coordinate transform is not evidence that hidden physical state equals the formal state.",
+    "Identifiability must be tested under sensor noise, saturation, aliasing, and unobserved modes."
+  ],
+  "subdomain_id": "agency",
+  "success_criteria": [
+    "Freeze a causal observation map from timestamped sensor channels to formal state coordinates using calibration-only data.",
+    "Demonstrate held-out reconstruction and intervention prediction with uncertainty bounds and an explicit unidentifiable-state report.",
+    "Reject the bridge if materially different latent states remain observationally equivalent under the preregistered interventions."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/Readout.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/state_observation"
+  ],
+  "summary": "Identify and validate the state/observation map that turns physical sensor traces into the formal coordinates used by the bridge laws, with uncertainty and non-identifiability exposed rather than fitted away.",
+  "title": "Hardware state and observation-map closure",
+  "work_kind": "empirical"
+}

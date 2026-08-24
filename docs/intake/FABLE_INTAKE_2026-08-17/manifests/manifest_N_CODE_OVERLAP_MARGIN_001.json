@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "code-overlap-margin-v1",
+    "max_rung": 0,
+    "statement": "Corollary strengthening of AddressedBankRobustness (bind, not duplicate); margin bound only."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.CodeOverlapMargin"
+    ],
+    "command_id": "BUILD_CODEOVERLAPMARGIN",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_CODE_OVERLAP_MARGIN_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "What is the explicit readout-margin bound as a function of maximum cue overlap, and do Fourier codes achieve zero overlap?",
+  "question_key": "code-overlap-margin-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-E",
+    "conflicts_with": [],
+    "priority": "P2",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0001",
+      "hypothesis_definition_sha256": "7512fee4795eed23f2b0e855b21591b2b81f1dd42807864a013e576e0aab7d9b",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/CodeOverlapMargin.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Ledger F-21. Prepared by wayfaring session 2026-08-17; source-staging lane required first; strip this block if schema at HEAD rejects unknown keys; proposed-hypothesis digests (LMHYP-0017..0021) are self-declared, recompute at registration."
+  }
+}

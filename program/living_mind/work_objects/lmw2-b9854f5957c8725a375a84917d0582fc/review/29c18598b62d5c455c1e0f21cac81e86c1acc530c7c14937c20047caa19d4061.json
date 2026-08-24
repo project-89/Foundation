@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_TWO_PATH_SCOPE_SUBSTITUTION",
+      "description": "Require exactly the focused receipt and engineering_authority_envelope.json with the sealed Candidate inventory and clean sole-parent lineage.",
+      "evidence_sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_FILE_OR_SELF_DIGEST_SUBSTITUTION",
+      "description": "Bind envelope _003 to file SHA-256 62a4adc5, exact bytes/blob/mode, and recomputed embedded canonical self-digest bd7d905c.",
+      "evidence_sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NONCE_REVEAL_LEAK_OR_COMMITMENT_REUSE",
+      "description": "Audit only the fresh public launch commitment 2881d708 and neither access nor emit any nonce reveal.",
+      "evidence_sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEASE_V2_SOURCE_TUPLE_OR_SCAR_SUBSTITUTION",
+      "description": "Bind completed Decision b7ec47c5, its Work/WorkSpec and integration identities, the exact consumed _002 scar seals, and the failed-run identifier.",
+      "evidence_sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MODEL_OR_TEST_BINDING_REMAINS_STALE",
+      "description": "Require the only changed implementation bindings to be model.py 2d40605b and test_v4_runner.py 0bb5a6e8 and match exact Candidate HEAD files.",
+      "evidence_sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_PREREG_SEED_LAUNCHER_OR_OTHER_BINDING_DRIFT",
+      "description": "Exhaustively compare _002 and _003 and require every field outside the exact six semantic changes to remain equal.",
+      "evidence_sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_36_19_EVIDENCE_PROMOTED_TO_REVIEW_RERUN",
+      "description": "Treat the 36-mutant checker and 19-test PASS only as immutable producer evidence and perform no checker, test, RNG, launcher, publisher, or science rerun.",
+      "evidence_sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATIC_ENVELOPE_PROMOTED_TO_SCIENCE_OR_CAPABILITY",
+      "description": "Keep integration, reveal, lease, seed use, retry, execution, corpus, publisher, result, evidence, empirical, architecture, Nursery, device, and capability credit outside the verdict.",
+      "evidence_sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_003",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T151237Z-codex-retention-builder-v1-4-87091742"
+  },
+  "object_sha256": "29c18598b62d5c455c1e0f21cac81e86c1acc530c7c14937c20047caa19d4061",
+  "object_type": "review",
+  "prepublication_commit": "7e35432eddfdaa6e92c6454c863c5d83740a504f",
+  "prepublication_tree": "60071d17368ae2f2f38de901f416269ad44cb363",
+  "punches": [],
+  "report": {
+    "bytes": 9443,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b9854f5957c8725a375a84917d0582fc/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_003_SOFTWARE_REVIEW_2026-08-22.md",
+    "sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "8d8a35f18e8d9c181068cfb50d618969a6de5ea24d3ab8b9b09011fa40d1f4e7",
+    "role": "software_reviewer",
+    "session_id": "20260822T152217Z-fresh-lm-core-software-referee-eecdb676"
+  },
+  "schema_version": 2,
+  "target_sha256": "2f10b886207bf6225b2700ec8337ccc91a94ec3ffc04ce2789a13dfc1534d9ab",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-b9854f5957c8725a375a84917d0582fc",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "ecbc51bc4c06f3d810ffa629a848340f4dee6d317bdc95bd789d121ebe705635"
+}

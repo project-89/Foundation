@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-21T05:34:01.311203Z",
+  "branch": "codex/run-715d1313-20260821t053259z-1ab25504",
+  "commit": "d64dfa0a26c84f6d4e8d83e90499755364bf6de9",
+  "content_sha256": "153ce256e9af06028e93cd97b12cff939656865d185910b616ec53db3ceaf4c2",
+  "id": "20260821T053401Z-LM-CORE-RIG-handoff-153ce256e9af",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260821T053320Z-codex-retention-builder-v1-4-bc660cd3",
+    "status": "complete",
+    "summary": "researchctl run 20260821T053259Z-715d1313-promote-langevin-thermal-1ab25504: passed",
+    "validation": [
+      "command=PROMOTE_LANGEVIN_THERMAL_LEGALITY_SOURCE_BUNDLE_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

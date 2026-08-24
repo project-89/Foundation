@@ -1,0 +1,19 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0021",
+  "definition_sha256": "58601654d56532ad9625ad76d0ab3b23d3a4a03f149cb800d77821499de82b17",
+  "domain_id": "living_mind",
+  "subdomain_id": "substrate_geometry",
+  "title": "The NK sharp-boundary assumptions hold for the program substrate",
+  "statement": "The A-SHARP and B-SHARP phase characterizations required by the existing NK squeeze hold for the program's two-dimensional XY substrate, making the residual K_BKT import surface explicit and testable.",
+  "kind": "formal",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Registration of the residual import surface only; closure is not claimed."},
+  "strongest_falsifier": "A model in the program's declared substrate class violates sharp phase membership at the boundary.",
+  "synthesis_note": "Fable intake ledger F-28 points to the residual assumptions around the existing Nelson-Kosterlitz squeeze. The record exposes the obligation without treating it as solved.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": [], "architecture_ids": [], "evidence": []}
+}

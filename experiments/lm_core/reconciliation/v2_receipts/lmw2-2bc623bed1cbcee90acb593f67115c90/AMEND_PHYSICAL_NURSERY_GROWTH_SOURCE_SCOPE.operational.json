@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert len(raw)==7595 and hashlib.sha256(raw).hexdigest()=='1e7c8d4d9cb77a54a744f8504551c3093ee840ac95224a644af3e83cb5c2f587';d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;add=['Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean','Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean','Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean','Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean','Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean','Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean','Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean','Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean'];before_scope=list(d['write_scope']);before_other={k:v for k,v in d.items() if k!='write_scope'};assert all(before_scope.count(x)==0 for x in add);d['write_scope']=before_scope+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();t=p.with_name(p.name+'.physical-nursery-growth-scope.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);post=p.read_bytes();z=json.loads(post);assert {k:v for k,v in z.items() if k!='write_scope'}==before_other;assert z['write_scope']==before_scope+add;assert all(z['write_scope'].count(x)==1 for x in add);assert (json.dumps(z,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==post;print('PHYSICAL_NURSERY_GROWTH_SCOPE_OK: exactly eight ordered paths; scope only; no source, Lean, CI, scientific, physical, or capability credit; sha256='+hashlib.sha256(post).hexdigest())"
+  ],
+  "authority_commit": "909bcb14e4694fe84dbe8fb3155521a7dd2325a0",
+  "authority_tree": "0ab42ad025e0d4439d54a09de023f7f1f2fceff5",
+  "command_id": "AMEND_PHYSICAL_NURSERY_GROWTH_SOURCE_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "ac352a87f78510633c64887cb9f205146d26b57b64d2ace8965842b75d8d50e2",
+    "role": "producer",
+    "session_id": "20260820T154109Z-codex-retention-builder-v1-4-979d5d67"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 212,
+    "sha256": "4a7b2e451c5304ffb882772de6e5008643d8864a680f9dad3c61faf19fe402b4"
+  },
+  "work_id": "lmw2-2bc623bed1cbcee90acb593f67115c90",
+  "work_spec_sha256": "57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466"
+}

@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "149cb194a080402bf84cc71faa64fc1165f70770",
+  "candidate_tree": "4bf4e306b3bc55f4341ea9c5a150a6285b07bac5",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/PROMOTE_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_EXACT.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "0906d703ca9b68c249126946acfa10c09c35e969",
+    "candidate_parent_tree": "dc962dc58ba7c86f50c467dcbba40163d851da4a",
+    "is_clean": true,
+    "main_commit": "0906d703ca9b68c249126946acfa10c09c35e969",
+    "main_tree": "dc962dc58ba7c86f50c467dcbba40163d851da4a",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 22901,
+      "change": "added",
+      "git_blob": "f58f769a14c6a0d93ecbd57a6172248b7515aa16",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+      "sha256": "d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8"
+    },
+    {
+      "bytes": 2520,
+      "change": "added",
+      "git_blob": "70cfb0fa23768ba94e7345395ba39c986a8afb6a",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/PROMOTE_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_EXACT.operational.json",
+      "sha256": "9759b447b9ed75dd3b6d3cd4e3e55b8acba8295dee5a284d8f524d35b8f54c44"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "f257a19117edfb336b42e22db96ccbfcecd329407822f7d9043684a467d3f3dd",
+      "command_id": "PROMOTE_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_EXACT",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 2520,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/PROMOTE_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_EXACT.operational.json",
+      "receipt_sha256": "9759b447b9ed75dd3b6d3cd4e3e55b8acba8295dee5a284d8f524d35b8f54c44",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 136,
+      "stdout_sha256": "8424288b5d5797407f4b31595b069cc395330f32bd88c8eb106e885c1d312634"
+    }
+  ],
+  "object_sha256": "d0bcbe22eb921a1c4370fde4776a50b285ff17f311550688501054a69c50564a",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff"
+  ],
+  "prepublication_commit": "149cb194a080402bf84cc71faa64fc1165f70770",
+  "prepublication_tree": "4bf4e306b3bc55f4341ea9c5a150a6285b07bac5",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3f4d95fbf404f1208d14ec99b6e51c8829adcac9021ccfc1c378949024557e68",
+    "role": "producer",
+    "session_id": "20260820T194957Z-codex-retention-builder-v1-4-759c86d9"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff"
+}

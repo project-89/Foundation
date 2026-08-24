@@ -1,0 +1,111 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "d32c94515e401222ee5097d01d5b6f77234b1e623c80445f1735af9e54dccdb8",
+    "role": "author",
+    "session_id": "20260820T051938Z-codex-retention-sensitivity-v12-author-d7ca1005"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "r28-root-lean-sources-sealed-promotion",
+      "max_rung": 0,
+      "statement": "Promote exactly three compile-green Rung-0 Lean sources byte-for-byte: TopOneMarginStability SHA-256 8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728 / 5208 bytes; TransitiveTriadResidualAlgebra SHA-256 e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f / 4553 bytes; AttentionResidualJacobianBridge SHA-256 756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a / 5217 bytes. External R28 commit b56dae71e74a8ba38e726401cef985210facdda4 and findings/protocol/results/script/tests hashes d40468cf07128a1e654d8a18054d634f16b5b69127fb9b6b6be513a80da2b2f9, 5e5391d84424b943786b485e69a9738dcba2d4865def1454967b28ba5c3f5743, 43d9fbf08d120ca4b8fa6f93e5ab18f75677a5e6a1bb428f24ad72c5c4c8668e, ace233920a13bf3350be7ed2e24612f87276be026d0cd0419e2a5a9966801dfe, and 59f8da3911c1316ac64b6827e0bf5be32dc8981f19d714407dad0365f8c8b47e are evidence/input only. No empirical theorem credit, R27 rescue, R28 authorization, trained-transformer identification, threshold choice, replacement-law choice, integration, registry, Nursery capability, or architecture-rung credit is granted. No threshold may be selected from R27 or R28."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "r28-root-lean-sources",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "580f837f39b05dbd45d0a74cba97201135b245a9aa5daf5337b0f335187b3757",
+      "work_id": "lmw2-79b98fddfb0a462a9de3f3e226412806",
+      "work_spec_sha256": "660b1ef54eac97922f4e0f61c92916036011e85c2df3b25f204dae93093c7d84"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_ROOT_SOURCES_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib;spec=[('/tmp/r28-lean-source-scratch-20260820/Foundation/Rung0_Substrate/TopOneMarginStability.lean','Foundation/Rung0_Substrate/TopOneMarginStability.lean',5208,'8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728'),('/tmp/r28-lean-source-scratch-20260820/Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean','Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean',4553,'e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f'),('/tmp/r28-lean-source-scratch-20260820/Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean','Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean',5217,'756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a')];payload=[];[(lambda b,n,h:(len(b)==n and hashlib.sha256(b).hexdigest()==h) or (_ for _ in ()).throw(AssertionError('source seal')))(pathlib.Path(s).read_bytes(),n,h) for s,d,n,h in spec];[(lambda p:(not p.exists()) or (_ for _ in ()).throw(AssertionError('destination exists')))(pathlib.Path(d)) for s,d,n,h in spec];[(lambda p,b:(p.parent.mkdir(parents=True,exist_ok=True), (lambda t,fd:(os.write(fd,b),os.fsync(fd),os.close(fd),os.replace(t,p)))(p.with_name(p.name+'.r28-sealed.tmp'),os.open(p.with_name(p.name+'.r28-sealed.tmp'),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600))))(pathlib.Path(d),pathlib.Path(s).read_bytes()) for s,d,n,h in spec];[(lambda b,n,h:(len(b)==n and hashlib.sha256(b).hexdigest()==h) or (_ for _ in ()).throw(AssertionError('destination seal')))(pathlib.Path(d).read_bytes(),n,h) for s,d,n,h in spec];print('R28_ROOT_SOURCES_OK: three exact sources; no empirical threshold selected')"
+      ],
+      "command_id": "PROMOTE_R28_ROOT_LEAN_SOURCES_EXACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "f2d7b4b4efcd37fe2e8f1c902e51b2cccb681456",
+  "prepublication_tree": "82d0029a5ebd76ec551c359da7f77500c2b20938",
+  "question": {
+    "protocol_evidence_id": "R28_B56DAE71_ROOT_SOURCES_COMPILE_GREEN",
+    "question_key": "SOURCE:R28_ROOT_LEAN_MODULES:SEALED_PROMOTION:V1",
+    "statement": "Can the three compile-green R28 root modules be promoted byte-for-byte under the completed scope Decision while preserving their conditional Rung-0 claim ceilings?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0025.json",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77",
+      "experiments/lm_core/research_manifests/lmw2-d32c94515e401222ee5097d01d5b6f77.json",
+      "program/living_mind/work_objects/lmw2-79b98fddfb0a462a9de3f3e226412806/decision/580f837f39b05dbd45d0a74cba97201135b245a9aa5daf5337b0f335187b3757.json",
+      "program/living_mind/work_objects/lmw2-79b98fddfb0a462a9de3f3e226412806/work_spec/660b1ef54eac97922f4e0f61c92916036011e85c2df3b25f204dae93093c7d84.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean",
+      "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+      "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77"
+    ]
+  },
+  "work_id": "lmw2-d32c94515e401222ee5097d01d5b6f77"
+}

@@ -1,0 +1,29 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0006", "LMHYP-0020", "LMHYP-0021"],
+  "priority": "P0",
+  "risks": [
+    "Spatial correlation exponent, temporal autocorrelation exponent, relaxation-time scaling, and helicity or stiffness are separate observables.",
+    "The prior three-seed temporal plateau and wide helicity interval do not establish colocation, a universal dynamic exponent, or convergence to two over pi.",
+    "Post-hoc choice of sizes, lag windows, censoring, or beta would turn the test into a curve-fitting oracle."
+  ],
+  "subdomain_id": "substrate_geometry",
+  "success_criteria": [
+    "On the same fresh chains and system sizes, measure spatial correlation and eta, temporal autocorrelation for the exact memory observable and alpha, relaxation time versus size and z, and free-amplitude helicity or stiffness with bare beta kept distinct from renormalized stiffness.",
+    "Preregister an observable-specific dynamic-scaling relation to test rather than assuming that spatial QLRO implies temporal power-law memory.",
+    "Use stationarity, censoring, independent-implementation, finite-size, and off-critical controls and emit one of colocated-and-dynamic-scaling, spatial-only, temporal-only, neither, or unresolved."
+  ],
+  "suggested_read_paths": [
+    "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md",
+    "docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md",
+    "experiments/ep_kuramoto/edge_memory_v2.py",
+    "program/claims/LM-RETENTION-CRITICAL.json",
+    "program/living_mind/evidence.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/spatial_temporal_bkt_joint_v1"
+  ],
+  "summary": "Run the missing joint experiment on one fresh cohort: spatial XY correlation, temporal memory autocorrelation, finite-size relaxation, and helicity or stiffness together. The purpose is to test the bridge and dynamic exponent, not to assume the spatial and temporal power laws are the same fact.",
+  "title": "Spatial QLRO, temporal memory, and BKT joint replication",
+  "work_kind": "empirical"
+}

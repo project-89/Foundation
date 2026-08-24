@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T16:36:10.582746Z",
+  "branch": "codex/register-cfeb04d2-d10f93ff",
+  "commit": "d874ef8cd3a9e8624721eb8f9312442c567bd898",
+  "content_sha256": "883ed4d883df5517e2c93b621db0407c0dc65c0527c1d21b96d4e33d485c2e48",
+  "id": "20260819T163610Z-LM-CORE-RIG-handoff-883ed4d883df",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-6c53b6490165a6a1fc6185a0cfeb04d2"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T163600Z-codex-retention-sensitivity-v12-author-cc6d7f3a",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE_V1 (lmw2-6c53b6490165a6a1fc6185a0cfeb04d2).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

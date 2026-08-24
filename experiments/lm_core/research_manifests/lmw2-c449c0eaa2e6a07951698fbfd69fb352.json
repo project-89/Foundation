@@ -1,0 +1,98 @@
+{
+  "claim": {
+    "claim_id": "lmformal-frontier-umbrella-integration-correction-v2",
+    "max_rung": 0,
+    "statement": "Corrects only the infrastructure defects of failed uncredited Candidates 09f0295d953ba04a5c78ec18b84c4b5f6ef7b02f0423b03f5cef6e9b9a82092f (execution receipt 144fa776a3d0f97db75441830692cbda870bb955998d1d9cc1c01c50f9805417, credit=false) and 6bccc9564a106c2646508111d86e39aaf9c8cba15c98b136c90a2ae0caabf85e (execution receipt 460f5d023f50270b5d33d973ee33a3837c2202023f2c7301545071c6ede5a428, credit=false). At Lohe Decision f37e929a5e210456d73366fd56f651baa7a90a81184007447d9506dc0e595f77 and Nursery Decision e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164, an initially package-empty guarded worktree clonefile-seeds the canonical verified Lake packages, retains Foundation.lean SHA-256 537210f6a8846df231521e241041a0ef3b930227f9160c606be055627e9209b8 and its three ordered imports, builds Foundation with pinned absolute Lake, and records sixteen relevant Rung-0 proven, sorry-free nodes exactly once at 368 total. Neither failed predecessor receives credit. This grants integration visibility only and none of the excluded ODE-existence, trained-transformer, continual-learning, overcapacity, runtime-refinement, empirical, or Nursery-capability claims."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();F='Foundation/Rung0_Substrate/';R='experiments/lm_core/reconciliation/v2_receipts/';O='program/living_mind/work_objects/';A={'Foundation.lean':'537210f6a8846df231521e241041a0ef3b930227f9160c606be055627e9209b8','generated/registry.yaml':'3818a93bd5fae7d6ee7af184adf9c65961aac2c0422260fa6d069c2ee7899db9',F+'LoheContinuousDepthLimit.lean':'446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4',F+'OnlineAddressedLearning.lean':'3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70',F+'AddressedBankInterference.lean':'0d11b240ed926d8079aa365ba7253db5fc93732829f0779dd175ad2ff614cb0e',F+'NurseryTransactionLifecycle.lean':'043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb',R+'lmw2-bfb07bc584c7417896c2761f55ab7dae/INTEGRATE_FRONTIER_UMBRELLA_EXACT.operational.json':'02823017cc32856d143866e80ce04d3549a6e67adc0bd28fae0280ab9b31a147',R+'lmw2-0b890d56ca1bb3934a0d65ec963f8c31/INTEGRATE_FRONTIER_UMBRELLA_CORRECTED.operational.json':'2f08852b43acf3db372ab9b03e0490fa9cf5ec2dca8390b6d809d71060a10256',O+'lmw2-bfb07bc584c7417896c2761f55ab7dae/candidate/09f0295d953ba04a5c78ec18b84c4b5f6ef7b02f0423b03f5cef6e9b9a82092f.json':'a26178ec8c273097e9b967750db57c2c941ea67dd481f173ccaa5cc319693c6f',O+'lmw2-0b890d56ca1bb3934a0d65ec963f8c31/candidate/6bccc9564a106c2646508111d86e39aaf9c8cba15c98b136c90a2ae0caabf85e.json':'f3a51e17d8d36aef7deba82877acaddda9d769f4a2fa37e82cb50c8873441e71'};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(H(p)==h for p,h in A.items());b=P('Foundation.lean').read_text();L=['import Foundation.Rung0_Substrate.'+x for x in ['OnlineAddressedLearning','AddressedBankInterference','NurseryTransactionLifecycle']];assert all(b.count(x)==1 for x in L) and [b.index(x) for x in L]==sorted(b.index(x) for x in L);C=P('/Users/parzival/.codex/worktrees/lm-hermes-controls');Z=P('.lake/packages');assert not Z.exists();Z.parent.mkdir(exist_ok=True);subprocess.run(['/bin/cp','-cR',str(C/'.lake/packages'),str(Z)],check=True);M=Z/'mathlib';assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and H(M/'lake-manifest.json')=='a57d555a62046897b995eb353f8667a96d87352a30874023937af39ea3b6b36b' and sum(1 for x in Z.rglob('*.olean'))>=8678;E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E);assert H('Foundation.lean')==A['Foundation.lean'];s=P('generated/registry.yaml').read_text();n=chr(10);D='normalizedResidualUpdate_geometricDefect_le normalizedResidualUpdate_dist_le_of_lipschitz normalizedResidualUpdate_ode_localError_le endpointError_le_inv_depth nonautonomous_residualDepth_terminalDist_tendsto_zero addressedTargetError_after_delta addressedDelta_unit_strictly_contracts addressedDelta_collateral_displacement addressedBank_readout_eq_gram addressedBank_update_readout_delta abs_addressedBankCrosstalk_le identical_unit_cues_full_collision NurseryTxnState.begin_abort_roundtrip NurseryTxnState.tryCommit_stale NurseryTxnState.tryCommit_wrongOwner NurseryTxnState.tryCommit_valid_fields'.split();B=['  - decl: Foundation.Rung0.'+x+n for x in D];assert 'node_count: 368'+n in s and all(s.count(x)==1 and '    rung: 0'+n+'    kind: proven'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1)] and '    sorry: false'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1)] for x in B);q=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in q.splitlines()}=={'generated/registry.yaml'};print('FRONTIER_UMBRELLA_CACHESEEDED_OK: packages absent then clonefile-seeded; pinned build; GenViews; 16 nodes; 368 total; both predecessors credit false')"
+    ],
+    "command_id": "INTEGRATE_FRONTIER_UMBRELLA_CACHESEEDED",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "f37e929a5e210456d73366fd56f651baa7a90a81184007447d9506dc0e595f77",
+      "work_id": "lmw2-ff041c45c764beaa3a0024665749a01b",
+      "work_spec_sha256": "8461aa7e8278daa0896e19d77429f83d3154092e31333eeeb5ad576b130a426f"
+    },
+    {
+      "decision_sha256": "e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164",
+      "work_id": "lmw2-ed92780787350c3958ce865fc505f359",
+      "work_spec_sha256": "835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6"
+    }
+  ],
+  "display_id": "LMFORMAL_FRONTIER_UMBRELLA_INTEGRATION_CORRECTION_002",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "64d448f654ff9159864cb186e806fda52ca634a4acdbe5e56aa6a4518e8b4566",
+      "hypothesis_id": "LMHYP-0008",
+      "relation": "verify",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "verify",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "verify",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "7df782d8350f797fe1756fe5195dd1914f9fde8243db08ec9eceb248bdc95b83",
+      "hypothesis_id": "LMHYP-0024",
+      "relation": "verify",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "CORRECTS_LMW2_BFB07BC5_AND_0B890D56:CREDIT_FALSE:CACHE_SEEDED",
+  "question": "Can a fresh successor to two failed, uncredited infrastructure Candidates seed its initially absent local Lake packages by clonefile-copy from the canonical verified cache, then build Foundation and regenerate the exact theorem registry within guarded-run time without crediting either predecessor?",
+  "question_key": "INTEGRATION:LOHE_STABILITY:NURSERY_LEARNING_LIFECYCLE:CORRECTION:V2",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+    "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+    "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Tools/GenViews.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0008.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "experiments/lm_core/hypotheses/LMHYP-0024.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb07bc584c7417896c2761f55ab7dae/INTEGRATE_FRONTIER_UMBRELLA_EXACT.operational.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0b890d56ca1bb3934a0d65ec963f8c31/INTEGRATE_FRONTIER_UMBRELLA_CORRECTED.operational.json",
+    "generated/registry.yaml",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-bfb07bc584c7417896c2761f55ab7dae/candidate/09f0295d953ba04a5c78ec18b84c4b5f6ef7b02f0423b03f5cef6e9b9a82092f.json",
+    "program/living_mind/work_objects/lmw2-bfb07bc584c7417896c2761f55ab7dae/work_spec/2efcf5cb34c9bf16a3c491304f9c83147e6c8a4676361ab6cba0b6b3a1cd5884.json",
+    "program/living_mind/work_objects/lmw2-0b890d56ca1bb3934a0d65ec963f8c31/candidate/6bccc9564a106c2646508111d86e39aaf9c8cba15c98b136c90a2ae0caabf85e.json",
+    "program/living_mind/work_objects/lmw2-0b890d56ca1bb3934a0d65ec963f8c31/work_spec/d0d4b725c348c195ec40e3d65aa1106df59e3227e763fe3f8f89fbaa2034f8de.json",
+    "program/living_mind/work_objects/lmw2-ff041c45c764beaa3a0024665749a01b/decision/f37e929a5e210456d73366fd56f651baa7a90a81184007447d9506dc0e595f77.json",
+    "program/living_mind/work_objects/lmw2-ff041c45c764beaa3a0024665749a01b/work_spec/8461aa7e8278daa0896e19d77429f83d3154092e31333eeeb5ad576b130a426f.json",
+    "program/living_mind/work_objects/lmw2-ed92780787350c3958ce865fc505f359/decision/e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164.json",
+    "program/living_mind/work_objects/lmw2-ed92780787350c3958ce865fc505f359/work_spec/835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "infrastructure",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "generated/registry.yaml"
+  ]
+}

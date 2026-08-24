@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T23:40:41.180215Z",
+  "branch": "main",
+  "commit": "635a7b365a329b08db0f693eb31c44b71e713973",
+  "content_sha256": "859935a94d50a6e92c69e19c0657ac2da82545ac1e83378c502a2e1ded04a47c",
+  "id": "20260819T234041Z-LM-CORE-RIG-handoff-859935a94d50",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "A separately registered theorem-qualification and integration work may build/import this source."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T233812Z-fresh-lm-core-evidence-adjudicator-98be13d0",
+    "status": "complete",
+    "summary": "Independently validated and completed the ProtectedInnovation source-custody work. Exact source bytes, two-path Candidate diff, sole Review, runtime receipt self/stream hashes, proof-escape scan, and one-way outside-span boundary passed. One bounded source-stage Decision was published. No Lean or CI was rerun.",
+    "validation": [
+      "Decision 38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e projects complete with no blockers.",
+      "Source is exactly SHA-256 458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c, 5849 bytes.",
+      "Source proves outside-span implies nonzero innovation; no converse or iff is claimed or credited."
+    ]
+  },
+  "schema_version": 1
+}

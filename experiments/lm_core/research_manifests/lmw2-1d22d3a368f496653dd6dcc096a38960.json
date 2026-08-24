@@ -1,0 +1,68 @@
+{
+  "claim": {
+    "claim_id": "regularized-protected-innovation-formal-qualification-v1",
+    "max_rung": 0,
+    "statement": "At exact RegularizedProtectedInnovation.lean SHA-256 34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636 and 9176 bytes, the pinned Lean toolchain elaborates the focused Rung-0 module under the formal runner's verified copy-on-write cache. The qualified surface is deterministic ridge-regularized protected-update algebra over supplied state, protected orthonormal cues, target, new cue, and positive lambda: exact protected-readout preservation, gain and displacement bounds, exact retained residual factor, strict contraction under explicit nonzero premises, and already-protected zero-innovation no-op. Regularization deliberately sacrifices unregularized exact one-step target correction. This grants no Foundation import or registry visibility, empirical cue discovery, causal identification, noisy or changing-data convergence, replay, consolidation, runtime refinement, Nursery capability, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib,subprocess;P=pathlib.Path;p=P('Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean');b=p.read_bytes();assert len(b)==9176 and hashlib.sha256(b).hexdigest()=='34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636';assert not subprocess.check_output(['git','status','--porcelain'],text=True);Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.RegularizedProtectedInnovation'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True);print('REGULARIZED_PROTECTED_INNOVATION_FORMAL_OK: exact source 34033982/9176; verified runner COW cache; focused target built')"
+    ],
+    "command_id": "CHECK_REGULARIZED_PROTECTED_INNOVATION_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "562f9a6e076a457dc1d9b046da160488917db0692edb5dfed3f97ac12d681214",
+      "work_id": "lmw2-3f64b64857f350394c984fca9e115683",
+      "work_spec_sha256": "898ad975d3aa4585fd294ffc10f6895b0b29b5c66795e6b93c208bd46d92bccb"
+    }
+  ],
+  "display_id": "LMFORMAL_REGULARIZED_PROTECTED_INNOVATION_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "verify",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "verify",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "REGULARIZED_PROTECTED_INNOVATION_FORMAL_34033982_9176",
+  "question": "Does the exact source-stage-qualified RegularizedProtectedInnovation module elaborate under the pinned Lean toolchain and verified copy-on-write cache without widening its deterministic ridge-regularized protected-update claims?",
+  "question_key": "FORMAL:NURSERY:REGULARIZED_PROTECTED_INNOVATION:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-3f64b64857f350394c984fca9e115683/decision/562f9a6e076a457dc1d9b046da160488917db0692edb5dfed3f97ac12d681214.json",
+    "program/living_mind/work_objects/lmw2-3f64b64857f350394c984fca9e115683/work_spec/898ad975d3aa4585fd294ffc10f6895b0b29b5c66795e6b93c208bd46d92bccb.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-regularized-protected-innovation",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_regularized_protected_innovation_001"
+  ]
+}

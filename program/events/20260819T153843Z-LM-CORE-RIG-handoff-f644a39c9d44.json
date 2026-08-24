@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T15:38:43.241154Z",
+  "branch": "codex/register-0e4fde0d-49f6f9fb",
+  "commit": "4ea6781ef64124b6c076daa4c984b8ab08d5ec3b",
+  "content_sha256": "f644a39c9d44f86a517bf06535485858b37b73032692565250303992b1bffb3e",
+  "id": "20260819T153843Z-LM-CORE-RIG-handoff-f644a39c9d44",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T153833Z-codex-retention-sensitivity-v12-author-aeed8c6d",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001 (lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,83 @@
+{
+  "causal_inputs": [
+    "2ad363c9fdda445f2b4358ed31d3bcf09da7d2b1ceb03892f8a44a55dad8b3c5",
+    "9ad077692a67744241661c52974d4d8d7aba7ef06cdbe47bf9f0e4d0d5d07d31",
+    "aaac1880438d5061057d52bb9c26b100c407d1e2e4230d9b4f69cebdd0dc61ca"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-nursery-transaction-lifecycle-source-stage-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0013.json",
+          "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/decision/24e818714730a74b27d621c537bbfe11f9999bff3a4b838c95c36e0f9d7aeb6e.json",
+          "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/work_spec/bce27395ae2f2c2a15b3af8d9ce74ec71e44b2e198fc170d06f12cd0d9bb6dba.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd7ed2ab62c39821dfd9e055a7419d23"
+        ]
+      },
+      "statement": "Exactly one absent Lean source path is created from frozen bytes SHA-256 043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb of length 10743. This is source custody only: no formal build receipt, theorem credit, serializer/filesystem/scheduler/concurrent-executor refinement, empirical Nursery capability, or architecture-rung promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "cbec195c83b4a3bfa5e911aadd5b9e8a229861d8720504d01283987ab3b101a0",
+    "role": "decision_maker",
+    "session_id": "20260819T205202Z-fresh-lm-core-evidence-adjudicator-7424104d"
+  },
+  "display_id": "LMFORMAL_NURSERY_TRANSACTION_LIFECYCLE_SOURCE_STAGE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T203305Z-codex-retention-sensitivity-v12-author-6bc23c00",
+      "20260819T203643Z-codex-retention-builder-v1-4-7f684ccd",
+      "20260819T204318Z-fresh-lm-core-software-referee-4e9b9a8c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "4c30038cdcafe72fb296e3a244f5c06cc1ee5bdc",
+  "integration_tree": "3db797364062719f61abb66113a13cfdd801436e",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/decision/24e818714730a74b27d621c537bbfe11f9999bff3a4b838c95c36e0f9d7aeb6e.json",
+      "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/work_spec/bce27395ae2f2c2a15b3af8d9ce74ec71e44b2e198fc170d06f12cd0d9bb6dba.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd7ed2ab62c39821dfd9e055a7419d23"
+    ]
+  },
+  "object_sha256": "90a89366db7d1bd0544076dee3fd4dabe4e9e26369eb50d9fd61c798a0cabb98",
+  "object_type": "decision",
+  "prepublication_commit": "20b8ac8e1a553e4407e6c60b632f686189b81d4d",
+  "prepublication_tree": "9009f3e168ea001bc9959d7d787b79de2cfa9217",
+  "report": {
+    "bytes": 1096,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd7ed2ab62c39821dfd9e055a7419d23/NURSERY_TRANSACTION_LIFECYCLE_SOURCE_DECISION_2026-08-19.md",
+    "sha256": "cbec195c83b4a3bfa5e911aadd5b9e8a229861d8720504d01283987ab3b101a0"
+  },
+  "review_sha256s": [
+    "2ad363c9fdda445f2b4358ed31d3bcf09da7d2b1ceb03892f8a44a55dad8b3c5"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-dd7ed2ab62c39821dfd9e055a7419d23",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "aaac1880438d5061057d52bb9c26b100c407d1e2e4230d9b4f69cebdd0dc61ca"
+}

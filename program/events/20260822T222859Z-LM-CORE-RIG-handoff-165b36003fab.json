@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-ep-v4-004-prereg-reviewer",
+  "at": "2026-08-22T22:28:59Z",
+  "branch": "codex/review-ep-v4-scientific-004-prereg-20260822",
+  "commit": "35d51539d867b7a76f7014f9c54a09f9cdf258a1",
+  "content_sha256": "165b36003fab57d1aec411e95d563bd74c229feeecc465340b251188e4383d75",
+  "id": "20260822T222859Z-LM-CORE-RIG-handoff-165b36003fab",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Independent contract and software Reviews remain required before any later readiness attempt; no execution."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260822T223500Z-fresh-ep-v4-004-prereg-reviewer-28fe6bd1",
+    "status": "complete",
+    "summary": "Published bounded PASS preregistration Review 89b6dbbe31b5c8aa9473fc3d617d9721c7236e3e5fa9a0af6f696e52de2ad1be for EP V4 scientific 004; frozen chronology, symmetric H/EP selection budget, strongest null, seeds, thresholds, claim ceiling, dependency envelope, Candidate rejection boundary, and immutable correction scar reconcile.",
+    "validation": [
+      "Report 287f5d343cd9f715ceeb70061f11193f90c062783bb70fc73978513b113b5de8 / 10,223 bytes; sealed evidence only; no test, seed runner, scientific runner, validator, plan, readiness command, publisher, RNG, or result-check rerun; private reveal not reproduced."
+    ]
+  },
+  "schema_version": 1
+}

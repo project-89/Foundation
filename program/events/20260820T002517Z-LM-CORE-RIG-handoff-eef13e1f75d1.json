@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T00:25:17.683180Z",
+  "branch": "codex/run-e7c1b047-20260820t002439z-b9b3ed90",
+  "commit": "e5c215e4d4be44249b0e1ab58114f0bf0c08e228",
+  "content_sha256": "eef13e1f75d1e51bd54717dd80f3fd7908562c637a01bacd45478ec617262c81",
+  "id": "20260820T002517Z-LM-CORE-RIG-handoff-eef13e1f75d1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T002456Z-codex-retention-builder-v1-4-6584ad88",
+    "status": "complete",
+    "summary": "researchctl run 20260820T002439Z-e7c1b047-promote-sequential-addre-b9b3ed90: passed",
+    "validation": [
+      "command=PROMOTE_SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

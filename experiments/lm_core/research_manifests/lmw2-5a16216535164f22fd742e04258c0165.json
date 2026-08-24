@@ -1,0 +1,71 @@
+{
+  "claim": {
+    "claim_id": "two-slot-ep-v4-noncircular-authorization-source-successor-only",
+    "max_rung": 0,
+    "statement": "Receipt-only custody qualification for the exact reviewed EP V4 runner import-bootstrap postimage together with the four byte-identical authorization-source companions required by the frozen authority loader: README.md, common.py, execution_authorization.schema.json, runner.py, and tests/test_v4_runner.py. This changes no scientific source bytes and grants no envelope, execution, seed use, result, capability, or credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,pathlib,subprocess,sys\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();B='ec3252b01754a7d79f7382ba7f6db9fb88de970e'\nW='lmw2-58dd74f4dfc9e50b0dd00170f890c105';S='7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5';D='e0c63b8f577f656244224c46cc6b9dbacff2bbde8273e204fcd15365dd1c0e82'\nF={'experiments/lm_core/two_slot_delay_covariance_v4/README.md':('8019c1a06a3cdf58070b0b594ae0dcaaba8a6a9352551162b103b755cf14d692',7103),'experiments/lm_core/two_slot_delay_covariance_v4/common.py':('af6edcd7d804d9d923b86265b45fc8cd4608dd0e0b64d9635bc8b34785443e04',65984),'experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json':('65ed231a98a0c81d5157e49eba7241cb29ceb1edd194a941689a52a52513d97e',7404),'experiments/lm_core/two_slot_delay_covariance_v4/runner.py':('ed1c939f7dc6bc2438577d33d80a1fefd8d8b313250be870dc01927b5d1ccc4b',55476),'experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py':('0354b754abe7c4d77359d52044a6a82a5053f14835ddf1faf776827d2b19ccda',27257)}\nassert subprocess.check_output(['git','merge-base','--is-ancestor',B,'HEAD'])==b'' and subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'])==b''\nfor n,e in F.items():\n p=P(n);b=p.read_bytes();assert p.is_file() and not p.is_symlink() and (H(b),len(b))==e\nsys.path.insert(0,'experiments/lm_core/two_slot_delay_covariance_v4');import common as c\nwp=c._work_spec_path(W,S).resolve(strict=True);dp=(c.ROOT/c._decision_path({'work_id':W,'decision_sha256':D})).resolve(strict=True)\nw=c._validate_governance_object(wp,'work_spec',S);d=c._validate_governance_object(dp,'decision',D);assert w['work_id']==W and d['work_id']==W and d['work_spec_sha256']==S and d['disposition']=='complete'\nr=c.validate_static_contract(hostile=True);assert (r['manifest_rows'],r['manifest_sha256'],r['hostile_mutants_rejected'],r['scientific_seed_instantiated'])==(28824,'b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3',36,False)\nu=subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py'],text=True,capture_output=True);assert u.returncode==0 and 'Ran 18 tests' in u.stderr and 'OK' in u.stderr\nassert subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'])==b'' and not (c.ROOT/c.OUTPUT_ROOT_RELATIVE).exists() and not (c.ROOT/c.LEASE_ROOT_RELATIVE).exists()\nprint('EP_V4_AUTHORIZATION_SOURCE_CUSTODY_SUCCESSOR_OK: exact five source postimages; 36 hostile mutants + 18 tests PASS; zero source delta/no science/credit')"
+    ],
+    "command_id": "VERIFY_EP_V4_AUTHORIZATION_SOURCE_CUSTODY_SUCCESSOR_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "e0c63b8f577f656244224c46cc6b9dbacff2bbde8273e204fcd15365dd1c0e82",
+      "work_id": "lmw2-58dd74f4dfc9e50b0dd00170f890c105",
+      "work_spec_sha256": "7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_AUTHORIZATION_SOURCE_CUSTODY_SUCCESSOR_002",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "EP_V4_AUTHORIZATION_SOURCE_CUSTODY_SCAR_E0C63B8F_EXACT_FIVE_PATHS",
+  "question": "Can a receipt-only successor bind the completed runner repair Decision and qualify the exact five authorization-source postimages required by the frozen loader, while changing no source bytes and producing no lease, RNG, output, science, or credit?",
+  "question_key": "ENGINEERING:TWO_SLOT_EP_V4:AUTHORIZATION_SOURCE_CUSTODY_SCOPE_SUCCESSOR:V2",
+  "read_paths": [
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+    "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+    "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+    "program/living_mind/work_objects/lmw2-58dd74f4dfc9e50b0dd00170f890c105/decision/e0c63b8f577f656244224c46cc6b9dbacff2bbde8273e204fcd15365dd1c0e82.json",
+    "program/living_mind/work_objects/lmw2-58dd74f4dfc9e50b0dd00170f890c105/work_spec/7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "two-slot-ep-v4-authorization-source-custody-successor",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+  ]
+}

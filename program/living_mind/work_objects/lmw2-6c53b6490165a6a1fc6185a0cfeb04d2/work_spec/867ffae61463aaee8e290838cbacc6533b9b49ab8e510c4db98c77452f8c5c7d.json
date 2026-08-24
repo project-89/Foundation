@@ -1,0 +1,110 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "6c53b6490165a6a1fc6185a0cfeb04d27a1af2517fdcbdb1a41dcf541703553c",
+    "role": "author",
+    "session_id": "20260819T163600Z-codex-retention-sensitivity-v12-author-cc6d7f3a"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmhyp-0023-normalized-residual-retraction-geometric-defect-source-extension-only",
+      "max_rung": 0,
+      "statement": "The settled 5784-byte corrected source is replaced at its single path by an exact insertion-only 9226-byte geometric-defect extension with SHA-256 368b8dc669b46810c1c39fc4f5f122070b02c08bfe973118da39535791c9ff3c; this is source custody only, not theorem PASS, ODE local truncation, exact continuous flow, LayerNorm, trained-model identification, integration, or scientific promotion."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-normalized-retraction-geometric-defect-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "d473ed1479a169db8f34c36923002df870d47909aaa6d1435e543228ef5808b5",
+      "work_id": "lmw2-bb0f7f6f87f219a469f3e2f24b063b91",
+      "work_spec_sha256": "25df69fc9e9252c2b9c2012fc5c9908b6e2d23150e68ae4e7183587cb3f9cb9e"
+    }
+  ],
+  "display_id": "LMFORMAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean');before=p.read_bytes();assert len(before)==5784 and hashlib.sha256(before).hexdigest()=='ef2ff4d69acee986d0b6286d95b92896e7ec7d1d52f8d81e15916801805c569a';raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==9226 and hashlib.sha256(raw).hexdigest()=='368b8dc669b46810c1c39fc4f5f122070b02c08bfe973118da39535791c9ff3c';t=p.with_name('.'+p.name+'.lmhyp-0023-defect-extension.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());os.fchmod(f.fileno(),0o644);f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+        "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"
+      ],
+      "command_id": "EXTEND_NORMALIZED_RESIDUAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "33e32ac0c9618a7a5366284e5f50ad8c65f2b8b3",
+  "prepublication_tree": "8ffce75cab81c813cb51b25d9f9789a2f4d850a3",
+  "question": {
+    "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18:RSCH-29cef347bf59a73db602:GEOMETRIC_DEFECT_SOURCE_EXTENSION",
+    "question_key": "CONTROL:LMHYP-0023:NORMALIZED_RESIDUAL_RETRACTION:GEOMETRIC_DEFECT_SOURCE_EXTENSION:V1",
+    "statement": "Can the exact settled corrected source be extended by only the five frozen quadratic geometric-defect lemmas at the single packet-authorized path, without claiming ODE local truncation, exact flow, theorem PASS, or scientific credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0023.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2",
+      "experiments/lm_core/research_manifests/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2.json",
+      "program/living_mind/work_objects/lmw2-bb0f7f6f87f219a469f3e2f24b063b91/decision/d473ed1479a169db8f34c36923002df870d47909aaa6d1435e543228ef5808b5.json",
+      "program/living_mind/work_objects/lmw2-bb0f7f6f87f219a469f3e2f24b063b91/work_spec/25df69fc9e9252c2b9c2012fc5c9908b6e2d23150e68ae4e7183587cb3f9cb9e.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2"
+    ]
+  },
+  "work_id": "lmw2-6c53b6490165a6a1fc6185a0cfeb04d2"
+}

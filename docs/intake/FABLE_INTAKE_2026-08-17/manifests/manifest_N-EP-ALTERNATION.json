@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "n-ep-alternation-legality",
+    "max_rung": 0,
+    "statement": "At gain 0 the gain-controlled nonreciprocal flow equals the symmetric-part gradient flow, the finiteTempEP premises hold for the induced energy, and a piecewise alternating schedule leaks no actuated dynamics into EP-phase measurements. Legality and flow-equality only: no learning-performance claim, no Rust-conformance claim, no buffer-write-passivity claim (CurrentMemorySeparation custody-gated)."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.EPAlternation"
+    ],
+    "command_id": "BUILD_EP_ALTERNATION",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_EP_ALTERNATION_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Is the wake/sleep alternation between directed actuation and EP measurement a kernel-certified legality contract rather than a runtime hard-assert?",
+  "question_key": "ep-alternation-contract-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-A",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0003",
+      "hypothesis_definition_sha256": "c4e581a85673b08b89cdc184f8f60527e04bebb36e41590b33050945b451287b",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/EPAlternation.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Prepared outside foundation/ by the wayfaring session (Claude Fable 5, 2026-08-17) from FOUNDATION_INTAKE_LEDGER_2026-08-17.md entry F-1. Requires the bounded source-staging lane first (EPAlternation.lean does not exist; registration is not source authoring). Hostile control already proven in-tree: nonreciprocalPowerWitness_gain_one_not_nonpositive. Empirical support (support, not proof): wayfaring K_succ ACTUATION-LIVE verdict 06564fb9, V1 bit-identity at bias=0. researchctl absent at pin 27d9ebd (guide ahead of committed tool, or on a run-branch) \u2014 registering operator should validate this manifest against research_manifest.schema.json at their HEAD and strip this _intake_provenance block if the schema rejects unknown keys."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-21T05:46:52.204073Z",
+  "branch": "codex/review-lane-c-source-20260821",
+  "commit": "036ae64f94448a99904ae9bfd7b300a84aab2243",
+  "content_sha256": "b01a797daaa456d351ac63c4311b9c7ae8e88a5da4678e2d918bcbb4782f94e2",
+  "id": "20260821T054652Z-LM-CORE-RIG-handoff-b01a797daaa4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct decision maker adjudicates Review ca99516dc77af5a89c0a3e283fb1436642fe4246f7574b57c36d6dc01961cb36 without granting formal or physics credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260821T054333Z-fresh-lm-core-software-referee-da2ecf74",
+    "status": "complete",
+    "summary": "PASS software Review ca99516dc77af5a89c0a3e283fb1436642fe4246f7574b57c36d6dc01961cb36 published for exact two-source Langevin/thermal legality Candidate 1c8b38531b1928b8eb59aa62f5f8d50c544291adf8b90cb52cd496d46f05a52a. Exact source and receipt seals, typed target separation, conditional mixing/Kramers boundary, compensation-aware hot/cold gate, and exact rollback/quarantine semantics passed. The absent PersistenceQualifiedRichness import is explicitly held below formal credit. No Lean/CI, adjudication, or merge.",
+    "validation": [
+      "exact source/receipt/Candidate audit PASS; foundationctl lm-work-object-check PASS at decision_pending; no Lean/CI"
+    ]
+  },
+  "schema_version": 1
+}

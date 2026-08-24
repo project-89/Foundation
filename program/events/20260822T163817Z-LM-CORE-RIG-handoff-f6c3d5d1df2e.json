@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-22T16:38:17.948229Z",
+  "branch": "codex/review-ep-v4-scientific-003-preexecution-20260822",
+  "commit": "0f5f71f9e1642c6519c706b805fc52d4f3aaacaa",
+  "content_sha256": "f6c3d5d1df2e2a6e2e6310d3b98e7d6eb8e45e9b4d3366ae79a06a623a830db6",
+  "id": "20260822T163817Z-LM-CORE-RIG-handoff-f6c3d5d1df2e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh software reviewer must audit implementation, runtime, launcher, and honest readiness failure; no execution."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260822T163301Z-fresh-lm-core-contract-referee-d168ea57",
+    "status": "complete",
+    "summary": "Published bounded PASS preregistration Review e34db8bc0923fcbe2395e548008208b4ae03e55e5dfb3946b30f9e45ba4252da for EP V4 scientific 003; exact frozen claim, preregistration, 28,824-row seed manifest, public commitment/hash-only opening, consumed 002 scar, and no-RNG boundary reconcile.",
+    "validation": [
+      "Object-check PASS with only missing software Review; projection fc87d8fde791eb3d25599b621f4bba2990b47b3a7f843bc89a3c894c94ebf9ae; no reveal emitted and no science/test/RNG rerun."
+    ]
+  },
+  "schema_version": 1
+}

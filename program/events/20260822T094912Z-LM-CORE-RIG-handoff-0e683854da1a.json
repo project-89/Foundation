@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-22T09:49:12.919290Z",
+  "branch": "codex/run-f890c105-20260822t094749z-18db8c14",
+  "commit": "a79123f355ac555af81a53b65c6399764287cf46",
+  "content_sha256": "0e683854da1ac9611846d2e9f43cbd16239040bfbf48b0a49448a8518b86cad4",
+  "id": "20260822T094912Z-LM-CORE-RIG-handoff-0e683854da1a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260822T094807Z-codex-retention-builder-v1-4-f2bbbc88",
+    "status": "complete",
+    "summary": "researchctl run 20260822T094749Z-f890c105-install-verify-ep-v4-run-18db8c14: passed",
+    "validation": [
+      "command=INSTALL_VERIFY_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T03:45:23.953186Z",
+  "branch": "main",
+  "commit": "ef627c65a59906889fa7fbe625f94312449ac43b",
+  "content_sha256": "866c98fe47a8eab2af533e0d1db7d1924b494845555adbdd7c8c53034c1f2ff5",
+  "id": "20260820T034523Z-LM-CORE-RIG-handoff-866c98fe47a8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl run --work lmw2-9e3cd2260b08b46da0ef490243fb7a08"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T034337Z-codex-retention-sensitivity-v12-author-6cc5b197",
+    "status": "complete",
+    "summary": "Bound protocol authority header to supported-capacity replacement Work and WorkSpec; no scientific or design-content change.",
+    "validation": [
+      "Exact registered document command PASS; git diff --check PASS; SHA-256 2d5260ad00d920698384ae60787fa939f885733878f77118a7e11021a57bd353; 48,840 bytes"
+    ]
+  },
+  "schema_version": 1
+}

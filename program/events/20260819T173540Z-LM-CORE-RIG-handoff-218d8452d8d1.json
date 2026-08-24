@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T17:35:40.412774Z",
+  "branch": "codex/register-99922fac-c5c42d77",
+  "commit": "97b4e661751e87717fe5a256af4069c8c11029a8",
+  "content_sha256": "218d8452d8d1302e7ea635a763c635a1257a8da9e48936958a991ff8f900ed45",
+  "id": "20260819T173540Z-LM-CORE-RIG-handoff-218d8452d8d1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-514c1dbd3d7c1b59aeeea68d99922fac"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T173521Z-codex-retention-sensitivity-v12-author-870dd775",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_LOHE_CONTINUOUS_DEPTH_LIMIT_SOURCE_STAGE_V1 (lmw2-514c1dbd3d7c1b59aeeea68d99922fac).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

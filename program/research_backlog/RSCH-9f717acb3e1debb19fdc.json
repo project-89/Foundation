@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "9f717acb3e1debb19fdcd94a14eda7d17fbf597ca0adbfb91d08db51e32b4373",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "a2be749df5c3b5e80d6fb16791617ed7c7113e25bdf267c7d00ab9bb3f4f827e",
+      "hypothesis_id": "LMHYP-0026"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-9f717acb3e1debb19fdc",
+  "risks": [
+    "Injectivity assumptions for finite-time Lipschitz ODE flows must be stated exactly.",
+    "The obstruction concerns the unquotiented ambient residual space and must not rule out quotient-manifold, hybrid, reset, or discrete representations."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "transformer_dynamics",
+  "submitted_at": "2026-08-19T04:01:55.445644Z",
+  "submitted_by": {
+    "actor": "geometric-compression-intake",
+    "commit": "9939ec71beced8dfe0a25743b6026dc5cc0610a4",
+    "provider": "human",
+    "tree": "84b3d5d761c1a346211cd3ea409c055e238852a4"
+  },
+  "success_criteria": [
+    "Prove that a block containing a genuinely non-injective normalization cannot equal such a flow on the full ambient space.",
+    "Prove the required injectivity property of a finite-time flow under explicit existence and uniqueness hypotheses.",
+    "State the surviving alternatives: normalized quotient space, differential-algebraic system, hybrid projection/reset system, or discrete map."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/BridgeLohe.lean",
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean"
+  ],
+  "summary": "Formalize the negative boundary theorem: non-injective normalization blocks exact representation of the full block as a finite-time Lipschitz ODE flow on unquotiented ambient residual space.",
+  "title": "Non-injective normalization obstructs an ambient ODE flow",
+  "work_kind": "formal"
+}

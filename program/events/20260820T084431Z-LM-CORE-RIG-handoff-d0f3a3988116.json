@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T08:44:31.164815Z",
+  "branch": "codex/decision-cd1387d0-20260820-source",
+  "commit": "404914d6ec616280dbbd6c678d297a85113df6b2",
+  "content_sha256": "d0f3a3988116eef6b925257c05244676206f701abd9986accf7d55d7a71b4dcf",
+  "id": "20260820T084431Z-LM-CORE-RIG-handoff-d0f3a3988116",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Register any dependent formal qualification against exact WorkSpec 2750d6794da57a01b74c7d3415bdfed940c5db6416abcdf73cc101af1087e640 and Decision 62b72e6967dff04a305cd62d2af9631e249b236884f3e32eacb56c0a7d29d00e; grant no formal or physical credit from source custody alone."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T084105Z-fresh-lm-core-evidence-adjudicator-a31af06a",
+    "status": "complete",
+    "summary": "Completed exact creditless adjudication of the universal coherence two-source custody bundle under the reviewed lineage.",
+    "validation": [
+      "Decision 62b72e6967dff04a305cd62d2af9631e249b236884f3e32eacb56c0a7d29d00e; exact two-source custody and operational receipt independently sealed; sole PASS software Review 431701c83f090974ce4f0d37e066627a49ad06dd12392e5977228519fa1ec201; Living Mind v2 affected closure PASS at stage complete."
+    ]
+  },
+  "schema_version": 1
+}

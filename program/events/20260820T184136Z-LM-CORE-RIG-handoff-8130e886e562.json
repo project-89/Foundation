@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T18:41:36.795520Z",
+  "branch": "codex/review-3fd1e591-20260820-umbrella",
+  "commit": "f5ff0bdf2b18cea02ffbda0d879af61aba71de4c",
+  "content_sha256": "8130e886e5620f7649aa4276e03fec8c7931ffbcac940f3615a168b87d8403c5",
+  "id": "20260820T184136Z-LM-CORE-RIG-handoff-8130e886e562",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A separately authorized distinct decision_maker may adjudicate WorkSpec e4f0f4a659d2a5f2ec6486475caa81ebc2e1fe6548c48d47e7090612399fde60, Candidate 6aca7b53cbb1bc88922af124e50facdd29a2b3f0b6b95d7a5575efd663969b58, and Review 03a24f937cff155f06872ed7d8c3e68ffac010a26360f8b5199415ebd481737c; reviewer does not adjudicate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T183410Z-fresh-lm-core-software-referee-92d7181d",
+    "status": "complete",
+    "summary": "PASS software review 03a24f937cff155f06872ed7d8c3e68ffac010a26360f8b5199415ebd481737c published for exact umbrella Candidate 6aca7b53cbb1bc88922af124e50facdd29a2b3f0b6b95d7a5575efd663969b58; no punches; no Lean or CI rerun; reviewer stops before adjudication.",
+    "validation": [
+      "Affected closure PASS at decision_pending with blockers empty and merge_state clean.",
+      "Exact three-path diff, one final Rung-0 import, unchanged eight source seals, full Foundation build, GenViews, and exact 403-to-411 eight-row transition audited without rerun."
+    ]
+  },
+  "schema_version": 1
+}

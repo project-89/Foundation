@@ -1,0 +1,107 @@
+{
+  "causal_inputs": [
+    "94816fc353c3b50c4870a64be572b30ec21c54a415ece09cfd0b61a874c9a9b4",
+    "9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b",
+    "cff5346a18b1cf6202e1d688631aaa1b42ca219e5074b371e13e370ffa97b849"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0024-lohe-continuous-depth-limit-conditional-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+          "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+          "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+          "ci/lean_cache.py",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0024.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-188dd9b213e6898006270983b03c266b",
+          "experiments/lm_core/research_manifests/lmw2-188dd9b213e6898006270983b03c266b.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-514c1dbd3d7c1b59aeeea68d99922fac/decision/9b688cec948875827403c33bb336b7284b033693f80d29faf6e5620d0b29e0c4.json",
+          "program/living_mind/work_objects/lmw2-514c1dbd3d7c1b59aeeea68d99922fac/work_spec/8960ce52e94bd899cbe5f46ad061ad94a3b93504e16e4d3a38b1ec1238e9b035.json",
+          "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/decision/e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a.json",
+          "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/work_spec/e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_lohe_continuous_depth_limit_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-188dd9b213e6898006270983b03c266b"
+        ]
+      },
+      "statement": "At exact source SHA-256 c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1 and 8210 bytes under the pinned Lean toolchain, the module proves the encoded quadratic geometric retraction defect, conditional nonautonomous one-step error recurrence, discrete Gronwall estimate, O(1/N) terminal bound under h=1/N, and terminal-distance convergence under explicit uniform stability and local quadratic-defect premises. This grants no exact-solution construction, transformer-field regularity, identification with an ODE solution, generic LayerNorm theorem, trained-model regime claim, empirical validation, integration, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "5db2154c4ba6f996f1514b49f5815324f4e307e0461879a3d34cc864be2d9bdc",
+    "role": "decision_maker",
+    "session_id": "20260819T182341Z-fresh-lm-core-evidence-adjudicator-3e251d71"
+  },
+  "display_id": "LMFORMAL_LOHE_CONTINUOUS_DEPTH_LIMIT_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T180014Z-codex-retention-sensitivity-v12-author-6e512150",
+      "20260819T180344Z-codex-retention-builder-v1-4-7efc4793",
+      "20260819T180846Z-fresh-lm-core-software-referee-bd1030bb"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "7e73ed35fc3730c4da2769ff50cdb6208ec8fd93",
+  "integration_tree": "1b1e2508f999ae8020dd0e7cbee27622457b0679",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "ci/lean_cache.py",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0024.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-188dd9b213e6898006270983b03c266b",
+      "experiments/lm_core/research_manifests/lmw2-188dd9b213e6898006270983b03c266b.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-514c1dbd3d7c1b59aeeea68d99922fac/decision/9b688cec948875827403c33bb336b7284b033693f80d29faf6e5620d0b29e0c4.json",
+      "program/living_mind/work_objects/lmw2-514c1dbd3d7c1b59aeeea68d99922fac/work_spec/8960ce52e94bd899cbe5f46ad061ad94a3b93504e16e4d3a38b1ec1238e9b035.json",
+      "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/decision/e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a.json",
+      "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/work_spec/e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_lohe_continuous_depth_limit_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-188dd9b213e6898006270983b03c266b"
+    ]
+  },
+  "object_sha256": "83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67",
+  "object_type": "decision",
+  "prepublication_commit": "aa2973d198823dde4bd2194e1776e1fc53b3cd66",
+  "prepublication_tree": "36553a861aa6e475e83a8d31911a084ac258ad76",
+  "report": {
+    "bytes": 2234,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-188dd9b213e6898006270983b03c266b/LOHE_CONTINUOUS_DEPTH_LIMIT_FORMAL_DECISION_2026-08-19.md",
+    "sha256": "5db2154c4ba6f996f1514b49f5815324f4e307e0461879a3d34cc864be2d9bdc"
+  },
+  "review_sha256s": [
+    "cff5346a18b1cf6202e1d688631aaa1b42ca219e5074b371e13e370ffa97b849"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-188dd9b213e6898006270983b03c266b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b"
+}

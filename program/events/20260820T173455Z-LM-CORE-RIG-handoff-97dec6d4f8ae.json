@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T17:34:55.941868Z",
+  "branch": "codex/run-cd288571-20260820t173206z-b2927314",
+  "commit": "cadac5f874c9e957430603ef22633ba018f483a9",
+  "content_sha256": "97dec6d4f8ae17b666f2819618da0da6bc8bed75dcded5e66268fee1561039a5",
+  "id": "20260820T173455Z-LM-CORE-RIG-handoff-97dec6d4f8ae",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T173319Z-codex-retention-builder-v1-4-d67718f2",
+    "status": "complete",
+    "summary": "researchctl run 20260820T173206Z-cd288571-check-physical-nursery-g-b2927314: passed",
+    "validation": [
+      "command=CHECK_PHYSICAL_NURSERY_GROWTH_EIGHT_MODULE_FORMAL_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

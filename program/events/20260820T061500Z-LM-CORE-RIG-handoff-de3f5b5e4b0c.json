@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T06:15:00.397488Z",
+  "branch": "codex/register-f6923e0e-d97dc96d",
+  "commit": "5ca8c7116cb272e9af35788c7eb88b9ffec5e691",
+  "content_sha256": "de3f5b5e4b0c7eb67568644e3d9877fd56f6c63949697ea59da419742e2e3451",
+  "id": "20260820T061500Z-LM-CORE-RIG-handoff-de3f5b5e4b0c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "researchctl plan --work lmw2-ac3a200c32c3996710b72f36f6923e0e"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T061432Z-codex-retention-sensitivity-v12-author-1fac7856",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_R28_LEAN_UMBRELLA_001 (lmw2-ac3a200c32c3996710b72f36f6923e0e).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

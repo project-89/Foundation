@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib\nspec=[('/private/tmp/physical-nursery-layer.RLLn9h/Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean','Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean',12338,'e1997b95d7d33f44d7a2c2572b7ea2bcaea206b2c081778adbc8a55036827369'),('/private/tmp/physical-nursery-layer.RLLn9h/Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean','Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean',14170,'b0a3c7724440b5a46e7f0686a8907855eb1a33afec191925002ea7e538977ea4'),('/private/tmp/physical-nursery-layer.RLLn9h/Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean','Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean',11194,'75cd806991c917f604d1c887dc120f2ada2d4104244deaaaa557ab355facf9f3'),('/private/tmp/physical-nursery-layer.RLLn9h/Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean','Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean',5107,'ac1d8b21f71301ff3c85816020dd7223bf33cef71f5a7a7f4b5ab79cfca6d5f1'),('/private/tmp/physical-nursery-layer.RLLn9h/Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean','Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean',5396,'3424956e063b9f65af11f98e37a038665cf69b0d1efc176b74a021518fc2b4a7'),('/private/tmp/physical-nursery-layer.RLLn9h/Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean','Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean',4512,'29dd11cab54786d0fc2af9a87a4ab2a251c0c26d658adc56ecadda7660a35dd0'),('/private/tmp/physical-nursery-layer.RLLn9h/Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean','Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean',9257,'c83978d3a3914c3724d1427e79aaea0fcced61dc250f0a855434ea939c8c7eb2'),('/private/tmp/physical-nursery-layer.RLLn9h/Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean','Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean',71400,'6452ef38ad19e27c6fe2ddd3b8398c71ee1c4f59292ad783355ec57922d2eb31')]\nassert len(spec)==8 and len({x[0] for x in spec})==8 and len({x[1] for x in spec})==8\nrows=[]\nfor source,destination,size,digest in spec:\n b=pathlib.Path(source).read_bytes();p=pathlib.Path(destination);t=p.with_name(p.name+'.physical-nursery-growth-sealed.tmp');assert len(b)==size and hashlib.sha256(b).hexdigest()==digest,'source seal';assert p.parent.is_dir(),'destination parent';assert not p.exists(),'destination exists';assert not t.exists(),'stale temporary';rows.append((b,p,t,size,digest))\npublished=[]\ntry:\n for b,p,t,size,digest in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,size,digest in rows:os.replace(t,p);published.append((p,size,digest))\nexcept BaseException:\n for b,p,t,size,digest in rows:\n  if t.exists():t.unlink()\n for p,size,digest in reversed(published):\n  if p.exists():\n   out=p.read_bytes()\n   if len(out)==size and hashlib.sha256(out).hexdigest()==digest:p.unlink()\n raise\nfor b,p,t,size,digest in rows:\n out=p.read_bytes();assert len(out)==size and hashlib.sha256(out).hexdigest()==digest,'destination seal'\nprint('PHYSICAL_NURSERY_GROWTH_SOURCE_BUNDLE_OK: exactly eight sealed source paths; source custody only; no compile, theorem, physical, thermodynamic, transaction, or capability credit')"
+  ],
+  "authority_commit": "d065d7e56f81acb13ae50bc4a7bb9bc3833fe90b",
+  "authority_tree": "65f2737655c1b4f43e616002c72032fb53962399",
+  "command_id": "PROMOTE_PHYSICAL_NURSERY_GROWTH_SOURCE_BUNDLE_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "ecabc981c651332387e6258c28685fdbaefa43767a617bf3319d7de41efee8f8",
+    "role": "producer",
+    "session_id": "20260820T164845Z-codex-retention-builder-v1-4-5d3c05ff"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 178,
+    "sha256": "087ab2e23b517b00f48d79bd26c334054812f5f1149fe98db2d60830cfd2667e"
+  },
+  "work_id": "lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f",
+  "work_spec_sha256": "e97dae23c099092bc1eab39934fb67669a674c2317033e12d77af0a59910fac2"
+}

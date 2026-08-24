@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "69338fa12708fc88b9d8284ca6f0f7bc549c2241b5e751dac0368944f3cae7ab",
+    "898ad975d3aa4585fd294ffc10f6895b0b29b5c66795e6b93c208bd46d92bccb",
+    "ae4a233b3fd8b0a5e96c8bac962c47c7f61f5ddae350eaf38c89a94589421936"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "regularized-protected-innovation-source-promotion-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "program/living_mind/work_objects/lmw2-2d8a6393504db0e691d0a45118cfb4ca/decision/c4e34596cc92664391bed050ab37813f68cfe9fbe9d5503446f5677b8071352a.json",
+          "program/living_mind/work_objects/lmw2-2d8a6393504db0e691d0a45118cfb4ca/work_spec/06b65592979d952474dd161261341b072344b31c0970d717c2741c117aadf4e0.json",
+          "program/packets/LM-CORE-RIG.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-3f64b64857f350394c984fca9e115683",
+          "experiments/lm_core/research_manifests/lmw2-3f64b64857f350394c984fca9e115683.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-3f64b64857f350394c984fca9e115683"
+        ]
+      },
+      "statement": "The compile-green RegularizedProtectedInnovation.lean source is accepted byte-for-byte at SHA-256 34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636 and 9176 bytes. Under supplied real-inner-product-space state, protected orthonormal cues, target, new cue, and positive ridge lambda, it states deterministic Rung-0 regularized protected-update algebra: exact protected-readout preservation, conditional gain and displacement bounds, the exact retained ridge residual factor, strict contraction under explicit nonzero premises, and the already-protected zero-innovation no-op control. Regularization deliberately sacrifices unregularized exact one-step target correction. This grants source custody only: no Lean qualification, Foundation import, generated-registry visibility, empirical cue learning, noisy or changing-data convergence, replay, consolidation, runtime refinement, Nursery capability, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "45272b113b105c3fd4c88ed4fad21bd6e72f9292bbb02d3caf747eb2209700d4",
+    "role": "decision_maker",
+    "session_id": "20260820T040752Z-fresh-lm-core-evidence-adjudicator-4121185f"
+  },
+  "display_id": "LMFORMAL_REGULARIZED_PROTECTED_INNOVATION_SOURCE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T035319Z-codex-retention-sensitivity-v12-author-74d7fec5",
+      "20260820T035604Z-codex-retention-builder-v1-4-00079b18",
+      "20260820T040012Z-fresh-lm-core-software-referee-7288fc16"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "e1614fe3ce62b1eeb2d0ba88fe3dbd568ba1f089",
+  "integration_tree": "9af06f296237c532f0720df2b03b3e65080c02d6",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "program/living_mind/work_objects/lmw2-2d8a6393504db0e691d0a45118cfb4ca/decision/c4e34596cc92664391bed050ab37813f68cfe9fbe9d5503446f5677b8071352a.json",
+      "program/living_mind/work_objects/lmw2-2d8a6393504db0e691d0a45118cfb4ca/work_spec/06b65592979d952474dd161261341b072344b31c0970d717c2741c117aadf4e0.json",
+      "program/packets/LM-CORE-RIG.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3f64b64857f350394c984fca9e115683",
+      "experiments/lm_core/research_manifests/lmw2-3f64b64857f350394c984fca9e115683.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3f64b64857f350394c984fca9e115683"
+    ]
+  },
+  "object_sha256": "562f9a6e076a457dc1d9b046da160488917db0692edb5dfed3f97ac12d681214",
+  "object_type": "decision",
+  "prepublication_commit": "90329f3baf33ecdc1b5a34765f97a0b6d12b6485",
+  "prepublication_tree": "8da8c04b6a4663486f5859b7a3d1645f3c5dbca9",
+  "report": {
+    "bytes": 1884,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3f64b64857f350394c984fca9e115683/REGULARIZED_PROTECTED_INNOVATION_SOURCE_DECISION_2026-08-20.md",
+    "sha256": "45272b113b105c3fd4c88ed4fad21bd6e72f9292bbb02d3caf747eb2209700d4"
+  },
+  "review_sha256s": [
+    "69338fa12708fc88b9d8284ca6f0f7bc549c2241b5e751dac0368944f3cae7ab"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-3f64b64857f350394c984fca9e115683",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "898ad975d3aa4585fd294ffc10f6895b0b29b5c66795e6b93c208bd46d92bccb"
+}

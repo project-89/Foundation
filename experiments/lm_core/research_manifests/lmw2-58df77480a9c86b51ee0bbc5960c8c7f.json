@@ -1,0 +1,88 @@
+{
+  "claim": {
+    "claim_id": "two-slot-ep-v4-noncircular-authorization-source-successor-only",
+    "max_rung": 0,
+    "statement": "Install exactly four EP V4 authorization successor artifacts from donor commit 18def96dd5089c7759d8978519d19b54032c9bd7 / tree 46da011a3cd1fa31135d36302ee18693a27a6473 over the exact prior runner-custody bytes: README.md 8019c1a06a3cdf58070b0b594ae0dcaaba8a6a9352551162b103b755cf14d692 / 7,103 bytes; common.py af6edcd7d804d9d923b86265b45fc8cd4608dd0e0b64d9635bc8b34785443e04 / 65,984 bytes; execution_authorization.schema.json 65ed231a98a0c81d5157e49eba7241cb29ceb1edd194a941689a52a52513d97e / 7,404 bytes; tests/test_v4_runner.py 0354b754abe7c4d77359d52044a6a82a5053f14835ddf1faf776827d2b19ccda / 27,257 bytes. The successor removes two circular authority demands: an engineering envelope never embeds its own future Candidate/Review/Decision, and a scientific WorkSpec never embeds its own work ID or WorkSpec digest. It instead requires a credit-false, exact-byte engineering envelope with a nonce commitment and three already-complete source authorities (runner custody a78f7dea..., Lane-A formal 0d5c9240..., and this successor's later Decision), then discovers the sole completed envelope lineage from Candidate custody. A later scientific WorkSpec selects itself by a stable unique display ID, depends on the already-complete envelope Decision, and binds a <=48-hour committed nonce, exact command, experiment_heavy resource class, contract/prereg/software/result review policy, separate executor, immutable RunReceipt, deterministic output and O_EXCL lease paths, 16 GB quota, and unchanged claim ceiling. Qualification is only exact source custody plus the frozen 36-mutant static checker and 18 disposable synthetic tests, including explicit rejection of circular self-reference, wrong engineering Decision, wrong scientific WorkSpec, and replay. It executes no frozen unit, scientific RNG, model experiment, or scientific result. It grants no engineering envelope, execution lease, scientific WorkSpec, execution authorization, RunReceipt, result, empirical finding, EP refinement, convergence, protected-rank growth, physical applicability, Nursery or Living Mind capability, integration, safety, or architecture-rung credit. The failed ambient-Python predecessor e436057d... / b5316b8e... remains credit-false, and base runner Decision a78f7dea... plus formal Decision 0d5c9240... retain only their existing narrow credit. Runtime actor identity remains a later governed executor/RunReceipt obligation; this patch does not authenticate an operator or implement the currently missing scientific RunReceipt publisher."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,os,pathlib,subprocess,sys\nP=pathlib.Path\nH=lambda b:hashlib.sha256(b).hexdigest()\nBASE='f9c84aba30d308daacf62d22d0c1332f6edd7a7b';BT='d5af2f954c275e870b6e9dab342c9e7c2a4a1708';DONOR='18def96dd5089c7759d8978519d19b54032c9bd7';DT='46da011a3cd1fa31135d36302ee18693a27a6473'\nassert subprocess.check_output(['git','rev-parse',BASE],text=True).strip()==BASE and subprocess.check_output(['git','rev-parse',BASE+'^{tree}'],text=True).strip()==BT\nassert subprocess.check_output(['git','rev-parse',DONOR],text=True).strip()==DONOR and subprocess.check_output(['git','rev-parse',DONOR+'^{tree}'],text=True).strip()==DT\nW=P('experiments/lm_core/run_exact_python.sh');wb=W.read_bytes();assert len(wb)==1433 and H(wb)=='1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6' and (W.stat().st_mode&0o777)==0o755\nassert sys.version_info[:3]==(3,12,11);import numpy as np;assert np.__version__=='2.2.6' and H(P(sys.executable).read_bytes())=='7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2'\nR=P('experiments/lm_core/two_slot_delay_covariance_v4');S=[('README.md',5491,'5da90e0892a301f51081f5d213a42e1c540048b068aa85a91842062c5e69c885',7103,'8019c1a06a3cdf58070b0b594ae0dcaaba8a6a9352551162b103b755cf14d692'),('common.py',44259,'b5baed512ad2312845bb944da38128023e6bdabad260eddc3baeadfb6073f1bf',65984,'af6edcd7d804d9d923b86265b45fc8cd4608dd0e0b64d9635bc8b34785443e04'),('execution_authorization.schema.json',4078,'4b21665693a033296e67ba9d1a17d38d4b3f93383cb40398bbd992a1e4af3b63',7404,'65ed231a98a0c81d5157e49eba7241cb29ceb1edd194a941689a52a52513d97e'),('tests/test_v4_runner.py',23315,'d3cab1aff3f387cb5413ec115e6116ba70620567ad5090f3b5ad9f1746917a52',27257,'0354b754abe7c4d77359d52044a6a82a5053f14835ddf1faf776827d2b19ccda')]\nrows=[]\nfor n,oz,oh,nz,nh in S:\n p=R/n;old=p.read_bytes();new=subprocess.check_output(['git','show',DONOR+':'+p.as_posix()]);assert len(old)==oz and H(old)==oh and len(new)==nz and H(new)==nh;t=p.with_name(p.name+'.ep-v4-auth-v2.tmp');assert not t.exists();rows.append((p,t,old,new,nz,nh))\n",
+      "published=[]\ntry:\n for p,t,old,new,nz,nh in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(new);f.flush();os.fsync(f.fileno())\n for p,t,old,new,nz,nh in rows:os.replace(t,p);published.append((p,old))\n env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\n q=subprocess.run([sys.executable,'-I','-B',str(R/'check_freeze.py'),'--hostile-self-test'],text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0 and '\"execution_performed\": false' in q.stdout and '\"hostile_mutants\": 36' in q.stdout\n q=subprocess.run([sys.executable,'-I','-B','-m','unittest','discover','-s',str(R/'tests'),'-v'],text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0 and 'Ran 18 tests' in q.stderr and q.stderr.rstrip().endswith('OK')\n expected=sorted(str((R/n).as_posix()) for n,_,_,_,_ in S);changed=sorted(subprocess.check_output(['git','diff','--name-only'],text=True).splitlines());assert changed==expected,(changed,expected)\nexcept BaseException:\n for p,t,old,new,nz,nh in rows:\n  if t.exists():t.unlink()\n for p,old in reversed(published):\n  t=p.with_name(p.name+'.ep-v4-auth-v2-restore.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(old);f.flush();os.fsync(f.fileno())\n  os.replace(t,p)\n raise\nfor p,t,old,new,nz,nh in rows:assert len(p.read_bytes())==nz and H(p.read_bytes())==nh and not t.exists()\nprint('EP_V4_NONCIRCULAR_AUTHORIZATION_SOURCE_SUCCESSOR_OK: four exact files; static 36-mutant checker plus eighteen disposable synthetic tests only; no frozen seed, science execution, authority envelope, lease, result, or credit')"
+    ],
+    "command_id": "PROMOTE_EP_V4_NONCIRCULAR_AUTHORIZATION_SOURCE_SUCCESSOR",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592",
+      "work_id": "lmw2-932e54ed8357e50f44547afe454726fc",
+      "work_spec_sha256": "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac"
+    },
+    {
+      "decision_sha256": "0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de",
+      "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+      "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_NONCIRCULAR_AUTH_SOURCE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "EP_V4_NONCIRCULAR_AUTH_SOURCE_18DEF96D_STATIC_SYNTHETIC_ONLY",
+  "question": "Can the exact four-file EP V4 authorization successor remove both future-Decision and self-WorkSpec circularity while preserving fail-closed static source, resource/review, separate-executor/RunReceipt, committed-nonce, lease-replay, output, and claim-ceiling custody, passing only the frozen hostile checker and disposable synthetic tests without instantiating any scientific seed or result?",
+  "question_key": "SOURCE:TWO_SLOT_EP_V4:NONCIRCULAR_ENGINEERING_ENVELOPE_PLUS_SCIENTIFIC_WORKSPEC:V1",
+  "read_paths": [
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-925beb8c8ed53b91396edfc4f05f4b8a/PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_EXACT.operational.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+    "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+    "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+    "program/living_mind/work_objects/lmw2-925beb8c8ed53b91396edfc4f05f4b8a/candidate/e436057d94aa1243d28db4035bbb775830d4d5c83923263c0e905c0b40f9e16a.json",
+    "program/living_mind/work_objects/lmw2-925beb8c8ed53b91396edfc4f05f4b8a/work_spec/2cf33718e8b89827ec2467c2d5329ad9ef609541b41ad2bfd147e7a49eb580ca.json",
+    "program/living_mind/work_objects/lmw2-932e54ed8357e50f44547afe454726fc/decision/a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592.json",
+    "program/living_mind/work_objects/lmw2-932e54ed8357e50f44547afe454726fc/work_spec/db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac.json",
+    "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/decision/0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de.json",
+    "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/work_spec/c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "two-slot-ep-v4-noncircular-authorization-source",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+  ]
+}

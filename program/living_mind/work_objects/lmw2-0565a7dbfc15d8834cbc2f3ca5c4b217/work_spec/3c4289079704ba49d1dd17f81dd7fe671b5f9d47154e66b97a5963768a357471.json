@@ -1,0 +1,116 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "0565a7dbfc15d8834cbc2f3ca5c4b217e0bc55d6a90a879b0d15f92867fe2be1",
+    "role": "author",
+    "session_id": "20260819T193750Z-codex-retention-sensitivity-v12-author-ccffd2cf"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmformal-lohe-stability-lte-source-stage-only",
+      "max_rung": 0,
+      "statement": "Exactly one existing Lean source file is replaced from preimage SHA-256 c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1 by compile-tested bytes SHA-256 446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4 of length 15798. This is implementation custody only: no formal build receipt, theorem credit, trained-transformer regularity, ODE-solution construction, or empirical promotion."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-lohe-stability-lte-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67",
+      "work_id": "lmw2-188dd9b213e6898006270983b03c266b",
+      "work_spec_sha256": "9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b"
+    },
+    {
+      "decision_sha256": "6037669fe53701d52b4f513d4fb06dbd79bcb184172d05f3f04b486702f5981d",
+      "work_id": "lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d",
+      "work_spec_sha256": "a54fc34c42d6664a5d7db52f4fd87fd1ce22ffef674e098753b63ad0e4fe3dfc"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_STABILITY_LTE_SOURCE_STAGE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean');old=p.read_bytes();assert len(old)==8728 and hashlib.sha256(old).hexdigest()=='c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1';raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==15798 and hashlib.sha256(raw).hexdigest()=='446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4';t=p.with_name('.'+p.name+'.lmformal-lohe-stability-lte.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+        "eNrtW0+P3EgVv/tTFLsHxkl3T2eFEJolh5DMsNFOOquZWbEoGjzudnW7WLfdcdmT6V6tFKEVWq4IuCEhhLhw4wB3+AB8h/kkvD9V5bL7z/REAQmJjTYZ21XvvXr13u/9qZrDfnBW5zMxFLdvfyMmRZ6oShV5nOHPlcrrotb9RC6qVGRqriqhFyqXYlqUIi/KeZyplUxEKbVKaph0KE6LVApdyYUODk5ffPLTz/rD4UffCwdBcJEqLeZFUmcwQC7iMq6kFhUMlzfxpBKJ0pNSVlLMZDGXVbkUi7K4BuoqF1cjx+zM8DqDITANhL0S07KYB0gpr+eyVJM468ewhqUGjrHW9XyB47TIpUyAIEof2wXWc17ZQIjnFbOESbC6PK6rIi/moIGgyGUfFyVkWcLkUk7qspT5RPZgqBP8x+U//5a/ibNMSF2pOayvR+sD9dQZ8JqJq5cHjw5H4ZWoZDlXqOZxUedJAP/L0qnRKFzDOmASsMgTlPZaljPkKYopkXU0WKiqECtZFqDpT+IyYcJxuTyC3YjHKlPVkghlBZAVr+s4gQ1QE5HIqQTtxyXuwyJTE4VakHOlpQadXKRuQ9QkKJ3S7byxzIo3AvScF6S9eVHRloE0cS5ePjtmhv2qrPNJTDOtcoD6qKhS1EsqSxnAEjUMm1Qap7JR6CKrcVLP7kwpZ3UWl7gaUEMsQJ5cw4bCvoPaSoUGM1UyS3oCdKLT4g3aWFwFMBAsFz/mCvbKm6dFMZnUiyUpFa2iLLIMRtIu9HEXyMRnai4HQf8wUPNFUVbiRVylmRoPnhhLG8BiB8+MLfy4LMgStg4+X8iJmqrJKdqeHvwo1qBeM/iEtg6XPXghq3jDa/TZYXRej0FhqMld7hEEeTyXehGD5XRJBEGxkLk4URkYE/yTa1mJMwkGghRlco6zzJiOUPRST+CfhGY8z3NZflaCf08qmiYuikWRFbNlEBz2vyM+/FAc05Y6awIrWdRVT3wJekYnAg+Bz+jLZDdoDvASLH4pQOuBlmx4zcqe4/wguAZziMeAKl8diyNxsVzIB1+LV7yAJ0nytJjPYTvqhTi+FK/Wxbz95vfwBYXsk7UXebY0XmJsXNcLcAxYJyLCHL0GdnYpxmwx4CyJnEitwd4Y3o4cNrLBo6GCi6uqX8U5uHAljmFUSTApJim+YyCM52Plf4atRS6x564x4FFekWOC0yG+BY1C19yzR26JWDcHwFUaPrxRAC3Ov1DR1scGqGYQowDv99DdWtTnC9h+GTluz4hDlMlAwH8HKegeVBmKgxP46Vjc/vLX4hiebvApNGPwQeEOkNZv4M9j8QgGpSetD0DiJqSPw1Ac0dzbt7/bJpJIBYwXfeT1EB5u3/4RX4QwRdz+6k80HZg/guj0kRXyAYz7GTw+QMIwGMfi89FjUDjMYO1sVYLEDYoSqwEjASwvPQkCmSfrRmpc4GmRc6xwEaVBZzCTTTG1JpZ6iw+c2+nv1Q/O4kQB67YZE8jnECQAOQFnYQkmegN2KDB+E5Y+UdlYAlyhwYsxeMqaXUVumZGux95TJqNiGgEPZ1VLsSL7ARNZwg+PcENxy5bwP75c+S9X9HLdXgQASKNasTKGQXTgCz3bjU9jWFm6HALdofihZYWfswqFM39LirX0lON4N3PlzVztMXPV8ITHIxD19ld/AAIwjVS1KHSkptPBfIFSNWxo8GrH4FUzeNJyriVNc1pkF7CiloDkEY3FzUCiON5RisfdTWhPJxUKkUPegjE6Fa/mdQZkgOBMHPBm488gYQnrCdffrcJLx00D7IEbmB29e0/Rgbv76ju1EOUb8Yo0hWz16wiX2xPdN5ftsQ0X3KOe6L6EveAZGgI1h49XaMOL4s3aey+sDhyJnq92jRrL5LRaf1uqWVoxSUpxIiTcVTiswerbblHfOQdO3jp2l27DHq+kTdwoOXQ64U9bCRkqrcFEJDS488SihpYm/C2yGtPxduBUCKJzfIZ/IK2DDK6uAC4lAdBm4GFUoX2L4iRhjYJD4ujIkGfMuRG1xRwTLu6KXnXrQ92OXM5dmuhUryMO27rzZFD0NiEFypdSsKnd9NeEOsjIi2u15wAtP3S7mIb+k5kSto2ktVveGpo9448QJECSTRGM4pzKIcmHVHdzomNC4BSCGkQSygHjYFFAHfEGChFxqhZ6kqpqxWUNhh4iZTRC3jDglMgka8znKkXambyyJY2oNUhGRcvHAZhJUkguXVQ+lVgVNpyoHImROpaL+VLYCsIrHSznfRInzHBNhMssE5s6nW5NnlZ7pU+r1ocV/MEPZtbJzfbkCr6uul9XIc0f2vlpY1v2FWgJJabUCfz3pImpp2x6NxYajBPg4j1g2JjBhXcMALla6Rxa4gNxiskckSdlGadC8CaFy9fk8j3hPyEM1vm0yJKt2wUjYjCkJcu0V8YiIhGxfvbBGhCXd4Jd+eQmvMfcldknmLuCuaswHJBVAgmoTSY2A+okxJgir7w3K0qRH5uRCMPu44Hb2LAd2gX6xawUj8wTVzz0EDVAZ4LvQ3zaRtCt0NNcxNJ4BFKXojd25kvTRHTQU48qUQqsuNXxWPcE/IXqs4CXXm6VFVkdrNsvMhMzWrWTsW19PhkeXqp81i0EvEzdFAOuOyK87ohXqnFXyHVlbJ3m2jOtkgCInSKtY2wGvadiQLyCcYsM6hV+65fJDN3ceqJOjKuSuXYC6JazEtHfiq0Yk90HmIUgThDK8nIVSjDugNl1hWiyIwZcqSNEJJqmUDvkJzKy3EzJRvKCbbCvEWuGXoZcB7yTuryW/hd4V4lOPmCnPwce5TW2QIgXav1gWudCw9Q/8/rgZ0NTh6F4IWNdl/IC5VwOrmFNc0hdkANYVWjJsx6PBM8zH8H4+Bkfb7/9CxBWUIcNBvS5t4kbI3CbSt8OqJzL88zKfYCZj23ivc7nYI0R0NxAwgdkXtGleVJtrWUDt1AscIoV62pNiKD4ERyOwkahJy83JvQFNCbMWdK0QCecZRBMTLuUwjyMUT8DDy+D877c4k5yVI4C93T3Gfq2mQhmEYkcZkEfhvHT4AYBMg21wzYjKSBUeY83FXI97fhT9tWvCG8/28YtqHW7Ass69u3KNy334pzWQ2eF5OGea8pIvcyXZvQfIpRAaCWrdlG1nfwpk476lNsRzWNKN9PduCWoWu5pdZPGtfiemC8c/esTfy5vbrduwcissabkyF2swFE3tZblQzQhbvjIElZd2cT+v2s5d3Rpq3ijbjlLdguaAOOUAbhtoCTPHqHOoT4bquj0LE64B764PganLXG/vAA5kCVgMdBjY1CyjZusogtNuB6Bq/uALgINH9pEyFKOSg6l7U0kLLW9+3CFqYgDcYdEVx5JRxWbt/VJsorTWdsup7b0L2j80xnTeulnn8MxHB3fMNNftkLvLMdW3xpPv0ypVcfcFpmlJiria0ZuQUgxqVKZlIU40zNiIHeryxDZ/svwSo1JlrFlrVc7yevcLPZfmvKh",
+        "hjrTx7+H8P3xfAdxabVsq/bfnute58ubJQKvz7cCgA+Gr5PKd+JoJvL4L9XnHvoTcLqco9cc4PgDp9dg9YWxjaNsw8YRVwJiTv+fvcD//MqQCH+8ff7nxBtUi5DQuq3H4l4q09dyutLp09muzsxXEsSPoW6t50peCGJ69RO+Wgq1JF/C0J0bkG0qs9cnsMXv+78wqs7P9OyTooXFCu4lPzClJLn/vFXLBaF1mqMB7Dxkk70FyAcYiDxrYqZBEAvOZhhBNpym4Fy78DPvRvhZ1kxjrN+9ybHQIgfFXjrAg/VIfJgM5OajdpGmHS5gAGS7kW0IounI2wFoSLawYT4oi3+liLGF/w3GAJEsrK4AQZTSUL4g8KmOfivb1x/MOch9qMhcCTMD/D9IbYEH7PCcscid1jLHVGYwj259XHNu0YufL2z+dbM70wzXHmjukzbDLxHsw5iiss3HtluJ7bXvHX+/YWGgQ3PdgnLMy7dEfEB9RXBrsGFKZvdsrao6dCBKFyCIoQJux+sodB4o3Un44fP1q8YYVqk8E6Qlua+ELfGfa9cu41iGvbsAuBl4Dhg6VNFqZ5xxEP/4kXjH2KJ8MEF7YYbT+YeE3XX+V4EX5/hW2NxOavxvMZcKPKoKq/9XuL1HGz9c5rHbR9IRVruBuqhcwHrYVHSXSRpGKh5zsS+03GlUduVYAae3eLEoZ9IGUqQleQ9+mp9zMQZz6jwa94ynk3ZIPbP3eMpPpJQQ2Pr1saR2IiZGFEpkvnO8ID7nfJm0R5zwBKFnTMmNhB4Z1UWzVo6q/EbsMUIhT9imhhRmmhWeDBuv15bZ377i7c4ZMhI9ViMQqqXuJohFV+aofBW4VUrUFj0MQ2IuUUTa11MLkWtzcUwUGl3SoRTIFQoQGmw2P0+j+JqwEfvEsQyraHYSNWjA7I2azZpcpmfYLy5SjE5Pxxd9egIX+BFMuWu36E/0rUa7taCc9HNQzDpq5cH6T/+Gl61LxUBcxwT+Hcu168HNnfldrkA4EBE7rbd9t+35fugSsmWs79wozd0x3i+MXJ3Ckbv4BtE3bkBTPHYdOx/BDYBXw6G9vMPNww1wB4BBkWTGINEYzjmHgdQCted6k5gYhV29ED7MiK+vA+kdbRlz4AFKAUUEQhzDbSybNlS8SwG6EezIs60fzXANevpNizmRyDkLJ7j3R3A3lhM47nKln1tLiN2Aoo1PlipFmMp6eomBCulU9k+9LT2ymuH0JHoqohQadst8mm7XoYh9pCGbW7UM9tOm+0PMyq3oxpjeNrWLdvKBUtDw+LqogCszFMIZMOwc9tLv66lXEkSW/jyNExZCLs+7sEk6joiuhGSpdlRHlfiaWjDLUdCBYnsDUY40rm70KtBKD7Mtj5Pqa94k8rcdo+967tNqktoEhg0cf0SusgLVQWeT2PxTbwh7H7Or5CM0j5QrTdOWjtrD/GfIZ3ovvu8BYG2bjkCjbfpDvktRLV2fAtWwXeDJsyc4MvAFU9ch7G7gWy0F5Ttg13WHqkLM6I4ygwA/bbYJ59Et+zTm+3rkahE9zHTNQDFtXAcRVgaLxEFwUrTEW7ACHUeUI1KhZKBLj++B155vD1Ssa2MLADaLR7Zjirv6IjR15yJq+k0ynn9fFlsNAzd+DvGWQil9HpTXkx59jneOepn8lpmrV+GsN7gJ9c09oSc+f5lb6uw7rWvmvPFJ9eVxbssFiwQK0AWVXbQoudLGxQOOCrTw73jdwCaUoXhxKTpV+79ldckxj6w7SJ/DIz4WJdLYamoPPdu8ivqkQiFRTwWGvTG3kHecfvYr6k3Y9AzKrzWIKhTa3drblN/ba+7m/p7E2TxRA+KDCVGo4beqEEmV6I7hHNzOtX6yKvDR5sq9rvgzSuu12j5730525X9biBsFc2jTtk82lDt31fgrmCtFxtqevGfQuTOSkcdUUbhHVh9v7DJfPNNnDfomCCzmRiZYowaERwGQn8pTflljXd0CTGiySkN2ANMity7+r6jq2W3rOlgdRRktL8p180bl+DVWfNmAUJnPeaZEbsFtq45mUgxl1WcxFVM0AzoBYInMrrHby9gUIMp+Dst3HD+CkBwkuF+Xl3dg05PlPiLdFj89sSXimuCAd1RMeZeQVVINzw/GG24JOmdoGG67f/OR3PMxvD8MSySsPP04lhMsljNP2AOi3gB6IsckmKiD2Fj4y/l4cXZk9H5ycuzF8dn0enLT46jj4Yffb8//EH/0Q8Oz46fPHtxPJgDkje/rYcXjEr5ulZQgMgPxNf7KHbT7cZ3U+0mSvdR7hN7LbTPDe/u3dHmXsbWu6qVu9/UvZr6nhXtkS/xtFyWe6p77dTy3XS9RuZ+it52B8ZLFijUZ3ylhvejOevjnWjsvBGTO/XetZj3rHf+nURu3GzW/I7MdZemt0+7j2ZNsba79Os0kvJu8W4kYat/v/rrGuk7JGt32Os7ULyf6bZYdH/ztinRbU7dKtghVcCC3Vm/C3z/AS1j8Fv7rc1/A54t5GQ="
+      ],
+      "command_id": "STAGE_LMFORMAL_LOHE_STABILITY_LTE_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "3c4289079704ba49d1dd17f81dd7fe671b5f9d47154e66b97a5963768a357471",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "beaa8fa93720526934686ef4a7ae19bab9f688fb",
+  "prepublication_tree": "c0c148bb3dffdb6d9b5ea5b4c8194856a803a5c5",
+  "question": {
+    "protocol_evidence_id": "LMHYP-0024:STABILITY_LTE_FRONTIER",
+    "question_key": "CONTROL:LMFORMAL_LOHE_STABILITY_LTE_001:SOURCE_STAGE:V1",
+    "statement": "Can the compile-tested one-step normalized-residual stability and conditional exact-trajectory local-error theorems be staged in the existing continuous-depth module without inferring trained-transformer Lipschitz bounds, constructing an ODE solution, or granting formal theorem credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "program/living_mind/work_objects/lmw2-188dd9b213e6898006270983b03c266b/work_spec/9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b.json",
+      "program/living_mind/work_objects/lmw2-188dd9b213e6898006270983b03c266b/decision/83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67.json",
+      "program/living_mind/work_objects/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/work_spec/a54fc34c42d6664a5d7db52f4fd87fd1ce22ffef674e098753b63ad0e4fe3dfc.json",
+      "program/living_mind/work_objects/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/decision/6037669fe53701d52b4f513d4fb06dbd79bcb184172d05f3f04b486702f5981d.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0565a7dbfc15d8834cbc2f3ca5c4b217"
+    ]
+  },
+  "work_id": "lmw2-0565a7dbfc15d8834cbc2f3ca5c4b217"
+}

@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();F='Foundation/Rung0_Substrate/';R='experiments/lm_core/reconciliation/v2_receipts/';O='program/living_mind/work_objects/';A={'Foundation.lean':'537210f6a8846df231521e241041a0ef3b930227f9160c606be055627e9209b8','generated/registry.yaml':'3818a93bd5fae7d6ee7af184adf9c65961aac2c0422260fa6d069c2ee7899db9',F+'LoheContinuousDepthLimit.lean':'446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4',F+'OnlineAddressedLearning.lean':'3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70',F+'AddressedBankInterference.lean':'0d11b240ed926d8079aa365ba7253db5fc93732829f0779dd175ad2ff614cb0e',F+'NurseryTransactionLifecycle.lean':'043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb',R+'lmw2-bfb07bc584c7417896c2761f55ab7dae/INTEGRATE_FRONTIER_UMBRELLA_EXACT.operational.json':'02823017cc32856d143866e80ce04d3549a6e67adc0bd28fae0280ab9b31a147',R+'lmw2-0b890d56ca1bb3934a0d65ec963f8c31/INTEGRATE_FRONTIER_UMBRELLA_CORRECTED.operational.json':'2f08852b43acf3db372ab9b03e0490fa9cf5ec2dca8390b6d809d71060a10256',O+'lmw2-bfb07bc584c7417896c2761f55ab7dae/candidate/09f0295d953ba04a5c78ec18b84c4b5f6ef7b02f0423b03f5cef6e9b9a82092f.json':'a26178ec8c273097e9b967750db57c2c941ea67dd481f173ccaa5cc319693c6f',O+'lmw2-0b890d56ca1bb3934a0d65ec963f8c31/candidate/6bccc9564a106c2646508111d86e39aaf9c8cba15c98b136c90a2ae0caabf85e.json':'f3a51e17d8d36aef7deba82877acaddda9d769f4a2fa37e82cb50c8873441e71'};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(H(p)==h for p,h in A.items());b=P('Foundation.lean').read_text();L=['import Foundation.Rung0_Substrate.'+x for x in ['OnlineAddressedLearning','AddressedBankInterference','NurseryTransactionLifecycle']];assert all(b.count(x)==1 for x in L) and [b.index(x) for x in L]==sorted(b.index(x) for x in L);C=P('/Users/parzival/.codex/worktrees/lm-hermes-controls');Z=P('.lake/packages');assert not Z.exists();Z.parent.mkdir(exist_ok=True);subprocess.run(['/bin/cp','-cR',str(C/'.lake/packages'),str(Z)],check=True);M=Z/'mathlib';assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and H(M/'lake-manifest.json')=='a57d555a62046897b995eb353f8667a96d87352a30874023937af39ea3b6b36b' and sum(1 for x in Z.rglob('*.olean'))>=8678;E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E);assert H('Foundation.lean')==A['Foundation.lean'];s=P('generated/registry.yaml').read_text();n=chr(10);D='normalizedResidualUpdate_geometricDefect_le normalizedResidualUpdate_dist_le_of_lipschitz normalizedResidualUpdate_ode_localError_le endpointError_le_inv_depth nonautonomous_residualDepth_terminalDist_tendsto_zero addressedTargetError_after_delta addressedDelta_unit_strictly_contracts addressedDelta_collateral_displacement addressedBank_readout_eq_gram addressedBank_update_readout_delta abs_addressedBankCrosstalk_le identical_unit_cues_full_collision NurseryTxnState.begin_abort_roundtrip NurseryTxnState.tryCommit_stale NurseryTxnState.tryCommit_wrongOwner NurseryTxnState.tryCommit_valid_fields'.split();B=['  - decl: Foundation.Rung0.'+x+n for x in D];assert 'node_count: 368'+n in s and all(s.count(x)==1 and '    rung: 0'+n+'    kind: proven'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1)] and '    sorry: false'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1)] for x in B);q=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in q.splitlines()}=={'generated/registry.yaml'};print('FRONTIER_UMBRELLA_CACHESEEDED_OK: packages absent then clonefile-seeded; pinned build; GenViews; 16 nodes; 368 total; both predecessors credit false')"
+  ],
+  "authority_commit": "ff2ba4c871ae4ef334d4eabfdeaccde95d467c52",
+  "authority_tree": "fd4f86fbc5aa51049f0a0f801d47e83c8ebb2c3d",
+  "command_id": "INTEGRATE_FRONTIER_UMBRELLA_CACHESEEDED",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "8456fd96eee62ec0312a5d5f77e985b6bb288e41482edfb6c506bb94cc323c61",
+    "role": "producer",
+    "session_id": "20260819T225254Z-codex-retention-builder-v1-4-87ebbe85"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 50094,
+    "sha256": "b1c1c0344a6b4e368179467869d68d7ea162b6a8bf4096dc204568f90793e887"
+  },
+  "work_id": "lmw2-c449c0eaa2e6a07951698fbfd69fb352",
+  "work_spec_sha256": "b6dc29582121ad8636415d68373f7f5de7090e43557eebef0b3767b28301a48f"
+}

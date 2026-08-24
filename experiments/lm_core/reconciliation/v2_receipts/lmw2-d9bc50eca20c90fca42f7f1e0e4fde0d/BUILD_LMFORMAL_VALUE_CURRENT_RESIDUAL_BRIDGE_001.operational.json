@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "lake",
+    "--no-cache",
+    "build",
+    "Foundation.Rung0_Substrate.ValueCurrentResidualPowerBridge"
+  ],
+  "authority_commit": "81e2cec7524b001a9560ddf2a952e971a4a5f8c5",
+  "authority_tree": "92ae7508c0b8a18963d8970f9040fc94ed22d4db",
+  "command_id": "BUILD_LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "7fb794f01a1115296b07415799fdbfab4f7133df43a22ab32f1a413eda710b81",
+    "role": "producer",
+    "session_id": "20260819T154141Z-codex-retention-builder-v1-4-5ae43b04"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 464,
+    "sha256": "23065e92d5e7e866dffaaff3baad878892a9da3170fb473cc0ee78f4f99d81c7"
+  },
+  "work_id": "lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d",
+  "work_spec_sha256": "25cb474cd2fd8eee8a5b8b321fd2d2f057e8d4b0f0f08bb896d384633edd9f66"
+}

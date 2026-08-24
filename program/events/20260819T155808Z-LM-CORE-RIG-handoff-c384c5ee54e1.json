@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T15:58:08.077509Z",
+  "branch": "codex/register-92577d48-4306c4be",
+  "commit": "96995f7ccb12641f7ccb7f018a11e6c974c19174",
+  "content_sha256": "c384c5ee54e1c43cb1e28c7fc6bf9371a8dfe505c43a9255d8d2513f75a23033",
+  "id": "20260819T155808Z-LM-CORE-RIG-handoff-c384c5ee54e1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-c15c589eca7b6e96ac3615d392577d48"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T155759Z-codex-retention-sensitivity-v12-author-c36c56ce",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_SOURCE_STAGE_V1 (lmw2-c15c589eca7b6e96ac3615d392577d48).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean');assert not p.exists();raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==5720 and hashlib.sha256(raw).hexdigest()=='1f3b35361ea9660fbe30ccbea92dec3ebaf96e5906424f3f1dbb03a7556c03b0';t=p.with_name('.'+p.name+'.lmhyp-0023.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.link(t,p);os.unlink(t);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+    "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"
+  ],
+  "authority_commit": "32345ec7c0f220641135efd1eaaed37ead4553f3",
+  "authority_tree": "2fa8e57a0cc86d128007fc8795dfa0bfe3913184",
+  "command_id": "STAGE_NORMALIZED_RESIDUAL_RETRACTION_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a2928073422623a22d166cdceaf10f1b685458c30b5de2dfc3a1889acb83b868",
+    "role": "producer",
+    "session_id": "20260819T155950Z-codex-retention-builder-v1-4-30fe753a"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-c15c589eca7b6e96ac3615d392577d48",
+  "work_spec_sha256": "446b7a1d969586708640ed885bfde4602bb6d474d90abf4fadac0cd62f6ee3cd"
+}

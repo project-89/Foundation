@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T08:11:45.300644Z",
+  "branch": "codex/decision-ep-v4-runtime-source-20260821",
+  "commit": "9fe9b04dcb924f92bd7450a46644b64c2706ddd4",
+  "content_sha256": "0d76b8451d82eeb168e2a7465a8b47eea1a55165719d6ef2c40b649e88f5e6c9",
+  "id": "20260821T081145Z-LM-CORE-RIG-handoff-0d76b8451d82",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit this closed custody event and rendered views, seal the deterministic post-introduction inventory tail, verify currentness, then guarded-settle with canonical detach, exact CAS, and reattach."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T080543Z-fresh-lm-core-evidence-adjudicator-d9a4dcc3",
+    "status": "complete",
+    "summary": "Published the sole COMPLETE EP V4 exact-runtime successor Decision a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592 from sealed receipt/hash evidence only. Credit is limited to nine-artifact source custody and static/synthetic software qualification under the exact CPython 3.12.11 plus NumPy 2.2.6 wrapper. Failed predecessor e436057d remains failed, rolled back, and credit-false. No scientific execution, seed, result, EP, device, Nursery, capability, integration, safety, or architecture credit.",
+    "validation": [
+      "Exact lm-work-object-check PASS: 12 objects, stage complete, merge_state clean, blockers empty, projection 974608193b538f792c75fa5dd11d9d31d85d3e0e159441768a3059cc0a4e3003; no runner, test, checker, seed, RNG, model, experiment, or result rerun."
+    ]
+  },
+  "schema_version": 1
+}

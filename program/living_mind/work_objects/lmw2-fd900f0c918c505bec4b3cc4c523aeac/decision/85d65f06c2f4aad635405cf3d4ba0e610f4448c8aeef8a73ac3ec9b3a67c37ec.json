@@ -1,0 +1,81 @@
+{
+  "causal_inputs": [
+    "19c6d6d753c409b47165226c682e8de01de1e2791ba0a53e4c76e7a01f06db1e",
+    "526363f52ea6d16b0a7005b3b056fd873eb33d51c0f5ccb79f338c39f3035369",
+    "e06b8d253be91554c7e4987806b764636902b4ea211a1c117a3c0b941dceab98"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "fable-k-succ-sign-path-development-observation-r2",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-fd900f0c918c505bec4b3cc4c523aeac",
+          "experiments/lm_core/research_manifests/lmw2-fd900f0c918c505bec4b3cc4c523aeac.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/sandboxes/fable_k_succ"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-fd900f0c918c505bec4b3cc4c523aeac",
+          "experiments/lm_core/sandboxes/fable_k_succ/artifacts/lane_a_v4_r2"
+        ]
+      },
+      "statement": "The authority-bound frozen small-lattice cohort executed and faithfully retained an unresolved development result: Rust CHARACTERIZED; Python UNRESOLVED; cross-rule COMPATIBLE-MAPPING-IDENTITY; 10 eligible units, zero full-arm passes, zero control passes, four alignment passes, and all 10 retained as CONTROL-OR-ALIGNMENT failures with repair or retry forbidden. This grants only the registered rung-0 observation that successor-current signs, paths, permutations, and controls behaved as reported. It grants no directional-mechanism support, Rust/Python or runtime equivalence, Foundation/N2 capability, theorem certification, integration-readiness, safety, or architecture/rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "9686bf6e84484ea1647dc2da2cb80579457ec3d598d5e85df74f73ae3789bcb8",
+    "role": "decision_maker",
+    "session_id": "20260824T021611Z-fresh-lm-core-evidence-adjudicator-d5b2d46f"
+  },
+  "display_id": "FABLE_K_SUCC_LANE_A_V4_R2_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260816T004424Z-codex-retention-sensitivity-v12-author-41141b35",
+      "20260816T004714Z-codex-retention-builder-v1-4-5f7e447d",
+      "20260824T014700Z-fresh-lm-core-software-referee-0fdaf07c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b064fc4e79f0fbf62b0fdccdbbf58e013bb20490",
+  "integration_tree": "476db702cc45aa21af32a1f1bd4e5ab5d0359758",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-fd900f0c918c505bec4b3cc4c523aeac",
+      "experiments/lm_core/research_manifests/lmw2-fd900f0c918c505bec4b3cc4c523aeac.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/sandboxes/fable_k_succ"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-fd900f0c918c505bec4b3cc4c523aeac",
+      "experiments/lm_core/sandboxes/fable_k_succ/artifacts/lane_a_v4_r2"
+    ]
+  },
+  "object_sha256": "85d65f06c2f4aad635405cf3d4ba0e610f4448c8aeef8a73ac3ec9b3a67c37ec",
+  "object_type": "decision",
+  "prepublication_commit": "af29ababa81c18cbf93cd97b07d104a2e51fd756",
+  "prepublication_tree": "2bbfadaea19d8ce4bdcfac7f3c3ad79502282d63",
+  "report": {
+    "bytes": 2548,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-fd900f0c918c505bec4b3cc4c523aeac/FABLE_K_SUCC_LANE_A_V4_R2_DECISION_2026-08-23.md",
+    "sha256": "9686bf6e84484ea1647dc2da2cb80579457ec3d598d5e85df74f73ae3789bcb8"
+  },
+  "review_sha256s": [
+    "526363f52ea6d16b0a7005b3b056fd873eb33d51c0f5ccb79f338c39f3035369"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-fd900f0c918c505bec4b3cc4c523aeac",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "19c6d6d753c409b47165226c682e8de01de1e2791ba0a53e4c76e7a01f06db1e"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-22T22:20:34.550687Z",
+  "branch": "codex/ep-v4-004-candidate-c8e3b083",
+  "commit": "2107c3b74d8dc624a4d3b0ca8a0bf3ca93e56240",
+  "content_sha256": "8c329cc5e92305cf25886b83df90f5547c53634792866ead59aca7532f164816",
+  "id": "20260822T222034Z-LM-CORE-RIG-handoff-8c329cc5e923",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [
+      "independent contract, prereg, and software Reviews from distinct actors using sealed evidence only; no test reruns"
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260822T221242Z-codex-retention-builder-v1-4-e239619b",
+    "status": "complete",
+    "summary": "EP V4 004 exact command rejected at the pre-review gate before lease consumption; sole honest Candidate published. Immutable earlier paused-handoff discrepancy remains preserved in ancestry.",
+    "validation": [
+      "exit=2; stderr 163 bytes SHA-256 62b1b8de75f2744c7247cc917003397a77f62ad7a32afa1b641dd72d04f6fdbd reconstructs WorkSpec not execution-ready; stdout empty; output absent; lease absent; no RNG; Candidate 28fe6bd10f415412bc253bc3127b80b35a07c4b9c1d9568afa01a6248c72c87f focused receipt passed=false"
+    ]
+  },
+  "schema_version": 1
+}

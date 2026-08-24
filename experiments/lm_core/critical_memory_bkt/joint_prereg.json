@@ -1,0 +1,799 @@
+{
+  "schema_version": "critical-memory-bkt-joint-prereg-v3",
+  "schema_path": "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json",
+  "prereg_id": "LM-BKT-ST-JOINT-2026-08-20-V3",
+  "title": "Same-chain spatial QLRO, signed temporal persistence, dynamic-scaling equivalence, and free-amplitude helicity compatibility",
+  "status": "DRAFT_UNEXECUTED",
+  "execution_authorized": false,
+  "frozen_by_commit_before_execution": true,
+  "design_parent_commit": "8bee79321b74b7a88d967b08220792a22757684e",
+  "pre_execution_design_correction": {
+    "correction_id": "BKT-V3-NESTED-POWER-EXTENSIONS-001",
+    "status": "PROSPECTIVE_BEFORE_EXECUTION",
+    "trigger": "POWER_WITH_OFFSET exactly contains POWER at c=0 and POWER_WITH_CUTOFF contains POWER at the kappa=1/xi boundary kappa=0, so requiring POWER to beat either nested extension by delta AICc at least 6 is structurally impossible for ordinary window sizes even on an exact power law",
+    "replaced_rule": "delta AICc at least 6 against every spatial and temporal alternative including nested POWER_WITH_OFFSET and POWER_WITH_CUTOFF extensions",
+    "replacement_rule": "delta AICc at least 6 against the three genuinely nonnested alternatives in each channel, while POWER_WITH_OFFSET and POWER_WITH_CUTOFF are adjudicated by predeclared paired-bootstrap equivalence intervals for c and dimensionless end-window cutoff attenuation",
+    "additional_static_closures": [
+      "beta-level spatial and temporal POWER flags are prospectively fixed at at least 4 passing size cells of 5 over all 9 frozen betas",
+      "Z_RESOLVED_V2 uses every stationarity-and-gauge-admissible temporal size and is not conditioned on either channel POWER flag",
+      "data-dependent numerical nonconvergence emits a typed unresolved false predicate while custody, provenance, or replay faults remain terminal-invalid"
+    ],
+    "science_seed_rng_initializations_before_correction": 0,
+    "scientific_outputs_examined_before_correction": false,
+    "requires_new_prereg_software_and_execution_governance_seals": true
+  },
+  "hypothesis_bindings": [
+    "LMHYP-0006",
+    "LMHYP-0020",
+    "LMHYP-0021"
+  ],
+  "claim_ceiling": {
+    "tier": "EMPIRICAL",
+    "permits": [
+      "finite-size evidence for colocated spatial and signed temporal algebraic envelopes",
+      "an empirical paired-bootstrap equivalence test of alpha and eta divided by z",
+      "an empirical compatibility comparison between a free helicity amplitude and two over pi"
+    ],
+    "forbids": [
+      "a rigorous BKT theorem or an infinite-volume XY lower bound",
+      "a proof of the Nelson-Kosterlitz jump",
+      "identifying bare beta with Green-kernel or renormalized stiffness",
+      "identifying autocorrelation or connected task signal with semantic or protected memory",
+      "unbounded capacity in a fixed finite substrate",
+      "protected-rank growth, novelty acquisition, or task generalization",
+      "claiming that NPD or effective rank increased or caused memory"
+    ]
+  },
+  "provenance_and_freshness": {
+    "census_scope": "every numeric RNG initializer or seed domain declared by all ten bound predecessor artifacts: documentation and result seed labels are enumerated; every runner default_rng argument and indirect seed call is inventoried; the process-salted 2000 + abs(hash(kind)) % 1000 stream is conservatively expanded to the full integer interval 2000..2999",
+    "predecessor_artifacts": [
+      {
+        "path": "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md",
+        "sha256": "321accc9f861ee1ebe082c9af5e35bb7c2a1785a202f7495683dad182c90dadd",
+        "bytes": 22343,
+        "role": "prior temporal/helicity design"
+      },
+      {
+        "path": "docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md",
+        "sha256": "c28567fdd203e49eda8b6b180fb1ec6bbd9a60708b11cf7280321efd62189313",
+        "bytes": 3853,
+        "role": "prior temporal verdict and helicity scar"
+      },
+      {
+        "path": "docs/HELICITY_V3_PREREG_2026-07-05.md",
+        "sha256": "1e01927ea2a0719c54ebcf675572bd3ffe0f992f8bbb446faf2cae1a83d71c17",
+        "bytes": 17982,
+        "role": "prior hardened helicity location design"
+      },
+      {
+        "path": "docs/HELICITY_V4_PREREG_2026-07-08.md",
+        "sha256": "810b1f014805b98acc41dacce7f0a3053bc5980b2c62555bf0c003ac986e9cc1",
+        "bytes": 23365,
+        "role": "prior free-amplitude helicity design"
+      },
+      {
+        "path": "experiments/ep_kuramoto/edge_memory_v2.py",
+        "sha256": "3c5f4c571058ca37c4139d1f8a6dec7c5b3dbf9aaddfe717de63b322f02f3422",
+        "bytes": 63559,
+        "role": "prior temporal runner"
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v3.py",
+        "sha256": "467c7c3cf5b1e60437c692c7e611446a28f31f4bec2afe93dcab81e60e33c279",
+        "bytes": 37084,
+        "role": "prior helicity runner"
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v4.py",
+        "sha256": "9f654763375654237715d8f79995625bd347b012b2f1d644b9759ce3a3793720",
+        "bytes": 49538,
+        "role": "prior free-amplitude runner"
+      },
+      {
+        "path": "experiments/ep_kuramoto/edge_memory_v2_results.json",
+        "sha256": "6401396fa5e2298f333cb82eff68f32473de7c37d275540059054bb2029b01af",
+        "bytes": 117703,
+        "role": "prior temporal result",
+        "seed_values": [101, 102, 103]
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v3_results.json",
+        "sha256": "8573695d6bd509eb02c77070ca9766139359d7c5fcaf81390703697e7a3270f3",
+        "bytes": 126403,
+        "role": "prior helicity result",
+        "seed_values": [101, 102, 103]
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v4_results.json",
+        "sha256": "8cd674a9e451fbd986a81c2ded85c508933f2d4b7d55afcb65ae853c1e044f40",
+        "bytes": 518673,
+        "role": "prior free-amplitude result",
+        "seed_values": [101, 102, 103, 104]
+      }
+    ],
+    "bound_artifact_seed_audit": [
+      {
+        "path": "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md",
+        "audit_kind": "DOCUMENT_LITERAL",
+        "literal_values": [42, 43, 44, 101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md",
+        "audit_kind": "DOCUMENT_LITERAL",
+        "literal_values": [101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "docs/HELICITY_V3_PREREG_2026-07-05.md",
+        "audit_kind": "DOCUMENT_LITERAL",
+        "literal_values": [101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "docs/HELICITY_V4_PREREG_2026-07-08.md",
+        "audit_kind": "DOCUMENT_LITERAL",
+        "literal_values": [101, 102, 103, 104],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "experiments/ep_kuramoto/edge_memory_v2.py",
+        "audit_kind": "PYTHON_RNG_INVENTORY",
+        "literal_values": [0, 1, 2, 101, 102, 103, 801, 802, 803, 1001, 1002, 1003, 1040, 1070, 1100, 1160, 1250, 1401, 1402, 1403, 1601, 1602, 1603, 9999],
+        "ranges": [
+          {
+            "start_inclusive": 2000,
+            "stop_exclusive": 3000,
+            "source_expression": "2000 + abs(hash(kind)) % 1000"
+          }
+        ],
+        "default_rng_argument_expressions": ["seed + 700", "seed + 900", "seed + 1300", "seed + 1500", "seed", "9999", "0", "1", "2", "seed"],
+        "indirect_seed_expressions": ["1000 + int(al * 1000)", "2000 + abs(hash(kind)) % 1000", "101", "101", "101", "101"]
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v3.py",
+        "audit_kind": "PYTHON_RNG_INVENTORY",
+        "literal_values": [0, 7, 101, 102, 103, 1601, 1602, 1603],
+        "ranges": [],
+        "default_rng_argument_expressions": ["seed + 1500", "0", "7"],
+        "indirect_seed_expressions": ["101", "101", "101"]
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v4.py",
+        "audit_kind": "PYTHON_RNG_INVENTORY",
+        "literal_values": [0, 1, 2, 3, 101, 102, 103, 104, 1601, 1602, 1603, 1604, 20260708],
+        "ranges": [],
+        "default_rng_argument_expressions": ["seed + 1500", "RNG_BOOT_SEED", "RNG_BOOT_SEED", "0", "seed"],
+        "indirect_seed_expressions": ["1", "2", "3"]
+      },
+      {
+        "path": "experiments/ep_kuramoto/edge_memory_v2_results.json",
+        "audit_kind": "RESULT_SEED_KEYS",
+        "literal_values": [101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v3_results.json",
+        "audit_kind": "RESULT_SEED_KEYS",
+        "literal_values": [101, 102, 103],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      },
+      {
+        "path": "experiments/ep_kuramoto/helicity_v4_results.json",
+        "audit_kind": "RESULT_SEED_KEYS",
+        "literal_values": [101, 102, 103, 104],
+        "ranges": [],
+        "default_rng_argument_expressions": [],
+        "indirect_seed_expressions": []
+      }
+    ],
+    "prior_seed_universe": {
+      "literal_values": [0, 1, 2, 3, 7, 42, 43, 44, 101, 102, 103, 104, 801, 802, 803, 1001, 1002, 1003, 1040, 1070, 1100, 1160, 1250, 1401, 1402, 1403, 1601, 1602, 1603, 1604, 9999, 20260708],
+      "dynamic_ranges": [
+        {
+          "start_inclusive": 2000,
+          "stop_exclusive": 3000,
+          "source_path": "experiments/ep_kuramoto/edge_memory_v2.py",
+          "source_expression": "2000 + abs(hash(kind)) % 1000"
+        }
+      ],
+      "expanded_count": 1032,
+      "expanded_sha256": "3063cb26fd6a554f5b0df6d997503fcba448e8309d919f32727833f65435ed37",
+      "expanded_hash_encoding": "SHA-256 of the compact JSON array of sorted unique expanded integer values"
+    },
+    "fresh_unit_seeds": [271, 277, 281, 283],
+    "initialization_codes": {
+      "ordered": 0,
+      "disordered": 1
+    },
+    "trajectory_stream_codes": {
+      "anneal": 1,
+      "production": 2
+    },
+    "trajectory_seed_formula": "fresh_unit_seed*1000 + initialization_code*100 + trajectory_stream_code",
+    "explicit_trajectory_seeds": [
+      271001,
+      271002,
+      271101,
+      271102,
+      277001,
+      277002,
+      277101,
+      277102,
+      281001,
+      281002,
+      281101,
+      281102,
+      283001,
+      283002,
+      283101,
+      283102
+    ],
+    "analysis_seeds": {
+      "stationarity": 99082001,
+      "spatial_block_bootstrap": 99082002,
+      "temporal_block_bootstrap": 99082003,
+      "paired_dynamic_bootstrap": 99082004,
+      "helicity_bootstrap": 99082005,
+      "connected_task_null_bootstrap": 99082006
+    },
+    "synthetic_calibration_seeds": [880001, 880002, 880003, 880004, 880005, 880006, 880007, 880008, 880009, 880010],
+    "all_new_seed_values": [
+      271,
+      277,
+      281,
+      283,
+      271001,
+      271002,
+      271101,
+      271102,
+      277001,
+      277002,
+      277101,
+      277102,
+      281001,
+      281002,
+      281101,
+      281102,
+      283001,
+      283002,
+      283101,
+      283102,
+      880001,
+      880002,
+      880003,
+      880004,
+      880005,
+      880006,
+      880007,
+      880008,
+      880009,
+      880010,
+      99082001,
+      99082002,
+      99082003,
+      99082004,
+      99082005,
+      99082006
+    ],
+    "collision_count": 0,
+    "seed_census_sha256": "0ab8931f96fbb101a1218a4d45b0bc967d243cd7cc7e7794e8646c14296a4896",
+    "freshness_rule": "the expanded bound-artifact RNG universe and every new unit, trajectory, calibration, and analysis stream are exhaustive for this design; no seed may be previewed, rejected, replaced, or derived outside the listed formulas and manifests"
+  },
+  "physical_object": {
+    "model": "finite periodic square-lattice cosine XY model",
+    "dynamics": "overdamped Langevin Euler-Maruyama",
+    "noise_D": 1.0,
+    "bare_coupling_relation": "K_bare = beta because D = 1",
+    "green_stiffness_role": "typed XYGreenStiffness coefficient in the conditional Green envelope; no identification with bare beta",
+    "renormalized_stiffness_symbol": "g = beta * Upsilon_tilde = Upsilon / D",
+    "universal_comparison_value": 0.6366197723675814,
+    "comparison_value_role": "compatibility adjudication only; never a fit target, prior, bound, beta value, or theorem premise"
+  },
+  "fresh_cohort": {
+    "sizes_L": [32, 48, 64, 96, 128],
+    "betas": [0.8, 0.95, 1.05, 1.1, 1.12, 1.14, 1.18, 1.3, 1.6],
+    "critical_window_betas": [1.1, 1.12, 1.14, 1.18],
+    "unit_seeds": [271, 277, 281, 283],
+    "ordered_and_disordered_initializations": true,
+    "initialization_pairing": "both trajectories must pass individual stationarity and endpoint agreement; admitted samples are pooled within unit seed and the ordered/disordered pair is the resampling unit",
+    "dt": 0.02,
+    "anneal_steps": 30000,
+    "burn_steps_by_L": {
+      "32": 80000,
+      "48": 120000,
+      "64": 180000,
+      "96": 300000,
+      "128": 480000
+    },
+    "production_samples": 12000,
+    "sample_stride": 10
+  },
+  "same_chain_contract": {
+    "required": true,
+    "unit": "one admitted trajectory identified by code hash, environment hash, L, beta, unit seed, initialization, and trajectory stream seed",
+    "observables_from_identical_admitted_samples": [
+      "G_L(r)",
+      "signed_C_L(t)",
+      "tau_q(L)",
+      "helicity",
+      "energy",
+      "vortex_density",
+      "global_order_r",
+      "magnetization_magnitude"
+    ],
+    "coupled_censoring": true,
+    "rule": "if a trajectory is censored, every spatial, temporal, relaxation, helicity, and diagnostic observation from it is censored together"
+  },
+  "gauge_contract": {
+    "phase_gauge": "instantaneous circular-mean phase is defined only when magnetization magnitude is at least r_gauge_min at both time endpoints",
+    "r_gauge_min": 0.1,
+    "minimum_valid_origin_fraction_per_lag": 0.8,
+    "signed_acf": true,
+    "absolute_value_forbidden": true,
+    "negative_lags_or_values_policy": "retain every signed estimate; never drop, clip, reflect, or take absolute value",
+    "failure": "if any explicitly evaluated temporal lag has insufficient gauge-valid origins, the cell is GAUGE-CENSORED and enters the same critical-window censor cap"
+  },
+  "correlated_error_contract": {
+    "resampling_unit": "ordered/disordered trajectory pair within a unit seed",
+    "time_dependence": "stationary moving-block bootstrap within each trajectory before paired unit-seed resampling",
+    "spatial_sufficient_statistic_rule": "compute the signed all-site/two-axis spatial correlation vector once for each original physical frame, then moving-block resample and average those exact per-frame vectors; recomputing site-pair cosines inside every bootstrap replicate is mathematically equivalent but operationally forbidden",
+    "block_length_rule": "tau_int_max is recorded in Euler-Maruyama integration-step units; block length in stored-sample units is ceil(2*tau_int_max/sample_stride), clipped to [20, floor(production_samples/10)] and frozen before model comparison",
+    "covariance_estimator": "one covariance matrix per observable/window from the moving-block bootstrap, used unchanged for every competing model",
+    "covariance_regularizer": "Sigma_reg = Sigma + 1e-8*(trace(Sigma)/p)*I; nonfinite or nonpositive-definite Sigma_reg makes the fit unresolved",
+    "likelihood": "original-scale generalized least squares; diagonal least squares and independent-point AIC are forbidden"
+  },
+  "spatial_channel": {
+    "observable": "signed G_L(r) = mean over production frames, sites, and both axes of cos(theta_x - theta_(x+r))",
+    "distance": "torus chord d_L(r) = (L/pi)*sin(pi*r/L)",
+    "fit_windows": [
+      {
+        "id": "PRIMARY",
+        "r_min": 2,
+        "r_max": "floor(L/4)",
+        "minimum_points": 7
+      },
+      {
+        "id": "INNER",
+        "r_min": 2,
+        "r_max": "floor(L/5)",
+        "minimum_points": 5
+      },
+      {
+        "id": "OUTER",
+        "r_min": 3,
+        "r_max": "floor(L/4)",
+        "minimum_points": 6
+      }
+    ],
+    "models": {
+      "POWER": "A*d^(-eta)",
+      "EXPONENTIAL": "B*exp(-d/xi)",
+      "STRETCHED_EXPONENTIAL": "B*exp(-(d/xi)^gamma)",
+      "POWER_WITH_CUTOFF": "A*d^(-eta)*exp(-d/xi)",
+      "EXPONENTIAL_WITH_OFFSET": "B*exp(-d/xi)+c",
+      "POWER_WITH_OFFSET": "A*d^(-eta)+c"
+    },
+    "all_amplitudes_free": true,
+    "nonpositive_policy": "no point is removed; log transforms are forbidden; POWER is ineligible unless the simultaneous 95% lower confidence band is strictly positive at every primary-window distance",
+    "classification": {
+      "nonnested_alternatives_for_delta_aicc": ["EXPONENTIAL", "STRETCHED_EXPONENTIAL", "EXPONENTIAL_WITH_OFFSET"],
+      "delta_aicc_against_every_nonnested_alternative_min": 6.0,
+      "nested_power_with_offset_rule": {
+        "model": "POWER_WITH_OFFSET",
+        "exact_nesting_point": "c=0",
+        "paired_bootstrap_ci_level": 0.9,
+        "offset_equivalence_margin_abs": 0.03,
+        "maximum_offset_ci_width": 0.04,
+        "pass_rule": "the paired 90% bootstrap CI for c lies wholly inside [-0.03,0.03] and has full width at most 0.04 in every frozen window",
+        "planted_calibration_offsets": [0.0, -0.06, 0.06],
+        "calibration_rule": "the c=0 synthetic power passes offset equivalence and each abs(c)=0.06 synthetic fails equivalence with the fitted 90% CI entirely on the planted side of zero"
+      },
+      "nested_power_with_cutoff_rule": {
+        "model": "POWER_WITH_CUTOFF",
+        "parameterization": "A*d^(-eta)*exp(-kappa*d) with kappa=1/xi and kappa>=0",
+        "exact_nesting_point": "kappa=0",
+        "equivalence_coordinate": "end-window attenuation h=kappa*d_max",
+        "paired_bootstrap_ci_level": 0.9,
+        "maximum_equivalent_attenuation": 0.03,
+        "maximum_attenuation_ci_width": 0.04,
+        "pass_rule": "the paired 90% bootstrap CI for h lies wholly inside [0,0.03] and has full width at most 0.04 in every frozen window",
+        "planted_calibration_attenuations": [0.0, 0.08, 0.16],
+        "calibration_rule": "the h=0 synthetic power passes cutoff equivalence and each positive planted attenuation fails equivalence with the fitted 90% CI lower bound greater than 0.03"
+      },
+      "eta_bounds": [0.02, 0.5],
+      "bootstrap_replicates": 2000,
+      "bootstrap_valid_fraction_min": 0.9,
+      "window_eta_max_difference": 0.08,
+      "criterion": "POWER passes all three frozen windows, beats every genuinely nonnested alternative by delta AICc at least 6 in each window, passes the frozen POWER_WITH_OFFSET c-equivalence and POWER_WITH_CUTOFF end-window attenuation-equivalence rules in each window, retains positive simultaneous bands, and all eta estimates satisfy the bounds and window-stability limit"
+    },
+    "beta_level_classification": {
+      "domain": "all 9 frozen beta values",
+      "total_size_cells_per_beta": 5,
+      "minimum_passing_size_cells": 4,
+      "rule": "spatial POWER passes at a beta iff at least 4 of its 5 size cells pass the complete per-cell spatial classification"
+    }
+  },
+  "temporal_channel": {
+    "observable": "signed C_L(t) = mean over gauge-valid sites/time origins of cos((theta_i(s+t)-phi(s+t))-(theta_i(s)-phi(s)))",
+    "estimator": "unbiased lag normalization using the exact number of gauge-valid origins at the explicit frozen lag grid; no zero padding, absolute value, sign clipping, point deletion, interpolation, or record-cap replacement",
+    "evaluated_lag_samples": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 18, 21, 24, 28, 33, 38, 45, 52, 61, 72, 84, 98, 114, 134, 156, 182, 213, 249, 291, 340, 397, 464, 542, 633, 739, 864, 1009, 1179, 1378, 1610, 1881, 2198, 2568, 3000],
+    "lag_grid_rule": "the listed 47 integer lags are the complete temporal evaluation domain; window fits use only listed lags within their declared bounds and crossing intervals bracket consecutive listed lags",
+    "origin_bootstrap_rule": "for each listed lag, moving blocks resample the original gauge-valid per-origin signed site-mean contributions while preserving the true endpoint separation; a replicate draws shared block starts on the full-record origin coordinate and maps each start by floor(start*n_lag/n_full) into that lag's true origin domain before circular blocking, preserving cross-lag pairing without concatenating phase blocks or treating artificial block joins as physical time",
+    "lag_windows": [
+      {
+        "id": "PRIMARY",
+        "lag_min_samples": 2,
+        "lag_max_fraction_of_record": 0.25,
+        "minimum_time_origins": 500
+      },
+      {
+        "id": "EARLY",
+        "lag_min_samples": 2,
+        "lag_max_fraction_of_record": 0.125,
+        "minimum_time_origins": 800
+      },
+      {
+        "id": "LATE",
+        "lag_min_samples": 4,
+        "lag_max_fraction_of_record": 0.25,
+        "minimum_time_origins": 500
+      }
+    ],
+    "models": {
+      "POWER": "A*(1+t/t0)^(-alpha)",
+      "EXPONENTIAL": "B*exp(-t/tau)",
+      "STRETCHED_EXPONENTIAL": "B*exp(-(t/tau)^gamma)",
+      "POWER_WITH_CUTOFF": "A*(1+t/t0)^(-alpha)*exp(-t/tau_c)",
+      "DAMPED_COSINE": "B*exp(-t/tau)*cos(omega*t+phase)"
+    },
+    "nonpositive_policy": "signed values are retained in original scale; POWER is ineligible if the simultaneous 95% lower band is nonpositive anywhere in a fit window; a sign crossing is reported and never moved",
+    "classification": {
+      "nonnested_alternatives_for_delta_aicc": ["EXPONENTIAL", "STRETCHED_EXPONENTIAL", "DAMPED_COSINE"],
+      "delta_aicc_against_every_nonnested_alternative_min": 6.0,
+      "nested_power_with_cutoff_rule": {
+        "model": "POWER_WITH_CUTOFF",
+        "parameterization": "A*(1+t/t0)^(-alpha)*exp(-kappa*t) with kappa=1/tau_c and kappa>=0",
+        "exact_nesting_point": "kappa=0",
+        "equivalence_coordinate": "end-window attenuation h=kappa*t_max",
+        "paired_bootstrap_ci_level": 0.9,
+        "maximum_equivalent_attenuation": 0.03,
+        "maximum_attenuation_ci_width": 0.04,
+        "pass_rule": "the paired 90% bootstrap CI for h lies wholly inside [0,0.03] and has full width at most 0.04 in every frozen window",
+        "planted_calibration_attenuations": [0.0, 0.08, 0.16],
+        "calibration_rule": "the h=0 synthetic temporal power passes cutoff equivalence and each positive planted attenuation fails equivalence with the fitted 90% CI lower bound greater than 0.03"
+      },
+      "alpha_bounds": [0.01, 1.25],
+      "bootstrap_replicates": 2000,
+      "bootstrap_valid_fraction_min": 0.9,
+      "window_alpha_max_difference": 0.1,
+      "criterion": "POWER passes every frozen lag window, beats every genuinely nonnested alternative by delta AICc at least 6, passes the frozen POWER_WITH_CUTOFF end-window attenuation-equivalence rule, satisfies the gauge and positivity bands, and all alpha estimates satisfy bounds and window stability"
+    },
+    "beta_level_classification": {
+      "domain": "all 9 frozen beta values",
+      "total_size_cells_per_beta": 5,
+      "minimum_passing_size_cells": 4,
+      "rule": "temporal POWER passes at a beta iff at least 4 of its 5 size cells pass the complete per-cell temporal classification"
+    },
+    "bidirectional_calibration": {
+      "required_before_unblinding": true,
+      "planted_power_alphas": [0.04, 0.25, 0.75, 1.2],
+      "planted_exponential_taus": [8, 32, 128],
+      "planted_signed_damped_cosines": 2,
+      "planted_low_magnetization_failures": 2,
+      "absolute_exponent_error_max": 0.05,
+      "correct_family_rate_min": 0.9,
+      "time_shuffle_false_power_rate_max": 0.1,
+      "negative_value_retention_required": true,
+      "gauge_censor_recovery_required": true
+    }
+  },
+  "relaxation_and_censoring": {
+    "predicate_id": "Z_RESOLVED_V2",
+    "crossing_levels_q": [0.8, 0.6, 0.36787944117144233],
+    "crossing_definition": "first bracketing interval where the signed C_L(t) crosses downward through q*C_L(0)",
+    "absent_crossing": "right-censored at the maximum admitted lag",
+    "forbid_cap_imputation": true,
+    "z_model": "tau_q(L) = a_q*L^z with one shared z and free a_q",
+    "fit": "joint lognormal interval/right-censored likelihood with one shared z, free q-specific log-amplitudes, and one profiled common log-scale; interval probabilities use both bracketing bounds and right-censored observations use survival probabilities",
+    "critical_window_total_cells": 20,
+    "critical_window_max_censored_cells": 5,
+    "critical_window_max_censor_fraction": 0.25,
+    "cell_admissible": "at least 3 of 4 unit-seed initialization pairs pass all coupled stationarity and gauge gates",
+    "beta_admissible": "at least 4 of 5 sizes are cell-admissible",
+    "z_resolved_requirements": {
+      "critical_censor_cap_passes": true,
+      "beta_must_be_in_critical_window": true,
+      "minimum_admissible_sizes": 4,
+      "minimum_exact_crossing_sizes_per_q": 3,
+      "minimum_total_exact_or_right_censored_sizes_per_q": 4,
+      "joint_fit_converged": true,
+      "bootstrap_replicates": 2000,
+      "bootstrap_valid_fraction_min": 0.9,
+      "z_ci_bounds": [0.25, 6.0],
+      "z_ci_max_width": 1.0,
+      "q_specific_difference_from_shared_max": 0.35
+    },
+    "single_source_rule": "every use of z-resolved or z-censored in fitting and adjudication references predicate_id Z_RESOLVED_V2; no second minimum-size or censor rule exists",
+    "failure_map": {
+      "critical_censor_cap_failed": "INVALID-CENSOR-CAP",
+      "colocated_spatial_temporal_but_Z_RESOLVED_V2_false": "Z-CENSORED",
+      "no_colocated_spatial_temporal_beta": "continue channel adjudication"
+    }
+  },
+  "dynamic_scaling_equivalence": {
+    "relation": "delta_dynamic = alpha - eta/z",
+    "status": "tested after independent fits; never imposed during any model fit",
+    "paired_resampling": "jointly resample the same unit-seed initialization pairs and their within-trajectory blocks across G, C, and tau; refit eta, alpha, and z in every replicate",
+    "cross_size_exponent_aggregation": "within each valid paired replicate at one beta, delta_dynamic uses the equal-weight arithmetic mean of the independently refitted eta estimates across the admitted colocated sizes and the equal-weight arithmetic mean of the independently refitted alpha estimates across exactly those same sizes, followed by alpha_mean - eta_mean/shared_z",
+    "bootstrap_replicates": 2000,
+    "bootstrap_valid_fraction_min": 0.9,
+    "equivalence_ci_level": 0.9,
+    "equivalence_margin": 0.08,
+    "maximum_ci_width": 0.1,
+    "pass_rule": "the paired 90% bootstrap CI for delta_dynamic lies wholly inside [-0.08,0.08] and has full width at most 0.10",
+    "same_beta_required": true,
+    "beta_colocation_tolerance": 0.04
+  },
+  "helicity_channel": {
+    "observable": "renormalized response g(L,beta) = beta*Upsilon_tilde from the same admitted samples",
+    "primary_free_amplitude_surface": "g(L,beta) = Acrit*(1 + 1/(2*(log(L)+C))) + S*(beta-beta_c) + Q*(beta-beta_c)^2",
+    "free_parameters": [
+      "Acrit",
+      "C",
+      "S",
+      "Q",
+      "beta_c"
+    ],
+    "fit_bounds": {
+      "Acrit": [0.35, 0.95],
+      "C": [-0.5, 60.0],
+      "S": [0.0, 4.0],
+      "Q": [-6.0, 6.0],
+      "beta_c": [1.04, 1.2]
+    },
+    "optimizer_initial_amplitudes": [0.45, 0.65, 0.85],
+    "stationarity_series": "center both lattice-current components by their full-trajectory means before squaring each per-frame current fluctuation; the stationarity-series mean equals the reported finite-temperature helicity exactly",
+    "bootstrap_replicates": 2000,
+    "bootstrap_valid_fraction_min": 0.9,
+    "minimum_sizes": 4,
+    "minimum_admitted_cells": 20,
+    "compatibility_label": "HELICITY-COMPATIBLE-WITH-2PI",
+    "compatibility_rule": "the free Acrit 95% paired-unit-bootstrap CI contains 0.6366197723675814 and its full width is at most 0.12",
+    "maximum_ci_width_for_compatibility": 0.12,
+    "comparison_to_two_over_pi": "compatibility only after fitting; interval inclusion is reported as compatibility and nothing stronger",
+    "anti_smuggling_synthetic_amplitudes": [0.5, 0.6366197723675814, 0.8],
+    "anti_smuggling_rule": "before unblinding, the free fitter must recover all three planted amplitudes without initializing Acrit at 0.6366197723675814; only the post-fit interval-containment receipt may compare with that value"
+  },
+  "stationarity_and_censoring": {
+    "blocks_per_trajectory": 4,
+    "diagnostics": [
+      "energy",
+      "vortex_density",
+      "helicity",
+      "global_order_r",
+      "magnetization_magnitude"
+    ],
+    "split_half_standardized_difference_max": 0.25,
+    "absolute_drift_over_record_in_sd_max": 0.1,
+    "rank_normalized_rhat_max": 1.05,
+    "bulk_ess_min": 400,
+    "minimum_admitted_unit_seeds_per_cell": 3,
+    "initialization_pair_standardized_difference_max": 0.25,
+    "cell_rule": "fewer than 3 admitted unit-seed initialization pairs censors the whole L,beta cell",
+    "global_rule": "schema, provenance, seed, calibration, same-chain, coupled-censor, or critical censor-cap failure maps to its frozen INVALID reason; stationarity and gauge failures censor before the cap is evaluated"
+  },
+  "off_critical_controls": {
+    "hot_betas": [0.8, 0.95],
+    "hot_prediction": "spatial and signed temporal non-power alternatives should dominate when gauge-admissible; low magnetization is reported as gauge-censored rather than manufactured exponential evidence",
+    "cold_betas": [1.3, 1.6],
+    "cold_prediction": "spatial power behavior may persist throughout the QLRO phase; cold cells are not transition-specific negative controls",
+    "negative_instrument_controls": [
+      "time-origin block shuffle for signed C_L(t)",
+      "site permutation for signed G_L(r)",
+      "planted exponential and signed damped-oscillatory synthetic chains",
+      "planted low-magnetization gauge failures"
+    ],
+    "control_outcomes_are_reported_not_relabelled": true
+  },
+  "connected_task_signal_optional": {
+    "enters_primary_token": false,
+    "observed_metric": "preregistered held-out task score at lag k",
+    "null_baseline": "paired label-permutation score using the identical query, seed, lag, and readout pipeline",
+    "connected_signal": "S_task(k) = observed_metric(k) - null_baseline(k)",
+    "nonnegative_receipt_rule": "a ConnectedTaskSignal receipt exists only if the paired simultaneous 95% lower band for S_task(k) is nonnegative at every preregistered lag",
+    "clipping_or_absolute_value_forbidden": true,
+    "failure": "retain signed observations but emit NO-CONNECTED-TASK-SIGNAL and compute no task-signal horizon",
+    "ceiling": "even a valid connected-signal horizon is an observer-specific operational signal, not semantic memory, protected retention, rank growth, novelty, or capacity"
+  },
+  "secondary_only": {
+    "optional_observables": [
+      "NPD",
+      "effective rank",
+      "protected rank",
+      "connected task signal"
+    ],
+    "rule": "none enters the primary token; no coordinate is inferred from another and no heterogeneous richness scalar is interpreted without explicit units and normalization"
+  },
+  "semantic_record_contract": {
+    "trajectory_primary_key": [
+      "prereg_sha256",
+      "code_sha256",
+      "environment_sha256",
+      "L",
+      "beta",
+      "unit_seed",
+      "initialization",
+      "anneal_seed",
+      "production_seed"
+    ],
+    "required_raw_fields": [
+      "sample_chunk_sha256_chain",
+      "sample_count",
+      "sample_stride",
+      "energy_series",
+      "vortex_density_series",
+      "helicity_moments",
+      "global_order_series",
+      "magnetization_magnitude_series",
+      "signed_spatial_correlation",
+      "signed_temporal_correlation",
+      "gauge_valid_origin_counts"
+    ],
+    "required_receipts": [
+      "provenance_receipt",
+      "seed_census_receipt",
+      "same_chain_receipt",
+      "stationarity_receipt",
+      "gauge_receipt",
+      "coupled_censor_receipt",
+      "model_comparison_receipt",
+      "Z_RESOLVED_V2_receipt",
+      "paired_dynamic_equivalence_receipt",
+      "helicity_compatibility_receipt",
+      "adjudication_receipt"
+    ],
+    "adjudication_record_contract": {
+      "required_fields": [
+        "invalid_reasons_present",
+        "critical_censor_count",
+        "critical_censor_fraction",
+        "spatial_power_by_beta",
+        "temporal_power_by_beta",
+        "Z_RESOLVED_V2_by_beta",
+        "dynamic_equivalence_by_beta",
+        "helicity_compatibility_locations",
+        "joint_passing_betas",
+        "unresolved_colocation_betas",
+        "has_spatial_power",
+        "has_temporal_power",
+        "has_helicity_compatibility",
+        "joint_witness_beta_or_null",
+        "z_censored_witness_beta_or_null",
+        "scientific_predicate_truth",
+        "terminal_token"
+      ],
+      "allowed_fields": [
+        "invalid_reasons_present",
+        "critical_censor_count",
+        "critical_censor_fraction",
+        "spatial_power_by_beta",
+        "temporal_power_by_beta",
+        "Z_RESOLVED_V2_by_beta",
+        "dynamic_equivalence_by_beta",
+        "helicity_compatibility_locations",
+        "joint_passing_betas",
+        "unresolved_colocation_betas",
+        "has_spatial_power",
+        "has_temporal_power",
+        "has_helicity_compatibility",
+        "joint_witness_beta_or_null",
+        "z_censored_witness_beta_or_null",
+        "scientific_predicate_truth",
+        "terminal_token"
+      ],
+      "beta_map_domain": "every by-beta map has exactly the four keys 1.10, 1.12, 1.14, 1.18 and no others",
+      "scientific_truth_domain": ["JOINT-COMPATIBLE", "Z-CENSORED", "SPATIAL-ONLY", "TEMPORAL-ONLY", "HELICITY-ONLY", "NULL", "PARTIAL"],
+      "terminal_rule": "after validity passes, scientific_predicate_truth contains exactly one true value and terminal_token equals that value; unknown or duplicate fields are INVALID-SCHEMA",
+      "witness_rule": "joint_witness_beta_or_null is the smallest joint_passing_beta when nonempty, otherwise null; z_censored_witness_beta_or_null is the smallest unresolved_colocation_beta only when joint_passing_betas is empty, otherwise null"
+    },
+    "unknown_fields": "forbidden in adjudication records",
+    "missing_or_duplicate_primary_key": "INVALID-SCHEMA",
+    "nonfinite_numeric": "INVALID-SCHEMA"
+  },
+  "validation_mutants": [
+    "MUT_EXECUTION_AUTHORITY_TRUE",
+    "MUT_PRIOR_SEED_COLLISION",
+    "MUT_TRAJECTORY_SEED_FORMULA_MISMATCH",
+    "MUT_SEED_CENSUS_DIGEST_MISMATCH",
+    "MUT_DROP_NONPOSITIVE_POINT",
+    "MUT_ABSOLUTE_SIGNED_ACF",
+    "MUT_DISABLE_GAUGE_GATE",
+    "MUT_ENABLE_CAP_IMPUTATION",
+    "MUT_SECOND_Z_PREDICATE",
+    "MUT_WIDEN_DYNAMIC_EQUIVALENCE_AFTER_FREEZE",
+    "MUT_HELICITY_CONFIRMED_LANGUAGE",
+    "MUT_CLIP_CONNECTED_TASK_SIGNAL",
+    "MUT_DROP_REQUIRED_RECEIPT",
+    "MUT_TERMINAL_MAP_VALUE",
+    "MUT_UNKNOWN_NESTED_OVERRIDE",
+    "MUT_HELICITY_COMPATIBILITY_WEAKENING",
+    "MUT_ABSENT_CROSSING_AS_EXACT",
+    "MUT_CLAIM_PERMIT_RIGOROUS_BKT",
+    "MUT_MULTI_BETA_TOKEN_OVERLAP",
+    "MUT_DROP_ADJUDICATION_FIELD",
+    "MUT_HIDE_PREEXECUTION_DESIGN_CORRECTION",
+    "MUT_REINTRODUCE_NESTED_MODELS_IN_AICC_GATE",
+    "MUT_DROP_NESTED_OFFSET_EQUIVALENCE",
+    "MUT_WIDEN_NESTED_OFFSET_EQUIVALENCE",
+    "MUT_DROP_SPATIAL_CUTOFF_EQUIVALENCE",
+    "MUT_WIDEN_SPATIAL_CUTOFF_EQUIVALENCE",
+    "MUT_DROP_TEMPORAL_CUTOFF_EQUIVALENCE",
+    "MUT_WIDEN_TEMPORAL_CUTOFF_EQUIVALENCE",
+    "MUT_TEMPORAL_LAG_GRID_CHANGED",
+    "MUT_TEMPORAL_ARTIFICIAL_BLOCK_JOIN",
+    "MUT_SHARED_Z_POINT_SSE",
+    "MUT_HELICITY_STARTS_AT_TWO_OVER_PI"
+  ],
+  "adjudication": {
+    "invalid_reason_priority": [
+      "INVALID-SCHEMA",
+      "INVALID-PROVENANCE",
+      "INVALID-SEED",
+      "INVALID-CALIBRATION",
+      "INVALID-SAME-CHAIN",
+      "INVALID-STATIONARITY",
+      "INVALID-CENSOR-CAP"
+    ],
+    "scientific_token_set": [
+      "JOINT-COMPATIBLE",
+      "Z-CENSORED",
+      "SPATIAL-ONLY",
+      "TEMPORAL-ONLY",
+      "HELICITY-ONLY",
+      "NULL",
+      "PARTIAL"
+    ],
+    "beta_quantifiers": {
+      "critical_beta_domain": [1.1, 1.12, 1.14, 1.18],
+      "joint_passing_beta": "beta is in the critical domain; spatial POWER and temporal POWER both pass at beta; Z_RESOLVED_V2 passes at beta; paired dynamic equivalence passes at beta; and a HELICITY-COMPATIBLE-WITH-2PI location lies within absolute beta distance 0.04",
+      "unresolved_colocation_beta": "beta is in the critical domain; spatial POWER and temporal POWER both pass at beta; and Z_RESOLVED_V2 is false at beta",
+      "joint_witness_selection": "the minimum numeric joint_passing_beta, or null when the set is empty",
+      "z_censored_witness_selection": "the minimum numeric unresolved_colocation_beta only when the joint_passing_beta set is empty, otherwise null",
+      "global_channel_flags": "S,T,H mean respectively that any spatial POWER flag, any temporal POWER flag, or any HELICITY-COMPATIBLE-WITH-2PI flag passes anywhere in its frozen analysis domain"
+    },
+    "definitions": {
+      "JOINT-COMPATIBLE": "valid and within the critical censor cap; the joint_passing_beta set is nonempty",
+      "Z-CENSORED": "valid and within the critical censor cap; the joint_passing_beta set is empty and the unresolved_colocation_beta set is nonempty",
+      "SPATIAL-ONLY": "valid; both beta sets are empty; S is true; T and H are false",
+      "TEMPORAL-ONLY": "valid; both beta sets are empty; T is true; S and H are false",
+      "HELICITY-ONLY": "valid; both beta sets are empty; H is true; S and T are false",
+      "NULL": "valid; both beta sets are empty; S, T, and H are all false",
+      "PARTIAL": "valid; both beta sets are empty and at least two of S, T, and H are true; this includes non-colocation, resolved dynamic non-equivalence, fit-window instability, and free-helicity incompatibility"
+    },
+    "deterministic_algorithm": "emit the first present invalid reason in invalid_reason_priority; otherwise compute the two beta sets and S,T,H, require exactly one of the seven disjoint scientific definitions to be true, and emit that unique token",
+    "tokens_mutually_exclusive_and_exhaustive": true,
+    "no_posthoc_threshold_or_window_changes": true
+  },
+  "planned_outputs": [
+    "append-only raw sample chunks and cryptographic chunk chain",
+    "complete provenance and seed-collision census",
+    "per-trajectory stationarity, gauge, and coupled-censor receipts",
+    "original-scale correlated-error spatial and temporal model receipts",
+    "single Z_RESOLVED_V2 receipt",
+    "paired dynamic-equivalence and helicity-compatibility bootstrap receipts",
+    "frozen deterministic adjudication token and every secondary diagnostic"
+  ]
+}

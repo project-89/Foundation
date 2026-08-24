@@ -1,0 +1,61 @@
+{
+  "claim": {
+    "claim_id": "lmformal-lohe-stability-lte-conditional-v2",
+    "max_rung": 0,
+    "statement": "At exact source SHA-256 446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4 (15798 bytes) and the pinned Lean toolchain, the module elaborates: normalization stability away from the origin; a unit-tangent normalized residual step with the stated Euler stability factor; ambient and normalized local-error bounds for a supplied exact integral trajectory under explicit pointwise Lipschitz, integrability, tangent, unit-norm, nonnegative-step, and linear field-variation premises; and the existing conditional inverse-depth/discrete-Grönwall convergence chain. This grants no ODE solution existence, no trained-transformer regularity or coefficient interpolation, no exact finite-time flow identification, no empirical approximation bound, and no capability claim."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,pathlib,subprocess;p=pathlib.Path('Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean');b=p.read_bytes();assert len(b)==15798 and hashlib.sha256(b).hexdigest()=='446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4';subprocess.run(['lake','--no-cache','build','Foundation.Rung0_Substrate.LoheContinuousDepthLimit'],check=True)"
+    ],
+    "command_id": "CHECK_LOHE_STABILITY_LTE_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "74f358ea2e5b866b2fbd27b99c2d3a30548cc8577a2845e2cf693538833667cd",
+      "work_id": "lmw2-20e0d7333c75e6281a7f9cd5dba03376",
+      "work_spec_sha256": "048916aca63e7f51db183ae7b3e82037c18f2e04ec32414a4758e0dd1b46656c"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_STABILITY_LTE_QUALIFICATION_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "7df782d8350f797fe1756fe5195dd1914f9fde8243db08ec9eceb248bdc95b83",
+      "hypothesis_id": "LMHYP-0024",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "LMHYP-0024:7df782d8350f797fe1756fe5195dd1914f9fde8243db08ec9eceb248bdc95b83:STABILITY_LTE",
+  "question": "At the exact settled source decision and frozen source bytes, does the LoheContinuousDepthLimit module build under the pinned Lean toolchain and establish only the explicit normalized-step stability and conditional exact-trajectory local-error theorems added to the existing discrete Gronwall chain?",
+  "question_key": "FORMAL:LMHYP-0024:LOHE_STABILITY_LTE:V2",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+    "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+    "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+    "ci/lean_cache.py",
+    "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+    "experiments/lm_core/hypotheses/LMHYP-0024.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-20e0d7333c75e6281a7f9cd5dba03376/decision/74f358ea2e5b866b2fbd27b99c2d3a30548cc8577a2845e2cf693538833667cd.json",
+    "program/living_mind/work_objects/lmw2-20e0d7333c75e6281a7f9cd5dba03376/work_spec/048916aca63e7f51db183ae7b3e82037c18f2e04ec32414a4758e0dd1b46656c.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-lohe-stability-lte-qualification",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_lohe_stability_lte_qualification_001"
+  ]
+}

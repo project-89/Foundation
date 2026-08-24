@@ -1,0 +1,62 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "e53b31c84a032833471a581de86c4737a0958cfbcafd0861e0d66cd6cd35fe9e",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "7512fee4795eed23f2b0e855b21591b2b81f1dd42807864a013e576e0aab7d9b",
+      "hypothesis_id": "LMHYP-0001"
+    },
+    {
+      "definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009"
+    },
+    {
+      "definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010"
+    },
+    {
+      "definition_sha256": "ddb3696605a98c556ff2fd10819217b96916c8fcaf55b2473d64efc60c691b21",
+      "hypothesis_id": "LMHYP-0014"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-e53b31c84a032833471a",
+  "risks": [
+    "FiniteTempEP proves an exact finite-ensemble derivative identity, not convergence of a finite-depth physical relaxer or equality to a protected two-slot innovation write.",
+    "Projection, regularization, sampling error, device error, and observation error contribute distinct defects and must not be collapsed into one unexplained epsilon.",
+    "This reciprocal bridge must not be advertised as a mechanism for asymmetric sequence orientation."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "continual_learning",
+  "submitted_at": "2026-08-21T00:02:47.118103Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Define a finite two-slot Gibbs energy whose centered EP contrast is reciprocal and maps to the regularized protected cross-slot innovation update.",
+    "Expose exact hypotheses under which the projected two-slot EP step can populate a PhysicalNurseryGrowthRefinement acceptance receipt, while keeping the external previous/live delay trace outside the EP claim and rejecting insufficient or stale evidence.",
+    "Prove protected readout retention, target-error contraction, and bounded displacement with explicit projection, relaxation, sampling, calibration, and device-error terms."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+    "docs/EP_GAP_LEDGER_2026-07-03.md"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean"
+  ],
+  "summary": "Formal bridge from the exact centered finite-ensemble EP contrast to a projected and regularized protected cross-slot write, with nudge, settle, sampling, calibration, and device errors explicit. The previous/live delay supplies order externally; EP remains reciprocal and receives no cross-window credit claim.",
+  "title": "Centered EP refines a protected two-slot update",
+  "work_kind": "formal"
+}

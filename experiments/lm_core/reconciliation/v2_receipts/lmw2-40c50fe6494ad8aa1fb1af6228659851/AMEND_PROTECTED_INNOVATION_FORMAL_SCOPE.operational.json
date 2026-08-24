@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='e72a28fd0c6fdfcc085f321393d2c3a33b0db00a0b0475d4202e479afd378b31' and len(raw)==6918; d=json.loads(raw); add='Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean'; assert add not in d['write_scope']; before=list(d['write_scope']); d['write_scope'].append(add); assert d['write_scope']==before+[add] and d['write_scope'].count(add)==1; out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.protected-innovation-scope.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+  ],
+  "authority_commit": "e700c7ebaca16046482e73ea55ac4589e24f5a5e",
+  "authority_tree": "6d00caa254b5cfd35dd26e48667b9f2160911b68",
+  "command_id": "AMEND_PROTECTED_INNOVATION_FORMAL_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "817fea34dcee7c6e5bd35f7c09dbcb078968807ab0fcedc1e9ec70d25030ad03",
+    "role": "producer",
+    "session_id": "20260819T231913Z-codex-retention-builder-v1-4-7a221e41"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-40c50fe6494ad8aa1fb1af6228659851",
+  "work_spec_sha256": "11298fd9ee2f5884bf9eb3406376e7d6857abea9d71873a9095c7f460ec9ba92"
+}

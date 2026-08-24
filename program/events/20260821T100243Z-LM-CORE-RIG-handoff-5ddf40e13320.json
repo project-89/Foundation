@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-21T10:02:43.248493Z",
+  "branch": "codex/register-37b3d948-7fa2afad",
+  "commit": "4c2e6000a866cb584e28acfcf48d53c3be05b931",
+  "content_sha256": "5ddf40e1332050967e0dd5aa473107353e73fe708d91f697d7a0ef6c74ec9641",
+  "id": "20260821T100243Z-LM-CORE-RIG-handoff-5ddf40e13320",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-05195ba3aa413bfcb732129437b3d948"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260821T100201Z-codex-retention-sensitivity-v12-author-abc980af",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_POWERLAW_BKT_FOUR_MODULE_QUALIFICATION_001 (lmw2-05195ba3aa413bfcb732129437b3d948).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

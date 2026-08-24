@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PATH_ORDER_OR_MULTIPLICITY_SUBSTITUTION",
+      "description": "Require the exact eight previously absent paths appended once each in the declared order.",
+      "evidence_sha256": "dc822467162fedf20203da5215ceadd09b38bdf4912a73cf25142b50a8b025d5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NON_SCOPE_PACKET_MUTATION",
+      "description": "Compare every packet field except write_scope and reject deletion, reordering, or mutation of existing scope entries.",
+      "evidence_sha256": "dc822467162fedf20203da5215ceadd09b38bdf4912a73cf25142b50a8b025d5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Bind the exact Candidate commit/tree, two-path inventory, packet preimage/postimage, focused receipt, stdout, stderr, and producer custody.",
+      "evidence_sha256": "dc822467162fedf20203da5215ceadd09b38bdf4912a73cf25142b50a8b025d5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_TO_SOURCE_OR_THEOREM_CREDIT_PROMOTION",
+      "description": "Reject source, theorem, Lean, build, CI, scientific, physical, capability, integration, and architecture-rung credit from packet permission alone.",
+      "evidence_sha256": "dc822467162fedf20203da5215ceadd09b38bdf4912a73cf25142b50a8b025d5",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T154109Z-codex-retention-builder-v1-4-979d5d67"
+  },
+  "object_sha256": "f638e7cf876ba8ba9f16d6022ffa8aff7c689810acf8f0709f58e9603d64ff5e",
+  "object_type": "review",
+  "prepublication_commit": "3e58324eeaf880ad67be81c2048e2eef47ecfd82",
+  "prepublication_tree": "14ddf447fb111bfdeda82e88fe9e15c985de7aa2",
+  "punches": [],
+  "report": {
+    "bytes": 4020,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90/PHYSICAL_NURSERY_GROWTH_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "dc822467162fedf20203da5215ceadd09b38bdf4912a73cf25142b50a8b025d5"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "dc822467162fedf20203da5215ceadd09b38bdf4912a73cf25142b50a8b025d5",
+    "role": "software_reviewer",
+    "session_id": "20260820T154400Z-fresh-lm-core-software-referee-3a018537"
+  },
+  "schema_version": 2,
+  "target_sha256": "76b8f0c94043d67456e5c5a4fa44e32526828c6439f473cb74517087287d70ca",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-2bc623bed1cbcee90acb593f67115c90",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466"
+}

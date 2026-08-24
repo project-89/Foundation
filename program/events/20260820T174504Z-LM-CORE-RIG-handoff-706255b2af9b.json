@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T17:45:04.163563Z",
+  "branch": "codex/review-cd288571-20260820-formal",
+  "commit": "741691cd6b6c2f6adb1745fc1b476d244871e665",
+  "content_sha256": "706255b2af9b97bcf108fd2fd74f92ee55d9edfcc16e22866abc86427c388086",
+  "id": "20260820T174504Z-LM-CORE-RIG-handoff-706255b2af9b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "One distinct decision_maker should bind WorkSpec f6f704706b7e556a17cab8ea75b0f99d3ff90d672509be8836b1668e842df409, Candidate 8a6529dda2dc7c4306c551639c7c02867bc65d138ad1d75708637dd99514e2b7, Review 66749a6f34433f10cba53d68c8e8448cfa740fffafac92c863db9cc81553e82b, dependency Decision 655bf0e193626fa777dd6d209442b2f8592152f697e28c376f20239c35943b6f, and guarded-settle the reviewed lineage."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T173810Z-fresh-lm-core-software-referee-0e07714d",
+    "status": "complete",
+    "summary": "PASS software review 66749a6f34433f10cba53d68c8e8448cfa740fffafac92c863db9cc81553e82b published for exact formal Candidate 8a6529dda2dc7c4306c551639c7c02867bc65d138ad1d75708637dd99514e2b7; no punches; no Lean or CI rerun.",
+    "validation": [
+      "Affected closure PASS at decision_pending with blockers empty and merge_state clean.",
+      "Exact eight source seals, verified clonefile COW cache evidence, eight targets/8536 jobs, twelve axiom reports, no-sorry token fence, exit zero, and empty stderr audited without rerun."
+    ]
+  },
+  "schema_version": 1
+}

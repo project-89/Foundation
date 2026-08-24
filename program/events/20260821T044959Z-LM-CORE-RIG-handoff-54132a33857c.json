@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T04:49:59.423476Z",
+  "branch": "codex/open-seams-scope-adjudicate-20260821",
+  "commit": "9bd8342da8b9db87c7f13fb2ce75c001bd9e8ddf",
+  "content_sha256": "54132a33857c145ba696a47c43f59d1da78b752510355edc095d0e8b40438d47",
+  "id": "20260821T044959Z-LM-CORE-RIG-handoff-54132a33857c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "none"
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T044229Z-fresh-lm-core-evidence-adjudicator-bfe066fb",
+    "status": "complete",
+    "summary": "Published and validated the sole scope-only Decision 65725171e13b97da65928bb4525e4700f70fcf4a14f796e157624fcf6852ada6 for the reviewed open-seams descendant packet amendment; no source, theorem, build, or experiment credit.",
+    "validation": [
+      "lm-work-object-check PASS: stage complete, merge_state clean, blockers [], next_action none, projection 5d2eb534992cef375954e5302582978ce37a967f5aaf7c52cb697c4e14c4db2f"
+    ]
+  },
+  "schema_version": 1
+}

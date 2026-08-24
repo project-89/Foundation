@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "1c8b38531b1928b8eb59aa62f5f8d50c544291adf8b90cb52cd496d46f05a52a",
+    "911d2302c88de82627831880f1af9479e21a7e9095da4887f5af9c785a7e8f62",
+    "ca99516dc77af5a89c0a3e283fb1436642fe4246f7574b57c36d6dc01961cb36"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "langevin-thermal-legality-source-bundle-custody-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-df36945d21d8535a2a9eae7f715d1313",
+          "experiments/lm_core/research_manifests/lmw2-df36945d21d8535a2a9eae7f715d1313.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/candidate/5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/review/79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/work_spec/833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+          "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-df36945d21d8535a2a9eae7f715d1313"
+        ]
+      },
+      "statement": "Introduce exactly two absent Rung-0 Lean source artifacts byte-for-byte from clean NodeMeta successor 8bee79321b74b7a88d967b08220792a22757684e / tree 5d87735b46440fcd99d3645fc62b3c921b32d58f: LangevinEstimatorRefinement.lean SHA-256 1a1ad1245755533c05c3a305864892ee7c1237b1252cc7b8d4a3797144a098aa / 19,244 bytes and ThermalEpochCapitalLegality.lean SHA-256 1742080ea81d6d7fca5591ba261544ff3da6264c5a31164615b266f9c00c3cd4 / 24,863 bytes. This grants exact source custody only. It grants no Lean parse, elaboration, compilation, no-sorry, axiom, kernel, theorem, proof, NodeMeta, Foundation import, generated registry, estimator calibration, Langevin mixing, basin-to-global equivalence, barrier-to-rate or Kramers physics, thermodynamic interpretation, energy accounting, hot-exploration safety, CertifiedCoherenceEpoch wiring, Physical Nursery integration, empirical, capability, or architecture-rung credit. Every stochastic, measurement, barrier, legality, compensation, and transaction premise remains an explicit later obligation."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "3a4d46c4d688419c2c17e97995458d565dfebf7a61ab853650cb9ec00fdf9387",
+    "role": "decision_maker",
+    "session_id": "20260821T055517Z-fresh-lm-core-evidence-adjudicator-bef03342"
+  },
+  "display_id": "LMFORMAL_LANGEVIN_THERMAL_LEGALITY_SOURCE_BUNDLE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T051718Z-codex-retention-sensitivity-v12-author-2761c298",
+      "20260821T053320Z-codex-retention-builder-v1-4-bc660cd3",
+      "20260821T054333Z-fresh-lm-core-software-referee-da2ecf74"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "2b80dc977e89ca064884e8ce7db1ece277abcd96",
+  "integration_tree": "6ad9357d9b307da5df15e20833bf4004757a9234",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-df36945d21d8535a2a9eae7f715d1313",
+      "experiments/lm_core/research_manifests/lmw2-df36945d21d8535a2a9eae7f715d1313.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/candidate/5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/review/79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/work_spec/833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+      "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-df36945d21d8535a2a9eae7f715d1313"
+    ]
+  },
+  "object_sha256": "c9dada08929dacb4e12ce4bfad2eb9faaeafd071cf59200d1ac8822298051b88",
+  "object_type": "decision",
+  "prepublication_commit": "9f0cec3e8be91cc1aa49292b0da7fe6c9d4f0a88",
+  "prepublication_tree": "e27cc8bad049e4b504f27795397d47ac59d6ade2",
+  "report": {
+    "bytes": 5544,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-df36945d21d8535a2a9eae7f715d1313/LANGEVIN_THERMAL_LEGALITY_SOURCE_BUNDLE_DECISION_2026-08-21.md",
+    "sha256": "3a4d46c4d688419c2c17e97995458d565dfebf7a61ab853650cb9ec00fdf9387"
+  },
+  "review_sha256s": [
+    "ca99516dc77af5a89c0a3e283fb1436642fe4246f7574b57c36d6dc01961cb36"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-df36945d21d8535a2a9eae7f715d1313",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "911d2302c88de82627831880f1af9479e21a7e9095da4887f5af9c785a7e8f62"
+}

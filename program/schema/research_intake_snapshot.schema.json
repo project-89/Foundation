@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project89.org/foundation/research-intake-snapshot.schema.json",
+  "title": "Unified inert Foundation research-intake snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action_authorized", "count", "credit", "execution_authorized", "kind",
+    "proposals", "schema_version", "snapshot_sha256"
+  ],
+  "properties": {
+    "action_authorized": { "const": false },
+    "count": { "minimum": 0, "type": "integer" },
+    "credit": { "const": false },
+    "execution_authorized": { "const": false },
+    "kind": { "const": "foundation_research_intake_snapshot" },
+    "proposals": {
+      "items": { "$ref": "#/$defs/proposal" },
+      "type": "array"
+    },
+    "schema_version": { "const": 1 },
+    "snapshot_sha256": { "$ref": "#/$defs/sha256" }
+  },
+  "$defs": {
+    "adoption": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_path": { "type": "string" },
+        "decision_sha256": { "$ref": "#/$defs/sha256" },
+        "outcome": { "type": "string" }
+      },
+      "required": ["decision_path", "decision_sha256", "outcome"],
+      "type": ["object", "null"]
+    },
+    "proposal": {
+      "additionalProperties": false,
+      "properties": {
+        "action_authorized": { "const": false },
+        "adoption": { "$ref": "#/$defs/adoption" },
+        "authority": {
+          "enum": [
+            "legacy_adopted_intake", "legacy_living_mind_intake",
+            "legacy_staged_manifest", "legacy_unadjudicated_intake",
+            "unadjudicated_agent_proposal"
+          ]
+        },
+        "content_sha256": { "$ref": "#/$defs/sha256" },
+        "credit": { "const": false },
+        "domain_id": { "type": ["string", "null"] },
+        "execution_authorized": { "const": false },
+        "hypothesis_ids": { "$ref": "#/$defs/strings" },
+        "intake_id": { "type": "string", "minLength": 1 },
+        "intake_projection_sha256": { "$ref": "#/$defs/sha256" },
+        "legacy_sources": {
+          "items": { "$ref": "#/$defs/source" },
+          "type": "array"
+        },
+        "priority": { "enum": ["P0", "P1", "P2", "P3"] },
+        "risks": { "$ref": "#/$defs/strings" },
+        "source": { "$ref": "#/$defs/source" },
+        "status": {
+          "enum": [
+            "adopted_for_scoping", "queued_for_human_scoping",
+            "queued_for_scoping", "staged_for_adoption"
+          ]
+        },
+        "subdomain_id": { "type": ["string", "null"] },
+        "success_criteria": { "$ref": "#/$defs/strings" },
+        "suggested_read_paths": { "$ref": "#/$defs/strings" },
+        "suggested_write_paths": { "$ref": "#/$defs/strings" },
+        "summary": { "type": "string" },
+        "title": { "type": "string", "minLength": 1 },
+        "work_kind": { "enum": ["architectural", "engineering", "empirical", "formal"] }
+      },
+      "required": [
+        "action_authorized", "adoption", "authority", "content_sha256", "credit",
+        "domain_id", "execution_authorized", "hypothesis_ids", "intake_id",
+        "intake_projection_sha256", "legacy_sources", "priority", "risks",
+        "source", "status", "subdomain_id", "success_criteria",
+        "suggested_read_paths", "suggested_write_paths", "summary", "title",
+        "work_kind"
+      ],
+      "type": "object"
+    },
+    "sha256": { "pattern": "^[0-9a-f]{64}$", "type": "string" },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "origin_id": { "type": "string" },
+        "path": { "type": "string" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "required": ["path", "sha256"],
+      "type": "object"
+    },
+    "strings": {
+      "items": { "type": "string" },
+      "type": "array",
+      "uniqueItems": true
+    }
+  }
+}

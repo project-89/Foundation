@@ -1,0 +1,48 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "5b2c73c9c9b6510677149f6eacd3803bcf65764a2850825583f2042f35c7f2ed",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "08c852dc9fe5c66aaa99605e1a6183d6d15faf24bb1cb3264f0d31673b7c6715",
+      "hypothesis_id": "LMHYP-0025"
+    }
+  ],
+  "priority": "P1",
+  "proposal_id": "RSCH-5b2c73c9c9b651067714",
+  "risks": [
+    "Do not fit the outcome using post-intervention information or promote one architecture into a universal transformer theorem.",
+    "LayerNorm geometry may require a quotient or ellipsoid model; begin with RMSNorm when possible.",
+    "Trajectory fit without intervention prediction is insufficient."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "causal_geometry",
+  "submitted_at": "2026-08-19T04:01:55.446762Z",
+  "submitted_by": {
+    "actor": "geometric-compression-intake",
+    "commit": "9939ec71beced8dfe0a25743b6026dc5cc0610a4",
+    "provider": "human",
+    "tree": "84b3d5d761c1a346211cd3ea409c055e238852a4"
+  },
+  "success_criteria": [
+    "Capture pre-block state, attention write, MLP write, and post-block state for every tested token and layer.",
+    "Compare closure residuals against unconstrained linear, static displacement, phase-order, generic neural-ODE, and ablated-Lohe alternatives.",
+    "Construct tangent velocity directly from frozen Q/K/V/O operators with no fitted outcome information.",
+    "Pre-register rotate, damp, disconnect, and redirect interventions and require current predictions to transfer across held-out prompts, seeds, layers, architectures, and sizes."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/geometric_compression/transformer_lohe_closure"
+  ],
+  "summary": "Preregister the Rung-4 empirical closure and intervention program. The decisive test is prospective causal prediction of normalized-state changes and damage, not descriptive oscillation or in-sample trajectory fit.",
+  "title": "Transformer-to-Lohe closure and intervention test",
+  "work_kind": "empirical"
+}

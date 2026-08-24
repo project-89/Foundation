@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DONOR_OR_SOURCE_SUBSTITUTION",
+      "description": "Bind the sealed donor commit/tree, six absent-at-parent paths, exact byte/hash/mode seals, Candidate Git blobs, and unchanged closed-tip sources.",
+      "evidence_sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OR_TOPOLOGY_ESCAPE",
+      "description": "Bind clean authority, exact seven-path content commit, object-only Candidate publication, event-only producer closure, and clean retained status.",
+      "evidence_sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RUNTIME_OR_WRAPPER_SUBSTITUTION",
+      "description": "Bind exact wrapper mode/hash/bytes, CPython 3.12.11 executable digest, NumPy 2.2.6, argv, and expected/actual environment identity.",
+      "evidence_sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CHECKER_OR_TEST_TRANSCRIPT_TRUNCATION",
+      "description": "Bind focused receipt and retained untruncated streams, exit zero, 32/32 mutant marker, 63/63 test marker, OK, and static 63-method census without rerun.",
+      "evidence_sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENCE_SEED_SMUGGLING",
+      "description": "Bind exactly 18 successful CounterRNG initializations with seed set exactly 424242 and 515151, execution_authorized=false, frozen seed guards, and no alternate RNG import in the six sources.",
+      "evidence_sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PERSISTENT_SCIENTIFIC_OUTPUT_SMUGGLING",
+      "description": "Bind disposable child output, exact Candidate inventory, absent scientific output path, credit false, and retain ignored-path census hardening only as nonpunch backlog.",
+      "evidence_sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXECUTION_AUTHORITY_SMUGGLING",
+      "description": "Bind closed authorization schema, external two-work gate, trusted calibration and one-shot lease requirements, guarded capability issuance, and absence of an authorization artifact in this Candidate.",
+      "evidence_sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_QUALIFICATION_AS_SCIENCE",
+      "description": "Bind the source-custody-only WorkSpec ceiling, contract authority string, no-science transcript marker, future resource refusal boundary, and explicit denial of empirical, device, Nursery, Living Mind, and capability credit.",
+      "evidence_sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260821T150110Z-codex-retention-builder-v1-4-d76a90e6"
+  },
+  "object_sha256": "e522beb581d0765b2140fed71d85bd1e7811efad9fd220f2609acc0c8554532d",
+  "object_type": "review",
+  "prepublication_commit": "e5fadc14f1c791228b4dc9f13380789cc22ee427",
+  "prepublication_tree": "b4c4f9f8855745e1925bb010d3c92f5eefa368fc",
+  "punches": [],
+  "report": {
+    "bytes": 10703,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-88a882fbd7f454d76d04ebf8d52ad67d/JOINT_BKT_RUNNER_SOURCE_SOFTWARE_REVIEW_2026-08-21.md",
+    "sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "388ac9cbc97a081c768789c027156d7f5e8de6f0d6a92a4797595490e64aaae3",
+    "role": "software_reviewer",
+    "session_id": "20260821T153349Z-fresh-lm-core-software-referee-7e83b7a2"
+  },
+  "schema_version": 2,
+  "target_sha256": "781c607c82d0c827be23acf1397d54e26576d54e7afb1a74245e67537d342b8b",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-88a882fbd7f454d76d04ebf8d52ad67d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1ec3c5e74f550e706aca79d4c0959c1cd8d8624395d14668acb5387284086c3d"
+}

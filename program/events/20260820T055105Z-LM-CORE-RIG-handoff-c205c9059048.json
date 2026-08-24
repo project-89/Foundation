@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T05:51:05.552393Z",
+  "branch": "codex/r28-downstream-sources-decision-20260820",
+  "commit": "c52eacf49e1a5786c7043a3f1b363067ed44f8ea",
+  "content_sha256": "c205c9059048a8e4a63044e9b6200478d76c744e5e84edfddf6b9e699e4cb1a7",
+  "id": "20260820T055105Z-LM-CORE-RIG-handoff-c205c9059048",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Guarded fast-forward the closed reviewed source lineage onto canonical main. Lean qualification and umbrella integration remain separate work."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T054830Z-fresh-lm-core-evidence-adjudicator-8e1a3e8c",
+    "status": "complete",
+    "summary": "Distinct R28 downstream source Decision 59210e7ef9b6f0a07ad38ca0c3d6912f154b7d03d4e67a58d3dd966a13ace941 published and validated for two exact conditional Rung-0 sources; explicit margins and positive common bypass preserved.",
+    "validation": [
+      "Exact SHA/byte seals, root Decision, focused receipt, no proof escapes, explicit-margin/common-positive-bypass ceiling PASS. No Lean/CI rerun."
+    ]
+  },
+  "schema_version": 1
+}

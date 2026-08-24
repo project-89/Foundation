@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T23:22:45.638367Z",
+  "branch": "codex/protected-innovation-scope-review-20260819",
+  "commit": "974858ace0604d822936a9ab75bb49291073ed21",
+  "content_sha256": "379464aae776993c3dd5abdc805b3ed30dba67b2320998eebb9147031d8abf67",
+  "id": "20260819T232245Z-LM-CORE-RIG-handoff-379464aae776",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision-maker publishes the bounded packet-scope Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T232048Z-fresh-lm-core-software-referee-7d134c97",
+    "status": "complete",
+    "summary": "Independent packet-scope software audit PASS; published exactly one Review with no Lean/CI rerun, source credit, or adjudication.",
+    "validation": [
+      "Review ff6aa4e08e370f83fb3d4bc08862b2857a12926f148c7ad2cc16a90c1e040dff; object-check PASS; projection decision_pending with no blockers."
+    ]
+  },
+  "schema_version": 1
+}

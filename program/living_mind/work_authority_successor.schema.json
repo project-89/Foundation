@@ -1,0 +1,239 @@
+{
+  "$defs": {
+    "blobIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "git_blob": {
+          "$ref": "#/$defs/gitOid"
+        },
+        "mode": {
+          "pattern": "^100(?:644|755)$",
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "mode",
+        "git_blob",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "destination": {
+      "additionalProperties": false,
+      "properties": {
+        "change": {
+          "enum": [
+            "added",
+            "modified"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "postimage": {
+          "$ref": "#/$defs/blobIdentity"
+        },
+        "preimage": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/blobIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/fileIdentity"
+        }
+      },
+      "required": [
+        "path",
+        "change",
+        "preimage",
+        "postimage",
+        "source"
+      ],
+      "type": "object"
+    },
+    "fileIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "git_blob": {
+          "$ref": "#/$defs/gitOid"
+        },
+        "mode": {
+          "pattern": "^100(?:644|755)$",
+          "type": "string"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "mode",
+        "git_blob",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "gitOid": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "path": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\u0000]+$",
+      "type": "string"
+    },
+    "rootActivation": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "object_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "path": {
+          "const": "program/living_mind/work_activation.json"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "object_sha256",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "workBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "decision_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "review_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "work_id": {
+          "pattern": "^lmw2-[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "work_spec_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "work_id",
+        "work_spec_sha256",
+        "candidate_sha256",
+        "review_sha256",
+        "decision_sha256"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://oneirocom.dev/schemas/living-mind/work-authority-successor-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One fail-closed, content-addressed successor to the immutable Living Mind v2 root activation.",
+  "properties": {
+    "cutover_authority": {
+      "$ref": "#/$defs/workBinding"
+    },
+    "cutover_envelope": {
+      "$ref": "#/$defs/fileIdentity"
+    },
+    "destinations": {
+      "items": {
+        "$ref": "#/$defs/destination"
+      },
+      "maxItems": 14,
+      "minItems": 14,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "object_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "object_type": {
+      "const": "work_authority_successor"
+    },
+    "pre_transition_commit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "pre_transition_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "root_activation": {
+      "$ref": "#/$defs/rootActivation"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "source_qualification": {
+      "const": {
+        "candidate_sha256": "f31c76d53f5742dc23d426528e72c6b412b1804fe3b6cff3d2ff29fae5b03740",
+        "decision_sha256": "1c97e450a739e5b1df37e0a4e0d8cc9512096fd6539d0db2357cb2a916feecab",
+        "donor_commit": "c2946ec063d1c5b648d5a72056d3856a9bfaf788",
+        "donor_tree": "4125044a66243eaecc1761572410ae9bb840dd90",
+        "inventory_sha256": "c6f1be1e8aff8a6ffdf042b9de70bd51a540097104a8b404f9c5fef24ae2c98d",
+        "review_sha256": "0d06fe7c6f052f33f67a88118d541cc48abeb2089ceb9097a295586394c12f68",
+        "work_id": "lmw2-dcf5d363003954f2ae3c890a9fe24feb",
+        "work_spec_sha256": "8898aba4921f6105b67f50d6be60a8975b025bc0ac3f572491128a0d79ccacb8"
+      }
+    },
+    "state": {
+      "const": "active"
+    },
+    "transition_id": {
+      "const": "scientific-result-publisher-c2946ec0-v1"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "transition_id",
+    "state",
+    "root_activation",
+    "source_qualification",
+    "cutover_authority",
+    "pre_transition_commit",
+    "pre_transition_tree",
+    "cutover_envelope",
+    "destinations",
+    "object_sha256"
+  ],
+  "title": "Living Mind Work Authority Successor v1",
+  "type": "object"
+}

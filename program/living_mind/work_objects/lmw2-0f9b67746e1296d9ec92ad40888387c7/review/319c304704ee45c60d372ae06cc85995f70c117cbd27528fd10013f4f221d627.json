@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_LINEAGE_OR_INVENTORY_SUBSTITUTION",
+      "description": "Bind the exact WorkSpec/Candidate object digests, clean linear ancestry, two-path Candidate inventory, modes, blobs, receipt, and closed producer custody.",
+      "evidence_sha256": "9990eff9547f581159083b62a5dee72e071401559d3092c70aa27a03969b29f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_FILE_SELF_SEAL_OR_DUPLICATE_SUBSTITUTION",
+      "description": "Recompute the exact envelope file hash/bytes and JCS self-seal, require its exact key set, and require exactly one matching Candidate inventory row.",
+      "evidence_sha256": "9990eff9547f581159083b62a5dee72e071401559d3092c70aa27a03969b29f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CIRCULAR_FUTURE_AUTHORITY_OR_NONCE_DISCLOSURE",
+      "description": "Reject self/future Work, WorkSpec, Candidate, Review, Decision, and scientific-work identifiers; require only a launch nonce commitment and no nonce preimage or lease ID.",
+      "evidence_sha256": "9990eff9547f581159083b62a5dee72e071401559d3092c70aa27a03969b29f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_DECISION_OR_FROZEN_BINDING_SUBSTITUTION",
+      "description": "Recompute all three complete Decision and WorkSpec digests and integration ancestry, plus the exact freeze, preregistration, seed-manifest, runtime, lock, and implementation seals.",
+      "evidence_sha256": "9990eff9547f581159083b62a5dee72e071401559d3092c70aa27a03969b29f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HOSTILE_CENSUS_RECEIPT_OR_COMMAND_SUBSTITUTION",
+      "description": "Bind exact WorkSpec/runtime argv, focused receipt, runtime receipt self-digest, complete streams, 35-plus-one hostile source census, 36/36 sealed result, and credit-false outcome.",
+      "evidence_sha256": "9990eff9547f581159083b62a5dee72e071401559d3092c70aa27a03969b29f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILURE_SCAR_ERASURE_OR_GUARD_REGRESSION",
+      "description": "Preserve both governed failure scars and the pre-registration untracked-path defect; verify the corrected absolute-regular Decision path checks and NUL-delimited exact porcelain guard.",
+      "evidence_sha256": "9990eff9547f581159083b62a5dee72e071401559d3092c70aa27a03969b29f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENGINEERING_ENVELOPE_TO_SCIENCE_PROMOTION",
+      "description": "Reject lease, output, nonce disclosure, frozen-seed instantiation, execution, result, empirical, EP, physical, Nursery, Living Mind, safety, integration, or architecture-rung credit.",
+      "evidence_sha256": "9990eff9547f581159083b62a5dee72e071401559d3092c70aa27a03969b29f0",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_SUCCESSOR_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260821T122932Z-codex-retention-builder-v1-4-38528cc6"
+  },
+  "object_sha256": "319c304704ee45c60d372ae06cc85995f70c117cbd27528fd10013f4f221d627",
+  "object_type": "review",
+  "prepublication_commit": "5588164b66844a05560dca50a86b22b47debe399",
+  "prepublication_tree": "cff4a168d191c42702c8d5f1b7b40f0808870ab6",
+  "punches": [],
+  "report": {
+    "bytes": 8630,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f9b67746e1296d9ec92ad40888387c7/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_SUCCESSOR_SOFTWARE_REVIEW_2026-08-21.md",
+    "sha256": "9990eff9547f581159083b62a5dee72e071401559d3092c70aa27a03969b29f0"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "9990eff9547f581159083b62a5dee72e071401559d3092c70aa27a03969b29f0",
+    "role": "software_reviewer",
+    "session_id": "20260821T123758Z-fresh-lm-core-software-referee-8ef3aed7"
+  },
+  "schema_version": 2,
+  "target_sha256": "257ea5dd0358968ecc95412f134bbda59e01234d240a1f757e4f0dd183ad98f9",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0f9b67746e1296d9ec92ad40888387c7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "fdeb2d2c823710c1c8c4d1a9cd635f751d08038259af5d98569dfee9d91fa910"
+}

@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-22T19:44:45.722846Z",
+  "branch": "codex/decision-ep-v4-envelope-004-20260822",
+  "commit": "9fc146dea4805c6685d74a584e699d55f84dfd72",
+  "content_sha256": "a76913f5bc2442e7d7d6478f0b1f04e9312b4ab34e0d6060a96d18269280eed6",
+  "id": "20260822T194445Z-LM-CORE-RIG-handoff-a76913f5bc24",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260822T194001Z-fresh-lm-core-evidence-adjudicator-270f050e",
+    "status": "complete",
+    "summary": "Published complete P0-only Decision ab7e3421 for EP V4 engineering-authority envelope 004; envelope-only custody, no rerun or reveal, stop before scientific 004.",
+    "validation": [
+      "WorkSpec/Candidate/Review/Decision object checks PASS; Review PASS no punches; projection complete blockers empty run receipts empty; exact two-path write grant."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-21T12:49:49.347923Z",
+  "branch": "codex/review-ep-v4-engineering-envelope-successor-20260821",
+  "commit": "1302335c30f110639db4ec647a4b3a81991e6c8f",
+  "content_sha256": "4c7bd47525d2575d502f7be1ea93354fb8c1f52f96248432c02b42f27163de6b",
+  "id": "20260821T124949Z-LM-CORE-RIG-handoff-4c7bd47525d2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A genuinely distinct evidence adjudicator may bind this reviewed lineage and publish the sole Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260821T123758Z-fresh-lm-core-software-referee-8ef3aed7",
+    "status": "complete",
+    "summary": "PASS software Review 319c304704ee45c60d372ae06cc85995f70c117cbd27528fd10013f4f221d627 published for EP V4 engineering-authority envelope successor Candidate 257ea5dd0358968ecc95412f134bbda59e01234d240a1f757e4f0dd183ad98f9. Exact two-path inventory, envelope file/JCS seals, three complete source Decisions, 36/36 sealed hostile census, both failure scars, corrected absolute-path and porcelain guards, and noncircular no-science ceiling passed. No checker, tests, Lean, CI, seed, lease, output, or scientific execution was rerun or created.",
+    "validation": [
+      "lm-work-object-check PASS; stage decision_pending; merge_state clean; blockers empty; next_role decision_maker."
+    ]
+  },
+  "schema_version": 1
+}

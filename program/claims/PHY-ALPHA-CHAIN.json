@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-ALPHA-CHAIN",
+  "title": "The alpha-chain derivation ladder (skeleton, corrections, and import closure)",
+  "lane": "physics",
+  "statement": "The fine-structure-constant chain Diamond(z=4) -> K_BKT -> R0 -> 1/R0^4 skeleton -> VP/LCE correction admits progressive kernel formalization: each link is either kernel-proven, carried as an explicitly typed hypothesis, or registered as an import; no link is silently assumed.",
+  "scope": "Registry-structural claim about the formalization ladder only. Does not assert the physical correctness of alpha, does not derive K_BKT = 2/pi (imported, the program's single assumed node), does not discharge the z<6 corridor premise, and claims no new physics.",
+  "status": "frontier",
+  "priority": "P2",
+  "object_identity": "The object is the cross-rung dependency structure connecting Foundation.Rung1.K_BKT (assumed), the Rung0 R0Interval nodes (inv_R0_pow4_skeleton and interval bounds), and the Rung2 z=4 nodes (diamond_z_ge_four, bravais_bound_tight, coherent_spanning_corridor_forces_z4). It is not any single numeric evaluation and not the paper-side alpha arithmetic.",
+  "assumptions": [
+    "K_BKT = 2/pi remains kind := assumed (Foundation/Rung1_EM_2D/Critical.lean)",
+    "The z<6 corridor ceiling is an explicitly carried, undischarged premise (CoherenceSelection.lean)",
+    "The VP/LCE factor (4/pi)^(1/sqrt(e)+alpha/2pi) is outside the Lean tree (documented separate task)"
+  ],
+  "depends_on": [],
+  "formalization": {
+    "lean_decls": [
+      "Foundation.Rung1.K_BKT",
+      "Foundation.Bessel.inv_R0_pow4_skeleton",
+      "Foundation.Rung2.diamond_z_ge_four",
+      "Foundation.Rung2.bravais_bound_tight"
+    ],
+    "certs": []
+  },
+  "evidence": [
+    {
+      "kind": "intake_ledger",
+      "path": "docs/intake/FABLE_INTAKE_2026-08-17/FOUNDATION_INTAKE_LEDGER_2026-08-17.md",
+      "status": "present",
+      "repo": "foundation",
+      "availability": "required"
+    }
+  ],
+  "strongest_falsifier": "A ladder link is shown to be silently assumed: a kernel node numerically depends on an alpha-chain quantity that is neither proven, typed as hypothesis, nor registered as import.",
+  "next_obligation": "Adopt narrowly scoped child packets for the skeleton-to-z4 link and bulk-coupling algebra, then confirm every ladder link carries an explicit proven, hypothesis, or import type."
+}

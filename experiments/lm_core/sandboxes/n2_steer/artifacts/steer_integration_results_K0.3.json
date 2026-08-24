@@ -1,0 +1,263 @@
+{
+  "kind": "DISCLOSED_DEVELOPMENT_STEER_INTEGRATION",
+  "NOT_A_VERDICT": true,
+  "prereg": "docs/STEER_INTEGRATION_PREREG_2026-07-17.md",
+  "packet": "LM-N2-STEER-INTEGRATION",
+  "K_int": 0.3,
+  "smoke": false,
+  "config": {
+    "RING_DEFS": [
+      [
+        "A",
+        9,
+        2
+      ],
+      [
+        "B",
+        9,
+        2
+      ]
+    ],
+    "L_TORUS": 22,
+    "N_PULSE": 800,
+    "BETA": 6.0,
+    "KAPPA": 6.0,
+    "EIG_TOL": 1e-06,
+    "DECODE_MARGIN_TOL": 0.1,
+    "DISTINCT_PHASE_TOL": 0.3,
+    "KEEP_BASINS": 8,
+    "STEER_SEEDS": [
+      0,
+      1,
+      2
+    ],
+    "INIT_JITTER": 0.05,
+    "n_band_free_sites": 54,
+    "n_medium_bulk_sites": 424
+  },
+  "n_basins": 7,
+  "basin_tuples": [
+    [
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3
+    ],
+    [
+      0,
+      0,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      2
+    ],
+    [
+      0,
+      4,
+      4,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      4,
+      4,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2
+    ]
+  ],
+  "basin_members": [
+    6,
+    5,
+    2,
+    1,
+    1,
+    1,
+    1
+  ],
+  "basin_lambda_min": [
+    0.005363939722752711,
+    0.005575503494491519,
+    0.005246367180424125,
+    0.004919075741859471,
+    0.004341354534421047,
+    0.0038276380616427195,
+    0.003007060872150974
+  ],
+  "arrival": {
+    "content_full": {
+      "mean": 1.0,
+      "n": 126
+    },
+    "content_band": {
+      "mean": 0.19047619047619047,
+      "n": 126
+    },
+    "static_full": {
+      "mean": 0.0,
+      "n": 126
+    },
+    "attn_full": {
+      "mean": 0.19047619047619047,
+      "n": 126
+    },
+    "random_full": {
+      "mean": 0.0,
+      "n": 126
+    },
+    "nopulse": {
+      "mean": 0.0,
+      "n": 126
+    }
+  },
+  "nopulse_stay": {
+    "mean": 1.0,
+    "n": 126
+  },
+  "n_swap_targets": 0,
+  "non_disturbance": {
+    "content_full": {
+      "preserved": {
+        "mean": null,
+        "n": 0
+      },
+      "arrived": {
+        "mean": null,
+        "n": 0
+      }
+    },
+    "static_full": {
+      "preserved": {
+        "mean": null,
+        "n": 0
+      },
+      "arrived": {
+        "mean": null,
+        "n": 0
+      }
+    },
+    "content_band": {
+      "preserved": {
+        "mean": null,
+        "n": 0
+      },
+      "arrived": {
+        "mean": null,
+        "n": 0
+      }
+    }
+  },
+  "wall_seconds": 603.8352980613708
+}

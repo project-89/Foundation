@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-foundation-intake-adjudicator",
+  "at": "2026-08-20T03:30:46.367446Z",
+  "branch": "codex/hardware-bridge-intake-20260819",
+  "commit": "a779439cecfd786110558d99fc6d879c5a06d326",
+  "content_sha256": "3c26ae8eaad0aa9580666fbc07163dd3b06b5380f70360d62ff746715d30ee6a",
+  "id": "20260820T033046Z-OPS-INTAKE-handoff-3c26ae8eaad0",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T032933Z-fresh-foundation-intake-adjudicator-4a289b61",
+    "status": "complete",
+    "summary": "Immutable decision d7d49c3df5f8 records creditless hardware bridge backlog adoption",
+    "validation": [
+      "strict check PASS; review/adjudicator separated; execution and all scientific credit remain false"
+    ]
+  },
+  "schema_version": 1
+}

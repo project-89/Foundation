@@ -1,0 +1,28 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0004", "LMHYP-0005", "LMHYP-0006", "LMHYP-0017"],
+  "priority": "P0",
+  "risks": [
+    "The earlier mechanism put direction in fixed previous/live ports; it did not learn an antisymmetric coupling.",
+    "The later v3 Candidate is an immutable INVALID-WRITE scar: scramble writes were incomplete and its simultaneous train-plus-read slot swap was only coordinate covariance.",
+    "A sequence bank chosen after inspecting earlier results would invalidate threshold and hyperparameter claims."
+  ],
+  "subdomain_id": "sequential_memory",
+  "success_criteria": [
+    "Freeze a new two-slot teacher and held-out sequence bank, query distribution, seeds, and evaluation thresholds without selecting them from prior scored cohorts.",
+    "Require simultaneous train-and-read slot swap to preserve results as a conjugate coordinate relabeling, while train-only and read-only swaps, live-live ports, time shuffle, cue permutation, no-write, and incomplete-write mutants fail.",
+    "Assert reciprocal coupling symmetry and complete write accounting, compare Hebbian and equilibrium-EP-shaped writes, and require held-out successor generalization beyond the supplied three-cycle."
+  ],
+  "suggested_read_paths": [
+    "docs/EP_ENGINE_PORT_SPEC_2026-07-05.md",
+    "experiments/lm_core/sandboxes/fable_n2_noise",
+    "program/claims/XFER-TEACHER-LATTICE.json",
+    "program/reconciliation"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/sequential_teacher_student_v1"
+  ],
+  "summary": "Preregister the corrected v4 successor to the exact two-slot teacher-lattice lineage. Direction remains in frozen previous/live ports while reciprocal weights learn cross-slot association; one-sided swaps must destroy the effect and the coordinate-covariant simultaneous swap must preserve it.",
+  "title": "Two-slot delay covariance teacher-lattice replication",
+  "work_kind": "empirical"
+}

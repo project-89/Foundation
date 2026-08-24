@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "e387b1b3ca808604a5070f2dea1e10182bf8e4345479c4b7a304ddd4c7c853c5",
+  "credit": false,
+  "domain_id": "formal_foundations",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "40a8fa818b7556f27e0d3d2135d42712283a3695a68cc007e7bb22bb907d8395",
+      "hypothesis_id": "LMHYP-0002"
+    },
+    {
+      "definition_sha256": "01b72e00814817bbf7a89fb11ff96b1659545b1d748bc22334ef341296990322",
+      "hypothesis_id": "LMHYP-0006"
+    },
+    {
+      "definition_sha256": "58601654d56532ad9625ad76d0ab3b23d3a4a03f149cb800d77821499de82b17",
+      "hypothesis_id": "LMHYP-0021"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-e387b1b3ca808604a507",
+  "risks": [
+    "A divergent integrated correlation horizon is not unlimited memory capacity and does not evade finite-state or Jaeger-Dambre capacity bounds.",
+    "Temporal autocorrelation is not PAS, protected rank, mutual information, or task memory.",
+    "The existing T-MEM checker validates theoretical arrays but its synthetic empirical autocorrelation slopes do not reproduce the requested exponents."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "dynamical_systems",
+  "submitted_at": "2026-08-21T00:02:48.207636Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Define an observer-conditioned carrier adapter that separates raw persistence from recoverable task information and exposes every information or readout premise.",
+    "Prove finite-sum upper and lower bounds showing that a nonnegative kernel comparable to k to the minus alpha with zero less than alpha less than one has cumulative persistence of order T to the one-minus-alpha and is unbounded with horizon.",
+    "Prove the contrasting saturation bound for a geometrically decaying kernel and state finite-horizon truncation errors."
+  ],
+  "suggested_read_paths": [
+    "docs/living_mind_paper/05_memory_criticality.md",
+    "experiments/ep_kuramoto/edge_memory_v2_results.json",
+    "experiments/ep_kuramoto/tmem_capacity_check.py",
+    "experiments/ep_kuramoto/tmem_capacity_check_results.json"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+    "Foundation/Rung0_Substrate/QLRORetentionCarrierBridge.lean"
+  ],
+  "summary": "Codify the valid mathematical insight behind the power-law memory result: the integrated persistence horizon grows like a power instead of saturating, while total recoverable memory remains capacity-limited. Add a typed reader bridge so temporal persistence earns task-memory meaning only when observability and information premises are supplied; do not promote the current checker's synthetic empirical arm.",
+  "title": "Power-law persistence horizon and retention-carrier bridge",
+  "work_kind": "formal"
+}

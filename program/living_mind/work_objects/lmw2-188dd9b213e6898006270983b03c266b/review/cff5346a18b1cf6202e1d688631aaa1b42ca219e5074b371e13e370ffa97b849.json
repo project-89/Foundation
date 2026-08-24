@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "WORKSPEC_SOURCE_AND_DEPENDENCY_SUBSTITUTION",
+      "description": "Bind the exact WorkSpec, full-length dependency Decisions, source SHA-256 and byte count, Candidate ancestry, and sole changed path.",
+      "evidence_sha256": "0c17e672e0befebdb62a19396332db2a7009ce1687e91378b058afa9750e58a0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_CACHE_AND_OUTPUT_SUBSTITUTION",
+      "description": "Bind the registered argv/environment, durable focused receipt, trusted runtime receipt, verified copy-on-write cache state, output hashes, and exit zero without rerunning Lean.",
+      "evidence_sha256": "0c17e672e0befebdb62a19396332db2a7009ce1687e91378b058afa9750e58a0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNSOUND_PROOF_ESCAPE",
+      "description": "Inspect the exact frozen source for sorry, admit, a new axiom, unsafe declaration, or another visible escape from kernel-checked elaboration.",
+      "evidence_sha256": "0c17e672e0befebdb62a19396332db2a7009ce1687e91378b058afa9750e58a0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTINUUM_CLAIM_INFLATION",
+      "description": "Restrict PASS to conditional stability plus quadratic local defect, discrete Gronwall, inverse-depth terminal bound, and convergence to a supplied reference; exclude exact ODE existence, inferred LTE, field regularity, trained-transformer convergence, empirical, integration, and capability claims.",
+      "evidence_sha256": "0c17e672e0befebdb62a19396332db2a7009ce1687e91378b058afa9750e58a0",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_CONTINUOUS_DEPTH_LIMIT_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T180344Z-codex-retention-builder-v1-4-7efc4793"
+  },
+  "object_sha256": "cff5346a18b1cf6202e1d688631aaa1b42ca219e5074b371e13e370ffa97b849",
+  "object_type": "review",
+  "prepublication_commit": "8867e8c8723e1d6e4a3770627ced7c6bf133f8a7",
+  "prepublication_tree": "0be528d2dbb1e31d67057f0fcd45e81734b229e3",
+  "punches": [],
+  "report": {
+    "bytes": 3742,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-188dd9b213e6898006270983b03c266b/LOHE_CONTINUOUS_DEPTH_LIMIT_FORMAL_REVIEW_2026-08-19.md",
+    "sha256": "0c17e672e0befebdb62a19396332db2a7009ce1687e91378b058afa9750e58a0"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "0c17e672e0befebdb62a19396332db2a7009ce1687e91378b058afa9750e58a0",
+    "role": "software_reviewer",
+    "session_id": "20260819T180846Z-fresh-lm-core-software-referee-bd1030bb"
+  },
+  "schema_version": 2,
+  "target_sha256": "94816fc353c3b50c4870a64be572b30ec21c54a415ece09cfd0b61a874c9a9b4",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-188dd9b213e6898006270983b03c266b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b"
+}

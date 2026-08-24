@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T05:34:37.408592Z",
+  "branch": "codex/r28-root-sources-decision-20260820",
+  "commit": "18a823a05b79494d98e335e7864c3df5ac532c6e",
+  "content_sha256": "8f67c7160cc8b29434e4261b015c3b14477585ad3e1f243d9ca862c83113bbec",
+  "id": "20260820T053437Z-LM-CORE-RIG-handoff-8f67c7160cc8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Guarded fast-forward the closed reviewed source lineage onto current canonical main. Lean qualification/import/registry remain separate work."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T053200Z-fresh-lm-core-evidence-adjudicator-699abb46",
+    "status": "complete",
+    "summary": "Distinct R28 root source Decision 37febb517f9c831b14c355574b1c7c925ed10390f0a4a5f51b78fd21b1fa8479 published and validated for three exact conditional Rung-0 sources; no proof escapes or threshold promotion.",
+    "validation": [
+      "Exact SHA/byte seals, authorizing scope Decision, focused receipt, conditional theorem surfaces, and proof-escape scan PASS. No Lean/CI rerun."
+    ]
+  },
+  "schema_version": 1
+}

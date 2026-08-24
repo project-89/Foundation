@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib;spec=[('/tmp/r28-lean-source-scratch-20260820/Foundation/Rung0_Substrate/SelectionFlowCommutation.lean','Foundation/Rung0_Substrate/SelectionFlowCommutation.lean',4822,'f12876de5ddc38e8f38dc68fd60b6ec971f1ba3a5306eacbde386a528f10269d'),('/tmp/r28-lean-source-scratch-20260820/Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean','Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean',3601,'85ea4a713a6a62adfd6ef65f72c82af4e16fa9e1505e4ceca634bbf09d9f7cec')];[(lambda b,n,h:(len(b)==n and hashlib.sha256(b).hexdigest()==h) or (_ for _ in ()).throw(AssertionError('source seal')))(pathlib.Path(s).read_bytes(),n,h) for s,d,n,h in spec];[(lambda p:(not p.exists()) or (_ for _ in ()).throw(AssertionError('destination exists')))(pathlib.Path(d)) for s,d,n,h in spec];[(lambda p,b:(p.parent.mkdir(parents=True,exist_ok=True),(lambda t,fd:(os.write(fd,b),os.fsync(fd),os.close(fd),os.replace(t,p)))(p.with_name(p.name+'.r28-sealed.tmp'),os.open(p.with_name(p.name+'.r28-sealed.tmp'),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600))))(pathlib.Path(d),pathlib.Path(s).read_bytes()) for s,d,n,h in spec];[(lambda b,n,h:(len(b)==n and hashlib.sha256(b).hexdigest()==h) or (_ for _ in ()).throw(AssertionError('destination seal')))(pathlib.Path(d).read_bytes(),n,h) for s,d,n,h in spec];print('R28_DOWNSTREAM_SOURCES_OK: two exact sources; explicit margins; no threshold selected')"
+  ],
+  "authority_commit": "dd9455be0b0da086ee54b38f7b77e036a32882c0",
+  "authority_tree": "343b4407835d60b26316e7d08079529214a79b24",
+  "command_id": "PROMOTE_R28_DOWNSTREAM_LEAN_SOURCES_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "81044df57600e540e271307ffbd6cc387dcebe418fd9f87413d5aced39579a50",
+    "role": "producer",
+    "session_id": "20260820T054145Z-codex-retention-builder-v1-4-63fa9344"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 86,
+    "sha256": "1bd66283ec91726b76eb18d923e057d8261da5908758d8567897581b66677538"
+  },
+  "work_id": "lmw2-12b92c469033e6bea70e45bc63ffacc3",
+  "work_spec_sha256": "8d482cf2ddbd635fd2b359cd0c1463d07d2b44fd34e71afbf1ee1d1f9f382e24"
+}
