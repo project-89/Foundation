@@ -1,0 +1,49 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SCIENTIFIC_008_NONCE_DERIVED_PATH_TRANSCRIPT_EXPOSURE",
+      "description": "Audit the redacted, digest-bound incident record for pre-execution exposure of nonce-derived path material and determine whether the bearer credential remains scientifically usable.",
+      "evidence_sha256": "7edeb879b1d6a6eaffce26593f3a3b3e123457e0e5845f3b0c91629e66abdb7b",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_008",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T115931Z-codex-retention-builder-v1-4-03c4b5ff"
+  },
+  "object_sha256": "200d900d33c91aeb28c7cf9d58cc57804eb8bb586cb250983d008c54e0cde14d",
+  "object_type": "review",
+  "prepublication_commit": "2db0f23f3226a8928a5c6cb1e72eaa297bfeb7ea",
+  "prepublication_tree": "02c59cacfb67a30114da8ecdf17336e8d28bb061",
+  "punches": [
+    {
+      "description": "Nonce-derived path material entered transcript storage before scientific execution, burning the bearer credential under the zero-retry contract; this Work cannot execute or recover.",
+      "evidence_sha256": "7edeb879b1d6a6eaffce26593f3a3b3e123457e0e5845f3b0c91629e66abdb7b",
+      "punch_id": "SCIENTIFIC_008_NONCE_DERIVED_PATH_TRANSCRIPT_EXPOSURE",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 2318,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-59b7a775235d89b50cbcb3b716b3ef79/EP_V4_SCIENTIFIC_008_SOFTWARE_REVIEW_FATAL_2026-08-24.md",
+    "sha256": "7edeb879b1d6a6eaffce26593f3a3b3e123457e0e5845f3b0c91629e66abdb7b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7edeb879b1d6a6eaffce26593f3a3b3e123457e0e5845f3b0c91629e66abdb7b",
+    "role": "software_reviewer",
+    "session_id": "20260824T122153Z-fresh-lm-core-software-referee-ef3f5715"
+  },
+  "schema_version": 2,
+  "target_sha256": "ef3f5715696b380745bcd8fd54fa03777aca49b87c8e3531ff718ee9af4888cd",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-59b7a775235d89b50cbcb3b716b3ef79",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "fe5b71334c6dc00cfb24ec269e19348c73d208cf5a2003e2b7367b506d940770"
+}
