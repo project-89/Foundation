@@ -1,0 +1,125 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "e2c4e2d48f3b68df9fface0dece0982f7e7091e0897c9c427a5b41a8a0ecd300",
+    "role": "author",
+    "session_id": "20260824T070834Z-codex-retention-sensitivity-v12-author-fd0c2024"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "two-slot-ep-v4-policy-bound-router-adapter-source-successor-only",
+      "max_rung": 0,
+      "statement": "Install the exact two-file donor af7d80dae521102029cc8a2abf583fb9dbb56db5 / tree fef24f16dd4ac2d5efea526f9638ac97a0a7ed57 over the blocked 001 Candidate bytes. The successor changes the invalid engineering-authority discovery call from an unbound decision_sha target to the untargeted policy-bound projection needed to discover that Decision, while retaining the later object-targeted validation. One static AST proof and two focused mocked-router tests bind direct adapter and real caller-path ordering. Blocked Work lmw2-d2daec704898979e695bce5db8d4f4f1, Candidate 30731d8190a2ff324ce2600473c4aa4046301311e5ca14111ffb233302e895aa, FATAL Review e67c1debc374ac049013d6272e24f3882e99c8a81a9b5c50f33931a7d00e1b36, and Decision c06aad6ad8829665c601c9e3fd68e0ee29afa486aa632b5d2b7f8caab80a567d remain immutable and retry-forbidden. No science, envelope, seed, lease, output, RunReceipt, result, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "two-slot-ep-v4-policy-bound-router-adapter-source-successor",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "f3797e169f584414ecbe3f08dc8889fec25afc1c3dbee928fd0cce59f7c8fd8b",
+      "work_id": "lmw2-0f698cbb57f89c589515943b0a29998e",
+      "work_spec_sha256": "4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_002",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import ast,hashlib,os,pathlib,subprocess,sys\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();DONOR='af7d80dae521102029cc8a2abf583fb9dbb56db5';DT='fef24f16dd4ac2d5efea526f9638ac97a0a7ed57';ROWS=[('common.py', 67649, 'aeb9f0cc011404b66b0b705189aab6544ea2bb993cb2a65cb9fc146da0d344e9', 67624, 'c4196de84a4884c079e1bb838c9900cf8925976137440a858c6198c5aa784242'), ('tests/test_v4_runner.py', 34029, '96fdaaa865194ab0cedc3db990dae22a089a35486a5430548d6dc83ac75a3402', 36477, 'd4b40f5c3b837152146ad7646a1bd3511437fcc7e9e57a1966e1464abe418e9e')]\nassert subprocess.check_output(['git','rev-parse',DONOR],text=True).strip()==DONOR and subprocess.check_output(['git','rev-parse',DONOR+'^{tree}'],text=True).strip()==DT\nR=P('experiments/lm_core/two_slot_delay_covariance_v4'); staged=[]; published=[]\nfor n,oz,oh,nz,nh in ROWS:\n p=R/n;old=p.read_bytes();new=subprocess.check_output(['git','show',DONOR+':'+p.as_posix()]);assert (len(old),H(old))==(oz,oh) and (len(new),H(new))==(nz,nh);t=p.with_name(p.name+'.router-successor.tmp');assert not t.exists();staged.append((p,t,old,new,nz,nh))\ntry:\n for p,t,old,new,nz,nh in staged:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(new);f.flush();os.fsync(f.fileno())\n for p,t,old,new,nz,nh in staged:os.replace(t,p);published.append((p,old))\n tree=ast.parse((R/'common.py').read_text(),filename='common.py');f=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_discover_engineering_authority');calls=[n for n in ast.walk(f) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='_check_work_via_foundationctl'];assert len(calls)==1 and len(calls[0].args)==1 and calls[0].keywords==[]\n env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\n q=subprocess.run([sys.executable,'-I','-B','-m','unittest','discover','-s',str(R/'tests'),'-p','test_v4_runner.py','-k','governance_check','-v'],text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0 and 'Ran 2 tests' in q.stderr and q.stderr.rstrip().endswith('OK')\n expected=sorted(str((R/n).as_posix()) for n,_,_,_,_ in ROWS);changed=sorted(subprocess.check_output(['git','diff','--name-only'],text=True).splitlines());assert changed==expected,(changed,expected)\nexcept BaseException:\n for p,t,old,new,nz,nh in staged:\n  if t.exists():t.unlink()\n for p,old in reversed(published):\n  t=p.with_name(p.name+'.router-successor-restore.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(old);f.flush();os.fsync(f.fileno())\n  os.replace(t,p)\n raise\nfor p,t,old,new,nz,nh in staged:assert (len(p.read_bytes()),H(p.read_bytes()))==(nz,nh) and not t.exists()\nprint('EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SUCCESSOR_OK: exact caller ordering plus two focused mocked-router tests; no seed, science, lease, output, RunReceipt, envelope, or credit')"
+      ],
+      "command_id": "PROMOTE_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_SUCCESSOR",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "d48873b17141c35b77ee4b34b46651cfceb0eea8",
+  "prepublication_tree": "54b0b3bfbb21f2c11687b9a150d2f4d317e31fb5",
+  "question": {
+    "protocol_evidence_id": "EP_V4_POLICY_BOUND_ROUTER_ADAPTER_AF7D80DA_CALLER_ORDER_STATIC_MOCK",
+    "question_key": "SOURCE:TWO_SLOT_EP_V4:POLICY_BOUND_FOUNDATIONCTL_AUTHORITY_ADAPTER:V2:BLOCKED_001_SCAR",
+    "statement": "Can a fresh source successor preserve the blocked 001 adapter scar, restore untargeted policy-bound router projection before engineering Decision discovery, retain the later targeted Decision check, and bind that caller path with a focused mock regression plus static AST ordering proof, without any envelope, seed, lease, output, scientific execution, result, or credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2daec704898979e695bce5db8d4f4f1/EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_BLOCKED_DECISION_2026-08-24.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2daec704898979e695bce5db8d4f4f1/EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_SOFTWARE_REVIEW_FATAL_2026-08-23.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+      "experiments/lm_core/research_manifests/lmw2-e2c4e2d48f3b68df9fface0dece0982f.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "foundationctl",
+      "program/events/20260824T063313Z-LM-CORE-RIG-handoff-6c8c0c69f9af.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_objects/lmw2-0f698cbb57f89c589515943b0a29998e/decision/f3797e169f584414ecbe3f08dc8889fec25afc1c3dbee928fd0cce59f7c8fd8b.json",
+      "program/living_mind/work_objects/lmw2-0f698cbb57f89c589515943b0a29998e/work_spec/4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd.json",
+      "program/living_mind/work_objects/lmw2-d2daec704898979e695bce5db8d4f4f1/candidate/30731d8190a2ff324ce2600473c4aa4046301311e5ca14111ffb233302e895aa.json",
+      "program/living_mind/work_objects/lmw2-d2daec704898979e695bce5db8d4f4f1/decision/c06aad6ad8829665c601c9e3fd68e0ee29afa486aa632b5d2b7f8caab80a567d.json",
+      "program/living_mind/work_objects/lmw2-d2daec704898979e695bce5db8d4f4f1/review/e67c1debc374ac049013d6272e24f3882e99c8a81a9b5c50f33931a7d00e1b36.json",
+      "program/living_mind/work_objects/lmw2-d2daec704898979e695bce5db8d4f4f1/work_spec/05223e14226b54b8c9e108d26a77fbdea60f58fecc4343458334af34429700b0.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/policy.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+    ]
+  },
+  "work_id": "lmw2-e2c4e2d48f3b68df9fface0dece0982f"
+}
