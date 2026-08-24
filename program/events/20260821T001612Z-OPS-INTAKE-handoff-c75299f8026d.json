@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-foundation-intake-adjudicator",
+  "at": "2026-08-21T00:16:12.733581Z",
+  "branch": "codex/sequential-critical-learning-intake-20260820",
+  "commit": "415b8a239ee94fe4c69191d0f910076282aa2bb6",
+  "content_sha256": "c75299f8026dc61aa25ad31e55275dcb9c68c1674ec36a9de17d63f6fe5622a8",
+  "id": "20260821T001612Z-OPS-INTAKE-handoff-c75299f8026d",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Guarded-fast-forward the clean authoritative main worktree only if its HEAD remains the recorded authority preimage, the intake branch descends from it, and no active sessions or dirty files exist."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T001435Z-fresh-foundation-intake-adjudicator-34190e96",
+    "status": "complete",
+    "summary": "Published immutable OPS-INTAKE decision event 20260821T001451Z-OPS-INTAKE-decision-e7e1f0662f81 for the exact eighteen creditless sequential critical learning proposals.",
+    "validation": [
+      "researchctl backlog check reports 34 valid records; foundationctl check --strict passes with the decision event present; decision and review digests match their exact files; credit=false and execution_authorized=false."
+    ]
+  },
+  "schema_version": 1
+}

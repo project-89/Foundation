@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,re,subprocess,tempfile\nP=pathlib.Path\nH=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest()\nA={'Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean':('30622314b4b75f6c2ac54594a70c05d5f5bbc10bcecefac640e05b58f121b216',15357),'Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean':('d3f6ad0764bf9936b6f28749a3774836ca5756bd6f19c917320f763aaa239edc',30591)}\nT=['Foundation.Rung0_Substrate.ReciprocalTwoSlotSuccessorRepresentation','Foundation.Rung0_Substrate.CenteredEPRefinesTwoSlotProtectedUpdate']\nD=['Foundation.Rung0.reciprocalTwoSlotSuccessorRepresentation','Foundation.Rung0.oneSidedSwap_obstruction_and_simultaneous_recovery','Foundation.Rung0.reciprocalTwoSlotAddressedSuccessorRepresentation','Foundation.Rung0.noninjectiveSuccessor_has_reverseAmbiguity','Foundation.Rung0.reciprocalTwoSlot_exactAddress_capacity_le_finrank','Foundation.Rung0.reciprocalTwoSlot_finiteTempEP','Foundation.Rung0.antisymmetricSuccessorWeight_inert_in_KuramotoEnergy','Foundation.Rung0.protectedReadoutPath_preserves','Foundation.Rung0.protectedTwoSlot_finiteTempEP','Foundation.Rung0.centeredEP_physicalUpdate_sub_regularizedProtectedUpdate','Foundation.Rung0.norm_centeredEP_physicalUpdate_sub_regularizedProtectedUpdate_le','Foundation.Rung0.centeredEP_protectedRetention_and_targetError_le','Foundation.Rung0.centeredEP_exactRefinement_of_zeroResiduals','Foundation.Rung0.centeredFiniteTempEP_conditionalResidualDecomposition']\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nassert len(A)==2 and len(T)==2 and len(D)==14 and all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items())\nfor p in A: assert re.search(rb'\\b(?:sorry|admit|axiom|unsafe)\\b',P(p).read_bytes()) is None,('forbidden source token',p)\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink();assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True)\nE=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake'\nsubprocess.run([L,'--no-cache','build',*T],check=True,env=E)\nS='import Foundation.Rung0_Substrate.CenteredEPRefinesTwoSlotProtectedUpdate\\n\\n'+'\\n'.join('#print axioms '+d for d in D)+'\\n'\nwith tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='two_slot_centered_ep_axiom_audit_',dir=os.environ['TMPDIR'],delete=False,encoding='utf-8') as f:f.write(S);Q=f.name\nR=subprocess.run([L,'env','lean',Q],check=True,env=E,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nassert R.stderr=='';O=R.stdout;assert 'sorryAx' not in O and all((\"'\"+d+\"'\") in O for d in D)\nB=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',O,re.S);W={'propext','Classical.choice','Quot.sound'}\nfor b in B: assert {x.strip() for x in re.sub(r'\\s+',' ',b).split(',') if x.strip()}<=W\nassert len(B)+O.count('does not depend on any axioms')==len(D)\nassert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items())\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nprint(O,end='');print('TWO_SLOT_CENTERED_EP_TWO_MODULE_FORMAL_OK: two exact modules elaborate in one focused build; forbidden-token and focused axiom audits passed; conditional Rung-0 kernel qualification only; Candidate remains receipt-only')"
+  ],
+  "authority_commit": "3d822161f20a38607d12d7893eccfb534517b84a",
+  "authority_tree": "33f7824e7c768a365530cb85c3c06e3298e6d010",
+  "command_id": "CHECK_TWO_SLOT_CENTERED_EP_TWO_MODULE_FORMAL_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "39bfa825f1f004303e6bca238da27b9b60768b5233ed8ae18d8eb72944840cc7",
+    "role": "producer",
+    "session_id": "20260821T063005Z-codex-retention-builder-v1-4-c93bec83"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 2708,
+    "sha256": "fc854fe417bed9ed00f7968ceb676cec46d8e7d941d562d2e0f1454c0669c4b4"
+  },
+  "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+  "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
+}

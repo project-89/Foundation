@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-24T02:56:04.854059Z",
+  "branch": "codex/decision-recovery-normalized-retraction-20260823",
+  "commit": "5f6f85fe91e10ecfd87e8c011c4be90bdeead931",
+  "content_sha256": "05d32fa5aba2bd30c4b10c4571cd897a23f9a01dbe3cfe403b6330004db7b192",
+  "id": "20260824T025604Z-LM-CORE-RIG-handoff-05d32fa5aba2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "none"
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260824T025013Z-fresh-lm-core-evidence-adjudicator-fc618f27",
+    "status": "complete",
+    "summary": "Independent adjudication completed for the exact discrete normalized residual retraction Rung-0 claim; the sealed Candidate and software PASS Review support the narrow WorkSpec claim ceiling.",
+    "validation": [
+      "Decision e934fcafe77400a4e070652a3910ffa2819e2cb7f1a884615587828600b04002 object-check PASS at complete; no tests, builds, or producers rerun."
+    ]
+  },
+  "schema_version": 1
+}

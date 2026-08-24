@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-24T02:04:17.467114Z",
+  "branch": "codex/review-recovery-normalized-retraction-20260823",
+  "commit": "0c71ce5ad4ced842f4f57eb2c258c34765a64c21",
+  "content_sha256": "1ec44bb573df394d0eb5669f24d592c0cd61362ea95340b6a8ee24f9a7fa40a7",
+  "id": "20260824T020417Z-LM-CORE-RIG-handoff-1ec44bb573df",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260824T020221Z-fresh-lm-core-software-referee-9d9c2c0e",
+    "status": "complete",
+    "summary": "Independent sealed-evidence software PASS published for LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_V1; ready for distinct Decision.",
+    "validation": [
+      "lm-work-object-check PASS stage=decision_pending review=59110849b21bf139775a11b9c88deff68f8b2497fc9cb046d3a394ba27a73292"
+    ]
+  },
+  "schema_version": 1
+}

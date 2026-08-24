@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T07:40:28.680808Z",
+  "branch": "codex/register-ce4b6fe4-8c244831",
+  "commit": "bbc2efc37d6bd03fdfff490dee10e332371ad267",
+  "content_sha256": "68c539277689a1c1bafc1617256fcf5f78af535497d8d70200c9e3a2d97a5c13",
+  "id": "20260820T074028Z-LM-CORE-RIG-handoff-68c539277689",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T074004Z-codex-retention-sensitivity-v12-author-ec92c6c9",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_UNIVERSAL_COHERENCE_GROWTH_SCOPE_001 (lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,85 @@
+{
+  "causal_inputs": [
+    "14e5446dfb27735bffed0f58dbe3f9dd887bfa021d1a01d66e3c43ea9fc6603c",
+    "77a471d61e4c92f4740b5f1c144216dba38f79d8b54b2d423d6d29950bd35c3a",
+    "87e5def237db61df7acf7cf745bde9d9b611cab612b52df8557b4a6f2430c25c"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "scientific-result-publisher-authority-cutover-proposal-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-543f68d23427dfb2fdbd0001e33622d4",
+          "experiments/lm_core/research_manifests/lmw2-543f68d23427dfb2fdbd0001e33622d4.json",
+          "foundationctl",
+          "program/living_mind",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/publisher_authority_cutover_proposal/cutover_plan.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-543f68d23427dfb2fdbd0001e33622d4"
+        ]
+      },
+      "statement": "Rung-0 receipt-only guarded-cutover proposal qualification is complete for exact proposal object 89b130c1e7d38bf0ed5a8228ae128745d4de18a498e4eb3338716713c7a861d9. A distinct integrator may attempt exactly one future guarded compare-and-swap of deterministic sole-parent transition commit a268c408352997cffe3f87e7ac65eb21e8843b87 / tree 2f685107150eaf7d6cd2f18304e828a79598c467 from exact canonical parent 157dbea26da6f2d8d135498d498bc98c1af32928 / tree d86487d40126a90a160bc39844b21f72f3beb691, and only if fresh currentness proves clean canonical state, empty sessions/activity/running operations/occupancy, all fourteen exact preimages and postimages, absent certificate destination, preserved root activation, exact certificate object 4e072712b7a8680ce4d015bd20d1a02493f5e0f7362ef263a7a088be3c9bb777, and exact reconstructed fifteen-path commit/tree. Any mismatch refuses the attempt; no retry, widening, or repair is authorized. This Decision performs no activation CAS, source or certificate installation, or root-activation mutation. It grants no publisher-operational, scientific, empirical, result, experiment, device, metrology, EP, BKT, memory, safety, promotion, Nursery, Living Mind, architecture-rung, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "9f1200feaf54ed74c9d242ce01791ef4ebf65171e5f15de2d2c0105f5499b564",
+    "role": "decision_maker",
+    "session_id": "20260822T063208Z-fresh-lm-core-evidence-adjudicator-89666600"
+  },
+  "display_id": "LMEXP_PUBLISHER_AUTHORITY_ACTIVATION_004",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260822T055650Z-codex-retention-sensitivity-v12-author-75a56de7",
+      "20260822T060607Z-codex-retention-builder-v1-4-21513c63",
+      "20260822T061731Z-fresh-lm-core-software-referee-fe5da9ca"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "888184bd7563fbb76fc37b473f532671c85021fa",
+  "integration_tree": "1cf379ee74dafde18128848a410b5c0bb4cbe110",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-543f68d23427dfb2fdbd0001e33622d4",
+      "experiments/lm_core/research_manifests/lmw2-543f68d23427dfb2fdbd0001e33622d4.json",
+      "foundationctl",
+      "program/living_mind",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/publisher_authority_cutover_proposal/cutover_plan.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-543f68d23427dfb2fdbd0001e33622d4"
+    ]
+  },
+  "object_sha256": "8896abd47b8a288996b436c472cb32d67c8f372c8bd9e705a7a8f87a03d8a173",
+  "object_type": "decision",
+  "prepublication_commit": "1d5336fc1ad212f20525983dc95db50e47680775",
+  "prepublication_tree": "49d5cdfe1ef5a28f1c0a8a2965e5761c79413a81",
+  "report": {
+    "bytes": 8029,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-543f68d23427dfb2fdbd0001e33622d4/PUBLISHER_AUTHORITY_CUTOVER_PROPOSAL_DECISION_2026-08-21.md",
+    "sha256": "9f1200feaf54ed74c9d242ce01791ef4ebf65171e5f15de2d2c0105f5499b564"
+  },
+  "review_sha256s": [
+    "87e5def237db61df7acf7cf745bde9d9b611cab612b52df8557b4a6f2430c25c"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-543f68d23427dfb2fdbd0001e33622d4",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "77a471d61e4c92f4740b5f1c144216dba38f79d8b54b2d423d6d29950bd35c3a"
+}

@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;p=Path('experiments/lm_core/protocols/SKYRMION_NATIVE_SUBSTRATE_V2.md');s=p.read_text();required=['Architecture and device stack','State mapping and honest mathematical bridge','Progressive build program: T0–T4','Experimental protocols','Instrumentation and calibration','Acceptance and falsification gates','Data and receipt schema','Safety and failure containment','BOM and facility tiers','Partner versus home-lab boundary','Theorem-to-measurement traceability','Failure modes and pivots'];assert p.stat().st_size>=24000;assert all(x in s for x in required);assert 'LLG/Thiele' in s and 'not exact Lohe' in s and 'fixed reservoir' in s and 'in-situ learning' in s;print('SKYRMION_NATIVE_SUBSTRATE_V2_DOC_OK')"
+  ],
+  "authority_commit": "ccfe0846a98f79b019955f1f015893a331eaced8",
+  "authority_tree": "2a6e6b4c174c8c721bf3bc45d403581ed6c11990",
+  "command_id": "CHECK_SKYRMION_NATIVE_SUBSTRATE_V2",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "5bc52ec69b67fcdd813e7764472a32d5b6060285d6ff87005f06a9bd215e327e",
+    "role": "producer",
+    "session_id": "20260820T035540Z-codex-retention-builder-v1-4-97bd41ce"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 36,
+    "sha256": "c1f9d676a914e39504d618ab62831fd08f6f9a34ff5ab6e7b4eea8f921859520"
+  },
+  "work_id": "lmw2-e37353fe0c6da83c3bb87e36234ac5af",
+  "work_spec_sha256": "1f16fad7530260d4ec3f708977679b44f5f66f83a5eeada3253881c2f7eea8a9"
+}

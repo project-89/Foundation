@@ -1,0 +1,111 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "1a79127ff1ff63f8d92a3a5551aafbaa79214f32ac517647e63cd74c83d43453",
+    "role": "author",
+    "session_id": "20260821T165316Z-codex-retention-sensitivity-v12-author-3f225611"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "scientific-result-publisher-authority-cutover-v1",
+      "max_rung": 0,
+      "statement": "Receipt-only authority-successor qualification. Bind exact implementation commit a8e2341ad43a6149bf568353f0df360756905301 / tree 745377810e7a7f597b16de3303496a62477c7c49 and its exact fourteen destination postimages, whose compact preimage/postimage/mode/blob inventory SHA-256 is f47ad86732eeec874abdb3751da9ab804f97d4dae596cb07e9359773968f7b62. Consume settled source-qualification Decision 1c97e450a739e5b1df37e0a4e0d8cc9512096fd6539d0db2357cb2a916feecab and preserve root activation program/living_mind/work_activation.json byte-for-byte at SHA-256 ce4f8e06c59ff8a46e03d2609c47e6dadbc064616f16868f4a8bbd3f85a3e912 / 35,530 bytes / object cd539bca7d6e39f9a5882c8b11cc0fe3aaf2c32bbcffb056039405ab496247c4. Reconstruct and test the implementation in a disposable checkout with pinned CPython 3.14.0: the already-frozen 92-test publisher suite and fixed 8-test authority-successor hostile matrix must each pass. The Candidate may add only its immutable focused execution receipt, one stable content-addressed transition envelope, and fourteen exact staged payloads under experiments/lm_core/reconciliation/work_authority_successor_staging/<work_id>. It writes no live authority destination, does not mint a successor certificate, does not activate or perform a canonical compare-and-swap, and does not execute science, instantiate a seed, publish a scientific RunReceipt, or create a result. A fresh independent software Review and a distinct complete Decision remain mandatory before a separately governed integrator may propose the exact atomic fifteen-path transition. This grants only rung-0, credit-false activation-envelope qualification and no scientific, empirical, EP, result, publisher-operational, safety, Nursery, Living Mind, architecture-rung, promotion, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "scientific-result-publisher-authority-cutover",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "1c97e450a739e5b1df37e0a4e0d8cc9512096fd6539d0db2357cb2a916feecab",
+      "work_id": "lmw2-dcf5d363003954f2ae3c890a9fe24feb",
+      "work_spec_sha256": "8898aba4921f6105b67f50d6be60a8975b025bc0ac3f572491128a0d79ccacb8"
+    }
+  ],
+  "display_id": "LMEXP_PUBLISHER_AUTHORITY_CUTOVER_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import hashlib\nimport json\nimport os\nimport pathlib\nimport shutil\nimport stat\nimport subprocess\nimport sys\nimport tempfile\n\n\nPath = pathlib.Path\nROOT = Path.cwd().resolve()\nBASE_COMMIT = \"07148ca2829e84c3c4533c4b873a91f406b60d83\"\nBASE_TREE = \"5b94623183f946c80a2b25180cddce25aa0732f2\"\nIMPLEMENTATION_COMMIT = \"a8e2341ad43a6149bf568353f0df360756905301\"\nIMPLEMENTATION_TREE = \"745377810e7a7f597b16de3303496a62477c7c49\"\nDESTINATION_INVENTORY_SHA256 = (\n    \"f47ad86732eeec874abdb3751da9ab804f97d4dae596cb07e9359773968f7b62\"\n)\nROOT_ACTIVATION_PATH = \"program/living_mind/work_activation.json\"\nROOT_ACTIVATION_SHA256 = (\n    \"ce4f8e06c59ff8a46e03d2609c47e6dadbc064616f16868f4a8bbd3f85a3e912\"\n)\nROOT_ACTIVATION_BYTES = 35530\nROOT_ACTIVATION_OBJECT_SHA256 = (\n    \"cd539bca7d6e39f9a5882c8b11cc0fe3aaf2c32bbcffb056039405ab496247c4\"\n)\nPYTHON_SHA256 = (\n    \"b7e73dc9ef199f3046efd77d870fed331832ece0c3b33192595cdd4a81f8ef86\"\n)\nDISPLAY_ID = \"LMEXP_PUBLISHER_AUTHORITY_CUTOVER_001\"\nCOMMAND_ID = \"STAGE_VERIFY_PUBLISHER_AUTHORITY_SUCCESSOR\"\nCLAIM_ID = \"scientific-result-publisher-authority-cutover-v1\"\nTRANSITION_ID = \"scientific-result-publisher-c2946ec0-v1\"\nQUALIFICATION = {\n    \"candidate_sha256\": \"f31c76d53f5742dc23d426528e72c6b412b1804fe3b6cff3d2ff29fae5b03740\",\n    \"decision_sha256\": \"1c97e450a739e5b1df37e0a4e0d8cc9512096fd6539d0db2357cb2a916feecab\",\n    \"donor_commit\": \"c2946ec063d1c5b648d5a72056d3856a9bfaf788\",\n    \"donor_tree\": \"4125044a66243eaecc1761572410ae9bb840dd90\",\n    \"inventory_sha256\": \"c6f1be1e8aff8a6ffdf042b9de70bd51a540097104a8b404f9c5fef24ae2c98d\",\n    \"review_sha256\": \"0d06fe7c6f052f33f67a88118d541cc48abeb2089ceb9097a295586394c12f68\",\n    \"work_id\": \"lmw2-dcf5d363003954f2ae3c890a9fe24feb\",\n    \"work_spec_sha256\": \"8898aba4921f6105b67f50d6be60a8975b025bc0ac3f572491128a0d79ccacb8\",\n}\nDEPENDENCY = {\n    \"work_id\": QUALIFICATION[\"work_id\"],\n    \"work_spec_sha256\": QUALIFICATION[\"work_spec_sha256\"],\n    \"decision_sha256\": QUALIFICATION[\"decision_sha256\"],\n}\nEXPECTED_DIFF = [\n    (\"M\", \"experiments/lm_core/RESEARCH_RUNTIME.md\"),\n    (\"M\", \"experiments/lm_core/command_center/research_executor.py\"),\n    (\"M\", \"experiments/lm_core/command_center/research_registration.py\"),\n    (\"M\", \"experiments/lm_core/command_center/research_runtime.py\"),\n    (\"A\", \"experiments/lm_core/command_center/scientific_result_publisher.py\"),\n    (\"M\", \"experiments/lm_core/command_center/work_objects.py\"),\n    (\"M\", \"experiments/lm_core/tests/fixtures/work_objects/run_receipt.valid.json\"),\n    (\"M\", \"experiments/lm_core/tests/test_research_executor.py\"),\n    (\"M\", \"experiments/lm_core/tests/test_research_runtime.py\"),\n    (\"A\", \"experiments/lm_core/tests/test_scientific_result_publisher.py\"),\n    (\"A\", \"experiments/lm_core/tests/test_work_authority_successor.py\"),\n    (\"M\", \"experiments/lm_core/tests/test_work_objects.py\"),\n    (\"M\", \"program/living_mind/run_receipt.schema.json\"),\n    (\"A\", \"program/living_mind/work_authority_successor.schema.json\"),\n]\n\n\ndef sha256(raw):\n    return hashlib.sha256(raw).hexdigest()\n\n\ndef stable(value):\n    return (\n        json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + \"\\n\"\n    ).encode()\n\n\ndef object_sha256(value):\n    preimage = dict(value)\n    preimage.pop(\"object_sha256\", None)\n    return sha256(stable(preimage))\n\n\ndef run(arguments, cwd=ROOT, check=True, env=None):\n    result = subprocess.run(\n        arguments,\n        cwd=cwd,\n        stdout=subprocess.PIPE,\n        stderr=subprocess.PIPE,\n        check=False,\n        ",
+        "env=env,\n    )\n    if check and result.returncode:\n        raise RuntimeError(\n            (arguments, result.returncode, result.stdout.decode(errors=\"replace\"),\n             result.stderr.decode(errors=\"replace\"))\n        )\n    return result\n\n\ndef git(*arguments, cwd=ROOT):\n    return run([\"git\", *arguments], cwd=cwd).stdout\n\n\ndef identity(revision, relative):\n    if run(\n        [\"git\", \"cat-file\", \"-e\", f\"{revision}:{relative}\"], check=False\n    ).returncode:\n        return None\n    raw = git(\"show\", f\"{revision}:{relative}\")\n    fields = git(\"ls-tree\", revision, \"--\", relative).decode().strip().split()\n    assert len(fields) >= 3 and fields[1] == \"blob\"\n    return {\n        \"bytes\": len(raw),\n        \"git_blob\": fields[2],\n        \"mode\": fields[0],\n        \"sha256\": sha256(raw),\n    }\n\n\nassert ROOT.is_dir()\nassert sys.version_info[:3] == (3, 14, 0)\nassert sha256(Path(sys.executable).read_bytes()) == PYTHON_SHA256\nassert git(\"status\", \"--porcelain=v1\", \"-z\", \"--untracked-files=all\") == b\"\"\nassert git(\"rev-parse\", BASE_COMMIT).decode().strip() == BASE_COMMIT\nassert git(\"rev-parse\", BASE_COMMIT + \"^{tree}\").decode().strip() == BASE_TREE\nassert git(\"rev-parse\", IMPLEMENTATION_COMMIT).decode().strip() == IMPLEMENTATION_COMMIT\nassert (\n    git(\"rev-parse\", IMPLEMENTATION_COMMIT + \"^{tree}\").decode().strip()\n    == IMPLEMENTATION_TREE\n)\nassert git(\"rev-parse\", IMPLEMENTATION_COMMIT + \"^\").decode().strip() == BASE_COMMIT\nassert run(\n    [\"git\", \"merge-base\", \"--is-ancestor\", BASE_COMMIT, \"HEAD\"], check=False\n).returncode == 0\nassert git(\"diff\", \"--check\", BASE_COMMIT, IMPLEMENTATION_COMMIT) == b\"\"\nobserved_diff = []\nfor line in git(\n    \"diff\", \"--name-status\", \"--no-renames\", BASE_COMMIT, IMPLEMENTATION_COMMIT\n).decode().splitlines():\n    status_code, relative = line.split(\"\\t\", 1)\n    observed_diff.append((status_code, relative))\nassert observed_diff == EXPECTED_DIFF\n\nactivation_raw = (ROOT / ROOT_ACTIVATION_PATH).read_bytes()\nassert len(activation_raw) == ROOT_ACTIVATION_BYTES\nassert sha256(activation_raw) == ROOT_ACTIVATION_SHA256\nactivation = json.loads(activation_raw)\nassert activation[\"object_sha256\"] == ROOT_ACTIVATION_OBJECT_SHA256\nassert object_sha256(activation) == ROOT_ACTIVATION_OBJECT_SHA256\nassert git(\"show\", f\"{BASE_COMMIT}:{ROOT_ACTIVATION_PATH}\") == activation_raw\nassert git(\"show\", f\"{IMPLEMENTATION_COMMIT}:{ROOT_ACTIVATION_PATH}\") == activation_raw\n\nfor object_type, object_digest in (\n    (\"work_spec\", QUALIFICATION[\"work_spec_sha256\"]),\n    (\"candidate\", QUALIFICATION[\"candidate_sha256\"]),\n    (\"review\", QUALIFICATION[\"review_sha256\"]),\n    (\"decision\", QUALIFICATION[\"decision_sha256\"]),\n):\n    object_path = (\n        ROOT\n        / \"program/living_mind/work_objects\"\n        / QUALIFICATION[\"work_id\"]\n        / object_type\n        / f\"{object_digest}.json\"\n    )\n    value = json.loads(object_path.read_bytes())\n    assert value[\"work_id\"] == QUALIFICATION[\"work_id\"]\n    assert value[\"object_sha256\"] == object_digest\n    assert object_sha256(value) == object_digest\n    if object_type == \"decision\":\n        assert value[\"disposition\"] == \"complete\"\n\nmatches = []\nfor work_spec_path in (\n    ROOT / \"program/living_mind/work_objects\"\n).glob(\"lmw2-*/work_spec/*.json\"):\n    value = json.loads(work_spec_path.read_bytes())\n    if value.get(\"display_id\") == DISPLAY_ID:\n        matches.append((work_spec_path, value))\nassert len(matches) == 1\nwork_spec_path, work_spec = matches[0]\nwork_id = work_spec[\"work_id\"]\nwork_spec_sha256 = w",
+        "ork_spec[\"object_sha256\"]\nassert work_spec_path.parts[-3] == work_id\nassert object_sha256(work_spec) == work_spec_sha256\nassert work_spec[\"dependencies\"] == [DEPENDENCY]\nassert work_spec[\"claim_ceiling\"] == [{\n    \"claim_id\": CLAIM_ID,\n    \"max_rung\": 0,\n    \"statement\": work_spec[\"claim_ceiling\"][0][\"statement\"],\n}]\nassert work_spec[\"controls\"][\"required_review_kinds\"] == [\"software\"]\nassert len(work_spec[\"exact_commands\"]) == 1\nassert work_spec[\"exact_commands\"][0][\"command_id\"] == COMMAND_ID\n\ninventory = []\ndestinations = []\npayloads = []\nprefix = (\n    \"experiments/lm_core/reconciliation/work_authority_successor_staging/\"\n    + work_id\n)\nprefix_path = ROOT / prefix\nassert not prefix_path.exists() and not prefix_path.is_symlink()\nfor index, (status_code, relative) in enumerate(EXPECTED_DIFF):\n    preimage = identity(BASE_COMMIT, relative)\n    postimage = identity(IMPLEMENTATION_COMMIT, relative)\n    assert postimage is not None\n    assert identity(\"HEAD\", relative) == preimage\n    inventory.append({\n        \"path\": relative,\n        \"postimage\": postimage,\n        \"preimage\": preimage,\n        \"status\": status_code,\n    })\n    raw = git(\"show\", f\"{IMPLEMENTATION_COMMIT}:{relative}\")\n    assert len(raw) == postimage[\"bytes\"] and sha256(raw) == postimage[\"sha256\"]\n    source_path = f\"{prefix}/payload/{index:02d}.blob\"\n    source = {\"path\": source_path, **postimage}\n    destinations.append({\n        \"path\": relative,\n        \"change\": \"added\" if preimage is None else \"modified\",\n        \"preimage\": preimage,\n        \"postimage\": postimage,\n        \"source\": source,\n    })\n    payloads.append((index, raw, postimage[\"mode\"]))\nassert len(inventory) == 14\ninventory_raw = json.dumps(\n    inventory, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False\n).encode()\nassert len(inventory_raw) == 5334\nassert sha256(inventory_raw) == DESTINATION_INVENTORY_SHA256\n\nenvironment = dict(os.environ)\nenvironment[\"PYTHONDONTWRITEBYTECODE\"] = \"1\"\nenvironment[\"PYTHONNOUSERSITE\"] = \"1\"\nfrozen_modules = [\n    \"experiments.lm_core.tests.test_scientific_result_publisher\",\n    \"experiments.lm_core.tests.test_research_executor\",\n    \"experiments.lm_core.tests.test_research_runtime\",\n    \"experiments.lm_core.tests.test_work_objects\",\n]\nwith tempfile.TemporaryDirectory(prefix=\"publisher-authority-successor-qual-\") as td:\n    checkout = Path(td) / \"checkout\"\n    run([\"git\", \"clone\", \"--shared\", \"--no-checkout\", \"--quiet\", str(ROOT), str(checkout)])\n    run([\"git\", \"checkout\", \"--detach\", \"--quiet\", IMPLEMENTATION_COMMIT], cwd=checkout)\n    assert git(\"rev-parse\", \"HEAD\", cwd=checkout).decode().strip() == IMPLEMENTATION_COMMIT\n    assert git(\"rev-parse\", \"HEAD^{tree}\", cwd=checkout).decode().strip() == IMPLEMENTATION_TREE\n    assert git(\"status\", \"--porcelain=v1\", \"-z\", \"--untracked-files=all\", cwd=checkout) == b\"\"\n    frozen = run(\n        [sys.executable, \"-B\", \"-m\", \"unittest\", *frozen_modules],\n        cwd=checkout,\n        check=False,\n        env=environment,\n    )\n    if frozen.returncode:\n        sys.stdout.buffer.write(frozen.stdout)\n        sys.stderr.buffer.write(frozen.stderr)\n    assert frozen.returncode == 0\n    assert b\"Ran 92 tests\" in frozen.stderr and frozen.stderr.rstrip().endswith(b\"OK\")\n    hostile = run(\n        [\n            sys.executable,\n            \"-B\",\n            \"-m\",\n            \"unittest\",\n            \"experiments.lm_core.tests.test_work_authority_successor\",\n        ],\n        cwd=checkout,\n        check=False,\n        env=environ",
+        "ment,\n    )\n    if hostile.returncode:\n        sys.stdout.buffer.write(hostile.stdout)\n        sys.stderr.buffer.write(hostile.stderr)\n    assert hostile.returncode == 0\n    assert b\"Ran 8 tests\" in hostile.stderr and hostile.stderr.rstrip().endswith(b\"OK\")\n    assert git(\"status\", \"--porcelain=v1\", \"-z\", \"--untracked-files=all\", cwd=checkout) == b\"\"\n\nenvelope = {\n    \"schema_version\": 1,\n    \"object_type\": \"work_authority_transition_envelope\",\n    \"transition_id\": TRANSITION_ID,\n    \"source_qualification\": QUALIFICATION,\n    \"destinations\": destinations,\n    \"credit\": {\n        \"activation_only\": True,\n        \"capability\": False,\n        \"empirical\": False,\n        \"scientific\": False,\n    },\n}\nenvelope[\"object_sha256\"] = object_sha256(envelope)\nstaging_parent = prefix_path.parent\nstaging_parent.mkdir(parents=True, exist_ok=True)\ntemporary_stage = Path(tempfile.mkdtemp(prefix=f\".{work_id}.\", dir=staging_parent))\ntry:\n    payload_root = temporary_stage / \"payload\"\n    payload_root.mkdir()\n    for index, raw, mode in payloads:\n        target = payload_root / f\"{index:02d}.blob\"\n        target.write_bytes(raw)\n        target.chmod(0o755 if mode == \"100755\" else 0o644)\n    (temporary_stage / \"envelope.json\").write_bytes(stable(envelope))\n    os.replace(temporary_stage, prefix_path)\nexcept BaseException:\n    shutil.rmtree(temporary_stage, ignore_errors=True)\n    raise\n\nassert len(list((prefix_path / \"payload\").iterdir())) == 14\nfor row in destinations:\n    current = ROOT / row[\"source\"][\"path\"]\n    raw = current.read_bytes()\n    info = current.lstat()\n    assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and not current.is_symlink()\n    assert len(raw) == row[\"source\"][\"bytes\"]\n    assert sha256(raw) == row[\"source\"][\"sha256\"]\nassert git(\"diff\", \"--name-only\") == b\"\"\nuntracked = git(\"ls-files\", \"--others\", \"--exclude-standard\").decode().splitlines()\nassert untracked == sorted([\n    f\"{prefix}/envelope.json\",\n    *[f\"{prefix}/payload/{index:02d}.blob\" for index in range(14)],\n])\nprint(json.dumps({\n    \"status\": \"PASS\",\n    \"work_id\": work_id,\n    \"work_spec_sha256\": work_spec_sha256,\n    \"implementation_commit\": IMPLEMENTATION_COMMIT,\n    \"implementation_tree\": IMPLEMENTATION_TREE,\n    \"destination_inventory_sha256\": DESTINATION_INVENTORY_SHA256,\n    \"destination_count\": 14,\n    \"envelope_object_sha256\": envelope[\"object_sha256\"],\n    \"frozen_tests\": 92,\n    \"hostile_tests\": 8,\n    \"qualification_decision_sha256\": QUALIFICATION[\"decision_sha256\"],\n    \"root_activation_sha256\": ROOT_ACTIVATION_SHA256,\n    \"root_activation_preserved\": True,\n    \"canonical_destination_writes\": 0,\n    \"certificate_minted\": False,\n    \"activation_performed\": False,\n    \"cas_performed\": False,\n    \"scientific_execution\": False,\n    \"result_created\": False,\n    \"credit\": False,\n}, sort_keys=True))\n"
+      ],
+      "command_id": "STAGE_VERIFY_PUBLISHER_AUTHORITY_SUCCESSOR",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "a38ea1c89e4dd9c9a94dea7df820badc0983b2f515cc79c5c20ab0c92c925893",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "07148ca2829e84c3c4533c4b873a91f406b60d83",
+  "prepublication_tree": "5b94623183f946c80a2b25180cddce25aa0732f2",
+  "question": {
+    "protocol_evidence_id": "PUBLISHER_A8E2341A_14_POSTIMAGES_DECISION_1C97E450_FROZEN_92_PLUS_8_RECEIPT_ONLY",
+    "question_key": "CONTROL:SCIENTIFIC_RESULT_PUBLISHER:AUTHORITY_SUCCESSOR:C2946EC0:V1",
+    "statement": "Can one receipt-only engineering Work, using the packet builder under the explicit sole-grandfather gate, reconstruct and stage the exact fourteen-file authority successor at a8e2341ad43a6149bf568353f0df360756905301, bind the settled publisher-source Decision 1c97e450a739e5b1df37e0a4e0d8cc9512096fd6539d0db2357cb2a916feecab, preserve the immutable root activation, and pass the frozen 92+8 tests while every live install, certificate, activation, CAS, science, seed, result, and capability channel remains closed?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-1a79127ff1ff63f8d92a3a5551aafbaa",
+      "experiments/lm_core/research_manifests/lmw2-1a79127ff1ff63f8d92a3a5551aafbaa.json",
+      "foundationctl",
+      "program/living_mind",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-1a79127ff1ff63f8d92a3a5551aafbaa",
+      "experiments/lm_core/reconciliation/work_authority_successor_staging"
+    ]
+  },
+  "work_id": "lmw2-1a79127ff1ff63f8d92a3a5551aafbaa"
+}

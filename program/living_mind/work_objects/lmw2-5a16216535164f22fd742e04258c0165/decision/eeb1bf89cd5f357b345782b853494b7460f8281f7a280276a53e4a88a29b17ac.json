@@ -1,0 +1,123 @@
+{
+  "causal_inputs": [
+    "9668e0d19aeaeb2ab300b7907e693f2a159cf6e8d24472cddefd41241421f039",
+    "cc7063060b77223b781618c7a25b04105d76393ae460102a5ff34e991b14f08e",
+    "ffde23b62b81d789761e89c65e9955f5209409dbf9f6c6558f8650a5663a2914"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-ep-v4-noncircular-authorization-source-successor-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-5a16216535164f22fd742e04258c0165",
+          "experiments/lm_core/research_manifests/lmw2-5a16216535164f22fd742e04258c0165.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+          "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+          "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+          "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+          "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+          "program/living_mind/work_objects/lmw2-58dd74f4dfc9e50b0dd00170f890c105/decision/e0c63b8f577f656244224c46cc6b9dbacff2bbde8273e204fcd15365dd1c0e82.json",
+          "program/living_mind/work_objects/lmw2-58dd74f4dfc9e50b0dd00170f890c105/work_spec/7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-5a16216535164f22fd742e04258c0165",
+          "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+          "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+          "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+        ]
+      },
+      "statement": "Grant receipt-only custody qualification for the exact reviewed EP V4 runner import-bootstrap postimage together with the four byte-identical authorization-source companions required by the frozen authority loader: README.md, common.py, execution_authorization.schema.json, runner.py, and tests/test_v4_runner.py. The Candidate adds only its focused receipt and changes no source bytes. This grants no envelope, integration authorization, execution, seed use, RNG, lease, output, result, science, capability, architecture claim, or credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "f98dac2e2313b93f120cf684cf4355abcab1542034886608bf0d1c887757acf5",
+    "role": "decision_maker",
+    "session_id": "20260822T110039Z-fresh-lm-core-evidence-adjudicator-238bcdc7"
+  },
+  "display_id": "LMEXP_EP_V4_AUTHORIZATION_SOURCE_CUSTODY_SUCCESSOR_002",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260822T103730Z-codex-retention-sensitivity-v12-author-50b7ddf7",
+      "20260822T104434Z-codex-retention-builder-v1-4-6e906e65",
+      "20260822T104946Z-fresh-lm-core-software-referee-ad531d4b"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "bbe795c52595aa3e3e731f8db57f990cbf165fbe",
+  "integration_tree": "af3c5c261e3523d2470d31c41ccaf52dd2c11c53",
+  "narrowed_scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5a16216535164f22fd742e04258c0165",
+      "experiments/lm_core/research_manifests/lmw2-5a16216535164f22fd742e04258c0165.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+      "program/living_mind/work_objects/lmw2-58dd74f4dfc9e50b0dd00170f890c105/decision/e0c63b8f577f656244224c46cc6b9dbacff2bbde8273e204fcd15365dd1c0e82.json",
+      "program/living_mind/work_objects/lmw2-58dd74f4dfc9e50b0dd00170f890c105/work_spec/7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5a16216535164f22fd742e04258c0165",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+    ]
+  },
+  "object_sha256": "eeb1bf89cd5f357b345782b853494b7460f8281f7a280276a53e4a88a29b17ac",
+  "object_type": "decision",
+  "prepublication_commit": "f4736258959e207b0902b24c32ff39b6cfdc0cb8",
+  "prepublication_tree": "a901867ab05557ba92eae5387679e68ab91d510a",
+  "report": {
+    "bytes": 3323,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5a16216535164f22fd742e04258c0165/EP_V4_AUTHORIZATION_SOURCE_CUSTODY_SUCCESSOR_DECISION_2026-08-22.md",
+    "sha256": "f98dac2e2313b93f120cf684cf4355abcab1542034886608bf0d1c887757acf5"
+  },
+  "review_sha256s": [
+    "ffde23b62b81d789761e89c65e9955f5209409dbf9f6c6558f8650a5663a2914"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-5a16216535164f22fd742e04258c0165",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "9668e0d19aeaeb2ab300b7907e693f2a159cf6e8d24472cddefd41241421f039"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T20:56:19.461026Z",
+  "branch": "codex/nursery-three-source-adjudicate-20260819",
+  "commit": "c6eb4fd33b9027b236434fae007b8d2abfca8702",
+  "content_sha256": "9ba5aea18570e84cbdd9c2be5e598a2c9a735e97e70e8ad71c67de1b1cce3a5e",
+  "id": "20260819T205619Z-LM-CORE-RIG-handoff-9ba5aea18570",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Register and execute separate formal build qualifications against Decisions ec3bffb4, c0f600f4, and 90a89366."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T205202Z-fresh-lm-core-evidence-adjudicator-7424104d",
+    "status": "complete",
+    "summary": "Completed three bounded Nursery Lean source-stage Decisions: online delta learning, addressed-bank interference, and pure transaction lifecycle. Source custody only; no Lean or CI rerun.",
+    "validation": [
+      "All three Decision objects passed lm-work-object-check and project complete/PASS with no blockers at commit c6eb4fd33b9027b236434fae007b8d2abfca8702."
+    ]
+  },
+  "schema_version": 1
+}

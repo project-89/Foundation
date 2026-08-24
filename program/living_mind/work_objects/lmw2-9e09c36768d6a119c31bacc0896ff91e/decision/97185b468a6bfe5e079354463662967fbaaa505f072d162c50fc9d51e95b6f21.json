@@ -1,0 +1,103 @@
+{
+  "causal_inputs": [
+    "d43d565addad1247cf6a655ef942cc9a5129c6c6004063be7e435afffd141e54",
+    "ec536719f7543eba24d5b5c173f87e3ec0c8d3e279da093de68a53ce738544d2",
+    "f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0022-generalized-directed-lohe-structural-correspondence-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/BridgeSU2.lean",
+          "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+          "Foundation/Rung0_Substrate/MotherPrimitive.lean",
+          "ci/lean_cache.py",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0022.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e09c36768d6a119c31bacc0896ff91e",
+          "experiments/lm_core/research_manifests/lmw2-9e09c36768d6a119c31bacc0896ff91e.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-6c497b9c161552b97623687647a0ea18/decision/c8419556b61b20ebd5088b4aca3c31f52aa9baba797550cba9a9192c46ef2e89.json",
+          "program/living_mind/work_objects/lmw2-6c497b9c161552b97623687647a0ea18/work_spec/80f79fa08fbf8d9857ee38c4df8f06e031963d0d49591eeb93492199431d3b3a.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_generalized_directed_lohe_field_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e09c36768d6a119c31bacc0896ff91e"
+        ]
+      },
+      "statement": "At the exact source bytes and pinned Lean toolchain, a state-dependent directed scalar weight and directed real-linear transport define a tangent-projected generalized Lohe field; single-head softmax Q/K attention with O.comp V transport is exactly that coupling after tangent projection; and the field obeys only the stated conditional common-isometry covariance. This grants no exact classical continuous-flow, continuum-limit, trained-transformer, MLP-forcing, empirical, integration, or capability claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lohe-structural-evidence-adjudicator",
+    "context_sha256": "bce23613e99aaf779d48d4d183e05393554353bf73a0feced7cf1018915a2636",
+    "role": "decision_maker",
+    "session_id": "20260819T154721Z-fresh-lohe-structural-evidence-adjudicator-bce23613"
+  },
+  "display_id": "LMFORMAL_GENERALIZED_DIRECTED_LOHE_FIELD_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lohe-structural-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T153654Z-codex-retention-sensitivity-v12-author-f6477789",
+      "20260819T153923Z-codex-retention-builder-v1-4-e867130e",
+      "20260819T160000Z-fresh-lohe-structural-software-referee-29d51c84"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "e5b57062ef5b3acc4fe9d82e790a567e50da21f3",
+  "integration_tree": "a37937d8a9d003a7313e354f06b06e74c07888e3",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/BridgeSU2.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/MotherPrimitive.lean",
+      "ci/lean_cache.py",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0022.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e09c36768d6a119c31bacc0896ff91e",
+      "experiments/lm_core/research_manifests/lmw2-9e09c36768d6a119c31bacc0896ff91e.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-6c497b9c161552b97623687647a0ea18/decision/c8419556b61b20ebd5088b4aca3c31f52aa9baba797550cba9a9192c46ef2e89.json",
+      "program/living_mind/work_objects/lmw2-6c497b9c161552b97623687647a0ea18/work_spec/80f79fa08fbf8d9857ee38c4df8f06e031963d0d49591eeb93492199431d3b3a.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_generalized_directed_lohe_field_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e09c36768d6a119c31bacc0896ff91e"
+    ]
+  },
+  "object_sha256": "97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21",
+  "object_type": "decision",
+  "prepublication_commit": "d5e5c4c1141fe090ffd881667b9f54cf3ce52ded",
+  "prepublication_tree": "3e5bcb37d757c306e341b33d67fc7b96b621fc84",
+  "report": {
+    "bytes": 2028,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e09c36768d6a119c31bacc0896ff91e/GENERALIZED_DIRECTED_LOHE_FIELD_FORMAL_DECISION_2026-08-19.md",
+    "sha256": "bce23613e99aaf779d48d4d183e05393554353bf73a0feced7cf1018915a2636"
+  },
+  "review_sha256s": [
+    "d43d565addad1247cf6a655ef942cc9a5129c6c6004063be7e435afffd141e54"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-9e09c36768d6a119c31bacc0896ff91e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f"
+}

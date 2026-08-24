@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T15:25:52.760495Z",
+  "branch": "codex/lohe-obstruction-source-review-20260819",
+  "commit": "67bcfdb9833ab372f11d4d4236200bcf7dfc7a4f",
+  "content_sha256": "415d214ee42456e2fb79213e231278ec729aff95826d7f3045f16dd885610867",
+  "id": "20260819T152552Z-LM-CORE-RIG-handoff-415d214ee424",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct adjudicator may consume the published PASS; formal checking and module integration remain separate work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T151826Z-fresh-lm-core-software-referee-ba786c33",
+    "status": "complete",
+    "summary": "Completed independent source-custody review of exact Candidate 9eb4c8b9b58cbcaccdd1c9dd3b75cd2eb870be1e62c917f64dbb737748581337; report records PASS at source stage only and preserves the corrected factor-through/no-restoring-bypass boundary.",
+    "validation": [
+      "Exact content and packet scope audited; no sorry/admit/axiom/unsafe/IO; no Lean command rerun."
+    ]
+  },
+  "schema_version": 1
+}

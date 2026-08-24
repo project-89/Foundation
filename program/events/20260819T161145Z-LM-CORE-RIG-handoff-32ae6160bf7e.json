@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T16:11:45.067379Z",
+  "branch": "codex/lohe-retraction-source-decision-20260819",
+  "commit": "e5d75523e6b6df8dd41bfa3a58274dabf800c539",
+  "content_sha256": "32ae6160bf7e9d4193b61f5199f1143ed11ce4f60dfdf268b22f2fe52cf59329",
+  "id": "20260819T161145Z-LM-CORE-RIG-handoff-32ae6160bf7e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Register corrected source staging before formal qualification; independent scratch reports two compile repairs are required."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T160847Z-fresh-lm-core-evidence-adjudicator-e885f668",
+    "status": "complete",
+    "summary": "Completed source-custody adjudication for exact normalized residual retraction Candidate under independent software PASS.",
+    "validation": [
+      "Decision object 9df969ddeb31afa0dda324d279447a69b0cbf004551a81d7f79e730a8c12fcfe validates complete. No Lean/theorem credit granted."
+    ]
+  },
+  "schema_version": 1
+}

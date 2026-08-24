@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-21T15:29:44.677216Z",
+  "branch": "codex/run-9fe24feb-20260821t152804z-94e870b9",
+  "commit": "2861cc5c5251eb81989ffb8920e259b2c347ab83",
+  "content_sha256": "9eae7c1467bc048456f177816bff0de2fb9fff9d1addee58095d6cf30b0cadc0",
+  "id": "20260821T152944Z-LM-CORE-RIG-handoff-9eae7c1467bc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260821T152827Z-codex-retention-builder-v1-4-fcd8bddb",
+    "status": "complete",
+    "summary": "researchctl run 20260821T152804Z-9fe24feb-qualify-scientific-resul-94e870b9: passed",
+    "validation": [
+      "command=QUALIFY_SCIENTIFIC_RESULT_PUBLISHER_SOURCE_EXACT_SCARBOUND_V2"
+    ]
+  },
+  "schema_version": 1
+}

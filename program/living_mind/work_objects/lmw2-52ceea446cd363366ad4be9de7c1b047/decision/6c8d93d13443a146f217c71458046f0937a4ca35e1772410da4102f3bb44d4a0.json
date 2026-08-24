@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626",
+    "69dc3f3ef6f46803e0dc62cead2eae1846e16b0d5b496713f97d57e995e07670",
+    "b4158246c869f412a6ddeac193fe33751fa671dd2b06b8486a4ca41f985dfa0d"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "sequential-addressed-learning-source-promotion-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+          "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-52ceea446cd363366ad4be9de7c1b047",
+          "experiments/lm_core/research_manifests/lmw2-52ceea446cd363366ad4be9de7c1b047.json",
+          "program/living_mind/work_objects/lmw2-b7e15a1d02c221003c437ea1fde10248/decision/1474376b99a2cc01c8f7856f14cdac35798434e59065886d3995ac1159a2392d.json",
+          "program/living_mind/work_objects/lmw2-b7e15a1d02c221003c437ea1fde10248/work_spec/dcbf7cd185f8bdf13ca1e60e3bfaec897441945075150820e23cb7f3b4476f21.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-52ceea446cd363366ad4be9de7c1b047"
+        ]
+      },
+      "statement": "The source SequentialAddressedLearning.lean is promoted byte-for-byte at SHA-256 558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71 and 13478 bytes under completed packet-scope Decision 1474376b99a2cc01c8f7856f14cdac35798434e59065886d3995ac1159a2392d. Its finite deterministic statements assume supplied cues, targets, schedules, gains, and orthogonality. Same-cue writes explicitly need not commute; exact protected correction assumes nonzero innovation; zero innovation saturates; and the inverse-energy gain has no near-zero bound. This grants source custody only: no theorem qualification, Foundation import, registry, integration, cue discovery, causal-outcome credit, empirical continual learning, robustness, noisy or changing-data convergence, replay, consolidation, nonlinear representation learning, capacity, Nursery capability, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "c53869e63181c988dc42e30e65a0ad82fd0cc6782e41fb6daa345a4e18d8e053",
+    "role": "decision_maker",
+    "session_id": "20260820T003356Z-fresh-lm-core-evidence-adjudicator-5202fb58"
+  },
+  "display_id": "LMFORMAL_SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T001907Z-codex-retention-sensitivity-v12-author-3d6a6a58",
+      "20260820T002456Z-codex-retention-builder-v1-4-6584ad88",
+      "20260820T003053Z-fresh-lm-core-software-referee-61848958"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "64b7646b78baaa0e347f7b1055fc829bd12a0d2d",
+  "integration_tree": "fb659b723f0ed4737186ee88f14a14fb8c1f1209",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+      "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-52ceea446cd363366ad4be9de7c1b047",
+      "experiments/lm_core/research_manifests/lmw2-52ceea446cd363366ad4be9de7c1b047.json",
+      "program/living_mind/work_objects/lmw2-b7e15a1d02c221003c437ea1fde10248/decision/1474376b99a2cc01c8f7856f14cdac35798434e59065886d3995ac1159a2392d.json",
+      "program/living_mind/work_objects/lmw2-b7e15a1d02c221003c437ea1fde10248/work_spec/dcbf7cd185f8bdf13ca1e60e3bfaec897441945075150820e23cb7f3b4476f21.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-52ceea446cd363366ad4be9de7c1b047"
+    ]
+  },
+  "object_sha256": "6c8d93d13443a146f217c71458046f0937a4ca35e1772410da4102f3bb44d4a0",
+  "object_type": "decision",
+  "prepublication_commit": "ec0d891d55b7450cdd0dd79a543c623a1bbe6fc5",
+  "prepublication_tree": "c5fc2b3b63e86363dd45d0774fb9a235d1a5ba3c",
+  "report": {
+    "bytes": 1530,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-52ceea446cd363366ad4be9de7c1b047/SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_DECISION_2026-08-20.md",
+    "sha256": "c53869e63181c988dc42e30e65a0ad82fd0cc6782e41fb6daa345a4e18d8e053"
+  },
+  "review_sha256s": [
+    "69dc3f3ef6f46803e0dc62cead2eae1846e16b0d5b496713f97d57e995e07670"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-52ceea446cd363366ad4be9de7c1b047",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626"
+}

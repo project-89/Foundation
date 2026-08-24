@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T04:26:39.242175Z",
+  "branch": "codex/regularized-protected-innovation-formal-review-20260820",
+  "commit": "30a5044aca78fdcb64ce45182335dcac4ab82928",
+  "content_sha256": "54d1d05a8374d0b79e12da5b6296cc1ddbedae57a3a3f317e2e310666b8d5e0d",
+  "id": "20260820T042639Z-LM-CORE-RIG-handoff-54d1d05a8374",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate Review 417ddbdefa9980ab47c022f126f2670359c1d1c591a1bab8c69b446aa637c34b; umbrella integration remains separate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T042403Z-fresh-lm-core-software-referee-5dfdce53",
+    "status": "complete",
+    "summary": "Audited the exact focused formal Candidate and authoritative supervisor receipt; published one PASS software Review without rerunning Lean or CI.",
+    "validation": [
+      "Authoritative receipt 4c22eaa4374ea75fe23c08f4d846412f4effe2ca5994271a0cdbca06e370c8c3 recomputed; 148.912596s, exit 0, stderr empty, COW verified.",
+      "Source SHA-256 34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636 / 9176 and Decision 562f9a6e dependency exact.",
+      "Review 417ddbdefa9980ab47c022f126f2670359c1d1c591a1bab8c69b446aa637c34b object-check PASS and decision_pending.",
+      "No sorry/admit/axiom/unsafe/IO; claim fences intact; no Lean/CI review rerun."
+    ]
+  },
+  "schema_version": 1
+}

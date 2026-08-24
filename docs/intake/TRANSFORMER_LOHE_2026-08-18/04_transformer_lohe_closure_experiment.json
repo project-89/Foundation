@@ -1,0 +1,30 @@
+{
+  "domain_id": "geometric_compression",
+  "hypothesis_ids": [
+    "LMHYP-0025"
+  ],
+  "priority": "P1",
+  "risks": [
+    "Trajectory fit without intervention prediction is insufficient.",
+    "Do not fit the outcome using post-intervention information or promote one architecture into a universal transformer theorem.",
+    "LayerNorm geometry may require a quotient or ellipsoid model; begin with RMSNorm when possible."
+  ],
+  "subdomain_id": "causal_geometry",
+  "success_criteria": [
+    "Capture pre-block state, attention write, MLP write, and post-block state for every tested token and layer.",
+    "Construct tangent velocity directly from frozen Q/K/V/O operators with no fitted outcome information.",
+    "Compare closure residuals against unconstrained linear, static displacement, phase-order, generic neural-ODE, and ablated-Lohe alternatives.",
+    "Pre-register rotate, damp, disconnect, and redirect interventions and require current predictions to transfer across held-out prompts, seeds, layers, architectures, and sizes."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/geometric_compression/transformer_lohe_closure"
+  ],
+  "summary": "Preregister the Rung-4 empirical closure and intervention program. The decisive test is prospective causal prediction of normalized-state changes and damage, not descriptive oscillation or in-sample trajectory fit.",
+  "title": "Transformer-to-Lohe closure and intervention test",
+  "work_kind": "empirical"
+}

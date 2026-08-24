@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation.lean':('537210f6a8846df231521e241041a0ef3b930227f9160c606be055627e9209b8',4768),'generated/registry.yaml':('3818a93bd5fae7d6ee7af184adf9c65961aac2c0422260fa6d069c2ee7899db9',145133),'Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean':('446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4',15798),'Foundation/Rung0_Substrate/OnlineAddressedLearning.lean':('3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70',7534),'Foundation/Rung0_Substrate/AddressedBankInterference.lean':('0d11b240ed926d8079aa365ba7253db5fc93732829f0779dd175ad2ff614cb0e',8935),'Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean':('043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb',10743),'experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb07bc584c7417896c2761f55ab7dae/INTEGRATE_FRONTIER_UMBRELLA_EXACT.operational.json':('02823017cc32856d143866e80ce04d3549a6e67adc0bd28fae0280ab9b31a147',4768)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());b=P('Foundation.lean').read_text();L=['import Foundation.Rung0_Substrate.OnlineAddressedLearning','import Foundation.Rung0_Substrate.AddressedBankInterference','import Foundation.Rung0_Substrate.NurseryTransactionLifecycle'];assert all(b.count(x)==1 for x in L) and [b.index(x) for x in L]==sorted(b.index(x) for x in L);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E);assert H('Foundation.lean')=='537210f6a8846df231521e241041a0ef3b930227f9160c606be055627e9209b8';s=P('generated/registry.yaml').read_text();n=chr(10);D='normalizedResidualUpdate_geometricDefect_le normalizedResidualUpdate_dist_le_of_lipschitz normalizedResidualUpdate_ode_localError_le endpointError_le_inv_depth nonautonomous_residualDepth_terminalDist_tendsto_zero addressedTargetError_after_delta addressedDelta_unit_strictly_contracts addressedDelta_collateral_displacement addressedBank_readout_eq_gram addressedBank_update_readout_delta abs_addressedBankCrosstalk_le identical_unit_cues_full_collision NurseryTxnState.begin_abort_roundtrip NurseryTxnState.tryCommit_stale NurseryTxnState.tryCommit_wrongOwner NurseryTxnState.tryCommit_valid_fields'.split();B=['  - decl: Foundation.Rung0.'+x+n for x in D];assert 'node_count: 368'+n in s and all(s.count(x)==1 for x in B);assert all('    rung: 0'+n+'    kind: proven'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] and '    sorry: false'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] for x in B);q=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in q.splitlines()}=={'generated/registry.yaml'};print('FRONTIER_UMBRELLA_CORRECTION_OK: pinned Foundation build; GenViews; 16 nodes; 368 total; Foundation.lean unchanged; failed predecessor credit false')"
+  ],
+  "authority_commit": "abe9c9006de9a80fdfca097e3d63a5635e3854e4",
+  "authority_tree": "242652abdf7c8f5fca6347f4c7cd817f3474df22",
+  "command_id": "INTEGRATE_FRONTIER_UMBRELLA_CORRECTED",
+  "command_outcome": "timeout",
+  "cwd": ".",
+  "exit_code": 124,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "1157ab8b570ca67090109f3d034316d2cc4ad74b0ac170c945f9e6a79d399adb",
+    "role": "producer",
+    "session_id": "20260819T220222Z-codex-retention-builder-v1-4-7407fdb2"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 1395,
+    "sha256": "a627855d1403feb1ecd81748264ecafd04a5cbb2bb6b6c0cd28dce466bfa6ab7"
+  },
+  "stdout": {
+    "bytes": 157433,
+    "sha256": "5f343c689908a5f2c42f1144e5c549b29f1ec3c8eb39cb194a0745fb20edcd66"
+  },
+  "work_id": "lmw2-0b890d56ca1bb3934a0d65ec963f8c31",
+  "work_spec_sha256": "d0d4b725c348c195ec40e3d65aa1106df59e3227e763fe3f8f89fbaa2034f8de"
+}

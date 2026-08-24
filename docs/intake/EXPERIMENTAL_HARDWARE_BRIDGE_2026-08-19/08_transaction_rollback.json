@@ -1,0 +1,26 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0010", "LMHYP-0013"],
+  "priority": "P0",
+  "risks": [
+    "Logical rollback does not imply physical state restoration when writes are irreversible, hysteretic, or dissipative.",
+    "A successful software receipt cannot certify an unmeasured device state."
+  ],
+  "subdomain_id": "nursery_architecture",
+  "success_criteria": [
+    "Define prepare, observe, validate, commit, abort, restore, and verify phases with immutable timestamps and device-state receipts.",
+    "Inject faults at every phase and demonstrate either bounded restoration to the declared equivalence class or explicit quarantine.",
+    "Account for rollback latency, residual state error, lost work, and energy, and forbid silent retry after an indeterminate commit."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/transaction_rollback"
+  ],
+  "summary": "Refine the Nursery transaction lifecycle for fallible physical writes, distinguishing logical abort from measured restoration and requiring quarantine when rollback closure cannot be established.",
+  "title": "Hardware transaction and rollback refinement",
+  "work_kind": "engineering"
+}

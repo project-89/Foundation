@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "bec40e883785b115f52ad416b617e4a8cdca674ce47f0c436df3b618fa819234",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "7512fee4795eed23f2b0e855b21591b2b81f1dd42807864a013e576e0aab7d9b",
+      "hypothesis_id": "LMHYP-0001"
+    },
+    {
+      "definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004"
+    },
+    {
+      "definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "hypothesis_id": "LMHYP-0007"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-bec40e883785b115f52a",
+  "risks": [
+    "A one-step fit does not establish the update law under repeated writes or distribution shift.",
+    "Commanded control is not delivered control; actuator dynamics, latency, clipping, and hysteresis must remain in the error term."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "agency",
+  "submitted_at": "2026-08-20T03:17:41.507271Z",
+  "submitted_by": {
+    "actor": "hardware-bridge-intake",
+    "commit": "8b46993fec925e832cddf303dacf4e641c8bac42",
+    "provider": "human",
+    "tree": "f1396fb7344df709ebb9e957ce5115434f8633e9"
+  },
+  "success_criteria": [
+    "Bound one-step and accumulated update error across held-out amplitudes, timings, directions, and repeated-write sequences.",
+    "Freeze the map from control packets to delivered physical writes and the corresponding formal update approximation.",
+    "Show that ablated or permuted controls fail the preregistered directional predictions."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/control_update"
+  ],
+  "summary": "Estimate whether delivered hardware control and write operations approximate the declared formal update map, with actuator error, finite step size, latency, and cumulative drift measured explicitly.",
+  "title": "Hardware control-to-write update approximation",
+  "work_kind": "empirical"
+}

@@ -1,0 +1,87 @@
+{
+  "causal_inputs": [
+    "95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e",
+    "bb9282d795bb3ca5328cc34a4e53dc968968e2c4a199db1eacea42e960aab34e",
+    "ebf8a31d3621213688c2fdd6177f088aa57a1d2a460c08c59daa4bbccb37caa6"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "transformer-lohe-formal-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0022.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-abf8e357714c12755e28f775840b85fc",
+          "experiments/lm_core/research_manifests/lmw2-abf8e357714c12755e28f775840b85fc.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-abf8e357714c12755e28f775840b85fc",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope contains exactly the five preregistered transformer-Lohe formal source paths. This grants no theorem, experiment, integration, publication, capability, empirical, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "0f47527437c63292d12dbde350d1f9fa24f9819a62f5be70bbc65d48f8a9eb40",
+    "role": "decision_maker",
+    "session_id": "20260819T150452Z-fresh-lm-core-evidence-adjudicator-9923da92"
+  },
+  "display_id": "LMFORMAL_LOHE_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T145508Z-codex-retention-sensitivity-v12-author-8f80b9c6",
+      "20260819T145715Z-codex-retention-builder-v1-4-3e607da3",
+      "20260819T150216Z-fresh-lm-core-software-referee-2fbe6ac7"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "69cbe0d940c293ef1cddf51738ee4f9e407ed96a",
+  "integration_tree": "1636208cdc00cff69b15c48f31d7da9dbb8091f3",
+  "narrowed_scope": {
+    "read_paths": [
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0022.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-abf8e357714c12755e28f775840b85fc",
+      "experiments/lm_core/research_manifests/lmw2-abf8e357714c12755e28f775840b85fc.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-abf8e357714c12755e28f775840b85fc",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0",
+  "object_type": "decision",
+  "prepublication_commit": "29ed935d88757e47a336af15b10f0e03bc034e13",
+  "prepublication_tree": "28263c12055ccb6bb0f188d2baaa1968fed4ba40",
+  "report": {
+    "bytes": 1041,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-abf8e357714c12755e28f775840b85fc/TRANSFORMER_LOHE_FORMAL_SCOPE_DECISION_2026-08-19.md",
+    "sha256": "0f47527437c63292d12dbde350d1f9fa24f9819a62f5be70bbc65d48f8a9eb40"
+  },
+  "review_sha256s": [
+    "ebf8a31d3621213688c2fdd6177f088aa57a1d2a460c08c59daa4bbccb37caa6"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-abf8e357714c12755e28f775840b85fc",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e"
+}

@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "58d18871056c8664fd2b2108147af586a9d1e291406ccf3c1c3dceb1108598ff",
+    "8825242d3ac268f74c21d01fe2173936910ac488c16032f599ceb7e274c2569b",
+    "8d482cf2ddbd635fd2b359cd0c1463d07d2b44fd34e71afbf1ee1d1f9f382e24"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "r28-downstream-lean-sources-sealed-promotion",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+          "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0025.json",
+          "experiments/lm_core/hypotheses/LMHYP-0027.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-12b92c469033e6bea70e45bc63ffacc3",
+          "experiments/lm_core/research_manifests/lmw2-12b92c469033e6bea70e45bc63ffacc3.json",
+          "program/living_mind/work_objects/lmw2-d32c94515e401222ee5097d01d5b6f77/decision/37febb517f9c831b14c355574b1c7c925ed10390f0a4a5f51b78fd21b1fa8479.json",
+          "program/living_mind/work_objects/lmw2-d32c94515e401222ee5097d01d5b6f77/work_spec/f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean",
+          "Foundation/Rung0_Substrate/SelectionFlowCommutation.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-12b92c469033e6bea70e45bc63ffacc3"
+        ]
+      },
+      "statement": "After root source Decision 37febb517f9c831b14c355574b1c7c925ed10390f0a4a5f51b78fd21b1fa8479, promote exactly two conditional downstream Rung-0 sources byte-for-byte: SelectionFlowCommutation SHA-256 f12876de5ddc38e8f38dc68fd60b6ec971f1ba3a5306eacbde386a528f10269d / 4822 bytes and CandidateIndependentBypassObstruction SHA-256 85ea4a713a6a62adfd6ef65f72c82af4e16fa9e1505e4ceca634bbf09d9f7cec / 3601 bytes. External R28 evidence remains input-only. This grants no empirical theorem credit, R27 rescue, R28 authorization, threshold or replacement-law choice, universal bypass claim, integration, registry, Nursery capability, or architecture-rung credit. Candidate-pair preservation, independent score margins, channel-error margin, positive common bypass, and strict-winner hypotheses remain explicit. No threshold may be selected from R27 or R28."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "1502886e5e0005d2c644a80ad724bca3172aeb49a8ce43a4cb40e9dc7da32801",
+    "role": "decision_maker",
+    "session_id": "20260820T054830Z-fresh-lm-core-evidence-adjudicator-8e1a3e8c"
+  },
+  "display_id": "LMFORMAL_R28_DOWNSTREAM_SOURCES_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T053648Z-codex-retention-sensitivity-v12-author-94a72091",
+      "20260820T054145Z-codex-retention-builder-v1-4-63fa9344",
+      "20260820T054329Z-fresh-lm-core-software-referee-5bff2b76"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "e0b156f0da4762e712f602a38af433ee23f11c32",
+  "integration_tree": "00ed7a37594415621ab3a415b2f66813a57453c3",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+      "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0025.json",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-12b92c469033e6bea70e45bc63ffacc3",
+      "experiments/lm_core/research_manifests/lmw2-12b92c469033e6bea70e45bc63ffacc3.json",
+      "program/living_mind/work_objects/lmw2-d32c94515e401222ee5097d01d5b6f77/decision/37febb517f9c831b14c355574b1c7c925ed10390f0a4a5f51b78fd21b1fa8479.json",
+      "program/living_mind/work_objects/lmw2-d32c94515e401222ee5097d01d5b6f77/work_spec/f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean",
+      "Foundation/Rung0_Substrate/SelectionFlowCommutation.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-12b92c469033e6bea70e45bc63ffacc3"
+    ]
+  },
+  "object_sha256": "59210e7ef9b6f0a07ad38ca0c3d6912f154b7d03d4e67a58d3dd966a13ace941",
+  "object_type": "decision",
+  "prepublication_commit": "0f3e0daf595ae7def34945951fba49c6e2aeb7ad",
+  "prepublication_tree": "ff8dcd50cea1aeaf2ae66a5dc81b77b4faed31e4",
+  "report": {
+    "bytes": 2926,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-12b92c469033e6bea70e45bc63ffacc3/R28_DOWNSTREAM_SOURCES_DECISION_2026-08-20.md",
+    "sha256": "1502886e5e0005d2c644a80ad724bca3172aeb49a8ce43a4cb40e9dc7da32801"
+  },
+  "review_sha256s": [
+    "58d18871056c8664fd2b2108147af586a9d1e291406ccf3c1c3dceb1108598ff"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-12b92c469033e6bea70e45bc63ffacc3",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8d482cf2ddbd635fd2b359cd0c1463d07d2b44fd34e71afbf1ee1d1f9f382e24"
+}

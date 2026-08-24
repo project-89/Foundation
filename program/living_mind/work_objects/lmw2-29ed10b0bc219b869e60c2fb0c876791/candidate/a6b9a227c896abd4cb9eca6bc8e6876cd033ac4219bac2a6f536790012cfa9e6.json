@@ -1,0 +1,132 @@
+{
+  "candidate_commit": "c474f0593de4f287cc46fba170dc60089ac148e3",
+  "candidate_tree": "2d21822a0e9dc0c12390ccf9f82201b0b2a9b47d",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+    "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+    "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+    "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+    "docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md",
+    "experiments/lm_core/critical_memory_bkt/check_prereg.py",
+    "experiments/lm_core/critical_memory_bkt/joint_prereg.json",
+    "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-29ed10b0bc219b869e60c2fb0c876791/PROMOTE_POWERLAW_BKT_SOURCE_PREREG_HERMETIC_SUCCESSOR.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "cf0631184049120eb8558efea6bb9fad27924770",
+    "candidate_parent_tree": "964a308c73dfef6b99361e309e2b856622ce2c66",
+    "is_clean": true,
+    "main_commit": "cf0631184049120eb8558efea6bb9fad27924770",
+    "main_tree": "964a308c73dfef6b99361e309e2b856622ce2c66",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 15551,
+      "change": "added",
+      "git_blob": "51c2fc118126411a2fd50eef3114e72f2ce04067",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+      "sha256": "fc781b2943bb1f69a1acf82137cf4a94075d040345f6533765e87fd2242672f7"
+    },
+    {
+      "bytes": 8919,
+      "change": "added",
+      "git_blob": "1b29e75bda486473e61c793fb15f3764d87539dd",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+      "sha256": "64af6adad0e186a8e23cea2b1f7e489a9a99c0a228031a757ca995692790cb9d"
+    },
+    {
+      "bytes": 5050,
+      "change": "added",
+      "git_blob": "1bd68a0e781de62e0c7d72a41cacc7b8da69eeaf",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+      "sha256": "3bdebaeb17ef8bd354227835d10bdfffa66e021ccfc850888a86d2a045da2dcc"
+    },
+    {
+      "bytes": 14370,
+      "change": "added",
+      "git_blob": "03c63d96498d8ade8f5e68a8e99df33daecc89e9",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+      "sha256": "f15bd48fd486d03645bdb21a5d2d63288a5f8e2fbf15a7def2b972695d597f23"
+    },
+    {
+      "bytes": 28667,
+      "change": "added",
+      "git_blob": "fe31f6ce7fdc3960b3e0e417fdb2e9c9daaa960a",
+      "mode": "100644",
+      "path": "docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md",
+      "sha256": "4836939079e4d995c603e3362126ad8bb93ce1aca714a37aaa94e6dc10281782"
+    },
+    {
+      "bytes": 75864,
+      "change": "added",
+      "git_blob": "35f557614efe38135696dacbf514ca6bd85a473c",
+      "mode": "100644",
+      "path": "experiments/lm_core/critical_memory_bkt/check_prereg.py",
+      "sha256": "74f910f279059636d34ca615de9716c521d82b94929eb82660fd39e53a16c8ed"
+    },
+    {
+      "bytes": 38976,
+      "change": "added",
+      "git_blob": "3abd4a5cac472cca7018ae3927e17d3617fa74a8",
+      "mode": "100644",
+      "path": "experiments/lm_core/critical_memory_bkt/joint_prereg.json",
+      "sha256": "73fd57c016c7d5cabc1f78e9b785b6baf0851e97e9d30fe6b9e0a8eb3710a23d"
+    },
+    {
+      "bytes": 3479,
+      "change": "added",
+      "git_blob": "90ce5c52229db5e43a93c6e5a2856ab556d85b07",
+      "mode": "100644",
+      "path": "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json",
+      "sha256": "edd271775c73274259ea10f5b6bc08dad22a00966f24aaf9e46ec6dd53050723"
+    },
+    {
+      "bytes": 9275,
+      "change": "added",
+      "git_blob": "144103b72e069922972e99838298245630c25996",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-29ed10b0bc219b869e60c2fb0c876791/PROMOTE_POWERLAW_BKT_SOURCE_PREREG_HERMETIC_SUCCESSOR.operational.json",
+      "sha256": "df44d70bb572355ecf1ec69e272493fc3c375ea9782e4456f1cd2a57be7fab41"
+    }
+  ],
+  "display_id": "LMFORMAL_POWERLAW_BKT_SOURCE_PREREG_BUNDLE_002",
+  "focused_receipts": [
+    {
+      "argv_sha256": "d55e69e85db23516274a892be2c71a387bfb365089f2dc840e2516031d797844",
+      "command_id": "PROMOTE_POWERLAW_BKT_SOURCE_PREREG_HERMETIC_SUCCESSOR",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 9275,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-29ed10b0bc219b869e60c2fb0c876791/PROMOTE_POWERLAW_BKT_SOURCE_PREREG_HERMETIC_SUCCESSOR.operational.json",
+      "receipt_sha256": "df44d70bb572355ecf1ec69e272493fc3c375ea9782e4456f1cd2a57be7fab41",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 739,
+      "stdout_sha256": "405ddb0e2d54863a9be4139f5a9bce21d8107e4045aa8658230e716ec0229a76"
+    }
+  ],
+  "object_sha256": "a6b9a227c896abd4cb9eca6bc8e6876cd033ac4219bac2a6f536790012cfa9e6",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937"
+  ],
+  "prepublication_commit": "c474f0593de4f287cc46fba170dc60089ac148e3",
+  "prepublication_tree": "2d21822a0e9dc0c12390ccf9f82201b0b2a9b47d",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "f345e2bb02f073b65d910198b6bb329c9413792e725ac70d71ff5a39c91eb18d",
+    "role": "producer",
+    "session_id": "20260821T085237Z-codex-retention-builder-v1-4-b1552455"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-29ed10b0bc219b869e60c2fb0c876791",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937"
+}

@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SEALED_SOURCE_SUBSTITUTION",
+      "description": "Bind the exact frozen payload, source path, 13478-byte length, SHA-256 558c1027..., Candidate inventory, and source-only diff.",
+      "evidence_sha256": "ccf2a45be4e400a5d14ba5ee936bc1dda18a818fb558a043d43776c636eaf2a1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_SEMANTIC_DRIFT",
+      "description": "Audit the pairwise, finite-schedule, protected-correction, hostile-control, and scratch NodeMeta surfaces for proof escapes or unstated hypotheses.",
+      "evidence_sha256": "ccf2a45be4e400a5d14ba5ee936bc1dda18a818fb558a043d43776c636eaf2a1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SMALL_INNOVATION_OR_SATURATION_ERASURE",
+      "description": "Keep the potentially unbounded correction gain and zero-innovation protected-cue failure mode explicit and outside any robustness claim.",
+      "evidence_sha256": "ccf2a45be4e400a5d14ba5ee936bc1dda18a818fb558a043d43776c636eaf2a1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTINUAL_LEARNING_CAPACITY_OR_NURSERY_EXPANSION",
+      "description": "Keep cue discovery, causal credit, empirical continual learning, noisy or changing-data convergence, replay, consolidation, capacity, and Nursery capability outside the grant.",
+      "evidence_sha256": "ccf2a45be4e400a5d14ba5ee936bc1dda18a818fb558a043d43776c636eaf2a1",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T002456Z-codex-retention-builder-v1-4-6584ad88"
+  },
+  "object_sha256": "69dc3f3ef6f46803e0dc62cead2eae1846e16b0d5b496713f97d57e995e07670",
+  "object_type": "review",
+  "prepublication_commit": "189b415cc2347e11330fbffce61118fc94cf2c1b",
+  "prepublication_tree": "890bc7a10e6602e2ca9419d764790beff82d25ef",
+  "punches": [],
+  "report": {
+    "bytes": 3607,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-52ceea446cd363366ad4be9de7c1b047/SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "ccf2a45be4e400a5d14ba5ee936bc1dda18a818fb558a043d43776c636eaf2a1"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ccf2a45be4e400a5d14ba5ee936bc1dda18a818fb558a043d43776c636eaf2a1",
+    "role": "software_reviewer",
+    "session_id": "20260820T003053Z-fresh-lm-core-software-referee-61848958"
+  },
+  "schema_version": 2,
+  "target_sha256": "b4158246c869f412a6ddeac193fe33751fa671dd2b06b8486a4ca41f985dfa0d",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-52ceea446cd363366ad4be9de7c1b047",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626"
+}

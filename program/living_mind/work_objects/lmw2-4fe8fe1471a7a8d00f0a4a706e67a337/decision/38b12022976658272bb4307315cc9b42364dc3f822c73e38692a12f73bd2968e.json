@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "46a72fbab8a72131b948118b52bb523251f7771e2e6c9629712011fa7c3d029a",
+    "98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f",
+    "db7e085cc0e9047b71c8a1f466ab83cbf1267ccfbf3d28582ba0f0f5e89ed531"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "protected-innovation-source-promotion-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337",
+          "experiments/lm_core/research_manifests/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337.json",
+          "program/living_mind/work_objects/lmw2-40c50fe6494ad8aa1fb1af6228659851/decision/0acd1d9bca48f274c1f017bf1329ca42be88477375b1298dfb15c8082d691c1b.json",
+          "program/living_mind/work_objects/lmw2-40c50fe6494ad8aa1fb1af6228659851/work_spec/11298fd9ee2f5884bf9eb3406376e7d6857abea9d71873a9095c7f460ec9ba92.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337"
+        ]
+      },
+      "statement": "The compile-green artifact ProtectedInnovationUpdate.lean is promoted byte-for-byte at SHA-256 458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c and 5849 bytes under completed scope Decision 0acd1d9bca48f274c1f017bf1329ca42be88477375b1298dfb15c8082d691c1b. This source-stage claim grants no theorem review, Foundation import, registry, integration, empirical continual-learning, runtime refinement, or Nursery capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "f6b2413d90a2a6712978161c2aa8c13a5b36404b85c264b8549009e168ae529d",
+    "role": "decision_maker",
+    "session_id": "20260819T233812Z-fresh-lm-core-evidence-adjudicator-98be13d0"
+  },
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_SOURCE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T233103Z-codex-retention-sensitivity-v12-author-184470e2",
+      "20260819T233322Z-codex-retention-builder-v1-4-c1e798cb",
+      "20260819T233505Z-fresh-lm-core-software-referee-2126d77a"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "2732c6cbdfe1c16438d43d4a98faf5af6da73241",
+  "integration_tree": "6ebc2bdf89494ab4dd44792409bbec709828d540",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337",
+      "experiments/lm_core/research_manifests/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337.json",
+      "program/living_mind/work_objects/lmw2-40c50fe6494ad8aa1fb1af6228659851/decision/0acd1d9bca48f274c1f017bf1329ca42be88477375b1298dfb15c8082d691c1b.json",
+      "program/living_mind/work_objects/lmw2-40c50fe6494ad8aa1fb1af6228659851/work_spec/11298fd9ee2f5884bf9eb3406376e7d6857abea9d71873a9095c7f460ec9ba92.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337"
+    ]
+  },
+  "object_sha256": "38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e",
+  "object_type": "decision",
+  "prepublication_commit": "d469f17fac408cc7cef488d1e7de69af1dfe57f2",
+  "prepublication_tree": "f4c34ef1e99a7d8d7df18f23f22405f55a39dde7",
+  "report": {
+    "bytes": 2072,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/PROTECTED_INNOVATION_SOURCE_DECISION_2026-08-19.md",
+    "sha256": "f6b2413d90a2a6712978161c2aa8c13a5b36404b85c264b8549009e168ae529d"
+  },
+  "review_sha256s": [
+    "db7e085cc0e9047b71c8a1f466ab83cbf1267ccfbf3d28582ba0f0f5e89ed531"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-4fe8fe1471a7a8d00f0a4a706e67a337",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f"
+}

@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "853eff8b5516431d576ef2f1161a08eac67ee079432bbf97eb98e7498e0b66f6",
+    "867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d",
+    "f089f8a3d976ec93a98c5cd817c630fb2f67e810f549c18890b5188f1c17cf66"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0023-normalized-residual-retraction-geometric-defect-source-extension-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+          "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0023.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2",
+          "experiments/lm_core/research_manifests/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2.json",
+          "program/living_mind/work_objects/lmw2-bb0f7f6f87f219a469f3e2f24b063b91/decision/d473ed1479a169db8f34c36923002df870d47909aaa6d1435e543228ef5808b5.json",
+          "program/living_mind/work_objects/lmw2-bb0f7f6f87f219a469f3e2f24b063b91/work_spec/25df69fc9e9252c2b9c2012fc5c9908b6e2d23150e68ae4e7183587cb3f9cb9e.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2"
+        ]
+      },
+      "statement": "The settled 5784-byte corrected source is replaced at its single path by an exact insertion-only 9226-byte geometric-defect extension with SHA-256 368b8dc669b46810c1c39fc4f5f122070b02c08bfe973118da39535791c9ff3c; this is source custody only, not theorem PASS, ODE local truncation, exact continuous flow, LayerNorm, trained-model identification, integration, or scientific promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "77be0812176ac64682a328a061e66979f189f3b1596de8f7ad829b7eb03ab874",
+    "role": "decision_maker",
+    "session_id": "20260819T164659Z-fresh-lm-core-evidence-adjudicator-36d8ddf5"
+  },
+  "display_id": "LMFORMAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T163600Z-codex-retention-sensitivity-v12-author-cc6d7f3a",
+      "20260819T163802Z-codex-retention-builder-v1-4-0853d1b4",
+      "20260819T164222Z-fresh-lm-core-software-referee-b80b1f3b"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "0072a10cdbac11bbd052e2d90a92c1e6922e6e96",
+  "integration_tree": "e0b1c49a7b61bf1da7c44ff3ca3f7010ba5d1ba1",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0023.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2",
+      "experiments/lm_core/research_manifests/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2.json",
+      "program/living_mind/work_objects/lmw2-bb0f7f6f87f219a469f3e2f24b063b91/decision/d473ed1479a169db8f34c36923002df870d47909aaa6d1435e543228ef5808b5.json",
+      "program/living_mind/work_objects/lmw2-bb0f7f6f87f219a469f3e2f24b063b91/work_spec/25df69fc9e9252c2b9c2012fc5c9908b6e2d23150e68ae4e7183587cb3f9cb9e.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2"
+    ]
+  },
+  "object_sha256": "d3f0a5d97a9e22ccfce927bfd9a185444389c38a0a4559efab4f530481fd1d63",
+  "object_type": "decision",
+  "prepublication_commit": "9c50e406a63184722a2033fe1b940d12c89986b7",
+  "prepublication_tree": "06dcb0e3c1f23ec6b2f4eba1f2334412294b8dd9",
+  "report": {
+    "bytes": 991,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/NORMALIZED_RESIDUAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE_DECISION_2026-08-19.md",
+    "sha256": "77be0812176ac64682a328a061e66979f189f3b1596de8f7ad829b7eb03ab874"
+  },
+  "review_sha256s": [
+    "f089f8a3d976ec93a98c5cd817c630fb2f67e810f549c18890b5188f1c17cf66"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-6c53b6490165a6a1fc6185a0cfeb04d2",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d"
+}

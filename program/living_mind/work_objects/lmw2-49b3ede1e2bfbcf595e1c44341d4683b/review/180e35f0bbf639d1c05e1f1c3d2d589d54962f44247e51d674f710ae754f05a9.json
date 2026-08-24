@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_OR_DIFF_SUBSTITUTION",
+      "description": "Bind the exact Candidate commit/tree and require the three-path inventory with only the two umbrella imports, generated registry, and focused receipt.",
+      "evidence_sha256": "78b008428061bec2b33de90b43241af98470992c47eaa955b64537dc01cc0c56",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_OR_DEPENDENCY_SUBSTITUTION",
+      "description": "Require both exact source byte seals and the completed focused-formal dependency Decision binding.",
+      "evidence_sha256": "78b008428061bec2b33de90b43241af98470992c47eaa955b64537dc01cc0c56",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_OUTPUT_SUBSTITUTION",
+      "description": "Recompute the authoritative execution receipt, stdout, stderr, focused receipt, duration, outcome, and lifecycle custody identities.",
+      "evidence_sha256": "78b008428061bec2b33de90b43241af98470992c47eaa955b64537dc01cc0c56",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_TOOLCHAIN_OR_TARGET_DRIFT",
+      "description": "Require verified copy-on-write cache custody, pinned Mathlib, the full Foundation target, and the exact GenViews invocation without granting broader CI credit.",
+      "evidence_sha256": "78b008428061bec2b33de90b43241af98470992c47eaa955b64537dc01cc0c56",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REGISTRY_OR_METADATA_LAUNDERING",
+      "description": "Require the exact 394-to-403 delta and nine unique generated rows, each Rung 0, proven, sorry-free, and confined to the allowlisted axiom basis.",
+      "evidence_sha256": "78b008428061bec2b33de90b43241af98470992c47eaa955b64537dc01cc0c56",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INTEGRATION_TO_UNIVERSAL_CAPABILITY_PROMOTION",
+      "description": "Limit credit to umbrella visibility and full-build compatibility; reject unconditional ascent, universal physics, thermodynamics, multi-band PAS, NPD dynamics, empirical, Nursery, Living Mind, or architecture capability claims.",
+      "evidence_sha256": "78b008428061bec2b33de90b43241af98470992c47eaa955b64537dc01cc0c56",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_UNIVERSAL_COHERENCE_UMBRELLA_INTEGRATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T093302Z-codex-retention-builder-v1-4-7d5a5699"
+  },
+  "object_sha256": "180e35f0bbf639d1c05e1f1c3d2d589d54962f44247e51d674f710ae754f05a9",
+  "object_type": "review",
+  "prepublication_commit": "70b1f356e0d644bf50c884ad75f08c6af5656e9d",
+  "prepublication_tree": "670ec1b66fc21ee80fec2889f01e3642adc7393e",
+  "punches": [],
+  "report": {
+    "bytes": 7616,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-49b3ede1e2bfbcf595e1c44341d4683b/UNIVERSAL_COHERENCE_UMBRELLA_INTEGRATION_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "78b008428061bec2b33de90b43241af98470992c47eaa955b64537dc01cc0c56"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "78b008428061bec2b33de90b43241af98470992c47eaa955b64537dc01cc0c56",
+    "role": "software_reviewer",
+    "session_id": "20260820T093923Z-fresh-lm-core-software-referee-221cb104"
+  },
+  "schema_version": 2,
+  "target_sha256": "55f8fcf1dd77f6e35c56a3d0eeaddcd67cf9778cd001cf60df598532524f22d1",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-49b3ede1e2bfbcf595e1c44341d4683b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "83e4bf623f33f010c350a0b222addb7de9557e79b37e5d9a389d069c237c2d8b"
+}

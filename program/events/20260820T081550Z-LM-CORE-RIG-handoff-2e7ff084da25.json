@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T08:15:50.913084Z",
+  "branch": "codex/register-cd1387d0-c711efee",
+  "commit": "baab3b0aa1530b9cb7c1f50d68f357f816f67426",
+  "content_sha256": "2e7ff084da25fcdb57909bd9c0de2acea317c9bc956837fa3ada63c219d68fa8",
+  "id": "20260820T081550Z-LM-CORE-RIG-handoff-2e7ff084da25",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "researchctl plan --work lmw2-86b941da4d95a89b66e3b747cd1387d0"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T081525Z-codex-retention-sensitivity-v12-author-b386af57",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_UNIVERSAL_COHERENCE_SOURCE_BUNDLE_001 (lmw2-86b941da4d95a89b66e3b747cd1387d0).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

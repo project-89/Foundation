@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "25df69fc9e9252c2b9c2012fc5c9908b6e2d23150e68ae4e7183587cb3f9cb9e",
+    "82a9d33ac7cfde68882ae86778ff7d5c3d27b8379ae0db9b86a2deb95b4fa134",
+    "cf1c85b2c0cac9d524e248654d32023079ada158dfeb0078e6c9a6ecd63120d6"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0023-normalized-residual-retraction-source-correction-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+          "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0023.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bb0f7f6f87f219a469f3e2f24b063b91",
+          "experiments/lm_core/research_manifests/lmw2-bb0f7f6f87f219a469f3e2f24b063b91.json",
+          "program/living_mind/work_objects/lmw2-c15c589eca7b6e96ac3615d392577d48/decision/9df969ddeb31afa0dda324d279447a69b0cbf004551a81d7f79e730a8c12fcfe.json",
+          "program/living_mind/work_objects/lmw2-c15c589eca7b6e96ac3615d392577d48/work_spec/446b7a1d969586708640ed885bfde4602bb6d474d90abf4fadac0cd62f6ee3cd.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bb0f7f6f87f219a469f3e2f24b063b91"
+        ]
+      },
+      "statement": "The previously settled 5720-byte source is replaced at its single path by an exact 5784-byte compatibility correction with SHA-256 ef2ff4d69acee986d0b6286d95b92896e7ec7d1d52f8d81e15916801805c569a; this is corrected source custody only, not theorem PASS, local truncation, exact continuous flow, LayerNorm, trained-model identification, integration, or scientific promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "00d9e8b04aa7f511c8376303e1b87cde79a8aba2147658a3b0094251d59022fa",
+    "role": "decision_maker",
+    "session_id": "20260819T162752Z-fresh-lm-core-evidence-adjudicator-5214380b"
+  },
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_SOURCE_CORRECTION_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T161647Z-codex-retention-sensitivity-v12-author-1d081daa",
+      "20260819T161842Z-codex-retention-builder-v1-4-303a4292",
+      "20260819T162320Z-fresh-lm-core-software-referee-469dc057"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "15100b765259e17bb0d9c0e5ac90f9e13ab9bc26",
+  "integration_tree": "05c601616459f83e0346e8f21d2cf8c117aa79d0",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0023.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bb0f7f6f87f219a469f3e2f24b063b91",
+      "experiments/lm_core/research_manifests/lmw2-bb0f7f6f87f219a469f3e2f24b063b91.json",
+      "program/living_mind/work_objects/lmw2-c15c589eca7b6e96ac3615d392577d48/decision/9df969ddeb31afa0dda324d279447a69b0cbf004551a81d7f79e730a8c12fcfe.json",
+      "program/living_mind/work_objects/lmw2-c15c589eca7b6e96ac3615d392577d48/work_spec/446b7a1d969586708640ed885bfde4602bb6d474d90abf4fadac0cd62f6ee3cd.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bb0f7f6f87f219a469f3e2f24b063b91"
+    ]
+  },
+  "object_sha256": "d473ed1479a169db8f34c36923002df870d47909aaa6d1435e543228ef5808b5",
+  "object_type": "decision",
+  "prepublication_commit": "d41b97d8f3b4a4816eba93c6e4162d220e9c344e",
+  "prepublication_tree": "d408fe30482cce6809281d7c70cd9b9848d6991b",
+  "report": {
+    "bytes": 1031,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bb0f7f6f87f219a469f3e2f24b063b91/NORMALIZED_RESIDUAL_RETRACTION_SOURCE_CORRECTION_DECISION_2026-08-19.md",
+    "sha256": "00d9e8b04aa7f511c8376303e1b87cde79a8aba2147658a3b0094251d59022fa"
+  },
+  "review_sha256s": [
+    "82a9d33ac7cfde68882ae86778ff7d5c3d27b8379ae0db9b86a2deb95b4fa134"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-bb0f7f6f87f219a469f3e2f24b063b91",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "25df69fc9e9252c2b9c2012fc5c9908b6e2d23150e68ae4e7183587cb3f9cb9e"
+}

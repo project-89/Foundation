@@ -1,0 +1,64 @@
+{
+  "claim": {
+    "claim_id": "lmformal-value-current-residual-grounded-relaxation-v1",
+    "max_rung": 0,
+    "statement": "At the authority-bound source tree and pinned Lean toolchain, the LMHYP-0027 module elaborates explicit asymmetric model-specific bridge predicates and proves that those premises plus CurrentIntegrityDominates imply nonreciprocalResidualPower(path) <= nonreciprocalResidualPower(native) and foldGroundedGap(native) <= foldGroundedGap(path). This grants no empirical proxy equality, bridge-premise discharge, unsigned damage bound, full-graph Fiedler substitution, transformer/Lohe identification, stability, convergence, capability, or scientific promotion."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.ValueCurrentResidualPowerBridge"
+    ],
+    "command_id": "BUILD_LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "6e05d576609e3f5944afc8bafe532546e2f05ac57d18209ea1ab8d6f6ee85262",
+      "work_id": "lmw2-97927ed69fcebb87294620f27e2f7166",
+      "work_spec_sha256": "904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350"
+    }
+  ],
+  "display_id": "LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+      "hypothesis_id": "LMHYP-0027",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "LMHYP-0027:34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+  "question": "At the registered authority tree, does the exact LMHYP-0027 module build under the pinned Lean toolchain and prove only that CurrentIntegrityDominates plus explicit one-sided model-specific bounds on nonreciprocalResidualPower imply no greater signed disruptive injection and no weaker decoder-grounded relaxation?",
+  "question_key": "FORMAL:VALUE_CURRENT:RESIDUAL_POWER_GROUNDED_RELAXATION:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+    "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+    "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+    "ci/lean_cache.py",
+    "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+    "experiments/lm_core/hypotheses/LMHYP-0027.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-97927ed69fcebb87294620f27e2f7166/decision/6e05d576609e3f5944afc8bafe532546e2f05ac57d18209ea1ab8d6f6ee85262.json",
+    "program/living_mind/work_objects/lmw2-97927ed69fcebb87294620f27e2f7166/work_spec/904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350.json",
+    "program/packets/LM-CORE-RIG.json",
+    "program/research_backlog/RSCH-3c0bf946b459b584012d.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-value-current-residual-bridge",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_value_current_residual_bridge_001"
+  ]
+}

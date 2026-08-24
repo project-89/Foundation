@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-19T15:42:18.708752Z",
+  "branch": "codex/run-0e4fde0d-20260819t154035z-c7956e3d",
+  "commit": "41c7fc1b84aa114b40658291d511446ebcadd6fc",
+  "content_sha256": "04408929b2d602c4bab36f6c0a9880e9bdadca7eb202090677a1e8543e1381c4",
+  "id": "20260819T154218Z-LM-CORE-RIG-handoff-04408929b2d6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260819T154141Z-codex-retention-builder-v1-4-5ae43b04",
+    "status": "complete",
+    "summary": "researchctl run 20260819T154035Z-0e4fde0d-build-lmformal-value-cur-c7956e3d: passed",
+    "validation": [
+      "command=BUILD_LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001"
+    ]
+  },
+  "schema_version": 1
+}

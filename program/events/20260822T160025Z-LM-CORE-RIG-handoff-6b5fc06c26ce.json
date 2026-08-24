@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-22T16:00:25.018778Z",
+  "branch": "codex/register-b6ef5f19-392c06c3",
+  "commit": "0466bec4448de164aba36f43a13c5c28d876a8dc",
+  "content_sha256": "6b5fc06c26ce234a07dfe2d190fd661334f7312684e54a27ec52c9f5a3471d5a",
+  "id": "20260822T160025Z-LM-CORE-RIG-handoff-6b5fc06c26ce",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-155d4326b8a5c2acb5ec4daab6ef5f19"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260822T155933Z-codex-retention-sensitivity-v12-author-9b45f4d7",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_003 (lmw2-155d4326b8a5c2acb5ec4daab6ef5f19).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

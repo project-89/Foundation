@@ -1,0 +1,177 @@
+{
+  "candidate_commit": "82631ecdb8bbb9d14a56eb3f5e2448cb2fefe019",
+  "candidate_tree": "8d1c2816fe4d843153929aa30c356a6ba754e31c",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/PRESERVE_FAILED_EP_V4_RUN_AND_REPAIR_JCS_U63_RECEIPTS.operational.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/consumed-lease.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/empty-chunk-index.jsonl",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/execution-start.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-run-scar.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-runtime-receipt.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-runtime-state.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-stderr.txt",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-stdout.txt",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/first-seed-blob.bin",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/handoff-event.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "bea069bab6a82a68507a018a3b5bf5c4b9bb12ff",
+    "candidate_parent_tree": "4461790e3ad0464b8e2ce62907d00caf5f18c988",
+    "is_clean": true,
+    "main_commit": "bea069bab6a82a68507a018a3b5bf5c4b9bb12ff",
+    "main_tree": "4461790e3ad0464b8e2ce62907d00caf5f18c988",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 9486,
+      "change": "added",
+      "git_blob": "d6b6c2b13ebaada425f87748d1428c6c2f4e7962",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/PRESERVE_FAILED_EP_V4_RUN_AND_REPAIR_JCS_U63_RECEIPTS.operational.json",
+      "sha256": "9c8617d2509f580c5a56f2120d6bb6654629b3d40405db1cddc11002e0f800b5"
+    },
+    {
+      "bytes": 1077,
+      "change": "added",
+      "git_blob": "411d864fd948d24e970098d42ad115202412c831",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/consumed-lease.json",
+      "sha256": "800155d7b9b6f757a59718d22847b44f6f6df2ac67a18ce4fb96c0106d760b50"
+    },
+    {
+      "bytes": 0,
+      "change": "added",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/empty-chunk-index.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 630,
+      "change": "added",
+      "git_blob": "d304229289c489ef9e20ea7dadb1ed6f5db2e37a",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/execution-start.json",
+      "sha256": "7844b54fd56ecf97ac302dbf9187665ae99ea60eab94c38213089448344e90f0"
+    },
+    {
+      "bytes": 4128,
+      "change": "added",
+      "git_blob": "34593526c7bdeacfb1a3324aab0b72fbacfca386",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-run-scar.json",
+      "sha256": "b09d319ac33c9ab8dbff4839e7a5f799aab540c1f2c338c7196829d90add6477"
+    },
+    {
+      "bytes": 4990,
+      "change": "added",
+      "git_blob": "2a75339a1fdd6fcbda91bf07688f39707fe84113",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-runtime-receipt.json",
+      "sha256": "65d98dc8f033f15c8db9a1cd5d1769719ec8482ff81c5a3159bcfdcf63336776"
+    },
+    {
+      "bytes": 669,
+      "change": "added",
+      "git_blob": "8a278bc67e052eb24277c148e68e8af452f5bef6",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-runtime-state.json",
+      "sha256": "4445f0a94f30c4994c084dd91e91062cb4eba4a3e9199cba64b12bd1e4d92cce"
+    },
+    {
+      "bytes": 161,
+      "change": "added",
+      "git_blob": "c39e8f59d18130450cd087d10b3d0989ebf93b31",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-stderr.txt",
+      "sha256": "a6f0c73f12694a1692925daf77738430a61dfb72b0d4c4c976b9d7df64d5b098"
+    },
+    {
+      "bytes": 0,
+      "change": "added",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/failed-stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32,
+      "change": "added",
+      "git_blob": "a92aa77fae62dac2aae83bdfb0bb4935ef6c692b",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/first-seed-blob.bin",
+      "sha256": "575c7d59b42d0b9e418adecd9e7d130fde330015e9d5b6b41cfc6aec85b998cc"
+    },
+    {
+      "bytes": 911,
+      "change": "added",
+      "git_blob": "603ba3fc73d168efdd5413de678211767f07a579",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/failed-science-scar/handoff-event.json",
+      "sha256": "f8af40879b4bc79d471818c7b6845702af83f741b452cb23ac84d3daf7c776be"
+    },
+    {
+      "bytes": 25449,
+      "change": "modified",
+      "git_blob": "2aa29a8dbd0316722248acf23198d8a4b5fd17d9",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "sha256": "4ce222b0de3da5d84d612b6f0fd41a80c0a174f4836c5c06af18e57de86fb50a"
+    },
+    {
+      "bytes": 32598,
+      "change": "modified",
+      "git_blob": "7cd9fd2040f8e599d49891a2f233c8c4e2a0a51d",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "sha256": "4daab069f0cae0c6572eef8929f69939f912b82a8812f4181e575a92f4bf3f52"
+    },
+    {
+      "bytes": 98928,
+      "change": "modified",
+      "git_blob": "0dc9586b96270e8d04b050a991e82e31852c16ae",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+      "sha256": "f50a172b4a325566638db070cbcf1bb90f662505452a9121e3c5c612a06e5595"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_JCS_U63_SOURCE_REPAIR_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "9c6ce2aef6f6b1e41e8094b870b89ef3d3104afa62a5794112363ddf5a58aded",
+      "command_id": "PRESERVE_FAILED_EP_V4_RUN_AND_REPAIR_JCS_U63_RECEIPTS",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 9486,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f698cbb57f89c589515943b0a29998e/PRESERVE_FAILED_EP_V4_RUN_AND_REPAIR_JCS_U63_RECEIPTS.operational.json",
+      "receipt_sha256": "9c8617d2509f580c5a56f2120d6bb6654629b3d40405db1cddc11002e0f800b5",
+      "stderr_bytes": 886,
+      "stderr_sha256": "7e658bd0a3d065ac8d278646ca699355d57f53bd83a331b06fae6fa15ffee58a",
+      "stdout_bytes": 945,
+      "stdout_sha256": "2a7a1daa84bb33717a321e5f26e973c21fe2f186e6d0189e2a1d421e3199bf86"
+    }
+  ],
+  "object_sha256": "07536b2102a91112d31a7da5f0b44ae72c1c186f0426438b8d7ee65887834eae",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd"
+  ],
+  "prepublication_commit": "82631ecdb8bbb9d14a56eb3f5e2448cb2fefe019",
+  "prepublication_tree": "8d1c2816fe4d843153929aa30c356a6ba754e31c",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "b8635c797aaf434bdc2ab4c82d7a35239dcf05508d7150cb4108fb7d8c5de6a3",
+    "role": "producer",
+    "session_id": "20260822T173620Z-codex-retention-builder-v1-4-30319ccd"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-0f698cbb57f89c589515943b0a29998e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd"
+}

@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation/Rung0_Substrate/TopOneMarginStability.lean':('8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728',5208),'Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean':('e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f',4553),'Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean':('756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a',5217),'Foundation/Rung0_Substrate/SelectionFlowCommutation.lean':('f12876de5ddc38e8f38dc68fd60b6ec971f1ba3a5306eacbde386a528f10269d',4822),'Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean':('85ea4a713a6a62adfd6ef65f72c82af4e16fa9e1505e4ceca634bbf09d9f7cec',3601)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.TopOneMarginStability','Foundation.Rung0_Substrate.TransitiveTriadResidualAlgebra','Foundation.Rung0_Substrate.AttentionResidualJacobianBridge','Foundation.Rung0_Substrate.SelectionFlowCommutation','Foundation.Rung0_Substrate.CandidateIndependentBypassObstruction'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True);print('R28_FORMAL_BUNDLE_OK: five exact modules elaborate; explicit hypotheses; no threshold selected')"
+  ],
+  "authority_commit": "72a96470409025416afff8f47e87a59a5fed3d01",
+  "authority_tree": "fe6c13e5309ec0d8876078ba45b30b526ea09b83",
+  "command_id": "CHECK_R28_FIVE_MODULE_FORMAL_BUNDLE_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "db5afbef0665a715e7495c535af5609de0f1076984720f4d7bf4f136b6fc528d",
+    "role": "producer",
+    "session_id": "20260820T055914Z-codex-retention-builder-v1-4-2b2d0410"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 32287,
+    "sha256": "11ba220bed4eeac44af7ad8a74b93aff78c235f4db10623a14247cefdac83b94"
+  },
+  "work_id": "lmw2-26b796298031634dde0fbd4d287ba800",
+  "work_spec_sha256": "1a3041f6ff78c1406e65ed7a84330014a84661856b58e005839e313238a597b6"
+}

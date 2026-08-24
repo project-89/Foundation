@@ -1,0 +1,129 @@
+{
+  "causal_inputs": [
+    "180e35f0bbf639d1c05e1f1c3d2d589d54962f44247e51d674f710ae754f05a9",
+    "55f8fcf1dd77f6e35c56a3d0eeaddcd67cf9778cd001cf60df598532524f22d1",
+    "83e4bf623f33f010c350a0b222addb7de9557e79b37e5d9a389d069c237c2d8b"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "universal-coherence-umbrella-integration-visibility-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation.lean",
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/Ascent.lean",
+          "Foundation/Rung0_Substrate/CLR.lean",
+          "Foundation/Rung0_Substrate/Capital.lean",
+          "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+          "Foundation/Rung0_Substrate/Fiedler.lean",
+          "Foundation/Rung0_Substrate/NestedDepth.lean",
+          "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+          "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+          "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+          "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+          "Tools/GenViews.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0013.json",
+          "experiments/lm_core/hypotheses/LMHYP-0019.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-49b3ede1e2bfbcf595e1c44341d4683b",
+          "experiments/lm_core/research_manifests/lmw2-49b3ede1e2bfbcf595e1c44341d4683b.json",
+          "generated/registry.yaml",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-a0b6ff15810b26c7ee867c9311d05836/decision/0822f61e43d30d53bbd7d31414f3e38fbbbc38cbefb070e20cd8575aaac02322.json",
+          "program/living_mind/work_objects/lmw2-a0b6ff15810b26c7ee867c9311d05836/work_spec/23247449d0b5499d31c794c5a27bfd52424a2e336f367711ea0eca775464c5cc.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-49b3ede1e2bfbcf595e1c44341d4683b",
+          "generated/registry.yaml"
+        ]
+      },
+      "statement": "After exact formal qualification WorkSpec 23247449d0b5499d31c794c5a27bfd52424a2e336f367711ea0eca775464c5cc and Decision 0822f61e43d30d53bbd7d31414f3e38fbbbc38cbefb070e20cd8575aaac02322, introduce exactly two explicit final-Rung-0 umbrella imports in Foundation.lean—UniversalCoherenceProduction followed by CertifiedCoherenceGrowth—without altering either source (Universal SHA-256 f955116076195ccd5d36bf1ed9c8a664b829d04535fcec5b20f9c84a689514a7 / 30,927 bytes; Certified SHA-256 8c5de949738f1b7d68d33d029d10640c0c28fa28658772d94167ca41a396ba4f / 24,384 bytes). Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, the full Foundation target builds and GenViews changes the theorem registry from exactly 394 to exactly 403 nodes by adding exactly nine unique Rung-0, proven, sorry-free, allowlisted declarations: capital_deriv_nonneg_of_sector_rates, nestedCapital_mono, fiedlerCentered_pairing_eq_sum_sq, clrPotential_along_drift_hasDerivAt, pasSingleBand_sq_hasDerivAt_of_kuramotoFlow, pasCapital_monotone_of_kuramotoFlow, weightedAggregate_deriv_nonneg, regularizedProtectedInnovation_taskFit_and_protection, and CertifiedCoherenceEpoch.productionNonnegative. This grants umbrella integration, full-build compatibility, and generated theorem-graph visibility of the already conditionally qualified exact source surface only. It grants no new theorem beyond those exact sources, no unconditional dC/dt >= 0, no universal-physics law, no deployed-general PAS or raw-depth evolution, no learning-to-physical-capital identification, no device or skyrmion refinement, no thermodynamic or entropy accounting, no empirical result, no Nursery or Living Mind capability, and no architecture-rung credit. Every physical, dynamical, bridge, legality, protection, and substrate premise remains an external obligation."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "3f6e4e8911d15b874c89e78d0dc86777d1ba0afa82da6e921991bdd4e5a70581",
+    "role": "decision_maker",
+    "session_id": "20260820T094812Z-fresh-lm-core-evidence-adjudicator-6dbf7209"
+  },
+  "display_id": "LMFORMAL_UNIVERSAL_COHERENCE_UMBRELLA_INTEGRATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T092616Z-codex-retention-sensitivity-v12-author-5ffd3be2",
+      "20260820T093302Z-codex-retention-builder-v1-4-7d5a5699",
+      "20260820T093923Z-fresh-lm-core-software-referee-221cb104"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "92a42682ffeb736b7f4c140de7c970027e2766e0",
+  "integration_tree": "3aaff591bb039e2d2eb948c2a7e722be8f1c2ca1",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/Ascent.lean",
+      "Foundation/Rung0_Substrate/CLR.lean",
+      "Foundation/Rung0_Substrate/Capital.lean",
+      "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+      "Foundation/Rung0_Substrate/Fiedler.lean",
+      "Foundation/Rung0_Substrate/NestedDepth.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+      "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+      "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+      "Tools/GenViews.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0019.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-49b3ede1e2bfbcf595e1c44341d4683b",
+      "experiments/lm_core/research_manifests/lmw2-49b3ede1e2bfbcf595e1c44341d4683b.json",
+      "generated/registry.yaml",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-a0b6ff15810b26c7ee867c9311d05836/decision/0822f61e43d30d53bbd7d31414f3e38fbbbc38cbefb070e20cd8575aaac02322.json",
+      "program/living_mind/work_objects/lmw2-a0b6ff15810b26c7ee867c9311d05836/work_spec/23247449d0b5499d31c794c5a27bfd52424a2e336f367711ea0eca775464c5cc.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-49b3ede1e2bfbcf595e1c44341d4683b",
+      "generated/registry.yaml"
+    ]
+  },
+  "object_sha256": "f9aae55f291601162e6a39b2ae5b6179c58de9fe9c5af609fe79d67ed564e5ed",
+  "object_type": "decision",
+  "prepublication_commit": "7c5786cbecee2a8f8deb4617653a36e10f35c423",
+  "prepublication_tree": "c0753c36fe51fd8866f0a5b375d05d21fe29fb48",
+  "report": {
+    "bytes": 6101,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-49b3ede1e2bfbcf595e1c44341d4683b/UNIVERSAL_COHERENCE_UMBRELLA_INTEGRATION_DECISION_2026-08-20.md",
+    "sha256": "3f6e4e8911d15b874c89e78d0dc86777d1ba0afa82da6e921991bdd4e5a70581"
+  },
+  "review_sha256s": [
+    "180e35f0bbf639d1c05e1f1c3d2d589d54962f44247e51d674f710ae754f05a9"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-49b3ede1e2bfbcf595e1c44341d4683b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "83e4bf623f33f010c350a0b222addb7de9557e79b37e5d9a389d069c237c2d8b"
+}

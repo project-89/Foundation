@@ -1,0 +1,396 @@
+{
+  "$defs": {
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "media_type": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes",
+        "media_type"
+      ],
+      "type": "object"
+    },
+    "custodySeparation": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_is_distinct": {
+          "const": true
+        },
+        "candidate_producer_actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "candidate_producer_session_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "session_is_distinct": {
+          "const": true
+        }
+      },
+      "required": [
+        "candidate_producer_actor_id",
+        "candidate_producer_session_id",
+        "actor_is_distinct",
+        "session_is_distinct"
+      ],
+      "type": "object"
+    },
+    "displayId": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "type": "string"
+    },
+    "environmentEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Z_][A-Z0-9_]{0,127}$",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "value_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "value_sha256"
+      ],
+      "type": "object"
+    },
+    "execution": {
+      "additionalProperties": false,
+      "properties": {
+        "command_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "completed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "environment_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "execution_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "execution_id",
+        "started_at",
+        "completed_at",
+        "command_sha256",
+        "environment_sha256"
+      ],
+      "type": "object"
+    },
+    "executor": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "execution_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "const": "executor"
+        },
+        "session_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor_id",
+        "role",
+        "session_id",
+        "context_sha256",
+        "execution_id"
+      ],
+      "type": "object"
+    },
+    "exit": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "exit_code": {
+              "type": "integer"
+            },
+            "signal": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "exit_code": {
+              "type": "null"
+            },
+            "signal": {
+              "type": "integer"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "exit_code": {
+          "oneOf": [
+            {
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signal": {
+          "oneOf": [
+            {
+              "maximum": 255,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timed_out": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "exit_code",
+        "signal",
+        "timed_out"
+      ],
+      "type": "object"
+    },
+    "gitOid": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "resources": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_seconds": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "peak_rss_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wall_seconds": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "wall_seconds",
+        "cpu_seconds",
+        "peak_rss_bytes"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "stream": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "media_type": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "sha256",
+        "bytes",
+        "media_type"
+      ],
+      "type": "object"
+    },
+    "workId": {
+      "pattern": "^lmw2-[0-9a-f]{32}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://living-mind.invalid/schemas/run_receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "argv": {
+      "items": {
+        "maxLength": 4096,
+        "type": "string"
+      },
+      "maxItems": 256,
+      "minItems": 1,
+      "type": "array"
+    },
+    "candidate_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "custody_separation": {
+      "$ref": "#/$defs/custodySeparation"
+    },
+    "cwd": {
+      "$ref": "#/$defs/path"
+    },
+    "display_id": {
+      "$ref": "#/$defs/displayId"
+    },
+    "environment": {
+      "items": {
+        "$ref": "#/$defs/environmentEntry"
+      },
+      "maxItems": 1024,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "execution": {
+      "$ref": "#/$defs/execution"
+    },
+    "executor": {
+      "$ref": "#/$defs/executor"
+    },
+    "exit": {
+      "$ref": "#/$defs/exit"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/artifact"
+      },
+      "maxItems": 4096,
+      "type": "array"
+    },
+    "object_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "object_type": {
+      "const": "run_receipt"
+    },
+    "outputs": {
+      "items": {
+        "$ref": "#/$defs/artifact"
+      },
+      "maxItems": 4096,
+      "type": "array"
+    },
+    "prepublication_commit": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "prepublication_tree": {
+      "$ref": "#/$defs/gitOid"
+    },
+    "resources": {
+      "$ref": "#/$defs/resources"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "sealed_manifest": {
+      "$ref": "#/$defs/artifact"
+    },
+    "stderr": {
+      "$ref": "#/$defs/stream"
+    },
+    "stdout": {
+      "$ref": "#/$defs/stream"
+    },
+    "work_id": {
+      "$ref": "#/$defs/workId"
+    },
+    "work_spec_generation": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "work_spec_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "schema_version",
+    "object_type",
+    "object_sha256",
+    "prepublication_commit",
+    "prepublication_tree",
+    "work_id",
+    "display_id",
+    "work_spec_generation",
+    "work_spec_sha256",
+    "candidate_sha256",
+    "executor",
+    "custody_separation",
+    "execution",
+    "sealed_manifest",
+    "argv",
+    "cwd",
+    "environment",
+    "inputs",
+    "stdout",
+    "stderr",
+    "outputs",
+    "exit",
+    "resources"
+  ],
+  "title": "Living Mind v2 RunReceipt",
+  "type": "object"
+}

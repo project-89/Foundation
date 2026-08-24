@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T20:37:09.574916Z",
+  "branch": "codex/review-0dd90b59-20260820-formal",
+  "commit": "3bb57077c07fa056fdcbb9f42ccb04d7bc7201d5",
+  "content_sha256": "5c67e3ce1289eef17b236da03a9f47bbd3e1066ac5c1203d6cc6f3df1870cf9c",
+  "id": "20260820T203709Z-LM-CORE-RIG-handoff-5c67e3ce1289",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A genuinely distinct evidence adjudicator may inspect the reviewed formal lineage and publish the sole Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T202927Z-fresh-lm-core-software-referee-3d7a6660",
+    "status": "complete",
+    "summary": "PASS software Review fb2660aced48a7322661e7e4c12862079de554c7b39c7de6a8fbac9b41e15f3f published for focused formal Candidate 95ecd9ab1b8326d6b81091f511c4abda406a249318d9830c87bcc6107a5be347. One-receipt topology, exact source, verified COW 8113-artifact cache, complete exit-zero focused build, empty stderr, seven allowlisted axiom reports, and narrow conditional formal ceiling verified. No Lean/CI rerun and no adjudication performed.",
+    "validation": [
+      "lm-work-object-check PASS; stage decision_pending; merge_state clean; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}

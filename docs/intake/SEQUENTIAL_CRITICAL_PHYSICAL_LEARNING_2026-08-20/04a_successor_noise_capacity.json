@@ -1,0 +1,27 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0005", "LMHYP-0006", "LMHYP-0009", "LMHYP-0014"],
+  "priority": "P1",
+  "risks": [
+    "The existing 4-by-4 noise-grid result is an unadjudicated Candidate and must be reviewed rather than rerun or promoted.",
+    "A tiny deterministic three-state cycle does not establish an asymptotic capacity law.",
+    "Interference, selection margins, protected forgetting, and energy may fail before raw readout fidelity does."
+  ],
+  "subdomain_id": "sequential_memory",
+  "success_criteria": [
+    "First adjudicate the immutable existing noise-grid Candidate without rerunning its one-shot execution.",
+    "Then preregister a fresh scaling ladder over state count, transition count, cue overlap, load, dynamics noise, and observation noise with fixed seeds and gates.",
+    "Measure selection margins, retained mappings, protected forgetting, energy, abstention, and failure shape against table, Hebbian, EP, shuffle, and no-write controls."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "experiments/lm_core/sandboxes/fable_n2_noise",
+    "program/claims/LM-ROUTING-DIRECTIONAL.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/sequential_noise_capacity_v1"
+  ],
+  "summary": "Resolve the existing unadjudicated noise-grid evidence, then run a fresh bounded scaling study of reciprocal two-slot successor memory. The result is a finite robustness and interference curve, never an asymptotic or power-law capacity claim.",
+  "title": "Successor noise, capacity, and interference ladder",
+  "work_kind": "empirical"
+}

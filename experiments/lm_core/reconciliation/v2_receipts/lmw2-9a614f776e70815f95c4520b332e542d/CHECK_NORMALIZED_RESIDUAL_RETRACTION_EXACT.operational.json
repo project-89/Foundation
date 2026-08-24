@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "lake",
+    "--no-cache",
+    "build",
+    "Foundation.Rung0_Substrate.NormalizedResidualRetraction"
+  ],
+  "authority_commit": "a31c06bce19bf469e26e6c0f8309384dc0f6ad26",
+  "authority_tree": "19df32ee983b7a06a72c8f93ee75d691f8c2a631",
+  "command_id": "CHECK_NORMALIZED_RESIDUAL_RETRACTION_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "f7559b74210b0eed422740f37f97e6516f42719b0677d1322574ad064daad89f",
+    "role": "producer",
+    "session_id": "20260819T165504Z-codex-retention-builder-v1-4-4e45a2e8"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 31108,
+    "sha256": "1c95a4eab177b2a73c1ebfac5ac96ea7a17266770cd5850a98d6a0a3fbbe7c4d"
+  },
+  "work_id": "lmw2-9a614f776e70815f95c4520b332e542d",
+  "work_spec_sha256": "5bb46ee8aa69ffa9a7dba4de0fff7f7f18490d73c4fae1a8139623283f161ae4"
+}

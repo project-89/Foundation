@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T00:16:36.540655Z",
+  "branch": "main",
+  "commit": "06e1f98e87d5c1286dc25f309c58f25018af31ce",
+  "content_sha256": "a19aec8d53f2ad884e77f2ced9061d7851dd3c67de627cea8fc8b67fba5ccaf4",
+  "id": "20260820T001636Z-LM-CORE-RIG-handoff-a19aec8d53f2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "A separately registered source-custody work may promote the frozen scratch artifact under this completed scope Decision."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T001317Z-fresh-lm-core-evidence-adjudicator-295c0a72",
+    "status": "complete",
+    "summary": "Independently validated and completed the SequentialAddressedLearning packet-scope qualification. Exact packet preimage/postimage, sole tail append, Candidate/Review/receipt bindings, and packet-only credit fence passed. Published one bounded complete Decision. No Lean or CI was run.",
+    "validation": [
+      "Decision 1474376b99a2cc01c8f7856f14cdac35798434e59065886d3995ac1159a2392d projects complete with no blockers.",
+      "Packet adds only Foundation/Rung0_Substrate/SequentialAddressedLearning.lean once at the tail; all non-write-scope fields and prior order are unchanged.",
+      "Scratch SHA-256 558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71 at 13478 bytes receives no source or theorem credit."
+    ]
+  },
+  "schema_version": 1
+}

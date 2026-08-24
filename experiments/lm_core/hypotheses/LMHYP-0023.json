@@ -1,0 +1,13 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0023", "definition_sha256": "fa621aaf53e67fb047b6b6f64b26610f515bd476e2695d9a5c7c2551e447d653",
+  "domain_id": "geometric_compression", "subdomain_id": "transformer_dynamics",
+  "title": "Normalized residual addition is a retraction-Euler Lohe step",
+  "statement": "The update Normalize(x+hF(x)) on normalized token state is exactly a specified manifold retraction-Euler step for the generalized driven Lohe field, while generally differing from its exact finite-time continuous flow.",
+  "kind": "formal", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Exact discrete-integrator identity only; continuous-flow equality is excluded."},
+  "strongest_falsifier": "The normalized residual update fails the stated retraction definition or requires a different tangent field than the attention-plus-local-forcing decomposition.",
+  "synthesis_note": "This is the discrete algorithmic rung above the structural field correspondence.",
+  "parent_hypothesis_ids": ["LMHYP-0022"], "competing_hypothesis_ids": [],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": [], "architecture_ids": [], "evidence": []}
+}

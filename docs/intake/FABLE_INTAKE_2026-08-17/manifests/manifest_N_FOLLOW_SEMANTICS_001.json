@@ -1,0 +1,53 @@
+{
+  "claim": {
+    "claim_id": "follow-semantics-v1",
+    "max_rung": 0,
+    "statement": "Two-node exact case only: lock-point shift and drift direction under one-sided folded coupling; pins the sign convention. No replay or learning claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.FollowSemantics"
+    ],
+    "command_id": "BUILD_FOLLOWSEMANTICS",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_FOLLOW_SEMANTICS_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Does the write-fold composition make i follow j? Exact 2-node lock-point and drift semantics of a one-sided folded coupling.",
+  "question_key": "follow-semantics-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-C",
+    "conflicts_with": [],
+    "priority": "P2",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0003",
+      "hypothesis_definition_sha256": "c4e581a85673b08b89cdc184f8f60527e04bebb36e41590b33050945b451287b",
+      "relation": "formalize",
+      "role": "primary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0004",
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/FollowSemantics.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Ledger F-15. Prepared by wayfaring session 2026-08-17; source-staging lane required first; strip this block if schema at HEAD rejects unknown keys; proposed-hypothesis digests (LMHYP-0017..0021) are self-declared, recompute at registration."
+  }
+}

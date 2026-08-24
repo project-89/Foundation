@@ -1,0 +1,121 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "31e59fe75e0dd93e4d796e44dd0be03f22daa6e8fab1f313ec02ad0d894986a5",
+    "role": "author",
+    "session_id": "20260820T011538Z-codex-retention-sensitivity-v12-author-69d36040"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-frontier-umbrella-integration-correction-v2",
+      "max_rung": 0,
+      "statement": "Correcting only the runner-class/cache defect in failed Candidate b853ca9cba5e8bc275340e0728c4f763a3f743511cb8b092f71fd3d008d5c539 and execution receipt 1ef25d72f3c4b64e7283c43e6e409d452bccc4cd11272c62ac2ba6de5c094ece, which remain credit=false and contain no Lean or GenViews execution: at final formal bundle Decision 70988e6e2637ed83d0d29c8bb035212c7cd0c965efb7452c304c27617f7148bd and frozen source digests, the already-landed exact ProtectedInnovationUpdate then SequentialAddressedLearning imports remain byte-identical in Foundation.lean; the full Foundation target builds under the formal runner's verified copy-on-write cache; and GenViews increases the theorem registry from 368 to 377 nodes by recording exactly the six ProtectedInnovation and three SequentialAddressedLearning Rung-0 proven, sorry-free declarations. This grants umbrella and theorem-graph visibility only: no cue discovery, empirical continual learning, noisy or changing-data convergence, bounded inverse-energy gain, nonlinear representation learning, replay, consolidation, runtime refinement, Nursery capability, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-nursery-frontier-umbrella-correction",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "70988e6e2637ed83d0d29c8bb035212c7cd0c965efb7452c304c27617f7148bd",
+      "work_id": "lmw2-4ba963ade4e3e4735c14da46f163dada",
+      "work_spec_sha256": "857fb5bc82d409f560a64843d4e6dd19a7df8c900db54d577fd77c3b69499070"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_FRONTIER_UMBRELLA_INTEGRATION_CORRECTION_002",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation.lean':('9850af48f91530210fce74dbd2c521d193626ddc6b57c479a4ddac92751ef4c5',4890),'generated/registry.yaml':('bde95d8abe1b05de744a8d87c58231914cc765848bff76ee5266d3c87ceb6e0b',149723),'Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean':('2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b',7862),'Foundation/Rung0_Substrate/SequentialAddressedLearning.lean':('558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71',13478),'program/living_mind/work_objects/lmw2-63c149c457d153c43ed9eb16cbe89aaa/candidate/b853ca9cba5e8bc275340e0728c4f763a3f743511cb8b092f71fd3d008d5c539.json':('00b449d20ae8192a5e3781c31d639cb10ce0a9e460761c7396f92625fd19ac79',3211),'experiments/lm_core/reconciliation/v2_receipts/lmw2-63c149c457d153c43ed9eb16cbe89aaa/INTEGRATE_NURSERY_FRONTIER_UMBRELLA_EXACT.operational.json':('8d15c8cb919da2aa7d2d147a463fede909dbaf823ae027fe4c20b8dc450437f3',4855)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());b=P('Foundation.lean').read_text();L=['import Foundation.Rung0_Substrate.ProtectedInnovationUpdate','import Foundation.Rung0_Substrate.SequentialAddressedLearning'];assert all(b.count(x)==1 for x in L) and b.index(L[0])<b.index(L[1])<b.index('import Foundation.Rung0_Substrate.NurseryTransactionLifecycle');Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E);assert H('Foundation.lean')==A['Foundation.lean'][0];s=P('generated/registry.yaml').read_text();n=chr(10);assert 'node_count: 377'+n in s;D='protectedInnovation_orthogonal_projection protectedInnovation_newCue_readout_eq_norm_sq protectedInnovationUpdate_preserves_readout protectedInnovation_ne_zero_of_not_mem_span protectedInnovation_protectedCue_eq_zero protectedInnovationUpdate_protectedCue_eq addressedDeltaUpdate_commute_of_orthogonal applyAddressedCorrections_recovers_mem protectedInnovationCorrection_two_phase'.split();B=['  - decl: Foundation.Rung0.'+x+n for x in D];assert all(s.count(x)==1 for x in B);assert all('    rung: 0'+n+'    kind: proven'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] and '    sorry: false'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] for x in B);g=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in g.splitlines()}=={'generated/registry.yaml'};print('NURSERY_FRONTIER_UMBRELLA_CORRECTED_OK: formal runner COW; imports byte-identical; full Foundation build; GenViews 368->377; 9 nodes; failed predecessor credit=false')"
+      ],
+      "command_id": "INTEGRATE_NURSERY_FRONTIER_UMBRELLA_CORRECTED",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "40b3f812a6308393633d60755407730207c2043eb023aa5ee98547aa118c19f9",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "3d7062e5a3804af82100f592ee0f344b2edd13bf",
+  "prepublication_tree": "5c713ffc5b94c98a0f145b3ec37360f4914bdbb7",
+  "question": {
+    "protocol_evidence_id": "CORRECTS_FAILED_B853CA9C:RECEIPT_1EF25D72:CREDIT_FALSE",
+    "question_key": "INTEGRATION:NURSERY:PROTECTED_INNOVATION:SEQUENTIAL_ADDRESSED_LEARNING:CORRECTION:V2",
+    "statement": "Can a fresh formal-runner successor to the failed cache-orchestration Candidate complete the exact Nursery frontier full build and theorem-registry generation without crediting or rerunning that predecessor?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "Tools/GenViews.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-63c149c457d153c43ed9eb16cbe89aaa/INTEGRATE_NURSERY_FRONTIER_UMBRELLA_EXACT.operational.json",
+      "experiments/lm_core/research_manifests/lmw2-31e59fe75e0dd93e4d796e44dd0be03f.json",
+      "generated/registry.yaml",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-4ba963ade4e3e4735c14da46f163dada/decision/70988e6e2637ed83d0d29c8bb035212c7cd0c965efb7452c304c27617f7148bd.json",
+      "program/living_mind/work_objects/lmw2-4ba963ade4e3e4735c14da46f163dada/work_spec/857fb5bc82d409f560a64843d4e6dd19a7df8c900db54d577fd77c3b69499070.json",
+      "program/living_mind/work_objects/lmw2-63c149c457d153c43ed9eb16cbe89aaa/candidate/b853ca9cba5e8bc275340e0728c4f763a3f743511cb8b092f71fd3d008d5c539.json",
+      "program/living_mind/work_objects/lmw2-63c149c457d153c43ed9eb16cbe89aaa/work_spec/f01042bc4b15b0913d0051a8ab0cd283615370601b9a15473386dfe939766245.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+      "generated/registry.yaml"
+    ]
+  },
+  "work_id": "lmw2-31e59fe75e0dd93e4d796e44dd0be03f"
+}

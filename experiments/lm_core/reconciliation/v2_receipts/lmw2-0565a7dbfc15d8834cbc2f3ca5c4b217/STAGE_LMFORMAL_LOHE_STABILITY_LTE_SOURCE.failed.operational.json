@@ -1,0 +1,47 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "authority_commit": "30da8fc31c6107cb8021ef08e083ac2054821a18",
+  "command_id": "STAGE_LMFORMAL_LOHE_STABILITY_LTE_SOURCE",
+  "command_outcome": "failed_preimage_length_guard_before_mutation",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "failed_assertion": {
+    "bound_length": 8728,
+    "bound_sha256": "c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1",
+    "observed_length": 8210,
+    "observed_sha256": "c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1"
+  },
+  "mutation": {
+    "attempted": false,
+    "post_attempt_length": 8210,
+    "post_attempt_sha256": "c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1",
+    "target_path": "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean"
+  },
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "c4e2e8e3b154f50a74fa581e88f3a9a93bdc31f3a012a95680ef4d9e20dcc5e3",
+    "role": "producer",
+    "session_id": "20260819T195146Z-codex-retention-builder-v1-4-25c4df55"
+  },
+  "receipt_kind": "focused_command_failure_receipt_v1",
+  "rerun_performed": false,
+  "schema_version": 1,
+  "work_id": "lmw2-0565a7dbfc15d8834cbc2f3ca5c4b217",
+  "work_spec_sha256": "3c4289079704ba49d1dd17f81dd7fe671b5f9d47154e66b97a5963768a357471"
+}

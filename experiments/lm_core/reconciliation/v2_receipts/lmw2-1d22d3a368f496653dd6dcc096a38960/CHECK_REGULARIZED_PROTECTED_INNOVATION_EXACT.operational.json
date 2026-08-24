@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess;P=pathlib.Path;p=P('Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean');b=p.read_bytes();assert len(b)==9176 and hashlib.sha256(b).hexdigest()=='34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636';assert not subprocess.check_output(['git','status','--porcelain'],text=True);Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.RegularizedProtectedInnovation'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True);print('REGULARIZED_PROTECTED_INNOVATION_FORMAL_OK: exact source 34033982/9176; verified runner COW cache; focused target built')"
+  ],
+  "authority_commit": "731459746ba6b9968b72616d38d5c386ef4b386e",
+  "authority_tree": "cc115c10219bd1b43188a592f62ed9149e8bd8b8",
+  "command_id": "CHECK_REGULARIZED_PROTECTED_INNOVATION_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "7599aea01cf1b6845786f8196b2fc7cb54f32dfb128735e9ebab564963f5df01",
+    "role": "producer",
+    "session_id": "20260820T041838Z-codex-retention-builder-v1-4-43b3439c"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 744,
+    "sha256": "c37267eea7b010db6efd4f31d340562d7d5eba2a8692b8cb5a6d1d9ae40bf090"
+  },
+  "work_id": "lmw2-1d22d3a368f496653dd6dcc096a38960",
+  "work_spec_sha256": "ed28788ba10d90d451997edb3ce131a53593d1cff59d7cac7a8f211d43396426"
+}

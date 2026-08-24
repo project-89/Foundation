@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-ep-v4-004-software-reviewer",
+  "at": "2026-08-22T22:42:25.000000Z",
+  "branch": "codex/review-ep-v4-scientific-004-software-20260822",
+  "commit": "2b18aa938b615f47ec2f15c9871c975280acf8dd",
+  "content_sha256": "cfd19ee16c1e4134f2a4871dc6c6ff6061004bed6ddfcfdcd761e686574b1a5b",
+  "id": "20260822T224225Z-LM-CORE-RIG-handoff-cfd19ee16c1e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Integrate the distinct contract, preregistration, and software Review branches through dedicated custody; only then may a distinct executor perform the sole governed scientific command. A distinct result Review remains mandatory."
+    ],
+    "provider": "openai",
+    "role": "software_reviewer",
+    "session": "20260822T223833Z-fresh-ep-v4-004-software-reviewer-7c1e9b42",
+    "status": "complete",
+    "summary": "Published bounded PASS software Review 31610ae6eb31cdcb90021c9396fb098fb32c37e01c1d437707bb7b69a4fe768d for EP V4 scientific 004. Exact source/protocol identities, readiness-before-lease/output/RNG behavior, publisher compatibility, and one-shot controls reconcile. The false historical paused-handoff statement is recorded as a P3 scar and preserved byte-for-byte.",
+    "validation": [
+      "Sealed-evidence static audit only: report 9374 bytes / 4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0; Candidate target 28fe6bd10f415412bc253bc3127b80b35a07c4b9c1d9568afa01a6248c72c87f; no tests, seed execution, runner, validator, plan, readiness command, publisher, result check, lease, output, RunReceipt, RNG, or private reveal."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-24T01:45:24.713209Z",
+  "branch": "codex/review-n2-steer-kint-03-r2-recovery-20260823",
+  "commit": "b67ef2b069da95207ba7e3ac209e2ca39ea5af04",
+  "content_sha256": "5d9633f9620b645213c2f1ee54d3dbf13d1408f1c6dbe4aa02fac704f4e0b79d",
+  "id": "20260824T014524Z-LM-CORE-RIG-handoff-5d9633f9620b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct decision-maker may close the work only as the rung-0 development observation, with no positive steering-organ or non-disturbance verdict."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260824T014205Z-fresh-lm-core-software-referee-a888502c",
+    "status": "complete",
+    "summary": "Independent N2 K_int=0.3 recovery software Review PASS; Review da3d294e07d0c4d2d2468f7ed4d9208a999abb2ad38262c7425d514183705694 published after receipt/hash-only audit. The zero swap-target cohort is bound as a hard NOT_A_VERDICT ceiling; no experiment, producer command, test, or scientific computation was rerun.",
+    "validation": [
+      "lm-work-object-check PASS: object_count 3, stage decision_pending, blockers [], merge_state clean, next_action publish_decision"
+    ]
+  },
+  "schema_version": 1
+}

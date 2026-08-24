@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-22T11:04:50.653599Z",
+  "branch": "codex/decision-ep-v4-source-custody-successor-20260822",
+  "commit": "e27050e50c1191d54af78f7d108e6801393c3b55",
+  "content_sha256": "2283798611a5586e9929cb0cf2047eaac7762df028686904fef3fceeb3fb898f",
+  "id": "20260822T110450Z-LM-CORE-RIG-handoff-2283798611a5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260822T110039Z-fresh-lm-core-evidence-adjudicator-238bcdc7",
+    "status": "complete",
+    "summary": "Published complete Decision eeb1bf89cd5f357b345782b853494b7460f8281f7a280276a53e4a88a29b17ac for receipt-only EP V4 authorization-source custody; both Decision scopes retain the receipt root plus exactly README.md, common.py, execution_authorization.schema.json, runner.py, and tests/test_v4_runner.py.",
+    "validation": [
+      "WorkSpec, Candidate, Review, and Decision object checks PASS; projection complete, blocker-free, no next action, no run receipt; Decision maker did not rerun the sealed command; no envelope, execution, science, capability, or credit."
+    ]
+  },
+  "schema_version": 1
+}

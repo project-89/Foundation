@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "WORKSPEC_CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute and bind the exact WorkSpec, Candidate, focused receipt, command, environment, and preserved copy-on-write execution identities.",
+      "evidence_sha256": "31188465e1106c4bc34f4b2ca6ddc89c868d1980edaba83ef9fa04e51563d93e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_OR_CANDIDATE_PATH_SMUGGLING",
+      "description": "Require the clean-main Candidate commit to add exactly one authorized receipt and preserve the reviewed source blob unchanged.",
+      "evidence_sha256": "31188465e1106c4bc34f4b2ca6ddc89c868d1980edaba83ef9fa04e51563d93e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PLACEHOLDER_AXIOM_OR_UNSAFE_ESCAPE",
+      "description": "Inspect the exact source for sorry, admit, new axiom, and unsafe declarations without rerunning Lean or broader CI.",
+      "evidence_sha256": "31188465e1106c4bc34f4b2ca6ddc89c868d1980edaba83ef9fa04e51563d93e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROXY_EQUALITY_OR_UNSIGNED_DAMAGE_OVERREACH",
+      "description": "Require explicit asymmetric bridge premises over actual nonreciprocalResidualPower and only the resulting signed path-versus-native ordering.",
+      "evidence_sha256": "31188465e1106c4bc34f4b2ca6ddc89c868d1980edaba83ef9fa04e51563d93e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TRANSFORMER_LOHE_OR_FIEDLER_SUBSTITUTION",
+      "description": "Preserve the no-transformer/Lohe boundary and require the second conclusion to use the decoder-grounded gap rather than a full-graph Fiedler value.",
+      "evidence_sha256": "31188465e1106c4bc34f4b2ca6ddc89c868d1980edaba83ef9fa04e51563d93e",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T154141Z-codex-retention-builder-v1-4-5ae43b04"
+  },
+  "object_sha256": "3f5b319151a7b48cd390345d50cfd4c22b09957caefddf9661206e57e891a8e6",
+  "object_type": "review",
+  "prepublication_commit": "c760ef39b19f0c54baf8ebbd21ef257c63f4be44",
+  "prepublication_tree": "2ae14a843f94d965073f418179ac7cba1c8b0154",
+  "punches": [],
+  "report": {
+    "bytes": 4019,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d/VALUE_CURRENT_RESIDUAL_POWER_BRIDGE_FORMAL_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "31188465e1106c4bc34f4b2ca6ddc89c868d1980edaba83ef9fa04e51563d93e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "31188465e1106c4bc34f4b2ca6ddc89c868d1980edaba83ef9fa04e51563d93e",
+    "role": "software_reviewer",
+    "session_id": "20260819T154638Z-fresh-lm-core-software-referee-918e68cf"
+  },
+  "schema_version": 2,
+  "target_sha256": "0649529487ac9114cc9402585eb1d7c228ac8ae9e8ababfdc74f07c7e1aec246",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "25cb474cd2fd8eee8a5b8b321fd2d2f057e8d4b0f0f08bb896d384633edd9f66"
+}

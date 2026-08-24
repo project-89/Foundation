@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-22T06:37:57.655510Z",
+  "branch": "codex/decision-publisher-cutover-proposal-20260821",
+  "commit": "afef15de8ea66f37db5071df95ff6c6c5d61abf0",
+  "content_sha256": "ccaa4cc232a6a84f01e0746cc4551c7768cb5d226b58f602a3a081c2ddd829fc",
+  "id": "20260822T063757Z-LM-CORE-RIG-handoff-ccaa4cc232a6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct activation integrator may consume this exact Decision only after all currentness, preimage, custody, and reconstructed commit/tree gates pass; then at most one guarded activation CAS attempt is authorized."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260822T063208Z-fresh-lm-core-evidence-adjudicator-89666600",
+    "status": "complete",
+    "summary": "Published bounded receipt-only cutover proposal Decision 8896abd47b8a288996b436c472cb32d67c8f372c8bd9e705a7a8f87a03d8a173. It authorizes only one future distinct guarded CAS of exact sole-parent transition a268c408352997cffe3f87e7ac65eb21e8843b87 / tree 2f685107150eaf7d6cd2f18304e828a79598c467 from parent 157dbea26da6f2d8d135498d498bc98c1af32928. No activation CAS, source/certificate install, science, result, or capability credit occurred.",
+    "validation": [
+      "Decision object-check PASS; 12 objects; stage=complete; blockers=[]; projection=1d6dc0deb642cd58c6d7119d8234577fc267825c192528bb8013293e937f13c3; report SHA-256 9f1200feaf54ed74c9d242ce01791ef4ebf65171e5f15de2d2c0105f5499b564 / 8029 bytes; no tests, science, experiments, or seeds rerun."
+    ]
+  },
+  "schema_version": 1
+}

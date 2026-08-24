@@ -1,0 +1,55 @@
+{
+  "claim": {
+    "claim_id": "protected-innovation-formal-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope contains exactly the one frozen ProtectedInnovationUpdate Lean source path. This grants no theorem, experiment, integration, publication, capability, empirical continual-learning, or Nursery architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='e72a28fd0c6fdfcc085f321393d2c3a33b0db00a0b0475d4202e479afd378b31' and len(raw)==6918; d=json.loads(raw); add='Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean'; assert add not in d['write_scope']; before=list(d['write_scope']); d['write_scope'].append(add); assert d['write_scope']==before+[add] and d['write_scope'].count(add)==1; out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.protected-innovation-scope.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+    ],
+    "command_id": "AMEND_PROTECTED_INNOVATION_FORMAL_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_SCOPE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_LEAN_FRONTIER_2026-08-19",
+  "question": "Can LM-CORE-RIG append only Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean without changing any other packet authority?",
+  "question_key": "CONTROL:LM_CORE_RIG:PROTECTED_INNOVATION_FORMAL_PATH_SCOPE:V1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate/AddressedBank.lean",
+    "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_cutover.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-protected-innovation",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}

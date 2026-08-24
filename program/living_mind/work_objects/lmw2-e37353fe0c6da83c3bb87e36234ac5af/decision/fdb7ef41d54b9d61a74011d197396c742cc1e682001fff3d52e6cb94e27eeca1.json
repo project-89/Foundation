@@ -1,0 +1,71 @@
+{
+  "causal_inputs": [
+    "0bce038906c19a092e8e761a02c7338ca5fa3ed111b7374f5d69bc47de4865fd",
+    "1f16fad7530260d4ec3f708977679b44f5f66f83a5eeada3253881c2f7eea8a9",
+    "a27e7924433969cfe2dc97e71b043b9a21290e92ecf6a556c23559146a9ebc0d"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "skyrmion-native-substrate-v2-specification",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [],
+        "write_paths": [
+          "experiments/lm_core/protocols/SKYRMION_NATIVE_SUBSTRATE_V2.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e37353fe0c6da83c3bb87e36234ac5af"
+        ]
+      },
+      "statement": "A content-bounded Rung-0 engineering specification exists for a progressive T0-T4 skyrmion native-substrate program, with explicit architecture, controls, state mapping, protocols, instrumentation, falsification gates, immutable receipt requirements, safety and failure containment, facility tiers, partner boundaries, and theorem-to-measurement traceability. This is documentation and planning credit only: it grants no device, performance, energy, density, retention, phase-locking, learning, Nursery, theorem, Lean, experiment, CI, or architecture-rung result."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "78d72089cf5963c74f81f94f8a9adce889b036cbf183bec1d31c6d7f7fbd1034",
+    "role": "decision_maker",
+    "session_id": "20260820T040845Z-fresh-lm-core-evidence-adjudicator-9cd4ca7c"
+  },
+  "display_id": "LMDESIGN_SKYRMION_NATIVE_SUBSTRATE_V2_CORRECTION_2",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T034955Z-codex-retention-sensitivity-v12-author-e2537b13",
+      "20260820T035540Z-codex-retention-builder-v1-4-97bd41ce",
+      "20260820T040038Z-fresh-lm-core-software-referee-e922e7bb"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "899769bfa7a751e623d05bdff3a7640b9d3a2f48",
+  "integration_tree": "37308c171e9b52a1394e7bc3dae6f8aef8e1051b",
+  "narrowed_scope": {
+    "read_paths": [],
+    "write_paths": [
+      "experiments/lm_core/protocols/SKYRMION_NATIVE_SUBSTRATE_V2.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e37353fe0c6da83c3bb87e36234ac5af"
+    ]
+  },
+  "object_sha256": "fdb7ef41d54b9d61a74011d197396c742cc1e682001fff3d52e6cb94e27eeca1",
+  "object_type": "decision",
+  "prepublication_commit": "dc3619c767abadbddeddff5032619488756cfd84",
+  "prepublication_tree": "ea0903de96dacbcea88311de0ede7c9997cb2c85",
+  "report": {
+    "bytes": 2951,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e37353fe0c6da83c3bb87e36234ac5af/SKYRMION_NATIVE_SUBSTRATE_V2_DECISION_2026-08-20.md",
+    "sha256": "78d72089cf5963c74f81f94f8a9adce889b036cbf183bec1d31c6d7f7fbd1034"
+  },
+  "review_sha256s": [
+    "0bce038906c19a092e8e761a02c7338ca5fa3ed111b7374f5d69bc47de4865fd"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-e37353fe0c6da83c3bb87e36234ac5af",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1f16fad7530260d4ec3f708977679b44f5f66f83a5eeada3253881c2f7eea8a9"
+}

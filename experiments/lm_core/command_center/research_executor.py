@@ -9,9 +9,11 @@ import os
 from pathlib import Path, PurePosixPath
 import pwd
 import re
+import resource
 import secrets
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -22,6 +24,25 @@ from typing import Any
 
 class ExecutionError(RuntimeError):
     pass
+
+
+BASE_EXECUTION_PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+FORMAL_EXECUTION_PATH = f"$ELAN_HOME/bin:{BASE_EXECUTION_PATH}"
+SCIENTIFIC_MAX_STREAM_BYTES = 64 * 1024 * 1024
+MAX_RUN_CONTROL_BYTES = 2 * 1024 * 1024
+
+
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    value: dict[str, Any] = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError(f"duplicate JSON key: {key}")
+        value[key] = item
+    return value
+
+
+def _reject_json_constant(token: str) -> None:
+    raise ValueError(f"non-finite JSON token: {token}")
 
 
 def stable_json(value: Any) -> str:
@@ -56,6 +77,20 @@ def atomic_json(path: Path, value: Any, *, exclusive: bool = False) -> None:
         handle.flush()
         os.fsync(handle.fileno())
     os.replace(temporary, path)
+
+
+def seal_readonly(path: Path) -> None:
+    os.chmod(path, 0o444, follow_symlinks=False)
+    descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+    parent = os.open(path.parent, os.O_RDONLY)
+    try:
+        os.fsync(parent)
+    finally:
+        os.close(parent)
 
 
 def run_command(argv: list[str], cwd: Path, *, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -103,7 +138,7 @@ def safe_environment_profile(*, formal: bool = False) -> dict[str, Any]:
         "HOME": "$RUN_HOME",
         "LANG": "C",
         "LC_ALL": "C",
-        "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+        "PATH": FORMAL_EXECUTION_PATH if formal else BASE_EXECUTION_PATH,
         "PYTHONDONTWRITEBYTECODE": "1",
         "PYTHONHASHSEED": "0",
         "TMPDIR": "$RUN_TMP",
@@ -129,18 +164,18 @@ def safe_environment(
     elan_home = login_home / ".elan"
     if formal and (elan_home.is_symlink() or not elan_home.is_dir()):
         raise ExecutionError("formal execution requires a regular login-home .elan toolchain")
-    environment = {
-        key: (
-            str(home)
-            if key == "HOME"
-            else str(temp)
-            if key == "TMPDIR"
-            else str(elan_home)
-            if key == "ELAN_HOME"
-            else value
-        )
-        for key, value in public["variables"].items()
-    }
+    environment = {}
+    for key, value in public["variables"].items():
+        if key == "HOME":
+            environment[key] = str(home)
+        elif key == "TMPDIR":
+            environment[key] = str(temp)
+        elif key == "ELAN_HOME":
+            environment[key] = str(elan_home)
+        elif key == "PATH":
+            environment[key] = value.replace("$ELAN_HOME", str(elan_home))
+        else:
+            environment[key] = value
     return environment, public
 
 
@@ -287,7 +322,89 @@ def _drain_stream(stream: Any, path: Path, max_bytes: int, result: dict[str, boo
                 written += min(len(chunk), remaining)
             if len(chunk) > remaining:
                 truncated = True
+        os.fchmod(handle.fileno(), 0o444)
+        handle.flush()
+        os.fsync(handle.fileno())
+    directory = os.open(path.parent, os.O_RDONLY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
     result[key] = truncated
+
+
+def public_environment_entries(environment_record: dict[str, Any]) -> list[dict[str, str]]:
+    """Encode the public executor profile without leaking run-local paths."""
+
+    variables = environment_record.get("variables")
+    if not isinstance(variables, dict) or any(
+        not isinstance(name, str) or not isinstance(value, str)
+        for name, value in variables.items()
+    ):
+        raise ExecutionError("executor environment record is malformed")
+    if hashlib.sha256(stable_json(variables).encode()).hexdigest() != environment_record.get(
+        "sha256"
+    ):
+        raise ExecutionError("executor environment record digest mismatch")
+    return [
+        {
+            "name": name,
+            "value": variables[name],
+            "value_sha256": hashlib.sha256(variables[name].encode("utf-8")).hexdigest(),
+        }
+        for name in sorted(variables)
+    ]
+
+
+def _run_attempt_records(runs_root: Path) -> list[dict[str, Any]]:
+    if not runs_root.exists():
+        return []
+    if runs_root.is_symlink() or not runs_root.is_dir():
+        raise ExecutionError("research run registry is not a regular directory")
+    records: list[dict[str, Any]] = []
+    for run_dir in sorted(runs_root.iterdir()):
+        if run_dir.is_symlink() or not run_dir.is_dir():
+            raise ExecutionError("research run registry contains an unsafe attempt path")
+        receipt_path = run_dir / "receipt.json"
+        state_path = run_dir / "state.json"
+        parsed: dict[str, dict[str, Any]] = {}
+        for label, path in (("receipt", receipt_path), ("state", state_path)):
+            if not path.exists():
+                continue
+            info = path.stat(follow_symlinks=False)
+            if (
+                path.is_symlink()
+                or not stat.S_ISREG(info.st_mode)
+                or info.st_nlink != 1
+                or info.st_size <= 0
+                or info.st_size > MAX_RUN_CONTROL_BYTES
+            ):
+                raise ExecutionError(f"research {label} residue is not a safe regular file")
+            try:
+                value = json.loads(
+                    path.read_text(encoding="utf-8"),
+                    object_pairs_hook=_unique_json_object,
+                    parse_constant=_reject_json_constant,
+                )
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                raise ExecutionError(
+                    f"research {label} residue is malformed; exact recovery is required"
+                ) from exc
+            if not isinstance(value, dict) or not isinstance(value.get("command_id"), str):
+                raise ExecutionError(
+                    f"research {label} residue lacks a command identity; recovery is required"
+                )
+            parsed[label] = value
+        if not parsed:
+            raise ExecutionError("research run directory has no receipt/state; recovery is required")
+        if (
+            "receipt" in parsed
+            and "state" in parsed
+            and parsed["receipt"]["command_id"] != parsed["state"]["command_id"]
+        ):
+            raise ExecutionError("research receipt/state command identities disagree")
+        records.append(parsed["receipt"] if "receipt" in parsed else parsed["state"])
+    return records
 
 
 def _prior_receipt_exists(runs_root: Path, command_id: str) -> bool:
@@ -297,11 +414,7 @@ def _prior_receipt_exists(runs_root: Path, command_id: str) -> bool:
     still recorded in each receipt, but retry permission is an explicit operator
     choice rather than an accidental consequence of another registration commit.
     """
-    for path in runs_root.glob("*/receipt.json"):
-        try:
-            value = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
+    for value in _run_attempt_records(runs_root):
         if value.get("command_id") == command_id:
             return True
     return False
@@ -310,11 +423,7 @@ def _prior_receipt_exists(runs_root: Path, command_id: str) -> bool:
 def executed_command_ids(coord_home: Path, work_id: str) -> list[str]:
     runs_root = coord_home / "research-runtime-v1" / "runs" / work_id
     command_ids: set[str] = set()
-    for path in runs_root.glob("*/receipt.json"):
-        try:
-            value = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
+    for value in _run_attempt_records(runs_root):
         command_id = value.get("command_id")
         if isinstance(command_id, str) and command_id:
             command_ids.add(command_id)
@@ -586,12 +695,37 @@ def execute_once(
     allow_new_attempt: bool,
     seal_candidate_after_run: bool = True,
 ) -> tuple[int, dict[str, Any]]:
-    if timeout_seconds <= 0 or timeout_seconds > 86400:
-        raise ExecutionError("timeout must be > 0 and <= 86400 seconds")
+    timeout_ceiling = 172800 if spec.get("gate") == "scientific" else 86400
+    custody_ttl_ceiling = 49.0 if spec.get("gate") == "scientific" else 24.0
+    if timeout_seconds <= 0 or timeout_seconds > timeout_ceiling:
+        raise ExecutionError(
+            f"timeout must be > 0 and <= {timeout_ceiling} seconds for this gate"
+        )
     if max_output_bytes < 1024 or max_output_bytes > 1024**3:
         raise ExecutionError("output limit must be between 1 KiB and 1 GiB per stream")
     if min_free_bytes < 0:
         raise ExecutionError("minimum free disk must not be negative")
+    if spec.get("gate") == "scientific" and seal_candidate_after_run:
+        raise ExecutionError(
+            "scientific execution requires --no-seal-candidate and a pre-existing "
+            "independent Candidate"
+        )
+    if spec.get("gate") == "scientific" and allow_new_attempt:
+        raise ExecutionError("scientific execution is one-shot; retry override is forbidden")
+    if spec.get("gate") == "scientific" and max_output_bytes > SCIENTIFIC_MAX_STREAM_BYTES:
+        raise ExecutionError(
+            "scientific stream limit exceeds the result publisher's fixed ceiling"
+        )
+    formal_environment = _needs_lean_cache(spec)
+    expected_environment_record = safe_environment_profile(formal=formal_environment)
+    if (
+        spec.get("gate") == "scientific"
+        and expected_environment_record.get("sha256")
+        != command.get("environment_sha256")
+    ):
+        raise ExecutionError(
+            "scientific environment contract mismatch; refusing to launch or consume a lease"
+        )
     if min(shutil.disk_usage(repo_root).free, shutil.disk_usage(tempfile.gettempdir()).free) < min_free_bytes:
         raise ExecutionError("insufficient free disk for an isolated execution worktree")
 
@@ -615,11 +749,13 @@ def execute_once(
     stdout_path, stderr_path = run_dir / "stdout.txt", run_dir / "stderr.txt"
     state_path, receipt_path = run_dir / "state.json", run_dir / "receipt.json"
     stop_path = run_dir / "stop-request.json"
+    session_role = "executor" if spec.get("gate") == "scientific" else "builder"
     session_id: str | None = None
     activity_started = False
     process: subprocess.Popen[Any] | None = None
     started_at = now()
     started_clock = time.monotonic()
+    usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
     outcome, exit_code, term_signal = "launch_error", None, None
     # No cleanup is owed until the corresponding custody object exists.  This
     # keeps a cache/preflight failure a launch_error instead of mislabelling it
@@ -628,8 +764,10 @@ def execute_once(
     candidate_seal: dict[str, Any] = {"status": "not_attempted"}
     lifecycle_errors: list[str] = []
     environment, environment_record = safe_environment(
-        run_dir, formal=_needs_lean_cache(spec)
+        run_dir, formal=formal_environment
     )
+    if environment_record != expected_environment_record:  # pragma: no cover - invariant
+        raise ExecutionError("execution environment profile changed during materialization")
     lean_cache: dict[str, Any] = {"status": "not_prepared"}
     output_truncated = {"stdout": False, "stderr": False}
 
@@ -650,8 +788,10 @@ def execute_once(
             raise ExecutionError("registered execution requires at least one explicit write path")
         session_args = [
             "session-start", "--actor", actor, "--provider", provider, "--model", model,
-            "--packet", "LM-CORE-RIG", "--role", "builder", "--mode", "write",
-            "--ttl-hours", str(max(1.0, min(24.0, timeout_seconds / 3600 + 1))),
+            "--packet", "LM-CORE-RIG", "--role", session_role, "--mode", "write",
+            "--ttl-hours", str(
+                max(1.0, min(custody_ttl_ceiling, timeout_seconds / 3600 + 1))
+            ),
         ]
         for path in write_scope:
             session_args.extend(["--path", path])
@@ -659,9 +799,10 @@ def execute_once(
         # the registered output and focused receipt. Lease that exact object
         # namespace up front so a truthful publication does not make terminal
         # handoff look like a scope escape.
-        session_args.extend([
-            "--path", f"program/living_mind/work_objects/{work_id}/candidate",
-        ])
+        if seal_candidate_after_run:
+            session_args.extend([
+                "--path", f"program/living_mind/work_objects/{work_id}/candidate",
+            ])
         session_result = foundation(worktree, *session_args)
         session_id = session_result.stdout.splitlines()[0].strip()
         cleanup["handoff"] = False
@@ -669,7 +810,9 @@ def execute_once(
             worktree, "lm-work-activity-start", "--work", work_id,
             "--object-sha", spec["object_sha256"], "--actor", actor,
             "--session", session_id, "--state", "running",
-            "--ttl-hours", str(max(1.0, min(24.0, timeout_seconds / 3600 + 1))),
+            "--ttl-hours", str(
+                max(1.0, min(custody_ttl_ceiling, timeout_seconds / 3600 + 1))
+            ),
         )
         activity_started = True
         cleanup["activity_stopped"] = False
@@ -801,6 +944,15 @@ def execute_once(
                 cleanup["errors"].append(result.stderr.strip() or "handoff failed")
 
     finished_at = now()
+    usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
+    cpu_seconds = max(
+        0.0,
+        (usage_after.ru_utime + usage_after.ru_stime)
+        - (usage_before.ru_utime + usage_before.ru_stime),
+    )
+    peak_rss_bytes = int(usage_after.ru_maxrss)
+    if sys.platform != "darwin":
+        peak_rss_bytes *= 1024
     command_outcome = outcome
     if not cleanup["activity_stopped"] or not cleanup["handoff"] or cleanup["errors"]:
         outcome = "custody_error"
@@ -826,16 +978,30 @@ def execute_once(
         "credit": False,
         "cwd": command["cwd"],
         "duration_seconds": round(time.monotonic() - started_clock, 6),
+        "executor": {
+            "actor_id": actor,
+            "context_sha256": context_sha256,
+            "execution_id": run_id,
+            "role": session_role,
+            "session_id": session_id,
+        },
         "exit_code": exit_code,
         "expected_environment_sha256": command["environment_sha256"],
         "finished_at": finished_at,
         "git_status": git_status,
         "lifecycle_errors": lifecycle_errors,
         "lean_cache": lean_cache,
+        "model": model,
         "outcome": outcome,
-        "receipt_kind": "operational_execution_v1",
+        "provider": provider,
+        "receipt_kind": "operational_execution_v2",
+        "resources": {
+            "cpu_seconds": round(cpu_seconds, 6),
+            "peak_rss_bytes": peak_rss_bytes,
+            "wall_seconds": round(time.monotonic() - started_clock, 6),
+        },
         "run_id": run_id,
-        "schema_version": 1,
+        "schema_version": 2,
         "session_id": session_id,
         "signal": term_signal,
         "source_commit_after": final_commit,
@@ -853,6 +1019,7 @@ def execute_once(
     receipt_sha = hashlib.sha256(stable_json(receipt).encode()).hexdigest()
     receipt["receipt_sha256"] = receipt_sha
     atomic_json(receipt_path, receipt, exclusive=True)
+    seal_readonly(receipt_path)
     atomic_json(state_path, {
         "command_id": command_id, "outcome": outcome, "receipt": str(receipt_path),
         "run_id": run_id, "stage": "finished", "work_id": work_id,

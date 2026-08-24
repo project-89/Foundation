@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-22T08:05:42.735337Z",
+  "branch": "main",
+  "commit": "841a939efe10dceb4d06914a7d785398d0b3c106",
+  "content_sha256": "c12f1ba9bc3177ffd201087ce8fea71c2a87cc4e2632755dacaf4c01643a78d4",
+  "id": "20260822T080542Z-LM-CORE-RIG-handoff-c12f1ba9bc31",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "After 2026-08-22T09:33:50Z, start a fresh LM-CORE-RIG integrator session, claim LMWORK-0010, and run lm-intake-record against the committed sorted proposal."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260822T080432Z-codex-sol-c1d64ae6",
+    "status": "paused",
+    "summary": "Query-dependent flow authorizer proposal is committed and strict-validated; ledger append cannot proceed until the authority-stale LMWORK-0010 claim from vanished session 20260822T073350Z-codex-sol-fa2e1d25 expires or is coordinator-reconciled.",
+    "validation": [
+      "foundationctl check --strict PASS at proposal commit; source commits 792bfc1c and 61ab0b1a are ancestors of canonical main."
+    ]
+  },
+  "schema_version": 1
+}

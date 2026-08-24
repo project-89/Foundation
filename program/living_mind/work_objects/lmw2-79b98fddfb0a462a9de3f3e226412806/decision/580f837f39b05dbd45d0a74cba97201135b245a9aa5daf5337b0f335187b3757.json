@@ -1,0 +1,87 @@
+{
+  "causal_inputs": [
+    "0d199ec6d9efe7e7326007bf7ab6fa5c6dd566f8d4aacd1fa488224c12128b7d",
+    "660b1ef54eac97922f4e0f61c92916036011e85c2df3b25f204dae93093c7d84",
+    "c679b0395fd91a9822e9165459a39f894bfad3175381dedce678040085c7a8c0"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "r28-lean-source-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0025.json",
+          "experiments/lm_core/hypotheses/LMHYP-0027.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-79b98fddfb0a462a9de3f3e226412806",
+          "experiments/lm_core/research_manifests/lmw2-79b98fddfb0a462a9de3f3e226412806.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-79b98fddfb0a462a9de3f3e226412806",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "At Candidate 0d199ec6d9efe7e7326007bf7ab6fa5c6dd566f8d4aacd1fa488224c12128b7d, LM-CORE-RIG authorizes exactly five ordered R28-derived Rung-0 Lean source paths: TopOneMarginStability, TransitiveTriadResidualAlgebra, AttentionResidualJacobianBridge, SelectionFlowCommutation, and CandidateIndependentBypassObstruction. External R28 commit b56dae71e74a8ba38e726401cef985210facdda4 and exact findings/protocol/results hashes d40468cf07128a1e654d8a18054d634f16b5b69127fb9b6b6be513a80da2b2f9, 5e5391d84424b943786b485e69a9738dcba2d4865def1454967b28ba5c3f5743, and 43d9fbf08d120ca4b8fa6f93e5ab18f75677a5e6a1bb428f24ad72c5c4c8668e remain evidence/input only. This grants no theorem, source, build, empirical, selection-threshold, replacement-law, R27 rescue, R28 authorizer, integration, capability, or architecture-rung credit. No threshold may be selected from R27 or R28 outcomes."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "546c8d60e88109724500d79931b98463eafb1471453b6539c36aee2862b54e2a",
+    "role": "decision_maker",
+    "session_id": "20260820T051426Z-fresh-lm-core-evidence-adjudicator-850d1d39"
+  },
+  "display_id": "LMFORMAL_R28_LEAN_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T044654Z-codex-retention-sensitivity-v12-author-aa47d9a3",
+      "20260820T050506Z-codex-retention-builder-v1-4-8fad084e",
+      "20260820T050804Z-fresh-lm-core-software-referee-f648b275"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "3204991ebfea9d0d53ace1d19773de22d677d909",
+  "integration_tree": "013507ddab2baa50b84f0de08bf7d5933e6c45fc",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0025.json",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79b98fddfb0a462a9de3f3e226412806",
+      "experiments/lm_core/research_manifests/lmw2-79b98fddfb0a462a9de3f3e226412806.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79b98fddfb0a462a9de3f3e226412806",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "580f837f39b05dbd45d0a74cba97201135b245a9aa5daf5337b0f335187b3757",
+  "object_type": "decision",
+  "prepublication_commit": "ccaeeb471122899281183ff2d1f6270ada1af088",
+  "prepublication_tree": "eb8dd32f43097091509f408e5aa87a24b95b5d1a",
+  "report": {
+    "bytes": 2705,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-79b98fddfb0a462a9de3f3e226412806/R28_LEAN_SOURCE_SCOPE_DECISION_2026-08-20.md",
+    "sha256": "546c8d60e88109724500d79931b98463eafb1471453b6539c36aee2862b54e2a"
+  },
+  "review_sha256s": [
+    "c679b0395fd91a9822e9165459a39f894bfad3175381dedce678040085c7a8c0"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-79b98fddfb0a462a9de3f3e226412806",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "660b1ef54eac97922f4e0f61c92916036011e85c2df3b25f204dae93093c7d84"
+}

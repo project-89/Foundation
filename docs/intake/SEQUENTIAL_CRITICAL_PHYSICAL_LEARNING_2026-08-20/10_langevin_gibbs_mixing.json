@@ -1,0 +1,28 @@
+{
+  "domain_id": "formal_foundations",
+  "hypothesis_ids": ["LMHYP-0006", "LMHYP-0020", "LMHYP-0021"],
+  "priority": "P0",
+  "risks": [
+    "Finite Gibbs identities do not establish that a discretized Langevin device samples the Gibbs law within the available settle time.",
+    "Global low-temperature mixing can be exponentially slow in a multibasin landscape; a basin-conditioned local certificate must never be promoted to a global one.",
+    "Euler-Maruyama bias, correlated samples, burn-in, and metrology error must be separately bounded."
+  ],
+  "subdomain_id": "dynamical_systems",
+  "success_criteria": [
+    "Formalize burn-in bias, correlated time-average variance, and two-phase EP error under an explicit LSI or spectral-gap premise, with separate global and basin-conditioned laws.",
+    "Add an explicit Euler-Maruyama or device-trajectory refinement defect and export an uncertainty receipt consumable by the calibrated Physical Nursery bridge.",
+    "Expose barrier, system-size, and critical-slowing dependence rather than assuming uniform global mixing."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+    "Foundation/Rung0_Substrate/GibbsEntropy.lean",
+    "docs/STOCHASTIC_ESTIMATOR_CERT_2026-07-04.md",
+    "experiments/ep_kuramoto/edge_memory_v2.py"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean"
+  ],
+  "summary": "Build the missing bridge between exact finite Gibbs algebra and finite-time noisy trajectories. The target is an honest global-or-basin-conditioned estimator certificate with discretization, burn-in, autocorrelation, variance, and critical-slowing terms, never an unqualified low-temperature mixing claim.",
+  "title": "Finite-time Langevin estimator refinement",
+  "work_kind": "formal"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-22T22:45:48.192160Z",
+  "branch": "codex/ep-v4-004-candidate-c8e3b083",
+  "commit": "23ed8808adda0c758e2cd5fdebc608e4b1ccf358",
+  "content_sha256": "fa5a274480366edcf6628f1474a372f0de323b7368fbd8bdd3ee12a2337e7795",
+  "id": "20260822T224548Z-LM-CORE-RIG-handoff-fa5a27448036",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Guardedly fast-forward reviewed lineage to clean symbolic main, verify schedule/dependency/disk gates, then execute once as foundation-ci with --no-seal-candidate."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260822T223140Z-codex-sol-c916f1d4",
+    "status": "complete",
+    "summary": "Joined three independent EP V4 004 pre-execution PASS Reviews from distinct contract, preregistration, and software actors on the immutable Candidate lineage; preserved all finding scars unchanged.",
+    "validation": [
+      "lm-work-object-check PASS; stage=execution_ready; blockers=[]; projection=e8c6e0efb6b4077454ae9d46f72db1d80a785378df6fc0a4cea28d7a655b3dc2; no experiment or test reruns"
+    ]
+  },
+  "schema_version": 1
+}

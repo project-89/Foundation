@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-21T12:21:07.681529Z",
+  "branch": "codex/register-888387c7-20d6799b",
+  "commit": "953637c43950a39e1e67f10a3f54c107d74c7182",
+  "content_sha256": "5c2f8444838a683af03f3b173944d2a0277e2d070b1046001ac5032df21ec9e9",
+  "id": "20260821T122107Z-LM-CORE-RIG-handoff-5c2f8444838a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-0f9b67746e1296d9ec92ad40888387c7"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260821T122010Z-codex-retention-sensitivity-v12-author-59c89968",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_SUCCESSOR_002 (lmw2-0f9b67746e1296d9ec92ad40888387c7).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

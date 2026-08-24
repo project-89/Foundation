@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T07:05:10.427939Z",
+  "branch": "codex/decision-lane-a-formal-20260821",
+  "commit": "6246cef06b5284a6def90ece649fbf9ee707af86",
+  "content_sha256": "50ec6a9d19a276639546132c0f16113e1fefa4cb29c9df3c0e9dd59e8a4f95e8",
+  "id": "20260821T070510Z-LM-CORE-RIG-handoff-50ec6a9d19a2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M generated/living_mind_inventory.json",
+      " M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Guarded-settle this closed branch to canonical main using detach, exact compare-and-swap, and reattach; then verify current views, clean worktrees, and no live sessions."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T065735Z-fresh-lm-core-evidence-adjudicator-b52d0f4d",
+    "status": "complete",
+    "summary": "Published the sole COMPLETE Lane A two-module formal Decision 0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de after a sealed-evidence-only audit. The grant is conditional Rung-0 qualification of the exact reciprocal two-slot and centered finite-temperature EP modules; no umbrella, device, experiment, Nursery, capability, integration, safety, or architecture credit.",
+    "validation": [
+      "Exact lm-work-object-check PASS: 12 objects, stage complete, merge_state clean, blockers empty, projection 178a1dabc03b9530f00e9ccfb9c3226e7487f8931c06429d8ffcc2873eb059af; no Lean, CI, RNG, model, checker, or experiment rerun."
+    ]
+  },
+  "schema_version": 1
+}

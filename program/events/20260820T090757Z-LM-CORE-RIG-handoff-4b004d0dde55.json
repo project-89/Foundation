@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T09:07:57.625979Z",
+  "branch": "codex/review-11d05836-20260820-formal",
+  "commit": "6f3aac8d63e7303de0ee67fcc21bb6abedf75354",
+  "content_sha256": "4b004d0dde55fb16968e6a5a7f5b15acf4e81cc7972aafdcbaab696a9cd9cc6a",
+  "id": "20260820T090757Z-LM-CORE-RIG-handoff-4b004d0dde55",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct evidence adjudicator publishes exactly one Decision and performs guarded canonical settlement; no Lean or CI rerun."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T090149Z-fresh-lm-core-software-referee-7ee8d184",
+    "status": "complete",
+    "summary": "Independent focused formal receipt review PASS; Review 3e0fa5d647082a683f38f3ef4ceea965bd7654f53aca2ecf7e7b2ff352585fda published and object-check clean at decision_pending.",
+    "validation": [
+      "Candidate receipt/source/dependency/toolchain/COW/two-target execution and claim ceilings audited; exit 0, empty stderr, no blockers."
+    ]
+  },
+  "schema_version": 1
+}

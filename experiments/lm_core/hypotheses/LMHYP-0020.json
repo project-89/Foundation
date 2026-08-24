@@ -1,0 +1,19 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0020",
+  "definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+  "domain_id": "living_mind",
+  "subdomain_id": "substrate_geometry",
+  "title": "The coupled CLR, Fiedler, and vortex fixed point at K_BKT is an attractor",
+  "statement": "The coupled coherence-lattice flow with Fiedler grounding and vortex fugacity has the K_BKT operating point as a dynamical attractor, closing the dynamics half of the Edge-Law/KKT pinning derivation.",
+  "kind": "formal",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Attractor status of the operating point only; the value 2/pi remains an imported premise."},
+  "strongest_falsifier": "The linearized coupled flow at the operating point has an unstable direction, or trajectories from an open neighborhood provably escape.",
+  "synthesis_note": "Fable intake ledger F-29 identifies this as an open coupled-system question and notes that bare bulk CLR repulsion cannot establish it.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": [], "architecture_ids": [], "evidence": []}
+}

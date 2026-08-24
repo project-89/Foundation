@@ -1,0 +1,30 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0001", "LMHYP-0009", "LMHYP-0010", "LMHYP-0014"],
+  "priority": "P0",
+  "risks": [
+    "FiniteTempEP proves an exact finite-ensemble derivative identity, not convergence of a finite-depth physical relaxer or equality to a protected two-slot innovation write.",
+    "Projection, regularization, sampling error, device error, and observation error contribute distinct defects and must not be collapsed into one unexplained epsilon.",
+    "This reciprocal bridge must not be advertised as a mechanism for asymmetric sequence orientation."
+  ],
+  "subdomain_id": "continual_learning",
+  "success_criteria": [
+    "Define a finite two-slot Gibbs energy whose centered EP contrast is reciprocal and maps to the regularized protected cross-slot innovation update.",
+    "Prove protected readout retention, target-error contraction, and bounded displacement with explicit projection, relaxation, sampling, calibration, and device-error terms.",
+    "Expose exact hypotheses under which the projected two-slot EP step can populate a PhysicalNurseryGrowthRefinement acceptance receipt, while keeping the external previous/live delay trace outside the EP claim and rejecting insufficient or stale evidence."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+    "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+    "docs/EP_GAP_LEDGER_2026-07-03.md"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean"
+  ],
+  "summary": "Formal bridge from the exact centered finite-ensemble EP contrast to a projected and regularized protected cross-slot write, with nudge, settle, sampling, calibration, and device errors explicit. The previous/live delay supplies order externally; EP remains reciprocal and receives no cross-window credit claim.",
+  "title": "Centered EP refines a protected two-slot update",
+  "work_kind": "formal"
+}

@@ -1,0 +1,53 @@
+{
+  "claim": {
+    "claim_id": "r28-lean-source-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope adds exactly five R28-derived Rung-0 Lean source paths: TopOneMarginStability, TransitiveTriadResidualAlgebra, AttentionResidualJacobianBridge, SelectionFlowCommutation, and CandidateIndependentBypassObstruction. This precursor binds external R28 commit b56dae71e74a8ba38e726401cef985210facdda4 and the exact findings/protocol/results hashes d40468cf07128a1e654d8a18054d634f16b5b69127fb9b6b6be513a80da2b2f9, 5e5391d84424b943786b485e69a9738dcba2d4865def1454967b28ba5c3f5743, and 43d9fbf08d120ca4b8fa6f93e5ab18f75677a5e6a1bb428f24ad72c5c4c8668e only as evidence/input. It grants no theorem, source, build, empirical, selection-threshold, replacement-law, R27 rescue, R28 authorizer, integration, capability, or architecture-rung credit. No threshold may be selected from R27 or R28 outcomes."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert len(raw)==7120 and hashlib.sha256(raw).hexdigest()=='bd6093fb4b609d989c584050afa488ef3c112503ecde3e4f9b3b1a7a113c6bf3';d=json.loads(raw);add=['Foundation/Rung0_Substrate/TopOneMarginStability.lean','Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean','Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean','Foundation/Rung0_Substrate/SelectionFlowCommutation.lean','Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean'];assert all(x not in d['write_scope'] for x in add);d['write_scope'].extend(add);out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();t=p.with_name(p.name+'.r28-lean-scope.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert z['write_scope'][-5:]==add and all(z['write_scope'].count(x)==1 for x in add);print('R28_LEAN_SCOPE_OK: exactly five paths; evidence-only hashes bound; no threshold selected')"
+    ],
+    "command_id": "AMEND_R28_LEAN_SOURCE_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_R28_LEAN_SCOPE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+      "hypothesis_id": "LMHYP-0027",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "08c852dc9fe5c66aaa99605e1a6183d6d15faf24bb1cb3264f0d31673b7c6715",
+      "hypothesis_id": "LMHYP-0025",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "R28_B56DAE71_FINDINGS_D40468CF_RESULTS_43D9FBF0",
+  "question": "Can LM-CORE-RIG add exactly the five bounded R28 Lean source paths while preserving R28 as post-outcome evidence only and forbidding any threshold selection from R27/R28?",
+  "question_key": "CONTROL:LM_CORE_RIG:R28_LEAN_SOURCE_PATH_SCOPE:V1",
+  "read_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0025.json",
+    "experiments/lm_core/hypotheses/LMHYP-0027.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_cutover.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-r28-lean",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}

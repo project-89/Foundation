@@ -1,0 +1,57 @@
+{
+  "claim": {
+    "claim_id": "sequential-addressed-learning-formal-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope contains exactly one appended SequentialAddressedLearning Lean source path, Foundation/Rung0_Substrate/SequentialAddressedLearning.lean. The external compile-green scratch artifact remains untouched at SHA-256 558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71 and 13478 bytes. This grants no source promotion, theorem, build, experiment, integration, publication, empirical continual-learning, capacity, Nursery capability, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='f79bebe4413307ba874e733bc8119f01124ba68c04dcbc9208d23875c2f076ca' and len(raw)==6983; d=json.loads(raw); add='Foundation/Rung0_Substrate/SequentialAddressedLearning.lean'; assert add not in d['write_scope']; before=list(d['write_scope']); d['write_scope'].append(add); assert d['write_scope']==before+[add] and d['write_scope'].count(add)==1; out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.sequential-addressed-learning-scope.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+    ],
+    "command_id": "AMEND_SEQUENTIAL_ADDRESSED_LEARNING_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_SEQUENTIAL_ADDRESSED_LEARNING_SCOPE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "formalize",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "formalize",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "SEQUENTIAL_ADDRESSED_LEARNING_COMPILE_GREEN_558C1027_13478_SCOPE_ONLY",
+  "question": "Can LM-CORE-RIG append only Foundation/Rung0_Substrate/SequentialAddressedLearning.lean once, while leaving the external compile-green scratch artifact untouched and granting no source or theorem credit?",
+  "question_key": "CONTROL:LM_CORE_RIG:SEQUENTIAL_ADDRESSED_LEARNING_FORMAL_PATH_SCOPE:V1",
+  "read_paths": [
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_cutover.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-sequential-addressed-learning",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0009", "LMHYP-0013"],
+  "priority": "P0",
+  "risks": [
+    "Repeated refitting on evaluation data can manufacture closure and erase evidence of physical drift.",
+    "A bridge calibrated at one temperature, load, age, or device instance does not automatically transfer."
+  ],
+  "subdomain_id": "nursery_architecture",
+  "success_criteria": [
+    "Freeze calibration parameters, validity intervals, sentinel channels, and recalibration triggers before evaluation.",
+    "Estimate drift across time, temperature, load, restart, and device instance with blind holdout windows.",
+    "Require expired calibration to fail closed and preserve the full pre/post-calibration audit trail."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/drift_calibration"
+  ],
+  "summary": "Define calibration validity and drift detection as part of the bridge premise, preventing post-hoc refits from masquerading as stable hardware-law closure.",
+  "title": "Hardware bridge drift and calibration law",
+  "work_kind": "engineering"
+}

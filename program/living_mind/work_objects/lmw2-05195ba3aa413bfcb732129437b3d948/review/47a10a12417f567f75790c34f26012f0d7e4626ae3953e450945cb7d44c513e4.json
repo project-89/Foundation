@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_SUBSTITUTION",
+      "description": "Bind four exact byte/hash/blob seals, unchanged source-lineage ancestry, pre/post command checks, and the receipt-only Candidate diff.",
+      "evidence_sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_ALIAS_OR_PHYSICAL_COPY",
+      "description": "Bind canonical and isolated cache verification plus the runner's fail-closed clonefile/reflink-only copy-on-write path.",
+      "evidence_sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TOOLCHAIN_OR_DEPENDENCY_DRIFT",
+      "description": "Bind the exact Lean toolchain, manifest-derived cache key, detached packages, Mathlib commit, and 8,113-artifact census.",
+      "evidence_sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARTIAL_BUILD_OR_TARGET_SUBSTITUTION",
+      "description": "Bind one exact four-target argv, four terminal target markers, and successful completion of the full 8,522-job dependency graph.",
+      "evidence_sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FORBIDDEN_PLACEHOLDER_LAUNDERING",
+      "description": "Bind the whole-word four-token pre-build scan, exact post-build seals, and absence of sorryAx in retained axiom output.",
+      "evidence_sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AXIOM_AUDIT_OMISSION",
+      "description": "Bind thirty exact names, source theorem census 6+7+9+8, thirty retained reports, and the allowed-axiom subset assertion.",
+      "evidence_sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONDITIONAL_THEOREM_AS_PHYSICS",
+      "description": "Bind typed receipt premises, explicit obstruction theorems, Rung-0 ceiling, and the absence of experiment or device evidence.",
+      "evidence_sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FOCUSED_BUILD_AS_UMBRELLA_OR_CI",
+      "description": "Bind the receipt-only diff, exact four-target command, absent umbrella/registry work, and explicit no-full-project/no-CI ceiling.",
+      "evidence_sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_POWERLAW_BKT_FOUR_MODULE_QUALIFICATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260821T101438Z-codex-retention-builder-v1-4-42992c6a"
+  },
+  "object_sha256": "47a10a12417f567f75790c34f26012f0d7e4626ae3953e450945cb7d44c513e4",
+  "object_type": "review",
+  "prepublication_commit": "75ef0c12d46c4bbc960e6d2971852834255aec5b",
+  "prepublication_tree": "957d8e1fc1d1efa22953b01168c1652c85e5c70c",
+  "punches": [],
+  "report": {
+    "bytes": 10212,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-05195ba3aa413bfcb732129437b3d948/POWERLAW_BKT_FOUR_MODULE_FORMAL_SOFTWARE_REVIEW_2026-08-21.md",
+    "sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "2ff3817a415073ff43ef6de60daba54f3efae39da757eb1200f59ac78480bc1c",
+    "role": "software_reviewer",
+    "session_id": "20260821T102023Z-fresh-lm-core-software-referee-22f9a247"
+  },
+  "schema_version": 2,
+  "target_sha256": "e455f7047450757b59f051d7323da74fb8b126036965678ec429589213247baa",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-05195ba3aa413bfcb732129437b3d948",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07"
+}

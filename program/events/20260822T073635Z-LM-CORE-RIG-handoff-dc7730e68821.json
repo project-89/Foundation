@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-22T07:36:35.357855Z",
+  "branch": "codex/ep-v4-candidate-27c618f5",
+  "commit": "567c6b55791d9a72865cc48222c4b271c58d8aae",
+  "content_sha256": "dc7730e688214e67f32806b1fda46bf26f1ba22cb641efc8828ff95cc6b9afaa",
+  "id": "20260822T073635Z-LM-CORE-RIG-handoff-dc7730e68821",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "one scar-bound Work correcting only launcher sys.path insertion"
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260822T073306Z-codex-retention-builder-v1-4-415ac869",
+    "status": "blocked",
+    "summary": "EP V4 pre-execution launcher failed before authority validation: runner could not import common.",
+    "validation": [
+      "receipt_sha256=b84d8a8116b530d20cb22d62715dad9b20f6a5162a181891eb6412b8dd628f0d; output=false; lease=false; rng=false; candidate=false"
+    ]
+  },
+  "schema_version": 1
+}

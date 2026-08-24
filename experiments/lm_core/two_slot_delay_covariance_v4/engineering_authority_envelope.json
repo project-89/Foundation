@@ -1,0 +1,142 @@
+{
+  "bindings": {
+    "freeze_path": "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+    "freeze_sha256": "53a4f73c3dc5acbdd248be981d0ac9ec8274e0771c72cac4da8209f1fcbc4d7e",
+    "implementation_sha256_by_path": {
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md": "8019c1a06a3cdf58070b0b594ae0dcaaba8a6a9352551162b103b755cf14d692",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py": "f3bdc6d915bf2887d910101d294c175347341db244345fcc8ba903e90cec6abd",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py": "af6edcd7d804d9d923b86265b45fc8cd4608dd0e0b64d9635bc8b34785443e04",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json": "65ed231a98a0c81d5157e49eba7241cb29ceb1edd194a941689a52a52513d97e",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py": "4ce222b0de3da5d84d612b6f0fd41a80c0a174f4836c5c06af18e57de86fb50a",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py": "ed1c939f7dc6bc2438577d33d80a1fefd8d8b313250be870dc01927b5d1ccc4b",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py": "b0c99f57073a097011ce9d63d650d98c48ffa7adf09d32371f60b234690743d0",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py": "4daab069f0cae0c6572eef8929f69939f912b82a8812f4181e575a92f4bf3f52",
+      "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py": "f50a172b4a325566638db070cbcf1bb90f662505452a9121e3c5c612a06e5595"
+    },
+    "lock_path": "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+    "lock_sha256": "5b3bc030f9324578bdec68908e193a32bd654680e3b016b0b20837257282705f",
+    "max_output_bytes": 16000000000,
+    "prereg_path": "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+    "prereg_sha256": "dbd1fd540b82713f59fc0a3b49ebb4017364ab7cc54240838faaa0d2710a15ae",
+    "raw_phase_tolerance": 1e-12,
+    "seed_manifest_path": "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+    "seed_manifest_rows": 28824,
+    "seed_manifest_sha256": "b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3",
+    "seed_namespace": "two-slot-delay-covariance-v4-20260820-frozen-v2",
+    "unit_ids": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023
+    ]
+  },
+  "claim_ceiling": {
+    "engineering_maximum": "A credit-false static engineering envelope for at most one later governed V4 scientific WorkSpec; this envelope alone authorizes no execution or scientific seed use.",
+    "forbidden": [
+      "unseen-edge generalization",
+      "autonomous sequence discovery",
+      "causal delay acquisition",
+      "categorical learned-adjoint equals reverse-cycle claim without witness",
+      "EP-to-ridge or physical-device refinement",
+      "nonzero protected innovation",
+      "protected-subspace rank growth",
+      "semantic task learning beyond the five-label score",
+      "asymmetric learned current",
+      "N2 revival",
+      "hardware validation",
+      "Nursery event",
+      "Living Mind, capability, or rung credit"
+    ],
+    "scientific_maximum": "One governed execution of the frozen finite five-label reciprocal two-slot toy."
+  },
+  "credit": false,
+  "engineering_authority_only": true,
+  "envelope_id": "EP_V4_ENGINEERING_AUTHORITY_004",
+  "envelope_sha256": "e541b7d0eaf802ed63ee837efa9bddd759574bd3d8de6f2f5b80bf3bd127e88d",
+  "environment": {
+    "blas_threads": 1,
+    "float_model": "IEEE-754 binary64",
+    "numpy_version": "2.2.6",
+    "python_implementation": "CPython",
+    "python_version": "3.12.11",
+    "rng": "numpy.random.Generator(PCG64)",
+    "thread_count": 1
+  },
+  "exact_runtime": {
+    "python_sha256": "7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2",
+    "wrapper_bytes": 1433,
+    "wrapper_path": "experiments/lm_core/run_exact_python.sh",
+    "wrapper_sha256": "1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6"
+  },
+  "execution_authorized": false,
+  "failed_predecessor": {
+    "candidate_file_sha256": "9ad715e14144efb8c2aef03a80c3c0407a9747b59947c2abef7a376c4b7ae854",
+    "candidate_sha256": "e436057d94aa1243d28db4035bbb775830d4d5c83923263c0e905c0b40f9e16a",
+    "closed_tip": "2f6247e4b5ccadc3d298b1bbc3692d69360bfab3",
+    "credit": false,
+    "failure": "ambient Python 3.14 lacked NumPy; eight of fourteen synthetic tests failed",
+    "focused_receipt_sha256": "b5316b8e11c9a5ee2b1c7b541fbaee31bfa0b5dbb45be6438be36e5b97a68549",
+    "work_id": "lmw2-925beb8c8ed53b91396edfc4f05f4b8a",
+    "work_spec_sha256": "2cf33718e8b89827ec2467c2d5329ad9ef609541b41ad2bfd147e7a49eb580ca"
+  },
+  "launch_nonce_sha256": "11439e5b2184625d35722e2ebdaed0d945b0c21938cf5afba896e2732e4d6d33",
+  "launch_policy": {
+    "lease_claim_root": "experiments/lm_core/execution_leases/two_slot_delay_covariance_v4",
+    "lease_nonce_hex_bytes": 32,
+    "max_lease_seconds": 172800,
+    "max_output_bytes": 16000000000,
+    "output_root": "experiments/lm_core/results/two_slot_delay_covariance_v4",
+    "require_immutable_run_receipt": true,
+    "require_separate_executor": true,
+    "required_review_kinds": [
+      "contract",
+      "prereg",
+      "software",
+      "result"
+    ],
+    "resource_class": "experiment_heavy",
+    "scientific_claim_id": "two-slot-delay-covariance-v4-scientific-execution-v2",
+    "scientific_gate": "scientific"
+  },
+  "one_shot": true,
+  "required_claim_id": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2",
+  "required_source_authorities": [
+    {
+      "decision_sha256": "f3797e169f584414ecbe3f08dc8889fec25afc1c3dbee928fd0cce59f7c8fd8b",
+      "work_id": "lmw2-0f698cbb57f89c589515943b0a29998e",
+      "work_spec_sha256": "4daf84db5b05a7aaaae87e8ddcc1cf70bd775a6172a97e2dd824eb55c7ac34cd"
+    },
+    {
+      "decision_sha256": "a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592",
+      "work_id": "lmw2-932e54ed8357e50f44547afe454726fc",
+      "work_spec_sha256": "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac"
+    },
+    {
+      "decision_sha256": "0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de",
+      "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+      "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
+    }
+  ],
+  "schema": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2",
+  "scientific_seed_use_authorized": false
+}

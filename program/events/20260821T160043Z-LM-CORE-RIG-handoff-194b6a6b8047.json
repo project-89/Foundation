@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T16:00:43.546752Z",
+  "branch": "codex/decision-joint-bkt-runner-source-20260821",
+  "commit": "6836cf5cc7e5b5935e30f07b75cd877138690b9c",
+  "content_sha256": "194b6a6b804716bbd1d5e9ba09266fcd4137d679771c2b98bb0998a5a5e90f64",
+  "id": "20260821T160043Z-LM-CORE-RIG-handoff-194b6a6b8047",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Guarded compare-and-swap the closed Decision lineage to exact canonical main, then leave heavy BKT science unauthorized."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T155323Z-fresh-lm-core-evidence-adjudicator-6d0e3eb0",
+    "status": "complete",
+    "summary": "Published complete credit-bounded joint-BKT six-file source/software Decision d7513ca5; sealed evidence only, no rerun and no scientific execution or capability credit.",
+    "validation": [
+      "Decision object-check PASS; stage complete; blockers empty; merge state clean; projection c6240090; exact six source seals 340150 bytes; Review e522beb5 PASS/no punches."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T20:50:28.628445Z",
+  "branch": "codex/nursery-three-source-review-20260819",
+  "commit": "12fb6b6b5699901871533a80df83733a5bf66173",
+  "content_sha256": "580faf8b9d71f533e9a265d319e63afcbed0fe745eee79a5347bcf06f62de928",
+  "id": "20260819T205028Z-LM-CORE-RIG-handoff-580faf8b9d71",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Distinct decision_maker adjudicates each exact Review and preserves source-stage-only claim ceilings."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T204318Z-fresh-lm-core-software-referee-4e9b9a8c",
+    "status": "complete",
+    "summary": "Independently audited and published PASS software Reviews for three Nursery source-stage Candidates; each exact closure object-checks PASS and is decision_pending. No Lean or CI rerun.",
+    "validation": [
+      "Online Review 2e07f5d9e4d67d4d16985375d7c0a302283b3990d2dac3bced4435942050119d: object-check PASS, decision_pending.",
+      "Interference Review ebef3dfca204d1ec481226d712fd0f7b876d27a5f3305b6c7de940fc878ed58d: object-check PASS, decision_pending.",
+      "Transactions Review 2ad363c9fdda445f2b4358ed31d3bcf09da7d2b1ceb03892f8a44a55dad8b3c5: object-check PASS, decision_pending."
+    ]
+  },
+  "schema_version": 1
+}

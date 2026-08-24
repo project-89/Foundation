@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T04:02:46.253066Z",
+  "branch": "codex/regularized-protected-innovation-source-review-20260820",
+  "commit": "19c8d64b374f42ebc86b000d452dd50fb61d4cf6",
+  "content_sha256": "e5d5e37e152b59409fa3cffc1f86e7d933675b3c4f8bba3d54dd0fcef4306545",
+  "id": "20260820T040246Z-LM-CORE-RIG-handoff-e5d5e37e152b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate Review 69338fa12708fc88b9d8284ca6f0f7bc549c2241b5e751dac0368944f3cae7ab."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T040012Z-fresh-lm-core-software-referee-7288fc16",
+    "status": "complete",
+    "summary": "Audited the exact RegularizedProtectedInnovation source Candidate and published one PASS software Review. No Lean or CI rerun; formal qualification remains separate.",
+    "validation": [
+      "Source SHA-256 34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636 / 9176 bytes matches Candidate inventory and sealed receipt.",
+      "Dependency scope Decision c4e34596cc92664391bed050ab37813f68cfe9fbe9d5503446f5677b8071352a is complete and exact.",
+      "Review 69338fa12708fc88b9d8284ca6f0f7bc549c2241b5e751dac0368944f3cae7ab object-check PASS and decision_pending.",
+      "No sorry/admit/axiom/unsafe/IO; ridge bound and loss of one-step exact correction remain explicit."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T18:51:31.252125Z",
+  "branch": "codex/register-452adb4d-035fd2dd",
+  "commit": "2b2c6e9345bc981461c213ca9f58bc751bc110dc",
+  "content_sha256": "acd09dd0326f3f67cc77d379d85ff58dc07c4d5571f62ad7b08e26136c3c098a",
+  "id": "20260819T185131Z-LM-CORE-RIG-handoff-acd09dd0326f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T185104Z-codex-retention-sensitivity-v12-author-0d517f53",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_TRANSFORMER_LOHE_UMBRELLA_INTEGRATION_V3 (lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
