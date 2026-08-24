@@ -925,7 +925,7 @@ def _discover_engineering_authority(
     work = _validate_governance_object(_work_spec_path(work_id, work_sha), "work_spec", work_sha)
 
     try:
-        checked = _check_work_via_foundationctl(work_id, object_sha=decision_sha)
+        checked = _check_work_via_foundationctl(work_id)
     except Exception as exc:
         raise V4Error(f"engineering-authority closure is invalid: {exc}") from exc
     projection = checked.get("projection", {})
