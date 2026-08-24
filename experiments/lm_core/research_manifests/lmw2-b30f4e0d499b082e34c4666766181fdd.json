@@ -1,0 +1,58 @@
+{
+  "claim": {
+    "claim_id": "formal-nursery-transaction-invariants-v1",
+    "max_rung": 0,
+    "statement": "At the authority-bound source tree and pinned Lean toolchain, the typed Nursery checkpoint reference model elaborates its restart, answer-learning separation, and unique consequence-owner invariants. This grants no serializer equivalence, runtime atomicity, crash recovery, organism intelligence, empirical, or capability claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.NurseryTransactionInvariants"
+    ],
+    "command_id": "CHECK_FORMAL_NURSERY_TRANSACTION_INVARIANTS_MODULE_BUILD",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b",
+      "work_id": "lmw2-6b8a0308e2caa0bef92063914bad08a0",
+      "work_spec_sha256": "32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0"
+    }
+  ],
+  "display_id": "FORMAL_NURSERY_TRANSACTION_INVARIANTS_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "FORMAL_NEXT_REGISTERED_V1:aa1db9e33026a2baed90e477c79847f85d6b8c48",
+  "question": "Does the exact typed Nursery checkpoint reference model elaborate restart preservation, answer-learning separation, and unique consequence-owner invariants while retaining the stated runtime exclusions?",
+  "question_key": "FORMAL:NURSERY:TRANSACTION_INVARIANTS:V1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/decision/bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b.json",
+    "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/work_spec/32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-nursery-transaction",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/formal_nursery_transaction_invariants_v1"
+  ]
+}

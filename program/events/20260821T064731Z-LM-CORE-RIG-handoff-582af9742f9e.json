@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-21T06:47:31.493306Z",
+  "branch": "codex/review-lane-a-formal-20260821",
+  "commit": "b8f37a9a0852207ba6811371de77312da692f84a",
+  "content_sha256": "582af9742f9e3b1e1e5555f83203bd11220ac3cea61ff1abd0f571a0c959f5c9",
+  "id": "20260821T064731Z-LM-CORE-RIG-handoff-582af9742f9e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A genuinely distinct evidence adjudicator may inspect this reviewed lineage and publish the sole Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260821T064257Z-fresh-lm-core-software-referee-c03ef50e",
+    "status": "complete",
+    "summary": "PASS software Review 5ad06befa76e7c60cc1cb3b53fd297fb55a54ec1efd6c9596cb6e67483d07c07 published for Lane A two-module formal Candidate b865e13fffc2a4d8d8cecdf58e93e6f19b2141e84aeeb9e6d3dc8af8c4322aad. Exact receipt-only topology, COW/toolchain/source seals, complete 8511-job two-target transcript, forbidden-token fence, fourteen allowlisted axiom reports, and narrow claim ceiling passed. No Lean/CI rerun and no adjudication.",
+    "validation": [
+      "lm-work-object-check PASS; stage decision_pending; merge_state clean; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}

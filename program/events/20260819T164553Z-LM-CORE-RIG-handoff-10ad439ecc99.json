@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T16:45:53.449104Z",
+  "branch": "codex/lohe-retraction-defect-review-20260819",
+  "commit": "a6cce80d99bf6db629759156c4b9d605cc25def6",
+  "content_sha256": "10ad439ecc997208e960a9bdaaca46ccd2183e3ab69c59b063f79c1c528668fc",
+  "id": "20260819T164553Z-LM-CORE-RIG-handoff-10ad439ecc99",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct decision maker may adjudicate Candidate 853eff8b5516431d576ef2f1161a08eac67ee079432bbf97eb98e7498e0b66f6 from Review f089f8a3d976ec93a98c5cd817c630fb2f67e810f549c18890b5188f1c17cf66."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T164222Z-fresh-lm-core-software-referee-b80b1f3b",
+    "status": "complete",
+    "summary": "PASS: exact insertion-only geometric-defect source extension resisted all bounded attacks; Review f089f8a3d976ec93a98c5cd817c630fb2f67e810f549c18890b5188f1c17cf66. No Lean or CI rerun; source custody only.",
+    "validation": [
+      "Candidate commit/tree, hashes, insertion-only 71-line delta, exactly five declarations, operational receipt exit 0, and explicit claim boundary audited."
+    ]
+  },
+  "schema_version": 1
+}

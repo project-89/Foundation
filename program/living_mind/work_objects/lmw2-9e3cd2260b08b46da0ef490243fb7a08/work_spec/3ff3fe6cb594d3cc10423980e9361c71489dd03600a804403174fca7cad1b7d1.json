@@ -1,0 +1,136 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "9e3cd2260b08b46da0ef490243fb7a08f0b2b701a3dc77d2f5443fc213be7cb6",
+    "role": "author",
+    "session_id": "20260820T033648Z-codex-retention-sensitivity-v12-author-dbd1e215"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "skyrmion-native-substrate-v2-specification",
+      "max_rung": 0,
+      "statement": "A content-bounded engineering specification exists for a progressive T0–T4 skyrmion native-substrate program, binding architecture, controls, state mapping, protocols, instrumentation, falsification gates, receipts, safety, failure modes, cost/facility tiers, partner boundaries, and theorem-to-measurement traceability. This grants documentation and planning credit only: no device result, skyrmion-to-Lohe equivalence, autonomous learning, performance, energy, density, retention, phase-locking, Nursery capability, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "skyrmion-native-substrate-v2",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67",
+      "work_id": "lmw2-188dd9b213e6898006270983b03c266b",
+      "work_spec_sha256": "9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b"
+    },
+    {
+      "decision_sha256": "c22cfd91570ce60202d9be98018709d7a45d98a15ad3ac8a09f71a7ea9a20bab",
+      "work_id": "lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+      "work_spec_sha256": "40b3f812a6308393633d60755407730207c2043eb023aa5ee98547aa118c19f9"
+    },
+    {
+      "decision_sha256": "97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21",
+      "work_id": "lmw2-9e09c36768d6a119c31bacc0896ff91e",
+      "work_spec_sha256": "f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f"
+    },
+    {
+      "decision_sha256": "e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a",
+      "work_id": "lmw2-a106f0a48e98e99f1335c23d87389449",
+      "work_spec_sha256": "e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070"
+    }
+  ],
+  "display_id": "LMDESIGN_SKYRMION_NATIVE_SUBSTRATE_V2_CORRECTION",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "from pathlib import Path;p=Path('experiments/lm_core/protocols/SKYRMION_NATIVE_SUBSTRATE_V2.md');s=p.read_text();required=['Architecture and device stack','State mapping and honest mathematical bridge','Progressive build program: T0–T4','Experimental protocols','Instrumentation and calibration','Acceptance and falsification gates','Data and receipt schema','Safety and failure containment','BOM and facility tiers','Partner versus home-lab boundary','Theorem-to-measurement traceability','Failure modes and pivots'];assert p.stat().st_size>=24000;assert all(x in s for x in required);assert 'LLG/Thiele' in s and 'not exact Lohe' in s and 'fixed reservoir' in s and 'in-situ learning' in s;print('SKYRMION_NATIVE_SUBSTRATE_V2_DOC_OK')"
+      ],
+      "command_id": "CHECK_SKYRMION_NATIVE_SUBSTRATE_V2",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "3ff3fe6cb594d3cc10423980e9361c71489dd03600a804403174fca7cad1b7d1",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "f146c6b4bb1581767c14cc8587dcb56ecdfdfc58",
+  "prepublication_tree": "c9d13e67a254f38f948ff1ce1079305fd0548672",
+  "question": {
+    "protocol_evidence_id": "PARENT_ROADMAPS_SHA256:b2d6ea24250d6ed17e49b90087a4b611127db2f9757970cba7e83c70eaf7c5c7:3b522ef6451f1d5377ffac2c8f517a1bb6dea0b2201ae10928ffca904513ff8e",
+    "question_key": "DESIGN:SKYRMION:NATIVE_SUBSTRATE:V2",
+    "statement": "Can the two legacy skyrmion roadmaps and the current formal Living Mind/Lohe results be distilled into one honest, executable native-substrate v2 specification whose staged builds and receipts can falsify the hardware program without promoting LLG/Thiele dynamics to exact Lohe or fixed-reservoir computation to in-situ learning?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "docs/HARMONIC_SECTOR_FRONTIER_2026-07-04.md",
+      "docs/TOPOLOGICAL_ELIGIBILITY_TRACE_2026-07-04.md",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0022.json",
+      "experiments/lm_core/hypotheses/LMHYP-0023.json",
+      "experiments/lm_core/hypotheses/LMHYP-0024.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e3cd2260b08b46da0ef490243fb7a08",
+      "experiments/lm_core/research_manifests/lmw2-9e3cd2260b08b46da0ef490243fb7a08.json",
+      "program/living_mind/work_objects/lmw2-188dd9b213e6898006270983b03c266b/decision/83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67.json",
+      "program/living_mind/work_objects/lmw2-31e59fe75e0dd93e4d796e44dd0be03f/decision/c22cfd91570ce60202d9be98018709d7a45d98a15ad3ac8a09f71a7ea9a20bab.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/decision/97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21.json",
+      "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/decision/e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/protocols/SKYRMION_NATIVE_SUBSTRATE_V2.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e3cd2260b08b46da0ef490243fb7a08"
+    ]
+  },
+  "work_id": "lmw2-9e3cd2260b08b46da0ef490243fb7a08"
+}

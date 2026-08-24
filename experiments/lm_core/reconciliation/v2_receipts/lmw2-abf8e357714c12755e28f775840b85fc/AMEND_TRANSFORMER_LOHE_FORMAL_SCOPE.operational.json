@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='95ae2e081b45327bde775cdb705fefe456575c9b507f0e48ae407c9813b9b99c' and len(raw)==6384; d=json.loads(raw); add=['Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean','Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean','Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean','Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean','Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean']; assert all(x not in d['write_scope'] for x in add); d['write_scope'].extend(add); out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.transformer-lohe-scope.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+  ],
+  "authority_commit": "daac054d0dbd5670842da8e32e9a8fd7fe0cb80e",
+  "authority_tree": "fd1f343ac503f3153657d855be50be20c41c6f09",
+  "command_id": "AMEND_TRANSFORMER_LOHE_FORMAL_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "fb17207e14943edb384e2dfc76287d27e43e29d77a7735c9a12491b958f72e8c",
+    "role": "producer",
+    "session_id": "20260819T145715Z-codex-retention-builder-v1-4-3e607da3"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-abf8e357714c12755e28f775840b85fc",
+  "work_spec_sha256": "95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e"
+}

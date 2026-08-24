@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "0be7342e81f5102a8ee27a48a4e703d6811c40bf9149768f9ecd3019d5aa1d37",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "7df782d8350f797fe1756fe5195dd1914f9fde8243db08ec9eceb248bdc95b83",
+      "hypothesis_id": "LMHYP-0024"
+    }
+  ],
+  "priority": "P1",
+  "proposal_id": "RSCH-0be7342e81f5102a8ee2",
+  "risks": [
+    "Convergence assumptions must not be retroactively asserted for finite trained transformers.",
+    "Layer-dependent weights require a nonautonomous field rather than a fixed classical Lohe law."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "transformer_dynamics",
+  "submitted_at": "2026-08-19T04:01:55.447000Z",
+  "submitted_by": {
+    "actor": "geometric-compression-intake",
+    "commit": "9939ec71beced8dfe0a25743b6026dc5cc0610a4",
+    "provider": "human",
+    "tree": "84b3d5d761c1a346211cd3ea409c055e238852a4"
+  },
+  "success_criteria": [
+    "Make the error bound and nonautonomous parameter interpolation explicit.",
+    "Prove convergence of the discrete normalized residual scheme as h=1/L tends to zero.",
+    "State explicit uniform regularity, boundedness, and residual-scaling hypotheses."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+    "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean"
+  ],
+  "summary": "Formalize the Rung-3 controlled limit from depth-scaled discrete, layer-dependent Lohe-type updates to a nonautonomous generalized continuous flow under explicit hypotheses.",
+  "title": "Controlled continuous-depth Lohe limit",
+  "work_kind": "formal"
+}

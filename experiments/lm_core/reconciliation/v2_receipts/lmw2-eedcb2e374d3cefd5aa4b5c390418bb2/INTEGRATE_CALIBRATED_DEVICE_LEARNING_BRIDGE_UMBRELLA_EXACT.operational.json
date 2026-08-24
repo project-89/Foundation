@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess\nP=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();G=lambda *a:subprocess.check_output(a,text=True).strip()\nF=P('Foundation.lean');R=P('generated/registry.yaml');S=P('Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean')\nassert not G('git','status','--porcelain') and (len(F.read_bytes()),H(F))==(5461,'90a11913c9a5ac5b9e3fd4165bf0afe8584ddecfaca63ead3e45f35681692a11') and (len(R.read_bytes()),H(R))==(165132,'e52e6b7c797cc100b9e004b419092ffce62db01b3f9e99e5999dca6abfa563eb') and (len(S.read_bytes()),H(S))==(22901,'d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8')\nb=F.read_bytes();old=b'import Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement\\nimport Foundation.Rung1_EM_2D.Critical\\n';new=b'import Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement\\nimport Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge\\nimport Foundation.Rung1_EM_2D.Critical\\n';assert b.count(old)==1 and b'CalibratedDeviceLearningBridge\\n' not in b;o=b.replace(old,new);assert (len(o),hashlib.sha256(o).hexdigest())==(5526,'8afdd08d3c8d68daf176659922a0e16d593cc571bde797e3612eba0cda870e03')\nt=P('Foundation.lean.calibrated-bridge.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(o);f.flush();os.fsync(f.fileno());f.close();os.replace(t,F)\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink() and G('git','-C',str(M),'rev-parse','HEAD')=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake';subprocess.run([L,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([L,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E)\nassert (len(F.read_bytes()),H(F))==(5526,'8afdd08d3c8d68daf176659922a0e16d593cc571bde797e3612eba0cda870e03') and (len(R.read_bytes()),H(R))==(165612,'8dc745ba4543c997cd3bcc0997edf9cdf222b96d975ff2d7de611920f8bc2d25') and (len(S.read_bytes()),H(S))==(22901,'d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8')\ns=R.read_text();assert s.count('node_count: 412\\n')==1;d='Foundation.Rung0.PhysicalNurseryDeviceBridge.calibratedDeviceBridge_closesCanonicalLeaves';q='  - decl: '+d+'\\n';assert s.count(q)==1;i=s.index(q);j=s.find('  - decl:',i+len(q));z=s[i:j if j>=0 else len(s)];assert all(z.count(x)==1 for x in ['    rung: 0\\n','    kind: proven\\n','    sorry: false\\n'])\nu=G('git','status','--porcelain=v1','--untracked-files=all').splitlines();assert {x[3:] for x in u}=={'Foundation.lean','generated/registry.yaml'}\nprint('CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_OK: one final Rung-0 import; source unchanged; full Foundation build; GenViews 411->412; one bounded Rung-0 proven sorry-free node')"
+  ],
+  "authority_commit": "c56ee56916cc5a0095f9240928878ea490320437",
+  "authority_tree": "0c1763f4adbce0e7e95345abbaa942973973f43b",
+  "command_id": "INTEGRATE_CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_EXACT",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e499e4f8c4b912d8ad1684204f7fb9b04f153128b3ab2d4ddef15e37082fdac0",
+    "role": "producer",
+    "session_id": "20260820T210218Z-codex-retention-builder-v1-4-09cc9b01"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 392,
+    "sha256": "b6d7b0cd2274e4b4061da2213188b36536932393672c38f381c01d9df44b5a00"
+  },
+  "stdout": {
+    "bytes": 45310,
+    "sha256": "1d1d0d9b3b638db54bd25bc57d564f094f22f888b8947463e26324eff141d78e"
+  },
+  "work_id": "lmw2-eedcb2e374d3cefd5aa4b5c390418bb2",
+  "work_spec_sha256": "eee2e48bc577cf1eec86685899169471c916f57416554da5a29850431de0051c"
+}

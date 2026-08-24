@@ -1845,6 +1845,19 @@
     },
     {
       "depends_on": [],
+      "id": "PHY-ALPHA-CHAIN",
+      "lane": "physics",
+      "lean_decls": [
+        "Foundation.Rung1.K_BKT",
+        "Foundation.Bessel.inv_R0_pow4_skeleton",
+        "Foundation.Rung2.diamond_z_ge_four",
+        "Foundation.Rung2.bravais_bound_tight"
+      ],
+      "priority": "P2",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
       "id": "PHY-FINITE-PACKET-BILINEAR-EXPANSION",
       "lane": "physics",
       "lean_decls": [],
@@ -2187,6 +2200,17 @@
       "prerequisites": [],
       "priority": "P0",
       "stage": "retired",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-INTAKE",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "scout",
       "work_kind": "operations"
     },
     {

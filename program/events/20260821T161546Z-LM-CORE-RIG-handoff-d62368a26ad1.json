@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T16:15:46.316793Z",
+  "branch": "codex/decision-publisher-source-qual-20260821",
+  "commit": "193bd5924fcec14d3ffc8926ef353fc853437d52",
+  "content_sha256": "d62368a26ad17407c8b94ef10111aaf341b5ab9162869b2c8263139e524f4948",
+  "id": "20260821T161546Z-LM-CORE-RIG-handoff-d62368a26ad1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct activation-aware Work, independent Review, and Decision may consume this Decision before any canonical source movement."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T161509Z-fresh-lm-core-evidence-adjudicator-0173d696",
+    "status": "complete",
+    "summary": "Settlement custody closed bounded publisher source qualification Decision 1c97e450a739e5b1df37e0a4e0d8cc9512096fd6539d0db2357cb2a916feecab. Exact donor c2946ec0 / twelve seals / 92 captured tests qualified; canonical source remains uninstalled and all activation, science, result, capability, Nursery, Living Mind, architecture, and integration credit remain denied. Preceding session d16de79d failed closed at handoff because its pre-merge base exposed inherited BKT paths outside its narrow lease; it was expired through the supported session mechanism with no event, republish, rewrite, or CAS.",
+    "validation": [
+      "Decision object-check PASS; four causal objects; stage=complete; blockers=[]; exact report SHA-256 93706d0aacce71264bc441fbb6186b49e7bd61ce3c1adbcbae976aa346c932b4 / 6251 bytes; pre-handoff render check CURRENT; no test, experiment, or scientific seed rerun."
+    ]
+  },
+  "schema_version": 1
+}

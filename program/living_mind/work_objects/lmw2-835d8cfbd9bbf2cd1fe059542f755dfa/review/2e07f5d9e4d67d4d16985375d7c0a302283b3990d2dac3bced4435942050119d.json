@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute exact source bytes, candidate commit/tree, clean parent, and operational receipt identity.",
+      "evidence_sha256": "9b6fb5d15a1cca1abab5b91c91f75ee3e51626aecb4808276bcbbbc10ca83e8d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_SCOPE_SMUGGLING",
+      "description": "Require only the packet-authorized source and its work-local receipt in the candidate commit.",
+      "evidence_sha256": "9b6fb5d15a1cca1abab5b91c91f75ee3e51626aecb4808276bcbbbc10ca83e8d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_PLACEHOLDER",
+      "description": "Reject sorry, admit, axiom, unsafe, IO, or statement-level escape; do not grant Lean credit at source stage.",
+      "evidence_sha256": "9b6fb5d15a1cca1abab5b91c91f75ee3e51626aecb4808276bcbbbc10ca83e8d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STEP_SIZE_OR_CONVERGENCE_LAUNDERING",
+      "description": "Require the nonunit factor, sharp unit-cue fence, hostile endpoints, collateral overlap, and no empirical or changing-data convergence claim.",
+      "evidence_sha256": "9b6fb5d15a1cca1abab5b91c91f75ee3e51626aecb4808276bcbbbc10ca83e8d",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE_STAGE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T202855Z-codex-retention-builder-v1-4-3e6e2924"
+  },
+  "object_sha256": "2e07f5d9e4d67d4d16985375d7c0a302283b3990d2dac3bced4435942050119d",
+  "object_type": "review",
+  "prepublication_commit": "12fb6b6b5699901871533a80df83733a5bf66173",
+  "prepublication_tree": "b55301e4634d5e61278a93e50cc8ccdf6424c362",
+  "punches": [],
+  "report": {
+    "bytes": 2504,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa/ONLINE_ADDRESSED_LEARNING_SOURCE_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "9b6fb5d15a1cca1abab5b91c91f75ee3e51626aecb4808276bcbbbc10ca83e8d"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "c6648180600e4a1c4bee0b2ed8be864fa1b01689f9cbecea3b88d1709ae5b1c1",
+    "role": "software_reviewer",
+    "session_id": "20260819T204318Z-fresh-lm-core-software-referee-4e9b9a8c"
+  },
+  "schema_version": 2,
+  "target_sha256": "8c4370af214fd0872d5100eb2a2ef4925a4eb7cceb9173bd47ae83d87b8ca8ea",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-835d8cfbd9bbf2cd1fe059542f755dfa",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a39f3851db4bc60f23fdd825beb6298a4a0a718bb95d258b7b29db5f12a6fb82"
+}

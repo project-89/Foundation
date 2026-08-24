@@ -1,0 +1,72 @@
+{
+  "claim": {
+    "claim_id": "two-slot-ep-v4-noncircular-authorization-source-successor-only",
+    "max_rung": 0,
+    "statement": "Install only the seven-line EP V4 runner local-import bootstrap from donor commit 04d9a963e29ca499729d927377dba7a4557af39d / tree cd82dd8e6d3937cd91892e57eac77d5f581b0a6f, changing runner.py from SHA-256 cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa / 55,138 bytes to ed1c939f7dc6bc2438577d33d80a1fefd8d8b313250be870dc01927b5d1ccc4b / 55,476 bytes. The bootstrap derives runner.py's own parent directory and inserts it into sys.path only when absent, before importing the existing common and model siblings. README.md, common.py, execution_authorization.schema.json, and tests/test_v4_runner.py remain byte-identical but stay in the narrow authorization-source successor scope required by the frozen envelope validator. The unchanged exact launcher must progress past module import and stop at the expected pre-envelope binding gate without lease, output, RNG, Candidate, scientific execution, or credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,os,pathlib,subprocess,sys;P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();D='04d9a963e29ca499729d927377dba7a4557af39d';DT='cd82dd8e6d3937cd91892e57eac77d5f581b0a6f';RP='experiments/lm_core/two_slot_delay_covariance_v4/runner.py';OLD=('cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa',55138);NEW=('ed1c939f7dc6bc2438577d33d80a1fefd8d8b313250be870dc01927b5d1ccc4b',55476);assert subprocess.check_output(['git','rev-parse',D],text=True).strip()==D and subprocess.check_output(['git','rev-parse',D+'^{tree}'],text=True).strip()==DT;p=P(RP);before=p.read_bytes();assert (H(before),len(before))==OLD;after=subprocess.check_output(['git','show',D+':'+RP]);assert (H(after),len(after))==NEW and after.count(b'Bootstrap only this frozen local-module directory before importing siblings.')==1;t=p.with_name(p.name+'.runner-import-bootstrap.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(after);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);assert (H(p.read_bytes()),len(p.read_bytes()))==NEW;u=subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py'],text=True,capture_output=True);assert u.returncode==0 and 'Ran 18 tests' in u.stderr and 'OK' in u.stderr,(u.returncode,u.stdout,u.stderr);W='lmw2-9bf88b31d4c6c3882c54e555a57d6f85';S='59173e7056e8dadfb930aee623021e5373ffdcc347efcc70cf03b3f8473000d2';w=json.loads(P(f'program/living_mind/work_objects/{W}/work_spec/{S}.json').read_text());c=w['exact_commands'][0];out=P('experiments/lm_core/results/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4');lease=P('experiments/lm_core/execution_leases/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4.json');assert not out.exists() and not lease.exists();q=subprocess.run(c['argv'],cwd='.',env=dict(os.environ),text=True,capture_output=True);assert q.returncode==2 and 'engineering envelope static bindings drifted' in q.stderr and 'ModuleNotFoundError' not in q.stderr and not q.stdout and not out.exists() and not lease.exists(),(q.returncode,q.stdout,q.stderr);print('EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE_OK: one runner postimage; 18 tests PASS; unchanged exact launcher passes import and fails closed before envelope/lease/output/RNG/science')"
+    ],
+    "command_id": "INSTALL_VERIFY_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "86dfe87de0907c605ab899b1c73fe6e3dd079de8edc986cdf972bc2a21858b8e",
+      "work_id": "lmw2-0f9b67746e1296d9ec92ad40888387c7",
+      "work_spec_sha256": "fdeb2d2c823710c1c8c4d1a9cd635f751d08038259af5d98569dfee9d91fa910"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "EP_V4_RUNNER_IMPORT_BOOTSTRAP_SCAR_B84D8A81_DONOR_04D9A963_STATIC_ONLY",
+  "question": "Can the failed scientific launch Work lmw2-9bf88b31d4c6c3882c54e555a57d6f85 / WorkSpec 59173e7056e8dadfb930aee623021e5373ffdcc347efcc70cf03b3f8473000d2 / receipt b84d8a8116b530d20cb22d62715dad9b20f6a5162a181891eb6412b8dd628f0d be corrected at the source boundary by adding only a deterministic runner-local import bootstrap, while keeping the exact launcher argv, preregistration, seeds, nonce commitment, environment, claim ceiling, and every other implementation byte unchanged?",
+  "question_key": "ENGINEERING:TWO_SLOT_DELAY_COVARIANCE_V4:RUNNER_IMPORT_BOOTSTRAP:V1",
+  "read_paths": [
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.stderr",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.stdout",
+    "experiments/lm_core/research_manifests/lmw2-9bf88b31d4c6c3882c54e555a57d6f85.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+    "program/events/20260822T073635Z-LM-CORE-RIG-handoff-dc7730e68821.json",
+    "program/living_mind/work_objects/lmw2-0f9b67746e1296d9ec92ad40888387c7/decision/86dfe87de0907c605ab899b1c73fe6e3dd079de8edc986cdf972bc2a21858b8e.json",
+    "program/living_mind/work_objects/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/work_spec/59173e7056e8dadfb930aee623021e5373ffdcc347efcc70cf03b3f8473000d2.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "two-slot-ep-v4-runner-source",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T03:47:04.490979Z",
+  "branch": "codex/regularized-protected-innovation-scope-review-20260820",
+  "commit": "b5940ec3e451596395cc605788f5efea0e4f1905",
+  "content_sha256": "8115e7cede482c4c9dd163bc0f2f1d1dd6fd6cafee57d24ca04a45b8f9517e4c",
+  "id": "20260820T034704Z-LM-CORE-RIG-handoff-8115e7cede48",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate Review 1ec73503cc67483a8cce1b24e8f8779063b5c80e7caf4020c5dbe27d18b53e9e."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T034425Z-fresh-lm-core-software-referee-e7e17ae6",
+    "status": "complete",
+    "summary": "Audited exact RegularizedProtectedInnovation packet-scope Candidate and published one PASS software Review. No Lean or CI rerun; external scratch artifact remains creditless.",
+    "validation": [
+      "Candidate f762d722d00ab5e41fef346b977316b82d33a51d97aa10a063b55218851a0a98 changes only packet and receipt; exact one-path append.",
+      "Review 1ec73503cc67483a8cce1b24e8f8779063b5c80e7caf4020c5dbe27d18b53e9e object-check PASS and decision_pending.",
+      "Scratch SHA-256 34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636 / 9176 bytes was neither imported nor executed."
+    ]
+  },
+  "schema_version": 1
+}

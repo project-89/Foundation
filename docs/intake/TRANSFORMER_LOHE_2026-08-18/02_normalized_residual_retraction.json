@@ -1,0 +1,27 @@
+{
+  "domain_id": "geometric_compression",
+  "hypothesis_ids": [
+    "LMHYP-0023"
+  ],
+  "priority": "P0",
+  "risks": [
+    "Do not confuse an exact discrete retraction identity with an exact analytical ODE flow.",
+    "State separately whether the normalization is sphere normalization, RMSNorm, or a LayerNorm quotient/ellipsoid model."
+  ],
+  "subdomain_id": "transformer_dynamics",
+  "success_criteria": [
+    "Define the normalized residual update as an explicit manifold retraction step.",
+    "Prove the exact retraction-Euler correspondence for the mapped transformer field.",
+    "Isolate the assumptions needed for a local truncation-error estimate without claiming them for trained models."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+    "Foundation/Rung0_Substrate/BridgeLohe.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean"
+  ],
+  "summary": "Formalize the exact Rung-2 algorithmic statement that Normalize(x+hF(x)) is a specified retraction-Euler update on normalized state space, while keeping approximation to the continuous trajectory as a separate theorem.",
+  "title": "Normalized residual update as retraction Euler",
+  "work_kind": "formal"
+}

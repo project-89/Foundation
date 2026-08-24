@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-16T07:21:38.856365Z",
+  "branch": "codex/lmwork-0054-integrate-2026-08-16",
+  "commit": "3325aa381742292cd057c2a92b4b94ac30bc1e4b",
+  "content_sha256": "f2352eb5f6f68a90d545b2b25f8230b251c5f17bfb245d0418240d010b01a5e3",
+  "id": "20260816T072138Z-LM-CORE-RIG-handoff-f2352eb5f6f6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-lmwork0054-integrator-v1",
+    "next_actions": [
+      "Distinct decision maker publishes complete Decision"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260816T072055Z-codex-sol-669661e2",
+    "status": "complete",
+    "summary": "Converged exact LMWORK-0054 Candidate and sole software PASS onto current-main ancestry.",
+    "validation": [
+      "Three-path packet delta and v2 decision_pending projection PASS"
+    ]
+  },
+  "schema_version": 1
+}

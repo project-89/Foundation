@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-21T15:39:25.437998Z",
+  "branch": "codex/review-joint-bkt-runner-source-20260821",
+  "commit": "a140088354de276d1764aeb1edc42b6cec6f8525",
+  "content_sha256": "8a42439558a940b6347adaab90292369bbddd3a0f6def7fa63c4afaa76358c3a",
+  "id": "20260821T153925Z-LM-CORE-RIG-handoff-8a42439558a9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh decision-maker may adjudicate exact Work/WorkSpec/Candidate/Review; no science or execution is authorized."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260821T153349Z-fresh-lm-core-software-referee-7e83b7a2",
+    "status": "complete",
+    "summary": "Published PASS software Review e522beb581d0765b2140fed71d85bd1e7811efad9fd220f2609acc0c8554532d for exact joint-BKT six-file source Candidate; no punches under the P0-only stopping rule; retained P1/P2 hardening advisories without widening credit.",
+    "validation": [
+      "Sealed-evidence audit only; no tests or science rerun. Review object-check PASS, blockers empty, stage decision_pending, projection 9f458939e0e405db99b22b55b86607763f6ba220f33a1cdc82101886872db6b0; activity stopped."
+    ]
+  },
+  "schema_version": 1
+}

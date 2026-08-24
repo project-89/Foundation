@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "11298fd9ee2f5884bf9eb3406376e7d6857abea9d71873a9095c7f460ec9ba92",
+    "f383bf1e172dcfb2bfaddeff3232b2853ee7973997cd47efb515a3292f9da897",
+    "ff6aa4e08e370f83fb3d4bc08862b2857a12926f148c7ad2cc16a90c1e040dff"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "protected-innovation-formal-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-40c50fe6494ad8aa1fb1af6228659851",
+          "experiments/lm_core/research_manifests/lmw2-40c50fe6494ad8aa1fb1af6228659851.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-40c50fe6494ad8aa1fb1af6228659851",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope contains exactly the one frozen ProtectedInnovationUpdate Lean source path. This grants no theorem, experiment, integration, publication, capability, empirical continual-learning, or Nursery architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "f5307927c2a9e27ba83ccc41623194bacbdbf9458c8cb666109f0b25e4639c9f",
+    "role": "decision_maker",
+    "session_id": "20260819T232337Z-fresh-lm-core-evidence-adjudicator-84e3f8b6"
+  },
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T231647Z-codex-retention-sensitivity-v12-author-8d504aea",
+      "20260819T231913Z-codex-retention-builder-v1-4-7a221e41",
+      "20260819T232048Z-fresh-lm-core-software-referee-7d134c97"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "e743dc4680b1127a9248cd795719d3e079ca69ad",
+  "integration_tree": "5ea4987938bf0de24bfa8b7ddc6c7f54523ae26e",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-40c50fe6494ad8aa1fb1af6228659851",
+      "experiments/lm_core/research_manifests/lmw2-40c50fe6494ad8aa1fb1af6228659851.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-40c50fe6494ad8aa1fb1af6228659851",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "0acd1d9bca48f274c1f017bf1329ca42be88477375b1298dfb15c8082d691c1b",
+  "object_type": "decision",
+  "prepublication_commit": "9c70e242caa9a43bd98d0c74bcb13f5c2915efa7",
+  "prepublication_tree": "3c60d84cb6ccf82c8995cbc855292b014643c808",
+  "report": {
+    "bytes": 1919,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-40c50fe6494ad8aa1fb1af6228659851/PROTECTED_INNOVATION_SCOPE_DECISION_2026-08-19.md",
+    "sha256": "f5307927c2a9e27ba83ccc41623194bacbdbf9458c8cb666109f0b25e4639c9f"
+  },
+  "review_sha256s": [
+    "ff6aa4e08e370f83fb3d4bc08862b2857a12926f148c7ad2cc16a90c1e040dff"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-40c50fe6494ad8aa1fb1af6228659851",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "11298fd9ee2f5884bf9eb3406376e7d6857abea9d71873a9095c7f460ec9ba92"
+}

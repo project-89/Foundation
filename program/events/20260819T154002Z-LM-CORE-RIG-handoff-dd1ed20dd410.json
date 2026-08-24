@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T15:40:02.309924Z",
+  "branch": "codex/lohe-obstruction-formal-review-20260819",
+  "commit": "f08cb3a96728739fbb1faf5758951f5b008a55c3",
+  "content_sha256": "dd1ed20dd410770fcdf8aa8f3a080f015a20cc98d794df5640748f5c09c49d3d",
+  "id": "20260819T154002Z-LM-CORE-RIG-handoff-dd1ed20dd410",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Guarded integration to canonical main."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T153755Z-fresh-lm-core-evidence-adjudicator-c6ac3355",
+    "status": "complete",
+    "summary": "Accepted Review 9d2b8441 and completed corrected normalization-flow obstruction formal claim with Decision 29637a00; no broader scientific or transformer claim.",
+    "validation": [
+      "foundationctl lm-work-object-check PASS; stage complete; blockers empty; no active work activities."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,69 @@
+{
+  "claim": {
+    "claim_id": "calibrated-device-learning-bridge-source-custody-only",
+    "max_rung": 0,
+    "statement": "Introduce exactly the scoped CalibratedDeviceLearningBridge.lean source artifact byte-for-byte at SHA-256 d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8 / 22,901 bytes under completed scope WorkSpec 85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66 and Decision 832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0. This grants exact source custody only: no Lean parse, elaboration, compilation, theorem, proof, NodeMeta, Foundation import, registry, calibration validity, measurement truth, device or skyrmion conformance, energy interpretation, exact restoration, Nursery capability, physical coherence, thermodynamic, empirical, integration, or architecture-rung credit. Every primitive enclosure remains an external experimental obligation."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib;src=pathlib.Path('/private/tmp/physical-nursery-device-bridge.1VtgG6/CalibratedDeviceLearningBridge.lean');dst=pathlib.Path('Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean');tmp=dst.with_name(dst.name+'.sealed.tmp');b=src.read_bytes();assert len(b)==22901 and hashlib.sha256(b).hexdigest()=='d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8';assert dst.parent.is_dir() and not dst.exists() and not tmp.exists();fd=os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(b);f.flush();os.fsync(f.fileno());f.close();os.replace(tmp,dst);out=dst.read_bytes();assert len(out)==22901 and hashlib.sha256(out).hexdigest()=='d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8';print('CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_OK: one exact source; custody only; no Lean, device, physical, empirical, or capability credit')"
+    ],
+    "command_id": "PROMOTE_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0",
+      "work_id": "lmw2-89e57e170cfec5ce13caa6f5ac7af38d",
+      "work_spec_sha256": "85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "hypothesis_id": "LMHYP-0007",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_D32FB7A4",
+  "question": "Can the single scoped calibrated device-learning bridge source be introduced byte-for-byte after the scope Decision while granting source custody only and no formal, physical, empirical, capability, integration, or architecture credit?",
+  "question_key": "SOURCE:CALIBRATED_DEVICE_LEARNING_BRIDGE:SEALED:D32FB7A4",
+  "read_paths": [
+    "program/living_mind/work_objects/lmw2-89e57e170cfec5ce13caa6f5ac7af38d/decision/832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0.json",
+    "program/living_mind/work_objects/lmw2-89e57e170cfec5ce13caa6f5ac7af38d/work_spec/85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "calibrated-device-learning-bridge-source",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean"
+  ]
+}

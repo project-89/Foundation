@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T01:07:41.848941Z",
+  "branch": "codex/run-cbe89aaa-20260820t010655z-e903db02",
+  "commit": "b963d5c94168bf2dd33f3d95d791e25ca9f5def8",
+  "content_sha256": "a4aafc0e65f17b87af3bd5e91e5cf03f6aaa5fa9e70688b4fd03eaab0b53de06",
+  "id": "20260820T010741Z-LM-CORE-RIG-handoff-a4aafc0e65f1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T010711Z-codex-retention-builder-v1-4-9107dd9b",
+    "status": "failed",
+    "summary": "researchctl run 20260820T010655Z-cbe89aaa-integrate-nursery-fronti-e903db02: failed",
+    "validation": [
+      "command=INTEGRATE_NURSERY_FRONTIER_UMBRELLA_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

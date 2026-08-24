@@ -1,0 +1,116 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "dc4ce38a404a2eea204bbc000eff44633e38691314da0d2e1cce2eab9ef91caa",
+    "role": "author",
+    "session_id": "20260820T043447Z-codex-retention-sensitivity-v12-author-7b4d52cb"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "regularized-protected-innovation-umbrella-integration-v1",
+      "max_rung": 0,
+      "statement": "At formal Decision 6322a779dac5c80850e72cd97de8ab8dfcd499427b88392d7651ea8d6d280e91 and exact source SHA 34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636 / 9176 bytes, Foundation imports RegularizedProtectedInnovation exactly once after SequentialAddressedLearning and before NurseryTransactionLifecycle; the full Foundation target builds once; and GenViews increases the registry from 377 to 380 nodes by adding exactly three Rung-0 proven, sorry-free declarations. This grants umbrella/theorem-graph visibility only: no empirical cue learning, noisy or changing-data convergence, exact one-step correction under regularization, replay, consolidation, runtime refinement, Nursery capability, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "regularized-protected-innovation-umbrella",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "6322a779dac5c80850e72cd97de8ab8dfcd499427b88392d7651ea8d6d280e91",
+      "work_id": "lmw2-1d22d3a368f496653dd6dcc096a38960",
+      "work_spec_sha256": "ed28788ba10d90d451997edb3ce131a53593d1cff59d7cac7a8f211d43396426"
+    }
+  ],
+  "display_id": "LMFORMAL_REGULARIZED_PROTECTED_INNOVATION_UMBRELLA_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation.lean':('9850af48f91530210fce74dbd2c521d193626ddc6b57c479a4ddac92751ef4c5',4890),'generated/registry.yaml':('c2bd22d68bdc503c776bbe26b67081383e722b2283716c880988ebca4a7e41c5',152565),'Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean':('34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636',9176)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());p=P('Foundation.lean');s=p.read_text();old='import Foundation.Rung0_Substrate.SequentialAddressedLearning\\nimport Foundation.Rung0_Substrate.NurseryTransactionLifecycle';new='import Foundation.Rung0_Substrate.SequentialAddressedLearning\\nimport Foundation.Rung0_Substrate.RegularizedProtectedInnovation\\nimport Foundation.Rung0_Substrate.NurseryTransactionLifecycle';assert s.count(old)==1 and 'import Foundation.Rung0_Substrate.RegularizedProtectedInnovation' not in s;t=p.with_name(p.name+'.regularized.tmp');t.write_text(s.replace(old,new));os.replace(t,p);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E);r=P('generated/registry.yaml').read_text();nl=chr(10);assert 'node_count: 380'+nl in r;D='regularizedProtectedInnovationUpdate_preserves_readout abs_regularizedProtectedInnovationGain_le addressedTargetError_after_regularizedProtectedInnovation'.split();B=['  - decl: Foundation.Rung0.'+x+nl for x in D];assert all(r.count(x)==1 for x in B);assert all('    rung: 0'+nl+'    kind: proven'+nl in r[r.index(x):r.find('  - decl:',r.index(x)+1) if r.find('  - decl:',r.index(x)+1)>=0 else len(r)] and '    sorry: false'+nl in r[r.index(x):r.find('  - decl:',r.index(x)+1) if r.find('  - decl:',r.index(x)+1)>=0 else len(r)] for x in B);g=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in g.splitlines()}=={'Foundation.lean','generated/registry.yaml'}"
+      ],
+      "command_id": "INTEGRATE_REGULARIZED_PROTECTED_INNOVATION_UMBRELLA",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "64d40c1e71e6ea46e56fd7afff64da4d7080bd8fa7a91c1f1cb2978beb31d6ee",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "1aeaf5a85172122290d6a70c011448fbaad186a0",
+  "prepublication_tree": "655d3a941c54d0f5bd0033a2ff3c3fa314f980b4",
+  "question": {
+    "protocol_evidence_id": "REGULARIZED_PROTECTED_INNOVATION_FORMAL_DECISION_6322A779_UMBRELLA",
+    "question_key": "INTEGRATION:REGULARIZED_PROTECTED_INNOVATION:UMBRELLA:V1",
+    "statement": "Can the formally qualified RegularizedProtectedInnovation module be imported once into Foundation and expose exactly three Rung-0 registry nodes after one full build and GenViews run, without expanding the scientific claim?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "Tools/GenViews.lean",
+      "ci/lean_cache.py",
+      "generated/registry.yaml",
+      "program/living_mind/work_objects/lmw2-1d22d3a368f496653dd6dcc096a38960/decision/6322a779dac5c80850e72cd97de8ab8dfcd499427b88392d7651ea8d6d280e91.json",
+      "program/living_mind/work_objects/lmw2-1d22d3a368f496653dd6dcc096a38960/work_spec/ed28788ba10d90d451997edb3ce131a53593d1cff59d7cac7a8f211d43396426.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dc4ce38a404a2eea204bbc000eff4463",
+      "experiments/lm_core/research_manifests/lmw2-dc4ce38a404a2eea204bbc000eff4463.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "generated/registry.yaml",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dc4ce38a404a2eea204bbc000eff4463"
+    ]
+  },
+  "work_id": "lmw2-dc4ce38a404a2eea204bbc000eff4463"
+}

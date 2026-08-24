@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-21T05:15:33.034233Z",
+  "branch": "codex/run-7573552e-20260821t051433z-0478a8c9",
+  "commit": "034e86f9d059a964e6b073908d12bce5c0778510",
+  "content_sha256": "526337f99977543005bf392b69386e8ac2ac7437a51abe85ad6fd65d0a1c68ea",
+  "id": "20260821T051533Z-LM-CORE-RIG-handoff-526337f99977",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260821T051454Z-codex-retention-builder-v1-4-8d28db55",
+    "status": "complete",
+    "summary": "researchctl run 20260821T051433Z-7573552e-promote-two-slot-ep-sour-0478a8c9: passed",
+    "validation": [
+      "command=PROMOTE_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

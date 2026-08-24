@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-16T07:20:07.793392Z",
+  "branch": "codex/lmwork-0054-software-review-2026-08-16",
+  "commit": "402c68425e10c237d7819e2b189b78d8cd627156",
+  "content_sha256": "ea6ea27586742b13627292e80aef6e57f6a6bc0d3d633872876d4d2e1db5b718",
+  "id": "20260816T072007Z-LM-CORE-RIG-handoff-ea6ea2758674",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-lmwork0054-software-reviewer-v1",
+    "next_actions": [
+      "Converge and publish distinct complete Decision"
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260816T071809Z-fresh-lm-core-software-referee-eca18c9a",
+    "status": "complete",
+    "summary": "Independent bounded software review PASS for exact three-path LMWORK-0054 packet authorization; no source or proof work.",
+    "validation": [
+      "Candidate projection PASS; packet exact-delta, receipt, absence, and scope-smuggling attacks resisted"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,29 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0020", "LMHYP-0021"],
+  "priority": "P0",
+  "risks": [
+    "The current Green-function and McBryan-Spencer files contain conditional or carried asymptotic seams; registering them does not prove the full BKT theorem.",
+    "Spatial quasi-long-range order does not imply temporal power-law autocorrelation without an explicit dynamical-scaling or mixing bridge.",
+    "The bare square-lattice transition parameter and the renormalized two-over-pi stiffness jump are different quantities."
+  ],
+  "subdomain_id": "substrate_geometry",
+  "success_criteria": [
+    "Prove the explicit finite-torus DFT and zero-mode identity connecting the lattice Green sum to the grounded mean-zero Laplacian inverse.",
+    "Kernelize a pre-wrap logarithmic Green lower bound and the finite-product-Haar contour-shift and optimization steps needed for an explicit polynomial upper envelope on the XY two-point function.",
+    "Advertise the exact exponent constant only if its coefficient is proved, and state explicitly that a polynomial upper envelope is neither a two-sided QLRO law nor a temporal-memory theorem."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/GreenLog.lean",
+    "Foundation/Rung0_Substrate/McBryanSpencer.lean",
+    "Foundation/Rung0_Substrate/VortexMarginality.lean",
+    "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/ExplicitMcBryanSpencerPowerBound.lean",
+    "Foundation/Rung0_Substrate/TorusGreenIdentity.lean"
+  ],
+  "summary": "Close the honest finite-torus route from the lattice Green function to an explicit McBryan-Spencer polynomial upper envelope. The result can exclude true long-range order under stated premises, but it must not be sold as a two-sided QLRO theorem, a BKT-location proof, or temporal memory.",
+  "title": "Finite-torus XY polynomial correlation envelope",
+  "work_kind": "formal"
+}

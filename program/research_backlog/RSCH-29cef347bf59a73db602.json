@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "29cef347bf59a73db6026ab5c459d6b9b1d985e6369d09f5f04f5374ee0dab31",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "fa621aaf53e67fb047b6b6f64b26610f515bd476e2695d9a5c7c2551e447d653",
+      "hypothesis_id": "LMHYP-0023"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-29cef347bf59a73db602",
+  "risks": [
+    "Do not confuse an exact discrete retraction identity with an exact analytical ODE flow.",
+    "State separately whether the normalization is sphere normalization, RMSNorm, or a LayerNorm quotient/ellipsoid model."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "transformer_dynamics",
+  "submitted_at": "2026-08-19T04:01:55.446622Z",
+  "submitted_by": {
+    "actor": "geometric-compression-intake",
+    "commit": "9939ec71beced8dfe0a25743b6026dc5cc0610a4",
+    "provider": "human",
+    "tree": "84b3d5d761c1a346211cd3ea409c055e238852a4"
+  },
+  "success_criteria": [
+    "Define the normalized residual update as an explicit manifold retraction step.",
+    "Isolate the assumptions needed for a local truncation-error estimate without claiming them for trained models.",
+    "Prove the exact retraction-Euler correspondence for the mapped transformer field."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/BridgeLohe.lean",
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean"
+  ],
+  "summary": "Formalize the exact Rung-2 algorithmic statement that Normalize(x+hF(x)) is a specified retraction-Euler update on normalized state space, while keeping approximation to the continuous trajectory as a separate theorem.",
+  "title": "Normalized residual update as retraction Euler",
+  "work_kind": "formal"
+}

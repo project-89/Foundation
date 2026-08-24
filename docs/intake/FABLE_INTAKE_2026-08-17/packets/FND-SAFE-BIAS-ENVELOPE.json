@@ -1,0 +1,31 @@
+{
+  "id": "FND-SAFE-BIAS-ENVELOPE",
+  "title": "Engine-facing safe-gain corollary of the gain-controlled flow",
+  "lane": "foundation",
+  "claim_ids": [
+    "LM-ROUTING-DIRECTIONAL"
+  ],
+  "stage": "scout",
+  "priority": "P2",
+  "work_kind": "formal",
+  "objective": "Specialize gainControlledNonreciprocalFlow_nonpositive_iff_gain_le with the K_Lean=K_runtime/2 bridge convention into a certified bias-threshold bound for k_succ_bias (ledger F-8).",
+  "success_criteria": [
+    "Corollary lands bound to EngineRuntimeBridge conventions",
+    "conformance explicitly NOT claimed"
+  ],
+  "prerequisites": [],
+  "roles": {},
+  "write_scope": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "artifacts": [],
+  "history": [
+    {
+      "stage": "scout",
+      "at": "2026-08-18T09:00:00Z",
+      "actor": "claude-fable",
+      "reason": "Intake from FOUNDATION_INTAKE_LEDGER_2026-08-17.md; draft prepared outside foundation/, adopt via leased session."
+    }
+  ],
+  "next_action": "Foundation operator: adopt via leased session-start, assign roles, advance stage per policy."
+}

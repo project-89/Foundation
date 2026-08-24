@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute the exact source and focused-receipt identities and bind the Candidate inventory.",
+      "evidence_sha256": "2275f503c222072db9be91113870ec02af46c98336576833e32981b6c20d7ffc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_SCOPE_SMUGGLING",
+      "description": "Require the candidate source commit to contain exactly one authorized source plus its authorized receipt.",
+      "evidence_sha256": "2275f503c222072db9be91113870ec02af46c98336576833e32981b6c20d7ffc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PLACEHOLDER_UNSAFE_OR_EFFECTFUL_ESCAPE",
+      "description": "Search the exact source for sorry, admit, axiom, unsafe, and IO without executing Lean.",
+      "evidence_sha256": "2275f503c222072db9be91113870ec02af46c98336576833e32981b6c20d7ffc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_NONVANISHING_GAP",
+      "description": "Require explicit nonvanishing for generic normalization and a proof from unit base plus tangent increment in the specialization.",
+      "evidence_sha256": "2275f503c222072db9be91113870ec02af46c98336576833e32981b6c20d7ffc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTINUOUS_LAYERNORM_OR_TRAINED_MODEL_OVERCLAIM",
+      "description": "Keep the result to an exact discrete sphere-retraction identity and reject flow, truncation, convergence, generic LayerNorm, and trained-model conclusions.",
+      "evidence_sha256": "2275f503c222072db9be91113870ec02af46c98336576833e32981b6c20d7ffc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAN_OR_THEOREM_CREDIT_LAUNDERING",
+      "description": "Keep the PASS at source custody only; no Lean rerun, elaboration claim, theorem credit, integration, or scientific promotion.",
+      "evidence_sha256": "2275f503c222072db9be91113870ec02af46c98336576833e32981b6c20d7ffc",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_SOURCE_STAGE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T155950Z-codex-retention-builder-v1-4-30fe753a"
+  },
+  "object_sha256": "dbbfb56dac65c67cfe6b275d9f660263986432b9a70f5dc61bd341ddefa623d7",
+  "object_type": "review",
+  "prepublication_commit": "e7a4f3d548105bcb3b5d8006d0d5580c6b9c19a8",
+  "prepublication_tree": "5349e6ea205b1ec34ee65102ccb9f7e224efc863",
+  "punches": [],
+  "report": {
+    "bytes": 3334,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c15c589eca7b6e96ac3615d392577d48/NORMALIZED_RESIDUAL_RETRACTION_SOURCE_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "2275f503c222072db9be91113870ec02af46c98336576833e32981b6c20d7ffc"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "2275f503c222072db9be91113870ec02af46c98336576833e32981b6c20d7ffc",
+    "role": "software_reviewer",
+    "session_id": "20260819T160444Z-fresh-lm-core-software-referee-6fa3f757"
+  },
+  "schema_version": 2,
+  "target_sha256": "42372413a80962df90be304ca91d53a619fe0e0139a6b6a014aa6053869fde69",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-c15c589eca7b6e96ac3615d392577d48",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "446b7a1d969586708640ed885bfde4602bb6d474d90abf4fadac0cd62f6ee3cd"
+}

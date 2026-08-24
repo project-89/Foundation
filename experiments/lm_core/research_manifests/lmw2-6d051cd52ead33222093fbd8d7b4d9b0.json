@@ -1,0 +1,61 @@
+{
+  "claim": {
+    "claim_id": "lmformal-lohe-noninjective-ambient-flow-obstruction-v1",
+    "max_rung": 0,
+    "statement": "At the authority-bound source tree and pinned Lean toolchain, every time slice of a genuine two-sided Flow is injective; hence a genuinely non-injective block on the same ambient space cannot equal that slice, and explicit factorization through a non-injective normalization is one sufficient no-restoring-bypass premise. This grants no claim that merely containing normalization makes a residual block non-injective, no claim that local Lipschitz regularity alone supplies global or backward existence, no trained-transformer identification, and no obstruction to quotient-manifold, differential-algebraic, hybrid/reset, or discrete-map representations."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.NormalizationFlowObstruction"
+    ],
+    "command_id": "CHECK_LMFORMAL_LOHE_OBSTRUCTION_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "8772ec12a2207a312cbc87555af40ec822d1561f269a31aabfac535509e75c75",
+      "work_id": "lmw2-916df5b19b76645f16a188bfed9bef3a",
+      "work_spec_sha256": "3c69c81586b95e323f4472e3ca1d4578e4d778d3c4cc06bd84ccfab150c90dd9"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_OBSTRUCTION_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "c5c3b602b074a09f8a08ea6241e957211f4cf3d5114efd63f4456432777da3a8",
+      "hypothesis_id": "LMHYP-0028",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "LMHYP-0028:c5c3b602b074a09f8a08ea6241e957211f4cf3d5114efd63f4456432777da3a8",
+  "question": "At the registered authority tree and pinned Lean toolchain, does the exact corrected source prove that genuine two-sided flow time slices are injective, that a genuinely non-injective ambient block cannot equal such a slice, and that explicit factorization through a non-injective normalization without a restoring bypass is sufficient for that obstruction?",
+  "question_key": "FORMAL:TRANSFORMER_LOHE:NONINJECTIVE_AMBIENT_FLOW_OBSTRUCTION:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean",
+    "ci/lean_cache.py",
+    "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+    "experiments/lm_core/hypotheses/LMHYP-0028.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/research_backlog/RSCH-a8e32efcd2d0b51859e4.json",
+    "program/living_mind/work_objects/lmw2-916df5b19b76645f16a188bfed9bef3a/work_spec/3c69c81586b95e323f4472e3ca1d4578e4d778d3c4cc06bd84ccfab150c90dd9.json",
+    "program/living_mind/work_objects/lmw2-916df5b19b76645f16a188bfed9bef3a/decision/8772ec12a2207a312cbc87555af40ec822d1561f269a31aabfac535509e75c75.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-lohe-obstruction",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_lohe_obstruction_001"
+  ]
+}

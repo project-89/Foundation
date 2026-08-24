@@ -16,7 +16,7 @@ import subprocess
 import tempfile
 from typing import Any
 
-from experiments.lm_core.command_center import research_executor, work_objects
+from experiments.lm_core.command_center import research_executor, research_hypotheses, work_objects
 
 
 MANIFEST_SCHEMA = Path("experiments/lm_core/research_manifest.schema.json")
@@ -27,6 +27,10 @@ GENERATED_PATHS = (
     "generated/living_mind_status.md",
     "generated/living_mind_inventory.json",
 )
+SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS = {
+    "TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_53A4F73C_"
+    "PREREG_DBD1FD54_MANIFEST_28824_B824FF56"
+}
 TYPE_CONFIG: dict[str, dict[str, Any]] = {
     "toy": {
         "gate": "engineering",
@@ -98,6 +102,10 @@ def load_manifest(path: Path, repo_root: Path) -> dict[str, Any]:
     if errors:
         raise RegistrationError("invalid research manifest: " + "; ".join(errors))
     assert isinstance(value, dict)
+    try:
+        research_hypotheses.validate_manifest_links(value, repo_root)
+    except research_hypotheses.HypothesisError as exc:
+        raise RegistrationError(f"invalid hypothesis links: {exc}") from exc
     return value
 
 
@@ -148,12 +156,19 @@ def compile_work_spec(
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     work_id, manifest_raw = manifest_identity(manifest)
     experiment_type = manifest["experiment_type"]
+    resource_class = manifest["scheduling"]["resource_class"]
+    if (experiment_type == "formal") != (resource_class == "formalization"):
+        raise RegistrationError(
+            "formal experiment_type and formalization resource_class must be selected together"
+        )
     config = TYPE_CONFIG[experiment_type]
     receipt_root = f"experiments/lm_core/reconciliation/v2_receipts/{work_id}"
     manifest_path = str(MANIFEST_ROOT / f"{work_id}.json")
     read_paths = sorted(set([*manifest["read_paths"], manifest_path, receipt_root]))
     write_paths = sorted(set([*manifest["write_paths"], receipt_root]))
-    environment = research_executor.safe_environment_profile()
+    environment = research_executor.safe_environment_profile(
+        formal=experiment_type == "formal"
+    )
     command = dict(manifest["command"])
     command["environment_sha256"] = environment["sha256"]
     dependencies = sorted(manifest.get("dependencies", []), key=lambda row: row["work_id"])
@@ -204,10 +219,15 @@ def compile_work_spec(
     projection = {
         "environment": environment,
         "experiment_type": experiment_type,
+        "hypothesis_links": manifest.get("hypothesis_links", []),
         "manifest_path": manifest_path,
         "receipt_root": receipt_root,
         "review_kinds": config["reviews"],
-        "scientific_completion_supported": experiment_type != "scientific",
+        "scientific_completion_supported": (
+            experiment_type != "scientific"
+            or manifest.get("protocol_evidence_id")
+            in SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS
+        ),
         "work_id": work_id,
         "work_spec_sha256": validated["object_sha256"],
     }
@@ -243,6 +263,30 @@ def _foundation(repo: Path, *args: str, input_text: str | None = None) -> str:
     return _run([str(executable), *args], cwd=repo, input_text=input_text).stdout.strip()
 
 
+def canonical_main_root(repo_root: Path) -> Path:
+    """Resolve the one checked-out symbolic ``main`` worktree."""
+    raw = _run(
+        ["git", "worktree", "list", "--porcelain", "-z"], cwd=repo_root
+    ).stdout
+    candidates: list[Path] = []
+    for block in raw.strip("\0").split("\0\0") if raw else []:
+        fields = block.split("\0")
+        worktree_fields = [field[9:] for field in fields if field.startswith("worktree ")]
+        if len(worktree_fields) == 1 and "branch refs/heads/main" in fields:
+            candidates.append(Path(worktree_fields[0]).resolve())
+    if len(candidates) != 1:
+        raise RegistrationError(
+            "registration requires exactly one checked-out symbolic main "
+            f"worktree; found {len(candidates)}"
+        )
+    main_root = candidates[0]
+    if _git(main_root, "branch", "--show-current") != "main":
+        raise RegistrationError("resolved canonical worktree is not symbolic main")
+    if _git(main_root, "status", "--porcelain"):
+        raise RegistrationError("registration publication requires a clean main worktree")
+    return main_root
+
+
 def register_manifest(
     *,
     repo_root: Path,
@@ -252,10 +296,12 @@ def register_manifest(
     model: str,
     dry_run: bool,
 ) -> dict[str, Any]:
-    manifest = load_manifest(manifest_path, repo_root)
-    authority_commit = _git(repo_root, "rev-parse", "HEAD")
-    authority_tree = _git(repo_root, "rev-parse", "HEAD^{tree}")
     if dry_run:
+        manifest = load_manifest(manifest_path, repo_root)
+        if manifest["schema_version"] != 2:
+            raise RegistrationError("new research registrations require manifest schema_version 2")
+        authority_commit = _git(repo_root, "rev-parse", "HEAD")
+        authority_tree = _git(repo_root, "rev-parse", "HEAD^{tree}")
         spec, projection = compile_work_spec(
             manifest,
             repo_root=repo_root,
@@ -280,12 +326,15 @@ def register_manifest(
             ),
         }
 
-    branch = _git(repo_root, "branch", "--show-current")
-    if branch != "main":
-        raise RegistrationError("registration publication must start from symbolic main")
-    if _git(repo_root, "status", "--porcelain"):
-        raise RegistrationError("registration publication requires a clean main worktree")
-    packet = json.loads((repo_root / "program/packets/LM-CORE-RIG.json").read_text())
+    publication_root = canonical_main_root(repo_root)
+    # The manifest bytes may come from an agent worktree, but the schema that
+    # admits them is always canonical main's schema.
+    manifest = load_manifest(manifest_path, publication_root)
+    if manifest["schema_version"] != 2:
+        raise RegistrationError("new research registrations require manifest schema_version 2")
+    authority_commit = _git(publication_root, "rev-parse", "HEAD")
+    authority_tree = _git(publication_root, "rev-parse", "HEAD^{tree}")
+    packet = json.loads((publication_root / "program/packets/LM-CORE-RIG.json").read_text())
     author = actor or packet["roles"]["author"]
     work_id, normalized_manifest = manifest_identity(manifest)
     nonce = secrets.token_hex(4)
@@ -296,7 +345,7 @@ def register_manifest(
     try:
         _run(
             ["git", "worktree", "add", "-b", registration_branch, str(worktree), authority_commit],
-            cwd=repo_root,
+            cwd=publication_root,
         )
         manifest_destination = MANIFEST_ROOT / f"{work_id}.json"
         object_scope = f"program/living_mind/work_objects/{work_id}/work_spec"
@@ -349,15 +398,18 @@ def register_manifest(
         final_commit = _git(worktree, "rev-parse", "HEAD")
         final_tree = _git(worktree, "rev-parse", "HEAD^{tree}")
         _foundation(worktree, "check", "--strict")
-        if _git(repo_root, "rev-parse", "HEAD") != authority_commit:
+        if _git(publication_root, "rev-parse", "HEAD") != authority_commit:
             raise RegistrationError("main moved during registration; branch preserved for settlement")
-        if _git(repo_root, "status", "--porcelain"):
+        if _git(publication_root, "branch", "--show-current") != "main":
+            raise RegistrationError("canonical worktree switched away from main during registration")
+        if _git(publication_root, "status", "--porcelain"):
             raise RegistrationError("main became dirty during registration; branch preserved")
-        _run(["git", "merge", "--ff-only", final_commit], cwd=repo_root)
-        _foundation(repo_root, "lm-work-object-check", "--work", work_id)
+        _run(["git", "merge", "--ff-only", final_commit], cwd=publication_root)
+        _foundation(publication_root, "lm-work-object-check", "--work", work_id)
         result = {
             **projection,
             "authority_before": authority_commit,
+            "canonical_main_root": str(publication_root),
             "final_commit": final_commit,
             "final_tree": final_tree,
             "manifest_sha256": sha256_bytes(normalized_manifest),
@@ -365,8 +417,8 @@ def register_manifest(
             "registration_commit": registration_commit,
             "status": "registered",
         }
-        _run(["git", "worktree", "remove", str(worktree)], cwd=repo_root)
-        _run(["git", "branch", "-d", registration_branch], cwd=repo_root)
+        _run(["git", "worktree", "remove", str(worktree)], cwd=publication_root)
+        _run(["git", "branch", "-d", registration_branch], cwd=publication_root)
         try:
             parent.rmdir()
         except OSError:

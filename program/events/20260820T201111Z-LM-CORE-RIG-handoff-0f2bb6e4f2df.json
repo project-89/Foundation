@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T20:11:11.710332Z",
+  "branch": "codex/decision-42b3fd14-20260820-source",
+  "commit": "b944d0cb31a16e5a6be27dcedf040639e23b9e46",
+  "content_sha256": "0f2bb6e4f2df3b643b2e8715ece93f1d86c5711cb1382e61eb760e1df9638493",
+  "id": "20260820T201111Z-LM-CORE-RIG-handoff-0f2bb6e4f2df",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T200504Z-fresh-lm-core-evidence-adjudicator-a86bc4c4",
+    "status": "complete",
+    "summary": "Source Decision f4593fac73d64cbed172a65941c33b4b2a4ecc98d81dc1bc0b03f6c957159f7e published; exact CalibratedDeviceLearningBridge source custody granted at Rung 0 only; no Lean, formal, CI, device, empirical, or capability credit.",
+    "validation": [
+      "Decision=f4593fac73d64cbed172a65941c33b4b2a4ecc98d81dc1bc0b03f6c957159f7e",
+      "lm-work-object-check=PASS",
+      "lm-work-show.stage=complete"
+    ]
+  },
+  "schema_version": 1
+}

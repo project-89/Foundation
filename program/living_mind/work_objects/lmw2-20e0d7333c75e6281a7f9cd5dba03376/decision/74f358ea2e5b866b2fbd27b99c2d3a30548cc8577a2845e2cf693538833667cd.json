@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "048916aca63e7f51db183ae7b3e82037c18f2e04ec32414a4758e0dd1b46656c",
+    "1c7a31a057df1e78acc059464396dd43a535c604c51fbaedeb13943e2b67d312",
+    "6e2816fc8091985265ad5dee62ac9ca572095e923003014f7691d0afd40ac71c"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-lohe-stability-lte-source-correction-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+          "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+          "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0565a7dbfc15d8834cbc2f3ca5c4b217/STAGE_LMFORMAL_LOHE_STABILITY_LTE_SOURCE.failed.operational.json",
+          "program/living_mind/work_objects/lmw2-0565a7dbfc15d8834cbc2f3ca5c4b217/work_spec/3c4289079704ba49d1dd17f81dd7fe671b5f9d47154e66b97a5963768a357471.json",
+          "program/living_mind/work_objects/lmw2-188dd9b213e6898006270983b03c266b/decision/83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67.json",
+          "program/living_mind/work_objects/lmw2-188dd9b213e6898006270983b03c266b/work_spec/9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b.json",
+          "program/living_mind/work_objects/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/decision/6037669fe53701d52b4f513d4fb06dbd79bcb184172d05f3f04b486702f5981d.json",
+          "program/living_mind/work_objects/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/work_spec/a54fc34c42d6664a5d7db52f4fd87fd1ce22ffef674e098753b63ad0e4fe3dfc.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-20e0d7333c75e6281a7f9cd5dba03376"
+        ]
+      },
+      "statement": "Corrects candidate-less failed WorkSpec 3c4289079704ba49d1dd17f81dd7fe671b5f9d47154e66b97a5963768a357471: exactly one existing Lean source file is replaced from mechanically verified preimage SHA-256 c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1 and 8210 bytes by compile-tested, decode-verified bytes SHA-256 446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4 and 15798 bytes. This is implementation custody only: no formal build receipt, theorem credit, trained-transformer regularity, ODE-solution construction, or empirical promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "c52a8804c0a150fd541c48d07bdbd262ecd9a933932f0547b0d14d7624c0afff",
+    "role": "decision_maker",
+    "session_id": "20260819T201318Z-fresh-lm-core-evidence-adjudicator-d9d97ec6"
+  },
+  "display_id": "LMFORMAL_LOHE_STABILITY_LTE_SOURCE_CORRECTION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T195804Z-codex-retention-sensitivity-v12-author-b150d67d",
+      "20260819T200101Z-codex-retention-builder-v1-4-fd1687f6",
+      "20260819T200918Z-fresh-lm-core-software-referee-31cecb06"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "77236298e2354bad2fbd5560ecdf41f9def204c1",
+  "integration_tree": "3e58e289f5dfc4a000ed9a4e4dd3f6fda6944efa",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0565a7dbfc15d8834cbc2f3ca5c4b217/STAGE_LMFORMAL_LOHE_STABILITY_LTE_SOURCE.failed.operational.json",
+      "program/living_mind/work_objects/lmw2-0565a7dbfc15d8834cbc2f3ca5c4b217/work_spec/3c4289079704ba49d1dd17f81dd7fe671b5f9d47154e66b97a5963768a357471.json",
+      "program/living_mind/work_objects/lmw2-188dd9b213e6898006270983b03c266b/decision/83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67.json",
+      "program/living_mind/work_objects/lmw2-188dd9b213e6898006270983b03c266b/work_spec/9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b.json",
+      "program/living_mind/work_objects/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/decision/6037669fe53701d52b4f513d4fb06dbd79bcb184172d05f3f04b486702f5981d.json",
+      "program/living_mind/work_objects/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/work_spec/a54fc34c42d6664a5d7db52f4fd87fd1ce22ffef674e098753b63ad0e4fe3dfc.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-20e0d7333c75e6281a7f9cd5dba03376"
+    ]
+  },
+  "object_sha256": "74f358ea2e5b866b2fbd27b99c2d3a30548cc8577a2845e2cf693538833667cd",
+  "object_type": "decision",
+  "prepublication_commit": "89668e7402c3f5b77833a4450fc53ed5f59860ad",
+  "prepublication_tree": "875a7ad239d1048462cc13ad3d12a94f17617e62",
+  "report": {
+    "bytes": 1674,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-20e0d7333c75e6281a7f9cd5dba03376/LOHE_STABILITY_LTE_SOURCE_CORRECTION_DECISION_2026-08-19.md",
+    "sha256": "c52a8804c0a150fd541c48d07bdbd262ecd9a933932f0547b0d14d7624c0afff"
+  },
+  "review_sha256s": [
+    "1c7a31a057df1e78acc059464396dd43a535c604c51fbaedeb13943e2b67d312"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-20e0d7333c75e6281a7f9cd5dba03376",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "048916aca63e7f51db183ae7b3e82037c18f2e04ec32414a4758e0dd1b46656c"
+}

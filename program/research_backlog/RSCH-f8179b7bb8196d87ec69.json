@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "f8179b7bb8196d87ec69986244dde91809f46990c472f4f02652d587ee1a9402",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "c4e581a85673b08b89cdc184f8f60527e04bebb36e41590b33050945b451287b",
+      "hypothesis_id": "LMHYP-0003"
+    },
+    {
+      "definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004"
+    },
+    {
+      "definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009"
+    },
+    {
+      "definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013"
+    },
+    {
+      "definition_sha256": "078e73b0631ce4308ce968ca4e75d7b86e2f890f3314e3b081ba68086e6ecb5f",
+      "hypothesis_id": "LMHYP-0018"
+    },
+    {
+      "definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020"
+    },
+    {
+      "definition_sha256": "58601654d56532ad9625ad76d0ab3b23d3a4a03f149cb800d77821499de82b17",
+      "hypothesis_id": "LMHYP-0021"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-f8179b7bb8196d87ec69",
+  "risks": [
+    "A common vocabulary can hide distinct objects: reciprocal EP, directed current, holonomy, PAS, temporal autocorrelation, protected rank, NPD, and thermodynamic quantities must remain typed separately.",
+    "A theorem conditional on bridge laws does not establish that a physical lattice or device satisfies those laws.",
+    "Backlog adoption grants scoping only; every formal or empirical descendant requires a separate WorkSpec, review, and Decision."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "nursery_architecture",
+  "submitted_at": "2026-08-21T00:02:46.992994Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Produce an end-to-end architecture map showing which results can feed the Living Mind BODY, LEARNING, TEMPORAL, RETENTION, HOMEOSTAT, and Nursery gates without laundering evidence between them.",
+    "Publish a dependency-ordered closure program spanning reciprocal learning, directed sequence memory, critical retention, multi-axis richness, thermal dynamics, basin escape, and transactional legality.",
+    "Require each descendant to state its object identity, strongest falsifier, measurement or theorem premises, and explicit nonclaims."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate",
+    "docs/EP_GAP_LEDGER_2026-07-03.md",
+    "docs/living_mind_paper/05_memory_criticality.md",
+    "program/architecture/living_mind.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/protocols/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_V1.md"
+  ],
+  "summary": "Parent closure program for the currently disconnected mechanisms beneath the Living Mind: finite-temperature reciprocal EP, asymmetric successor learning, addressed nonabelian holonomy, BKT/QLRO persistence, protected rank, NPD, compensated coherence capital, thermal mixing, and basin escape. It coordinates bounded descendants and grants no theorem, empirical, device, capability, or architecture-rung credit.",
+  "title": "Sequential critical physical learning closure program",
+  "work_kind": "architectural"
+}

@@ -1,0 +1,29 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0005", "LMHYP-0007", "LMHYP-0018"],
+  "priority": "P1",
+  "risks": [
+    "U(1) edge sums are abelian and cannot witness traversal order; nonabelian order sensitivity must not be inferred from an abelian winding observable.",
+    "A holonomy that encodes order is not useful sequence memory until a content-derived query can select a basepoint or loop and a held-out reader can decode the successor.",
+    "Frame holonomy, temporal-credit path ordering, and runtime trajectory order are distinct objects."
+  ],
+  "subdomain_id": "sequential_memory",
+  "success_criteria": [
+    "Prove the abelian order-blind obstruction and separate GL tangent transport, SU(2) frame holonomy, temporal-credit path ordering, and runtime basin order as different typed objects.",
+    "Either construct a content-addressed query-to-loop or query-to-basepoint map with gauge-invariant nonabelian readout, or close the lane negatively with a precise obstruction.",
+    "Specify a held-out, subfactorial reader criterion that distinguishes stored relational order from enumerated path lookup, a supplied direction channel, or endpoint backpropagation in disguise."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/GaugeRooting.lean",
+    "docs/BRIDGE_TEST_2026-07-04.md",
+    "docs/EP_GAP_LEDGER_2026-07-03.md",
+    "docs/READOUT_DERIVATION_2026-07-08.md",
+    "experiments/lm_core/protocols/SU2_AUTOREGRESSIVE_RELATIONAL_READER_V1.md"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/AddressedHolonomySequentialMemory.lean"
+  ],
+  "summary": "Resolve the holonomy fork rather than romanticizing it. Prove the U(1) and endpoint-credit obstructions, keep tangent transport and frame holonomy distinct, and require a concrete nonabelian content-addressed reader before holonomy can re-enter the sequence-memory path.",
+  "title": "Holonomy and addressing boundary for sequence memory",
+  "work_kind": "formal"
+}

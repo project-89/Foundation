@@ -1,0 +1,153 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "9a86d369c0cdda8f3967b89aae6ce967ec17e8e7ea22e90091d8d5e32690235b",
+    "role": "author",
+    "session_id": "20260819T183609Z-codex-retention-sensitivity-v12-author-e3596b4a"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "transformer-lohe-umbrella-integration-v2",
+      "max_rung": 0,
+      "statement": "At the five exact dependency Decisions and frozen source digests, Foundation imports the generalized directed Lohe field, normalized residual retraction, conditional continuous-depth limit, normalization-flow obstruction, and value-current/residual-power bridge; the umbrella Foundation target builds, and the generated theorem registry contains the fifteen declared Rung-0 proven nodes with no sorry or rung leak. This grants integration visibility only: no exact ambient ODE, generic transformer, trained-model, empirical, or capability claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-lohe-umbrella-integration",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67",
+      "work_id": "lmw2-188dd9b213e6898006270983b03c266b",
+      "work_spec_sha256": "9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b"
+    },
+    {
+      "decision_sha256": "29637a00ba20e9c66d2ba460dc17dee68cb31b761374bbe08714cee5db4394bb",
+      "work_id": "lmw2-6d051cd52ead33222093fbd8d7b4d9b0",
+      "work_spec_sha256": "a76534c8b3af41bafd57e8eeb5bba5c6d65d36788b9f5e0a072ee0ef5ed11605"
+    },
+    {
+      "decision_sha256": "97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21",
+      "work_id": "lmw2-9e09c36768d6a119c31bacc0896ff91e",
+      "work_spec_sha256": "f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f"
+    },
+    {
+      "decision_sha256": "e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a",
+      "work_id": "lmw2-a106f0a48e98e99f1335c23d87389449",
+      "work_spec_sha256": "e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070"
+    },
+    {
+      "decision_sha256": "b6fe12d3aba0a0bae960e8b4edd845d58ca96ec71a24fb95f256cceee3344e75",
+      "work_id": "lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d",
+      "work_spec_sha256": "25cb474cd2fd8eee8a5b8b321fd2d2f057e8d4b0f0f08bb896d384633edd9f66"
+    }
+  ],
+  "display_id": "LMFORMAL_TRANSFORMER_LOHE_UMBRELLA_INTEGRATION_V2",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation.lean':'c08108ee7017a312f0348396c05d232af92157ac8b465d0013889187876d35a3','generated/registry.yaml':'f8e4d07474c45b5f674e80f2d0993d9c2fe18117be5863a5b44291d0ab97bff9','Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean':'29d51c84d7dd334c7d41fd1a88c9bdc083467eb033e68fea0e136ee40ae94a77','Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean':'368b8dc669b46810c1c39fc4f5f122070b02c08bfe973118da39535791c9ff3c','Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean':'c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1','Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean':'aa3e86178954706951c5d76de2879db68971c1492ff05a8ad5fc3dc48ac3a1b4','Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean':'8d984ba4f446a93a70d849c9299bc4ee643c7abb3bc8a09e74e4394b2c9fa0b9'};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(H(p)==h for p,h in A.items());p=P('Foundation.lean');b=p.read_bytes();n=b'import Foundation.Rung0_Substrate.FoldCurrentIntegrity\n';z=b'import Foundation.Rung0_Substrate.GeneralizedDirectedLoheField\nimport Foundation.Rung0_Substrate.NormalizedResidualRetraction\nimport Foundation.Rung0_Substrate.LoheContinuousDepthLimit\nimport Foundation.Rung0_Substrate.NormalizationFlowObstruction\nimport Foundation.Rung0_Substrate.ValueCurrentResidualPowerBridge\n';assert b.count(n)==1 and all(x+b'\n' not in b for x in z.splitlines());t=p.with_name('.'+p.name+'.lohe-umbrella.tmp');f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(b.replace(n,n+z,1));f.flush();os.fsync(f.fileno());os.fchmod(f.fileno(),0o644);f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d);subprocess.run(['lake','--no-cache','build','Foundation'],check=True);subprocess.run(['lake','env','lean','--run','Tools/GenViews.lean'],check=True);s=P('generated/registry.yaml').read_text();D='generalizedDirectedLoheField_tangent transformerAttentionWrite_eq_directedMatrixCoupling tangentialAttention_eq_generalizedDirectedLoheField generalizedDirectedLoheField_linearIsometryEquiv tangentialAttention_commonIsometry normalizedResidualUpdate_eq_retractionEuler norm_normalizedResidualUpdate_of_tangent norm_generalizedDirectedLoheRetractionStep normalizedResidualUpdate_geometricDefect_le endpointError_le_inv_depth nonautonomous_residualDepth_terminalDist_tendsto_zero flowTime_injective noninjectiveBlock_ne_flowTime normalizationFactoredBlock_ne_flowTime currentIntegrityDominates_residualPower_groundedRelaxation'.split();B=['  - decl: Foundation.Rung0.'+x+'\n' for x in D];assert all(s.count(x)==1 for x in B);assert all('    rung: 0\n    kind: proven\n' in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] and '    sorry: false\n' in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] for x in B);q=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in q.splitlines()}=={'Foundation.lean','generated/registry.yaml'};print('LOHE_UMBRELLA_OK: Foundation built; GenViews passed; 15 exact Rung-0 proven sorry-free nodes; diff scope exact')"
+      ],
+      "command_id": "INTEGRATE_TRANSFORMER_LOHE_UMBRELLA",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "e38a08b31a7e8a8c96ba8c3681efcddac4a648635b1b92efff12b596ef008ef1",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "8c998cff3f613cb7c418f97c1103ed2956693e04",
+  "prepublication_tree": "c98cb8e93d855376c86e2f44df9b11e1573c361e",
+  "question": {
+    "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18:UMBRELLA_INTEGRATION",
+    "question_key": "FORMAL:TRANSFORMER_LOHE:UMBRELLA_INTEGRATION:V2",
+    "statement": "Do the five separately reviewed Transformer-Lohe Rung-0 modules integrate into the canonical Foundation umbrella and generated theorem registry under one exact self-qualifying build-and-generation command, without widening their claims?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+      "Tools/GenViews.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0022.json",
+      "experiments/lm_core/hypotheses/LMHYP-0023.json",
+      "experiments/lm_core/hypotheses/LMHYP-0024.json",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/hypotheses/LMHYP-0028.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9a86d369c0cdda8f3967b89aae6ce967",
+      "experiments/lm_core/research_manifests/lmw2-9a86d369c0cdda8f3967b89aae6ce967.json",
+      "generated/registry.yaml",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-188dd9b213e6898006270983b03c266b/decision/83bafb9c3445c178b558d167694e6a6aa9882d555034fd989ce5b8acb96dbc67.json",
+      "program/living_mind/work_objects/lmw2-188dd9b213e6898006270983b03c266b/work_spec/9fb4d67365afdcea08ad5845debdbf35d76ce73ad95462476b50f620c757a46b.json",
+      "program/living_mind/work_objects/lmw2-6d051cd52ead33222093fbd8d7b4d9b0/decision/29637a00ba20e9c66d2ba460dc17dee68cb31b761374bbe08714cee5db4394bb.json",
+      "program/living_mind/work_objects/lmw2-6d051cd52ead33222093fbd8d7b4d9b0/work_spec/a76534c8b3af41bafd57e8eeb5bba5c6d65d36788b9f5e0a072ee0ef5ed11605.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/decision/97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/work_spec/f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f.json",
+      "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/decision/e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a.json",
+      "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/work_spec/e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070.json",
+      "program/living_mind/work_objects/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d/decision/b6fe12d3aba0a0bae960e8b4edd845d58ca96ec71a24fb95f256cceee3344e75.json",
+      "program/living_mind/work_objects/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d/work_spec/25cb474cd2fd8eee8a5b8b321fd2d2f057e8d4b0f0f08bb896d384633edd9f66.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9a86d369c0cdda8f3967b89aae6ce967",
+      "generated/registry.yaml"
+    ]
+  },
+  "work_id": "lmw2-9a86d369c0cdda8f3967b89aae6ce967"
+}

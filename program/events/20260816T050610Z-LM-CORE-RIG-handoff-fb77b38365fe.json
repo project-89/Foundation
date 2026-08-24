@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-16T05:06:10.533321Z",
+  "branch": "codex/register-b0191509-99a672d5",
+  "commit": "b5c9976c6970c4eb9760a411789b925abebc93df",
+  "content_sha256": "fb77b38365fe533e7f9effeafd3136c7d0e1ffa7962d3d060cd397571db3852c",
+  "id": "20260816T050610Z-LM-CORE-RIG-handoff-fb77b38365fe",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-f4f0008bcaa5fe0f8f328e6cb0191509"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260816T050604Z-codex-retention-sensitivity-v12-author-8d3d1966",
+    "status": "complete",
+    "summary": "Registered bounded research manifest FORMAL_SU2_READOUT_RANK_ADOPTION_V1 (lmw2-f4f0008bcaa5fe0f8f328e6cb0191509).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

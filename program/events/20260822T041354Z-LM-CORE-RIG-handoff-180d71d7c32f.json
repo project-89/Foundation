@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-22T04:13:54.666085Z",
+  "branch": "codex/decision-publisher-authority-successor-20260821",
+  "commit": "d0b4fab010406644b24f012e34e31bca2696fb02",
+  "content_sha256": "180d71d7c32fb926585bef57e8585b49e414d735a0acbbc35db733f3b8f1c795",
+  "id": "20260822T041354Z-LM-CORE-RIG-handoff-180d71d7c32f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct integrator may consume this exact Decision and must independently revalidate all fifteen atomic-transition guards before proposing any live authority mutation."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260822T040722Z-fresh-lm-core-evidence-adjudicator-681b831e",
+    "status": "complete",
+    "summary": "Published bounded activation-successor staging Decision 370a77d9645825365851996142f7a8265c2187de0f8476c6b519380749b8bf98. Exact envelope 447c5c29, fourteen staged payloads, implementation a8e2341a, inventory f47ad867, and preserved root activation qualify only for separately governed cutover eligibility. No live write, certificate, activation, CAS, cutover, science, result, or capability credit occurred.",
+    "validation": [
+      "Decision object-check PASS; eight objects; complete dependency; stage=complete; blockers=[]; projection=4615eef6fc51a93be49273b603411f58f4c2f7b2737a93edfdfb2cf5d652b42f; report SHA-256 5dc50262827b5ec388f907d214207e6003bc8fb442e8dbc5a8e24b2ce0849be9 / 8224 bytes; no command, test, experiment, or scientific seed rerun."
+    ]
+  },
+  "schema_version": 1
+}

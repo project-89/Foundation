@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "authority_preimage": "d33adfd6f74096ec34f03d4066704b26233ae522",
+  "program": {
+    "proposal_id": "RSCH-f8179b7bb8196d87ec69",
+    "content_sha256": "f8179b7bb8196d87ec69986244dde91809f46990c472f4f02652d587ee1a9402",
+    "title": "Sequential critical physical learning closure program"
+  },
+  "v2_dependency_order": [
+    {
+      "lane": "reciprocal_two_slot_successor",
+      "proposal_id": "RSCH-1a61f326538005b84e11",
+      "content_sha256": "1a61f326538005b84e113d1e2ea6c7c7472308a6959a60d3928d8d618df8eb76",
+      "depends_on": []
+    },
+    {
+      "lane": "centered_ep_protected_two_slot",
+      "proposal_id": "RSCH-e53b31c84a032833471a",
+      "content_sha256": "e53b31c84a032833471a581de86c4737a0958cfbcafd0861e0d66cd6cd35fe9e",
+      "depends_on": ["RSCH-1a61f326538005b84e11"]
+    },
+    {
+      "lane": "reciprocal_ep_directed_obstruction",
+      "proposal_id": "RSCH-bbba34a104b879cdc19f",
+      "content_sha256": "bbba34a104b879cdc19f242e8e629886299659075198e9fc0aaee5917fa15212",
+      "depends_on": ["RSCH-1a61f326538005b84e11"]
+    },
+    {
+      "lane": "holonomy_addressing_boundary",
+      "proposal_id": "RSCH-5767eaa77b9aa223864e",
+      "content_sha256": "5767eaa77b9aa223864e03b84a4454cf583aa12eff69ce4f0c07b99eebf3bb4c",
+      "depends_on": []
+    },
+    {
+      "lane": "two_slot_delay_covariance_v4",
+      "proposal_id": "RSCH-d52f196559117e4cef6f",
+      "content_sha256": "d52f196559117e4cef6fc8d429f66f4a74acb61dc83c398da5612c08a826f12a",
+      "depends_on": ["RSCH-1a61f326538005b84e11", "RSCH-e53b31c84a032833471a"]
+    },
+    {
+      "lane": "successor_noise_capacity_interference",
+      "proposal_id": "RSCH-aa2eff2226f0a9adcf98",
+      "content_sha256": "aa2eff2226f0a9adcf98ca12b5d1b945b8d52ad7c30b13bd7f316e18135b9979",
+      "depends_on": ["RSCH-d52f196559117e4cef6f"]
+    },
+    {
+      "lane": "finite_torus_xy_power_envelope",
+      "proposal_id": "RSCH-01c942eed2cfcd06ef29",
+      "content_sha256": "01c942eed2cfcd06ef2920ad3f0eba665eb0e82c3d22aa25eb1abd80cf519f2d",
+      "depends_on": []
+    },
+    {
+      "lane": "power_law_persistence_horizon",
+      "proposal_id": "RSCH-e387b1b3ca808604a507",
+      "content_sha256": "e387b1b3ca808604a5070f2dea1e10182bf8e4345479c4b7a304ddd4c7c853c5",
+      "depends_on": []
+    },
+    {
+      "lane": "spatial_temporal_bkt_joint_replication",
+      "proposal_id": "RSCH-ab7816e3162d5e28f5a9",
+      "content_sha256": "ab7816e3162d5e28f5a93db65850ede3b0c6176b4993b11a366a66ade0eed604",
+      "depends_on": ["RSCH-01c942eed2cfcd06ef29"]
+    },
+    {
+      "lane": "critical_memory_task_carry",
+      "proposal_id": "RSCH-82a6dc4829ecbace9b59",
+      "content_sha256": "82a6dc4829ecbace9b59bd070c50acb5cd5911d1e2cf3a02a5dd8165ec0a278c",
+      "depends_on": ["RSCH-ab7816e3162d5e28f5a9", "RSCH-e387b1b3ca808604a507"]
+    },
+    {
+      "lane": "multi_axis_richness_capital",
+      "proposal_id": "RSCH-3ece630d13f4df636e15",
+      "content_sha256": "3ece630d13f4df636e15ea573d7239f289a69e0ad4ba462904790bd94418fd52",
+      "depends_on": ["RSCH-e387b1b3ca808604a507"]
+    },
+    {
+      "lane": "growing_lattice_critical_richness",
+      "proposal_id": "RSCH-097da0f4fb49c53453f1",
+      "content_sha256": "097da0f4fb49c53453f12aa6e3f4cd33b381df20d3d6f8bf42ecafb95ecb2f92",
+      "depends_on": ["RSCH-ab7816e3162d5e28f5a9", "RSCH-82a6dc4829ecbace9b59", "RSCH-3ece630d13f4df636e15"]
+    },
+    {
+      "lane": "finite_time_langevin_estimator",
+      "proposal_id": "RSCH-b6517b65ff98c457735b",
+      "content_sha256": "b6517b65ff98c457735b1660c8d74acaf05c099eec371cde16ca8840b64e433e",
+      "depends_on": []
+    },
+    {
+      "lane": "barrier_to_escape_budget",
+      "proposal_id": "RSCH-0f25e89370750078fdd6",
+      "content_sha256": "0f25e89370750078fdd6a8323a4e44b93192f6ee78eab9e359c353b31d8138b4",
+      "depends_on": []
+    },
+    {
+      "lane": "heldout_metastable_escape_map",
+      "proposal_id": "RSCH-00612c1024204b15dbf6",
+      "content_sha256": "00612c1024204b15dbf628155444723f78f6459f3000a46f57285c6f27fc7233",
+      "depends_on": ["RSCH-b6517b65ff98c457735b", "RSCH-0f25e89370750078fdd6"]
+    },
+    {
+      "lane": "thermal_epoch_capital_legality",
+      "proposal_id": "RSCH-01dd821b0ee0dffeb653",
+      "content_sha256": "01dd821b0ee0dffeb653b0c23116929468d9c065b23cc8aa566d96456212d3b6",
+      "depends_on": ["RSCH-3ece630d13f4df636e15", "RSCH-b6517b65ff98c457735b", "RSCH-0f25e89370750078fdd6"]
+    },
+    {
+      "lane": "basin_label_successor_commit",
+      "proposal_id": "RSCH-1ecbdb8bf015b90ed77f",
+      "content_sha256": "1ecbdb8bf015b90ed77f52537457ab70b81cc75e17d92af2b2e03f835f136db2",
+      "depends_on": ["RSCH-aa2eff2226f0a9adcf98", "RSCH-01dd821b0ee0dffeb653"]
+    }
+  ],
+  "global_claim_ceiling": {
+    "credit": false,
+    "execution_authorized": false,
+    "statement": "These are unadjudicated intake records. They grant no theorem, BKT, QLRO, temporal-memory, sequence-learning, EP-refinement, NPD, richness, basin-escape, device, Nursery, Living Mind, capability, or architecture-rung credit."
+  },
+  "adjudication": {
+    "status": "adopted_creditless_for_scoping",
+    "decision_sha256": "c83c4178545c0c7d7c419ef46d87e771f5d1ad944ce025ee530526af163f3876"
+  }
+}

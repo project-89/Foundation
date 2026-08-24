@@ -1,0 +1,29 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0003", "LMHYP-0004", "LMHYP-0017"],
+  "priority": "P0",
+  "risks": [
+    "An antisymmetric current generally has no scalar Gibbs energy, so applying finite-temperature EP to it would be a category error.",
+    "A typed reciprocal-plus-directed decomposition is an architecture theorem until a local temporal rule and physical implementation are independently validated.",
+    "Directionality of motion is not by itself evidence of learned successor memory."
+  ],
+  "subdomain_id": "sequential_memory",
+  "success_criteria": [
+    "Prove a precise obstruction showing why a genuinely antisymmetric successor generator cannot be learned as the gradient of the same scalar reciprocal energy used by EP.",
+    "Define a typed composite state with a symmetric EP-trained carrier and a distinct antisymmetric temporally trained current, including an exact no-aliasing invariant.",
+    "State sufficient conditions for the combined dynamics to preserve content addressing while the directed sector biases successor transitions, with sign and gain conventions frozen."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md",
+    "docs/EP_GAP_LEDGER_2026-07-03.md",
+    "experiments/lm_core/sandboxes/fable_n2_noise"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/SequentialReciprocityObstruction.lean"
+  ],
+  "summary": "Formalize the load-bearing split between reciprocal EP and asymmetric sequential credit. The result should prove the scalar-energy obstruction, preserve the two carriers as different state objects, and give a conditional composition law rather than pretending EP learns an antisymmetric current.",
+  "title": "Reciprocal EP obstruction and typed directed-sequence lift",
+  "work_kind": "formal"
+}

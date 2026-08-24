@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_SOURCE_OR_LINEAGE_SUBSTITUTION",
+      "description": "Bind exact Candidate digest, clean direct parent, linear publication/closure, sole failed-receipt inventory, and zero source/envelope/freeze/prereg/seed/lease/output/result delta.",
+      "evidence_sha256": "ef6b2f52ba9210de0e71894bacf803808b1cec52f3e0be1eae13322fbce99290",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "IMPLEMENTATION_OR_RUNTIME_BINDING_SUBSTITUTION",
+      "description": "Recompute all nine implementation hashes and exact wrapper bytes/hash, and bind pinned CPython, NumPy, float, RNG-family, thread, and executable identities.",
+      "evidence_sha256": "ef6b2f52ba9210de0e71894bacf803808b1cec52f3e0be1eae13322fbce99290",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_DECISION_OR_LAUNCHER_SUBSTITUTION",
+      "description": "Bind complete envelope Decision, _002 file/self seals, exact argv/environment/cwd, authority/display/nonce/lease/output tuple, and absence of seed, retry, resume, overwrite, pilot, or analysis overrides.",
+      "evidence_sha256": "ef6b2f52ba9210de0e71894bacf803808b1cec52f3e0be1eae13322fbce99290",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_ORDER_OR_LEASE_CONSUMPTION_BYPASS",
+      "description": "Inspect fail-closed source order and require execution_ready closure before static hostile validation, seed-plan materialization, lease consumption, output-store creation, or ScientificSeedBank construction.",
+      "evidence_sha256": "ef6b2f52ba9210de0e71894bacf803808b1cec52f3e0be1eae13322fbce99290",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FOCUSED_RECEIPT_OR_FAILURE_REASON_SUBSTITUTION",
+      "description": "Bind receipt file, argv, environment, exit and stream seals; reconstruct exact 163-byte not-execution-ready rejection and require clean producer handoff plus no lease, output, RunReceipt, or RNG.",
+      "evidence_sha256": "ef6b2f52ba9210de0e71894bacf803808b1cec52f3e0be1eae13322fbce99290",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOFTWARE_REVIEW_TO_RESULT_OR_BROAD_CLAIM_PROMOTION",
+      "description": "Reject result or claim credit, alternate-command authority, and all empirical, EP, physical, device, Nursery, Living Mind, integration, capability, safety, or architecture-rung credit.",
+      "evidence_sha256": "ef6b2f52ba9210de0e71894bacf803808b1cec52f3e0be1eae13322fbce99290",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T125631Z-codex-retention-builder-v1-4-267c7cf6"
+  },
+  "object_sha256": "baae4d46be6bf6efc135f6c05d4fed2183d16ac0a21e65e80760e4a12e9a90d7",
+  "object_type": "review",
+  "prepublication_commit": "4b0a053fd8b5621b8c6b5c94ecd09e2e388fc6ed",
+  "prepublication_tree": "3c3fea063d594260c2703b34fde5d0fb726b239b",
+  "punches": [],
+  "report": {
+    "bytes": 5119,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-86f0f1d9bbc51ed68b7799f1794272df/EP_V4_SCIENTIFIC_EXECUTION_SOFTWARE_REVIEW_2026-08-22.md",
+    "sha256": "ef6b2f52ba9210de0e71894bacf803808b1cec52f3e0be1eae13322fbce99290"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ef6b2f52ba9210de0e71894bacf803808b1cec52f3e0be1eae13322fbce99290",
+    "role": "software_reviewer",
+    "session_id": "20260822T131925Z-fresh-lm-core-software-referee-e3aab8d5"
+  },
+  "schema_version": 2,
+  "target_sha256": "fe141a771db8270c9c4d220081a9e6b87190030f322a726f61fd58f8f3c55b97",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-86f0f1d9bbc51ed68b7799f1794272df",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "df4c8b260e7935adc95777a638d5823449a38b43c3a4432af5a2803ddd7ecc6b"
+}

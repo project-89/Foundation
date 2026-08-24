@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T21:16:49.077603Z",
+  "branch": "codex/nursery-lohe-formal-review-20260819",
+  "commit": "33c9726494e1d639a41520ce9535f20a673b9e17",
+  "content_sha256": "7c8c238ad52a3c91298426cdf80a19b5cf7491dfb7d11f186f54f588ead2ea43",
+  "id": "20260819T211649Z-LM-CORE-RIG-handoff-7c8c238ad52a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct decision-maker publishes one Decision per work and settles reviewed lineages."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T211220Z-fresh-lm-core-software-referee-025d1c95",
+    "status": "complete",
+    "summary": "Independent software audit PASS for both formal qualification Candidates; published exactly one Review per work with no Lean/CI rerun and no adjudication.",
+    "validation": [
+      "Lohe Review 239b3fb87a58066f24d82337633e2228ae03a9b95e00166f343027966fe0dd44; Nursery Review 2d5cdb2bb84cc4ad208974239175aea1cd22ec90022f88c0e8233de4fc3f8d59; both object-check PASS and decision_pending."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-21T14:45:48.434689Z",
+  "branch": "codex/register-d52ad67d-b6c4faea",
+  "commit": "c2971608fd145e4583357c4b98a373aab36fa220",
+  "content_sha256": "b071d4594ec0f6f83c278076e49f8e02ece82776fceb5a2fd258e1f975c56789",
+  "id": "20260821T144548Z-LM-CORE-RIG-handoff-b071d4594ec0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-88a882fbd7f454d76d04ebf8d52ad67d"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260821T144459Z-codex-retention-sensitivity-v12-author-b61f7d1f",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMEXP_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_001 (lmw2-88a882fbd7f454d76d04ebf8d52ad67d).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

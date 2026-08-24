@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "14bfcc27bda76ed63689be9681e0e060b50e3ee05fb0c9e3b76ddd27dcb465c9",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/Users/parzival/.elan/bin:/Users/parzival/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/Library/Apple/usr/bin:/Library/TeX/texbin:/Users/parzival/.codex/tmp/arg0/codex-arg0fOm00i:/Users/parzival/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/parzival/.antigravity/antigravity/bin:/Users/parzival/Library/pnpm:/Users/parzival/.cargo/bin:/Users/parzival/.codeium/windsurf/bin:/opt/homebrew/opt/openjdk@17/bin:/Users/parzival/.bun/bin:/Users/parzival/workspace/google-cloud-sdk 2/bin:/usr/local/opt/libpq/bin:/Users/parzival/.pyenv/shims:/Users/parzival/.nvm/versions/node/v23.3.0/bin:/Users/parzival/bin:/Users/parzival/.elan/bin:/Users/parzival/.local/share/solana/install/active_release/bin:/Users/parzival/.local/bin:/Users/parzival/Library/Python/3.10/bin:HOME/.docker/bin:/Users/parzival/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Users/parzival/.local/bin:/Users/parzival/Library/Python/3.10/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1' and len(raw)==5916; d=json.loads(raw); add=['Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean','Foundation/Rung0_Substrate/StuartLandauEnergyRate.lean','Foundation/Rung0_Substrate/StuartLandauNoPotential.lean']; assert all(x not in d['write_scope'] for x in add); d['write_scope'].extend(add); out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.lmwork-0054.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+  ],
+  "authority_commit": "a8edd841e65c226841cae4d47b7632af9ef72d72",
+  "authority_tree": "7ab88613a0a7f63b9b166ed2d66f8f17ee313e88",
+  "command_id": "AMEND_STUART_LANDAU_FORMAL_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "14bfcc27bda76ed63689be9681e0e060b50e3ee05fb0c9e3b76ddd27dcb465c9",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "72da6c363e6b7568a8652a59541bc8ba6826212e257374681ac99b12c5340e49",
+    "role": "producer",
+    "session_id": "20260816T071602Z-codex-retention-builder-v1-4-c9676147"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-083ad49a1b563b8d7420f66c0fc22413",
+  "work_spec_sha256": "bb04f40926ed881a09d2cb159e772a77889757b27fbbf6caad7f9d3452784e71"
+}

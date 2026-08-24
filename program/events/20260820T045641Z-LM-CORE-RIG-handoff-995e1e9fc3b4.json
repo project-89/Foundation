@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T04:56:41.292982Z",
+  "branch": "codex/regularized-protected-innovation-umbrella-decision-20260820",
+  "commit": "30694d36d086a0e2c481c530766c09edf2bf1bd9",
+  "content_sha256": "995e1e9fc3b4b7efcb13affb314d7a4c709a45b200d67b1420b43464f8848b49",
+  "id": "20260820T045641Z-LM-CORE-RIG-handoff-995e1e9fc3b4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "None; work projection is complete with no blockers."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T045241Z-fresh-lm-core-evidence-adjudicator-db381a88",
+    "status": "complete",
+    "summary": "Distinct adjudication PASS: published Decision bd183f8a5f79667ad792422fb389c7248541a16361388aa7dc466a5b055db4c8 for the RegularizedProtectedInnovation umbrella after verifying the exact source/focused Decision chain, pinned receipt, narrow three-path Candidate, single import, registry 377 to 380 exact three Rung-0 proven sorry-free nodes, and negative empirical/Nursery ceiling without rerunning Lean or CI. Reviewed lineage was merged with canonical R28 tip 2089947f before Decision publication.",
+    "validation": [
+      "lm-work-object-check PASS for exact Decision bd183f8a5f79667ad792422fb389c7248541a16361388aa7dc466a5b055db4c8; no Lean or CI rerun."
+    ]
+  },
+  "schema_version": 1
+}

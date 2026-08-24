@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-foundation-intake-referee",
+  "at": "2026-08-21T00:11:54.834186Z",
+  "branch": "codex/sequential-critical-learning-intake-20260820",
+  "commit": "c167e06d36e5f7c2132cec15f3d656ce67e13345",
+  "content_sha256": "34fb44f4d58b6128024ecb4789d36f406a8cd7ee48adab87256c985e379c3944",
+  "id": "20260821T001154Z-OPS-INTAKE-handoff-34fb44f4d58b",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct OPS-INTAKE adjudicator may adopt the exact 18 proposals for scoping only; no descendant execution is authorized."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260821T000942Z-fresh-foundation-intake-referee-f4f76123",
+    "status": "complete",
+    "summary": "Distinct OPS-INTAKE design review passed the 18-record sequential critical physical learning bundle for creditless scoping adoption. Exact records, live hypothesis digests, dependency order, scars, and no-credit ceilings were audited; one stale advisory read path and four descendant scoping obligations were recorded without rewriting immutable proposals.",
+    "validation": [
+      "researchctl backlog check valid at 34 records; foundationctl check --strict PASS; source/generated identity and topological trace audit returned zero errors; no Lean, CI, or experiments run."
+    ]
+  },
+  "schema_version": 1
+}

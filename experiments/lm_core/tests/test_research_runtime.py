@@ -5,10 +5,13 @@ import json
 import datetime as dt
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from unittest import mock
 
 from experiments.lm_core.command_center import research_executor
+from experiments.lm_core.command_center import research_backlog
+from experiments.lm_core.command_center import research_hypotheses
 from experiments.lm_core.command_center import research_registration as registration
 from experiments.lm_core.command_center import research_runtime as runtime
 
@@ -31,6 +34,85 @@ class ResearchRuntimeTests(unittest.TestCase):
         ])
         self.assertEqual(args.command, "run")
         self.assertEqual(args.command_id, "FOCUSED_PASS")
+
+    def test_scientific_result_publication_commands_have_exact_identity_only(self) -> None:
+        work_id = "lmw2-" + "9" * 32
+        for command in ("publish-result", "recover-result"):
+            args = runtime.build_parser().parse_args([
+                command,
+                "--work",
+                work_id,
+                "--run",
+                "sealed-run-001",
+                "--actor",
+                "result-publisher",
+            ])
+            self.assertEqual(args.command, command)
+            self.assertEqual(args.work, work_id)
+            self.assertEqual(args.run, "sealed-run-001")
+            self.assertFalse(hasattr(args, "path"))
+            self.assertFalse(hasattr(args, "sha256"))
+
+    def test_backlog_compiles_creditless_content_addressed_proposal(self) -> None:
+        proposal = {
+            "domain_id": "geometric_compression",
+            "subdomain_id": "transformer_dynamics",
+            "work_kind": "formal",
+            "priority": "P1",
+            "title": "Tangential attention correspondence",
+            "summary": "Prove the exact algebraic field correspondence.",
+            "hypothesis_ids": ["LMHYP-0022"],
+            "success_criteria": ["The tangent-field identity elaborates."],
+            "risks": ["Do not claim exact continuous integration."],
+            "suggested_read_paths": ["Foundation/Rung0_Substrate"],
+            "suggested_write_paths": [
+                "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean"
+            ],
+        }
+        path = self.root / "proposal.json"
+        path.write_text(json.dumps(proposal), encoding="utf-8")
+        result = research_backlog.add_proposal(
+            PROJECT_ROOT, path, actor="agent", provider="openai", dry_run=True
+        )
+        self.assertRegex(result["proposal_id"], r"^RSCH-[0-9a-f]{20}$")
+        self.assertEqual(result["status"], "dry_run")
+        self.assertFalse((PROJECT_ROOT / result["path"]).exists())
+
+        proposal["suggested_write_paths"] = ["../escape"]
+        path.write_text(json.dumps(proposal), encoding="utf-8")
+        with self.assertRaisesRegex(research_backlog.BacklogError, "unsafe"):
+            research_backlog.add_proposal(
+                PROJECT_ROOT, path, actor="agent", provider="openai", dry_run=True
+            )
+
+    def test_backlog_cli_is_a_distinct_nonexecuting_command(self) -> None:
+        args = runtime.build_parser().parse_args(["backlog", "check", "--json"])
+        self.assertEqual(args.command, "backlog")
+        self.assertEqual(args.backlog_command, "check")
+
+    def test_status_surfaces_backlog_without_making_it_executable(self) -> None:
+        with (
+            mock.patch.object(runtime, "default_coord_home", return_value=self.coord),
+            mock.patch.object(runtime, "all_latest_states", return_value={}),
+            mock.patch.object(
+                research_executor, "execution_status", return_value={"runs": []}
+            ),
+            mock.patch.object(
+                research_backlog,
+                "snapshot",
+                return_value={
+                    "count": 6,
+                    "authority": "unadjudicated_only",
+                    "execution_authorized": False,
+                    "proposals": [],
+                },
+            ),
+            mock.patch.object(runtime, "_print") as emit,
+        ):
+            self.assertEqual(runtime.main(["--repo-root", str(PROJECT_ROOT), "status"]), 0)
+        value = emit.call_args.args[0]
+        self.assertEqual(value["research_backlog"]["count"], 6)
+        self.assertFalse(value["research_backlog"]["execution_authorized"])
 
     def test_registration_compiles_small_manifest_to_valid_single_command_spec(self) -> None:
         manifest = {
@@ -57,7 +139,13 @@ class ResearchRuntimeTests(unittest.TestCase):
                 "priority": "P2",
                 "resource_class": "experiment",
             },
-            "schema_version": 1,
+            "hypothesis_links": [{
+                "hypothesis_id": "LMHYP-0004",
+                "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+                "relation": "test",
+                "role": "primary",
+            }],
+            "schema_version": 2,
             "write_paths": ["experiments/toy"],
         }
         spec, projection = registration.compile_work_spec(
@@ -76,6 +164,112 @@ class ResearchRuntimeTests(unittest.TestCase):
         )
         self.assertIn(projection["receipt_root"], spec["scope"]["write_paths"])
         self.assertEqual(spec["controls"]["required_review_kinds"], ["software"])
+
+    def test_hypothesis_spine_validates_and_never_auto_promotes(self) -> None:
+        snapshot = research_hypotheses.snapshot(
+            PROJECT_ROOT, hypothesis_id="LMHYP-0004"
+        )
+        self.assertEqual(snapshot["count"], 1)
+        self.assertEqual(snapshot["hypotheses"][0]["state"], "open")
+        self.assertIn("never promotes", snapshot["state_semantics"])
+
+    def test_committed_manifest_is_bound_to_exact_work_spec_context(self) -> None:
+        manifest_path = sorted(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifests").glob("*.json")
+        )[0]
+        work_id = manifest_path.stem
+        work_spec_path = next(
+            (PROJECT_ROOT / "program/living_mind/work_objects" / work_id / "work_spec").glob("*.json")
+        )
+        work_spec = json.loads(work_spec_path.read_text())
+        manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        research_hypotheses._validate_manifest_work_spec_binding(
+            work_id, manifest_sha256, [work_spec]
+        )
+        bad_spec = json.loads(json.dumps(work_spec))
+        bad_spec["author"]["context_sha256"] = "0" * 64
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "context mismatch"
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, [bad_spec]
+            )
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "exactly one matching WorkSpec"
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, []
+            )
+
+    def test_unadjudicated_formal_links_do_not_promote_hypotheses(self) -> None:
+        snapshot = research_hypotheses.snapshot(PROJECT_ROOT)
+        self.assertEqual(
+            [row["hypothesis_id"] for row in snapshot["hypotheses"] if row["state"] == "supported"],
+            [],
+        )
+
+    def test_manifest_v2_requires_one_known_primary_hypothesis(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+        manifest["hypothesis_links"] = [
+            {"hypothesis_id": "LMHYP-9999", "hypothesis_definition_sha256": "0" * 64, "relation": "test", "role": "primary"}
+        ]
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "unknown hypothesis_ids"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+        manifest["hypothesis_links"] = [
+            {"hypothesis_id": "LMHYP-0004", "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588", "relation": "test", "role": "secondary"}
+        ]
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "exactly one primary"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+
+    def test_manifest_hypothesis_identity_is_content_bound_and_unique(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["hypothesis_links"][0]["hypothesis_definition_sha256"] = "0" * 64
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "definition digest mismatch"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["hypothesis_links"].append(dict(manifest["hypothesis_links"][0]))
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "repeats a hypothesis_id"
+        ):
+            research_hypotheses.validate_manifest_links(manifest, PROJECT_ROOT)
+
+    def test_v1_manifest_cannot_smuggle_hypothesis_links(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["schema_version"] = 1
+        path = self.root / "manifest.json"
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(registration.RegistrationError, "v1 forbids hypothesis_links"):
+            registration.load_manifest(path, PROJECT_ROOT)
+
+    def test_hypothesis_filters_fail_closed(self) -> None:
+        with self.assertRaisesRegex(research_hypotheses.HypothesisError, "unknown domain"):
+            research_hypotheses.snapshot(PROJECT_ROOT, domain="bogus")
+        with self.assertRaisesRegex(research_hypotheses.HypothesisError, "unknown subdomain"):
+            research_hypotheses.snapshot(PROJECT_ROOT, subdomain="bogus")
+
+    def test_hypotheses_cli_filter_is_available(self) -> None:
+        args = runtime.build_parser().parse_args([
+            "hypotheses", "--domain", "living_mind", "--state", "open", "--json"
+        ])
+        self.assertEqual(args.command, "hypotheses")
+        self.assertEqual(args.domain, "living_mind")
+        self.assertEqual(args.state, "open")
 
     def test_scientific_manifest_gets_full_review_and_executor_boundary(self) -> None:
         manifest = json.loads(
@@ -97,6 +291,58 @@ class ResearchRuntimeTests(unittest.TestCase):
         )
         self.assertTrue(spec["controls"]["require_separate_executor"])
         self.assertFalse(projection["scientific_completion_supported"])
+        manifest["protocol_evidence_id"] = next(
+            iter(registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS)
+        )
+        _, supported = registration.compile_work_spec(
+            manifest,
+            repo_root=PROJECT_ROOT,
+            authority_commit="c" * 40,
+            authority_tree="d" * 40,
+            actor="author",
+            session_id="session",
+        )
+        self.assertTrue(supported["scientific_completion_supported"])
+
+    def test_formal_manifest_binds_elan_environment(self) -> None:
+        manifest = json.loads(
+            (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()
+        )
+        manifest["experiment_type"] = "formal"
+        manifest["scheduling"]["resource_class"] = "formalization"
+        manifest["scheduling"]["concurrency_group"] = "formalization"
+        spec, _ = registration.compile_work_spec(
+            manifest,
+            repo_root=PROJECT_ROOT,
+            authority_commit="e" * 40,
+            authority_tree="f" * 40,
+            actor="author",
+            session_id="session",
+        )
+        self.assertEqual(
+            spec["exact_commands"][0]["environment_sha256"],
+            research_executor.safe_environment_profile(formal=True)["sha256"],
+        )
+
+        for experiment_type, resource_class in (
+            ("formal", "experiment_light"),
+            ("toy", "formalization"),
+        ):
+            malformed = dict(manifest)
+            malformed["experiment_type"] = experiment_type
+            malformed["scheduling"] = dict(manifest["scheduling"])
+            malformed["scheduling"]["resource_class"] = resource_class
+            with self.assertRaisesRegex(
+                registration.RegistrationError, "must be selected together"
+            ):
+                registration.compile_work_spec(
+                    malformed,
+                    repo_root=PROJECT_ROOT,
+                    authority_commit="e" * 40,
+                    authority_tree="f" * 40,
+                    actor="author",
+                    session_id="session",
+                )
 
     def add_review(self, work_id: str, digest: str, kind: str, verdict: str) -> None:
         path = self.root / "program/living_mind/work_objects" / work_id / "review" / f"{digest}.json"
@@ -131,6 +377,161 @@ class ResearchRuntimeTests(unittest.TestCase):
         )
         self.assertEqual(automatic["dispatch_mode"], "automatic_opt_in")
         self.assertEqual([row["work_id"] for row in automatic["launch_candidates"]], ids[:2])
+
+    def test_capacity_is_reapplied_after_compatibility_selection(self) -> None:
+        registry = self.root / "program/living_mind/work_registry.json"
+        registry.parent.mkdir(parents=True)
+        registry.write_text(json.dumps({
+            "concurrency_limits": {"formalization": 2},
+            "max_active_claims": 8,
+            "resource_limits": {"experiment_heavy": 1, "experiment_light": 4},
+        }))
+        ids = [f"lmw2-{index:032x}" for index in range(10, 15)]
+        rows = [
+            {"work_id": ids[0], "concurrency_group": "heavy-a", "resource_class": "experiment_heavy"},
+            {"work_id": ids[1], "concurrency_group": "heavy-b", "resource_class": "experiment_heavy"},
+            {"work_id": ids[2], "concurrency_group": "same-protocol", "resource_class": "experiment_light"},
+            {"work_id": ids[3], "concurrency_group": "same-protocol", "resource_class": "experiment_light"},
+            {"work_id": ids[4], "concurrency_group": "independent", "resource_class": "experiment_light"},
+        ]
+        raw = {
+            "active_work_ids": [],
+            "launch_candidates": [{"work_id": work_id} for work_id in ids],
+            "work": rows,
+        }
+        plan = runtime.bounded_plan(
+            raw,
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=None,
+            automatic=True,
+            auto_limit=8,
+        )
+        self.assertEqual(
+            [row["work_id"] for row in plan["launch_candidates"]],
+            [ids[0], ids[2], ids[4]],
+        )
+        capacity = {
+            row["work_id"]: row["dimension"]
+            for row in plan["suppressed_candidates"]
+            if row.get("reason") == "capacity_saturated"
+        }
+        self.assertEqual(capacity[ids[1]], "resource_class:experiment_heavy")
+        self.assertEqual(capacity[ids[3]], "concurrency_group:same-protocol")
+
+        rowless = runtime.bounded_plan(
+            {
+                "active_work_ids": [ids[0]],
+                "launch_candidates": [{"work_id": "lmw2-" + "f" * 32}],
+                "work": [rows[0]],
+            },
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=None,
+            automatic=True,
+            auto_limit=8,
+        )
+        self.assertEqual(rowless["launch_candidates"], [])
+        self.assertEqual(rowless["suppressed_candidates"][0]["reason"], "missing_capacity_metadata")
+
+        with self.assertRaisesRegex(runtime.ResearchRuntimeError, "active schedule occupancy"):
+            runtime.bounded_plan(
+                {
+                    "active_work_ids": ["lmw2-" + "e" * 32],
+                    "launch_candidates": [{"work_id": ids[4]}],
+                    "work": [rows[4]],
+                },
+                repo_root=self.root,
+                coord_home=self.coord,
+                selected_work=None,
+                automatic=True,
+                auto_limit=8,
+            )
+
+    def test_grandfather_acknowledgement_cannot_bypass_capacity(self) -> None:
+        registry = self.root / "program/living_mind/work_registry.json"
+        registry.parent.mkdir(parents=True)
+        registry.write_text(json.dumps({
+            "concurrency_limits": {"experiment": 3},
+            "max_active_claims": 1,
+            "resource_limits": {"experiment_light": 4},
+        }))
+        active = "lmw2-" + "1" * 32
+        selected = "lmw2-" + "2" * 32
+        raw = {
+            "active_work_ids": [active],
+            "launch_candidates": [],
+            "work": [
+                {
+                    "work_id": active,
+                    "concurrency_group": "active-group",
+                    "resource_class": "experiment_light",
+                },
+                {
+                    "work_id": selected,
+                    "concurrency_group": "selected-group",
+                    "resource_class": "experiment_light",
+                    "readiness_reasons": ["intersects_frozen_grandfather"],
+                    "active_conflict_ids": [],
+                    "incomplete_dependency_ids": [],
+                },
+            ],
+        }
+        with self.assertRaisesRegex(runtime.ResearchRuntimeError, "capacity_saturated"):
+            runtime.bounded_plan(
+                raw,
+                repo_root=self.root,
+                coord_home=self.coord,
+                selected_work=selected,
+                automatic=False,
+                auto_limit=1,
+                acknowledge_grandfather=True,
+            )
+
+    def test_agent_worktree_resolves_unique_clean_symbolic_main(self) -> None:
+        main = self.root / "main-repo"
+        agent = self.root / "agent-worktree"
+        main.mkdir()
+        subprocess.run(["git", "init", "-b", "main"], cwd=main, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=main, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=main, check=True)
+        (main / "marker").write_text("base\n")
+        subprocess.run(["git", "add", "marker"], cwd=main, check=True)
+        subprocess.run(["git", "commit", "-m", "base"], cwd=main, check=True, capture_output=True)
+        subprocess.run(
+            ["git", "worktree", "add", "-b", "agent/test", str(agent), "main"],
+            cwd=main,
+            check=True,
+            capture_output=True,
+        )
+        self.assertEqual(registration.canonical_main_root(agent), main.resolve())
+        (main / "dirty").write_text("not clean\n")
+        with self.assertRaisesRegex(registration.RegistrationError, "clean main"):
+            registration.canonical_main_root(agent)
+
+    def test_nondry_registration_uses_canonical_schema_not_agent_schema(self) -> None:
+        manifest_path = self.root / "agent/manifest.json"
+        manifest_path.parent.mkdir(parents=True)
+        manifest_path.write_text("{}\n")
+        canonical = self.root / "canonical"
+        canonical.mkdir()
+        with mock.patch.object(
+            registration, "canonical_main_root", return_value=canonical
+        ), mock.patch.object(
+            registration,
+            "load_manifest",
+            side_effect=registration.RegistrationError("canonical schema rejected manifest"),
+        ) as load:
+            with self.assertRaisesRegex(registration.RegistrationError, "canonical schema"):
+                registration.register_manifest(
+                    repo_root=manifest_path.parent,
+                    manifest_path=manifest_path,
+                    actor=None,
+                    provider="other",
+                    model="test",
+                    dry_run=False,
+                )
+        load.assert_called_once_with(manifest_path, canonical)
 
     def test_explicit_plan_selects_only_requested_ready_work(self) -> None:
         first = "lmw2-" + "1" * 32
@@ -283,6 +684,46 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertFalse(second["kinds"]["software"]["allowed"])
         self.assertEqual(second["kinds"]["software"]["remaining"], 0)
         self.assertTrue(second["kinds"]["contract"]["allowed"])
+
+    def test_completed_command_is_not_automatically_scheduled_after_main_moves(self) -> None:
+        work_id = "lmw2-" + "a" * 32
+        run_dir = self.coord / "research-runtime-v1" / "runs" / work_id / "run-1"
+        run_dir.mkdir(parents=True)
+        (run_dir / "receipt.json").write_text(
+            json.dumps({
+                "authority_commit": "0" * 40,
+                "command_id": "EXPERIMENT",
+                "outcome": "passed",
+                "work_id": work_id,
+            }),
+            encoding="utf-8",
+        )
+        raw = {"launch_candidates": [{"work_id": work_id}]}
+        plan = runtime.bounded_plan(
+            raw,
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=None,
+            automatic=True,
+            auto_limit=3,
+        )
+        self.assertEqual(plan["launch_candidates"], [])
+        self.assertEqual(plan["suppressed_candidates"], [{
+            "work_id": work_id,
+            "reason": "command_already_executed",
+            "command_ids": ["EXPERIMENT"],
+        }])
+
+        explicit_retry = runtime.bounded_plan(
+            raw,
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=work_id,
+            automatic=False,
+            auto_limit=1,
+            allow_executed=True,
+        )
+        self.assertEqual(explicit_retry["launch_candidates"], [{"work_id": work_id}])
 
     @mock.patch.object(runtime, "foundation_json", return_value={"verdict": "PASS"})
     @mock.patch.object(runtime, "git_value", side_effect=["c" * 40, "d" * 40])

@@ -1,0 +1,93 @@
+{
+  "causal_inputs": [
+    "7b2c318558893ae76347682c64672c560b7248a91d604f74779273c442cbc394",
+    "b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f",
+    "bb3ed44e567e3d59336216c986b1a2f511547169b7627f2db2c829f507dd4abd"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-0020-reciprocal-gradient-clr-seam-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+          "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c4dec25d0ef93b05beec813eabfa443"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c4dec25d0ef93b05beec813eabfa443"
+        ]
+      },
+      "statement": "At authority source SHA-256 0e8e0f9d49bd37698fe5e41b057f9651b5a5b62a06352d2e18f1c7d93521a9b7, direct Lean elaboration plus independent source audit establishes only the finite Cartesian reciprocal Stuart-Landau radial/symmetric-coupling gradient, exact rotation and antisymmetric residual split, reciprocal zero-residual corollary, finite residual witnesses, normalized CLR unit-slice identities, and positive-fixed-radius projected identity (-1/2) • kuramotoGrad under the written premises. Legacy section-8 module-build, standalone axiom-report, hostile-mutation, umbrella-import, and generated-integration artifacts remain uncredited."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "96493cbc344949caf907279165d981da35daa385bf98adc4325948036ec04254",
+    "role": "decision_maker",
+    "session_id": "20260816T082905Z-fresh-lm-core-evidence-adjudicator-2155b823"
+  },
+  "display_id": "LMFORMAL_0020",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260816T081622Z-codex-retention-sensitivity-v12-author-4cdfdcbe",
+      "20260816T081937Z-codex-retention-builder-v1-4-6bcdbb30",
+      "20260816T082450Z-fresh-lm-core-software-referee-8194d952"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "927792cc879c1e8a5e6f8ebfc1203fb1bc8d8de2",
+  "integration_tree": "350849db0da965ad8ca94d7d64edca5c1edeffbf",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/Bessel.lean",
+      "Foundation/Rung0_Substrate/CLR.lean",
+      "Foundation/Rung0_Substrate/Cancellation.lean",
+      "Foundation/Rung0_Substrate/Kuramoto.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+      "experiments/lm_core/hypotheses/LMHYP-0016.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c4dec25d0ef93b05beec813eabfa443",
+      "experiments/lm_core/research_manifests/lmw2-0c4dec25d0ef93b05beec813eabfa443.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd/decision/c31009f7340acc2ea2c8b14952eb47bb7fbb7917c1125a80bbd5e7aa4b811cf8.json",
+      "program/living_mind/work_objects/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd/work_spec/c109ed640b944138b63a7ec404a2335d4027a7c379179d4570b6373570323b60.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_0020",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c4dec25d0ef93b05beec813eabfa443"
+    ]
+  },
+  "object_sha256": "7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280",
+  "object_type": "decision",
+  "prepublication_commit": "fffb684cfc1817b07d247c12bfa75ee37f416a01",
+  "prepublication_tree": "8ada76576677c12a47e36a887d33a978a514b411",
+  "report": {
+    "bytes": 1916,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c4dec25d0ef93b05beec813eabfa443/LMFORMAL_0020_FORMAL_DECISION_2026-08-16.md",
+    "sha256": "96493cbc344949caf907279165d981da35daa385bf98adc4325948036ec04254"
+  },
+  "review_sha256s": [
+    "bb3ed44e567e3d59336216c986b1a2f511547169b7627f2db2c829f507dd4abd"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-0c4dec25d0ef93b05beec813eabfa443",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T09:21:10.979067Z",
+  "branch": "codex/review-11d05836-20260820-formal",
+  "commit": "4eecbad8fccb0920e014e15923e95c9254e27a59",
+  "content_sha256": "0faa92e54af2643ab32a3fc2a4bbed563ead04cbabfcc1ddb60915cd3b8c6af5",
+  "id": "20260820T092110Z-LM-CORE-RIG-handoff-0faa92e54af2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "No further action for this Work; umbrella import, generated-registry qualification, and physical refinement remain separate registered work."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T091557Z-fresh-lm-core-evidence-adjudicator-87c09865",
+    "status": "complete",
+    "summary": "Independently adjudicated the exact universal-coherence two-module focused formal Candidate and sole PASS software Review. Published one COMPLETE Decision 0822f61e43d30d53bbd7d31414f3e38fbbbc38cbefb070e20cd8575aaac02322 at the registered conditional Rung-0 formal ceiling, then guarded-fast-forwarded clean canonical main from 3ac91abe7c887477b42bacae71625bfa0876d4cd to publication commit 4eecbad8fccb0920e014e15923e95c9254e27a59. No Lean or CI command was rerun and no physics, capability, umbrella-import, registry, or architecture credit was granted.",
+    "validation": [
+      "Decision object check PASS: stage complete, merge_state clean, blockers empty, next_action none; dependency Decision 62b72e6967dff04a305cd62d2af9631e249b236884f3e32eacb56c0a7d29d00e bound; canonical merge was ff-only from exact clean main 3ac91abe7c887477b42bacae71625bfa0876d4cd."
+    ]
+  },
+  "schema_version": 1
+}

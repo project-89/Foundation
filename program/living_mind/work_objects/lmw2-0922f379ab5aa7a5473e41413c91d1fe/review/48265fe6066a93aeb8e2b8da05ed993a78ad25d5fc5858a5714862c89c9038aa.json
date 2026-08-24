@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_COMMAND_OR_RECEIPT_SUBSTITUTION",
+      "description": "Bind the exact source, WorkSpec argv and environment, focused receipt, runtime receipt, clean authority, and successful module-build marker.",
+      "evidence_sha256": "b036ec4a27d2cbf73276e3c846ef76aef552922ee268d2606a38e6bcc61a7076",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COPY_ON_WRITE_OR_CACHE_ALIASING",
+      "description": "Require verified_copy_on_write clonefile status and matching source/worktree cache verification with the pinned Mathlib revision.",
+      "evidence_sha256": "b036ec4a27d2cbf73276e3c846ef76aef552922ee268d2606a38e6bcc61a7076",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_PREDECESSOR_CREDIT_LAUNDERING",
+      "description": "Keep the failed predecessor and its execution receipt credit=false, and verify its empty stdout carries no Lean execution evidence.",
+      "evidence_sha256": "b036ec4a27d2cbf73276e3c846ef76aef552922ee268d2606a38e6bcc61a7076",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_CLAIM_EXPANSION",
+      "description": "Audit the exact theorem surface and reject proof escapes, iff expansion, general collateral bounds, empirical continual-learning, capacity, runtime, or Nursery claims.",
+      "evidence_sha256": "b036ec4a27d2cbf73276e3c846ef76aef552922ee268d2606a38e6bcc61a7076",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_QUALIFICATION_CORRECTION_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T235813Z-codex-retention-builder-v1-4-6f7df4d4"
+  },
+  "object_sha256": "48265fe6066a93aeb8e2b8da05ed993a78ad25d5fc5858a5714862c89c9038aa",
+  "object_type": "review",
+  "prepublication_commit": "7ad8f3323e65c673383dc10b10d91463efbca354",
+  "prepublication_tree": "c6cf967475b84a46fd2bfa364ed43d01ad33a2d7",
+  "punches": [],
+  "report": {
+    "bytes": 3321,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0922f379ab5aa7a5473e41413c91d1fe/PROTECTED_INNOVATION_FORMAL_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "b036ec4a27d2cbf73276e3c846ef76aef552922ee268d2606a38e6bcc61a7076"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "b036ec4a27d2cbf73276e3c846ef76aef552922ee268d2606a38e6bcc61a7076",
+    "role": "software_reviewer",
+    "session_id": "20260820T000028Z-fresh-lm-core-software-referee-e9d30bc6"
+  },
+  "schema_version": 2,
+  "target_sha256": "ea82912a96503fbd8923889fbdd5b0da52430a8f113d7fc2043c1f1ea5f2ff9a",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0922f379ab5aa7a5473e41413c91d1fe",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "001b3b5eaa8f853f926eee990d1a165e7ed2a12b70d2bac0505d58abf1d35d86"
+}

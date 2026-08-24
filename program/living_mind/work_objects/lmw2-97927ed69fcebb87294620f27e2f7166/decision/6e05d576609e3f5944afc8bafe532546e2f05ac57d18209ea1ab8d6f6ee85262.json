@@ -1,0 +1,97 @@
+{
+  "causal_inputs": [
+    "0cb5a8d16f54305c098b8d25a337c84ac5ac9731c97c6ad2ec5afb905f8090fc",
+    "6a94bcc4917f034b8d27c1eaaa3798b3b6ff3065a103036a24050c44f4dffae6",
+    "904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-value-current-residual-bridge-source-stage-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+          "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+          "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0027.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166",
+          "experiments/lm_core/research_manifests/lmw2-97927ed69fcebb87294620f27e2f7166.json",
+          "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/decision/dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0.json",
+          "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/work_spec/95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-3c0bf946b459b584012d.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166"
+        ]
+      },
+      "statement": "The exact registered value-current/residual-power bridge source bytes and passing source-stage receipt are present. This grants no Lean elaboration PASS, theorem credit, proxy equality, transformer/Lohe identification, full-graph Fiedler substitution, or scientific promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "fc0e59f6e8381a3d2013ecfd4fbabcebf90f2e67a95842dbd44407614a040e31",
+    "role": "decision_maker",
+    "session_id": "20260819T153123Z-fresh-lm-core-evidence-adjudicator-74a38999"
+  },
+  "display_id": "LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_SOURCE_STAGE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T151707Z-codex-retention-sensitivity-v12-author-34350d19",
+      "20260819T152024Z-codex-retention-builder-v1-4-4bd00121",
+      "20260819T152412Z-fresh-lm-core-software-referee-a8f1c72c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "a31b0fbdfa8f117528a702349a0af0193eaee4c9",
+  "integration_tree": "a275b8ec04fa508bdc7da07692a56fa7904f507a",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+      "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166",
+      "experiments/lm_core/research_manifests/lmw2-97927ed69fcebb87294620f27e2f7166.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/decision/dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/work_spec/95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-3c0bf946b459b584012d.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166"
+    ]
+  },
+  "object_sha256": "6e05d576609e3f5944afc8bafe532546e2f05ac57d18209ea1ab8d6f6ee85262",
+  "object_type": "decision",
+  "prepublication_commit": "b466c1c145fdc06fe16ac200b053e97dcd41cf6b",
+  "prepublication_tree": "de9524db144a75315c556b2aad0659c400d8b7f0",
+  "report": {
+    "bytes": 1449,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166/VALUE_CURRENT_RESIDUAL_POWER_BRIDGE_SOURCE_DECISION_2026-08-19.md",
+    "sha256": "fc0e59f6e8381a3d2013ecfd4fbabcebf90f2e67a95842dbd44407614a040e31"
+  },
+  "review_sha256s": [
+    "0cb5a8d16f54305c098b8d25a337c84ac5ac9731c97c6ad2ec5afb905f8090fc"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-97927ed69fcebb87294620f27e2f7166",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350"
+}

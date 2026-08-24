@@ -1,0 +1,86 @@
+{
+  "causal_inputs": [
+    "1c48d7181bdf96c97847ba9cfece644f8bd293b849dcdd8ef1d7cfb3ae2c80d6",
+    "2c6ac17e8fe0ce9547372a432a1df47d84eaf32b28b97e41d7b7d682ea0ab20f",
+    "e5f5ed71546f893beab5e4bf9fa6b552a5080f6f6a12572d6201a2f0c4696841"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "formal-su2-readout-rank-legacy-adoption-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/SU2ReadoutRank.lean",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-f4f0008bcaa5fe0f8f328e6cb0191509"
+        ]
+      },
+      "statement": "At the authority-bound source tree and pinned toolchain, the already-existing theorem Foundation.Rung0.no_single_secondOrder_reader_6_to_3 compiles and proves only that no real-linear map from the six-dimensional coefficient surrogate Fin 6 to one three-dimensional observation surrogate Fin 3 is injective. This provenance result grants no theorem about an actual SU(2) encoder and no claim about nonlinear, cue-conditioned, multi-observation, multi-time, autoregressive, or learned readers."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "fc6c83fbf191d7e1c113852dbcf946b9363d95d80ea7a881859d89a71b645fbf",
+    "role": "decision_maker",
+    "session_id": "20260816T070853Z-fresh-lm-core-evidence-adjudicator-034efad3"
+  },
+  "display_id": "FORMAL_SU2_READOUT_RANK_ADOPTION_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260816T050604Z-codex-retention-sensitivity-v12-author-8d3d1966",
+      "20260816T050947Z-codex-retention-builder-v1-4-c34b74b2",
+      "20260816T065855Z-fresh-lm-core-software-referee-5e2b0cff"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "735fe82488898f24d6b01fd3041c5c59484d66d7",
+  "integration_tree": "0a281d5dedf219b730d8a15d05f70909764a01b7",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/SU2ReadoutRank.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/formalization/LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f4f0008bcaa5fe0f8f328e6cb0191509",
+      "experiments/lm_core/research_manifests/lmw2-f4f0008bcaa5fe0f8f328e6cb0191509.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/su2_readout_rank_adoption_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f4f0008bcaa5fe0f8f328e6cb0191509"
+    ]
+  },
+  "object_sha256": "f91e5251d9d953b60a4ce6f35c888b9fb431d1d3231b82077b51a57879c0fd74",
+  "object_type": "decision",
+  "prepublication_commit": "5998ddc47efb9a3469987dbb5a469a78ea97ee2e",
+  "prepublication_tree": "8f0b3ee0c37795edf4e8aa6e5baf0f9dc4a1ce80",
+  "report": {
+    "bytes": 1266,
+    "path": "experiments/lm_core/formalization/su2_readout_rank_adoption_v1/SU2_READOUT_RANK_ADOPTION_DECISION_2026-08-16.md",
+    "sha256": "fc6c83fbf191d7e1c113852dbcf946b9363d95d80ea7a881859d89a71b645fbf"
+  },
+  "review_sha256s": [
+    "e5f5ed71546f893beab5e4bf9fa6b552a5080f6f6a12572d6201a2f0c4696841"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-f4f0008bcaa5fe0f8f328e6cb0191509",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2c6ac17e8fe0ce9547372a432a1df47d84eaf32b28b97e41d7b7d682ea0ab20f"
+}

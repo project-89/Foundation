@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T04:01:10.890209Z",
+  "branch": "codex/run-51aafbaa-20260821t170441z-0c61de93",
+  "commit": "4a43104dd9cd93542763b913edc827c5c972f7cc",
+  "content_sha256": "0602252f4fe35de3121f75ee12ce9a994117f2291ac5a62e8d2c14f65ef6216b",
+  "id": "20260822T040110Z-LM-CORE-RIG-handoff-0602252f4fe3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate the decision_pending Work; no activation, CAS, integration, test rerun, or science is authorized by this Review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T035657Z-fresh-lm-core-software-referee-a9982aef",
+    "status": "complete",
+    "summary": "Published the sole independent PASS software Review 24833cfc02deb29577cbe6bb1f7babcb830cc4a215a7f0df9ebb2ee6d4dc7674 for Candidate 916687e811d4c74feec109ef402e0a6c2653143c82f6e5a576c3fc26344e8ecf from the previously sealed report; stopped before Decision.",
+    "validation": [
+      "Post-publication object-check PASS; object_count 7; stage decision_pending; blockers empty; next_role decision_maker; activity removed."
+    ]
+  },
+  "schema_version": 1
+}

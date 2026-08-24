@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T14:55:18.129438Z",
+  "branch": "codex/register-840b85fc-8f39e78d",
+  "commit": "9ca8669ec2773d36daac4c59eb55a45acc520f8d",
+  "content_sha256": "bb6e57d2fb73b79d8c634782df33d8dfc835353dfc9c42340ec7d7c7ae2aaceb",
+  "id": "20260819T145518Z-LM-CORE-RIG-handoff-bb6e57d2fb73",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-abf8e357714c12755e28f775840b85fc"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T145508Z-codex-retention-sensitivity-v12-author-8f80b9c6",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_LOHE_SCOPE_001 (lmw2-abf8e357714c12755e28f775840b85fc).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

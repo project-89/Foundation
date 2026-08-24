@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PATH_ORDER_OR_MULTIPLICITY_SUBSTITUTION",
+      "description": "Require the exact twelve previously absent packet paths appended once each in the declared order.",
+      "evidence_sha256": "bdbab96ca705e4478c742a77d18209f706c8e1ae59e1188f816335075a88ee7a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NON_SCOPE_PACKET_MUTATION",
+      "description": "Compare every packet field except write_scope and reject deletion, reordering, duplication, or mutation of existing scope entries.",
+      "evidence_sha256": "bdbab96ca705e4478c742a77d18209f706c8e1ae59e1188f816335075a88ee7a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Bind the exact Candidate commit/tree, two-path inventory, packet preimage/postimage, focused receipt, stdout, stderr, and producer custody.",
+      "evidence_sha256": "bdbab96ca705e4478c742a77d18209f706c8e1ae59e1188f816335075a88ee7a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_TO_SOURCE_OR_LEAN_CREDIT_PROMOTION",
+      "description": "Reject source, theorem, Lean, build, checker, experiment, scientific, physical, capability, integration, and architecture-rung credit from packet permission alone.",
+      "evidence_sha256": "bdbab96ca705e4478c742a77d18209f706c8e1ae59e1188f816335075a88ee7a",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_OPEN_SEAMS_DESCENDANT_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260821T041924Z-codex-retention-builder-v1-4-77dc3eab"
+  },
+  "object_sha256": "79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505",
+  "object_type": "review",
+  "prepublication_commit": "15c5dc96bbd6870487964bd140be5a6088df8dfd",
+  "prepublication_tree": "02bd4d5e6c02f59d3e74c435d0dec7d3b6ea67ea",
+  "punches": [],
+  "report": {
+    "bytes": 4686,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "bdbab96ca705e4478c742a77d18209f706c8e1ae59e1188f816335075a88ee7a"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "bdbab96ca705e4478c742a77d18209f706c8e1ae59e1188f816335075a88ee7a",
+    "role": "software_reviewer",
+    "session_id": "20260821T043122Z-fresh-lm-core-software-referee-2ace9392"
+  },
+  "schema_version": 2,
+  "target_sha256": "5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-bed3d30d6968c4c1893369da0a5405b3",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed"
+}

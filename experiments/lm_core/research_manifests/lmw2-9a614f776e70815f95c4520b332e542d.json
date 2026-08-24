@@ -1,0 +1,68 @@
+{
+  "claim": {
+    "claim_id": "lmhyp-0023-normalized-residual-retraction-exact-discrete-v1",
+    "max_rung": 0,
+    "statement": "At exact source SHA-256 368b8dc669b46810c1c39fc4f5f122070b02c08bfe973118da39535791c9ff3 and the pinned Lean toolchain, normalization is a sphere retraction on nonzero inputs, normalized residual addition is definitionally its retraction-Euler step, unit tangent increments cannot cancel the base point and remain sphere-valued, and the retraction-versus-ambient-Euler geometric defect is bounded by (1/2) h^2 ||u||^2 with stated normalized-residual and generalized-directed-Lohe corollaries. This grants no ODE local truncation, exact finite-time flow, continuum limit, generic LayerNorm, trained-model identification, empirical, integration, or capability claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.NormalizedResidualRetraction"
+    ],
+    "command_id": "CHECK_NORMALIZED_RESIDUAL_RETRACTION_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21",
+      "work_id": "lmw2-9e09c36768d6a119c31bacc0896ff91e",
+      "work_spec_sha256": "f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f"
+    },
+    {
+      "decision_sha256": "d3f0a5d97a9e22ccfce927bfd9a185444389c38a0a4559efab4f530481fd1d63",
+      "work_id": "lmw2-6c53b6490165a6a1fc6185a0cfeb04d2",
+      "work_spec_sha256": "867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d"
+    }
+  ],
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "fa621aaf53e67fb047b6b6f64b26610f515bd476e2695d9a5c7c2551e447d653",
+      "hypothesis_id": "LMHYP-0023",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18:RSCH-29cef347bf59a73db602",
+  "question": "Does the exact frozen NormalizedResidualRetraction module build under the pinned Lean toolchain and establish only the exact discrete sphere-retraction, retraction-Euler, sphere-preservation, and quadratic geometric-defect statements encoded in those bytes?",
+  "question_key": "FORMAL:LMHYP-0023:NORMALIZED_RESIDUAL_RETRACTION:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+    "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+    "ci/lean_cache.py",
+    "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+    "experiments/lm_core/hypotheses/LMHYP-0023.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/decision/d3f0a5d97a9e22ccfce927bfd9a185444389c38a0a4559efab4f530481fd1d63.json",
+    "program/living_mind/work_objects/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/work_spec/867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d.json",
+    "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/decision/97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21.json",
+    "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/work_spec/f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-normalized-retraction-qualification",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_normalized_residual_retraction_v1"
+  ]
+}

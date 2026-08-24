@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_BUNDLE_OR_DEPENDENCY_SUBSTITUTION",
+      "description": "Bind all five exact source seals and both completed source Decisions before accepting formal evidence.",
+      "evidence_sha256": "899ac68668808b611e6789d07f36e94f061047ce74eb0ddf3f12b3560dd741c9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_ALIASING_OR_TOOLCHAIN_DRIFT",
+      "description": "Require verified clonefile copy-on-write cache custody, matching source/worktree verification, and the pinned mathlib commit.",
+      "evidence_sha256": "899ac68668808b611e6789d07f36e94f061047ce74eb0ddf3f12b3560dd741c9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARTIAL_TARGET_SUCCESS",
+      "description": "Require captured build evidence for every one of the five named targets, final successful completion, exit zero, and empty stderr.",
+      "evidence_sha256": "899ac68668808b611e6789d07f36e94f061047ce74eb0ddf3f12b3560dd741c9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_CANDIDATE_SUBSTITUTION",
+      "description": "Recompute WorkSpec, Candidate, Decision, and runtime receipt digests and bind exact argv, environment, output, and clean Git seals.",
+      "evidence_sha256": "899ac68668808b611e6789d07f36e94f061047ce74eb0ddf3f12b3560dd741c9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FORMAL_SUCCESS_TO_EMPIRICAL_OR_THRESHOLD_PROMOTION",
+      "description": "Keep elaboration limited to conditional Rung-0 statements and reject transformer identification, threshold selection, or R27 rescue.",
+      "evidence_sha256": "899ac68668808b611e6789d07f36e94f061047ce74eb0ddf3f12b3560dd741c9",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_LEAN_BUNDLE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T055914Z-codex-retention-builder-v1-4-2b2d0410"
+  },
+  "object_sha256": "2cd5f32334a1a4847fc30250902acff5683d7690860be2e0dd28c360efc3d1b5",
+  "object_type": "review",
+  "prepublication_commit": "452e2e498110894be540ca36fef925afb1fde2c4",
+  "prepublication_tree": "4f5e8b6e14e10a2366f509a4cdb2658db5f375a8",
+  "punches": [],
+  "report": {
+    "bytes": 4642,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-26b796298031634dde0fbd4d287ba800/R28_FIVE_MODULE_FORMAL_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "899ac68668808b611e6789d07f36e94f061047ce74eb0ddf3f12b3560dd741c9"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "899ac68668808b611e6789d07f36e94f061047ce74eb0ddf3f12b3560dd741c9",
+    "role": "software_reviewer",
+    "session_id": "20260820T060153Z-fresh-lm-core-software-referee-da13f90f"
+  },
+  "schema_version": 2,
+  "target_sha256": "98aad54ef389d27eabd12c523df9eae0394609d3522c50d69a11729f5309efa8",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-26b796298031634dde0fbd4d287ba800",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1a3041f6ff78c1406e65ed7a84330014a84661856b58e005839e313238a597b6"
+}

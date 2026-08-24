@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-21T10:51:15.253559Z",
+  "branch": "codex/register-5ea11cc8-2a7a50af",
+  "commit": "89eb195334070a1031c9b3a179fd72fab03577e1",
+  "content_sha256": "4d66db9027a6277870f8539a01af71f055f7a02a5eea2066bb082ba06b2ce4f1",
+  "id": "20260821T105115Z-LM-CORE-RIG-handoff-4d66db9027a6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-49942a79bb3ac10f178156665ea11cc8"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260821T105028Z-codex-retention-sensitivity-v12-author-1bda8c53",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_LANGEVIN_THERMAL_TWO_MODULE_QUALIFICATION_001 (lmw2-49942a79bb3ac10f178156665ea11cc8).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

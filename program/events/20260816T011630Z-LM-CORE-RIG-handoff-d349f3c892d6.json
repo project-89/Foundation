@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-16T01:16:30.258463Z",
+  "branch": "codex/research-mvp-parallel-holes-2026-08-15",
+  "commit": "cc3082b4130c707ecad2c88a2c015a4c376c0819",
+  "content_sha256": "d349f3c892d6739b77f977515b49fe8fd41f42c74990be2e3573ab1eb991e5fd",
+  "id": "20260816T011630Z-LM-CORE-RIG-handoff-d349f3c892d6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Continue bounded parallel-lane patch on same branch with fresh custody."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260816T011054Z-codex-retention-builder-v1-4-37885694",
+    "status": "paused",
+    "summary": "Closed one-shot reset and verified copy-on-write Lean cache gaps; next slice is canonical-main registration and post-grandfather capacity.",
+    "validation": [
+      "19/19 focused tests PASS; py_compile PASS; diff-check PASS; canonical Lean cache 8113 artifacts verified; live planner suppresses six spent commands."
+    ]
+  },
+  "schema_version": 1
+}

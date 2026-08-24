@@ -1,0 +1,114 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "617020f92a2c612eb76655207573552e376921fb775b656c3a214f52fe52bf06",
+    "role": "author",
+    "session_id": "20260821T050115Z-codex-retention-sensitivity-v12-author-87c413a3"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "two-slot-ep-source-and-prereg-bundle-custody-only",
+      "max_rung": 0,
+      "statement": "Introduce exactly six absent packet-native artifacts byte-for-byte from clean NodeMeta successor 8bee79321b74b7a88d967b08220792a22757684e / tree 5d87735b46440fcd99d3645fc62b3c921b32d58f: ReciprocalTwoSlotSuccessorRepresentation.lean SHA-256 30622314b4b75f6c2ac54594a70c05d5f5bbc10bcecefac640e05b58f121b216 / 15,357 bytes; CenteredEPRefinesTwoSlotProtectedUpdate.lean SHA-256 d3f6ad0764bf9936b6f28749a3774836ca5756bd6f19c917320f763aaa239edc / 30,591 bytes; the V4 narrative preregistration SHA-256 dbd1fd540b82713f59fc0a3b49ebb4017364ab7cc54240838faaa0d2710a15ae / 16,231 bytes; freeze JSON SHA-256 53a4f73c3dc5acbdd248be981d0ac9ec8274e0771c72cac4da8209f1fcbc4d7e / 60,592 bytes; seed manifest SHA-256 b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3 / 10,524,425 bytes; and static freeze checker SHA-256 f3bdc6d915bf2887d910101d294c175347341db244345fcc8ba903e90cec6abd / 43,858 bytes. The command runs only the deterministic static checker after exact publication. This grants source and preregistration custody only: no Lean parse, elaboration, build, no-sorry, axiom, kernel, theorem, NodeMeta, Foundation import, EP-to-protected-update refinement, finite-temperature convergence, sampling concentration, nonzero novelty, rank growth, task success, experiment execution, scientific result, physical applicability, Nursery capability, integration, or architecture-rung credit. The preregistration remains DRAFT / CREDIT FALSE / EXECUTION NOT AUTHORIZED."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "open-seams-two-slot-ep-source-prereg",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "65725171e13b97da65928bb4525e4700f70fcf4a14f796e157624fcf6852ada6",
+      "work_id": "lmw2-bed3d30d6968c4c1893369da0a5405b3",
+      "work_spec_sha256": "833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed"
+    }
+  ],
+  "display_id": "LMFORMAL_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess,sys\nspec=[('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean','Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean',15357,'30622314b4b75f6c2ac54594a70c05d5f5bbc10bcecefac640e05b58f121b216'),('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean','Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean',30591,'d3f6ad0764bf9936b6f28749a3774836ca5756bd6f19c917320f763aaa239edc'),('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md','docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md',16231,'dbd1fd540b82713f59fc0a3b49ebb4017364ab7cc54240838faaa0d2710a15ae'),('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json','docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json',60592,'53a4f73c3dc5acbdd248be981d0ac9ec8274e0771c72cac4da8209f1fcbc4d7e'),('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl','docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl',10524425,'b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3'),('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py','experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py',43858,'f3bdc6d915bf2887d910101d294c175347341db244345fcc8ba903e90cec6abd')]\nassert len(spec)==6 and len({x[0] for x in spec})==6 and len({x[1] for x in spec})==6\nrows=[]\nfor source,destination,size,digest in spec:\n b=pathlib.Path(source).read_bytes();p=pathlib.Path(destination);t=p.with_name(p.name+'.two-slot-ep-sealed.tmp');assert len(b)==size and hashlib.sha256(b).hexdigest()==digest,'source seal';assert p.parent.is_dir() or p.parent.parent.is_dir(),'destination ancestry';assert not p.exists(),'destination exists';assert not t.exists(),'stale temporary';rows.append((b,p,t,size,digest))\npublished=[];created_dirs=[]\ntry:\n for b,p,t,size,digest in rows:\n  if not p.parent.exists():p.parent.mkdir();created_dirs.append(p.parent)\n  assert p.parent.is_dir(),'destination parent'\n for b,p,t,size,digest in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,size,digest in rows:os.replace(t,p);published.append((p,size,digest))\n checker=subprocess.run([sys.executable,'experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py'],cwd='.',text=True,capture_output=True,check=False)\n if checker.stdout:print(checker.stdout,end='')\n if checker.stderr:print(checker.stderr,end='',file=sys.stderr)\n assert checker.returncode==0,'static checker failed'\nexcept BaseException:\n for b,p,t,size,digest in rows:\n  if t.exists():t.unlink()\n for p,size,digest in reversed(published):\n  if p.exists():\n   out=p.read_bytes()\n   if len(out)==size and hashlib.sha256(out).hexdigest()==digest:p.unlink()\n for directory in reversed(created_dirs):\n  if directory.exists():directory.rmdir()\n raise\nfor b,p,t,size,digest in rows:\n out=p.read_bytes();assert len(out)==size and hashlib.sha256(out).hexdigest()==digest,'destination seal'\nprint('TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_OK: exactly six sealed artifacts; static checker only; no Lean, experiment, refinement, physical, or capability credit')"
+      ],
+      "command_id": "PROMOTE_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_EXACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "f493a6e391e4b6e74acf9588b064f8f79480d9b5",
+  "prepublication_tree": "a9371c8e9a70ad327aae5a4ac1b7f0a1db24a57f",
+  "question": {
+    "protocol_evidence_id": "OPEN_SEAMS_TWO_SLOT_EP_SIX_SOURCE_SEALS_8BEE7932",
+    "question_key": "SOURCE:OPEN_SEAMS:TWO_SLOT_EP_PREREG:SEALED_BUNDLE:V1",
+    "statement": "Can exactly the reciprocal two-slot source, centered finite-temperature EP source, and frozen V4 preregistration/checker bundle be introduced byte-for-byte after the pending scope Decision, while granting only source and preregistration custody and no formal, experimental, physical, capability, integration, or architecture credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+      "experiments/lm_core/research_manifests/lmw2-617020f92a2c612eb76655207573552e.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/candidate/5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/review/79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/work_spec/833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+      "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py"
+    ]
+  },
+  "work_id": "lmw2-617020f92a2c612eb76655207573552e"
+}

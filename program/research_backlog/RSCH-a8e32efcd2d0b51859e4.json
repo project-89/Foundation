@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "a8e32efcd2d0b51859e4a8a13c7e04ce197baa79f580ac663a2f4014ca7fbdea",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "c5c3b602b074a09f8a08ea6241e957211f4cf3d5114efd63f4456432777da3a8",
+      "hypothesis_id": "LMHYP-0028"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-a8e32efcd2d0b51859e4",
+  "risks": [
+    "Do not infer block-level noninjectivity merely from the presence of normalization when a residual bypass may restore injectivity.",
+    "The obstruction concerns a genuine two-sided flow on the unquotiented ambient space and leaves quotient, hybrid, reset, and discrete representations open."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "transformer_dynamics",
+  "submitted_at": "2026-08-19T14:53:17.755337Z",
+  "submitted_by": {
+    "actor": "geometric-compression-intake",
+    "commit": "6d2fa32bd6fe2606e7fe1183ac1d8964ea1c0b11",
+    "provider": "human",
+    "tree": "c97f62fbe121746ab9e4cfbf35f6a95be5a81463"
+  },
+  "success_criteria": [
+    "Prove that every time slice of the selected genuine two-sided flow is injective.",
+    "Prove the generic obstruction for a non-injective block and for a block factoring through a non-injective map.",
+    "State explicitly that a bypass can invalidate the factor-through premise and that no trained-transformer identification is claimed."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/BridgeLohe.lean",
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean"
+  ],
+  "summary": "Formalize the corrected negative theorem: block-level noninjectivity, or an explicit factorization through a non-injective normalization without a restoring bypass, obstructs equality with an ambient two-sided flow time slice.",
+  "title": "Non-injective block obstructs an ambient flow time slice",
+  "work_kind": "formal"
+}

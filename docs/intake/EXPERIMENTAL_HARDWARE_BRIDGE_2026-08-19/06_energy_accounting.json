@@ -1,0 +1,25 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0007", "LMHYP-0013"],
+  "priority": "P0",
+  "risks": [
+    "Nominal component power, simulated work, or a topology-derived quadratic form is not measured end-to-end energy and receives no energy claim credit.",
+    "Sensor burden, conversion loss, idle baseline, calibration, rollback, and recovery energy must not be excluded from the system boundary."
+  ],
+  "subdomain_id": "nursery_architecture",
+  "success_criteria": [
+    "Freeze system boundaries and measure synchronized input, storage, dissipation, sensing, compute, actuation, rollback, and recovery channels.",
+    "Close the preregistered energy balance within uncertainty for held-out transactions and perturbations.",
+    "Report both useful work and total wall-plug cost; reject conservation or efficiency claims when missing energy exceeds tolerance."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/energy_accounting"
+  ],
+  "summary": "Establish a synchronized, uncertainty-aware physical energy ledger for each bridge transaction. Static topology and nominal ratings remain non-credit until the measured balance closes.",
+  "title": "Hardware transaction energy accounting",
+  "work_kind": "empirical"
+}

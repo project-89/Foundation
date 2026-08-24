@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "IMPLEMENTATION_BINDING_OR_REPAIR_SUBSTITUTION",
+      "description": "Require all nine envelope implementation hashes to match exact HEAD bytes, including lease-v2 repaired model.py and regression test.",
+      "evidence_sha256": "47f0d0d0be43e2b2f16395d05d9e3a67d3df4451c8f31188921b3d2dd10215e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RUNTIME_ENVIRONMENT_OR_LAUNCHER_DRIFT",
+      "description": "Bind exact wrapper mode/hash, Python/NumPy/PCG64/thread environment, command digest, and masked launcher skeleton equality to scientific _002.",
+      "evidence_sha256": "47f0d0d0be43e2b2f16395d05d9e3a67d3df4451c8f31188921b3d2dd10215e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NONCE_OPENING_MISMATCH_OR_DISCLOSURE",
+      "description": "Verify only format, equality, and hash against public commitment 2881d708 and consistent secret-derived targets without reproducing the opening.",
+      "evidence_sha256": "47f0d0d0be43e2b2f16395d05d9e3a67d3df4451c8f31188921b3d2dd10215e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_CHECK_CROSSES_LEASE_OUTPUT_OR_RNG_BOUNDARY",
+      "description": "Audit fail-closed call order and exact rejection receipt, requiring lease, output, execution-start, RNG, RunReceipt, publisher, and corpus absent.",
+      "evidence_sha256": "47f0d0d0be43e2b2f16395d05d9e3a67d3df4451c8f31188921b3d2dd10215e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_SECOND_ATTEMPT_OR_002_SCAR_ALIAS",
+      "description": "Require the exact one-path Candidate and sole readiness receipt while keeping consumed _002 scar paths distinct from absent _003 output.",
+      "evidence_sha256": "47f0d0d0be43e2b2f16395d05d9e3a67d3df4451c8f31188921b3d2dd10215e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOFTWARE_REVIEW_PROMOTED_TO_RESULT_OR_CAPABILITY",
+      "description": "Keep lease, execution, seed draw, output, result, empirical, architecture, Nursery, device, and capability credit outside this Review.",
+      "evidence_sha256": "47f0d0d0be43e2b2f16395d05d9e3a67d3df4451c8f31188921b3d2dd10215e8",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_003",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T160441Z-codex-retention-builder-v1-4-e45f3b9d"
+  },
+  "object_sha256": "bee4a5150fecffa42e8b832c9e544180ef826c13b2a0584448c9247be99c4469",
+  "object_type": "review",
+  "prepublication_commit": "800c696b29db0f382eb5f6c2490913a41dd1121d",
+  "prepublication_tree": "eabf11fdf8211b9ae8ca92a3ba9501a9f6e8ac82",
+  "punches": [],
+  "report": {
+    "bytes": 6742,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/EP_V4_SCIENTIFIC_003_SOFTWARE_REVIEW_2026-08-22.md",
+    "sha256": "47f0d0d0be43e2b2f16395d05d9e3a67d3df4451c8f31188921b3d2dd10215e8"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "47f0d0d0be43e2b2f16395d05d9e3a67d3df4451c8f31188921b3d2dd10215e8",
+    "role": "software_reviewer",
+    "session_id": "20260822T163930Z-fresh-lm-core-software-referee-1f35e74f"
+  },
+  "schema_version": 2,
+  "target_sha256": "7ca51c8afbfdc98d39dddc14df7c7141f5ceb653003b0324a091c7a1f9425759",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-155d4326b8a5c2acb5ec4daab6ef5f19",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f"
+}

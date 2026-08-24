@@ -1,0 +1,149 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "d8550ceca9a0bd6e2f976e098199baf143a75bfdfc18531e129d3583b169b124",
+    "role": "author",
+    "session_id": "20260821T130854Z-codex-retention-sensitivity-v12-author-7d692252"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "open-seams-eight-module-umbrella-integration-visibility-only",
+      "max_rung": 0,
+      "statement": "After exact Lane A formal Decision 0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de, exact Lane B formal Decision 1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6, and the separately completed Lane C formal Decision that binds Candidate 1d4394100b50b74ecfe64811add96f73522f177e79bb71c1b7e0c9b236c83de6, add exactly eight explicit final-Rung-0 imports to Foundation.lean in dependency-respecting lane order: ReciprocalTwoSlotSuccessorRepresentation, CenteredEPRefinesTwoSlotProtectedUpdate, PowerLawMemoryHorizon, PersistenceQualifiedRichness, FiniteTorusPowerEnvelope, SpatialTemporalMemoryBridge, LangevinEstimatorRefinement, and ThermalEpochCapitalLegality. The exact eight qualified source bytes remain unchanged: 30622314b4b75f6c2ac54594a70c05d5f5bbc10bcecefac640e05b58f121b216 / 15,357; d3f6ad0764bf9936b6f28749a3774836ca5756bd6f19c917320f763aaa239edc / 30,591; 3bdebaeb17ef8bd354227835d10bdfffa66e021ccfc850888a86d2a045da2dcc / 5,050; 64af6adad0e186a8e23cea2b1f7e489a9a99c0a228031a757ca995692790cb9d / 8,919; fc781b2943bb1f69a1acf82137cf4a94075d040345f6533765e87fd2242672f7 / 15,551; f15bd48fd486d03645bdb21a5d2d63288a5f8e2fbf15a7def2b972695d597f23 / 14,370; 1a1ad1245755533c05c3a305864892ee7c1237b1252cc7b8d4a3797144a098aa / 19,244; and 1742080ea81d6d7fca5591ba261544ff3da6264c5a31164615b266f9c00c3cd4 / 24,863 bytes respectively. Starting from exact Foundation.lean 8afdd08d3c8d68daf176659922a0e16d593cc571bde797e3612eba0cda870e03 / 5,526 bytes and generated/registry.yaml 8dc745ba4543c997cd3bcc0997edf9cdf222b96d975ff2d7de611920f8bc2d25 / 165,612 bytes / 412 nodes, the import postimage is exactly 0ac266109b983f72f31c47023153bce5a34efa288112953252bedf4b8b9422f9 / 6,039 bytes. Under the pinned Lean toolchain and verified copy-on-write cache, the full Foundation target builds and unchanged Tools/GenViews.lean regenerates exactly 420 nodes: all 412 prior registry blocks remain byte-identical and the only eight new declarations are the modules' already-qualified NodeMeta capstones, each unique, Rung-0, proven, sorry-free, and allowlisted. This grants only umbrella import, full-build compatibility, and generated theorem-graph visibility of already-qualified exact sources. It grants no new theorem, proof, scientific, stochastic-physics, BKT, memory, NPD-causation, thermodynamic, device, experiment, Nursery, Living Mind, integration-beyond-these-imports, safety, capability, or architecture-rung credit. Tools/GenViews.lean is read-only; the only scientific-tree writes are Foundation.lean and generated/registry.yaml."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-open-seams-eight-module-umbrella-integration",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6",
+      "work_id": "lmw2-05195ba3aa413bfcb732129437b3d948",
+      "work_spec_sha256": "58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07"
+    },
+    {
+      "decision_sha256": "56301add91fe0f9ffa60e132010e7e681b2a09efa6cc44fb2bb5dca27bf62307",
+      "work_id": "lmw2-49942a79bb3ac10f178156665ea11cc8",
+      "work_spec_sha256": "11accede0623f5c9dfc7324c15b035b5b21fc60197e6985fdadc917f008854bc"
+    },
+    {
+      "decision_sha256": "0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de",
+      "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+      "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
+    }
+  ],
+  "display_id": "LMFORMAL_OPEN_SEAMS_EIGHT_MODULE_UMBRELLA_INTEGRATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import hashlib,os,pathlib,re,subprocess\nP=pathlib.Path\nH=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest()\nF=P('Foundation.lean');R=P('generated/registry.yaml');V=P('Tools/GenViews.lean')\nS={'Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean':('30622314b4b75f6c2ac54594a70c05d5f5bbc10bcecefac640e05b58f121b216',15357),'Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean':('d3f6ad0764bf9936b6f28749a3774836ca5756bd6f19c917320f763aaa239edc',30591),'Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean':('3bdebaeb17ef8bd354227835d10bdfffa66e021ccfc850888a86d2a045da2dcc',5050),'Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean':('64af6adad0e186a8e23cea2b1f7e489a9a99c0a228031a757ca995692790cb9d',8919),'Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean':('fc781b2943bb1f69a1acf82137cf4a94075d040345f6533765e87fd2242672f7',15551),'Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean':('f15bd48fd486d03645bdb21a5d2d63288a5f8e2fbf15a7def2b972695d597f23',14370),'Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean':('1a1ad1245755533c05c3a305864892ee7c1237b1252cc7b8d4a3797144a098aa',19244),'Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean':('1742080ea81d6d7fca5591ba261544ff3da6264c5a31164615b266f9c00c3cd4',24863)}\nA={F:('8afdd08d3c8d68daf176659922a0e16d593cc571bde797e3612eba0cda870e03',5526),R:('8dc745ba4543c997cd3bcc0997edf9cdf222b96d975ff2d7de611920f8bc2d25',165612),V:('eea5a5aaa67f991c452768289b5097940e045058d1461dfefd7053dfdf9104ad',7341)}\nM=['ReciprocalTwoSlotSuccessorRepresentation','CenteredEPRefinesTwoSlotProtectedUpdate','PowerLawMemoryHorizon','PersistenceQualifiedRichness','FiniteTorusPowerEnvelope','SpatialTemporalMemoryBridge','LangevinEstimatorRefinement','ThermalEpochCapitalLegality']\nD=['Foundation.Rung0.reciprocalTwoSlotSuccessorRepresentation','Foundation.Rung0.centeredFiniteTempEP_conditionalResidualDecomposition','Foundation.Rung0.PowerLawMemoryHorizon.powerLaw_memoryHorizon_tendsto_atTop','Foundation.Rung0.PersistenceQualifiedRichness.CompensatedRichnessReceipt.capital_nondec','Foundation.Rung0.FiniteTorusPowerEnvelope.greenKernel_power_sandwich','Foundation.Rung0.SpatialTemporalMemoryBridge.joint_scaling_yields_unbounded_connectedTaskSignalHorizon','Foundation.Rung0.LangevinEstimatorRefinement.StagedEstimatorReceipt.observed_error_le_total','Foundation.Rung0.ThermalEpochCapitalLegality.ThermalEpochCertificateVerdict.accepted_settles_canonical_transaction']\n",
+        "assert subprocess.check_output(['git','status','--porcelain'])==b''\nassert len(S)==len(M)==len(D)==len(set(D))==8\nassert all((H(P(p)),len(P(p).read_bytes()))==(h,n) for p,(h,n) in S.items())\nassert all((H(p),len(p.read_bytes()))==(h,n) for p,(h,n) in A.items())\nb=F.read_bytes();r0=R.read_text();old=b'import Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge\\nimport Foundation.Rung1_EM_2D.Critical\\n';imports=b''.join(('import Foundation.Rung0_Substrate.'+m+'\\n').encode() for m in M);new=b'import Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge\\n'+imports+b'import Foundation.Rung1_EM_2D.Critical\\n';assert b.count(old)==1 and all(b.count(('import Foundation.Rung0_Substrate.'+m+'\\n').encode())==0 for m in M);o=b.replace(old,new);assert (hashlib.sha256(o).hexdigest(),len(o))==('0ac266109b983f72f31c47023153bce5a34efa288112953252bedf4b8b9422f9',6039);assert r0.count('node_count: 412\\n')==1\nt=F.with_name(F.name+'.open-seams-eight-umbrella.tmp');assert not t.exists();fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\ntry:\n with os.fdopen(fd,'wb') as f:f.write(o);f.flush();os.fsync(f.fileno())\n os.replace(t,F)\nfinally:\n t.unlink(missing_ok=True)\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1';Z=P('.lake');ML=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink();assert subprocess.check_output(['git','-C',str(ML),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for q in (ML/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake';subprocess.run([L,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([L,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E)\n",
+        "assert (H(F),len(F.read_bytes()))==('0ac266109b983f72f31c47023153bce5a34efa288112953252bedf4b8b9422f9',6039);assert all((H(P(p)),len(P(p).read_bytes()))==(h,n) for p,(h,n) in S.items());assert (H(V),len(V.read_bytes()))==A[V]\nr1=R.read_text()\ndef blocks(text,count):\n parts=text.split('  - decl: ');assert len(parts)==count+1;head=parts[0];out={}\n for part in parts[1:]:\n  decl=part.split('\\n',1)[0];assert decl not in out;out[decl]='  - decl: '+part\n return head,out\nh0,b0=blocks(r0,412);h1,b1=blocks(r1,420);assert h0.replace('node_count: 412\\n','node_count: 420\\n',1)==h1;assert set(b0)<=set(b1) and set(b1)-set(b0)==set(D);assert all(b0[d]==b1[d] for d in b0);W={'propext','Classical.choice','Quot.sound'}\nfor d in D:\n z=b1[d];assert z.count('    rung: 0\\n')==1 and z.count('    kind: proven\\n')==1 and z.count('    sorry: false\\n')==1 and z.count('    title: ')==1;m=re.search(r'^    axiom_basis: \\[([^\\]]*)\\]$',z,re.M);assert m is not None and {x.strip() for x in m.group(1).split(',') if x.strip()}<=W\ng=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in g.splitlines()}=={'Foundation.lean','generated/registry.yaml'};print('OPEN_SEAMS_EIGHT_MODULE_UMBRELLA_OK: exact eight imports; exact sources and GenViews unchanged; full Foundation build; mechanical registry 412->420 with exactly eight bounded existing NodeMeta rows; registry_sha256='+H(R)+'; registry_bytes='+str(len(R.read_bytes()))+'; no new theorem or science credit')"
+      ],
+      "command_id": "INTEGRATE_OPEN_SEAMS_EIGHT_MODULE_UMBRELLA_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "a9fa364661bba5ef77abc1e163345c8705784c4512b9e7ddb80c5958161af8fd",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "cd68f21c0db7db0b7e86b929c0e83b54960cd10e",
+  "prepublication_tree": "72d359912cd524a4fb885db19af1ebff8167ebfe",
+  "question": {
+    "protocol_evidence_id": "OPEN_SEAMS_EIGHT_MODULE_UMBRELLA_412_TO_420_0AC26610",
+    "question_key": "INTEGRATION:OPEN_SEAMS_EIGHT_MODULE:FOUNDATION_REGISTRY:V1",
+    "statement": "Can the exact eight independently formally qualified Lane A/B/C modules be added as the final explicit Rung-0 umbrella imports, with unchanged source and generator bytes, one full Foundation build, and an exact mechanical 412-to-420 registry delta containing only their eight bounded existing NodeMeta rows?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+      "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+      "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+      "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+      "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+      "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+      "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+      "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean",
+      "Tools/GenViews.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0020.json",
+      "experiments/lm_core/hypotheses/LMHYP-0021.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-49942a79bb3ac10f178156665ea11cc8/CHECK_LANGEVIN_THERMAL_TWO_MODULE_FORMAL_EXACT.operational.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d8550ceca9a0bd6e2f976e098199baf1",
+      "experiments/lm_core/research_manifests/lmw2-05195ba3aa413bfcb732129437b3d948.json",
+      "experiments/lm_core/research_manifests/lmw2-49942a79bb3ac10f178156665ea11cc8.json",
+      "experiments/lm_core/research_manifests/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1.json",
+      "experiments/lm_core/research_manifests/lmw2-d8550ceca9a0bd6e2f976e098199baf1.json",
+      "generated/registry.yaml",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/decision/1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6.json",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/work_spec/58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07.json",
+      "program/living_mind/work_objects/lmw2-49942a79bb3ac10f178156665ea11cc8/candidate/1d4394100b50b74ecfe64811add96f73522f177e79bb71c1b7e0c9b236c83de6.json",
+      "program/living_mind/work_objects/lmw2-49942a79bb3ac10f178156665ea11cc8/decision/56301add91fe0f9ffa60e132010e7e681b2a09efa6cc44fb2bb5dca27bf62307.json",
+      "program/living_mind/work_objects/lmw2-49942a79bb3ac10f178156665ea11cc8/work_spec/11accede0623f5c9dfc7324c15b035b5b21fc60197e6985fdadc917f008854bc.json",
+      "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/decision/0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de.json",
+      "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/work_spec/c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d8550ceca9a0bd6e2f976e098199baf1",
+      "generated/registry.yaml"
+    ]
+  },
+  "work_id": "lmw2-d8550ceca9a0bd6e2f976e098199baf1"
+}

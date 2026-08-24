@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-foundation-intake-adjudicator",
+  "at": "2026-08-21T00:13:56.264859Z",
+  "branch": "codex/sequential-critical-learning-intake-20260820",
+  "commit": "c7ae52209351a4d489334a8584e010131aab775c",
+  "content_sha256": "5b10d2d142f1d856aadbff9647e3e891174da8e7b304581ae4647407a13f80ff",
+  "id": "20260821T001356Z-OPS-INTAKE-handoff-5b10d2d142f1",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Record the immutable OPS-INTAKE adoption decision event, then integrate only by guarded fast-forward if main remains clean, ancestry-safe, and session-free."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T001224Z-fresh-foundation-intake-adjudicator-196ba9f9",
+    "status": "complete",
+    "summary": "Adopted exactly eighteen sequential critical physical learning proposals for creditless scoping. Preserved all execution and scientific-credit denials, recorded the distinct review, and bound five nonblocking descendant obligations.",
+    "validation": [
+      "Decision binds 18 unique trace proposals, PASS review event 20260821T001141Z-OPS-INTAKE-referee-7b2260cf3d8c, and decision SHA-256 c83c4178545c0c7d7c419ef46d87e771f5d1ad944ce025ee530526af163f3876; execution_authorized=false and credit=false."
+    ]
+  },
+  "schema_version": 1
+}

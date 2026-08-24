@@ -1,0 +1,85 @@
+{
+  "claim": {
+    "claim_id": "calibrated-device-learning-bridge-formal-qualification-only",
+    "max_rung": 0,
+    "statement": "Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, the exact CalibratedDeviceLearningBridge.lean artifact SHA-256 d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8 / 22,901 bytes elaborates in one focused absolute Lake build, contains none of the whole-word tokens sorry, admit, axiom, or unsafe, and its calibrated leaf-closure, fail-closed abort, exact-restoration, robust-capital, update-refinement, and durable-control declarations report no axioms beyond propext, Classical.choice, and Quot.sound. This is conditional Rung-0 kernel qualification of exact bytes only. It proves that supplied fresh calibration and independently justified write, score, residual, energy, capital, and restoration enclosures can be compiled into the canonical receipts consumed by PhysicalNurseryGrowthRefinement. It grants no truth to those supplied enclosures; no automatic receipt construction; no source custody, umbrella import, registry visibility, full-project or CI qualification; no device, skyrmion, material, decoder-identifiability, metrology, thermodynamic, Landauer, safety, empirical, universal-physics, continual-learning, Living Mind, Nursery-capability, or architecture-rung credit. Invalid calibration quarantines, decoded equality becomes physical equality only under decoder injectivity, and every physical-conformance premise remains external."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib,re,subprocess,tempfile\nP=pathlib.Path;S=P('Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean');H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest()\nh='d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8';n=22901\nN='Foundation.Rung0.PhysicalNurseryDeviceBridge.'\nD=[N+x for x in ['calibratedDeviceBridge_closesCanonicalLeaves','settleAbortWithCalibration_invalid_kind','settleAbortWithCalibration_exact_kind','capitalLegal_of_calibratedIntervalMargin','DeliveredWriteCalibration.toUpdateRefinementReceipt','synchronizeCheckpointFromDevice_preserves_durable_control','DecodedRestoreReceipt.toExactPhysicalRestoreReceipt']]\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nassert len(S.read_bytes())==n and H(S)==h and re.search(rb'\\b(?:sorry|admit|axiom|unsafe)\\b',S.read_bytes()) is None\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink();assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True)\nE=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake'\nsubprocess.run([L,'--no-cache','build','Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge'],check=True,env=E)\nT='import Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge\\n\\n'+'\\n'.join('#print axioms '+d for d in D)+'\\n'\nwith tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='calibrated_device_bridge_axioms_',dir=os.environ['TMPDIR'],delete=False,encoding='utf-8') as f:f.write(T);q=f.name\nr=subprocess.run([L,'env','lean',q],check=True,env=E,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE);assert r.stderr=='';o=r.stdout;assert 'sorryAx' not in o and all((\"'\"+d+\"'\") in o for d in D)\na=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',o,re.S);w={'propext','Classical.choice','Quot.sound'}\nfor b in a: assert {x.strip() for x in re.sub(r'\\s+',' ',b).split(',') if x.strip()}<=w\nassert len(a)+o.count('does not depend on any axioms')==len(D)\nassert len(S.read_bytes())==n and H(S)==h and not subprocess.check_output(['git','status','--porcelain'],text=True)\nprint(o,end='');print('CALIBRATED_DEVICE_LEARNING_BRIDGE_FORMAL_OK: exact source elaborates; focused token and axiom audits passed; conditional Rung-0 receipt-compiler qualification only')"
+    ],
+    "command_id": "CHECK_CALIBRATED_DEVICE_LEARNING_BRIDGE_FORMAL_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "f4593fac73d64cbed172a65941c33b4b2a4ecc98d81dc1bc0b03f6c957159f7e",
+      "work_id": "lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14",
+      "work_spec_sha256": "5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_QUALIFICATION_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "hypothesis_id": "LMHYP-0007",
+      "relation": "formalize",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "formalize",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "formalize",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "formalize",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "CALIBRATED_DEVICE_LEARNING_BRIDGE_FORMAL_D32FB7A4",
+  "question": "Does the exact calibrated device-to-Nursery bridge elaborate under the pinned Lean toolchain and verified formalization-runner cache, with its fail-closed restoration and canonical leaf-receipt theorems free of non-allowlisted axioms, without treating supplied calibration or measurement enclosures as empirical facts?",
+  "question_key": "FORMAL:CALIBRATED_DEVICE_LEARNING_BRIDGE:PINNED_SOURCE:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+    "Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean",
+    "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+    "Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean",
+    "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0007.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/decision/f4593fac73d64cbed172a65941c33b4b2a4ecc98d81dc1bc0b03f6c957159f7e.json",
+    "program/living_mind/work_objects/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/work_spec/5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-calibrated-device-learning-bridge",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_calibrated_device_learning_bridge_qualification_001"
+  ]
+}

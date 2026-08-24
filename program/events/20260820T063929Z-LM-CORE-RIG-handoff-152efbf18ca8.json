@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T06:39:29.593507Z",
+  "branch": "codex/r28-five-module-umbrella-decision-20260820",
+  "commit": "4e4cfd27019511eab26196ddbbc959112b01319b",
+  "content_sha256": "152efbf18ca8f2abfe3e3f3fcb10660ecffbfefd51302015407555966f876a3b",
+  "id": "20260820T063929Z-LM-CORE-RIG-handoff-152efbf18ca8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Guarded fast-forward the closed umbrella lineage onto current canonical main. No further action for this Work."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T063652Z-fresh-lm-core-evidence-adjudicator-15b57fb7",
+    "status": "complete",
+    "summary": "Distinct R28 five-module umbrella Decision cbb929e576e97dde57a9f34f07912b55fc23f875b77c93c383daa15ad2184213 published and validated; five imports, registry 380 to 394, fourteen exact Rung-0 proven sorry-free nodes.",
+    "validation": [
+      "Formal Decision/source seals, full Foundation build/GenViews receipt, import order/count, exact registry delta, exit 0/empty stderr, and evidence-only no-threshold ceiling PASS. No Lean/CI rerun."
+    ]
+  },
+  "schema_version": 1
+}

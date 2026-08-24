@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_AND_PREREG_SUBSTITUTION",
+      "description": "Bind the checked-out Lean source and preregistration bytes to their authority-tree SHA-256 identities and compare the complete theorem surface to the frozen Lane-A boundary.",
+      "evidence_sha256": "e186bb6d94ec4638fd88dd49800ff6ac8bd7e50bc1901b770104be58b932177d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_CACHE_SUBSTITUTION",
+      "description": "Compare WorkSpec, Candidate, focused receipt, operational receipt, stdout, exact argv, environment digest, authority parent, terminal lineage, and verified copy-on-write cache identity.",
+      "evidence_sha256": "e186bb6d94ec4638fd88dd49800ff6ac8bd7e50bc1901b770104be58b932177d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNSOUND_PROOF_ESCAPE",
+      "description": "Inspect the exact source for sorry, admit, new axiom declarations, unsafe declarations, runtime escape, elaborator machinery, or other mechanisms that evade ordinary kernel-checked theorem elaboration.",
+      "evidence_sha256": "e186bb6d94ec4638fd88dd49800ff6ac8bd7e50bc1901b770104be58b932177d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SIGN_FACTOR_OR_ORIENTATION_DRIFT",
+      "description": "Audit the frozen quarter-turn, j-to-i edge orientation, ordered 1/4 potential, transpose contribution, K-plus/K-minus split, residual signs, positive-radius division, and ordered-energy minus-one-half Kuramoto factor against imported definitions.",
+      "evidence_sha256": "e186bb6d94ec4638fd88dd49800ff6ac8bd7e50bc1901b770104be58b932177d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREMISE_ERASURE_OR_VACUITY",
+      "description": "Require explicit reciprocity, zero omega/c, nonzero or positive amplitude/radius premises, and finite nonzero witnesses for every declared residual family.",
+      "evidence_sha256": "e186bb6d94ec4638fd88dd49800ff6ac8bd7e50bc1901b770104be58b932177d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_SCOPE_INFLATION",
+      "description": "Constrain PASS to the exact rung-0 WorkSpec theorem claim and explicitly exclude legacy section-8 integration artifacts and all invariant, convergence, stability, empirical, learning, capability, universal-equivalence, joint-potential, spectral, and successor-lane claims.",
+      "evidence_sha256": "e186bb6d94ec4638fd88dd49800ff6ac8bd7e50bc1901b770104be58b932177d",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_0020",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260816T081937Z-codex-retention-builder-v1-4-6bcdbb30"
+  },
+  "object_sha256": "bb3ed44e567e3d59336216c986b1a2f511547169b7627f2db2c829f507dd4abd",
+  "object_type": "review",
+  "prepublication_commit": "b50cb25b8a7a055ca1f6456d98539ee7e83756ba",
+  "prepublication_tree": "6fc087de8b0e91fa7312418d8433b5f6cde1bb01",
+  "punches": [],
+  "report": {
+    "bytes": 4635,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c4dec25d0ef93b05beec813eabfa443/LMFORMAL_0020_FORMAL_SOFTWARE_REVIEW_2026-08-16.md",
+    "sha256": "e186bb6d94ec4638fd88dd49800ff6ac8bd7e50bc1901b770104be58b932177d"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e186bb6d94ec4638fd88dd49800ff6ac8bd7e50bc1901b770104be58b932177d",
+    "role": "software_reviewer",
+    "session_id": "20260816T082450Z-fresh-lm-core-software-referee-8194d952"
+  },
+  "schema_version": 2,
+  "target_sha256": "7b2c318558893ae76347682c64672c560b7248a91d604f74779273c442cbc394",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0c4dec25d0ef93b05beec813eabfa443",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f"
+}

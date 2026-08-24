@@ -1,0 +1,22 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-19T19:53:43.486276Z",
+  "branch": "codex/lohe-stability-lte-run",
+  "commit": "30da8fc31c6107cb8021ef08e083ac2054821a18",
+  "content_sha256": "0ac52b7125e1991876348f18910e4d7a082b3208a1c78ebed618d6ac3d01a563",
+  "id": "20260819T195343Z-LM-CORE-RIG-handoff-0ac52b7125e1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260819T195146Z-codex-retention-builder-v1-4-25c4df55",
+    "status": "blocked",
+    "summary": "Exact source-stage command failed before mutation because WorkSpec preimage length asserted 8728 while the correctly SHA-bound file is 8210 bytes. No rerun; correction generation required.",
+    "validation": []
+  },
+  "schema_version": 1
+}

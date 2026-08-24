@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T04:10:23.008091Z",
+  "branch": "main",
+  "commit": "4d680cfdc173d5227804961076513f73ec5a7108",
+  "content_sha256": "024780fa665e3ce8abab73fc65c59b6777b851f70296ebcfd095135f6edaf168",
+  "id": "20260820T041023Z-LM-CORE-RIG-handoff-024780fa665e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "Register and execute one focused formal qualification WorkSpec; stop at Candidate before independent review."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T040752Z-fresh-lm-core-evidence-adjudicator-4121185f",
+    "status": "complete",
+    "summary": "Published sole bounded source Decision 562f9a6e... for exact RegularizedProtectedInnovation SHA 34033982.../9176 after independent PASS Review 69338fa...; source custody complete, no Lean qualification or umbrella credit.",
+    "validation": [
+      "lm-work-object-check PASS; exact source SHA/bytes PASS; canonical clean at 4d680cfd."
+    ]
+  },
+  "schema_version": 1
+}

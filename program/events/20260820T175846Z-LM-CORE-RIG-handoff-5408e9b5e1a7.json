@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T17:58:46.735906Z",
+  "branch": "codex/decision-cd288571-20260820-formal",
+  "commit": "f72e40473805a3ed9b41b0bafbc6208502f15712",
+  "content_sha256": "5408e9b5e1a75f1e77611bbad0a58a962317d46ca0122d437b34c39235e270b9",
+  "id": "20260820T175846Z-LM-CORE-RIG-handoff-5408e9b5e1a7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Register Foundation integration and any hardware/device bridge qualification separately against exact Decision 2768fecf5782e0b2abb41322b76bc254b8b5abc9635dd6bb1f599bd9c0356950; this formal Decision grants neither."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T175045Z-fresh-lm-core-evidence-adjudicator-a6885159",
+    "status": "complete",
+    "summary": "Completed the exact conditional Rung-0 formal adjudication of the eight-module Physical Nursery growth bundle.",
+    "validation": [
+      "Decision 2768fecf5782e0b2abb41322b76bc254b8b5abc9635dd6bb1f599bd9c0356950; WorkSpec f6f704706b7e556a17cab8ea75b0f99d3ff90d672509be8836b1668e842df409; Candidate 8a6529dda2dc7c4306c551639c7c02867bc65d138ad1d75708637dd99514e2b7; sole PASS software Review 66749a6f34433f10cba53d68c8e8448cfa740fffafac92c863db9cc81553e82b; external receipt self-digest acc9ffb531c3612d081a48c56cb6f43d995718a77153c5f63028aa9c658bc95d; v2 closure PASS/stage complete; no Lean or CI rerun and no hardware, empirical, capability, safety, integration, or rung expansion."
+    ]
+  },
+  "schema_version": 1
+}

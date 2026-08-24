@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "9942a6758e56c60ff5987c04bd9e8431b1c3b51023f91a7a94feb610e8e6d3fc",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-9942a6758e56c60ff598",
+  "risks": [
+    "All device claims remain conditional on a frozen state-estimation, observation, actuation, timing, and calibration contract.",
+    "No device implements a formal law merely because its topology resembles the theorem variables.",
+    "Static topology, component labels, and nominal energy estimates receive no empirical or theorem credit."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "nursery_architecture",
+  "submitted_at": "2026-08-20T03:17:41.274653Z",
+  "submitted_by": {
+    "actor": "hardware-bridge-intake",
+    "commit": "8b46993fec925e832cddf303dacf4e641c8bac42",
+    "provider": "human",
+    "tree": "f1396fb7344df709ebb9e957ce5115434f8633e9"
+  },
+  "success_criteria": [
+    "Keep formal implications, measured premises, calibration assumptions, and engineering safety limits in separate fields.",
+    "Publish a versioned hardware bridge contract with exact dependencies on all eight bounded law records.",
+    "Require held-out intervention, rollback, drift, and energy receipts before any device-level claim is promoted."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate",
+    "docs/intake/EXPERIMENTAL_HARDWARE_BRIDGE_2026-08-19"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2"
+  ],
+  "summary": "Parent program for a measurement-conditional bridge from physical device traces to the Foundation state, update, current, protection, recovery, energy, calibration, and transaction laws. It coordinates eight independent closure tests and grants no theorem, hardware-capability, or architecture-rung credit.",
+  "title": "Experimental hardware bridge-law closure program",
+  "work_kind": "architectural"
+}

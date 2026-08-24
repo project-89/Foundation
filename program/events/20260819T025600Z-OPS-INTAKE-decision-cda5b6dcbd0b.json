@@ -1,0 +1,18 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-08-19T02:56:00.000000Z",
+  "branch": "codex/ops-intake-guardian-20260818",
+  "commit": "fc14e8bcbb923cbff80ff213fa6e8ef98450c363",
+  "content_sha256": "cda5b6dcbd0b4c1df2b038cf348b6aa865e51c7032acc208030a59f211299b10",
+  "id": "20260819T025600Z-OPS-INTAKE-decision-cda5b6dcbd0b",
+  "kind": "decision",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "action": "packet-created",
+    "reason": "Install one standing, least-privilege intake guardian so packet creation cannot disappear when ordinary control packets retire.",
+    "session": "20260819T025600Z-foundation-intake-operator-bootstrap",
+    "session_note": "Explicit one-time operator bootstrap: no usable packet on the predecessor commit could create program/packets. This transaction installs the guardian and the invariant that prevents recurrence; it grants no scientific, execution, or theorem credit.",
+    "stage": "scout"
+  },
+  "schema_version": 1
+}

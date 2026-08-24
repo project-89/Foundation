@@ -1,0 +1,31 @@
+{
+  "id": "PHY-SKELETON-Z4-LINK",
+  "title": "Lean-link the alpha-skeleton exponent to the Rung-2 z=4 node",
+  "lane": "physics",
+  "claim_ids": [
+    "PHY-ALPHA-CHAIN"
+  ],
+  "stage": "scout",
+  "priority": "P2",
+  "work_kind": "formal",
+  "objective": "Close the cross-rung gap R0Interval.lean:325-330 admits: restate inv_R0_pow4_skeleton with the exponent supplied by diamond_z_ge_four/bravais_bound_tight (ledger F-7). NOTE: PHY-ALPHA-CHAIN-PROPOSED is a PROPOSED claim - the imports audit found no PHY-ALPHA claim exists in program/claims (the alpha-chain import debt is tracked only in Lean metadata + docs); creating it is part of adopting these packets.",
+  "success_criteria": [
+    "Skeleton exponent formally depends on Rung-2 geometry",
+    "no numeric change"
+  ],
+  "prerequisites": [],
+  "roles": {},
+  "write_scope": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "artifacts": [],
+  "history": [
+    {
+      "stage": "scout",
+      "at": "2026-08-18T09:00:00Z",
+      "actor": "claude-fable",
+      "reason": "Intake from FOUNDATION_INTAKE_LEDGER_2026-08-17.md; draft prepared outside foundation/, adopt via leased session."
+    }
+  ],
+  "next_action": "Foundation operator: adopt via leased session-start, assign roles, advance stage per policy."
+}

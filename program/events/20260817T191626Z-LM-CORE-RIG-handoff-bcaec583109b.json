@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-17T19:16:26.656791Z",
+  "branch": "codex/register-4bad08a0-3b4119d1",
+  "commit": "7490dfd1c3ad14cedfd8d97d1f88db9bec5d055e",
+  "content_sha256": "bcaec583109bd1e256fffdcf32e80d03f861a9098c55ac1a7ed5c71c14be4ec5",
+  "id": "20260817T191626Z-LM-CORE-RIG-handoff-bcaec583109b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "researchctl plan --work lmw2-6b8a0308e2caa0bef92063914bad08a0"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260817T191619Z-codex-retention-sensitivity-v12-author-8ea931ba",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMWORK_FORMAL_NEXT_PATHS_001 (lmw2-6b8a0308e2caa0bef92063914bad08a0).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

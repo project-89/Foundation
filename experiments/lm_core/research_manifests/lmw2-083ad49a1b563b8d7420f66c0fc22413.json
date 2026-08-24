@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "stuart-landau-formal-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope contains exactly the three preregistered Stuart-Landau formal source paths; this grants no theorem, experiment, integration, publication, or capability credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1' and len(raw)==5916; d=json.loads(raw); add=['Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean','Foundation/Rung0_Substrate/StuartLandauEnergyRate.lean','Foundation/Rung0_Substrate/StuartLandauNoPotential.lean']; assert all(x not in d['write_scope'] for x in add); d['write_scope'].extend(add); out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.lmwork-0054.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+    ],
+    "command_id": "AMEND_STUART_LANDAU_FORMAL_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMWORK_0054",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "69e29d678d499dcef09db79a04feabd52c24c553b9c292b2931ed1176bc4fdd6",
+      "hypothesis_id": "LMHYP-0016",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "STUART_LANDAU_CLR_SEAM_PREREG_V1:3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7",
+  "question": "After completed LMWORK-0053, can LM-CORE-RIG add only the three exact frozen successor Lean paths without changing any other packet authority?",
+  "question_key": "CONTROL:LM_CORE_RIG:STUART_LANDAU_FORMAL_PATH_SCOPE:V1",
+  "read_paths": [
+    "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+    "experiments/lm_core/hypotheses/LMHYP-0016.json",
+    "program/events/20260813T193807Z-LM-CORE-RIG-decision-08d0e99c9335.json",
+    "program/living_mind/work_registry.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-stuart-landau",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}

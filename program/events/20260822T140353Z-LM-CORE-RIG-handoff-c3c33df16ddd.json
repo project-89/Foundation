@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-22T14:03:53.800881Z",
+  "branch": "codex/register-ce92fe19-f968f253",
+  "commit": "ed9e1d19c96a487e25566e368cbdd73e27907848",
+  "content_sha256": "c3c33df16ddd5f02af8b7c9e498c0f58ce097ab1013ccae959557936aba3b9b2",
+  "id": "20260822T140353Z-LM-CORE-RIG-handoff-c3c33df16ddd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-aeb5ffdf97a44b0a5a9d802ece92fe19"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260822T140307Z-codex-retention-sensitivity-v12-author-95f247ae",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMEXP_EP_V4_LEASE_V2_SOURCE_REPAIR_001 (lmw2-aeb5ffdf97a44b0a5a9d802ece92fe19).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

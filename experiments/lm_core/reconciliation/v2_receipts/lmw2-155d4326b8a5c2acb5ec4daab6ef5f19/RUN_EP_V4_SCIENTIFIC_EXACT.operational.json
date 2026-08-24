@@ -1,0 +1,63 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "/usr/bin/env",
+    "EP_V4_ENGINEERING_DECISION_SHA256=4732a2816ccbfbd8df6a54b88f0addb3c9cd1cfc1560e9324919c88067fd0e06",
+    "EP_V4_SCIENTIFIC_DISPLAY_ID=LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_003",
+    "EP_V4_LEASE_ID=ep-v4-0bca0a09f524833c6aa0c66f9385ed6b12f67ec6141900ecc02d265202f84cda",
+    "EP_V4_LEASE_NONCE=0bca0a09f524833c6aa0c66f9385ed6b12f67ec6141900ecc02d265202f84cda",
+    "EP_V4_LEASE_NOT_BEFORE_UTC=2026-08-22T15:45:00Z",
+    "EP_V4_LEASE_EXPIRES_AT_UTC=2026-08-24T15:45:00Z",
+    "OMP_NUM_THREADS=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "VECLIB_MAXIMUM_THREADS=1",
+    "NUMEXPR_NUM_THREADS=1",
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import pathlib,runpy,sys;root=pathlib.Path.cwd();auth=(root/sys.argv[1]).resolve();out=(root/sys.argv[3]).resolve();sys.argv=[sys.argv[0],'--scientific','--authorization',str(auth),'--authorization-sha256',sys.argv[2],'--out-dir',str(out)];runpy.run_path(str(root/'experiments/lm_core/two_slot_delay_covariance_v4/runner.py'),run_name='__main__')",
+    "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+    "62a4adc5a3648f97c5210056262008894c7671d4ce97ac5fff84ed4cd3853f63",
+    "experiments/lm_core/results/two_slot_delay_covariance_v4/0bca0a09f524833c6aa0c66f9385ed6b12f67ec6141900ecc02d265202f84cda"
+  ],
+  "authority_commit": "e7857fa69bb931ded9246bb68f6c8516e0875b99",
+  "authority_tree": "a43591eea51d9c42229d2094fadd6fcd77ea8757",
+  "command_id": "RUN_EP_V4_SCIENTIFIC_EXACT",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 2,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3ad36f1e370189264339dbc8e55bcb77beb43173a54223092bd008305487cb90",
+    "role": "producer",
+    "session_id": "20260822T160441Z-codex-retention-builder-v1-4-e45f3b9d"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 163,
+    "sha256": "62b1b8de75f2744c7247cc917003397a77f62ad7a32afa1b641dd72d04f6fdbd"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-155d4326b8a5c2acb5ec4daab6ef5f19",
+  "work_spec_sha256": "ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f"
+}

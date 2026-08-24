@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T16:08:15.033802Z",
+  "branch": "codex/lohe-retraction-source-review-20260819",
+  "commit": "e7a4f3d548105bcb3b5d8006d0d5580c6b9c19a8",
+  "content_sha256": "0b15b3f3cc3bd4e3be5d3ec4d4834422d07002340caf8563ec436b3f237b8af6",
+  "id": "20260819T160815Z-LM-CORE-RIG-handoff-0b15b3f3cc3b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Distinct adjudicator may publish completion Decision and guard integration."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T160444Z-fresh-lm-core-software-referee-6fa3f757",
+    "status": "complete",
+    "summary": "Independent bounded software review PASS for exact normalized residual retraction source Candidate; no Lean or CI rerun.",
+    "validation": [
+      "Candidate topology, source/receipt hashes, forbidden-token scan, theorem boundaries, and durable object projection checked."
+    ]
+  },
+  "schema_version": 1
+}

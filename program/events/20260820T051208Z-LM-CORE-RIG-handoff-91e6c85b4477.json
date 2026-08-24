@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T05:12:08.327038Z",
+  "branch": "codex/r28-lean-scope-review-20260820",
+  "commit": "c33f6f918172952d9467f6f7474891232007e4f2",
+  "content_sha256": "91e6c85b4477df1a9e19f8b1052d30a35f6e177b1a8ef70331f73a2d1ae5581c",
+  "id": "20260820T051208Z-LM-CORE-RIG-handoff-91e6c85b4477",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate the PASS Review; reviewer must not decide."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T050804Z-fresh-lm-core-software-referee-f648b275",
+    "status": "complete",
+    "summary": "PASS: independently audited R28 packet-scope Candidate 0d199ec6. Exact 7120-byte preimage and digest bound; exactly five ordered unique write-scope appends; no source or collateral mutation; Candidate and operational receipt self-digests recomputed; R28 hashes remain evidence-only and WorkSpec forbids threshold selection. Published software Review c679b0395fd91a9822e9165459a39f894bfad3175381dedce678040085c7a8c0. No Lean/CI rerun and no source mutation.",
+    "validation": [
+      "lm-work-object-check PASS after Review publication; stage decision_pending, next_role decision_maker."
+    ]
+  },
+  "schema_version": 1
+}

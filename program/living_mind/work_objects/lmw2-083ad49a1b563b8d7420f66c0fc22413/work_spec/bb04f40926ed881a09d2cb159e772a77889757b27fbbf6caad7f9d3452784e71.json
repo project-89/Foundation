@@ -1,0 +1,101 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "083ad49a1b563b8d7420f66c0fc224136d631653a1030582e112e6c9a4d5276f",
+    "role": "author",
+    "session_id": "20260816T071243Z-codex-retention-sensitivity-v12-author-c334fbc6"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "stuart-landau-formal-path-scope-only",
+      "max_rung": 0,
+      "statement": "The LM-CORE-RIG packet write scope contains exactly the three preregistered Stuart-Landau formal source paths; this grants no theorem, experiment, integration, publication, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "packet-scope-stuart-landau",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMWORK_0054",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='b5dbccf29327c83159c3502d5c90577bd307b84c6a478933c22661901dd0c1e1' and len(raw)==5916; d=json.loads(raw); add=['Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean','Foundation/Rung0_Substrate/StuartLandauEnergyRate.lean','Foundation/Rung0_Substrate/StuartLandauNoPotential.lean']; assert all(x not in d['write_scope'] for x in add); d['write_scope'].extend(add); out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.lmwork-0054.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+      ],
+      "command_id": "AMEND_STUART_LANDAU_FORMAL_SCOPE",
+      "cwd": ".",
+      "environment_sha256": "14bfcc27bda76ed63689be9681e0e060b50e3ee05fb0c9e3b76ddd27dcb465c9"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "bb04f40926ed881a09d2cb159e772a77889757b27fbbf6caad7f9d3452784e71",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "c95aa3340118a8d551201da88f79232982a22ba3",
+  "prepublication_tree": "e1f90850fe49b7cd80ed3d2c34522e34b273ca14",
+  "question": {
+    "protocol_evidence_id": "STUART_LANDAU_CLR_SEAM_PREREG_V1:3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7",
+    "question_key": "CONTROL:LM_CORE_RIG:STUART_LANDAU_FORMAL_PATH_SCOPE:V1",
+    "statement": "After completed LMWORK-0053, can LM-CORE-RIG add only the three exact frozen successor Lean paths without changing any other packet authority?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+      "experiments/lm_core/hypotheses/LMHYP-0016.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-083ad49a1b563b8d7420f66c0fc22413",
+      "experiments/lm_core/research_manifests/lmw2-083ad49a1b563b8d7420f66c0fc22413.json",
+      "program/events/20260813T193807Z-LM-CORE-RIG-decision-08d0e99c9335.json",
+      "program/living_mind/work_registry.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-083ad49a1b563b8d7420f66c0fc22413",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "work_id": "lmw2-083ad49a1b563b8d7420f66c0fc22413"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-21T05:17:52.491923Z",
+  "branch": "codex/register-715d1313-27884011",
+  "commit": "bbd5f9b88b4a093cbb7bc4512b5fecfac19b348f",
+  "content_sha256": "29a5760a884cd17ab23fcde61aa5c99000ff012864fe3026d3768de1ab8368c0",
+  "id": "20260821T051752Z-LM-CORE-RIG-handoff-29a5760a884c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-df36945d21d8535a2a9eae7f715d1313"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260821T051718Z-codex-retention-sensitivity-v12-author-2761c298",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_LANGEVIN_THERMAL_LEGALITY_SOURCE_BUNDLE_001 (lmw2-df36945d21d8535a2a9eae7f715d1313).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0008", "domain_id": "living_mind", "subdomain_id": "temporal_credit",
+  "definition_sha256": "64d448f654ff9159864cb186e806fda52ca634a4acdbe5e56aa6a4518e8b4566",
+  "title": "Delayed local consequence credit improves grounded action",
+  "statement": "An action eligibility trace combined with a later complete world consequence can drive a local owner-scoped update that improves future action without evaluator truth or uniform scalar leakage.",
+  "kind": "empirical", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 2, "statement": "Bounded Nursery temporal-credit evidence only after shuffled-consequence and no-learning controls pass."},
+  "strongest_falsifier": "Matched shuffled-consequence, no-learning, and open-loop arms perform equivalently to the intended causal arm despite healthy instruments.",
+  "synthesis_note": "The finite-Gibbs learning identity is formalized, but the structured delayed runtime path remains unimplemented and untested.",
+  "parent_hypothesis_ids": [], "competing_hypothesis_ids": [],
+  "links": {"work_ids": ["LMWORK-0016", "LMWORK-0035", "LMWORK-0037"], "claim_ids": ["LM-TEMPORAL-CREDIT", "LM-EP-LOCAL-LEARNING"], "lean_declarations": [], "architecture_ids": ["TEMPORAL", "LEARNING", "WORLD"], "evidence": []}
+}

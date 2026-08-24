@@ -1,0 +1,105 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "addb553be84a2effec424419928ced408be7d69f810d44d04e95b631759fbc06",
+    "role": "author",
+    "session_id": "20260816T045844Z-codex-retention-sensitivity-v12-author-ca55fee3"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "formal-addressed-bank-legacy-adoption-v1",
+      "max_rung": 0,
+      "statement": "The authority-bound existing AddressedBank source compiles and exposes exact scalar readout for an already-written finite orthonormal cue bank plus the finite-dimensional orthogonal-address cardinality ceiling. This adoption result grants no learned-write, dynamics, noisy-cue, robustness, retention, runtime-integration, or new-authorship claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formalization",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [],
+  "display_id": "FORMAL_ADDRESSED_BANK_ADOPTION_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "Foundation/Rung0_Substrate/AddressedBank.lean"
+      ],
+      "command_id": "CHECK_ADDRESSED_BANK_EXACT",
+      "cwd": ".",
+      "environment_sha256": "b363bf7b1918d330aa0440211a618d3e570ada118566b6523b0514f968b1ed6f"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "c806e54f0852a676c0b65dd791e3bdcb9af64ae0265faa556edc0015a4203fd4",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "366ba7866afe24992286ba48d9ecf878466060f4",
+  "prepublication_tree": "7898e714ccbc6f147abc64f7dc9be8d126aa16ec",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "FORMAL:ADDRESSED_BANK:EXACT_READOUT_CAPACITY:LEGACY_ADOPTION_V1",
+    "statement": "At the registered authority tree, does the already-existing legacy-unlinked Foundation/Rung0_Substrate/AddressedBank.lean compile under the verified local Lean cache and provide exactly (i) cue-conditioned scalar readout for an already-written finite orthonormal cue bank and (ii) the finite-dimensional ceiling Fintype.card iota <= Module.finrank R V? This is provenance adoption and focused qualification of existing source, not new theorem authorship. It excludes learned writes, settling dynamics, noisy or partial cues, nonorthogonal retrieval, vector payload packaging, empirical retention, and runtime integration."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-addb553be84a2effec424419928ced40",
+      "experiments/lm_core/research_manifests/lmw2-addb553be84a2effec424419928ced40.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/addressed_bank_adoption_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-addb553be84a2effec424419928ced40"
+    ]
+  },
+  "work_id": "lmw2-addb553be84a2effec424419928ced40"
+}

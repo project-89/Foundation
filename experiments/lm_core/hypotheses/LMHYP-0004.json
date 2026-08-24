@@ -1,0 +1,25 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0004",
+  "definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+  "domain_id": "living_mind",
+  "subdomain_id": "sequential_memory",
+  "title": "A local temporal rule can learn directed successor transitions",
+  "statement": "A preregistered local temporal update can learn a directed successor field whose causal orientation and transition effect survive matched sign, null, and mapping controls.",
+  "kind": "empirical",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Toy transition-learning evidence only; no journey, plan memory, agency, or runtime claim."},
+  "strongest_falsifier": "After instrument and path controls pass, preregistered direction, alignment, and arm gates consistently fail or are symmetric under the sign-reversed update.",
+  "synthesis_note": "A registered calibration work item exists, but its result has not entered the canonical hypothesis evidence spine; direction and efficacy remain unresolved.",
+  "parent_hypothesis_ids": ["LMHYP-0003"],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": ["lmw2-fd900f0c918c505bec4b3cc4c523aeac"],
+    "claim_ids": ["LM-ROUTING-DIRECTIONAL"],
+    "lean_declarations": [],
+    "architecture_ids": ["TEMPORAL", "LEARNING", "WIRE"],
+    "evidence": []
+  }
+}
