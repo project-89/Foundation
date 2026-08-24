@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-24T12:10:43.819220Z",
+  "branch": "codex/ep-v4-scientific008-readiness-20260824",
+  "commit": "b123aa637318c37bd9c1bf3265b46d4e6ff02e3f",
+  "content_sha256": "49a3750f1722251ca98b4f2ecaed83277e5ae81879e2e9cdb0bbe6e5368fd82c",
+  "id": "20260824T121043Z-LM-CORE-RIG-handoff-49a3750f1722",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Three independent static pre-execution Reviews may inspect the exact Candidate without rerunning qualification evidence."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260824T115931Z-codex-retention-builder-v1-4-03c4b5ff",
+    "status": "complete",
+    "summary": "Published the sole EP V4 scientific 008 readiness Candidate from the exact registered command exit 2 before lease, output, or scientific RNG. Preserved every prior EP V4 source, envelope, custody, readiness, exposure, publication, and correction scar without retry.",
+    "validation": [
+      "Exact command failed only because the scientific WorkSpec was not yet execution-ready; lease and output paths remained absent, so no scientific RNG was consumed."
+    ]
+  },
+  "schema_version": 1
+}
