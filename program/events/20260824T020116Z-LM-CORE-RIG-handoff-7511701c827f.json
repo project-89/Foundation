@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-24T02:01:16.872870Z",
+  "branch": "codex/review-recovery-lmformal-0021-r3-20260823",
+  "commit": "f3188b8f0d13f09e8eae158e294fd9e894f123a2",
+  "content_sha256": "7511701c827f17c775e387b24db53eb9d1dc7a63ef0f469ce0fa93be672e06de",
+  "id": "20260824T020116Z-LM-CORE-RIG-handoff-7511701c827f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260824T015936Z-fresh-lm-core-software-referee-e8f6221e",
+    "status": "complete",
+    "summary": "Independent sealed-evidence software PASS published for LMFORMAL_0021_R3; ready for distinct Decision.",
+    "validation": [
+      "lm-work-object-check PASS stage=decision_pending review=5e3f678577e1690856f4ab767a6708e3756fa79e258e0b512da615728421d210"
+    ]
+  },
+  "schema_version": 1
+}
