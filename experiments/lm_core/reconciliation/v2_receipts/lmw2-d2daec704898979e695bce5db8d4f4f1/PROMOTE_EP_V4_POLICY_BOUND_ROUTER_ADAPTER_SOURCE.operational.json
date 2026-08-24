@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,os,pathlib,subprocess,sys\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();DONOR='50fe2b15c6ddfb4f6259586a262f288c1826f7a0';DT='52bcf82e67de42457a802d8d42cc6c86866c9746';ROWS=[('common.py', 65984, 'af6edcd7d804d9d923b86265b45fc8cd4608dd0e0b64d9635bc8b34785443e04', 67649, 'aeb9f0cc011404b66b0b705189aab6544ea2bb993cb2a65cb9fc146da0d344e9'), ('tests/test_v4_runner.py', 32598, '4daab069f0cae0c6572eef8929f69939f912b82a8812f4181e575a92f4bf3f52', 34029, '96fdaaa865194ab0cedc3db990dae22a089a35486a5430548d6dc83ac75a3402')]\nassert subprocess.check_output(['git','rev-parse',DONOR],text=True).strip()==DONOR\nassert subprocess.check_output(['git','rev-parse',DONOR+'^{tree}'],text=True).strip()==DT\nR=P('experiments/lm_core/two_slot_delay_covariance_v4'); staged=[]; published=[]\nfor n,oz,oh,nz,nh in ROWS:\n p=R/n;old=p.read_bytes();new=subprocess.check_output(['git','show',DONOR+':'+p.as_posix()]);assert (len(old),H(old))==(oz,oh) and (len(new),H(new))==(nz,nh);t=p.with_name(p.name+'.router-adapter.tmp');assert not t.exists();staged.append((p,t,old,new,nz,nh))\ntry:\n for p,t,old,new,nz,nh in staged:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(new);f.flush();os.fsync(f.fileno())\n for p,t,old,new,nz,nh in staged:os.replace(t,p);published.append((p,old))\n env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\n q=subprocess.run([sys.executable,'-I','-B','-m','unittest','discover','-s',str(R/'tests'),'-p','test_v4_runner.py','-k','governance_check_uses_policy_bound_foundationctl_router','-v'],text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0 and 'Ran 1 test' in q.stderr and q.stderr.rstrip().endswith('OK')\n expected=sorted(str((R/n).as_posix()) for n,_,_,_,_ in ROWS);changed=sorted(subprocess.check_output(['git','diff','--name-only'],text=True).splitlines());assert changed==expected,(changed,expected)\nexcept BaseException:\n for p,t,old,new,nz,nh in staged:\n  if t.exists():t.unlink()\n for p,old in reversed(published):\n  t=p.with_name(p.name+'.router-adapter-restore.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(old);f.flush();os.fsync(f.fileno())\n  os.replace(t,p)\n raise\nfor p,t,old,new,nz,nh in staged:assert (len(p.read_bytes()),H(p.read_bytes()))==(nz,nh) and not t.exists()\nprint('EP_V4_POLICY_BOUND_ROUTER_ADAPTER_OK: two exact files; one focused mocked-router unit test; no seed, science, lease, output, RunReceipt, envelope, or credit')"
+  ],
+  "authority_commit": "2ee903ac995ded7528b8d53f5848a087a0a1d277",
+  "authority_tree": "447153539763ad9b1ff1a38a7f1ec07a4033930f",
+  "command_id": "PROMOTE_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "eee84119d985e394b25f4f0f1cf6ca63993e9fec9ab23790ce452e4e9f5432da",
+    "role": "producer",
+    "session_id": "20260824T065221Z-codex-retention-builder-v1-4-1aeb013a"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 266,
+    "sha256": "dbfe5de864cebc90692ea632c19a6e1fa3e2e8e853f1711f9d0a76b839687a9c"
+  },
+  "stdout": {
+    "bytes": 157,
+    "sha256": "10459bd456a0eaaa811bbdcb128cac10a15e7d1654c80929088299743a2ee508"
+  },
+  "work_id": "lmw2-d2daec704898979e695bce5db8d4f4f1",
+  "work_spec_sha256": "05223e14226b54b8c9e108d26a77fbdea60f58fecc4343458334af34429700b0"
+}

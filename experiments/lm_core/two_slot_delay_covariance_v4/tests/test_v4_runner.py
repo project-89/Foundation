@@ -20,6 +20,43 @@ import validate_results
 
 
 class V4RunnerSyntheticTests(unittest.TestCase):
+    def test_governance_check_uses_policy_bound_foundationctl_router(self) -> None:
+        work_id = "lmw2-" + "1" * 32
+        object_sha = "2" * 64
+        checked = {
+            "object_sha256": object_sha,
+            "projection": {"blockers": [], "stage": "complete"},
+            "verdict": "PASS",
+            "work_id": work_id,
+        }
+        completed = __import__("subprocess").CompletedProcess(
+            args=[],
+            returncode=0,
+            stdout=json.dumps(checked).encode(),
+            stderr=b"",
+        )
+        common._ROUTER_WORK_CHECK_CACHE.clear()
+        with mock.patch.object(common.subprocess, "run", return_value=completed) as invoked:
+            observed = common._check_work_via_foundationctl(work_id, object_sha=object_sha)
+            self.assertEqual(observed, checked)
+            self.assertEqual(
+                invoked.call_args.args[0],
+                [
+                    str(common.ROOT / "foundationctl"),
+                    "lm-work-object-check",
+                    "--work",
+                    work_id,
+                    "--object-sha",
+                    object_sha,
+                ],
+            )
+            self.assertEqual(
+                common._check_work_via_foundationctl(work_id, object_sha=object_sha),
+                checked,
+            )
+            self.assertEqual(invoked.call_count, 1)
+        common._ROUTER_WORK_CHECK_CACHE.clear()
+
     def test_static_contract_and_all_hostile_mutants(self) -> None:
         receipt = common.validate_static_contract(hostile=True)
         self.assertEqual(receipt["manifest_rows"], 28824)

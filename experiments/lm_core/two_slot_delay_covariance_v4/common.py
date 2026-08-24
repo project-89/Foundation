@@ -475,6 +475,60 @@ def _load_work_objects_module() -> Any:
     return module
 
 
+_ROUTER_WORK_CHECK_CACHE: dict[tuple[str, str | None], dict[str, Any]] = {}
+
+
+def _check_work_via_foundationctl(
+    work_id: str,
+    *,
+    object_sha: str | None = None,
+) -> dict[str, Any]:
+    """Use the policy-bound command router for current v2 authority checks.
+
+    The activation certificate intentionally binds an older ``foundationctl``.
+    Current routers are accepted only by the exact Git-bound recovery bridge in
+    ``foundationctl``; importing ``work_objects.py`` directly bypasses that
+    bridge and therefore rejects the same clean repository.  Keep EP V4 on the
+    supported authority path instead of duplicating or weakening recovery here.
+    """
+
+    key = (work_id, object_sha)
+    cached = _ROUTER_WORK_CHECK_CACHE.get(key)
+    if cached is not None:
+        return cached
+    argv = [
+        str(ROOT / "foundationctl"),
+        "lm-work-object-check",
+        "--work",
+        work_id,
+    ]
+    if object_sha is not None:
+        argv.extend(["--object-sha", object_sha])
+    completed = subprocess.run(
+        argv,
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    require(
+        completed.returncode == 0,
+        f"policy-bound authority check failed for {work_id} (exit {completed.returncode})",
+    )
+    try:
+        checked = json.loads(completed.stdout)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise V4Error(f"policy-bound authority check returned invalid JSON for {work_id}") from exc
+    require(isinstance(checked, dict), "policy-bound authority check is not an object")
+    require(checked.get("work_id") == work_id, "policy-bound authority check work_id mismatch")
+    require(
+        checked.get("object_sha256") == object_sha,
+        "policy-bound authority check object target mismatch",
+    )
+    _ROUTER_WORK_CHECK_CACHE[key] = checked
+    return checked
+
+
 def _decision_path(identity: Mapping[str, Any]) -> str:
     return (
         "program/living_mind/work_objects/"
@@ -722,13 +776,10 @@ def _validate_engineering_authority_records(
             and source_decision.get("disposition") == "complete",
             "source authority Decision is not complete for its WorkSpec",
         )
-        module = _load_work_objects_module()
         try:
-            checked_source = module.check_work(
-                ROOT,
+            checked_source = _check_work_via_foundationctl(
                 identity["work_id"],
                 object_sha=identity["decision_sha256"],
-                verify_git=True,
             )
         except Exception as exc:
             raise V4Error(f"source-authority closure is invalid: {exc}") from exc
@@ -831,9 +882,8 @@ def _validate_engineering_authority_records(
         check=False,
     )
     require(ancestral.returncode == 0, "authority Candidate is not integrated by its Decision")
-    module = _load_work_objects_module()
     try:
-        checked = module.check_work(ROOT, work_id, object_sha=decision_sha, verify_git=True)
+        checked = _check_work_via_foundationctl(work_id, object_sha=decision_sha)
     except Exception as exc:
         raise V4Error(f"engineering-authority closure is invalid: {exc}") from exc
     projection = checked.get("projection", {})
@@ -874,9 +924,8 @@ def _discover_engineering_authority(
     require(HEX64.fullmatch(work_sha) is not None, "engineering Candidate WorkSpec is invalid")
     work = _validate_governance_object(_work_spec_path(work_id, work_sha), "work_spec", work_sha)
 
-    module = _load_work_objects_module()
     try:
-        checked = module.check_work(ROOT, work_id, verify_git=True)
+        checked = _check_work_via_foundationctl(work_id, object_sha=decision_sha)
     except Exception as exc:
         raise V4Error(f"engineering-authority closure is invalid: {exc}") from exc
     projection = checked.get("projection", {})
@@ -1217,13 +1266,10 @@ def validate_authorization(
         envelope,
         lease,
     )
-    module = _load_work_objects_module()
     try:
-        checked = module.check_work(
-            ROOT,
+        checked = _check_work_via_foundationctl(
             str(work["work_id"]),
             object_sha=str(work["object_sha256"]),
-            verify_git=True,
         )
     except Exception as exc:
         raise V4Error(f"scientific WorkSpec closure is invalid: {exc}") from exc
