@@ -66,14 +66,19 @@
           "properties": {
             "blockers": { "items": { "type": "string" }, "type": "array" },
             "dispatchable": { "type": "boolean" },
+            "executed_command_ids": { "items": { "type": "string" }, "type": "array" },
             "next_action": { "type": ["string", "null"] },
             "next_role": { "type": ["string", "null"] },
+            "operational_state": {
+              "enum": ["active", "withdrawn", null]
+            },
             "operator_acknowledgement_required": { "type": "boolean" },
             "readiness": { "type": "string" },
             "readiness_reasons": { "items": { "type": "string" }, "type": "array" },
+            "recovery_required": { "type": "boolean" },
             "stage": { "type": "string" }
           },
-          "required": ["blockers", "dispatchable", "next_action", "next_role", "operator_acknowledgement_required", "readiness", "readiness_reasons", "stage"],
+          "required": ["blockers", "dispatchable", "executed_command_ids", "next_action", "next_role", "operational_state", "operator_acknowledgement_required", "readiness", "readiness_reasons", "recovery_required", "stage"],
           "type": "object"
         },
         "generation": { "minimum": 0, "type": "integer" },
