@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "0ec746f75fdb90ff1dd69c50b535af0565168f3ba8d054e05d6f777a206ea42d",
+    "662a63bb4e32153d74ef4f3125c79a884b8dab7c5c56344439a6b1d20e067479",
+    "e5d2b2b0cb5f4c55b901f6f55c2029cf6f6607750f9330482eb2894b970284ec"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "formal-nursery-transaction-invariants-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0013.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b30f4e0d499b082e34c4666766181fdd",
+          "experiments/lm_core/research_manifests/lmw2-b30f4e0d499b082e34c4666766181fdd.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/decision/bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b.json",
+          "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/work_spec/32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/formal_nursery_transaction_invariants_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b30f4e0d499b082e34c4666766181fdd"
+        ]
+      },
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the typed Nursery checkpoint reference model elaborates its restart preservation, answer-learning separation, and unique consequence-owner invariants. This grants no serializer equivalence, runtime atomicity, crash recovery, organism intelligence, empirical behavior, Foundation/Nursery capability, integration readiness, safety, full-project-build, or higher-rung claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "e4c7fd89c837c7bc7b36a2b706a404dbefd0f716d6d82efafc3ddf5a85e06180",
+    "role": "decision_maker",
+    "session_id": "20260824T030554Z-fresh-lm-core-evidence-adjudicator-413845e8"
+  },
+  "display_id": "FORMAL_NURSERY_TRANSACTION_INVARIANTS_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260818T015052Z-codex-retention-sensitivity-v12-author-0291ac57",
+      "20260818T020007Z-codex-retention-builder-v1-4-849b849b",
+      "20260824T022722Z-fresh-lm-core-software-referee-dfce83e5"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "d648746a81ab829eb7ad0e4b6ac7e23b5ff0169b",
+  "integration_tree": "08beaeed5382683bd77511523c7a7f01026d91bc",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b30f4e0d499b082e34c4666766181fdd",
+      "experiments/lm_core/research_manifests/lmw2-b30f4e0d499b082e34c4666766181fdd.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/decision/bdc5064f3d7a14d327063d8b3c508e384c4eac06a6f4ba8c54ff0b4f05214a1b.json",
+      "program/living_mind/work_objects/lmw2-6b8a0308e2caa0bef92063914bad08a0/work_spec/32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/formal_nursery_transaction_invariants_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b30f4e0d499b082e34c4666766181fdd"
+    ]
+  },
+  "object_sha256": "1f1285fe2550f625411fd2fc181937d65e78c3999e72ba835122492ce9f284dd",
+  "object_type": "decision",
+  "prepublication_commit": "d65d61f5cfcd5cdbf1f46622792969342cff6014",
+  "prepublication_tree": "b41e7178a0972090e8c32f2dda9a21aea6043e0a",
+  "report": {
+    "bytes": 2144,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b30f4e0d499b082e34c4666766181fdd/FORMAL_NURSERY_TRANSACTION_INVARIANTS_DECISION_2026-08-23.md",
+    "sha256": "e4c7fd89c837c7bc7b36a2b706a404dbefd0f716d6d82efafc3ddf5a85e06180"
+  },
+  "review_sha256s": [
+    "0ec746f75fdb90ff1dd69c50b535af0565168f3ba8d054e05d6f777a206ea42d"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-b30f4e0d499b082e34c4666766181fdd",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e5d2b2b0cb5f4c55b901f6f55c2029cf6f6607750f9330482eb2894b970284ec"
+}
