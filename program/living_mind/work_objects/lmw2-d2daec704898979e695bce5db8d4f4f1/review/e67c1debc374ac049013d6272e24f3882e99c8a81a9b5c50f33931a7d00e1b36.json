@@ -1,0 +1,49 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "UNBOUND_DECISION_SHA_BEFORE_ROUTER_LOOKUP",
+      "description": "Trace the production engineering-authority discovery path and require the router target digest to exist before it is passed to the policy-bound checker.",
+      "evidence_sha256": "e7da76a28570867a9eec4e37ca9d6b90aaef20896f19fb2f3d750cb7ca39ca21",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T065221Z-codex-retention-builder-v1-4-1aeb013a"
+  },
+  "object_sha256": "e67c1debc374ac049013d6272e24f3882e99c8a81a9b5c50f33931a7d00e1b36",
+  "object_type": "review",
+  "prepublication_commit": "57c09e79975fa854f1995504172716368cd0e4eb",
+  "prepublication_tree": "55b86b1d264e0ec76bfbbafaf287d14b126880c8",
+  "punches": [
+    {
+      "description": "_discover_engineering_authority passes local decision_sha to _check_work_via_foundationctl before assigning it, deterministically aborting validate_authorization with UnboundLocalError and preventing the claimed readiness repair.",
+      "evidence_sha256": "e7da76a28570867a9eec4e37ca9d6b90aaef20896f19fb2f3d750cb7ca39ca21",
+      "punch_id": "UNBOUND_DECISION_SHA_BEFORE_ROUTER_LOOKUP",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 2452,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2daec704898979e695bce5db8d4f4f1/EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_SOFTWARE_REVIEW_FATAL_2026-08-23.md",
+    "sha256": "e7da76a28570867a9eec4e37ca9d6b90aaef20896f19fb2f3d750cb7ca39ca21"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e7da76a28570867a9eec4e37ca9d6b90aaef20896f19fb2f3d750cb7ca39ca21",
+    "role": "software_reviewer",
+    "session_id": "20260824T065802Z-fresh-lm-core-software-referee-30731d81"
+  },
+  "schema_version": 2,
+  "target_sha256": "30731d8190a2ff324ce2600473c4aa4046301311e5ca14111ffb233302e895aa",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-d2daec704898979e695bce5db8d4f4f1",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "05223e14226b54b8c9e108d26a77fbdea60f58fecc4343458334af34429700b0"
+}
