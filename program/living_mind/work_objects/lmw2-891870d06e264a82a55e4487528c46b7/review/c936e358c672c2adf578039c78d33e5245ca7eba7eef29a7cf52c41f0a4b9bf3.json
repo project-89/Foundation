@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_IDENTITY_OR_LINEAGE_SUBSTITUTION",
+      "description": "Bind the exact WorkSpec, Candidate, clean registration parent, Candidate commit/tree, publication commit, producer closure, and five-path inventory.",
+      "evidence_sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNINTENDED_FROZEN_FIELD_DRIFT_FROM_004",
+      "description": "Require every envelope semantic field except ID, self-digest, and public launch commitment to equal envelope 004.",
+      "evidence_sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_OR_WRITE_SCOPE_ESCAPE",
+      "description": "Statically decode the sealed command and require only the envelope plus three custody-scar payloads, with the executor receipt confined to the Work receipt root.",
+      "evidence_sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ARCHIVED_004_CUSTODY_RECEIPT_SUBSTITUTION_OR_RETRY",
+      "description": "Require byte equality to the canonical archived receipt/state and preserve null session/exit, no lease/output/RNG, credit false, and retry false.",
+      "evidence_sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIOR_SCAR_ERASURE_OR_LAUNDERING",
+      "description": "Require the consumed 003 scar, false paused handoff and correction, and all three policy-quarantined bad-role handoffs to remain explicitly bound.",
+      "evidence_sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "005_PRE_REGISTRATION_ROLE_MISMATCH_ERASURE",
+      "description": "Preserve the rejected builder-as-author request as credit false, before session start, with no main mutation, then bind the successful packet-assigned author registration.",
+      "evidence_sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIVATE_NONCE_REVEAL_ACCESS_OR_DISCLOSURE",
+      "description": "Audit only the public launch commitment and never locate, read, print, hash, copy, or otherwise access the private reveal.",
+      "evidence_sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENGINEERING_ENVELOPE_PROMOTED_TO_SCIENCE_OR_CAPABILITY",
+      "description": "Keep Decision, integration, scientific WorkSpec, reveal, lease, output, RNG, execution, result, architecture, Nursery, device, and capability credit outside this verdict.",
+      "evidence_sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_005",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T053903Z-codex-retention-builder-v1-4-3527384f"
+  },
+  "object_sha256": "c936e358c672c2adf578039c78d33e5245ca7eba7eef29a7cf52c41f0a4b9bf3",
+  "object_type": "review",
+  "prepublication_commit": "21d221219799d1b4f1cf34f08fd9ace1370ea22d",
+  "prepublication_tree": "1d798bf9f4bdf3e7a2e41808e984090ab3617973",
+  "punches": [],
+  "report": {
+    "bytes": 6340,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-891870d06e264a82a55e4487528c46b7/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_005_SOFTWARE_REVIEW_2026-08-23.md",
+    "sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "499d650a49785ab03eaa2a268e60017cab93eba597682d4a6943b8f615d581bf",
+    "role": "software_reviewer",
+    "session_id": "20260824T055056Z-fresh-lm-core-software-referee-20acf0b1"
+  },
+  "schema_version": 2,
+  "target_sha256": "20acf0b1dffb7c34d41bcf66f01e3e4e5046a79c05285a766329965b6761a391",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-891870d06e264a82a55e4487528c46b7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b91ae6d36e3d5da351a044b8faaa5062c16df603fa518efc85c326fbe7ac76e6"
+}

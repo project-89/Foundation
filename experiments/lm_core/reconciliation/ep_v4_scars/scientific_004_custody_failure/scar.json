@@ -1,0 +1,41 @@
+{
+  "credit": false,
+  "exit_code": null,
+  "failure": "program registry was invalid before executor session-start; the one governed invocation is archived without retry",
+  "lease_created": false,
+  "outcome": "custody_error",
+  "output_created": false,
+  "preserved_correction_scars": {
+    "correction_handoff": {
+      "path": "program/events/20260822T221121Z-LM-CORE-RIG-handoff-5ce56d6cf11a.json"
+    },
+    "false_paused_handoff": {
+      "path": "program/events/20260822T200747Z-LM-CORE-RIG-handoff-df1e2ab08a82.json",
+      "sha256": "055b1cbfe9300514942cd0b890a28f17dcda8101edfbbe97ae76c529d040d7ca"
+    },
+    "quarantined_review_handoffs": [
+      "165b36003fab57d1aec411e95d563bd74c229feeecc465340b251188e4383d75",
+      "21fe4a08ab39c8e616d675fd80a97a06d27ef57f9aa1fad5c3ccab9b685cc7e2",
+      "cfd19ee16c1e4134f2a4871dc6c6ff6061004bed6ddfcfdcd761e686574b1a5b"
+    ]
+  },
+  "receipt_file_sha256": "2a5ada5bb651d96cfd3109cc02ac505bc006d507968490f4d9f2b769b0e79c5e",
+  "receipt_semantic_sha256": "5d5d89e3477629d7445457815b198278f242c25033eaeed4b18df8ac0e805de9",
+  "retry_authorized": false,
+  "run_id": "20260822T230156Z-43ebc457-run-ep-v4-scientific-exa-16476b51",
+  "schema": "ep-v4-scientific-004-custody-failure-scar-v1",
+  "scientific_rng_instantiated": false,
+  "session_id": null,
+  "state_file_sha256": "d8f67c3b08fe694692f51234071af94962a25c0c43b4194fbe21ea77efda7447",
+  "successor_registration_correction_scar": {
+    "credit": false,
+    "failed_actor": "codex-retention-builder-v1-4",
+    "failure": "first 005 engineering registration request was rejected before session-start because the builder actor did not hold the author role",
+    "main_mutated": false,
+    "preserved_worktree": "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-register.tskl2ooi/worktree",
+    "required_actor": "codex-retention-sensitivity-v12-author",
+    "session_started": false
+  },
+  "work_id": "lmw2-c8e3b08326737a8adf42902343ebc457",
+  "work_spec_sha256": "b8d0bb0bd41b1e95fa3b1c7943b7b0048635b09899305484eb691fdee6e4a0de"
+}
