@@ -1,0 +1,73 @@
+{
+  "causal_inputs": [
+    "05223e14226b54b8c9e108d26a77fbdea60f58fecc4343458334af34429700b0",
+    "30731d8190a2ff324ce2600473c4aa4046301311e5ca14111ffb233302e895aa",
+    "e67c1debc374ac049013d6272e24f3882e99c8a81a9b5c50f33931a7d00e1b36"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-ep-v4-policy-bound-router-adapter-source-only",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2daec704898979e695bce5db8d4f4f1"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2daec704898979e695bce5db8d4f4f1"
+        ]
+      },
+      "statement": "Deny the sole rung-0 adapter-source claim: the exact Candidate contains a deterministic P0 in the production authorization discovery path. Grant no capability, execution, scientific, empirical, integration, architecture, or retry credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "44bf0f8e9817de225ee4affe1db6707b61be1e4794656f4a1e54c53e1512aff5",
+    "role": "decision_maker",
+    "session_id": "20260824T070306Z-fresh-lm-core-evidence-adjudicator-30731d81"
+  },
+  "display_id": "LMEXP_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_001",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260824T064008Z-codex-retention-sensitivity-v12-author-62709677",
+      "20260824T065221Z-codex-retention-builder-v1-4-1aeb013a",
+      "20260824T065802Z-fresh-lm-core-software-referee-30731d81"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2daec704898979e695bce5db8d4f4f1"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2daec704898979e695bce5db8d4f4f1"
+    ]
+  },
+  "object_sha256": "c06aad6ad8829665c601c9e3fd68e0ee29afa486aa632b5d2b7f8caab80a567d",
+  "object_type": "decision",
+  "prepublication_commit": "3988408d19728c798153adb5dca607f37df0cfcb",
+  "prepublication_tree": "3bdce30a0e8f66692e10de9dd4a19685b71ee937",
+  "report": {
+    "bytes": 2461,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d2daec704898979e695bce5db8d4f4f1/EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_BLOCKED_DECISION_2026-08-24.md",
+    "sha256": "44bf0f8e9817de225ee4affe1db6707b61be1e4794656f4a1e54c53e1512aff5"
+  },
+  "review_sha256s": [
+    "e67c1debc374ac049013d6272e24f3882e99c8a81a9b5c50f33931a7d00e1b36"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d2daec704898979e695bce5db8d4f4f1",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "05223e14226b54b8c9e108d26a77fbdea60f58fecc4343458334af34429700b0"
+}
