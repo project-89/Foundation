@@ -1,0 +1,40 @@
+{
+  "blocked_adapter_source": {
+    "blocked_decision_sha256": "c06aad6ad8829665c601c9e3fd68e0ee29afa486aa632b5d2b7f8caab80a567d",
+    "candidate_sha256": "30731d8190a2ff324ce2600473c4aa4046301311e5ca14111ffb233302e895aa",
+    "fatal_review_sha256": "e67c1debc374ac049013d6272e24f3882e99c8a81a9b5c50f33931a7d00e1b36",
+    "work_id": "lmw2-d2daec704898979e695bce5db8d4f4f1"
+  },
+  "blocked_envelope_006": {
+    "blocked_decision_sha256": "6dacc02c775db6bcf340deae83320a3ae34cf2a70900398bc8a5369a5295afd9",
+    "candidate_sha256": "9b05d4b6dea10c30f4e63c5e882e81e50b3be59eb78ab79d4e5f8f75dbb8bfd9",
+    "failure": "tracked-only git diff inventory omitted the required untracked scar; rollback left no envelope-006 or scar authority",
+    "fatal_review_sha256": "4f2013f10293af2aed30ae0fc327700c69d5223bc71e612c16fe500efcfe1840",
+    "work_id": "lmw2-af9efdc4bf952e9948cf1195df07fc06"
+  },
+  "candidate_sha256": null,
+  "corrected_adapter_source": {
+    "decision_sha256": "8399763b77dbd51cbf3cc1e690b2fdbadb80a41c0b4d621ff78e085cccf78aff",
+    "work_id": "lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+    "work_spec_sha256": "1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3"
+  },
+  "credit": false,
+  "exact_command_boundary_spent": true,
+  "failed_work_id": "lmw2-47af8be615f504d184a8f979d322c15b",
+  "failed_work_spec_sha256": "53d9c83f0c16d05337074da1eef4c3da765fff7e8bbcb128fb5d98063ed4b309",
+  "failure": "scientific 005 exact readiness command bypassed the policy-bound foundationctl activation recovery; its sole boundary is spent and archived",
+  "handoff": {
+    "path": "program/events/20260824T063313Z-LM-CORE-RIG-handoff-6c8c0c69f9af.json",
+    "sha256": "556572a1ab9e2309f2cf91209bb5f5b689266c389742f55f250e6a9380beb741"
+  },
+  "lease_created": false,
+  "output_created": false,
+  "retry_authorized": false,
+  "run_receipt_sha256": null,
+  "schema": "ep-v4-scientific-005-readiness-failure-scar-v1",
+  "scientific_rng_instantiated": false,
+  "stderr": {
+    "bytes": 217,
+    "sha256": "4550e1fa0212b8770cb03c66dfda24512ac7c7dcb6495e68ccc7e209d4c3422a"
+  }
+}
