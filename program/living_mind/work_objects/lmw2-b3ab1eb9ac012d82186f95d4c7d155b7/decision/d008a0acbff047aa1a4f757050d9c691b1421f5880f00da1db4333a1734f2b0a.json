@@ -1,0 +1,73 @@
+{
+  "causal_inputs": [
+    "1333dcf8a44f688e7501a080a56c7225054fd61ed85e707dd94cfaa40739e030",
+    "20815709411d4bd8401b2658a0dd28b0d0807baa0a41602655d52cc7e432e6f3",
+    "af619c3b4a1aca37099fe5284ec507cd3cac68ec76479d8d241c2ae63ec85bf4"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-delay-covariance-v4-scientific-execution-v2",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7"
+        ]
+      },
+      "statement": "Deny the sole rung-0 scientific-execution claim. The source-successor Decision lacks the exact frozen authorization-source claim and four-path scope, and transcript exposure permanently burned the scientific-007 bearer credential. Grant no execution, science, seed use, retry, recovery, lease, output, RNG, RunReceipt, result, empirical, integration, architecture, safety, Nursery, device, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "2c838b9fef9c64c5c12a69f48cbf825c0a997cb660748e892b23737e3e1e87f3",
+    "role": "decision_maker",
+    "session_id": "20260824T092000Z-fresh-lm-core-evidence-adjudicator-af619c3b"
+  },
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_007",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-ep-v4-scientific-007-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260824T084246Z-codex-retention-sensitivity-v12-author-16244d31",
+      "20260824T084827Z-codex-retention-builder-v1-4-b5a2943e",
+      "20260824T090310Z-fresh-ep-v4-scientific-007-software-referee-af619c3b"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7"
+    ]
+  },
+  "object_sha256": "d008a0acbff047aa1a4f757050d9c691b1421f5880f00da1db4333a1734f2b0a",
+  "object_type": "decision",
+  "prepublication_commit": "56eff9fa2b3a57896b9b5e9432513fcfb6dbf944",
+  "prepublication_tree": "ca92043ea4a6920ac86f949a20629d1c6f1c024c",
+  "report": {
+    "bytes": 2671,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7/EP_V4_SCIENTIFIC_007_BLOCKED_DECISION_2026-08-24.md",
+    "sha256": "2c838b9fef9c64c5c12a69f48cbf825c0a997cb660748e892b23737e3e1e87f3"
+  },
+  "review_sha256s": [
+    "20815709411d4bd8401b2658a0dd28b0d0807baa0a41602655d52cc7e432e6f3"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-b3ab1eb9ac012d82186f95d4c7d155b7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1333dcf8a44f688e7501a080a56c7225054fd61ed85e707dd94cfaa40739e030"
+}
