@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-24T09:26:28.357888Z",
+  "branch": "codex/run-692b6ca8-20260824t092331z-4546dc7a",
+  "commit": "9c8fdc778d039ccafb4771facdf952e59789535e",
+  "content_sha256": "98a68bb55556d22525df323b877761f82e00344841c6bc0fb708e0831fc37e0d",
+  "id": "20260824T092628Z-LM-CORE-RIG-handoff-98a68bb55556",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260824T092333Z-codex-retention-builder-v1-4-814b0e2f",
+    "status": "failed",
+    "summary": "researchctl run 20260824T092331Z-692b6ca8-attest-ep-v4-exact-autho-4546dc7a: failed",
+    "validation": [
+      "command=ATTEST_EP_V4_EXACT_AUTHORIZATION_SOURCE_FOUR_PATHS"
+    ]
+  },
+  "schema_version": 1
+}
