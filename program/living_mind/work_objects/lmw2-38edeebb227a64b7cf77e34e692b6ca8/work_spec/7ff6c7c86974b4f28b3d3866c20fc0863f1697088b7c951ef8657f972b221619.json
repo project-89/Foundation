@@ -1,0 +1,137 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "bff476e64c8889435ce38a4fa8f84e0d089d24a2b8ae71a726d5e4b30b807905",
+    "role": "author",
+    "session_id": "20260824T101500Z-codex-retention-sensitivity-v12-author-epv4-g1"
+  },
+  "authorizing_decision_sha256": "82883e181c2de1ca36a8bab26eaa610ac55070b917de4f100c7451d31b4d7053",
+  "claim_ceiling": [
+    {
+      "claim_id": "two-slot-ep-v4-noncircular-authorization-source-successor-only",
+      "max_rung": 0,
+      "statement": "Attest the exact current four-path EP V4 authorization source surface after the policy-bound router correction, reusing the sealed focused receipt without rerunning either mock test. The exact claim ID and four-path write scope restore the source-successor authority contract required by the frozen runner. Scientific 007 Work lmw2-b3ab1eb9ac012d82186f95d4c7d155b7, Candidate af619c3b4a1aca37099fe5284ec507cd3cac68ec76479d8d241c2ae63ec85bf4, FATAL Review 20815709411d4bd8401b2658a0dd28b0d0807baa0a41602655d52cc7e432e6f3, and blocked Decision d008a0acbff047aa1a4f757050d9c691b1421f5880f00da1db4333a1734f2b0a remain immutable, credit-false, nonce-burned, and retry-forbidden. Failed source-attestation 003 Work lmw2-38edeebb227a64b7cf77e34e692b6ca8, Candidate 31604562b4c77e510682efb161811a5d0af2feef0e2e5bdb8d565bb6531bffd2, FATAL Review 69096c223ac9312cb00d7de5b05f42a018340edcae1c20f6b64d358334973bab, and corrected Decision 82883e181c2de1ca36a8bab26eaa610ac55070b917de4f100c7451d31b4d7053 remain immutable and retry-forbidden; its sole false-empty-denial assertion is corrected here to exact single deny-effect validation. All prior EP scars remain byte-bound. This grants no envelope, execution readiness, nonce reveal, seed, lease, output, RNG, RunReceipt, result, scientific claim, architecture, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "two-slot-ep-v4-exact-auth-source-attestation-004",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "8399763b77dbd51cbf3cc1e690b2fdbadb80a41c0b4d621ff78e085cccf78aff",
+      "work_id": "lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+      "work_spec_sha256": "1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_NONCIRCULAR_AUTH_SOURCE_ATTESTATION_003",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import base64,sys,zlib;exec(compile(zlib.decompress(base64.b85decode(''.join(sys.argv[1:]))),'ep_v4_source_attestation.py','exec'))",
+        "c-qZb*=`$2mVMV(<XcJ@ii&-)!G{{#-PORfZOByv3=DyY<%X1PiqvE#ExQc=`<zHplw8nEyItzW00NoHCE_mUoO^GwyS~}<V-tpPb`^%JRTpP}8#e3NO&F(thHbp*H;IPf=<Q;Ea{d<I&wpO5!gb7{iO=>=&WEcYv^kC^^DFw4yGt6z<CEv-i?{Q1n~zV9`pxaIcz@i|ryJ_KYg&)P+3I?kHa(q<x0~g#+KkIgtMD1;K8C&v>qN_s>g@d0PcQ%aYJQ#DSz|eqv!->7`@{n?L8e@^W0pl0wO4^yP9enLf(c$~p*815L_8L))~RrnjTi07toZ>;(&qYlv!364h9$-tp<qf<+?z~J1?8Md%zEN6I_Z-4jHTkd(B2v@tx_yF?ULc%B^`owN~j+-g+5W*j@@Rx4BPQ)(|5mx`rmv=S9BfbHH|e~id7qprYs~6-UXH%&zfsX%2NzhD4wG5i6W<*IU?v4H_itw@Ta-V-qH`+I06F0^ojqL{dT>keiuAxl(jG{tEgDfNg`mDYr&NX*&2NEm?cuDq%A2~@}zA*pbg;`6(T9_aI!tQc)p2$qcjeSFD<Zo*@x@1Rrj%5UoNk^bw0b@^dFY{TVVCAI3<x3iL6|a(YRcEDIozigb(jT**!AcP&(sQNiI2ILnKiYMMaCKjCBO)0esd<rejXlNP$2x#iA!7rLqn_%3T_s0VIhG0|bPnl0B~|%|<v5pGg&BQY(o_XKs@LXn2V+mSmzWq_RyGA$uzCQds9Mhmp?6d&vq1RH>wBZ7DuFtx~YkWpAW6DaN23NvW;3mOF>Fii#XGOUfO*vyLgB@WGggIcA;;Q<|t0LR<t-BDokPQ;ti3pNr%RW#_U|g22fq^sc9m9o?Q$P_pD=qqG{AKtQgej{)4*3B2PjI;4(A7j+8RF^Ls|<gf?E$9!;22A(A6<QejwNE)rQjZtJLBTpv7?;u?$ltKYeEJuJ$HAQgmGw~;M4M*Joik~^@At=x@i&$&Wx5$(@8PB398BRvW0%*-5v`+9+DqNjTDd8xTa&S&?3BA&QZ?;7vsU=WAdbE|r5EDEK$|-AWLzGD)JUJO9g)xv^Bh2?Z7iECHL?064h@Ifh6tA<w&RpwgA97BD36Ra8R58wx)eJ%pkF-fv2+g!A*+8tECd+KjUZoO(Vpe((i5<M7f`y`$0+5!5bb$y4ku9f6Fr-S<vXGrc#KC102muN>U6c=5nD~U=-E%G!5CC$g0+0gzU>;P^!YN9c*_34p$vA?bDC@J!Rh~rvjVL)Ci@NtNrMiF;#b;aqD??;iL{`8;U25nMyG&9b!wJqNM9nC{v*XMa|AgM{IVYGySz#z29I~FB0=<OMC^<O`2jh@L8$+nrGz?dC)}m@V5Jjfki)B`lkP8#3Fvd+{3Q~yl%91kjXR-&0K`x*jw8LQuv6g$`QjUz&6S{WbTxJZ81aJ+~W&^UPiiNkDWuJ`a&_pmzJI7#i4m?K)I>f_DRgjc$UkL<cL`X<|l-z3{L`f)sfuX7(3|S#)wYFHvAs=A0z>3Jft?|?PAIKYIJrhBzgbhYT3-()*3OXU8Nx?njoJtzq3Hq48OYp)&5+oSGIcJ=>PR1ZO9!1c?UP3lYkTHXQ$fyeUa;YdvB~iMnDk^x&u#8tYg#ZJ>P&7dvx}S@HvOtjn0`8TwIL?JVp?CM3lYpDjrV2Rj(VW2<Dv=xRI1f6rP~a562HQ}~qs!Xp7!3pu>CWOoF+jU%Z9<QPLgKVXB6UCuBg~X4Z?UmMSPbXb59||)sy>IL3L2d!^lr~NXg;d65Hch$!SM+2VOt#`0ZIgh;;tApJirV9$wZ^jRyiq^w-SnRa7{z>NNN=R#6YDGK|W_gVZsXNqfw}JJ}9kfdxGi@@=3sSQWeQrc|zCj>zr^-5|Wezr~pKn;9xU?9fIK?qt><W_Z%Lp!eN+InrCDUJrmRSf+9U81@r?tB!Q|afwqVeV0mrRqDPa5;t&Htv?i&o-I+iML|HKrtwQ_t`H(_iTg=CL;GWWEow`*wb>L@oQ@h>ifwLiXxV0-?S~8}VX*-OY{CQbIx7zNWr0!<CFUUcM9472>bYKWBV(U|40?wk*OlYt&oc6{k52eo@;$n@5>RF#O)hs-%h4rR`c_vBZD4?4X&~By_ij0WG_}Vf>BoLzo(1ytjlCG&h!MrYYJW7!e>VJZHBM5$9I9xFn#TE4pa8fX+XfD72v}MIBZv-aP#1iBPLmMbbf>W@yCl8p;>>ssHFMA5PTVq~+Jb(&Rg|ef8at6jE#n7`LhyZLP46soHg9^1k!)gcZ@lj{+62(TKl%)3SQQ7oOPpjF`{YEp4+)cM`>SX=wsOiJ);`kiau1@CFkY)Ug*$Xpx7zV<af4rjgF>X4U{XBi0EEdOi%bd)P>#D!M<9@r{PJ1TLyOFN3^0WQQKOaA~FV@FnGo1hZGE?mS;YIdrS)8AJPnJH4<^F;1ZLr^-zxnH%UtTR=y<PsNTE2brAAfoAU(0`g^Xu!E%kwwC{_^U4`P0jv-q!DTZ+<<0@oM?**B38dy?giOe7=D>)3#x?OZM}FQ+FKyol~vGC?pxx`9fj-kf@|g@eqit%qS{CX+~&ZQEU=NpDWPZV6a5fAJC_G(H`~vqV6?cZ9*Qt-DjjvBeuD-qVM0gH}yET7fm-bzw}#bP#>oY^r;&W!A$MNV!;ll>$?sdFE`r}httKoHI5!EJB%53)T>|G$-DL$kUDF3Z-d%rZ4qdMfMjhs>Ptd<&phIf;oSn=sHK>T(SU0t0i6LEF09p<ic!o^Y+?cCzuk`d{+sQTau2qPUPiQTU^HY28$j}<u~}I(HK>2&5_%dRBQv-qgMS#gi5xez4Z(G6*XM_E1t|ZYPH-",
+        "oW=Q_V{b2r><hOPo~${P}Rv!apOU3PItw;t(o2iaxKbT_52t%@n3nP^6hbttvWx#R<CAzB|)Nvf~VU_*N}{9us&)h+kqK^h(jQe17)2cUb3(eS^-sIuqvW=)5iQcoHDsqZ@AV_oR|mo}|JcfIU#)%@{xb6Ve!olbAaPVe84oqklO_vPdC@IvqOqnHZOwBl6OXkFi#wL^l;;KY}9a;d(L1^k=$Kct3#FAwbncD(JO(f{;~zE<CAA+HNphhM_sX1t<i*sQ4Ox9iJO);t!fW(xGY`DMCy+asvMHr4mls5dY7Kx$SYeHf<o=u=2zQ~J$sv~Iq6Z+g0We7E3~+=3IQ)%9kI`)oQn_F+Aw9^PRspa&JcK}aB!ux<6ZiQ9fnd1w2*y_k}kNTH{`sc@;MQ74)|W3jPWZ<>QYv)xk(yA6bOwgZlO8vD=n3(%o@w4zYYLw0Yr<E%M<{bzh^*XO&i*E@&p3g2{n)Ad~nt6B2^%5bDlSIBD`VLdhqg+{FUdfN}v@)@H=wE!VZ;U+|+cKqDza6WIpUL2Jlr2fCU^M9QB<xzd?5#I5R{N;PdUvC<=Nd5r0)w?KP(oO&_4ma!<{`T^h_6~ZKmj}EqFKNARBESJY%~Mos$8_;9t1s^=UDN*2sl93nBDC*K_xuTCeP2JB(J&^P5>^8N***RDwu3<xRR=iS$zBsyaA<pZ)$B#|0s1TW4^+I<bRetmI~tlA%~iN9+f`F#uGy;|P&W2Ni!hAy8}y1a!R!zGUh_LFl*PIpt()4Iu4_wLce)L$565-ilcp<3cDF_(u+;H-Rxkf)yPi_{lFG@H;q`nSt_k>A0#Fk>m$be_{|_rcgMF4q?EV}qTn&r&k8M~U-|YpS*lqLh(!9Wk>H2GIeP>2JIq!0{BwbPZu!GCTE-ay9>pW#MjjQ(Jjs&&OpG-n0%BMvRXWp}mdFU_iuN=;PpwC!04;A76*BmljZEn|#``-@dJDYZTb^N})1ea>Zwz<XE_jVl5+JD1#7vByu(@u3**&Td4(A1IPuH64UTLAd&fP>T1n+;fiBCuY3<n_dF?FE*NZF_Wsq>jgv^5yOI&2aqX?zv~}+n?UO!`(Ypw9o!jNizevAmAA}NYnSeE*=>C$47wKp0#%+TFu(&H#cmBs(G+uUsRU6Is=v4UHCeKvW!clby(DiU^WoA7RF6KERM1E3?`mn2K*nsJHi+"
+      ],
+      "command_id": "ATTEST_EP_V4_EXACT_AUTHORIZATION_SOURCE_FOUR_PATHS_G1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 1,
+  "object_sha256": "7ff6c7c86974b4f28b3d3866c20fc0863f1697088b7c951ef8657f972b221619",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "14c544096da1fa929dc73a0311101e15c668219b257a2fe28bfa3bde7007b4ad",
+  "prepublication_commit": "b75ee4e3c8d63a28f4b1bf4f4a32ef8b0a6aae7b",
+  "prepublication_tree": "325f4b906147aaa77644d549a3b42e4e12fb5581",
+  "question": {
+    "protocol_evidence_id": "EP_V4_EXACT_AUTH_SOURCE_FOUR_PATH_STATIC_ATTESTATION_REUSED_ROUTER_RECEIPT_FAILED003_SCAR",
+    "question_key": "SOURCE:TWO_SLOT_EP_V4:EXACT_NONCIRCULAR_AUTH_CLAIM:STATIC_ATTESTATION:004:FAILED_003_SCAR",
+    "statement": "Can the already-qualified policy-bound router correction be bound under the frozen exact authorization-source claim and complete four-path scope by static byte attestation and sealed-receipt reuse, while validating scientific 007's exact deny effect and preserving failed attestation 003 without retry or science?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure/receipt.json",
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure/scar.json",
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure/state.json",
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_005_readiness_failure/scar.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e2c4e2d48f3b68df9fface0dece0982f/PROMOTE_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_SUCCESSOR.operational.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "foundationctl",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_objects/lmw2-38edeebb227a64b7cf77e34e692b6ca8/candidate/31604562b4c77e510682efb161811a5d0af2feef0e2e5bdb8d565bb6531bffd2.json",
+      "program/living_mind/work_objects/lmw2-38edeebb227a64b7cf77e34e692b6ca8/decision/82883e181c2de1ca36a8bab26eaa610ac55070b917de4f100c7451d31b4d7053.json",
+      "program/living_mind/work_objects/lmw2-38edeebb227a64b7cf77e34e692b6ca8/review/69096c223ac9312cb00d7de5b05f42a018340edcae1c20f6b64d358334973bab.json",
+      "program/living_mind/work_objects/lmw2-38edeebb227a64b7cf77e34e692b6ca8/work_spec/14c544096da1fa929dc73a0311101e15c668219b257a2fe28bfa3bde7007b4ad.json",
+      "program/living_mind/work_objects/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7/candidate/af619c3b4a1aca37099fe5284ec507cd3cac68ec76479d8d241c2ae63ec85bf4.json",
+      "program/living_mind/work_objects/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7/decision/d008a0acbff047aa1a4f757050d9c691b1421f5880f00da1db4333a1734f2b0a.json",
+      "program/living_mind/work_objects/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7/review/20815709411d4bd8401b2658a0dd28b0d0807baa0a41602655d52cc7e432e6f3.json",
+      "program/living_mind/work_objects/lmw2-b3ab1eb9ac012d82186f95d4c7d155b7/work_spec/1333dcf8a44f688e7501a080a56c7225054fd61ed85e707dd94cfaa40739e030.json",
+      "program/living_mind/work_objects/lmw2-e2c4e2d48f3b68df9fface0dece0982f/candidate/e9930f1838efcb77ff9b854ca738d96396cbba58e3357977188facf4b14aec48.json",
+      "program/living_mind/work_objects/lmw2-e2c4e2d48f3b68df9fface0dece0982f/decision/8399763b77dbd51cbf3cc1e690b2fdbadb80a41c0b4d621ff78e085cccf78aff.json",
+      "program/living_mind/work_objects/lmw2-e2c4e2d48f3b68df9fface0dece0982f/review/ea43fdf7b375ce059715b9bad695c78418b87301b8b5cad803ecea3142e1cfbd.json",
+      "program/living_mind/work_objects/lmw2-e2c4e2d48f3b68df9fface0dece0982f/work_spec/1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/policy.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+    ]
+  },
+  "work_id": "lmw2-38edeebb227a64b7cf77e34e692b6ca8"
+}
