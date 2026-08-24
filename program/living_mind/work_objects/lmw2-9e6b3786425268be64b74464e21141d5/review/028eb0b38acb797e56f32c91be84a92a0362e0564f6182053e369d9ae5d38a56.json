@@ -1,0 +1,96 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_VALIDATOR_SUBSTITUTION",
+      "description": "Require exact common, model, runner, validator, freeze-checker, and authorization-schema seals bound to prior qualification.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RUNTIME_OR_LAUNCHER_DRIFT",
+      "description": "Require exact runtime-lock, launcher, environment-contract, and actual-environment-identity predicates.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_OR_DECISION_LAUNDERING",
+      "description": "Require the exact envelope file and COMPLETE credit-false engineering Decision with exact dependency cardinality.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_INVENTORY_DRIFT",
+      "description": "Require exact changed-path, focused-receipt, and independent Candidate-inventory predicates.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_REFUSAL_PROMOTED_TO_EXECUTION",
+      "description": "Require the exact refusal and false lease, output, RNG, and RunReceipt predicates.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC_008_RETRY_LAUNDERING",
+      "description": "Require the blocked Decision, exposure scar, all-scars-bound, and zero-retry predicates.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PUBLISHER_FAILURE_MOVED_BEFORE_EVIDENCE",
+      "description": "Require that the single injected receipt-commit failure occurs only after the evidence commit.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECOVERY_AS_SECOND_RUN_OR_ACTOR_TRANSPLANT",
+      "description": "Require exactly one same-actor recovery and no scientific rerun.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "QUALIFICATION_RERUN_OR_HIDDEN_SCIENCE",
+      "description": "Require false qualification-rerun and false scientific-command predicates.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SECRET_OR_PROCESS_TRANSCRIPT_DISCLOSURE",
+      "description": "Require every redaction predicate and no access to private reveal material.",
+      "evidence_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_009",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T133240Z-codex-retention-builder-v1-4-1a23fa2f"
+  },
+  "object_sha256": "028eb0b38acb797e56f32c91be84a92a0362e0564f6182053e369d9ae5d38a56",
+  "object_type": "review",
+  "prepublication_commit": "2623f000cb135a37a01508d35e2d0fa0ebf68510",
+  "prepublication_tree": "7c9cbd019ca85e75f616a62f33f4721065e1da73",
+  "punches": [],
+  "report": {
+    "bytes": 8341,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e6b3786425268be64b74464e21141d5/EP_V4_SCIENTIFIC_009_SOFTWARE_REVIEW_PASS_2026-08-24.md",
+    "sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "4c1dfd89086574a25dc473b689df4ab88545dbbeb4bcff9d044ed99d1ba0f286",
+    "role": "software_reviewer",
+    "session_id": "20260824T120000Z-fresh-lm-core-software-referee-2623f000"
+  },
+  "schema_version": 2,
+  "target_sha256": "56e766e7a88c34adec374d5cf0a6c205d89377b03527e370fc79b68770ca39e6",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9e6b3786425268be64b74464e21141d5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "171d647ebfa3f249cb19e22147ec6073dad472de0a61bdae3ff1d1488d575f1b"
+}
