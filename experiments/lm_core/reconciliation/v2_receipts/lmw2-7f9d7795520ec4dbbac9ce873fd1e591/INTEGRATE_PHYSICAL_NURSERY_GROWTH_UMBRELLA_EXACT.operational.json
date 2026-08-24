@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess\nP=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();G=lambda *a:subprocess.check_output(a,text=True).strip()\nB='Foundation/Rung0_Substrate/'\nL=[('NurseryGrowthCertificate','e1997b95d7d33f44d7a2c2572b7ea2bcaea206b2c081778adbc8a55036827369',12338),('ProtectedSubspaceGrowth','b0a3c7724440b5a46e7f0686a8907855eb1a33afec191925002ea7e538977ea4',14170),('ApproximateProtectedRetention','75cd806991c917f604d1c887dc120f2ada2d4104244deaaaa557ab355facf9f3',11194),('MarginStablePhysicalSelection','ac1d8b21f71301ff3c85816020dd7223bf33cef71f5a7a7f4b5ab79cfca6d5f1',5107),('BoundedPhysicalUpdateRefinement','3424956e063b9f65af11f98e37a038665cf69b0d1efc176b74a021518fc2b4a7',5396),('EnergyAccountedLearningStep','29dd11cab54786d0fc2af9a87a4ab2a251c0c26d658adc56ecadda7660a35dd0',4512),('TransactionalGrowthSemantics','c83978d3a3914c3724d1427e79aaea0fcced61dc250f0a855434ea939c8c7eb2',9257),('PhysicalNurseryGrowthRefinement','6452ef38ad19e27c6fe2ddd3b8398c71ee1c4f59292ad783355ec57922d2eb31',71400)]\nQ={B+n+'.lean':(h,z) for n,h,z in L};F='Foundation.lean';R='generated/registry.yaml';A=Q|{F:('a0be3fbf5bfac7fed1d91b49556450ec2d8659d649ca228741b40eba7f8845fd',5395),R:('1e20161053f7dea5c6a5a44379bf0bb30394c65e0d3653fea99fe2331b426b13',161700)}\nassert not G('git','status','--porcelain') and all((len(P(p).read_bytes()),H(p))==(z,h) for p,(h,z) in A.items())\nb=P(F).read_bytes();old=b'import Foundation.Rung0_Substrate.CertifiedCoherenceGrowth\\nimport Foundation.Rung1_EM_2D.Critical\\n';new=b'import Foundation.Rung0_Substrate.CertifiedCoherenceGrowth\\nimport Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement\\nimport Foundation.Rung1_EM_2D.Critical\\n'\nassert b.count(old)==1 and b'PhysicalNurseryGrowthRefinement\\n' not in b;o=b.replace(old,new);assert (len(o),hashlib.sha256(o).hexdigest())==(5461,'90a11913c9a5ac5b9e3fd4165bf0afe8584ddecfaca63ead3e45f35681692a11')\nt=P(F+'.physical-nursery.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(o);f.flush();os.fsync(f.fileno());f.close();os.replace(t,P(F))\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink() and G('git','-C',str(M),'rev-parse','HEAD')=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E)\nassert (len(P(F).read_bytes()),H(F))==(5461,'90a11913c9a5ac5b9e3fd4165bf0afe8584ddecfaca63ead3e45f35681692a11') and (len(P(R).read_bytes()),H(R))==(165132,'e52e6b7c797cc100b9e004b419092ffce62db01b3f9e99e5999dca6abfa563eb') and all((len(P(p).read_bytes()),H(p))==(z,h) for p,(h,z) in Q.items())\ns=P(R).read_text();assert s.count('node_count: 411\\n')==1;p='Foundation.Rung0.PhysicalNursery.';D=[p+x for x in 'coherenceIntervalCertificate_certifiedStep energyChange_le_accumulatedLedger finiteTrace_shadowing_le observedTargetError_le_regularizedFactor_add physicalCandidatePair_eq_ideal_of_scoreError'.split()]+['Foundation.Rung0.PhysicalNurseryGrowthRefinement.physicalNurseryCertificateGate','Foundation.Rung0.ProtectedSubspaceGrowth.physicalCapital_mono_of_rankBridge','Foundation.Rung0.TransactionalGrowthSemantics.settleAbort_unavailable_kind'];assert len(D)==len(set(D))==8\nfor d in D:\n q='  - decl: '+d+'\\n';assert s.count(q)==1;i=s.index(q);j=s.find('  - decl:',i+len(q));z=s[i:j if j>=0 else len(s)];assert all(z.count(x)==1 for x in ['    rung: 0\\n','    kind: proven\\n','    sorry: false\\n'])\ng=' '+G('git','status','--porcelain=v1','--untracked-files=all');assert {x[3:] for x in g.splitlines()}=={F,R};print('PHYSICAL_NURSERY_GROWTH_UMBRELLA_OK: one final Rung-0 import; 8 exact sources unchanged; full Foundation build; GenViews 403->411; exactly 8 bounded Rung-0 proven sorry-free nodes')\n"
+  ],
+  "authority_commit": "59e23db5347ad6623c13db810b20d76e496a4c9f",
+  "authority_tree": "e9515bc3414fea2b0110049213b7db4567c0d437",
+  "command_id": "INTEGRATE_PHYSICAL_NURSERY_GROWTH_UMBRELLA_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "99ab0809515116e897cd0d735212d222f0203e9b49d3e462a2d2fc496df51876",
+    "role": "producer",
+    "session_id": "20260820T182512Z-codex-retention-builder-v1-4-4e3ba67f"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 46074,
+    "sha256": "820ea672d6740314f17f04c3fa6983a7d0ae9524b488768356df12f3406bd2ea"
+  },
+  "work_id": "lmw2-7f9d7795520ec4dbbac9ce873fd1e591",
+  "work_spec_sha256": "e4f0f4a659d2a5f2ec6486475caa81ebc2e1fe6548c48d47e7090612399fde60"
+}

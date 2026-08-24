@@ -1,0 +1,114 @@
+{
+  "candidate_commit": "073f523ae9a9eaffd1e18839b91fd0829bb32780",
+  "candidate_tree": "6a12870618c8a78e4ddf43c77b6495cbf36407c6",
+  "changed_paths": [
+    "experiments/lm_core/critical_memory_bkt/execution_authorization.schema.json",
+    "experiments/lm_core/critical_memory_bkt/implementation_contract.json",
+    "experiments/lm_core/critical_memory_bkt/joint_analysis.py",
+    "experiments/lm_core/critical_memory_bkt/joint_runner.py",
+    "experiments/lm_core/critical_memory_bkt/validate_result.py",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-88a882fbd7f454d76d04ebf8d52ad67d/PROMOTE_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_EXACT.operational.json",
+    "experiments/lm_core/tests/test_joint_critical_memory_bkt_runner.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "10a02034d94b98679b37cbbf3c27a6c1d4d58f66",
+    "candidate_parent_tree": "ac1ece59c72d566ae500824faedb62875eb020b9",
+    "is_clean": true,
+    "main_commit": "10a02034d94b98679b37cbbf3c27a6c1d4d58f66",
+    "main_tree": "ac1ece59c72d566ae500824faedb62875eb020b9",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 5256,
+      "change": "added",
+      "git_blob": "7e8475a2ce8a0b3861ca63705411f2d5f30f98a8",
+      "mode": "100644",
+      "path": "experiments/lm_core/critical_memory_bkt/execution_authorization.schema.json",
+      "sha256": "529c53278944e33bab5a5f3246b3ee6cdfeb4eeaf0cb85d96303bd08664c3163"
+    },
+    {
+      "bytes": 15785,
+      "change": "added",
+      "git_blob": "df3c30f84b49d4fc0cc89627c2bb223283146c28",
+      "mode": "100644",
+      "path": "experiments/lm_core/critical_memory_bkt/implementation_contract.json",
+      "sha256": "5dadd64f58ec1352fdb3aea7449d72ddf85c36cd359476b6e69ae42da18df8a4"
+    },
+    {
+      "bytes": 62507,
+      "change": "added",
+      "git_blob": "3d1192ec4a09a3be40bbd77302ce5fc01850d46c",
+      "mode": "100644",
+      "path": "experiments/lm_core/critical_memory_bkt/joint_analysis.py",
+      "sha256": "ce2e9bee7cda7857adaba53b36009ad6db3a54fc7241c0d22396762d0fcc1527"
+    },
+    {
+      "bytes": 151644,
+      "change": "added",
+      "git_blob": "d6a65a12d47719f578feb14c453d7edf66c2276c",
+      "mode": "100644",
+      "path": "experiments/lm_core/critical_memory_bkt/joint_runner.py",
+      "sha256": "c4e329f608e17222d8d0dafd9d2e455b42c41dbd0a190188f3abf2dcda42006f"
+    },
+    {
+      "bytes": 41546,
+      "change": "added",
+      "git_blob": "ad4ff692be099411af03a48c2f9ca0d571a207e8",
+      "mode": "100644",
+      "path": "experiments/lm_core/critical_memory_bkt/validate_result.py",
+      "sha256": "e4fa28d106dfeb21ac4fbf97684a4e1de94c5a8e6efa2e1905e13fb541a1416c"
+    },
+    {
+      "bytes": 7033,
+      "change": "added",
+      "git_blob": "129ccb5f15c5001048c3dd63d155496a4c61ed78",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-88a882fbd7f454d76d04ebf8d52ad67d/PROMOTE_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_EXACT.operational.json",
+      "sha256": "3de44e00946725950764706df50d7e2559502d7fb37216270d953e85b2c51ee1"
+    },
+    {
+      "bytes": 63412,
+      "change": "added",
+      "git_blob": "c562f1752db5f20e4e3342c9db12c4af7ff63a70",
+      "mode": "100644",
+      "path": "experiments/lm_core/tests/test_joint_critical_memory_bkt_runner.py",
+      "sha256": "c58145490d0a502c3a525ff058f01965fa8a3ffd8dc1bcd5aac6518632ad0e6d"
+    }
+  ],
+  "display_id": "LMEXP_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "d35c1b2a75eebf9a2460e92f18977176e37371c7909c200787f387c0c592d5c9",
+      "command_id": "PROMOTE_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_EXACT",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 7033,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-88a882fbd7f454d76d04ebf8d52ad67d/PROMOTE_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_EXACT.operational.json",
+      "receipt_sha256": "3de44e00946725950764706df50d7e2559502d7fb37216270d953e85b2c51ee1",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1177,
+      "stdout_sha256": "f859a0ed51cd631a05b7717e42699605ad422fdfeabb38019477448fd9692a67"
+    }
+  ],
+  "object_sha256": "781c607c82d0c827be23acf1397d54e26576d54e7afb1a74245e67537d342b8b",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "1ec3c5e74f550e706aca79d4c0959c1cd8d8624395d14668acb5387284086c3d"
+  ],
+  "prepublication_commit": "073f523ae9a9eaffd1e18839b91fd0829bb32780",
+  "prepublication_tree": "6a12870618c8a78e4ddf43c77b6495cbf36407c6",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "5d441c8a83a6f329ae1e81234bfea2f180ea77d6b32391e11857d282c6416070",
+    "role": "producer",
+    "session_id": "20260821T150110Z-codex-retention-builder-v1-4-d76a90e6"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-88a882fbd7f454d76d04ebf8d52ad67d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1ec3c5e74f550e706aca79d4c0959c1cd8d8624395d14668acb5387284086c3d"
+}

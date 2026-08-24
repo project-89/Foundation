@@ -1,0 +1,119 @@
+{
+  "causal_inputs": [
+    "78a421afe2af04fb70ac9704130b49289a69102e0448123df630fb81adeff2a7",
+    "857fb5bc82d409f560a64843d4e6dd19a7df8c900db54d577fd77c3b69499070",
+    "fe52995ec567efaf387f726ef8407a6097d686ca102a81802fd5f8bb0b42e655"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-frontier-formal-bundle-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+          "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/CHECK_PROTECTED_INNOVATION_EXACT.operational.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4ba963ade4e3e4735c14da46f163dada",
+          "experiments/lm_core/research_manifests/lmw2-4ba963ade4e3e4735c14da46f163dada.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/decision/09e57f178da50a449a54ccff5d650b7bffae35ccbd7276c4b6983f19c08b8efd.json",
+          "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/work_spec/001b3b5eaa8f853f926eee990d1a165e7ed2a12b70d2bac0505d58abf1d35d86.json",
+          "program/living_mind/work_objects/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/candidate/77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e.json",
+          "program/living_mind/work_objects/lmw2-52ceea446cd363366ad4be9de7c1b047/decision/6c8d93d13443a146f217c71458046f0937a4ca35e1772410da4102f3bb44d4a0.json",
+          "program/living_mind/work_objects/lmw2-52ceea446cd363366ad4be9de7c1b047/work_spec/28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626.json",
+          "program/living_mind/work_objects/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/decision/e3790c1e7d5d2e14cdcdbd1f97586dfb42d590eb7177dfcbb5bbaba102600d26.json",
+          "program/living_mind/work_objects/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/work_spec/e9c4e3fcdfa33d96a45a98a417c26cb5ae76cddf3ae986b55ddb924e26328fd4.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_nursery_frontier_bundle_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4ba963ade4e3e4735c14da46f163dada"
+        ]
+      },
+      "statement": "At exact ProtectedInnovationUpdate SHA-256 2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b (7862 bytes), exact SequentialAddressedLearning SHA-256 558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71 (13478 bytes), and the pinned Lean toolchain, both Rung-0 modules elaborate together under the verified copy-on-write cache. Qualification is finite deterministic linear algebra over supplied cues, targets, schedules, gains, orthogonality, and explicit nonzero innovation: protected readout preservation, one-way outside-span nontriviality, zero-innovation/no-op controls, orthogonal commutation with same-cue counterexample, finite target recovery, and protected correction with unbounded near-zero inverse-energy gain. Failed Candidate 77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e and receipt f9e49076d7e33b8d914f902e7e5440ecc65cb74fb3d4ce4dae9702e618829bab remain credit=false and provide no Lean evidence. No Foundation import or registry visibility, cue discovery, causal credit, empirical continual learning, noisy/changing-data convergence, bounded gain, nonlinear representation learning, replay, consolidation, runtime refinement, Nursery capability, or architecture-rung credit is granted."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "a1b0b7265a0558920b0df23ad619827fcf6bce903c663a7c7a0618a38abb80b4",
+    "role": "decision_maker",
+    "session_id": "20260820T005705Z-fresh-lm-core-evidence-adjudicator-6c5bf850"
+  },
+  "display_id": "LMFORMAL_NURSERY_FRONTIER_BUNDLE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T004600Z-codex-retention-sensitivity-v12-author-9bfe54d9",
+      "20260820T005014Z-codex-retention-builder-v1-4-1db36935",
+      "20260820T005309Z-fresh-lm-core-software-referee-9543ea24"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "455f2ebc9dd9865c93422143bd9f77c3ccd981af",
+  "integration_tree": "ad5361cd0816c6d5beb5b474f2c1d6e986e3c33e",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+      "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/CHECK_PROTECTED_INNOVATION_EXACT.operational.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4ba963ade4e3e4735c14da46f163dada",
+      "experiments/lm_core/research_manifests/lmw2-4ba963ade4e3e4735c14da46f163dada.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/decision/09e57f178da50a449a54ccff5d650b7bffae35ccbd7276c4b6983f19c08b8efd.json",
+      "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/work_spec/001b3b5eaa8f853f926eee990d1a165e7ed2a12b70d2bac0505d58abf1d35d86.json",
+      "program/living_mind/work_objects/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/candidate/77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e.json",
+      "program/living_mind/work_objects/lmw2-52ceea446cd363366ad4be9de7c1b047/decision/6c8d93d13443a146f217c71458046f0937a4ca35e1772410da4102f3bb44d4a0.json",
+      "program/living_mind/work_objects/lmw2-52ceea446cd363366ad4be9de7c1b047/work_spec/28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626.json",
+      "program/living_mind/work_objects/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/decision/e3790c1e7d5d2e14cdcdbd1f97586dfb42d590eb7177dfcbb5bbaba102600d26.json",
+      "program/living_mind/work_objects/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/work_spec/e9c4e3fcdfa33d96a45a98a417c26cb5ae76cddf3ae986b55ddb924e26328fd4.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_nursery_frontier_bundle_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4ba963ade4e3e4735c14da46f163dada"
+    ]
+  },
+  "object_sha256": "70988e6e2637ed83d0d29c8bb035212c7cd0c965efb7452c304c27617f7148bd",
+  "object_type": "decision",
+  "prepublication_commit": "28b8e362692c982169c6f409164ec349247c87f3",
+  "prepublication_tree": "6130da713f6cdfff3cd7e838d1fa4ee6bc691834",
+  "report": {
+    "bytes": 1814,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4ba963ade4e3e4735c14da46f163dada/NURSERY_FRONTIER_BUNDLE_DECISION_2026-08-20.md",
+    "sha256": "a1b0b7265a0558920b0df23ad619827fcf6bce903c663a7c7a0618a38abb80b4"
+  },
+  "review_sha256s": [
+    "78a421afe2af04fb70ac9704130b49289a69102e0448123df630fb81adeff2a7"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-4ba963ade4e3e4735c14da46f163dada",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "857fb5bc82d409f560a64843d4e6dd19a7df8c900db54d577fd77c3b69499070"
+}

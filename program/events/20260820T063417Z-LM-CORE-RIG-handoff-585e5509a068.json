@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T06:34:17.300702Z",
+  "branch": "codex/r28-five-module-umbrella-review-20260820",
+  "commit": "84f9b756ca0bce66aacb2e76dec4a95694efe762",
+  "content_sha256": "585e5509a068f07df4f4e2ca5e6710b7431f61d9f5e532caa8481cfa63655924",
+  "id": "20260820T063417Z-LM-CORE-RIG-handoff-585e5509a068",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate the PASS Review; reviewer must not decide."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T063008Z-fresh-lm-core-software-referee-edc3e1ad",
+    "status": "complete",
+    "summary": "PASS: independently audited R28 five-module umbrella Candidate fac52544 and closed producer lineage 50950e72. Exact five imports occur once in dependency order; all other Foundation.lean lines unchanged. Registry parses 380 to 394 with exactly fourteen expected new declarations, no removed or changed existing blocks, and every addition unique/Rung0/proven/sorry false. All five source seals and formal Decision 6b56689e recompute. Sealed transcript records all modules and Foundation built, successful 8594-job completion, GenViews 394 nodes/allowlist/no-sorry/rung-clean, exit 0 and empty stderr. Candidate commit changes exactly Foundation.lean, registry, and work-local receipt. R28 stays evidence-only and no threshold/replacement law is selected. Published Review d6bdde11a79a16fd4709fcdf1130155769d34df5a6c8fd743d56a5799d20e138. No Lean/CI rerun or source mutation.",
+    "validation": [
+      "lm-work-object-check PASS after Review publication; stage decision_pending, next_role decision_maker."
+    ]
+  },
+  "schema_version": 1
+}

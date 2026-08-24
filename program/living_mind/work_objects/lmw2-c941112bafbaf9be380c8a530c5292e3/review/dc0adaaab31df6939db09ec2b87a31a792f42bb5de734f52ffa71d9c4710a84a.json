@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_SCOPE_OR_LINEAGE_SUBSTITUTION",
+      "description": "Bind exact WorkSpec and Candidate digests, clean direct parent, linear publication/closure topology, exact two-path inventory, modes, blobs, bytes, and hashes.",
+      "evidence_sha256": "ed128c76fb1bc1efed07664bb4d41fd0623cad07bda3af9054de2afc51230d36",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_FILE_OR_SELF_SEAL_SUBSTITUTION",
+      "description": "Recompute the 6,662-byte envelope raw hash, Git blob and mode, and embedded JCS self-seal; bind the exact static envelope path.",
+      "evidence_sha256": "ed128c76fb1bc1efed07664bb4d41fd0623cad07bda3af9054de2afc51230d36",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RUNNER_BINDING_CUSTODY_OR_DEPENDENCY_SUBSTITUTION",
+      "description": "Bind the exact runner source hash, source-custody successor tuple, and three ordered Work/WorkSpec/Decision dependencies; recompute their complete objects and ancestry.",
+      "evidence_sha256": "ed128c76fb1bc1efed07664bb4d41fd0623cad07bda3af9054de2afc51230d36",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NON_TARGET_ENVELOPE_FIELD_DRIFT",
+      "description": "Diff prior and successor envelopes and require identity after removing only runner binding, source-custody tuple, and self-seal; preserve all claim, nonce, seed, launcher, runtime, and binding fields.",
+      "evidence_sha256": "ed128c76fb1bc1efed07664bb4d41fd0623cad07bda3af9054de2afc51230d36",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_STREAM_OR_CUSTODY_SUBSTITUTION",
+      "description": "Bind focused and retained receipt digests, argv, environment, exit, complete streams, clean lifecycle, closed producer handoff, absent temporary file, and absent lease/output roots.",
+      "evidence_sha256": "ed128c76fb1bc1efed07664bb4d41fd0623cad07bda3af9054de2afc51230d36",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_CHECKER_OR_NO_SCIENCE_SUBSTITUTION",
+      "description": "Bind sealed 36+18 PASS stdout without rerun and require no nonce reveal, scientific seed instantiation, lease, output, result, or scientific Candidate.",
+      "evidence_sha256": "ed128c76fb1bc1efed07664bb4d41fd0623cad07bda3af9054de2afc51230d36",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATIC_ENVELOPE_TO_SCIENCE_PROMOTION",
+      "description": "Reject Decision, execution, RunReceipt, empirical, EP, physical, device, Nursery, Living Mind, integration, safety, capability, or architecture-rung credit.",
+      "evidence_sha256": "ed128c76fb1bc1efed07664bb4d41fd0623cad07bda3af9054de2afc51230d36",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_RUNNER_SUCCESSOR_003",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T112049Z-codex-retention-builder-v1-4-3311f18f"
+  },
+  "object_sha256": "dc0adaaab31df6939db09ec2b87a31a792f42bb5de734f52ffa71d9c4710a84a",
+  "object_type": "review",
+  "prepublication_commit": "a6709dba06d2adb2717a8dbc296c94b5788dd5fb",
+  "prepublication_tree": "6e4cdd69839d2f7fb1dba183af96c7dd0fe82463",
+  "punches": [],
+  "report": {
+    "bytes": 6150,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c941112bafbaf9be380c8a530c5292e3/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_RUNNER_SUCCESSOR_SOFTWARE_REVIEW_2026-08-22.md",
+    "sha256": "ed128c76fb1bc1efed07664bb4d41fd0623cad07bda3af9054de2afc51230d36"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ed128c76fb1bc1efed07664bb4d41fd0623cad07bda3af9054de2afc51230d36",
+    "role": "software_reviewer",
+    "session_id": "20260822T112817Z-fresh-lm-core-software-referee-a0da6753"
+  },
+  "schema_version": 2,
+  "target_sha256": "bbbd3c3ffc8e4bebd1f52eb022b556485f09a61f76f8f689ba34abb5731781d0",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-c941112bafbaf9be380c8a530c5292e3",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "df93098ecae08d71b844ea3d52cf3c530a1516a6cc0efc3e448c0c34c2a42e86"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T01:41:05.416593Z",
+  "branch": "main",
+  "commit": "64911a0bd8815a0c8d0df389bf9847a939c5b3cc",
+  "content_sha256": "32803cd3adb3b72f7752ca0f1bcead7d32a19e211937e27f77a4364936f9934f",
+  "id": "20260820T014105Z-LM-CORE-RIG-handoff-32803cd3adb3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "none"
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T013456Z-fresh-lm-core-evidence-adjudicator-7cd6a4a5",
+    "status": "complete",
+    "summary": "Published complete bounded Decision c22cfd91570ce60202d9be98018709d7a45d98a15ad3ac8a09f71a7ea9a20bab for corrected Nursery frontier umbrella; merged reviewed lineage, refreshed living-mind projections, and preserved predecessor credit=false.",
+    "validation": [
+      "lm-work-object-check PASS at stage complete with zero blockers; living-mind render check PASS; no Lean or CI rerun during adjudication"
+    ]
+  },
+  "schema_version": 1
+}

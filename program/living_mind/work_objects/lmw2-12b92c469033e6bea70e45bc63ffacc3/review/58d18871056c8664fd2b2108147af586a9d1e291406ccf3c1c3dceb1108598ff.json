@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_SEAL_OR_DIFF_SUBSTITUTION",
+      "description": "Bind both exact source byte counts and hashes and reject any path beyond the two sources and work-local receipt.",
+      "evidence_sha256": "e8b0a1870dafbb95f89f3c6d618762a984cc99b6a33a22394852c7459fa4389c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ROOT_DECISION_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute the prerequisite Decision, WorkSpec, Candidate, and operational receipt digests and verify their causal bindings.",
+      "evidence_sha256": "e8b0a1870dafbb95f89f3c6d618762a984cc99b6a33a22394852c7459fa4389c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PAIR_OR_CHANNEL_MARGIN_ERASURE",
+      "description": "Require separate native/path winner margins, fixed-flow pair preservation, and explicit residual channel-error margin premises.",
+      "evidence_sha256": "e8b0a1870dafbb95f89f3c6d618762a984cc99b6a33a22394852c7459fa4389c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_INDEPENDENT_BYPASS_OVERCLAIM",
+      "description": "Restrict the obstruction to a positive common multiplier and an already-strict winner; reject universal or empirical bypass conclusions.",
+      "evidence_sha256": "e8b0a1870dafbb95f89f3c6d618762a984cc99b6a33a22394852c7459fa4389c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_R28_THRESHOLD_PROMOTION",
+      "description": "Inspect for proof escapes and keep R28 evidence from selecting a threshold, replacement law, or universal empirical claim.",
+      "evidence_sha256": "e8b0a1870dafbb95f89f3c6d618762a984cc99b6a33a22394852c7459fa4389c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_DOWNSTREAM_SOURCES_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T054145Z-codex-retention-builder-v1-4-63fa9344"
+  },
+  "object_sha256": "58d18871056c8664fd2b2108147af586a9d1e291406ccf3c1c3dceb1108598ff",
+  "object_type": "review",
+  "prepublication_commit": "0f21b65b97288cda470d67368a77a4d24bafe5e7",
+  "prepublication_tree": "bd4224309e43e7e4e010dda51e69db1f8291ad39",
+  "punches": [],
+  "report": {
+    "bytes": 4378,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-12b92c469033e6bea70e45bc63ffacc3/R28_DOWNSTREAM_SOURCES_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "e8b0a1870dafbb95f89f3c6d618762a984cc99b6a33a22394852c7459fa4389c"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e8b0a1870dafbb95f89f3c6d618762a984cc99b6a33a22394852c7459fa4389c",
+    "role": "software_reviewer",
+    "session_id": "20260820T054329Z-fresh-lm-core-software-referee-5bff2b76"
+  },
+  "schema_version": 2,
+  "target_sha256": "8825242d3ac268f74c21d01fe2173936910ac488c16032f599ceb7e274c2569b",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-12b92c469033e6bea70e45bc63ffacc3",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8d482cf2ddbd635fd2b359cd0c1463d07d2b44fd34e71afbf1ee1d1f9f382e24"
+}

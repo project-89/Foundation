@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T06:11:33.479594Z",
+  "branch": "codex/r28-five-module-formal-decision-20260820",
+  "commit": "7b1f2b42801c159c351b3f01d9e4223a5a68e063",
+  "content_sha256": "e879e966e6e2b49b2a5d93da54c3ba1b08c39292eca127fd77339862e7abb220",
+  "id": "20260820T061133Z-LM-CORE-RIG-handoff-e879e966e6e2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Guarded fast-forward the closed formal lineage onto canonical main. Umbrella import and registry integration remain separate work."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T060834Z-fresh-lm-core-evidence-adjudicator-74de8870",
+    "status": "complete",
+    "summary": "Distinct R28 five-module formal Decision 6b56689e4bc1ff68edfe2e39c1db9dbae87cbfe5d2741b92b80f74a9490003bf published and validated; five exact targets elaborate under pinned verified COW cache and conditional Rung-0 ceiling.",
+    "validation": [
+      "Source Decisions, five byte seals, cache/toolchain custody, all five captured Built targets, exit 0, empty stderr, and no-threshold ceiling PASS. No Lean/CI rerun."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-21T08:17:04.833879Z",
+  "branch": "codex/register-56beb5df-251a8951",
+  "commit": "d5382f2ff5d7da6f7e79fba1a4573195750b3bd7",
+  "content_sha256": "89d18fcbe6f52a24563519bbbee9fc49d64c673c1654bea5aa38a4201d991b99",
+  "id": "20260821T081704Z-LM-CORE-RIG-handoff-89d18fcbe6f5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-afbbb58b3015f9fc79ee9cef56beb5df"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260821T081627Z-codex-retention-sensitivity-v12-author-b1a9d658",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_POWERLAW_BKT_SOURCE_PREREG_BUNDLE_001 (lmw2-afbbb58b3015f9fc79ee9cef56beb5df).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

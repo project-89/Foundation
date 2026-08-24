@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T19:28:11.464553Z",
+  "branch": "codex/review-ac7af38d-20260820-scope",
+  "commit": "f14c33b6f005a0cc32a7e19268ceff56212217a0",
+  "content_sha256": "d9f32e809eb35bedb4ce1075ef00d2310500e1ef7d685b982478709015b1d568",
+  "id": "20260820T192811Z-LM-CORE-RIG-handoff-d9f32e809eb3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A genuinely distinct evidence adjudicator may inspect the reviewed lineage and publish the sole Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T192145Z-fresh-lm-core-software-referee-4d90918f",
+    "status": "complete",
+    "summary": "PASS software Review 8d4369495fb11abd10f64e058944854a99438eccd7bbde9d123385363af7bac1 published for scope-only Candidate cddc3434973e53ac3ed2d42b00bb5d1055280a3c378da4d570a92f7af243b863. Exact one-path append and packet-plus-receipt delta verified; no scientific, source, Lean, device, physical, capability, integration, or safety credit. No Lean/CI rerun and no adjudication performed.",
+    "validation": [
+      "lm-work-object-check PASS; stage decision_pending; merge_state clean; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,85 @@
+{
+  "causal_inputs": [
+    "2e07f5d9e4d67d4d16985375d7c0a302283b3990d2dac3bced4435942050119d",
+    "8c4370af214fd0872d5100eb2a2ef4925a4eb7cceb9173bd47ae83d87b8ca8ea",
+    "a39f3851db4bc60f23fdd825beb6298a4a0a718bb95d258b7b29db5f12a6fb82"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-online-addressed-learning-source-stage-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0008.json",
+          "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/decision/24e818714730a74b27d621c537bbfe11f9999bff3a4b838c95c36e0f9d7aeb6e.json",
+          "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/work_spec/bce27395ae2f2c2a15b3af8d9ce74ec71e44b2e198fc170d06f12cd0d9bb6dba.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa"
+        ]
+      },
+      "statement": "Exactly one absent Lean source path is created from frozen bytes SHA-256 3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70 of length 7534. This is implementation custody only: no formal build receipt, theorem credit, changing-data convergence, cue discovery, overlapping-memory protection, empirical Nursery capability, or architecture-rung promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "0b5341cd8340ad831480f1e37c0bed2673d5707e6130c71fcd8761fcc74581b8",
+    "role": "decision_maker",
+    "session_id": "20260819T205202Z-fresh-lm-core-evidence-adjudicator-7424104d"
+  },
+  "display_id": "LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE_STAGE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T201700Z-codex-retention-sensitivity-v12-author-255df260",
+      "20260819T202855Z-codex-retention-builder-v1-4-3e6e2924",
+      "20260819T204318Z-fresh-lm-core-software-referee-4e9b9a8c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "4c30038cdcafe72fb296e3a244f5c06cc1ee5bdc",
+  "integration_tree": "3db797364062719f61abb66113a13cfdd801436e",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0008.json",
+      "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/decision/24e818714730a74b27d621c537bbfe11f9999bff3a4b838c95c36e0f9d7aeb6e.json",
+      "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/work_spec/bce27395ae2f2c2a15b3af8d9ce74ec71e44b2e198fc170d06f12cd0d9bb6dba.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa"
+    ]
+  },
+  "object_sha256": "ec3bffb4d5f9bf09434feac5929e8e9dcd784d86f607c9c70cfbb206f8853322",
+  "object_type": "decision",
+  "prepublication_commit": "20b8ac8e1a553e4407e6c60b632f686189b81d4d",
+  "prepublication_tree": "9009f3e168ea001bc9959d7d787b79de2cfa9217",
+  "report": {
+    "bytes": 1158,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa/ONLINE_ADDRESSED_LEARNING_SOURCE_DECISION_2026-08-19.md",
+    "sha256": "0b5341cd8340ad831480f1e37c0bed2673d5707e6130c71fcd8761fcc74581b8"
+  },
+  "review_sha256s": [
+    "2e07f5d9e4d67d4d16985375d7c0a302283b3990d2dac3bced4435942050119d"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-835d8cfbd9bbf2cd1fe059542f755dfa",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a39f3851db4bc60f23fdd825beb6298a4a0a718bb95d258b7b29db5f12a6fb82"
+}

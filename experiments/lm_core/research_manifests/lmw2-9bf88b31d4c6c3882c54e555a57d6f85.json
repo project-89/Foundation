@@ -1,0 +1,93 @@
+{
+  "claim": {
+    "claim_id": "two-slot-delay-covariance-v4-scientific-execution-v2",
+    "max_rung": 0,
+    "statement": "One governed execution of the frozen finite five-label reciprocal two-slot toy."
+  },
+  "command": {
+    "argv": [
+      "/usr/bin/env",
+      "EP_V4_ENGINEERING_DECISION_SHA256=86dfe87de0907c605ab899b1c73fe6e3dd079de8edc986cdf972bc2a21858b8e",
+      "EP_V4_SCIENTIFIC_DISPLAY_ID=LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_001",
+      "EP_V4_LEASE_ID=ep-v4-e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4",
+      "EP_V4_LEASE_NONCE=e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4",
+      "EP_V4_LEASE_NOT_BEFORE_UTC=2026-08-22T07:20:00Z",
+      "EP_V4_LEASE_EXPIRES_AT_UTC=2026-08-24T07:20:00Z",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "MKL_NUM_THREADS=1",
+      "VECLIB_MAXIMUM_THREADS=1",
+      "NUMEXPR_NUM_THREADS=1",
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import pathlib,runpy,sys;root=pathlib.Path.cwd();auth=(root/sys.argv[1]).resolve();out=(root/sys.argv[3]).resolve();sys.argv=[sys.argv[0],'--scientific','--authorization',str(auth),'--authorization-sha256',sys.argv[2],'--out-dir',str(out)];runpy.run_path(str(root/'experiments/lm_core/two_slot_delay_covariance_v4/runner.py'),run_name='__main__')",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+      "76eecef4a70979c0c26066e03b6d22ce12a890bbbcd5afe3a11c50c11d6cbac9",
+      "experiments/lm_core/results/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4"
+    ],
+    "command_id": "RUN_EP_V4_SCIENTIFIC_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "86dfe87de0907c605ab899b1c73fe6e3dd079de8edc986cdf972bc2a21858b8e",
+      "work_id": "lmw2-0f9b67746e1296d9ec92ad40888387c7",
+      "work_spec_sha256": "fdeb2d2c823710c1c8c4d1a9cd635f751d08038259af5d98569dfee9d91fa910"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_001",
+  "experiment_type": "scientific",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "test",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_53A4F73C_PREREG_DBD1FD54_MANIFEST_28824_B824FF56",
+  "question": "What result does the one already-preregistered, one-shot finite five-label reciprocal two-slot EP V4 execution produce under its exact frozen seeds, runtime, validator, and claim ceiling?",
+  "question_key": "SCIENCE:TWO_SLOT_DELAY_COVARIANCE_V4:PREREGISTERED_EXECUTION:V1",
+  "read_paths": [
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+    "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+    "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_objects/lmw2-0f9b67746e1296d9ec92ad40888387c7/candidate/257ea5dd0358968ecc95412f134bbda59e01234d240a1f757e4f0dd183ad98f9.json",
+    "program/living_mind/work_objects/lmw2-0f9b67746e1296d9ec92ad40888387c7/decision/86dfe87de0907c605ab899b1c73fe6e3dd079de8edc986cdf972bc2a21858b8e.json",
+    "program/living_mind/work_objects/lmw2-0f9b67746e1296d9ec92ad40888387c7/review/319c304704ee45c60d372ae06cc85995f70c117cbd27528fd10013f4f221d627.json",
+    "program/living_mind/work_objects/lmw2-0f9b67746e1296d9ec92ad40888387c7/work_spec/fdeb2d2c823710c1c8c4d1a9cd635f751d08038259af5d98569dfee9d91fa910.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "two-slot-ep-v4-scientific",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "experiment_heavy"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/execution_leases/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4.json",
+    "experiments/lm_core/results/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4"
+  ]
+}

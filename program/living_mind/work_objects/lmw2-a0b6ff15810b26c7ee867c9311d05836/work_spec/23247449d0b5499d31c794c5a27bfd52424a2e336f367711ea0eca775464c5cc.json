@@ -1,0 +1,123 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "a0b6ff15810b26c7ee867c9311d0583686c3b6e56fd36d6535f256e71c8babea",
+    "role": "author",
+    "session_id": "20260820T085013Z-codex-retention-sensitivity-v12-author-46a9d056"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "universal-coherence-two-module-formal-qualification-only",
+      "max_rung": 0,
+      "statement": "Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, exact UniversalCoherenceProduction SHA-256 f955116076195ccd5d36bf1ed9c8a664b829d04535fcec5b20f9c84a689514a7 / 30,927 bytes and exact CertifiedCoherenceGrowth SHA-256 8c5de949738f1b7d68d33d029d10640c0c28fa28658772d94167ca41a396ba4f / 24,384 bytes elaborate together in one focused Lake build. Qualification is Rung-0 and conditional: the universal module proves only the algebra present in those exact bytes under its exposed nonnegativity, differentiability, energy-identification, fixed-c CLR, restricted rank-one fixed-weight single-band PAS, finite-sum, nonnegative-scaling, and order premises; its hostile control proves that positive capital at one instant does not alone force a nonnegative derivative; its global restricted PAS-capital monotonicity capstone requires an all-time Kuramoto-flow law, positive differentiable PAS, and explicit nonnegative/nondecreasing richness premises; the certified module proves only its typed commit, abort, protection, trace, and hybrid-growth consequences under the certification and bridge premises explicitly supplied there. This grants formal qualification of that exact conditional theorem surface only. It grants no source custody, no Foundation import, no generated-registry or NodeMeta discovery, no full-project or CI qualification, no unconditional dC/dt >= 0, no universal-physics law, no deployed-general PAS identification, no continuous raw NPD or depth evolution, no learning-to-physical-capital bridge, no device or skyrmion refinement, no thermodynamic or entropy accounting, no empirical result, no Living Mind or Nursery capability, and no architecture-rung credit. All state, rate, bridge, legality, protection, and substrate premises remain obligations; the word universal denotes substrate-polymorphic conditional algebra, not a claim about all physical systems."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-universal-coherence-two-module-bundle",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "62b72e6967dff04a305cd62d2af9631e249b236884f3e32eacb56c0a7d29d00e",
+      "work_id": "lmw2-86b941da4d95a89b66e3b747cd1387d0",
+      "work_spec_sha256": "2750d6794da57a01b74c7d3415bdfed940c5db6416abcdf73cc101af1087e640"
+    }
+  ],
+  "display_id": "LMFORMAL_UNIVERSAL_COHERENCE_TWO_MODULE_QUALIFICATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean':('f955116076195ccd5d36bf1ed9c8a664b829d04535fcec5b20f9c84a689514a7',30927),'Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean':('8c5de949738f1b7d68d33d029d10640c0c28fa28658772d94167ca41a396ba4f',24384)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.UniversalCoherenceProduction','Foundation.Rung0_Substrate.CertifiedCoherenceGrowth'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True);print('UNIVERSAL_COHERENCE_TWO_MODULE_FORMAL_OK: two exact modules elaborate together; conditional Rung-0 formal qualification only')"
+      ],
+      "command_id": "CHECK_UNIVERSAL_COHERENCE_TWO_MODULE_FORMAL_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "23247449d0b5499d31c794c5a27bfd52424a2e336f367711ea0eca775464c5cc",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "578cb398020cfbc2f1a5c999cb44924b66b95e7d",
+  "prepublication_tree": "7386da9b4feb9c2e790b7771e86f4d45766b4e5b",
+  "question": {
+    "protocol_evidence_id": "UNIVERSAL_COHERENCE_TWO_MODULE_FORMAL_F9551160_8C5DE949",
+    "question_key": "FORMAL:UNIVERSAL_COHERENCE_PRODUCTION_CERTIFIED_GROWTH:PINNED_BUNDLE:V1",
+    "statement": "Do the exact UniversalCoherenceProduction and CertifiedCoherenceGrowth sources elaborate together in one focused build under the pinned Lean toolchain and verified formalization-runner copy-on-write cache, without widening their explicit conditional Rung-0 claims?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/Ascent.lean",
+      "Foundation/Rung0_Substrate/CLR.lean",
+      "Foundation/Rung0_Substrate/Capital.lean",
+      "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+      "Foundation/Rung0_Substrate/Fiedler.lean",
+      "Foundation/Rung0_Substrate/NestedDepth.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+      "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+      "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0019.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a0b6ff15810b26c7ee867c9311d05836",
+      "experiments/lm_core/research_manifests/lmw2-a0b6ff15810b26c7ee867c9311d05836.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-86b941da4d95a89b66e3b747cd1387d0/decision/62b72e6967dff04a305cd62d2af9631e249b236884f3e32eacb56c0a7d29d00e.json",
+      "program/living_mind/work_objects/lmw2-86b941da4d95a89b66e3b747cd1387d0/work_spec/2750d6794da57a01b74c7d3415bdfed940c5db6416abcdf73cc101af1087e640.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_universal_coherence_two_module_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a0b6ff15810b26c7ee867c9311d05836"
+    ]
+  },
+  "work_id": "lmw2-a0b6ff15810b26c7ee867c9311d05836"
+}

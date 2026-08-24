@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-21T08:53:42.459279Z",
+  "branch": "codex/run-0c876791-20260821t085215z-29cf7c29",
+  "commit": "8426a47b7e14552907addd6f14d16c6f9206de3f",
+  "content_sha256": "f14519d762ea3c16c97e1e1d07b07bc20ded471660e50c01381d7101e4bb4df0",
+  "id": "20260821T085342Z-LM-CORE-RIG-handoff-f14519d762ea",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260821T085237Z-codex-retention-builder-v1-4-b1552455",
+    "status": "complete",
+    "summary": "researchctl run 20260821T085215Z-0c876791-promote-powerlaw-bkt-sou-29cf7c29: passed",
+    "validation": [
+      "command=PROMOTE_POWERLAW_BKT_SOURCE_PREREG_HERMETIC_SUCCESSOR"
+    ]
+  },
+  "schema_version": 1
+}

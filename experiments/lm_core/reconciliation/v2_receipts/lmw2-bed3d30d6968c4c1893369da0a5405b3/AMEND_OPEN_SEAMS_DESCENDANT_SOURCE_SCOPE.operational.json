@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert (len(raw),hashlib.sha256(raw).hexdigest())==(8207,'1395e077aa7a5b38390b4dcb5906283422a1a3f98e5794db05e371ee69cfd8b3');d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;add=['Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean','Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean','Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean','Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean','Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean','Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean','Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean','Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean','docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md','docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json','docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl','docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md'];before=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};assert len(add)==len(set(add))==12 and all(x not in before for x in add);d['write_scope']=before+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (len(out),hashlib.sha256(out).hexdigest())==(9046,'1d2e32593511228fb5de61086a94cf00c6a1a07f2a9947a4f4ebbdc55687a7e7');t=p.with_name(p.name+'.open-seams-scope.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+add and all(z['write_scope'].count(x)==1 for x in add);print('OPEN_SEAMS_SCOPE_OK: exactly twelve ordered paths; scope only; no source, formal, empirical, physical, or capability credit; sha256='+hashlib.sha256(p.read_bytes()).hexdigest())"
+  ],
+  "authority_commit": "e5d89e734d6730084c23b295eb6f23cf3321ef27",
+  "authority_tree": "2671075ff3dbbbdd449cf6bcb1c0e30dc328406c",
+  "command_id": "AMEND_OPEN_SEAMS_DESCENDANT_SOURCE_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e82ca0280b70330695f5d95a0a01ba665e55d77c11b3d6c0bc8ae5fce77e31eb",
+    "role": "producer",
+    "session_id": "20260821T041924Z-codex-retention-builder-v1-4-77dc3eab"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 197,
+    "sha256": "0b7dc6857986b039f8d5498d44ef527822c3b0aad7d230df4a5302cd7785f9e6"
+  },
+  "work_id": "lmw2-bed3d30d6968c4c1893369da0a5405b3",
+  "work_spec_sha256": "833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed"
+}

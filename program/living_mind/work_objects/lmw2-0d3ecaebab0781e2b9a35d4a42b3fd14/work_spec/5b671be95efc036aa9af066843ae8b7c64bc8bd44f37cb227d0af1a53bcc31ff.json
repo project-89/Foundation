@@ -1,0 +1,105 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "0d3ecaebab0781e2b9a35d4a42b3fd141c52769ffec2a21cacb882af1c119a70",
+    "role": "author",
+    "session_id": "20260820T194156Z-codex-retention-sensitivity-v12-author-7e20be26"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "calibrated-device-learning-bridge-source-custody-only",
+      "max_rung": 0,
+      "statement": "Introduce exactly the scoped CalibratedDeviceLearningBridge.lean source artifact byte-for-byte at SHA-256 d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8 / 22,901 bytes under completed scope WorkSpec 85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66 and Decision 832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0. This grants exact source custody only: no Lean parse, elaboration, compilation, theorem, proof, NodeMeta, Foundation import, registry, calibration validity, measurement truth, device or skyrmion conformance, energy interpretation, exact restoration, Nursery capability, physical coherence, thermodynamic, empirical, integration, or architecture-rung credit. Every primitive enclosure remains an external experimental obligation."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "calibrated-device-learning-bridge-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0",
+      "work_id": "lmw2-89e57e170cfec5ce13caa6f5ac7af38d",
+      "work_spec_sha256": "85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib;src=pathlib.Path('/private/tmp/physical-nursery-device-bridge.1VtgG6/CalibratedDeviceLearningBridge.lean');dst=pathlib.Path('Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean');tmp=dst.with_name(dst.name+'.sealed.tmp');b=src.read_bytes();assert len(b)==22901 and hashlib.sha256(b).hexdigest()=='d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8';assert dst.parent.is_dir() and not dst.exists() and not tmp.exists();fd=os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(b);f.flush();os.fsync(f.fileno());f.close();os.replace(tmp,dst);out=dst.read_bytes();assert len(out)==22901 and hashlib.sha256(out).hexdigest()=='d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8';print('CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_OK: one exact source; custody only; no Lean, device, physical, empirical, or capability credit')"
+      ],
+      "command_id": "PROMOTE_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_EXACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "94296d4719565f6464f22f32c01f752cf3d7700e",
+  "prepublication_tree": "42f1f5aab6ce690e55298a9ee094891e95832ac0",
+  "question": {
+    "protocol_evidence_id": "CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_D32FB7A4",
+    "question_key": "SOURCE:CALIBRATED_DEVICE_LEARNING_BRIDGE:SEALED:D32FB7A4",
+    "statement": "Can the single scoped calibrated device-learning bridge source be introduced byte-for-byte after the scope Decision while granting source custody only and no formal, physical, empirical, capability, integration, or architecture credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14",
+      "experiments/lm_core/research_manifests/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14.json",
+      "program/living_mind/work_objects/lmw2-89e57e170cfec5ce13caa6f5ac7af38d/decision/832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0.json",
+      "program/living_mind/work_objects/lmw2-89e57e170cfec5ce13caa6f5ac7af38d/work_spec/85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14"
+    ]
+  },
+  "work_id": "lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14"
+}

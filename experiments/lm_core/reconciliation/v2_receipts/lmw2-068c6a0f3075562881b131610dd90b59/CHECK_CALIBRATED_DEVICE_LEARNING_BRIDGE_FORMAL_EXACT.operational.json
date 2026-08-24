@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,re,subprocess,tempfile\nP=pathlib.Path;S=P('Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean');H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest()\nh='d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8';n=22901\nN='Foundation.Rung0.PhysicalNurseryDeviceBridge.'\nD=[N+x for x in ['calibratedDeviceBridge_closesCanonicalLeaves','settleAbortWithCalibration_invalid_kind','settleAbortWithCalibration_exact_kind','capitalLegal_of_calibratedIntervalMargin','DeliveredWriteCalibration.toUpdateRefinementReceipt','synchronizeCheckpointFromDevice_preserves_durable_control','DecodedRestoreReceipt.toExactPhysicalRestoreReceipt']]\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nassert len(S.read_bytes())==n and H(S)==h and re.search(rb'\\b(?:sorry|admit|axiom|unsafe)\\b',S.read_bytes()) is None\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink();assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True)\nE=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake'\nsubprocess.run([L,'--no-cache','build','Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge'],check=True,env=E)\nT='import Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge\\n\\n'+'\\n'.join('#print axioms '+d for d in D)+'\\n'\nwith tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='calibrated_device_bridge_axioms_',dir=os.environ['TMPDIR'],delete=False,encoding='utf-8') as f:f.write(T);q=f.name\nr=subprocess.run([L,'env','lean',q],check=True,env=E,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE);assert r.stderr=='';o=r.stdout;assert 'sorryAx' not in o and all((\"'\"+d+\"'\") in o for d in D)\na=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',o,re.S);w={'propext','Classical.choice','Quot.sound'}\nfor b in a: assert {x.strip() for x in re.sub(r'\\s+',' ',b).split(',') if x.strip()}<=w\nassert len(a)+o.count('does not depend on any axioms')==len(D)\nassert len(S.read_bytes())==n and H(S)==h and not subprocess.check_output(['git','status','--porcelain'],text=True)\nprint(o,end='');print('CALIBRATED_DEVICE_LEARNING_BRIDGE_FORMAL_OK: exact source elaborates; focused token and axiom audits passed; conditional Rung-0 receipt-compiler qualification only')"
+  ],
+  "authority_commit": "69438b21df9c56401b5fd1dac6c7a6775cb4aa7d",
+  "authority_tree": "fba74bf710543e1e0e1477f6983a3a9d5881e0ee",
+  "command_id": "CHECK_CALIBRATED_DEVICE_LEARNING_BRIDGE_FORMAL_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "8289263e96d748409d17aaca92ba608ab9c9e6548c2f6a7d3606010665bc962a",
+    "role": "producer",
+    "session_id": "20260820T202652Z-codex-retention-builder-v1-4-d06006c2"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 33140,
+    "sha256": "0277993657123563321483a683ebdd70860ab70664f04f85fcc364f1348cf2f0"
+  },
+  "work_id": "lmw2-068c6a0f3075562881b131610dd90b59",
+  "work_spec_sha256": "2ed817c5daff88a38d6d8877620bff91bec22cbaf8b88845d6c757c1228fd38b"
+}

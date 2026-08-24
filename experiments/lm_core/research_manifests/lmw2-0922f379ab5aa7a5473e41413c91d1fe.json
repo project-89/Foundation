@@ -1,0 +1,70 @@
+{
+  "claim": {
+    "claim_id": "protected-innovation-formal-qualification-v1",
+    "max_rung": 0,
+    "statement": "Correcting only the redundant cache assertion in failed Candidate 77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e and execution receipt f9e49076d7e33b8d914f902e7e5440ecc65cb74fb3d4ce4dae9702e618829bab, which remain credit=false and contain no Lean execution: at exact source SHA-256 458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c (5849 bytes) and the pinned Lean toolchain, ProtectedInnovationUpdate elaborates using the formal runner's verified copy-on-write cache. The formal module states only its explicit addressed-bank protection, target-improvement, collateral-bound, and protected-update hypotheses and conclusions. This grants no Foundation import or registry visibility, no empirical continual-learning guarantee, no convergence beyond stated assumptions, no nonlinear or noisy capacity theorem, no runtime refinement, and no Nursery capability or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();p=P('Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean');b=p.read_bytes();assert len(b)==5849 and H(p)=='458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c';C=P('program/living_mind/work_objects/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/candidate/77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e.json');R=P('experiments/lm_core/reconciliation/v2_receipts/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/CHECK_PROTECTED_INNOVATION_EXACT.operational.json');assert len(C.read_bytes())==2896 and H(C)=='4e37117d54c44101b84e04bc670a283f3d0582f60ae21cf56a54b16eb789d52c' and len(R.read_bytes())==2419 and H(R)=='621c93e05abb749b02a7f165ab02bb011647f4be55c7dd462a6eaf3818313aac';Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.ProtectedInnovationUpdate'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True)"
+    ],
+    "command_id": "CHECK_PROTECTED_INNOVATION_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e",
+      "work_id": "lmw2-4fe8fe1471a7a8d00f0a4a706e67a337",
+      "work_spec_sha256": "98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f"
+    }
+  ],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_QUALIFICATION_CORRECTION_002",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "verify",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "verify",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "CORRECTS_FAILED_77D5E673:RECEIPT_F9E49076:CREDIT_FALSE",
+  "question": "Can a fresh successor to failed Candidate 77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e use the formal runner's already-provided verified copy-on-write cache to qualify the exact ProtectedInnovationUpdate source?",
+  "question_key": "FORMAL:PROTECTED_INNOVATION_UPDATE:QUALIFICATION:V3",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/AddressedBank.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/CHECK_PROTECTED_INNOVATION_EXACT.operational.json",
+    "program/living_mind/work_objects/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/candidate/77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e.json",
+    "program/living_mind/work_objects/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/work_spec/aa3b07a3f0065da19f740ae6a1c9f703e3954a3d5f7ab4bfdc63302efb8d024c.json",
+    "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/decision/38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e.json",
+    "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/work_spec/98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "protected-innovation-formal",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_protected_innovation_qualification_001"
+  ]
+}

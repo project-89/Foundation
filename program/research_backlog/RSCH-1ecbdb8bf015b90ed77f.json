@@ -1,0 +1,63 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "1ecbdb8bf015b90ed77f52537457ab70b81cc75e17d92af2b2e03f835f136db2",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004"
+    },
+    {
+      "definition_sha256": "36f9432222b380c26db9a06681babd855a683b271789b625c1dd2986fde18ab6",
+      "hypothesis_id": "LMHYP-0005"
+    },
+    {
+      "definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "hypothesis_id": "LMHYP-0007"
+    },
+    {
+      "definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013"
+    },
+    {
+      "definition_sha256": "f69ed43afecad30ea0a2f189ed7566e94cc67d4f3342d97ad8ab33cd4e24246c",
+      "hypothesis_id": "LMHYP-0017"
+    }
+  ],
+  "priority": "P1",
+  "proposal_id": "RSCH-1ecbdb8bf015b90ed77f",
+  "risks": [
+    "A basin transition receives no learning credit without selection margin, energy, write-error, destination, and rollback receipts.",
+    "A correct next-basin prediction is not useful if no non-oracular actuator can select the target basin.",
+    "Bulk full-state actuation can hide the absence of a sparse native steering mechanism."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "sequential_memory",
+  "submitted_at": "2026-08-21T00:02:47.842243Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Emit Physical Nursery-compatible receipts for selection margin, actuation sparsity, energy, write error, destination correctness, protected retention, and exact rollback or quarantine.",
+    "Freeze one teacher lattice, one student predictor, one actuator class, basin labels, and a held-out transition bank before execution.",
+    "Require the student to predict the next basin and a goal-blind bounded actuator to commit it above matrix, random, time-swap, band-only, no-actuation, and bulk-actuation controls."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "docs/STEER_INTEGRATION_2026-07-17.md",
+    "experiments/ep_kuramoto/n2_steering_results.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/basin_label_successor_commit_v1"
+  ],
+  "summary": "Join sequence prediction to physical action: a reciprocal two-slot learner predicts the next basin, then a bounded non-oracular actuator must realize that transition or fail closed. This is one-step kernel following, not planning or autonomous co-adaptation.",
+  "title": "Basin-label successor prediction and transactional commit",
+  "work_kind": "empirical"
+}

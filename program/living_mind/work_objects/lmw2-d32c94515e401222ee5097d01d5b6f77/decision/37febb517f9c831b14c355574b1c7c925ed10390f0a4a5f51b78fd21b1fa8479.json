@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "30839e0923d5dabbc3156f1bf5232d3c97e6b8df956c8ac771774bb4566f8242",
+    "f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1",
+    "f2b59c76aa4ee9fde5fcbd610373dbf7623ab665829384514f6255984b15419d"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "r28-root-lean-sources-sealed-promotion",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0025.json",
+          "experiments/lm_core/hypotheses/LMHYP-0027.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77",
+          "experiments/lm_core/research_manifests/lmw2-d32c94515e401222ee5097d01d5b6f77.json",
+          "program/living_mind/work_objects/lmw2-79b98fddfb0a462a9de3f3e226412806/decision/580f837f39b05dbd45d0a74cba97201135b245a9aa5daf5337b0f335187b3757.json",
+          "program/living_mind/work_objects/lmw2-79b98fddfb0a462a9de3f3e226412806/work_spec/660b1ef54eac97922f4e0f61c92916036011e85c2df3b25f204dae93093c7d84.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean",
+          "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+          "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77"
+        ]
+      },
+      "statement": "At authorizing scope Decision 580f837f39b05dbd45d0a74cba97201135b245a9aa5daf5337b0f335187b3757, promote exactly three conditional Rung-0 sources byte-for-byte: TopOneMarginStability SHA-256 8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728 / 5208 bytes; TransitiveTriadResidualAlgebra SHA-256 e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f / 4553 bytes; AttentionResidualJacobianBridge SHA-256 756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a / 5217 bytes. External R28 evidence remains input-only. This grants no empirical theorem credit, R27 rescue, R28 authorization, trained-transformer identification, threshold or replacement-law choice, integration, registry, Nursery capability, or architecture-rung credit. No threshold may be selected from R27 or R28."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "0dc9bc777d75b0309367ff1d1c8528b12f63b9074b5fb58aa990248a90446f77",
+    "role": "decision_maker",
+    "session_id": "20260820T053200Z-fresh-lm-core-evidence-adjudicator-699abb46"
+  },
+  "display_id": "LMFORMAL_R28_ROOT_SOURCES_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T051938Z-codex-retention-sensitivity-v12-author-d7ca1005",
+      "20260820T052429Z-codex-retention-builder-v1-4-d72eb076",
+      "20260820T052620Z-fresh-lm-core-software-referee-1089d07b"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "2243e63212e4cb8aafcd7781088ca2a31e591bf2",
+  "integration_tree": "7f60c42e18fcc960922b61b06c43d6f705fc55fe",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0025.json",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77",
+      "experiments/lm_core/research_manifests/lmw2-d32c94515e401222ee5097d01d5b6f77.json",
+      "program/living_mind/work_objects/lmw2-79b98fddfb0a462a9de3f3e226412806/decision/580f837f39b05dbd45d0a74cba97201135b245a9aa5daf5337b0f335187b3757.json",
+      "program/living_mind/work_objects/lmw2-79b98fddfb0a462a9de3f3e226412806/work_spec/660b1ef54eac97922f4e0f61c92916036011e85c2df3b25f204dae93093c7d84.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean",
+      "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+      "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77"
+    ]
+  },
+  "object_sha256": "37febb517f9c831b14c355574b1c7c925ed10390f0a4a5f51b78fd21b1fa8479",
+  "object_type": "decision",
+  "prepublication_commit": "6544f490087d8f6c2ca470cad100755b364f8d03",
+  "prepublication_tree": "15080f7a73fa5e9047e3d1dd54403593ebd2f92e",
+  "report": {
+    "bytes": 3080,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77/R28_ROOT_SOURCES_DECISION_2026-08-20.md",
+    "sha256": "0dc9bc777d75b0309367ff1d1c8528b12f63b9074b5fb58aa990248a90446f77"
+  },
+  "review_sha256s": [
+    "30839e0923d5dabbc3156f1bf5232d3c97e6b8df956c8ac771774bb4566f8242"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d32c94515e401222ee5097d01d5b6f77",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1"
+}

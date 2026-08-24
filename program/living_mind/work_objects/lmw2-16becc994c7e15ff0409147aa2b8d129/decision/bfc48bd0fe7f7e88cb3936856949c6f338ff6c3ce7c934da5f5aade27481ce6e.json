@@ -1,0 +1,99 @@
+{
+  "causal_inputs": [
+    "036d77bbfe3cec74ad023a4447e722b21187eae39c3fb18e31ab58d4e20c66ef",
+    "04537781d1229193bd6ca8b3f0962c289e635f5a3d73599c90d70df1ac1aa134",
+    "5e3f678577e1690856f4ab767a6708e3756fa79e258e0b512da615728421d210"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-0021-instantaneous-energy-rate-r3",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/StuartLandauEnergyRate.lean",
+          "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+          "experiments/lm_core/hypotheses/LMHYP-0016.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-16becc994c7e15ff0409147aa2b8d129",
+          "experiments/lm_core/research_manifests/lmw2-16becc994c7e15ff0409147aa2b8d129.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/decision/7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280.json",
+          "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/work_spec/b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_0021_r3",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-16becc994c7e15ff0409147aa2b8d129"
+        ]
+      },
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the Stuart-Landau residual energy-rate module elaborates the exact instantaneous pointwise and trajectory derivative identities and the stated sufficient nonpositive-rate bound. This grants no sustained descent, stability, convergence, controller, empirical, or capability claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "38508f27941e1251fb5726e0a1578f386555a321ee94ce857531fda4223fd675",
+    "role": "decision_maker",
+    "session_id": "20260824T024229Z-fresh-lm-core-evidence-adjudicator-62177154"
+  },
+  "display_id": "LMFORMAL_0021_R3",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260818T014753Z-codex-retention-sensitivity-v12-author-d90c7869",
+      "20260818T015536Z-codex-retention-builder-v1-4-cc4ab566",
+      "20260824T015936Z-fresh-lm-core-software-referee-e8f6221e"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "f3188b8f0d13f09e8eae158e294fd9e894f123a2",
+  "integration_tree": "8941e82fa160c651f0f37da63e2bbc47b4627713",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/StuartLandauEnergyRate.lean",
+      "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+      "experiments/lm_core/hypotheses/LMHYP-0016.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-16becc994c7e15ff0409147aa2b8d129",
+      "experiments/lm_core/research_manifests/lmw2-16becc994c7e15ff0409147aa2b8d129.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/decision/7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280.json",
+      "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/work_spec/b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_0021_r3",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-16becc994c7e15ff0409147aa2b8d129"
+    ]
+  },
+  "object_sha256": "bfc48bd0fe7f7e88cb3936856949c6f338ff6c3ce7c934da5f5aade27481ce6e",
+  "object_type": "decision",
+  "prepublication_commit": "6f0664c6fe5807aea4ae53b85c5d8f09881b3f27",
+  "prepublication_tree": "d46a5840b338f569be57f713d08dddbd76ced46a",
+  "report": {
+    "bytes": 1409,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-16becc994c7e15ff0409147aa2b8d129/LMFORMAL_0021_R3_DECISION_2026-08-23.md",
+    "sha256": "38508f27941e1251fb5726e0a1578f386555a321ee94ce857531fda4223fd675"
+  },
+  "review_sha256s": [
+    "5e3f678577e1690856f4ab767a6708e3756fa79e258e0b512da615728421d210"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-16becc994c7e15ff0409147aa2b8d129",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "04537781d1229193bd6ca8b3f0962c289e635f5a3d73599c90d70df1ac1aa134"
+}

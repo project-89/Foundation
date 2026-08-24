@@ -1,0 +1,97 @@
+{
+  "causal_inputs": [
+    "37ce8c3d738856223122c65b4da028d43a2add2dcec5d84f2a6088fcd3c02b38",
+    "c1a2296739646f5e9498a159c3fe125c93a2f32cf61ac4691ca66f3d6d3c68a3",
+    "e9c4e3fcdfa33d96a45a98a417c26cb5ae76cddf3ae986b55ddb924e26328fd4"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "protected-innovation-nodemeta-amendment-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79",
+          "experiments/lm_core/research_manifests/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79.json",
+          "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/decision/09e57f178da50a449a54ccff5d650b7bffae35ccbd7276c4b6983f19c08b8efd.json",
+          "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/work_spec/001b3b5eaa8f853f926eee990d1a165e7ed2a12b70d2bac0505d58abf1d35d86.json",
+          "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/decision/38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e.json",
+          "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/work_spec/98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79"
+        ]
+      },
+      "statement": "Starting from the qualified ProtectedInnovationUpdate source at SHA-256 458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c and 5849 bytes, the metadata-only amendment produces exact SHA-256 2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b and 7862 bytes by adding only the Foundation.Meta import/open and six bounded Rung-0 proven NodeMeta records for already-qualified declarations. No definition, theorem statement, hypothesis, or proof changes. The one-way outside-span direction and zero-innovation/no-op controls remain explicit. This grants metadata/amended-source custody only: no new theorem claim, Foundation import, generated-registry visibility, empirical continual learning, runtime refinement, Nursery capability, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "c0ac0ca8c23c857b1030c6fd19e50bf9efa37ba20a48fb844ce42dd65b7c6a5a",
+    "role": "decision_maker",
+    "session_id": "20260820T003822Z-fresh-lm-core-evidence-adjudicator-9cfc69d3"
+  },
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_NODEMETA_AMENDMENT_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T002211Z-codex-retention-sensitivity-v12-author-bce1f349",
+      "20260820T003319Z-codex-retention-builder-v1-4-5ef250bb",
+      "20260820T003522Z-fresh-lm-core-software-referee-0bc016be"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "a64d4a9d08a09f32d2bba628c39b56f99ef1c52d",
+  "integration_tree": "294824036625eb846efccdd76170bffbb9c1ea72",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79",
+      "experiments/lm_core/research_manifests/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79.json",
+      "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/decision/09e57f178da50a449a54ccff5d650b7bffae35ccbd7276c4b6983f19c08b8efd.json",
+      "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/work_spec/001b3b5eaa8f853f926eee990d1a165e7ed2a12b70d2bac0505d58abf1d35d86.json",
+      "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/decision/38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e.json",
+      "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/work_spec/98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79"
+    ]
+  },
+  "object_sha256": "e3790c1e7d5d2e14cdcdbd1f97586dfb42d590eb7177dfcbb5bbaba102600d26",
+  "object_type": "decision",
+  "prepublication_commit": "9f580391bd00694eab25a494a203c8b568754160",
+  "prepublication_tree": "d677434d70f5e6122f685f9e819624030d53c0f6",
+  "report": {
+    "bytes": 1356,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/PROTECTED_INNOVATION_NODEMETA_DECISION_2026-08-20.md",
+    "sha256": "c0ac0ca8c23c857b1030c6fd19e50bf9efa37ba20a48fb844ce42dd65b7c6a5a"
+  },
+  "review_sha256s": [
+    "c1a2296739646f5e9498a159c3fe125c93a2f32cf61ac4691ca66f3d6d3c68a3"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-a39ab2e38a0fc51b5140f580f4d4fd79",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e9c4e3fcdfa33d96a45a98a417c26cb5ae76cddf3ae986b55ddb924e26328fd4"
+}

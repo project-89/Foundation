@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib\nspec=[('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean','Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean',19244,'1a1ad1245755533c05c3a305864892ee7c1237b1252cc7b8d4a3797144a098aa'),('/private/tmp/open-seams-nodemeta-register.RpuPko/worktree/Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean','Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean',24863,'1742080ea81d6d7fca5591ba261544ff3da6264c5a31164615b266f9c00c3cd4')]\nassert len(spec)==2 and len({x[0] for x in spec})==2 and len({x[1] for x in spec})==2\nrows=[]\nfor source,destination,size,digest in spec:\n b=pathlib.Path(source).read_bytes();p=pathlib.Path(destination);t=p.with_name(p.name+'.langevin-thermal-sealed.tmp');assert len(b)==size and hashlib.sha256(b).hexdigest()==digest,'source seal';assert p.parent.is_dir(),'destination parent';assert not p.exists(),'destination exists';assert not t.exists(),'stale temporary';rows.append((b,p,t,size,digest))\npublished=[]\ntry:\n for b,p,t,size,digest in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,size,digest in rows:os.replace(t,p);published.append((p,size,digest))\nexcept BaseException:\n for b,p,t,size,digest in rows:\n  if t.exists():t.unlink()\n for p,size,digest in reversed(published):\n  if p.exists():\n   out=p.read_bytes()\n   if len(out)==size and hashlib.sha256(out).hexdigest()==digest:p.unlink()\n raise\nfor b,p,t,size,digest in rows:\n out=p.read_bytes();assert len(out)==size and hashlib.sha256(out).hexdigest()==digest,'destination seal'\nprint('LANGEVIN_THERMAL_LEGALITY_SOURCE_BUNDLE_OK: exactly two sealed source artifacts; no Lean, stochastic-physics, thermodynamic, integration, or capability credit')"
+  ],
+  "authority_commit": "02c6cd5457a23e01d7fd594baf58522863b09b20",
+  "authority_tree": "e8f1beafb8bfd4a87bdbea1bb9fc3ecaa7c3ad07",
+  "command_id": "PROMOTE_LANGEVIN_THERMAL_LEGALITY_SOURCE_BUNDLE_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "7543d353676cb8fbf6a2c01c55b88ac91b40aaa252744442d3b455ef6411a146",
+    "role": "producer",
+    "session_id": "20260821T053320Z-codex-retention-builder-v1-4-bc660cd3"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 159,
+    "sha256": "19febd74bc0668995ef46fac612e41781c7246b4aff9d7f9339a922baeca7d52"
+  },
+  "work_id": "lmw2-df36945d21d8535a2a9eae7f715d1313",
+  "work_spec_sha256": "911d2302c88de82627831880f1af9479e21a7e9095da4887f5af9c785a7e8f62"
+}

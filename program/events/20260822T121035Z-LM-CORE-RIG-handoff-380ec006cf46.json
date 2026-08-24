@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-22T12:10:35.645651Z",
+  "branch": "codex/run-089a453d-20260822t120859z-20c4ddbf",
+  "commit": "e76dd0f91c86a9133bf7c61e86df99b5203f9dc8",
+  "content_sha256": "380ec006cf460a8b438054e3366aff69d274fe1ad41c007b1fac21d9da667ab5",
+  "id": "20260822T121035Z-LM-CORE-RIG-handoff-380ec006cf46",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260822T120917Z-codex-retention-builder-v1-4-c8255ca9",
+    "status": "complete",
+    "summary": "researchctl run 20260822T120859Z-089a453d-mint-ep-v4-envelope-iden-20c4ddbf: passed",
+    "validation": [
+      "command=MINT_EP_V4_ENVELOPE_IDENTITY_SUCCESSOR_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

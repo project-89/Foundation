@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T09:56:49.508055Z",
+  "branch": "codex/decision-ep-v4-noncircular-auth-source-20260821",
+  "commit": "a241389bf197070b60078571b8ab04777dd2cca4",
+  "content_sha256": "b813a42081c0dfe4c2f14e10487c58fd25827f99a7880fbc2862fe06d02590ba",
+  "id": "20260821T095649Z-LM-CORE-RIG-handoff-b813a42081c0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit the closed custody event and rendered views, seal deterministic currentness, then preserve live canonical history and guarded-settle by detach, exact CAS, and reattach."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T094956Z-fresh-lm-core-evidence-adjudicator-97aa107a",
+    "status": "complete",
+    "summary": "Published sole COMPLETE EP V4 non-circular authorization source Decision 79648b1b939475adf0eda4afde890a17408f33ff1c78bfffe3a52aa2cf0240fc from sealed evidence only. Credit is limited to four exact source artifacts and frozen static/synthetic software qualification. Failed predecessor e436057d / b5316b8e remains failed and credit-false. No engineering envelope, live execution authorization, scientific WorkSpec, seed use, RunReceipt, empirical result, EP/device/Nursery/Living Mind capability, integration, safety, or architecture credit.",
+    "validation": [
+      "Exact lm-work-object-check PASS: 20 objects, stage complete, merge_state clean, blockers empty, next_action none, projection 9c2c60658b65dd87c66f64fb23968589e8de1339c305b1a2bcce3372d0ee49e8; no Python/checker/test/seed/science/Lean/CI rerun."
+    ]
+  },
+  "schema_version": 1
+}

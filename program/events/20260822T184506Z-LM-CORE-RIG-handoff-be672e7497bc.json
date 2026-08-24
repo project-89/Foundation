@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-22T18:45:06.853096Z",
+  "branch": "codex/decision-ep-v4-jcs-u63-source-20260822",
+  "commit": "91a643d7e19784f017054fdb15f8934f05b9c113",
+  "content_sha256": "be672e7497bc907f6709abf7ab1218354c4f28e626c718292e95eb0e5876d814",
+  "id": "20260822T184506Z-LM-CORE-RIG-handoff-be672e7497bc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Mint a fresh governed envelope/nonce and preregister a fresh scientific Work."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260822T183923Z-fresh-lm-core-evidence-adjudicator-62ae1899",
+    "status": "complete",
+    "summary": "Completed bounded EP V4 JCS u63 receipt-preimage source Decision f3797e169f584414ecbe3f08dc8889fec25afc1c3dbee928fd0cce59f7c8fd8b; no science, nonce, envelope, lease, publisher, or credit.",
+    "validation": [
+      "lm-work-object-check PASS; stage complete; blockers empty; projection 7e6fe291e04f862457ed82cf02c36a737cf6f611c18438242a76a09b934a5607"
+    ]
+  },
+  "schema_version": 1
+}

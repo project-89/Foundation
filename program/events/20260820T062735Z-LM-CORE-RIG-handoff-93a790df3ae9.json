@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T06:27:35.503635Z",
+  "branch": "codex/run-f6923e0e-20260820t062118z-9c428de3",
+  "commit": "5cb147092093b1f5b85f3b1c0611ca700badfc7f",
+  "content_sha256": "93a790df3ae97cf79a9698c788e42b57262639dd712fdeb084d9634286f8dfc1",
+  "id": "20260820T062735Z-LM-CORE-RIG-handoff-93a790df3ae9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T062243Z-codex-retention-builder-v1-4-fe9aae3d",
+    "status": "complete",
+    "summary": "researchctl run 20260820T062118Z-f6923e0e-integrate-r28-five-modul-9c428de3: passed",
+    "validation": [
+      "command=INTEGRATE_R28_FIVE_MODULE_UMBRELLA_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

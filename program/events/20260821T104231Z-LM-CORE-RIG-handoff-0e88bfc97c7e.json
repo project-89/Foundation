@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T10:42:31.019744Z",
+  "branch": "codex/decision-lane-b-four-module-qualification-20260821",
+  "commit": "c8cd048e537f7d2f7075ef3154b0803efb936d26",
+  "content_sha256": "0e88bfc97c7e574aedfbafcf9ae68fd234cfda163cb61e6f13ee475dbc41b469",
+  "id": "20260821T104231Z-LM-CORE-RIG-handoff-0e88bfc97c7e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Guarded-settle this closed branch to canonical main using detach, exact compare-and-swap, and reattach; then verify current views, clean worktrees, and no live sessions or activities."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T103610Z-fresh-lm-core-evidence-adjudicator-344e8b46",
+    "status": "complete",
+    "summary": "Published the sole COMPLETE Lane B four-module formal Decision 1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6 after sealed-evidence-only adjudication. The grant is conditional Rung-0 kernel qualification of the exact power-law horizon, compensated richness, finite-torus envelope, and spatial-temporal bridge modules; no BKT, task-memory, NPD-causation, experiment, device, Nursery, umbrella, capability, safety, integration, or architecture credit.",
+    "validation": [
+      "Exact lm-work-object-check PASS: 12 objects, stage complete, merge_state clean, blockers empty, projection 37dc82e0e5a0e891cb2c79509aa1e984d17cb37549459da2103a18f56dce104a; no Lean, Lake, CI, theorem audit, checker, RNG, model, or experiment rerun."
+    ]
+  },
+  "schema_version": 1
+}

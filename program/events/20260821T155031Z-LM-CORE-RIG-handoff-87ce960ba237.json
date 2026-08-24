@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-21T15:50:31.869675Z",
+  "branch": "codex/run-9fe24feb-20260821t152804z-94e870b9",
+  "commit": "ed2f1576c4d9b90035aed80936daa5c7bc5a5f2d",
+  "content_sha256": "87ce960ba237bfb16c389cde26213fa1e2487c586bb65cbb1fa720c35d1b0bb5",
+  "id": "20260821T155031Z-LM-CORE-RIG-handoff-87ce960ba237",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision_maker may assess Work lmw2-dcf5d363003954f2ae3c890a9fe24feb at Review 0d06fe7c6f052f33f67a88118d541cc48abeb2089ceb9097a295586394c12f68."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260821T154501Z-fresh-lm-core-software-referee-3266e680",
+    "status": "complete",
+    "summary": "Independent software Review PASS for publisher receipt-only scar-bound source qualification; no P0 punches, no rerun, no science, no activation, no integration, and no credit.",
+    "validation": [
+      "Review object-check PASS; 3 objects; stage=decision_pending; blockers=[]; exact target Candidate f31c76d53f5742dc23d426528e72c6b412b1804fe3b6cff3d2ff29fae5b03740."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "d52f196559117e4cef6fc8d429f66f4a74acb61dc83c398da5612c08a826f12a",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004"
+    },
+    {
+      "definition_sha256": "36f9432222b380c26db9a06681babd855a683b271789b625c1dd2986fde18ab6",
+      "hypothesis_id": "LMHYP-0005"
+    },
+    {
+      "definition_sha256": "01b72e00814817bbf7a89fb11ff96b1659545b1d748bc22334ef341296990322",
+      "hypothesis_id": "LMHYP-0006"
+    },
+    {
+      "definition_sha256": "f69ed43afecad30ea0a2f189ed7566e94cc67d4f3342d97ad8ab33cd4e24246c",
+      "hypothesis_id": "LMHYP-0017"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-d52f196559117e4cef6f",
+  "risks": [
+    "A sequence bank chosen after inspecting earlier results would invalidate threshold and hyperparameter claims.",
+    "The earlier mechanism put direction in fixed previous/live ports; it did not learn an antisymmetric coupling.",
+    "The later v3 Candidate is an immutable INVALID-WRITE scar: scramble writes were incomplete and its simultaneous train-plus-read slot swap was only coordinate covariance."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "sequential_memory",
+  "submitted_at": "2026-08-21T00:02:47.600961Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Assert reciprocal coupling symmetry and complete write accounting, compare Hebbian and equilibrium-EP-shaped writes, and require held-out successor generalization beyond the supplied three-cycle.",
+    "Freeze a new two-slot teacher and held-out sequence bank, query distribution, seeds, and evaluation thresholds without selecting them from prior scored cohorts.",
+    "Require simultaneous train-and-read slot swap to preserve results as a conjugate coordinate relabeling, while train-only and read-only swaps, live-live ports, time shuffle, cue permutation, no-write, and incomplete-write mutants fail."
+  ],
+  "suggested_read_paths": [
+    "docs/EP_ENGINE_PORT_SPEC_2026-07-05.md",
+    "experiments/lm_core/sandboxes/fable_n2_noise",
+    "program/claims/XFER-TEACHER-LATTICE.json",
+    "program/reconciliation"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/sequential_teacher_student_v1"
+  ],
+  "summary": "Preregister the corrected v4 successor to the exact two-slot teacher-lattice lineage. Direction remains in frozen previous/live ports while reciprocal weights learn cross-slot association; one-sided swaps must destroy the effect and the coordinate-covariant simultaneous swap must preserve it.",
+  "title": "Two-slot delay covariance teacher-lattice replication",
+  "work_kind": "empirical"
+}

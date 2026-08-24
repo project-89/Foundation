@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T00:46:22.814219Z",
+  "branch": "codex/register-f163dada-a0d981bb",
+  "commit": "25a8dbba45c72529ea0a9cce8d08bcfb217fe52c",
+  "content_sha256": "3696c9bd1ecd898cd1867c39f7590d380bf3fca12001d82e36c31e5105d03f66",
+  "id": "20260820T004622Z-LM-CORE-RIG-handoff-3696c9bd1ecd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "researchctl plan --work lmw2-4ba963ade4e3e4735c14da46f163dada"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T004600Z-codex-retention-sensitivity-v12-author-9bfe54d9",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_NURSERY_FRONTIER_BUNDLE_001 (lmw2-4ba963ade4e3e4735c14da46f163dada).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

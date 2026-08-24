@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T19:31:47.495238Z",
+  "branch": "codex/review-ep-v4-envelope-004-20260822",
+  "commit": "bd115c6b631fa7f85eccbcf7712279c862142d85",
+  "content_sha256": "b070cad919ca059e0797aeedb3536a050f4ccdc73d92cd15f9ace40dafa56b5c",
+  "id": "20260822T193147Z-LM-CORE-RIG-handoff-b070cad919ca",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T192632Z-fresh-lm-core-software-referee-2c75a23d",
+    "status": "complete",
+    "summary": "PASS software Review d01ff9b691acaf90f71880e1509d82fbcb186d378743f83dbc5d3cd3b9385891 published for exact two-path EP V4 envelope 004; no P0 defect, reveal untouched, no rerun or science.",
+    "validation": [
+      "object-check PASS: decision_pending, blockers empty, projection 703e03b95bd55a81f807936d47283971f14af0ca5b01b615d9465ed86524cf34",
+      "sealed producer evidence only: hostile 36/36 and synthetic 20/20 PASS"
+    ]
+  },
+  "schema_version": 1
+}

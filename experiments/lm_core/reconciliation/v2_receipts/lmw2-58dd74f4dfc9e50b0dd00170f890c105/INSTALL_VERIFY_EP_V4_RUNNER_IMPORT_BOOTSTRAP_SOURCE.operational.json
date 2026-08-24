@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,json,os,pathlib,subprocess,sys;P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();D='04d9a963e29ca499729d927377dba7a4557af39d';DT='cd82dd8e6d3937cd91892e57eac77d5f581b0a6f';RP='experiments/lm_core/two_slot_delay_covariance_v4/runner.py';OLD=('cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa',55138);NEW=('ed1c939f7dc6bc2438577d33d80a1fefd8d8b313250be870dc01927b5d1ccc4b',55476);assert subprocess.check_output(['git','rev-parse',D],text=True).strip()==D and subprocess.check_output(['git','rev-parse',D+'^{tree}'],text=True).strip()==DT;p=P(RP);before=p.read_bytes();assert (H(before),len(before))==OLD;after=subprocess.check_output(['git','show',D+':'+RP]);assert (H(after),len(after))==NEW and after.count(b'Bootstrap only this frozen local-module directory before importing siblings.')==1;t=p.with_name(p.name+'.runner-import-bootstrap.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(after);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);assert (H(p.read_bytes()),len(p.read_bytes()))==NEW;u=subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py'],text=True,capture_output=True);assert u.returncode==0 and 'Ran 18 tests' in u.stderr and 'OK' in u.stderr,(u.returncode,u.stdout,u.stderr);W='lmw2-9bf88b31d4c6c3882c54e555a57d6f85';S='59173e7056e8dadfb930aee623021e5373ffdcc347efcc70cf03b3f8473000d2';w=json.loads(P(f'program/living_mind/work_objects/{W}/work_spec/{S}.json').read_text());c=w['exact_commands'][0];out=P('experiments/lm_core/results/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4');lease=P('experiments/lm_core/execution_leases/two_slot_delay_covariance_v4/e8f7cea57d0fff8c62610a0c8233662667299d77c8550592c87774fd280d84f4.json');assert not out.exists() and not lease.exists();q=subprocess.run(c['argv'],cwd='.',env=dict(os.environ),text=True,capture_output=True);assert q.returncode==2 and 'engineering envelope static bindings drifted' in q.stderr and 'ModuleNotFoundError' not in q.stderr and not q.stdout and not out.exists() and not lease.exists(),(q.returncode,q.stdout,q.stderr);print('EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE_OK: one runner postimage; 18 tests PASS; unchanged exact launcher passes import and fails closed before envelope/lease/output/RNG/science')"
+  ],
+  "authority_commit": "f479fd5823a7b8736143d0eb794aa09240ab50bb",
+  "authority_tree": "c6361d7eee96cc48b00ca6751a3a8553b6b53488",
+  "command_id": "INSTALL_VERIFY_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "c733abd91feddce49b142ee9fa2794129fdf4235977e6e063adc9aaa8ca801c7",
+    "role": "producer",
+    "session_id": "20260822T094807Z-codex-retention-builder-v1-4-f2bbbc88"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 175,
+    "sha256": "670ff82b5be5fe3d9ff5cb73d2e76ffdfe5b60369a7b575a3db1721b9f1e26bc"
+  },
+  "work_id": "lmw2-58dd74f4dfc9e50b0dd00170f890c105",
+  "work_spec_sha256": "7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5"
+}

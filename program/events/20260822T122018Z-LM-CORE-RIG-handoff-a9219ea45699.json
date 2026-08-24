@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T12:20:18.649408Z",
+  "branch": "codex/review-ep-v4-envelope-identity-successor-20260822",
+  "commit": "15686321dd27a30d1b91ce35d6a690d4a09e23ec",
+  "content_sha256": "a9219ea4569948e778367bf01674e12f59d24070eb1c6108e7adf14194f0899f",
+  "id": "20260822T122018Z-LM-CORE-RIG-handoff-a9219ea45699",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct decision-maker may audit sealed evidence and publish one bounded Decision; no Review-branch CAS."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T121547Z-fresh-lm-core-software-referee-5496db4b",
+    "status": "complete",
+    "summary": "Published bounded P0-only PASS software Review 28ecdc79eb56f864dd05dd50db19cb6c1eee564b6bedd00fcf0a59fc34bcc00d for the EP V4 identity-only envelope successor; exact two-path scope, sole _001-to-_002 semantic identity delta, derived self-seal, unchanged authority/bindings/nonce/seeds/launcher, sealed 36+18 evidence, and no-science ceiling all reconcile.",
+    "validation": [
+      "lm-work-object-check PASS: decision_pending, merge_state clean, no blockers, next_role decision_maker; no tests or science rerun."
+    ]
+  },
+  "schema_version": 1
+}

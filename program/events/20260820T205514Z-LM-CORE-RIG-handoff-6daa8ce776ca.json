@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T20:55:14.314310Z",
+  "branch": "codex/register-90418bb2-48e0faef",
+  "commit": "4789c9f8a0d0d00521795843f568a998ab931ed0",
+  "content_sha256": "6daa8ce776ca4077cc141b59906f979d31718404aba3cab181065ca8e230c179",
+  "id": "20260820T205514Z-LM-CORE-RIG-handoff-6daa8ce776ca",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "researchctl plan --work lmw2-eedcb2e374d3cefd5aa4b5c390418bb2"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T205440Z-codex-retention-sensitivity-v12-author-7e9800ce",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_CALIBRATED_DEVICE_BRIDGE_UMBRELLA_001 (lmw2-eedcb2e374d3cefd5aa4b5c390418bb2).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

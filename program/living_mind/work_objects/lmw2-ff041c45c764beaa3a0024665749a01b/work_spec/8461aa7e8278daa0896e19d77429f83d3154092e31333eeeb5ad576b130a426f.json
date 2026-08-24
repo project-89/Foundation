@@ -1,0 +1,115 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "ff041c45c764beaa3a0024665749a01b8e178d442fcf690faa7bb25ed1244c50",
+    "role": "author",
+    "session_id": "20260819T210047Z-codex-retention-sensitivity-v12-author-7d122050"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmformal-lohe-stability-lte-conditional-v2",
+      "max_rung": 0,
+      "statement": "At exact source SHA-256 446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4 (15798 bytes) and the pinned Lean toolchain, the module elaborates: normalization stability away from the origin; a unit-tangent normalized residual step with the stated Euler stability factor; ambient and normalized local-error bounds for a supplied exact integral trajectory under explicit pointwise Lipschitz, integrability, tangent, unit-norm, nonnegative-step, and linear field-variation premises; and the existing conditional inverse-depth/discrete-Grönwall convergence chain. This grants no ODE solution existence, no trained-transformer regularity or coefficient interpolation, no exact finite-time flow identification, no empirical approximation bound, and no capability claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-lohe-stability-lte-qualification",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "74f358ea2e5b866b2fbd27b99c2d3a30548cc8577a2845e2cf693538833667cd",
+      "work_id": "lmw2-20e0d7333c75e6281a7f9cd5dba03376",
+      "work_spec_sha256": "048916aca63e7f51db183ae7b3e82037c18f2e04ec32414a4758e0dd1b46656c"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_STABILITY_LTE_QUALIFICATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,pathlib,subprocess;p=pathlib.Path('Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean');b=p.read_bytes();assert len(b)==15798 and hashlib.sha256(b).hexdigest()=='446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4';subprocess.run(['lake','--no-cache','build','Foundation.Rung0_Substrate.LoheContinuousDepthLimit'],check=True)"
+      ],
+      "command_id": "CHECK_LOHE_STABILITY_LTE_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "8461aa7e8278daa0896e19d77429f83d3154092e31333eeeb5ad576b130a426f",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "32e045fd63570357374b27a949d852fa34c26e58",
+  "prepublication_tree": "6c8c0e4be51090c6bfed95c27d4a187c0180d34b",
+  "question": {
+    "protocol_evidence_id": "LMHYP-0024:7df782d8350f797fe1756fe5195dd1914f9fde8243db08ec9eceb248bdc95b83:STABILITY_LTE",
+    "question_key": "FORMAL:LMHYP-0024:LOHE_STABILITY_LTE:V2",
+    "statement": "At the exact settled source decision and frozen source bytes, does the LoheContinuousDepthLimit module build under the pinned Lean toolchain and establish only the explicit normalized-step stability and conditional exact-trajectory local-error theorems added to the existing discrete Gronwall chain?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "ci/lean_cache.py",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0024.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ff041c45c764beaa3a0024665749a01b",
+      "experiments/lm_core/research_manifests/lmw2-ff041c45c764beaa3a0024665749a01b.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-20e0d7333c75e6281a7f9cd5dba03376/decision/74f358ea2e5b866b2fbd27b99c2d3a30548cc8577a2845e2cf693538833667cd.json",
+      "program/living_mind/work_objects/lmw2-20e0d7333c75e6281a7f9cd5dba03376/work_spec/048916aca63e7f51db183ae7b3e82037c18f2e04ec32414a4758e0dd1b46656c.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_lohe_stability_lte_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ff041c45c764beaa3a0024665749a01b"
+    ]
+  },
+  "work_id": "lmw2-ff041c45c764beaa3a0024665749a01b"
+}

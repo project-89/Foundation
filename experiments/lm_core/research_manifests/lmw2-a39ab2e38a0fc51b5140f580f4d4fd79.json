@@ -1,0 +1,69 @@
+{
+  "claim": {
+    "claim_id": "protected-innovation-nodemeta-amendment-v1",
+    "max_rung": 0,
+    "statement": "Starting from the formally qualified ProtectedInnovationUpdate source at SHA-256 458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c and 5,849 bytes, this metadata-only amendment produces exact SHA-256 2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b and 7,862 bytes by adding only the Foundation.Meta import/open and six bounded Rung-0 proven NodeMeta definitions for already-qualified theorems. No theorem statement or proof is changed. This source-stage claim grants no Foundation import, generated-registry visibility, empirical continual-learning guarantee, runtime refinement, or Nursery capability credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import base64,hashlib,os,pathlib,subprocess,zlib;P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();p=P('Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean');old=p.read_bytes();assert len(old)==5849 and H(old)=='458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c';X='c-qZb-HsbI6uzIQIFt)^AxRhRShPq>=?@YuD_V-sYMDASPR4X%&w4z&O%W0o2$frexI;p`1uwxv?2~Yg?V0gRCYz)bN^hEV?DO}XbG~Ee<~aJil5;qKGSSQ=8C-q;3#8m|y%18AMkG*ZWq4wE3PMVC!HiH6sv>2Emy;;ED=xSM1~c4mI4Es0C6!*V9A<1G@+GKQAS0=GIfAm98qE>|!j$#Ndm^85ZD{W|xR<odv|0d*aHUWs9+v!)1WW)PWgIjwtK0}QKQK&`&V;#=Xn|3{FSuTI4Z!nXYGF?*nJ*)jEBt6OJR3+VP(Ifeyabl#fq+~{&NOOgsjATY%S`0lI^vgr&6$v;L5Un{+auIV#_?z9HU@?Em**AJ<Q9etBl+;wXD7E|FIBi;K&wio80UTKEtyvKfN^mf`zZVHjmv^198I3{sb)S>q}y$a7z%CTN$Y3<!ci2t;3;l@pvY{c`2waqSC^2ZvyyzX@sP#_2O;EW!-8@Etrg`GFdx_`nxjWd8g7^6bFNhf97>dunF@0a)mu|XWDZ4{FAAYWf~X}*A~+R(vdR&s5rPT}mGT_Xh!V9ZatsALsB}r_x@-hp<%I2V&%vB<Spq+=Tt={NHc()hL|`xki7=2U^epEQS)o;aXrbz682L4c#y2CeC@|aLJ~LS^ruCn92s*oYa-SPEuuMgF5I?M@rJ+zvj?)yQixz*x<kKjUY{4Cl{WDRd3M{w2hN$!vb5eWuNn>ynT`(=!6qEGZzy5^Ba0ri<1%LZHIK3mJ!H@9QpJx%k=>yC|o}w+c)M9ZL6R?2CXK;$5xJJQgm6(Uts;eJ<!*8PK=6DQuR_eaa$V4ff3Q5ScH9ew0J6|!;P{%xjCoFXT$pkR6m^}n@Wvt;T4|>Q++aUG`zeBViu73O(9`D26GyD_(KO{eo(5a4S3-{ivLJ;BTLjsj+>&!DJN$l@Cr>JNOhL~aRV%>D2ninari`(asbNQ{NnGO2B$*~r*0mrcS-Lh+;cYbj^7#tGeHaMrga8-g8nAx^d8v2tuAk-a@4|e<Q?RF~AFc|Q_=?neXqeh7z5rV)ex9=UWUtWFx$6$c^&Jkikk!H+Q=}J%L3`wrX2IyVg^9EGKEuXA$tm9JVzWyxWLCP>(#V>s}+T-Z4mDgtB-t~^|JJnvsJ{%!!A0EMUiDEK#!674OX$iN**uGLh5_lRr%8LC-?59@ox?=F|)D;0)pq1dkcIL9?w9rE7&s~JifEi~2?$MX@<%%;SrzJ-Ek8?gVqoKSVIVpBXh)bT&e51LAw1YhyDF{`YF5D}uPv7HCp~H+`UzFRyAGfFeX(sFr{q+^z&4vy{0|D+d#TJxB^Knt-u@>{p5HBzs4wlsCOKv8(E9U1h)mB6f7-D#c*JB>UFR<4ol^6kOB4Hk6pG?$udk_x|RnQ-*+U*?um@hYi>#T`=mmtpwskl6UH2{YNvKeD9{Ky^!Y<<68e*!na*YIAi38b9*v^Sukh@%Y@f&KP+WsMe}UPD+@wp4Pa^0ebQuHsmi?3(huaO`rnIRcvsXQSWyj+AV}M3U6UdhWXB^KRGN=+5)~8XGGvMo4x>nEp|nxiZBvc2zoR{N1{N^=olt>5@dY!mujx*mnf%!$EcUYCVQaP1BAW9|kXqIKkWDzIO|&X}PZ4N+ubTbGm|DU$Jh&h?~n<UAiwdbGSo0Gxo-+_LCOL?HE9+S6Do%kqd;nQ{9c7=6<?X>!>5C?&y>%j&Va!srlN~XmjqYG;eR%Sv!CE**8csx<bl%Su?V~I^)$w)*Zh4GBAvOTe$IpWBSqY^^<?smtN67gR2)W054v6nWWpIm1WEKA(ES>6!iVuN4vvnYdN%~$v`wRC7Rn~Nt^KDF2Vq}VLymnI))OaNV(o$vX8vCHrje@uPevfTv4nT$rCgh?}KP6&B&{l^ergU5_YU+*bPjB$Y#Ry)mB?~SZCAKi=VbYWCht_mb&`s_h1lmk<a|J;t;A0Xb6*^x3+Ag$+i<aX*8tzd1&H0I~6D!=0~V#`fd!O<U;jlO<r7^^8G8%J@-%n%|nGt0#bmx{j<lo`_{1(JWmPsT@Y{9XjE#4KY-JZc_LD}5Z*qgM}z_VU!u7V<GcRuv-YwPU~{(GIIkIqgU5_m%w{omH3ZkTy@vTn>bUb<NWph+R>XKze4UGSLvb)u+7luX!q$w}0b$$tJKe92`8IQ17bvUq$bYphg{`Hdp-i-@dyK?oI{XxNbNmLp`6jUyg?l{LtjLfO=fXb35snB(M6VlCr9sd)j#G#501wb(oSPTF1)TMA^7zS<t)(D4(`!5)IvBxIA?;;;V&6xl3yKjYw{g62GBj<i+=GMn^~Q=Z#i~_$!-ty{ILVUaPw(IR>STOyaPa;IP=9{+;De!nQYur{(9^1ziNr46fbTYhaP6&Y=P<67v`Z)-1y@QN9NpeR2Zvhwlw7X7;s5uMTsIBx8pm~Vc8TI~kYPcr+zp|g^V=U)dN+bF?yn^y2Zx%M$j3oBJI8UWVJ;lthVt|^#Bs1e?;6A*Av;BI-SpGE3jaT%HO%ZUUArAAuOwcD{n3Yh0Yx9isu-?t_v_og6FwsHmEXYr2J~{-(E';new=zlib.decompress(base64.b85decode(X));assert len(new)==7862 and H(new)=='2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b';N=bytes([10]);r=new.replace(b'import Foundation.Meta'+N,b'',1).replace(N+b'open Foundation.Meta'+N,b'',1);a=r.index(N+b'/-! ## Theorem-graph registration -/');z=r.index(N+b'end Foundation.Rung0'+N,a);assert r[:a]+r[z:]==old;t=p.with_name('.'+p.name+'.nodemeta.tmp');f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(new);f.flush();os.fsync(f.fileno());os.fchmod(f.fileno(),0o644);f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d);assert len(p.read_bytes())==7862 and H(p.read_bytes())=='2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b';q=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in q.splitlines()}=={'Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean'}"
+    ],
+    "command_id": "AMEND_PROTECTED_INNOVATION_NODEMETA_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "09e57f178da50a449a54ccff5d650b7bffae35ccbd7276c4b6983f19c08b8efd",
+      "work_id": "lmw2-0922f379ab5aa7a5473e41413c91d1fe",
+      "work_spec_sha256": "001b3b5eaa8f853f926eee990d1a165e7ed2a12b70d2bac0505d58abf1d35d86"
+    },
+    {
+      "decision_sha256": "38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e",
+      "work_id": "lmw2-4fe8fe1471a7a8d00f0a4a706e67a337",
+      "work_spec_sha256": "98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f"
+    }
+  ],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_NODEMETA_AMENDMENT_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "PROTECTED_INNOVATION_METADATA_ONLY_2ECBFA18_7862",
+  "question": "Can the formally qualified ProtectedInnovationUpdate source receive a metadata-only theorem-graph amendment for six load-bearing declarations without changing any theorem statement or proof?",
+  "question_key": "SOURCE:PROTECTED_INNOVATION_UPDATE:NODEMETA_AMENDMENT:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/AddressedBank.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/decision/09e57f178da50a449a54ccff5d650b7bffae35ccbd7276c4b6983f19c08b8efd.json",
+    "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/work_spec/001b3b5eaa8f853f926eee990d1a165e7ed2a12b70d2bac0505d58abf1d35d86.json",
+    "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/decision/38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e.json",
+    "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/work_spec/98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "protected-innovation-source",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean"
+  ]
+}

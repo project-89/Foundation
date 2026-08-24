@@ -1,0 +1,131 @@
+{
+  "causal_inputs": [
+    "0b631fc464e0a9cfb5b207a9856ccc97f8b821f25078b8f09d524605234f979a",
+    "7ec5d2615332bcc29d72cda11cc8e64655b22f36d248ada7e389161543246e62",
+    "b6dc29582121ad8636415d68373f7f5de7090e43557eebef0b3767b28301a48f"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-frontier-umbrella-integration-correction-v2",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation.lean",
+          "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+          "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+          "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+          "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+          "Tools/GenViews.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0008.json",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0013.json",
+          "experiments/lm_core/hypotheses/LMHYP-0024.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0b890d56ca1bb3934a0d65ec963f8c31/INTEGRATE_FRONTIER_UMBRELLA_CORRECTED.operational.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb07bc584c7417896c2761f55ab7dae/INTEGRATE_FRONTIER_UMBRELLA_EXACT.operational.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c449c0eaa2e6a07951698fbfd69fb352",
+          "experiments/lm_core/research_manifests/lmw2-c449c0eaa2e6a07951698fbfd69fb352.json",
+          "generated/registry.yaml",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-0b890d56ca1bb3934a0d65ec963f8c31/candidate/6bccc9564a106c2646508111d86e39aaf9c8cba15c98b136c90a2ae0caabf85e.json",
+          "program/living_mind/work_objects/lmw2-0b890d56ca1bb3934a0d65ec963f8c31/work_spec/d0d4b725c348c195ec40e3d65aa1106df59e3227e763fe3f8f89fbaa2034f8de.json",
+          "program/living_mind/work_objects/lmw2-bfb07bc584c7417896c2761f55ab7dae/candidate/09f0295d953ba04a5c78ec18b84c4b5f6ef7b02f0423b03f5cef6e9b9a82092f.json",
+          "program/living_mind/work_objects/lmw2-bfb07bc584c7417896c2761f55ab7dae/work_spec/2efcf5cb34c9bf16a3c491304f9c83147e6c8a4676361ab6cba0b6b3a1cd5884.json",
+          "program/living_mind/work_objects/lmw2-ed92780787350c3958ce865fc505f359/decision/e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164.json",
+          "program/living_mind/work_objects/lmw2-ed92780787350c3958ce865fc505f359/work_spec/835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6.json",
+          "program/living_mind/work_objects/lmw2-ff041c45c764beaa3a0024665749a01b/decision/f37e929a5e210456d73366fd56f651baa7a90a81184007447d9506dc0e595f77.json",
+          "program/living_mind/work_objects/lmw2-ff041c45c764beaa3a0024665749a01b/work_spec/8461aa7e8278daa0896e19d77429f83d3154092e31333eeeb5ad576b130a426f.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c449c0eaa2e6a07951698fbfd69fb352",
+          "generated/registry.yaml"
+        ]
+      },
+      "statement": "Corrects only the infrastructure defects of failed uncredited Candidates 09f0295d953ba04a5c78ec18b84c4b5f6ef7b02f0423b03f5cef6e9b9a82092f (execution receipt 144fa776a3d0f97db75441830692cbda870bb955998d1d9cc1c01c50f9805417, credit=false) and 6bccc9564a106c2646508111d86e39aaf9c8cba15c98b136c90a2ae0caabf85e (execution receipt 460f5d023f50270b5d33d973ee33a3837c2202023f2c7301545071c6ede5a428, credit=false). At Lohe Decision f37e929a5e210456d73366fd56f651baa7a90a81184007447d9506dc0e595f77 and Nursery Decision e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164, an initially package-empty guarded worktree clonefile-seeds the canonical verified Lake packages, retains Foundation.lean SHA-256 537210f6a8846df231521e241041a0ef3b930227f9160c606be055627e9209b8 and its three ordered imports, builds Foundation with pinned absolute Lake, and records sixteen relevant Rung-0 proven, sorry-free nodes exactly once at 368 total. Neither failed predecessor receives credit. This grants integration visibility only and none of the excluded ODE-existence, trained-transformer, continual-learning, overcapacity, runtime-refinement, empirical, or Nursery-capability claims."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "e0180431fd1ddd1bb850f9ac7bc6b46e008fc6501ba4819f1cc4a1ec9c4371e5",
+    "role": "decision_maker",
+    "session_id": "20260819T231001Z-fresh-lm-core-evidence-adjudicator-1bf25fee"
+  },
+  "display_id": "LMFORMAL_FRONTIER_UMBRELLA_INTEGRATION_CORRECTION_002",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T224922Z-codex-retention-sensitivity-v12-author-aae51259",
+      "20260819T225254Z-codex-retention-builder-v1-4-87ebbe85",
+      "20260819T230551Z-fresh-lm-core-software-referee-ae353a3f"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "d9211986c673eaf9bcb9083567c175c6e05aaf8d",
+  "integration_tree": "452e24cddbba7cf91e0ad470c77bfbed815dce3d",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation.lean",
+      "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "Tools/GenViews.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0008.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0024.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0b890d56ca1bb3934a0d65ec963f8c31/INTEGRATE_FRONTIER_UMBRELLA_CORRECTED.operational.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb07bc584c7417896c2761f55ab7dae/INTEGRATE_FRONTIER_UMBRELLA_EXACT.operational.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c449c0eaa2e6a07951698fbfd69fb352",
+      "experiments/lm_core/research_manifests/lmw2-c449c0eaa2e6a07951698fbfd69fb352.json",
+      "generated/registry.yaml",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-0b890d56ca1bb3934a0d65ec963f8c31/candidate/6bccc9564a106c2646508111d86e39aaf9c8cba15c98b136c90a2ae0caabf85e.json",
+      "program/living_mind/work_objects/lmw2-0b890d56ca1bb3934a0d65ec963f8c31/work_spec/d0d4b725c348c195ec40e3d65aa1106df59e3227e763fe3f8f89fbaa2034f8de.json",
+      "program/living_mind/work_objects/lmw2-bfb07bc584c7417896c2761f55ab7dae/candidate/09f0295d953ba04a5c78ec18b84c4b5f6ef7b02f0423b03f5cef6e9b9a82092f.json",
+      "program/living_mind/work_objects/lmw2-bfb07bc584c7417896c2761f55ab7dae/work_spec/2efcf5cb34c9bf16a3c491304f9c83147e6c8a4676361ab6cba0b6b3a1cd5884.json",
+      "program/living_mind/work_objects/lmw2-ed92780787350c3958ce865fc505f359/decision/e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164.json",
+      "program/living_mind/work_objects/lmw2-ed92780787350c3958ce865fc505f359/work_spec/835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6.json",
+      "program/living_mind/work_objects/lmw2-ff041c45c764beaa3a0024665749a01b/decision/f37e929a5e210456d73366fd56f651baa7a90a81184007447d9506dc0e595f77.json",
+      "program/living_mind/work_objects/lmw2-ff041c45c764beaa3a0024665749a01b/work_spec/8461aa7e8278daa0896e19d77429f83d3154092e31333eeeb5ad576b130a426f.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c449c0eaa2e6a07951698fbfd69fb352",
+      "generated/registry.yaml"
+    ]
+  },
+  "object_sha256": "421ce505aa154bfada1f55086ce36b9b2f3e74d32a713b6c6fd7de1da1e4d776",
+  "object_type": "decision",
+  "prepublication_commit": "3393d41a7f977fded6e69e6ab416b9277eaefd2a",
+  "prepublication_tree": "c5571511146889d1ace08be6e52881a4f0a43643",
+  "report": {
+    "bytes": 2097,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c449c0eaa2e6a07951698fbfd69fb352/FRONTIER_UMBRELLA_V3_DECISION_2026-08-19.md",
+    "sha256": "e0180431fd1ddd1bb850f9ac7bc6b46e008fc6501ba4819f1cc4a1ec9c4371e5"
+  },
+  "review_sha256s": [
+    "7ec5d2615332bcc29d72cda11cc8e64655b22f36d248ada7e389161543246e62"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-c449c0eaa2e6a07951698fbfd69fb352",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b6dc29582121ad8636415d68373f7f5de7090e43557eebef0b3767b28301a48f"
+}

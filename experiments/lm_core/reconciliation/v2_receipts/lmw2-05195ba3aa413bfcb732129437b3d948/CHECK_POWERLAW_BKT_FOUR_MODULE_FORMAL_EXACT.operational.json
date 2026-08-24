@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,os,pathlib,re,subprocess,tempfile\nP=pathlib.Path\nH=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest()\nA={'Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean':('3bdebaeb17ef8bd354227835d10bdfffa66e021ccfc850888a86d2a045da2dcc',5050),'Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean':('64af6adad0e186a8e23cea2b1f7e489a9a99c0a228031a757ca995692790cb9d',8919),'Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean':('fc781b2943bb1f69a1acf82137cf4a94075d040345f6533765e87fd2242672f7',15551),'Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean':('f15bd48fd486d03645bdb21a5d2d63288a5f8e2fbf15a7def2b972695d597f23',14370)}\nT=['Foundation.Rung0_Substrate.PowerLawMemoryHorizon','Foundation.Rung0_Substrate.PersistenceQualifiedRichness','Foundation.Rung0_Substrate.FiniteTorusPowerEnvelope','Foundation.Rung0_Substrate.SpatialTemporalMemoryBridge']\nN0='Foundation.Rung0.PowerLawMemoryHorizon.';N1='Foundation.Rung0.PersistenceQualifiedRichness.';N2='Foundation.Rung0.FiniteTorusPowerEnvelope.';N3='Foundation.Rung0.SpatialTemporalMemoryBridge.'\nD=[N0+x for x in ['memoryHorizon_mono','memoryHorizon_le_of_pointwise','geometric_memoryHorizon_le','powerLawKernel_nonneg','powerLaw_memoryHorizon_lower','powerLaw_memoryHorizon_tendsto_atTop']]\nD += [N1+x for x in ['scalarRichness_mono','protectedRankOfSubspace_mono','protectedRank_extended_eq_succ','capital_difference_eq_sector_exchange','capital_mono_of_compensation','CompensatedRichnessReceipt.richness_nondec','CompensatedRichnessReceipt.capital_nondec']]\nD += [N2+x for x in ['torusVolume_pos','normalizedGreenDiff_nonneg','normalizedGreenDiff_ge_continuum','normalizedGreenDiff_le_continuum','separation_pos_of_inScalingWindow','greenKernel_le_power_of_log_lower','power_le_greenKernel_of_log_upper','greenKernel_power_sandwich','spatialCorrelation_le_power']]\nD += [N3+x for x in ['connectedTaskSignalValue_nonneg','temporal_exponent_le_one','marginalStiffness_eq_two_over_pi','carrierHorizon_power_lower','connectedTaskSignalHorizon_power_lower','joint_scaling_yields_unbounded_connectedTaskSignalHorizon','recursivePhaseDepthOfNPD_le','forgetConnectedTaskSignal_not_injective']]\n",
+    "assert not subprocess.check_output(['git','status','--porcelain'],text=True)\nassert len(A)==4 and len(T)==4 and len(D)==30 and all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items())\nfor p in A: assert re.search(rb'\\b(?:sorry|admit|axiom|unsafe)\\b',P(p).read_bytes()) is None,('forbidden source token',p)\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink();assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True)\nE=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake'\nsubprocess.run([L,'--no-cache','build',*T],check=True,env=E)\nS='import Foundation.Rung0_Substrate.PowerLawMemoryHorizon\\nimport Foundation.Rung0_Substrate.PersistenceQualifiedRichness\\nimport Foundation.Rung0_Substrate.FiniteTorusPowerEnvelope\\nimport Foundation.Rung0_Substrate.SpatialTemporalMemoryBridge\\n\\n'+'\\n'.join('#print axioms '+d for d in D)+'\\n'\n",
+    "Q=None\ntry:\n with tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='powerlaw_bkt_four_module_axiom_audit_',delete=False,encoding='utf-8') as f:f.write(S);Q=f.name\n R=subprocess.run([L,'env','lean',Q],check=True,env=E,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nfinally:\n if Q is not None:P(Q).unlink(missing_ok=True)\nassert R.stderr=='';O=R.stdout;assert 'sorryAx' not in O and all((\"'\"+d+\"'\") in O for d in D)\nB=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',O,re.S);W={'propext','Classical.choice','Quot.sound'}\nfor b in B: assert {x.strip() for x in re.sub(r'\\s+',' ',b).split(',') if x.strip()}<=W\nassert len(B)+O.count('does not depend on any axioms')==len(D)\nassert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items())\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nprint(O,end='');print('POWERLAW_BKT_FOUR_MODULE_FORMAL_OK: four exact modules elaborate in one focused build; all 30 theorem declarations pass forbidden-token and focused axiom audits; conditional Rung-0 kernel qualification only; Candidate remains receipt-only')"
+  ],
+  "authority_commit": "9d0541cb3670c93043af881265eaebe7bd322fca",
+  "authority_tree": "2904fd8b4731bf5520650126d0afa6dd471dcd2b",
+  "command_id": "CHECK_POWERLAW_BKT_FOUR_MODULE_FORMAL_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3988332f9d910fa41619b0f26cb0c4cdb2c52ae523d4a4dd5520716d9c58c0b9",
+    "role": "producer",
+    "session_id": "20260821T101438Z-codex-retention-builder-v1-4-42992c6a"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 5205,
+    "sha256": "25c55fb053f072e35959b738e1bd8b321800eee80e7b2d0207616ffa1ce99b09"
+  },
+  "work_id": "lmw2-05195ba3aa413bfcb732129437b3d948",
+  "work_spec_sha256": "58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07"
+}

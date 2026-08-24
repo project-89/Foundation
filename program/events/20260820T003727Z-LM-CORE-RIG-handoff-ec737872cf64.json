@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T00:37:27.747141Z",
+  "branch": "codex/protected-metadata-review-20260820",
+  "commit": "4dc1b03189c699f5ec3c446a659245693d8c4b63",
+  "content_sha256": "ec737872cf6443d761c854f4772938cb80d4eca8672439f8fe46f35ea91be3e9",
+  "id": "20260820T003727Z-LM-CORE-RIG-handoff-ec737872cf64",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision-maker publishes the bounded metadata-stage Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T003522Z-fresh-lm-core-software-referee-0bc016be",
+    "status": "complete",
+    "summary": "Independent ProtectedInnovation metadata-only source audit PASS; published exactly one Review with no Lean rerun, adjudication, or merge.",
+    "validation": [
+      "Review c1a2296739646f5e9498a159c3fe125c93a2f32cf61ac4691ca66f3d6d3c68a3; object-check PASS; projection decision_pending with no blockers."
+    ]
+  },
+  "schema_version": 1
+}

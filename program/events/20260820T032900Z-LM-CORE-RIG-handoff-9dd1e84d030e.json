@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T03:29:00.061315Z",
+  "branch": "main",
+  "commit": "176306f337ee08e5de885a35b50e26f9755a60d1",
+  "content_sha256": "9dd1e84d030eafacb4aa43bb41047bdb416b1300b06374373b1cafafc52a7892",
+  "id": "20260820T032900Z-LM-CORE-RIG-handoff-9dd1e84d030e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl run --work lmw2-761921bbeb211b25b795116fde1ca2d7"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T032417Z-codex-retention-sensitivity-v12-author-a070235b",
+    "status": "complete",
+    "summary": "Authored the registered 48,843-byte skyrmion native-substrate v2 protocol with T0-T4 builds, LLG/Thiele bridge boundary, fixed-reservoir versus in-situ-learning split, controls, receipts, safety, facility tiers, and theorem-measurement traceability.",
+    "validation": [
+      "Exact registered document command PASS; git diff --check PASS; SHA-256 a3abd607cda493c1e03712d8c9bb5dc2ac30df194734e59ff342f55f6908ed0f"
+    ]
+  },
+  "schema_version": 1
+}

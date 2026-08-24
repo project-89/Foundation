@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-21T06:17:49.538161Z",
+  "branch": "codex/register-ea3461c1-8d30f060",
+  "commit": "1077dd3ac37cb8144beb4f87b890ead9c6ad363d",
+  "content_sha256": "fa3d5f2e4fcd4c8afac41ddc0bb3e7322e872b59b19e904061f2f2d3b99e87d8",
+  "id": "20260821T061749Z-LM-CORE-RIG-handoff-fa3d5f2e4fcd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-c53d99e0e8e3e94ed47cc920ea3461c1"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260821T061713Z-codex-retention-sensitivity-v12-author-da30ebec",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_TWO_SLOT_EP_TWO_MODULE_QUALIFICATION_001 (lmw2-c53d99e0e8e3e94ed47cc920ea3461c1).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

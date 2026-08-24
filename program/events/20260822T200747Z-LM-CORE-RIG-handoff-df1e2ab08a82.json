@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-22T20:07:47.356644Z",
+  "branch": "codex/ep-v4-004-candidate-c8e3b083",
+  "commit": "99c4ea3f64ed40849ebdf4c6d9c511d6f3055b7c",
+  "content_sha256": "df1e2ab08a82ad5364aee756aad547e114ac6a9a56f0da58981962c37b485c0d",
+  "id": "20260822T200747Z-LM-CORE-RIG-handoff-df1e2ab08a82",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [
+      "Dedicated EP V4 task resumes from dry manifest c8e3b08326737a8adf42902343ebc45743bf8233c14457072e4b89b8ef2c6a2f after verifying canonical main and all gates."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260822T200537Z-codex-retention-builder-v1-4-bac41c7b",
+    "status": "paused",
+    "summary": "Paused cleanly for transfer to dedicated EP V4 execution task. Scientific 004 Work remains dry-only/unregistered; no command, Candidate, lease, output, RNG, or RunReceipt was created.",
+    "validation": [
+      "branch clean; no owned process; no evidence paths; reveal remains private"
+    ]
+  },
+  "schema_version": 1
+}

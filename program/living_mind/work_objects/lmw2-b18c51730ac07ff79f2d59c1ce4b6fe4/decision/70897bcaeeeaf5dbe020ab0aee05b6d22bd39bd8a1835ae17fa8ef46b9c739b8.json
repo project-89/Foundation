@@ -1,0 +1,89 @@
+{
+  "causal_inputs": [
+    "cfd850eeaf351203237cc304cee89f0583594ea31d89d94edc8dc8f4136b109c",
+    "f723701417611b68ba40a826e791777447a20b15ad90c36b9e29f9d15f28306c",
+    "fb929edc5c5b1aa4909ec154c50f4249be8a223ac0315c89bca0531abe8bc9c0"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "universal-coherence-growth-source-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0013.json",
+          "experiments/lm_core/hypotheses/LMHYP-0019.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4",
+          "experiments/lm_core/research_manifests/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope adds exactly Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean and Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean. This precursor grants no source, theorem, build, physical-applicability, universal-law, thermodynamic, empirical, Living Mind capability, integration, or architecture-rung credit. Any later source must keep energy-to-alignment, structural-richness/NPD evolution, learning-to-physical-capital, and device-refinement bridges explicit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "1bc3ae11c083589a14f99a12304bb1a3235563ba42074ec535c3b1e2729b7ec5",
+    "role": "decision_maker",
+    "session_id": "20260820T075800Z-fresh-lm-core-evidence-adjudicator-3bdc8402"
+  },
+  "display_id": "LMFORMAL_UNIVERSAL_COHERENCE_GROWTH_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T074004Z-codex-retention-sensitivity-v12-author-ec92c6c9",
+      "20260820T074448Z-codex-retention-builder-v1-4-c8cc800d",
+      "20260820T074825Z-fresh-lm-core-software-referee-6a4f52e4"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "3a78e18087742cbb7cef9857a648169fd865cd36",
+  "integration_tree": "e1dd1a29128e251e9f79237ab31c3a350d395c8f",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0019.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4",
+      "experiments/lm_core/research_manifests/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "70897bcaeeeaf5dbe020ab0aee05b6d22bd39bd8a1835ae17fa8ef46b9c739b8",
+  "object_type": "decision",
+  "prepublication_commit": "a30b1c4fabfb405dfbda213a96eea9eed0cc4da7",
+  "prepublication_tree": "1b083a9b96b5c32960612519e1c196ac7b173d84",
+  "report": {
+    "bytes": 2553,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4/UNIVERSAL_COHERENCE_GROWTH_SCOPE_DECISION_2026-08-20.md",
+    "sha256": "1bc3ae11c083589a14f99a12304bb1a3235563ba42074ec535c3b1e2729b7ec5"
+  },
+  "review_sha256s": [
+    "cfd850eeaf351203237cc304cee89f0583594ea31d89d94edc8dc8f4136b109c"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "fb929edc5c5b1aa4909ec154c50f4249be8a223ac0315c89bca0531abe8bc9c0"
+}

@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0",
+    "79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505",
+    "833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "open-seams-descendant-source-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/ADOPTION_DECISION.json",
+          "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/TRACEABILITY.json",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0020.json",
+          "experiments/lm_core/hypotheses/LMHYP-0021.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3",
+          "experiments/lm_core/research_manifests/lmw2-bed3d30d6968c4c1893369da0a5405b3.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope appends exactly eight absent Rung-0 Lean source paths and four absent preregistration document paths, in the declared order. This precursor grants no source, theorem, Lean, build, checker, experiment, BKT, QLRO, temporal-memory, EP-refinement, sequence-learning, NPD, richness, Langevin, basin-escape, thermal, Nursery, capability, integration, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "2595cd1146927adffbb7921fc7b2be5784d89a06c823055ba31e90fb283c9d01",
+    "role": "decision_maker",
+    "session_id": "20260821T044229Z-fresh-lm-core-evidence-adjudicator-bfe066fb"
+  },
+  "display_id": "LMFORMAL_OPEN_SEAMS_DESCENDANT_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T041136Z-codex-retention-sensitivity-v12-author-f689398a",
+      "20260821T041924Z-codex-retention-builder-v1-4-77dc3eab",
+      "20260821T043122Z-fresh-lm-core-software-referee-2ace9392"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "6acd6989b261733568d5108b7f26e602c9c9fd97",
+  "integration_tree": "1dd985da8a5e51b2c706a9cda2b5567f9da43c8f",
+  "narrowed_scope": {
+    "read_paths": [
+      "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/ADOPTION_DECISION.json",
+      "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/TRACEABILITY.json",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0020.json",
+      "experiments/lm_core/hypotheses/LMHYP-0021.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3",
+      "experiments/lm_core/research_manifests/lmw2-bed3d30d6968c4c1893369da0a5405b3.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "65725171e13b97da65928bb4525e4700f70fcf4a14f796e157624fcf6852ada6",
+  "object_type": "decision",
+  "prepublication_commit": "9bd8342da8b9db87c7f13fb2ce75c001bd9e8ddf",
+  "prepublication_tree": "f6cdc49fd0e94cf5d8cc334e414c6681a4902f99",
+  "report": {
+    "bytes": 3775,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_DECISION_2026-08-21.md",
+    "sha256": "2595cd1146927adffbb7921fc7b2be5784d89a06c823055ba31e90fb283c9d01"
+  },
+  "review_sha256s": [
+    "79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-bed3d30d6968c4c1893369da0a5405b3",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed"
+}

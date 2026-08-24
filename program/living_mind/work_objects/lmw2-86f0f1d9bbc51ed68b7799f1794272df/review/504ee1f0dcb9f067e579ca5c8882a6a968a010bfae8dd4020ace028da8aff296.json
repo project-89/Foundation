@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PREREG_OR_FREEZE_SUBSTITUTION",
+      "description": "Bind exact freeze and preregistration paths, byte counts and hashes, protocol evidence identity, finite-toy question, and literal Rung-0 claim ceiling.",
+      "evidence_sha256": "2c88c71e0790af243f683b58cdfd722aa9b6e67249e0c6bbd6a173a8383d308e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEED_MANIFEST_OR_SELECTION_DRIFT",
+      "description": "Bind the exact 28,824-row manifest, 24 frozen unit IDs, deterministic per-row PCG64 derivation, paired-randomness law, and no preview, replacement, reuse, or alternate seed selector.",
+      "evidence_sha256": "2c88c71e0790af243f683b58cdfd722aa9b6e67249e0c6bbd6a173a8383d308e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATISTICAL_FAMILY_OR_OUTCOME_FLEXIBILITY",
+      "description": "Bind unit of inference, complete-case law, exact sign tests, paired bootstrap streams, Holm families, conditional adjoint gate, covariance equality, status ordering, and absence of analysis overrides.",
+      "evidence_sha256": "2c88c71e0790af243f683b58cdfd722aa9b6e67249e0c6bbd6a173a8383d308e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_DECISION_OR_NONCE_SUBSTITUTION",
+      "description": "Bind the complete identity-envelope Decision, _002 file/self seals, exact frozen bindings, revealed nonce commitment opening, and nonce-derived lease/output identities.",
+      "evidence_sha256": "2c88c71e0790af243f683b58cdfd722aa9b6e67249e0c6bbd6a173a8383d308e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREEXECUTION_SCAR_OR_RNG_LAUNDERING",
+      "description": "Bind the exact failed readiness receipt and fail-closed reason, and require absence of lease, output, RunReceipt, seed-plan materialization, ScientificSeedBank construction, or RNG use.",
+      "evidence_sha256": "2c88c71e0790af243f683b58cdfd722aa9b6e67249e0c6bbd6a173a8383d308e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREREG_REVIEW_TO_RESULT_OR_BROAD_CLAIM_PROMOTION",
+      "description": "Reject outcome prediction, rerun or alternate-seed authority, execution by this Review alone, and all empirical, EP, physical, device, Nursery, Living Mind, integration, capability, safety, or architecture-rung credit.",
+      "evidence_sha256": "2c88c71e0790af243f683b58cdfd722aa9b6e67249e0c6bbd6a173a8383d308e",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-sensitivity-v12-author",
+    "target_session_id": "20260822T124925Z-codex-retention-sensitivity-v12-author-9481e664"
+  },
+  "object_sha256": "504ee1f0dcb9f067e579ca5c8882a6a968a010bfae8dd4020ace028da8aff296",
+  "object_type": "review",
+  "prepublication_commit": "3392c5a101689ed746934de56562f3683d8be0b5",
+  "prepublication_tree": "a8b0862b8a4e51cae249c5ee60969b4df8297ad8",
+  "punches": [],
+  "report": {
+    "bytes": 4932,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-86f0f1d9bbc51ed68b7799f1794272df/EP_V4_SCIENTIFIC_EXECUTION_PREREGISTRATION_REVIEW_2026-08-22.md",
+    "sha256": "2c88c71e0790af243f683b58cdfd722aa9b6e67249e0c6bbd6a173a8383d308e"
+  },
+  "review_kind": "prereg",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "2c88c71e0790af243f683b58cdfd722aa9b6e67249e0c6bbd6a173a8383d308e",
+    "role": "prereg_reviewer",
+    "session_id": "20260822T131403Z-fresh-lm-core-contract-referee-eb5c0002"
+  },
+  "schema_version": 2,
+  "target_sha256": "df4c8b260e7935adc95777a638d5823449a38b43c3a4432af5a2803ddd7ecc6b",
+  "target_type": "work_spec",
+  "verdict": "PASS",
+  "work_id": "lmw2-86f0f1d9bbc51ed68b7799f1794272df",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "df4c8b260e7935adc95777a638d5823449a38b43c3a4432af5a2803ddd7ecc6b"
+}

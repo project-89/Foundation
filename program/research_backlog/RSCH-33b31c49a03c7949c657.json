@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "33b31c49a03c7949c657d80b62d8377aee536935ff5decb9ebc0b4cf28849137",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010"
+    },
+    {
+      "definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-33b31c49a03c7949c657",
+  "risks": [
+    "A successful software receipt cannot certify an unmeasured device state.",
+    "Logical rollback does not imply physical state restoration when writes are irreversible, hysteretic, or dissipative."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "nursery_architecture",
+  "submitted_at": "2026-08-20T03:17:42.203838Z",
+  "submitted_by": {
+    "actor": "hardware-bridge-intake",
+    "commit": "8b46993fec925e832cddf303dacf4e641c8bac42",
+    "provider": "human",
+    "tree": "f1396fb7344df709ebb9e957ce5115434f8633e9"
+  },
+  "success_criteria": [
+    "Account for rollback latency, residual state error, lost work, and energy, and forbid silent retry after an indeterminate commit.",
+    "Define prepare, observe, validate, commit, abort, restore, and verify phases with immutable timestamps and device-state receipts.",
+    "Inject faults at every phase and demonstrate either bounded restoration to the declared equivalence class or explicit quarantine."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/transaction_rollback"
+  ],
+  "summary": "Refine the Nursery transaction lifecycle for fallible physical writes, distinguishing logical abort from measured restoration and requiring quarantine when rollback closure cannot be established.",
+  "title": "Hardware transaction and rollback refinement",
+  "work_kind": "engineering"
+}

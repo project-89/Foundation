@@ -1,0 +1,69 @@
+{
+  "claim": {
+    "claim_id": "open-seams-descendant-source-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope appends exactly eight absent Rung-0 Lean source paths and four absent preregistration document paths, in the declared order. This precursor grants no source, theorem, Lean, build, checker, experiment, BKT, QLRO, temporal-memory, EP-refinement, sequence-learning, NPD, richness, Langevin, basin-escape, thermal, Nursery, capability, integration, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert (len(raw),hashlib.sha256(raw).hexdigest())==(8207,'1395e077aa7a5b38390b4dcb5906283422a1a3f98e5794db05e371ee69cfd8b3');d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;add=['Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean','Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean','Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean','Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean','Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean','Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean','Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean','Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean','docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md','docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json','docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl','docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md'];before=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};assert len(add)==len(set(add))==12 and all(x not in before for x in add);d['write_scope']=before+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (len(out),hashlib.sha256(out).hexdigest())==(9046,'1d2e32593511228fb5de61086a94cf00c6a1a07f2a9947a4f4ebbdc55687a7e7');t=p.with_name(p.name+'.open-seams-scope.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+add and all(z['write_scope'].count(x)==1 for x in add);print('OPEN_SEAMS_SCOPE_OK: exactly twelve ordered paths; scope only; no source, formal, empirical, physical, or capability credit; sha256='+hashlib.sha256(p.read_bytes()).hexdigest())"
+    ],
+    "command_id": "AMEND_OPEN_SEAMS_DESCENDANT_SOURCE_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_OPEN_SEAMS_DESCENDANT_SCOPE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "58601654d56532ad9625ad76d0ab3b23d3a4a03f149cb800d77821499de82b17",
+      "hypothesis_id": "LMHYP-0021",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "SEQUENTIAL_CRITICAL_OPEN_SEAMS_SCOPE_V1",
+  "question": "Can LM-CORE-RIG append exactly the eight adopted open-seam Lean source paths and four frozen preregistration document paths while granting only future path authority and no source, formal, empirical, physical, capability, integration, or architecture credit?",
+  "question_key": "CONTROL:LM_CORE_RIG:SEQUENTIAL_CRITICAL_OPEN_SEAMS_SOURCE_SCOPE:V1",
+  "read_paths": [
+    "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/ADOPTION_DECISION.json",
+    "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/TRACEABILITY.json",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0020.json",
+    "experiments/lm_core/hypotheses/LMHYP-0021.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_cutover.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-open-seams-descendants",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}

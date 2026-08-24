@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-22T11:44:39.977063Z",
+  "branch": "codex/decision-ep-v4-envelope-final-successor-20260822",
+  "commit": "fe7fca26f32f3a71c5716c13be9d09da3e84e1bf",
+  "content_sha256": "1a204d365c6f4285da096718a7a52a868ec0512e89d35df480e28465c6d986fa",
+  "id": "20260822T114439Z-LM-CORE-RIG-handoff-1a204d365c6f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260822T114001Z-fresh-lm-core-evidence-adjudicator-4bf154bd",
+    "status": "complete",
+    "summary": "Published complete Decision f15b5ad9463cedbf2e6a58884d79a861a46d2d1951c11e9746a83e7bec0a75fc granting custody only for the focused receipt root and final EP V4 engineering-authority envelope runner successor.",
+    "validation": [
+      "WorkSpec, Candidate, Review, and Decision object checks PASS; projection complete and blocker-free with no next action or run receipt; Decision maker did not rerun sealed 36+18 evidence; execution, seed use, credit, and fresh scientific Work _002 remain unauthorized."
+    ]
+  },
+  "schema_version": 1
+}

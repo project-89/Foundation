@@ -1,0 +1,11 @@
+# Nursery learning/lifecycle qualification — Decision
+
+Disposition: **COMPLETE**, at Rung 0 and only within the registered deterministic claim ceiling.
+
+I independently adjudicated WorkSpec `835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6`, Candidate `04853ae34d6b2fc61605312eadd874f6f0c07e63f5e3f2564ecca50ade71e933`, and software Review `2d5cdb2bb84cc4ad208974239175aea1cd22ec90022f88c0e8233de4fc3f8d59`. Their exact bytes form one valid causal chain. Author, producer, reviewer, and decision maker custody satisfy the required separations. The Candidate lineage is integrated at commit `c6ee7eff454e14eff4ccf6c38e8e5314b44680c9`, tree `72d784d62892db426f9b9bf4f65bff4016c8d560`.
+
+The exact source identities are `OnlineAddressedLearning.lean` SHA-256 `3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70` / 7,534 bytes; `AddressedBankInterference.lean` SHA-256 `0d11b240ed926d8079aa365ba7253db5fc93732829f0779dd175ad2ff614cb0e` / 8,935 bytes; and `NurseryTransactionLifecycle.lean` SHA-256 `043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb` / 10,743 bytes. The focused receipt and separately stored runtime receipt agree on exact argv/environment, clean authority, exit 0, empty stderr, and stdout SHA-256 `96076f7e9627f451f25a47ef1717a1766564e48da7f19f96f53f87000b70b26c`, 620 bytes. I recomputed runtime receipt self-hash `12ea83f1cf7929f358c819ee956ce6c662e4695136786c252669c513a13255d9` and the stored stdout/stderr hashes. I did not rerun Lean or CI.
+
+Credit is granted only for the exact deterministic finite algebra and pure typed lifecycle surface: the registered unit-cue delta-rule regimes and collateral/orthogonal laws; supplied finite-bank Gram, crosstalk, update-readout, bound, and hostile-control laws; and begin/abort/commit field laws with stale/wrong-owner rejection and valid compare-and-swap commit.
+
+No credit is granted for changing-data or continual convergence, cue discovery, stochastic/random-code/overcapacity capacity, empirical learning, serializer/filesystem/database durability, scheduler or concurrent-executor refinement, runtime atomicity, architecture promotion, or Nursery capability. A pure state transition theorem is not a production durability theorem.

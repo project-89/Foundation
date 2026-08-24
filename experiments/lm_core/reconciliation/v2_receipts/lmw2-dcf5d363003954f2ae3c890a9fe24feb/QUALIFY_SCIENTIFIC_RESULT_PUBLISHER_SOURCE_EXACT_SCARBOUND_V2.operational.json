@@ -1,0 +1,51 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,subprocess,sys,tempfile\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()\nR=P.cwd().resolve();B='f0664611d7a13fc813ef6283f8686b74ad063e6e';BT='1eae176314cbaf915fe9b32f0d7cbc7963e413e1';D='c2946ec063d1c5b648d5a72056d3856a9bfaf788';DT='4125044a66243eaecc1761572410ae9bb840dd90';PACK='c6f1be1e8aff8a6ffdf042b9de70bd51a540097104a8b404f9c5fef24ae2c98d'\nE=[('M','experiments/lm_core/RESEARCH_RUNTIME.md'),('M','experiments/lm_core/command_center/research_executor.py'),('M','experiments/lm_core/command_center/research_registration.py'),('M','experiments/lm_core/command_center/research_runtime.py'),('A','experiments/lm_core/command_center/scientific_result_publisher.py'),('M','experiments/lm_core/command_center/work_objects.py'),('M','experiments/lm_core/tests/fixtures/work_objects/run_receipt.valid.json'),('M','experiments/lm_core/tests/test_research_executor.py'),('M','experiments/lm_core/tests/test_research_runtime.py'),('A','experiments/lm_core/tests/test_scientific_result_publisher.py'),('M','experiments/lm_core/tests/test_work_objects.py'),('M','program/living_mind/run_receipt.schema.json')]\ndef run(a,cwd=R,check=True):\n q=subprocess.run(a,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False)\n if check and q.returncode:raise RuntimeError((a,q.returncode,q.stderr.decode(errors='replace')))\n return q\ndef git(*a,cwd=R):return run(['git',*a],cwd=cwd).stdout\ndef rec(rev,p):\n if run(['git','cat-file','-e',f'{rev}:{p}'],check=False).returncode:return None\n b=git('show',f'{rev}:{p}');z=git('ls-tree',rev,'--',p).decode().strip().split();return {'bytes':len(b),'git_blob':z[2],'mode':z[0],'sha256':H(b)}\n",
+    "OLDWORK='lmw2-79c0c4b9e2be8ffbea29c38ff75e659d';OLDWS='a5d0c1b4c3f1b939d673b7cc25d613f5eb2c87d024eff1b6fe66e5d6b23f4953';OLDRUN='20260821T143635Z-f75e659d-qualify-scientific-resul-3d873b6c';OLDRECEIPT='e34805838e552074606c269a1ab4e30a50c3a565663309ff8fdf0665dd7aac7a';OLDBRANCH='codex/run-f75e659d-20260821t143635z-3d873b6c';CLOSED='d19c410ade4368090ef23ae271bf82116e9891e8';CLOSEDTREE='40b06da4748560055d40356a3f8d327adcf71c41';BUILDER='codex-retention-builder-v1-4'\noldobj=R/'program/living_mind/work_objects'/OLDWORK/'work_spec'/(OLDWS+'.json')\nassert oldobj.is_file() and json.loads(oldobj.read_text())['object_sha256']==OLDWS\nassert git('rev-parse',OLDBRANCH).decode().strip()==CLOSED and git('rev-parse',OLDBRANCH+'^{tree}').decode().strip()==CLOSEDTREE\nst=json.loads(run(['./researchctl','status','--work',OLDWORK,'--json']).stdout)\nassert st['operational_state'] is None and len(st['execution_runs'])==1\nscar=st['execution_runs'][0]\nassert scar['run_id']==OLDRUN and scar['work_spec_sha256']==OLDWS and scar['receipt_sha256']==OLDRECEIPT\nassert scar['outcome']=='custody_error' and scar['command_outcome']=='launch_error' and scar['candidate_seal']=={'status':'not_attempted'}\nassert scar['session_id'] is None and scar['exit_code'] is None and scar['source_commit_after']==CLOSED and scar['source_tree_after']==CLOSEDTREE and scar['credit'] is False\nassert scar['cleanup']['activity_stopped'] is True and scar['cleanup']['handoff'] is True and len(scar['cleanup']['errors'])==1\nassert ('packet assigns role builder to '+BUILDER+', not codex-publisher-source-producer') in scar['cleanup']['errors'][0]\nsem=dict(scar);sem.pop('receipt_sha256');assert H((json.dumps(sem,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode())==OLDRECEIPT\nassert sys.version_info[:3]==(3,14,0) and H(P(sys.executable).read_bytes())=='b7e73dc9ef199f3046efd77d870fed331832ece0c3b33192595cdd4a81f8ef86'\nassert git('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert git('rev-parse',B).decode().strip()==B and git('rev-parse',B+'^{tree}').decode().strip()==BT\nassert git('rev-parse',D).decode().strip()==D and git('rev-parse',D+'^{tree}').decode().strip()==DT and git('rev-parse',D+'^').decode().strip()==B\nassert run(['git','merge-base','--is-ancestor',B,'HEAD'],check=False).returncode==0 and git('diff','--check',B,D)==b''\nobserved=[]\nfor line in git('diff','--name-status','--no-renames',B,D).decode().splitlines():\n s,p=line.split('\\t',1);observed.append((s,p));observed[-1]==(s,p)\nassert observed==E\nrows=[]\nfor s,p in E:\n a=rec(B,p);b=rec(D,p);rows.append({'path':p,'postimage':b,'preimage':a,'status':s})\n q=R/p\n if s=='A':assert a is None and not q.exists() and b is not None\n else:assert q.is_file() and not q.is_symlink() and len(q.read_bytes())==a['bytes'] and H(q.read_bytes())==a['sha256']\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\na=json.loads((R/'program/living_mind/work_activation.json').read_text())\nassert a['bindings']['authority_module']=={'bytes':120387,'git_blob':'ef155e3e078fec52c9a9b8cfd6c6492c0719f322','path':'experiments/lm_core/command_center/work_objects.py','sha256':'68e27fd3635ded7219b46c38473eb417ac7ebae45d001a3e2c061427407311c6'}\nassert a['bindings']['schemas']['run_receipt']=={'bytes':8158,'git_blob':'8b46ccbc28064935198a6cf67c1037c056776a90','path':'program/living_mind/run_receipt.schema.json','sha256':'712f37aad4db4f0c0ff2d528f1bae2b624011646e7e1db43c58088c1bca7d4e9'}\n",
+    "mods=['experiments.lm_core.tests.test_scientific_result_publisher','experiments.lm_core.tests.test_research_executor','experiments.lm_core.tests.test_research_runtime','experiments.lm_core.tests.test_work_objects']\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\nwith tempfile.TemporaryDirectory(prefix='publisher-source-qualification-') as td:\n Q=P(td)/'checkout';run(['git','clone','--shared','--no-checkout','--quiet',str(R),str(Q)]);run(['git','checkout','--detach','--quiet',D],cwd=Q)\n assert git('rev-parse','HEAD',cwd=Q).decode().strip()==D and git('rev-parse','HEAD^{tree}',cwd=Q).decode().strip()==DT and git('status','--porcelain=v1','-z','--untracked-files=all',cwd=Q)==b''\n for row in rows:\n  b=(Q/row['path']).read_bytes();assert len(b)==row['postimage']['bytes'] and H(b)==row['postimage']['sha256']\n t=subprocess.run([sys.executable,'-B','-m','unittest','-v',*mods],cwd=Q,text=True,capture_output=True,env=env,check=False);print(t.stdout,end='');print(t.stderr,end='',file=sys.stderr)\n assert t.returncode==0 and 'Ran 92 tests' in t.stderr and t.stderr.rstrip().endswith('OK')\n assert git('status','--porcelain=v1','-z','--untracked-files=all',cwd=Q)==b''\nassert git('status','--porcelain=v1','-z','--untracked-files=all')==b''\nprint(json.dumps({'status':'PASS','source_commit':D,'source_tree':DT,'inventory_sha256':PACK,'changed_paths':12,'synthetic_tests':92,'predecessor_work_id':OLDWORK,'predecessor_work_spec_sha256':OLDWS,'predecessor_run_id':OLDRUN,'predecessor_receipt_sha256':OLDRECEIPT,'predecessor_candidate_status':'not_attempted','required_builder_actor':BUILDER,'canonical_source_writes':0,'activation_performed':False,'scientific_execution':False,'scientific_seed_instantiated':False,'result_created':False,'credit':False},sort_keys=True))"
+  ],
+  "authority_commit": "c40bceb3d65beb81d3b5de5da8c81826ced38a5e",
+  "authority_tree": "558745bf1919fa6c92adac4876cefea137c1c714",
+  "command_id": "QUALIFY_SCIENTIFIC_RESULT_PUBLISHER_SOURCE_EXACT_SCARBOUND_V2",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "4d5c1c22af8b321860a9ed813ebba65e26485c565c4b5eb2baa1ce1f348cf963",
+    "role": "producer",
+    "session_id": "20260821T152827Z-codex-retention-builder-v1-4-fcd8bddb"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 18516,
+    "sha256": "1a252ddeca52c7769055f70ff70e173ed1cdf73762a6d61346dbf8b04496fb39"
+  },
+  "stdout": {
+    "bytes": 898,
+    "sha256": "b9e8cac1677a440c10be51e711251e1da97a09def1e6a2b6c49d9ef7a2a0ed89"
+  },
+  "work_id": "lmw2-dcf5d363003954f2ae3c890a9fe24feb",
+  "work_spec_sha256": "8898aba4921f6105b67f50d6be60a8975b025bc0ac3f572491128a0d79ccacb8"
+}

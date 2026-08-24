@@ -1,0 +1,103 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "2bc623bed1cbcee90acb593f67115c90e92c0a07dbbef5e8372b75d78267eec5",
+    "role": "author",
+    "session_id": "20260820T153128Z-codex-retention-sensitivity-v12-author-5aa726f0"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "physical-nursery-growth-source-path-scope-only",
+      "max_rung": 0,
+      "statement": "The LM-CORE-RIG packet write scope appends exactly eight absent Physical Nursery growth source paths, in the declared order. This precursor grants no source, theorem, Lean, build, test, CI, physical-applicability, device-refinement, energy-accounting, transaction-safety, Nursery-capability, continual-learning, coherence, thermodynamic, empirical, integration, or architecture-rung credit. Any later implementation must keep rank-to-physical-rho, ideal-to-device update, observation, energy, restoration, and rollback bridges explicit and separately discharged."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "packet-scope-physical-nursery-growth",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_SCOPE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert len(raw)==7595 and hashlib.sha256(raw).hexdigest()=='1e7c8d4d9cb77a54a744f8504551c3093ee840ac95224a644af3e83cb5c2f587';d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;add=['Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean','Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean','Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean','Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean','Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean','Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean','Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean','Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean'];before_scope=list(d['write_scope']);before_other={k:v for k,v in d.items() if k!='write_scope'};assert all(before_scope.count(x)==0 for x in add);d['write_scope']=before_scope+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();t=p.with_name(p.name+'.physical-nursery-growth-scope.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);post=p.read_bytes();z=json.loads(post);assert {k:v for k,v in z.items() if k!='write_scope'}==before_other;assert z['write_scope']==before_scope+add;assert all(z['write_scope'].count(x)==1 for x in add);assert (json.dumps(z,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==post;print('PHYSICAL_NURSERY_GROWTH_SCOPE_OK: exactly eight ordered paths; scope only; no source, Lean, CI, scientific, physical, or capability credit; sha256='+hashlib.sha256(post).hexdigest())"
+      ],
+      "command_id": "AMEND_PHYSICAL_NURSERY_GROWTH_SOURCE_SCOPE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "60fd5a8d70051c04db12a2f8ebddae3016257aff",
+  "prepublication_tree": "bbac7e70cb11fe5c08d033fd8856d0bacbcd0372",
+  "question": {
+    "protocol_evidence_id": "PHYSICAL_NURSERY_GROWTH_SCOPE_V1",
+    "question_key": "CONTROL:LM_CORE_RIG:PHYSICAL_NURSERY_GROWTH_SOURCE_SCOPE:V1",
+    "statement": "Can LM-CORE-RIG append exactly the eight declared Physical Nursery growth source paths, in order, while granting no source, Lean, CI, scientific, physical-device, capability, integration, or architecture-rung credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0019.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90",
+      "experiments/lm_core/research_manifests/lmw2-2bc623bed1cbcee90acb593f67115c90.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "work_id": "lmw2-2bc623bed1cbcee90acb593f67115c90"
+}

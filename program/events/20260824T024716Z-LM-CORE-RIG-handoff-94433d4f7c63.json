@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-24T02:47:16.373300Z",
+  "branch": "codex/decision-recovery-lmformal-0021-r3-20260823",
+  "commit": "cab4f826cfb15e45b9922fe4083a7fc683b1d205",
+  "content_sha256": "94433d4f7c63160b140309bd0a14384e75e54aedbd49d796fe56ed8193e73547",
+  "id": "20260824T024716Z-LM-CORE-RIG-handoff-94433d4f7c63",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260824T024229Z-fresh-lm-core-evidence-adjudicator-62177154",
+    "status": "complete",
+    "summary": "Completed LMFORMAL_0021_R3 at its exact instantaneous rung-0 claim ceiling.",
+    "validation": [
+      "lm-work-object-check PASS stage=complete decision=bfc48bd0fe7f7e88cb3936856949c6f338ff6c3ce7c934da5f5aade27481ce6e"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,27 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0002", "LMHYP-0006", "LMHYP-0009", "LMHYP-0021"],
+  "priority": "P1",
+  "risks": [
+    "The prior critical-carry result was ambiguous and cannot be reused to select a favorable beta, threshold, lag window, or task.",
+    "A long autocorrelation tail may preserve nuisance modes rather than causally useful information.",
+    "Operating near a critical window can increase variance, equilibration time, and forgetting under subsequent writes."
+  ],
+  "subdomain_id": "reciprocal_retention",
+  "success_criteria": [
+    "Preregister a new lattice bank, coupling/noise grid, lag horizon, task family, and all thresholds before scoring any new cohort.",
+    "Use matched bulk, critical-window, deep-ordered, phase-shuffled, carry-ablated, equal-autocorrelation, and equal-static-probe controls.",
+    "Require causal task-information retention and survival through a subsequent protected learning write, not autocorrelation shape alone."
+  ],
+  "suggested_read_paths": [
+    "docs/CRITICAL_CARRY_PREREG_2026-07-05.md",
+    "docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md",
+    "experiments/ep_vehicle/critical_carry_results.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/critical_memory_task_carry_v2"
+  ],
+  "summary": "Run a genuinely new, preregistered test of whether the measured power-law temporal carrier preserves causally useful task information and survives learning. The existing QLRO window remains source evidence only and does not choose the new bank or gates.",
+  "title": "Critical-memory causal task-carry replication",
+  "work_kind": "empirical"
+}

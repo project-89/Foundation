@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T21:49:30.237057Z",
+  "branch": "codex/decision-7cfa546f-20260820-umbrella",
+  "commit": "e74dd373c577643b2e4417d56ef0cfbcfa39ce2c",
+  "content_sha256": "b89fb86e90a84cca08ecc00de7634d8e8d591c02d50f87e35200b0c47bba9bef",
+  "id": "20260820T214930Z-LM-CORE-RIG-handoff-b89fb86e90a8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T213929Z-fresh-lm-core-evidence-adjudicator-29c99d0a",
+    "status": "complete",
+    "summary": "Decision c20572aab8a6e3c3d8833d283b1de744089cedf38750d3e14ad578341b3b9f2d published; corrected CalibratedDeviceBridge umbrella/full-build/registry qualification granted only; failed predecessor bff1dbf8 remains failed, credit false, and without Decision; no rerun, device, empirical, or capability credit.",
+    "validation": [
+      "Decision=c20572aab8a6e3c3d8833d283b1de744089cedf38750d3e14ad578341b3b9f2d",
+      "corrected_receipt=d157d855ee59597c903ebb66afc1bff45d1979bbd5fee9d1cfdc01700ac987dd",
+      "failed_scar=bff1dbf8099addb524fdbab728236dfad1203c3a734f519758dc0f42b24d75c5",
+      "lm-work-object-check=PASS",
+      "lm-work-show.stage=complete"
+    ]
+  },
+  "schema_version": 1
+}

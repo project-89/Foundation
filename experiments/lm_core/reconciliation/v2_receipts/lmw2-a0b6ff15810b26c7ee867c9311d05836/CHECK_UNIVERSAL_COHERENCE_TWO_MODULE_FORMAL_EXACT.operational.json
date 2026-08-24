@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean':('f955116076195ccd5d36bf1ed9c8a664b829d04535fcec5b20f9c84a689514a7',30927),'Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean':('8c5de949738f1b7d68d33d029d10640c0c28fa28658772d94167ca41a396ba4f',24384)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.UniversalCoherenceProduction','Foundation.Rung0_Substrate.CertifiedCoherenceGrowth'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True);print('UNIVERSAL_COHERENCE_TWO_MODULE_FORMAL_OK: two exact modules elaborate together; conditional Rung-0 formal qualification only')"
+  ],
+  "authority_commit": "3ac91abe7c887477b42bacae71625bfa0876d4cd",
+  "authority_tree": "ccb9e11d0f380eeb68dd1b2a21a752332a7bbf16",
+  "command_id": "CHECK_UNIVERSAL_COHERENCE_TWO_MODULE_FORMAL_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "bccf081d24a3743ea06bc8500aa8e7462c432b807436bfc48b2c84b2f996bf53",
+    "role": "producer",
+    "session_id": "20260820T085645Z-codex-retention-builder-v1-4-8a7c656d"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 827,
+    "sha256": "29dc30b05554457cf962e780a3dc11e09520f59a47cde55a967eafeeabe80895"
+  },
+  "work_id": "lmw2-a0b6ff15810b26c7ee867c9311d05836",
+  "work_spec_sha256": "23247449d0b5499d31c794c5a27bfd52424a2e336f367711ea0eca775464c5cc"
+}

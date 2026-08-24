@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/OnlineAddressedLearning.lean');assert not p.exists();raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==7534 and hashlib.sha256(raw).hexdigest()=='3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70';t=p.with_name('.'+p.name+'.source-stage.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+    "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"
+  ],
+  "authority_commit": "8955a776dfdf46db40170f2e8b567988f324864b",
+  "authority_tree": "4b2ec321961e134e4691f10661308904856a8c4d",
+  "command_id": "STAGE_LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "995d5de43114c253ce6dc143ddf4f0ba73e2395e7ad1c68351b1594497154669",
+    "role": "producer",
+    "session_id": "20260819T202855Z-codex-retention-builder-v1-4-3e6e2924"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-835d8cfbd9bbf2cd1fe059542f755dfa",
+  "work_spec_sha256": "a39f3851db4bc60f23fdd825beb6298a4a0a718bb95d258b7b29db5f12a6fb82"
+}

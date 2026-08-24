@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='1f9a8661e9dfb900f3a7908e4176afbb1d09f6b93c417f5bea899d6651ffeeed' and len(raw)==7050; d=json.loads(raw); add='Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean'; assert add not in d['write_scope']; before=list(d['write_scope']); d['write_scope'].append(add); assert d['write_scope']==before+[add] and d['write_scope'].count(add)==1; out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.regularized-protected-innovation-scope.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+  ],
+  "authority_commit": "2c2d2f15fb13cea5794bfa33638adc4d658d5636",
+  "authority_tree": "bd69576d86d6627c7578c9845a3b2c871c037120",
+  "command_id": "AMEND_REGULARIZED_PROTECTED_INNOVATION_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "d3c0e3150935f99057ee6a1c73fc0a0e432a7cd213ac4b70cc29262408cdfbec",
+    "role": "producer",
+    "session_id": "20260820T033300Z-codex-retention-builder-v1-4-5f18ac23"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-2d8a6393504db0e691d0a45118cfb4ca",
+  "work_spec_sha256": "06b65592979d952474dd161261341b072344b31c0970d717c2741c117aadf4e0"
+}

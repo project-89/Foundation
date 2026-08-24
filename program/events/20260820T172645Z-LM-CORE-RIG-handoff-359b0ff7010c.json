@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T17:26:45.723860Z",
+  "branch": "codex/register-cd288571-d04b4df4",
+  "commit": "f3596e42eafd3252ba31f5a1d61de1d3b0add776",
+  "content_sha256": "359b0ff7010c2816b934a902297647b3cc2df8f6ad44eecf6f0214be46339e3b",
+  "id": "20260820T172645Z-LM-CORE-RIG-handoff-359b0ff7010c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-d51f1d933942ac91f2f3eac5cd288571"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T172615Z-codex-retention-sensitivity-v12-author-448732f4",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_PHYSICAL_NURSERY_GROWTH_EIGHT_MODULE_QUALIFICATION_001 (lmw2-d51f1d933942ac91f2f3eac5cd288571).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
