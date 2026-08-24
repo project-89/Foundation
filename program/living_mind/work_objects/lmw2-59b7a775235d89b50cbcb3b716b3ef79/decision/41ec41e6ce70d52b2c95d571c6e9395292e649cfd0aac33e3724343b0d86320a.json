@@ -1,0 +1,73 @@
+{
+  "causal_inputs": [
+    "200d900d33c91aeb28c7cf9d58cc57804eb8bb586cb250983d008c54e0cde14d",
+    "ef3f5715696b380745bcd8fd54fa03777aca49b87c8e3531ff718ee9af4888cd",
+    "fe5b71334c6dc00cfb24ec269e19348c73d208cf5a2003e2b7367b506d940770"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-delay-covariance-v4-scientific-execution-v2",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-59b7a775235d89b50cbcb3b716b3ef79"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-59b7a775235d89b50cbcb3b716b3ef79"
+        ]
+      },
+      "statement": "Nonce-derived path transcript exposure burned the credential before execution. Deny the sole generation-0 rung-0 scientific claim and grant nothing. Grant zero retry, recovery, execution, science, seed, reveal, result, or capability credit. Lease, output, RNG, and RunReceipt are false."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "f88bd6cee83f6814a7eea1ef4e01e65f138571949550be51452faee01455258f",
+    "role": "decision_maker",
+    "session_id": "20260824T123502Z-fresh-lm-core-evidence-adjudicator-ef3f5715"
+  },
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_008",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260824T114615Z-codex-retention-sensitivity-v12-author-f2a190be",
+      "20260824T115931Z-codex-retention-builder-v1-4-03c4b5ff",
+      "20260824T122153Z-fresh-lm-core-software-referee-ef3f5715"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-59b7a775235d89b50cbcb3b716b3ef79"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-59b7a775235d89b50cbcb3b716b3ef79"
+    ]
+  },
+  "object_sha256": "41ec41e6ce70d52b2c95d571c6e9395292e649cfd0aac33e3724343b0d86320a",
+  "object_type": "decision",
+  "prepublication_commit": "cea23da9778976135fdee24fe7254662ac8a0041",
+  "prepublication_tree": "a75b0a43437298f48d56d95cf7706811942b0acf",
+  "report": {
+    "bytes": 2065,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-59b7a775235d89b50cbcb3b716b3ef79/EP_V4_SCIENTIFIC_008_BLOCKED_DECISION_2026-08-24.md",
+    "sha256": "f88bd6cee83f6814a7eea1ef4e01e65f138571949550be51452faee01455258f"
+  },
+  "review_sha256s": [
+    "200d900d33c91aeb28c7cf9d58cc57804eb8bb586cb250983d008c54e0cde14d"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-59b7a775235d89b50cbcb3b716b3ef79",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "fe5b71334c6dc00cfb24ec269e19348c73d208cf5a2003e2b7367b506d940770"
+}
