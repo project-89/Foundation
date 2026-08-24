@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_SUBSTITUTION",
+      "description": "Compare the WorkSpec embedded payload identity, Candidate content inventory, checked-out source bytes, and clean-parent Git binding.",
+      "evidence_sha256": "6c3ff4078be3b8f9d038b31a03eb85bd6626814cc542ad260d30bb5033917594",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PATH_SCOPE_EXPANSION",
+      "description": "Require the Candidate diff to contain only the packet-authorized Lane-A source and its work-local operational receipt.",
+      "evidence_sha256": "6c3ff4078be3b8f9d038b31a03eb85bd6626814cc542ad260d30bb5033917594",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CUSTODY_BREAK",
+      "description": "Compare WorkSpec, receipt, Candidate, publication, clean-main seal, producer identity, command, environment, and terminal source lineage.",
+      "evidence_sha256": "6c3ff4078be3b8f9d038b31a03eb85bd6626814cc542ad260d30bb5033917594",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_SOFTWARE_ESCAPE",
+      "description": "Statically inspect exact source for sorry, admit, new axioms, unsafe declarations, runtime IO/System access, or elaborator machinery.",
+      "evidence_sha256": "6c3ff4078be3b8f9d038b31a03eb85bd6626814cc542ad260d30bb5033917594",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_SCOPE_INFLATION",
+      "description": "Verify this Candidate changes no umbrella import, declaration map, evidence state, packet, integration surface, or formal theorem credit and remains source staging only.",
+      "evidence_sha256": "6c3ff4078be3b8f9d038b31a03eb85bd6626814cc542ad260d30bb5033917594",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_0020_SOURCE_STAGE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260816T080226Z-codex-retention-builder-v1-4-e5f80503"
+  },
+  "object_sha256": "28ee8a7a5759badf246284057ae7a230aca3afbfe0d571f0aeee929d6f31d562",
+  "object_type": "review",
+  "prepublication_commit": "649c457d9bbf2dac22eeb99559ed55fff1c6ad66",
+  "prepublication_tree": "2b84a2108d0bb554fc7d2bccde1b6ba4df6b8e55",
+  "punches": [],
+  "report": {
+    "bytes": 3288,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd/LMFORMAL_0020_SOURCE_STAGE_SOFTWARE_REVIEW_2026-08-16.md",
+    "sha256": "6c3ff4078be3b8f9d038b31a03eb85bd6626814cc542ad260d30bb5033917594"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6c3ff4078be3b8f9d038b31a03eb85bd6626814cc542ad260d30bb5033917594",
+    "role": "software_reviewer",
+    "session_id": "20260816T080805Z-fresh-lm-core-software-referee-0776ed81"
+  },
+  "schema_version": 2,
+  "target_sha256": "138d78583a9e316b54c27e419ac2399ea09b4e5790442d38817660d2d4778f11",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-7cb9ea2f2174c5a80dd6f116953dfacd",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c109ed640b944138b63a7ec404a2335d4027a7c379179d4570b6373570323b60"
+}

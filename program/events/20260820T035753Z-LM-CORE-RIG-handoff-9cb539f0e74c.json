@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T03:57:53.456526Z",
+  "branch": "main",
+  "commit": "307860a79c6a0d9306d970c24fe72af9c175323b",
+  "content_sha256": "9cb539f0e74c908fc71791b3c30f28ec005934e58388561d0b94177de209399d",
+  "id": "20260820T035753Z-LM-CORE-RIG-handoff-9cb539f0e74c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Independent software reviewer audits exact source/receipt/Candidate and publishes one PASS/FATAL Review."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T035604Z-codex-retention-builder-v1-4-00079b18",
+    "status": "complete",
+    "summary": "Promoted RegularizedProtectedInnovation source byte-for-byte at SHA 34033982 / 9176 bytes and published source Candidate ae4a233b; no Lean build or theorem credit.",
+    "validation": [
+      "Clean-main parent 74f362e2; source Candidate commit e1614fe3; receipt 3c48065e passed with empty stdout/stderr; Candidate publication PASS."
+    ]
+  },
+  "schema_version": 1
+}

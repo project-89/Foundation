@@ -1,0 +1,101 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "abf8e357714c12755e28f775840b85fc8d8426c9f157964567b3a14aaf9c585e",
+    "role": "author",
+    "session_id": "20260819T145508Z-codex-retention-sensitivity-v12-author-8f80b9c6"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "transformer-lohe-formal-path-scope-only",
+      "max_rung": 0,
+      "statement": "The LM-CORE-RIG packet write scope contains exactly the five preregistered transformer-Lohe formal source paths. This grants no theorem, experiment, integration, publication, capability, empirical, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "packet-scope-transformer-lohe",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_LOHE_SCOPE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='95ae2e081b45327bde775cdb705fefe456575c9b507f0e48ae407c9813b9b99c' and len(raw)==6384; d=json.loads(raw); add=['Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean','Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean','Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean','Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean','Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean']; assert all(x not in d['write_scope'] for x in add); d['write_scope'].extend(add); out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.transformer-lohe-scope.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+      ],
+      "command_id": "AMEND_TRANSFORMER_LOHE_FORMAL_SCOPE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "3b3b3c7f2ea7540528d804a1d4c6eca339686360",
+  "prepublication_tree": "deb1e74a0e28954bd1ba6cb97e8687b29129cd54",
+  "question": {
+    "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18",
+    "question_key": "CONTROL:LM_CORE_RIG:TRANSFORMER_LOHE_FORMAL_PATH_SCOPE:V1",
+    "statement": "Can LM-CORE-RIG add only the five exact frozen transformer-Lohe Lean paths without changing any other packet authority?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0022.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-abf8e357714c12755e28f775840b85fc",
+      "experiments/lm_core/research_manifests/lmw2-abf8e357714c12755e28f775840b85fc.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-abf8e357714c12755e28f775840b85fc",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "work_id": "lmw2-abf8e357714c12755e28f775840b85fc"
+}

@@ -1,0 +1,62 @@
+{
+  "claim": {
+    "claim_id": "lmhyp-0022-generalized-directed-lohe-structural-correspondence-v1",
+    "max_rung": 0,
+    "statement": "At the exact source bytes and pinned Lean toolchain, a state-dependent directed scalar weight and directed real-linear transport define a tangent-projected generalized Lohe field; single-head softmax Q/K attention with O.comp V transport is exactly that coupling after tangent projection; and the field obeys only the stated conditional common-isometry covariance. This grants no exact classical continuous-flow, continuum-limit, trained-transformer, MLP-forcing, empirical, integration, or capability claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.GeneralizedDirectedLoheField"
+    ],
+    "command_id": "CHECK_GENERALIZED_DIRECTED_LOHE_FIELD_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "c8419556b61b20ebd5088b4aca3c31f52aa9baba797550cba9a9192c46ef2e89",
+      "work_id": "lmw2-6c497b9c161552b97623687647a0ea18",
+      "work_spec_sha256": "80f79fa08fbf8d9857ee38c4df8f06e031963d0d49591eeb93492199431d3b3a"
+    }
+  ],
+  "display_id": "LMFORMAL_GENERALIZED_DIRECTED_LOHE_FIELD_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "748975453d0b0708eea368347c1ada3d0e0f1d5e529315a7bfc8b2c4faaf8bde",
+      "hypothesis_id": "LMHYP-0022",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18:RSCH-c23392f5005ab3953dd6",
+  "question": "Does the exact frozen GeneralizedDirectedLoheField module build under the pinned Lean toolchain and establish only the directed state-dependent matrix coupling, tangent-projection attention correspondence, tangency, and explicitly premised common-isometry covariance?",
+  "question_key": "FORMAL:LMHYP-0022:GENERALIZED_DIRECTED_LOHE_FIELD:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/BridgeSU2.lean",
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+    "Foundation/Rung0_Substrate/MotherPrimitive.lean",
+    "ci/lean_cache.py",
+    "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+    "experiments/lm_core/hypotheses/LMHYP-0022.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-6c497b9c161552b97623687647a0ea18/decision/c8419556b61b20ebd5088b4aca3c31f52aa9baba797550cba9a9192c46ef2e89.json",
+    "program/living_mind/work_objects/lmw2-6c497b9c161552b97623687647a0ea18/work_spec/80f79fa08fbf8d9857ee38c4df8f06e031963d0d49591eeb93492199431d3b3a.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-lohe-structural-qualification",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_generalized_directed_lohe_field_v1"
+  ]
+}

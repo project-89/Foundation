@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T15:32:30.854317Z",
+  "branch": "codex/value-current-source-finalize-20260819",
+  "commit": "d60785164ce8b3cad7ac292a252b4ed7fc2f66de",
+  "content_sha256": "0ed54f84b57978ad282050dd40013174945727bd3925f01590e9b095f5032bc6",
+  "id": "20260819T153230Z-LM-CORE-RIG-handoff-0ed54f84b579",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Publish the exact content-addressed Decision object and integrate by guarded main fast-forward."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T153123Z-fresh-lm-core-evidence-adjudicator-74a38999",
+    "status": "complete",
+    "summary": "Distinct adjudication completed: bounded source-stage completion Decision report sealed; no Lean or scientific credit.",
+    "validation": [
+      "Candidate 6a94bc and software Review 0cb5a8 accepted only within WorkSpec 904590 source-stage ceiling."
+    ]
+  },
+  "schema_version": 1
+}

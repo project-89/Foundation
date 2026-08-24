@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-16T07:23:51.503419Z",
+  "branch": "codex/lmwork-0054-integrate-2026-08-16",
+  "commit": "16b3ba15cf77a4a66c57d2ecfc6de29bdc49a53d",
+  "content_sha256": "d696b2062d667d93b327fd427b54356eef124a5a93e4d7c00c88ed2587b64298",
+  "id": "20260816T072351Z-LM-CORE-RIG-handoff-d696b2062d66",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-lmwork0054-decision-v1",
+    "next_actions": [
+      "Guard canonical main a8edd841 and fast-forward settled convergence"
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260816T072208Z-fresh-lm-core-evidence-adjudicator-f56079ad",
+    "status": "complete",
+    "summary": "Completed LMWORK-0054 with only exact three-path LM-CORE-RIG authorization; no source, proof, or scientific credit.",
+    "validation": [
+      "v2 closure PASS with one independent software PASS and complete Decision 6a3a5937"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T08:06:28.296243Z",
+  "branch": "codex/review-ce4b6fe4-20260820-published",
+  "commit": "3810a5b4831e576d1d9a3a026f59e2ca0f30db78",
+  "content_sha256": "2eeaed414004ed0f9b277861a3a42cfdb19e41a93e7ea9ad8c0f1c83b05e166a",
+  "id": "20260820T080628Z-LM-CORE-RIG-handoff-2eeaed414004",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Guardedly merge the completed Decision lineage into current canonical main; no further adjudication is required."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T075800Z-fresh-lm-core-evidence-adjudicator-3bdc8402",
+    "status": "complete",
+    "summary": "Distinct adjudication completed scope-only work lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4. Published Decision 70897bcaeeeaf5dbe020ab0aee05b6d22bd39bd8a1835ae17fa8ef46b9c739b8 granting only the exact two-path LM-CORE-RIG write-scope amendment and preserving all formal, physical, empirical, integration, Nursery, and rung-credit exclusions.",
+    "validation": [
+      "Independent object hashes and exact two-path packet delta validated; lm-work-object-check PASS with stage complete, merge_state clean, blockers empty. No Lean or CI run."
+    ]
+  },
+  "schema_version": 1
+}

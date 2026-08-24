@@ -1,0 +1,43 @@
+{
+  "claim": {
+    "claim_id": "formal-addressed-bank-legacy-adoption-v1",
+    "max_rung": 0,
+    "statement": "The authority-bound existing AddressedBank source compiles and exposes exact scalar readout for an already-written finite orthonormal cue bank plus the finite-dimensional orthogonal-address cardinality ceiling. This adoption result grants no learned-write, dynamics, noisy-cue, robustness, retention, runtime-integration, or new-authorship claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "Foundation/Rung0_Substrate/AddressedBank.lean"
+    ],
+    "command_id": "CHECK_ADDRESSED_BANK_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "FORMAL_ADDRESSED_BANK_ADOPTION_V1",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "At the registered authority tree, does the already-existing legacy-unlinked Foundation/Rung0_Substrate/AddressedBank.lean compile under the verified local Lean cache and provide exactly (i) cue-conditioned scalar readout for an already-written finite orthonormal cue bank and (ii) the finite-dimensional ceiling Fintype.card iota <= Module.finrank R V? This is provenance adoption and focused qualification of existing source, not new theorem authorship. It excludes learned writes, settling dynamics, noisy or partial cues, nonorthogonal retrieval, vector payload packaging, empirical retention, and runtime integration.",
+  "question_key": "FORMAL:ADDRESSED_BANK:EXACT_READOUT_CAPACITY:LEGACY_ADOPTION_V1",
+  "read_paths": [
+    "Foundation.lean",
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/AddressedBank.lean",
+    "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+    "ci/lean_cache.py",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain"
+  ],
+  "scheduling": {
+    "concurrency_group": "formalization",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 1,
+  "write_paths": [
+    "experiments/lm_core/formalization/addressed_bank_adoption_v1"
+  ]
+}

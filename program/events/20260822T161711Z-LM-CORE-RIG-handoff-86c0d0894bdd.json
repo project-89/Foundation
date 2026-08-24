@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-22T16:17:11.166537Z",
+  "branch": "codex/ep-v4-003-candidate-155d4326",
+  "commit": "3435d4ea57c1b295af1628a2f4e404b5ce5c61fd",
+  "content_sha256": "86c0d0894bdd83416929f0420a478ff71ac4bfb7f6334d1c9b1101b334a9b5f3",
+  "id": "20260822T161711Z-LM-CORE-RIG-handoff-86c0d0894bdd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex-sol",
+    "next_actions": [
+      "independent contract, prereg, and software Reviews"
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260822T160441Z-codex-retention-builder-v1-4-e45f3b9d",
+    "status": "complete",
+    "summary": "EP V4 003 exact command rejected at the pre-review gate before lease consumption; honest Candidate published.",
+    "validation": [
+      "exit=2; WorkSpec not execution-ready; output absent; lease absent; Candidate focused receipt passed=false"
+    ]
+  },
+  "schema_version": 1
+}

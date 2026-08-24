@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T14:30:25.400340Z",
+  "branch": "codex/review-ep-v4-lease-v2-source-repair-20260822",
+  "commit": "2bb3d7db23e252361d96d2c0fa9ed4655af38b8e",
+  "content_sha256": "df1cdd825f8350da5d9e2dc4b120fedbfeac30b8d13f527043b6ae8b220c4d8b",
+  "id": "20260822T143025Z-LM-CORE-RIG-handoff-df1cdd825f83",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision-maker may adjudicate only with the receipt root plus the loader-required README/common/schema/test paths and changed model.py retained in the bounded source grant; runner.py is outside this successor."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T142339Z-fresh-lm-core-software-referee-9e26f898",
+    "status": "complete",
+    "summary": "Published PASS software Review 688300508b9401b5398956b3090495458f02f3c503f0a1e0bb518060854f6075 for the EP V4 lease-v2 model repair. Exact two-source and ten-scar Candidate, v2 key/preimage enforcement, failed-run boundary, and sealed 36/1/19 evidence passed P0 audit. No tests or science rerun; no Decision or credit.",
+    "validation": [
+      "Review object-check PASS; 39 objects; stage=decision_pending; blockers=[]; projection=939a6cb4b9870a969f25308a67a7f5ab4dfbccc12fcb4e798344f692fe1d30a2; report SHA-256 e034a207bf48b99265418bd29bacf297c3985d9bc4e0a07d9d28a591fc5740cb / 10174 bytes."
+    ]
+  },
+  "schema_version": 1
+}

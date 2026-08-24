@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean');assert not p.exists();raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==10743 and hashlib.sha256(raw).hexdigest()=='043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb';t=p.with_name('.'+p.name+'.source-stage.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+    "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"
+  ],
+  "authority_commit": "d15663d8b225bc9ca320f293f7e44b5b86321f45",
+  "authority_tree": "0a55c0052c6ecec644eeeccd710ca5258eff1325",
+  "command_id": "STAGE_LMFORMAL_NURSERY_TRANSACTION_LIFECYCLE_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "20b516b2c113c614b7de7d6f49783679308dfdae22cc7133c5cb0f67ab18af45",
+    "role": "producer",
+    "session_id": "20260819T203643Z-codex-retention-builder-v1-4-7f684ccd"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-dd7ed2ab62c39821dfd9e055a7419d23",
+  "work_spec_sha256": "aaac1880438d5061057d52bb9c26b100c407d1e2e4230d9b4f69cebdd0dc61ca"
+}

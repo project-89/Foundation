@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "f2aacc74ebb66e4e0d6a0a8d40124f8975f937ce",
+  "candidate_tree": "89044d40c10b42163e8fc0081d42d17de250c18d",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-69f30227b1e129250af952747f53d537/STAGE_LMFORMAL_ADDRESSED_BANK_INTERFERENCE_SOURCE.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "8955a776dfdf46db40170f2e8b567988f324864b",
+    "candidate_parent_tree": "4b2ec321961e134e4691f10661308904856a8c4d",
+    "is_clean": true,
+    "main_commit": "8955a776dfdf46db40170f2e8b567988f324864b",
+    "main_tree": "4b2ec321961e134e4691f10661308904856a8c4d",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 8935,
+      "change": "added",
+      "git_blob": "cf43e100f2be5caedab3a932e213d5a9d3e0f216",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+      "sha256": "0d11b240ed926d8079aa365ba7253db5fc93732829f0779dd175ad2ff614cb0e"
+    },
+    {
+      "bytes": 5838,
+      "change": "added",
+      "git_blob": "3f01c6c105498911b4e4264ffceebde4dfe55ec1",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-69f30227b1e129250af952747f53d537/STAGE_LMFORMAL_ADDRESSED_BANK_INTERFERENCE_SOURCE.operational.json",
+      "sha256": "25372cee89f7996946ab7d3e1084a5071ba2a5916beadf851c7861591b98ba9e"
+    }
+  ],
+  "display_id": "LMFORMAL_ADDRESSED_BANK_INTERFERENCE_SOURCE_STAGE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "71e3f3db0f03cd7d138857bdd0169da6e97bab20f5929e17b7a3c82de0fe2f6f",
+      "command_id": "STAGE_LMFORMAL_ADDRESSED_BANK_INTERFERENCE_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 5838,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-69f30227b1e129250af952747f53d537/STAGE_LMFORMAL_ADDRESSED_BANK_INTERFERENCE_SOURCE.operational.json",
+      "receipt_sha256": "25372cee89f7996946ab7d3e1084a5071ba2a5916beadf851c7861591b98ba9e",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "761459a80a0f0465ebbca21dc88a3cdafe060d6edf1e5d7ff96c05df355c6da9",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "053412067be21b182ed1b7495c1a69ae5bd3d9e7b5b740838bb3f98b31d45fc2"
+  ],
+  "prepublication_commit": "f2aacc74ebb66e4e0d6a0a8d40124f8975f937ce",
+  "prepublication_tree": "89044d40c10b42163e8fc0081d42d17de250c18d",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "580e156b0c3806e9fdaf6231a898acf5a57515349b6b288fc5ab277a0511c7df",
+    "role": "producer",
+    "session_id": "20260819T203030Z-codex-retention-builder-v1-4-ec422f1c"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-69f30227b1e129250af952747f53d537",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "053412067be21b182ed1b7495c1a69ae5bd3d9e7b5b740838bb3f98b31d45fc2"
+}

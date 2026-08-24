@@ -1,0 +1,27 @@
+{
+  "actor": "foundation-ci",
+  "at": "2026-08-22T17:12:48.588322Z",
+  "branch": "codex/run-b6ef5f19-20260822t170756z-19ca1a9a",
+  "commit": "1be4564d0c3ce06d6715b9ff471b62ba422a86e1",
+  "content_sha256": "c2b2703227c0a75bd1e436b636d8293a1ac439dfccf12f4201df7f7778d83550",
+  "id": "20260822T171248Z-LM-CORE-RIG-handoff-c2b2703227c0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? experiments/lm_core/execution_leases/",
+      "?? experiments/lm_core/results/"
+    ],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260822T170816Z-foundation-ci-7b1df43c",
+    "status": "failed",
+    "summary": "researchctl run 20260822T170756Z-b6ef5f19-run-ep-v4-scientific-exa-19ca1a9a: failed",
+    "validation": [
+      "command=RUN_EP_V4_SCIENTIFIC_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

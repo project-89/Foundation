@@ -1,0 +1,93 @@
+{
+  "claim": {
+    "claim_id": "lmformal-frontier-umbrella-integration-v1",
+    "max_rung": 0,
+    "statement": "At the exact Lohe formal Decision f37e929a5e210456d73366fd56f651baa7a90a81184007447d9506dc0e595f77 and Nursery-bundle formal Decision e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164, Foundation imports the three Nursery frontier modules alongside the already-imported LoheContinuousDepthLimit extension; the full Foundation target builds; and GenViews records the sixteen relevant Rung-0 proven, sorry-free nodes exactly once, increasing the registry from 355 to 368 nodes. This grants integration visibility only: it does not construct an ODE solution, identify trained transformers with the Lohe limit, prove changing-data or continual-learning convergence, establish stochastic or overcapacity associative-memory behavior, refine the pure transaction machine to a serializer/filesystem/scheduler/concurrent runtime, or establish empirical Nursery capability."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation.lean':('ec967cd6f81fd1f75e8bcb45219e1da659f171cd5fbb7722924999282dde97a4',4588),'generated/registry.yaml':('3818a93bd5fae7d6ee7af184adf9c65961aac2c0422260fa6d069c2ee7899db9',145133),'Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean':('446fb493379f2a87f8b982aea48af4e17ba9089e200d9b7f3a0342168e975ca4',15798),'Foundation/Rung0_Substrate/OnlineAddressedLearning.lean':('3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70',7534),'Foundation/Rung0_Substrate/AddressedBankInterference.lean':('0d11b240ed926d8079aa365ba7253db5fc93732829f0779dd175ad2ff614cb0e',8935),'Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean':('043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb',10743)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());p=P('Foundation.lean');b=p.read_bytes();N=bytes([10]);a=b'import Foundation.Rung0_Substrate.NurseryTransactionInvariants'+N;L=[b'import Foundation.Rung0_Substrate.OnlineAddressedLearning',b'import Foundation.Rung0_Substrate.AddressedBankInterference',b'import Foundation.Rung0_Substrate.NurseryTransactionLifecycle'];z=N.join(L)+N;assert b.count(a)==1 and all(x+N not in b for x in L);t=p.with_name('.'+p.name+'.frontier-umbrella.tmp');f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(b.replace(a,a+z,1));f.flush();os.fsync(f.fileno());os.fchmod(f.fileno(),0o644);f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d);subprocess.run(['lake','--no-cache','build','Foundation'],check=True);subprocess.run(['lake','env','lean','--run','Tools/GenViews.lean'],check=True);s=P('generated/registry.yaml').read_text();n=chr(10);D='normalizedResidualUpdate_geometricDefect_le normalizedResidualUpdate_dist_le_of_lipschitz normalizedResidualUpdate_ode_localError_le endpointError_le_inv_depth nonautonomous_residualDepth_terminalDist_tendsto_zero addressedTargetError_after_delta addressedDelta_unit_strictly_contracts addressedDelta_collateral_displacement addressedBank_readout_eq_gram addressedBank_update_readout_delta abs_addressedBankCrosstalk_le addressedBank_hostile_controls nurseryTxn_begin_abort_roundtrip nurseryTxn_tryCommit_rejects_stale nurseryTxn_tryCommit_rejects_wrongOwner nurseryTxn_tryCommit_valid_fields'.split();B=['  - decl: Foundation.Rung0.'+x+n for x in D];assert 'node_count: 368'+n in s and all(s.count(x)==1 for x in B);assert all('    rung: 0'+n+'    kind: proven'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] and '    sorry: false'+n in s[s.index(x):s.find('  - decl:',s.index(x)+1) if s.find('  - decl:',s.index(x)+1)>=0 else len(s)] for x in B);q=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in q.splitlines()}=={'Foundation.lean','generated/registry.yaml'};print('FRONTIER_UMBRELLA_OK: Foundation built; GenViews passed; 16 exact nodes checked; 368 total; diff scope exact')"
+    ],
+    "command_id": "INTEGRATE_FRONTIER_UMBRELLA_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "f37e929a5e210456d73366fd56f651baa7a90a81184007447d9506dc0e595f77",
+      "work_id": "lmw2-ff041c45c764beaa3a0024665749a01b",
+      "work_spec_sha256": "8461aa7e8278daa0896e19d77429f83d3154092e31333eeeb5ad576b130a426f"
+    },
+    {
+      "decision_sha256": "e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164",
+      "work_id": "lmw2-ed92780787350c3958ce865fc505f359",
+      "work_spec_sha256": "835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6"
+    }
+  ],
+  "display_id": "LMFORMAL_FRONTIER_UMBRELLA_INTEGRATION_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "64d448f654ff9159864cb186e806fda52ca634a4acdbe5e56aa6a4518e8b4566",
+      "hypothesis_id": "LMHYP-0008",
+      "relation": "verify",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "verify",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "verify",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "7df782d8350f797fe1756fe5195dd1914f9fde8243db08ec9eceb248bdc95b83",
+      "hypothesis_id": "LMHYP-0024",
+      "relation": "verify",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "FORMAL_FRONTIERS_2026-08-19:FINAL_UMBRELLA",
+  "question": "Do the independently qualified Lohe stability/LTE extension and three Nursery frontier modules integrate into the canonical Foundation umbrella and generated theorem registry under one exact build-and-generation command without widening their claims?",
+  "question_key": "INTEGRATION:LOHE_STABILITY:NURSERY_LEARNING_LIFECYCLE:V1",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+    "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+    "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Tools/GenViews.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0008.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "experiments/lm_core/hypotheses/LMHYP-0024.json",
+    "generated/registry.yaml",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-ff041c45c764beaa3a0024665749a01b/decision/f37e929a5e210456d73366fd56f651baa7a90a81184007447d9506dc0e595f77.json",
+    "program/living_mind/work_objects/lmw2-ff041c45c764beaa3a0024665749a01b/work_spec/8461aa7e8278daa0896e19d77429f83d3154092e31333eeeb5ad576b130a426f.json",
+    "program/living_mind/work_objects/lmw2-ed92780787350c3958ce865fc505f359/decision/e5b566b90249b84395b0c5c1413bd595639473c9bf00e28aa51be276f6879164.json",
+    "program/living_mind/work_objects/lmw2-ed92780787350c3958ce865fc505f359/work_spec/835da8f64c4366ea8e4c076f0402663068d22c660cf652a689f397122da4bba6.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "infrastructure",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation.lean",
+    "generated/registry.yaml"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T06:21:44.107752Z",
+  "branch": "codex/run-e33622d4-20260822t060549z-a8a70a75",
+  "commit": "f0a04bc1eaa9c3d06bf9557f55a0869138e90be4",
+  "content_sha256": "c612ad0f17815e9edd21c27fdbccf6fc719c65444fc2051806751d054e317c7d",
+  "id": "20260822T062144Z-LM-CORE-RIG-handoff-c612ad0f1781",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate the decision_pending proposal; final settlement must refresh deterministic canonical inventory and recheck the exact parent before any guarded CAS."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T061731Z-fresh-lm-core-software-referee-fe5da9ca",
+    "status": "complete",
+    "summary": "Published the sole independent PASS software Review 87e5def237db61df7acf7cf745bde9d9b611cab612b52df8557b4a6f2430c25c for cutover-proposal Candidate 14e5446dfb27735bffed0f58dbe3f9dd887bfa021d1a01d66e3c43ea9fc6603c; stopped before Decision.",
+    "validation": [
+      "Post-publication object-check PASS; object_count 11; stage decision_pending; blockers empty; activity removed; no test rerun, activation, CAS, or science."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-16T07:01:19.837226Z",
+  "branch": "codex/addressed-bank-adoption-review-2026-08-15",
+  "commit": "5a1c3eed20626da8ecf7adc7f2de05455f1c8b61",
+  "content_sha256": "e88f06c3e94edab4f76b71f4debb83981e5221dcf80a5eeb0cc6f1a877d4f296",
+  "id": "20260816T070119Z-LM-CORE-RIG-handoff-e88f06c3e94e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-addressed-bank-software-reviewer-v1",
+    "next_actions": [
+      "Publish independent complete Decision for lmw2-addb553be84a2effec424419928ced40"
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260816T065859Z-fresh-lm-core-software-referee-0c49a4b3",
+    "status": "complete",
+    "summary": "Independent bounded software review PASS for AddressedBank legacy-adoption Candidate 538b39a8; no Lean or CI rerun.",
+    "validation": [
+      "Candidate projection PASS; exact source, receipt, command, environment, custody, and scope attacks resisted"
+    ]
+  },
+  "schema_version": 1
+}

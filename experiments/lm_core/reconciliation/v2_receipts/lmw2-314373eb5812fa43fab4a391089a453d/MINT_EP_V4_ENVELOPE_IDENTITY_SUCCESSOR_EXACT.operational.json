@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import copy,hashlib,json,os,pathlib,subprocess,sys\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();OF=('41c71eff19017f1d30320f024ae32689aba0ace385bbe73f0d8599727c47c221',6662);OS='94cc696c3cdaf964babe65d22a985d37583c999cd145ac2f9dedc99744645f78';NF=('03ca0e50eeeff195bf315d3ae6ab0ef2472888175e2292b05ab54720515fa924',6662);NS='677f497af9ea666fe4ab67944ee3e41bb25c7f66bc0f1286a6987aa1e95acc36'\nN={'work_id':'lmw2-5a16216535164f22fd742e04258c0165','work_spec_sha256':'9668e0d19aeaeb2ab300b7907e693f2a159cf6e8d24472cddefd41241421f039','decision_sha256':'eeb1bf89cd5f357b345782b853494b7460f8281f7a280276a53e4a88a29b17ac'}\nassert subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'])==b''\nsys.path.insert(0,'experiments/lm_core/two_slot_delay_covariance_v4');import common as c\nR=P.cwd().resolve();T=R/'experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json';rel=T.relative_to(R).as_posix();r0=T.read_bytes();assert R==c.ROOT and T.is_file() and not T.is_symlink() and (H(r0),len(r0))==OF\no=json.loads(r0);assert o['envelope_sha256']==OS and o['envelope_id']=='EP_V4_ENGINEERING_AUTHORITY_001'\nq={str(x.relative_to(R)) for x in (c.README_PATH,P(c.__file__).resolve(),c.AUTH_SCHEMA_PATH,c.RUNNER_PATH,c.TEST_PATH)};dp=R/'program/living_mind/work_objects'/N['work_id']/'decision'/(N['decision_sha256']+'.json');d=c._validate_governance_object(dp,'decision',N['decision_sha256']);e=[x for x in d['credit_effects'] if x.get('claim_id')==c.AUTH_SUCCESSOR_CLAIM_ID and x.get('effect')=='grant'];rr='experiments/lm_core/reconciliation/v2_receipts/'+N['work_id'];assert d['disposition']=='complete' and len(e)==1 and set(e[0]['scope']['write_paths'])==q|{rr}\ns=c.validate_static_contract(hostile=True);assert (s['manifest_rows'],s['manifest_sha256'],s['hostile_mutants_rejected'],s['scientific_seed_instantiated'])==(28824,'b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3',36,False)\nv=copy.deepcopy(o);v['envelope_id']='EP_V4_ENGINEERING_AUTHORITY_002';v['envelope_sha256']=c.jcs_sha256({k:x for k,x in v.items() if k!='envelope_sha256'});assert v['envelope_sha256']==NS\nz=copy.deepcopy(v);z['envelope_id']='EP_V4_ENGINEERING_AUTHORITY_001';z['envelope_sha256']=OS;assert z==o\nc._validate_engineering_envelope(v);raw=(json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (H(raw),len(raw))==NF\nt=T.with_name(T.name+'.identity-successor.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o644),'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.replace(t,T)\nassert (H(T.read_bytes()),T.stat().st_size)==NF;c._validate_engineering_envelope(json.loads(T.read_text()))\nu=subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py'],text=True,capture_output=True);assert u.returncode==0 and 'Ran 18 tests' in u.stderr and 'OK' in u.stderr\nassert subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'])==b' M '+rel.encode()+bytes([0]) and not (R/c.OUTPUT_ROOT_RELATIVE).exists() and not (R/c.LEASE_ROOT_RELATIVE).exists();print('EP_V4_ENVELOPE_IDENTITY_SUCCESSOR_OK: exact ID+self-seal only; 36+18 PASS; no science/credit')"
+  ],
+  "authority_commit": "a8668f684dec372122e97938624dbf49efe189c6",
+  "authority_tree": "15ee625cf1714bd19a4cc3073f7017416578b045",
+  "command_id": "MINT_EP_V4_ENVELOPE_IDENTITY_SUCCESSOR_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "37b110bd893d197738b0396be3bcf471c9da5fb33ceafe753828924c7a2db674",
+    "role": "producer",
+    "session_id": "20260822T120917Z-codex-retention-builder-v1-4-c8255ca9"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 93,
+    "sha256": "c3a92287638ec2b579146c483da56e8eed1a1b9c1c016edea74cd65ceb3dc16a"
+  },
+  "work_id": "lmw2-314373eb5812fa43fab4a391089a453d",
+  "work_spec_sha256": "a07fb79855246666a161ced0249f7115b92a29845943eaeb19b6d6754c324ba8"
+}

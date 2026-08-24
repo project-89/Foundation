@@ -1,0 +1,120 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "925beb8c8ed53b91396edfc4f05f4b8ac4711bc725b57634ba2efc3305ec059d",
+    "role": "author",
+    "session_id": "20260821T065319Z-codex-retention-sensitivity-v12-author-2159d3ae"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "two-slot-ep-v4-runner-source-software-custody-only",
+      "max_rung": 0,
+      "statement": "Introduce exactly nine absent EP V4 runner artifacts byte-for-byte from source commit 04e6873f26ed0d5b95f0126e1f7e344a15cf54c4 / tree 3631eaa774a59abba28ebddc19180813bd051602 after completed source Decision e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6: README.md SHA-256 5da90e0892a301f51081f5d213a42e1c540048b068aa85a91842062c5e69c885 / 5,491 bytes; common.py SHA-256 b5baed512ad2312845bb944da38128023e6bdabad260eddc3baeadfb6073f1bf / 44,259 bytes; execution_authorization.schema.json SHA-256 4b21665693a033296e67ba9d1a17d38d4b3f93383cb40398bbd992a1e4af3b63 / 4,078 bytes; model.py SHA-256 63637fd85f5883a549a5457259ab7a7ea2af02afee2fe2922e7a3eb551cf787a / 25,018 bytes; requirements-science.lock SHA-256 5b3bc030f9324578bdec68908e193a32bd654680e3b016b0b20837257282705f / 146 bytes; runner.py SHA-256 cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa / 55,138 bytes; tests/__init__.py SHA-256 b0c99f57073a097011ce9d63d650d98c48ffa7adf09d32371f60b234690743d0 / 60 bytes; tests/test_v4_runner.py SHA-256 d3cab1aff3f387cb5413ec115e6116ba70620567ad5090f3b5ad9f1746917a52 / 23,315 bytes; and validate_results.py SHA-256 1594857be096f83d389a4f2e5c8915864e88de6fd0e31e7b8566d4d445d4d3c6 / 98,886 bytes. The one exact command may run only the already-governed static hostile checker and disposable synthetic unit suite under bytecode-disabled software qualification; researchctl may seal one credit-false focused operational receipt and one Candidate. This grants source custody and static/synthetic software qualification only. It grants no frozen scientific-unit execution, scientific RNG instantiation, scientific output or result, execution authorization, scientific-runtime qualification, contract/prereg/result review, empirical finding, EP refinement, convergence, protected-rank growth, physical applicability, Nursery or Living Mind capability, integration, or architecture-rung credit. The V4 preregistration remains DRAFT / CREDIT FALSE / EXECUTION NOT AUTHORIZED."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "two-slot-ep-v4-runner-source-software",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6",
+      "work_id": "lmw2-617020f92a2c612eb76655207573552e",
+      "work_spec_sha256": "795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_RUNNER_SOURCE_SOFTWARE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess,sys\nC='04e6873f26ed0d5b95f0126e1f7e344a15cf54c4';R=pathlib.Path('experiments/lm_core/two_slot_delay_covariance_v4');S=[('README.md',5491,'5da90e0892a301f51081f5d213a42e1c540048b068aa85a91842062c5e69c885'),('common.py',44259,'b5baed512ad2312845bb944da38128023e6bdabad260eddc3baeadfb6073f1bf'),('execution_authorization.schema.json',4078,'4b21665693a033296e67ba9d1a17d38d4b3f93383cb40398bbd992a1e4af3b63'),('model.py',25018,'63637fd85f5883a549a5457259ab7a7ea2af02afee2fe2922e7a3eb551cf787a'),('requirements-science.lock',146,'5b3bc030f9324578bdec68908e193a32bd654680e3b016b0b20837257282705f'),('runner.py',55138,'cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa'),('tests/__init__.py',60,'b0c99f57073a097011ce9d63d650d98c48ffa7adf09d32371f60b234690743d0'),('tests/test_v4_runner.py',23315,'d3cab1aff3f387cb5413ec115e6116ba70620567ad5090f3b5ad9f1746917a52'),('validate_results.py',98886,'1594857be096f83d389a4f2e5c8915864e88de6fd0e31e7b8566d4d445d4d3c6')]\nassert subprocess.check_output(['git','rev-parse',C],text=True).strip()==C and len(S)==9 and len({n for n,_,_ in S})==9\nrows=[]\nfor n,z,h in S:\n p=R/n;t=p.with_name(p.name+'.ep-v4-runner-sealed.tmp');b=subprocess.check_output(['git','show',f'{C}:{p.as_posix()}']);assert len(b)==z and hashlib.sha256(b).hexdigest()==h,'source seal';assert not p.exists() and not t.exists(),'destination/stale temp exists';rows.append((b,p,t,z,h))\npub=[];dirs=[]\ntry:\n for b,p,t,z,h in rows:\n  if not p.parent.exists():p.parent.mkdir();dirs.append(p.parent)\n for b,p,t,z,h in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,z,h in rows:os.replace(t,p);pub.append((p,z,h))\n env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1'\n for a in ([sys.executable,'-B',str(R/'check_freeze.py'),'--hostile-self-test'],[sys.executable,'-B','-m','unittest','discover','-s',str(R/'tests'),'-v']):\n  q=subprocess.run(a,text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0,'static/synthetic check failed'\nexcept BaseException:\n for b,p,t,z,h in rows:\n  if t.exists():t.unlink()\n for p,z,h in reversed(pub):\n  if p.exists() and len(p.read_bytes())==z and hashlib.sha256(p.read_bytes()).hexdigest()==h:p.unlink()\n for d in reversed(dirs):\n  if d.exists():d.rmdir()\n raise\nfor b,p,t,z,h in rows:assert len(p.read_bytes())==z and hashlib.sha256(p.read_bytes()).hexdigest()==h,'destination seal'\nprint('EP_V4_RUNNER_SOURCE_SOFTWARE_OK: nine exact artifacts; static hostile checker plus disposable synthetic tests only; scientific units, RNG, results, authorization, and credit remain absent')"
+      ],
+      "command_id": "PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_EXACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "2cf33718e8b89827ec2467c2d5329ad9ef609541b41ad2bfd147e7a49eb580ca",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "3d822161f20a38607d12d7893eccfb534517b84a",
+  "prepublication_tree": "33f7824e7c768a365530cb85c3c06e3298e6d010",
+  "question": {
+    "protocol_evidence_id": "EP_V4_RUNNER_NINE_SOURCE_SEALS_04E6873F_STATIC_SYNTHETIC_ONLY",
+    "question_key": "SOURCE:TWO_SLOT_EP_V4_RUNNER:NINE_FILE_STATIC_SYNTHETIC:V1",
+    "statement": "Can exactly the nine sealed EP V4 runner implementation artifacts from commit 04e6873f26ed0d5b95f0126e1f7e344a15cf54c4 be introduced after source Decision e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6 and qualified only by the static hostile checker plus disposable synthetic tests, while producing at most one credit-false focused receipt/Candidate and never instantiating a frozen scientific unit, scientific RNG stream, or scientific result?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-925beb8c8ed53b91396edfc4f05f4b8a",
+      "experiments/lm_core/research_manifests/lmw2-925beb8c8ed53b91396edfc4f05f4b8a.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+      "program/living_mind/work_objects/lmw2-617020f92a2c612eb76655207573552e/decision/e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6.json",
+      "program/living_mind/work_objects/lmw2-617020f92a2c612eb76655207573552e/work_spec/795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-925beb8c8ed53b91396edfc4f05f4b8a",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py"
+    ]
+  },
+  "work_id": "lmw2-925beb8c8ed53b91396edfc4f05f4b8a"
+}

@@ -1,0 +1,159 @@
+{
+  "causal_inputs": [
+    "47a10a12417f567f75790c34f26012f0d7e4626ae3953e450945cb7d44c513e4",
+    "58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07",
+    "e455f7047450757b59f051d7323da74fb8b126036965678ec429589213247baa"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "powerlaw-bkt-four-module-formal-qualification-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/Ascent.lean",
+          "Foundation/Rung0_Substrate/BandEdge.lean",
+          "Foundation/Rung0_Substrate/Bessel.lean",
+          "Foundation/Rung0_Substrate/BesselDeriv.lean",
+          "Foundation/Rung0_Substrate/CLR.lean",
+          "Foundation/Rung0_Substrate/Capital.lean",
+          "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+          "Foundation/Rung0_Substrate/Fiedler.lean",
+          "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+          "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+          "Foundation/Rung0_Substrate/GibbsEntropy.lean",
+          "Foundation/Rung0_Substrate/GreenLog.lean",
+          "Foundation/Rung0_Substrate/KKT.lean",
+          "Foundation/Rung0_Substrate/Kuramoto.lean",
+          "Foundation/Rung0_Substrate/LaSalle.lean",
+          "Foundation/Rung0_Substrate/McBryanSpencer.lean",
+          "Foundation/Rung0_Substrate/NestedDepth.lean",
+          "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+          "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+          "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean",
+          "Foundation/Rung0_Substrate/R0Interval.lean",
+          "Foundation/Rung0_Substrate/R0Monotone.lean",
+          "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+          "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+          "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+          "Foundation/Rung0_Substrate/VortexMarginality.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0020.json",
+          "experiments/lm_core/hypotheses/LMHYP-0021.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-05195ba3aa413bfcb732129437b3d948",
+          "experiments/lm_core/research_manifests/lmw2-05195ba3aa413bfcb732129437b3d948.json",
+          "experiments/lm_core/research_manifests/lmw2-29ed10b0bc219b869e60c2fb0c876791.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/decision/9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7.json",
+          "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/work_spec/d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_powerlaw_bkt_four_module_qualification_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-05195ba3aa413bfcb732129437b3d948"
+        ]
+      },
+      "statement": "Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, exact PowerLawMemoryHorizon.lean SHA-256 3bdebaeb17ef8bd354227835d10bdfffa66e021ccfc850888a86d2a045da2dcc / 5,050 bytes, PersistenceQualifiedRichness.lean SHA-256 64af6adad0e186a8e23cea2b1f7e489a9a99c0a228031a757ca995692790cb9d / 8,919 bytes, FiniteTorusPowerEnvelope.lean SHA-256 fc781b2943bb1f69a1acf82137cf4a94075d040345f6533765e87fd2242672f7 / 15,551 bytes, and SpatialTemporalMemoryBridge.lean SHA-256 f15bd48fd486d03645bdb21a5d2d63288a5f8e2fbf15a7def2b972695d597f23 / 14,370 bytes elaborate together in exactly one focused four-target `lake --no-cache build`. All four exact files contain none of the forbidden whole-word source tokens sorry, admit, axiom, or unsafe, and a focused `#print axioms` audit of all thirty theorem declarations, including the four theorem-graph registrations and every load-bearing theorem in the files, reports no axioms beyond propext, Classical.choice, and Quot.sound. Qualification is conditional Rung-0 kernel compilation of these exact bytes only. PowerLawMemoryHorizon proves divergence of an ideal finite-cutoff integrated persistence horizon for a supplied positive shifted power kernel with exponent at most one, not task memory or finite capacity. PersistenceQualifiedRichness proves typed coordinate bookkeeping, one-step protected-rank growth under explicit orthonormal nonzero-innovation premises, and nondecreasing C = I rho only under an explicit cross-sector compensation receipt; it does not prove that NPD, persistence, or dynamics causes learning. FiniteTorusPowerEnvelope derives a conditional Gaussian Green-kernel power sandwich from supplied finite-torus mode and continuum-log-band receipts, not a BKT transition or a matching lower bound for interacting cosine-XY correlations. SpatialTemporalMemoryBridge derives an unbounded family of connected task-signal cutoff horizons only from supplied dynamic-scaling, temporal-carrier, positive-amplitude, positive-gain, and task-readability receipts, while formally recording that carrier coordinates alone do not determine task signal; it does not prove fixed-device capacity, empirical memory, or semantic learning. The command is source-read-only and the eventual Candidate must be operational-receipt-only. This grants no additional source custody, no Foundation umbrella import or theorem-registry discovery, no full-project or CI qualification, no BKT, QLRO, critical-point, temporal-memory, persistence-as-memory, empirical, experiment, frozen-seed, task-success, NPD-causation, NPD-to-learning, richness-causes-learning, device, Physical Nursery, Living Mind, integration, safety, capability, or architecture-rung credit. Every analytic, physical, statistical, task-readability, capacity, and causal premise remains an explicit later obligation."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "a470521c3e528598f0bef71aeb21ab6f9630f62cb30cb33d9b725415d93c9ff5",
+    "role": "decision_maker",
+    "session_id": "20260821T103610Z-fresh-lm-core-evidence-adjudicator-344e8b46"
+  },
+  "display_id": "LMFORMAL_POWERLAW_BKT_FOUR_MODULE_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T100201Z-codex-retention-sensitivity-v12-author-abc980af",
+      "20260821T101438Z-codex-retention-builder-v1-4-42992c6a",
+      "20260821T102023Z-fresh-lm-core-software-referee-22f9a247"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "e08e2e495efe837f2eaa85abe5594e59a1542229",
+  "integration_tree": "d58c62aec8fe92ae89b6ca0f36cbabda8adff660",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/Ascent.lean",
+      "Foundation/Rung0_Substrate/BandEdge.lean",
+      "Foundation/Rung0_Substrate/Bessel.lean",
+      "Foundation/Rung0_Substrate/BesselDeriv.lean",
+      "Foundation/Rung0_Substrate/CLR.lean",
+      "Foundation/Rung0_Substrate/Capital.lean",
+      "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+      "Foundation/Rung0_Substrate/Fiedler.lean",
+      "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+      "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+      "Foundation/Rung0_Substrate/GibbsEntropy.lean",
+      "Foundation/Rung0_Substrate/GreenLog.lean",
+      "Foundation/Rung0_Substrate/KKT.lean",
+      "Foundation/Rung0_Substrate/Kuramoto.lean",
+      "Foundation/Rung0_Substrate/LaSalle.lean",
+      "Foundation/Rung0_Substrate/McBryanSpencer.lean",
+      "Foundation/Rung0_Substrate/NestedDepth.lean",
+      "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+      "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+      "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean",
+      "Foundation/Rung0_Substrate/R0Interval.lean",
+      "Foundation/Rung0_Substrate/R0Monotone.lean",
+      "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+      "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+      "Foundation/Rung0_Substrate/VortexMarginality.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0020.json",
+      "experiments/lm_core/hypotheses/LMHYP-0021.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-05195ba3aa413bfcb732129437b3d948",
+      "experiments/lm_core/research_manifests/lmw2-05195ba3aa413bfcb732129437b3d948.json",
+      "experiments/lm_core/research_manifests/lmw2-29ed10b0bc219b869e60c2fb0c876791.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/decision/9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7.json",
+      "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/work_spec/d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_powerlaw_bkt_four_module_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-05195ba3aa413bfcb732129437b3d948"
+    ]
+  },
+  "object_sha256": "1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6",
+  "object_type": "decision",
+  "prepublication_commit": "f31ef97a1845544842e22d37aeffb79f826f2663",
+  "prepublication_tree": "47e708f2a80cab2a4c4963bb037a849d78bfe2a8",
+  "report": {
+    "bytes": 5042,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-05195ba3aa413bfcb732129437b3d948/POWERLAW_BKT_FOUR_MODULE_FORMAL_DECISION_2026-08-21.md",
+    "sha256": "a470521c3e528598f0bef71aeb21ab6f9630f62cb30cb33d9b725415d93c9ff5"
+  },
+  "review_sha256s": [
+    "47a10a12417f567f75790c34f26012f0d7e4626ae3953e450945cb7d44c513e4"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-05195ba3aa413bfcb732129437b3d948",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07"
+}

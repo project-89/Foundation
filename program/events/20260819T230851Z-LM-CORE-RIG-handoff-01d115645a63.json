@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T23:08:51.165479Z",
+  "branch": "codex/v3-umbrella-review-20260819",
+  "commit": "0d2c191b77bf935ff7e87e041ffdbbfa7d8795aa",
+  "content_sha256": "01d115645a63508344d8610c5d6358d10947d58a562b18a316838db651d801e3",
+  "id": "20260819T230851Z-LM-CORE-RIG-handoff-01d115645a63",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision-maker publishes the bounded Decision and settles the reviewed lineage."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T230551Z-fresh-lm-core-software-referee-ae353a3f",
+    "status": "complete",
+    "summary": "Independent software audit PASS for V3 frontier umbrella Candidate; published exactly one Review with no Lean/CI rerun and no adjudication.",
+    "validation": [
+      "Review 7ec5d2615332bcc29d72cda11cc8e64655b22f36d248ada7e389161543246e62; object-check PASS; projection decision_pending with no blockers."
+    ]
+  },
+  "schema_version": 1
+}

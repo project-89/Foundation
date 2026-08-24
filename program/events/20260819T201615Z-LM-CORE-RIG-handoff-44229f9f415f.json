@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T20:16:15.724156Z",
+  "branch": "main",
+  "commit": "a1e63d3744fe158af14bfb552de97935d4639066",
+  "content_sha256": "44229f9f415fea9df302d8c28b62c7fc53e5bc11c4c7b66af051ea838b76406c",
+  "id": "20260819T201615Z-LM-CORE-RIG-handoff-44229f9f415f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Formal qualification may build the exact corrected module and refresh its NodeMeta visibility under a separate WorkSpec."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T201318Z-fresh-lm-core-evidence-adjudicator-d9d97ec6",
+    "status": "complete",
+    "summary": "Completed corrected Lohe stability/LTE source stage via Decision 74f358ea; source custody only.",
+    "validation": [
+      "Projection PASS complete with no blockers at canonical main a1e63d3744fe158af14bfb552de97935d4639066."
+    ]
+  },
+  "schema_version": 1
+}

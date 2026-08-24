@@ -20,7 +20,13 @@ import subprocess
 import sys
 from typing import Any, Iterable
 
-from experiments.lm_core.command_center import research_executor, research_registration
+from experiments.lm_core.command_center import (
+    research_backlog,
+    research_executor,
+    research_hypotheses,
+    research_registration,
+    scientific_result_publisher,
+)
 
 
 REVIEW_LIMIT_PER_KIND = 2
@@ -266,6 +272,112 @@ def _candidate_id(candidate: dict[str, Any]) -> str | None:
     return value if isinstance(value, str) else None
 
 
+def _apply_capacity_limits(
+    candidates: list[dict[str, Any]],
+    *,
+    raw_plan: dict[str, Any],
+    repo_root: Path,
+    suppressed: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Reapply finite capacity after dormant-grandfather compatibility release."""
+    registry_path = repo_root / "program/living_mind/work_registry.json"
+    if not registry_path.is_file():
+        return candidates
+    try:
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ResearchRuntimeError(f"cannot load scheduler capacity registry: {exc}") from exc
+    group_limits = registry.get("concurrency_limits", {})
+    resource_limits = registry.get("resource_limits", {})
+    global_limit = registry.get("max_active_claims")
+    if (
+        not isinstance(group_limits, dict)
+        or not isinstance(resource_limits, dict)
+        or not isinstance(global_limit, int)
+        or global_limit < 1
+    ):
+        raise ResearchRuntimeError("scheduler capacity registry is malformed")
+
+    rows = {
+        row.get("work_id"): row
+        for row in raw_plan.get("work", [])
+        if isinstance(row, dict) and isinstance(row.get("work_id"), str)
+    }
+    active_ids = {
+        work_id
+        for work_id in raw_plan.get("active_work_ids", [])
+        if isinstance(work_id, str)
+    }
+    missing_active = sorted(active_ids - set(rows))
+    if missing_active:
+        raise ResearchRuntimeError(
+            "active schedule occupancy lacks capacity metadata: "
+            + ", ".join(missing_active)
+        )
+    groups: dict[str, int] = {}
+    resources: dict[str, int] = {}
+    global_used = 0
+
+    def occupy(row: dict[str, Any]) -> None:
+        nonlocal global_used
+        group = row.get("concurrency_group")
+        resource = row.get("resource_class")
+        if isinstance(group, str):
+            groups[group] = groups.get(group, 0) + 1
+        if isinstance(resource, str):
+            resources[resource] = resources.get(resource, 0) + 1
+        global_used += 1
+
+    for work_id in sorted(active_ids):
+        if work_id in rows:
+            occupy(rows[work_id])
+
+    admitted: list[dict[str, Any]] = []
+    for candidate in candidates:
+        work_id = _candidate_id(candidate)
+        row = rows.get(work_id or "")
+        if row is None:
+            suppressed.append({"work_id": work_id, "reason": "missing_capacity_metadata"})
+            continue
+        group = row.get("concurrency_group")
+        resource = row.get("resource_class")
+        if not isinstance(group, str) or not isinstance(resource, str):
+            suppressed.append({"work_id": work_id, "reason": "missing_capacity_metadata"})
+            continue
+        group_limit = group_limits.get(group, 1)
+        resource_limit = resource_limits.get(resource)
+        if (
+            not isinstance(group_limit, int)
+            or group_limit < 1
+            or not isinstance(resource_limit, int)
+            or resource_limit < 1
+        ):
+            suppressed.append({
+                "work_id": work_id,
+                "reason": "unknown_capacity_class",
+                "concurrency_group": group,
+                "resource_class": resource,
+            })
+            continue
+        saturated = None
+        if global_used >= global_limit:
+            saturated = {"dimension": "global", "limit": global_limit}
+        elif groups.get(group, 0) >= group_limit:
+            saturated = {"dimension": f"concurrency_group:{group}", "limit": group_limit}
+        elif resources.get(resource, 0) >= resource_limit:
+            saturated = {"dimension": f"resource_class:{resource}", "limit": resource_limit}
+        if saturated:
+            suppressed.append({
+                "work_id": work_id,
+                "reason": "capacity_saturated",
+                **saturated,
+            })
+            continue
+        admitted.append(candidate)
+        occupy(row)
+    return admitted
+
+
 def bounded_plan(
     raw_plan: dict[str, Any],
     *,
@@ -277,6 +389,7 @@ def bounded_plan(
     acknowledge_grandfather: bool = False,
     release_dormant_grandfathers: bool = False,
     legacy_active_ids: set[str] | None = None,
+    allow_executed: bool = False,
 ) -> dict[str, Any]:
     if selected_work and automatic:
         raise ResearchRuntimeError("--work and --auto are mutually exclusive")
@@ -303,6 +416,14 @@ def bounded_plan(
             continue
         if budget["malformed_records"]:
             suppressed.append({"work_id": work_id, "reason": "malformed_review_record"})
+            continue
+        executed = research_executor.executed_command_ids(coord_home, work_id)
+        if executed and not allow_executed:
+            suppressed.append({
+                "work_id": work_id,
+                "reason": "command_already_executed",
+                "command_ids": executed,
+            })
             continue
         available.append(candidate)
 
@@ -346,6 +467,14 @@ def bounded_plan(
             if budget["malformed_records"]:
                 suppressed.append({"work_id": row["work_id"], "reason": "malformed_review_record"})
                 continue
+            executed = research_executor.executed_command_ids(coord_home, row["work_id"])
+            if executed and not allow_executed:
+                suppressed.append({
+                    "work_id": row["work_id"],
+                    "reason": "command_already_executed",
+                    "command_ids": executed,
+                })
+                continue
             compatibility_released.update(conflicts)
             available.append({
                 "work_id": row["work_id"],
@@ -357,6 +486,13 @@ def bounded_plan(
                 ],
                 "compatibility": "dormant_grandfather_nonoccupying",
             })
+
+    available = _apply_capacity_limits(
+        available,
+        raw_plan=raw_plan,
+        repo_root=repo_root,
+        suppressed=suppressed,
+    )
 
     operator_override: dict[str, Any] | None = None
     if selected_work:
@@ -381,12 +517,20 @@ def bounded_plan(
                 and (not state or state.get("state") != "withdrawn")
             )
             if safe_narrow_override:
-                chosen = [dict(row)]
-                operator_override = {
-                    "acknowledged_reason": "intersects_frozen_grandfather",
-                    "scope": "explicit_single_work_only",
-                    "work_id": selected_work,
-                }
+                override_suppressed: list[dict[str, Any]] = []
+                chosen = _apply_capacity_limits(
+                    [dict(row)],
+                    raw_plan=raw_plan,
+                    repo_root=repo_root,
+                    suppressed=override_suppressed,
+                )
+                suppressed.extend(override_suppressed)
+                if chosen:
+                    operator_override = {
+                        "acknowledged_reason": "intersects_frozen_grandfather",
+                        "scope": "explicit_single_work_only",
+                        "work_id": selected_work,
+                    }
         if not chosen:
             state = latest_work_state(coord_home, selected_work)
             if state and state.get("state") == "withdrawn":
@@ -477,6 +621,37 @@ def build_parser() -> argparse.ArgumentParser:
     budget.add_argument("--check", action="store_true", help="exit 42 when no review remains")
     budget.add_argument("--json", action="store_true")
 
+    hypotheses = sub.add_parser(
+        "hypotheses", help="list or validate the first-class research hypothesis spine"
+    )
+    hypotheses.add_argument("--id", dest="hypothesis_id")
+    hypotheses.add_argument("--domain")
+    hypotheses.add_argument("--subdomain")
+    hypotheses.add_argument(
+        "--state", choices=["open", "supported", "mixed", "refuted", "retired"]
+    )
+    hypotheses.add_argument("--check", action="store_true")
+    hypotheses.add_argument("--json", action="store_true")
+
+    backlog = sub.add_parser(
+        "backlog", help="add, list, or validate creditless proposed research work"
+    )
+    backlog_sub = backlog.add_subparsers(dest="backlog_command", required=True)
+    backlog_add = backlog_sub.add_parser(
+        "add", help="compile one concise proposal into an inert content-addressed record"
+    )
+    backlog_add.add_argument("proposal", type=Path)
+    backlog_add.add_argument("--actor", required=True)
+    backlog_add.add_argument(
+        "--provider", default="openai", choices=sorted(research_backlog.PROVIDERS)
+    )
+    backlog_add.add_argument("--dry-run", action="store_true")
+    backlog_add.add_argument("--json", action="store_true")
+    backlog_list = backlog_sub.add_parser("list", help="list queued proposals")
+    backlog_list.add_argument("--json", action="store_true")
+    backlog_check = backlog_sub.add_parser("check", help="validate the complete backlog")
+    backlog_check.add_argument("--json", action="store_true")
+
     for name, state, help_text in (
         ("withdraw", "withdrawn", "operationally suppress work before a Candidate exists"),
         ("resume", "active", "resume operationally withdrawn work"),
@@ -509,6 +684,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="run operationally without publishing a single-command Candidate",
     )
     run.add_argument("--json", action="store_true")
+
+    for name, help_text in (
+        (
+            "publish-result",
+            "validate and publish one completed scientific corpus as an immutable RunReceipt",
+        ),
+        (
+            "recover-result",
+            "roll forward one exact fenced scientific-result publication",
+        ),
+    ):
+        publish = sub.add_parser(name, help=help_text)
+        publish.add_argument("--work", required=True)
+        publish.add_argument("--run", required=True)
+        publish.add_argument("--actor", required=True)
+        publish.add_argument("--json", action="store_true")
 
     stop = sub.add_parser("stop", help="stop one running research command")
     stop.add_argument("--work", required=True)
@@ -579,6 +770,33 @@ def main(argv: list[str] | None = None) -> int:
                     raise ResearchRuntimeError("--check requires --kind")
                 return 0 if value["allowed"] else 42
             return 0
+        if args.command == "hypotheses":
+            value = research_hypotheses.snapshot(
+                repo_root,
+                hypothesis_id=args.hypothesis_id,
+                domain=args.domain,
+                subdomain=args.subdomain,
+                state=args.state,
+            )
+            if args.check:
+                value = {"count": value["count"], "status": "valid"}
+            _print(value, args.json)
+            return 0
+        if args.command == "backlog":
+            if args.backlog_command == "add":
+                value = research_backlog.add_proposal(
+                    repo_root,
+                    args.proposal.resolve(),
+                    actor=args.actor,
+                    provider=args.provider,
+                    dry_run=args.dry_run,
+                )
+            else:
+                value = research_backlog.snapshot(repo_root)
+                if args.backlog_command == "check":
+                    value = {"count": value["count"], "status": "valid"}
+            _print(value, args.json)
+            return 0
         if args.command in {"withdraw", "resume"}:
             value = append_work_state(
                 repo_root,
@@ -596,7 +814,13 @@ def main(argv: list[str] | None = None) -> int:
                 operational: Any = latest_work_state(coord_home, args.work)
             else:
                 operational = all_latest_states(coord_home)
+            backlog_state = research_backlog.snapshot(repo_root)
             value = {
+                "research_backlog": {
+                    "count": backlog_state["count"],
+                    "authority": backlog_state["authority"],
+                    "execution_authorized": backlog_state["execution_authorized"],
+                },
                 "execution_runs": research_executor.execution_status(coord_home, args.work),
                 "operational_state": operational,
             }
@@ -611,6 +835,7 @@ def main(argv: list[str] | None = None) -> int:
                 acknowledge_grandfather=args.acknowledge_grandfather,
                 release_dormant_grandfathers=True,
                 legacy_active_ids=legacy_active_work_ids(coord_home),
+                allow_executed=args.allow_new_attempt,
             )
             show = foundation_json(repo_root, "lm-work-show", "--work", args.work, "--json")
             projection = show["projection"]
@@ -618,6 +843,10 @@ def main(argv: list[str] | None = None) -> int:
                 repo_root, args.work, projection["work_spec_sha256"]
             )
             command = research_executor.choose_command(spec, args.command_id)
+            if spec.get("gate") == "scientific" and args.allow_new_attempt:
+                raise ResearchRuntimeError(
+                    "scientific WorkSpecs are one-shot; --allow-new-attempt is forbidden"
+                )
             context = foundation_json(
                 repo_root,
                 "lm-context",
@@ -630,7 +859,9 @@ def main(argv: list[str] | None = None) -> int:
             actor = args.actor
             if actor is None:
                 packet = json.loads((repo_root / "program/packets/LM-CORE-RIG.json").read_text())
-                actor = packet["roles"]["builder"]
+                actor = packet["roles"][
+                    "executor" if spec.get("gate") == "scientific" else "builder"
+                ]
             code, receipt = research_executor.execute_once(
                 repo_root=repo_root, coord_home=coord_home, spec=spec, command=command,
                 authority_commit=show["authority_commit"], authority_tree=show["authority_tree"],
@@ -643,6 +874,22 @@ def main(argv: list[str] | None = None) -> int:
             )
             _print(receipt, args.json)
             return code
+        if args.command in {"publish-result", "recover-result"}:
+            validate_work_id(args.work)
+            operation = (
+                scientific_result_publisher.recover_result
+                if args.command == "recover-result"
+                else scientific_result_publisher.publish_result
+            )
+            value = operation(
+                repo_root=repo_root,
+                coord_home=coord_home,
+                work_id=args.work,
+                run_id=args.run,
+                publisher_actor=args.actor,
+            )
+            _print(value, args.json)
+            return 0
         if args.command == "stop":
             validate_work_id(args.work)
             value = research_executor.stop_execution(
@@ -655,6 +902,9 @@ def main(argv: list[str] | None = None) -> int:
         ResearchRuntimeError,
         research_executor.ExecutionError,
         research_registration.RegistrationError,
+        research_hypotheses.HypothesisError,
+        research_backlog.BacklogError,
+        scientific_result_publisher.PublicationError,
     ) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

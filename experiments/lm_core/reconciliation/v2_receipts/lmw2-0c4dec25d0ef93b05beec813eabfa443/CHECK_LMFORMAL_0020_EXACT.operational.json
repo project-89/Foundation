@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "b363bf7b1918d330aa0440211a618d3e570ada118566b6523b0514f968b1ed6f",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/Users/parzival/.elan/bin:/Users/parzival/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/Library/Apple/usr/bin:/Library/TeX/texbin:/Users/parzival/.codex/tmp/arg0/codex-arg0fOm00i:/Users/parzival/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/parzival/.antigravity/antigravity/bin:/Users/parzival/Library/pnpm:/Users/parzival/.cargo/bin:/Users/parzival/.codeium/windsurf/bin:/opt/homebrew/opt/openjdk@17/bin:/Users/parzival/.bun/bin:/Users/parzival/workspace/google-cloud-sdk 2/bin:/usr/local/opt/libpq/bin:/Users/parzival/.pyenv/shims:/Users/parzival/.nvm/versions/node/v23.3.0/bin:/Users/parzival/bin:/Users/parzival/.elan/bin:/Users/parzival/.local/share/solana/install/active_release/bin:/Users/parzival/.local/bin:/Users/parzival/Library/Python/3.10/bin:HOME/.docker/bin:/Users/parzival/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Users/parzival/.local/bin:/Users/parzival/Library/Python/3.10/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean"
+  ],
+  "authority_commit": "01e9264b19a3b0a65d74584c47b4b2bee3684b37",
+  "authority_tree": "78bec6595255e819cd683d2f363c220d4947655d",
+  "command_id": "CHECK_LMFORMAL_0020_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "b363bf7b1918d330aa0440211a618d3e570ada118566b6523b0514f968b1ed6f",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "cec7dc3f40aae63ed915dd711f72d0d0bd2774ef22d4e6d8f7b64f79781b4ee5",
+    "role": "producer",
+    "session_id": "20260816T081937Z-codex-retention-builder-v1-4-6bcdbb30"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 3843,
+    "sha256": "c8a85c8a2f396215971628ed65da8a859e929f6a535bee0e65f6ca87e4860ce6"
+  },
+  "work_id": "lmw2-0c4dec25d0ef93b05beec813eabfa443",
+  "work_spec_sha256": "b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f"
+}

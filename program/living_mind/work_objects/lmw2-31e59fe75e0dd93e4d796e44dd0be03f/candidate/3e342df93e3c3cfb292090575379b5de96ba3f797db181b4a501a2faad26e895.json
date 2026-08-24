@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "9967013f41462f9f73db0903ed6acd88071121e4",
+  "candidate_tree": "c91bd7c392129be76923effe7593f03e3153d07f",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f/INTEGRATE_NURSERY_FRONTIER_UMBRELLA_CORRECTED.operational.json",
+    "generated/registry.yaml"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "17baf08f782f8d3a61ce3fa2faeea8d3f520ffa1",
+    "candidate_parent_tree": "77029d3032230814613da6ad109135f95183202d",
+    "is_clean": true,
+    "main_commit": "17baf08f782f8d3a61ce3fa2faeea8d3f520ffa1",
+    "main_tree": "77029d3032230814613da6ad109135f95183202d",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 4960,
+      "change": "added",
+      "git_blob": "7fa2ce7b6387cfcf89c213e761c131d5b6432367",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f/INTEGRATE_NURSERY_FRONTIER_UMBRELLA_CORRECTED.operational.json",
+      "sha256": "63831897337dd0a8618f19ae4941f8d0b71f677070d7d3643f7152d3129b3fea"
+    },
+    {
+      "bytes": 152565,
+      "change": "modified",
+      "git_blob": "a1e025ee298ebcff226dc0bfd08172f038eb3da7",
+      "mode": "100644",
+      "path": "generated/registry.yaml",
+      "sha256": "c2bd22d68bdc503c776bbe26b67081383e722b2283716c880988ebca4a7e41c5"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_FRONTIER_UMBRELLA_INTEGRATION_CORRECTION_002",
+  "focused_receipts": [
+    {
+      "argv_sha256": "806c16513275ebfe8bb0c992f5a19d737f7803db2fa6cd100bdd0fee5baf79bc",
+      "command_id": "INTEGRATE_NURSERY_FRONTIER_UMBRELLA_CORRECTED",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 4960,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f/INTEGRATE_NURSERY_FRONTIER_UMBRELLA_CORRECTED.operational.json",
+      "receipt_sha256": "63831897337dd0a8618f19ae4941f8d0b71f677070d7d3643f7152d3129b3fea",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 45209,
+      "stdout_sha256": "9c0611cbb27edec4dc42e8f97975604bb4afd2c85e3c01b9c52d8dff526de9f2"
+    }
+  ],
+  "object_sha256": "3e342df93e3c3cfb292090575379b5de96ba3f797db181b4a501a2faad26e895",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "40b3f812a6308393633d60755407730207c2043eb023aa5ee98547aa118c19f9"
+  ],
+  "prepublication_commit": "9967013f41462f9f73db0903ed6acd88071121e4",
+  "prepublication_tree": "c91bd7c392129be76923effe7593f03e3153d07f",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "c781c1b25aabc94447ed1a71c7f6eaab239a7f9e88aec32a1c241670ba300bd1",
+    "role": "producer",
+    "session_id": "20260820T011939Z-codex-retention-builder-v1-4-85b5992a"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "40b3f812a6308393633d60755407730207c2043eb023aa5ee98547aa118c19f9"
+}

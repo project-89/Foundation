@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-16T08:31:02.399722Z",
+  "branch": "codex/lmformal-0020-formal-decision-20260816",
+  "commit": "e5d89ee38ca61f6d64040c8c60ecdd2d99b59ab0",
+  "content_sha256": "8efa40f23ceeb7051f191e9aa9417d5f7ba5bcbabe26257bfb06147208e1b125",
+  "id": "20260816T083102Z-LM-CORE-RIG-handoff-8efa40f23cee",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Integrator may guarded-fast-forward canonical main to the converged terminal lineage."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260816T082905Z-fresh-lm-core-evidence-adjudicator-2155b823",
+    "status": "complete",
+    "summary": "Distinct Decision completed exact LMFORMAL-0020 Candidate with sole software PASS; legacy section-8 integration gates remain uncredited.",
+    "validation": [
+      "Decision object check PASS at stage complete; no Lean, CI, cache, or experiment rerun."
+    ]
+  },
+  "schema_version": 1
+}

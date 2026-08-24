@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute exact source bytes, candidate commit/tree, clean parent, and operational receipt identity.",
+      "evidence_sha256": "8190fb3048565803589a829b9622467d1124b35faf11492d300c16e50426ffc6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_SCOPE_SMUGGLING",
+      "description": "Require only the packet-authorized source and its work-local receipt in the candidate commit.",
+      "evidence_sha256": "8190fb3048565803589a829b9622467d1124b35faf11492d300c16e50426ffc6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_PLACEHOLDER",
+      "description": "Reject sorry, admit, axiom, unsafe, IO, or statement-level escape; do not grant Lean credit at source stage.",
+      "evidence_sha256": "8190fb3048565803589a829b9622467d1124b35faf11492d300c16e50426ffc6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RUNTIME_REFINEMENT_LAUNDERING",
+      "description": "Require pure commit/abort/CAS lifecycle and reject serializer, scheduler, filesystem, database, atomicity, durability, or executor-refinement claims.",
+      "evidence_sha256": "8190fb3048565803589a829b9622467d1124b35faf11492d300c16e50426ffc6",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_TRANSACTION_LIFECYCLE_SOURCE_STAGE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T203643Z-codex-retention-builder-v1-4-7f684ccd"
+  },
+  "object_sha256": "2ad363c9fdda445f2b4358ed31d3bcf09da7d2b1ceb03892f8a44a55dad8b3c5",
+  "object_type": "review",
+  "prepublication_commit": "12fb6b6b5699901871533a80df83733a5bf66173",
+  "prepublication_tree": "b55301e4634d5e61278a93e50cc8ccdf6424c362",
+  "punches": [],
+  "report": {
+    "bytes": 2492,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd7ed2ab62c39821dfd9e055a7419d23/NURSERY_TRANSACTION_LIFECYCLE_SOURCE_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "8190fb3048565803589a829b9622467d1124b35faf11492d300c16e50426ffc6"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "04e41a863d3666368742ea3b6f8594f97b9f6fad893c5afc867e029f1809099b",
+    "role": "software_reviewer",
+    "session_id": "20260819T204318Z-fresh-lm-core-software-referee-4e9b9a8c"
+  },
+  "schema_version": 2,
+  "target_sha256": "9ad077692a67744241661c52974d4d8d7aba7ef06cdbe47bf9f0e4d0d5d07d31",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-dd7ed2ab62c39821dfd9e055a7419d23",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "aaac1880438d5061057d52bb9c26b100c407d1e2e4230d9b4f69cebdd0dc61ca"
+}

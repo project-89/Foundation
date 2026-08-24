@@ -1,0 +1,53 @@
+{
+  "claim": {
+    "claim_id": "closed-loop-traversal-v1",
+    "max_rung": 0,
+    "statement": "Exact-readout and actuation hypotheses carried explicitly; traversal theorem only; no learning claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.ClosedLoopTraversal"
+    ],
+    "command_id": "BUILD_CLOSEDLOOPTRAVERSAL",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_CLOSED_LOOP_TRAVERSAL_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Given exact bank readout and transition-inducing actuation, does the closed loop realize label-compose-next^k? GATED on CB-1 (AddressedTransitionBank custody).",
+  "question_key": "closed-loop-traversal-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-F",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0007",
+      "hypothesis_definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "relation": "formalize",
+      "role": "primary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0005",
+      "hypothesis_definition_sha256": "36f9432222b380c26db9a06681babd855a683b271789b625c1dd2986fde18ab6",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/ClosedLoopTraversal.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Ledger F-20. Prepared by wayfaring session 2026-08-17; source-staging lane required first; strip this block if schema at HEAD rejects unknown keys; proposed-hypothesis digests (LMHYP-0017..0021) are self-declared, recompute at registration."
+  }
+}

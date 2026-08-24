@@ -1,0 +1,78 @@
+{
+  "candidate_commit": "b7316183a84bff0fa0007115ae0662cbe6242161",
+  "candidate_tree": "83fef9ceb0b63d272636ebed01cd46102f8b6119",
+  "changed_paths": [
+    "Foundation.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-eedcb2e374d3cefd5aa4b5c390418bb2/INTEGRATE_CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_EXACT.operational.json",
+    "generated/registry.yaml"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "c56ee56916cc5a0095f9240928878ea490320437",
+    "candidate_parent_tree": "0c1763f4adbce0e7e95345abbaa942973973f43b",
+    "is_clean": true,
+    "main_commit": "c56ee56916cc5a0095f9240928878ea490320437",
+    "main_tree": "0c1763f4adbce0e7e95345abbaa942973973f43b",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 5526,
+      "change": "modified",
+      "git_blob": "c40de3409bb182882f956b8b0782e4d1964463c6",
+      "mode": "100644",
+      "path": "Foundation.lean",
+      "sha256": "8afdd08d3c8d68daf176659922a0e16d593cc571bde797e3612eba0cda870e03"
+    },
+    {
+      "bytes": 4651,
+      "change": "added",
+      "git_blob": "47599039a4555eff7ac50afed391993a711326b3",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-eedcb2e374d3cefd5aa4b5c390418bb2/INTEGRATE_CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_EXACT.operational.json",
+      "sha256": "b04ccdfdde2e3c40c8b4beb9e8a6a880b28e46593e224ecf4496b59b5cb85128"
+    },
+    {
+      "bytes": 165612,
+      "change": "modified",
+      "git_blob": "f8ed7cd9a98953c596ad710527e34a3598ae94a7",
+      "mode": "100644",
+      "path": "generated/registry.yaml",
+      "sha256": "8dc745ba4543c997cd3bcc0997edf9cdf222b96d975ff2d7de611920f8bc2d25"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_BRIDGE_UMBRELLA_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "2f61273b71d739cd2b136facb03c0586c2d399c0867f98f5187978fcf57c1c89",
+      "command_id": "INTEGRATE_CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_EXACT",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+      "exit_code": 1,
+      "passed": false,
+      "receipt_bytes": 4651,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-eedcb2e374d3cefd5aa4b5c390418bb2/INTEGRATE_CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_EXACT.operational.json",
+      "receipt_sha256": "b04ccdfdde2e3c40c8b4beb9e8a6a880b28e46593e224ecf4496b59b5cb85128",
+      "stderr_bytes": 392,
+      "stderr_sha256": "b6d7b0cd2274e4b4061da2213188b36536932393672c38f381c01d9df44b5a00",
+      "stdout_bytes": 45310,
+      "stdout_sha256": "1d1d0d9b3b638db54bd25bc57d564f094f22f888b8947463e26324eff141d78e"
+    }
+  ],
+  "object_sha256": "861f615ad800b6ff5d093cb2a7dd81e2b8f0d04c0454eb1c5d08d894bad10f74",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "eee2e48bc577cf1eec86685899169471c916f57416554da5a29850431de0051c"
+  ],
+  "prepublication_commit": "b7316183a84bff0fa0007115ae0662cbe6242161",
+  "prepublication_tree": "83fef9ceb0b63d272636ebed01cd46102f8b6119",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e499e4f8c4b912d8ad1684204f7fb9b04f153128b3ab2d4ddef15e37082fdac0",
+    "role": "producer",
+    "session_id": "20260820T210218Z-codex-retention-builder-v1-4-09cc9b01"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-eedcb2e374d3cefd5aa4b5c390418bb2",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "eee2e48bc577cf1eec86685899169471c916f57416554da5a29850431de0051c"
+}

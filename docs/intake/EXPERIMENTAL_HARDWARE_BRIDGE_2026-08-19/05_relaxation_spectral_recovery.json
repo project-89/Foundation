@@ -1,0 +1,26 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0020", "LMHYP-0027"],
+  "priority": "P1",
+  "risks": [
+    "A static graph eigenvalue is not a measured relaxation rate and receives no empirical credit.",
+    "The grounded operator required by the decoder cannot be replaced by a full-graph Fiedler value."
+  ],
+  "subdomain_id": "substrate_geometry",
+  "success_criteria": [
+    "Freeze the grounded operator from measured work channels and compute its spectral lower bound without outcome fitting.",
+    "Predict held-out recovery trajectories and confidence intervals after localized perturbations.",
+    "Separate operator coercivity, observed decay rate, nonlinear departure, and unmodeled forcing in the receipt."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+    "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/relaxation_recovery"
+  ],
+  "summary": "Test whether the decoder-grounded work operator and its spectral bound prospectively predict physical recovery, keeping static topology distinct from observed relaxation dynamics.",
+  "title": "Hardware grounded-relaxation and spectral-recovery test",
+  "work_kind": "empirical"
+}

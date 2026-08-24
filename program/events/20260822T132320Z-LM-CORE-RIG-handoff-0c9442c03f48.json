@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T13:23:20.374454Z",
+  "branch": "codex/review-ep-v4-scientific-preexecution-20260822",
+  "commit": "20d4f626b37be891e3469795edfb8d5c49c12c4d",
+  "content_sha256": "0c9442c03f48053a0b12c80b9d781d7d404da44b103cd18cb28892a9db265ad7",
+  "id": "20260822T132320Z-LM-CORE-RIG-handoff-0c9442c03f48",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct executor may act only from the settled execution_ready Review branch; result Review remains mandatory. Reviewer performs no execution."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T131925Z-fresh-lm-core-software-referee-e3aab8d5",
+    "status": "complete",
+    "summary": "Published bounded PASS software Review baae4d46be6bf6efc135f6c05d4fed2183d16ac0a21e65e80760e4a12e9a90d7; exact implementation/runtime/launcher seals and readiness-before-lease/output/RNG order reconcile.",
+    "validation": [
+      "Object-check PASS: execution_ready, blockers empty, next_role executor; no science/test/RNG rerun."
+    ]
+  },
+  "schema_version": 1
+}

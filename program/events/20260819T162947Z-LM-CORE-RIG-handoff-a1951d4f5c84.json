@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T16:29:47.775168Z",
+  "branch": "codex/lohe-retraction-correction-decision-20260819",
+  "commit": "65bdcf19451bd65274c0142df4df32a2a30df95b",
+  "content_sha256": "a1951d4f5c844de34523e59820cc66bd14e05ef23f1360122a2ef95aceb63cac",
+  "id": "20260819T162947Z-LM-CORE-RIG-handoff-a1951d4f5c84",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Merge the settled decision branch into current canonical main with an ancestry guard; formal qualification remains separate."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T162752Z-fresh-lm-core-evidence-adjudicator-5214380b",
+    "status": "complete",
+    "summary": "Decision d473ed1479a169db8f34c36923002df870d47909aaa6d1435e543228ef5808b5 completes only corrected source custody for Candidate cf1c85b2c0cac9d524e248654d32023079ada158dfeb0078e6c9a6ecd63120d6 after Review 82a9d33ac7cfde68882ae86778ff7d5c3d27b8379ae0db9b86a2deb95b4fa134. No theorem, integration, continuum, LayerNorm, trained-model, or scientific credit.",
+    "validation": [
+      "Exact causal inputs, independent roles/sessions, source and report hashes, narrowed scope, and credit ceiling verified; no Lean/CI rerun."
+    ]
+  },
+  "schema_version": 1
+}

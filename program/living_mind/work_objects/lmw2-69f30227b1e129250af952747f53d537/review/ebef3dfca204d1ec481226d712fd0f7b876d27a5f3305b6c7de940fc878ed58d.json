@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute exact source bytes, candidate commit/tree, clean parent, and operational receipt identity.",
+      "evidence_sha256": "50beceafb0268092263250a47780d9217bc0f85f676ccb722fcc2c3a4005a7ee",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_SCOPE_SMUGGLING",
+      "description": "Require only the packet-authorized source and its work-local receipt in the candidate commit.",
+      "evidence_sha256": "50beceafb0268092263250a47780d9217bc0f85f676ccb722fcc2c3a4005a7ee",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_PLACEHOLDER",
+      "description": "Reject sorry, admit, axiom, unsafe, IO, or statement-level escape; do not grant Lean credit at source stage.",
+      "evidence_sha256": "50beceafb0268092263250a47780d9217bc0f85f676ccb722fcc2c3a4005a7ee",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CAPACITY_OR_INTERFERENCE_LAUNDERING",
+      "description": "Require exact Gram/collateral laws, bounded crosstalk premises, hostile controls, and no overcapacity or stochastic-capacity claim.",
+      "evidence_sha256": "50beceafb0268092263250a47780d9217bc0f85f676ccb722fcc2c3a4005a7ee",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_ADDRESSED_BANK_INTERFERENCE_SOURCE_STAGE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T203030Z-codex-retention-builder-v1-4-ec422f1c"
+  },
+  "object_sha256": "ebef3dfca204d1ec481226d712fd0f7b876d27a5f3305b6c7de940fc878ed58d",
+  "object_type": "review",
+  "prepublication_commit": "12fb6b6b5699901871533a80df83733a5bf66173",
+  "prepublication_tree": "b55301e4634d5e61278a93e50cc8ccdf6424c362",
+  "punches": [],
+  "report": {
+    "bytes": 2622,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-69f30227b1e129250af952747f53d537/ADDRESSED_BANK_INTERFERENCE_SOURCE_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "50beceafb0268092263250a47780d9217bc0f85f676ccb722fcc2c3a4005a7ee"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "d816ed62738ea20c053edb27fb82ea7465df655ce76ece198157e5f3b5b55e21",
+    "role": "software_reviewer",
+    "session_id": "20260819T204318Z-fresh-lm-core-software-referee-4e9b9a8c"
+  },
+  "schema_version": 2,
+  "target_sha256": "761459a80a0f0465ebbca21dc88a3cdafe060d6edf1e5d7ff96c05df355c6da9",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-69f30227b1e129250af952747f53d537",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "053412067be21b182ed1b7495c1a69ae5bd3d9e7b5b740838bb3f98b31d45fc2"
+}

@@ -1,0 +1,114 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "16becc994c7e15ff0409147aa2b8d12909b941c06f858a40d41c25a6797115d0",
+    "role": "author",
+    "session_id": "20260818T014753Z-codex-retention-sensitivity-v12-author-d90c7869"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmformal-0021-instantaneous-energy-rate-r3",
+      "max_rung": 0,
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the Stuart-Landau residual energy-rate module elaborates the exact instantaneous pointwise and trajectory derivative identities and the stated sufficient nonpositive-rate bound. This grants no sustained descent, stability, convergence, controller, empirical, or capability claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-stuart-landau-energy-r3",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280",
+      "work_id": "lmw2-0c4dec25d0ef93b05beec813eabfa443",
+      "work_spec_sha256": "b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f"
+    }
+  ],
+  "display_id": "LMFORMAL_0021_R3",
+  "exact_commands": [
+    {
+      "argv": [
+        "lake",
+        "--no-cache",
+        "build",
+        "Foundation.Rung0_Substrate.StuartLandauEnergyRate"
+      ],
+      "command_id": "CHECK_LMFORMAL_0021_MODULE_BUILD_R3",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "04537781d1229193bd6ca8b3f0962c289e635f5a3d73599c90d70df1ac1aa134",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "96070b30ad0346fca6bd9aaa34e6bd5a650b46f6",
+  "prepublication_tree": "c00b2272c0449f77699986707180ea171ca443cb",
+  "question": {
+    "protocol_evidence_id": "STUART_LANDAU_CLR_SEAM_PREREG_V1:3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7",
+    "question_key": "FORMAL:STUART_LANDAU:ENERGY_RATE:R3",
+    "statement": "Does the exact LMFORMAL-0021 source and its project imports build under the pinned toolchain, establishing only the preregistered instantaneous Stuart-Landau energy-rate slice?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/StuartLandauEnergyRate.lean",
+      "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+      "experiments/lm_core/hypotheses/LMHYP-0016.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-16becc994c7e15ff0409147aa2b8d129",
+      "experiments/lm_core/research_manifests/lmw2-16becc994c7e15ff0409147aa2b8d129.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/decision/7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280.json",
+      "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/work_spec/b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_0021_r3",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-16becc994c7e15ff0409147aa2b8d129"
+    ]
+  },
+  "work_id": "lmw2-16becc994c7e15ff0409147aa2b8d129"
+}

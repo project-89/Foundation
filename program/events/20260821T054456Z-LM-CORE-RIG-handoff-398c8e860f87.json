@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T05:44:56.375773Z",
+  "branch": "codex/decision-lane-a-source-prereg-final-20260821",
+  "commit": "ab88640f62321bc3617e7bf7a94a17e4b471da27",
+  "content_sha256": "398c8e860f8764fec0154029f049f184acfa620b72f6eead18efb25ee4520e31",
+  "id": "20260821T054456Z-LM-CORE-RIG-handoff-398c8e860f87",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Use only separately governed future work for formal qualification, experiment execution, result review, or umbrella integration; this Decision grants exact source/preregistration custody only."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T054448Z-fresh-lm-core-evidence-adjudicator-83e256c0",
+    "status": "complete",
+    "summary": "Final Lane A settlement closes from the original unique Decision commit ab88640f on the joined Lane A/Lane C lineage. The separate additive custody-recovery branch is preserved for audit but excluded from settlement because v2 correctly forbids deletion/re-add ancestry. No Decision was republished or replaced.",
+    "validation": [
+      "Original Decision e57eeb3b... and report bytes are unchanged; live-main 02c6 and reviewed-tip cb0f ancestry are present; no Lean, CI, static checker, RNG seed, model, or experiment run."
+    ]
+  },
+  "schema_version": 1
+}

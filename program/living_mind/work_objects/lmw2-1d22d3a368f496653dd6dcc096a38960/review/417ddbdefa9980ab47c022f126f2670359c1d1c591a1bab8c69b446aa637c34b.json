@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "RECEIPT_SUBSTITUTION_OR_MUTATION",
+      "description": "Recompute the authoritative supervisor receipt digest, stdout/stderr identities, Candidate receipt identity, and exact execution custody.",
+      "evidence_sha256": "51efd0a9df7cf826f0b77342ba325d824e840b76f99f272eb9455a82056b970c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_OR_DEPENDENCY_SUBSTITUTION",
+      "description": "Require exact 34033982/9176 source identity and completed source Decision 562f9a6e dependency binding.",
+      "evidence_sha256": "51efd0a9df7cf826f0b77342ba325d824e840b76f99f272eb9455a82056b970c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_OR_WORKTREE_CONTAMINATION",
+      "description": "Require clonefile copy-on-write status, cache verification, pinned Mathlib commit, clean pre/post worktree, and complete custody cleanup.",
+      "evidence_sha256": "51efd0a9df7cf826f0b77342ba325d824e840b76f99f272eb9455a82056b970c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BROAD_BUILD_OR_STDERR_LAUNDERING",
+      "description": "Require the exact focused Lake target, exit zero, empty untruncated stderr, and bounded stdout; do not replace it with broad CI credit.",
+      "evidence_sha256": "51efd0a9df7cf826f0b77342ba325d824e840b76f99f272eb9455a82056b970c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_PLACEHOLDER",
+      "description": "Reject sorry, admit, axiom, unsafe, IO, or statement-level escape in the exact qualified source.",
+      "evidence_sha256": "51efd0a9df7cf826f0b77342ba325d824e840b76f99f272eb9455a82056b970c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_OR_INTEGRATION_EXPANSION",
+      "description": "Keep regularized algebra premises and exact-correction tradeoff explicit; reject empirical, runtime, Nursery, registry, umbrella, or architecture claims.",
+      "evidence_sha256": "51efd0a9df7cf826f0b77342ba325d824e840b76f99f272eb9455a82056b970c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_REGULARIZED_PROTECTED_INNOVATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T041838Z-codex-retention-builder-v1-4-43b3439c"
+  },
+  "object_sha256": "417ddbdefa9980ab47c022f126f2670359c1d1c591a1bab8c69b446aa637c34b",
+  "object_type": "review",
+  "prepublication_commit": "30a5044aca78fdcb64ce45182335dcac4ab82928",
+  "prepublication_tree": "04f1fab364044f151a32b0ba238e6e989ceb7085",
+  "punches": [],
+  "report": {
+    "bytes": 3907,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1d22d3a368f496653dd6dcc096a38960/REGULARIZED_PROTECTED_INNOVATION_FORMAL_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "51efd0a9df7cf826f0b77342ba325d824e840b76f99f272eb9455a82056b970c"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "cd70ee6bf128c2ee0aec45efbded1ce09259c8d89ab6d675a4ff9c0af949b5a3",
+    "role": "software_reviewer",
+    "session_id": "20260820T042403Z-fresh-lm-core-software-referee-5dfdce53"
+  },
+  "schema_version": 2,
+  "target_sha256": "5a59a47a045e97790586450be8e86302467076611175b14cd82cd6ba29a77369",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-1d22d3a368f496653dd6dcc096a38960",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "ed28788ba10d90d451997edb3ce131a53593d1cff59d7cac7a8f211d43396426"
+}

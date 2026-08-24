@@ -1,0 +1,60 @@
+{
+  "claim": {
+    "claim_id": "lmformal-0022-no-potential-boundaries-r2",
+    "max_rung": 0,
+    "statement": "At the authority-bound source tree and pinned Lean toolchain, the Stuart-Landau no-potential module elaborates the exact finite mixed-partial obstructions for the named directed-diffusive and one-site rotational fields. This excludes only the stated global C2 Euclidean scalar-gradient representations and grants no broader no-Lyapunov, no-local-potential, stability, empirical, or capability claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.StuartLandauNoPotential"
+    ],
+    "command_id": "CHECK_LMFORMAL_0022_MODULE_BUILD_R2",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280",
+      "work_id": "lmw2-0c4dec25d0ef93b05beec813eabfa443",
+      "work_spec_sha256": "b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f"
+    }
+  ],
+  "display_id": "LMFORMAL_0022_R2",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "69e29d678d499dcef09db79a04feabd52c24c553b9c292b2931ed1176bc4fdd6",
+      "hypothesis_id": "LMHYP-0016",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "STUART_LANDAU_CLR_SEAM_PREREG_V1:3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7",
+  "question": "Does the exact LMFORMAL-0022 source and its project imports build under the pinned toolchain while preserving every stated no-potential exclusion?",
+  "question_key": "FORMAL:STUART_LANDAU:NO_POTENTIAL:R2",
+  "read_paths": [
+    "Foundation/Rung0_Substrate/StuartLandauNoPotential.lean",
+    "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+    "experiments/lm_core/hypotheses/LMHYP-0016.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/decision/7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280.json",
+    "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/work_spec/b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-stuart-landau-no-potential-r2",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_0022_r2"
+  ]
+}

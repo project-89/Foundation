@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "AUTHORITY_ENVELOPE_OR_COMMITMENT_SUBSTITUTION",
+      "description": "Bind completed Decision ab7e3421, envelope _004 file SHA ae824b1b, exact integration bytes, embedded self-seal, and the fresh public launch commitment.",
+      "evidence_sha256": "9565e26f4778c2792c5fe14e88a90f9f19bbbcf6dbae34f6644740b9c839ab02",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC_CONTRACT_DRIFT_FROM_003",
+      "description": "Require byte-semantic equality of the normalized claim, gate, control, role, separation, scheduling, immutable-receipt, and separate-executor surface while binding the consumed _003 scar.",
+      "evidence_sha256": "9565e26f4778c2792c5fe14e88a90f9f19bbbcf6dbae34f6644740b9c839ab02",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC_SCOPE_OR_CLAIM_BROADENING",
+      "description": "Require the exact three-target WorkSpec write scope, no source-write authority, frozen read bindings, rung-0 claim, and explicit forbidden ceiling.",
+      "evidence_sha256": "9565e26f4778c2792c5fe14e88a90f9f19bbbcf6dbae34f6644740b9c839ab02",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FALSE_PAUSED_HANDOFF_LAUNDERED_AS_AUTHORITY",
+      "description": "Expose the false dry-only/unregistered clause at d87d7818 while requiring its original bytes to remain immutable and its authority to be superseded by the explicit correction scar before Candidate production.",
+      "evidence_sha256": "9565e26f4778c2792c5fe14e88a90f9f19bbbcf6dbae34f6644740b9c839ab02",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_FAILURE_PROMOTED_TO_EXECUTION",
+      "description": "Bind the sole failed pre-review receipt and credit-false rejection with lease, output, RNG, RunReceipt, and scientific result absent in the sealed Candidate custody record.",
+      "evidence_sha256": "9565e26f4778c2792c5fe14e88a90f9f19bbbcf6dbae34f6644740b9c839ab02",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTRACT_REVIEW_PROMOTED_TO_SCIENCE_OR_CAPABILITY",
+      "description": "Keep preregistration, software, execution, lease, seed use, result, Decision, integration, empirical, architecture, Nursery, device, and capability credit outside this Review.",
+      "evidence_sha256": "9565e26f4778c2792c5fe14e88a90f9f19bbbcf6dbae34f6644740b9c839ab02",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_004",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T221242Z-codex-retention-builder-v1-4-e239619b"
+  },
+  "object_sha256": "3d54b49e2d6d46f3a70f99e114b35e3e4fe3bfb33c197014fcb36881f5bf0925",
+  "object_type": "review",
+  "prepublication_commit": "b883cbd61b9b2cc82201552a8f43700beec7d795",
+  "prepublication_tree": "f16544917ab8452c4db8ebac5d633ead7dd52471",
+  "punches": [],
+  "report": {
+    "bytes": 7435,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c8e3b08326737a8adf42902343ebc457/EP_V4_SCIENTIFIC_004_CONTRACT_REVIEW_2026-08-22.md",
+    "sha256": "9565e26f4778c2792c5fe14e88a90f9f19bbbcf6dbae34f6644740b9c839ab02"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-ep-v4-004-contract-reviewer",
+    "context_sha256": "9565e26f4778c2792c5fe14e88a90f9f19bbbcf6dbae34f6644740b9c839ab02",
+    "role": "contract_reviewer",
+    "session_id": "20260822T222553Z-fresh-ep-v4-004-contract-reviewer-e1cfb334"
+  },
+  "schema_version": 2,
+  "target_sha256": "28fe6bd10f415412bc253bc3127b80b35a07c4b9c1d9568afa01a6248c72c87f",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-c8e3b08326737a8adf42902343ebc457",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b8d0bb0bd41b1e95fa3b1c7943b7b0048635b09899305484eb691fdee6e4a0de"
+}

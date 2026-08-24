@@ -1,0 +1,132 @@
+{
+  "candidate_commit": "66c29012d6f4fcfc61e7b9688c281a211b9b0b81",
+  "candidate_tree": "4fd0063d4fcb6e99e1af33606cc6b2bc8dfae0e9",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+    "Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean",
+    "Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean",
+    "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+    "Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean",
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean",
+    "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f/PROMOTE_PHYSICAL_NURSERY_GROWTH_SOURCE_BUNDLE_EXACT.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "d065d7e56f81acb13ae50bc4a7bb9bc3833fe90b",
+    "candidate_parent_tree": "65f2737655c1b4f43e616002c72032fb53962399",
+    "is_clean": true,
+    "main_commit": "d065d7e56f81acb13ae50bc4a7bb9bc3833fe90b",
+    "main_tree": "65f2737655c1b4f43e616002c72032fb53962399",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 11194,
+      "change": "added",
+      "git_blob": "26a0781aa33a15d6cea7bf7e94236bad8be9a158",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+      "sha256": "75cd806991c917f604d1c887dc120f2ada2d4104244deaaaa557ab355facf9f3"
+    },
+    {
+      "bytes": 5396,
+      "change": "added",
+      "git_blob": "1a90ae8e19d52a9e53258fd859c984d33ab0a247",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean",
+      "sha256": "3424956e063b9f65af11f98e37a038665cf69b0d1efc176b74a021518fc2b4a7"
+    },
+    {
+      "bytes": 4512,
+      "change": "added",
+      "git_blob": "a0e125e185b70359e0903f182a091051b4f7b487",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean",
+      "sha256": "29dd11cab54786d0fc2af9a87a4ab2a251c0c26d658adc56ecadda7660a35dd0"
+    },
+    {
+      "bytes": 5107,
+      "change": "added",
+      "git_blob": "01d25bc2c642215ef3a55790c74367ca114a429c",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+      "sha256": "ac1d8b21f71301ff3c85816020dd7223bf33cef71f5a7a7f4b5ab79cfca6d5f1"
+    },
+    {
+      "bytes": 12338,
+      "change": "added",
+      "git_blob": "a4af26934f198b70d816d6b82ec6a0a015d348a9",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean",
+      "sha256": "e1997b95d7d33f44d7a2c2572b7ea2bcaea206b2c081778adbc8a55036827369"
+    },
+    {
+      "bytes": 71400,
+      "change": "added",
+      "git_blob": "40eb16aab4cf1059a72761b15e48f4accbfdb648",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+      "sha256": "6452ef38ad19e27c6fe2ddd3b8398c71ee1c4f59292ad783355ec57922d2eb31"
+    },
+    {
+      "bytes": 14170,
+      "change": "added",
+      "git_blob": "a7d894691bdf80535a8fd70d80c704a2ef0b8611",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean",
+      "sha256": "b0a3c7724440b5a46e7f0686a8907855eb1a33afec191925002ea7e538977ea4"
+    },
+    {
+      "bytes": 9257,
+      "change": "added",
+      "git_blob": "4f2cd497019b3546918428dd57f45c91ef91e19a",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+      "sha256": "c83978d3a3914c3724d1427e79aaea0fcced61dc250f0a855434ea939c8c7eb2"
+    },
+    {
+      "bytes": 4935,
+      "change": "added",
+      "git_blob": "5386e068b52c24e7c3a8d6369b4d248d777c971e",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f/PROMOTE_PHYSICAL_NURSERY_GROWTH_SOURCE_BUNDLE_EXACT.operational.json",
+      "sha256": "f33c90c69707c8e3601cef33b74a6b2fe95be58e27c304abf90bb9dac125ce9b"
+    }
+  ],
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_SOURCE_BUNDLE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "462508739206b6d84f112421aa0469fbe61b7d37a078af9fbadab6cf6fb53e29",
+      "command_id": "PROMOTE_PHYSICAL_NURSERY_GROWTH_SOURCE_BUNDLE_EXACT",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 4935,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f/PROMOTE_PHYSICAL_NURSERY_GROWTH_SOURCE_BUNDLE_EXACT.operational.json",
+      "receipt_sha256": "f33c90c69707c8e3601cef33b74a6b2fe95be58e27c304abf90bb9dac125ce9b",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 178,
+      "stdout_sha256": "087ab2e23b517b00f48d79bd26c334054812f5f1149fe98db2d60830cfd2667e"
+    }
+  ],
+  "object_sha256": "ca62e5503f60334c568e2d9ee6a2590da3eea8fb8bc24c32a03e7bf309b1d4a0",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "e97dae23c099092bc1eab39934fb67669a674c2317033e12d77af0a59910fac2"
+  ],
+  "prepublication_commit": "66c29012d6f4fcfc61e7b9688c281a211b9b0b81",
+  "prepublication_tree": "4fd0063d4fcb6e99e1af33606cc6b2bc8dfae0e9",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "ecabc981c651332387e6258c28685fdbaefa43767a617bf3319d7de41efee8f8",
+    "role": "producer",
+    "session_id": "20260820T164845Z-codex-retention-builder-v1-4-5d3c05ff"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e97dae23c099092bc1eab39934fb67669a674c2317033e12d77af0a59910fac2"
+}

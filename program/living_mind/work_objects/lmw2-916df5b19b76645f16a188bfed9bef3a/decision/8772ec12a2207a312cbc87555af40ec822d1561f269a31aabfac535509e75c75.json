@@ -1,0 +1,89 @@
+{
+  "causal_inputs": [
+    "3c69c81586b95e323f4472e3ca1d4578e4d778d3c4cc06bd84ccfab150c90dd9",
+    "9eb4c8b9b58cbcaccdd1c9dd3b75cd2eb870be1e62c917f64dbb737748581337",
+    "9edb24b4ebd161543d24a9d98bfcc5809da66b9aaafa2383c4d3a526195c363f"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-lohe-obstruction-source-stage-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0028.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a",
+          "experiments/lm_core/research_manifests/lmw2-916df5b19b76645f16a188bfed9bef3a.json",
+          "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/decision/dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0.json",
+          "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/work_spec/95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-a8e32efcd2d0b51859e4.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a"
+        ]
+      },
+      "statement": "Exactly one source file with SHA-256 aa3e86178954706951c5d76de2879db68971c1492ff05a8ad5fc3dc48ac3a1b4 and 5370 bytes is staged at the packet-authorized path; this is implementation custody, not a Lean elaboration PASS, theorem credit, transformer identification, or scientific promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "698fae2eb96c743674019caed447cdda8748718abcd97b28e90526375b0986d2",
+    "role": "decision_maker",
+    "session_id": "20260819T150452Z-fresh-lm-core-evidence-adjudicator-9923da92"
+  },
+  "display_id": "LMFORMAL_LOHE_OBSTRUCTION_SOURCE_STAGE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T150216Z-fresh-lm-core-software-referee-2fbe6ac7",
+      "20260819T151135Z-codex-retention-sensitivity-v12-author-ec5814de",
+      "20260819T151406Z-codex-retention-builder-v1-4-48a2aae0"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "99efbeb447cdcac72af403c4446bbb2359e04485",
+  "integration_tree": "795ed39597546abf5bdecd4e883f92d759f27cbb",
+  "narrowed_scope": {
+    "read_paths": [
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0028.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a",
+      "experiments/lm_core/research_manifests/lmw2-916df5b19b76645f16a188bfed9bef3a.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/decision/dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/work_spec/95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-a8e32efcd2d0b51859e4.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a"
+    ]
+  },
+  "object_sha256": "8772ec12a2207a312cbc87555af40ec822d1561f269a31aabfac535509e75c75",
+  "object_type": "decision",
+  "prepublication_commit": "9e12c207d80af041032cec0a5da60d54a66504e7",
+  "prepublication_tree": "c4411bc74ac81e8770026a287b211941ab2f2d44",
+  "report": {
+    "bytes": 1222,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-916df5b19b76645f16a188bfed9bef3a/NORMALIZATION_FLOW_OBSTRUCTION_SOURCE_DECISION_2026-08-19.md",
+    "sha256": "698fae2eb96c743674019caed447cdda8748718abcd97b28e90526375b0986d2"
+  },
+  "review_sha256s": [
+    "9edb24b4ebd161543d24a9d98bfcc5809da66b9aaafa2383c4d3a526195c363f"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-916df5b19b76645f16a188bfed9bef3a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3c69c81586b95e323f4472e3ca1d4578e4d778d3c4cc06bd84ccfab150c90dd9"
+}

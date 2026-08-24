@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-16T08:14:27.263032Z",
+  "branch": "codex/lmformal-0020-source-integrate-20260816",
+  "commit": "eeab2eb56f621f213ca146bf282c6aa21493152b",
+  "content_sha256": "fa2ce9401edf5986ca65011f5de60fd9458b3f55c41b20b1cddf83d8f51ddb58",
+  "id": "20260816T081427Z-LM-CORE-RIG-handoff-fa2ce9401edf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-lmformal-0020-source-decision-v1",
+    "next_actions": [
+      "Guarded fast-forward canonical main from registration tip f0127075"
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260816T081255Z-fresh-lm-core-evidence-adjudicator-9a5892f1",
+    "status": "complete",
+    "summary": "Distinct Decision completes exact LMFORMAL-0020 source staging only; formal compile and theorem credit remain deferred.",
+    "validation": [
+      "Decision c31009f7 closure PASS; exact source SHA/bytes and source-only scope bound; no Lean or CI rerun"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PACKET_SCOPE_SUBSTITUTION",
+      "description": "Recompute exact Candidate ancestry, packet before/after bytes, and operational receipt identity.",
+      "evidence_sha256": "2ad9e107cdd746acd5fccaefdf73c18df184fdd58b14739f3c3131de8add1dd6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MULTIPLE_OR_REORDERED_APPEND",
+      "description": "Require the prior write_scope in exact order plus one occurrence of the authorized RegularizedProtectedInnovation path at the tail.",
+      "evidence_sha256": "2ad9e107cdd746acd5fccaefdf73c18df184fdd58b14739f3c3131de8add1dd6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_OR_THEOREM_CREDIT_LAUNDERING",
+      "description": "Keep the external 34033982/9176 scratch artifact outside Candidate inventory and grant no source, build, or theorem credit.",
+      "evidence_sha256": "2ad9e107cdd746acd5fccaefdf73c18df184fdd58b14739f3c3131de8add1dd6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COLLATERAL_HARDWARE_INTAKE_DELETION",
+      "description": "Reject unrelated deletions or hardware-intake paths in the exact Candidate commit and content inventory.",
+      "evidence_sha256": "2ad9e107cdd746acd5fccaefdf73c18df184fdd58b14739f3c3131de8add1dd6",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_REGULARIZED_PROTECTED_INNOVATION_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T033300Z-codex-retention-builder-v1-4-5f18ac23"
+  },
+  "object_sha256": "1ec73503cc67483a8cce1b24e8f8779063b5c80e7caf4020c5dbe27d18b53e9e",
+  "object_type": "review",
+  "prepublication_commit": "b5940ec3e451596395cc605788f5efea0e4f1905",
+  "prepublication_tree": "7c8d0155c8eca45ff2f6f5979468abd5e30453c3",
+  "punches": [],
+  "report": {
+    "bytes": 2543,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d8a6393504db0e691d0a45118cfb4ca/REGULARIZED_PROTECTED_INNOVATION_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "2ad9e107cdd746acd5fccaefdf73c18df184fdd58b14739f3c3131de8add1dd6"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "28008ec204527851852f7de052eba94c62041c8980712b82fc5c3de860b1c2a9",
+    "role": "software_reviewer",
+    "session_id": "20260820T034425Z-fresh-lm-core-software-referee-e7e17ae6"
+  },
+  "schema_version": 2,
+  "target_sha256": "f762d722d00ab5e41fef346b977316b82d33a51d97aa10a063b55218851a0a98",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-2d8a6393504db0e691d0a45118cfb4ca",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "06b65592979d952474dd161261341b072344b31c0970d717c2741c117aadf4e0"
+}

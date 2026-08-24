@@ -1,0 +1,97 @@
+{
+  "causal_inputs": [
+    "ca62e5503f60334c568e2d9ee6a2590da3eea8fb8bc24c32a03e7bf309b1d4a0",
+    "e97dae23c099092bc1eab39934fb67669a674c2317033e12d77af0a59910fac2",
+    "f738a13c8eaed7be9558a390f72a180617ffbe1236a74ee689a50912355344f2"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "physical-nursery-growth-source-bundle-custody-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f",
+          "experiments/lm_core/research_manifests/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f.json",
+          "program/living_mind/work_objects/lmw2-2bc623bed1cbcee90acb593f67115c90/decision/cd9180239d2e64cc3265b7d3ad6aef025d0f1bb8780752368d4c12f5fb414b69.json",
+          "program/living_mind/work_objects/lmw2-2bc623bed1cbcee90acb593f67115c90/work_spec/57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+          "Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean",
+          "Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean",
+          "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+          "Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean",
+          "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+          "Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean",
+          "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f"
+        ]
+      },
+      "statement": "Introduce exactly eight absent Rung-0 Lean source paths byte-for-byte under completed scope WorkSpec 57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466 and Decision cd9180239d2e64cc3265b7d3ad6aef025d0f1bb8780752368d4c12f5fb414b69: NurseryGrowthCertificate.lean at SHA-256 e1997b95d7d33f44d7a2c2572b7ea2bcaea206b2c081778adbc8a55036827369 / 12,338 bytes; ProtectedSubspaceGrowth.lean at SHA-256 b0a3c7724440b5a46e7f0686a8907855eb1a33afec191925002ea7e538977ea4 / 14,170 bytes; ApproximateProtectedRetention.lean at SHA-256 75cd806991c917f604d1c887dc120f2ada2d4104244deaaaa557ab355facf9f3 / 11,194 bytes; MarginStablePhysicalSelection.lean at SHA-256 ac1d8b21f71301ff3c85816020dd7223bf33cef71f5a7a7f4b5ab79cfca6d5f1 / 5,107 bytes; BoundedPhysicalUpdateRefinement.lean at SHA-256 3424956e063b9f65af11f98e37a038665cf69b0d1efc176b74a021518fc2b4a7 / 5,396 bytes; EnergyAccountedLearningStep.lean at SHA-256 29dd11cab54786d0fc2af9a87a4ab2a251c0c26d658adc56ecadda7660a35dd0 / 4,512 bytes; TransactionalGrowthSemantics.lean at SHA-256 c83978d3a3914c3724d1427e79aaea0fcced61dc250f0a855434ea939c8c7eb2 / 9,257 bytes; and PhysicalNurseryGrowthRefinement.lean at SHA-256 6452ef38ad19e27c6fe2ddd3b8398c71ee1c4f59292ad783355ec57922d2eb31 / 71,400 bytes. This grants exact source custody only. It grants no Lean parse, elaboration, compilation, no-sorry, axiom-audit, kernel, theorem, proof, NodeMeta, Foundation import, generated-registry, integration, multi-file crash-atomicity, physical-applicability, device-refinement, rank-to-physical-richness, ideal-to-device update, observation calibration, energy or thermodynamic interpretation, exact physical restoration, transaction safety, checker-or-gate behavior, rollback beyond explicit premises, finite-trace retention/target/rank/transaction composition, infinite-horizon convergence, continual-learning, empirical, Living Mind, Nursery-capability, or architecture-rung credit. Every mathematical, physical, measurement, resource, and restoration premise in the source remains an obligation for separate independent qualification."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "6ba02a8a314985fab463808b0a4fe63bbdf386ed6f56a3daae7a7025e0707845",
+    "role": "decision_maker",
+    "session_id": "20260820T170530Z-fresh-lm-core-evidence-adjudicator-ab9f9143"
+  },
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_SOURCE_BUNDLE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T164030Z-codex-retention-sensitivity-v12-author-62439ea3",
+      "20260820T164845Z-codex-retention-builder-v1-4-5d3c05ff",
+      "20260820T165123Z-fresh-lm-core-software-referee-b6069990"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "66c29012d6f4fcfc61e7b9688c281a211b9b0b81",
+  "integration_tree": "4fd0063d4fcb6e99e1af33606cc6b2bc8dfae0e9",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f",
+      "experiments/lm_core/research_manifests/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f.json",
+      "program/living_mind/work_objects/lmw2-2bc623bed1cbcee90acb593f67115c90/decision/cd9180239d2e64cc3265b7d3ad6aef025d0f1bb8780752368d4c12f5fb414b69.json",
+      "program/living_mind/work_objects/lmw2-2bc623bed1cbcee90acb593f67115c90/work_spec/57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+      "Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean",
+      "Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean",
+      "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+      "Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean",
+      "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+      "Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean",
+      "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f"
+    ]
+  },
+  "object_sha256": "655bf0e193626fa777dd6d209442b2f8592152f697e28c376f20239c35943b6f",
+  "object_type": "decision",
+  "prepublication_commit": "e2d085921b02b41f0011bac895a0dbd9cf3d5666",
+  "prepublication_tree": "1c169930e709b52c268bb4404c298640a4668059",
+  "report": {
+    "bytes": 4972,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f/PHYSICAL_NURSERY_GROWTH_SOURCE_BUNDLE_DECISION_2026-08-20.md",
+    "sha256": "6ba02a8a314985fab463808b0a4fe63bbdf386ed6f56a3daae7a7025e0707845"
+  },
+  "review_sha256s": [
+    "f738a13c8eaed7be9558a390f72a180617ffbe1236a74ee689a50912355344f2"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-bcd9e4c5f67e7bab4f466edbeb583e3f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e97dae23c099092bc1eab39934fb67669a674c2317033e12d77af0a59910fac2"
+}

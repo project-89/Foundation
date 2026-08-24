@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "caee1d8a1f3d07eec42c702531aa061ac2ff0233",
+  "candidate_tree": "dbfc46a2ded5010f4f14d544409e685fcf0a76e1",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-52ceea446cd363366ad4be9de7c1b047/PROMOTE_SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_EXACT.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "8e8f59caff2b40eb41cc714d0724e46e98ff6ca5",
+    "candidate_parent_tree": "5830148d83d753d61c6c943d1c386fe32f20d9ef",
+    "is_clean": true,
+    "main_commit": "8e8f59caff2b40eb41cc714d0724e46e98ff6ca5",
+    "main_tree": "5830148d83d753d61c6c943d1c386fe32f20d9ef",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 13478,
+      "change": "added",
+      "git_blob": "0b1e7e5e6408acb482be2acf694d3c8120813215",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "sha256": "558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71"
+    },
+    {
+      "bytes": 6729,
+      "change": "added",
+      "git_blob": "5d452d2605e1caa202e58d95a659751f93dd7b2e",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-52ceea446cd363366ad4be9de7c1b047/PROMOTE_SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_EXACT.operational.json",
+      "sha256": "831a4d8d40ed1cbde41c9333d008fb5e2cacd6acd7a7fb80c8386b1b4f547803"
+    }
+  ],
+  "display_id": "LMFORMAL_SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "d3f2f7e5e4c75911669ec4c3be8fd1af3a5c4c88c0f632aeee97254f53f033af",
+      "command_id": "PROMOTE_SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_EXACT",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 6729,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-52ceea446cd363366ad4be9de7c1b047/PROMOTE_SEQUENTIAL_ADDRESSED_LEARNING_SOURCE_EXACT.operational.json",
+      "receipt_sha256": "831a4d8d40ed1cbde41c9333d008fb5e2cacd6acd7a7fb80c8386b1b4f547803",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "b4158246c869f412a6ddeac193fe33751fa671dd2b06b8486a4ca41f985dfa0d",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626"
+  ],
+  "prepublication_commit": "caee1d8a1f3d07eec42c702531aa061ac2ff0233",
+  "prepublication_tree": "dbfc46a2ded5010f4f14d544409e685fcf0a76e1",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "55fd96654dd1cfe4a834b4dbf7b667dab81d1c0252d51d95dfbbb84447418a07",
+    "role": "producer",
+    "session_id": "20260820T002456Z-codex-retention-builder-v1-4-6584ad88"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-52ceea446cd363366ad4be9de7c1b047",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626"
+}

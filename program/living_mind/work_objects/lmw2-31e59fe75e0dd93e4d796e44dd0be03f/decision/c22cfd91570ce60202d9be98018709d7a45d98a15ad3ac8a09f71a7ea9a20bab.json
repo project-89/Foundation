@@ -1,0 +1,115 @@
+{
+  "causal_inputs": [
+    "3e342df93e3c3cfb292090575379b5de96ba3f797db181b4a501a2faad26e895",
+    "40b3f812a6308393633d60755407730207c2043eb023aa5ee98547aa118c19f9",
+    "d7e018ca482c73df095550d13bc8fe7f96fc50b15878f9b626a0a1b04138a0e0"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-frontier-umbrella-integration-correction-v2",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation.lean",
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+          "Tools/GenViews.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-63c149c457d153c43ed9eb16cbe89aaa/INTEGRATE_NURSERY_FRONTIER_UMBRELLA_EXACT.operational.json",
+          "experiments/lm_core/research_manifests/lmw2-31e59fe75e0dd93e4d796e44dd0be03f.json",
+          "generated/registry.yaml",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-4ba963ade4e3e4735c14da46f163dada/decision/70988e6e2637ed83d0d29c8bb035212c7cd0c965efb7452c304c27617f7148bd.json",
+          "program/living_mind/work_objects/lmw2-4ba963ade4e3e4735c14da46f163dada/work_spec/857fb5bc82d409f560a64843d4e6dd19a7df8c900db54d577fd77c3b69499070.json",
+          "program/living_mind/work_objects/lmw2-63c149c457d153c43ed9eb16cbe89aaa/candidate/b853ca9cba5e8bc275340e0728c4f763a3f743511cb8b092f71fd3d008d5c539.json",
+          "program/living_mind/work_objects/lmw2-63c149c457d153c43ed9eb16cbe89aaa/work_spec/f01042bc4b15b0913d0051a8ab0cd283615370601b9a15473386dfe939766245.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+          "generated/registry.yaml"
+        ]
+      },
+      "statement": "Correcting only the runner-class/cache defect in failed Candidate b853ca9cba5e8bc275340e0728c4f763a3f743511cb8b092f71fd3d008d5c539 and execution receipt 1ef25d72f3c4b64e7283c43e6e409d452bccc4cd11272c62ac2ba6de5c094ece, which remain credit=false and contain no Lean or GenViews execution: at final formal bundle Decision 70988e6e2637ed83d0d29c8bb035212c7cd0c965efb7452c304c27617f7148bd and frozen source digests, the already-landed exact ProtectedInnovationUpdate then SequentialAddressedLearning imports remain byte-identical in Foundation.lean; the full Foundation target builds under the formal runner's verified copy-on-write cache; and GenViews increases the theorem registry from 368 to 377 nodes by recording exactly the six ProtectedInnovation and three SequentialAddressedLearning Rung-0 proven, sorry-free declarations. This grants umbrella and theorem-graph visibility only: no cue discovery, empirical continual learning, noisy or changing-data convergence, bounded inverse-energy gain, nonlinear representation learning, replay, consolidation, runtime refinement, Nursery capability, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "3ab6d95aba17f4b9b11c0018cebdc6efe7576b631c646a957d60eaae5a91b96d",
+    "role": "decision_maker",
+    "session_id": "20260820T013456Z-fresh-lm-core-evidence-adjudicator-7cd6a4a5"
+  },
+  "display_id": "LMFORMAL_NURSERY_FRONTIER_UMBRELLA_INTEGRATION_CORRECTION_002",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T011538Z-codex-retention-sensitivity-v12-author-69d36040",
+      "20260820T011939Z-codex-retention-builder-v1-4-85b5992a",
+      "20260820T013059Z-fresh-lm-core-software-referee-1416aa4e"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "03a457ea0031e16195cfc89cd631f26f3512466c",
+  "integration_tree": "14865ab1030899ea8e2b7e9567515cf46755e3f3",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "Tools/GenViews.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-63c149c457d153c43ed9eb16cbe89aaa/INTEGRATE_NURSERY_FRONTIER_UMBRELLA_EXACT.operational.json",
+      "experiments/lm_core/research_manifests/lmw2-31e59fe75e0dd93e4d796e44dd0be03f.json",
+      "generated/registry.yaml",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-4ba963ade4e3e4735c14da46f163dada/decision/70988e6e2637ed83d0d29c8bb035212c7cd0c965efb7452c304c27617f7148bd.json",
+      "program/living_mind/work_objects/lmw2-4ba963ade4e3e4735c14da46f163dada/work_spec/857fb5bc82d409f560a64843d4e6dd19a7df8c900db54d577fd77c3b69499070.json",
+      "program/living_mind/work_objects/lmw2-63c149c457d153c43ed9eb16cbe89aaa/candidate/b853ca9cba5e8bc275340e0728c4f763a3f743511cb8b092f71fd3d008d5c539.json",
+      "program/living_mind/work_objects/lmw2-63c149c457d153c43ed9eb16cbe89aaa/work_spec/f01042bc4b15b0913d0051a8ab0cd283615370601b9a15473386dfe939766245.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+      "generated/registry.yaml"
+    ]
+  },
+  "object_sha256": "c22cfd91570ce60202d9be98018709d7a45d98a15ad3ac8a09f71a7ea9a20bab",
+  "object_type": "decision",
+  "prepublication_commit": "f73a5402dc2aa61a91674b40b7131608cfdc1bdb",
+  "prepublication_tree": "9b808589121de7f918959cea25e5e63fe44ceb82",
+  "report": {
+    "bytes": 2733,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-31e59fe75e0dd93e4d796e44dd0be03f/NURSERY_FRONTIER_UMBRELLA_CORRECTED_DECISION_2026-08-20.md",
+    "sha256": "3ab6d95aba17f4b9b11c0018cebdc6efe7576b631c646a957d60eaae5a91b96d"
+  },
+  "review_sha256s": [
+    "d7e018ca482c73df095550d13bc8fe7f96fc50b15878f9b626a0a1b04138a0e0"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-31e59fe75e0dd93e4d796e44dd0be03f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "40b3f812a6308393633d60755407730207c2043eb023aa5ee98547aa118c19f9"
+}

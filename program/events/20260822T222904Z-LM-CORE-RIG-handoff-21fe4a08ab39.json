@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-ep-v4-004-contract-reviewer",
+  "at": "2026-08-22T22:29:04Z",
+  "branch": "codex/review-ep-v4-scientific-004-contract-20260822",
+  "commit": "84a56203b63e45bf0d18ecfad67354194decd49c",
+  "content_sha256": "21fe4a08ab39c8e616d675fd80a97a06d27ef57f9aa1fad5c3ccab9b685cc7e2",
+  "id": "20260822T222904Z-LM-CORE-RIG-handoff-21fe4a08ab39",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh preregistration and software reviewers from distinct actors may audit the exact Candidate using sealed evidence only; do not rerun tests, seeds, runners, validators, plans, readiness, or scientific commands.",
+      "Preserve the false paused-handoff sentence byte-for-byte as the immutable correction scar; do not rewrite its history."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260822T222553Z-fresh-ep-v4-004-contract-reviewer-e1cfb334",
+    "status": "complete",
+    "summary": "Published bounded PASS contract Review 3d54b49e2d6d46f3a70f99e114b35e3e4fe3bfb33c197014fcb36881f5bf0925 for EP V4 scientific _004. The review found the paused handoff's false dry-only/unregistered clause, preserved it unchanged, and confirmed the later correction scar prevents it from governing the exact one-receipt Candidate.",
+    "validation": [
+      "Report SHA-256 9565e26f4778c2792c5fe14e88a90f9f19bbbcf6dbae34f6644740b9c839ab02 / 7,435 bytes; Review identity recomputes to 3d54b49e2d6d46f3a70f99e114b35e3e4fe3bfb33c197014fcb36881f5bf0925.",
+      "Sealed static evidence only; private opening not reproduced; no test, seed, runner, validator, plan, readiness, publisher, projection, RNG, or scientific command rerun."
+    ]
+  },
+  "schema_version": 1
+}

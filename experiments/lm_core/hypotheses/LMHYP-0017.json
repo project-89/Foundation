@@ -1,0 +1,19 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0017",
+  "definition_sha256": "f69ed43afecad30ea0a2f189ed7566e94cc67d4f3342d97ad8ab33cd4e24246c",
+  "domain_id": "living_mind",
+  "subdomain_id": "sequential_memory",
+  "title": "Learned current replays taught direction",
+  "statement": "A path-STDP-written antisymmetric current, folded at bounded gain into effective coupling, biases basin residence in the direction determined by teaching, with sign fixed by the pinned write-fold convention.",
+  "kind": "empirical",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Residence-bias direction-keying only; no efficacy, capacity, or composition claim."},
+  "strongest_falsifier": "Across seeds and topologies with the sign convention pinned, forward- and reverse-taught currents produce statistically indistinguishable residence distributions.",
+  "synthesis_note": "Fable intake ledger F-16 reports an unadjudicated three-seed forward/none/reverse ordering and dose dependence. This is a lead for registration, not durable Foundation evidence or proof.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": [], "architecture_ids": [], "evidence": []}
+}

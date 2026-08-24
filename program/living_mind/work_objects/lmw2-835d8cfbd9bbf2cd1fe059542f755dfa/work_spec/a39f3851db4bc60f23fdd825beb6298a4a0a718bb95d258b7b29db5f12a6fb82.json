@@ -1,0 +1,107 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "835d8cfbd9bbf2cd1fe059542f755dfafd727213c3a078bf92833194a5ebf3ac",
+    "role": "author",
+    "session_id": "20260819T201700Z-codex-retention-sensitivity-v12-author-255df260"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmformal-online-addressed-learning-source-stage-only",
+      "max_rung": 0,
+      "statement": "Exactly one absent Lean source path is created from frozen bytes SHA-256 3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70 of length 7534. This is implementation custody only: no formal build receipt, theorem credit, changing-data convergence, cue discovery, overlapping-memory protection, empirical Nursery capability, or architecture-rung promotion."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-online-addressed-learning-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "24e818714730a74b27d621c537bbfe11f9999bff3a4b838c95c36e0f9d7aeb6e",
+      "work_id": "lmw2-9c85ea60bf15c23083d22bbb8ea89e46",
+      "work_spec_sha256": "bce27395ae2f2c2a15b3af8d9ce74ec71e44b2e198fc170d06f12cd0d9bb6dba"
+    }
+  ],
+  "display_id": "LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE_STAGE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/OnlineAddressedLearning.lean');assert not p.exists();raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==7534 and hashlib.sha256(raw).hexdigest()=='3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70';t=p.with_name('.'+p.name+'.source-stage.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+        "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"
+      ],
+      "command_id": "STAGE_LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "a39f3851db4bc60f23fdd825beb6298a4a0a718bb95d258b7b29db5f12a6fb82",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "a3e2314b32938018a8a86a91a0c75e76cfc36264",
+  "prepublication_tree": "f0f44053a720b950ed859b49011a202114bc0d46",
+  "question": {
+    "protocol_evidence_id": "LMHYP-0008:ONLINE_ADDRESSED_LEARNING_FRONTIER",
+    "question_key": "CONTROL:LMFORMAL_ONLINE_ADDRESSED_LEARNING_001:SOURCE_STAGE:V1",
+    "statement": "Can the exact compile-tested online addressed delta-rule source be installed with explicit step-size, orthogonality, and interference boundaries, without granting formal theorem, convergence, continual-learning, or empirical Nursery credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0008.json",
+      "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/decision/24e818714730a74b27d621c537bbfe11f9999bff3a4b838c95c36e0f9d7aeb6e.json",
+      "program/living_mind/work_objects/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/work_spec/bce27395ae2f2c2a15b3af8d9ce74ec71e44b2e198fc170d06f12cd0d9bb6dba.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-835d8cfbd9bbf2cd1fe059542f755dfa"
+    ]
+  },
+  "work_id": "lmw2-835d8cfbd9bbf2cd1fe059542f755dfa"
+}

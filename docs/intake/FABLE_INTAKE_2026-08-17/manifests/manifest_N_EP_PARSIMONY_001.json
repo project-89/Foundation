@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "ep-parsimony-v1",
+    "max_rung": 0,
+    "statement": "Fixed-point and boundedness statements only; no optimality or learning-performance claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.EpParsimony"
+    ],
+    "command_id": "BUILD_EPPARSIMONY",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_EP_PARSIMONY_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Does the free/nudge contrastive update vanish exactly at prediction match, bounding the coupling trajectory under decay?",
+  "question_key": "ep-parsimony-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-D",
+    "conflicts_with": [],
+    "priority": "P2",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0004",
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/EpParsimony.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Ledger F-19. Prepared by wayfaring session 2026-08-17; source-staging lane required first; strip this block if schema at HEAD rejects unknown keys; proposed-hypothesis digests (LMHYP-0017..0021) are self-declared, recompute at registration."
+  }
+}

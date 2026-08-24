@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,os,pathlib;spec=[('/tmp/r28-lean-source-scratch-20260820/Foundation/Rung0_Substrate/TopOneMarginStability.lean','Foundation/Rung0_Substrate/TopOneMarginStability.lean',5208,'8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728'),('/tmp/r28-lean-source-scratch-20260820/Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean','Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean',4553,'e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f'),('/tmp/r28-lean-source-scratch-20260820/Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean','Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean',5217,'756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a')];payload=[];[(lambda b,n,h:(len(b)==n and hashlib.sha256(b).hexdigest()==h) or (_ for _ in ()).throw(AssertionError('source seal')))(pathlib.Path(s).read_bytes(),n,h) for s,d,n,h in spec];[(lambda p:(not p.exists()) or (_ for _ in ()).throw(AssertionError('destination exists')))(pathlib.Path(d)) for s,d,n,h in spec];[(lambda p,b:(p.parent.mkdir(parents=True,exist_ok=True), (lambda t,fd:(os.write(fd,b),os.fsync(fd),os.close(fd),os.replace(t,p)))(p.with_name(p.name+'.r28-sealed.tmp'),os.open(p.with_name(p.name+'.r28-sealed.tmp'),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600))))(pathlib.Path(d),pathlib.Path(s).read_bytes()) for s,d,n,h in spec];[(lambda b,n,h:(len(b)==n and hashlib.sha256(b).hexdigest()==h) or (_ for _ in ()).throw(AssertionError('destination seal')))(pathlib.Path(d).read_bytes(),n,h) for s,d,n,h in spec];print('R28_ROOT_SOURCES_OK: three exact sources; no empirical threshold selected')"
+  ],
+  "authority_commit": "bbe3f94812b015d3cc0f059e52bf03020e5e504c",
+  "authority_tree": "7ea58e7620836b9ed96733d7b371d2a601f3e59d",
+  "command_id": "PROMOTE_R28_ROOT_LEAN_SOURCES_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a3395d20182474d199af54478eeda7120586ae8035b7f0ab2ef26c053468209c",
+    "role": "producer",
+    "session_id": "20260820T052429Z-codex-retention-builder-v1-4-d72eb076"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 74,
+    "sha256": "f042e9a91b4177a1aaa962c6797149ecc2513252a7c838083b3528cfc0d13ee8"
+  },
+  "work_id": "lmw2-d32c94515e401222ee5097d01d5b6f77",
+  "work_spec_sha256": "f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1"
+}

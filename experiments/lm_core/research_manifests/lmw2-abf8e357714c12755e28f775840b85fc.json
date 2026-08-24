@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "transformer-lohe-formal-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope contains exactly the five preregistered transformer-Lohe formal source paths. This grants no theorem, experiment, integration, publication, capability, empirical, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='95ae2e081b45327bde775cdb705fefe456575c9b507f0e48ae407c9813b9b99c' and len(raw)==6384; d=json.loads(raw); add=['Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean','Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean','Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean','Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean','Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean']; assert all(x not in d['write_scope'] for x in add); d['write_scope'].extend(add); out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.transformer-lohe-scope.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+    ],
+    "command_id": "AMEND_TRANSFORMER_LOHE_FORMAL_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_LOHE_SCOPE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "748975453d0b0708eea368347c1ada3d0e0f1d5e529315a7bfc8b2c4faaf8bde",
+      "hypothesis_id": "LMHYP-0022",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18",
+  "question": "Can LM-CORE-RIG add only the five exact frozen transformer-Lohe Lean paths without changing any other packet authority?",
+  "question_key": "CONTROL:LM_CORE_RIG:TRANSFORMER_LOHE_FORMAL_PATH_SCOPE:V1",
+  "read_paths": [
+    "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+    "experiments/lm_core/hypotheses/LMHYP-0022.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_cutover.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-transformer-lohe",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}

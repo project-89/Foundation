@@ -1,0 +1,101 @@
+{
+  "causal_inputs": [
+    "70b2e166692b47878433e46957e9226df76364c1172d063d3dc16a593aa39a23",
+    "795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc",
+    "91aa8058dafe1834f76f4e39992a0b6cd0d8f01e1855b90efbfb1c923169983b"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-ep-source-and-prereg-bundle-custody-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+          "experiments/lm_core/research_manifests/lmw2-617020f92a2c612eb76655207573552e.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/candidate/5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/review/79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/work_spec/833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+          "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e",
+          "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py"
+        ]
+      },
+      "statement": "Introduce exactly six absent packet-native artifacts byte-for-byte from clean NodeMeta successor 8bee79321b74b7a88d967b08220792a22757684e / tree 5d87735b46440fcd99d3645fc62b3c921b32d58f: ReciprocalTwoSlotSuccessorRepresentation.lean SHA-256 30622314b4b75f6c2ac54594a70c05d5f5bbc10bcecefac640e05b58f121b216 / 15,357 bytes; CenteredEPRefinesTwoSlotProtectedUpdate.lean SHA-256 d3f6ad0764bf9936b6f28749a3774836ca5756bd6f19c917320f763aaa239edc / 30,591 bytes; the V4 narrative preregistration SHA-256 dbd1fd540b82713f59fc0a3b49ebb4017364ab7cc54240838faaa0d2710a15ae / 16,231 bytes; freeze JSON SHA-256 53a4f73c3dc5acbdd248be981d0ac9ec8274e0771c72cac4da8209f1fcbc4d7e / 60,592 bytes; seed manifest SHA-256 b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3 / 10,524,425 bytes; and static freeze checker SHA-256 f3bdc6d915bf2887d910101d294c175347341db244345fcc8ba903e90cec6abd / 43,858 bytes. The command runs only the deterministic static checker after exact publication. This grants source and preregistration custody only: no Lean parse, elaboration, build, no-sorry, axiom, kernel, theorem, NodeMeta, Foundation import, EP-to-protected-update refinement, finite-temperature convergence, sampling concentration, nonzero novelty, rank growth, task success, experiment execution, scientific result, physical applicability, Nursery capability, integration, or architecture-rung credit. The preregistration remains DRAFT / CREDIT FALSE / EXECUTION NOT AUTHORIZED."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "9d0b87e4152496c4f97d33f03b81a74987a8fbcaa8d5ae00f247805089880351",
+    "role": "decision_maker",
+    "session_id": "20260821T053414Z-fresh-lm-core-evidence-adjudicator-df968b64"
+  },
+  "display_id": "LMFORMAL_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T050115Z-codex-retention-sensitivity-v12-author-87c413a3",
+      "20260821T051454Z-codex-retention-builder-v1-4-8d28db55",
+      "20260821T051931Z-fresh-lm-core-software-referee-956db62f"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "977cbcf4c78fcd143c3b4d7f9e91b2b0ac48dc99",
+  "integration_tree": "d1f221e5c933f4a7fec0a1772ea7782af599e782",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+      "experiments/lm_core/research_manifests/lmw2-617020f92a2c612eb76655207573552e.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/candidate/5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/review/79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/work_spec/833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+      "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py"
+    ]
+  },
+  "object_sha256": "e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6",
+  "object_type": "decision",
+  "prepublication_commit": "600fc4b50e9f66a10c653b435db1c1ae4c70d49f",
+  "prepublication_tree": "4aca4176c2bb08578d260d824c7a2015a2802234",
+  "report": {
+    "bytes": 4610,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e/TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_DECISION_2026-08-21.md",
+    "sha256": "9d0b87e4152496c4f97d33f03b81a74987a8fbcaa8d5ae00f247805089880351"
+  },
+  "review_sha256s": [
+    "70b2e166692b47878433e46957e9226df76364c1172d063d3dc16a593aa39a23"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-617020f92a2c612eb76655207573552e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc"
+}

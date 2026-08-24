@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-17T20:03:47.869542Z",
+  "branch": "codex/formal-next-scope-review-20260817",
+  "commit": "18ac56bb11a3bf403693846eb2e74daa901bd98d",
+  "content_sha256": "7826b9e1367ff5386a1e8d81b9f76d4f8a210d3ddccaa2f835baca9421bffcf3",
+  "id": "20260817T200347Z-LM-CORE-RIG-handoff-7826b9e1367f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "distinct decision maker publishes complete Decision"
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260817T200122Z-fresh-lm-core-software-referee-f60fc2d9",
+    "status": "complete",
+    "summary": "One bounded software review PASS for exact formal-next packet path scope; no theorem or scientific credit.",
+    "validation": [
+      "lm-work-object-check PASS decision_pending"
+    ]
+  },
+  "schema_version": 1
+}

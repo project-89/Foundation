@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "register-allocation-v1",
+    "max_rung": 0,
+    "statement": "Euler counting statement only; no claim about which registers the dynamics uses."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.RegisterAllocation"
+    ],
+    "command_id": "BUILD_REGISTERALLOCATION",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_REGISTER_ALLOCATION_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Do spawn/prune edit the graph cycle-space rank by at most one, so growth allocates and frees winding registers?",
+  "question_key": "register-allocation-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-E",
+    "conflicts_with": [],
+    "priority": "P3",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0001",
+      "hypothesis_definition_sha256": "7512fee4795eed23f2b0e855b21591b2b81f1dd42807864a013e576e0aab7d9b",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/RegisterAllocation.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Ledger F-26. Prepared by wayfaring session 2026-08-17; source-staging lane required first; strip this block if schema at HEAD rejects unknown keys; proposed-hypothesis digests (LMHYP-0017..0021) are self-declared, recompute at registration."
+  }
+}

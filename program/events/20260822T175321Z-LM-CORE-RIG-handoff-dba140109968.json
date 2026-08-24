@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T17:53:21.271653Z",
+  "branch": "codex/review-ep-v4-jcs-u63-source-20260822",
+  "commit": "b192b6adea90440826a45c5414ef36c8544f445d",
+  "content_sha256": "dba1401099682a76350ccbb0f8c1bc9362834e44e6797b34853eb40e2f11207d",
+  "id": "20260822T175321Z-LM-CORE-RIG-handoff-dba140109968",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T174600Z-fresh-lm-core-software-referee-be620127",
+    "status": "complete",
+    "summary": "PASS software Review 8f213781af08d469e120b4d90bf2faf30bc8f8cd5986d368825076d4c83c53f0 published for exact three-source JCS u63 receipt repair; no P0 defect, no rerun, no science or authority credit.",
+    "validation": [
+      "object-check PASS: decision_pending, blockers empty, projection 2da6ce1744345e33da344b7eddb8bf24c081f35db8b6bc4f8d04c2298b881159",
+      "sealed producer evidence only: focused 1/1, synthetic 20/20, hostile 36/36 PASS"
+    ]
+  },
+  "schema_version": 1
+}

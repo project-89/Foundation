@@ -1,0 +1,78 @@
+{
+  "candidate_commit": "45cd5e1b0a9c7d8ed637e63434a0cdb0d4bcc0d6",
+  "candidate_tree": "d97abc66851a04e8d0a861bb4296695f9099d5ca",
+  "changed_paths": [
+    "Foundation.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/INTEGRATE_TRANSFORMER_LOHE_UMBRELLA.operational.json",
+    "generated/registry.yaml"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "18095282504f268f50d5633ab5e573007614b4d8",
+    "candidate_parent_tree": "6c176ff4b359cac5045684950705ba4926953943",
+    "is_clean": true,
+    "main_commit": "18095282504f268f50d5633ab5e573007614b4d8",
+    "main_tree": "6c176ff4b359cac5045684950705ba4926953943",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 4588,
+      "change": "modified",
+      "git_blob": "bc769580b0ac5b56b2088dc1e613d01431e9e408",
+      "mode": "100644",
+      "path": "Foundation.lean",
+      "sha256": "ec967cd6f81fd1f75e8bcb45219e1da659f171cd5fbb7722924999282dde97a4"
+    },
+    {
+      "bytes": 7483,
+      "change": "added",
+      "git_blob": "de3f519a30df0668b38cf0f553a467c71266cbce",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/INTEGRATE_TRANSFORMER_LOHE_UMBRELLA.operational.json",
+      "sha256": "3ac2e2e11201a65a0e90d048a587a98a8955baf8ebd437f295e35cc0008cdf6d"
+    },
+    {
+      "bytes": 145133,
+      "change": "modified",
+      "git_blob": "3dd057c7685b2b4bab8c1c6399773aab43037449",
+      "mode": "100644",
+      "path": "generated/registry.yaml",
+      "sha256": "3818a93bd5fae7d6ee7af184adf9c65961aac2c0422260fa6d069c2ee7899db9"
+    }
+  ],
+  "display_id": "LMFORMAL_TRANSFORMER_LOHE_UMBRELLA_INTEGRATION_V3",
+  "focused_receipts": [
+    {
+      "argv_sha256": "d9a625f88bfa9c8ff7fc3adc66a54a23874868d4df716d7e374a59beca27ff90",
+      "command_id": "INTEGRATE_TRANSFORMER_LOHE_UMBRELLA",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 7483,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/INTEGRATE_TRANSFORMER_LOHE_UMBRELLA.operational.json",
+      "receipt_sha256": "3ac2e2e11201a65a0e90d048a587a98a8955baf8ebd437f295e35cc0008cdf6d",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 44672,
+      "stdout_sha256": "95ae7661840a77764e5220917974ea3104ef42a9bbfa6a09b138a5e9de2f5e3d"
+    }
+  ],
+  "object_sha256": "5c306951abcbe597d2fce5b7c58f1bfc1e2afdfc98d64e6fa7d47ec19a380370",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "a54fc34c42d6664a5d7db52f4fd87fd1ce22ffef674e098753b63ad0e4fe3dfc"
+  ],
+  "prepublication_commit": "45cd5e1b0a9c7d8ed637e63434a0cdb0d4bcc0d6",
+  "prepublication_tree": "d97abc66851a04e8d0a861bb4296695f9099d5ca",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "6e8eab8d2775b7b8709980b08c229da4af8b71a1b92178ca356a3d7700f728d1",
+    "role": "producer",
+    "session_id": "20260819T185516Z-codex-retention-builder-v1-4-41234cb5"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a54fc34c42d6664a5d7db52f4fd87fd1ce22ffef674e098753b63ad0e4fe3dfc"
+}

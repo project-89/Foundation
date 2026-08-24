@@ -1,0 +1,28 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0021",
+  "definition_sha256": "ebf92ea427704f9dce284508ed5cbcc703feafe0a90ab443dd23b81a8bd904d7",
+  "domain_id": "living_mind",
+  "subdomain_id": "substrate_geometry",
+  "title": "Register the NK residual import surface as named hypotheses",
+  "statement": "The [A-SHARP]/[B-SHARP] sharp-up-to-the-boundary phase characterizations required by nk_squeeze hold for the program's 2D-XY substrate, making the residual K_BKT import surface registry-visible; closure is field-level RIGOROUS-OPEN mathematics.",
+  "kind": "formal",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {
+    "max_rung": 0,
+    "statement": "Registration and visibility of the import surface; closure NOT claimed (open problem of mathematical physics)."
+  },
+  "strongest_falsifier": "A model in the program's substrate class violates sharp phase membership at the boundary.",
+  "synthesis_note": "Ledger F-28; NelsonKosterlitz.lean residue; docs/H3_SQUEEZE_2026-07-08.md. | PROVENANCE: research_registry/FOUNDATION_INTAKE_LEDGER_2026-08-17.md (wayfaring 06e4dbee/c02bca66) | ID assigned from next-free block at pin 27d9ebd (0001-0016 exist there); RENUMBER at registration if the live spine has advanced. | definition_sha256 SELF-DECLARED: sha256(canonical-json of {domain_id,subdomain_id,title,statement,kind,claim_ceiling,strongest_falsifier}, sort_keys, compact) - Foundation's recipe not reproducible from pin; registering tool MUST recompute.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": [],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": [],
+    "evidence": []
+  }
+}

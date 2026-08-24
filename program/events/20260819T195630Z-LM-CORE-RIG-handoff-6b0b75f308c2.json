@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T19:56:30.678099Z",
+  "branch": "codex/nursery-learning-scope-decision-20260819",
+  "commit": "12f7f17df4e4c740ad376af577af432e8398793f",
+  "content_sha256": "6b0b75f308c2c3866562f6ff5511d821c4a69184a6d15356f15f8b2912315500",
+  "id": "20260819T195630Z-LM-CORE-RIG-handoff-6b0b75f308c2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Integrator may converge the settled branch with canonical main and advance main only under an exact-head guard."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T195316Z-fresh-lm-core-evidence-adjudicator-c9bff9e1",
+    "status": "complete",
+    "summary": "Distinct complete Decision 24e818714730a74b27d621c537bbfe11f9999bff3a4b838c95c36e0f9d7aeb6e published and validated for the exact Nursery learning packet-scope Candidate through Review 9b90fac9066adf129bad0814d35377427c0f7483dd086301962fb131ee18384a; scope-only credit, no Lean or scientific credit.",
+    "validation": [
+      "Exact work-object check PASS at terminal complete; Decision accepted only the registered three-path packet suffix; no Lean/CI run."
+    ]
+  },
+  "schema_version": 1
+}

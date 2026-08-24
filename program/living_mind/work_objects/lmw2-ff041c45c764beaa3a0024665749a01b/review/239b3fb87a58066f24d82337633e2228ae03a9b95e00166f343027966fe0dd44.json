@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_COMMAND_AND_RECEIPT_SUBSTITUTION",
+      "description": "Bind the exact source, registered argv/environment, durable receipt, runtime receipt, clean authority, and successful module-build markers.",
+      "evidence_sha256": "2589003a0418275a7733ea7a57d524a615c3e03d9a7f76ff95de76ac762078cc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COPY_ON_WRITE_OR_CACHE_ALIASING",
+      "description": "Require the runtime's verified_copy_on_write clonefile status and matching source/worktree cache verification.",
+      "evidence_sha256": "2589003a0418275a7733ea7a57d524a615c3e03d9a7f76ff95de76ac762078cc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "THEOREM_SURFACE_OR_PROOF_ESCAPE",
+      "description": "Audit the exact conditional theorem and NodeMeta surface and reject placeholder or effectful proof escapes without rerunning Lean.",
+      "evidence_sha256": "2589003a0418275a7733ea7a57d524a615c3e03d9a7f76ff95de76ac762078cc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ODE_EXISTENCE_OR_TRANSFORMER_OVERCLAIM",
+      "description": "Keep ODE solution, regularity, interpolation, trained-model, exact-flow, empirical, and capability claims outside the grant.",
+      "evidence_sha256": "2589003a0418275a7733ea7a57d524a615c3e03d9a7f76ff95de76ac762078cc",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_STABILITY_LTE_QUALIFICATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T210735Z-codex-retention-builder-v1-4-83e73881"
+  },
+  "object_sha256": "239b3fb87a58066f24d82337633e2228ae03a9b95e00166f343027966fe0dd44",
+  "object_type": "review",
+  "prepublication_commit": "52a6d21668faa933227bbddded458d5aedbb0a2f",
+  "prepublication_tree": "251a390c171f83d08aa2ac761ff7be5605bb46ba",
+  "punches": [],
+  "report": {
+    "bytes": 3141,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ff041c45c764beaa3a0024665749a01b/LOHE_STABILITY_LTE_QUALIFICATION_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "2589003a0418275a7733ea7a57d524a615c3e03d9a7f76ff95de76ac762078cc"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "2589003a0418275a7733ea7a57d524a615c3e03d9a7f76ff95de76ac762078cc",
+    "role": "software_reviewer",
+    "session_id": "20260819T211220Z-fresh-lm-core-software-referee-025d1c95"
+  },
+  "schema_version": 2,
+  "target_sha256": "6d3a0752fbd4a034d5ce6fe72a2cf397371f3b50d1a36b4aa0f3891702ca9801",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-ff041c45c764beaa3a0024665749a01b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8461aa7e8278daa0896e19d77429f83d3154092e31333eeeb5ad576b130a426f"
+}

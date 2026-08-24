@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "1a61f326538005b84e113d1e2ea6c7c7472308a6959a60d3928d8d618df8eb76",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "c4e581a85673b08b89cdc184f8f60527e04bebb36e41590b33050945b451287b",
+      "hypothesis_id": "LMHYP-0003"
+    },
+    {
+      "definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004"
+    },
+    {
+      "definition_sha256": "36f9432222b380c26db9a06681babd855a683b271789b625c1dd2986fde18ab6",
+      "hypothesis_id": "LMHYP-0005"
+    },
+    {
+      "definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "hypothesis_id": "LMHYP-0007"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-1a61f326538005b84e11",
+  "risks": [
+    "A supplied transition map and supplied orthogonal codes prove representability, not temporal learning or discovery.",
+    "Nonbijective transitions can make reverse readout ambiguous even when the forward port is exact.",
+    "The directed successor semantics come from typed previous/live ports and clamping, not from an asymmetric learned matrix."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "sequential_memory",
+  "submitted_at": "2026-08-21T00:02:47.481425Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Characterize reverse ambiguity for noninjective successor maps and state the finite addressing and capacity ceiling.",
+    "Prove that a reciprocal block matrix with off-diagonal blocks T and transpose T realizes the supplied directed next map under typed previous-clamp and live-read ports.",
+    "Prove that simultaneous slot and port exchange is conjugacy and preserves semantics, while a one-sided train-only or read-only swap destroys the stated oriented readout under explicit nondegeneracy premises."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/AddressedTransitionBank.lean",
+    "Foundation/Rung0_Substrate/Cancellation.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "experiments/lm_core/sandboxes/fable_n2_noise"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean"
+  ],
+  "summary": "Formalize the key reconciliation: a symmetric reciprocal carrier can represent an oriented successor relation when direction lives in typed previous/live ports. The theorem must also explain why simultaneous slot exchange is harmless covariance and why one-sided exchange is the destructive control.",
+  "title": "Reciprocal two-slot successor representation",
+  "work_kind": "formal"
+}

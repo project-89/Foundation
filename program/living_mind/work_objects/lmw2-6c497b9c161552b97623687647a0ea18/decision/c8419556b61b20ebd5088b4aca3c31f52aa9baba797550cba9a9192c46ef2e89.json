@@ -1,0 +1,87 @@
+{
+  "causal_inputs": [
+    "80f79fa08fbf8d9857ee38c4df8f06e031963d0d49591eeb93492199431d3b3a",
+    "87bafe3ee2c291d34ec09f103eac80b6d5cf5b10891657892923a23ed58391bf",
+    "b52701b3aa9d44431cbe4ca1de2076565e36e17b031f14afe2041c8716786333"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0022-generalized-directed-lohe-source-stage-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0022.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c497b9c161552b97623687647a0ea18",
+          "experiments/lm_core/research_manifests/lmw2-6c497b9c161552b97623687647a0ea18.json",
+          "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/decision/dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0.json",
+          "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/work_spec/95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c497b9c161552b97623687647a0ea18"
+        ]
+      },
+      "statement": "Exactly one source file with SHA-256 29d51c84d7dd334c7d41fd1a88c9bdc083467eb033e68fea0e136ee40ae94a77 and 9732 bytes is staged at Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean; this is implementation custody, not theorem PASS, transformer dynamics evidence, integration, or scientific promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "1226a0bc345929add73cfcfd20eea472a2af913abca03bd878c5540e7e500efb",
+    "role": "decision_maker",
+    "session_id": "20260819T153023Z-fresh-lm-core-evidence-adjudicator-b400c1ee"
+  },
+  "display_id": "LMFORMAL_LOHE_FIELD_SOURCE_STAGE_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T151404Z-codex-retention-sensitivity-v12-author-92af2dcc",
+      "20260819T152120Z-codex-retention-builder-v1-4-f7cae41c",
+      "20260819T152618Z-fresh-lm-core-software-referee-569e0d8d"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "a662243bb3e257b319441785d89823d615a1cadc",
+  "integration_tree": "d5079d4fcda2510bbe82668cd877d04856574211",
+  "narrowed_scope": {
+    "read_paths": [
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0022.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c497b9c161552b97623687647a0ea18",
+      "experiments/lm_core/research_manifests/lmw2-6c497b9c161552b97623687647a0ea18.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/decision/dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/work_spec/95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c497b9c161552b97623687647a0ea18"
+    ]
+  },
+  "object_sha256": "c8419556b61b20ebd5088b4aca3c31f52aa9baba797550cba9a9192c46ef2e89",
+  "object_type": "decision",
+  "prepublication_commit": "8b3fcae45eb4f99633bebebb6e1b71a7a457d9fd",
+  "prepublication_tree": "a847148abffd723eadc5cd06964ec5d695a06145",
+  "report": {
+    "bytes": 1358,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c497b9c161552b97623687647a0ea18/GENERALIZED_DIRECTED_LOHE_FIELD_SOURCE_DECISION_2026-08-19.md",
+    "sha256": "1226a0bc345929add73cfcfd20eea472a2af913abca03bd878c5540e7e500efb"
+  },
+  "review_sha256s": [
+    "87bafe3ee2c291d34ec09f103eac80b6d5cf5b10891657892923a23ed58391bf"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-6c497b9c161552b97623687647a0ea18",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "80f79fa08fbf8d9857ee38c4df8f06e031963d0d49591eeb93492199431d3b3a"
+}

@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PAYLOAD_SUBSTITUTION_OR_EXTRA_PATH",
+      "description": "Bind the exact six packet payloads, one operational receipt, sole-parent Candidate inventory, and byte identity to the frozen NodeMeta successor.",
+      "evidence_sha256": "1138fa47fc1bbfb16d31932eea70fb120cafd7795bb85a31eb4f12c510a6cc80",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_LINEAGE_SUBSTITUTION",
+      "description": "Bind exact WorkSpec and Candidate objects, clean authority, direct publication and close ancestry, receipt fields, producer custody, and dependency Decision.",
+      "evidence_sha256": "1138fa47fc1bbfb16d31932eea70fb120cafd7795bb85a31eb4f12c510a6cc80",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATIC_CHECKER_AS_SCIENTIFIC_RUN",
+      "description": "Verify that the received command invokes only the static checker's no-flag validation path and performs no model, seed, or experiment execution.",
+      "evidence_sha256": "1138fa47fc1bbfb16d31932eea70fb120cafd7795bb85a31eb4f12c510a6cc80",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MUTANT_OR_SEED_CONTRACT_DRIFT",
+      "description": "Bind independent nested contract seals, the 35 named hostile mutations plus one self-reseal control, and the exact 28,824-row seed-manifest seal.",
+      "evidence_sha256": "1138fa47fc1bbfb16d31932eea70fb120cafd7795bb85a31eb4f12c510a6cc80",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DRAFT_TO_EXECUTION_AUTHORITY",
+      "description": "Require DRAFT, credit-false, execution-unauthorized status and the explicit fresh governed-successor requirement.",
+      "evidence_sha256": "1138fa47fc1bbfb16d31932eea70fb120cafd7795bb85a31eb4f12c510a6cc80",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_TO_FORMAL_OR_CAPABILITY_CREDIT",
+      "description": "Reject Lean, theorem, import, registry, experiment, scientific-result, physical, Nursery, Living Mind, capability, integration, and rung credit from source custody.",
+      "evidence_sha256": "1138fa47fc1bbfb16d31932eea70fb120cafd7795bb85a31eb4f12c510a6cc80",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260821T051454Z-codex-retention-builder-v1-4-8d28db55"
+  },
+  "object_sha256": "70b2e166692b47878433e46957e9226df76364c1172d063d3dc16a593aa39a23",
+  "object_type": "review",
+  "prepublication_commit": "16222cc8b14624344ec2a8f6d655cd023cdcc1b2",
+  "prepublication_tree": "f72c3977745ceab0c9ca3a7499efd79d2c17526a",
+  "punches": [],
+  "report": {
+    "bytes": 7089,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-617020f92a2c612eb76655207573552e/TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_SOFTWARE_REVIEW_2026-08-21.md",
+    "sha256": "1138fa47fc1bbfb16d31932eea70fb120cafd7795bb85a31eb4f12c510a6cc80"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "1138fa47fc1bbfb16d31932eea70fb120cafd7795bb85a31eb4f12c510a6cc80",
+    "role": "software_reviewer",
+    "session_id": "20260821T051931Z-fresh-lm-core-software-referee-956db62f"
+  },
+  "schema_version": 2,
+  "target_sha256": "91aa8058dafe1834f76f4e39992a0b6cd0d8f01e1855b90efbfb1c923169983b",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-617020f92a2c612eb76655207573552e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc"
+}

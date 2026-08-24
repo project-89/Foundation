@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-22T11:33:38.197108Z",
+  "branch": "codex/review-ep-v4-envelope-final-successor-20260822",
+  "commit": "dcd2bb38f0c1651cd1fe0b7fb05a2f6b4e1da238",
+  "content_sha256": "31ed8ce7f3c92bb1fe61895b204dbb23b167636e8236cee0ff5ca51e3e7a2702",
+  "id": "20260822T113338Z-LM-CORE-RIG-handoff-31ed8ce7f3c9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct decision-maker may audit sealed evidence and publish one bounded Decision; no Review-branch CAS."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260822T112817Z-fresh-lm-core-software-referee-a0da6753",
+    "status": "complete",
+    "summary": "Published bounded P0-only PASS software Review dc0adaaab31df6939db09ec2b87a31a792f42bb5de734f52ffa71d9c4710a84a for the final EP V4 engineering-envelope runner successor; exact two-path scope, envelope/self/runner/custody/dependency seals, unchanged non-target fields, sealed 36+18 evidence, and no-science ceiling all reconcile.",
+    "validation": [
+      "lm-work-object-check PASS: decision_pending, merge_state clean, no blockers, next_role decision_maker; no tests or science rerun."
+    ]
+  },
+  "schema_version": 1
+}

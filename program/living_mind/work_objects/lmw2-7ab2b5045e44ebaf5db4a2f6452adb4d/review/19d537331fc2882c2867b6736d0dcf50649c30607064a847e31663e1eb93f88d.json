@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DEPENDENCY_AND_SOURCE_SUBSTITUTION",
+      "description": "Validate all five exact dependency Decisions and bind the five frozen Lean source digests at the Candidate commit.",
+      "evidence_sha256": "0a0c15586a71e1a3916e9dc0f60053e8048c4630767f054726bc34565924b9c8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_TOPOLOGY_AND_SCOPE_INFLATION",
+      "description": "Bind the clean-main parent, content and publication commits, Candidate tree, exact three changed paths, content inventory, and five contiguous umbrella imports.",
+      "evidence_sha256": "0a0c15586a71e1a3916e9dc0f60053e8048c4630767f054726bc34565924b9c8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BUILD_RECEIPT_SUBSTITUTION",
+      "description": "Bind the exact registered argv/environment, runtime and durable receipts, exit and output hashes, Foundation build marker, GenViews marker, and terminal umbrella marker without rerunning Lean or CI.",
+      "evidence_sha256": "0a0c15586a71e1a3916e9dc0f60053e8048c4630767f054726bc34565924b9c8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REGISTRY_RUNG_OR_AXIOM_INFLATION",
+      "description": "Verify the exact fifteen unique registry rows are Rung-0, proven, sorry-free and covered by the generator's global allowlist and rung-clean result.",
+      "evidence_sha256": "0a0c15586a71e1a3916e9dc0f60053e8048c4630767f054726bc34565924b9c8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STALE_VERSION_CREDIT_OR_CLAIM_EXPANSION",
+      "description": "Confirm V1 is Candidate-less, V2 and failed syntax Candidate f25b746e are uncredited, and reject exact ODE, generic/trained-transformer, empirical, MLP-forcing, proxy-equality, or capability claims.",
+      "evidence_sha256": "0a0c15586a71e1a3916e9dc0f60053e8048c4630767f054726bc34565924b9c8",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_TRANSFORMER_LOHE_UMBRELLA_INTEGRATION_V3",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T185516Z-codex-retention-builder-v1-4-41234cb5"
+  },
+  "object_sha256": "19d537331fc2882c2867b6736d0dcf50649c30607064a847e31663e1eb93f88d",
+  "object_type": "review",
+  "prepublication_commit": "ebcdb30f9a28ae92de69db0e5069d977ede9ef23",
+  "prepublication_tree": "7bdbc3a2f8b34732b755c211248cdf74e8fa13df",
+  "punches": [],
+  "report": {
+    "bytes": 4129,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d/TRANSFORMER_LOHE_UMBRELLA_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "0a0c15586a71e1a3916e9dc0f60053e8048c4630767f054726bc34565924b9c8"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "0a0c15586a71e1a3916e9dc0f60053e8048c4630767f054726bc34565924b9c8",
+    "role": "software_reviewer",
+    "session_id": "20260819T190707Z-fresh-lm-core-software-referee-3371e105"
+  },
+  "schema_version": 2,
+  "target_sha256": "5c306951abcbe597d2fce5b7c58f1bfc1e2afdfc98d64e6fa7d47ec19a380370",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-7ab2b5045e44ebaf5db4a2f6452adb4d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a54fc34c42d6664a5d7db52f4fd87fd1ce22ffef674e098753b63ad0e4fe3dfc"
+}

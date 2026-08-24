@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "06b65592979d952474dd161261341b072344b31c0970d717c2741c117aadf4e0",
+    "1ec73503cc67483a8cce1b24e8f8779063b5c80e7caf4020c5dbe27d18b53e9e",
+    "f762d722d00ab5e41fef346b977316b82d33a51d97aa10a063b55218851a0a98"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "regularized-protected-innovation-formal-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation.lean",
+          "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d8a6393504db0e691d0a45118cfb4ca",
+          "experiments/lm_core/research_manifests/lmw2-2d8a6393504db0e691d0a45118cfb4ca.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d8a6393504db0e691d0a45118cfb4ca",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope preserves every prior field and write-scope entry and appends exactly once at the tail only Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean. The external compile-green scratch artifact remains unpromoted and uncredited at SHA-256 34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636 and 9176 bytes. This grants no source custody, theorem, build, experiment, integration, publication, empirical continual learning, cue discovery, noisy-data convergence, consolidation, Nursery capability, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "08ef64aa7bf5aa03a5464e6d60cc8c14f9fff15675b3fe008a5de038fce7f078",
+    "role": "decision_maker",
+    "session_id": "20260820T034829Z-fresh-lm-core-evidence-adjudicator-a26345a4"
+  },
+  "display_id": "LMFORMAL_REGULARIZED_PROTECTED_INNOVATION_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T032953Z-codex-retention-sensitivity-v12-author-de9e7f50",
+      "20260820T033300Z-codex-retention-builder-v1-4-5f18ac23",
+      "20260820T034425Z-fresh-lm-core-software-referee-e7e17ae6"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "c6532decb37db986a9224023749ad0ee3fbc9f4b",
+  "integration_tree": "24ccf7ddc9b5c840bd65e786c391e7f23ff4ad8f",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation.lean",
+      "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d8a6393504db0e691d0a45118cfb4ca",
+      "experiments/lm_core/research_manifests/lmw2-2d8a6393504db0e691d0a45118cfb4ca.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d8a6393504db0e691d0a45118cfb4ca",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "c4e34596cc92664391bed050ab37813f68cfe9fbe9d5503446f5677b8071352a",
+  "object_type": "decision",
+  "prepublication_commit": "1960a350a82d0f05c650b46905897e3ba6858464",
+  "prepublication_tree": "41a37cd7d7e5e3d9c0d319129de4efef54e91a64",
+  "report": {
+    "bytes": 1340,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d8a6393504db0e691d0a45118cfb4ca/REGULARIZED_PROTECTED_INNOVATION_SCOPE_DECISION_2026-08-20.md",
+    "sha256": "08ef64aa7bf5aa03a5464e6d60cc8c14f9fff15675b3fe008a5de038fce7f078"
+  },
+  "review_sha256s": [
+    "1ec73503cc67483a8cce1b24e8f8779063b5c80e7caf4020c5dbe27d18b53e9e"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-2d8a6393504db0e691d0a45118cfb4ca",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "06b65592979d952474dd161261341b072344b31c0970d717c2741c117aadf4e0"
+}

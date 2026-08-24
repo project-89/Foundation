@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T11:28:36.707975Z",
+  "branch": "codex/decision-lane-c-formal-qualification-20260821",
+  "commit": "5ca115127671e9bd0ad0b66ba9a0f97724542502",
+  "content_sha256": "8e06311c4e80923962243027dc3b178731a0d5bb3971165860a82363a45955fe",
+  "id": "20260821T112836Z-LM-CORE-RIG-handoff-8e06311c4e80",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Start exact seven-path adjudicator custody from the unchanged reviewed tip."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T112722Z-fresh-lm-core-evidence-adjudicator-4a02ae70",
+    "status": "complete",
+    "summary": "Closed a scope-only Lane C adjudicator custody probe before repository mutation; no Decision or evidence changed. A replacement session will use the exact reviewed-tip seven-path full lease.",
+    "validation": [
+      "No repository mutation; worktree remained clean; activity stopped."
+    ]
+  },
+  "schema_version": 1
+}

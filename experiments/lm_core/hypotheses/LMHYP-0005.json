@@ -1,0 +1,25 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0005",
+  "definition_sha256": "36f9432222b380c26db9a06681babd855a683b271789b625c1dd2986fde18ab6",
+  "domain_id": "living_mind",
+  "subdomain_id": "sequential_memory",
+  "title": "Learned successor memory generalizes beyond fixed slots and wires",
+  "statement": "A learned successor carrier predicts held-out transitions from new starts without enumerated paths, fixed answer slots, or a supplied-direction channel.",
+  "kind": "empirical",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Held-out toy sequence evidence only; no plan memory or general reasoning claim."},
+  "strongest_falsifier": "Performance collapses to chance when slot labels, fixed wires, path tables, and supplied transition direction are removed while matched controls remain healthy.",
+  "synthesis_note": "A registered two-slot work item exists, but no canonical reviewed result currently updates this hypothesis.",
+  "parent_hypothesis_ids": ["LMHYP-0004"],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": ["lmw2-7a2145f25151b2f3a9620da4269e5212"],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": ["RETENTION", "THOUGHT"],
+    "evidence": []
+  }
+}

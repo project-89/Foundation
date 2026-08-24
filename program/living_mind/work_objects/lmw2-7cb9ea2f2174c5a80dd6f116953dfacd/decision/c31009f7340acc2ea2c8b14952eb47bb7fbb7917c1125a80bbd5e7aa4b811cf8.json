@@ -1,0 +1,82 @@
+{
+  "causal_inputs": [
+    "138d78583a9e316b54c27e419ac2399ea09b4e5790442d38817660d2d4778f11",
+    "28ee8a7a5759badf246284057ae7a230aca3afbfe0d571f0aeee929d6f31d562",
+    "c109ed640b944138b63a7ec404a2335d4027a7c379179d4570b6373570323b60"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-0020-source-stage-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+          "experiments/lm_core/hypotheses/LMHYP-0016.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd"
+        ]
+      },
+      "statement": "Exactly one source file with SHA-256 0e8e0f9d49bd37698fe5e41b057f9651b5a5b62a06352d2e18f1c7d93521a9b7 and 26928 bytes is staged at the packet-authorized path; this accepts implementation custody only and grants no Lean elaboration, theorem, axiom, mutation, integration, scientific, capability, or rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "f6210ae8febb0b686a854a2a40af2f70c231689c058bee375d2c97547cb06544",
+    "role": "decision_maker",
+    "session_id": "20260816T081255Z-fresh-lm-core-evidence-adjudicator-9a5892f1"
+  },
+  "display_id": "LMFORMAL_0020_SOURCE_STAGE_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260816T080026Z-codex-retention-sensitivity-v12-author-2a9511c6",
+      "20260816T080226Z-codex-retention-builder-v1-4-e5f80503",
+      "20260816T080805Z-fresh-lm-core-software-referee-0776ed81"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "6e99d3be973932b6568893fb59c67c9584013698",
+  "integration_tree": "54210aedd5ba0b38c6c0074aeaf239bba9553ce3",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+      "experiments/lm_core/hypotheses/LMHYP-0016.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd",
+      "experiments/lm_core/research_manifests/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd.json",
+      "program/living_mind/work_objects/lmw2-083ad49a1b563b8d7420f66c0fc22413/decision/6a3a593797922f3f0a20122c75ce45113be659cd30f77b2c86260624558d1603.json",
+      "program/living_mind/work_objects/lmw2-083ad49a1b563b8d7420f66c0fc22413/work_spec/bb04f40926ed881a09d2cb159e772a77889757b27fbbf6caad7f9d3452784e71.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd"
+    ]
+  },
+  "object_sha256": "c31009f7340acc2ea2c8b14952eb47bb7fbb7917c1125a80bbd5e7aa4b811cf8",
+  "object_type": "decision",
+  "prepublication_commit": "ec4d851b2178b1b0d7a31e045f31e8154a1a673e",
+  "prepublication_tree": "d7d6d6111b7ea745e3ff4da3f6953cdd44edc757",
+  "report": {
+    "bytes": 1226,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd/LMFORMAL_0020_SOURCE_STAGE_DECISION_2026-08-16.md",
+    "sha256": "f6210ae8febb0b686a854a2a40af2f70c231689c058bee375d2c97547cb06544"
+  },
+  "review_sha256s": [
+    "28ee8a7a5759badf246284057ae7a230aca3afbfe0d571f0aeee929d6f31d562"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-7cb9ea2f2174c5a80dd6f116953dfacd",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c109ed640b944138b63a7ec404a2335d4027a7c379179d4570b6373570323b60"
+}

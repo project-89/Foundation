@@ -1,0 +1,26 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0009", "LMHYP-0010"],
+  "priority": "P0",
+  "risks": [
+    "Orthogonality in commanded coordinates does not guarantee orthogonality after hardware distortion.",
+    "Preserving selected probes is not universal no-forgetting and may hide damage in unmeasured modes."
+  ],
+  "subdomain_id": "continual_learning",
+  "success_criteria": [
+    "Freeze protected cues, readouts, tolerances, and a novel-cue update before measurement.",
+    "Show the new cue changes its target readout while every preregistered protected readout remains within its uncertainty-adjusted tolerance.",
+    "Measure leakage into an expanded sentinel bank and report failures without redefining the protected set post hoc."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/protected_learning"
+  ],
+  "summary": "Test the measurement premises needed to apply protected-innovation and addressed-interference theorems to hardware, without promoting finite probe preservation into universal no-forgetting.",
+  "title": "Hardware protected-update and no-forgetting test",
+  "work_kind": "empirical"
+}

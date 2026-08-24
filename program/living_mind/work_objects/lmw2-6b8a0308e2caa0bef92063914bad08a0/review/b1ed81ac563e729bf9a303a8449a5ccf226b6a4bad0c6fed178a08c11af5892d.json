@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PACKET_FIELD_DRIFT",
+      "description": "Require every packet field except write_scope to equal the authority parent exactly.",
+      "evidence_sha256": "be17ddbd3079cc1c64affc3f5bdc2f123d3c636ef36a483de7a6948943bfd310",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PATH_INJECTION_OR_REORDER",
+      "description": "Require the five authorized paths exactly once and in the registered append order.",
+      "evidence_sha256": "be17ddbd3079cc1c64affc3f5bdc2f123d3c636ef36a483de7a6948943bfd310",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_CREDIT_SMUGGLING",
+      "description": "Inspect the Candidate inventory for Lean source, theorem, generated registry, experiment, or capability content.",
+      "evidence_sha256": "be17ddbd3079cc1c64affc3f5bdc2f123d3c636ef36a483de7a6948943bfd310",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_SUBSTITUTION",
+      "description": "Bind the focused receipt path, command identity, output digests, exit code, and pass field to the Candidate.",
+      "evidence_sha256": "be17ddbd3079cc1c64affc3f5bdc2f123d3c636ef36a483de7a6948943bfd310",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMWORK_FORMAL_NEXT_PATHS_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260817T191828Z-codex-retention-builder-v1-4-dbda0e29"
+  },
+  "object_sha256": "b1ed81ac563e729bf9a303a8449a5ccf226b6a4bad0c6fed178a08c11af5892d",
+  "object_type": "review",
+  "prepublication_commit": "3e2ec99097eebda4adbbbd0a6cc5dc99620df010",
+  "prepublication_tree": "cbdc7dec5dc05389b120dbc3c7f49182ae8560e3",
+  "punches": [],
+  "report": {
+    "bytes": 1464,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6b8a0308e2caa0bef92063914bad08a0/FORMAL_NEXT_PATH_SCOPE_SOFTWARE_REVIEW_2026-08-17.md",
+    "sha256": "be17ddbd3079cc1c64affc3f5bdc2f123d3c636ef36a483de7a6948943bfd310"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "be17ddbd3079cc1c64affc3f5bdc2f123d3c636ef36a483de7a6948943bfd310",
+    "role": "software_reviewer",
+    "session_id": "20260817T200122Z-fresh-lm-core-software-referee-f60fc2d9"
+  },
+  "schema_version": 2,
+  "target_sha256": "c4b96f9958d89f58f976dd1b414bc49bacfeda5f37aecbc9e875fdd32f356a84",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6b8a0308e2caa0bef92063914bad08a0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "32dbd21f70cf7b2b2054cecbdc75626834867cd4c24b807c4f5d8b8340eadbc0"
+}

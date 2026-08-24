@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T04:33:24.811966Z",
+  "branch": "main",
+  "commit": "cb27e4d0b1502c1accbbc488ac4f39cd38435d56",
+  "content_sha256": "5a66821e3ee507a6a6aef63b1cb80bf94e3a017bb0902ebaefa5eba3d4c81418",
+  "id": "20260820T043324Z-LM-CORE-RIG-handoff-5a66821e3ee5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Separate registered umbrella/import work may expose the theorem in Foundation.lean and generated registry; this Decision does not."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T042909Z-fresh-lm-core-evidence-adjudicator-a1e904cc",
+    "status": "complete",
+    "summary": "Published bounded formal Decision 6322a779... for exact RegularizedProtectedInnovation source 34033982.../9176 after Candidate 5a59a47a... and independent PASS Review 417ddbde...; no Lean rerun or umbrella/Nursery credit.",
+    "validation": [
+      "lm-work-object-check PASS; stage complete; blockers empty; render --check --living-mind-only PASS; git diff --check PASS."
+    ]
+  },
+  "schema_version": 1
+}

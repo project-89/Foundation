@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-21T11:22:22.685804Z",
+  "branch": "codex/review-lane-c-formal-qualification-20260821",
+  "commit": "1cb5dd22f31e4a3bc90605348c4a89199a64d31b",
+  "content_sha256": "bd0ffcf04a45a582f0370ae1dac095a27ab9947571d9e9e0111d8a32e92a036d",
+  "id": "20260821T112222Z-LM-CORE-RIG-handoff-bd0ffcf04a45",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision maker may adjudicate the exact 19-object closure at Review eff40b31fec34dcb0406efdc7570b769dd46e514f16c5b8e8296c6977488b8b7; Review custody stops here."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260821T111028Z-fresh-lm-core-software-referee-97a0742c",
+    "status": "complete",
+    "summary": "Published the sole independent PASS software Review eff40b31fec34dcb0406efdc7570b769dd46e514f16c5b8e8296c6977488b8b7 for Lane C exact two-module formal qualification. The immutable Candidate receipts support conditional Rung-0 kernel qualification only; the mutable-transcript retention caveat is nonblocking because the WorkSpec explicitly does not require an immutable run receipt. No Lean, CI, scientific, experiment, device, metrology, or physics rerun/credit.",
+    "validation": [
+      "foundationctl lm-work-object-check PASS: object_count=19, blockers=[], stage=decision_pending, next_role=decision_maker, projection=d9b46e7a97093eb6802963bfce3b989f70771ff17398dc6832c09ef7b28e4a68."
+    ]
+  },
+  "schema_version": 1
+}

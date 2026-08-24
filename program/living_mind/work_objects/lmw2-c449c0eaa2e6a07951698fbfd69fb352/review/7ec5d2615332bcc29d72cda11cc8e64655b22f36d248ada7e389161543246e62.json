@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "AUTHORITY_CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Bind the exact clean authority, WorkSpec, Candidate, focused receipt, operational receipt, captured streams, and producer custody.",
+      "evidence_sha256": "4c8e36661f320609dea94ae1b66b0dbe35cd32e5692ec9ab301b11773e722f20",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_PREDECESSOR_CREDIT_LAUNDERING",
+      "description": "Require both predecessor runtime receipts to retain their failed or timeout outcomes and credit=false status.",
+      "evidence_sha256": "4c8e36661f320609dea94ae1b66b0dbe35cd32e5692ec9ab301b11773e722f20",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_SEED_BUILD_OR_REGISTRY_FALSE_POSITIVE",
+      "description": "Audit the initially absent package cache, clonefile seed identity, pinned full Foundation build, GenViews 368-node result, and sixteen exact Rung-0 proven sorry-free nodes.",
+      "evidence_sha256": "4c8e36661f320609dea94ae1b66b0dbe35cd32e5692ec9ab301b11773e722f20",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_DRIFT_OR_CLAIM_EXPANSION",
+      "description": "Require Foundation.lean to remain byte-identical, the tracked content diff to contain only the registry and focused receipt, stderr to be empty, and excluded scientific or capability claims to remain outside the grant.",
+      "evidence_sha256": "4c8e36661f320609dea94ae1b66b0dbe35cd32e5692ec9ab301b11773e722f20",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_FRONTIER_UMBRELLA_INTEGRATION_CORRECTION_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T225254Z-codex-retention-builder-v1-4-87ebbe85"
+  },
+  "object_sha256": "7ec5d2615332bcc29d72cda11cc8e64655b22f36d248ada7e389161543246e62",
+  "object_type": "review",
+  "prepublication_commit": "8ae91a123402cd93340f3aab4323ada4a03bf28c",
+  "prepublication_tree": "5e6c7c1ccecd56ee822036f7b0222b38fecfbc9a",
+  "punches": [],
+  "report": {
+    "bytes": 3816,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c449c0eaa2e6a07951698fbfd69fb352/FRONTIER_UMBRELLA_V3_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "4c8e36661f320609dea94ae1b66b0dbe35cd32e5692ec9ab301b11773e722f20"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "4c8e36661f320609dea94ae1b66b0dbe35cd32e5692ec9ab301b11773e722f20",
+    "role": "software_reviewer",
+    "session_id": "20260819T230551Z-fresh-lm-core-software-referee-ae353a3f"
+  },
+  "schema_version": 2,
+  "target_sha256": "0b631fc464e0a9cfb5b207a9856ccc97f8b821f25078b8f09d524605234f979a",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-c449c0eaa2e6a07951698fbfd69fb352",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b6dc29582121ad8636415d68373f7f5de7090e43557eebef0b3767b28301a48f"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-19T23:53:37.441610Z",
+  "branch": "codex/register-fde10248-61945336",
+  "commit": "05a7add9bb3923c2bfa2459b5dd5eb1d5af6e6d3",
+  "content_sha256": "957e1c2ea64b0019d0fd4ed3f3863cc9823af416c8e5089956eeb52ec1e9a451",
+  "id": "20260819T235337Z-LM-CORE-RIG-handoff-957e1c2ea64b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "researchctl plan --work lmw2-b7e15a1d02c221003c437ea1fde10248"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260819T235325Z-codex-retention-sensitivity-v12-author-e6b8556b",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_SEQUENTIAL_ADDRESSED_LEARNING_SCOPE_001 (lmw2-b7e15a1d02c221003c437ea1fde10248).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

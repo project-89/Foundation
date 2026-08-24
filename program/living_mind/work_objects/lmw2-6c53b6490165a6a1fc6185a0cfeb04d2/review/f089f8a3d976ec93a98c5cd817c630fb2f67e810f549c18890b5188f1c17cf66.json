@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute parent and replacement source identities and bind the exact operational receipt.",
+      "evidence_sha256": "8beaf8ade510cfb507e382f5b9e4c4ceae34db0a5e9e6b23169fa22404fb941c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_DECLARATION_SMUGGLING",
+      "description": "Require insertion-only source delta, exactly five declarations, and only authorized Candidate paths.",
+      "evidence_sha256": "8beaf8ade510cfb507e382f5b9e4c4ceae34db0a5e9e6b23169fa22404fb941c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_PLACEHOLDER",
+      "description": "Reject sorry, admit, axiom, unsafe, IO, or altered pre-existing declarations.",
+      "evidence_sha256": "8beaf8ade510cfb507e382f5b9e4c4ceae34db0a5e9e6b23169fa22404fb941c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ODE_OR_TRANSFORMER_CLAIM_EXPANSION",
+      "description": "Require a geometric retraction-versus-Euler defect only, with no exact-flow, ODE LTE, convergence, LayerNorm, or trained-model claim.",
+      "evidence_sha256": "8beaf8ade510cfb507e382f5b9e4c4ceae34db0a5e9e6b23169fa22404fb941c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAN_OR_SCIENTIFIC_CREDIT_LAUNDERING",
+      "description": "Keep PASS at source custody only; no Lean rerun, theorem credit, integration, or scientific promotion.",
+      "evidence_sha256": "8beaf8ade510cfb507e382f5b9e4c4ceae34db0a5e9e6b23169fa22404fb941c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T163802Z-codex-retention-builder-v1-4-0853d1b4"
+  },
+  "object_sha256": "f089f8a3d976ec93a98c5cd817c630fb2f67e810f549c18890b5188f1c17cf66",
+  "object_type": "review",
+  "prepublication_commit": "a6cce80d99bf6db629759156c4b9d605cc25def6",
+  "prepublication_tree": "5b4171ea048b43a62793762509f566de0fa30458",
+  "punches": [],
+  "report": {
+    "bytes": 1954,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/NORMALIZED_RESIDUAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "8beaf8ade510cfb507e382f5b9e4c4ceae34db0a5e9e6b23169fa22404fb941c"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "8beaf8ade510cfb507e382f5b9e4c4ceae34db0a5e9e6b23169fa22404fb941c",
+    "role": "software_reviewer",
+    "session_id": "20260819T164222Z-fresh-lm-core-software-referee-b80b1f3b"
+  },
+  "schema_version": 2,
+  "target_sha256": "853eff8b5516431d576ef2f1161a08eac67ee079432bbf97eb98e7498e0b66f6",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6c53b6490165a6a1fc6185a0cfeb04d2",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d"
+}

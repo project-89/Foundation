@@ -1,0 +1,101 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "79b98fddfb0a462a9de3f3e2264128064ff07d3180dea2f884abe3c485fc4f33",
+    "role": "author",
+    "session_id": "20260820T044654Z-codex-retention-sensitivity-v12-author-aa47d9a3"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "r28-lean-source-path-scope-only",
+      "max_rung": 0,
+      "statement": "The LM-CORE-RIG packet write scope adds exactly five R28-derived Rung-0 Lean source paths: TopOneMarginStability, TransitiveTriadResidualAlgebra, AttentionResidualJacobianBridge, SelectionFlowCommutation, and CandidateIndependentBypassObstruction. This precursor binds external R28 commit b56dae71e74a8ba38e726401cef985210facdda4 and the exact findings/protocol/results hashes d40468cf07128a1e654d8a18054d634f16b5b69127fb9b6b6be513a80da2b2f9, 5e5391d84424b943786b485e69a9738dcba2d4865def1454967b28ba5c3f5743, and 43d9fbf08d120ca4b8fa6f93e5ab18f75677a5e6a1bb428f24ad72c5c4c8668e only as evidence/input. It grants no theorem, source, build, empirical, selection-threshold, replacement-law, R27 rescue, R28 authorizer, integration, capability, or architecture-rung credit. No threshold may be selected from R27 or R28 outcomes."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "packet-scope-r28-lean",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_R28_LEAN_SCOPE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert len(raw)==7120 and hashlib.sha256(raw).hexdigest()=='bd6093fb4b609d989c584050afa488ef3c112503ecde3e4f9b3b1a7a113c6bf3';d=json.loads(raw);add=['Foundation/Rung0_Substrate/TopOneMarginStability.lean','Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean','Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean','Foundation/Rung0_Substrate/SelectionFlowCommutation.lean','Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean'];assert all(x not in d['write_scope'] for x in add);d['write_scope'].extend(add);out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();t=p.with_name(p.name+'.r28-lean-scope.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert z['write_scope'][-5:]==add and all(z['write_scope'].count(x)==1 for x in add);print('R28_LEAN_SCOPE_OK: exactly five paths; evidence-only hashes bound; no threshold selected')"
+      ],
+      "command_id": "AMEND_R28_LEAN_SOURCE_SCOPE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "660b1ef54eac97922f4e0f61c92916036011e85c2df3b25f204dae93093c7d84",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "909ebc139031f60ac0e4d00f52452ebc9c82321e",
+  "prepublication_tree": "95128de6021390e37d673d1ba9e1dc6dd77e4958",
+  "question": {
+    "protocol_evidence_id": "R28_B56DAE71_FINDINGS_D40468CF_RESULTS_43D9FBF0",
+    "question_key": "CONTROL:LM_CORE_RIG:R28_LEAN_SOURCE_PATH_SCOPE:V1",
+    "statement": "Can LM-CORE-RIG add exactly the five bounded R28 Lean source paths while preserving R28 as post-outcome evidence only and forbidding any threshold selection from R27/R28?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0025.json",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79b98fddfb0a462a9de3f3e226412806",
+      "experiments/lm_core/research_manifests/lmw2-79b98fddfb0a462a9de3f3e226412806.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79b98fddfb0a462a9de3f3e226412806",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "work_id": "lmw2-79b98fddfb0a462a9de3f3e226412806"
+}

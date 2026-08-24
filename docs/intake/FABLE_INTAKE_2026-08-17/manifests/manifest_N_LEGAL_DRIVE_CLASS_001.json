@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "legal-drive-class-v1",
+    "max_rung": 0,
+    "statement": "Legality classification (bounded/clamped tilts legal; torus-multivalued unbounded tilts illegal); types the pinned omega-drive defect; no conformance claim."
+  },
+  "command": {
+    "argv": [
+      "lake",
+      "--no-cache",
+      "build",
+      "Foundation.Rung0_Substrate.LegalDriveClass"
+    ],
+    "command_id": "BUILD_LEGALDRIVECLASS",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "N_LEGAL_DRIVE_CLASS_001",
+  "experiment_type": "formal",
+  "protocol_evidence_id": null,
+  "question": "Which per-site drive classes preserve the Gibbs premise of finiteTempEP?",
+  "question_key": "legal-drive-class-v1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-D",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0003",
+      "hypothesis_definition_sha256": "c4e581a85673b08b89cdc184f8f60527e04bebb36e41590b33050945b451287b",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/LegalDriveClass.lean"
+  ],
+  "_intake_provenance": {
+    "note": "Ledger F-31. Prepared by wayfaring session 2026-08-17; source-staging lane required first; strip this block if schema at HEAD rejects unknown keys; proposed-hypothesis digests (LMHYP-0017..0021) are self-declared, recompute at registration."
+  }
+}

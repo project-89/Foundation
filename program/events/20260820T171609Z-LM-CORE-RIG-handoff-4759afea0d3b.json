@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T17:16:09.628979Z",
+  "branch": "codex/decision-eb583e3f-20260820-source",
+  "commit": "e2d085921b02b41f0011bac895a0dbd9cf3d5666",
+  "content_sha256": "4759afea0d3b131da7d6e2531a5e41ad69d7db6f30578d1a9ffd18bd120c12be",
+  "id": "20260820T171609Z-LM-CORE-RIG-handoff-4759afea0d3b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve and settle the already-published packet-native Decision object 655bf0e193626fa777dd6d209442b2f8592152f697e28c376f20239c35943b6f; do not retry the legacy adjudicator."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T170530Z-fresh-lm-core-evidence-adjudicator-ab9f9143",
+    "status": "complete",
+    "summary": "Closed the narrow recovery lease after sealing the exact Physical Nursery growth source-bundle Decision report; packet-native Decision publication proceeds on the preserved post-report lineage.",
+    "validation": [
+      "Decision report SHA-256 6ba02a8a314985fab463808b0a4fe63bbdf386ed6f56a3daae7a7025e0707845 / 4,972 bytes at prepublication commit e2d085921b02b41f0011bac895a0dbd9cf3d5666; recovery lease changed only its exact report path."
+    ]
+  },
+  "schema_version": 1
+}

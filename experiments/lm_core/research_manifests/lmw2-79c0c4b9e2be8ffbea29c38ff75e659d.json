@@ -1,0 +1,55 @@
+{
+  "claim": {
+    "claim_id": "scientific-result-publisher-exact-source-qualification-only",
+    "max_rung": 0,
+    "statement": "Qualify and take credit-false source custody of exactly commit c2946ec063d1c5b648d5a72056d3856a9bfaf788 / tree 4125044a66243eaecc1761572410ae9bb840dd90, whose sole parent is f0664611d7a13fc813ef6283f8686b74ad063e6e / tree 1eae176314cbaf915fe9b32f0d7cbc7963e413e1. Its exact twelve-path preimage/postimage/mode/blob inventory has canonical compact-JSON SHA-256 c6f1be1e8aff8a6ffdf042b9de70bd51a540097104a8b404f9c5fef24ae2c98d. Postimages are: RESEARCH_RUNTIME.md ac70852108a087ec80c4121760d5a0f4baeb576ee94eb418684429de73688b3f / 9,770 bytes; research_executor.py 0944c4a06bbc8c8ce8f4bbffe2f7682e0a244aaf2e58cac346e0e125aebcb341 / 44,695; research_registration.py 54ff8ccaf7f21bb12649550c0b9b0bbf81c87b16093579e58c4b65c7c8454abe / 17,469; research_runtime.py e34c98a34801b53eb79cdcb92d21cd5fda8ff1f111aabb5c04f17c44d7188b6c / 36,951; scientific_result_publisher.py 011c2df3fc8cabf313f3e5f274cbfb0d778f0162999c479a223085ec3960a059 / 118,404; work_objects.py 19e4b8ad4aa9d4116396416cad2b6f97c3de78b0a393c9aa8d6cdd97fa72b7a9 / 122,322; run_receipt.valid.json 050d17de803b58e6c4432c0cf80709409e0651a58934366ee584bcb6a75c9d53 / 2,766; test_research_executor.py a520cec52d4e012d4b46780ef486d7685626ff45446affd983960a62c84b1055 / 17,054; test_research_runtime.py 64e31ab18d811589de69a2f314e2f3913dddc31addb4ed8ca8e6e594d8e227d5 / 32,931; test_scientific_result_publisher.py 88508e72b695968e8838bd66fb1ae19effc84e9b130a8d4b12fb9ea329f51380 / 43,105; test_work_objects.py 54a93f32ad309fcff7428e0273d856bad4593949a895636ddf1f2880f9c2e11c / 62,244; and run_receipt.schema.json a228da5a34a707b1f55835e7b03949053f5afef0fb1ca09df0d233825dc11715 / 8,261. Run only 92 disposable static/synthetic software tests in an exact temporary checkout. The command writes no canonical source. In particular, work_objects.py and run_receipt.schema.json remain at their active preimages; this Work does not activate, cut over, publish a RunReceipt, execute a scientific unit, instantiate a scientific seed, create a result, authorize EP, alter authority, integrate source, or grant scientific, empirical, capability, promotion, safety, Nursery, Living Mind, or architecture-rung credit. Canonical source integration requires a distinct activation-aware Work, independent Review, and Decision consuming this Work's later Decision."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,json,os,pathlib,subprocess,sys,tempfile\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()\nR=P.cwd().resolve();B='f0664611d7a13fc813ef6283f8686b74ad063e6e';BT='1eae176314cbaf915fe9b32f0d7cbc7963e413e1';D='c2946ec063d1c5b648d5a72056d3856a9bfaf788';DT='4125044a66243eaecc1761572410ae9bb840dd90';PACK='c6f1be1e8aff8a6ffdf042b9de70bd51a540097104a8b404f9c5fef24ae2c98d'\nE=[('M','experiments/lm_core/RESEARCH_RUNTIME.md'),('M','experiments/lm_core/command_center/research_executor.py'),('M','experiments/lm_core/command_center/research_registration.py'),('M','experiments/lm_core/command_center/research_runtime.py'),('A','experiments/lm_core/command_center/scientific_result_publisher.py'),('M','experiments/lm_core/command_center/work_objects.py'),('M','experiments/lm_core/tests/fixtures/work_objects/run_receipt.valid.json'),('M','experiments/lm_core/tests/test_research_executor.py'),('M','experiments/lm_core/tests/test_research_runtime.py'),('A','experiments/lm_core/tests/test_scientific_result_publisher.py'),('M','experiments/lm_core/tests/test_work_objects.py'),('M','program/living_mind/run_receipt.schema.json')]\ndef run(a,cwd=R,check=True):\n q=subprocess.run(a,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False)\n if check and q.returncode:raise RuntimeError((a,q.returncode,q.stderr.decode(errors='replace')))\n return q\ndef git(*a,cwd=R):return run(['git',*a],cwd=cwd).stdout\ndef rec(rev,p):\n if run(['git','cat-file','-e',f'{rev}:{p}'],check=False).returncode:return None\n b=git('show',f'{rev}:{p}');z=git('ls-tree',rev,'--',p).decode().strip().split();return {'bytes':len(b),'git_blob':z[2],'mode':z[0],'sha256':H(b)}\n",
+      "assert sys.version_info[:3]==(3,14,0) and H(P(sys.executable).read_bytes())=='b7e73dc9ef199f3046efd77d870fed331832ece0c3b33192595cdd4a81f8ef86'\nassert git('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert git('rev-parse',B).decode().strip()==B and git('rev-parse',B+'^{tree}').decode().strip()==BT\nassert git('rev-parse',D).decode().strip()==D and git('rev-parse',D+'^{tree}').decode().strip()==DT and git('rev-parse',D+'^').decode().strip()==B\nassert run(['git','merge-base','--is-ancestor',B,'HEAD'],check=False).returncode==0 and git('diff','--check',B,D)==b''\nobserved=[]\nfor line in git('diff','--name-status','--no-renames',B,D).decode().splitlines():\n s,p=line.split('\\t',1);observed.append((s,p));observed[-1]==(s,p)\nassert observed==E\nrows=[]\nfor s,p in E:\n a=rec(B,p);b=rec(D,p);rows.append({'path':p,'postimage':b,'preimage':a,'status':s})\n q=R/p\n if s=='A':assert a is None and not q.exists() and b is not None\n else:assert q.is_file() and not q.is_symlink() and len(q.read_bytes())==a['bytes'] and H(q.read_bytes())==a['sha256']\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\na=json.loads((R/'program/living_mind/work_activation.json').read_text())\nassert a['bindings']['authority_module']=={'bytes':120387,'git_blob':'ef155e3e078fec52c9a9b8cfd6c6492c0719f322','path':'experiments/lm_core/command_center/work_objects.py','sha256':'68e27fd3635ded7219b46c38473eb417ac7ebae45d001a3e2c061427407311c6'}\nassert a['bindings']['schemas']['run_receipt']=={'bytes':8158,'git_blob':'8b46ccbc28064935198a6cf67c1037c056776a90','path':'program/living_mind/run_receipt.schema.json','sha256':'712f37aad4db4f0c0ff2d528f1bae2b624011646e7e1db43c58088c1bca7d4e9'}\n",
+      "mods=['experiments.lm_core.tests.test_scientific_result_publisher','experiments.lm_core.tests.test_research_executor','experiments.lm_core.tests.test_research_runtime','experiments.lm_core.tests.test_work_objects']\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\nwith tempfile.TemporaryDirectory(prefix='publisher-source-qualification-') as td:\n Q=P(td)/'checkout';run(['git','clone','--shared','--no-checkout','--quiet',str(R),str(Q)]);run(['git','checkout','--detach','--quiet',D],cwd=Q)\n assert git('rev-parse','HEAD',cwd=Q).decode().strip()==D and git('rev-parse','HEAD^{tree}',cwd=Q).decode().strip()==DT and git('status','--porcelain=v1','-z','--untracked-files=all',cwd=Q)==b''\n for row in rows:\n  b=(Q/row['path']).read_bytes();assert len(b)==row['postimage']['bytes'] and H(b)==row['postimage']['sha256']\n t=subprocess.run([sys.executable,'-B','-m','unittest','-v',*mods],cwd=Q,text=True,capture_output=True,env=env,check=False);print(t.stdout,end='');print(t.stderr,end='',file=sys.stderr)\n assert t.returncode==0 and 'Ran 92 tests' in t.stderr and t.stderr.rstrip().endswith('OK')\n assert git('status','--porcelain=v1','-z','--untracked-files=all',cwd=Q)==b''\nassert git('status','--porcelain=v1','-z','--untracked-files=all')==b''\nprint(json.dumps({'status':'PASS','source_commit':D,'source_tree':DT,'inventory_sha256':PACK,'changed_paths':12,'synthetic_tests':92,'canonical_source_writes':0,'activation_performed':False,'scientific_execution':False,'scientific_seed_instantiated':False,'result_created':False,'credit':False},sort_keys=True))"
+    ],
+    "command_id": "QUALIFY_SCIENTIFIC_RESULT_PUBLISHER_SOURCE_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMEXP_SCIENTIFIC_RESULT_PUBLISHER_SOURCE_QUAL_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "PUBLISHER_SOURCE_C2946EC0_TREE_4125044A_INVENTORY_C6F1BE1E_92_SYNTHETIC_ONLY",
+  "question": "Can the exact twelve-path scientific-result-publisher source bundle at c2946ec063d1c5b648d5a72056d3856a9bfaf788 be independently reconstructed and pass its bounded 92-test static/synthetic suite while canonical source bytes, including both activation-bound paths, remain untouched and all execution, seed, result, authority, activation, integration, and credit channels remain closed?",
+  "question_key": "SOURCE:SCIENTIFIC_RESULT_PUBLISHER:EXACT_COMMIT_QUALIFICATION:ACTIVATION_DEFERRED:V1",
+  "read_paths": [
+    "experiments/lm_core",
+    "foundationctl",
+    "program/living_mind",
+    "researchctl"
+  ],
+  "scheduling": {
+    "concurrency_group": "scientific-result-publisher-source-qualification",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/reconciliation/source_qualification_scratch/publisher_c2946ec0_receipt_only.marker"
+  ]
+}

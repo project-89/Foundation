@@ -1,0 +1,114 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "3d11b5cbbedc0f0eb4bf8fd31cbdf839fb8510a295ca81839cfc397fad167101",
+    "role": "author",
+    "session_id": "20260817T210704Z-codex-retention-sensitivity-v12-author-1168c2fe"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmformal-0022-no-potential-boundaries-v1",
+      "max_rung": 0,
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the Stuart-Landau no-potential module elaborates the exact finite mixed-partial obstructions for the named directed-diffusive and one-site rotational fields. This excludes only the stated global C2 Euclidean scalar-gradient representations and grants no broader no-Lyapunov, no-local-potential, stability, empirical, or capability claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-stuart-landau-no-potential",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280",
+      "work_id": "lmw2-0c4dec25d0ef93b05beec813eabfa443",
+      "work_spec_sha256": "b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f"
+    }
+  ],
+  "display_id": "LMFORMAL_0022",
+  "exact_commands": [
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "Foundation/Rung0_Substrate/StuartLandauNoPotential.lean"
+      ],
+      "command_id": "CHECK_LMFORMAL_0022_EXACT",
+      "cwd": ".",
+      "environment_sha256": "b363bf7b1918d330aa0440211a618d3e570ada118566b6523b0514f968b1ed6f"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "8ebae53926945fb1ea3130fe514b3c400a86cd0d708b6fd3859fd1b414b9d0cd",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "5e6009f30f0b63e5c0fc21b333943a6a92fd157a",
+  "prepublication_tree": "b497bcfc4cf156a7b3db063be198107c29ff8910",
+  "question": {
+    "protocol_evidence_id": "STUART_LANDAU_CLR_SEAM_PREREG_V1:3bbe700f1f7ad73e2120da3d2983db60d16fa124f0f1e8327bc7116e49aeada7",
+    "question_key": "FORMAL:STUART_LANDAU:NO_POTENTIAL:V1",
+    "statement": "Does the exact LMFORMAL-0022 source elaborate the preregistered finite mixed-partial obstructions while preserving all stated exclusions?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/StuartLandauNoPotential.lean",
+      "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+      "experiments/lm_core/hypotheses/LMHYP-0016.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d11b5cbbedc0f0eb4bf8fd31cbdf839",
+      "experiments/lm_core/research_manifests/lmw2-3d11b5cbbedc0f0eb4bf8fd31cbdf839.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/decision/7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280.json",
+      "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/work_spec/b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_0022",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d11b5cbbedc0f0eb4bf8fd31cbdf839"
+    ]
+  },
+  "work_id": "lmw2-3d11b5cbbedc0f0eb4bf8fd31cbdf839"
+}

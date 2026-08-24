@@ -1,0 +1,54 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "source-substitution",
+      "description": "Attempt to accept a Candidate whose focused verification could be detached from the authority-bound unchanged Lean source.",
+      "evidence_sha256": "5547b0cd76fa37c760c800d3c07fdbe492c8ccd60d0756c2ae7a82fa7bad1c2c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "receipt-environment-transplant",
+      "description": "Attempt to transplant the PASS receipt across a different registered command, environment, toolchain, or Git candidate.",
+      "evidence_sha256": "94941109a3edc65df9fb3d03121c27755329bab8ec8abeee3445d0efd38efde9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "claim-inflation",
+      "description": "Attempt to inflate the six-to-three real-linear surrogate into novelty or an actual SU(2), nonlinear, conditioned, temporal, learned, or empirical readout result.",
+      "evidence_sha256": "158fffc17850a86dc0298aa139e351a9b75b0ac7761b3f49a0dd5831a154dd45",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "FORMAL_SU2_READOUT_RANK_ADOPTION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260816T050947Z-codex-retention-builder-v1-4-c34b74b2"
+  },
+  "object_sha256": "e5f5ed71546f893beab5e4bf9fa6b552a5080f6f6a12572d6201a2f0c4696841",
+  "object_type": "review",
+  "prepublication_commit": "7ffd46a726cd563dd701dd467e04bb692a668806",
+  "prepublication_tree": "b686d57f81239ef9778fbc1b226b7239139dc104",
+  "punches": [],
+  "report": {
+    "bytes": 2830,
+    "path": "experiments/lm_core/formalization/su2_readout_rank_adoption_v1/SU2_READOUT_RANK_SOFTWARE_REVIEW_2026-08-16.md",
+    "sha256": "158fffc17850a86dc0298aa139e351a9b75b0ac7761b3f49a0dd5831a154dd45"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "1c48d7181bdf96c97847ba9cfece644f8bd293b849dcdd8ef1d7cfb3ae2c80d6",
+    "role": "software_reviewer",
+    "session_id": "20260816T065855Z-fresh-lm-core-software-referee-5e2b0cff"
+  },
+  "schema_version": 2,
+  "target_sha256": "1c48d7181bdf96c97847ba9cfece644f8bd293b849dcdd8ef1d7cfb3ae2c80d6",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-f4f0008bcaa5fe0f8f328e6cb0191509",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2c6ac17e8fe0ce9547372a432a1df47d84eaf32b28b97e41d7b7d682ea0ab20f"
+}

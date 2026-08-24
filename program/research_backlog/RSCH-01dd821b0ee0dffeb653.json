@@ -1,0 +1,56 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "01dd821b0ee0dffeb653b0c23116929468d9c065b23cc8aa566d96456212d3b6",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009"
+    },
+    {
+      "definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013"
+    },
+    {
+      "definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-01dd821b0ee0dffeb653",
+  "risks": [
+    "A controller that rejects every exploratory move is safe but not a growth mechanism.",
+    "Compensation over an epoch can hide unsafe intermediate states unless safety, energy, and retention invariants hold at every boundary that matters.",
+    "The current accepted Physical Nursery lane requires nondecreasing phase alignment and therefore cannot certify an exploratory substep with falling PAS."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "nursery_architecture",
+  "submitted_at": "2026-08-21T00:02:49.054942Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Define thermal explore, settle, consolidate, commit, restore, and quarantine phases with explicit state boundaries and a frozen transaction ledger; hot exploration begins as an uncommitted branch.",
+    "Prove both a continuously capital-legal compensation lane and an endpoint-recovery lane in which an intermediate PAS dip earns no credit until cold reconsolidation re-establishes capital, protected-memory, energy, and calibration margins.",
+    "Prove that accepted consolidate-to-consolidate traces compose into nondecreasing certified capital, hostile-test the case where rho rises but I times rho falls, and force failed or stale receipts to restore exactly or quarantine without rank or capital credit."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+    "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean"
+  ],
+  "summary": "Extend the legality gate from monotone-PAS microsteps to honest thermal epochs. Hot exploration is an uncommitted branch: it earns growth credit only after continuous compensation or cold endpoint recovery, protected retention, energy and calibration closure, and a lawful commit; otherwise it restores or quarantines.",
+  "title": "Thermal exploration epoch and compensated capital legality",
+  "work_kind": "formal"
+}

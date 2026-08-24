@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T00:33:02.625679Z",
+  "branch": "codex/sequential-source-review-20260820",
+  "commit": "154c233c92d88680eb4a2b18408f6f6af4c6324c",
+  "content_sha256": "0fcd079553b9ce76fbaa47c976d9b4d20a5098c8479919abc0527ddef02a62ca",
+  "id": "20260820T003302Z-LM-CORE-RIG-handoff-0fcd079553b9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision-maker publishes the bounded source-stage Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T003053Z-fresh-lm-core-software-referee-61848958",
+    "status": "complete",
+    "summary": "Independent SequentialAddressedLearning source-custody audit PASS; published exactly one Review with no Lean/CI rerun, theorem qualification, adjudication, or merge.",
+    "validation": [
+      "Review 69dc3f3ef6f46803e0dc62cead2eae1846e16b0d5b496713f97d57e995e07670; object-check PASS; projection decision_pending with no blockers."
+    ]
+  },
+  "schema_version": 1
+}

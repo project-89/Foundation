@@ -1,0 +1,101 @@
+{
+  "causal_inputs": [
+    "51333c594ac888a3520d21f7f2505c249bb57c2e88f006d9cedd6ff51990bca8",
+    "5ca014a3930d30129be3820b22814a4e01ce4f61ad078272ff769430d84cf1af",
+    "a9fa364661bba5ef77abc1e163345c8705784c4512b9e7ddb80c5958161af8fd"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "open-seams-eight-module-umbrella-integration-visibility-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation.lean",
+          "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+          "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+          "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+          "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+          "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+          "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+          "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+          "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean",
+          "Tools/GenViews.lean",
+          "generated/registry.yaml",
+          "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/decision/1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6.json",
+          "program/living_mind/work_objects/lmw2-49942a79bb3ac10f178156665ea11cc8/decision/56301add91fe0f9ffa60e132010e7e681b2a09efa6cc44fb2bb5dca27bf62307.json",
+          "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/decision/0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de.json"
+        ],
+        "write_paths": [
+          "Foundation.lean",
+          "generated/registry.yaml"
+        ]
+      },
+      "statement": "Grant only the exact umbrella integration postimage already sealed by Candidate 51333c594ac888a3520d21f7f2505c249bb57c2e88f006d9cedd6ff51990bca8: Foundation.lean SHA-256 0ac266109b983f72f31c47023153bce5a34efa288112953252bedf4b8b9422f9 / 6,039 bytes contains exactly eight added final Rung-0 imports, in dependency-respecting order, for ReciprocalTwoSlotSuccessorRepresentation, CenteredEPRefinesTwoSlotProtectedUpdate, PowerLawMemoryHorizon, PersistenceQualifiedRichness, FiniteTorusPowerEnvelope, SpatialTemporalMemoryBridge, LangevinEstimatorRefinement, and ThermalEpochCapitalLegality. The eight source files remain byte-identical to their separately qualified seals, Tools/GenViews.lean remains byte-identical, and generated/registry.yaml SHA-256 df4a0d119d783a2ceb70c9a194cbd50e06a70731a63ee50235200bce4b8f3622 / 168,992 bytes contains exactly 420 nodes: all 412 prior declaration blocks are byte-identical and the only eight additions are the imported modules' already-qualified unique Rung-0, proven, sorry-free NodeMeta capstones. This grants only exact Foundation umbrella import integration, retained full-target compatibility evidence, and generated theorem-graph reachability of already-qualified sources. It preserves source Decisions e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6, 9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7, and c9dada08929dacb4e12ce4bfad2eb9faaeafd071cf59200d1ac8822298051b88 and formal Decisions 0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de, 1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6, and 56301add91fe0f9ffa60e132010e7e681b2a09efa6cc44fb2bb5dca27bf62307 without correction or supersession. It grants no new theorem, proof, source custody, scientific, BKT, QLRO, critical-point, task-memory, finite-capacity, NPD-causation, persistence-causes-learning, stochastic-physics, mixing, basin-to-global, Kramers, thermodynamic, device, metrology, empirical, experiment, Physical Nursery, Living Mind, safety, capability, or architecture-rung credit, and it discharges no upstream conditional premise."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "c6852144bbab131d03fe55e9f4eaa694e5bdba230d8ffa1084fd654e46da8737",
+    "role": "decision_maker",
+    "session_id": "20260821T135503Z-fresh-lm-core-evidence-adjudicator-9d1211a0"
+  },
+  "display_id": "LMFORMAL_OPEN_SEAMS_EIGHT_MODULE_UMBRELLA_INTEGRATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T130854Z-codex-retention-sensitivity-v12-author-7d692252",
+      "20260821T132254Z-codex-retention-builder-v1-4-91012e82",
+      "20260821T133933Z-fresh-lm-core-software-referee-2299e142"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "5f7705423f2e45de3f026993badfbe5def6a121f",
+  "integration_tree": "bc3157293184bc77a2f7966ab93e06e71b2e5fa0",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation.lean",
+      "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+      "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+      "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+      "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+      "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+      "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+      "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+      "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean",
+      "Tools/GenViews.lean",
+      "generated/registry.yaml",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/decision/1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6.json",
+      "program/living_mind/work_objects/lmw2-49942a79bb3ac10f178156665ea11cc8/decision/56301add91fe0f9ffa60e132010e7e681b2a09efa6cc44fb2bb5dca27bf62307.json",
+      "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/decision/0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "generated/registry.yaml"
+    ]
+  },
+  "object_sha256": "8eebc46320333dc70b81f4ceca1f545f1318414fa11cdbfdbea9ec4a49ed57e4",
+  "object_type": "decision",
+  "prepublication_commit": "cacce9fedb1ab1c7ea9bfbfc2002c335069fd175",
+  "prepublication_tree": "5340285b7f82e24c43285f68ec9fafba941a51e1",
+  "report": {
+    "bytes": 6014,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d8550ceca9a0bd6e2f976e098199baf1/OPEN_SEAMS_EIGHT_MODULE_UMBRELLA_DECISION_2026-08-21.md",
+    "sha256": "c6852144bbab131d03fe55e9f4eaa694e5bdba230d8ffa1084fd654e46da8737"
+  },
+  "review_sha256s": [
+    "5ca014a3930d30129be3820b22814a4e01ce4f61ad078272ff769430d84cf1af"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d8550ceca9a0bd6e2f976e098199baf1",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a9fa364661bba5ef77abc1e163345c8705784c4512b9e7ddb80c5958161af8fd"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "b1e9df3f3e8c84968e7173a92820880220946b5508a8d560cba1b80e6b909175",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "c4e581a85673b08b89cdc184f8f60527e04bebb36e41590b33050945b451287b",
+      "hypothesis_id": "LMHYP-0003"
+    },
+    {
+      "definition_sha256": "f69ed43afecad30ea0a2f189ed7566e94cc67d4f3342d97ad8ab33cd4e24246c",
+      "hypothesis_id": "LMHYP-0017"
+    },
+    {
+      "definition_sha256": "34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+      "hypothesis_id": "LMHYP-0027"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-b1e9df3f3e8c84968e71",
+  "risks": [
+    "Observed phase order or correlated motion does not identify directed coupling or current.",
+    "The value-current proxy must not be equated with nonreciprocal residual power without a separately tested bridge bound."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "sequential_memory",
+  "submitted_at": "2026-08-20T03:17:41.624934Z",
+  "submitted_by": {
+    "actor": "hardware-bridge-intake",
+    "commit": "8b46993fec925e832cddf303dacf4e641c8bac42",
+    "provider": "human",
+    "tree": "f1396fb7344df709ebb9e957ce5115434f8633e9"
+  },
+  "success_criteria": [
+    "Compare reciprocal, directed, null, and unconstrained alternatives and retain the bridge only if the directed law wins prospectively.",
+    "Identify signed directed couplings and currents from frozen perturbation experiments rather than passive correlation alone.",
+    "Predict held-out rotate, damp, disconnect, and redirect interventions including current direction and downstream effect."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+    "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/coupling_current"
+  ],
+  "summary": "Identify physical directed coupling and current channels through interventions, while preserving the explicit conditional seam between measured value current and harmful residual-power injection.",
+  "title": "Hardware coupling and directed-current identification",
+  "work_kind": "empirical"
+}

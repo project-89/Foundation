@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T16:26:28.788755Z",
+  "branch": "codex/lohe-retraction-correction-review-20260819",
+  "commit": "65bdcf19451bd65274c0142df4df32a2a30df95b",
+  "content_sha256": "92fb7eab62acca17f8d4d8b3833fe47f512c72f9a249f00b41b5af29646f6be2",
+  "id": "20260819T162628Z-LM-CORE-RIG-handoff-92fb7eab62ac",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct adjudicator may decide only this corrected source-custody work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T162320Z-fresh-lm-core-software-referee-469dc057",
+    "status": "complete",
+    "summary": "Independent bounded software review PASS for exact corrected normalized residual retraction source Candidate cf1c85b2c0cac9d524e248654d32023079ada158dfeb0078e6c9a6ecd63120d6; Review 82a9d33ac7cfde68882ae86778ff7d5c3d27b8379ae0db9b86a2deb95b4fa134. No Lean or CI rerun and no theorem or scientific credit.",
+    "validation": [
+      "Exact SHA/bytes, two-path Candidate inventory, receipt exit 0, theorem/metadata/claim boundary invariance audited."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T23:37:03.677361Z",
+  "branch": "codex/protected-innovation-source-review-20260819",
+  "commit": "79849a99c25dd3d28fb3d5ee39fe1bb0e22122c3",
+  "content_sha256": "16efb44e9c4abd0b5117a14b4a7f536788b7c7bff1d8e0556d6c06e5194dc9de",
+  "id": "20260819T233703Z-LM-CORE-RIG-handoff-16efb44e9c4a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision-maker publishes the bounded source-stage Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T233505Z-fresh-lm-core-software-referee-2126d77a",
+    "status": "complete",
+    "summary": "Independent ProtectedInnovation source-custody audit PASS; published exactly one Review with no Lean rerun, theorem qualification, adjudication, or merge.",
+    "validation": [
+      "Review db7e085cc0e9047b71c8a1f466ab83cbf1267ccfbf3d28582ba0f0f5e89ed531; object-check PASS; projection decision_pending with no blockers."
+    ]
+  },
+  "schema_version": 1
+}
