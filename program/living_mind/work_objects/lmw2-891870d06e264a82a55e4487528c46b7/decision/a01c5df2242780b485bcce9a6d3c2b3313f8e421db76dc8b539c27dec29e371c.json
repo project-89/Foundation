@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "20acf0b1dffb7c34d41bcf66f01e3e4e5046a79c05285a766329965b6761a391",
+    "b91ae6d36e3d5da351a044b8faaa5062c16df603fa518efc85c326fbe7ac76e6",
+    "c936e358c672c2adf578039c78d33e5245ca7eba7eef29a7cf52c41f0a4b9bf3"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-891870d06e264a82a55e4487528c46b7",
+          "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-891870d06e264a82a55e4487528c46b7",
+          "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+        ]
+      },
+      "statement": "Grant only the reviewed credit-false static EP V4 engineering envelope 005 and its archived scientific 004 custody-failure scar at rung 0. This grants no execution, science, scientific seed use, retry, private reveal, lease, output, RNG, result, empirical finding, architecture, Nursery, device, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "8b27ae195d2c03bdc50271990c8ed0f6cec77bc05d2c452d31ae2b3176f21708",
+    "role": "decision_maker",
+    "session_id": "20260824T060606Z-fresh-lm-core-evidence-adjudicator-20acf0b1"
+  },
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_005",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260824T052610Z-codex-retention-sensitivity-v12-author-afdb7acf",
+      "20260824T053903Z-codex-retention-builder-v1-4-3527384f",
+      "20260824T055056Z-fresh-lm-core-software-referee-20acf0b1"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "075b0d47703cbe21ee09c114692ef7a51a551970",
+  "integration_tree": "3498d1503c6d967fcb027807117a07a25d808a4f",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-891870d06e264a82a55e4487528c46b7",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-891870d06e264a82a55e4487528c46b7",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+    ]
+  },
+  "object_sha256": "a01c5df2242780b485bcce9a6d3c2b3313f8e421db76dc8b539c27dec29e371c",
+  "object_type": "decision",
+  "prepublication_commit": "113a0ebf54cf1fcadac00a2b055f908c654cf155",
+  "prepublication_tree": "d6cf14347dea56609dfe9ea517f5a45e1d8326d5",
+  "report": {
+    "bytes": 1948,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-891870d06e264a82a55e4487528c46b7/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_005_DECISION_2026-08-23.md",
+    "sha256": "8b27ae195d2c03bdc50271990c8ed0f6cec77bc05d2c452d31ae2b3176f21708"
+  },
+  "review_sha256s": [
+    "c936e358c672c2adf578039c78d33e5245ca7eba7eef29a7cf52c41f0a4b9bf3"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-891870d06e264a82a55e4487528c46b7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b91ae6d36e3d5da351a044b8faaa5062c16df603fa518efc85c326fbe7ac76e6"
+}
