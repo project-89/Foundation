@@ -1,0 +1,13 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0027", "definition_sha256": "34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+  "domain_id": "geometric_compression", "subdomain_id": "causal_geometry",
+  "title": "Value current bounds the harmful nonreciprocal residual-power channel",
+  "statement": "Under an explicit decoder-grounded bridge hypothesis, the measured value-weighted directed current bounds or identifies the harmful nonreciprocal residual-power channel, allowing current-integrity dominance to imply no greater disruptive injection.",
+  "kind": "formal", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Conditional bridge theorem only; equality between the empirical proxy and residual power is not assumed."},
+  "strongest_falsifier": "The proposed bridge premises hold while value current fails to bound the signed harmful residual-power channel.",
+  "synthesis_note": "This is the honest seam between the R24 proxy and Foundation's nonreciprocal power formalism.",
+  "parent_hypothesis_ids": ["LMHYP-0022"], "competing_hypothesis_ids": [],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": [], "architecture_ids": [], "evidence": []}
+}

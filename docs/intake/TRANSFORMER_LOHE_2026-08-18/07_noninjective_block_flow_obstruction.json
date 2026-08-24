@@ -1,0 +1,27 @@
+{
+  "domain_id": "geometric_compression",
+  "hypothesis_ids": [
+    "LMHYP-0028"
+  ],
+  "priority": "P0",
+  "risks": [
+    "Do not infer block-level noninjectivity merely from the presence of normalization when a residual bypass may restore injectivity.",
+    "The obstruction concerns a genuine two-sided flow on the unquotiented ambient space and leaves quotient, hybrid, reset, and discrete representations open."
+  ],
+  "subdomain_id": "transformer_dynamics",
+  "success_criteria": [
+    "Prove that every time slice of the selected genuine two-sided flow is injective.",
+    "Prove the generic obstruction for a non-injective block and for a block factoring through a non-injective map.",
+    "State explicitly that a bypass can invalidate the factor-through premise and that no trained-transformer identification is claimed."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/BridgeLohe.lean",
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean"
+  ],
+  "summary": "Formalize the corrected negative theorem: block-level noninjectivity, or an explicit factorization through a non-injective normalization without a restoring bypass, obstructs equality with an ambient two-sided flow time slice.",
+  "title": "Non-injective block obstructs an ambient flow time slice",
+  "work_kind": "formal"
+}

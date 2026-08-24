@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-22T12:31:23.714722Z",
+  "branch": "codex/decision-ep-v4-envelope-identity-successor-20260822",
+  "commit": "ea27f745f163f8edf70e926ac9747b3dead220cc",
+  "content_sha256": "5aeb4e56a0c8ecd572261ffcd4e45f0de9ac069e03aabb7289c3adc1cf227821",
+  "id": "20260822T123123Z-LM-CORE-RIG-handoff-5aeb4e56a0c8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260822T122646Z-fresh-lm-core-evidence-adjudicator-444d70f4",
+    "status": "complete",
+    "summary": "Published complete Decision 67f12dc8d065ecb11a6bf3cdad687db52b4d5b55c28eb78bafc362af6f36468f granting custody only for the focused receipt root and EP V4 engineering envelope identity successor.",
+    "validation": [
+      "WorkSpec, Candidate, Review, and Decision object checks PASS; projection complete and blocker-free with no next action or run receipt; Decision maker did not rerun sealed 36+18 evidence; identity successor remains credit-false, non-executing, and bounded to at most one later governed V4 scientific WorkSpec."
+    ]
+  },
+  "schema_version": 1
+}

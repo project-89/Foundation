@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T21:07:18.010444Z",
+  "branch": "codex/run-90418bb2-20260820t210100z-a9496b90",
+  "commit": "3c28ad096de0076fbfdfc67238202d8515cc0650",
+  "content_sha256": "eb342b9d123f49ca2e41ffa7e1e3318fa9594584eeefdabe3dcfdab115f84bac",
+  "id": "20260820T210718Z-LM-CORE-RIG-handoff-eb342b9d123f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T210218Z-codex-retention-builder-v1-4-09cc9b01",
+    "status": "failed",
+    "summary": "researchctl run 20260820T210100Z-90418bb2-integrate-calibrated-dev-a9496b90: failed",
+    "validation": [
+      "command=INTEGRATE_CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

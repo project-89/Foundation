@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-19T20:29:09.316925Z",
+  "branch": "codex/run-2f755dfa-20260819t202838z-0b1e6da5",
+  "commit": "a413dff48ceaf0483ff290b261fa0efa30e303da",
+  "content_sha256": "4326df0a52b2fa289ca9a068486207153c570f8417ec91d3c5d3670e4cdbfbe3",
+  "id": "20260819T202909Z-LM-CORE-RIG-handoff-4326df0a52b2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260819T202855Z-codex-retention-builder-v1-4-3e6e2924",
+    "status": "complete",
+    "summary": "researchctl run 20260819T202838Z-2f755dfa-stage-lmformal-online-ad-0b1e6da5: passed",
+    "validation": [
+      "command=STAGE_LMFORMAL_ONLINE_ADDRESSED_LEARNING_SOURCE"
+    ]
+  },
+  "schema_version": 1
+}

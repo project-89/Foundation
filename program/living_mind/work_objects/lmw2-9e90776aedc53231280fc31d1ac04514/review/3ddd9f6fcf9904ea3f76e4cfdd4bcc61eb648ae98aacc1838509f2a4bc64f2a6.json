@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OBJECT_OR_EXTRA_PATH_SUBSTITUTION",
+      "description": "Bind exact dependency, authority-bound source, WorkSpec and Candidate self-digests, clean-parent topology, and sole in-scope receipt identity.",
+      "evidence_sha256": "7b6ae0a0b380ba5b2722e67e5ba48dffe192e02872be38860a221b820f44799f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ENVIRONMENT_RECEIPT_OR_LOG_SUBSTITUTION",
+      "description": "Bind exact registered Lake argv and environment to the focused/external receipts, preserved streams, matching Candidate seal, and clean handoff.",
+      "evidence_sha256": "7b6ae0a0b380ba5b2722e67e5ba48dffe192e02872be38860a221b820f44799f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FOCUSED_BUILD_OR_WARNING_INFLATION",
+      "description": "Credit exactly the named module build while preserving all replayed dependency and linter warnings and denying full-project or warning-clean credit.",
+      "evidence_sha256": "7b6ae0a0b380ba5b2722e67e5ba48dffe192e02872be38860a221b820f44799f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FORMAL_TO_SCIENTIFIC_OR_CAPABILITY_CREDIT",
+      "description": "Enforce the finite mixed-partial/global-C2-Euclidean-gradient rung-0 ceiling and deny broader potential, stability, empirical, physical, integration, or capability claims.",
+      "evidence_sha256": "7b6ae0a0b380ba5b2722e67e5ba48dffe192e02872be38860a221b820f44799f",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_0022_R2",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260817T212222Z-codex-retention-builder-v1-4-db57f7ce"
+  },
+  "object_sha256": "3ddd9f6fcf9904ea3f76e4cfdd4bcc61eb648ae98aacc1838509f2a4bc64f2a6",
+  "object_type": "review",
+  "prepublication_commit": "7b66b64a30b39ff382a2f85a663a3de57c619235",
+  "prepublication_tree": "528e88eb7b931d7aebb01e45e873dac5edeb8eed",
+  "punches": [],
+  "report": {
+    "bytes": 3884,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e90776aedc53231280fc31d1ac04514/LMFORMAL_0022_R2_SOFTWARE_REVIEW_2026-08-23.md",
+    "sha256": "7b6ae0a0b380ba5b2722e67e5ba48dffe192e02872be38860a221b820f44799f"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7b6ae0a0b380ba5b2722e67e5ba48dffe192e02872be38860a221b820f44799f",
+    "role": "software_reviewer",
+    "session_id": "20260824T022344Z-fresh-lm-core-software-referee-31e55b43"
+  },
+  "schema_version": 2,
+  "target_sha256": "3cd0a158b9d2f90f66bb937994c53decd42428d0578c71f408483fbf477f356d",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9e90776aedc53231280fc31d1ac04514",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c8f0ce1b1cd9fcdd80d6ee31df110c01b5badc0ede2bda8db7af4abe2b486b6f"
+}

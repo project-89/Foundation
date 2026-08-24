@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "9680c0deb51e53d9cafce7a88cd142f7acd5e4511b30fbf425835fb4bfec2fb8",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009"
+    },
+    {
+      "definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-9680c0deb51e53d9cafc",
+  "risks": [
+    "Orthogonality in commanded coordinates does not guarantee orthogonality after hardware distortion.",
+    "Preserving selected probes is not universal no-forgetting and may hide damage in unmeasured modes."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "continual_learning",
+  "submitted_at": "2026-08-20T03:17:41.741279Z",
+  "submitted_by": {
+    "actor": "hardware-bridge-intake",
+    "commit": "8b46993fec925e832cddf303dacf4e641c8bac42",
+    "provider": "human",
+    "tree": "f1396fb7344df709ebb9e957ce5115434f8633e9"
+  },
+  "success_criteria": [
+    "Freeze protected cues, readouts, tolerances, and a novel-cue update before measurement.",
+    "Measure leakage into an expanded sentinel bank and report failures without redefining the protected set post hoc.",
+    "Show the new cue changes its target readout while every preregistered protected readout remains within its uncertainty-adjusted tolerance."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/protected_learning"
+  ],
+  "summary": "Test the measurement premises needed to apply protected-innovation and addressed-interference theorems to hardware, without promoting finite probe preservation into universal no-forgetting.",
+  "title": "Hardware protected-update and no-forgetting test",
+  "work_kind": "empirical"
+}

@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T20:47:45.611628Z",
+  "branch": "codex/decision-0dd90b59-20260820-formal",
+  "commit": "f5624cd63bac4ecb5606e7c505dcdc3d08930f7e",
+  "content_sha256": "c4068af9c6ce7420c7015750608c4cda0ada760d5ab648d029ce85154563d375",
+  "id": "20260820T204745Z-LM-CORE-RIG-handoff-c4068af9c6ce",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T204312Z-fresh-lm-core-evidence-adjudicator-4d674299",
+    "status": "complete",
+    "summary": "Formal Decision 331cba69a38ddf4800e95f3a7a69a7eadd8ac8f3f5712e64ceb5a4447686fdf6 published; exact CalibratedDeviceLearningBridge bytes receive focused conditional Rung-0 qualification only; no rerun, CI, device, empirical, umbrella, registry, or capability credit.",
+    "validation": [
+      "Decision=331cba69a38ddf4800e95f3a7a69a7eadd8ac8f3f5712e64ceb5a4447686fdf6",
+      "external_receipt=b9d21bfb7bfe72adf72deb4a04a39153e28b4fce16c64c8adbf6b78d1117be2a",
+      "lm-work-object-check=PASS",
+      "lm-work-show.stage=complete"
+    ]
+  },
+  "schema_version": 1
+}

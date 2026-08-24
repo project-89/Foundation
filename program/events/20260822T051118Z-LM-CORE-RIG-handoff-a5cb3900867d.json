@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-22T05:11:18.177894Z",
+  "branch": "codex/register-741212d1-22bfc022",
+  "commit": "5e66e0a4fec44309599bd3237a5f77a33c56f897",
+  "content_sha256": "a5cb3900867daa5df6bf628d4e5598281adf3f62050ec8a441d8946cec7ba5bd",
+  "id": "20260822T051118Z-LM-CORE-RIG-handoff-a5cb3900867d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-6d68da8b83c18db0d7a28407741212d1"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260822T051028Z-codex-retention-sensitivity-v12-author-fc10ff68",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMEXP_PUBLISHER_AUTHORITY_ACTIVATION_003 (lmw2-6d68da8b83c18db0d7a28407741212d1).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

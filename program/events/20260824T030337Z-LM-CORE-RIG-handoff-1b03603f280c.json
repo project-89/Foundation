@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-24T03:03:37.521738Z",
+  "branch": "codex/decision-lmformal-0022-r2-recovery-20260823",
+  "commit": "d25df4862846f3ca517dd92d0489eaeb84229425",
+  "content_sha256": "1b03603f280c80722f390bb1d33f0ff88b47704be09afd025f95da2292991a95",
+  "id": "20260824T030337Z-LM-CORE-RIG-handoff-1b03603f280c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260824T025857Z-fresh-lm-core-evidence-adjudicator-04207c2c",
+    "status": "complete",
+    "summary": "Completed LMFORMAL-0022 R2 recovery adjudication at the exact rung-0 formal claim ceiling.",
+    "validation": [
+      "Decision e9982399fafded28341050c6db0ff7644f73f4fc7b973b55f7a074218f6d7b25 object-check PASS; projection stage complete; no blockers."
+    ]
+  },
+  "schema_version": 1
+}

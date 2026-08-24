@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T03:56:54.343332Z",
+  "branch": "codex/run-234ac5af-20260820t035520z-69f210e3",
+  "commit": "8cf71c285e4376a82b0fcdddc3291a95355d9a2b",
+  "content_sha256": "558b4573142b2bd1cd25e9904dcdec82e492f78643f8a9064f4dfa2bf9bc8f1a",
+  "id": "20260820T035654Z-LM-CORE-RIG-handoff-558b4573142b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T035540Z-codex-retention-builder-v1-4-97bd41ce",
+    "status": "complete",
+    "summary": "researchctl run 20260820T035520Z-234ac5af-check-skyrmion-native-su-69f210e3: passed",
+    "validation": [
+      "command=CHECK_SKYRMION_NATIVE_SUBSTRATE_V2"
+    ]
+  },
+  "schema_version": 1
+}

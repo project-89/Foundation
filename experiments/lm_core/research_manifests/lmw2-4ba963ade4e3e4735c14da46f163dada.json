@@ -1,0 +1,85 @@
+{
+  "claim": {
+    "claim_id": "nursery-frontier-formal-bundle-v1",
+    "max_rung": 0,
+    "statement": "At exact ProtectedInnovationUpdate SHA-256 2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b (7,862 bytes), exact SequentialAddressedLearning SHA-256 558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71 (13,478 bytes), and the pinned Lean toolchain, both Rung-0 modules elaborate together using the formal runner's verified copy-on-write cache. The qualified surface remains finite deterministic linear algebra over supplied cues, targets, schedules, gains, and orthogonality: protected readout preservation and explicit zero-innovation controls; orthogonal-update commutation and a noncommuting same-cue control; finite scheduled target recovery; and exact protected correction only under nonzero innovation. Failed cache-orchestration Candidate 77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e and receipt f9e49076d7e33b8d914f902e7e5440ecc65cb74fb3d4ce4dae9702e618829bab remain credit=false and provide no Lean evidence. This grants no Foundation import or registry visibility, cue discovery, empirical continual learning, noisy or changing-data convergence, bounded inverse-energy gain, nonlinear representation learning, replay, consolidation, runtime refinement, Nursery capability, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean':('2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b',7862),'Foundation/Rung0_Substrate/SequentialAddressedLearning.lean':('558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71',13478),'program/living_mind/work_objects/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/candidate/77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e.json':('4e37117d54c44101b84e04bc670a283f3d0582f60ae21cf56a54b16eb789d52c',2896),'experiments/lm_core/reconciliation/v2_receipts/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/CHECK_PROTECTED_INNOVATION_EXACT.operational.json':('621c93e05abb749b02a7f165ab02bb011647f4be55c7dd462a6eaf3818313aac',2419)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.ProtectedInnovationUpdate','Foundation.Rung0_Substrate.SequentialAddressedLearning'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True);print('NURSERY_FRONTIER_FORMAL_BUNDLE_OK: exact dual-source hashes; verified runner COW cache; both focused targets built; failed predecessor remains credit=false')"
+    ],
+    "command_id": "CHECK_NURSERY_FRONTIER_BUNDLE_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "e3790c1e7d5d2e14cdcdbd1f97586dfb42d590eb7177dfcbb5bbaba102600d26",
+      "work_id": "lmw2-a39ab2e38a0fc51b5140f580f4d4fd79",
+      "work_spec_sha256": "e9c4e3fcdfa33d96a45a98a417c26cb5ae76cddf3ae986b55ddb924e26328fd4"
+    },
+    {
+      "decision_sha256": "09e57f178da50a449a54ccff5d650b7bffae35ccbd7276c4b6983f19c08b8efd",
+      "work_id": "lmw2-0922f379ab5aa7a5473e41413c91d1fe",
+      "work_spec_sha256": "001b3b5eaa8f853f926eee990d1a165e7ed2a12b70d2bac0505d58abf1d35d86"
+    },
+    {
+      "decision_sha256": "6c8d93d13443a146f217c71458046f0937a4ca35e1772410da4102f3bb44d4a0",
+      "work_id": "lmw2-52ceea446cd363366ad4be9de7c1b047",
+      "work_spec_sha256": "28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_FRONTIER_BUNDLE_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "verify",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "verify",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_FRONTIER_FORMAL_BUNDLE_2ECBFA18_558C1027",
+  "question": "Do the exact final ProtectedInnovationUpdate and SequentialAddressedLearning sources elaborate together under the pinned Lean toolchain and verified copy-on-write cache, without widening their deterministic finite linear-algebra claims?",
+  "question_key": "FORMAL:NURSERY:PROTECTED_INNOVATION:SEQUENTIAL_ADDRESSED_LEARNING:BUNDLE:V1",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/AddressedBank.lean",
+    "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/CHECK_PROTECTED_INNOVATION_EXACT.operational.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4/candidate/77d5e673ae20b9ec1768842a972402e252bbccbe055621a62132b270229f8a2e.json",
+    "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/decision/09e57f178da50a449a54ccff5d650b7bffae35ccbd7276c4b6983f19c08b8efd.json",
+    "program/living_mind/work_objects/lmw2-0922f379ab5aa7a5473e41413c91d1fe/work_spec/001b3b5eaa8f853f926eee990d1a165e7ed2a12b70d2bac0505d58abf1d35d86.json",
+    "program/living_mind/work_objects/lmw2-52ceea446cd363366ad4be9de7c1b047/decision/6c8d93d13443a146f217c71458046f0937a4ca35e1772410da4102f3bb44d4a0.json",
+    "program/living_mind/work_objects/lmw2-52ceea446cd363366ad4be9de7c1b047/work_spec/28cf0f5389f9456421363c076760265ed9ce8de8e082324bb360ffb3a1ebe626.json",
+    "program/living_mind/work_objects/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/decision/e3790c1e7d5d2e14cdcdbd1f97586dfb42d590eb7177dfcbb5bbaba102600d26.json",
+    "program/living_mind/work_objects/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/work_spec/e9c4e3fcdfa33d96a45a98a417c26cb5ae76cddf3ae986b55ddb924e26328fd4.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-nursery-frontier-bundle",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_nursery_frontier_bundle_001"
+  ]
+}

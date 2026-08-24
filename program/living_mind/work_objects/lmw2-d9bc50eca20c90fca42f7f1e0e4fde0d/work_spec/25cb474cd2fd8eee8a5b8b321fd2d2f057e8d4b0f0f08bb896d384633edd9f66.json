@@ -1,0 +1,118 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "d9bc50eca20c90fca42f7f1e0e4fde0d7f06684e69dcf55200c6f09da13f342c",
+    "role": "author",
+    "session_id": "20260819T153833Z-codex-retention-sensitivity-v12-author-aeed8c6d"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmformal-value-current-residual-grounded-relaxation-v1",
+      "max_rung": 0,
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the LMHYP-0027 module elaborates explicit asymmetric model-specific bridge predicates and proves that those premises plus CurrentIntegrityDominates imply nonreciprocalResidualPower(path) <= nonreciprocalResidualPower(native) and foldGroundedGap(native) <= foldGroundedGap(path). This grants no empirical proxy equality, bridge-premise discharge, unsigned damage bound, full-graph Fiedler substitution, transformer/Lohe identification, stability, convergence, capability, or scientific promotion."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-value-current-residual-bridge",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "6e05d576609e3f5944afc8bafe532546e2f05ac57d18209ea1ab8d6f6ee85262",
+      "work_id": "lmw2-97927ed69fcebb87294620f27e2f7166",
+      "work_spec_sha256": "904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350"
+    }
+  ],
+  "display_id": "LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "lake",
+        "--no-cache",
+        "build",
+        "Foundation.Rung0_Substrate.ValueCurrentResidualPowerBridge"
+      ],
+      "command_id": "BUILD_LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "25cb474cd2fd8eee8a5b8b321fd2d2f057e8d4b0f0f08bb896d384633edd9f66",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "d49f60aefe0cc4f264ab6feecccce71ab8095e3a",
+  "prepublication_tree": "601b1f8e950270e9303cb18f7279997f6957d7af",
+  "question": {
+    "protocol_evidence_id": "LMHYP-0027:34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+    "question_key": "FORMAL:VALUE_CURRENT:RESIDUAL_POWER_GROUNDED_RELAXATION:V1",
+    "statement": "At the registered authority tree, does the exact LMHYP-0027 module build under the pinned Lean toolchain and prove only that CurrentIntegrityDominates plus explicit one-sided model-specific bounds on nonreciprocalResidualPower imply no greater signed disruptive injection and no weaker decoder-grounded relaxation?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+      "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+      "ci/lean_cache.py",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d",
+      "experiments/lm_core/research_manifests/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-97927ed69fcebb87294620f27e2f7166/decision/6e05d576609e3f5944afc8bafe532546e2f05ac57d18209ea1ab8d6f6ee85262.json",
+      "program/living_mind/work_objects/lmw2-97927ed69fcebb87294620f27e2f7166/work_spec/904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-3c0bf946b459b584012d.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_value_current_residual_bridge_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d"
+    ]
+  },
+  "work_id": "lmw2-d9bc50eca20c90fca42f7f1e0e4fde0d"
+}

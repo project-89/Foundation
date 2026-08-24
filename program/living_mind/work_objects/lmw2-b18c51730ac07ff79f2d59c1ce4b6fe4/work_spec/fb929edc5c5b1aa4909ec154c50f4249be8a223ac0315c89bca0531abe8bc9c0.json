@@ -1,0 +1,102 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "b18c51730ac07ff79f2d59c1ce4b6fe417db11fffcc0676d2ac939c04dccc508",
+    "role": "author",
+    "session_id": "20260820T074004Z-codex-retention-sensitivity-v12-author-ec92c6c9"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "universal-coherence-growth-source-path-scope-only",
+      "max_rung": 0,
+      "statement": "The LM-CORE-RIG packet write scope adds exactly Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean and Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean. This precursor grants no source, theorem, build, physical-applicability, universal-law, thermodynamic, empirical, Living Mind capability, integration, or architecture-rung credit. Any later source must keep energy-to-alignment, structural-richness/NPD evolution, learning-to-physical-capital, and device-refinement bridges explicit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "packet-scope-universal-coherence-growth",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_UNIVERSAL_COHERENCE_GROWTH_SCOPE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert len(raw)==7463 and hashlib.sha256(raw).hexdigest()=='2df43e1b5d2b23b086a922b25193dcd5a6aceb22a59fe1bc3fcd0e0d4ed68251';d=json.loads(raw);add=['Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean','Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean'];assert all(x not in d['write_scope'] for x in add);d['write_scope'].extend(add);out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();t=p.with_name(p.name+'.universal-coherence-scope.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert z['write_scope'][-2:]==add and all(z['write_scope'].count(x)==1 for x in add);print('UNIVERSAL_COHERENCE_SCOPE_OK: exactly two source paths; scope only; no scientific or formal credit')"
+      ],
+      "command_id": "AMEND_UNIVERSAL_COHERENCE_GROWTH_SOURCE_SCOPE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "fb929edc5c5b1aa4909ec154c50f4249be8a223ac0315c89bca0531abe8bc9c0",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "b7331f7d891eae97d222acadf4f98634e4e0fe96",
+  "prepublication_tree": "416fc33572fffce064d12878178bebddb4128097",
+  "question": {
+    "protocol_evidence_id": "UNIVERSAL_COHERENCE_GROWTH_SCOPE_V1",
+    "question_key": "CONTROL:LM_CORE_RIG:UNIVERSAL_COHERENCE_GROWTH_SOURCE_SCOPE:V1",
+    "statement": "Can LM-CORE-RIG add exactly the two source paths for the substrate-agnostic coherence-production law and its certified Nursery specialization without granting theorem, physical-universality, empirical, capability, or architecture-rung credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0019.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4",
+      "experiments/lm_core/research_manifests/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "work_id": "lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4"
+}

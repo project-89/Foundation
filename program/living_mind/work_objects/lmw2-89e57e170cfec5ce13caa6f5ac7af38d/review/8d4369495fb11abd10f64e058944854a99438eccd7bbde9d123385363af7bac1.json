@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PACKET_PREIMAGE_SUBSTITUTION",
+      "description": "Bind the exact 8137-byte parent packet seal and canonical stable-JSON preimage.",
+      "evidence_sha256": "11f21e9a87dfcd57926d21015321b97033c87c0aa8a36a4ef428f80b0212e919",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NON_SCOPE_FIELD_MUTATION",
+      "description": "Require semantic identity of every packet field other than write_scope.",
+      "evidence_sha256": "11f21e9a87dfcd57926d21015321b97033c87c0aa8a36a4ef428f80b0212e919",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXISTING_SCOPE_REWRITE_OR_REORDER",
+      "description": "Require exact order-preserving prefix equality for all 71 existing write-scope paths.",
+      "evidence_sha256": "11f21e9a87dfcd57926d21015321b97033c87c0aa8a36a4ef428f80b0212e919",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DUPLICATE_OR_MULTI_PATH_APPEND",
+      "description": "Require an exact 71-to-72 transition with the absent CalibratedDeviceLearningBridge path appended once at the end.",
+      "evidence_sha256": "11f21e9a87dfcd57926d21015321b97033c87c0aa8a36a4ef428f80b0212e919",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_DELTA_ESCAPE",
+      "description": "Bind sole-parent ancestry and the exact packet-plus-receipt Candidate inventory.",
+      "evidence_sha256": "11f21e9a87dfcd57926d21015321b97033c87c0aa8a36a4ef428f80b0212e919",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_PERMISSION_TO_SOURCE_OR_SCIENTIFIC_CREDIT",
+      "description": "Enforce the scope-only ceiling and deny source, theorem, Lean, device, physical, empirical, capability, integration, safety, and architecture credit.",
+      "evidence_sha256": "11f21e9a87dfcd57926d21015321b97033c87c0aa8a36a4ef428f80b0212e919",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T191951Z-codex-retention-builder-v1-4-8d29fab9"
+  },
+  "object_sha256": "8d4369495fb11abd10f64e058944854a99438eccd7bbde9d123385363af7bac1",
+  "object_type": "review",
+  "prepublication_commit": "391a466682f07062ed497810e3f1f65f08aac576",
+  "prepublication_tree": "ae7367e22da2987b4812d1219fdbd3b6d747b9f1",
+  "punches": [],
+  "report": {
+    "bytes": 5497,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-89e57e170cfec5ce13caa6f5ac7af38d/CALIBRATED_DEVICE_LEARNING_BRIDGE_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "11f21e9a87dfcd57926d21015321b97033c87c0aa8a36a4ef428f80b0212e919"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "11f21e9a87dfcd57926d21015321b97033c87c0aa8a36a4ef428f80b0212e919",
+    "role": "software_reviewer",
+    "session_id": "20260820T192145Z-fresh-lm-core-software-referee-4d90918f"
+  },
+  "schema_version": 2,
+  "target_sha256": "cddc3434973e53ac3ed2d42b00bb5d1055280a3c378da4d570a92f7af243b863",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-89e57e170cfec5ce13caa6f5ac7af38d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66"
+}

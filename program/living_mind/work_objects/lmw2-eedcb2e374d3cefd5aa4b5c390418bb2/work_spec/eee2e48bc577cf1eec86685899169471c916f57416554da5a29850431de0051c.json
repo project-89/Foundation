@@ -1,0 +1,121 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "eedcb2e374d3cefd5aa4b5c390418bb284a6b0fb78e58f98a3d28fa9ede252da",
+    "role": "author",
+    "session_id": "20260820T205440Z-codex-retention-sensitivity-v12-author-7e9800ce"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "calibrated-device-learning-bridge-umbrella-integration-visibility-only",
+      "max_rung": 0,
+      "statement": "After focused formal qualification WorkSpec 2ed817c5daff88a38d6d8877620bff91bec22cbaf8b88845d6c757c1228fd38b and Decision 331cba69a38ddf4800e95f3a7a69a7eadd8ac8f3f5712e64ceb5a4447686fdf6, introduce exactly one final-Rung-0 import Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge immediately after PhysicalNurseryGrowthRefinement and before Rung-1, without altering the qualified source SHA-256 d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8 / 22,901 bytes. Under the pinned Lean toolchain and verified formalization-runner copy-on-write cache, the full Foundation target builds and GenViews changes the theorem registry from exactly 411 to exactly 412 nodes by adding exactly one unique Rung-0, proven, sorry-free declaration, Foundation.Rung0.PhysicalNurseryDeviceBridge.calibratedDeviceBridge_closesCanonicalLeaves. This grants umbrella integration, full-build compatibility, and generated theorem-graph visibility of the already conditionally qualified receipt compiler only. It grants no new theorem or source qualification; no truth or automatic construction of calibration, actuation, observation, energy, capital, or restoration receipts; no device, skyrmion, material, decoder-identifiability, metrology, empirical, thermodynamic, Landauer, safety, universal-physics, continual-learning, Living Mind, Nursery-capability, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-calibrated-device-learning-bridge-umbrella-integration",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "331cba69a38ddf4800e95f3a7a69a7eadd8ac8f3f5712e64ceb5a4447686fdf6",
+      "work_id": "lmw2-068c6a0f3075562881b131610dd90b59",
+      "work_spec_sha256": "2ed817c5daff88a38d6d8877620bff91bec22cbaf8b88845d6c757c1228fd38b"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_BRIDGE_UMBRELLA_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess\nP=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();G=lambda *a:subprocess.check_output(a,text=True).strip()\nF=P('Foundation.lean');R=P('generated/registry.yaml');S=P('Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean')\nassert not G('git','status','--porcelain') and (len(F.read_bytes()),H(F))==(5461,'90a11913c9a5ac5b9e3fd4165bf0afe8584ddecfaca63ead3e45f35681692a11') and (len(R.read_bytes()),H(R))==(165132,'e52e6b7c797cc100b9e004b419092ffce62db01b3f9e99e5999dca6abfa563eb') and (len(S.read_bytes()),H(S))==(22901,'d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8')\nb=F.read_bytes();old=b'import Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement\\nimport Foundation.Rung1_EM_2D.Critical\\n';new=b'import Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement\\nimport Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge\\nimport Foundation.Rung1_EM_2D.Critical\\n';assert b.count(old)==1 and b'CalibratedDeviceLearningBridge\\n' not in b;o=b.replace(old,new);assert (len(o),hashlib.sha256(o).hexdigest())==(5526,'8afdd08d3c8d68daf176659922a0e16d593cc571bde797e3612eba0cda870e03')\nt=P('Foundation.lean.calibrated-bridge.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(o);f.flush();os.fsync(f.fileno());f.close();os.replace(t,F)\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink() and G('git','-C',str(M),'rev-parse','HEAD')=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake';subprocess.run([L,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([L,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E)\nassert (len(F.read_bytes()),H(F))==(5526,'8afdd08d3c8d68daf176659922a0e16d593cc571bde797e3612eba0cda870e03') and (len(R.read_bytes()),H(R))==(165612,'8dc745ba4543c997cd3bcc0997edf9cdf222b96d975ff2d7de611920f8bc2d25') and (len(S.read_bytes()),H(S))==(22901,'d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8')\ns=R.read_text();assert s.count('node_count: 412\\n')==1;d='Foundation.Rung0.PhysicalNurseryDeviceBridge.calibratedDeviceBridge_closesCanonicalLeaves';q='  - decl: '+d+'\\n';assert s.count(q)==1;i=s.index(q);j=s.find('  - decl:',i+len(q));z=s[i:j if j>=0 else len(s)];assert all(z.count(x)==1 for x in ['    rung: 0\\n','    kind: proven\\n','    sorry: false\\n'])\nu=G('git','status','--porcelain=v1','--untracked-files=all').splitlines();assert {x[3:] for x in u}=={'Foundation.lean','generated/registry.yaml'}\nprint('CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_OK: one final Rung-0 import; source unchanged; full Foundation build; GenViews 411->412; one bounded Rung-0 proven sorry-free node')"
+      ],
+      "command_id": "INTEGRATE_CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "eee2e48bc577cf1eec86685899169471c916f57416554da5a29850431de0051c",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "eb28ebfc39a5e40a4fc290d77d80e2c3ee9cec52",
+  "prepublication_tree": "4cd3ea3be36bf421a23ebb145b6b597b08b718ea",
+  "question": {
+    "protocol_evidence_id": "CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_411_TO_412_D32FB7A4",
+    "question_key": "INTEGRATION:CALIBRATED_DEVICE_LEARNING_BRIDGE:FOUNDATION_REGISTRY:V1",
+    "statement": "Can the exact formally qualified calibrated device bridge be imported once at the final Rung-0 umbrella slot, with one full Foundation build and an exact registry-only 411-to-412 increase consisting solely of its bounded conditional NodeMeta declaration?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+      "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+      "Tools/GenViews.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0007.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-eedcb2e374d3cefd5aa4b5c390418bb2",
+      "experiments/lm_core/research_manifests/lmw2-eedcb2e374d3cefd5aa4b5c390418bb2.json",
+      "generated/registry.yaml",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-068c6a0f3075562881b131610dd90b59/decision/331cba69a38ddf4800e95f3a7a69a7eadd8ac8f3f5712e64ceb5a4447686fdf6.json",
+      "program/living_mind/work_objects/lmw2-068c6a0f3075562881b131610dd90b59/work_spec/2ed817c5daff88a38d6d8877620bff91bec22cbaf8b88845d6c757c1228fd38b.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-eedcb2e374d3cefd5aa4b5c390418bb2",
+      "generated/registry.yaml"
+    ]
+  },
+  "work_id": "lmw2-eedcb2e374d3cefd5aa4b5c390418bb2"
+}

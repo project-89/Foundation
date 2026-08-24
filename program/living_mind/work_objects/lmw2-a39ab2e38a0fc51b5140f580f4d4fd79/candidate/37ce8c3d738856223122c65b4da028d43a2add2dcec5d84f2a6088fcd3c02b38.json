@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "9ca4798fbccbc9e6ff16376e0abb659e546e7354",
+  "candidate_tree": "d2836460f7052905e7bbf42c19e65f95111d2308",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/AMEND_PROTECTED_INNOVATION_NODEMETA_EXACT.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "8e8f59caff2b40eb41cc714d0724e46e98ff6ca5",
+    "candidate_parent_tree": "5830148d83d753d61c6c943d1c386fe32f20d9ef",
+    "is_clean": true,
+    "main_commit": "8e8f59caff2b40eb41cc714d0724e46e98ff6ca5",
+    "main_tree": "5830148d83d753d61c6c943d1c386fe32f20d9ef",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 7862,
+      "change": "modified",
+      "git_blob": "97e13bd47e644187261dacf87c36531babdb8de0",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "sha256": "2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b"
+    },
+    {
+      "bytes": 5382,
+      "change": "added",
+      "git_blob": "270bdc1a8e50e123f4b2273f7ec67b1da2a975d4",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/AMEND_PROTECTED_INNOVATION_NODEMETA_EXACT.operational.json",
+      "sha256": "fe2d3f3b39482ff4d614d13fbc74262bb187d9cc935bf1c4c35aa1ebc7c0d760"
+    }
+  ],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_NODEMETA_AMENDMENT_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "419240901cff942a0cd6037eeeb8ee4ac87434ab6d16b26d7433a43adadc37c7",
+      "command_id": "AMEND_PROTECTED_INNOVATION_NODEMETA_EXACT",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 5382,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a39ab2e38a0fc51b5140f580f4d4fd79/AMEND_PROTECTED_INNOVATION_NODEMETA_EXACT.operational.json",
+      "receipt_sha256": "fe2d3f3b39482ff4d614d13fbc74262bb187d9cc935bf1c4c35aa1ebc7c0d760",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "37ce8c3d738856223122c65b4da028d43a2add2dcec5d84f2a6088fcd3c02b38",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "e9c4e3fcdfa33d96a45a98a417c26cb5ae76cddf3ae986b55ddb924e26328fd4"
+  ],
+  "prepublication_commit": "9ca4798fbccbc9e6ff16376e0abb659e546e7354",
+  "prepublication_tree": "d2836460f7052905e7bbf42c19e65f95111d2308",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e25fbc1d11e5643e2345be66854eb64b218c0dc8ca3f9c94de33647b3f9aa174",
+    "role": "producer",
+    "session_id": "20260820T003319Z-codex-retention-builder-v1-4-5ef250bb"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-a39ab2e38a0fc51b5140f580f4d4fd79",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e9c4e3fcdfa33d96a45a98a417c26cb5ae76cddf3ae986b55ddb924e26328fd4"
+}

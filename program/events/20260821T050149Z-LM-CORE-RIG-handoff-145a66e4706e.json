@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-21T05:01:49.802259Z",
+  "branch": "codex/register-7573552e-ebeb8681",
+  "commit": "f0889b2523fac6cb5d374ecbfbe5d98c0d80956a",
+  "content_sha256": "145a66e4706efca6cabc0e7c3388aa21372922df687e20be1407739b483a5c70",
+  "id": "20260821T050149Z-LM-CORE-RIG-handoff-145a66e4706e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-617020f92a2c612eb76655207573552e"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260821T050115Z-codex-retention-sensitivity-v12-author-87c413a3",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_TWO_SLOT_EP_SOURCE_PREREG_BUNDLE_001 (lmw2-617020f92a2c612eb76655207573552e).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

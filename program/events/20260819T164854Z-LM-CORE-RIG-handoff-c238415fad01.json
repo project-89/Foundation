@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T16:48:54.305860Z",
+  "branch": "codex/lohe-retraction-defect-decision-20260819",
+  "commit": "912f697cebe79489a90a39e7829d5ca558316093",
+  "content_sha256": "c238415fad016edd64ab8137f061c561321dd6a3a2a6f101c9a467be491e131b",
+  "id": "20260819T164854Z-LM-CORE-RIG-handoff-c238415fad01",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Merge the completed causal branch into a clean current main under ancestry guard, then run only deterministic generated-view refresh if required."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T164659Z-fresh-lm-core-evidence-adjudicator-36d8ddf5",
+    "status": "complete",
+    "summary": "Completed LMFORMAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE_V1 at exact source-custody ceiling. Decision d3f0a5d97a9e22ccfce927bfd9a185444389c38a0a4559efab4f530481fd1d63; no Lean theorem, ODE, transformer, integration, or scientific credit.",
+    "validation": [
+      "Decision object check PASS: complete, no blockers, next_action none."
+    ]
+  },
+  "schema_version": 1
+}

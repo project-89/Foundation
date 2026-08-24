@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "882f612d0057fd90f5972a623db60e78a9a217d1",
+  "candidate_tree": "0adf4a175c6823bce2279e4f467fada3ebd5c5f6",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90/AMEND_PHYSICAL_NURSERY_GROWTH_SOURCE_SCOPE.operational.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "909bcb14e4694fe84dbe8fb3155521a7dd2325a0",
+    "candidate_parent_tree": "0ab42ad025e0d4439d54a09de023f7f1f2fceff5",
+    "is_clean": true,
+    "main_commit": "909bcb14e4694fe84dbe8fb3155521a7dd2325a0",
+    "main_tree": "0ab42ad025e0d4439d54a09de023f7f1f2fceff5",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 3378,
+      "change": "added",
+      "git_blob": "f3f87b0e3945617f43bc33ebe206945c3e559560",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90/AMEND_PHYSICAL_NURSERY_GROWTH_SOURCE_SCOPE.operational.json",
+      "sha256": "bd888fa3f02e2d60070d177e87b89256ae8f22d4092e2df4943d9fb158d7639f"
+    },
+    {
+      "bytes": 8137,
+      "change": "modified",
+      "git_blob": "b450c182448db064c132ea7d441a3797088d5bbe",
+      "mode": "100644",
+      "path": "program/packets/LM-CORE-RIG.json",
+      "sha256": "f5eaba64487d75d3aefb092eeb8ce45b99000645a6ad9c403ccaff1f37028652"
+    }
+  ],
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_SCOPE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "6444c19789dcd4ab2338a1a95785627c0a5e639f1aefae202f6df2ca92549a23",
+      "command_id": "AMEND_PHYSICAL_NURSERY_GROWTH_SOURCE_SCOPE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 3378,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90/AMEND_PHYSICAL_NURSERY_GROWTH_SOURCE_SCOPE.operational.json",
+      "receipt_sha256": "bd888fa3f02e2d60070d177e87b89256ae8f22d4092e2df4943d9fb158d7639f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 212,
+      "stdout_sha256": "4a7b2e451c5304ffb882772de6e5008643d8864a680f9dad3c61faf19fe402b4"
+    }
+  ],
+  "object_sha256": "76b8f0c94043d67456e5c5a4fa44e32526828c6439f473cb74517087287d70ca",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466"
+  ],
+  "prepublication_commit": "882f612d0057fd90f5972a623db60e78a9a217d1",
+  "prepublication_tree": "0adf4a175c6823bce2279e4f467fada3ebd5c5f6",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "ac352a87f78510633c64887cb9f205146d26b57b64d2ace8965842b75d8d50e2",
+    "role": "producer",
+    "session_id": "20260820T154109Z-codex-retention-builder-v1-4-979d5d67"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-2bc623bed1cbcee90acb593f67115c90",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466"
+}

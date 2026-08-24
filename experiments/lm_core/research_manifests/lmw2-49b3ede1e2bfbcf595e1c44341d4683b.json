@@ -1,0 +1,86 @@
+{
+  "claim": {
+    "claim_id": "universal-coherence-umbrella-integration-visibility-only",
+    "max_rung": 0,
+    "statement": "After exact formal qualification WorkSpec 23247449d0b5499d31c794c5a27bfd52424a2e336f367711ea0eca775464c5cc and Decision 0822f61e43d30d53bbd7d31414f3e38fbbbc38cbefb070e20cd8575aaac02322, introduce exactly two explicit final-Rung-0 umbrella imports in Foundation.lean—UniversalCoherenceProduction followed by CertifiedCoherenceGrowth—without altering either source (Universal SHA-256 f955116076195ccd5d36bf1ed9c8a664b829d04535fcec5b20f9c84a689514a7 / 30,927 bytes; Certified SHA-256 8c5de949738f1b7d68d33d029d10640c0c28fa28658772d94167ca41a396ba4f / 24,384 bytes). Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, the full Foundation target builds and GenViews changes the theorem registry from exactly 394 to exactly 403 nodes by adding exactly nine unique Rung-0, proven, sorry-free, allowlisted declarations: capital_deriv_nonneg_of_sector_rates, nestedCapital_mono, fiedlerCentered_pairing_eq_sum_sq, clrPotential_along_drift_hasDerivAt, pasSingleBand_sq_hasDerivAt_of_kuramotoFlow, pasCapital_monotone_of_kuramotoFlow, weightedAggregate_deriv_nonneg, regularizedProtectedInnovation_taskFit_and_protection, and CertifiedCoherenceEpoch.productionNonnegative. This grants umbrella integration, full-build compatibility, and generated theorem-graph visibility of the already conditionally qualified exact source surface only. It grants no new theorem beyond those exact sources, no unconditional dC/dt >= 0, no universal-physics law, no deployed-general PAS or raw-depth evolution, no learning-to-physical-capital identification, no device or skyrmion refinement, no thermodynamic or entropy accounting, no empirical result, no Nursery or Living Mind capability, and no architecture-rung credit. Every physical, dynamical, bridge, legality, protection, and substrate premise remains an external obligation."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();U='Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean';C='Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean';F='Foundation.lean';R='generated/registry.yaml';A={U:('f955116076195ccd5d36bf1ed9c8a664b829d04535fcec5b20f9c84a689514a7',30927),C:('8c5de949738f1b7d68d33d029d10640c0c28fa28658772d94167ca41a396ba4f',24384),F:('ffcf7d37548afd4e728c3a3c001bf226e1581d3333769b18e44a3d33c46f6195',5273),R:('b505535a2e7ea1bfc41ee1d56c50a13efe766064d667b7b6eaede19f09ba4ac7',157976)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());b=P(F).read_bytes();old=b'import Foundation.Rung0_Substrate.BoundedNonsettling\\nimport Foundation.Rung1_EM_2D.Critical\\n';new=b'import Foundation.Rung0_Substrate.BoundedNonsettling\\nimport Foundation.Rung0_Substrate.UniversalCoherenceProduction\\nimport Foundation.Rung0_Substrate.CertifiedCoherenceGrowth\\nimport Foundation.Rung1_EM_2D.Critical\\n';assert b.count(old)==1 and b.count(b'import Foundation.Rung0_Substrate.UniversalCoherenceProduction\\n')==0 and b.count(b'import Foundation.Rung0_Substrate.CertifiedCoherenceGrowth\\n')==0;o=b.replace(old,new);assert len(o)==5395 and hashlib.sha256(o).hexdigest()=='a0be3fbf5bfac7fed1d91b49556450ec2d8659d649ca228741b40eba7f8845fd';t=P(F+'.universal-coherence-umbrella.tmp');assert not t.exists();fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(o);f.flush();os.fsync(f.fileno());f.close();os.replace(t,P(F));Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E);assert len(P(F).read_bytes())==5395 and H(F)=='a0be3fbf5bfac7fed1d91b49556450ec2d8659d649ca228741b40eba7f8845fd';assert len(P(R).read_bytes())==161700 and H(R)=='1e20161053f7dea5c6a5a44379bf0bb30394c65e0d3653fea99fe2331b426b13';assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in {U:A[U],C:A[C]}.items());s=P(R).read_text();assert s.count('node_count: 403\\n')==1;D=['Foundation.Rung0.CertifiedCoherenceGrowth.CertifiedCoherenceEpoch.productionNonnegative','Foundation.Rung0.CertifiedCoherenceGrowth.regularizedProtectedInnovation_taskFit_and_protection','Foundation.Rung0.UniversalCoherence.capital_deriv_nonneg_of_sector_rates','Foundation.Rung0.UniversalCoherence.clrPotential_along_drift_hasDerivAt','Foundation.Rung0.UniversalCoherence.fiedlerCentered_pairing_eq_sum_sq','Foundation.Rung0.UniversalCoherence.nestedCapital_mono','Foundation.Rung0.UniversalCoherence.pasCapital_monotone_of_kuramotoFlow','Foundation.Rung0.UniversalCoherence.pasSingleBand_sq_hasDerivAt_of_kuramotoFlow','Foundation.Rung0.UniversalCoherence.weightedAggregate_deriv_nonneg'];assert len(D)==len(set(D))==9;blocks=[]\nfor d in D:\n q='  - decl: '+d+'\\n';assert s.count(q)==1;i=s.index(q);j=s.find('  - decl:',i+len(q));z=s[i:j if j>=0 else len(s)];assert z.count('    rung: 0\\n')==1 and z.count('    kind: proven\\n')==1 and z.count('    axiom_basis: [propext, Classical.choice, Quot.sound]\\n')==1 and z.count('    sorry: false\\n')==1;blocks.append(z)\ng=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True);assert {x[3:] for x in g.splitlines()}=={F,R};print('UNIVERSAL_COHERENCE_UMBRELLA_OK: exact two imports; exact sources unchanged; full Foundation build; GenViews 394->403; 9 conditional Rung-0 proven sorry-free nodes')"
+    ],
+    "command_id": "INTEGRATE_UNIVERSAL_COHERENCE_UMBRELLA_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "0822f61e43d30d53bbd7d31414f3e38fbbbc38cbefb070e20cd8575aaac02322",
+      "work_id": "lmw2-a0b6ff15810b26c7ee867c9311d05836",
+      "work_spec_sha256": "23247449d0b5499d31c794c5a27bfd52424a2e336f367711ea0eca775464c5cc"
+    }
+  ],
+  "display_id": "LMFORMAL_UNIVERSAL_COHERENCE_UMBRELLA_INTEGRATION_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "4aff74fabccaaa72f1212552d0895056535ffcb3f681471d25905a70980a3bcb",
+      "hypothesis_id": "LMHYP-0019",
+      "relation": "verify",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "verify",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "verify",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "UNIVERSAL_COHERENCE_UMBRELLA_394_TO_403_F9551160_8C5DE949",
+  "question": "Can the exact formally qualified UniversalCoherenceProduction and CertifiedCoherenceGrowth modules be added as the final two explicit Rung-0 umbrella imports, with an exact full Foundation build and a registry-only 394-to-403 increase consisting of their nine bounded conditional NodeMeta declarations?",
+  "question_key": "INTEGRATION:UNIVERSAL_COHERENCE_PRODUCTION_CERTIFIED_GROWTH:FOUNDATION_REGISTRY:V1",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation.lean",
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/Ascent.lean",
+    "Foundation/Rung0_Substrate/CLR.lean",
+    "Foundation/Rung0_Substrate/Capital.lean",
+    "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+    "Foundation/Rung0_Substrate/Fiedler.lean",
+    "Foundation/Rung0_Substrate/NestedDepth.lean",
+    "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+    "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+    "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+    "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+    "Tools/GenViews.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "experiments/lm_core/hypotheses/LMHYP-0019.json",
+    "generated/registry.yaml",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-a0b6ff15810b26c7ee867c9311d05836/decision/0822f61e43d30d53bbd7d31414f3e38fbbbc38cbefb070e20cd8575aaac02322.json",
+    "program/living_mind/work_objects/lmw2-a0b6ff15810b26c7ee867c9311d05836/work_spec/23247449d0b5499d31c794c5a27bfd52424a2e336f367711ea0eca775464c5cc.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-universal-coherence-umbrella-integration",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation.lean",
+    "generated/registry.yaml"
+  ]
+}

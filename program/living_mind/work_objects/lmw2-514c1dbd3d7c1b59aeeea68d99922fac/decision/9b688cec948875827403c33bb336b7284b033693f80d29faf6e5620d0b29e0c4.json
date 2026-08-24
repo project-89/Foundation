@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "11aaaa9380344ade79cb5ae7a2ea4a0c80917f0f71e73235f05bfb3bfaf2a408",
+    "3b8d1ef1b76bb4166dd2cf1452347aa812c78edfc8851567ccd5383e49713f0c",
+    "8960ce52e94bd899cbe5f46ad061ad94a3b93504e16e4d3a38b1ec1238e9b035"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0024-lohe-continuous-depth-limit-source-stage-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+          "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0024.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-514c1dbd3d7c1b59aeeea68d99922fac",
+          "experiments/lm_core/research_manifests/lmw2-514c1dbd3d7c1b59aeeea68d99922fac.json",
+          "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/decision/97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21.json",
+          "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/work_spec/f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f.json",
+          "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/decision/e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a.json",
+          "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/work_spec/e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-514c1dbd3d7c1b59aeeea68d99922fac"
+        ]
+      },
+      "statement": "Exactly one source file with SHA-256 c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1 and 8210 bytes is staged at Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean; this is implementation custody only, not theorem PASS, exact-solution construction, transformer-field regularity, ODE identification, generic LayerNorm, trained-model identification, empirical validation, integration, or capability promotion."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "6b7d495737439b39ea6e2b904be7d419577e47a40738459b6e7403c5b8cf625d",
+    "role": "decision_maker",
+    "session_id": "20260819T174933Z-fresh-lm-core-evidence-adjudicator-a7be38fa"
+  },
+  "display_id": "LMFORMAL_LOHE_CONTINUOUS_DEPTH_LIMIT_SOURCE_STAGE_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T173521Z-codex-retention-sensitivity-v12-author-870dd775",
+      "20260819T173850Z-codex-retention-builder-v1-4-a88d5682",
+      "20260819T174325Z-fresh-lm-core-software-referee-3d7f3597"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "191dd4ac2cd02643af18110d0a852e2bca0577c7",
+  "integration_tree": "39eb496183a740dc22b5f39e09ca5cca805d790c",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0024.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-514c1dbd3d7c1b59aeeea68d99922fac",
+      "experiments/lm_core/research_manifests/lmw2-514c1dbd3d7c1b59aeeea68d99922fac.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/decision/97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/work_spec/f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f.json",
+      "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/decision/e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a.json",
+      "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/work_spec/e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-514c1dbd3d7c1b59aeeea68d99922fac"
+    ]
+  },
+  "object_sha256": "9b688cec948875827403c33bb336b7284b033693f80d29faf6e5620d0b29e0c4",
+  "object_type": "decision",
+  "prepublication_commit": "dec1a946752c5a4b5c73ad5381acaf5b5c6321ca",
+  "prepublication_tree": "289a50e1231b6f4053d8ad4ea4725fa4f8005163",
+  "report": {
+    "bytes": 1067,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-514c1dbd3d7c1b59aeeea68d99922fac/LOHE_CONTINUOUS_DEPTH_LIMIT_SOURCE_DECISION_2026-08-19.md",
+    "sha256": "6b7d495737439b39ea6e2b904be7d419577e47a40738459b6e7403c5b8cf625d"
+  },
+  "review_sha256s": [
+    "3b8d1ef1b76bb4166dd2cf1452347aa812c78edfc8851567ccd5383e49713f0c"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-514c1dbd3d7c1b59aeeea68d99922fac",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8960ce52e94bd899cbe5f46ad061ad94a3b93504e16e4d3a38b1ec1238e9b035"
+}

@@ -21,9 +21,11 @@ import sys
 from typing import Any, Iterable
 
 from experiments.lm_core.command_center import (
+    research_backlog,
     research_executor,
     research_hypotheses,
     research_registration,
+    scientific_result_publisher,
 )
 
 
@@ -631,6 +633,25 @@ def build_parser() -> argparse.ArgumentParser:
     hypotheses.add_argument("--check", action="store_true")
     hypotheses.add_argument("--json", action="store_true")
 
+    backlog = sub.add_parser(
+        "backlog", help="add, list, or validate creditless proposed research work"
+    )
+    backlog_sub = backlog.add_subparsers(dest="backlog_command", required=True)
+    backlog_add = backlog_sub.add_parser(
+        "add", help="compile one concise proposal into an inert content-addressed record"
+    )
+    backlog_add.add_argument("proposal", type=Path)
+    backlog_add.add_argument("--actor", required=True)
+    backlog_add.add_argument(
+        "--provider", default="openai", choices=sorted(research_backlog.PROVIDERS)
+    )
+    backlog_add.add_argument("--dry-run", action="store_true")
+    backlog_add.add_argument("--json", action="store_true")
+    backlog_list = backlog_sub.add_parser("list", help="list queued proposals")
+    backlog_list.add_argument("--json", action="store_true")
+    backlog_check = backlog_sub.add_parser("check", help="validate the complete backlog")
+    backlog_check.add_argument("--json", action="store_true")
+
     for name, state, help_text in (
         ("withdraw", "withdrawn", "operationally suppress work before a Candidate exists"),
         ("resume", "active", "resume operationally withdrawn work"),
@@ -663,6 +684,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="run operationally without publishing a single-command Candidate",
     )
     run.add_argument("--json", action="store_true")
+
+    for name, help_text in (
+        (
+            "publish-result",
+            "validate and publish one completed scientific corpus as an immutable RunReceipt",
+        ),
+        (
+            "recover-result",
+            "roll forward one exact fenced scientific-result publication",
+        ),
+    ):
+        publish = sub.add_parser(name, help=help_text)
+        publish.add_argument("--work", required=True)
+        publish.add_argument("--run", required=True)
+        publish.add_argument("--actor", required=True)
+        publish.add_argument("--json", action="store_true")
 
     stop = sub.add_parser("stop", help="stop one running research command")
     stop.add_argument("--work", required=True)
@@ -745,6 +782,21 @@ def main(argv: list[str] | None = None) -> int:
                 value = {"count": value["count"], "status": "valid"}
             _print(value, args.json)
             return 0
+        if args.command == "backlog":
+            if args.backlog_command == "add":
+                value = research_backlog.add_proposal(
+                    repo_root,
+                    args.proposal.resolve(),
+                    actor=args.actor,
+                    provider=args.provider,
+                    dry_run=args.dry_run,
+                )
+            else:
+                value = research_backlog.snapshot(repo_root)
+                if args.backlog_command == "check":
+                    value = {"count": value["count"], "status": "valid"}
+            _print(value, args.json)
+            return 0
         if args.command in {"withdraw", "resume"}:
             value = append_work_state(
                 repo_root,
@@ -762,7 +814,13 @@ def main(argv: list[str] | None = None) -> int:
                 operational: Any = latest_work_state(coord_home, args.work)
             else:
                 operational = all_latest_states(coord_home)
+            backlog_state = research_backlog.snapshot(repo_root)
             value = {
+                "research_backlog": {
+                    "count": backlog_state["count"],
+                    "authority": backlog_state["authority"],
+                    "execution_authorized": backlog_state["execution_authorized"],
+                },
                 "execution_runs": research_executor.execution_status(coord_home, args.work),
                 "operational_state": operational,
             }
@@ -785,6 +843,10 @@ def main(argv: list[str] | None = None) -> int:
                 repo_root, args.work, projection["work_spec_sha256"]
             )
             command = research_executor.choose_command(spec, args.command_id)
+            if spec.get("gate") == "scientific" and args.allow_new_attempt:
+                raise ResearchRuntimeError(
+                    "scientific WorkSpecs are one-shot; --allow-new-attempt is forbidden"
+                )
             context = foundation_json(
                 repo_root,
                 "lm-context",
@@ -797,7 +859,9 @@ def main(argv: list[str] | None = None) -> int:
             actor = args.actor
             if actor is None:
                 packet = json.loads((repo_root / "program/packets/LM-CORE-RIG.json").read_text())
-                actor = packet["roles"]["builder"]
+                actor = packet["roles"][
+                    "executor" if spec.get("gate") == "scientific" else "builder"
+                ]
             code, receipt = research_executor.execute_once(
                 repo_root=repo_root, coord_home=coord_home, spec=spec, command=command,
                 authority_commit=show["authority_commit"], authority_tree=show["authority_tree"],
@@ -810,6 +874,22 @@ def main(argv: list[str] | None = None) -> int:
             )
             _print(receipt, args.json)
             return code
+        if args.command in {"publish-result", "recover-result"}:
+            validate_work_id(args.work)
+            operation = (
+                scientific_result_publisher.recover_result
+                if args.command == "recover-result"
+                else scientific_result_publisher.publish_result
+            )
+            value = operation(
+                repo_root=repo_root,
+                coord_home=coord_home,
+                work_id=args.work,
+                run_id=args.run,
+                publisher_actor=args.actor,
+            )
+            _print(value, args.json)
+            return 0
         if args.command == "stop":
             validate_work_id(args.work)
             value = research_executor.stop_execution(
@@ -823,6 +903,8 @@ def main(argv: list[str] | None = None) -> int:
         research_executor.ExecutionError,
         research_registration.RegistrationError,
         research_hypotheses.HypothesisError,
+        research_backlog.BacklogError,
+        scientific_result_publisher.PublicationError,
     ) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

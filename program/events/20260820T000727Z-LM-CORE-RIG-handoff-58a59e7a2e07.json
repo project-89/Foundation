@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T00:07:27.340201Z",
+  "branch": "codex/sequential-scope-review-20260820",
+  "commit": "c70683b3caaca96b6eb18155d1101ff75177e941",
+  "content_sha256": "58a59e7a2e071d87a096336ab906d70b2ba43b90c0e5046010432743436d08df",
+  "id": "20260820T000727Z-LM-CORE-RIG-handoff-58a59e7a2e07",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision-maker publishes the bounded packet-scope Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T000531Z-fresh-lm-core-software-referee-7c6e0ba0",
+    "status": "complete",
+    "summary": "Independent SequentialAddressedLearning packet-scope audit PASS; published exactly one Review with no Lean/CI run, source credit, adjudication, or merge.",
+    "validation": [
+      "Review b87f9474275642f772c8f97c3a593ab290784a50f9e8b660caeed2fe09d93a61; object-check PASS; projection decision_pending with no blockers."
+    ]
+  },
+  "schema_version": 1
+}

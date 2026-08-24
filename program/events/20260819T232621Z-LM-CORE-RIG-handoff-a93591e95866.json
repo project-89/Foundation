@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T23:26:21.725134Z",
+  "branch": "main",
+  "commit": "ac75005219f7a930f2a843ad003c38a7e3a098ad",
+  "content_sha256": "a93591e95866fcc61045b4dacff2d0f31a88c110c72305eba456193904e4af4d",
+  "id": "20260819T232621Z-LM-CORE-RIG-handoff-a93591e95866",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "ProtectedInnovation source work may now use the newly authorized packet path under a separately registered WorkSpec."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T232337Z-fresh-lm-core-evidence-adjudicator-84e3f8b6",
+    "status": "complete",
+    "summary": "Independently validated and completed the ProtectedInnovation packet-scope work. The exact packet preimage/postimage, one-tail-append mutation, Candidate/Review/runtime bindings, and packet-only credit fence passed. One complete Decision was published. No Lean, source generation, or CI was run.",
+    "validation": [
+      "Decision 0acd1d9bca48f274c1f017bf1329ca42be88477375b1298dfb15c8082d691c1b projects complete with no blockers.",
+      "Packet non-write-scope fields are identical; write_scope adds only Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean once at the tail.",
+      "foundationctl render --living-mind-only --check: PROGRAM VIEWS CURRENT before handoff."
+    ]
+  },
+  "schema_version": 1
+}

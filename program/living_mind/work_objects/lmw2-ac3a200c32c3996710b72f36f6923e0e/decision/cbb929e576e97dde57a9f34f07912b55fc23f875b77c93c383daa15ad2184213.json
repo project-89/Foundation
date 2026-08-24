@@ -1,0 +1,111 @@
+{
+  "causal_inputs": [
+    "1d0d8380b32bde3385a6a2c8d5d8dea11f7d70d81354203cb21c705bbc6cc4a0",
+    "d6bdde11a79a16fd4709fcdf1130155769d34df5a6c8fd743d56a5799d20e138",
+    "fac5254435e74aed0381db87d3d82336dcfb78918888745b3389cf01389d739e"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "r28-five-module-umbrella-integration",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation.lean",
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean",
+          "Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean",
+          "Foundation/Rung0_Substrate/SelectionFlowCommutation.lean",
+          "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+          "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+          "Tools/GenViews.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac3a200c32c3996710b72f36f6923e0e",
+          "experiments/lm_core/research_manifests/lmw2-ac3a200c32c3996710b72f36f6923e0e.json",
+          "generated/registry.yaml",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-26b796298031634dde0fbd4d287ba800/decision/6b56689e4bc1ff68edfe2e39c1db9dbae87cbfe5d2741b92b80f74a9490003bf.json",
+          "program/living_mind/work_objects/lmw2-26b796298031634dde0fbd4d287ba800/work_spec/1a3041f6ff78c1406e65ed7a84330014a84661856b58e005839e313238a597b6.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation.lean",
+          "experiments/lm_core/formalization/lmformal_r28_lean_umbrella_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac3a200c32c3996710b72f36f6923e0e",
+          "generated/registry.yaml"
+        ]
+      },
+      "statement": "At formal qualification Decision 6b56689e4bc1ff68edfe2e39c1db9dbae87cbfe5d2741b92b80f74a9490003bf, import exactly once in dependency order the five exact R28-derived modules. A pinned full Foundation build and GenViews refresh advance the registry exactly from 380 to 394 nodes and expose exactly fourteen unique Rung-0 proven sorry-free declarations. Credit is limited to visibility of conditional algebra and stability theorems under supplied margins, currents, phases, operators, receipts, normalization, intertwining, positive-bypass, and strict-winner hypotheses. R28 remains evidence/input only. No threshold may be selected from R27/R28. No empirical theorem, R27 rescue, replacement selection, trained-transformer identification, causal efficacy, Nursery capability, universal bypass claim, or architecture-rung credit is granted."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "b7b7e18d142eceb5d160f01096623a72625971bf7ed0812bc7497d3f631e99d3",
+    "role": "decision_maker",
+    "session_id": "20260820T063652Z-fresh-lm-core-evidence-adjudicator-15b57fb7"
+  },
+  "display_id": "LMFORMAL_R28_LEAN_UMBRELLA_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T061432Z-codex-retention-sensitivity-v12-author-1fac7856",
+      "20260820T062243Z-codex-retention-builder-v1-4-fe9aae3d",
+      "20260820T063008Z-fresh-lm-core-software-referee-edc3e1ad"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "fdf3c6a73f9a11add2f9e6438b3c156d906aa4c2",
+  "integration_tree": "113446bcd3f0363723bd63884ed9c5b4bdd18066",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean",
+      "Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean",
+      "Foundation/Rung0_Substrate/SelectionFlowCommutation.lean",
+      "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+      "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+      "Tools/GenViews.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac3a200c32c3996710b72f36f6923e0e",
+      "experiments/lm_core/research_manifests/lmw2-ac3a200c32c3996710b72f36f6923e0e.json",
+      "generated/registry.yaml",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-26b796298031634dde0fbd4d287ba800/decision/6b56689e4bc1ff68edfe2e39c1db9dbae87cbfe5d2741b92b80f74a9490003bf.json",
+      "program/living_mind/work_objects/lmw2-26b796298031634dde0fbd4d287ba800/work_spec/1a3041f6ff78c1406e65ed7a84330014a84661856b58e005839e313238a597b6.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "experiments/lm_core/formalization/lmformal_r28_lean_umbrella_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac3a200c32c3996710b72f36f6923e0e",
+      "generated/registry.yaml"
+    ]
+  },
+  "object_sha256": "cbb929e576e97dde57a9f34f07912b55fc23f875b77c93c383daa15ad2184213",
+  "object_type": "decision",
+  "prepublication_commit": "d5caa93d9b93c5fe07ae1683be2cbe652f56e4cb",
+  "prepublication_tree": "d14cd34b8688034d8baee8032036e1aa81c7f3cb",
+  "report": {
+    "bytes": 3158,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac3a200c32c3996710b72f36f6923e0e/R28_FIVE_MODULE_UMBRELLA_DECISION_2026-08-20.md",
+    "sha256": "b7b7e18d142eceb5d160f01096623a72625971bf7ed0812bc7497d3f631e99d3"
+  },
+  "review_sha256s": [
+    "d6bdde11a79a16fd4709fcdf1130155769d34df5a6c8fd743d56a5799d20e138"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-ac3a200c32c3996710b72f36f6923e0e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1d0d8380b32bde3385a6a2c8d5d8dea11f7d70d81354203cb21c705bbc6cc4a0"
+}

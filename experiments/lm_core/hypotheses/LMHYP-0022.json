@@ -1,0 +1,13 @@
+{
+  "$schema": "../hypothesis.schema.json", "schema_version": 1,
+  "hypothesis_id": "LMHYP-0022", "definition_sha256": "748975453d0b0708eea368347c1ada3d0e0f1d5e529315a7bfc8b2c4faaf8bde",
+  "domain_id": "geometric_compression", "subdomain_id": "transformer_dynamics",
+  "title": "Tangential attention is a generalized directed Lohe coupling",
+  "statement": "For normalized token states, the tangent projection of a transformer's attention write is exactly a state-dependent, directed, matrix-valued generalized Lohe coupling field.",
+  "kind": "formal", "state": "open", "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {"max_rung": 0, "statement": "Algebraic structural correspondence only; no claim that a trained transformer exactly integrates a classical Lohe ODE."},
+  "strongest_falsifier": "The attention write cannot be represented as the declared state-dependent matrix coupling after tangent projection without adding outcome-dependent or nonlocal terms outside the mapping.",
+  "synthesis_note": "Geometric-compression intake proposes the first exact bridge theorem. Attention supplies directed matrix transport; the MLP remains a separate local forcing field.",
+  "parent_hypothesis_ids": [], "competing_hypothesis_ids": [],
+  "links": {"work_ids": [], "claim_ids": [], "lean_declarations": [], "architecture_ids": [], "evidence": []}
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T05:37:13.127482Z",
+  "branch": "codex/register-63ffacc3-b35b4517",
+  "commit": "c5cd26db94a7a3c3d16acdaac385d7ce9d3010fe",
+  "content_sha256": "5d09946b4d8f4eab8d186410a1a846d345c3f9a6c5af1a6d6b44b13d0449cccb",
+  "id": "20260820T053713Z-LM-CORE-RIG-handoff-5d09946b4d8f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "researchctl plan --work lmw2-12b92c469033e6bea70e45bc63ffacc3"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T053648Z-codex-retention-sensitivity-v12-author-94a72091",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_R28_DOWNSTREAM_SOURCES_001 (lmw2-12b92c469033e6bea70e45bc63ffacc3).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

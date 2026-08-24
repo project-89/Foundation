@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_OR_EVIDENCE_SUBSTITUTION",
+      "description": "Recompute exact WorkSpec, Candidate, source, inventory, receipt, log, and handoff identities.",
+      "evidence_sha256": "64d4f4a181c2badd6d0c92d9802e891a144f1b351298ef42af78adbfdea495ec",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_SCOPE_SMUGGLING",
+      "description": "Derive the Candidate diff and require its sole changed path to remain within registered scope.",
+      "evidence_sha256": "64d4f4a181c2badd6d0c92d9802e891a144f1b351298ef42af78adbfdea495ec",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PLACEHOLDER_OR_UNSAFE_ESCAPE",
+      "description": "Inspect the exact reviewed module for sorry, admit, axiom, and unsafe without executing Lean.",
+      "evidence_sha256": "64d4f4a181c2badd6d0c92d9802e891a144f1b351298ef42af78adbfdea495ec",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_CEILING_INFLATION",
+      "description": "Bind PASS to exact discrete retraction statements and reject ODE or trained-model promotion.",
+      "evidence_sha256": "64d4f4a181c2badd6d0c92d9802e891a144f1b351298ef42af78adbfdea495ec",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONSUMED_COMMAND_RERUN",
+      "description": "Use only sealed focused and operational evidence; do not rerun the producer command.",
+      "evidence_sha256": "64d4f4a181c2badd6d0c92d9802e891a144f1b351298ef42af78adbfdea495ec",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T165504Z-codex-retention-builder-v1-4-4e45a2e8"
+  },
+  "object_sha256": "59110849b21bf139775a11b9c88deff68f8b2497fc9cb046d3a394ba27a73292",
+  "object_type": "review",
+  "prepublication_commit": "91868716d9509939fe31e89ecb6d21a87413b4fa",
+  "prepublication_tree": "53ef8a8b66ac2c1384c8dfac4cea4577515229f9",
+  "punches": [],
+  "report": {
+    "bytes": 2938,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9a614f776e70815f95c4520b332e542d/NORMALIZED_RESIDUAL_RETRACTION_SOFTWARE_REVIEW_2026-08-23.md",
+    "sha256": "64d4f4a181c2badd6d0c92d9802e891a144f1b351298ef42af78adbfdea495ec"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "64d4f4a181c2badd6d0c92d9802e891a144f1b351298ef42af78adbfdea495ec",
+    "role": "software_reviewer",
+    "session_id": "20260824T020221Z-fresh-lm-core-software-referee-9d9c2c0e"
+  },
+  "schema_version": 2,
+  "target_sha256": "2a63548cc632b2d5812081293cded70dce4746eb596a60f6b93e90e9d5358327",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9a614f776e70815f95c4520b332e542d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "5bb46ee8aa69ffa9a7dba4de0fff7f7f18490d73c4fae1a8139623283f161ae4"
+}

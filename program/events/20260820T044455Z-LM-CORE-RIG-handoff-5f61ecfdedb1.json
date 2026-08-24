@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T04:44:55.102926Z",
+  "branch": "main",
+  "commit": "40698ef48ad82119fd09e63ae754e20af938fa1c",
+  "content_sha256": "5f61ecfdedb1efb811856662f2438ab5905e1e7459fdc6e61c7702bc0c9db6b1",
+  "id": "20260820T044455Z-LM-CORE-RIG-handoff-5f61ecfdedb1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Independent software reviewer audits exact Candidate/receipt without rerunning Lean or CI; distinct Decision follows."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T043719Z-codex-retention-builder-v1-4-0c1061da",
+    "status": "complete",
+    "summary": "Executed the single RegularizedProtectedInnovation umbrella full build plus GenViews; published Candidate 3d19c271 with import exact and registry 377 to 380.",
+    "validation": [
+      "Command PASS in 308.372s; stderr empty; Foundation SHA 73f224ad; registry SHA 2c98fe16; receipt ec5e8d17; Candidate object publication PASS."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,100 @@
+{
+  "claim": {
+    "claim_id": "joint-bkt-runner-six-file-source-software-custody-only",
+    "max_rung": 0,
+    "statement": "Introduce exactly six absent joint-BKT execution-support artifacts byte-for-byte from sealed donor commit 008dfa8cf6edf4cb241010451791c4ad19876623 / tree 964e00bfd2a4f6676ba8c6e154c2a318b12c16f1 after completed source/prereg Decision 9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7 and completed four-module formal Decision 1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6. The exact six-file inventory is 340,150 bytes and consists only of joint_analysis.py, joint_runner.py, validate_result.py, test_joint_critical_memory_bkt_runner.py, implementation_contract.json, and execution_authorization.schema.json at their frozen WorkSpec seals. The one exact command atomically publishes those bytes, requires the promoted prereg checker to reject 32/32 mutants with execution_authorized=false, and requires exactly 63/63 disposable synthetic tests while auditing that every successfully initialized RNG seed is development-only 424242 or 515151, no science capability or validated execution gate survives, no scratch or repository output persists, and any failure rolls back the six source files. Qualification is sequential infrastructure work with two child gates, each capped at 600 seconds; zero official scientific trajectories, RNG streams, output volumes, or result validation is authorized. Passing grants only six-file source custody and static/synthetic software qualification. The frozen future-science resource ceiling remains an explicit refusal boundary: 1,200,844,800,000 simulator site updates plus an equal deterministic validator replay, 2,401,689,600,000 combined dynamics site updates, at least 212.58544921875 GiB of phase payload, and no inferred resident-memory or official measured wall-clock ceiling. It grants no execution authorization, empirical BKT/QLRO, temporal power-law or task memory, dynamic scaling, persistence, learning, NPD causation, device, Physical Nursery, Living Mind, safety, integration, capability, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,os,pathlib,subprocess,sys,tempfile\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();C='008dfa8cf6edf4cb241010451791c4ad19876623';T='964e00bfd2a4f6676ba8c6e154c2a318b12c16f1'\nassert subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip()==T and subprocess.check_output(['git','status','--porcelain'],text=True)==''\nW=P('experiments/lm_core/run_exact_python.sh');wb=W.read_bytes();assert len(wb)==1433 and H(wb)=='1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6' and (W.stat().st_mode&0o777)==0o755\nassert sys.version_info[:3]==(3,12,11);import numpy as np;assert np.__version__=='2.2.6' and H(P(sys.executable).read_bytes())=='7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2'\nQ=[('docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md',28667,'4836939079e4d995c603e3362126ad8bb93ce1aca714a37aaa94e6dc10281782'),('experiments/lm_core/critical_memory_bkt/joint_prereg.json',38976,'73fd57c016c7d5cabc1f78e9b785b6baf0851e97e9d30fe6b9e0a8eb3710a23d'),('experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json',3479,'edd271775c73274259ea10f5b6bc08dad22a00966f24aaf9e46ec6dd53050723'),('experiments/lm_core/critical_memory_bkt/check_prereg.py',75864,'74f910f279059636d34ca615de9716c521d82b94929eb82660fd39e53a16c8ed')]\nfor n,z,h in Q:b=P(n).read_bytes();assert(len(b),H(b))==(z,h)\nS=[('experiments/lm_core/critical_memory_bkt/joint_analysis.py',62507,'ce2e9bee7cda7857adaba53b36009ad6db3a54fc7241c0d22396762d0fcc1527'),('experiments/lm_core/critical_memory_bkt/joint_runner.py',151644,'c4e329f608e17222d8d0dafd9d2e455b42c41dbd0a190188f3abf2dcda42006f'),('experiments/lm_core/critical_memory_bkt/validate_result.py',41546,'e4fa28d106dfeb21ac4fbf97684a4e1de94c5a8e6efa2e1905e13fb541a1416c'),('experiments/lm_core/tests/test_joint_critical_memory_bkt_runner.py',63412,'c58145490d0a502c3a525ff058f01965fa8a3ffd8dc1bcd5aac6518632ad0e6d'),('experiments/lm_core/critical_memory_bkt/implementation_contract.json',15785,'5dadd64f58ec1352fdb3aea7449d72ddf85c36cd359476b6e69ae42da18df8a4'),('experiments/lm_core/critical_memory_bkt/execution_authorization.schema.json',5256,'529c53278944e33bab5a5f3246b3ee6cdfeb4eeaf0cb85d96303bd08664c3163')]\nassert len(S)==6 and sum(z for _,z,_ in S)==340150;R=[]\nfor n,z,h in S:\n p=P(n);t=p.with_name(p.name+'.joint-bkt.tmp');b=subprocess.check_output(['git','show',C+':'+n]);assert(len(b),H(b))==(z,h) and not p.exists() and not t.exists();R.append((b,p,t,z,h))\nW=[]\ntry:\n for b,p,t,z,h in R:\n  assert p.parent.is_dir() and not p.parent.is_symlink()\n  with open(t,'xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,z,h in R:os.replace(t,p);W.append((p,z,h))\n e=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1');c=\"import runpy,sys;r=sys.argv[1];sys.path.insert(0,r);sys.argv=[r+'/check_prereg.py'];runpy.run_path(r+'/check_prereg.py',run_name='__main__')\";u=\"\"\"import importlib.util,sys,unittest\nr,p=sys.argv[1:];sys.path.insert(0,r)\nfrom experiments.lm_core.critical_memory_bkt import joint_runner as runner\nseen=[];original=runner.CounterRNG.__init__\ndef audited_init(self,seed,*args,**kwargs):\n original(self,seed,*args,**kwargs);seen.append(seed)\nrunner.CounterRNG.__init__=audited_init\nspec=importlib.util.spec_from_file_location('joint_bkt_synthetic_qualification',p);assert spec is not None and spec.loader is not None\nmodule=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\nsuite=unittest.defaultTestLoader.loadTestsFromModule(module);assert suite.countTestCases()==63\nresult=unittest.TextTestRunner(verbosity=1).run(suite)\nassert result.testsRun==63 and not result.failures and not result.errors and not result.skipped\nassert seen and set(seen)=={424242,515151},seen\nprint('successful_rng_seed_set=424242,515151; successful_rng_initializations='+str(len(seen)))\n\"\"\"\n with tempfile.TemporaryDirectory(prefix='joint-bkt-qualification-') as d:\n  e['TMPDIR']=d;a=subprocess.run([sys.executable,'-I','-B','-c',c,str(P('experiments/lm_co",
+      "re/critical_memory_bkt').resolve())],capture_output=True,text=True,env=e,timeout=600);b=subprocess.run([sys.executable,'-I','-B','-c',u,str(P('.').resolve()),str(P('experiments/lm_core/tests/test_joint_critical_memory_bkt_runner.py').resolve())],capture_output=True,text=True,env=e,timeout=600)\n  print(a.stdout+a.stderr+b.stdout+b.stderr,end='');o=b.stdout+b.stderr;assert a.returncode==b.returncode==0 and 'mutants_rejected=32/32' in a.stdout and 'execution_authorized=false' in a.stdout and 'Ran 63 tests' in o and '\\nOK\\n' in o and not any(P(d).iterdir())\n assert sorted(subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True).splitlines())==sorted('?? '+n for n,_,_ in S)\n for x,p,t,z,h in R:b=p.read_bytes();assert(len(b),H(b))==(z,h) and not t.exists()\nexcept BaseException:\n for b,p,t,z,h in R:\n  if t.is_file() and not t.is_symlink():t.unlink()\n for p,z,h in reversed(W):\n  if p.is_file() and not p.is_symlink() and (len(p.read_bytes()),H(p.read_bytes()))==(z,h):p.unlink()\n raise\nprint('JOINT_BKT_RUNNER_SOURCE_SOFTWARE_OK: six/340150; sealed CPython 3.12.11 plus NumPy 2.2.6; checker=32/32; synthetic=63/63; successful RNG initializations use exactly development seeds 424242,515151; no authorized science or persistent output; credit=false')"
+    ],
+    "command_id": "PROMOTE_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7",
+      "work_id": "lmw2-29ed10b0bc219b869e60c2fb0c876791",
+      "work_spec_sha256": "d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937"
+    },
+    {
+      "decision_sha256": "1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6",
+      "work_id": "lmw2-05195ba3aa413bfcb732129437b3d948",
+      "work_spec_sha256": "58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07"
+    }
+  ],
+  "display_id": "LMEXP_JOINT_BKT_RUNNER_SOURCE_SOFTWARE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "58601654d56532ad9625ad76d0ab3b23d3a4a03f149cb800d77821499de82b17",
+      "hypothesis_id": "LMHYP-0021",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "JOINT_BKT_RUNNER_SIX_SEALS_008DFA8C_EXACT_RUNTIME_63_TESTS_32_MUTANTS_NO_SCIENCE",
+  "question": "Can exactly the six sealed joint-BKT runner/analysis/validator/test/contract/authorization artifacts be introduced after the completed source/prereg and four-module formal Decisions and qualified only under sealed CPython 3.12.11 and NumPy 2.2.6 by 32/32 prereg mutants plus 63/63 disposable synthetic tests with successful RNG initialization restricted to development seeds 424242 and 515151, while authorizing no science or persistent output?",
+  "question_key": "SOURCE:JOINT_SPATIOTEMPORAL_BKT:RUNNER_SIX_FILE_STATIC_SYNTHETIC:V1",
+  "read_paths": [
+    "docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md",
+    "experiments/lm_core/__init__.py",
+    "experiments/lm_core/command_center/__init__.py",
+    "experiments/lm_core/command_center/work_objects.py",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/critical_memory_bkt/check_prereg.py",
+    "experiments/lm_core/critical_memory_bkt/joint_prereg.json",
+    "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0020.json",
+    "experiments/lm_core/hypotheses/LMHYP-0021.json",
+    "program/living_mind/candidate.schema.json",
+    "program/living_mind/decision.schema.json",
+    "program/living_mind/review.schema.json",
+    "program/living_mind/run_receipt.schema.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_activation.schema.json",
+    "program/living_mind/work_cutover.json",
+    "program/living_mind/work_cutover.schema.json",
+    "program/living_mind/work_message.schema.json",
+    "program/living_mind/work_spec.schema.json",
+    "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/candidate/e455f7047450757b59f051d7323da74fb8b126036965678ec429589213247baa.json",
+    "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/decision/1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6.json",
+    "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/review/47a10a12417f567f75790c34f26012f0d7e4626ae3953e450945cb7d44c513e4.json",
+    "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/work_spec/58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07.json",
+    "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/decision/9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7.json",
+    "program/living_mind/work_objects/lmw2-29ed10b0bc219b869e60c2fb0c876791/work_spec/d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "joint-bkt-runner-source-software-exact-runtime",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/critical_memory_bkt/execution_authorization.schema.json",
+    "experiments/lm_core/critical_memory_bkt/implementation_contract.json",
+    "experiments/lm_core/critical_memory_bkt/joint_analysis.py",
+    "experiments/lm_core/critical_memory_bkt/joint_runner.py",
+    "experiments/lm_core/critical_memory_bkt/validate_result.py",
+    "experiments/lm_core/tests/test_joint_critical_memory_bkt_runner.py"
+  ]
+}

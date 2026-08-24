@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute exact source bytes, candidate ancestry/inventory, and sealed operational receipt identity.",
+      "evidence_sha256": "1bbaeab848aeb9db0252145b2de7df498aff81612a54f38440bccdd73033e3cd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_DECISION_BYPASS",
+      "description": "Require exact completed packet-scope Decision c4e34596 and its bound WorkSpec as the source-stage dependency.",
+      "evidence_sha256": "1bbaeab848aeb9db0252145b2de7df498aff81612a54f38440bccdd73033e3cd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_PLACEHOLDER",
+      "description": "Reject sorry, admit, axiom, unsafe, IO, or statement-level escape; do not grant Lean credit at source stage.",
+      "evidence_sha256": "1bbaeab848aeb9db0252145b2de7df498aff81612a54f38440bccdd73033e3cd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_CORRECTION_LAUNDERING",
+      "description": "Require the positive-ridge residual factor and explicit loss of unregularized one-step exact correction, including zero-innovation no-op control.",
+      "evidence_sha256": "1bbaeab848aeb9db0252145b2de7df498aff81612a54f38440bccdd73033e3cd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EMPIRICAL_OR_SYSTEM_CLAIM_EXPANSION",
+      "description": "Keep gain/displacement bounds conditional and deterministic; reject cue learning, noisy convergence, consolidation, Nursery capability, integration, or architecture claims.",
+      "evidence_sha256": "1bbaeab848aeb9db0252145b2de7df498aff81612a54f38440bccdd73033e3cd",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_REGULARIZED_PROTECTED_INNOVATION_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T035604Z-codex-retention-builder-v1-4-00079b18"
+  },
+  "object_sha256": "69338fa12708fc88b9d8284ca6f0f7bc549c2241b5e751dac0368944f3cae7ab",
+  "object_type": "review",
+  "prepublication_commit": "19c8d64b374f42ebc86b000d452dd50fb61d4cf6",
+  "prepublication_tree": "5d35e2cd8ccf53154e9b43f627d867b4c3203a32",
+  "punches": [],
+  "report": {
+    "bytes": 3214,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3f64b64857f350394c984fca9e115683/REGULARIZED_PROTECTED_INNOVATION_SOURCE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "1bbaeab848aeb9db0252145b2de7df498aff81612a54f38440bccdd73033e3cd"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "46ec29ba2d52fd9a3501ae297f32957a2fa8370dcaa6bc56fc82d69f580f6c0a",
+    "role": "software_reviewer",
+    "session_id": "20260820T040012Z-fresh-lm-core-software-referee-7288fc16"
+  },
+  "schema_version": 2,
+  "target_sha256": "ae4a233b3fd8b0a5e96c8bac962c47c7f61f5ddae350eaf38c89a94589421936",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-3f64b64857f350394c984fca9e115683",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "898ad975d3aa4585fd294ffc10f6895b0b29b5c66795e6b93c208bd46d92bccb"
+}

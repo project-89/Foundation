@@ -1,0 +1,56 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "00612c1024204b15dbf628155444723f78f6459f3000a46f57285c6f27fc7233",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "01b72e00814817bbf7a89fb11ff96b1659545b1d748bc22334ef341296990322",
+      "hypothesis_id": "LMHYP-0006"
+    },
+    {
+      "definition_sha256": "f69ed43afecad30ea0a2f189ed7566e94cc67d4f3342d97ad8ab33cd4e24246c",
+      "hypothesis_id": "LMHYP-0017"
+    },
+    {
+      "definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-00612c1024204b15dbf6",
+  "risks": [
+    "Faster escape can destroy retention; an escape event earns no learning or growth credit without a useful destination and transactional certificate.",
+    "First-passage samples are censored and correlated, and a stationary exponential hazard may be false.",
+    "The old descriptive barrier slope, hot-forgetting regime, cold-locking regime, and heavy-tailed middle cannot choose the new temperature bank or model family."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "substrate_geometry",
+  "submitted_at": "2026-08-21T00:02:48.930684Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Jointly report mixing and estimator concentration, first-passage law, destination utility, PAS, typed richness, protected retention, energy or entropy accounting, and restore or quarantine outcome.",
+    "Preregister fresh seeds, temperatures, basins, barriers, observation windows, censoring policy, reaction-coordinate alternatives, and Arrhenius, Eyring, multi-slope, and nonparametric hazard models.",
+    "Prospectively test barrier-derived rate intervals and require barrier order to predict held-out escape order across basins or emit a falsification token."
+  ],
+  "suggested_read_paths": [
+    "docs/BAND_INTERSECTION_2026-07-04.md",
+    "docs/BASIN_CREDIT_T_2026-07-04.md",
+    "docs/STOCHASTIC_ESTIMATOR_CERT_2026-07-04.md",
+    "experiments/ep_vehicle/basin_credit_results_full.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/basin_escape_v2"
+  ],
+  "summary": "Run a fresh held-out metastable-regime map that can falsify the barrier-to-rate bridge. It measures full first-passage distributions and their utility, retention, capital, and energy consequences instead of treating one Arrhenius slope or any motion as success.",
+  "title": "Held-out metastable escape regime map",
+  "work_kind": "empirical"
+}

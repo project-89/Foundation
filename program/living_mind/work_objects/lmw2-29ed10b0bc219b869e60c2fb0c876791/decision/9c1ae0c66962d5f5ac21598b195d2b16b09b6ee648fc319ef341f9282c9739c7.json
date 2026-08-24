@@ -1,0 +1,115 @@
+{
+  "causal_inputs": [
+    "3de120c7d813f8d264b7ad2b034b411e66b27b1bc04b14e57b9943e8de32d017",
+    "a6b9a227c896abd4cb9eca6bc8e6876cd033ac4219bac2a6f536790012cfa9e6",
+    "d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "powerlaw-persistence-bkt-source-prereg-hermetic-successor-custody-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0020.json",
+          "experiments/lm_core/hypotheses/LMHYP-0021.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-29ed10b0bc219b869e60c2fb0c876791",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_DECISION_2026-08-21.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+          "experiments/lm_core/research_manifests/lmw2-29ed10b0bc219b869e60c2fb0c876791.json",
+          "experiments/lm_core/research_manifests/lmw2-afbbb58b3015f9fc79ee9cef56beb5df.json",
+          "program/living_mind/work_objects/lmw2-afbbb58b3015f9fc79ee9cef56beb5df/work_spec/612edeff89eeb42a57f0a5c5943531eebf3af4f6cb35e27eb5e4543cd7537bc5.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/candidate/5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/decision/65725171e13b97da65928bb4525e4700f70fcf4a14f796e157624fcf6852ada6.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/review/79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505.json",
+          "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/work_spec/833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+          "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+          "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+          "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+          "docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md",
+          "experiments/lm_core/critical_memory_bkt/check_prereg.py",
+          "experiments/lm_core/critical_memory_bkt/joint_prereg.json",
+          "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-29ed10b0bc219b869e60c2fb0c876791"
+        ]
+      },
+      "statement": "This is a genuinely new, single-defect successor to failed credit-false Work lmw2-afbbb58b3015f9fc79ee9cef56beb5df / WorkSpec 612edeff89eeb42a57f0a5c5943531eebf3af4f6cb35e27eb5e4543cd7537bc5, failed Candidate 9f17b01fac306b86c0b3bbe025ba0c2af0d6418f594bc0ca59478a4e118f59d2, and failed focused receipt SHA-256 f5d10fe7760d2e12325a5c2a14d07c1c198cce6900aa17387b1a76441b625a84. The predecessor exited 1 before source publication because direct script execution under Python isolated mode omitted the checker directory from sys.path; stderr SHA-256 32893641a6431fbdb40cb82bf9ecc9075e18ae4f644b081b6012343413022602 / 911 bytes records ModuleNotFoundError for joint_analysis. Correct only that invocation defect: retain Python -I -B, insert the sealed source checker directory explicitly into sys.path, and execute the checker through runpy. Preserve the same exact eight absent payload artifacts and seals: PowerLawMemoryHorizon.lean SHA-256 3bdebaeb17ef8bd354227835d10bdfffa66e021ccfc850888a86d2a045da2dcc / 5,050 bytes; PersistenceQualifiedRichness.lean SHA-256 64af6adad0e186a8e23cea2b1f7e489a9a99c0a228031a757ca995692790cb9d / 8,919 bytes; FiniteTorusPowerEnvelope.lean SHA-256 fc781b2943bb1f69a1acf82137cf4a94075d040345f6533765e87fd2242672f7 / 15,551 bytes; SpatialTemporalMemoryBridge.lean SHA-256 f15bd48fd486d03645bdb21a5d2d63288a5f8e2fbf15a7def2b972695d597f23 / 14,370 bytes; narrative preregistration SHA-256 4836939079e4d995c603e3362126ad8bb93ce1aca714a37aaa94e6dc10281782 / 28,667 bytes; joint_prereg.json SHA-256 73fd57c016c7d5cabc1f78e9b785b6baf0851e97e9d30fe6b9e0a8eb3710a23d / 38,976 bytes; joint_prereg.schema.json SHA-256 edd271775c73274259ea10f5b6bc08dad22a00966f24aaf9e46ec6dd53050723 / 3,479 bytes; and check_prereg.py SHA-256 74f910f279059636d34ca615de9716c521d82b94929eb82660fd39e53a16c8ed / 75,864 bytes. The command binds the failed ancestry, rechecks both clean source heads, requires the corrected hermetic checker to reject 32/32 mutants with execution_authorized=false, and only then atomically publishes the same eight artifacts. This grants successor source/preregistration custody and donor-head static/synthetic checker qualification only. The promoted checker is not a standalone executable capability because its joint_analysis dependency is absent from this Candidate; standalone checker credit requires a separately governed joint_analysis promotion and review. This grants no credit to the failed predecessor and no Lean compilation or theorem qualification, runner, analysis, validator, tests, science, frozen seeds, empirical BKT or QLRO result, temporal memory, persistence, learning, NPD, richness, task readability, integration, device, Physical Nursery, Living Mind, capability, safety, or architecture rung."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "a4146b9e96d0e364ea58671ee2f5be388ae8caa2185119db7fd4c2cfd172287b",
+    "role": "decision_maker",
+    "session_id": "20260821T090515Z-fresh-lm-core-evidence-adjudicator-9a0c2bb6"
+  },
+  "display_id": "LMFORMAL_POWERLAW_BKT_SOURCE_PREREG_BUNDLE_002",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T084143Z-codex-retention-sensitivity-v12-author-9ef8ab12",
+      "20260821T085237Z-codex-retention-builder-v1-4-b1552455",
+      "20260821T085719Z-fresh-lm-core-software-referee-b19d5e35"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "c474f0593de4f287cc46fba170dc60089ac148e3",
+  "integration_tree": "2d21822a0e9dc0c12390ccf9f82201b0b2a9b47d",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0020.json",
+      "experiments/lm_core/hypotheses/LMHYP-0021.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-29ed10b0bc219b869e60c2fb0c876791",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_DECISION_2026-08-21.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bed3d30d6968c4c1893369da0a5405b3/OPEN_SEAMS_DESCENDANT_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+      "experiments/lm_core/research_manifests/lmw2-29ed10b0bc219b869e60c2fb0c876791.json",
+      "experiments/lm_core/research_manifests/lmw2-afbbb58b3015f9fc79ee9cef56beb5df.json",
+      "program/living_mind/work_objects/lmw2-afbbb58b3015f9fc79ee9cef56beb5df/work_spec/612edeff89eeb42a57f0a5c5943531eebf3af4f6cb35e27eb5e4543cd7537bc5.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/candidate/5183effb94cd34f82fab0895d6f307a913f6be3d3172593e1cbece369e387eb0.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/decision/65725171e13b97da65928bb4525e4700f70fcf4a14f796e157624fcf6852ada6.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/review/79c4cc5763b57954be4dc1d8720f482e9fea7cb5a091a07923e59478aea33505.json",
+      "program/living_mind/work_objects/lmw2-bed3d30d6968c4c1893369da0a5405b3/work_spec/833babd5dbb8c26cb8099d61234104ac4d4ce219f029219ab2090aad647078ed.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/FiniteTorusPowerEnvelope.lean",
+      "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+      "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+      "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+      "docs/JOINT_SPATIOTEMPORAL_BKT_REPLICATION_PREREG_2026-08-20.md",
+      "experiments/lm_core/critical_memory_bkt/check_prereg.py",
+      "experiments/lm_core/critical_memory_bkt/joint_prereg.json",
+      "experiments/lm_core/critical_memory_bkt/joint_prereg.schema.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-29ed10b0bc219b869e60c2fb0c876791"
+    ]
+  },
+  "object_sha256": "9c1ae0c66962d5f5ac21598b195d2b16b09b6ee648fc319ef341f9282c9739c7",
+  "object_type": "decision",
+  "prepublication_commit": "124510be544fe51e4139d88010ffe2e78a4046b1",
+  "prepublication_tree": "c6f8172bb80e84764b425bb86db7192c765136c9",
+  "report": {
+    "bytes": 4701,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-29ed10b0bc219b869e60c2fb0c876791/POWERLAW_BKT_SOURCE_PREREG_HERMETIC_SUCCESSOR_DECISION_2026-08-21.md",
+    "sha256": "a4146b9e96d0e364ea58671ee2f5be388ae8caa2185119db7fd4c2cfd172287b"
+  },
+  "review_sha256s": [
+    "3de120c7d813f8d264b7ad2b034b411e66b27b1bc04b14e57b9943e8de32d017"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-29ed10b0bc219b869e60c2fb0c876791",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d553b0e4c19a91cc942eaaed17d887764a154e64ab9e16b456a4214e422af937"
+}

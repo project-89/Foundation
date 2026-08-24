@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_LINEAGE_OR_EXTRA_PATH_SUBSTITUTION",
+      "description": "Bind exact WorkSpec/Candidate object digests, clean direct ancestry, receipt-only Candidate inventory, dependency Decision, and closed producer lineage.",
+      "evidence_sha256": "4e271f24b559b7023d9d2fb574d04a3d435f99453cc934332283d696a1038e0f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FOCUSED_OR_RUNTIME_RECEIPT_SUBSTITUTION",
+      "description": "Recompute the external receipt self-digest and bind the focused receipt, argv, environment, authority, streams, exit, cleanup, and credit-false fields.",
+      "evidence_sha256": "4e271f24b559b7023d9d2fb574d04a3d435f99453cc934332283d696a1038e0f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_OR_TOOLCHAIN_SUBSTITUTION",
+      "description": "Audit the verified copy-on-write clonefile receipt, identical 8113-artifact cache seals, pinned Lean toolchain, and authority mathlib revision.",
+      "evidence_sha256": "4e271f24b559b7023d9d2fb574d04a3d435f99453cc934332283d696a1038e0f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_SUBSTITUTION_OR_PROOF_ESCAPE",
+      "description": "Verify exact two source SHA-256/byte seals at authority, Candidate, and close, plus the whole-word sorry/admit/axiom/unsafe fence.",
+      "evidence_sha256": "4e271f24b559b7023d9d2fb574d04a3d435f99453cc934332283d696a1038e0f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INCOMPLETE_TWO_TARGET_BUILD_TRANSCRIPT",
+      "description": "Bind complete untruncated stdout, empty stderr, both final target markers, the 8511-job success marker, and exit zero without rerunning Lean.",
+      "evidence_sha256": "4e271f24b559b7023d9d2fb574d04a3d435f99453cc934332283d696a1038e0f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AXIOM_OR_SORRY_LAUNDERING",
+      "description": "Require exactly fourteen distinct axiom reports, no sorryAx, and only propext, Classical.choice, and Quot.sound.",
+      "evidence_sha256": "4e271f24b559b7023d9d2fb574d04a3d435f99453cc934332283d696a1038e0f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TWO_MODULE_QUALIFICATION_TO_CAPABILITY_CREDIT",
+      "description": "Fence the verdict to conditional Rung-0 kernel qualification of two exact modules and deny umbrella, registry, device, experiment, integration, Nursery, Living Mind, safety, or architecture credit.",
+      "evidence_sha256": "4e271f24b559b7023d9d2fb574d04a3d435f99453cc934332283d696a1038e0f",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_TWO_SLOT_EP_TWO_MODULE_QUALIFICATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260821T063005Z-codex-retention-builder-v1-4-c93bec83"
+  },
+  "object_sha256": "5ad06befa76e7c60cc1cb3b53fd297fb55a54ec1efd6c9596cb6e67483d07c07",
+  "object_type": "review",
+  "prepublication_commit": "2d6ffe21bf0959cdfd865154a159ecd68d5e1d3c",
+  "prepublication_tree": "5fef913ee1ba404b11fe7f177461f1e81bbf3be3",
+  "punches": [],
+  "report": {
+    "bytes": 7005,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/TWO_SLOT_CENTERED_EP_TWO_MODULE_FORMAL_SOFTWARE_REVIEW_2026-08-21.md",
+    "sha256": "4e271f24b559b7023d9d2fb574d04a3d435f99453cc934332283d696a1038e0f"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "4e271f24b559b7023d9d2fb574d04a3d435f99453cc934332283d696a1038e0f",
+    "role": "software_reviewer",
+    "session_id": "20260821T064257Z-fresh-lm-core-software-referee-c03ef50e"
+  },
+  "schema_version": 2,
+  "target_sha256": "b865e13fffc2a4d8d8cecdf58e93e6f19b2141e84aeeb9e6d3dc8af8c4322aad",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundation.local/schema/hermes-external-cards-v1",
+  "additionalProperties": false,
+  "properties": {
+    "cards": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "card_key": { "type": "string" },
+          "external_state": { "enum": ["triage", "todo", "ready", "running", "blocked", "done", "archived"] },
+          "projection_sha256": { "pattern": "^[0-9a-f]{64}$", "type": "string" }
+        },
+        "required": ["card_key", "external_state", "projection_sha256"],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema_version": { "const": 1 }
+  },
+  "required": ["cards", "schema_version"],
+  "type": "object"
+}

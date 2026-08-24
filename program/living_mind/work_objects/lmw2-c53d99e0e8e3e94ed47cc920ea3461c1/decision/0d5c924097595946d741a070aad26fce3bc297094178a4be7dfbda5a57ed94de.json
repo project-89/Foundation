@@ -1,0 +1,123 @@
+{
+  "causal_inputs": [
+    "5ad06befa76e7c60cc1cb3b53fd297fb55a54ec1efd6c9596cb6e67483d07c07",
+    "b865e13fffc2a4d8d8cecdf58e93e6f19b2141e84aeeb9e6d3dc8af8c4322aad",
+    "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-centered-ep-two-module-formal-qualification-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/AddressedBank.lean",
+          "Foundation/Rung0_Substrate/AddressedTransitionBank.lean",
+          "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+          "Foundation/Rung0_Substrate/Cancellation.lean",
+          "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+          "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+          "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+          "Foundation/Rung0_Substrate/GibbsEntropy.lean",
+          "Foundation/Rung0_Substrate/Kuramoto.lean",
+          "Foundation/Rung0_Substrate/Primitives.lean",
+          "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+          "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+          "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+          "experiments/lm_core/research_manifests/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-617020f92a2c612eb76655207573552e/decision/e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6.json",
+          "program/living_mind/work_objects/lmw2-617020f92a2c612eb76655207573552e/work_spec/795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_two_slot_centered_ep_two_module_qualification_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1"
+        ]
+      },
+      "statement": "Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, exact ReciprocalTwoSlotSuccessorRepresentation.lean SHA-256 30622314b4b75f6c2ac54594a70c05d5f5bbc10bcecefac640e05b58f121b216 / 15,357 bytes and exact CenteredEPRefinesTwoSlotProtectedUpdate.lean SHA-256 d3f6ad0764bf9936b6f28749a3774836ca5756bd6f19c917320f763aaa239edc / 30,591 bytes elaborate together in exactly one focused `lake --no-cache build`. Both exact files contain none of the forbidden source tokens sorry, admit, axiom, or unsafe, and a focused `#print axioms` audit of the two registered declarations plus twelve load-bearing representation, swap-obstruction, addressing, capacity, finite-temperature EP, protected-retention, residual-decomposition, norm-budget, and exact-zero-residual declarations reports no axioms beyond propext, Classical.choice, and Quot.sound. Qualification is conditional Rung-0 kernel compilation of these exact bytes only. The reciprocal carrier realizes a supplied linear successor map through typed clamp/read ports; it does not learn the map or a delay. One-sided swapping returns the adjoint under the explicit witness, while simultaneous slot-and-port swapping is covariant. The centered EP module proves an exact finite-Gibbs derivative and a conditional physical-update decomposition only under its exposed finite-ensemble, orthonormality, telemetry, calibration, projection, residual, and write premises; zero residuals are separately required for exact protected-update equality. The command is source-read-only and the Candidate is operational-receipt-only. This grants no additional source custody, no Foundation umbrella import, no generated-registry discovery, no full-project or CI qualification, no automatic temporal discovery, sequence learning, settling, sampling concentration, calibration truth, nonzero novelty, protected-rank growth, task success, device or skyrmion conformance, thermodynamic interpretation, experiment execution or result, Physical Nursery or Living Mind capability, integration, safety certification, or architecture-rung credit. Every physical, statistical, temporal, learning, and bridge premise remains an explicit later obligation."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "f9a744f5450522281a5cd2ac650c26d067dcae376358cb554eee66f66f535ba8",
+    "role": "decision_maker",
+    "session_id": "20260821T065735Z-fresh-lm-core-evidence-adjudicator-b52d0f4d"
+  },
+  "display_id": "LMFORMAL_TWO_SLOT_EP_TWO_MODULE_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T061713Z-codex-retention-sensitivity-v12-author-da30ebec",
+      "20260821T063005Z-codex-retention-builder-v1-4-c93bec83",
+      "20260821T064257Z-fresh-lm-core-software-referee-c03ef50e"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "5365f6d9122f6a9170a175999d08d10531be9df8",
+  "integration_tree": "472302f0d2b819e8011c3b7020ea8aa1a46b677b",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AddressedBank.lean",
+      "Foundation/Rung0_Substrate/AddressedTransitionBank.lean",
+      "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+      "Foundation/Rung0_Substrate/Cancellation.lean",
+      "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+      "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+      "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+      "Foundation/Rung0_Substrate/GibbsEntropy.lean",
+      "Foundation/Rung0_Substrate/Kuramoto.lean",
+      "Foundation/Rung0_Substrate/Primitives.lean",
+      "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+      "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+      "experiments/lm_core/research_manifests/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-617020f92a2c612eb76655207573552e/decision/e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6.json",
+      "program/living_mind/work_objects/lmw2-617020f92a2c612eb76655207573552e/work_spec/795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_two_slot_centered_ep_two_module_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1"
+    ]
+  },
+  "object_sha256": "0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de",
+  "object_type": "decision",
+  "prepublication_commit": "a885267cca13e0fe3a51e4998e73ad6ad4069558",
+  "prepublication_tree": "29e280060e38bac46ce06748086f6e0102c63972",
+  "report": {
+    "bytes": 3745,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/TWO_SLOT_CENTERED_EP_TWO_MODULE_FORMAL_DECISION_2026-08-21.md",
+    "sha256": "f9a744f5450522281a5cd2ac650c26d067dcae376358cb554eee66f66f535ba8"
+  },
+  "review_sha256s": [
+    "5ad06befa76e7c60cc1cb3b53fd297fb55a54ec1efd6c9596cb6e67483d07c07"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
+}

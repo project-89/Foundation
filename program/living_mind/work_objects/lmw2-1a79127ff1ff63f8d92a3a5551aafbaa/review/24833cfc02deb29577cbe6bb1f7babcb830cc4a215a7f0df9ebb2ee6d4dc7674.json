@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "WORK_CANDIDATE_OR_REPORT_SUBSTITUTION",
+      "description": "Bind the exact Work, WorkSpec, Candidate, registered authority parent, closed Candidate branch, committed report blob, and prepublication tip before accepting the staging claim.",
+      "evidence_sha256": "a4f20dafebe652490f59bea908cfe97566b05933238868e08bfaacebabbb5b67",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_OR_PAYLOAD_REPLACEMENT",
+      "description": "Recompute the envelope file/object seals and require every one of the fourteen payloads to match its declared implementation postimage by bytes, mode, Git blob, and SHA-256.",
+      "evidence_sha256": "a4f20dafebe652490f59bea908cfe97566b05933238868e08bfaacebabbb5b67",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DESTINATION_PREIMAGE_OR_LIVE_WRITE_SUBSTITUTION",
+      "description": "Reconstruct the exact fourteen-path compact inventory and require all canonical and closed-Candidate destinations to remain at their declared base preimages.",
+      "evidence_sha256": "a4f20dafebe652490f59bea908cfe97566b05933238868e08bfaacebabbb5b67",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "QUALIFICATION_DEPENDENCY_LAUNDERING",
+      "description": "Bind the exact settled source-qualification WorkSpec, Candidate, Review, complete Decision, donor commit/tree, and inventory digest carried by the envelope.",
+      "evidence_sha256": "a4f20dafebe652490f59bea908cfe97566b05933238868e08bfaacebabbb5b67",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_STREAM_REPLACEMENT",
+      "description": "Bind the focused and operational receipts plus exact untruncated stdout/stderr byte and SHA-256 seals without rerunning the frozen 92-test and hostile 8-test evidence.",
+      "evidence_sha256": "a4f20dafebe652490f59bea908cfe97566b05933238868e08bfaacebabbb5b67",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRODUCER_REVIEWER_CUSTODY_COLLISION",
+      "description": "Bind producer actor/session and require a fresh, distinct packet-authorized software reviewer actor and session.",
+      "evidence_sha256": "a4f20dafebe652490f59bea908cfe97566b05933238868e08bfaacebabbb5b67",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTIVATION_CAS_SCIENCE_OR_CREDIT_EXPANSION",
+      "description": "Require byte-identical root activation, zero canonical destination writes, and no certificate, activation, CAS, scientific execution, result, empirical credit, or capability credit.",
+      "evidence_sha256": "a4f20dafebe652490f59bea908cfe97566b05933238868e08bfaacebabbb5b67",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_PUBLISHER_AUTHORITY_CUTOVER_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260821T170505Z-codex-retention-builder-v1-4-b3720419"
+  },
+  "object_sha256": "24833cfc02deb29577cbe6bb1f7babcb830cc4a215a7f0df9ebb2ee6d4dc7674",
+  "object_type": "review",
+  "prepublication_commit": "dae0355a90b315261559e4c479c32bdd27374ab9",
+  "prepublication_tree": "f7db716d8841d4e7e5ba7f227c3f4c6daec1eb54",
+  "punches": [],
+  "report": {
+    "bytes": 6831,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1a79127ff1ff63f8d92a3a5551aafbaa/PUBLISHER_AUTHORITY_SUCCESSOR_STAGING_SOFTWARE_REVIEW_2026-08-21.md",
+    "sha256": "a4f20dafebe652490f59bea908cfe97566b05933238868e08bfaacebabbb5b67"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "a4f20dafebe652490f59bea908cfe97566b05933238868e08bfaacebabbb5b67",
+    "role": "software_reviewer",
+    "session_id": "20260822T035657Z-fresh-lm-core-software-referee-a9982aef"
+  },
+  "schema_version": 2,
+  "target_sha256": "916687e811d4c74feec109ef402e0a6c2653143c82f6e5a576c3fc26344e8ecf",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-1a79127ff1ff63f8d92a3a5551aafbaa",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a38ea1c89e4dd9c9a94dea7df820badc0983b2f515cc79c5c20ab0c92c925893"
+}

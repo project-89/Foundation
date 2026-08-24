@@ -1,0 +1,99 @@
+{
+  "causal_inputs": [
+    "3cd0a158b9d2f90f66bb937994c53decd42428d0578c71f408483fbf477f356d",
+    "3ddd9f6fcf9904ea3f76e4cfdd4bcc61eb648ae98aacc1838509f2a4bc64f2a6",
+    "c8f0ce1b1cd9fcdd80d6ee31df110c01b5badc0ede2bda8db7af4abe2b486b6f"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmformal-0022-no-potential-boundaries-r2",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Rung0_Substrate/StuartLandauNoPotential.lean",
+          "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+          "experiments/lm_core/hypotheses/LMHYP-0016.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e90776aedc53231280fc31d1ac04514",
+          "experiments/lm_core/research_manifests/lmw2-9e90776aedc53231280fc31d1ac04514.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/decision/7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280.json",
+          "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/work_spec/b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_0022_r2",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e90776aedc53231280fc31d1ac04514"
+        ]
+      },
+      "statement": "At the authority-bound source tree and pinned Lean toolchain, the Stuart-Landau no-potential module elaborates the exact finite mixed-partial obstructions for the named directed-diffusive and one-site rotational fields, excluding only the stated global C2 Euclidean scalar-gradient representations. This grants no broader no-Lyapunov, no-local-potential, stability, empirical, physical, capability, integration, warning-clean/full-project-build, or higher-rung claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "73802f7d31520052555f9e9c7f43b7615b3efd872871c42f94661040342ec381",
+    "role": "decision_maker",
+    "session_id": "20260824T025857Z-fresh-lm-core-evidence-adjudicator-04207c2c"
+  },
+  "display_id": "LMFORMAL_0022_R2",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260817T211728Z-codex-retention-sensitivity-v12-author-f7f376c8",
+      "20260817T212222Z-codex-retention-builder-v1-4-db57f7ce",
+      "20260824T022344Z-fresh-lm-core-software-referee-31e55b43"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "61b9b2495e277c4ea50fbf213e9f19d885ee21cc",
+  "integration_tree": "b705688a16f9c4730db0e126c1104c4cabfe4daa",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/StuartLandauNoPotential.lean",
+      "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/formalization/STUART_LANDAU_CLR_SEAM_PREREG_V1.md",
+      "experiments/lm_core/hypotheses/LMHYP-0016.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e90776aedc53231280fc31d1ac04514",
+      "experiments/lm_core/research_manifests/lmw2-9e90776aedc53231280fc31d1ac04514.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/decision/7e3e2b3b70beb44bc1c32e2143db7f3edb5d8d617147266f3b8cdcf9e311b280.json",
+      "program/living_mind/work_objects/lmw2-0c4dec25d0ef93b05beec813eabfa443/work_spec/b615b1a6fd8b28a6593c91e0cbc8676cbfccbd90a1b862e2541c4b5cd5883a0f.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_0022_r2",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e90776aedc53231280fc31d1ac04514"
+    ]
+  },
+  "object_sha256": "e9982399fafded28341050c6db0ff7644f73f4fc7b973b55f7a074218f6d7b25",
+  "object_type": "decision",
+  "prepublication_commit": "2eeee11bdd87869d633bfd93b7dd823cb5ed5953",
+  "prepublication_tree": "056368d399d4aa6ba3437348d0dcc9c7664cfa8e",
+  "report": {
+    "bytes": 2207,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9e90776aedc53231280fc31d1ac04514/LMFORMAL_0022_R2_DECISION_2026-08-23.md",
+    "sha256": "73802f7d31520052555f9e9c7f43b7615b3efd872871c42f94661040342ec381"
+  },
+  "review_sha256s": [
+    "3ddd9f6fcf9904ea3f76e4cfdd4bcc61eb648ae98aacc1838509f2a4bc64f2a6"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-9e90776aedc53231280fc31d1ac04514",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c8f0ce1b1cd9fcdd80d6ee31df110c01b5badc0ede2bda8db7af4abe2b486b6f"
+}

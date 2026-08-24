@@ -1,0 +1,134 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "7f9d7795520ec4dbbac9ce873fd1e5912311ea3646c5003086f49bef50157871",
+    "role": "author",
+    "session_id": "20260820T181354Z-codex-retention-sensitivity-v12-author-075a5c49"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "physical-nursery-growth-umbrella-integration-visibility-only",
+      "max_rung": 0,
+      "statement": "After exact formal qualification WorkSpec f6f704706b7e556a17cab8ea75b0f99d3ff90d672509be8836b1668e842df409 and Decision 2768fecf5782e0b2abb41322b76bc254b8b5abc9635dd6bb1f599bd9c0356950, introduce exactly one explicit final-Rung-0 umbrella import in Foundation.lean, Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement, immediately after CertifiedCoherenceGrowth and before Rung-1, without altering any of the eight qualified sources: NurseryGrowthCertificate.lean SHA-256 e1997b95d7d33f44d7a2c2572b7ea2bcaea206b2c081778adbc8a55036827369 / 12,338 bytes; ProtectedSubspaceGrowth.lean SHA-256 b0a3c7724440b5a46e7f0686a8907855eb1a33afec191925002ea7e538977ea4 / 14,170 bytes; ApproximateProtectedRetention.lean SHA-256 75cd806991c917f604d1c887dc120f2ada2d4104244deaaaa557ab355facf9f3 / 11,194 bytes; MarginStablePhysicalSelection.lean SHA-256 ac1d8b21f71301ff3c85816020dd7223bf33cef71f5a7a7f4b5ab79cfca6d5f1 / 5,107 bytes; BoundedPhysicalUpdateRefinement.lean SHA-256 3424956e063b9f65af11f98e37a038665cf69b0d1efc176b74a021518fc2b4a7 / 5,396 bytes; EnergyAccountedLearningStep.lean SHA-256 29dd11cab54786d0fc2af9a87a4ab2a251c0c26d658adc56ecadda7660a35dd0 / 4,512 bytes; TransactionalGrowthSemantics.lean SHA-256 c83978d3a3914c3724d1427e79aaea0fcced61dc250f0a855434ea939c8c7eb2 / 9,257 bytes; PhysicalNurseryGrowthRefinement.lean SHA-256 6452ef38ad19e27c6fe2ddd3b8398c71ee1c4f59292ad783355ec57922d2eb31 / 71,400 bytes. Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, the full Foundation target builds and GenViews changes the theorem registry from exactly 403 to exactly 411 nodes by adding exactly eight unique Rung-0, proven, sorry-free declarations: coherenceIntervalCertificate_certifiedStep, energyChange_le_accumulatedLedger, finiteTrace_shadowing_le, observedTargetError_le_regularizedFactor_add, physicalCandidatePair_eq_ideal_of_scoreError, physicalNurseryCertificateGate, physicalCapital_mono_of_rankBridge, and settleAbort_unavailable_kind. This grants umbrella integration, full-build compatibility, and generated theorem-graph visibility of the already conditionally qualified exact source surface only. It grants no new theorem or source qualification, no automatic certificate construction or complete gate, no unconditional physical restoration, no device or skyrmion conformance, no empirical measurement or calibration, no thermodynamic, entropy, free-energy, heat, or Landauer interpretation, no universal-physics law or unconditional dC/dt >= 0, no infinite-horizon convergence or deployed continual learning, no Nursery or Living Mind capability, no safety certification, and no architecture-rung credit. Every selection margin, observation/refinement bound, novelty/rank/capital adapter, transaction invariant, energy ledger, physical bridge, and all-committed finite-trace premise remains external."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-physical-nursery-growth-umbrella-integration",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "2768fecf5782e0b2abb41322b76bc254b8b5abc9635dd6bb1f599bd9c0356950",
+      "work_id": "lmw2-d51f1d933942ac91f2f3eac5cd288571",
+      "work_spec_sha256": "f6f704706b7e556a17cab8ea75b0f99d3ff90d672509be8836b1668e842df409"
+    }
+  ],
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_UMBRELLA_INTEGRATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess\nP=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();G=lambda *a:subprocess.check_output(a,text=True).strip()\nB='Foundation/Rung0_Substrate/'\nL=[('NurseryGrowthCertificate','e1997b95d7d33f44d7a2c2572b7ea2bcaea206b2c081778adbc8a55036827369',12338),('ProtectedSubspaceGrowth','b0a3c7724440b5a46e7f0686a8907855eb1a33afec191925002ea7e538977ea4',14170),('ApproximateProtectedRetention','75cd806991c917f604d1c887dc120f2ada2d4104244deaaaa557ab355facf9f3',11194),('MarginStablePhysicalSelection','ac1d8b21f71301ff3c85816020dd7223bf33cef71f5a7a7f4b5ab79cfca6d5f1',5107),('BoundedPhysicalUpdateRefinement','3424956e063b9f65af11f98e37a038665cf69b0d1efc176b74a021518fc2b4a7',5396),('EnergyAccountedLearningStep','29dd11cab54786d0fc2af9a87a4ab2a251c0c26d658adc56ecadda7660a35dd0',4512),('TransactionalGrowthSemantics','c83978d3a3914c3724d1427e79aaea0fcced61dc250f0a855434ea939c8c7eb2',9257),('PhysicalNurseryGrowthRefinement','6452ef38ad19e27c6fe2ddd3b8398c71ee1c4f59292ad783355ec57922d2eb31',71400)]\nQ={B+n+'.lean':(h,z) for n,h,z in L};F='Foundation.lean';R='generated/registry.yaml';A=Q|{F:('a0be3fbf5bfac7fed1d91b49556450ec2d8659d649ca228741b40eba7f8845fd',5395),R:('1e20161053f7dea5c6a5a44379bf0bb30394c65e0d3653fea99fe2331b426b13',161700)}\nassert not G('git','status','--porcelain') and all((len(P(p).read_bytes()),H(p))==(z,h) for p,(h,z) in A.items())\nb=P(F).read_bytes();old=b'import Foundation.Rung0_Substrate.CertifiedCoherenceGrowth\\nimport Foundation.Rung1_EM_2D.Critical\\n';new=b'import Foundation.Rung0_Substrate.CertifiedCoherenceGrowth\\nimport Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement\\nimport Foundation.Rung1_EM_2D.Critical\\n'\nassert b.count(old)==1 and b'PhysicalNurseryGrowthRefinement\\n' not in b;o=b.replace(old,new);assert (len(o),hashlib.sha256(o).hexdigest())==(5461,'90a11913c9a5ac5b9e3fd4165bf0afe8584ddecfaca63ead3e45f35681692a11')\nt=P(F+'.physical-nursery.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(o);f.flush();os.fsync(f.fileno());f.close();os.replace(t,P(F))\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink() and G('git','-C',str(M),'rev-parse','HEAD')=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';K='/Users/parzival/.elan/bin/lake';subprocess.run([K,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([K,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E)\nassert (len(P(F).read_bytes()),H(F))==(5461,'90a11913c9a5ac5b9e3fd4165bf0afe8584ddecfaca63ead3e45f35681692a11') and (len(P(R).read_bytes()),H(R))==(165132,'e52e6b7c797cc100b9e004b419092ffce62db01b3f9e99e5999dca6abfa563eb') and all((len(P(p).read_bytes()),H(p))==(z,h) for p,(h,z) in Q.items())\ns=P(R).read_text();assert s.count('node_count: 411\\n')==1;p='Foundation.Rung0.PhysicalNursery.';D=[p+x for x in 'coherenceIntervalCertificate_certifiedStep energyChange_le_accumulatedLedger finiteTrace_shadowing_le observedTargetError_le_regularizedFactor_add physicalCandidatePair_eq_ideal_of_scoreError'.split()]+['Foundation.Rung0.PhysicalNurseryGrowthRefinement.physicalNurseryCertificateGate','Foundation.Rung0.ProtectedSubspaceGrowth.physicalCapital_mono_of_rankBridge','Foundation.Rung0.TransactionalGrowthSemantics.settleAbort_unavailable_kind'];assert len(D)==len(set(D))==8\nfor d in D:\n q='  - decl: '+d+'\\n';assert s.count(q)==1;i=s.index(q);j=s.find('  - decl:',i+len(q));z=s[i:j if j>=0 else len(s)];assert all(z.count(x)==1 for x in ['    rung: 0\\n','    kind: proven\\n','    sorry: false\\n'])\ng=' '+G('git','status','--porcelain=v1','--untracked-files=all');assert {x[3:] for x in g.splitlines()}=={F,R};print('PHYSICAL_NURSERY_GROWTH_UMBRELLA_OK: one final Rung-0 import; 8 exact sources unchanged; full Foundation build; GenViews 403->411; exactly 8 bounded Rung-0 proven sorry-free nodes')\n"
+      ],
+      "command_id": "INTEGRATE_PHYSICAL_NURSERY_GROWTH_UMBRELLA_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "e4f0f4a659d2a5f2ec6486475caa81ebc2e1fe6548c48d47e7090612399fde60",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "4416dfa63e820d022c92de3c7779341988894204",
+  "prepublication_tree": "76e355ca1ac1e3ab31eac47fa1e474fe7e80c5c6",
+  "question": {
+    "protocol_evidence_id": "PHYSICAL_NURSERY_GROWTH_UMBRELLA_403_TO_411_6452EF38",
+    "question_key": "INTEGRATION:PHYSICAL_NURSERY_GROWTH:FOUNDATION_REGISTRY:V1",
+    "statement": "Can the exact formally qualified eight-module Physical Nursery growth layer be imported once at the final Rung-0 umbrella slot, with one full Foundation build and an exact registry-only 403-to-411 increase consisting solely of its eight bounded conditional NodeMeta declarations?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation.lean",
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+      "Foundation/Rung0_Substrate/BoundedPhysicalUpdateRefinement.lean",
+      "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+      "Foundation/Rung0_Substrate/EnergyAccountedLearningStep.lean",
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+      "Foundation/Rung0_Substrate/NurseryGrowthCertificate.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/ProtectedSubspaceGrowth.lean",
+      "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+      "Foundation/Rung0_Substrate/SelectionFlowCommutation.lean",
+      "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+      "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+      "Tools/GenViews.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0019.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7f9d7795520ec4dbbac9ce873fd1e591",
+      "experiments/lm_core/research_manifests/lmw2-7f9d7795520ec4dbbac9ce873fd1e591.json",
+      "generated/registry.yaml",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-d51f1d933942ac91f2f3eac5cd288571/decision/2768fecf5782e0b2abb41322b76bc254b8b5abc9635dd6bb1f599bd9c0356950.json",
+      "program/living_mind/work_objects/lmw2-d51f1d933942ac91f2f3eac5cd288571/work_spec/f6f704706b7e556a17cab8ea75b0f99d3ff90d672509be8836b1668e842df409.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7f9d7795520ec4dbbac9ce873fd1e591",
+      "generated/registry.yaml"
+    ]
+  },
+  "work_id": "lmw2-7f9d7795520ec4dbbac9ce873fd1e591"
+}

@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T17:00:08.533908Z",
+  "branch": "codex/review-eb583e3f-20260820-source",
+  "commit": "0554eaeb3259aeacd18f59c5fd94706b507478dc",
+  "content_sha256": "57f3d709f70907bcb476ffe8dbb124b00f1baa727f33a72a586d7af6521d6bc9",
+  "id": "20260820T170008Z-LM-CORE-RIG-handoff-57f3d709f709",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct decision_maker should bind WorkSpec e97dae23c099092bc1eab39934fb67669a674c2317033e12d77af0a59910fac2, Candidate ca62e5503f60334c568e2d9ee6a2590da3eea8fb8bc24c32a03e7bf309b1d4a0, Review f738a13c8eaed7be9558a390f72a180617ffbe1236a74ee689a50912355344f2, dependency Decision cd9180239d2e64cc3265b7d3ad6aef025d0f1bb8780752368d4c12f5fb414b69, and settle by guarded fast-forward."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T165123Z-fresh-lm-core-software-referee-b6069990",
+    "status": "complete",
+    "summary": "PASS software review f738a13c8eaed7be9558a390f72a180617ffbe1236a74ee689a50912355344f2 published for exact eight-source Candidate ca62e5503f60334c568e2d9ee6a2590da3eea8fb8bc24c32a03e7bf309b1d4a0; no punches; no Lean or CI rerun.",
+    "validation": [
+      "Affected closure PASS at decision_pending with blockers empty and merge_state clean.",
+      "Eight source and receipt seals exact; no escape tokens; fail-closed rejection, committed-only physical rank credit, exact finite-stream margins verified by source inspection."
+    ]
+  },
+  "schema_version": 1
+}

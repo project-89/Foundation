@@ -1,0 +1,113 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "97927ed69fcebb87294620f27e2f716631bd98881cc8262501ede39108dec0ee",
+    "role": "author",
+    "session_id": "20260819T151707Z-codex-retention-sensitivity-v12-author-34350d19"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmformal-value-current-residual-bridge-source-stage-only",
+      "max_rung": 0,
+      "statement": "Exactly one source file with SHA-256 8d984ba4f446a93a70d849c9299bc4ee643c7abb3bc8a09e74e4394b2c9fa0b9 and 4345 bytes is staged at the packet-authorized path; this is implementation custody, not a Lean elaboration PASS, theorem credit, proxy equality, transformer/Lohe identification, or scientific promotion."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-value-current-residual-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0",
+      "work_id": "lmw2-abf8e357714c12755e28f775840b85fc",
+      "work_spec_sha256": "95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e"
+    }
+  ],
+  "display_id": "LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_SOURCE_STAGE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean');assert not p.exists();raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==4345 and hashlib.sha256(raw).hexdigest()=='8d984ba4f446a93a70d849c9299bc4ee643c7abb3bc8a09e74e4394b2c9fa0b9';t=p.with_name('.'+p.name+'.lmformal-value-current.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.link(t,p);os.unlink(t);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+        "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"
+      ],
+      "command_id": "STAGE_LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "904590894bbce4963c4416d5a92eb5a0d150ee6d6543829d5c0782116888b350",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "3fc2e54db291d5be2243aabab67014ad943e6d23",
+  "prepublication_tree": "057f5aed6607fa99219245aa9b025be48ee41bbf",
+  "question": {
+    "protocol_evidence_id": "LMHYP-0027:34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+    "question_key": "CONTROL:LMFORMAL_VALUE_CURRENT_RESIDUAL_BRIDGE_001:SOURCE_STAGE:V1",
+    "statement": "Can the exact conditional value-current-to-residual-power bridge Lean source bytes be introduced at the single packet-authorized path without asserting proxy equality, using a full-graph Fiedler value, identifying transformers with Lohe dynamics, or granting formal theorem credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+      "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166",
+      "experiments/lm_core/research_manifests/lmw2-97927ed69fcebb87294620f27e2f7166.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/decision/dea047d6b89e47a2a075b355d834d8705fa51938913704abee68480d66762ce0.json",
+      "program/living_mind/work_objects/lmw2-abf8e357714c12755e28f775840b85fc/work_spec/95aaf61c3cfe768fcf0a21a409e7600f6feb777e01de35f295893b1c3f98294e.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-3c0bf946b459b584012d.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-97927ed69fcebb87294620f27e2f7166"
+    ]
+  },
+  "work_id": "lmw2-97927ed69fcebb87294620f27e2f7166"
+}

@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-22T10:19:26.384618Z",
+  "branch": "codex/decision-ep-v4-runner-import-bootstrap-20260822",
+  "commit": "165b8931b5ddc0be1a6b1f6a0dc61005f658cd87",
+  "content_sha256": "8739d14d7fc88b908cd889486529431655adc428bde6b2d71345d5d3b6b0d188",
+  "id": "20260822T101926Z-LM-CORE-RIG-handoff-8739d14d7fc8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260822T101309Z-fresh-lm-core-evidence-adjudicator-07f5b0ad",
+    "status": "complete",
+    "summary": "Published narrow COMPLETE Decision e0c63b8f577f656244224c46cc6b9dbacff2bbde8273e204fcd15365dd1c0e82 granting only reviewed EP V4 runner import-bootstrap source custody; no envelope successor, execution authority, scientific run, result, credit, or capability.",
+    "validation": [
+      "WorkSpec, Candidate, Review, and Decision object checks PASS; Work projection complete with no blockers, no next action, no run receipt, and no activity; no command rerun by Decision maker."
+    ]
+  },
+  "schema_version": 1
+}

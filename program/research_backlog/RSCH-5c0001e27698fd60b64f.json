@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "5c0001e27698fd60b64f3f545e99e29a434db6c352fd8c5e1e50c07d9d935df6",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020"
+    },
+    {
+      "definition_sha256": "34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+      "hypothesis_id": "LMHYP-0027"
+    }
+  ],
+  "priority": "P1",
+  "proposal_id": "RSCH-5c0001e27698fd60b64f",
+  "risks": [
+    "A static graph eigenvalue is not a measured relaxation rate and receives no empirical credit.",
+    "The grounded operator required by the decoder cannot be replaced by a full-graph Fiedler value."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "substrate_geometry",
+  "submitted_at": "2026-08-20T03:17:41.860455Z",
+  "submitted_by": {
+    "actor": "hardware-bridge-intake",
+    "commit": "8b46993fec925e832cddf303dacf4e641c8bac42",
+    "provider": "human",
+    "tree": "f1396fb7344df709ebb9e957ce5115434f8633e9"
+  },
+  "success_criteria": [
+    "Freeze the grounded operator from measured work channels and compute its spectral lower bound without outcome fitting.",
+    "Predict held-out recovery trajectories and confidence intervals after localized perturbations.",
+    "Separate operator coercivity, observed decay rate, nonlinear departure, and unmodeled forcing in the receipt."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+    "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/relaxation_recovery"
+  ],
+  "summary": "Test whether the decoder-grounded work operator and its spectral bound prospectively predict physical recovery, keeping static topology distinct from observed relaxation dynamics.",
+  "title": "Hardware grounded-relaxation and spectral-recovery test",
+  "work_kind": "empirical"
+}

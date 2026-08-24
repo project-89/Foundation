@@ -1,0 +1,87 @@
+{
+  "candidate_commit": "2243e63212e4cb8aafcd7781088ca2a31e591bf2",
+  "candidate_tree": "7f60c42e18fcc960922b61b06c43d6f705fc55fe",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean",
+    "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+    "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77/PROMOTE_R28_ROOT_LEAN_SOURCES_EXACT.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "bbe3f94812b015d3cc0f059e52bf03020e5e504c",
+    "candidate_parent_tree": "7ea58e7620836b9ed96733d7b371d2a601f3e59d",
+    "is_clean": true,
+    "main_commit": "bbe3f94812b015d3cc0f059e52bf03020e5e504c",
+    "main_tree": "7ea58e7620836b9ed96733d7b371d2a601f3e59d",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 5217,
+      "change": "added",
+      "git_blob": "fc32bda58f7d9aed2e20ca17f4b43b907deca53e",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean",
+      "sha256": "756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a"
+    },
+    {
+      "bytes": 5208,
+      "change": "added",
+      "git_blob": "452a96d7587b4c913da31f8de963c85bd7d93606",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+      "sha256": "8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728"
+    },
+    {
+      "bytes": 4553,
+      "change": "added",
+      "git_blob": "e60918c3a0bc71f06e89f02d329e725931cf0175",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+      "sha256": "e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f"
+    },
+    {
+      "bytes": 3239,
+      "change": "added",
+      "git_blob": "825664f192365990a0c7f5bd937c5848878b16da",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77/PROMOTE_R28_ROOT_LEAN_SOURCES_EXACT.operational.json",
+      "sha256": "ad5268475adadac69283029f6337628c20849dd9b6ea0646ed3b5d5ce61c76ba"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_ROOT_SOURCES_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "1a2f92399b982a1ee550bb88afde5e62f1aaa98d0879e3bdb7e4fc26aefa7049",
+      "command_id": "PROMOTE_R28_ROOT_LEAN_SOURCES_EXACT",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 3239,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77/PROMOTE_R28_ROOT_LEAN_SOURCES_EXACT.operational.json",
+      "receipt_sha256": "ad5268475adadac69283029f6337628c20849dd9b6ea0646ed3b5d5ce61c76ba",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 74,
+      "stdout_sha256": "f042e9a91b4177a1aaa962c6797149ecc2513252a7c838083b3528cfc0d13ee8"
+    }
+  ],
+  "object_sha256": "f2b59c76aa4ee9fde5fcbd610373dbf7623ab665829384514f6255984b15419d",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1"
+  ],
+  "prepublication_commit": "2243e63212e4cb8aafcd7781088ca2a31e591bf2",
+  "prepublication_tree": "7f60c42e18fcc960922b61b06c43d6f705fc55fe",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a3395d20182474d199af54478eeda7120586ae8035b7f0ab2ef26c053468209c",
+    "role": "producer",
+    "session_id": "20260820T052429Z-codex-retention-builder-v1-4-d72eb076"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-d32c94515e401222ee5097d01d5b6f77",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1"
+}

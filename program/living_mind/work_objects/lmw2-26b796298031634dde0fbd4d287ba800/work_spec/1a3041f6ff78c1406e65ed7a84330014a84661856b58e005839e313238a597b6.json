@@ -1,0 +1,125 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "26b796298031634dde0fbd4d287ba800701588d319c06d80277ab81b4bb4815e",
+    "role": "author",
+    "session_id": "20260820T055309Z-codex-retention-sensitivity-v12-author-ba40a006"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "r28-five-module-formal-qualification",
+      "max_rung": 0,
+      "statement": "Under the pinned Lean toolchain and verified runner copy-on-write cache, the five exact R28-derived sources elaborate together: TopOneMarginStability 8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728 / 5208 bytes; TransitiveTriadResidualAlgebra e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f / 4553; AttentionResidualJacobianBridge 756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a / 5217; SelectionFlowCommutation f12876de5ddc38e8f38dc68fd60b6ec971f1ba3a5306eacbde386a528f10269d / 4822; CandidateIndependentBypassObstruction 85ea4a713a6a62adfd6ef65f72c82af4e16fa9e1505e4ceca634bbf09d9f7cec / 3601. Qualification is limited to Rung-0 algebra and stability under supplied scores, margins, currents, phases, operators, receipts, and intertwining hypotheses. R28 commit b56dae71e74a8ba38e726401cef985210facdda4 and its artifacts remain evidence/input only. No threshold may be selected from R27/R28. No empirical theorem, R27 rescue, replacement selection, trained-transformer identification, Foundation import, registry visibility, causal efficacy, Nursery capability, or architecture-rung credit is granted."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-r28-five-module-bundle",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "59210e7ef9b6f0a07ad38ca0c3d6912f154b7d03d4e67a58d3dd966a13ace941",
+      "work_id": "lmw2-12b92c469033e6bea70e45bc63ffacc3",
+      "work_spec_sha256": "8d482cf2ddbd635fd2b359cd0c1463d07d2b44fd34e71afbf1ee1d1f9f382e24"
+    },
+    {
+      "decision_sha256": "37febb517f9c831b14c355574b1c7c925ed10390f0a4a5f51b78fd21b1fa8479",
+      "work_id": "lmw2-d32c94515e401222ee5097d01d5b6f77",
+      "work_spec_sha256": "f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_LEAN_BUNDLE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,os,pathlib,subprocess;P=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();A={'Foundation/Rung0_Substrate/TopOneMarginStability.lean':('8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728',5208),'Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean':('e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f',4553),'Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean':('756c1392e825ba294e688d19cacaf37691d14dcd0b179d0acd3ca7cf7755db6a',5217),'Foundation/Rung0_Substrate/SelectionFlowCommutation.lean':('f12876de5ddc38e8f38dc68fd60b6ec971f1ba3a5306eacbde386a528f10269d',4822),'Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean':('85ea4a713a6a62adfd6ef65f72c82af4e16fa9e1505e4ceca634bbf09d9f7cec',3601)};assert not subprocess.check_output(['git','status','--porcelain'],text=True);assert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items());Z=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113;subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.TopOneMarginStability','Foundation.Rung0_Substrate.TransitiveTriadResidualAlgebra','Foundation.Rung0_Substrate.AttentionResidualJacobianBridge','Foundation.Rung0_Substrate.SelectionFlowCommutation','Foundation.Rung0_Substrate.CandidateIndependentBypassObstruction'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True);print('R28_FORMAL_BUNDLE_OK: five exact modules elaborate; explicit hypotheses; no threshold selected')"
+      ],
+      "command_id": "CHECK_R28_FIVE_MODULE_FORMAL_BUNDLE_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "1a3041f6ff78c1406e65ed7a84330014a84661856b58e005839e313238a597b6",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "bfb3696f009159aab9a69bf13eebe450df5aac42",
+  "prepublication_tree": "5573740fd9d70abda6ae24079c6bdb07f5c762f3",
+  "question": {
+    "protocol_evidence_id": "R28_FIVE_MODULE_SOURCE_DECISIONS_AND_PINNED_LEAN",
+    "question_key": "FORMAL:R28_FIVE_MODULE_BUNDLE:PINNED_ELABORATION:V1",
+    "statement": "Do all five exact R28-derived Rung-0 modules elaborate together under the pinned Lean toolchain and verified runner copy-on-write cache?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean",
+      "Foundation/Rung0_Substrate/CandidateIndependentBypassObstruction.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/SelectionFlowCommutation.lean",
+      "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+      "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0025.json",
+      "experiments/lm_core/hypotheses/LMHYP-0027.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-26b796298031634dde0fbd4d287ba800",
+      "experiments/lm_core/research_manifests/lmw2-26b796298031634dde0fbd4d287ba800.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-12b92c469033e6bea70e45bc63ffacc3/decision/59210e7ef9b6f0a07ad38ca0c3d6912f154b7d03d4e67a58d3dd966a13ace941.json",
+      "program/living_mind/work_objects/lmw2-12b92c469033e6bea70e45bc63ffacc3/work_spec/8d482cf2ddbd635fd2b359cd0c1463d07d2b44fd34e71afbf1ee1d1f9f382e24.json",
+      "program/living_mind/work_objects/lmw2-d32c94515e401222ee5097d01d5b6f77/decision/37febb517f9c831b14c355574b1c7c925ed10390f0a4a5f51b78fd21b1fa8479.json",
+      "program/living_mind/work_objects/lmw2-d32c94515e401222ee5097d01d5b6f77/work_spec/f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_r28_lean_bundle_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-26b796298031634dde0fbd4d287ba800"
+    ]
+  },
+  "work_id": "lmw2-26b796298031634dde0fbd4d287ba800"
+}

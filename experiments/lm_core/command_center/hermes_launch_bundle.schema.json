@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundation.local/schema/hermes-launch-bundle-v1",
+  "additionalProperties": false,
+  "properties": {
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": { "type": "string" },
+        "clean": { "const": true },
+        "commit": { "pattern": "^[0-9a-f]{40}$", "type": "string" },
+        "tree": { "pattern": "^[0-9a-f]{40}$", "type": "string" }
+      },
+      "required": ["branch", "clean", "commit", "tree"],
+      "type": "object"
+    },
+    "controls": {
+      "additionalProperties": false,
+      "properties": {
+        "caller_supplied_identity_allowed": { "const": false },
+        "foundation_mutation_authorized_by_bundle": { "const": false },
+        "one_worker_per_profile_home": { "const": true },
+        "preflight_must_pass_immediately_before_dispatch": { "type": "boolean" },
+        "scientific_credit": { "const": false }
+      },
+      "required": [
+        "caller_supplied_identity_allowed",
+        "foundation_mutation_authorized_by_bundle",
+        "one_worker_per_profile_home",
+        "preflight_must_pass_immediately_before_dispatch",
+        "scientific_credit"
+      ],
+      "type": "object"
+    },
+    "dispatch": {
+      "additionalProperties": false,
+      "properties": {
+        "argv": { "items": { "type": "string" }, "type": "array" },
+        "cwd": { "const": "." },
+        "environment": {
+          "additionalProperties": false,
+          "properties": {
+            "FOUNDATION_ACTOR": { "type": "string" },
+            "FOUNDATION_PACKET_ID": { "const": "LM-CORE-RIG" },
+            "FOUNDATION_ROLE": { "type": "string" },
+            "FOUNDATION_WORK_ID": { "pattern": "^lmw2-[0-9a-f]{32}$", "type": "string" },
+            "FOUNDATION_WORK_SPEC_SHA256": { "$ref": "#/$defs/sha256" }
+          },
+          "required": [
+            "FOUNDATION_ACTOR", "FOUNDATION_PACKET_ID", "FOUNDATION_ROLE",
+            "FOUNDATION_WORK_ID", "FOUNDATION_WORK_SPEC_SHA256"
+          ],
+          "type": "object"
+        },
+        "mode": { "enum": ["official_harness_agent", "registered_exact_command"] },
+        "model": { "type": "string" },
+        "official_provider_harness_required": { "const": true },
+        "profile": { "type": "string" },
+        "prompt": { "type": "string" },
+        "provider": { "enum": ["openai", "anthropic", "hermes", "human", "other"] }
+      },
+      "required": ["argv", "cwd", "environment", "mode", "model", "official_provider_harness_required", "profile", "prompt", "provider"],
+      "type": "object"
+    },
+    "identity": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": { "type": "string" },
+        "packet_id": { "const": "LM-CORE-RIG" },
+        "packet_role": { "type": "string" },
+        "profile_hint": { "type": "string" },
+        "work_role": { "type": "string" }
+      },
+      "required": ["actor", "packet_id", "packet_role", "profile_hint", "work_role"],
+      "type": "object"
+    },
+    "kind": { "const": "foundation_hermes_launch_bundle" },
+    "launch_bundle_sha256": { "$ref": "#/$defs/sha256" },
+    "preflight": {
+      "additionalProperties": false,
+      "properties": {
+        "argv": { "items": { "type": "string" }, "type": "array" },
+        "required": { "type": "boolean" },
+        "result": { "type": "object" },
+        "status": { "enum": ["not_applicable", "required", "passed"] }
+      },
+      "required": ["required", "status"],
+      "type": "object"
+    },
+    "projection_sha256": { "$ref": "#/$defs/sha256" },
+    "schema_version": { "const": 1 },
+    "work": {
+      "additionalProperties": false,
+      "properties": {
+        "card_key": { "type": "string" },
+        "display_id": { "type": ["string", "null"] },
+        "next_action": { "type": ["string", "null"] },
+        "work_id": { "pattern": "^lmw2-[0-9a-f]{32}$", "type": "string" },
+        "work_spec_sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "required": ["card_key", "display_id", "next_action", "work_id", "work_spec_sha256"],
+      "type": "object"
+    }
+  },
+  "required": ["authority", "controls", "dispatch", "identity", "kind", "launch_bundle_sha256", "preflight", "projection_sha256", "schema_version", "work"],
+  "type": "object",
+  "$defs": {
+    "sha256": { "pattern": "^[0-9a-f]{64}$", "type": "string" }
+  }
+}

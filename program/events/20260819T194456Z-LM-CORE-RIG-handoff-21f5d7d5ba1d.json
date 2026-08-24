@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-19T19:44:56.849026Z",
+  "branch": "codex/run-8ea89e46-20260819t194430z-aa88bb77",
+  "commit": "122d328c2634b40fa6ab00daffbf86f3ce59a948",
+  "content_sha256": "21f5d7d5ba1d188f3ea44e33463c6896e6a07d8ee4a418fcfe3fd32ac5f7c473",
+  "id": "20260819T194456Z-LM-CORE-RIG-handoff-21f5d7d5ba1d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260819T194445Z-codex-retention-builder-v1-4-66730dd2",
+    "status": "complete",
+    "summary": "researchctl run 20260819T194430Z-8ea89e46-amend-nursery-learning-f-aa88bb77: passed",
+    "validation": [
+      "command=AMEND_NURSERY_LEARNING_FORMAL_SCOPE"
+    ]
+  },
+  "schema_version": 1
+}

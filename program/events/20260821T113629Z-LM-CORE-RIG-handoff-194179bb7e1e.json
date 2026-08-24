@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T11:36:29.981590Z",
+  "branch": "codex/decision-lane-c-formal-qualification-20260821",
+  "commit": "22b46a417e626abae9720ab128e1bb36e2dbee23",
+  "content_sha256": "194179bb7e1e0cbc626b25f069e524bef80f884f1b7411ab5887127e66d65064",
+  "id": "20260821T113629Z-LM-CORE-RIG-handoff-194179bb7e1e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Guarded-settle this closed branch to canonical main using detach, exact compare-and-swap, and reattach; then refresh and verify generated views, clean worktrees, and no live sessions or activities."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T112923Z-fresh-lm-core-evidence-adjudicator-039b5f70",
+    "status": "complete",
+    "summary": "Published the sole COMPLETE Lane C two-module formal Decision 56301add91fe0f9ffa60e132010e7e681b2a09efa6cc44fb2bb5dca27bf62307 after sealed-evidence-only adjudication. The grant is conditional Rung-0 kernel qualification of the exact Langevin estimator-refinement and thermal epoch-capital legality modules; the mutable-transcript preservation ceiling remains explicit, with no mixing, Kramers, basin-global, device, metrology, experiment, Nursery, umbrella, capability, safety, integration, or architecture credit.",
+    "validation": [
+      "Exact lm-work-object-check PASS: 20 objects, stage complete, merge_state clean, blockers empty, projection 253245121eb917bb4e674a83f57ca0e7568149be520fa0f86e4429ab988f7a33; no Lean, Lake, CI, theorem audit, cache verifier, RNG, model, device, or experiment rerun."
+    ]
+  },
+  "schema_version": 1
+}

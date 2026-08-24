@@ -1499,6 +1499,8 @@ class ProgramValidationTests(unittest.TestCase):
         script = (ROOT / "ci/check.sh").read_text(encoding="utf-8")
         self.assertRegex(script, r"experiments/lm_core/render_status\.py[^\n]*--check")
         self.assertRegex(script, r"unittest[^\n]*experiments/lm_core")
+        self.assertIn("researchctl hypotheses --check", script)
+        self.assertIn("researchctl backlog check", script)
         for path in (
             "generated/registry.yaml",
             "generated/program_status.md",
@@ -1638,7 +1640,7 @@ class ProgramValidationTests(unittest.TestCase):
             for root in roots:
                 root.mkdir()
             with mock.patch.object(
-                CTL, "validate_program", return_value=([], [], context)
+                CTL, "focused_session_start_context", return_value=context
             ), mock.patch.object(
                 CTL, "coord_home", return_value=home
             ), mock.patch.object(
@@ -1664,6 +1666,183 @@ class ProgramValidationTests(unittest.TestCase):
                     CTL.ProgramError, "write-scope collision"
                 ):
                     CTL.cmd_session_start(args(["experiments/lm_core/a/child"]))
+
+    def test_session_start_hot_path_does_not_replay_global_registry(self):
+        packet = {
+            "write_scope": ["*"],
+            "roles": {"author": "worker"},
+            "role_write_scope": {},
+        }
+        context = {
+            "packets": {"LM-TEST": packet},
+            "policy": {"roles": ["author"], "role_scoped_write_roles": []},
+        }
+        args = SimpleNamespace(
+            actor="worker",
+            provider="other",
+            model="test",
+            packet="LM-TEST",
+            role="author",
+            mode="read",
+            path=None,
+            ttl_hours=1.0,
+            allow_main=False,
+            allow_dirty=False,
+            recovery_note="",
+        )
+        with tempfile.TemporaryDirectory() as tmp_text, mock.patch.object(
+            CTL, "coord_home", return_value=Path(tmp_text) / "coord"
+        ), mock.patch.object(
+            CTL, "focused_session_start_context", return_value=context
+        ) as focused, mock.patch.object(
+            CTL, "validate_program", side_effect=AssertionError("global replay entered hot path")
+        ), mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: (
+                "" if parts[:2] == ("status", "--porcelain")
+                else "codex/test" if parts[:2] == ("branch", "--show-current")
+                else "1" * 40 if parts[:2] == ("rev-parse", "HEAD")
+                else ""
+            ),
+        ), redirect_stdout(StringIO()):
+            CTL.cmd_session_start(args)
+        focused.assert_called_once_with("LM-TEST")
+
+    def test_launch_preflight_is_read_only_and_fail_closed(self):
+        work_id = "lmw2-" + "1" * 32
+        spec_sha = "2" * 64
+        command = {
+            "argv": [sys.executable, "-c", "pass"],
+            "command_id": "TEST_EXACT",
+            "cwd": ".",
+            "environment_sha256": "3" * 64,
+        }
+        spec = {
+            "object_type": "work_spec",
+            "object_sha256": spec_sha,
+            "work_id": work_id,
+            "gate": "engineering",
+            "exact_commands": [command],
+            "controls": {"require_clean_main_candidate": True},
+            "scope": {"write_paths": ["experiments/lm_core/preflight-test"]},
+        }
+        checked = {
+            "verdict": "PASS",
+            "projection": {
+                "work_spec_sha256": spec_sha,
+                "stage": "registered",
+                "next_role": "producer",
+            },
+        }
+        packet_context = {
+            "packets": {
+                "LM-CORE-RIG": {
+                    "roles": {"builder": "builder"},
+                    "write_scope": ["*"],
+                    "role_write_scope": {},
+                }
+            },
+            "policy": {"roles": ["builder"], "role_scoped_write_roles": []},
+        }
+        args = SimpleNamespace(
+            work=work_id,
+            command="TEST_EXACT",
+            actor="builder",
+            min_free_gb=0.0,
+            no_seal_candidate=False,
+        )
+        with mock.patch.object(CTL, "require_living_mind_v2"), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "check_work", return_value=checked
+        ), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "load_affected_objects", return_value=[spec]
+        ), mock.patch.object(
+            CTL, "focused_session_start_context", return_value=packet_context
+        ), mock.patch.object(
+            CTL, "v2_activity_projection", return_value={"active": [], "diagnostics": []}
+        ), mock.patch.object(
+            CTL, "active_sessions", return_value=[]
+        ), mock.patch.object(
+            CTL, "recorded_command_attempts", return_value=[]
+        ) as attempts, mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: (
+                "main" if parts[:2] == ("branch", "--show-current")
+                else "" if parts[:2] == ("status", "--porcelain")
+                else "4" * 40 if parts == ("rev-parse", "HEAD")
+                else "5" * 40 if parts == ("rev-parse", "HEAD^{tree}")
+                else ""
+            ),
+        ), redirect_stdout(StringIO()) as output:
+            self.assertEqual(CTL.cmd_lm_run_preflight(args), 0)
+        result = json.loads(output.getvalue())
+        self.assertFalse(result["dispatch_authorized"])
+        self.assertFalse(result["credit"])
+        self.assertEqual(result["command_id"], "TEST_EXACT")
+        attempts.assert_called_once_with(work_id, "TEST_EXACT")
+
+        with mock.patch.object(CTL, "require_living_mind_v2"), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "check_work", return_value=checked
+        ), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "load_affected_objects", return_value=[spec]
+        ), mock.patch.object(
+            CTL, "focused_session_start_context", return_value=packet_context
+        ), mock.patch.object(
+            CTL, "v2_activity_projection", return_value={"active": [], "diagnostics": []}
+        ), mock.patch.object(CTL, "active_sessions", return_value=[]), mock.patch.object(
+            CTL, "recorded_command_attempts", return_value=["already-sealed"]
+        ), mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: (
+                "main" if parts[:2] == ("branch", "--show-current")
+                else "" if parts[:2] == ("status", "--porcelain")
+                else "4" * 40
+            ),
+        ), self.assertRaisesRegex(CTL.ProgramError, "already has recorded attempt"):
+            CTL.cmd_lm_run_preflight(args)
+
+    def test_v2_scheduler_projects_hundreds_of_disjoint_lanes_deterministically(self):
+        rows = [
+            {
+                "work_id": f"lmw2-{index:032x}",
+                "display_id": f"LMWORK_SCALE_{index:03d}",
+                "stage": "registered",
+                "next_action": "publish_candidate",
+                "next_role": "producer",
+                "dependencies": [],
+                "scope": {
+                    "read_paths": [f"science/scale/{index}"],
+                    "write_paths": [f"science/scale/{index}"],
+                },
+                "scheduling": {
+                    "priority": "P1",
+                    "concurrency_group": f"lane-{index}",
+                    "resource_class": f"resource-{index}",
+                    "conflicts_with": [],
+                },
+            }
+            for index in range(256)
+        ]
+        forward = CTL.build_v2_scheduler_plan(rows, max_active=256)
+        reverse = CTL.build_v2_scheduler_plan(list(reversed(rows)), max_active=256)
+        self.assertEqual(forward, reverse)
+        self.assertEqual(len(forward["launch_candidates"]), 256)
+        self.assertTrue(all(row["readiness"] == "ready" for row in forward["work"]))
+
+        overlapping = copy.deepcopy(rows)
+        for row in overlapping:
+            row["scope"] = {
+                "read_paths": ["science/shared"],
+                "write_paths": ["science/shared"],
+            }
+        serialized = CTL.build_v2_scheduler_plan(overlapping, max_active=256)
+        self.assertEqual(len(serialized["launch_candidates"]), 1)
+        self.assertEqual(
+            sum(row["readiness"] == "queued_capacity" for row in serialized["work"]),
+            255,
+        )
 
     def _living_mind_work_fixture(self):
         claims, claim_errors = CTL.load_records(CTL.CLAIMS_DIR)
@@ -2436,6 +2615,8 @@ class ProgramValidationTests(unittest.TestCase):
             CTL, "coord_home", return_value=Path(tmp_text)
         ), mock.patch.object(
             CTL, "validated_living_mind_command_context", return_value=context
+        ), mock.patch.object(
+            CTL, "living_mind_v2_active", return_value=False
         ), mock.patch.object(
             CTL, "active_work_claims", return_value=[]
         ), mock.patch.object(
@@ -6692,6 +6873,145 @@ class ProgramValidationTests(unittest.TestCase):
                 (field, errors),
             )
 
+    def test_non_authoritative_handoff_quarantine_is_exact_and_visible(self):
+        errors, warnings, context = CTL.validate_program(strict=True)
+        self.assertEqual((errors, warnings), ([], []))
+        expected = {
+            "20260822T222859Z-LM-CORE-RIG-handoff-165b36003fab",
+            "20260822T222904Z-LM-CORE-RIG-handoff-21fe4a08ab39",
+            "20260822T224225Z-LM-CORE-RIG-handoff-cfd19ee16c1e",
+        }
+        self.assertEqual(context["non_authoritative_handoff_ids"], expected)
+        accepted, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
+            context["policy"], context["events"]
+        )
+        self.assertEqual((accepted, quarantine_errors), (expected, []))
+        for event_id in expected:
+            event = context["events"][event_id]
+            self.assertEqual(event["kind"], "handoff")
+            self.assertEqual(
+                event["content_sha256"],
+                context["policy"]["non_authoritative_handoff_quarantine"][
+                    event_id
+                ]["content_sha256"],
+            )
+        for work_id in CTL.living_mind_work_index(
+            context["living_mind_work_registry"]
+        ):
+            disposition = CTL.living_mind_work_disposition(work_id, context)
+            self.assertTrue(
+                expected.isdisjoint(disposition["handoff_event_ids"]),
+                (work_id, disposition["handoff_event_ids"]),
+            )
+
+    def test_non_authoritative_handoff_quarantine_rejects_broadening(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        base_policy = context["policy"]
+        events = context["events"]
+        first_id = sorted(base_policy["non_authoritative_handoff_quarantine"])[0]
+
+        wrong_hash = copy.deepcopy(base_policy)
+        wrong_hash["non_authoritative_handoff_quarantine"][first_id][
+            "content_sha256"
+        ] = "0" * 64
+        accepted, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
+            wrong_hash, events
+        )
+        self.assertNotIn(first_id, accepted)
+        self.assertTrue(
+            any("content SHA-256 mismatch" in error for error in quarantine_errors),
+            quarantine_errors,
+        )
+
+        unknown = copy.deepcopy(base_policy)
+        unknown["non_authoritative_handoff_quarantine"]["*"] = {
+            "content_sha256": "0" * 64,
+            "effect": CTL.NON_AUTHORITATIVE_HANDOFF_EFFECT,
+            "reason": "wildcards are forbidden",
+        }
+        _, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
+            unknown, events
+        )
+        self.assertTrue(
+            any("event does not exist" in error for error in quarantine_errors),
+            quarantine_errors,
+        )
+
+        valid_handoff = next(
+            event
+            for event in events.values()
+            if event.get("kind") == "handoff"
+            and isinstance(event.get("payload", {}).get("role"), str)
+            and (
+                packet := CTL.packet_record_for_event_role(event)
+            ) is not None
+            and packet.get("roles", {}).get(event["payload"]["role"])
+            == event.get("actor")
+        )
+        unnecessary = copy.deepcopy(base_policy)
+        unnecessary["non_authoritative_handoff_quarantine"][valid_handoff["id"]] = {
+            "content_sha256": valid_handoff["content_sha256"],
+            "effect": CTL.NON_AUTHORITATIVE_HANDOFF_EFFECT,
+            "reason": "must be rejected because authority is valid",
+        }
+        _, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
+            unnecessary, events
+        )
+        self.assertTrue(
+            any(
+                "historically authorized handoff cannot be quarantined" in error
+                for error in quarantine_errors
+            ),
+            quarantine_errors,
+        )
+
+    def test_non_authoritative_handoff_quarantine_removal_fails_closed(self):
+        real_read_json = CTL.read_json
+        policy = copy.deepcopy(real_read_json(CTL.POLICY_PATH))
+        removed_id = sorted(policy["non_authoritative_handoff_quarantine"])[0]
+        del policy["non_authoritative_handoff_quarantine"][removed_id]
+
+        def read_without_one_quarantine(path):
+            return policy if path == CTL.POLICY_PATH else real_read_json(path)
+
+        with mock.patch.object(
+            CTL, "read_json", side_effect=read_without_one_quarantine
+        ):
+            errors, _, _ = CTL.validate_program(strict=True)
+        self.assertTrue(
+            any(
+                removed_id in error
+                and "was not historically assigned packet role" in error
+                for error in errors
+            ),
+            errors,
+        )
+
+    def test_command_router_activation_recovery_is_not_a_general_bypass(self):
+        self.assertIsNone(
+            CTL.command_router_activation_recovery(
+                CTL.V2WorkObjectError("activation-bound authority file drifted: another-file")
+            )
+        )
+
+    def test_command_router_activation_recovery_rejects_identity_drift(self):
+        policy = copy.deepcopy(CTL.read_json(CTL.POLICY_PATH))
+        policy["command_router_activation_recovery"]["command_router"]["sha256"] = "0" * 64
+        original_read_json = CTL.read_json
+
+        def read_wrong_recovery(path):
+            return policy if path == CTL.POLICY_PATH else original_read_json(path)
+
+        with mock.patch.object(CTL, "read_json", side_effect=read_wrong_recovery):
+            self.assertIsNone(
+                CTL.command_router_activation_recovery(
+                    CTL.V2WorkObjectError(
+                        "activation-bound authority file drifted: foundationctl"
+                    )
+                )
+            )
+
     def test_post_anchor_event_cannot_backdate_out_of_enforcement(self):
         event = {
             "at": "2000-01-01T00:00:00Z",
@@ -8732,8 +9052,8 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
 
     def test_formal_projection_is_identical_across_pinned_generated_only_descendants(self):
         _errors, _warnings, context = CTL.validate_program(strict=True)
-        parent = "9079404602c4262a8cc50ea410d44a7e524b3b94"
-        head = "8a81ce30d569336ba4ad028a7d169667b11a8ac9"
+        parent = "2acbfb6ed14948de9670cae06eb9696210062ed1"
+        head = "4448ea2a6e243a6a20df29faeb1475b03301a8eb"
         changed_paths = set(
             CTL.run_git("diff", "--name-only", parent, head).splitlines()
         )
@@ -8744,7 +9064,6 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
                 "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
                 "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
                 "generated/living_mind_inventory.json",
-                "generated/living_mind_status.md",
                 "generated/program_graph.json",
                 "generated/program_status.md",
             },

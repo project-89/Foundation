@@ -1,0 +1,56 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "b6517b65ff98c457735b1660c8d74acaf05c099eec371cde16ca8840b64e433e",
+  "credit": false,
+  "domain_id": "formal_foundations",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "01b72e00814817bbf7a89fb11ff96b1659545b1d748bc22334ef341296990322",
+      "hypothesis_id": "LMHYP-0006"
+    },
+    {
+      "definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020"
+    },
+    {
+      "definition_sha256": "58601654d56532ad9625ad76d0ab3b23d3a4a03f149cb800d77821499de82b17",
+      "hypothesis_id": "LMHYP-0021"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-b6517b65ff98c457735b",
+  "risks": [
+    "Euler-Maruyama bias, correlated samples, burn-in, and metrology error must be separately bounded.",
+    "Finite Gibbs identities do not establish that a discretized Langevin device samples the Gibbs law within the available settle time.",
+    "Global low-temperature mixing can be exponentially slow in a multibasin landscape; a basin-conditioned local certificate must never be promoted to a global one."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "dynamical_systems",
+  "submitted_at": "2026-08-21T00:02:48.687487Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Add an explicit Euler-Maruyama or device-trajectory refinement defect and export an uncertainty receipt consumable by the calibrated Physical Nursery bridge.",
+    "Expose barrier, system-size, and critical-slowing dependence rather than assuming uniform global mixing.",
+    "Formalize burn-in bias, correlated time-average variance, and two-phase EP error under an explicit LSI or spectral-gap premise, with separate global and basin-conditioned laws."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+    "Foundation/Rung0_Substrate/GibbsEntropy.lean",
+    "docs/STOCHASTIC_ESTIMATOR_CERT_2026-07-04.md",
+    "experiments/ep_kuramoto/edge_memory_v2.py"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean"
+  ],
+  "summary": "Build the missing bridge between exact finite Gibbs algebra and finite-time noisy trajectories. The target is an honest global-or-basin-conditioned estimator certificate with discretization, burn-in, autocorrelation, variance, and critical-slowing terms, never an unqualified low-temperature mixing claim.",
+  "title": "Finite-time Langevin estimator refinement",
+  "work_kind": "formal"
+}

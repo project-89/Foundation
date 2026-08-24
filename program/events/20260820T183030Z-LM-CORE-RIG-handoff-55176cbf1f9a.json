@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-20T18:30:30.262859Z",
+  "branch": "codex/run-3fd1e591-20260820t182357z-c63024fe",
+  "commit": "d6f7b208c3db5352cc68096b13420b2157bb8378",
+  "content_sha256": "55176cbf1f9a82771ecb072f5b0e38d0615304cd5a8305fc78f3fd3d7437db9b",
+  "id": "20260820T183030Z-LM-CORE-RIG-handoff-55176cbf1f9a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260820T182512Z-codex-retention-builder-v1-4-4e3ba67f",
+    "status": "complete",
+    "summary": "researchctl run 20260820T182357Z-3fd1e591-integrate-physical-nurse-c63024fe: passed",
+    "validation": [
+      "command=INTEGRATE_PHYSICAL_NURSERY_GROWTH_UMBRELLA_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

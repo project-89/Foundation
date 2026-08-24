@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PACKET_PREIMAGE_SUBSTITUTION",
+      "description": "Bind the exact parent packet bytes and reject a substituted authority preimage.",
+      "evidence_sha256": "ff1f8ee71e60b988e82ffab5efd89be2b9374204e49a25f9b204913bb90b4702",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PATH_COUNT_ORDER_OR_DUPLICATION",
+      "description": "Require exactly two declared source paths appended once each and in WorkSpec order.",
+      "evidence_sha256": "ff1f8ee71e60b988e82ffab5efd89be2b9374204e49a25f9b204913bb90b4702",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COLLATERAL_AUTHORITY_OR_SCIENTIFIC_MUTATION",
+      "description": "Reject packet mutations outside write_scope or any source, theorem, build, evidence, integration, capability, or rung promotion.",
+      "evidence_sha256": "ff1f8ee71e60b988e82ffab5efd89be2b9374204e49a25f9b204913bb90b4702",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_CANDIDATE_SUBSTITUTION",
+      "description": "Bind the Candidate inventory, clean parent, exact command receipt, environment, stdout, and empty stderr.",
+      "evidence_sha256": "ff1f8ee71e60b988e82ffab5efd89be2b9374204e49a25f9b204913bb90b4702",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_TO_CREDIT_PROMOTION",
+      "description": "Enforce the scope-only claim ceiling and preserve all named scientific and refinement bridge obligations.",
+      "evidence_sha256": "ff1f8ee71e60b988e82ffab5efd89be2b9374204e49a25f9b204913bb90b4702",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_UNIVERSAL_COHERENCE_GROWTH_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T074448Z-codex-retention-builder-v1-4-c8cc800d"
+  },
+  "object_sha256": "cfd850eeaf351203237cc304cee89f0583594ea31d89d94edc8dc8f4136b109c",
+  "object_type": "review",
+  "prepublication_commit": "e0d85ad68b82a122adf418f278b060d0b4f87d25",
+  "prepublication_tree": "c43bf63adf73eb05278639177fc1764742da2ba5",
+  "punches": [],
+  "report": {
+    "bytes": 3779,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4/UNIVERSAL_COHERENCE_GROWTH_SCOPE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "ff1f8ee71e60b988e82ffab5efd89be2b9374204e49a25f9b204913bb90b4702"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ff1f8ee71e60b988e82ffab5efd89be2b9374204e49a25f9b204913bb90b4702",
+    "role": "software_reviewer",
+    "session_id": "20260820T074825Z-fresh-lm-core-software-referee-6a4f52e4"
+  },
+  "schema_version": 2,
+  "target_sha256": "f723701417611b68ba40a826e791777447a20b15ad90c36b9e29f9d15f28306c",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-b18c51730ac07ff79f2d59c1ce4b6fe4",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "fb929edc5c5b1aa4909ec154c50f4249be8a223ac0315c89bca0531abe8bc9c0"
+}

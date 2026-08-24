@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-foundation-intake-referee",
+  "at": "2026-08-20T03:23:41.415832Z",
+  "branch": "codex/hardware-bridge-intake-20260819",
+  "commit": "1b17930ca00278026eadbfe0d1f59e5cb30a729b",
+  "content_sha256": "4f210d6c90d2c1b7819c1a4fb3c5bbc9cf59c2446db0c8e4fa0e0d6c0165a925",
+  "id": "20260820T032341Z-OPS-INTAKE-referee-4f210d6c90d2",
+  "kind": "referee",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 4512,
+    "independence": "Fresh OPS-INTAKE referee is distinct from the human hardware-bridge-intake submitter; audited exact immutable records and gates without executing hardware or Lean work.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/intake/EXPERIMENTAL_HARDWARE_BRIDGE_2026-08-19/REVIEW.md",
+    "review_kind": "design",
+    "reviewed_commit": "1b17930ca00278026eadbfe0d1f59e5cb30a729b",
+    "role": "referee",
+    "session": "20260820T032203Z-fresh-foundation-intake-referee-ee02d948",
+    "sha256": "b5749c060b533017eba1f211f13182398b2a677eafa6f58d660907c8646b24e2",
+    "summary": "PASS for creditless backlog adoption: parent plus eight measurement-conditional, falsifiable lanes; exact live hypothesis bindings; acyclic traceability; no theorem, device-law, static-topology, nominal-energy, execution, Nursery-capability, or architecture-rung credit.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_AND_WORKSPEC_SUBSTITUTION",
+      "description": "Bind the exact Work, WorkSpec, Candidate, clean parent, Candidate commit/tree, publication commit, and closed branch tip/tree before accepting the receipt-only claim.",
+      "evidence_sha256": "6e656886a9cb4a9b8ffed838dedfaa43de22ff58668c5f1d603751844694a9a8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DONOR_INVENTORY_OR_PATH_SUBSTITUTION",
+      "description": "Reconstruct the exact donor-parent relation and twelve-path mode/blob/byte/SHA inventory from Git objects and require the registered compact inventory digest.",
+      "evidence_sha256": "6e656886a9cb4a9b8ffed838dedfaa43de22ff58668c5f1d603751844694a9a8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREDECESSOR_SCAR_LAUNDERING_OR_RETRY",
+      "description": "Require the failed predecessor Work, WorkSpec, run, semantic and file receipts, state seal, closed branch, pre-command custody failure, and genuinely new successor builder custody.",
+      "evidence_sha256": "6e656886a9cb4a9b8ffed838dedfaa43de22ff58668c5f1d603751844694a9a8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRODUCER_REVIEWER_CUSTODY_COLLISION",
+      "description": "Bind producer actor/session and require a distinct packet-authorized software reviewer actor and session.",
+      "evidence_sha256": "6e656886a9cb4a9b8ffed838dedfaa43de22ff58668c5f1d603751844694a9a8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_STREAM_REPLACEMENT_OR_TRUNCATION",
+      "description": "Bind the focused and operational receipts plus exact stdout/stderr bytes and SHA-256 seals; require untruncated streams, exit zero, 92 distinct ok records, and terminal OK.",
+      "evidence_sha256": "6e656886a9cb4a9b8ffed838dedfaa43de22ff58668c5f1d603751844694a9a8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_ACTIVATION_SCIENCE_OR_CREDIT_EXPANSION",
+      "description": "Require a one-path receipt-only Candidate and preserve zero canonical source writes, no activation, no experiment or seed, no result, and credit false.",
+      "evidence_sha256": "6e656886a9cb4a9b8ffed838dedfaa43de22ff58668c5f1d603751844694a9a8",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_SCIENTIFIC_RESULT_PUBLISHER_SOURCE_QUAL_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260821T152827Z-codex-retention-builder-v1-4-fcd8bddb"
+  },
+  "object_sha256": "0d06fe7c6f052f33f67a88118d541cc48abeb2089ceb9097a295586394c12f68",
+  "object_type": "review",
+  "prepublication_commit": "eb4228b74765c443efaf56eae3790db85c3b6cad",
+  "prepublication_tree": "c9663e2104e03cd6cf9f187a524bc7204fa85f72",
+  "punches": [],
+  "report": {
+    "bytes": 5596,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf5d363003954f2ae3c890a9fe24feb/SCIENTIFIC_RESULT_PUBLISHER_SOURCE_SCARBOUND_V2_SOFTWARE_REVIEW_2026-08-21.md",
+    "sha256": "6e656886a9cb4a9b8ffed838dedfaa43de22ff58668c5f1d603751844694a9a8"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6e656886a9cb4a9b8ffed838dedfaa43de22ff58668c5f1d603751844694a9a8",
+    "role": "software_reviewer",
+    "session_id": "20260821T154501Z-fresh-lm-core-software-referee-3266e680"
+  },
+  "schema_version": 2,
+  "target_sha256": "f31c76d53f5742dc23d426528e72c6b412b1804fe3b6cff3d2ff29fae5b03740",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-dcf5d363003954f2ae3c890a9fe24feb",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8898aba4921f6105b67f50d6be60a8975b025bc0ac3f572491128a0d79ccacb8"
+}

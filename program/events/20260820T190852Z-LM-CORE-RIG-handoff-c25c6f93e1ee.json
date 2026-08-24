@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T19:08:52.048759Z",
+  "branch": "codex/register-ac7af38d-a14176fb",
+  "commit": "55b115c7c01148d437d6ee6f3c1f04e90ccc5980",
+  "content_sha256": "c25c6f93e1ee236a391c7a1442b532f160627d034426f77be33cd16a46b442b9",
+  "id": "20260820T190852Z-LM-CORE-RIG-handoff-c25c6f93e1ee",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "researchctl plan --work lmw2-89e57e170cfec5ce13caa6f5ac7af38d"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T190824Z-codex-retention-sensitivity-v12-author-50d00514",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_SCOPE_001 (lmw2-89e57e170cfec5ce13caa6f5ac7af38d).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

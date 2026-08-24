@@ -1,0 +1,67 @@
+{
+  "claim": {
+    "claim_id": "calibrated-device-learning-bridge-source-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope appends exactly the absent CalibratedDeviceLearningBridge.lean path. This precursor grants no source, theorem, Lean, build, test, CI, calibration-validity, measurement-truth, device-conformance, skyrmion, energy, restoration, Nursery-capability, physical-coherence, thermodynamic, integration, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert len(raw)==8137 and hashlib.sha256(raw).hexdigest()=='f5eaba64487d75d3aefb092eeb8ce45b99000645a6ad9c403ccaff1f37028652';d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;add='Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean';before_scope=list(d['write_scope']);before_other={k:v for k,v in d.items() if k!='write_scope'};assert before_scope.count(add)==0;d['write_scope']=before_scope+[add];out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert len(out)==8207 and hashlib.sha256(out).hexdigest()=='1395e077aa7a5b38390b4dcb5906283422a1a3f98e5794db05e371ee69cfd8b3';t=p.with_name(p.name+'.calibrated-device-bridge-scope.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);post=p.read_bytes();z=json.loads(post);assert {k:v for k,v in z.items() if k!='write_scope'}==before_other;assert z['write_scope']==before_scope+[add];assert z['write_scope'].count(add)==1;assert (json.dumps(z,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==post;print('CALIBRATED_DEVICE_BRIDGE_SCOPE_OK: exactly one path; scope only; no source, theorem, Lean, device, physical, or capability credit; sha256='+hashlib.sha256(post).hexdigest())"
+    ],
+    "command_id": "AMEND_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_SCOPE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "hypothesis_id": "LMHYP-0007",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "CALIBRATED_DEVICE_LEARNING_BRIDGE_SCOPE_V1",
+  "question": "Can LM-CORE-RIG append exactly the single calibrated device-learning bridge source path while granting no source, Lean, device-conformance, physical, capability, integration, or architecture-rung credit?",
+  "question_key": "CONTROL:LM_CORE_RIG:CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_SCOPE:V1",
+  "read_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0007.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_cutover.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-calibrated-device-learning-bridge",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}

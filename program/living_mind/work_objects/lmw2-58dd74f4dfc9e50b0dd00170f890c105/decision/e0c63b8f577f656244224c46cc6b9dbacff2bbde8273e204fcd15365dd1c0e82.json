@@ -1,0 +1,117 @@
+{
+  "causal_inputs": [
+    "50c90c831ed3f8af8d9472137a61a7a04342eb6d93c2535bf0efc7151fe82925",
+    "6946e93932b88d3993f7ad5dea8888388d4d10e879557c628990eefcac5fe522",
+    "7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-ep-v4-noncircular-authorization-source-successor-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-58dd74f4dfc9e50b0dd00170f890c105",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.stderr",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.stdout",
+          "experiments/lm_core/research_manifests/lmw2-58dd74f4dfc9e50b0dd00170f890c105.json",
+          "experiments/lm_core/research_manifests/lmw2-9bf88b31d4c6c3882c54e555a57d6f85.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+          "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+          "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+          "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+          "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+          "program/events/20260822T073635Z-LM-CORE-RIG-handoff-dc7730e68821.json",
+          "program/living_mind/work_objects/lmw2-0f9b67746e1296d9ec92ad40888387c7/decision/86dfe87de0907c605ab899b1c73fe6e3dd079de8edc986cdf972bc2a21858b8e.json",
+          "program/living_mind/work_objects/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/work_spec/59173e7056e8dadfb930aee623021e5373ffdcc347efcc70cf03b3f8473000d2.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-58dd74f4dfc9e50b0dd00170f890c105",
+          "experiments/lm_core/two_slot_delay_covariance_v4/runner.py"
+        ]
+      },
+      "statement": "Grant only the reviewed seven-line EP V4 runner local-import bootstrap from donor commit 04d9a963e29ca499729d927377dba7a4557af39d. The resulting runner.py is SHA-256 ed1c939f7dc6bc2438577d33d80a1fefd8d8b313250be870dc01927b5d1ccc4b / 55,476 bytes; companion authorization-source files remain byte-identical. The unchanged launcher progresses past module import and fails closed at the expected pre-envelope binding gate without lease, output, RNG, Candidate, scientific execution, or credit. This grants runner-source custody only and no envelope successor, integration authorization, execution, scientific result, capability, or architecture claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "8b54d6aafbbeec838dbdc27804afa8f944b0cc38b6eb7fd1025c9385929124b5",
+    "role": "decision_maker",
+    "session_id": "20260822T101309Z-fresh-lm-core-evidence-adjudicator-07f5b0ad"
+  },
+  "display_id": "LMEXP_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260822T074836Z-codex-retention-sensitivity-v12-author-d9267be5",
+      "20260822T094807Z-codex-retention-builder-v1-4-f2bbbc88",
+      "20260822T095817Z-fresh-lm-core-software-referee-8f08aba7"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "c43f645775cd3497270d1b5248f46c2bb1cf06e0",
+  "integration_tree": "c1d98e3bd1c0933ffbf3a33a57e02730477362bb",
+  "narrowed_scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-58dd74f4dfc9e50b0dd00170f890c105",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.stderr",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/RUN_EP_V4_SCIENTIFIC_EXACT.preexecution-import-failure.stdout",
+      "experiments/lm_core/research_manifests/lmw2-58dd74f4dfc9e50b0dd00170f890c105.json",
+      "experiments/lm_core/research_manifests/lmw2-9bf88b31d4c6c3882c54e555a57d6f85.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "program/events/20260822T073635Z-LM-CORE-RIG-handoff-dc7730e68821.json",
+      "program/living_mind/work_objects/lmw2-0f9b67746e1296d9ec92ad40888387c7/decision/86dfe87de0907c605ab899b1c73fe6e3dd079de8edc986cdf972bc2a21858b8e.json",
+      "program/living_mind/work_objects/lmw2-9bf88b31d4c6c3882c54e555a57d6f85/work_spec/59173e7056e8dadfb930aee623021e5373ffdcc347efcc70cf03b3f8473000d2.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-58dd74f4dfc9e50b0dd00170f890c105",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py"
+    ]
+  },
+  "object_sha256": "e0c63b8f577f656244224c46cc6b9dbacff2bbde8273e204fcd15365dd1c0e82",
+  "object_type": "decision",
+  "prepublication_commit": "9751d83588baa681282d631be13039ef2507729d",
+  "prepublication_tree": "c0798cfbd99aa83f87c23dbeae6e2f348b8272b7",
+  "report": {
+    "bytes": 2833,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-58dd74f4dfc9e50b0dd00170f890c105/EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE_DECISION_2026-08-22.md",
+    "sha256": "8b54d6aafbbeec838dbdc27804afa8f944b0cc38b6eb7fd1025c9385929124b5"
+  },
+  "review_sha256s": [
+    "6946e93932b88d3993f7ad5dea8888388d4d10e879557c628990eefcac5fe522"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-58dd74f4dfc9e50b0dd00170f890c105",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5"
+}

@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "RUNNER_OR_DONOR_SUBSTITUTION",
+      "description": "Bind the exact donor commit/tree and require the Candidate runner to match its SHA-256, bytes, Git blob, mode, and byte content, with exactly seven added bootstrap lines.",
+      "evidence_sha256": "334697ffd1f3ffee7c1cc86217b43ebe62d1acb3995fb56fed8c4bfdb1cac822",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RUNNER_ONLY_SCOPE_WIDENING",
+      "description": "Require the exact two-path Candidate delta and byte-identical README, common module, authorization schema, and frozen runner test file.",
+      "evidence_sha256": "334697ffd1f3ffee7c1cc86217b43ebe62d1acb3995fb56fed8c4bfdb1cac822",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILURE_SCAR_OR_LAUNCHER_ERASURE",
+      "description": "Bind the exact import-failure receipt and streams, unchanged scientific WorkSpec since scar authority, and exact scientific launcher argv digest.",
+      "evidence_sha256": "334697ffd1f3ffee7c1cc86217b43ebe62d1acb3995fb56fed8c4bfdb1cac822",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_LINEAGE_OR_CUSTODY_SUBSTITUTION",
+      "description": "Recompute WorkSpec/Candidate identities, focused and retained receipt seals, semantic receipt digest, exact linear Candidate ancestry, and clean producer handoff.",
+      "evidence_sha256": "334697ffd1f3ffee7c1cc86217b43ebe62d1acb3995fb56fed8c4bfdb1cac822",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "IMPORT_REPAIR_CROSSES_EXECUTION_GATE",
+      "description": "Bind the expected envelope-static-binding rejection and inspect control flow proving that rejection precedes lease consumption, output creation, and ScientificSeedBank construction.",
+      "evidence_sha256": "334697ffd1f3ffee7c1cc86217b43ebe62d1acb3995fb56fed8c4bfdb1cac822",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENGINEERING_REPAIR_TO_SCIENCE_PROMOTION",
+      "description": "Require absent scientific Candidate, lease, output, bootstrap temporary, RNG use, seed execution, result, scientific credit, and capability credit.",
+      "evidence_sha256": "334697ffd1f3ffee7c1cc86217b43ebe62d1acb3995fb56fed8c4bfdb1cac822",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T094807Z-codex-retention-builder-v1-4-f2bbbc88"
+  },
+  "object_sha256": "6946e93932b88d3993f7ad5dea8888388d4d10e879557c628990eefcac5fe522",
+  "object_type": "review",
+  "prepublication_commit": "010aeb390a0eb204766366c0fc737541a5678d9d",
+  "prepublication_tree": "68b43caad8d5ae129f3fe941cb989dbda41d8d92",
+  "punches": [],
+  "report": {
+    "bytes": 7704,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-58dd74f4dfc9e50b0dd00170f890c105/EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE_SOFTWARE_REVIEW_2026-08-22.md",
+    "sha256": "334697ffd1f3ffee7c1cc86217b43ebe62d1acb3995fb56fed8c4bfdb1cac822"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "334697ffd1f3ffee7c1cc86217b43ebe62d1acb3995fb56fed8c4bfdb1cac822",
+    "role": "software_reviewer",
+    "session_id": "20260822T095817Z-fresh-lm-core-software-referee-8f08aba7"
+  },
+  "schema_version": 2,
+  "target_sha256": "50c90c831ed3f8af8d9472137a61a7a04342eb6d93c2535bf0efc7151fe82925",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-58dd74f4dfc9e50b0dd00170f890c105",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-22T22:46:32.922202Z",
+  "branch": "main",
+  "commit": "f54170c1ba756cd4b14b32851ac822f2894a6d22",
+  "content_sha256": "04100b015afea49252533361412e9cf44e1ad1137988cc0c03d403b0914a11e9",
+  "id": "20260822T224632Z-LM-CORE-RIG-handoff-04100b015afe",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "With sessions/activity empty and disk gate met, perform one governed scientific run as foundation-ci via researchctl --no-seal-candidate; acknowledge only a frozen-grandfather predicate if planner reports exactly that."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260822T224619Z-codex-sol-fa10e35f",
+    "status": "complete",
+    "summary": "Fast-forwarded exact EP V4 004 Candidate plus three distinct independent PASS Reviews to symbolic clean main; no cherry-pick or history rewrite.",
+    "validation": [
+      "main=f54170c1; projection stage execution_ready blockers empty before fast-forward; ancestry includes immutable correction scar and all review branches"
+    ]
+  },
+  "schema_version": 1
+}

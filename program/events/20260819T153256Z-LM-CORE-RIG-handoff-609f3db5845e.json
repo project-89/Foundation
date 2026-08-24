@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-19T15:32:56.898212Z",
+  "branch": "codex/lohe-structural-source-review-20260819",
+  "commit": "7db722f1f0a4c97661c52dae204f07a1ce2d1871",
+  "content_sha256": "609f3db5845edb86a5f05e5e99c1ee7bb926a0816f97b16f391ca60102bf3fe5",
+  "id": "20260819T153256Z-LM-CORE-RIG-handoff-609f3db5845e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260819T153023Z-fresh-lm-core-evidence-adjudicator-b400c1ee",
+    "status": "complete",
+    "summary": "LMHYP-0022 source-stage Candidate settled complete by Decision c8419556; credit limited to exact source custody.",
+    "validation": [
+      "Review 87bafe3e PASS; Decision c8419556 complete; no Lean rerun or theorem/scientific credit"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,96 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "IMPLEMENTATION_BINDING_OR_REPAIR_SUBSTITUTION",
+      "description": "Require all nine envelope implementation hashes to match exact Candidate-lineage bytes, including the lossless JCS-u63 model, regression-test, and validator postimages.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROTOCOL_FREEZE_OR_MANIFEST_DRIFT",
+      "description": "Bind exact freeze, preregistration, 28,824-row manifest, runtime lock, and completed source-authority identities.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RUNTIME_ENVIRONMENT_OR_LAUNCHER_DRIFT",
+      "description": "Bind wrapper mode/hash, Python identity, NumPy/PCG64/thread contract, exact argv digest, and canonical executor-environment digest.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIVATE_OPENING_DISCLOSURE_OR_MISMATCH",
+      "description": "Audit only commitment enforcement and secret-derived identity relationships without reproducing the private opening or target names.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_CROSSES_LEASE_OUTPUT_OR_RNG_BOUNDARY",
+      "description": "Require the affected-work readiness projection before static checks, seed-plan validation, lease consumption, output construction, execution-start, or ScientificSeedBank construction.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_SECOND_ATTEMPT_OR_PRIOR_SCAR_ALIAS",
+      "description": "Require the exact one-path Candidate, sole readiness receipt, absent current lease/output/RunReceipt/journal, and distinct preserved predecessor scar.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RESULT_PUBLISHER_PROTOCOL_INCOMPATIBILITY",
+      "description": "Audit the installed qualified EP V4 adapter against exact authority, environment, lease, output, terminal-schema, corpus-inventory, quota, and credit-false bindings.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ONE_SHOT_REPLAY_OR_DUPLICATE_PUBLICATION",
+      "description": "Require exclusive lease creation, absent-output precondition, exclusive output construction, publisher run fence, existing-RunReceipt refusal, and identity-bound recovery.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FALSE_PAUSED_HANDOFF_PROMOTED_TO_AUTHORITY",
+      "description": "Identify the historically false unregistered claim, preserve its exact bytes as a scar, and keep authority grounded in WorkSpec, Candidate, and Git chronology.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOFTWARE_REVIEW_PROMOTED_TO_RESULT_OR_CAPABILITY",
+      "description": "Keep execution, seed draw, output, RunReceipt, result interpretation, empirical credit, architecture, Nursery, device, and capability claims outside this Review.",
+      "evidence_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_004",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T221242Z-codex-retention-builder-v1-4-e239619b"
+  },
+  "object_sha256": "31610ae6eb31cdcb90021c9396fb098fb32c37e01c1d437707bb7b69a4fe768d",
+  "object_type": "review",
+  "prepublication_commit": "6b62760e30c5a68d1e0607820b747c3fe246429b",
+  "prepublication_tree": "d304484bafc3022a04abfada2e4229ba81e7f981",
+  "punches": [],
+  "report": {
+    "bytes": 9374,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c8e3b08326737a8adf42902343ebc457/EP_V4_SCIENTIFIC_004_SOFTWARE_REVIEW_2026-08-22.md",
+    "sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-ep-v4-004-software-reviewer",
+    "context_sha256": "4309ec1662dbfc56277798eb82872561c48f8f9049346586607c84122dfbc0e0",
+    "role": "software_reviewer",
+    "session_id": "20260822T223833Z-fresh-ep-v4-004-software-reviewer-7c1e9b42"
+  },
+  "schema_version": 2,
+  "target_sha256": "28fe6bd10f415412bc253bc3127b80b35a07c4b9c1d9568afa01a6248c72c87f",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-c8e3b08326737a8adf42902343ebc457",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b8d0bb0bd41b1e95fa3b1c7943b7b0048635b09899305484eb691fdee6e4a0de"
+}

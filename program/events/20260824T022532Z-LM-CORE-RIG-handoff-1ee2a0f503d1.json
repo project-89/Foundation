@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-24T02:25:32.879815Z",
+  "branch": "codex/review-lmformal-0022-r2-recovery-20260823",
+  "commit": "47d9c430ca46d4b18baab6a0e043915e0dfdf7b8",
+  "content_sha256": "1ee2a0f503d157eac7adb9a4138fb8c7e269fadd81b093f9400c044610989414",
+  "id": "20260824T022532Z-LM-CORE-RIG-handoff-1ee2a0f503d1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct decision-maker may grant only the registered rung-0 finite mixed-partial/global-C2-Euclidean-gradient exclusion, with no broader potential, stability, scientific, or capability credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260824T022344Z-fresh-lm-core-software-referee-31e55b43",
+    "status": "complete",
+    "summary": "Independent LMFORMAL-0022 R2 recovery software Review PASS; Review 3ddd9f6fcf9904ea3f76e4cfdd4bcc61eb648ae98aacc1838509f2a4bc64f2a6 published after sealed receipt/log audit. The exact named module build and dependency/linter warnings are preserved; no Lake, Lean, build, test, or proof computation was rerun.",
+    "validation": [
+      "lm-work-object-check PASS: object_count 15, stage decision_pending, blockers [], merge_state clean, next_action publish_decision"
+    ]
+  },
+  "schema_version": 1
+}

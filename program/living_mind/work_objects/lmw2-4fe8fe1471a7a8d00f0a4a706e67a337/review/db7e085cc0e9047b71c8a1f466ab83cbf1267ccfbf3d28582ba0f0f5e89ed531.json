@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SEALED_SOURCE_SUBSTITUTION",
+      "description": "Bind the exact frozen payload, source path, 5849-byte length, SHA-256 458d056e..., Candidate inventory, and source-only diff.",
+      "evidence_sha256": "95d3aab0885cfb144104cd89ea2c18f661f59dd8a74ba908d1e6660cb6ee75eb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_SURFACE_DRIFT",
+      "description": "Audit the exact finite-projection, readout-preservation, one-way outside-span nontriviality, and protected-cue zero-control surface for proof escapes.",
+      "evidence_sha256": "95d3aab0885cfb144104cd89ea2c18f661f59dd8a74ba908d1e6660cb6ee75eb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "IFF_OR_THEOREM_CREDIT_OVERCLAIM",
+      "description": "Record that the source proves only outside-span implies nonzero innovation, not an iff, and grant no theorem qualification at source stage.",
+      "evidence_sha256": "95d3aab0885cfb144104cd89ea2c18f661f59dd8a74ba908d1e6660cb6ee75eb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTINUAL_LEARNING_CAPACITY_OR_NURSERY_EXPANSION",
+      "description": "Keep empirical continual learning, capacity, runtime refinement, Nursery architecture, and capability claims outside the grant.",
+      "evidence_sha256": "95d3aab0885cfb144104cd89ea2c18f661f59dd8a74ba908d1e6660cb6ee75eb",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T233322Z-codex-retention-builder-v1-4-c1e798cb"
+  },
+  "object_sha256": "db7e085cc0e9047b71c8a1f466ab83cbf1267ccfbf3d28582ba0f0f5e89ed531",
+  "object_type": "review",
+  "prepublication_commit": "76d0e94a2c157b35b63edb82683d0b46a555979b",
+  "prepublication_tree": "51ed239de06e129aa826727ebb0f61cb3b322ed9",
+  "punches": [],
+  "report": {
+    "bytes": 3232,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/PROTECTED_INNOVATION_SOURCE_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "95d3aab0885cfb144104cd89ea2c18f661f59dd8a74ba908d1e6660cb6ee75eb"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "95d3aab0885cfb144104cd89ea2c18f661f59dd8a74ba908d1e6660cb6ee75eb",
+    "role": "software_reviewer",
+    "session_id": "20260819T233505Z-fresh-lm-core-software-referee-2126d77a"
+  },
+  "schema_version": 2,
+  "target_sha256": "46a72fbab8a72131b948118b52bb523251f7771e2e6c9629712011fa7c3d029a",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-4fe8fe1471a7a8d00f0a4a706e67a337",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T03:37:39.087334Z",
+  "branch": "codex/register-43fb7a08-cd2bd911",
+  "commit": "15fdf271191367ad1021811fa8771515f6fd4994",
+  "content_sha256": "fe9b3437c2f030228adb2619d51e80a5d546de8f32cfaf427a97f4bd3415dc32",
+  "id": "20260820T033739Z-LM-CORE-RIG-handoff-fe9b3437c2f0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-9e3cd2260b08b46da0ef490243fb7a08"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T033648Z-codex-retention-sensitivity-v12-author-dbd1e215",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMDESIGN_SKYRMION_NATIVE_SUBSTRATE_V2_CORRECTION (lmw2-9e3cd2260b08b46da0ef490243fb7a08).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

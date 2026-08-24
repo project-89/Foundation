@@ -1,0 +1,83 @@
+{
+  "causal_inputs": [
+    "33dc550b5c7c49f8ec4d59c42584f51698b1830e421cae6dc4da5ce47a82548a",
+    "5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff",
+    "d0bcbe22eb921a1c4370fde4776a50b285ff17f311550688501054a69c50564a"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "calibrated-device-learning-bridge-source-custody-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14",
+          "experiments/lm_core/research_manifests/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14.json",
+          "program/living_mind/work_objects/lmw2-89e57e170cfec5ce13caa6f5ac7af38d/decision/832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0.json",
+          "program/living_mind/work_objects/lmw2-89e57e170cfec5ce13caa6f5ac7af38d/work_spec/85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14"
+        ]
+      },
+      "statement": "Introduce exactly the scoped CalibratedDeviceLearningBridge.lean source artifact byte-for-byte at SHA-256 d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8 / 22,901 bytes under completed scope WorkSpec 85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66 and Decision 832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0. This grants exact source custody only: no Lean parse, elaboration, compilation, theorem, proof, NodeMeta, Foundation import, registry, calibration validity, measurement truth, device or skyrmion conformance, energy interpretation, exact restoration, Nursery capability, physical coherence, thermodynamic, empirical, integration, or architecture-rung credit. Every primitive enclosure remains an external experimental obligation."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "995a338cc2751ab42fb783a2e825005536ddcecbaa538f52538cec74afbd3b5c",
+    "role": "decision_maker",
+    "session_id": "20260820T200504Z-fresh-lm-core-evidence-adjudicator-a86bc4c4"
+  },
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T194156Z-codex-retention-sensitivity-v12-author-7e20be26",
+      "20260820T194957Z-codex-retention-builder-v1-4-759c86d9",
+      "20260820T195203Z-fresh-lm-core-software-referee-2bf57b92"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "149cb194a080402bf84cc71faa64fc1165f70770",
+  "integration_tree": "4bf4e306b3bc55f4341ea9c5a150a6285b07bac5",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14",
+      "experiments/lm_core/research_manifests/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14.json",
+      "program/living_mind/work_objects/lmw2-89e57e170cfec5ce13caa6f5ac7af38d/decision/832dc1aefb2601e704243cf07aa2eb4077772fbf749bec6ab120efd5f7f96bd0.json",
+      "program/living_mind/work_objects/lmw2-89e57e170cfec5ce13caa6f5ac7af38d/work_spec/85f8189a6c86d5a886cd76e28f23bb1db9d8386bca4fde231cc1938b707f9f66.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14"
+    ]
+  },
+  "object_sha256": "f4593fac73d64cbed172a65941c33b4b2a4ecc98d81dc1bc0b03f6c957159f7e",
+  "object_type": "decision",
+  "prepublication_commit": "a69cc98bad620fd3460921d2a5ff9dc118052da2",
+  "prepublication_tree": "6d24a65e5521c3a54830b9a5fcd477ed2f125f99",
+  "report": {
+    "bytes": 5760,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_DECISION_2026-08-20.md",
+    "sha256": "995a338cc2751ab42fb783a2e825005536ddcecbaa538f52538cec74afbd3b5c"
+  },
+  "review_sha256s": [
+    "33dc550b5c7c49f8ec4d59c42584f51698b1830e421cae6dc4da5ce47a82548a"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff"
+}

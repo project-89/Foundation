@@ -1,0 +1,105 @@
+{
+  "causal_inputs": [
+    "417ddbdefa9980ab47c022f126f2670359c1d1c591a1bab8c69b446aa637c34b",
+    "5a59a47a045e97790586450be8e86302467076611175b14cd82cd6ba29a77369",
+    "ed28788ba10d90d451997edb3ce131a53593d1cff59d7cac7a8f211d43396426"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "regularized-protected-innovation-formal-qualification-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+          "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+          "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+          "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-1d22d3a368f496653dd6dcc096a38960",
+          "experiments/lm_core/research_manifests/lmw2-1d22d3a368f496653dd6dcc096a38960.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-3f64b64857f350394c984fca9e115683/decision/562f9a6e076a457dc1d9b046da160488917db0692edb5dfed3f97ac12d681214.json",
+          "program/living_mind/work_objects/lmw2-3f64b64857f350394c984fca9e115683/work_spec/898ad975d3aa4585fd294ffc10f6895b0b29b5c66795e6b93c208bd46d92bccb.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_regularized_protected_innovation_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-1d22d3a368f496653dd6dcc096a38960"
+        ]
+      },
+      "statement": "At exact RegularizedProtectedInnovation.lean SHA-256 34033982cb71277edf416f6fa97b104513893389b829b14d9867443f9c707636 and 9176 bytes, the pinned Lean toolchain elaborates the focused Rung-0 module under the formal runner's verified copy-on-write cache. The qualified surface is deterministic ridge-regularized protected-update algebra over supplied state, protected orthonormal cues, target, new cue, and positive lambda: exact protected-readout preservation, gain and displacement bounds, exact retained residual factor, strict contraction under explicit nonzero premises, and already-protected zero-innovation no-op. Regularization deliberately sacrifices unregularized exact one-step target correction. This grants no Foundation import or registry visibility, empirical cue discovery, causal identification, noisy or changing-data convergence, replay, consolidation, runtime refinement, Nursery capability, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "0bc584ed023c241ebe98353385a17b843aba670073ada5101dd8c7278968a88c",
+    "role": "decision_maker",
+    "session_id": "20260820T042909Z-fresh-lm-core-evidence-adjudicator-a1e904cc"
+  },
+  "display_id": "LMFORMAL_REGULARIZED_PROTECTED_INNOVATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T041351Z-codex-retention-sensitivity-v12-author-24f6e003",
+      "20260820T041838Z-codex-retention-builder-v1-4-43b3439c",
+      "20260820T042403Z-fresh-lm-core-software-referee-5dfdce53"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "5db11982da74be06d49b3c835c4e843976d6a1ad",
+  "integration_tree": "be897379bb16f16ccf20817d7a29d25b50810e55",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+      "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+      "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-1d22d3a368f496653dd6dcc096a38960",
+      "experiments/lm_core/research_manifests/lmw2-1d22d3a368f496653dd6dcc096a38960.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-3f64b64857f350394c984fca9e115683/decision/562f9a6e076a457dc1d9b046da160488917db0692edb5dfed3f97ac12d681214.json",
+      "program/living_mind/work_objects/lmw2-3f64b64857f350394c984fca9e115683/work_spec/898ad975d3aa4585fd294ffc10f6895b0b29b5c66795e6b93c208bd46d92bccb.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_regularized_protected_innovation_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-1d22d3a368f496653dd6dcc096a38960"
+    ]
+  },
+  "object_sha256": "6322a779dac5c80850e72cd97de8ab8dfcd499427b88392d7651ea8d6d280e91",
+  "object_type": "decision",
+  "prepublication_commit": "e1581cd846adb17776cf9fc2d266358654c5fd5f",
+  "prepublication_tree": "a621da7b25963fb1899862b9ee0e68bf6bbf8f16",
+  "report": {
+    "bytes": 2320,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1d22d3a368f496653dd6dcc096a38960/REGULARIZED_PROTECTED_INNOVATION_FORMAL_DECISION_2026-08-20.md",
+    "sha256": "0bc584ed023c241ebe98353385a17b843aba670073ada5101dd8c7278968a88c"
+  },
+  "review_sha256s": [
+    "417ddbdefa9980ab47c022f126f2670359c1d1c591a1bab8c69b446aa637c34b"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-1d22d3a368f496653dd6dcc096a38960",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "ed28788ba10d90d451997edb3ce131a53593d1cff59d7cac7a8f211d43396426"
+}

@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "c43f645775cd3497270d1b5248f46c2bb1cf06e0",
+  "candidate_tree": "c1d98e3bd1c0933ffbf3a33a57e02730477362bb",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-58dd74f4dfc9e50b0dd00170f890c105/INSTALL_VERIFY_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE.operational.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/runner.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "f479fd5823a7b8736143d0eb794aa09240ab50bb",
+    "candidate_parent_tree": "c6361d7eee96cc48b00ca6751a3a8553b6b53488",
+    "is_clean": true,
+    "main_commit": "f479fd5823a7b8736143d0eb794aa09240ab50bb",
+    "main_tree": "c6361d7eee96cc48b00ca6751a3a8553b6b53488",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 4051,
+      "change": "added",
+      "git_blob": "8f1cef419a34490b912e603a124913dc42f2c714",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-58dd74f4dfc9e50b0dd00170f890c105/INSTALL_VERIFY_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE.operational.json",
+      "sha256": "b08da70843ea9d3718006afb5c8f6abfe9f672eaabfbe3cbdcfa49bd6e9df314"
+    },
+    {
+      "bytes": 55476,
+      "change": "modified",
+      "git_blob": "b3a004388eef3b6fcfdece9cd38d23fd820c469d",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "sha256": "ed1c939f7dc6bc2438577d33d80a1fefd8d8b313250be870dc01927b5d1ccc4b"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "bd370577108da59a7b4254890bd19076db253e465352cc9b6d855e4ded1efc99",
+      "command_id": "INSTALL_VERIFY_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 4051,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-58dd74f4dfc9e50b0dd00170f890c105/INSTALL_VERIFY_EP_V4_RUNNER_IMPORT_BOOTSTRAP_SOURCE.operational.json",
+      "receipt_sha256": "b08da70843ea9d3718006afb5c8f6abfe9f672eaabfbe3cbdcfa49bd6e9df314",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 175,
+      "stdout_sha256": "670ff82b5be5fe3d9ff5cb73d2e76ffdfe5b60369a7b575a3db1721b9f1e26bc"
+    }
+  ],
+  "object_sha256": "50c90c831ed3f8af8d9472137a61a7a04342eb6d93c2535bf0efc7151fe82925",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5"
+  ],
+  "prepublication_commit": "c43f645775cd3497270d1b5248f46c2bb1cf06e0",
+  "prepublication_tree": "c1d98e3bd1c0933ffbf3a33a57e02730477362bb",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "c733abd91feddce49b142ee9fa2794129fdf4235977e6e063adc9aaa8ca801c7",
+    "role": "producer",
+    "session_id": "20260822T094807Z-codex-retention-builder-v1-4-f2bbbc88"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-58dd74f4dfc9e50b0dd00170f890c105",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "7cb537fc8248d440d59a7ea559ba8983cab6fea6571c5dfe55a183bf294dbfa5"
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "3c0bf946b459b584012dc976b72c6ccf73ab19694e1a8d5105479c3f311c8ce4",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "34307db945028fc7378e87928b0d4e8b0fedb1a6e6462c1832c39983fa0515d1",
+      "hypothesis_id": "LMHYP-0027"
+    }
+  ],
+  "priority": "P1",
+  "proposal_id": "RSCH-3c0bf946b459b584012d",
+  "risks": [
+    "Do not assert that the R24 value-current proxy equals nonreciprocalResidualPower without a bridge hypothesis or proof.",
+    "Do not replace the grounded work operator with a full-graph Fiedler value."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "causal_geometry",
+  "submitted_at": "2026-08-19T04:01:55.447445Z",
+  "submitted_by": {
+    "actor": "geometric-compression-intake",
+    "commit": "9939ec71beced8dfe0a25743b6026dc5cc0610a4",
+    "provider": "human",
+    "tree": "84b3d5d761c1a346211cd3ea409c055e238852a4"
+  },
+  "success_criteria": [
+    "Derive the conditional disruptive-injection conclusion from CurrentIntegrityDominates and the bridge assumption.",
+    "Expose the proxy-to-residual-power relation as an explicit named assumption or independently proved bound.",
+    "Preserve the exact grounded-relaxation eigenvalue and its coercivity boundary."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/GroundedLaplacian.lean",
+    "Foundation/Rung0_Substrate/NonreciprocalFlow.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean"
+  ],
+  "summary": "Close the remaining conditional seam between the R24 value-current proxy and the harmful nonreciprocal residual-power channel without laundering an empirical correlation into an equality theorem.",
+  "title": "Value-current to residual-power bridge",
+  "work_kind": "formal"
+}

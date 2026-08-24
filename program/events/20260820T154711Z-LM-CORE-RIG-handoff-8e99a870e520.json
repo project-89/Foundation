@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T15:47:11.279818Z",
+  "branch": "codex/review-67115c90-20260820-scope",
+  "commit": "845ebc20715deec971e347517d6257c1f13abee2",
+  "content_sha256": "8e99a870e520fba88476e251d7c6c45ff2c52ec988ca0e96163fd7832561b448",
+  "id": "20260820T154711Z-LM-CORE-RIG-handoff-8e99a870e520",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct evidence adjudicator publishes exactly one Decision and guarded-settles the reviewed lineage; no Lean or CI."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T154400Z-fresh-lm-core-software-referee-3a018537",
+    "status": "complete",
+    "summary": "Scope-only software review PASS; Review f638e7cf876ba8ba9f16d6022ffa8aff7c689810acf8f0709f58e9603d64ff5e published and object-check clean at decision_pending.",
+    "validation": [
+      "Exact ordered eight-path append, prior absence, once-only multiplicity, non-write_scope immutability, two-path Candidate inventory, receipt, and no-credit ceiling audited; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}

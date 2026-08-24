@@ -1,0 +1,90 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CORRECTED_CANDIDATE_TOPOLOGY_ESCAPE",
+      "description": "Require the successor Candidate to add one operational receipt only and leave the already-published poststate unchanged.",
+      "evidence_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POSTSTATE_OR_SOURCE_SUBSTITUTION",
+      "description": "Bind and recheck exact Foundation umbrella, generated registry, and qualified source seals before and after execution.",
+      "evidence_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DUPLICATE_OR_MISPLACED_IMPORT",
+      "description": "Require exactly one calibrated bridge import in the final Rung-0 slot immediately before Rung 1.",
+      "evidence_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DUPLICATE_OR_INFLATED_NODE",
+      "description": "Require node_count 412 once and one unique calibrated bridge row with rung 0, proven kind, and sorry false.",
+      "evidence_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TRUNCATED_OR_PARTIAL_BUILD_PROMOTION",
+      "description": "Bind complete stream seals, exit zero, full Foundation and 8605-job completion markers, GenViews success, final sentinel, and empty stderr.",
+      "evidence_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SHARED_MUTABLE_CACHE_LAUNDERING",
+      "description": "Require clonefile copy-on-write custody with matching source and worktree verification of 8113 artifacts.",
+      "evidence_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_PREDECESSOR_CREDIT_LAUNDERING",
+      "description": "Bind the exact failed predecessor WorkSpec, Candidate, focused receipt, and runtime self-digest while preserving failed and no-credit status.",
+      "evidence_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARSER_FAILURE_CAUSE_SUBSTITUTION",
+      "description": "Verify that the predecessor build and GenViews succeeded before a final leading-space porcelain parser assertion failed.",
+      "evidence_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UMBRELLA_VISIBILITY_TO_PHYSICAL_OR_CAPABILITY_CREDIT",
+      "description": "Keep qualification bounded to corrected umbrella, full-build compatibility, and one theorem-graph row with all empirical and physical premises external.",
+      "evidence_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_BRIDGE_UMBRELLA_FIX_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T211924Z-codex-retention-builder-v1-4-96ea99da"
+  },
+  "object_sha256": "1ea5cef304bc3a216f362652e9466c4bf6256deb45f2b8a9b266e6b538575a5c",
+  "object_type": "review",
+  "prepublication_commit": "c0c48e66f7ff6cc16b312e7d8bd1abfc3bcad076",
+  "prepublication_tree": "a4175867fea436b6e49a43363f616a07cbefc519",
+  "punches": [],
+  "report": {
+    "bytes": 10552,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-60dedc7c4757779d6ecb6d1a7cfa546f/CALIBRATED_DEVICE_BRIDGE_UMBRELLA_CORRECTION_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "3206dc839e7f1b871351a51484cfd1ca7749606b812a8e9e2ebf8681d41394ef",
+    "role": "software_reviewer",
+    "session_id": "20260820T212543Z-fresh-lm-core-software-referee-efd51944"
+  },
+  "schema_version": 2,
+  "target_sha256": "3ece50c0a1249a927d162308417fe5d89401bf3862396857ba3b01b55aef841b",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-60dedc7c4757779d6ecb6d1a7cfa546f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "da1764a928c1bed0fb7b031f9781b3cfc63488342b6e592803349162ae4dfe72"
+}

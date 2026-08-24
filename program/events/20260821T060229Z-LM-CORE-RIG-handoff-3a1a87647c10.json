@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T06:02:29.622468Z",
+  "branch": "codex/decision-lane-c-source-20260821",
+  "commit": "c1f8056d9b4c497593fcdd956839ccd18096ce5b",
+  "content_sha256": "3a1a87647c10c42b27693cf2427deae2b0a4520635276095b0bc057399c877cd",
+  "id": "20260821T060229Z-LM-CORE-RIG-handoff-3a1a87647c10",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh packet-assigned settlement session must render all four generated views, check exact currentness/object ancestry, and guarded-settle without republishing the Decision."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T055517Z-fresh-lm-core-evidence-adjudicator-bef03342",
+    "status": "complete",
+    "summary": "Independently adjudicated Lane C source Work lmw2-df36945d21d8535a2a9eae7f715d1313. Published exactly one COMPLETE Decision c9dada08929dacb4e12ce4bfad2eb9faaeafd071cf59200d1ac8822298051b88. Grant is exact two-source custody at Rung 0 only; PersistenceQualifiedRichness and all Lean, theorem, thermal-physics, device, experiment, and integration obligations remain open. A render-close attempt failed before mutation because this session omitted generated/living_mind_status.md; no Decision, event, or view was duplicated.",
+    "validation": [
+      "lm-work-object-check PASS: 8 objects, stage complete, merge_state clean, blockers empty, projection 1405c21b; exact Decision/report/source/receipt hashes and ancestry audited read-only; no Lean, CI, RNG, model, checker, or experiment run."
+    ]
+  },
+  "schema_version": 1
+}

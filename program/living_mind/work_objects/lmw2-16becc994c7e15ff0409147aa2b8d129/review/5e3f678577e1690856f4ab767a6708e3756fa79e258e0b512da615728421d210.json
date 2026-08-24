@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_OR_EVIDENCE_SUBSTITUTION",
+      "description": "Recompute exact WorkSpec, Candidate, inventory, receipt, log, and handoff identities.",
+      "evidence_sha256": "bc366c81890d976459b4b4b28216993942bf24c84d7e9e6b35d1dc17b8b4f381",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_SCOPE_SMUGGLING",
+      "description": "Derive the Candidate diff and require its sole changed path to remain within registered scope.",
+      "evidence_sha256": "bc366c81890d976459b4b4b28216993942bf24c84d7e9e6b35d1dc17b8b4f381",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PLACEHOLDER_OR_UNSAFE_ESCAPE",
+      "description": "Inspect the exact reviewed module for sorry, admit, axiom, and unsafe without executing Lean.",
+      "evidence_sha256": "bc366c81890d976459b4b4b28216993942bf24c84d7e9e6b35d1dc17b8b4f381",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_CEILING_INFLATION",
+      "description": "Bind PASS to instantaneous energy-rate identities and reject stability or convergence promotion.",
+      "evidence_sha256": "bc366c81890d976459b4b4b28216993942bf24c84d7e9e6b35d1dc17b8b4f381",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONSUMED_COMMAND_RERUN",
+      "description": "Use only sealed focused and operational evidence; do not rerun the producer command.",
+      "evidence_sha256": "bc366c81890d976459b4b4b28216993942bf24c84d7e9e6b35d1dc17b8b4f381",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_0021_R3",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260818T015536Z-codex-retention-builder-v1-4-cc4ab566"
+  },
+  "object_sha256": "5e3f678577e1690856f4ab767a6708e3756fa79e258e0b512da615728421d210",
+  "object_type": "review",
+  "prepublication_commit": "be42ad36a6bf9ebad4f8b5334c84b5d3f83e92e4",
+  "prepublication_tree": "d62420809cbf59e29aa777cef5b53528976c9a56",
+  "punches": [],
+  "report": {
+    "bytes": 2795,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-16becc994c7e15ff0409147aa2b8d129/LMFORMAL_0021_R3_SOFTWARE_REVIEW_2026-08-23.md",
+    "sha256": "bc366c81890d976459b4b4b28216993942bf24c84d7e9e6b35d1dc17b8b4f381"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "bc366c81890d976459b4b4b28216993942bf24c84d7e9e6b35d1dc17b8b4f381",
+    "role": "software_reviewer",
+    "session_id": "20260824T015936Z-fresh-lm-core-software-referee-e8f6221e"
+  },
+  "schema_version": 2,
+  "target_sha256": "036d77bbfe3cec74ad023a4447e722b21187eae39c3fb18e31ab58d4e20c66ef",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-16becc994c7e15ff0409147aa2b8d129",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "04537781d1229193bd6ca8b3f0962c289e635f5a3d73599c90d70df1ac1aa134"
+}

@@ -1,0 +1,67 @@
+{
+  "claim": {
+    "claim_id": "protected-innovation-formal-qualification-v1",
+    "max_rung": 0,
+    "statement": "Correcting only the unsupported scheduler capacity of registered WorkSpec bf4a3630d123fd02342241e85b5ef8485b4dd33b24d141c3d17785b5e1d5bc6e, which dispatched no run, receipt, or Candidate and receives no credit: at exact source SHA-256 458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c (5849 bytes) and the pinned Lean toolchain, ProtectedInnovationUpdate elaborates under a verified clonefile copy-on-write cache. The formal module states only its explicit addressed-bank protection, target-improvement, collateral-bound, and protected-update hypotheses and conclusions. This grants no Foundation import or registry visibility, no empirical continual-learning guarantee, no convergence beyond stated assumptions, no nonlinear or noisy capacity theorem, no runtime refinement, and no Nursery capability or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,os,pathlib,subprocess;P=pathlib.Path;p=P('Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean');b=p.read_bytes();assert len(b)==5849 and hashlib.sha256(b).hexdigest()=='458d056e11665835a22f61033b7e45743276719cbfb490d0bfa0d850b3eaef5c';C=P('/Users/parzival/.codex/worktrees/lm-hermes-controls');Z=P('.lake');assert not Z.exists();subprocess.run(['/bin/cp','-cR',str(C/'.lake'),str(Z)],check=True);subprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';subprocess.run(['/Users/parzival/.elan/bin/lake','--no-cache','build','Foundation.Rung0_Substrate.ProtectedInnovationUpdate'],check=True,env=E);assert not subprocess.check_output(['git','status','--porcelain'],text=True)"
+    ],
+    "command_id": "CHECK_PROTECTED_INNOVATION_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e",
+      "work_id": "lmw2-4fe8fe1471a7a8d00f0a4a706e67a337",
+      "work_spec_sha256": "98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f"
+    }
+  ],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_QUALIFICATION_CORRECTION_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "verify",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "verify",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "CORRECTS_NONDISPATCHABLE_BF4A3630:NO_RUN:NO_CANDIDATE",
+  "question": "Can a fresh successor to nondispatchable WorkSpec bf4a3630d123fd02342241e85b5ef8485b4dd33b24d141c3d17785b5e1d5bc6e use the supported formalization capacity class to qualify the exact ProtectedInnovationUpdate source under a verified clonefile copy-on-write cache?",
+  "question_key": "FORMAL:PROTECTED_INNOVATION_UPDATE:QUALIFICATION:V2",
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/AddressedBank.lean",
+    "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+    "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/decision/38b12022976658272bb4307315cc9b42364dc3f822c73e38692a12f73bd2968e.json",
+    "program/living_mind/work_objects/lmw2-4fe8fe1471a7a8d00f0a4a706e67a337/work_spec/98aa3a35c303c5e5593e82b50fdf222db6f4dcde2108ce7a13bc232f481ee27f.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "protected-innovation-formal",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_protected_innovation_qualification_001"
+  ]
+}
