@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_OR_EVIDENCE_SUBSTITUTION",
+      "description": "Recompute exact WorkSpec, Candidate, inventory, receipt, log, and handoff identities.",
+      "evidence_sha256": "43077d6df124d0e237fb2c65142e10e9616e506b4a1e49b1e955d44e5c2775be",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_SCOPE_SMUGGLING",
+      "description": "Derive the Candidate diff and require its sole changed path to remain within registered scope.",
+      "evidence_sha256": "43077d6df124d0e237fb2c65142e10e9616e506b4a1e49b1e955d44e5c2775be",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PLACEHOLDER_OR_UNSAFE_ESCAPE",
+      "description": "Inspect exact reviewed modules for sorry, admit, axiom, and unsafe without executing Lean.",
+      "evidence_sha256": "43077d6df124d0e237fb2c65142e10e9616e506b4a1e49b1e955d44e5c2775be",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_CEILING_INFLATION",
+      "description": "Bind PASS to the supplied finite orthonormal-cue rung-0 statements and explicit exclusions.",
+      "evidence_sha256": "43077d6df124d0e237fb2c65142e10e9616e506b4a1e49b1e955d44e5c2775be",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONSUMED_COMMAND_RERUN",
+      "description": "Use only sealed focused and operational evidence; do not rerun the producer command.",
+      "evidence_sha256": "43077d6df124d0e237fb2c65142e10e9616e506b4a1e49b1e955d44e5c2775be",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "FORMAL_ADDRESSED_MEMORY_CHAIN_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260818T015536Z-codex-retention-builder-v1-4-097efc89"
+  },
+  "object_sha256": "c0a8819ed4374360545ba2fb06c352df95f4d36b7dceba4cd6d2e4be0d09f3a1",
+  "object_type": "review",
+  "prepublication_commit": "8a77a15e3633da01b9e971f0dc0fb123078e7e59",
+  "prepublication_tree": "03142b1fc3f6bfa130eade7163703390f86638a6",
+  "punches": [],
+  "report": {
+    "bytes": 2748,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0c9fb32b4a3756ac9023756d7abaa0ce/FORMAL_ADDRESSED_MEMORY_CHAIN_SOFTWARE_REVIEW_2026-08-23.md",
+    "sha256": "43077d6df124d0e237fb2c65142e10e9616e506b4a1e49b1e955d44e5c2775be"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "43077d6df124d0e237fb2c65142e10e9616e506b4a1e49b1e955d44e5c2775be",
+    "role": "software_reviewer",
+    "session_id": "20260824T015701Z-fresh-lm-core-software-referee-54f17940"
+  },
+  "schema_version": 2,
+  "target_sha256": "9fbc3294a37e657c06997c708a28b82cd3ea9d71835e9179d2aee15d2cb6f4d3",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0c9fb32b4a3756ac9023756d7abaa0ce",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4fe362ad344073e69ac39d019caf4648726a705fbeb52303897b856cd22a16f6"
+}
