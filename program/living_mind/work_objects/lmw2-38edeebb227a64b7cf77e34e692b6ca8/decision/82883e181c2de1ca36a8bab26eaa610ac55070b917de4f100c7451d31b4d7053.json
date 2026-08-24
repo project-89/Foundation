@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "14c544096da1fa929dc73a0311101e15c668219b257a2fe28bfa3bde7007b4ad",
+    "31604562b4c77e510682efb161811a5d0af2feef0e2e5bdb8d565bb6531bffd2",
+    "69096c223ac9312cb00d7de5b05f42a018340edcae1c20f6b64d358334973bab"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "14c544096da1fa929dc73a0311101e15c668219b257a2fe28bfa3bde7007b4ad",
+      "reason": "source-attestation 003 falsely required empty credit_effects although blocked scientific007 Decision d008a0ac carries one lawful deny effect"
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "two-slot-ep-v4-noncircular-authorization-source-successor-only",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8"
+        ]
+      },
+      "statement": "Deny the exact generation-0 rung-0 source-attestation claim. The registered payload falsely rejects the lawful deny effect in the immutable scientific-007 blocked Decision. Grant no source attestation, envelope, execution readiness, retry, recovery, nonce reveal, seed use, lease, output, RNG, RunReceipt, result, scientific, integration, architecture, safety, Nursery, device, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "416ade5263d042b35e82aca14652a85745577a2e700a8512f8c64c1edbbaaa02",
+    "role": "decision_maker",
+    "session_id": "20260824T095500Z-fresh-lm-core-evidence-adjudicator-31604562"
+  },
+  "display_id": "LMEXP_EP_V4_NONCIRCULAR_AUTH_SOURCE_ATTESTATION_003",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260824T091318Z-codex-retention-sensitivity-v12-author-771756b5",
+      "20260824T092333Z-codex-retention-builder-v1-4-814b0e2f",
+      "20260824T094632Z-fresh-lm-core-software-referee-4b5e854c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8"
+    ]
+  },
+  "object_sha256": "82883e181c2de1ca36a8bab26eaa610ac55070b917de4f100c7451d31b4d7053",
+  "object_type": "decision",
+  "prepublication_commit": "c00e8ad0a5e9fd7e3945ed3bcd17437c40b013c2",
+  "prepublication_tree": "9ad3211b8066c4c4784fe658ed34e8ba68729fbe",
+  "report": {
+    "bytes": 2594,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8/EP_V4_SOURCE_ATTESTATION_003_CORRECTED_DECISION_2026-08-24.md",
+    "sha256": "416ade5263d042b35e82aca14652a85745577a2e700a8512f8c64c1edbbaaa02"
+  },
+  "review_sha256s": [
+    "69096c223ac9312cb00d7de5b05f42a018340edcae1c20f6b64d358334973bab"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-38edeebb227a64b7cf77e34e692b6ca8",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "14c544096da1fa929dc73a0311101e15c668219b257a2fe28bfa3bde7007b4ad"
+}
