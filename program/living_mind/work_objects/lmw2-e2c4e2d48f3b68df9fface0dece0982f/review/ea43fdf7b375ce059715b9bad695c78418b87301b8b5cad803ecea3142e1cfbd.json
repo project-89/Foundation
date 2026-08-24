@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "POLICY_BOUND_ROUTER_BYPASS",
+      "description": "Require the adapter to invoke repository-root foundationctl lm-work-object-check and reject exit, JSON, work identity, or object-target mismatch.",
+      "evidence_sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNBOUND_DECISION_SHA_BEFORE_ROUTER_LOOKUP",
+      "description": "Trace the production authority-discovery caller and require untargeted projection before the terminal Decision digest is discovered.",
+      "evidence_sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TARGETED_DECISION_CLOSURE_DROPPED",
+      "description": "Require the later authority-record validation to retain an exact object-targeted router check for the discovered Decision.",
+      "evidence_sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNTARGETED_TARGETED_CACHE_ALIAS",
+      "description": "Require cache identity to include work ID and optional object digest so discovery and Decision validation remain distinct entries.",
+      "evidence_sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MOCK_TEST_MISSES_REAL_CALLER_ORDER",
+      "description": "Require sealed tests-as-source for both the direct adapter argv/cache seam and the real engineering-authority discovery caller ordering.",
+      "evidence_sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_SCOPE_OR_DONOR_IDENTITY_ESCAPE",
+      "description": "Bind the implementation delta to exactly common.py and test_v4_runner.py, plus the governed receipt, and require both sources to equal the preregistered donor bytes.",
+      "evidence_sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BLOCKED_PREDECESSOR_SCAR_REHABILITATION_OR_DRIFT",
+      "description": "Require the blocked predecessor Work, Candidate, FATAL Review, Decision, and reports to remain immutable and retry-forbidden.",
+      "evidence_sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_REVIEW_LAUNDERED_INTO_SCIENCE_OR_CREDIT",
+      "description": "Keep Decision, integration, readiness, execution, private reveal, lease, output, RunReceipt, science, architecture, capability, and credit outside this static PASS.",
+      "evidence_sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260824T071853Z-codex-retention-builder-v1-4-19a31601"
+  },
+  "object_sha256": "ea43fdf7b375ce059715b9bad695c78418b87301b8b5cad803ecea3142e1cfbd",
+  "object_type": "review",
+  "prepublication_commit": "d070a414a6d2f9dabd3927ce9e8428b22711876d",
+  "prepublication_tree": "367b055740ab83366bc086b439d79a9a73ed6f9c",
+  "punches": [],
+  "report": {
+    "bytes": 4428,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e2c4e2d48f3b68df9fface0dece0982f/EP_V4_POLICY_BOUND_ROUTER_ADAPTER_SOURCE_SUCCESSOR_SOFTWARE_REVIEW_2026-08-24.md",
+    "sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "3404534158f7429097262ead3369f9468f9bfa2f9d42dea21a7acb4540a95e19",
+    "role": "software_reviewer",
+    "session_id": "20260824T072512Z-fresh-lm-core-software-referee-35905418"
+  },
+  "schema_version": 2,
+  "target_sha256": "e9930f1838efcb77ff9b854ca738d96396cbba58e3357977188facf4b14aec48",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-e2c4e2d48f3b68df9fface0dece0982f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3"
+}
