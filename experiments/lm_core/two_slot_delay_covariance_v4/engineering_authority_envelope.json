@@ -71,8 +71,8 @@
   },
   "credit": false,
   "engineering_authority_only": true,
-  "envelope_id": "EP_V4_ENGINEERING_AUTHORITY_007",
-  "envelope_sha256": "40f1dfce907a1d277b76dd32ed7129564fb0e4dff2e5e2ecac96146426cd3de8",
+  "envelope_id": "EP_V4_ENGINEERING_AUTHORITY_008",
+  "envelope_sha256": "888565b4a0c8fe67d8926b373764cc9b625225ecb756505e0715800916378af7",
   "environment": {
     "blas_threads": 1,
     "float_model": "IEEE-754 binary64",
@@ -99,7 +99,7 @@
     "work_id": "lmw2-925beb8c8ed53b91396edfc4f05f4b8a",
     "work_spec_sha256": "2cf33718e8b89827ec2467c2d5329ad9ef609541b41ad2bfd147e7a49eb580ca"
   },
-  "launch_nonce_sha256": "222e0763e303210926bc798bda700c597456c5de039561dc2cb20c2bb48f0f58",
+  "launch_nonce_sha256": "19dac8e6894648bf33216fac726d56bec532f752754486cff4854bd8d7eb3f2d",
   "launch_policy": {
     "lease_claim_root": "experiments/lm_core/execution_leases/two_slot_delay_covariance_v4",
     "lease_nonce_hex_bytes": 32,
@@ -122,6 +122,11 @@
   "required_claim_id": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2",
   "required_source_authorities": [
     {
+      "decision_sha256": "2905b6e4d2320662fafb0b2794933da30ce93e68d37e8f60e4dee1864f33aaab",
+      "work_id": "lmw2-38edeebb227a64b7cf77e34e692b6ca8",
+      "work_spec_sha256": "7ff6c7c86974b4f28b3d3866c20fc0863f1697088b7c951ef8657f972b221619"
+    },
+    {
       "decision_sha256": "a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592",
       "work_id": "lmw2-932e54ed8357e50f44547afe454726fc",
       "work_spec_sha256": "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac"
@@ -130,11 +135,6 @@
       "decision_sha256": "0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de",
       "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
       "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
-    },
-    {
-      "decision_sha256": "8399763b77dbd51cbf3cc1e690b2fdbadb80a41c0b4d621ff78e085cccf78aff",
-      "work_id": "lmw2-e2c4e2d48f3b68df9fface0dece0982f",
-      "work_spec_sha256": "1743131e4ab2592f4ef52b4678e06a6a377305bdc7632d97040b9eee44d5a9b3"
     }
   ],
   "schema": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2",

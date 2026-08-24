@@ -1,0 +1,63 @@
+{
+  "credit": false,
+  "envelope_007": {
+    "candidate_sha256": "e32b0a289696143e51a19ae334ed83764d37ee3dcac98caad7a8eafc7e2351c0",
+    "decision_sha256": "dcb39fd736af52754b6959eefc35456e20de36a5aecb8ed36855deb6c10590f1",
+    "review_sha256": "5cc1c7414a601634fa174d7c58dc97eca7aee7a877543a0b0d5852551ffa2ea9",
+    "scientific_use": false,
+    "work_id": "lmw2-6e8c3e024b249a487d8f9b55d1002bce"
+  },
+  "execution_authorized": false,
+  "preserved_existing_scar_sha256_by_path": {
+    "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure/receipt.json": "2a5ada5bb651d96cfd3109cc02ac505bc006d507968490f4d9f2b769b0e79c5e",
+    "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure/scar.json": "6c32b6a59725d50446882bf69cfbdb69281d0ed9c14325ef1de95f196dcbed5a",
+    "experiments/lm_core/reconciliation/ep_v4_scars/scientific_004_custody_failure/state.json": "d8f67c3b08fe694692f51234071af94962a25c0c43b4194fbe21ea77efda7447",
+    "experiments/lm_core/reconciliation/ep_v4_scars/scientific_005_readiness_failure/scar.json": "4c226732668662ac4039e688b4dbeb0bb5ebd4a0452348ffd9b5dae3a4f2173c"
+  },
+  "schema": "ep-v4-envelope-008-successor-scar-v1",
+  "scientific_007": {
+    "candidate_sha256": "af619c3b4a1aca37099fe5284ec507cd3cac68ec76479d8d241c2ae63ec85bf4",
+    "decision_sha256": "d008a0acbff047aa1a4f757050d9c691b1421f5880f00da1db4333a1734f2b0a",
+    "lease_created": false,
+    "nonce_exposed": true,
+    "nonce_value_preserved": false,
+    "output_created": false,
+    "receipt_sha256": "e701b07181768c02865136ee82c1214db62490654e15cd7807496ec0099402af",
+    "retry_authorized": false,
+    "review_sha256": "20815709411d4bd8401b2658a0dd28b0d0807baa0a41602655d52cc7e432e6f3",
+    "run_receipt_created": false,
+    "scientific_rng_instantiated": false,
+    "work_id": "lmw2-b3ab1eb9ac012d82186f95d4c7d155b7",
+    "work_spec_sha256": "1333dcf8a44f688e7501a080a56c7225054fd61ed85e707dd94cfaa40739e030"
+  },
+  "scientific_seed_use_authorized": false,
+  "source_attestation": {
+    "generation_0": {
+      "candidate_sha256": "31604562b4c77e510682efb161811a5d0af2feef0e2e5bdb8d565bb6531bffd2",
+      "corrected_decision_sha256": "82883e181c2de1ca36a8bab26eaa610ac55070b917de4f100c7451d31b4d7053",
+      "failure": "registered command falsely required an empty credit_effects list for scientific007's lawful blocked deny effect",
+      "retry_authorized": false,
+      "valid_recovery_review_sha256": "69096c223ac9312cb00d7de5b05f42a018340edcae1c20f6b64d358334973bab",
+      "work_spec_sha256": "14c544096da1fa929dc73a0311101e15c668219b257a2fe28bfa3bde7007b4ad"
+    },
+    "generation_1": {
+      "candidate_sha256": "d6d4d5bd3916a8921b1665954e438650f50652ed41c6fbcaf0c4375afec17353",
+      "claim_id": "two-slot-ep-v4-noncircular-authorization-source-successor-only",
+      "decision_sha256": "2905b6e4d2320662fafb0b2794933da30ce93e68d37e8f60e4dee1864f33aaab",
+      "pre_dispatch_refusal_scar_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-38edeebb227a64b7cf77e34e692b6ca8/GENERATION_1_PREDISPATCH_REFUSAL_SCAR_2026-08-24.json",
+      "pre_dispatch_refusal_scar_sha256": "cd2b00c929990e8d9a8c4abea7f4b7b6d9f29e370763cdd5b72907b63065c5aa",
+      "qualification_tests_rerun": false,
+      "review_sha256": "b54246c17f44276d4d14634080fcfb4959237cea12b830907a02d954dedb9abf",
+      "static_fixture_passed": true,
+      "work_spec_sha256": "7ff6c7c86974b4f28b3d3866c20fc0863f1697088b7c951ef8657f972b221619"
+    },
+    "quarantined_off_main_evidence": {
+      "invalid_review_tip": "60f7d5c284fb5caad85c8d9b310e4acf922e06a5",
+      "invalid_review_tree": "d20fa886395777a0376805c9c60957ca3b02f1b5",
+      "merged_to_main": false,
+      "rejected_adjudication_report_tip": "b1e8cef93046970ca6466caec2f8f0544986440d",
+      "rejected_adjudication_report_tree": "7180f207a37af2eac1ca3886a8168ce8c2f9806b"
+    },
+    "work_id": "lmw2-38edeebb227a64b7cf77e34e692b6ca8"
+  }
+}
