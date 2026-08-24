@@ -1,0 +1,27 @@
+{
+  "domain_id": "geometric_compression",
+  "hypothesis_ids": [
+    "LMHYP-0026"
+  ],
+  "priority": "P0",
+  "risks": [
+    "The obstruction concerns the unquotiented ambient residual space and must not rule out quotient-manifold, hybrid, reset, or discrete representations.",
+    "Injectivity assumptions for finite-time Lipschitz ODE flows must be stated exactly."
+  ],
+  "subdomain_id": "transformer_dynamics",
+  "success_criteria": [
+    "Prove the required injectivity property of a finite-time flow under explicit existence and uniqueness hypotheses.",
+    "Prove that a block containing a genuinely non-injective normalization cannot equal such a flow on the full ambient space.",
+    "State the surviving alternatives: normalized quotient space, differential-algebraic system, hybrid projection/reset system, or discrete map."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/BridgeLohe.lean",
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/NormalizationFlowObstruction.lean"
+  ],
+  "summary": "Formalize the negative boundary theorem: non-injective normalization blocks exact representation of the full block as a finite-time Lipschitz ODE flow on unquotiented ambient residual space.",
+  "title": "Non-injective normalization obstructs an ambient ODE flow",
+  "work_kind": "formal"
+}

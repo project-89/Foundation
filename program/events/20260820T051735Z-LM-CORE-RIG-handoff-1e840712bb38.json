@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T05:17:35.665552Z",
+  "branch": "codex/r28-lean-scope-decision-20260820",
+  "commit": "efb723a3ad759b8e6f763654d18bd35796673d52",
+  "content_sha256": "1e840712bb38667752604ff432a44041e7647a6026910d8a074487597a04f7d7",
+  "id": "20260820T051735Z-LM-CORE-RIG-handoff-1e840712bb38",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Guarded fast-forward the closed Decision lineage onto current canonical main; no Lean/source work is credited by this packet-scope Decision."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T051426Z-fresh-lm-core-evidence-adjudicator-850d1d39",
+    "status": "complete",
+    "summary": "Distinct R28 packet-scope Decision 580f837f39b05dbd45d0a74cba97201135b245a9aa5daf5337b0f335187b3757 published and validated; exact five ordered paths only, R28 hashes evidence-only, no R27/R28 threshold selection.",
+    "validation": [
+      "lm-work-object-check PASS at complete/clean; Candidate receipt exit 0 and empty stderr; exact packet append audited; no Lean or CI run."
+    ]
+  },
+  "schema_version": 1
+}

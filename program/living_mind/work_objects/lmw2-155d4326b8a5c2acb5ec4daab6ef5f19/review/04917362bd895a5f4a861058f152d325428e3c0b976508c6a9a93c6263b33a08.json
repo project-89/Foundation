@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "AUTHORITY_ENVELOPE_OR_COMMITMENT_SUBSTITUTION",
+      "description": "Bind completed Decision 4732a281, envelope _003 file SHA 62a4adc5, exact integration bytes, and the fresh public launch commitment.",
+      "evidence_sha256": "bf5155440f3b5cbae8983c114bd6f55333368404319670652532044ab157b9e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NONCE_OPENING_MISMATCH_OR_DISCLOSURE",
+      "description": "Require the sealed opening to be 64-hex, hash to commitment 2881d708, and agree with lease/output bindings without reproducing it.",
+      "evidence_sha256": "bf5155440f3b5cbae8983c114bd6f55333368404319670652532044ab157b9e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC_SCOPE_OR_CLAIM_BROADENING",
+      "description": "Require the exact three-target write scope, unchanged rung-0 claim, four-Review policy, immutable RunReceipt, separate executor, and frozen forbidden ceiling.",
+      "evidence_sha256": "bf5155440f3b5cbae8983c114bd6f55333368404319670652532044ab157b9e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_FAILURE_PROMOTED_TO_EXECUTION",
+      "description": "Bind the sole failed readiness receipt and exact credit-false not-execution-ready rejection with lease, output, RNG, RunReceipt, and result absent.",
+      "evidence_sha256": "bf5155440f3b5cbae8983c114bd6f55333368404319670652532044ab157b9e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTRACT_REVIEW_PROMOTED_TO_SCIENCE_OR_CAPABILITY",
+      "description": "Keep preregistration, software, execution, seed use, result, empirical, architecture, Nursery, device, and capability credit outside this Review.",
+      "evidence_sha256": "bf5155440f3b5cbae8983c114bd6f55333368404319670652532044ab157b9e9",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_TWO_SLOT_EP_V4_SCIENTIFIC_EXECUTION_003",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T160441Z-codex-retention-builder-v1-4-e45f3b9d"
+  },
+  "object_sha256": "04917362bd895a5f4a861058f152d325428e3c0b976508c6a9a93c6263b33a08",
+  "object_type": "review",
+  "prepublication_commit": "8322e836ef4b9a708399b59a0993f5d11a19c736",
+  "prepublication_tree": "274bb03316f1267e396ca1554abe5c45efa60ef4",
+  "punches": [],
+  "report": {
+    "bytes": 6304,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-155d4326b8a5c2acb5ec4daab6ef5f19/EP_V4_SCIENTIFIC_003_CONTRACT_REVIEW_2026-08-22.md",
+    "sha256": "bf5155440f3b5cbae8983c114bd6f55333368404319670652532044ab157b9e9"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "bf5155440f3b5cbae8983c114bd6f55333368404319670652532044ab157b9e9",
+    "role": "contract_reviewer",
+    "session_id": "20260822T162619Z-fresh-lm-core-contract-referee-84e47462"
+  },
+  "schema_version": 2,
+  "target_sha256": "7ca51c8afbfdc98d39dddc14df7c7141f5ceb653003b0324a091c7a1f9425759",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-155d4326b8a5c2acb5ec4daab6ef5f19",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "ef2d26d23eed50bdc91b10e8eb3b4d7c5cc7d8c3e7c5a92361e0b93e14c8861f"
+}

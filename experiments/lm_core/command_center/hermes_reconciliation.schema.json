@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundation.local/schema/hermes-reconciliation-v1",
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "action": { "enum": ["upsert_external_projection", "reset_external_projection", "archive_external_projection"] },
+          "card": { "type": "object" },
+          "card_key": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "required": ["action"],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "foundation_mutation_authorized": { "const": false },
+    "kind": { "const": "foundation_hermes_reconciliation" },
+    "reconciliation_sha256": { "pattern": "^[0-9a-f]{64}$", "type": "string" },
+    "schema_version": { "const": 1 },
+    "snapshot_sha256": { "pattern": "^[0-9a-f]{64}$", "type": "string" }
+  },
+  "required": ["actions", "foundation_mutation_authorized", "kind", "reconciliation_sha256", "schema_version", "snapshot_sha256"],
+  "type": "object"
+}

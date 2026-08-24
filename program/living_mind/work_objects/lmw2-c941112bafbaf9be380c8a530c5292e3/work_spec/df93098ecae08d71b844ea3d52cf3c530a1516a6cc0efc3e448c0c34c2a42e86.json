@@ -1,0 +1,136 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "c941112bafbaf9be380c8a530c5292e3857a017c080e2bc3a97924e57ee3dcad",
+    "role": "author",
+    "session_id": "20260822T111341Z-codex-retention-sensitivity-v12-author-e1eede5d"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2",
+      "max_rung": 0,
+      "statement": "Replace only the EP V4 engineering envelope's runner.py static binding and its unique non-base source-authority tuple after the reviewed import-bootstrap repair. Preserve the claim, nonce commitment, frozen seeds, launcher, preregistration, runtime, environment, launch policy, failed-predecessor scar, formal authority, original runner base authority, all other implementation bindings, execution_authorized=false, scientific_seed_use_authorized=false, and credit=false. This envelope remains engineering-only and cannot execute science."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "two-slot-ep-v4-engineering-authority-envelope-runner-successor",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "eeb1bf89cd5f357b345782b853494b7460f8281f7a280276a53e4a88a29b17ac",
+      "work_id": "lmw2-5a16216535164f22fd742e04258c0165",
+      "work_spec_sha256": "9668e0d19aeaeb2ab300b7907e693f2a159cf6e8d24472cddefd41241421f039"
+    },
+    {
+      "decision_sha256": "a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592",
+      "work_id": "lmw2-932e54ed8357e50f44547afe454726fc",
+      "work_spec_sha256": "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac"
+    },
+    {
+      "decision_sha256": "0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de",
+      "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+      "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_RUNNER_SUCCESSOR_003",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import copy,hashlib,json,os,pathlib,subprocess,sys\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();OF=('76eecef4a70979c0c26066e03b6d22ce12a890bbbcd5afe3a11c50c11d6cbac9',6662);OS='a3d1d8df6f48619c4f0e1e642fcc9685c664263e90b7d2274a72d281f65f2c8f';OR='cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa'\nNR='ed1c939f7dc6bc2438577d33d80a1fefd8d8b313250be870dc01927b5d1ccc4b';NS='94cc696c3cdaf964babe65d22a985d37583c999cd145ac2f9dedc99744645f78';NF=('41c71eff19017f1d30320f024ae32689aba0ace385bbe73f0d8599727c47c221',6662)\nN={'work_id':'lmw2-5a16216535164f22fd742e04258c0165','work_spec_sha256':'9668e0d19aeaeb2ab300b7907e693f2a159cf6e8d24472cddefd41241421f039','decision_sha256':'eeb1bf89cd5f357b345782b853494b7460f8281f7a280276a53e4a88a29b17ac'}\nassert subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'])==b''\nsys.path.insert(0,'experiments/lm_core/two_slot_delay_covariance_v4');import common as c\nR=P.cwd().resolve();T=R/'experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json';rel=T.relative_to(R).as_posix();r0=T.read_bytes();K='experiments/lm_core/two_slot_delay_covariance_v4/runner.py'\nassert R==c.ROOT and T.is_file() and not T.is_symlink() and (H(r0),len(r0))==OF and c.sha256_file(c.RUNNER_PATH)==NR\no=json.loads(r0);assert o['envelope_sha256']==OS and o['bindings']['implementation_sha256_by_path'][K]==OR\nq={str(x.relative_to(R)) for x in (c.README_PATH,P(c.__file__).resolve(),c.AUTH_SCHEMA_PATH,c.RUNNER_PATH,c.TEST_PATH)};dp=R/'program/living_mind/work_objects'/N['work_id']/'decision'/(N['decision_sha256']+'.json');d=c._validate_governance_object(dp,'decision',N['decision_sha256'])\ne=[x for x in d['credit_effects'] if x.get('claim_id')==c.AUTH_SUCCESSOR_CLAIM_ID and x.get('effect')=='grant'];rr='experiments/lm_core/reconciliation/v2_receipts/'+N['work_id'];assert d['disposition']=='complete' and len(e)==1 and set(e[0]['scope']['write_paths'])==q|{rr}\ns=c.validate_static_contract(hostile=True);assert (s['manifest_rows'],s['manifest_sha256'],s['hostile_mutants_rejected'],s['scientific_seed_instantiated'])==(28824,'b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3',36,False)\na=sorted([N,c.RUNNER_SOURCE_AUTHORITY,c.FORMAL_BASIS_AUTHORITY],key=lambda x:x['work_id']);v=copy.deepcopy(o);v['required_source_authorities']=a;v['bindings']['implementation_sha256_by_path'][K]=NR;v['envelope_sha256']=c.jcs_sha256({k:x for k,x in v.items() if k!='envelope_sha256'});assert v['envelope_sha256']==NS\nz=copy.deepcopy(v);z['required_source_authorities']=o['required_source_authorities'];z['bindings']['implementation_sha256_by_path'][K]=OR;z['envelope_sha256']=OS;assert z==o\nc._validate_engineering_envelope(v);raw=(json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (H(raw),len(raw))==NF\nt=T.with_name(T.name+'.runner-authority-successor.tmp');assert not t.exists();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o644),'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.replace(t,T)\nassert (H(T.read_bytes()),T.stat().st_size)==NF;c._validate_engineering_envelope(json.loads(T.read_text()))\nu=subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py'],text=True,capture_output=True);assert u.returncode==0 and 'Ran 18 tests' in u.stderr and 'OK' in u.stderr\nassert subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'])==b' M '+rel.encode()+bytes([0]) and not (R/c.OUTPUT_ROOT_RELATIVE).exists() and not (R/c.LEASE_ROOT_RELATIVE).exists();print('EP_V4_ENVELOPE_SUCCESSOR_OK: 36+18 PASS; no science/credit')"
+      ],
+      "command_id": "MINT_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_RUNNER_SUCCESSOR_EXACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "df93098ecae08d71b844ea3d52cf3c530a1516a6cc0efc3e448c0c34c2a42e86",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "e3fc541d3f72315454534fd51d924e42ef7bcec0",
+  "prepublication_tree": "3c90c44bca2731f3dd7e9dfbc205c8de2df8bf0a",
+  "question": {
+    "protocol_evidence_id": "EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_RUNNER_SUCCESSOR_94CC696C_STATIC_ONLY",
+    "question_key": "AUTHORITY:TWO_SLOT_EP_V4:ENGINEERING_ENVELOPE:RUNNER_IMPORT_SUCCESSOR:V3",
+    "statement": "Can the reviewed runner import-bootstrap repair be reflected in the EP V4 engineering envelope by changing only runner.py's bound digest, the one non-base source-authority tuple, and the derived self-seal, while every scientific contract byte and every no-execution/no-credit ceiling remains frozen?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c941112bafbaf9be380c8a530c5292e3",
+      "experiments/lm_core/research_manifests/lmw2-5a16216535164f22fd742e04258c0165.json",
+      "experiments/lm_core/research_manifests/lmw2-c941112bafbaf9be380c8a530c5292e3.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+      "program/living_mind/work_objects/lmw2-5a16216535164f22fd742e04258c0165/decision/eeb1bf89cd5f357b345782b853494b7460f8281f7a280276a53e4a88a29b17ac.json",
+      "program/living_mind/work_objects/lmw2-5a16216535164f22fd742e04258c0165/work_spec/9668e0d19aeaeb2ab300b7907e693f2a159cf6e8d24472cddefd41241421f039.json",
+      "program/living_mind/work_objects/lmw2-932e54ed8357e50f44547afe454726fc/decision/a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592.json",
+      "program/living_mind/work_objects/lmw2-932e54ed8357e50f44547afe454726fc/work_spec/db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac.json",
+      "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/decision/0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de.json",
+      "program/living_mind/work_objects/lmw2-c53d99e0e8e3e94ed47cc920ea3461c1/work_spec/c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c941112bafbaf9be380c8a530c5292e3",
+      "experiments/lm_core/two_slot_delay_covariance_v4/engineering_authority_envelope.json"
+    ]
+  },
+  "work_id": "lmw2-c941112bafbaf9be380c8a530c5292e3"
+}

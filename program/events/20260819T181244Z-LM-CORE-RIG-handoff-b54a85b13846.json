@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T18:12:44.519279Z",
+  "branch": "codex/lohe-continuum-formal-review-20260819",
+  "commit": "7e73ed35fc3730c4da2769ff50cdb6208ec8fd93",
+  "content_sha256": "b54a85b138464188c0fa341054377fb2251b91e2fee715f6114760b03fd5a8df",
+  "id": "20260819T181244Z-LM-CORE-RIG-handoff-b54a85b13846",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct evidence adjudicator should consume Review cff5346a18b1cf6202e1d688631aaa1b42ca219e5074b371e13e370ffa97b849 and publish one bounded Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T180846Z-fresh-lm-core-software-referee-bd1030bb",
+    "status": "complete",
+    "summary": "Independently audited exact LMHYP-0024 formal Candidate and published bounded software PASS Review cff5346a18b1cf6202e1d688631aaa1b42ca219e5074b371e13e370ffa97b849.",
+    "validation": [
+      "WorkSpec/source/dependency/Candidate/receipt/cache/proof-boundary audit PASS; no Lean or CI rerun"
+    ]
+  },
+  "schema_version": 1
+}

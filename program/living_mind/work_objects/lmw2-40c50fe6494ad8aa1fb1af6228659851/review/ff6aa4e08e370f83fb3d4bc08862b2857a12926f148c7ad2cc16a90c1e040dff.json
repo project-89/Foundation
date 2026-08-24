@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PACKET_PREIMAGE_SUBSTITUTION",
+      "description": "Bind the exact authority packet preimage at SHA-256 e72a28fd... and 6918 bytes before accepting the mutation.",
+      "evidence_sha256": "153822bfbe2c3075bb8ea261a2e20cf64531ce00dfb29f1577f9a455bcfa555c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_REORDER_REPLACEMENT_OR_DUPLICATION",
+      "description": "Require all non-write-scope fields unchanged and the write-scope sequence to differ only by one tail append of ProtectedInnovationUpdate.lean.",
+      "evidence_sha256": "153822bfbe2c3075bb8ea261a2e20cf64531ce00dfb29f1577f9a455bcfa555c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AUTHORITY_CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Bind the clean authority, exact WorkSpec and Candidate, focused receipt, runtime receipt, and distinct producer custody.",
+      "evidence_sha256": "153822bfbe2c3075bb8ea261a2e20cf64531ce00dfb29f1577f9a455bcfa555c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_THEOREM_OR_CAPABILITY_CREDIT_EXPANSION",
+      "description": "Keep Lean source, theorem, build, experiment, integration, empirical, Nursery capability, and architecture-rung credit outside this packet-only grant.",
+      "evidence_sha256": "153822bfbe2c3075bb8ea261a2e20cf64531ce00dfb29f1577f9a455bcfa555c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_PROTECTED_INNOVATION_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T231913Z-codex-retention-builder-v1-4-7a221e41"
+  },
+  "object_sha256": "ff6aa4e08e370f83fb3d4bc08862b2857a12926f148c7ad2cc16a90c1e040dff",
+  "object_type": "review",
+  "prepublication_commit": "3eba31e85b9b3535c1ae01cc70900f0569bae744",
+  "prepublication_tree": "489e7b53b77dd04fb9aa8925eff64f8f09b4fe37",
+  "punches": [],
+  "report": {
+    "bytes": 2713,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-40c50fe6494ad8aa1fb1af6228659851/PROTECTED_INNOVATION_SCOPE_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "153822bfbe2c3075bb8ea261a2e20cf64531ce00dfb29f1577f9a455bcfa555c"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "153822bfbe2c3075bb8ea261a2e20cf64531ce00dfb29f1577f9a455bcfa555c",
+    "role": "software_reviewer",
+    "session_id": "20260819T232048Z-fresh-lm-core-software-referee-7d134c97"
+  },
+  "schema_version": 2,
+  "target_sha256": "f383bf1e172dcfb2bfaddeff3232b2853ee7973997cd47efb515a3292f9da897",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-40c50fe6494ad8aa1fb1af6228659851",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "11298fd9ee2f5884bf9eb3406376e7d6857abea9d71873a9095c7f460ec9ba92"
+}

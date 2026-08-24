@@ -1,0 +1,49 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "b33a9162b031847155f199d0c3d8fe95caaea46d640d3ec6de7f43b02521cf32",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009"
+    },
+    {
+      "definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-b33a9162b031847155f1",
+  "risks": [
+    "A bridge calibrated at one temperature, load, age, or device instance does not automatically transfer.",
+    "Repeated refitting on evaluation data can manufacture closure and erase evidence of physical drift."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "nursery_architecture",
+  "submitted_at": "2026-08-20T03:17:42.091686Z",
+  "submitted_by": {
+    "actor": "hardware-bridge-intake",
+    "commit": "8b46993fec925e832cddf303dacf4e641c8bac42",
+    "provider": "human",
+    "tree": "f1396fb7344df709ebb9e957ce5115434f8633e9"
+  },
+  "success_criteria": [
+    "Estimate drift across time, temperature, load, restart, and device instance with blind holdout windows.",
+    "Freeze calibration parameters, validity intervals, sentinel channels, and recalibration triggers before evaluation.",
+    "Require expired calibration to fail closed and preserve the full pre/post-calibration audit trail."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/drift_calibration"
+  ],
+  "summary": "Define calibration validity and drift detection as part of the bridge premise, preventing post-hoc refits from masquerading as stable hardware-law closure.",
+  "title": "Hardware bridge drift and calibration law",
+  "work_kind": "engineering"
+}

@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "ee871e74fbc5fbdfc92adf11fba20c4f3b9079fa",
+  "candidate_tree": "9eb7f0983c97788bde53a6efc193e094994c9b18",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd7ed2ab62c39821dfd9e055a7419d23/STAGE_LMFORMAL_NURSERY_TRANSACTION_LIFECYCLE_SOURCE.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "d15663d8b225bc9ca320f293f7e44b5b86321f45",
+    "candidate_parent_tree": "0a55c0052c6ecec644eeeccd710ca5258eff1325",
+    "is_clean": true,
+    "main_commit": "d15663d8b225bc9ca320f293f7e44b5b86321f45",
+    "main_tree": "0a55c0052c6ecec644eeeccd710ca5258eff1325",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 10743,
+      "change": "added",
+      "git_blob": "8c9a649869a2eab15c15d4ba490851b4dc781188",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "sha256": "043ff87b417df87c7e24366ddcba507f6cba2f5beb1bde2b1ae8b4eddf1bd4fb"
+    },
+    {
+      "bytes": 5147,
+      "change": "added",
+      "git_blob": "a6a9c6a554a7403ff588dfde6c337d1230346c64",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd7ed2ab62c39821dfd9e055a7419d23/STAGE_LMFORMAL_NURSERY_TRANSACTION_LIFECYCLE_SOURCE.operational.json",
+      "sha256": "335c05bd0e6b28673c46759876ddac960244eab4430852da3e1e508aacda371b"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_TRANSACTION_LIFECYCLE_SOURCE_STAGE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "10509d82dbfffb9b772940b059d13819bcf4c84055b3d38d7092127fc6f743a1",
+      "command_id": "STAGE_LMFORMAL_NURSERY_TRANSACTION_LIFECYCLE_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 5147,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd7ed2ab62c39821dfd9e055a7419d23/STAGE_LMFORMAL_NURSERY_TRANSACTION_LIFECYCLE_SOURCE.operational.json",
+      "receipt_sha256": "335c05bd0e6b28673c46759876ddac960244eab4430852da3e1e508aacda371b",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "9ad077692a67744241661c52974d4d8d7aba7ef06cdbe47bf9f0e4d0d5d07d31",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "aaac1880438d5061057d52bb9c26b100c407d1e2e4230d9b4f69cebdd0dc61ca"
+  ],
+  "prepublication_commit": "ee871e74fbc5fbdfc92adf11fba20c4f3b9079fa",
+  "prepublication_tree": "9eb7f0983c97788bde53a6efc193e094994c9b18",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "20b516b2c113c614b7de7d6f49783679308dfdae22cc7133c5cb0f67ab18af45",
+    "role": "producer",
+    "session_id": "20260819T203643Z-codex-retention-builder-v1-4-7f684ccd"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-dd7ed2ab62c39821dfd9e055a7419d23",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "aaac1880438d5061057d52bb9c26b100c407d1e2e4230d9b4f69cebdd0dc61ca"
+}

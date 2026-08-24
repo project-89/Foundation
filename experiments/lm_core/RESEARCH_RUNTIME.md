@@ -71,11 +71,13 @@ Candidate is explicitly deferred.
 ./researchctl stop --work WORK_ID --actor coordinator --reason "operator stop"
 ```
 
-Each run gets an isolated branch/worktree, a normal Foundation builder session,
-and a v2 running-activity record. It never retries unless `--allow-new-attempt` is
-explicit. A later `main` commit does not reset that one-shot rule, and automatic
-planning suppresses work with an existing command receipt. Output defaults to
-16 MiB per stream, free disk defaults to 5 GiB, and
+Each run gets an isolated branch/worktree and a v2 running-activity record.
+Ordinary runs use a Foundation builder session; scientific runs use the packet's
+separate executor identity and cannot lease or publish the producer's Candidate.
+It never retries unless `--allow-new-attempt` is explicit. Scientific WorkSpecs
+are strictly one-shot and reject that override. A later `main` commit does not
+reset the one-shot rule, and automatic planning suppresses work with an existing
+command receipt. Output defaults to 16 MiB per stream, free disk defaults to 5 GiB, and
 timeouts are mandatory. Run worktrees are preserved because they may contain
 experimental data. Full CI remains reserved for release, authority, recovery, or
 explicit forensic gates; focused experiment checks remain the default.
@@ -107,8 +109,62 @@ receipt in one Git tree. Review and Decision remain separate custody: the
 producer cannot review or approve its own Candidate. `researchctl status --json`
 reports whether the Candidate was published, deferred, or failed.
 
-Scientific registration is accepted so protocols can be queued, but autonomous
-scientific completion is not yet end-to-end: immutable scientific RunReceipt,
-independent Review publication, and Decision/adjudication are still manual
-Foundation steps. Toy, engineering, and focused formal experiments are not
-blocked by that missing promotion automation.
+## Scientific result publication
+
+Scientific execution and result publication are separate custody steps. Run an
+already registered scientific WorkSpec with its pre-existing producer Candidate
+and `--no-seal-candidate`. A distinct trusted coordinator may then transport the
+completed corpus into Git and append one immutable v2 RunReceipt:
+
+```console
+./researchctl run --work WORK_ID --command COMMAND_ID \
+  --timeout 172800 --no-seal-candidate --json
+./researchctl publish-result --work WORK_ID --run RUN_ID \
+  --actor RESULT_PUBLISHER --json
+```
+
+The publisher accepts no caller-supplied evidence paths or digests. A reviewed
+protocol adapter derives them from the exact WorkSpec command and operational
+receipt. It rejects a partial, mutable, linked, mismatched, truncated,
+over-quota, or replayed corpus; checks the Candidate inventory, dependency
+Decisions, authority/source ancestry, separate executor, lease claim, runtime,
+streams, result chain, and complete corpus Merkle root; then makes exactly two
+Git commits. The first commits the corpus and credit-false custody manifest. The
+second publishes the existing content-addressed RunReceipt object. Neither
+commit grants scientific credit. A fresh result reviewer and terminal Decision
+remain mandatory.
+
+The current reviewed adapter set contains only the two-slot delay-covariance EP
+V4 protocol ID. Other scientific manifests may still be registered and reviewed,
+but their projection reports `scientific_completion_supported=false` and the
+publisher refuses them until a protocol-specific seal adapter is reviewed. A
+scientific run also caps each stdout/stderr stream at 64 MiB so every successful
+operational receipt remains publishable under the same bounded transport.
+
+Publication uses an append-only O_EXCL fence and hash-chained journal. If the
+process dies between durable stages, recovery only rolls forward the same
+operational-receipt identity:
+
+```console
+./researchctl recover-result --work WORK_ID --run RUN_ID \
+  --actor RESULT_PUBLISHER --json
+```
+
+Recovery never deletes or replaces a lease, corpus, incident, commit, or receipt.
+An execution failure or publisher-detected corruption is preserved as a sealed,
+scientific-credit-false incident; an exit-zero corrupt corpus does not receive a
+RunReceipt.
+
+This implementation changes activation-bound RunReceipt semantics and schema:
+the public environment mapping is reconstructed and bound to the WorkSpec digest,
+and the exact command digest is checked. It therefore remains fail-closed until
+an independent software Review, Decision, integration, and explicit Living Mind
+v2 activation/cutover successor bind the new bytes. No current activation file is
+modified by this implementation.
+
+Large scientific corpora require room for both the worktree files and Git's
+durable object copy. For the 10–12 GiB EP V4 envelope, plan roughly 36–40 GiB of
+free space before launch; the historical 20 GiB preflight is not enough worst-case
+headroom for publication. The publisher validates custody only. It does not run
+frozen seeds, interpret a terminal scientific status, review a result, or grant
+EP, device, Nursery, or capability credit.

@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_LINEAGE_SUBSTITUTION",
+      "description": "Bind exact WorkSpec and Candidate digests, sole-parent ancestry, the frozen source seal, and unchanged closeout custody.",
+      "evidence_sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_INVENTORY_ESCAPE",
+      "description": "Require exactly one source plus one work-local focused receipt and no other Candidate delta.",
+      "evidence_sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STALE_OR_DRIFTED_CALIBRATION_RELEASE",
+      "description": "Verify that an invalid calibration header discards restore evidence and settles through quarantine.",
+      "evidence_sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DECODED_EQUALITY_TO_PHYSICAL_EQUALITY",
+      "description": "Require an explicit injective decoder before decoded equality becomes an exact physical restore receipt.",
+      "evidence_sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIMITIVE_BOUND_MANUFACTURE",
+      "description": "Keep measurement, write, score, meter, and capital enclosures as supplied primitive channel obligations.",
+      "evidence_sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DUPLICATE_CAPSTONE_FACADE",
+      "description": "Require one conditional assembler theorem and one matching NodeMeta with no duplicate alias or second facade.",
+      "evidence_sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ASSEMBLER_TO_DEVICE_TRANSACTION",
+      "description": "Prevent supplied leaf channels from being promoted into an end-to-end deployed device transaction theorem.",
+      "evidence_sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_CUSTODY_TO_FORMAL_OR_EMPIRICAL_CREDIT",
+      "description": "Enforce the source-only ceiling and absence of umbrella, registry, formal, physical, empirical, capability, or architecture credit.",
+      "evidence_sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T194957Z-codex-retention-builder-v1-4-759c86d9"
+  },
+  "object_sha256": "33dc550b5c7c49f8ec4d59c42584f51698b1830e421cae6dc4da5ce47a82548a",
+  "object_type": "review",
+  "prepublication_commit": "e3b30dab6751118849ed36de6c3f8b0bc455e899",
+  "prepublication_tree": "b07dfd950a79cc80238562e3ede768267b0e530a",
+  "punches": [],
+  "report": {
+    "bytes": 7586,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14/CALIBRATED_DEVICE_LEARNING_BRIDGE_SOURCE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "f368c43ff59547f512b51fc783dadc7c94d7802336b3b5566e34c7f8be12362b",
+    "role": "software_reviewer",
+    "session_id": "20260820T195203Z-fresh-lm-core-software-referee-2bf57b92"
+  },
+  "schema_version": 2,
+  "target_sha256": "d0bcbe22eb921a1c4370fde4776a50b285ff17f311550688501054a69c50564a",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0d3ecaebab0781e2b9a35d4a42b3fd14",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "5b671be95efc036aa9af066843ae8b7c64bc8bd44f37cb227d0af1a53bcc31ff"
+}

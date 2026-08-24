@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-16T00:57:28.147719Z",
+  "branch": "codex/run-75ea363d-20260816t004655z-3fef87ce",
+  "commit": "6fd149d61ecafc60c256fd1280221dc1f525cfae",
+  "content_sha256": "475c834bf2715e24e0d98d644b26c28b09836b5850d168f67d3aba4ea33d3ecb",
+  "id": "20260816T005728Z-LM-CORE-RIG-handoff-475c834bf271",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260816T004715Z-codex-retention-builder-v1-4-90f04afd",
+    "status": "complete",
+    "summary": "researchctl run 20260816T004655Z-75ea363d-run-n2-steer-kint-03-r2-3fef87ce: passed",
+    "validation": [
+      "command=RUN_N2_STEER_KINT_03_R2"
+    ]
+  },
+  "schema_version": 1
+}

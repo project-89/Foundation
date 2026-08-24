@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T03:31:51.448018Z",
+  "branch": "main",
+  "commit": "841c2c6f9f1fa8a6a46b317f4804136fa9b826d9",
+  "content_sha256": "8f9266232221fa62a1091ec0a4c78e40818882122952cfdbedd7f06eb03888f3",
+  "id": "20260820T033151Z-LM-CORE-RIG-handoff-8f9266232221",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Distinct producer executes exact one-path packet scope append, publishes Candidate, and closes custody."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T032953Z-codex-retention-sensitivity-v12-author-de9e7f50",
+    "status": "complete",
+    "summary": "Published compile-green RegularizedProtectedInnovation scope-only WorkSpec 06b65592 under work lmw2-2d8a6393504db0e691d0a45118cfb4ca; no source or theorem credit.",
+    "validation": [
+      "Manifest SHA 2d8a6393; scratch source SHA 34033982 / 9176 bytes; WorkSpec publication validated."
+    ]
+  },
+  "schema_version": 1
+}

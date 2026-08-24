@@ -1,0 +1,136 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "49942a79bb3ac10f178156665ea11cc8048a36b40561de5d0706cce8f3f1ff44",
+    "role": "author",
+    "session_id": "20260821T105028Z-codex-retention-sensitivity-v12-author-1bda8c53"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "langevin-thermal-two-module-formal-qualification-only",
+      "max_rung": 0,
+      "statement": "Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, exact LangevinEstimatorRefinement.lean SHA-256 1a1ad1245755533c05c3a305864892ee7c1237b1252cc7b8d4a3797144a098aa / 19,244 bytes and exact ThermalEpochCapitalLegality.lean SHA-256 1742080ea81d6d7fca5591ba261544ff3da6264c5a31164615b266f9c00c3cd4 / 24,863 bytes elaborate together in exactly one focused two-target `lake --no-cache build`. Both exact files contain none of the forbidden whole-word source tokens sorry, admit, axiom, or unsafe, and a focused `#print axioms` audit of all twenty-seven public theorem declarations reports no axioms beyond propext, Classical.choice, and Quot.sound. Qualification is conditional Rung-0 kernel compilation of these exact bytes only. LangevinEstimatorRefinement proves staged additive estimator-error accounting, a fail-closed exact-real tolerance gate, conditional finite-Gibbs/global/basin finite-temperature-EP bridges, and finite-horizon constant-hazard/Arrhenius composition only under the supplied typed receipts; it proves no mixing, invariant measure, basin/global equivalence, or barrier-to-rate/Kramers law. ThermalEpochCapitalLegality proves compensation-aware capital monotonicity and accepted/rejected canonical transaction settlement only under supplied calibration, cross-sector compensation, protected-retention, estimator-error, energy, work, entropy, hazard, adapter, and transaction receipts; its dependency on PersistenceQualifiedRichness is admitted only after that exact source has its separate four-module formal Decision. It proves no thermodynamic identification, total-entropy metrology, hot-exploration safety, restoration truth without indexed evidence, device conformance, or empirical physics. The command is source-read-only and the eventual Candidate must be operational-receipt-only. This grants no additional source custody, no Foundation umbrella import or theorem-registry discovery, no full-project or CI qualification, no experiment or frozen-seed execution, no empirical, Physics, Physical Nursery, Living Mind, integration, safety, capability, or architecture-rung credit. Every stochastic, analytic, physical, measurement, thermodynamic, transaction, causal, and deployment premise remains an explicit later obligation."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-langevin-thermal-two-module-qualification",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6",
+      "work_id": "lmw2-05195ba3aa413bfcb732129437b3d948",
+      "work_spec_sha256": "58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07"
+    },
+    {
+      "decision_sha256": "c9dada08929dacb4e12ce4bfad2eb9faaeafd071cf59200d1ac8822298051b88",
+      "work_id": "lmw2-df36945d21d8535a2a9eae7f715d1313",
+      "work_spec_sha256": "911d2302c88de82627831880f1af9479e21a7e9095da4887f5af9c785a7e8f62"
+    }
+  ],
+  "display_id": "LMFORMAL_LANGEVIN_THERMAL_TWO_MODULE_QUALIFICATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import hashlib,os,pathlib,re,subprocess,tempfile\nP=pathlib.Path\nH=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest()\nA={'Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean':('1a1ad1245755533c05c3a305864892ee7c1237b1252cc7b8d4a3797144a098aa',19244),'Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean':('1742080ea81d6d7fca5591ba261544ff3da6264c5a31164615b266f9c00c3cd4',24863)}\nT=['Foundation.Rung0_Substrate.LangevinEstimatorRefinement','Foundation.Rung0_Substrate.ThermalEpochCapitalLegality']\nN0='Foundation.Rung0.LangevinEstimatorRefinement.';N1='Foundation.Rung0.ThermalEpochCapitalLegality.'\nD=[N0+x for x in ['EstimatorErrorBudget.total_nonnegative','StagedEstimatorReceipt.observed_error_le_total','acceptedEstimator_error_le','checkEstimatorTolerance_rejects_of_excess','checkEstimatorTolerance_accepts_of_within','finiteGibbsEstimator_refines_finiteTempEP','globalLangevinEstimator_conditionally_refines_finiteTempEP','basinEstimator_conditionally_refines_finiteTempEP','ConstantHazardRateReceipt.probability_bounds','ConstantHazardRateReceipt.escapeProbability_le_rate_mul_horizon','ConstantHazardRateReceipt.escapeProbability_le_budget','escapeProbability_le_arrheniusBudget','quadraticBarrier_conditionally_bounds_escape']]\nD += [N1+x for x in ['CompensatedTwoSectorFlowLaw.capitalDerivativeNonnegative','CompensatedTwoSectorFlowLaw.capitalMonotone','CompensatedTwoSectorFlowLaw.segmentHybridStep','CompensatedCoherenceEpoch.capitalLegal','CompensatedCoherenceEpoch.asCertifiedStep','ColdReconsolidationReceipt.estimatorError_le','ColdReconsolidationReceipt.capitalLegal','ColdReconsolidationReceipt.capitalLegal_of_compensation','ColdReconsolidationReceipt.escapeProbability_le','ThermalEpochCertificateVerdict.certifiedCredit_of_accepted','ThermalEpochCertificateVerdict.accepted_settles_canonical_transaction','ThermalEpochCertificateVerdict.rejected_settles_canonical_transaction','richness_increase_cannot_authorize_capital_drop','pas_drop_legal_of_exact_compensation']]\n",
+        "assert not subprocess.check_output(['git','status','--porcelain'],text=True)\nassert len(A)==2 and len(T)==2 and len(D)==27 and len(set(D))==27 and all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items())\nfor p in A: assert re.search(rb'\\b(?:sorry|admit|axiom|unsafe)\\b',P(p).read_bytes()) is None,('forbidden source token',p)\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink();assert subprocess.check_output(['git','-C',str(M),'rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True)\nE=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake'\nsubprocess.run([L,'--no-cache','build',*T],check=True,env=E)\nS='import Foundation.Rung0_Substrate.LangevinEstimatorRefinement\\nimport Foundation.Rung0_Substrate.ThermalEpochCapitalLegality\\n\\n'+'\\n'.join('#print axioms '+d for d in D)+'\\n'\n",
+        "Q=None\ntry:\n with tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='langevin_thermal_two_module_axiom_audit_',delete=False,encoding='utf-8') as f:f.write(S);Q=f.name\n R=subprocess.run([L,'env','lean',Q],check=True,env=E,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nfinally:\n if Q is not None:P(Q).unlink(missing_ok=True)\nassert R.stderr=='';O=R.stdout;assert 'sorryAx' not in O and all((\"'\"+d+\"'\") in O for d in D)\nB=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',O,re.S);W={'propext','Classical.choice','Quot.sound'}\nfor b in B: assert {x.strip() for x in re.sub(r'\\s+',' ',b).split(',') if x.strip()}<=W\nassert len(B)+O.count('does not depend on any axioms')==len(D)\nassert all(len(P(p).read_bytes())==n and H(p)==h for p,(h,n) in A.items())\nassert not subprocess.check_output(['git','status','--porcelain'],text=True)\nprint(O,end='');print('LANGEVIN_THERMAL_TWO_MODULE_FORMAL_OK: two exact modules elaborate in one focused no-cache build; all 27 public theorem declarations pass forbidden-token and focused axiom audits; conditional Rung-0 kernel qualification only; Candidate remains receipt-only and grants no physics credit')"
+      ],
+      "command_id": "CHECK_LANGEVIN_THERMAL_TWO_MODULE_FORMAL_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "11accede0623f5c9dfc7324c15b035b5b21fc60197e6985fdadc917f008854bc",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "1713b92b249501b1f5e6621cbb0d52aec7e4445d",
+  "prepublication_tree": "0d5c919da264cdbba3ecd9dc8aa1d1e2eb8ada7d",
+  "question": {
+    "protocol_evidence_id": "LANGEVIN_THERMAL_TWO_MODULE_FORMAL_1A1AD124_1742080E",
+    "question_key": "FORMAL:LANGEVIN_THERMAL:PINNED_TWO_MODULE_BUNDLE:V1",
+    "statement": "Do the exact settled Lane C Langevin-estimator and thermal-epoch legality modules elaborate together in one focused no-cache build under the pinned Lean toolchain and verified formalization-runner copy-on-write cache, with whole-word forbidden-token and all-public-theorem focused axiom audits, without widening their conditional Rung-0 bookkeeping into stochastic physics, thermodynamics, device truth, or Nursery capability credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+      "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+      "Foundation/Rung0_Substrate/CycleBarrier.lean",
+      "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+      "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+      "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+      "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean",
+      "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+      "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0020.json",
+      "experiments/lm_core/hypotheses/LMHYP-0021.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-49942a79bb3ac10f178156665ea11cc8",
+      "experiments/lm_core/research_manifests/lmw2-05195ba3aa413bfcb732129437b3d948.json",
+      "experiments/lm_core/research_manifests/lmw2-49942a79bb3ac10f178156665ea11cc8.json",
+      "experiments/lm_core/research_manifests/lmw2-df36945d21d8535a2a9eae7f715d1313.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/decision/1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6.json",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/work_spec/58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07.json",
+      "program/living_mind/work_objects/lmw2-df36945d21d8535a2a9eae7f715d1313/decision/c9dada08929dacb4e12ce4bfad2eb9faaeafd071cf59200d1ac8822298051b88.json",
+      "program/living_mind/work_objects/lmw2-df36945d21d8535a2a9eae7f715d1313/work_spec/911d2302c88de82627831880f1af9479e21a7e9095da4887f5af9c785a7e8f62.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_langevin_thermal_two_module_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-49942a79bb3ac10f178156665ea11cc8"
+    ]
+  },
+  "work_id": "lmw2-49942a79bb3ac10f178156665ea11cc8"
+}

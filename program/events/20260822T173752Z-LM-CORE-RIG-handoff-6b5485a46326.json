@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-22T17:37:52.014364Z",
+  "branch": "codex/run-0a29998e-20260822t173601z-cec660d1",
+  "commit": "13d79252f57475276f109ee8170221bab0cc51f3",
+  "content_sha256": "6b5485a46326f68c178f7283de84722987061e58133f665db723308ff92ead44",
+  "id": "20260822T173752Z-LM-CORE-RIG-handoff-6b5485a46326",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260822T173620Z-codex-retention-builder-v1-4-30319ccd",
+    "status": "complete",
+    "summary": "researchctl run 20260822T173601Z-0a29998e-preserve-failed-ep-v4-ru-cec660d1: passed",
+    "validation": [
+      "command=PRESERVE_FAILED_EP_V4_RUN_AND_REPAIR_JCS_U63_RECEIPTS"
+    ]
+  },
+  "schema_version": 1
+}

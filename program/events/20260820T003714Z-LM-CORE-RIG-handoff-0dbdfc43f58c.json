@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T00:37:14.914123Z",
+  "branch": "main",
+  "commit": "b65b22584892b3362b31f45d11444ee9a28a6fb4",
+  "content_sha256": "0dbdfc43f58c30352426b5ae81ee3be83015b7d5cb35b7b532aea94333fcbbab",
+  "id": "20260820T003714Z-LM-CORE-RIG-handoff-0dbdfc43f58c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "A separately registered formal qualification and integration work may now build and import the source."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T003356Z-fresh-lm-core-evidence-adjudicator-5202fb58",
+    "status": "complete",
+    "summary": "Independently validated and completed SequentialAddressedLearning source custody. Exact source bytes, two-path Candidate, sole PASS Review, receipts, scope dependency, proof-escape scan, same-cue counterexample, and zero/near-zero innovation controls passed. Published one bounded source-stage Decision. No Lean or CI was rerun.",
+    "validation": [
+      "Decision 6c8d93d13443a146f217c71458046f0937a4ca35e1772410da4102f3bb44d4a0 projects complete with no blockers.",
+      "Source is exactly SHA-256 558c102760abd075a36b23f23f99b3d75396cefd150397ccd908ace6c9320f71 at 13478 bytes.",
+      "Supplied cue/target/schedule/orthogonality assumptions, same-cue noncommutation, zero-innovation saturation, and near-zero gain blow-up remain explicit."
+    ]
+  },
+  "schema_version": 1
+}

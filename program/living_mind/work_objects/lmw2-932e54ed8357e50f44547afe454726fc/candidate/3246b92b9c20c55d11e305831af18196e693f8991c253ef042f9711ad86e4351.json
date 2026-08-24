@@ -1,0 +1,141 @@
+{
+  "candidate_commit": "1e8efd631f358ee2c45f0587d05585a2fab277a2",
+  "candidate_tree": "28f8da78f95ad0e2501345629bd795691efe0ab0",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-932e54ed8357e50f44547afe454726fc/PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_SUCCESSOR_EXACT_RUNTIME.operational.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+    "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "6806a9c0b271015a6789984b2132d9e317d832e3",
+    "candidate_parent_tree": "37afb8f0523d3738676c1197e31742cf465ba663",
+    "is_clean": true,
+    "main_commit": "6806a9c0b271015a6789984b2132d9e317d832e3",
+    "main_tree": "37afb8f0523d3738676c1197e31742cf465ba663",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 6774,
+      "change": "added",
+      "git_blob": "661cb942851860bc0e09ff1160e17300a8b68d23",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-932e54ed8357e50f44547afe454726fc/PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_SUCCESSOR_EXACT_RUNTIME.operational.json",
+      "sha256": "780e4b13de05ae1f7a65b20d884a9f5ab52e78798cabf8476fbf074ab2c22697"
+    },
+    {
+      "bytes": 5491,
+      "change": "added",
+      "git_blob": "dcf831a56007463e8ccd3793851cad9b81d1988a",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "sha256": "5da90e0892a301f51081f5d213a42e1c540048b068aa85a91842062c5e69c885"
+    },
+    {
+      "bytes": 44259,
+      "change": "added",
+      "git_blob": "a5f00a21c8b49ea970dadab527e3ba0621f041a0",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "sha256": "b5baed512ad2312845bb944da38128023e6bdabad260eddc3baeadfb6073f1bf"
+    },
+    {
+      "bytes": 4078,
+      "change": "added",
+      "git_blob": "2b94c82a3f98b475297e8f724b5e9529018eba6f",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "sha256": "4b21665693a033296e67ba9d1a17d38d4b3f93383cb40398bbd992a1e4af3b63"
+    },
+    {
+      "bytes": 25018,
+      "change": "added",
+      "git_blob": "f0eb61a40b4cc4f46827528e8a67ade14171fc92",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "sha256": "63637fd85f5883a549a5457259ab7a7ea2af02afee2fe2922e7a3eb551cf787a"
+    },
+    {
+      "bytes": 146,
+      "change": "added",
+      "git_blob": "b41e6488f0e97133f69f2dc14029963b8c3bab60",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+      "sha256": "5b3bc030f9324578bdec68908e193a32bd654680e3b016b0b20837257282705f"
+    },
+    {
+      "bytes": 55138,
+      "change": "added",
+      "git_blob": "7a582d9977114cccd7dd73d05c661c2456289937",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "sha256": "cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa"
+    },
+    {
+      "bytes": 60,
+      "change": "added",
+      "git_blob": "88b6e4255ec27fe12e4f5f59815a426eb3e04d9f",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+      "sha256": "b0c99f57073a097011ce9d63d650d98c48ffa7adf09d32371f60b234690743d0"
+    },
+    {
+      "bytes": 23315,
+      "change": "added",
+      "git_blob": "d4c9d7c9a05ca8739fc2dc01b4d1e80c0b4e7bd2",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "sha256": "d3cab1aff3f387cb5413ec115e6116ba70620567ad5090f3b5ad9f1746917a52"
+    },
+    {
+      "bytes": 98886,
+      "change": "added",
+      "git_blob": "a7352ee85092ad6e9db11de183dbc48c3fe78f43",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py",
+      "sha256": "1594857be096f83d389a4f2e5c8915864e88de6fd0e31e7b8566d4d445d4d3c6"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_RUNNER_EXACT_RUNTIME_SUCCESSOR_002",
+  "focused_receipts": [
+    {
+      "argv_sha256": "5090226af3f5e74c52d0e174320936467ba48fbe973e7380ed78420f8b034e62",
+      "command_id": "PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_SUCCESSOR_EXACT_RUNTIME",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 6774,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-932e54ed8357e50f44547afe454726fc/PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_SUCCESSOR_EXACT_RUNTIME.operational.json",
+      "receipt_sha256": "780e4b13de05ae1f7a65b20d884a9f5ab52e78798cabf8476fbf074ab2c22697",
+      "stderr_bytes": 2869,
+      "stderr_sha256": "e8b9c00ff3fb6a6f8737bf3633e9e430dd123d74ed3fa7d135262b3c7bea26cb",
+      "stdout_bytes": 617,
+      "stdout_sha256": "500aac658b4942008f48d41f2392af35aca16f37759487dd4898e8ce7bae0155"
+    }
+  ],
+  "object_sha256": "3246b92b9c20c55d11e305831af18196e693f8991c253ef042f9711ad86e4351",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac"
+  ],
+  "prepublication_commit": "1e8efd631f358ee2c45f0587d05585a2fab277a2",
+  "prepublication_tree": "28f8da78f95ad0e2501345629bd795691efe0ab0",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "2371a8cde8402978d447a2a4299c8f76d2aaeea23b7340796f631f4f4c8e32a6",
+    "role": "producer",
+    "session_id": "20260821T074045Z-codex-retention-builder-v1-4-286131a7"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-932e54ed8357e50f44547afe454726fc",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac"
+}

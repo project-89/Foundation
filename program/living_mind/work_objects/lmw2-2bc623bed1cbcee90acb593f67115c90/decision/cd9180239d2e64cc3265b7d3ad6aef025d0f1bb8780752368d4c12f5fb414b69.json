@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466",
+    "76b8f0c94043d67456e5c5a4fa44e32526828c6439f473cb74517087287d70ca",
+    "f638e7cf876ba8ba9f16d6022ffa8aff7c689810acf8f0709f58e9603d64ff5e"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "physical-nursery-growth-source-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/hypotheses/LMHYP-0013.json",
+          "experiments/lm_core/hypotheses/LMHYP-0019.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90",
+          "experiments/lm_core/research_manifests/lmw2-2bc623bed1cbcee90acb593f67115c90.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope appends exactly eight absent Physical Nursery growth source paths, in the declared order. This precursor grants no source, theorem, Lean, build, test, CI, physical-applicability, device-refinement, energy-accounting, transaction-safety, Nursery-capability, continual-learning, coherence, thermodynamic, empirical, integration, or architecture-rung credit. Any later implementation must keep rank-to-physical-rho, ideal-to-device update, observation, energy, restoration, and rollback bridges explicit and separately discharged."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "ed525dedb60d33499487fca514aa8bf8ab7ab27a7561f639bae1ddced7744a21",
+    "role": "decision_maker",
+    "session_id": "20260820T155136Z-fresh-lm-core-evidence-adjudicator-79b96f76"
+  },
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260820T153128Z-codex-retention-sensitivity-v12-author-5aa726f0",
+      "20260820T154109Z-codex-retention-builder-v1-4-979d5d67",
+      "20260820T154400Z-fresh-lm-core-software-referee-3a018537"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "882f612d0057fd90f5972a623db60e78a9a217d1",
+  "integration_tree": "0adf4a175c6823bce2279e4f467fada3ebd5c5f6",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/hypotheses/LMHYP-0013.json",
+      "experiments/lm_core/hypotheses/LMHYP-0019.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90",
+      "experiments/lm_core/research_manifests/lmw2-2bc623bed1cbcee90acb593f67115c90.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "cd9180239d2e64cc3265b7d3ad6aef025d0f1bb8780752368d4c12f5fb414b69",
+  "object_type": "decision",
+  "prepublication_commit": "32b1d2a606f1381ec577fbe4ae3eb493acef75f9",
+  "prepublication_tree": "2c4a3cff6259e20b23d553cf858964dfd6b007df",
+  "report": {
+    "bytes": 3020,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2bc623bed1cbcee90acb593f67115c90/PHYSICAL_NURSERY_GROWTH_SCOPE_DECISION_2026-08-20.md",
+    "sha256": "ed525dedb60d33499487fca514aa8bf8ab7ab27a7561f639bae1ddced7744a21"
+  },
+  "review_sha256s": [
+    "f638e7cf876ba8ba9f16d6022ffa8aff7c689810acf8f0709f58e9603d64ff5e"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-2bc623bed1cbcee90acb593f67115c90",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "57d350a0afaf911915be16b2b62967c72eadc131a5bd77732d7d2f09b048c466"
+}

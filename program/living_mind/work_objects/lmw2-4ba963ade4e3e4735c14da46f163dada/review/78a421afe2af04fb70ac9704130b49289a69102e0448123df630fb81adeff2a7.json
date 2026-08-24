@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DUAL_SOURCE_COMMAND_OR_RECEIPT_SUBSTITUTION",
+      "description": "Bind both exact sources, registered argv/environment, focused receipt, runtime receipt, clean authority, and successful dual-module build markers.",
+      "evidence_sha256": "ffa396d5cd037caf748d08dc7abd12ee3206dc690cac94e0508ea70b4e5a8dba",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COPY_ON_WRITE_OR_CACHE_ALIASING",
+      "description": "Require verified_copy_on_write clonefile status and matching source/worktree cache verification with the pinned Mathlib revision.",
+      "evidence_sha256": "ffa396d5cd037caf748d08dc7abd12ee3206dc690cac94e0508ea70b4e5a8dba",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_PREDECESSOR_SCAR_ERASURE",
+      "description": "Keep the failed cache-orchestration Candidate and runtime receipt credit=false, with empty stdout and no Lean evidence.",
+      "evidence_sha256": "ffa396d5cd037caf748d08dc7abd12ee3206dc690cac94e0508ea70b4e5a8dba",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_NURSERY_CLAIM_EXPANSION",
+      "description": "Audit exact theorem and hostile-control surfaces and reject proof escapes, bounded-gain, cue-discovery, empirical learning, capacity, runtime, or Nursery capability expansion.",
+      "evidence_sha256": "ffa396d5cd037caf748d08dc7abd12ee3206dc690cac94e0508ea70b4e5a8dba",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_FRONTIER_BUNDLE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T005014Z-codex-retention-builder-v1-4-1db36935"
+  },
+  "object_sha256": "78a421afe2af04fb70ac9704130b49289a69102e0448123df630fb81adeff2a7",
+  "object_type": "review",
+  "prepublication_commit": "878f53342928ae8813cf809b93c7863e7f4fd5a7",
+  "prepublication_tree": "6f2f1f7d6d1e94b89f35b7cb7a113cd7d59ae6ec",
+  "punches": [],
+  "report": {
+    "bytes": 3831,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4ba963ade4e3e4735c14da46f163dada/NURSERY_FRONTIER_BUNDLE_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "ffa396d5cd037caf748d08dc7abd12ee3206dc690cac94e0508ea70b4e5a8dba"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ffa396d5cd037caf748d08dc7abd12ee3206dc690cac94e0508ea70b4e5a8dba",
+    "role": "software_reviewer",
+    "session_id": "20260820T005309Z-fresh-lm-core-software-referee-9543ea24"
+  },
+  "schema_version": 2,
+  "target_sha256": "fe52995ec567efaf387f726ef8407a6097d686ca102a81802fd5f8bb0b42e655",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-4ba963ade4e3e4735c14da46f163dada",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "857fb5bc82d409f560a64843d4e6dd19a7df8c900db54d577fd77c3b69499070"
+}

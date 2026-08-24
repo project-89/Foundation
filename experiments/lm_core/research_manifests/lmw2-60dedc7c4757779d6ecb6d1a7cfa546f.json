@@ -1,0 +1,87 @@
+{
+  "claim": {
+    "claim_id": "calibrated-device-learning-bridge-umbrella-corrected-qualification-only",
+    "max_rung": 0,
+    "statement": "Correct the orchestration-only final status-parser defect in frozen predecessor WorkSpec eee2e48bc577cf1eec86685899169471c916f57416554da5a29850431de0051c without rerunning that WorkSpec. Its failed Candidate 861f615ad800b6ff5d093cb2a7dd81e2b8f0d04c0454eb1c5d08d894bad10f74 and failed execution receipt bff1dbf8099addb524fdbab728236dfad1203c3a734f519758dc0f42b24d75c5 remain explicitly bound with no credit: the predecessor's full Foundation build and GenViews succeeded, but its final parser stripped the leading porcelain-status space and exited 1. Against the exact settled poststate, verify the one final-Rung-0 CalibratedDeviceLearningBridge import, unchanged qualified source SHA-256 d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8 / 22,901 bytes, full Foundation build, and exact 412-node generated registry with one unique Rung-0, proven, sorry-free calibrated bridge declaration. This successor grants only corrected umbrella/full-build/registry qualification of the exact already-published poststate. It grants no new theorem or source qualification; no truth or automatic construction of calibration, actuation, observation, energy, capital, or restoration receipts; no device, skyrmion, material, decoder-identifiability, metrology, empirical, thermodynamic, Landauer, safety, universal-physics, continual-learning, Living Mind, Nursery-capability, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib,subprocess\nP=pathlib.Path;H=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest();G=lambda *a:subprocess.check_output(a,text=True).strip()\nF=P('Foundation.lean');R=P('generated/registry.yaml');S=P('Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean');B='lmw2-eedcb2e374d3cefd5aa4b5c390418bb2';C=P('program/living_mind/work_objects')/B/'candidate/861f615ad800b6ff5d093cb2a7dd81e2b8f0d04c0454eb1c5d08d894bad10f74.json';X=P('experiments/lm_core/reconciliation/v2_receipts')/B/'INTEGRATE_CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_EXACT.operational.json';W=P('program/living_mind/work_objects')/B/'work_spec/eee2e48bc577cf1eec86685899169471c916f57416554da5a29850431de0051c.json'\nassert subprocess.check_output(['git','status','--porcelain'])==b''\nA={F:('8afdd08d3c8d68daf176659922a0e16d593cc571bde797e3612eba0cda870e03',5526),R:('8dc745ba4543c997cd3bcc0997edf9cdf222b96d975ff2d7de611920f8bc2d25',165612),S:('d32fb7a41ccbb2a2a1a3d73839bcf319629867542f3ff678b94dceb85ec5b2b8',22901),C:('9523f529e568627e495b4acf3ffcc004af4bcbfd94514f920bf6907bc0f39188',3583),X:('b04ccdfdde2e3c40c8b4beb9e8a6a880b28e46593e224ecf4496b59b5cb85128',4651),W:('6f72d7bfa2f0e15828ce84e6385cfa383564b649bf0b9d9208a6d6bfdfd0bb11',8802)};assert all((H(p),len(p.read_bytes()))==(h,n) for p,(h,n) in A.items());x=json.loads(X.read_text());assert x['command_outcome']=='failed' and x['exit_code']==1 and x['stderr']['sha256']=='b6d7b0cd2274e4b4061da2213188b36536932393672c38f381c01d9df44b5a00'\nb=F.read_text();assert b.count('import Foundation.Rung0_Substrate.PhysicalNurseryGrowthRefinement\\nimport Foundation.Rung0_Substrate.CalibratedDeviceLearningBridge\\nimport Foundation.Rung1_EM_2D.Critical\\n')==1\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink() and G('git','-C',str(M),'rev-parse','HEAD')=='d568c8c09630de097a046763c17b9ea99f95f950' and sum(1 for q in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nsubprocess.run(['python3','-B','ci/lean_cache.py','--repo','.','verify'],check=True);E=dict(os.environ);E['ELAN_HOME']='/Users/parzival/.elan';L='/Users/parzival/.elan/bin/lake';subprocess.run([L,'--no-cache','build','Foundation'],check=True,env=E);subprocess.run([L,'env','lean','--run','Tools/GenViews.lean'],check=True,env=E)\nassert all((H(p),len(p.read_bytes()))==(h,n) for p,(h,n) in A.items());s=R.read_text();assert s.count('node_count: 412\\n')==1;d='Foundation.Rung0.PhysicalNurseryDeviceBridge.calibratedDeviceBridge_closesCanonicalLeaves';q='  - decl: '+d+'\\n';assert s.count(q)==1;i=s.index(q);j=s.find('  - decl:',i+len(q));z=s[i:j if j>=0 else len(s)];assert all(z.count(v)==1 for v in ['    rung: 0\\n','    kind: proven\\n','    sorry: false\\n']);assert subprocess.check_output(['git','status','--porcelain'])==b''\nprint('CALIBRATED_DEVICE_BRIDGE_UMBRELLA_CORRECTION_OK: failed parser scar bound; exact import/poststate clean; full Foundation build; GenViews 412; one bounded node')"
+    ],
+    "command_id": "QUALIFY_CALIBRATED_DEVICE_BRIDGE_UMBRELLA_CORRECTION_EXACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "331cba69a38ddf4800e95f3a7a69a7eadd8ac8f3f5712e64ceb5a4447686fdf6",
+      "work_id": "lmw2-068c6a0f3075562881b131610dd90b59",
+      "work_spec_sha256": "2ed817c5daff88a38d6d8877620bff91bec22cbaf8b88845d6c757c1228fd38b"
+    }
+  ],
+  "display_id": "LMFORMAL_CALIBRATED_DEVICE_BRIDGE_UMBRELLA_FIX_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "hypothesis_id": "LMHYP-0007",
+      "relation": "verify",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "verify",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "verify",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "4ae00bc5d46a6696370df29f228fb32eee24511c6d7d3d015449184fcf58d4b7",
+      "hypothesis_id": "LMHYP-0013",
+      "relation": "verify",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "CALIBRATED_DEVICE_BRIDGE_UMBRELLA_CORRECTION_412_D32FB7A4",
+  "question": "Does a fresh successor, explicitly binding the failed final-status-parser scar with no credit, verify that the exact already-published calibrated bridge umbrella poststate builds fully and regenerates the same single 412th bounded NodeMeta row?",
+  "question_key": "INTEGRATION:CALIBRATED_DEVICE_BRIDGE:UMBRELLA_CORRECTION:V1",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation.lean",
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Tools/GenViews.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0007.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-eedcb2e374d3cefd5aa4b5c390418bb2/INTEGRATE_CALIBRATED_DEVICE_LEARNING_BRIDGE_UMBRELLA_EXACT.operational.json",
+    "generated/registry.yaml",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-eedcb2e374d3cefd5aa4b5c390418bb2/candidate/861f615ad800b6ff5d093cb2a7dd81e2b8f0d04c0454eb1c5d08d894bad10f74.json",
+    "program/living_mind/work_objects/lmw2-eedcb2e374d3cefd5aa4b5c390418bb2/work_spec/eee2e48bc577cf1eec86685899169471c916f57416554da5a29850431de0051c.json",
+    "program/living_mind/work_objects/lmw2-068c6a0f3075562881b131610dd90b59/decision/331cba69a38ddf4800e95f3a7a69a7eadd8ac8f3f5712e64ceb5a4447686fdf6.json",
+    "program/living_mind/work_objects/lmw2-068c6a0f3075562881b131610dd90b59/work_spec/2ed817c5daff88a38d6d8877620bff91bec22cbaf8b88845d6c757c1228fd38b.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-calibrated-device-bridge-umbrella-correction",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/lmformal_calibrated_device_bridge_umbrella_correction_001"
+  ]
+}

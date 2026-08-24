@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute the parent and replacement source identities and bind the exact operational receipt.",
+      "evidence_sha256": "8d10ddd139062999a1a1030bbf7a7652bd1d61dde84db8efa825bb4832f46c78",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_PATH_OR_SCOPE_SMUGGLING",
+      "description": "Require exactly the authorized source replacement and operational receipt paths.",
+      "evidence_sha256": "8d10ddd139062999a1a1030bbf7a7652bd1d61dde84db8efa825bb4832f46c78",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_PLACEHOLDER",
+      "description": "Reject sorry, admit, axiom, unsafe, IO, or a broadened theorem statement.",
+      "evidence_sha256": "8d10ddd139062999a1a1030bbf7a7652bd1d61dde84db8efa825bb4832f46c78",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_EXPANSION",
+      "description": "Require unchanged definitions, theorem statements, metadata, and explicit continuous-flow and trained-model boundaries.",
+      "evidence_sha256": "8d10ddd139062999a1a1030bbf7a7652bd1d61dde84db8efa825bb4832f46c78",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAN_OR_SCIENTIFIC_CREDIT_LAUNDERING",
+      "description": "Keep PASS at corrected source custody only; no Lean rerun, theorem credit, integration, or scientific promotion.",
+      "evidence_sha256": "8d10ddd139062999a1a1030bbf7a7652bd1d61dde84db8efa825bb4832f46c78",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_SOURCE_CORRECTION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260819T161842Z-codex-retention-builder-v1-4-303a4292"
+  },
+  "object_sha256": "82a9d33ac7cfde68882ae86778ff7d5c3d27b8379ae0db9b86a2deb95b4fa134",
+  "object_type": "review",
+  "prepublication_commit": "a82eaf228e98da09af8599f245363505350d9d6b",
+  "prepublication_tree": "d4fc2f380b28207a3ed626e6fe4eb2fc6084b550",
+  "punches": [],
+  "report": {
+    "bytes": 1877,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bb0f7f6f87f219a469f3e2f24b063b91/NORMALIZED_RESIDUAL_RETRACTION_SOURCE_CORRECTION_SOFTWARE_REVIEW_2026-08-19.md",
+    "sha256": "8d10ddd139062999a1a1030bbf7a7652bd1d61dde84db8efa825bb4832f46c78"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "8d10ddd139062999a1a1030bbf7a7652bd1d61dde84db8efa825bb4832f46c78",
+    "role": "software_reviewer",
+    "session_id": "20260819T162320Z-fresh-lm-core-software-referee-469dc057"
+  },
+  "schema_version": 2,
+  "target_sha256": "cf1c85b2c0cac9d524e248654d32023079ada158dfeb0078e6c9a6ecd63120d6",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-bb0f7f6f87f219a469f3e2f24b063b91",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "25df69fc9e9252c2b9c2012fc5c9908b6e2d23150e68ae4e7183587cb3f9cb9e"
+}

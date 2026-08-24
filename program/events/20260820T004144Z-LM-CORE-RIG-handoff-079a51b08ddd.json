@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-20T00:41:44.926808Z",
+  "branch": "main",
+  "commit": "ace8a02d6e66789139cf4252c6d5c20257fc5939",
+  "content_sha256": "079a51b08ddd3e8c897547b5fafb23192cc3143b21792e0a96ebb477b153d615",
+  "id": "20260820T004144Z-LM-CORE-RIG-handoff-079a51b08ddd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.5",
+    "next_actions": [
+      "A separately registered integration work may import and render the already-qualified theorem metadata."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260820T003822Z-fresh-lm-core-evidence-adjudicator-9cfc69d3",
+    "status": "complete",
+    "summary": "Independently validated and completed the ProtectedInnovation metadata-only amendment. Exact parent/amended bytes, reversible metadata transformation, six bounded NodeMeta records, Candidate/Review/receipt bindings, and source-only credit fence passed. Published one complete metadata/source Decision. No Lean or CI was rerun.",
+    "validation": [
+      "Decision e3790c1e7d5d2e14cdcdbd1f97586dfb42d590eb7177dfcbb5bbaba102600d26 projects complete with no blockers.",
+      "Amended source is SHA-256 2ecbfa1895a89cb66de2772ea5b44e7351e6f6b4a3dc3b320f7c0f10322c0e2b at 7862 bytes; removing metadata additions recovers the qualified parent exactly.",
+      "No theorem statement, proof, Foundation import, or generated-registry credit is granted."
+    ]
+  },
+  "schema_version": 1
+}

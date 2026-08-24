@@ -1,0 +1,61 @@
+{
+  "claim": {
+    "claim_id": "nursery-learning-lifecycle-formal-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope contains exactly the three preregistered Nursery learning and lifecycle formal source paths. This grants no theorem, experiment, integration, publication, capability, empirical, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib; p=pathlib.Path('program/packets/LM-CORE-RIG.json'); raw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()=='1cc6ff2a66f78459b01d3f5dc2e3587b2afde6f5f5edd6d29e8776b5411fc276' and len(raw)==6723; d=json.loads(raw); add=['Foundation/Rung0_Substrate/OnlineAddressedLearning.lean','Foundation/Rung0_Substrate/AddressedBankInterference.lean','Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean']; assert all(x not in d['write_scope'] for x in add); d['write_scope'].extend(add); out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode(); t=p.with_name(p.name+'.nursery-learning-scope.tmp'); fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); f=os.fdopen(fd,'wb'); f.write(out); f.flush(); os.fsync(f.fileno()); f.close(); os.replace(t,p)"
+    ],
+    "command_id": "AMEND_NURSERY_LEARNING_FORMAL_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_NURSERY_LEARNING_SCOPE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "64d448f654ff9159864cb186e806fda52ca634a4acdbe5e56aa6a4518e8b4566",
+      "hypothesis_id": "LMHYP-0008",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_LEAN_FRONTIER_2026-08-19",
+  "question": "Can LM-CORE-RIG add only the three exact frozen Nursery learning and transaction-lifecycle Lean paths without changing any other packet authority?",
+  "question_key": "CONTROL:LM_CORE_RIG:NURSERY_LEARNING_FORMAL_PATH_SCOPE:V1",
+  "read_paths": [
+    "Foundation.lean",
+    "experiments/lm_core/hypotheses/LMHYP-0008.json",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "program/living_mind/work_activation.json",
+    "program/living_mind/work_cutover.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-nursery-learning",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}

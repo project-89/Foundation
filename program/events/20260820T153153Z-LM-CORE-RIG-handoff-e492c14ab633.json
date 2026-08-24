@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-20T15:31:53.538604Z",
+  "branch": "codex/register-67115c90-87e33524",
+  "commit": "8e49d5a6033d4c0ea24ae5427d9402d6c92aa2eb",
+  "content_sha256": "e492c14ab6331b63adaafbf2568863c1ee9c338f305f2a76dcfe0a569c934876",
+  "id": "20260820T153153Z-LM-CORE-RIG-handoff-e492c14ab633",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-2bc623bed1cbcee90acb593f67115c90"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260820T153128Z-codex-retention-sensitivity-v12-author-5aa726f0",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_PHYSICAL_NURSERY_GROWTH_SCOPE_001 (lmw2-2bc623bed1cbcee90acb593f67115c90).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

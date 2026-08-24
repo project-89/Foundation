@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T05:46:45.651810Z",
+  "branch": "codex/r28-downstream-sources-review-20260820",
+  "commit": "0f21b65b97288cda470d67368a77a4d24bafe5e7",
+  "content_sha256": "6b3fcba549c33465c9f5bdf3fc4eff2f17f4be63685092198f47add0f1566764",
+  "id": "20260820T054645Z-LM-CORE-RIG-handoff-6b3fcba549c3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate the PASS Review; reviewer must not decide."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T054329Z-fresh-lm-core-software-referee-5bff2b76",
+    "status": "complete",
+    "summary": "PASS: independently audited exact R28 downstream source Candidate 8825242d. Both source byte counts and SHA-256 seals match; diff is exactly two new Lean sources plus work-local receipt; sole parent matches clean-main seal; root source Decision 37febb, WorkSpec, Candidate, and runtime receipt digests recompute. Source inspection found no proof escapes. Pair preservation requires separate explicit native/path winner margins; residual sign requires explicit total channel error below absolute baseline residual; fixed-flow commutation does not identify a measured channel. Bypass obstruction is limited to a positive common candidate-independent multiplier and an already-strict winner, with zero separately collapsing to ties. R28 remains evidence-only and no threshold or replacement law is selected. Published Review 58d18871056c8664fd2b2108147af586a9d1e291406ccf3c1c3dceb1108598ff. No Lean/CI rerun.",
+    "validation": [
+      "lm-work-object-check PASS after Review publication; stage decision_pending, next_role decision_maker."
+    ]
+  },
+  "schema_version": 1
+}

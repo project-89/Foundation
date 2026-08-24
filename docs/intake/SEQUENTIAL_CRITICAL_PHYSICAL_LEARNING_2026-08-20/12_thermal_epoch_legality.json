@@ -1,0 +1,28 @@
+{
+  "domain_id": "living_mind",
+  "hypothesis_ids": ["LMHYP-0009", "LMHYP-0013", "LMHYP-0020"],
+  "priority": "P0",
+  "risks": [
+    "The current accepted Physical Nursery lane requires nondecreasing phase alignment and therefore cannot certify an exploratory substep with falling PAS.",
+    "Compensation over an epoch can hide unsafe intermediate states unless safety, energy, and retention invariants hold at every boundary that matters.",
+    "A controller that rejects every exploratory move is safe but not a growth mechanism."
+  ],
+  "subdomain_id": "nursery_architecture",
+  "success_criteria": [
+    "Define thermal explore, settle, consolidate, commit, restore, and quarantine phases with explicit state boundaries and a frozen transaction ledger; hot exploration begins as an uncommitted branch.",
+    "Prove both a continuously capital-legal compensation lane and an endpoint-recovery lane in which an intermediate PAS dip earns no credit until cold reconsolidation re-establishes capital, protected-memory, energy, and calibration margins.",
+    "Prove that accepted consolidate-to-consolidate traces compose into nondecreasing certified capital, hostile-test the case where rho rises but I times rho falls, and force failed or stale receipts to restore exactly or quarantine without rank or capital credit."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+    "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean"
+  ],
+  "summary": "Extend the legality gate from monotone-PAS microsteps to honest thermal epochs. Hot exploration is an uncommitted branch: it earns growth credit only after continuous compensation or cold endpoint recovery, protected retention, energy and calibration closure, and a lawful commit; otherwise it restores or quarantines.",
+  "title": "Thermal exploration epoch and compensated capital legality",
+  "work_kind": "formal"
+}

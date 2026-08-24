@@ -1,0 +1,105 @@
+{
+  "causal_inputs": [
+    "1d3544a6b95366aee92648e8ff2ca8592b90c76b78e14ae0064af91d705d1ca1",
+    "7c92443b2944b1c42ac43062446c8faa6bb2891e63658603c2850d40f3c37075",
+    "e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0023-normalized-residual-retraction-exact-discrete-v2",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+          "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+          "ci/lean_cache.py",
+          "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+          "experiments/lm_core/hypotheses/LMHYP-0023.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a106f0a48e98e99f1335c23d87389449",
+          "experiments/lm_core/research_manifests/lmw2-a106f0a48e98e99f1335c23d87389449.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/decision/d3f0a5d97a9e22ccfce927bfd9a185444389c38a0a4559efab4f530481fd1d63.json",
+          "program/living_mind/work_objects/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/work_spec/867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d.json",
+          "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/decision/97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21.json",
+          "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/work_spec/f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_normalized_residual_retraction_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a106f0a48e98e99f1335c23d87389449"
+        ]
+      },
+      "statement": "At exact source SHA-256 368b8dc669b46810c1c39fc4f5f122070b02c08bfe973118da39535791c9ff3c and 9226 bytes under the pinned Lean toolchain, normalization is a sphere retraction on nonzero inputs, normalized residual addition is definitionally its retraction-Euler step, unit tangent increments cannot cancel the base point and remain sphere-valued, and the retraction-versus-ambient-Euler geometric defect is bounded by (1/2) h^2 ||u||^2 with stated normalized-residual and generalized-directed-Lohe corollaries. This grants no ODE local truncation, exact finite-time flow, continuum limit, generic LayerNorm, trained-model identification, empirical, integration, or capability claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "269cba451bb38b4f5563fa52348e31292e7717e544e5b11343afc7d735412576",
+    "role": "decision_maker",
+    "session_id": "20260819T172651Z-fresh-lm-core-evidence-adjudicator-abee1521"
+  },
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_V2",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T170256Z-codex-retention-sensitivity-v12-author-cbe9a642",
+      "20260819T170637Z-codex-retention-builder-v1-4-167dc573",
+      "20260819T171313Z-fresh-lm-core-software-referee-cc1c3508"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "ea7fee52a82e1eb3f84179778298c79448bce124",
+  "integration_tree": "4e63da1e32cf69d1043dfec58928c152cb00a83a",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "ci/lean_cache.py",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0023.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a106f0a48e98e99f1335c23d87389449",
+      "experiments/lm_core/research_manifests/lmw2-a106f0a48e98e99f1335c23d87389449.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/decision/d3f0a5d97a9e22ccfce927bfd9a185444389c38a0a4559efab4f530481fd1d63.json",
+      "program/living_mind/work_objects/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/work_spec/867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/decision/97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/work_spec/f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_normalized_residual_retraction_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a106f0a48e98e99f1335c23d87389449"
+    ]
+  },
+  "object_sha256": "e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a",
+  "object_type": "decision",
+  "prepublication_commit": "dd4732663706a40e741802082820484ea75b4304",
+  "prepublication_tree": "4840023b9875821946d555e62636e9baf717e274",
+  "report": {
+    "bytes": 2402,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a106f0a48e98e99f1335c23d87389449/NORMALIZED_RESIDUAL_RETRACTION_V2_FORMAL_DECISION_2026-08-19.md",
+    "sha256": "269cba451bb38b4f5563fa52348e31292e7717e544e5b11343afc7d735412576"
+  },
+  "review_sha256s": [
+    "1d3544a6b95366aee92648e8ff2ca8592b90c76b78e14ae0064af91d705d1ca1"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-a106f0a48e98e99f1335c23d87389449",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070"
+}

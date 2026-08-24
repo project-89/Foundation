@@ -1,0 +1,126 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "932e54ed8357e50f44547afe454726fc82ea24218b8c92a777e87f696469d3e5",
+    "role": "author",
+    "session_id": "20260821T073021Z-codex-retention-sensitivity-v12-author-b776b68e"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "two-slot-ep-v4-runner-source-software-exact-runtime-successor-only",
+      "max_rung": 0,
+      "statement": "This is a genuinely new successor to failed, credit-false Candidate e436057d94aa1243d28db4035bbb775830d4d5c83923263c0e905c0b40f9e16a / raw file SHA-256 9ad715e14144efb8c2aef03a80c3c0407a9747b59947c2abef7a376c4b7ae854 / 2,927 bytes and its failed focused receipt SHA-256 b5316b8e11c9a5ee2b1c7b541fbaee31bfa0b5dbb45be6438be36e5b97a68549 / 4,370 bytes at closed tip 2f6247e4b5ccadc3d298b1bbc3692d69360bfab3 / tree 7e5cd771f35ad73532a037a6c9e007f1e56dca2c. That predecessor invoked ambient Python 3.14, lacked NumPy, failed eight of fourteen synthetic tests with ModuleNotFoundError, rolled back all nine source artifacts, and gains no credit. Correct only that runtime defect by invoking exact executable wrapper experiments/lm_core/run_exact_python.sh SHA-256 1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6 / 1,433 bytes / mode 100755, which verifies CPython 3.12.11 binary SHA-256 7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2 and NumPy 2.2.6. Then introduce exactly the same nine absent EP V4 runner artifacts byte-for-byte from donor commit 04e6873f26ed0d5b95f0126e1f7e344a15cf54c4 / tree 3631eaa774a59abba28ebddc19180813bd051602 and run only the same static hostile checker and fourteen disposable synthetic tests: README.md SHA-256 5da90e0892a301f51081f5d213a42e1c540048b068aa85a91842062c5e69c885 / 5,491 bytes; common.py SHA-256 b5baed512ad2312845bb944da38128023e6bdabad260eddc3baeadfb6073f1bf / 44,259 bytes; execution_authorization.schema.json SHA-256 4b21665693a033296e67ba9d1a17d38d4b3f93383cb40398bbd992a1e4af3b63 / 4,078 bytes; model.py SHA-256 63637fd85f5883a549a5457259ab7a7ea2af02afee2fe2922e7a3eb551cf787a / 25,018 bytes; requirements-science.lock SHA-256 5b3bc030f9324578bdec68908e193a32bd654680e3b016b0b20837257282705f / 146 bytes; runner.py SHA-256 cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa / 55,138 bytes; tests/__init__.py SHA-256 b0c99f57073a097011ce9d63d650d98c48ffa7adf09d32371f60b234690743d0 / 60 bytes; tests/test_v4_runner.py SHA-256 d3cab1aff3f387cb5413ec115e6116ba70620567ad5090f3b5ad9f1746917a52 / 23,315 bytes; validate_results.py SHA-256 1594857be096f83d389a4f2e5c8915864e88de6fd0e31e7b8566d4d445d4d3c6 / 98,886 bytes. This successor grants source custody and static/synthetic software qualification only. It grants no frozen scientific-unit execution, scientific RNG instantiation, scientific output or result, execution authorization, scientific-runtime qualification beyond the exact wrapper identity, contract/prereg/result review, empirical finding, EP refinement, convergence, protected-rank growth, physical applicability, Nursery or Living Mind capability, integration, or architecture-rung credit. The V4 preregistration remains DRAFT / CREDIT FALSE / EXECUTION NOT AUTHORIZED."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "two-slot-ep-v4-runner-source-software-exact-runtime-successor",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6",
+      "work_id": "lmw2-617020f92a2c612eb76655207573552e",
+      "work_spec_sha256": "795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_RUNNER_EXACT_RUNTIME_SUCCESSOR_002",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import hashlib,json,os,pathlib,subprocess,sys\nimport numpy as np\nP=pathlib.Path\nH=lambda b:hashlib.sha256(b).hexdigest()\nF='2f6247e4b5ccadc3d298b1bbc3692d69360bfab3';FT='7e5cd771f35ad73532a037a6c9e007f1e56dca2c';C='04e6873f26ed0d5b95f0126e1f7e344a15cf54c4';CT='3631eaa774a59abba28ebddc19180813bd051602'\nCP='program/living_mind/work_objects/lmw2-925beb8c8ed53b91396edfc4f05f4b8a/candidate/e436057d94aa1243d28db4035bbb775830d4d5c83923263c0e905c0b40f9e16a.json';RP='experiments/lm_core/reconciliation/v2_receipts/lmw2-925beb8c8ed53b91396edfc4f05f4b8a/PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_EXACT.operational.json'\nW=P('experiments/lm_core/run_exact_python.sh');wb=W.read_bytes();assert len(wb)==1433 and H(wb)=='1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6','wrapper seal';assert sys.version_info[:3]==(3,12,11) and np.__version__=='2.2.6';assert H(P(sys.executable).read_bytes())=='7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2','python seal'\nassert subprocess.check_output(['git','rev-parse',F],text=True).strip()==F and subprocess.check_output(['git','rev-parse',F+'^{tree}'],text=True).strip()==FT\ncb=subprocess.check_output(['git','show',F+':'+CP]);rb=subprocess.check_output(['git','show',F+':'+RP]);assert len(cb)==2927 and H(cb)=='9ad715e14144efb8c2aef03a80c3c0407a9747b59947c2abef7a376c4b7ae854';assert len(rb)==4370 and H(rb)=='b5316b8e11c9a5ee2b1c7b541fbaee31bfa0b5dbb45be6438be36e5b97a68549'\ncj=json.loads(cb);rj=json.loads(rb);assert cj['object_sha256']=='e436057d94aa1243d28db4035bbb775830d4d5c83923263c0e905c0b40f9e16a' and cj['focused_receipts'][0]['passed'] is False and cj['focused_receipts'][0]['exit_code']==1;assert rj['passed'] is False and rj['exit_code']==1 and rj['stderr']['sha256']=='49f866bc76f4937f9b4a14ce60fbf9966cd48cc3afa21b58410a20f1a9a687ea'\nassert subprocess.check_output(['git','rev-parse',C],text=True).strip()==C and subprocess.check_output(['git','rev-parse',C+'^{tree}'],text=True).strip()==CT\nR=P('experiments/lm_core/two_slot_delay_covariance_v4');S=[('README.md',5491,'5da90e0892a301f51081f5d213a42e1c540048b068aa85a91842062c5e69c885'),('common.py',44259,'b5baed512ad2312845bb944da38128023e6bdabad260eddc3baeadfb6073f1bf'),('execution_authorization.schema.json',4078,'4b21665693a033296e67ba9d1a17d38d4b3f93383cb40398bbd992a1e4af3b63'),('model.py',25018,'63637fd85f5883a549a5457259ab7a7ea2af02afee2fe2922e7a3eb551cf787a'),('requirements-science.lock',146,'5b3bc030f9324578bdec68908e193a32bd654680e3b016b0b20837257282705f'),('runner.py',55138,'cce066451b945463f21ef62dfef54f479083bae5618031cefb4f4af404c81bfa'),('tests/__init__.py',60,'b0c99f57073a097011ce9d63d650d98c48ffa7adf09d32371f60b234690743d0'),('tests/test_v4_runner.py',23315,'d3cab1aff3f387cb5413ec115e6116ba70620567ad5090f3b5ad9f1746917a52'),('validate_results.py',98886,'1594857be096f83d389a4f2e5c8915864e88de6fd0e31e7b8566d4d445d4d3c6')];assert len(S)==9 and len({n for n,_,_ in S})==9\nrows=[]\nfor n,z,h in S:\n p=R/n;t=p.with_name(p.name+'.ep-v4-runner-r2-sealed.tmp');b=subprocess.check_output(['git','show',C+':'+p.as_posix()]);assert len(b)==z and H(b)==h,'donor seal';assert not p.exists() and not t.exists(),'destination/stale temp exists';rows.append((b,p,t,z,h))\n",
+        "pub=[];dirs=[]\ntry:\n for b,p,t,z,h in rows:\n  if not p.parent.exists():p.parent.mkdir();dirs.append(p.parent)\n for b,p,t,z,h in rows:\n  fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n  with os.fdopen(fd,'wb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n for b,p,t,z,h in rows:os.replace(t,p);pub.append((p,z,h))\n env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\n q=subprocess.run([sys.executable,'-I','-B',str(R/'check_freeze.py'),'--hostile-self-test'],text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0 and '\"execution_performed\": false' in q.stdout,'static hostile check failed'\n q=subprocess.run([sys.executable,'-I','-B','-m','unittest','discover','-s',str(R/'tests'),'-v'],text=True,capture_output=True,env=env,check=False);print(q.stdout,end='');print(q.stderr,end='',file=sys.stderr);assert q.returncode==0 and 'Ran 14 tests' in q.stderr and q.stderr.rstrip().endswith('OK'),'synthetic suite failed'\nexcept BaseException:\n for b,p,t,z,h in rows:\n  if t.exists():t.unlink()\n for p,z,h in reversed(pub):\n  if p.exists() and len(p.read_bytes())==z and H(p.read_bytes())==h:p.unlink()\n for d in reversed(dirs):\n  if d.exists():d.rmdir()\n raise\nfor b,p,t,z,h in rows:assert len(p.read_bytes())==z and H(p.read_bytes())==h,'destination seal'\nassert len(W.read_bytes())==1433 and H(W.read_bytes())=='1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6'\nprint('EP_V4_RUNNER_SOURCE_SOFTWARE_SUCCESSOR_EXACT_RUNTIME_OK: failed predecessor remains credit-false; nine exact artifacts; sealed CPython 3.12.11 plus NumPy 2.2.6; static hostile checker plus fourteen disposable synthetic tests only; scientific seeds, units, authorization, results, execution, and credit remain absent')"
+      ],
+      "command_id": "PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_SUCCESSOR_EXACT_RUNTIME",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "7a1c8c7e9718f352c5baafa8b44d5321a93068db",
+  "prepublication_tree": "5c01cd75c48b191ac3bbea2607d3e41e91170c14",
+  "question": {
+    "protocol_evidence_id": "EP_V4_RUNNER_EXACT_RUNTIME_SUCCESSOR_E436057D_B5316B8E_WRAPPER_1BE60049",
+    "question_key": "SOURCE:TWO_SLOT_EP_V4_RUNNER:NINE_FILE_STATIC_SYNTHETIC:EXACT_RUNTIME_SUCCESSOR:V2",
+    "statement": "Can a genuinely new successor to failed Candidate e436057d94aa1243d28db4035bbb775830d4d5c83923263c0e905c0b40f9e16a correct only its ambient-Python/absent-NumPy runtime defect by invoking the sealed exact CPython 3.12.11 plus NumPy 2.2.6 wrapper, then no-clobber publish the same nine donor artifacts and pass the same static hostile checker and fourteen disposable synthetic tests without executing any scientific seed, unit, authorization, or result?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_PREREG_DRAFT_2026-08-20.md",
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-925beb8c8ed53b91396edfc4f05f4b8a/PROMOTE_EP_V4_RUNNER_SOURCE_SOFTWARE_EXACT.operational.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-932e54ed8357e50f44547afe454726fc",
+      "experiments/lm_core/research_manifests/lmw2-932e54ed8357e50f44547afe454726fc.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/check_freeze.py",
+      "program/living_mind/work_objects/lmw2-617020f92a2c612eb76655207573552e/decision/e57eeb3b78421c128afdb2af09af1263bf3b6a1ea4021248836b10e66ab246e6.json",
+      "program/living_mind/work_objects/lmw2-617020f92a2c612eb76655207573552e/work_spec/795afbab8a39d6892a6c127b1ccbca466ea032cb2340122a37e61a33eab54afc.json",
+      "program/living_mind/work_objects/lmw2-925beb8c8ed53b91396edfc4f05f4b8a/candidate/e436057d94aa1243d28db4035bbb775830d4d5c83923263c0e905c0b40f9e16a.json",
+      "program/living_mind/work_objects/lmw2-925beb8c8ed53b91396edfc4f05f4b8a/work_spec/2cf33718e8b89827ec2467c2d5329ad9ef609541b41ad2bfd147e7a49eb580ca.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-932e54ed8357e50f44547afe454726fc",
+      "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/requirements-science.lock",
+      "experiments/lm_core/two_slot_delay_covariance_v4/runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/__init__.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "experiments/lm_core/two_slot_delay_covariance_v4/validate_results.py"
+    ]
+  },
+  "work_id": "lmw2-932e54ed8357e50f44547afe454726fc"
+}

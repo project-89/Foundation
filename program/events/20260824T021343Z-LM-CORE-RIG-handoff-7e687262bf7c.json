@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-24T02:13:43.627479Z",
+  "branch": "codex/decision-n2-steer-kint-03-r2-recovery-20260823",
+  "commit": "5ad798b917ec6bad55afca9b5e5fa14329890bf1",
+  "content_sha256": "7e687262bf7ce31c3dff33974e0a1e3720572bfc79ee05ab56748d6b9851fd45",
+  "id": "20260824T021343Z-LM-CORE-RIG-handoff-7e687262bf7c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260824T020642Z-fresh-lm-core-evidence-adjudicator-356b077c",
+    "status": "complete",
+    "summary": "Completed N2 K_int=0.3 recovery adjudication with narrow rung-0 development-observation credit only.",
+    "validation": [
+      "Decision fa2bc3daf3c47b4d25251fb0597aa430e75e9c9634efc5fe16511e5b2b2a94dd object-check PASS; projection stage complete; no blockers."
+    ]
+  },
+  "schema_version": 1
+}

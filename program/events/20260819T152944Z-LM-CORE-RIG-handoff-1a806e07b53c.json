@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T15:29:44.720410Z",
+  "branch": "codex/lohe-structural-source-review-20260819",
+  "commit": "cb93ce7fb839a9e577d1e172100e0e729fa42f41",
+  "content_sha256": "1a806e07b53c42058d9e94112dc839c7b477890a1561eb965a56fa59343f2f35",
+  "id": "20260819T152944Z-LM-CORE-RIG-handoff-1a806e07b53c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T152618Z-fresh-lm-core-software-referee-569e0d8d",
+    "status": "complete",
+    "summary": "LMHYP-0022 exact source custody software PASS prepared; Review object sealed as 87bafe3e for publication after handoff.",
+    "validation": [
+      "Candidate b52701b3; source SHA 29d51c84/9732B; receipt SHA a70170cb/5588B; report SHA dd3cd894"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_PATH_SCOPE_SUBSTITUTION",
+      "description": "Require the exact two-path Candidate: one focused receipt addition and only the engineering authority envelope replacement.",
+      "evidence_sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENVELOPE_FILE_OR_SELF_DIGEST_SUBSTITUTION",
+      "description": "Bind canonical envelope bytes, file SHA-256, Git blob, ID 004, and independently recomputed V4-JCS self-digest.",
+      "evidence_sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STALE_OR_UNAUTHORIZED_SOURCE_REPAIR_BINDING",
+      "description": "Require exact complete source Decision f3797e16 and matching model, validator, and test postimage bindings.",
+      "evidence_sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNINTENDED_FROZEN_FIELD_DRIFT_FROM_003",
+      "description": "Exhaustively compare envelope 004 to 003 and admit only ID, self-digest, public commitment, source-authority replacement, and three source bindings.",
+      "evidence_sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIVATE_NONCE_REVEAL_ACCESS_OR_DISCLOSURE",
+      "description": "Audit only the public commitment; do not locate, read, print, hash, or otherwise access the private reveal.",
+      "evidence_sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATIC_ENVELOPE_SELF_AUTHORIZES_EXECUTION_OR_SEEDS",
+      "description": "Require engineering-only, execution-false, scientific-seed-use-false, one-shot, separate-executor authority fields.",
+      "evidence_sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_36_20_EVIDENCE_PROMOTED_TO_REVIEW_RERUN",
+      "description": "Treat hostile 36 and synthetic 20 PASS only as immutable producer evidence and perform no test, RNG, launcher, science, or publisher rerun.",
+      "evidence_sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENGINEERING_ENVELOPE_PROMOTED_TO_SCIENCE_OR_CAPABILITY",
+      "description": "Keep Decision, scientific WorkSpec, reveal, lease, output, RNG, execution, result, evidence, architecture, device, and capability credit outside the verdict.",
+      "evidence_sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_004",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260822T191747Z-codex-retention-builder-v1-4-72c1ea0e"
+  },
+  "object_sha256": "d01ff9b691acaf90f71880e1509d82fbcb186d378743f83dbc5d3cd3b9385891",
+  "object_type": "review",
+  "prepublication_commit": "7fb926197347e995d819983939c98adb116633df",
+  "prepublication_tree": "ce345dda041e37606fae3d6c12b9d39767ea1d9a",
+  "punches": [],
+  "report": {
+    "bytes": 7574,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b13f8fd522b1a0cb78e4d215df30dff0/EP_V4_ENGINEERING_AUTHORITY_ENVELOPE_004_SOFTWARE_REVIEW_2026-08-22.md",
+    "sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "8551ebaff1ac9211cfb4c9e58e0d4f1f780b755c530d028ef1c7a9528d271f37",
+    "role": "software_reviewer",
+    "session_id": "20260822T192632Z-fresh-lm-core-software-referee-2c75a23d"
+  },
+  "schema_version": 2,
+  "target_sha256": "f66d57f87a7ac9df074622f3251518560c972947bd15340b9e0fac1b0a2c9d9b",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-b13f8fd522b1a0cb78e4d215df30dff0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "aa7ab460f417af3ae2f002f6e4a845b86822ac894239db6c5d4005aaad9f4379"
+}

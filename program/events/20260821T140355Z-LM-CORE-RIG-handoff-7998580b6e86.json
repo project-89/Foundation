@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T14:03:55.686887Z",
+  "branch": "codex/decision-open-seams-eight-module-umbrella-20260821",
+  "commit": "f54b1d9da5d9f86ab3eac010e68c2fba9971b447",
+  "content_sha256": "7998580b6e862d22bad6ff828097d95971abbe7ab1e9e88fd62eb7aab6008434",
+  "id": "20260821T140355Z-LM-CORE-RIG-handoff-7998580b6e86",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "none; Work complete"
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T135503Z-fresh-lm-core-evidence-adjudicator-9d1211a0",
+    "status": "complete",
+    "summary": "Published bounded Decision 8eebc46320333dc70b81f4ceca1f545f1318414fa11cdbfdbea9ec4a49ed57e4 for exact eight-module Foundation umbrella integration and registry reachability only; preserved all six dependency Decisions and denied all new theorem/science/device/Nursery/capability credit.",
+    "validation": [
+      "Sealed-evidence audit only; no Lean, Lake, cache, GenViews, CI, or science rerun. Decision object-check PASS, blockers empty, stage complete, projection 299bcb053a97485b4c0677bc394582efe213e54f20353d62ee7a94f2508b0eec; deterministic views rendered."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "097da0f4fb49c53453f12aa6e3f4cd33b381df20d3d6f8bf42ecafb95ecb2f92",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "4aff74fabccaaa72f1212552d0895056535ffcb3f681471d25905a70980a3bcb",
+      "hypothesis_id": "LMHYP-0019"
+    },
+    {
+      "definition_sha256": "5f878ca8155661803b3daca54dd9a628f1182e42e7ea01a583828e4026e41f44",
+      "hypothesis_id": "LMHYP-0020"
+    },
+    {
+      "definition_sha256": "58601654d56532ad9625ad76d0ab3b23d3a4a03f149cb800d77821499de82b17",
+      "hypothesis_id": "LMHYP-0021"
+    }
+  ],
+  "priority": "P1",
+  "proposal_id": "RSCH-097da0f4fb49c53453f1",
+  "risks": [
+    "Growth changes lattice size, topology, equilibration time, and finite-size scaling simultaneously, so naive before-after comparisons are confounded.",
+    "NPD can fall during cluster mergers and need not increase with node count or protected rank.",
+    "The BKT window, PAS optimum, task optimum, and structural-growth optimum need not coincide."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "substrate_geometry",
+  "submitted_at": "2026-08-21T00:02:48.569038Z",
+  "submitted_by": {
+    "actor": "sequential-critical-learning-intake",
+    "commit": "d33adfd6f74096ec34f03d4066704b26233ae522",
+    "provider": "openai",
+    "tree": "76bb367668ef34ee0196a7840229aeaed1c5691b"
+  },
+  "success_criteria": [
+    "Accept a richness bridge only if preregistered interventions identify which coordinates actually change and the resulting interval-valued compensated capital certificate closes with uncertainty; otherwise emit depth-without-retention, retention-without-depth, no-gain, or harm.",
+    "First reconcile the standing DEPTH-NEUTRAL deep-substrate result and the absent-write-signal result as immutable negative evidence, then freeze growth, pruning, rewiring, and sham schedules together with size-aware equilibration.",
+    "Measure PAS, spatial correlation exponent, temporal persistence, NPD, protected rank, routing separation, energy, and task carry as separate observables."
+  ],
+  "suggested_read_paths": [
+    "docs/DEEP_SUBSTRATE_PREREG_2026-07-07.md",
+    "docs/EDGE_MEMORY_V2_PREREG_2026-07-05.md",
+    "experiments/ep_kuramoto/deep_substrate.py",
+    "experiments/ep_kuramoto/edge_memory_v2.py"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/growing_lattice_critical_richness_v1"
+  ],
+  "summary": "Intervene on lattice growth and topology while measuring critical persistence, phase alignment, NPD, protected rank, routing, energy, and task carry separately. The experiment is designed to discover which form of richness actually grows rather than assuming node count or NPD is the answer.",
+  "title": "Growing-lattice critical persistence and richness intervention",
+  "work_kind": "empirical"
+}

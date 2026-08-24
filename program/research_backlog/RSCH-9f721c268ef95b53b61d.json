@@ -1,0 +1,49 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "9f721c268ef95b53b61dbae2a2fb5539a8e81e7d4d3657371d93c16ed3e25d5a",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "40a8fa818b7556f27e0d3d2135d42712283a3695a68cc007e7bb22bb907d8395",
+      "hypothesis_id": "LMHYP-0002"
+    },
+    {
+      "definition_sha256": "d072ddd0845fb22770ce90520ecfff4d58a78bd340d6e904ce02da5a13a8c112",
+      "hypothesis_id": "LMHYP-0007"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-9f721c268ef95b53b61d",
+  "risks": [
+    "A convenient coordinate transform is not evidence that hidden physical state equals the formal state.",
+    "Identifiability must be tested under sensor noise, saturation, aliasing, and unobserved modes."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "agency",
+  "submitted_at": "2026-08-20T03:17:41.392386Z",
+  "submitted_by": {
+    "actor": "hardware-bridge-intake",
+    "commit": "8b46993fec925e832cddf303dacf4e641c8bac42",
+    "provider": "human",
+    "tree": "f1396fb7344df709ebb9e957ce5115434f8633e9"
+  },
+  "success_criteria": [
+    "Demonstrate held-out reconstruction and intervention prediction with uncertainty bounds and an explicit unidentifiable-state report.",
+    "Freeze a causal observation map from timestamped sensor channels to formal state coordinates using calibration-only data.",
+    "Reject the bridge if materially different latent states remain observationally equivalent under the preregistered interventions."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/Readout.lean"
+  ],
+  "suggested_write_paths": [
+    "experiments/hardware_bridge/v2/state_observation"
+  ],
+  "summary": "Identify and validate the state/observation map that turns physical sensor traces into the formal coordinates used by the bridge laws, with uncertainty and non-identifiability exposed rather than fitted away.",
+  "title": "Hardware state and observation-map closure",
+  "work_kind": "empirical"
+}

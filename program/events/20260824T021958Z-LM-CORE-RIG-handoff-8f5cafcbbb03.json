@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-24T02:19:58.355078Z",
+  "branch": "codex/decision-fable-k-succ-lane-a-v4-r2-recovery-20260823",
+  "commit": "602365d56ed45168fc1b6ba132f4bf278395e1e0",
+  "content_sha256": "8f5cafcbbb030187cfd0ee9685576c25390b1bff348a5ac4c86ac2dc7735695a",
+  "id": "20260824T021958Z-LM-CORE-RIG-handoff-8f5cafcbbb03",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260824T021611Z-fresh-lm-core-evidence-adjudicator-d5b2d46f",
+    "status": "complete",
+    "summary": "Completed Fable Lane A V4 R2 recovery adjudication with unresolved rung-0 development-observation credit only.",
+    "validation": [
+      "Decision 85d65f06c2f4aad635405cf3d4ba0e610f4448c8aeef8a73ac3ec9b3a67c37ec object-check PASS; projection stage complete; no blockers."
+    ]
+  },
+  "schema_version": 1
+}

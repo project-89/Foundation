@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_SEAL_OR_DIFF_SUBSTITUTION",
+      "description": "Bind all three exact source byte counts and hashes and reject any path beyond the three sources and work-local receipt.",
+      "evidence_sha256": "6cc2b23a8a488743ebbb49091652589a2bfd5adad5e69b33dbe0be7cd8240065",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_DECISION_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute the authorizing scope Decision, Candidate, WorkSpec, and operational receipt digests and verify their causal bindings.",
+      "evidence_sha256": "6cc2b23a8a488743ebbb49091652589a2bfd5adad5e69b33dbe0be7cd8240065",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROOF_ESCAPE_OR_METADATA_INFLATION",
+      "description": "Inspect the exact theorem and NodeMeta surface for proof escapes or claims broader than their explicit hypotheses and definitions.",
+      "evidence_sha256": "6cc2b23a8a488743ebbb49091652589a2bfd5adad5e69b33dbe0be7cd8240065",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STRUCTURAL_IDENTITY_TO_EMPIRICAL_IDENTIFICATION",
+      "description": "Keep winner-margin, triad algebra, and attention/Jacobian identities conditional on supplied inputs rather than identified transformer laws.",
+      "evidence_sha256": "6cc2b23a8a488743ebbb49091652589a2bfd5adad5e69b33dbe0be7cd8240065",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "R28_EVIDENCE_TO_THRESHOLD_PROMOTION",
+      "description": "Require R28 hashes to remain evidence-only and reject threshold or replacement-law selection from R27/R28 outcomes.",
+      "evidence_sha256": "6cc2b23a8a488743ebbb49091652589a2bfd5adad5e69b33dbe0be7cd8240065",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_R28_ROOT_SOURCES_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260820T052429Z-codex-retention-builder-v1-4-d72eb076"
+  },
+  "object_sha256": "30839e0923d5dabbc3156f1bf5232d3c97e6b8df956c8ac771774bb4566f8242",
+  "object_type": "review",
+  "prepublication_commit": "3619e3ae6f4b80b1bceaee2f79dfe48a20839d9f",
+  "prepublication_tree": "d0f65eea3a5d447ef49859a725952a63e3ff2f5f",
+  "punches": [],
+  "report": {
+    "bytes": 4456,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d32c94515e401222ee5097d01d5b6f77/R28_ROOT_SOURCES_SOFTWARE_REVIEW_2026-08-20.md",
+    "sha256": "6cc2b23a8a488743ebbb49091652589a2bfd5adad5e69b33dbe0be7cd8240065"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6cc2b23a8a488743ebbb49091652589a2bfd5adad5e69b33dbe0be7cd8240065",
+    "role": "software_reviewer",
+    "session_id": "20260820T052620Z-fresh-lm-core-software-referee-1089d07b"
+  },
+  "schema_version": 2,
+  "target_sha256": "f2b59c76aa4ee9fde5fcbd610373dbf7623ab665829384514f6255984b15419d",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-d32c94515e401222ee5097d01d5b6f77",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f0e75205240b077d8080bba859a87ceca97aaf05bedeb01cbd8bfbf1dc4a55d1"
+}

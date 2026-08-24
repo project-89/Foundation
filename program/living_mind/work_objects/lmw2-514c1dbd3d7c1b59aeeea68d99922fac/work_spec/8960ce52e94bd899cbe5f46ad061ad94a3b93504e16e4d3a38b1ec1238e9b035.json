@@ -1,0 +1,117 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "514c1dbd3d7c1b59aeeea68d99922face1b2ded2ec8716c9deea67ecd3fb56ba",
+    "role": "author",
+    "session_id": "20260819T173521Z-codex-retention-sensitivity-v12-author-870dd775"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmhyp-0024-lohe-continuous-depth-limit-source-stage-only",
+      "max_rung": 0,
+      "statement": "Exactly one source file with SHA-256 c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1 and 8210 bytes is staged at Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean; this is implementation custody only, not theorem PASS, exact-solution construction, transformer-field regularity, ODE identification, generic LayerNorm, trained-model identification, empirical validation, integration, or capability promotion."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-lohe-continuum-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21",
+      "work_id": "lmw2-9e09c36768d6a119c31bacc0896ff91e",
+      "work_spec_sha256": "f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f"
+    },
+    {
+      "decision_sha256": "e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a",
+      "work_id": "lmw2-a106f0a48e98e99f1335c23d87389449",
+      "work_spec_sha256": "e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070"
+    }
+  ],
+  "display_id": "LMFORMAL_LOHE_CONTINUOUS_DEPTH_LIMIT_SOURCE_STAGE_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean');assert not p.exists();raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==8210 and hashlib.sha256(raw).hexdigest()=='c9e27cea7b156e7f69f069aefc04261a503ea4504c15a2954519fa78c95959c1';t=p.with_name('.'+p.name+'.lmhyp-0024.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());f.close();os.link(t,p);os.unlink(t);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+        "eNq1Wc1u3MgRvvMpOt6LxjszGhmLYCHHB601WhuQaEPSIg4Mh+ohe2Y6Jtk0m5Q0XixgBItFcg2S3HIJgjxADsl98wB5Bz1Jvupu/s6MZBm7NmyJze6u6qqvvqpq7o680zJdsAm7+fBnFqo0koVUKY/p90KmpSr1KBJZsWSxTGTBdCZTweYqZ6nKEx7L9yJiudAyKrFolx2rpWC6EJn2do5Pnv3m5WgyefTFYOx550upWaKiMsYEkfGcF0KzAtPFNQ8LFkkd5qIQbCFUIop8xbJcXWJ3mbILvxZ26mSdYgqWQdkLNs9V4tFOaZmIXIY8HnGcYaUhkWtdJhnN0ywVIsKGpD2vDlgm9mRjxp4XViQW4XQpLwuVqgQW8FQqRnQoJvIci3MRlnku0lAMMbVW/Ov8v/9Or3gcM6ELmeB8Q3M+mKeMIWvBLl7s7O36gwtWiDyRZOaZKtPIwz+R12Z0Btc4BxZBRBqRtpciX5BMpuZm23oPq1Sh2HuRK1j6Gc8juzHPV/vwBp/JWBYrs1GssC17V/IIDpAhi8RcwPo8Jz9ksQwlWUEkUgsNm5wva4fI0Mtro1frZiJWVwx2TpWxXqIK4zJow1P24nBqBY6KvExDblZWxsHuviqWZJelyIWHI2pMCwtNSy0otIpLWjSsPJOLRRnznE4DM3AGfVINh8LvMFsuCTBzKeJoyGATvVRXhDFeeJgI5NLLVMJXrXWaqTAss5UxKqEiV3GMmcYLI/KCgfhCJmLsjXY9mWQqL9gJL5axnI0PHNLGOOz40GHh61wZJGydfJaJUM5leEzY0+OvuIZ53eQj4zo69vhEFHzDMMXsJDgrZzAYWfK28PC8lCdCZxzI6W/heSoTKTuSMcCEH6kWBTsVPHbjPUXMoA7xIzKznqepyF/miOmwODMCzlWmYrVYed7u6Bfss8/Y1LixRhCQkZXFkL2FbSlwEBV4TfFrsEIQwCBQvmKwtKeFBVtzmue03vMuAQE+A5N8O2X77HyViYffsddkBhEdRNFTlSRwQZmx6Rv2el3Nm+//hjek5MggXKXxykWGw7UuMwQDzkkskFCkwJsrNrMoQYBEIhRaA2OW0vZrPrQgJ3AirGUxKniKsC3YFLNyQ40sXNKYJT+ezGT7NdxJUngrRDk4KC1MMCLQiNO8xqBrITk0oUj8loBkpcaLKwk6qWOKDF3F1ZjMDDUUIr7F6BWKvsngfhHU0g6NhCAWHsOfnSVsD1MO2M4Rfpuymx/+xKZ4uqangZtDD5I8YKx+jb9P2B4mLY86L7DF9cC8nAzYvll78+Gv21RiS4b5bESyPsfDzYe/08AAS9jNH/9hlkP4HjLSo0rJh5j3Wzw+pI0xmebS8/4TGBwrrHW2GkGQg4KosoDTAMdbHnmeSKN1kLoQ8NuphPVSSRvlL1JxhjdtdL9qofulFmWkTowjLIxfOQif1QxvODFTWssZIZqvDC0ibCPCmJFbqIWAx3OLCpDPtpSwAJlqk1aBSsolUaP8IlYzsHo/HQKjXylKXcRMHPn1UthERMSdgIDZcpVhgjDJpQO9lo0CZQ0xpd1rsBm55Mq/GJy9sv8DSDxDbriGgLkwSrQnVSBkx+x/39doTe2U6qXbYJ+5X/D+c4LoE2uwtBaRDqollFNjkkQc5nTrzGvGGr1ouANOQu5DdkzQtPvU63vLnFTrqL7QroDWozuHEUrHdwFQhVdHZD13y/r7K42Jjcw6yPIr9toZ/E0dczu0UQBcgxZh1WDb2YLB2ORtaw4eRQBHgB+s8oe10MDGYx1OLg4P1+s0KogkFVZauKLLoLUTlWsp3YTcgQsBRBkCB0ifU7KoS63ddiZr4oOtqDSxxL+hbHTFoMZOLtHYGsSW3jxfoLx1iUC0d3Xll0xhrJxqHMqnyEsiZraiKnPRCTeYJ1Mo0qoIC6L+IY2FsVsrmGzs9ELJ74YSVkwwQgsnhsqbcZr4hw8MpRw9VDFG0OyCit6mHfBUm1C6mZgVS1LkuH48pkej1MRhvcI4beZbIU5VkwjawfDQlDJjFL/dOTtWo0EN3SUHmy0tQDBWmSxYdGxW0juIhUoh/TovUwD65od/VifcmXWH186Z3vz+A02ZWKZ6wnxatGIadSCCh0z8xk3FqKR6FQYLHpsJnL2muEDXo8I3rNSuuoZJ+0sCWoJUgYbvEoj9uNc+L8bUZVAC9GnMyTRaDVlSxj3RFtImZH5N+eZiSel/178Ymm6FUTUu6x6G4tHUKbYRQXCZ9g2QRue0/PFf6Jw6VRqE0xyv3biu91hNw3FbCIAHAhNu27H/UyO/TaqmVqnxN9gYDf05rdigwT0DdP8TYsPsXocBlrTE9PDvAxN4szOpXv9qw1RH7AE4KAg5JYkGOEWg5vgfOw3Wg+pOYrIm7NnB+MU3cq0fjNUJyy0AMxgFhsAs20sXlViL1D28wP7BQvFY2xYyIHA3TYK5UqD6CEou0FKhGgL3cjbniYxXI+06ul5CqcCHk2p0y8L0v0hWUi9F1EFkhVd7dqSOSBcqIKNtR+RTZ4MGbAFKqVQsHOb8oXO7cXZ7mjN5NasBw9OubS1Wzq02Zhov0OUBxkskssmgVz7rd6UQ74VRm7X1aYRaJarzma4fbr4MzL4BbWtWBykv2NNBlW5tJpQoZK8pwxmb17ciaIkKU8rWMW9KX3a1hL1dBdu6A2lKXcMmnmMTowpyuTa3IWje6H6Arp+MbKTdb+wQbSN1m6jYLJfRAoiAXxd8rbGqLnYOaZ/gvn7ewkBbXU5E03J6zfwVRXU8voWr8N6xiRVu6MvRlV24TmN3E5n/UVT2MdxV4XGH8qhv8qgVAPbbgk8UnUBMB5+t1W07ml2C+8B0jUDpLDaPEi3NVsSCQOnSJwf4ZHMM//gf2yg56mrnd/vWhtT2TGWx4lcEWLnYxXnlUd+yL5oqs3g+D1J7/nGS5aTSoJ5/x7yKQk15vakuNnX2Gd1hjGJxKeLOjXIVDe3i2sw9MsF8/7a301gPu/d19iIF3cLvIEnlEsavyIK4ArrIvMcWw7a2nqqJozDboR+5/SK1aVUsnbgy/aIev2jUIf7wqiumxxAkdW2eVEjTnreuQ6W5lmCSmnhqNMxIdalzy3VOu6fezEGHpvFao6Ber93vuV3/tb3vbvrvTZRlF7aoyO1k2ajZz2+YqW7Ra4ar1/S6db/Vh/ubOva76K3VXK/t1R5v69nt7G8nwk7T7PfaZn9Dt39fhfuKdQY29PTs52Lk3kn9nir+4A6uvl/atHLTTZI32NhQZrMwcM2YuYiwaWDQPkrTflXg9d8gRzQ1pSN70CRLW3eJt9xqVS5rbrB6BnLW31Trpk1I2NNV8LYKDGr0uGfL2B2yrS8nI8ESUfCIF9xQM9gLikciuMd1MCU1LKGPBPAh9P4WJBjG5M+Li3vsM2Q5fY2k5nfI3krbE4zNpx8H9wJdoaDRB/6G74+ty3Aqt9uX6M2NuaXnxzik4c7j8ykLYy6TB1ZCxjOwL0mIVKh34Vj+Vuyenx74Z0cvTk+mp8Hxi2fT4NHk0S9Hky9He1/unk4PDk+m4wRM3nzypG8EuXhXSjQg4gH7rmXYWxL6bXbcvuw+ZnM17O0Vca+/Tvs9jdPEXlj9tHbrmuqTctgdaPyEHe9j4INu2Pe/6jadS1VqdPoYMCj1MfXnp5oPfgYrEyesfRH8P0tayZg="
+      ],
+      "command_id": "STAGE_LOHE_CONTINUOUS_DEPTH_LIMIT_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "8960ce52e94bd899cbe5f46ad061ad94a3b93504e16e4d3a38b1ec1238e9b035",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "e79e894d326bbeabc0e26030df6455932015c540",
+  "prepublication_tree": "14754f2bb82b0ad14a15c8658c5ad5ab2df01ad2",
+  "question": {
+    "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18:RSCH-0be7342e81f5102a8ee2",
+    "question_key": "CONTROL:LMHYP-0024:LOHE_CONTINUOUS_DEPTH_LIMIT:SOURCE_STAGE:V1",
+    "statement": "Can the exact frozen LoheContinuousDepthLimit Lean source bytes be introduced at the single packet-authorized path after the completed structural and normalized-residual-retraction formal work, without granting theorem, exact-flow, ODE-identification, regularity, trained-model, empirical, integration, or capability credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0024.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-514c1dbd3d7c1b59aeeea68d99922fac",
+      "experiments/lm_core/research_manifests/lmw2-514c1dbd3d7c1b59aeeea68d99922fac.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/decision/97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/work_spec/f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f.json",
+      "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/decision/e582740c322ef6510650d778954485c7acdb664a7640c3ee5e4c0b181dc8391a.json",
+      "program/living_mind/work_objects/lmw2-a106f0a48e98e99f1335c23d87389449/work_spec/e7c2303d16dd212a59ff91af215156daba1b476b05ab54d1a80d078ad84f0070.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-514c1dbd3d7c1b59aeeea68d99922fac"
+    ]
+  },
+  "work_id": "lmw2-514c1dbd3d7c1b59aeeea68d99922fac"
+}

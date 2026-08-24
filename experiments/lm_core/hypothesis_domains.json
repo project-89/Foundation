@@ -12,7 +12,8 @@
         {"subdomain_id": "continual_learning", "title": "Continual learning"},
         {"subdomain_id": "agency", "title": "Agency and actuation"},
         {"subdomain_id": "archive", "title": "Archive and consolidation"},
-        {"subdomain_id": "nursery_architecture", "title": "Nursery architecture"}
+        {"subdomain_id": "nursery_architecture", "title": "Nursery architecture"},
+        {"subdomain_id": "substrate_geometry", "title": "Substrate geometry"}
       ]
     },
     {
@@ -22,6 +23,14 @@
         {"subdomain_id": "memory_capacity", "title": "Memory addressing and capacity"},
         {"subdomain_id": "readout_limits", "title": "Readout limitations"},
         {"subdomain_id": "dynamical_systems", "title": "Dynamical systems bridges"}
+      ]
+    },
+    {
+      "domain_id": "geometric_compression",
+      "title": "Geometric compression",
+      "subdomains": [
+        {"subdomain_id": "transformer_dynamics", "title": "Transformer dynamics"},
+        {"subdomain_id": "causal_geometry", "title": "Causal geometry"}
       ]
     }
   ]

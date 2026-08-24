@@ -1,0 +1,96 @@
+{
+  "candidate_commit": "f7aaa395f6b3d1ccfcbdf19d8c4a331590b0706e",
+  "candidate_tree": "a3a7cc550912ab00396d3bd6828fa55b21b77e8c",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-58df77480a9c86b51ee0bbc5960c8c7f/PROMOTE_EP_V4_NONCIRCULAR_AUTHORIZATION_SOURCE_SUCCESSOR.operational.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+    "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+    "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+    "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "729031db04677427a110b9a2ae0982dd70cc7385",
+    "candidate_parent_tree": "f9107e5aac9c6f5e8a69a065f0f4f27b193faad7",
+    "is_clean": true,
+    "main_commit": "729031db04677427a110b9a2ae0982dd70cc7385",
+    "main_tree": "f9107e5aac9c6f5e8a69a065f0f4f27b193faad7",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 5590,
+      "change": "added",
+      "git_blob": "af2da76fb7dd1351a67ad3c299ea713eff8f4f31",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-58df77480a9c86b51ee0bbc5960c8c7f/PROMOTE_EP_V4_NONCIRCULAR_AUTHORIZATION_SOURCE_SUCCESSOR.operational.json",
+      "sha256": "4296922fd94eecd59d78933645e25b6c2d9621d6675f1978811f6dc665805512"
+    },
+    {
+      "bytes": 7103,
+      "change": "modified",
+      "git_blob": "d0da7b049b0e80f99ebabacb4cd8db21a9925e90",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/README.md",
+      "sha256": "8019c1a06a3cdf58070b0b594ae0dcaaba8a6a9352551162b103b755cf14d692"
+    },
+    {
+      "bytes": 65984,
+      "change": "modified",
+      "git_blob": "2f939376d56a1dc676109a01ee48bd6ab381f008",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/common.py",
+      "sha256": "af6edcd7d804d9d923b86265b45fc8cd4608dd0e0b64d9635bc8b34785443e04"
+    },
+    {
+      "bytes": 7404,
+      "change": "modified",
+      "git_blob": "6792dcfe7006b205e7f384e153e734783d90a59d",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/execution_authorization.schema.json",
+      "sha256": "65ed231a98a0c81d5157e49eba7241cb29ceb1edd194a941689a52a52513d97e"
+    },
+    {
+      "bytes": 27257,
+      "change": "modified",
+      "git_blob": "8e5a62ac49d2db848dffd51bcb68fbc22e107bd0",
+      "mode": "100644",
+      "path": "experiments/lm_core/two_slot_delay_covariance_v4/tests/test_v4_runner.py",
+      "sha256": "0354b754abe7c4d77359d52044a6a82a5053f14835ddf1faf776827d2b19ccda"
+    }
+  ],
+  "display_id": "LMEXP_EP_V4_NONCIRCULAR_AUTH_SOURCE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "cc3a8ffbb85d7330719f67abb59eb2e84014999fd40ac3da29ec913c4eebcd23",
+      "command_id": "PROMOTE_EP_V4_NONCIRCULAR_AUTHORIZATION_SOURCE_SUCCESSOR",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 5590,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-58df77480a9c86b51ee0bbc5960c8c7f/PROMOTE_EP_V4_NONCIRCULAR_AUTHORIZATION_SOURCE_SUCCESSOR.operational.json",
+      "receipt_sha256": "4296922fd94eecd59d78933645e25b6c2d9621d6675f1978811f6dc665805512",
+      "stderr_bytes": 3498,
+      "stderr_sha256": "eac13e56c2f587d13118fde6f60ac3de7b1aa2ed106d6ab897a395851c321f12",
+      "stdout_bytes": 524,
+      "stdout_sha256": "7fde38418c218a564c5a25854cbd74ce8ca8c7341854b4d9784fa3a53ddce481"
+    }
+  ],
+  "object_sha256": "fbf978627b31fbaad9554abb4a35c98268a3a964b8c52ec36e2d481ed769968d",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "760cadee99b0e1f0cacd7eba94049dc45632bd2925f22078082f84f8008b3b74"
+  ],
+  "prepublication_commit": "f7aaa395f6b3d1ccfcbdf19d8c4a331590b0706e",
+  "prepublication_tree": "a3a7cc550912ab00396d3bd6828fa55b21b77e8c",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "c58bf6e5776d0896a648dbf3b4db2cd502e1d9fd638f159ea5894059840d0567",
+    "role": "producer",
+    "session_id": "20260821T093135Z-codex-retention-builder-v1-4-22131dd5"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-58df77480a9c86b51ee0bbc5960c8c7f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "760cadee99b0e1f0cacd7eba94049dc45632bd2925f22078082f84f8008b3b74"
+}

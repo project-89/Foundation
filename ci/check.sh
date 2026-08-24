@@ -104,6 +104,8 @@ run_gate genviews-axiom lake env lean --run Tools/GenViews.lean
 echo "== Gate 3.5: research-program graph + provider coordination CLI =="
 run_gate program-strict ./foundationctl check --strict
 run_gate program-views ./foundationctl render --check
+run_gate research-hypotheses ./researchctl hypotheses --check --json
+run_gate research-backlog ./researchctl backlog check --json
 run_gate living-mind-status "$CERT_PYTHON" experiments/lm_core/render_status.py --check
 run_gate foundation-tests "$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl*.py'
 run_gate living-mind-tests "$CERT_PYTHON" -m unittest discover -s experiments/lm_core/tests -p 'test_*.py'

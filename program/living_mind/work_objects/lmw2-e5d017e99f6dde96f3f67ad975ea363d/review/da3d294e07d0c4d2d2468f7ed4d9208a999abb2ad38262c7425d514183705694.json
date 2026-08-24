@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_OR_INVENTORY_SUBSTITUTION",
+      "description": "Bind reproduced WorkSpec/Candidate self-digests, exact clean-parent topology, exact two-path scope, and every Git/blob/byte/SHA identity.",
+      "evidence_sha256": "17c330d0d356e397ed873f32fe72b86f8352efd3a0783142c463186e77207fd3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_RECEIPT_OR_LOG_SUBSTITUTION",
+      "description": "Bind exact registered argv and environment to matching focused/external receipts and preserved stdout/stderr byte and SHA seals.",
+      "evidence_sha256": "17c330d0d356e397ed873f32fe72b86f8352efd3a0783142c463186e77207fd3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETRY_OR_LIFECYCLE_LAUNDERING",
+      "description": "Bind the sole consumed command, zero exit, empty lifecycle/cleanup errors, published Candidate seal, and clean closed branch.",
+      "evidence_sha256": "17c330d0d356e397ed873f32fe72b86f8352efd3a0783142c463186e77207fd3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC_VERDICT_INFLATION",
+      "description": "Require the disclosed zero swap-target cohort and NOT_A_VERDICT label; permit only the rung-0 development observation and no positive steering-organ verdict.",
+      "evidence_sha256": "17c330d0d356e397ed873f32fe72b86f8352efd3a0783142c463186e77207fd3",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "N2_STEER_KINT_03_R2_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260816T004715Z-codex-retention-builder-v1-4-90f04afd"
+  },
+  "object_sha256": "da3d294e07d0c4d2d2468f7ed4d9208a999abb2ad38262c7425d514183705694",
+  "object_type": "review",
+  "prepublication_commit": "e661283b4afba7c042fe7839ba439d55feaa2727",
+  "prepublication_tree": "787882245b7ff4aae77df4bff1f63eb4c2bc0930",
+  "punches": [],
+  "report": {
+    "bytes": 4139,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e5d017e99f6dde96f3f67ad975ea363d/N2_STEER_KINT_03_R2_SOFTWARE_REVIEW_2026-08-23.md",
+    "sha256": "17c330d0d356e397ed873f32fe72b86f8352efd3a0783142c463186e77207fd3"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "17c330d0d356e397ed873f32fe72b86f8352efd3a0783142c463186e77207fd3",
+    "role": "software_reviewer",
+    "session_id": "20260824T014205Z-fresh-lm-core-software-referee-a888502c"
+  },
+  "schema_version": 2,
+  "target_sha256": "e6611009158fccb396b45391bed583aceb0985ce76f43ae615d9c63a0776b8e3",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-e5d017e99f6dde96f3f67ad975ea363d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d203ed450518274ed671dabdd6af2938a6de2e17418785946bd4bd1d81cc8b4c"
+}

@@ -1,0 +1,27 @@
+{
+  "domain_id": "geometric_compression",
+  "hypothesis_ids": [
+    "LMHYP-0024"
+  ],
+  "priority": "P1",
+  "risks": [
+    "Layer-dependent weights require a nonautonomous field rather than a fixed classical Lohe law.",
+    "Convergence assumptions must not be retroactively asserted for finite trained transformers."
+  ],
+  "subdomain_id": "transformer_dynamics",
+  "success_criteria": [
+    "State explicit uniform regularity, boundedness, and residual-scaling hypotheses.",
+    "Prove convergence of the discrete normalized residual scheme as h=1/L tends to zero.",
+    "Make the error bound and nonautonomous parameter interpolation explicit."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+    "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/LoheContinuousDepthLimit.lean"
+  ],
+  "summary": "Formalize the Rung-3 controlled limit from depth-scaled discrete, layer-dependent Lohe-type updates to a nonautonomous generalized continuous flow under explicit hypotheses.",
+  "title": "Controlled continuous-depth Lohe limit",
+  "work_kind": "formal"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-21T07:09:00.814425Z",
+  "branch": "codex/decision-lane-a-formal-20260821",
+  "commit": "1c366959afc573a8cf234a1b8331a60f42085432",
+  "content_sha256": "5a0125e230ca7e4da25b849ce6b66f69d5b915d060692a0917c072a52bfc9bb7",
+  "id": "20260821T070900Z-LM-CORE-RIG-handoff-5a0125e230ca",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commit this close event, refresh the generated-only inventory projection once against the committed close, then guarded-settle by canonical detach, exact CAS, and reattach."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260821T070715Z-fresh-lm-core-evidence-adjudicator-a17e3daf",
+    "status": "complete",
+    "summary": "Settlement-currentness custody only. Re-rendered the Living Mind inventory after the already-published Lane A Decision and handoff introductions became committed history. No Decision, Review, Candidate, report, source, or credit effect changed.",
+    "validation": [
+      "PROGRAM VIEWS CURRENT at generated-only commit 1c366959afc573a8cf234a1b8331a60f42085432; unique Decision remains 0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de; sessions will be empty after this close."
+    ]
+  },
+  "schema_version": 1
+}

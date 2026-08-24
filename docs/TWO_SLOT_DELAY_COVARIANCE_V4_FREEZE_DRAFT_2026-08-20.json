@@ -1,0 +1,777 @@
+{
+  "schema": "two-slot-delay-covariance-v4-prereg-draft-v2",
+  "status": "DRAFT_NO_EXECUTION_AUTHORITY",
+  "authority": {
+    "execution_authorized": false,
+    "credit": false,
+    "candidate_exists": false,
+    "required_successor": "A distinct governed WorkSpec must freeze reviewed implementation, validator, environment, ex-ante residual bounds if a refinement claim is sought, one-shot lease, Candidate target, independent Results Review, and Decision."
+  },
+  "lineage": {
+    "backlog_proposal": "RSCH-d52f196559117e4cef6f",
+    "canonical_base": "9839ad8d3e9a267d8c3398826fb0e7c5be14af49",
+    "original_parent_repository": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice",
+    "original_pilot_commits": [
+      "a83bbee085ef683a1cd28044f3ea43159de1feef",
+      "bbcdab4baffac40423d07485bbbc4b3a8912c9ed"
+    ],
+    "invalid_v3_candidate": "66e22fa7",
+    "invalid_v3_status": "INVALID-WRITE",
+    "invalid_v3_scar": {
+      "scramble_required_writes_per_unit": 24,
+      "scramble_observed_writes_per_unit": [23, 23, 24, 24, 23, 24, 24, 24, 23, 23],
+      "simultaneous_swap_hebb_mean_fidelity": 1.0,
+      "simultaneous_swap_ep_mean_fidelity": 0.93,
+      "interpretation": "Simultaneous train-and-read slot exchange was a covariance control, not a destructive null."
+    }
+  },
+  "provenance": {
+    "design_class": "pilot-informed prospective toy replication",
+    "pilot_informed": [
+      "oscillator family",
+      "two-slot architecture",
+      "all numerical dynamics and learning constants",
+      "five-cycle bank",
+      "arms",
+      "write count",
+      "statistics and gates"
+    ],
+    "fresh_only": [
+      "namespace",
+      "unit IDs",
+      "hash-derived seed manifest",
+      "held-out stochastic realizations"
+    ],
+    "forbidden_freshness_claim": "No threshold, grid, arm, loss, or mechanism choice in this draft may be described as blind to the prior pilots."
+  },
+  "theorem_binding": {
+    "lean_file": "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+    "capstone_declaration": "Foundation.Rung0.centeredFiniteTempEP_conditionalResidualDecomposition",
+    "classification": "conditional exact residual identity plus norm budget",
+    "not_claimed": [
+      "unconditional device refinement",
+      "finite-time settling",
+      "sampling concentration",
+      "zero alignment residual",
+      "nonzero novelty",
+      "protected-rank growth",
+      "semantic task success"
+    ]
+  },
+  "environment_contract": {
+    "python": "CPython 3.12.11",
+    "numpy": "2.2.6",
+    "float": "IEEE-754 binary64",
+    "rng": "numpy.random.Generator(PCG64)",
+    "thread_count": 1,
+    "blas_threads": 1,
+    "implementation_sha256": "MUST_BE_FILLED_BY_REVIEWED_SUCCESSOR",
+    "validator_sha256": "MUST_BE_FILLED_BY_REVIEWED_SUCCESSOR",
+    "container_or_lock_digest": "MUST_BE_FILLED_BY_REVIEWED_SUCCESSOR",
+    "mismatch_status": "INVALID-ENVIRONMENT"
+  },
+  "state_space": {
+    "labels_in_order": [-2, -1, 0, 1, 2],
+    "forward_map": {"-2": -1, "-1": 0, "0": 1, "1": 2, "2": -2},
+    "reverse_map": {"-2": 2, "-1": -2, "0": -1, "1": 0, "2": 1},
+    "chance_fidelity": 0.2,
+    "teacher_lattice": {
+      "nodes": 10,
+      "topology": "reciprocal nearest-neighbor ring",
+      "state_code": "theta_teacher(w,j)=wrap(2*pi*w*j/10), j=0..9",
+      "transition_delay": "exactly one commanded teacher transition",
+      "teacher_validation_normal": "decoded post-release label equals forward_map(previous_label) and differs from previous_label",
+      "teacher_validation_reverse": "decoded post-release label equals reverse_map(previous_label) and differs from previous_label",
+      "teacher_validation_shuffled": "decoded post-release label equals the frozen pass-specific shuffled_target(pass,previous_label), differs from previous_label, and the ledger separately records forward_map(previous_label); validation is never against the forward target in this arm"
+    },
+    "student_lattice": {
+      "previous_slot_nodes": 16,
+      "live_slot_nodes": 16,
+      "total_nodes": 32,
+      "coupling": "one reciprocal 32x32 real matrix",
+      "code_frequencies_by_label": {"-2": 1, "-1": 2, "0": 3, "1": 4, "2": 5},
+      "code": "theta_slot(w,j)=wrap(2*pi*frequency(w)*j/16+fresh_shared_offset(slot,w))",
+      "readout": "absolute complex overlap with the five frozen codes in labels_in_order; unique maximum required; top-two difference <= 1e-12 is TIE and incorrect"
+    }
+  },
+  "frozen_interventions": {
+    "cue_permutation": {
+      "map": {"-2": -1, "-1": -2, "0": 1, "1": 2, "2": 0},
+      "properties_required": [
+        "bijection on labels_in_order",
+        "no fixed point",
+        "not an automorphism of the directed forward cycle: cue_perm(forward_map(w)) != forward_map(cue_perm(w)) for at least one w"
+      ],
+      "retained_source": "w=labels_in_order[source_index]; source_index, query counter, scientific source, and scored target remain keyed to w",
+      "presented_cue": "cue_perm(w) is clamped into logical P",
+      "scored_target": "forward_map(w), not forward_map(cue_perm(w))",
+      "query_equation": "for source_index i and query_replica q: (retained_source,presented_P,scored_target)=(labels_in_order[i],cue_perm(labels_in_order[i]),forward_map(labels_in_order[i]))",
+      "mutation": "evaluation cue only; learned matrix, candidate codes, decoded label, score map, and actuation remain unchanged"
+    },
+    "live_live": {
+      "source": "w=labels_in_order[source_index]",
+      "scientific_forward_target": "y=forward_map(w)",
+      "normal_slot_equation": "(P_label,L_label)=(w,y)",
+      "live_live_slot_equation": "(P_label,L_label)=(y,y)",
+      "teacher_equation": "command and validate the teacher transition w->y before the write",
+      "query_and_score_equation": "query remains normal: clamp w at P, read L, and score against y=forward_map(w)"
+    },
+    "time_shuffle": {
+      "pass_shift_schedule": [2, 3, 4, 2, 4, 3, 4, 2],
+      "definition": "For label index i and pass p, shuffled_target(p,labels[i])=labels[(i+pass_shift_schedule[p]) mod 5].",
+      "properties_required": [
+        "each pass maps the five sources bijectively onto all five targets",
+        "no shuffled target equals its source",
+        "no shuffled target equals forward_map(source)",
+        "at least two distinct pass maps occur"
+      ],
+      "teacher_validation": "Drive and validate the pass-specific shuffled target exactly; record both commanded shuffled target and counterfactual forward target; no retry or replacement after failure."
+    }
+  },
+  "operational_dynamics": {
+    "teacher": {
+      "coupling": 1.0,
+      "dt": 0.05,
+      "initial_offset_sd": 0.05,
+      "initial_settle_steps": 400,
+      "drive_strength": 2.0,
+      "drive_steps": 500,
+      "release_steps": 400,
+      "dynamic_noise_sigma": 0.0,
+      "decoder_tolerance": 0.25
+    },
+    "student": {
+      "integrator": "Euler-Maruyama with phases wrapped to [-pi,pi) after every step",
+      "dt": 0.01,
+      "mobility": 1.0,
+      "thermal_inverse_temperature_beta": 20.0,
+      "langevin_increment": "-dt*grad_theta(H+signed_nudge*loss)+sqrt(2*dt/thermal_inverse_temperature_beta)*xi, xi~N(0,I)",
+      "within_previous_weight": 1.0,
+      "within_live_weight": 0.3,
+      "cross_weight": 1.5,
+      "entry_abs_cap": 6.0,
+      "hebb_relax_steps": 600,
+      "ep_burn_in_steps_per_phase": 600,
+      "ep_samples_per_phase": 64,
+      "ep_sample_stride_steps": 4,
+      "ep_total_steps_per_phase": 856,
+      "query_steps": 800,
+      "previous_cue_strength": 6.0,
+      "live_hebb_clamp_strength": 6.0,
+      "cue_jitter_sd": 0.0,
+      "cue_jitter_rule": "Exactly zero in training and query; no jitter RNG role, manifest row, draw, transform, or covariance action exists.",
+      "initial_matrix": "exactly zero"
+    }
+  },
+  "learning": {
+    "passes_per_edge": 8,
+    "expected_writes_per_trained_arm_unit": 40,
+    "reciprocity_construction": "Compute each unordered pair update once in canonical logical P-then-L order and mirror it to K[i,j] and K[j,i]. Independently computed directed entries and post-hoc averaging are forbidden.",
+    "hebb": {
+      "step_size": 0.05,
+      "target_scale": 6.0,
+      "update": "delta_ij=0.05*(mask_ij*(6*cos(theta_i-theta_j))-K_ij), computed once per unordered pair and clipped only by the frozen entry cap"
+    },
+    "centered_ep": {
+      "thermal_inverse_temperature_beta": 20.0,
+      "nudge": 0.1,
+      "step_size": 0.05,
+      "weight_decay": 0.01,
+      "loss_id": "LIVE_CODE_COSINE_MEAN_V1",
+      "loss": "loss(theta,target)=sum_{j in logical L}(1-cos(theta_j-theta_L(target,j)))/16",
+      "phase_energy": {
+        "free": "H",
+        "minus": "H+nudge*loss, corresponding to tilt parameter lambda=-nudge in H-lambda*loss",
+        "plus": "H-nudge*loss, corresponding to tilt parameter lambda=+nudge in H-lambda*loss"
+      },
+      "local_observable": "O_ij(theta)=cos(theta_i-theta_j) for each canonical unordered pair",
+      "measured_contrast": "(mean_O_minus-mean_O_plus)/(2*nudge)",
+      "update": "delta_ij=-step_size*measured_contrast_ij-step_size*weight_decay*K_ij, followed only by the frozen cap; the same logical delta is mirrored",
+      "signed_phase_start": "Both signed phases start from byte-identical copies of the free terminal state and use the same signed-phase Gaussian increment array; sign is the only changed input.",
+      "exact_gradient": {
+        "schema": {"value": "number_or_null", "status": ["CERTIFIED_REFERENCE", "UNAVAILABLE"], "source_sha256": "hex_or_null"},
+        "v4_status": "UNAVAILABLE",
+        "reason": "The continuous finite-time Langevin run does not enumerate the exact Gibbs ensemble and may not relabel its measured contrast as exactGradient."
+      },
+      "ideal_gain": {
+        "schema": {"value": "number_or_null", "status": ["CERTIFIED_PROTECTED_CHART", "UNAVAILABLE"], "chart_sha256": "hex_or_null"},
+        "v4_status": "UNAVAILABLE",
+        "reason": "No protected-innovation chart from the 32x32 coupling write to the Lean scalar state update is certified in this toy."
+      },
+      "refinement_effect": "Because exactGradient and idealGain are unavailable, epProtectedAlignmentResidual and nudgeError are UNASSESSED and no EP-to-protected-update refinement token can be emitted. The arm is CENTERED_EP_SHAPED only."
+    },
+    "ex_ante_residual_bounds": {
+      "status": "NOT_FROZEN_NO_REFINEMENT_CLAIM",
+      "rule": "Observed Candidate residuals may never be used to choose their own bounds. A successor seeking a physical-refinement claim must freeze numeric nonnegative bounds for all eight debts before its execution lease; absent those bounds, behavioral toy adjudication may proceed but refinement remains UNASSESSED.",
+      "required_bound_ids": [
+        "DEVICE_WRITE",
+        "PROJECTION",
+        "ALIGNMENT",
+        "NUDGE",
+        "SETTLE",
+        "SAMPLING",
+        "CALIBRATION",
+        "OBSERVATION"
+      ]
+    },
+    "eight_debt_telemetry": {
+      "debt_ids_in_equation_order": [
+        "DEVICE_WRITE",
+        "PROJECTION",
+        "ALIGNMENT",
+        "NUDGE",
+        "SETTLE",
+        "SAMPLING",
+        "CALIBRATION",
+        "OBSERVATION"
+      ],
+      "required_ep_event_fields": [
+        "thermal_beta",
+        "nudge",
+        "step_size",
+        "weight_decay",
+        "loss_id",
+        "loss_definition_sha256",
+        "loss_target_sha256",
+        "free_loss_samples_sha256",
+        "minus_loss_samples_sha256",
+        "plus_loss_samples_sha256",
+        "nudge_force_definition_sha256",
+        "minus_nonnudge_inputs_sha256",
+        "plus_nonnudge_inputs_sha256",
+        "free_start_state_sha256",
+        "minus_start_state_sha256",
+        "plus_start_state_sha256",
+        "free_terminal_state_sha256",
+        "minus_terminal_state_sha256",
+        "plus_terminal_state_sha256",
+        "free_sample_array_sha256",
+        "minus_sample_array_sha256",
+        "plus_sample_array_sha256",
+        "sample_count",
+        "sample_stride",
+        "local_observable_definition_sha256",
+        "free_observable_samples_sha256",
+        "minus_observable_samples_sha256",
+        "plus_observable_samples_sha256",
+        "measured_contrast_sha256",
+        "measured_contrast_status",
+        "exact_gradient_value_or_null",
+        "exact_gradient_status",
+        "exact_gradient_source_sha256_or_null",
+        "ideal_gain_value_or_null",
+        "ideal_gain_status",
+        "ideal_gain_chart_sha256_or_null",
+        "ideal_innovation_sha256_or_null",
+        "ideal_innovation_status",
+        "implemented_direction_sha256",
+        "implemented_direction_status",
+        "nominal_ep_write_sha256",
+        "physical_after_sha256",
+        "device_write_residual_sha256_or_null",
+        "device_write_residual_norm_or_null",
+        "device_write_residual_status",
+        "projection_residual_sha256_or_null",
+        "projection_residual_norm_or_null",
+        "projection_residual_status",
+        "alignment_residual_or_null",
+        "alignment_residual_status",
+        "nudge_error_or_null",
+        "nudge_error_status",
+        "settle_error_or_null",
+        "settle_error_status",
+        "sampling_error_or_null",
+        "sampling_error_status",
+        "calibration_error_or_null",
+        "calibration_error_status",
+        "observation_error_or_null",
+        "observation_error_status",
+        "debt_status_record_sha256",
+        "telemetry_record_sha256"
+      ],
+      "field_set_rule": "The event field-name set must equal required_ep_event_fields exactly: no missing, renamed, duplicate, or extra field.",
+      "null_rule": "A null value or hash must carry its paired status UNAVAILABLE and cannot pass a refinement bound. Null is not zero.",
+      "status_vocabulary": ["MEASURED", "CERTIFIED_REFERENCE", "CERTIFIED_PROTECTED_CHART", "UNAVAILABLE"]
+    }
+  },
+  "ports_and_covariance": {
+    "normal_train": "Clamp previous label into logical P and live target into logical L.",
+    "normal_read": "Clamp query label into logical P and read only logical L.",
+    "simultaneous_covariance": "Apply the fixed slot permutation Pi(P,L)=(L,P) to every training and evaluation state, code, clamp/read port, coupling index, Langevin increment, and telemetry array; canonically apply Pi^-1 before hashing or comparison.",
+    "train_only_swap": "Apply Pi during training only; retain normal P-clamp/L-read evaluation.",
+    "read_only_swap": "Copy the normal learned artifact; evaluate by L-clamp/P-read only.",
+    "fixed_delay_rule": "No arm may infer, relabel, optimize, or dynamically select P/L identity.",
+    "covariance_pairs": [
+      {
+        "comparison_id": "COV_H_NORMAL_SIMULTANEOUS",
+        "normal_arm": "V4_H_FWD",
+        "simultaneous_arm": "V4_H_SIMULTANEOUS",
+        "seed_owner": "PAIR_H_NORMAL_SIMULTANEOUS"
+      },
+      {
+        "comparison_id": "COV_E_NORMAL_SIMULTANEOUS",
+        "normal_arm": "V4_E_FWD",
+        "simultaneous_arm": "V4_E_SIMULTANEOUS",
+        "seed_owner": "PAIR_E_NORMAL_SIMULTANEOUS"
+      }
+    ],
+    "paired_rng_rule": "Within each covariance pair, both arms reference the identical COVARIANCE_PAIR manifest row for every training initial state and stochastic increment array. The simultaneous arm consumes no separately derived RNG: it receives the exact slot-permuted base array. Shared query states and increments obey the same rule.",
+    "paired_operation_rule": "All updates and hashes iterate canonical logical unordered pairs, then map to physical indices. This prevents a physical-index loop-order change from masquerading as broken covariance."
+  },
+  "adjoint_witness": {
+    "warning": "A reciprocal carrier exposes the transpose/adjoint learned cross-block under a one-sided swap. A learned block is not thereby the ideal supplied map, and its adjoint is not categorically the reverse cycle.",
+    "canonical_block": "B=canonical logical K_LP after training",
+    "forward_score": "score_fwd(v|w)=code_L(v)^T B code_P(w)",
+    "adjoint_score": "score_adj(v|w)=code_P(v)^T B^T code_L(w)",
+    "per_unit_witness": "For every label w, forward_score has unique argmax forward_map(w) with strictly positive top-two margin and adjoint_score has unique argmax reverse_map(w) with strictly positive top-two margin; report all ten margins and the canonical B hash.",
+    "timing": "Computed mechanically from the learned artifact before stochastic query scoring; no threshold beyond strict uniqueness is fitted.",
+    "failure_semantics": "Witness failure does not invalidate the experiment and may not be converted into a reverse-cycle claim. One-sided arms retain only the preregistered destructive forward-fidelity test.",
+    "strong_claim_semantics": "SUPPORTED-ADJOINT-TOY additionally requires every unit witness and the conditional reverse-query gates."
+  },
+  "arms": [
+    {"id": "V4_H_FWD", "rule": "HEBB", "teach": "FWD", "train_ports": "NORMAL", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "COVARIANCE_PAIR", "seed_owner": "PAIR_H_NORMAL_SIMULTANEOUS", "role": "primary"},
+    {"id": "V4_E_FWD", "rule": "CENTERED_EP", "teach": "FWD", "train_ports": "NORMAL", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "COVARIANCE_PAIR", "seed_owner": "PAIR_E_NORMAL_SIMULTANEOUS", "role": "primary"},
+    {"id": "V4_H_REV", "rule": "HEBB", "teach": "REV", "train_ports": "NORMAL", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "ARM", "seed_owner": "V4_H_REV", "role": "reverse_positive_control"},
+    {"id": "V4_E_REV", "rule": "CENTERED_EP", "teach": "REV", "train_ports": "NORMAL", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "ARM", "seed_owner": "V4_E_REV", "role": "reverse_positive_control"},
+    {"id": "V4_H_SIMULTANEOUS", "rule": "HEBB", "teach": "FWD", "train_ports": "SWAPPED", "read_ports": "SWAPPED", "artifact": "TRAIN", "seed_scope": "COVARIANCE_PAIR", "seed_owner": "PAIR_H_NORMAL_SIMULTANEOUS", "role": "covariance_preservation_control"},
+    {"id": "V4_E_SIMULTANEOUS", "rule": "CENTERED_EP", "teach": "FWD", "train_ports": "SWAPPED", "read_ports": "SWAPPED", "artifact": "TRAIN", "seed_scope": "COVARIANCE_PAIR", "seed_owner": "PAIR_E_NORMAL_SIMULTANEOUS", "role": "covariance_preservation_control"},
+    {"id": "V4_H_TRAIN_ONLY", "rule": "HEBB", "teach": "FWD", "train_ports": "SWAPPED", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "ARM", "seed_owner": "V4_H_TRAIN_ONLY", "role": "one_sided_destructive_control"},
+    {"id": "V4_E_TRAIN_ONLY", "rule": "CENTERED_EP", "teach": "FWD", "train_ports": "SWAPPED", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "ARM", "seed_owner": "V4_E_TRAIN_ONLY", "role": "one_sided_destructive_control"},
+    {"id": "V4_H_READ_ONLY", "rule": "COPY", "teach": "NONE", "train_ports": "NONE", "read_ports": "SWAPPED", "artifact": "COPY_V4_H_FWD", "seed_scope": "UNIT_SHARED", "seed_owner": "SHARED", "role": "one_sided_destructive_control"},
+    {"id": "V4_E_READ_ONLY", "rule": "COPY", "teach": "NONE", "train_ports": "NONE", "read_ports": "SWAPPED", "artifact": "COPY_V4_E_FWD", "seed_scope": "UNIT_SHARED", "seed_owner": "SHARED", "role": "one_sided_destructive_control"},
+    {"id": "V4_H_LIVE_LIVE", "rule": "HEBB", "teach": "FWD", "train_ports": "LIVE_LIVE", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "ARM", "seed_owner": "V4_H_LIVE_LIVE", "role": "delay_role_control"},
+    {"id": "V4_E_LIVE_LIVE", "rule": "CENTERED_EP", "teach": "FWD", "train_ports": "LIVE_LIVE", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "ARM", "seed_owner": "V4_E_LIVE_LIVE", "role": "delay_role_control"},
+    {"id": "V4_H_TIME_SHUFFLE", "rule": "HEBB", "teach": "PASS_SHUFFLED", "train_ports": "NORMAL", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "ARM", "seed_owner": "V4_H_TIME_SHUFFLE", "role": "temporal_pairing_control"},
+    {"id": "V4_E_TIME_SHUFFLE", "rule": "CENTERED_EP", "teach": "PASS_SHUFFLED", "train_ports": "NORMAL", "read_ports": "NORMAL", "artifact": "TRAIN", "seed_scope": "ARM", "seed_owner": "V4_E_TIME_SHUFFLE", "role": "temporal_pairing_control"},
+    {"id": "V4_H_CUE_PERM", "rule": "COPY", "teach": "NONE", "train_ports": "NONE", "read_ports": "CUE_PERM_ONLY", "artifact": "COPY_V4_H_FWD", "seed_scope": "UNIT_SHARED", "seed_owner": "SHARED", "role": "address_control"},
+    {"id": "V4_E_CUE_PERM", "rule": "COPY", "teach": "NONE", "train_ports": "NONE", "read_ports": "CUE_PERM_ONLY", "artifact": "COPY_V4_E_FWD", "seed_scope": "UNIT_SHARED", "seed_owner": "SHARED", "role": "address_control"},
+    {"id": "V4_NO_WRITE", "rule": "NONE", "teach": "NONE", "train_ports": "NONE", "read_ports": "NORMAL", "artifact": "ZERO_MATRIX", "seed_scope": "UNIT_SHARED", "seed_owner": "SHARED", "role": "learning_control"},
+    {"id": "V4_INCOMPLETE_WRITE_SENTINEL", "rule": "MUTANT_ONLY", "teach": "FWD", "train_ports": "NORMAL", "read_ports": "FORBIDDEN", "artifact": "MUTATE_COPY", "seed_scope": "NONE", "seed_owner": "NONE", "role": "validator_control"},
+    {"id": "V4_ASYMMETRIC_ENTRY_SENTINEL", "rule": "MUTANT_ONLY", "teach": "NONE", "train_ports": "NONE", "read_ports": "FORBIDDEN", "artifact": "MUTATE_COPY", "seed_scope": "NONE", "seed_owner": "NONE", "role": "validator_control"}
+  ],
+  "write_ledger": {
+    "trained_arm_ids": [
+      "V4_H_FWD",
+      "V4_E_FWD",
+      "V4_H_REV",
+      "V4_E_REV",
+      "V4_H_SIMULTANEOUS",
+      "V4_E_SIMULTANEOUS",
+      "V4_H_TRAIN_ONLY",
+      "V4_E_TRAIN_ONLY",
+      "V4_H_LIVE_LIVE",
+      "V4_E_LIVE_LIVE",
+      "V4_H_TIME_SHUFFLE",
+      "V4_E_TIME_SHUFFLE"
+    ],
+    "write_stage": "TRAIN_AFTER_TEACHER_VALIDATION",
+    "write_id": "unit/arm/stage/pass/source_label",
+    "expected_set": "For every trained arm and unit: stage is TRAIN_AFTER_TEACHER_VALIDATION, pass is 0..7, and source_label follows labels_in_order; exactly 40 IDs.",
+    "required_per_event": [
+      "write_id",
+      "unit_id",
+      "arm_id",
+      "stage",
+      "pass",
+      "source_label",
+      "scientific_forward_target",
+      "commanded_teacher_target",
+      "decoded_post_release_target",
+      "teacher_valid",
+      "teacher_validation_predicate_sha256",
+      "seed_manifest_sha256",
+      "rng_manifest_row_ids",
+      "rng_state_before_sha256_by_role",
+      "rng_state_after_sha256_by_role",
+      "thermal_beta_or_null",
+      "nudge_or_null",
+      "step_size",
+      "loss_id_or_null",
+      "loss_definition_sha256_or_null",
+      "telemetry_record_sha256",
+      "K_before_raw_sha256",
+      "K_before_canonical_sha256",
+      "delta_raw_sha256",
+      "delta_canonical_sha256",
+      "K_after_raw_sha256",
+      "K_after_canonical_sha256",
+      "reciprocity_exact",
+      "write_applied",
+      "previous_event_sha256",
+      "event_sha256"
+    ],
+    "hash_chain": {
+      "partition": "one independent chain for each ordered (unit_id,arm_id) with arm_id in trained_arm_ids",
+      "event_order": "ordinal=5*pass+source_index, with pass in 0..7 and source_label=labels_in_order[source_index] for source_index in 0..4",
+      "genesis_preimage": "UTF8('two-slot-delay-covariance-v4-ledger-genesis-v1\\0'), including exactly one terminal NUL byte",
+      "genesis_sha256": "84b4a8371e4f08eb8a7f21c3a1dd38dae9bad0c87dae2927405e0af1bc0784ab",
+      "first_link": "the ordinal-0 event has previous_event_sha256 equal to genesis_sha256",
+      "successor_link": "for ordinal n in 1..39, previous_event_sha256 equals event_sha256 of ordinal n-1",
+      "event_hash_binding": "event_sha256 is computed by canonical_hashing.write_event_hash"
+    },
+    "acceptance": "For every trained arm/unit, observed write IDs equal the expected set exactly; no missing, duplicate, extra, retried, replacement, or out-of-stage writes; all event hashes form one continuous chain; RNG row references and before/after states replay exactly.",
+    "failed_teacher_transition": "Log the opportunity with write_applied=false; do not retry; the trained arm/unit is INVALID-WRITE.",
+    "copied_or_zero_artifact": "Exactly zero TRAIN writes and an exact source-artifact or zero-matrix canonical SHA-256 lineage.",
+    "incomplete_write_sentinel": "Delete exactly the lexicographically final expected event from a disposable copied ledger; validator must emit INVALID-WRITE-SENTINEL before scoring.",
+    "asymmetric_entry_sentinel": "Change exactly canonical K[0,16] by one IEEE-754 ulp without changing K[16,0]; validator must emit INVALID-RECIPROCITY before scoring."
+  },
+  "canonical_hashing": {
+    "sha256_encoding": "lowercase 64-hex SHA-256",
+    "array_encoding": "ASCII 'F64LEv1\\0', then rank as u64 big-endian, each dimension as u64 big-endian, then C-contiguous IEEE-754 little-endian float64 payload; reject NaN, infinity, negative zero, or noncanonical shape",
+    "logical_canonicalization": "Before canonical hashing, map physical indices back to logical P indices 0..15 followed by logical L indices 0..15 using Pi^-1 when applicable.",
+    "json_encoding": "RFC 8785 JSON Canonicalization Scheme UTF-8 bytes",
+    "telemetry_record_hash": {
+      "stored_field": "telemetry_record_sha256",
+      "preimage_source": "the exact object whose field-name set is learning.eight_debt_telemetry.required_ep_event_fields",
+      "omitted_fields": ["telemetry_record_sha256"],
+      "omission_rule": "omit telemetry_record_sha256 before canonicalization; null, empty-string, zero, or fixed-point placeholders are forbidden",
+      "equation": "telemetry_record_sha256=SHA256(RFC8785(telemetry_record without telemetry_record_sha256))"
+    },
+    "write_event_hash": {
+      "stored_field": "event_sha256",
+      "preimage_source": "the exact object whose field-name set is write_ledger.required_per_event",
+      "omitted_fields": ["event_sha256"],
+      "included_chain_field": "previous_event_sha256",
+      "omission_rule": "omit event_sha256 before canonicalization; null, empty-string, zero, or fixed-point placeholders are forbidden",
+      "equation": "event_sha256=SHA256(RFC8785(write event without event_sha256))"
+    },
+    "artifact_retention_rule": "Hash references never substitute for the underlying immutable raw artifact.",
+    "covariance_hash_rule": "Normal and simultaneous canonical hashes must be byte-identical at each initial, free, minus, plus, sample, delta, and K-after stage; a tolerance is allowed only for separately reported raw noncanonical phase traces and must be frozen by the reviewed successor before execution."
+  },
+  "seed_contract": {
+    "namespace": "two-slot-delay-covariance-v4-20260820-frozen-v2",
+    "unit_ids": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023],
+    "excluded_literal_seeds": [7, 17, 27],
+    "excluded_namespaces": [
+      "coherence-lattice-fable-successor-confirm-v3",
+      "fable-n2-noise-v1"
+    ],
+    "message_grammar": "UTF8('two-slot-delay-covariance-v4-seed-v2\\0namespace='+namespace+'\\0unit='+unit+'\\0scope='+scope+'\\0owner='+owner+'\\0role='+role+'\\0counter='+decimal_counter)",
+    "u63": "Interpret SHA-256(message)[0:8] as an unsigned big-endian integer and bitwise-AND with 0x7fffffffffffffff.",
+    "generator_rule": "Instantiate one fresh PCG64 generator from u63 for each manifest row, consume exactly draw_count draws of draw_distribution, record PCG64 state hashes before and after, and never reuse, skip, preview, reject, or replace a row.",
+    "covariance_rng_rule": "COVARIANCE_PAIR rows are consumed once into a base logical array. The normal arm receives that array; the simultaneous arm receives exactly Pi(base_array). It is forbidden to instantiate a second generator for the simultaneous arm.",
+    "unit_shared_transform_rule": "UNIT_SHARED query arrays are base logical arrays. Arms consume the same array, with only their explicitly frozen intervention transform; simultaneous covariance uses Pi and canonical unpermutation.",
+    "counter_bindings": {
+      "coordinate_domains": "source_index i in 0..4 with w=labels_in_order[i]; pass p in 0..7; query_replica q in 0..9; slot_index s(P)=0 and s(L)=1",
+      "code_offset": "counter=5*s+i",
+      "teacher_training_initial": "counter=5*p+i",
+      "training_initial": "counter=5*p+i",
+      "hebb_langevin": "counter=5*p+i",
+      "ep_free_langevin": "counter=5*p+i",
+      "ep_signed_langevin": "counter=5*p+i",
+      "teacher_query_initial": "counter=10*i+q",
+      "query_student_initial": "counter=10*i+q",
+      "query_student_langevin": "counter=10*i+q",
+      "unit_bootstrap": "counter=0; unit='ALL'; owner=comparison_id from statistics.bootstrap_comparison_ids",
+      "bijection_rule": "each formula is a bijection from its frozen coordinate product onto that role's half-open counter interval; no alternate counter derivation is allowed"
+    },
+    "stream_contracts": [
+      {
+        "scope": "UNIT_SHARED",
+        "owners": ["SHARED"],
+        "roles": [
+          {"role": "code_offset", "counter_start": 0, "counter_stop_exclusive": 10, "draw_distribution": "uniform_float64_[0,2pi)", "draw_count": 1},
+          {"role": "teacher_training_initial", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "standard_normal_float64", "draw_count": 10},
+          {"role": "teacher_query_initial", "counter_start": 0, "counter_stop_exclusive": 50, "draw_distribution": "standard_normal_float64", "draw_count": 10},
+          {"role": "query_student_initial", "counter_start": 0, "counter_stop_exclusive": 50, "draw_distribution": "uniform_float64_[0,2pi)", "draw_count": 32},
+          {"role": "query_student_langevin", "counter_start": 0, "counter_stop_exclusive": 50, "draw_distribution": "standard_normal_float64", "draw_count": 25600}
+        ]
+      },
+      {
+        "scope": "COVARIANCE_PAIR",
+        "owners": ["PAIR_H_NORMAL_SIMULTANEOUS"],
+        "roles": [
+          {"role": "training_initial", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "uniform_float64_[0,2pi)", "draw_count": 32},
+          {"role": "hebb_langevin", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "standard_normal_float64", "draw_count": 19200}
+        ]
+      },
+      {
+        "scope": "COVARIANCE_PAIR",
+        "owners": ["PAIR_E_NORMAL_SIMULTANEOUS"],
+        "roles": [
+          {"role": "training_initial", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "uniform_float64_[0,2pi)", "draw_count": 32},
+          {"role": "ep_free_langevin", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "standard_normal_float64", "draw_count": 27392},
+          {"role": "ep_signed_langevin", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "standard_normal_float64_reused_identically_for_minus_and_plus", "draw_count": 27392}
+        ]
+      },
+      {
+        "scope": "ARM",
+        "owners": ["V4_H_REV", "V4_H_TRAIN_ONLY", "V4_H_LIVE_LIVE", "V4_H_TIME_SHUFFLE"],
+        "roles": [
+          {"role": "training_initial", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "uniform_float64_[0,2pi)", "draw_count": 32},
+          {"role": "hebb_langevin", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "standard_normal_float64", "draw_count": 19200}
+        ]
+      },
+      {
+        "scope": "ARM",
+        "owners": ["V4_E_REV", "V4_E_TRAIN_ONLY", "V4_E_LIVE_LIVE", "V4_E_TIME_SHUFFLE"],
+        "roles": [
+          {"role": "training_initial", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "uniform_float64_[0,2pi)", "draw_count": 32},
+          {"role": "ep_free_langevin", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "standard_normal_float64", "draw_count": 27392},
+          {"role": "ep_signed_langevin", "counter_start": 0, "counter_stop_exclusive": 40, "draw_distribution": "standard_normal_float64_reused_identically_for_minus_and_plus", "draw_count": 27392}
+        ]
+      },
+      {
+        "scope": "COMPARISON",
+        "owners_from_path": ["statistics", "bootstrap_comparison_ids"],
+        "roles": [
+          {"role": "unit_bootstrap", "counter_start": 0, "counter_stop_exclusive": 1, "draw_distribution": "integer_[0,24)_row_major", "draw_count": 2400000}
+        ]
+      }
+    ],
+    "manifest": {
+      "path": "docs/TWO_SLOT_DELAY_COVARIANCE_V4_SEED_MANIFEST_DRAFT_2026-08-20.jsonl",
+      "line_encoding": "one sorted compact JSON object per line with sort_keys=true,separators=(',',':'), UTF-8, final newline",
+      "sort_key": ["unit_sort", "scope", "owner", "role", "counter"],
+      "row_count": 28824,
+      "sha256": "b824ff567100f4bb357c3b88c3c184fb7f62eca4d950bd9b0c10107b52ab7af3"
+    },
+    "selection_rule": "The manifest may be derived and checked without model execution. No seed may be simulated, scored, previewed, rejected, or replaced before the one-shot Candidate."
+  },
+  "evaluation": {
+    "queries_per_unit_arm": 50,
+    "query_starts": "Exactly ten queries from each of the five labels, ordered by counter 0..49 and transformed only by the named intervention.",
+    "held_out": "All query initial phases, Langevin increments, and teacher query traces are disjoint from training streams.",
+    "unit_of_inference": "unit_id; fifty queries are repeated observations and may not be pooled as 1200 independent trials",
+    "tie_or_unlabeled": "incorrect and retained",
+    "score_maps": ["forward_map", "reverse_map"],
+    "generalization_ceiling": "New starts and stochastic realizations on a five-state cycle; every logical edge was trained. This is not unseen-edge, arbitrary-map, causal-delay, or autonomous sequence discovery."
+  },
+  "comparison_ids": [
+    "PRIMARY_H_VS_CHANCE",
+    "PRIMARY_E_VS_CHANCE",
+    "REVERSE_H_VS_CHANCE",
+    "REVERSE_E_VS_CHANCE",
+    "COV_H_NORMAL_SIMULTANEOUS",
+    "COV_E_NORMAL_SIMULTANEOUS",
+    "TRAIN_ONLY_H_FORWARD_DROP",
+    "TRAIN_ONLY_E_FORWARD_DROP",
+    "READ_ONLY_H_FORWARD_DROP",
+    "READ_ONLY_E_FORWARD_DROP",
+    "TRAIN_ONLY_H_ADJOINT_IF_WITNESSED",
+    "TRAIN_ONLY_E_ADJOINT_IF_WITNESSED",
+    "READ_ONLY_H_ADJOINT_IF_WITNESSED",
+    "READ_ONLY_E_ADJOINT_IF_WITNESSED",
+    "TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED",
+    "TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED",
+    "READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED",
+    "READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED",
+    "H_FWD_VS_LIVE_LIVE",
+    "E_FWD_VS_LIVE_LIVE",
+    "H_FWD_VS_TIME_SHUFFLE",
+    "E_FWD_VS_TIME_SHUFFLE",
+    "H_FWD_VS_CUE_PERM",
+    "E_FWD_VS_CUE_PERM",
+    "H_FWD_VS_NO_WRITE",
+    "E_FWD_VS_NO_WRITE"
+  ],
+  "statistics": {
+    "unit_count": 24,
+    "unit_of_inference": "unit_id",
+    "complete_case_rule": "Every comparison requires all 24 preregistered paired units. A missing, nonfinite, invalid, or selectively omitted endpoint is INVALID-EXECUTION, never a reduced analysis set.",
+    "difference_rule": "For directional comparisons D_u=left_endpoint_u-right_endpoint_u in the declared endpoint order.",
+    "sign_test": {
+      "id": "EXACT_ONE_SIDED_SIGN_24_V1",
+      "success": "D_u>0",
+      "tie_zero_negative": "D_u<=0 is a failure, including exact zero and ties",
+      "p_value": "If S=#units with D_u>0, raw_p=sum_{k=S}^{24} binom(24,k)*2^-24.",
+      "alternative": "P(D_u>0)>1/2",
+      "missing": "INVALID-EXECUTION"
+    },
+    "bootstrap": {
+      "id": "PAIRED_UNIT_BOOTSTRAP_100000_V1",
+      "resamples": 100000,
+      "sample_size": 24,
+      "statistic": "mean(D_u)",
+      "quantiles": [0.025, 0.975],
+      "numpy_method": "linear",
+      "pass": "lower_0.025_bound>0",
+      "stream_row": "ALL/COMPARISON/{comparison_id}/unit_bootstrap/0"
+    },
+    "holm": {
+      "id": "HOLM_WITHIN_FROZEN_FAMILY_V1",
+      "family_alpha": 0.05,
+      "ordering": "Sort ascending by (raw_p,comparison_id UTF-8 byte order).",
+      "rank_rule": "For a family of m members and ranks i=1..m, require raw_p_i<=0.05/(m-i+1); stop at the first failure.",
+      "family_pass": "Every member is rejected by the sequential rule and every member's bootstrap lower bound is >0.",
+      "cross_family_rule": "No comparison moves between families and no family is pooled post hoc."
+    },
+    "family_contracts": [
+      {
+        "id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE",
+        "alpha": 0.05,
+        "method": "EXACT_ONE_SIDED_SIGN_24_V1_PLUS_PAIRED_UNIT_BOOTSTRAP_100000_V1",
+        "members": ["PRIMARY_H_VS_CHANCE", "PRIMARY_E_VS_CHANCE", "REVERSE_H_VS_CHANCE", "REVERSE_E_VS_CHANCE"],
+        "conditional_gate": null
+      },
+      {
+        "id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE",
+        "alpha": 0.05,
+        "method": "EXACT_ONE_SIDED_SIGN_24_V1_PLUS_PAIRED_UNIT_BOOTSTRAP_100000_V1",
+        "members": ["TRAIN_ONLY_H_FORWARD_DROP", "TRAIN_ONLY_E_FORWARD_DROP", "READ_ONLY_H_FORWARD_DROP", "READ_ONLY_E_FORWARD_DROP"],
+        "conditional_gate": null
+      },
+      {
+        "id": "FAMILY_OPTIONAL_ADJOINT",
+        "alpha": 0.05,
+        "method": "EXACT_ONE_SIDED_SIGN_24_V1_PLUS_PAIRED_UNIT_BOOTSTRAP_100000_V1",
+        "members": ["TRAIN_ONLY_H_ADJOINT_IF_WITNESSED", "TRAIN_ONLY_E_ADJOINT_IF_WITNESSED", "READ_ONLY_H_ADJOINT_IF_WITNESSED", "READ_ONLY_E_ADJOINT_IF_WITNESSED", "TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED", "READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED"],
+        "conditional_gate": "ALL_ADJOINT_WITNESSES"
+      },
+      {
+        "id": "FAMILY_OTHER_DESTRUCTIVE",
+        "alpha": 0.05,
+        "method": "EXACT_ONE_SIDED_SIGN_24_V1_PLUS_PAIRED_UNIT_BOOTSTRAP_100000_V1",
+        "members": ["H_FWD_VS_LIVE_LIVE", "E_FWD_VS_LIVE_LIVE", "H_FWD_VS_TIME_SHUFFLE", "E_FWD_VS_TIME_SHUFFLE", "H_FWD_VS_CUE_PERM", "E_FWD_VS_CUE_PERM", "H_FWD_VS_NO_WRITE", "E_FWD_VS_NO_WRITE"],
+        "conditional_gate": null
+      },
+      {
+        "id": "FAMILY_COVARIANCE_EXACT",
+        "alpha": null,
+        "method": "BYTE_EXACT_CANONICAL_EQUALITY",
+        "members": ["COV_H_NORMAL_SIMULTANEOUS", "COV_E_NORMAL_SIMULTANEOUS"],
+        "conditional_gate": null
+      }
+    ],
+    "comparison_contracts": [
+      {"id": "PRIMARY_H_VS_CHANCE", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/PRIMARY_H_VS_CHANCE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "PRIMARY_E_VS_CHANCE", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/PRIMARY_E_VS_CHANCE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "REVERSE_H_VS_CHANCE", "left_endpoint": "unit_reverse_fidelity(V4_H_REV)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/REVERSE_H_VS_CHANCE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "REVERSE_E_VS_CHANCE", "left_endpoint": "unit_reverse_fidelity(V4_E_REV)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_PRIMARY_AND_REVERSE_CHANCE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/REVERSE_E_VS_CHANCE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "COV_H_NORMAL_SIMULTANEOUS", "left_endpoint": "canonical_complete_trace(V4_H_FWD)", "right_endpoint": "canonical_unpermute_complete_trace(V4_H_SIMULTANEOUS)", "direction": "BYTE_EXACT_EQUALITY", "family_id": "FAMILY_COVARIANCE_EXACT", "p_value_rule": "NONE", "tie_zero_rule": "ANY_BYTE_MISMATCH_FAILURE", "bootstrap_stream": null, "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "COV_E_NORMAL_SIMULTANEOUS", "left_endpoint": "canonical_complete_trace(V4_E_FWD)", "right_endpoint": "canonical_unpermute_complete_trace(V4_E_SIMULTANEOUS)", "direction": "BYTE_EXACT_EQUALITY", "family_id": "FAMILY_COVARIANCE_EXACT", "p_value_rule": "NONE", "tie_zero_rule": "ANY_BYTE_MISMATCH_FAILURE", "bootstrap_stream": null, "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "TRAIN_ONLY_H_FORWARD_DROP", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_TRAIN_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_H_FORWARD_DROP/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "TRAIN_ONLY_E_FORWARD_DROP", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_TRAIN_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_E_FORWARD_DROP/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "READ_ONLY_H_FORWARD_DROP", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_READ_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_H_FORWARD_DROP/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "READ_ONLY_E_FORWARD_DROP", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_READ_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_E_FORWARD_DROP/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "TRAIN_ONLY_H_ADJOINT_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_H_TRAIN_ONLY)", "right_endpoint": "unit_forward_fidelity(V4_H_TRAIN_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_H_ADJOINT_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "TRAIN_ONLY_E_ADJOINT_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_E_TRAIN_ONLY)", "right_endpoint": "unit_forward_fidelity(V4_E_TRAIN_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_E_ADJOINT_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "READ_ONLY_H_ADJOINT_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_H_READ_ONLY)", "right_endpoint": "unit_forward_fidelity(V4_H_READ_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_H_ADJOINT_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "READ_ONLY_E_ADJOINT_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_E_READ_ONLY)", "right_endpoint": "unit_forward_fidelity(V4_E_READ_ONLY)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_E_ADJOINT_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_H_TRAIN_ONLY)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_E_TRAIN_ONLY)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_H_READ_ONLY)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED", "left_endpoint": "unit_reverse_fidelity(V4_E_READ_ONLY)", "right_endpoint": "constant(0.2)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OPTIONAL_ADJOINT", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED/unit_bootstrap/0", "conditional_gate": "ALL_ADJOINT_WITNESSES", "required_for_tokens": ["SUPPORTED-ADJOINT-TOY"]},
+      {"id": "H_FWD_VS_LIVE_LIVE", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_LIVE_LIVE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/H_FWD_VS_LIVE_LIVE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "E_FWD_VS_LIVE_LIVE", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_LIVE_LIVE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/E_FWD_VS_LIVE_LIVE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "H_FWD_VS_TIME_SHUFFLE", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_TIME_SHUFFLE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/H_FWD_VS_TIME_SHUFFLE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "E_FWD_VS_TIME_SHUFFLE", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_TIME_SHUFFLE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/E_FWD_VS_TIME_SHUFFLE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "H_FWD_VS_CUE_PERM", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_H_CUE_PERM)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/H_FWD_VS_CUE_PERM/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "E_FWD_VS_CUE_PERM", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_E_CUE_PERM)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/E_FWD_VS_CUE_PERM/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "H_FWD_VS_NO_WRITE", "left_endpoint": "unit_forward_fidelity(V4_H_FWD)", "right_endpoint": "unit_forward_fidelity(V4_NO_WRITE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/H_FWD_VS_NO_WRITE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]},
+      {"id": "E_FWD_VS_NO_WRITE", "left_endpoint": "unit_forward_fidelity(V4_E_FWD)", "right_endpoint": "unit_forward_fidelity(V4_NO_WRITE)", "direction": "LEFT_GT_RIGHT", "family_id": "FAMILY_OTHER_DESTRUCTIVE", "p_value_rule": "EXACT_ONE_SIDED_SIGN_24_V1", "tie_zero_rule": "D_LE_ZERO_FAILURE", "bootstrap_stream": "ALL/COMPARISON/E_FWD_VS_NO_WRITE/unit_bootstrap/0", "conditional_gate": null, "required_for_tokens": ["SUPPORTED-ADJOINT-TOY", "SUPPORTED-TOY"]}
+    ],
+    "bootstrap_comparison_ids": [
+      "PRIMARY_H_VS_CHANCE", "PRIMARY_E_VS_CHANCE", "REVERSE_H_VS_CHANCE", "REVERSE_E_VS_CHANCE",
+      "TRAIN_ONLY_H_FORWARD_DROP", "TRAIN_ONLY_E_FORWARD_DROP", "READ_ONLY_H_FORWARD_DROP", "READ_ONLY_E_FORWARD_DROP",
+      "TRAIN_ONLY_H_ADJOINT_IF_WITNESSED", "TRAIN_ONLY_E_ADJOINT_IF_WITNESSED", "READ_ONLY_H_ADJOINT_IF_WITNESSED", "READ_ONLY_E_ADJOINT_IF_WITNESSED",
+      "TRAIN_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "TRAIN_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED", "READ_ONLY_H_ADJOINT_CHANCE_IF_WITNESSED", "READ_ONLY_E_ADJOINT_CHANCE_IF_WITNESSED",
+      "H_FWD_VS_LIVE_LIVE", "E_FWD_VS_LIVE_LIVE", "H_FWD_VS_TIME_SHUFFLE", "E_FWD_VS_TIME_SHUFFLE",
+      "H_FWD_VS_CUE_PERM", "E_FWD_VS_CUE_PERM", "H_FWD_VS_NO_WRITE", "E_FWD_VS_NO_WRITE"
+    ],
+    "terminal_dependencies": {
+      "BASE_SUPPORT_FAMILIES": ["FAMILY_PRIMARY_AND_REVERSE_CHANCE", "FAMILY_ONE_SIDED_FORWARD_DAMAGE", "FAMILY_OTHER_DESTRUCTIVE", "FAMILY_COVARIANCE_EXACT"],
+      "ADJOINT_SUPPORT_FAMILIES": ["FAMILY_OPTIONAL_ADJOINT"],
+      "ADJOINT_SUPPORT_GATES": ["ALL_ADJOINT_WITNESSES"]
+    }
+  },
+  "gates": {
+    "gate_id_contract": {
+      "ENVIRONMENT_VALID": "Exact interpreter, dependency, lock/container, thread, implementation, and validator identities match the governed successor.",
+      "SEED_MANIFEST_VALID": "Seed manifest bytes, digest, row set, u63 values, uniqueness, exclusions, draw counts, and RNG replay all pass.",
+      "EXECUTION_COMPLETE": "Every required unit, arm, endpoint, stage, telemetry field, and immutable raw artifact is present and finite.",
+      "WRITE_LEDGER_VALID": "Every trained arm has its exact 40-event ledger and copied/zero arms have exact zero-write lineage.",
+      "RECIPROCITY_VALID": "Every initial and post-write matrix passes exact reciprocal, diagonal, finite, and canonical-block checks.",
+      "VALIDATOR_SENTINELS_REJECTED": "Both frozen hostile mutants are rejected under their exact expected invalid labels before scoring.",
+      "BASE_SUPPORT_FAMILIES": "Every family named by statistics.terminal_dependencies.BASE_SUPPORT_FAMILIES passes.",
+      "ALL_ADJOINT_WITNESSES": "Every required learned block passes the frozen per-unit adjoint witness before query scoring.",
+      "ADJOINT_SUPPORT_FAMILIES": "Every family named by statistics.terminal_dependencies.ADJOINT_SUPPORT_FAMILIES passes under ALL_ADJOINT_WITNESSES."
+    },
+    "chance_reference": "Exact five-label assignment chance is 1/5; no scored V3 fidelity supplies a threshold.",
+    "validity_first": "All 24 unit records, manifest rows, draw counts, environment, write ledgers, canonical hashes, exact reciprocity checks, teacher validations, and sentinels pass before scientific scoring.",
+    "primary": "For each H/E forward arm, the unit-bootstrap 95% lower bound on mean forward fidelity exceeds 0.2 and the exact one-sided unit sign test of fidelity>0.2 survives its frozen Holm family.",
+    "reverse_positive": "Each separately trained reverse arm passes the same chance gate against reverse_map. This demonstrates learnability of a supplied reverse teacher, not that a learned forward block's adjoint is reverse.",
+    "simultaneous_covariance": "For each explicit COV_* comparison, after canonical unpermutation every query decoded label, tie flag, commanded teacher label, write logical record, RNG row reference, stage telemetry hash, delta hash, and K hash is byte-identical to the paired normal arm. Any mismatch makes the covariance gate fail; no non-significance substitute is allowed.",
+    "one_sided_destructive": "For each train-only and read-only arm, paired unit normal-minus-control forward fidelity has a 95% bootstrap lower bound above zero and a Holm-corrected exact one-sided sign test. No reverse-map behavior is required for SUPPORTED-TOY.",
+    "conditional_adjoint": "Only when every source artifact passes the frozen per-unit adjoint witness may the eight conditional adjoint comparisons be tested: four reverse-minus-forward and four reverse-minus-chance endpoints. These gates are required only for SUPPORTED-ADJOINT-TOY.",
+    "other_destructive": "For live-live, time-shuffle, cue-permutation, and no-write, paired unit normal-minus-control forward fidelity has a 95% bootstrap lower bound above zero and a Holm-corrected exact one-sided sign test.",
+    "bootstrap": "For each directional comparison in statistics.bootstrap_comparison_ids, consume its exact manifest unit_bootstrap row as 100000 row-major resamples of 24 unit indices and use NumPy quantile(method='linear') at 0.025 and 0.975. Exact covariance comparisons consume no bootstrap stream.",
+    "sentinels": "The incomplete-write mutant must be rejected as INVALID-WRITE-SENTINEL and the one-ulp asymmetric-entry mutant as INVALID-RECIPROCITY. Failure to reject either is INVALID-VALIDATOR."
+  },
+  "status_priority": [
+    "INVALID-ENVIRONMENT",
+    "INVALID-SEED",
+    "INVALID-EXECUTION",
+    "INVALID-WRITE",
+    "INVALID-RECIPROCITY",
+    "INVALID-VALIDATOR",
+    "SUPPORTED-ADJOINT-TOY",
+    "SUPPORTED-TOY",
+    "NEGATIVE"
+  ],
+  "status_logic": {
+    "selection_rule": "Evaluate status_priority from left to right and emit exactly the first token whose predicate is true. Emit no second token.",
+    "all_validity": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND EXECUTION_COMPLETE AND WRITE_LEDGER_VALID AND RECIPROCITY_VALID AND VALIDATOR_SENTINELS_REJECTED",
+    "base_support": "all_validity AND BASE_SUPPORT_FAMILIES",
+    "adjoint_support": "base_support AND ALL_ADJOINT_WITNESSES AND ADJOINT_SUPPORT_FAMILIES",
+    "predicates": {
+      "INVALID-ENVIRONMENT": "NOT ENVIRONMENT_VALID",
+      "INVALID-SEED": "ENVIRONMENT_VALID AND NOT SEED_MANIFEST_VALID",
+      "INVALID-EXECUTION": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND NOT EXECUTION_COMPLETE",
+      "INVALID-WRITE": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND EXECUTION_COMPLETE AND NOT WRITE_LEDGER_VALID",
+      "INVALID-RECIPROCITY": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND EXECUTION_COMPLETE AND WRITE_LEDGER_VALID AND NOT RECIPROCITY_VALID",
+      "INVALID-VALIDATOR": "ENVIRONMENT_VALID AND SEED_MANIFEST_VALID AND EXECUTION_COMPLETE AND WRITE_LEDGER_VALID AND RECIPROCITY_VALID AND NOT VALIDATOR_SENTINELS_REJECTED",
+      "SUPPORTED-ADJOINT-TOY": "adjoint_support",
+      "SUPPORTED-TOY": "base_support AND NOT adjoint_support",
+      "NEGATIVE": "all_validity AND NOT BASE_SUPPORT_FAMILIES"
+    },
+    "exhaustiveness": "Under total Boolean gate receipts, exactly one predicate is true: the first failed validity predicate, else adjoint support, else base-only support, else negative.",
+    "adjoint_failure_semantics": "If base_support is true but either ALL_ADJOINT_WITNESSES or ADJOINT_SUPPORT_FAMILIES is false, SUPPORTED-TOY is the unique terminal token and carries no learned-adjoint claim."
+  },
+  "claim_ceiling": {
+    "maximum": "A reciprocal two-slot toy learns a supplied one-step association on a five-state teacher lattice, order is carried by frozen previous/live ports, simultaneous slot exchange is covariant under paired randomness, and named one-sided/control interventions reduce forward fidelity. A stronger adjoint statement is allowed only under the frozen learned-block witness.",
+    "forbidden": [
+      "unseen-edge generalization",
+      "autonomous sequence discovery",
+      "causal delay acquisition",
+      "categorical learned-adjoint equals reverse-cycle claim without witness",
+      "EP-to-ridge or physical-device refinement",
+      "nonzero protected innovation",
+      "protected-subspace rank growth",
+      "semantic task learning beyond the five-label score",
+      "asymmetric learned current",
+      "N2 revival",
+      "hardware validation",
+      "Nursery event",
+      "Living Mind, capability, or rung credit"
+    ]
+  },
+  "contract_seals": {
+    "canonicalization": "SHA256(UTF8(json.dumps(value,sort_keys=true,separators=(',',':'),ensure_ascii=false)))",
+    "paths": {
+      "/authority": "dde19a9d95dd27c21c342a4f6146f0db03e31e48796d5efe4cdb46c5fae1601c",
+      "/lineage": "826edf189fb6d940a0684e39c55eba5499193f96fda9ad3c44a658a4183724f3",
+      "/provenance": "dd18d947945ad0d6490aacd788448bf7e8c67129955f2fc0b9a8a979c275fb38",
+      "/theorem_binding": "d02cbc0da95715a121614ac4072f5218d1012f1d24b29bcce061c2f82de1bfc6",
+      "/environment_contract": "1437b430d992706018ce90a30f4113a6a1eb1c73bfff82b4b2439877ea07a125",
+      "/state_space": "a6e3d9df3efd2ed0179d84333f09e965c3effab6f624d16cc607e762d2624391",
+      "/frozen_interventions": "96aee8a9d82f3bf88494fa2b2018b9554fa874170295190f609487b8e94dcb15",
+      "/operational_dynamics": "f1b116d66f3f6e36bbd59ca610401e51f583f7ddf2f06f1441eb3f9238b677ac",
+      "/learning": "b3c75da73355fbd70e32c46a939f4ba327d943fdd3291ffaab72e266b8aa1c5d",
+      "/learning/eight_debt_telemetry": "9355eaf100e8ba5986119cb8423b83ecef3f1fb9fabb24cde767e34ebeec39bc",
+      "/ports_and_covariance": "9c7b346c472c318865631a0fe51a728149f6ea0a87e732823709756f435cb047",
+      "/adjoint_witness": "9d3fdf09df631e79cc1e7339d35a12d84d4a69385e37fdf728002ed711fe6d42",
+      "/arms": "792209eafb3ed23a2fd0c4f4a2a80248d04a103606a19b0818ea5493aee9eaae",
+      "/write_ledger": "e966a29cf0549d2474867ab128213f53bfd0ba961665df5d541cda3e11fe51a9",
+      "/canonical_hashing": "1c6895034c81228497e6fdfa340a0452175ba8062cc178efa19c484d9c8fdc4a",
+      "/seed_contract": "bc16b4e405b88fb693bca5d2fb566bb8ff609b10e6e79aea014c713d69334bbb",
+      "/evaluation": "1ccc65203408287e06f592d75c093904535b5ccbd460dbb1a017ec99318e73d1",
+      "/comparison_ids": "3e3980b43d834ec0b467f7b940e15190d225d115fcac98519965bd268a189043",
+      "/statistics": "691f7cb3790ccd04c6c69b4d259d170ff23e8ab21d803817101d5f2b19eb42d3",
+      "/gates": "8be80b962e76181a13fa55ae4594dac2412c8c7bae90190313a0f03102ba900c",
+      "/status_priority": "4a07977caf380252e4628a19927ff2064feff62adf55c2d8d4a80dc76d45638e",
+      "/status_logic": "e6fa58a3785499ff59d0417bbaa08ddbf6c2404a337be56a43a8e01740e4e938",
+      "/claim_ceiling": "4673c03d1c7b8dd20e92e22ff1d377682d1c6f56593b53930680ead029fec4c6"
+    }
+  }
+}

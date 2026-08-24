@@ -39,8 +39,13 @@ class ResearchExecutorTests(unittest.TestCase):
 import json, os, pathlib, sys
 command = sys.argv[1]
 if command == 'session-start':
-    if not any(arg.startswith('program/living_mind/work_objects/lmw2-') and arg.endswith('/candidate') for arg in sys.argv):
+    role = sys.argv[sys.argv.index('--role') + 1]
+    candidate_path = any(arg.startswith('program/living_mind/work_objects/lmw2-') and arg.endswith('/candidate') for arg in sys.argv)
+    if role == 'builder' and not candidate_path:
         print('missing Candidate publication lease', file=sys.stderr)
+        raise SystemExit(2)
+    if role == 'executor' and candidate_path:
+        print('scientific executor may not lease Candidate publication', file=sys.stderr)
         raise SystemExit(2)
     print('test-session')
     print('coord_home=/tmp/fake')
@@ -89,7 +94,15 @@ else:
             }],
         }
 
-    def execute(self, spec: dict, timeout: float = 5, max_output: int = 4096):
+    def execute(
+        self,
+        spec: dict,
+        timeout: float = 5,
+        max_output: int = 4096,
+        *,
+        seal_candidate: bool = True,
+        allow_new_attempt: bool = False,
+    ):
         with mock.patch.dict(os.environ, {"FOUNDATIONCTL": str(self.fake_ctl)}):
             return executor.execute_once(
                 repo_root=self.repo,
@@ -105,7 +118,8 @@ else:
                 timeout_seconds=timeout,
                 max_output_bytes=max_output,
                 min_free_bytes=0,
-                allow_new_attempt=False,
+                allow_new_attempt=allow_new_attempt,
+                seal_candidate_after_run=seal_candidate,
             )
 
     def test_pass_and_failure_create_truthful_receipts_and_close_custody(self) -> None:
@@ -274,6 +288,79 @@ else:
             "status": "deferred",
             "reason": "actual_environment_does_not_match_registered_environment",
         })
+
+    def test_scientific_run_has_immutable_executor_custody_and_no_candidate(self) -> None:
+        spec = self.spec(
+            "lmw2-" + "a" * 32,
+            "SCIENCE",
+            [sys.executable, "-c", "print('sealed science transport only')"],
+        )
+        spec["gate"] = "scientific"
+        with self.assertRaisesRegex(executor.ExecutionError, "--no-seal-candidate"):
+            self.execute(spec)
+        with self.assertRaisesRegex(executor.ExecutionError, "retry override"):
+            self.execute(spec, seal_candidate=False, allow_new_attempt=True)
+        with self.assertRaisesRegex(executor.ExecutionError, "stream limit"):
+            self.execute(
+                spec,
+                seal_candidate=False,
+                max_output=executor.SCIENTIFIC_MAX_STREAM_BYTES + 1,
+            )
+        mismatch = json.loads(json.dumps(spec))
+        mismatch["exact_commands"][0]["environment_sha256"] = "e" * 64
+        with self.assertRaisesRegex(executor.ExecutionError, "environment contract mismatch"):
+            self.execute(mismatch, seal_candidate=False)
+        self.assertFalse(
+            (
+                self.coord
+                / "research-runtime-v1"
+                / "runs"
+                / spec["work_id"]
+            ).exists()
+        )
+        code, receipt = self.execute(spec, seal_candidate=False)
+        self.assertEqual(code, 0)
+        self.assertEqual(receipt["receipt_kind"], "operational_execution_v2")
+        self.assertEqual(receipt["executor"]["role"], "executor")
+        self.assertEqual(receipt["candidate_seal"], {"status": "not_attempted"})
+        self.assertEqual(set(receipt["resources"]), {"wall_seconds", "cpu_seconds", "peak_rss_bytes"})
+        run_dir = Path(receipt["stdout"]["path"]).parent
+        for name in ("stdout.txt", "stderr.txt", "receipt.json"):
+            self.assertEqual((run_dir / name).stat().st_mode & 0o222, 0)
+
+    def test_partial_or_malformed_scientific_attempt_blocks_replay(self) -> None:
+        spec = self.spec(
+            "lmw2-" + "b" * 32,
+            "SCIENCE_PARTIAL",
+            [sys.executable, "-c", "print('must not launch')"],
+        )
+        spec["gate"] = "scientific"
+        attempt = (
+            self.coord
+            / "research-runtime-v1"
+            / "runs"
+            / spec["work_id"]
+            / "partial-attempt"
+        )
+        attempt.mkdir(parents=True)
+        (attempt / "state.json").write_text(
+            json.dumps(
+                {
+                    "command_id": "SCIENCE_PARTIAL",
+                    "stage": "preparing",
+                    "work_id": spec["work_id"],
+                }
+            )
+        )
+        with self.assertRaisesRegex(executor.ExecutionError, "already has a receipt"):
+            self.execute(spec, seal_candidate=False)
+        self.assertEqual(
+            executor.executed_command_ids(self.coord, spec["work_id"]),
+            ["SCIENCE_PARTIAL"],
+        )
+        (attempt / "receipt.json").write_text('{"truncated":')
+        with self.assertRaisesRegex(executor.ExecutionError, "malformed"):
+            executor.executed_command_ids(self.coord, spec["work_id"])
 
     def test_stop_targets_one_exact_active_process(self) -> None:
         work_id = "lmw2-" + "5" * 32

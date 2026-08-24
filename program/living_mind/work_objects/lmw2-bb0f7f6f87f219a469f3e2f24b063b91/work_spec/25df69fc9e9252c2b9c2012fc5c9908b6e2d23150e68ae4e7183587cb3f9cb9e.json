@@ -1,0 +1,110 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "bb0f7f6f87f219a469f3e2f24b063b91662ff97e93fb0cb7fdb7fa2a5d8729ad",
+    "role": "author",
+    "session_id": "20260819T161647Z-codex-retention-sensitivity-v12-author-1d081daa"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmhyp-0023-normalized-residual-retraction-source-correction-only",
+      "max_rung": 0,
+      "statement": "The previously settled 5720-byte source is replaced at its single path by an exact 5784-byte compatibility correction with SHA-256 ef2ff4d69acee986d0b6286d95b92896e7ec7d1d52f8d81e15916801805c569a; this is corrected source custody only, not theorem PASS, local truncation, exact continuous flow, LayerNorm, trained-model identification, integration, or scientific promotion."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-normalized-retraction-source-correction",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "9df969ddeb31afa0dda324d279447a69b0cbf004551a81d7f79e730a8c12fcfe",
+      "work_id": "lmw2-c15c589eca7b6e96ac3615d392577d48",
+      "work_spec_sha256": "446b7a1d969586708640ed885bfde4602bb6d474d90abf4fadac0cd62f6ee3cd"
+    }
+  ],
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_SOURCE_CORRECTION_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import base64,hashlib,os,pathlib,sys,zlib;p=pathlib.Path('Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean');before=p.read_bytes();assert len(before)==5720 and hashlib.sha256(before).hexdigest()=='1f3b35361ea9660fbe30ccbea92dec3ebaf96e5906424f3f1dbb03a7556c03b0';raw=zlib.decompress(base64.b64decode(''.join(sys.argv[1:]),validate=True));assert len(raw)==5784 and hashlib.sha256(raw).hexdigest()=='ef2ff4d69acee986d0b6286d95b92896e7ec7d1d52f8d81e15916801805c569a';t=p.with_name('.'+p.name+'.lmhyp-0023-correction.tmp');fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);f=os.fdopen(fd,'wb');f.write(raw);f.flush();os.fsync(f.fileno());os.fchmod(f.fileno(),0o644);f.close();os.replace(t,p);d=os.open(p.parent,os.O_RDONLY);os.fsync(d);os.close(d)",
+        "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"
+      ],
+      "command_id": "CORRECT_NORMALIZED_RESIDUAL_RETRACTION_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "25df69fc9e9252c2b9c2012fc5c9908b6e2d23150e68ae4e7183587cb3f9cb9e",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "4879ca21db3a490584ec9e43ad66ca4b6e0d8e25",
+  "prepublication_tree": "deab82d83b8946b5765322eddbb5960ece7ffa4f",
+  "question": {
+    "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18:RSCH-29cef347bf59a73db602:SOURCE_CORRECTION",
+    "question_key": "CONTROL:LMHYP-0023:NORMALIZED_RESIDUAL_RETRACTION:SOURCE_CORRECTION:V1",
+    "statement": "Can the exact failed-compilation source bytes be replaced by the minimal frozen NormedSpace and tangent-proof compatibility correction at the single packet-authorized path, without granting theorem or scientific credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0023.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bb0f7f6f87f219a469f3e2f24b063b91",
+      "experiments/lm_core/research_manifests/lmw2-bb0f7f6f87f219a469f3e2f24b063b91.json",
+      "program/living_mind/work_objects/lmw2-c15c589eca7b6e96ac3615d392577d48/decision/9df969ddeb31afa0dda324d279447a69b0cbf004551a81d7f79e730a8c12fcfe.json",
+      "program/living_mind/work_objects/lmw2-c15c589eca7b6e96ac3615d392577d48/work_spec/446b7a1d969586708640ed885bfde4602bb6d474d90abf4fadac0cd62f6ee3cd.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bb0f7f6f87f219a469f3e2f24b063b91"
+    ]
+  },
+  "work_id": "lmw2-bb0f7f6f87f219a469f3e2f24b063b91"
+}

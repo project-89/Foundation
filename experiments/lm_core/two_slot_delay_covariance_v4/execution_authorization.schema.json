@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "engineering_authority_only",
+    "execution_authorized",
+    "scientific_seed_use_authorized",
+    "credit",
+    "one_shot",
+    "envelope_id",
+    "required_claim_id",
+    "required_source_authorities",
+    "failed_predecessor",
+    "launch_nonce_sha256",
+    "bindings",
+    "exact_runtime",
+    "environment",
+    "launch_policy",
+    "claim_ceiling",
+    "envelope_sha256"
+  ],
+  "properties": {
+    "schema": {"const": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2"},
+    "engineering_authority_only": {"const": true},
+    "execution_authorized": {"const": false},
+    "scientific_seed_use_authorized": {"const": false},
+    "credit": {"const": false},
+    "one_shot": {"const": true},
+    "envelope_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "required_claim_id": {"const": "two-slot-delay-covariance-v4-engineering-authority-envelope-v2"},
+    "required_source_authorities": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["work_id", "work_spec_sha256", "decision_sha256"],
+        "properties": {
+          "work_id": {"type": "string", "pattern": "^lmw2-[0-9a-f]{32}$"},
+          "work_spec_sha256": {"$ref": "#/$defs/sha256"},
+          "decision_sha256": {"$ref": "#/$defs/sha256"}
+        }
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": {
+              "work_id": "lmw2-932e54ed8357e50f44547afe454726fc",
+              "work_spec_sha256": "db853daf71f0d08572f412a1eb65c10663a55f1f9817216a43ff6947ef4fd9ac",
+              "decision_sha256": "a78f7deac0a989c1ade45da5b63dc61f810d0933633f31499fd4db7f78cbf592"
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "const": {
+              "work_id": "lmw2-c53d99e0e8e3e94ed47cc920ea3461c1",
+              "work_spec_sha256": "c5842e1bdd642cae1fa32d97a4897d623d0bcfcc5d5cbfa9edf4fb7ff77eec4e",
+              "decision_sha256": "0d5c924097595946d741a070aad26fce3bc297094178a4be7dfbda5a57ed94de"
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    },
+    "failed_predecessor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_id",
+        "work_spec_sha256",
+        "candidate_sha256",
+        "candidate_file_sha256",
+        "focused_receipt_sha256",
+        "closed_tip",
+        "credit",
+        "failure"
+      ],
+      "properties": {
+        "work_id": {"const": "lmw2-925beb8c8ed53b91396edfc4f05f4b8a"},
+        "work_spec_sha256": {"const": "2cf33718e8b89827ec2467c2d5329ad9ef609541b41ad2bfd147e7a49eb580ca"},
+        "candidate_sha256": {"const": "e436057d94aa1243d28db4035bbb775830d4d5c83923263c0e905c0b40f9e16a"},
+        "candidate_file_sha256": {"const": "9ad715e14144efb8c2aef03a80c3c0407a9747b59947c2abef7a376c4b7ae854"},
+        "focused_receipt_sha256": {"const": "b5316b8e11c9a5ee2b1c7b541fbaee31bfa0b5dbb45be6438be36e5b97a68549"},
+        "closed_tip": {"const": "2f6247e4b5ccadc3d298b1bbc3692d69360bfab3"},
+        "credit": {"const": false},
+        "failure": {"const": "ambient Python 3.14 lacked NumPy; eight of fourteen synthetic tests failed"}
+      }
+    },
+    "launch_nonce_sha256": {"$ref": "#/$defs/sha256"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "freeze_path",
+        "freeze_sha256",
+        "prereg_path",
+        "prereg_sha256",
+        "seed_manifest_path",
+        "seed_manifest_sha256",
+        "seed_manifest_rows",
+        "seed_namespace",
+        "unit_ids",
+        "implementation_sha256_by_path",
+        "lock_path",
+        "lock_sha256",
+        "raw_phase_tolerance",
+        "max_output_bytes"
+      ],
+      "properties": {
+        "freeze_path": {"type": "string", "minLength": 1},
+        "freeze_sha256": {"$ref": "#/$defs/sha256"},
+        "prereg_path": {"type": "string", "minLength": 1},
+        "prereg_sha256": {"$ref": "#/$defs/sha256"},
+        "seed_manifest_path": {"type": "string", "minLength": 1},
+        "seed_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "seed_manifest_rows": {"const": 28824},
+        "seed_namespace": {"const": "two-slot-delay-covariance-v4-20260820-frozen-v2"},
+        "unit_ids": {
+          "type": "array",
+          "minItems": 24,
+          "maxItems": 24,
+          "uniqueItems": true,
+          "items": {"type": "integer", "minimum": 1000, "maximum": 1023}
+        },
+        "implementation_sha256_by_path": {
+          "type": "object",
+          "minProperties": 9,
+          "maxProperties": 9,
+          "additionalProperties": {"$ref": "#/$defs/sha256"}
+        },
+        "lock_path": {"type": "string", "minLength": 1},
+        "lock_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_phase_tolerance": {"const": 1e-12},
+        "max_output_bytes": {"const": 16000000000}
+      }
+    },
+    "exact_runtime": {
+      "const": {
+        "wrapper_path": "experiments/lm_core/run_exact_python.sh",
+        "wrapper_sha256": "1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6",
+        "wrapper_bytes": 1433,
+        "python_sha256": "7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2"
+      }
+    },
+    "environment": {
+      "const": {
+        "python_implementation": "CPython",
+        "python_version": "3.12.11",
+        "numpy_version": "2.2.6",
+        "float_model": "IEEE-754 binary64",
+        "rng": "numpy.random.Generator(PCG64)",
+        "thread_count": 1,
+        "blas_threads": 1
+      }
+    },
+    "launch_policy": {
+      "const": {
+        "scientific_claim_id": "two-slot-delay-covariance-v4-scientific-execution-v2",
+        "scientific_gate": "scientific",
+        "resource_class": "experiment_heavy",
+        "required_review_kinds": ["contract", "prereg", "software", "result"],
+        "require_immutable_run_receipt": true,
+        "require_separate_executor": true,
+        "max_lease_seconds": 172800,
+        "lease_nonce_hex_bytes": 32,
+        "output_root": "experiments/lm_core/results/two_slot_delay_covariance_v4",
+        "lease_claim_root": "experiments/lm_core/execution_leases/two_slot_delay_covariance_v4",
+        "max_output_bytes": 16000000000
+      }
+    },
+    "claim_ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engineering_maximum", "scientific_maximum", "forbidden"],
+      "properties": {
+        "engineering_maximum": {
+          "const": "A credit-false static engineering envelope for at most one later governed V4 scientific WorkSpec; this envelope alone authorizes no execution or scientific seed use."
+        },
+        "scientific_maximum": {
+          "const": "One governed execution of the frozen finite five-label reciprocal two-slot toy."
+        },
+        "forbidden": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "envelope_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

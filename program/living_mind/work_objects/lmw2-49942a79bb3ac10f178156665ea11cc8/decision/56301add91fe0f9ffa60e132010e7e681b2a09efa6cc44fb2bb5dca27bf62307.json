@@ -1,0 +1,129 @@
+{
+  "causal_inputs": [
+    "11accede0623f5c9dfc7324c15b035b5b21fc60197e6985fdadc917f008854bc",
+    "1d4394100b50b74ecfe64811add96f73522f177e79bb71c1b7e0c9b236c83de6",
+    "eff40b31fec34dcb0406efdc7570b769dd46e514f16c5b8e8296c6977488b8b7"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "langevin-thermal-two-module-formal-qualification-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+          "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+          "Foundation/Rung0_Substrate/CycleBarrier.lean",
+          "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+          "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+          "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+          "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+          "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+          "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean",
+          "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+          "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0020.json",
+          "experiments/lm_core/hypotheses/LMHYP-0021.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-49942a79bb3ac10f178156665ea11cc8",
+          "experiments/lm_core/research_manifests/lmw2-05195ba3aa413bfcb732129437b3d948.json",
+          "experiments/lm_core/research_manifests/lmw2-49942a79bb3ac10f178156665ea11cc8.json",
+          "experiments/lm_core/research_manifests/lmw2-df36945d21d8535a2a9eae7f715d1313.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/decision/1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6.json",
+          "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/work_spec/58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07.json",
+          "program/living_mind/work_objects/lmw2-df36945d21d8535a2a9eae7f715d1313/decision/c9dada08929dacb4e12ce4bfad2eb9faaeafd071cf59200d1ac8822298051b88.json",
+          "program/living_mind/work_objects/lmw2-df36945d21d8535a2a9eae7f715d1313/work_spec/911d2302c88de82627831880f1af9479e21a7e9095da4887f5af9c785a7e8f62.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/lmformal_langevin_thermal_two_module_qualification_001",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-49942a79bb3ac10f178156665ea11cc8"
+        ]
+      },
+      "statement": "Under the pinned Lean toolchain and the formalization runner's verified copy-on-write cache, exact LangevinEstimatorRefinement.lean SHA-256 1a1ad1245755533c05c3a305864892ee7c1237b1252cc7b8d4a3797144a098aa / 19,244 bytes and exact ThermalEpochCapitalLegality.lean SHA-256 1742080ea81d6d7fca5591ba261544ff3da6264c5a31164615b266f9c00c3cd4 / 24,863 bytes elaborate together in exactly one focused two-target `lake --no-cache build`. Both exact files contain none of the forbidden whole-word source tokens sorry, admit, axiom, or unsafe, and a focused `#print axioms` audit of all twenty-seven public theorem declarations reports no axioms beyond propext, Classical.choice, and Quot.sound. Qualification is conditional Rung-0 kernel compilation of these exact bytes only. LangevinEstimatorRefinement proves staged additive estimator-error accounting, a fail-closed exact-real tolerance gate, conditional finite-Gibbs/global/basin finite-temperature-EP bridges, and finite-horizon constant-hazard/Arrhenius composition only under the supplied typed receipts; it proves no mixing, invariant measure, basin/global equivalence, or barrier-to-rate/Kramers law. ThermalEpochCapitalLegality proves compensation-aware capital monotonicity and accepted/rejected canonical transaction settlement only under supplied calibration, cross-sector compensation, protected-retention, estimator-error, energy, work, entropy, hazard, adapter, and transaction receipts; its dependency on PersistenceQualifiedRichness is admitted only after that exact source has its separate four-module formal Decision. It proves no thermodynamic identification, total-entropy metrology, hot-exploration safety, restoration truth without indexed evidence, device conformance, or empirical physics. The command is source-read-only and the eventual Candidate must be operational-receipt-only. This grants no additional source custody, no Foundation umbrella import or theorem-registry discovery, no full-project or CI qualification, no experiment or frozen-seed execution, no empirical, Physics, Physical Nursery, Living Mind, integration, safety, capability, or architecture-rung credit. Every stochastic, analytic, physical, measurement, thermodynamic, transaction, causal, and deployment premise remains an explicit later obligation."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "7296e2abf2df1e26155c5ca485f18aad1cbdcfb213522be56108567dff980c57",
+    "role": "decision_maker",
+    "session_id": "20260821T112923Z-fresh-lm-core-evidence-adjudicator-039b5f70"
+  },
+  "display_id": "LMFORMAL_LANGEVIN_THERMAL_TWO_MODULE_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260821T105028Z-codex-retention-sensitivity-v12-author-1bda8c53",
+      "20260821T110634Z-codex-retention-builder-v1-4-99a0aac3",
+      "20260821T111028Z-fresh-lm-core-software-referee-97a0742c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "d12f50dcc5c27160c0963ecb1076e587594f961f",
+  "integration_tree": "bc3dc31877308d4d75be6c1d827b30b7ab027bbe",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/CalibratedDeviceLearningBridge.lean",
+      "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+      "Foundation/Rung0_Substrate/CycleBarrier.lean",
+      "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+      "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+      "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+      "Foundation/Rung0_Substrate/PersistenceQualifiedRichness.lean",
+      "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+      "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean",
+      "Foundation/Rung0_Substrate/TransactionalGrowthSemantics.lean",
+      "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0020.json",
+      "experiments/lm_core/hypotheses/LMHYP-0021.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-49942a79bb3ac10f178156665ea11cc8",
+      "experiments/lm_core/research_manifests/lmw2-05195ba3aa413bfcb732129437b3d948.json",
+      "experiments/lm_core/research_manifests/lmw2-49942a79bb3ac10f178156665ea11cc8.json",
+      "experiments/lm_core/research_manifests/lmw2-df36945d21d8535a2a9eae7f715d1313.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/decision/1d2ee91adf9afedc51d6664e7d3bd50223879c18f66c3cd3b787010f937652a6.json",
+      "program/living_mind/work_objects/lmw2-05195ba3aa413bfcb732129437b3d948/work_spec/58c93ee05030154d548cd41f9cdb568c3487a901882afb1ad80527218182cd07.json",
+      "program/living_mind/work_objects/lmw2-df36945d21d8535a2a9eae7f715d1313/decision/c9dada08929dacb4e12ce4bfad2eb9faaeafd071cf59200d1ac8822298051b88.json",
+      "program/living_mind/work_objects/lmw2-df36945d21d8535a2a9eae7f715d1313/work_spec/911d2302c88de82627831880f1af9479e21a7e9095da4887f5af9c785a7e8f62.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_langevin_thermal_two_module_qualification_001",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-49942a79bb3ac10f178156665ea11cc8"
+    ]
+  },
+  "object_sha256": "56301add91fe0f9ffa60e132010e7e681b2a09efa6cc44fb2bb5dca27bf62307",
+  "object_type": "decision",
+  "prepublication_commit": "db00a1c5bad71eb163a5d92440027e75b9c126c7",
+  "prepublication_tree": "eda8253655acd5c41a96e1c3f8eaadd6ba381ecd",
+  "report": {
+    "bytes": 5761,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-49942a79bb3ac10f178156665ea11cc8/LANGEVIN_THERMAL_TWO_MODULE_FORMAL_DECISION_2026-08-21.md",
+    "sha256": "7296e2abf2df1e26155c5ca485f18aad1cbdcfb213522be56108567dff980c57"
+  },
+  "review_sha256s": [
+    "eff40b31fec34dcb0406efdc7570b769dd46e514f16c5b8e8296c6977488b8b7"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-49942a79bb3ac10f178156665ea11cc8",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "11accede0623f5c9dfc7324c15b035b5b21fc60197e6985fdadc917f008854bc"
+}

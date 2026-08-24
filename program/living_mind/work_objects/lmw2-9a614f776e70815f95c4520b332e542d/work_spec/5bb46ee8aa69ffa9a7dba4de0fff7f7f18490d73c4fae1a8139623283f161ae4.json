@@ -1,0 +1,122 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "9a614f776e70815f95c4520b332e542d791797b6280af54c98a941a971b82bd1",
+    "role": "author",
+    "session_id": "20260819T165200Z-codex-retention-sensitivity-v12-author-d878b22e"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmhyp-0023-normalized-residual-retraction-exact-discrete-v1",
+      "max_rung": 0,
+      "statement": "At exact source SHA-256 368b8dc669b46810c1c39fc4f5f122070b02c08bfe973118da39535791c9ff3 and the pinned Lean toolchain, normalization is a sphere retraction on nonzero inputs, normalized residual addition is definitionally its retraction-Euler step, unit tangent increments cannot cancel the base point and remain sphere-valued, and the retraction-versus-ambient-Euler geometric defect is bounded by (1/2) h^2 ||u||^2 with stated normalized-residual and generalized-directed-Lohe corollaries. This grants no ODE local truncation, exact finite-time flow, continuum limit, generic LayerNorm, trained-model identification, empirical, integration, or capability claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-normalized-retraction-qualification",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "d3f0a5d97a9e22ccfce927bfd9a185444389c38a0a4559efab4f530481fd1d63",
+      "work_id": "lmw2-6c53b6490165a6a1fc6185a0cfeb04d2",
+      "work_spec_sha256": "867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d"
+    },
+    {
+      "decision_sha256": "97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21",
+      "work_id": "lmw2-9e09c36768d6a119c31bacc0896ff91e",
+      "work_spec_sha256": "f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f"
+    }
+  ],
+  "display_id": "LMFORMAL_NORMALIZED_RESIDUAL_RETRACTION_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "lake",
+        "--no-cache",
+        "build",
+        "Foundation.Rung0_Substrate.NormalizedResidualRetraction"
+      ],
+      "command_id": "CHECK_NORMALIZED_RESIDUAL_RETRACTION_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "5bb46ee8aa69ffa9a7dba4de0fff7f7f18490d73c4fae1a8139623283f161ae4",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "60777a7e33f30ff6d0138ef84b512be794e2405b",
+  "prepublication_tree": "bbae62587063af218f51e41405cab0551ceb0218",
+  "question": {
+    "protocol_evidence_id": "TRANSFORMER_LOHE_INTAKE_2026-08-18:RSCH-29cef347bf59a73db602",
+    "question_key": "FORMAL:LMHYP-0023:NORMALIZED_RESIDUAL_RETRACTION:V1",
+    "statement": "Does the exact frozen NormalizedResidualRetraction module build under the pinned Lean toolchain and establish only the exact discrete sphere-retraction, retraction-Euler, sphere-preservation, and quadratic geometric-defect statements encoded in those bytes?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+      "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "ci/lean_cache.py",
+      "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md",
+      "experiments/lm_core/hypotheses/LMHYP-0023.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9a614f776e70815f95c4520b332e542d",
+      "experiments/lm_core/research_manifests/lmw2-9a614f776e70815f95c4520b332e542d.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/decision/d3f0a5d97a9e22ccfce927bfd9a185444389c38a0a4559efab4f530481fd1d63.json",
+      "program/living_mind/work_objects/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/work_spec/867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/decision/97185b468a6bfe5e079354463662967fbaaa505f072d162c50fc9d51e95b6f21.json",
+      "program/living_mind/work_objects/lmw2-9e09c36768d6a119c31bacc0896ff91e/work_spec/f4bef76fa5e35d9e11697243d998e9106e6474657233a9eace6b8d97f848a14f.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/lmformal_normalized_residual_retraction_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9a614f776e70815f95c4520b332e542d"
+    ]
+  },
+  "work_id": "lmw2-9a614f776e70815f95c4520b332e542d"
+}

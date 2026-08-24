@@ -1,0 +1,69 @@
+{
+  "candidate_commit": "939b2432bc1373ca95f73f5192a45934751c63bd",
+  "candidate_tree": "9e96a845e5d13ec591f0064d99a6e2bfa53b9214",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/EXTEND_NORMALIZED_RESIDUAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "ce97260bc82f227a83d698fe17c3b20cf9a490eb",
+    "candidate_parent_tree": "9364b0bddfff54ec35ecfdd0c1adaf2bf9a6bc0d",
+    "is_clean": true,
+    "main_commit": "ce97260bc82f227a83d698fe17c3b20cf9a490eb",
+    "main_tree": "9364b0bddfff54ec35ecfdd0c1adaf2bf9a6bc0d",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 9226,
+      "change": "modified",
+      "git_blob": "852a108abbdd29f509e52b033fcd737886fc3dc9",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/NormalizedResidualRetraction.lean",
+      "sha256": "368b8dc669b46810c1c39fc4f5f122070b02c08bfe973118da39535791c9ff3c"
+    },
+    {
+      "bytes": 5868,
+      "change": "added",
+      "git_blob": "e77779a6fed820948f59dfb1bd14ae4e87d36518",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/EXTEND_NORMALIZED_RESIDUAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE.operational.json",
+      "sha256": "6e0d883e0d2b80cd2608827e40f484ce1ff773efcb27ac723e8d232add9202bd"
+    }
+  ],
+  "display_id": "LMFORMAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE_V1",
+  "focused_receipts": [
+    {
+      "argv_sha256": "050ff4dfab5e21fa77ba0884d1d9f3d701d13c634897afdd61f05dea7ace935f",
+      "command_id": "EXTEND_NORMALIZED_RESIDUAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 5868,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c53b6490165a6a1fc6185a0cfeb04d2/EXTEND_NORMALIZED_RESIDUAL_RETRACTION_GEOMETRIC_DEFECT_SOURCE.operational.json",
+      "receipt_sha256": "6e0d883e0d2b80cd2608827e40f484ce1ff773efcb27ac723e8d232add9202bd",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "853eff8b5516431d576ef2f1161a08eac67ee079432bbf97eb98e7498e0b66f6",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d"
+  ],
+  "prepublication_commit": "939b2432bc1373ca95f73f5192a45934751c63bd",
+  "prepublication_tree": "9e96a845e5d13ec591f0064d99a6e2bfa53b9214",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a9f5e812b13902e883267f6372c53817d7ff8cabc0811e5a95e1e62fb25e8dc6",
+    "role": "producer",
+    "session_id": "20260819T163802Z-codex-retention-builder-v1-4-0853d1b4"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-6c53b6490165a6a1fc6185a0cfeb04d2",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "867ffae61463aaee8e290838cbacc6533b9b49ab8e510c4db98c77452f8c5c7d"
+}

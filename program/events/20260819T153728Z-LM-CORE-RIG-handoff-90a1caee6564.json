@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-19T15:37:28.215317Z",
+  "branch": "codex/lohe-obstruction-formal-review-20260819",
+  "commit": "9d9f258b769f67bd5737ef37732128ba547bb386",
+  "content_sha256": "90a1caee6564407966c7e965de59d9bac62501d5c0865d0941fd646c494d2a17",
+  "id": "20260819T153728Z-LM-CORE-RIG-handoff-90a1caee6564",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Independent decision maker may settle Review 9d2b84412cec38d74dd0a66856a761ec7410380005897bb6169455397c08f03b."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260819T153524Z-fresh-lm-core-software-referee-bf85434e",
+    "status": "complete",
+    "summary": "Published one software PASS for exact obstruction Candidate c352146e after static custody, receipt, theorem, placeholder, and corrected-boundary audit; no Lean or broad CI rerun.",
+    "validation": [
+      "Static audit only; focused receipt cb161a697ad37880471b84e06875326b262b877a7fb66987c2cbf089c15bc21a; immutable runtime receipt edb7ad648fc88a1b1d5befb11ee39a0ac7ebcd90c4531505ab5c11210003588d."
+    ]
+  },
+  "schema_version": 1
+}

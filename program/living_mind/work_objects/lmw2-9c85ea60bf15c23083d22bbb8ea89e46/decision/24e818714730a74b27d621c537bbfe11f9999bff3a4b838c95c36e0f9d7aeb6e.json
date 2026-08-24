@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "9b90fac9066adf129bad0814d35377427c0f7483dd086301962fb131ee18384a",
+    "bce27395ae2f2c2a15b3af8d9ce74ec71e44b2e198fc170d06f12cd0d9bb6dba",
+    "bd01702a7a9f89604c8b15f089609387929f0ba6a8e02bc5d79db2c2b7d6aac5"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-learning-lifecycle-formal-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation.lean",
+          "experiments/lm_core/hypotheses/LMHYP-0008.json",
+          "experiments/lm_core/hypotheses/LMHYP-0009.json",
+          "experiments/lm_core/hypotheses/LMHYP-0010.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9c85ea60bf15c23083d22bbb8ea89e46",
+          "experiments/lm_core/research_manifests/lmw2-9c85ea60bf15c23083d22bbb8ea89e46.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9c85ea60bf15c23083d22bbb8ea89e46",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope contains exactly the three preregistered Nursery learning and lifecycle formal source paths. This grants no theorem, experiment, integration, publication, capability, empirical, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "335025d471b386775bbb3df06eee87e657a5b018e7c4ed91d1c40ccf7e99e2b2",
+    "role": "decision_maker",
+    "session_id": "20260819T195316Z-fresh-lm-core-evidence-adjudicator-c9bff9e1"
+  },
+  "display_id": "LMFORMAL_NURSERY_LEARNING_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260819T194203Z-codex-retention-sensitivity-v12-author-c4ae4372",
+      "20260819T194445Z-codex-retention-builder-v1-4-66730dd2",
+      "20260819T194923Z-fresh-lm-core-software-referee-001c7da4"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "ddef2f76dbdf8d3a55c4fa79ca55271b586c3dad",
+  "integration_tree": "c2ce46d2487fc1509a7448b0dd3b3a56810b823c",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation.lean",
+      "experiments/lm_core/hypotheses/LMHYP-0008.json",
+      "experiments/lm_core/hypotheses/LMHYP-0009.json",
+      "experiments/lm_core/hypotheses/LMHYP-0010.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9c85ea60bf15c23083d22bbb8ea89e46",
+      "experiments/lm_core/research_manifests/lmw2-9c85ea60bf15c23083d22bbb8ea89e46.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9c85ea60bf15c23083d22bbb8ea89e46",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "24e818714730a74b27d621c537bbfe11f9999bff3a4b838c95c36e0f9d7aeb6e",
+  "object_type": "decision",
+  "prepublication_commit": "bddec9646968402e365e67fc7ae5510eb75a2b71",
+  "prepublication_tree": "caa3709829fa7b0034424d36d02fb8e272468ed7",
+  "report": {
+    "bytes": 1073,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9c85ea60bf15c23083d22bbb8ea89e46/NURSERY_LEARNING_FORMAL_SCOPE_DECISION_2026-08-19.md",
+    "sha256": "335025d471b386775bbb3df06eee87e657a5b018e7c4ed91d1c40ccf7e99e2b2"
+  },
+  "review_sha256s": [
+    "9b90fac9066adf129bad0814d35377427c0f7483dd086301962fb131ee18384a"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-9c85ea60bf15c23083d22bbb8ea89e46",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "bce27395ae2f2c2a15b3af8d9ce74ec71e44b2e198fc170d06f12cd0d9bb6dba"
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-20T05:29:29.276811Z",
+  "branch": "codex/r28-root-sources-review-20260820",
+  "commit": "3619e3ae6f4b80b1bceaee2f79dfe48a20839d9f",
+  "content_sha256": "45c718dd710777456ff20eb8fd8b56703660cd64313472f43d76053d7bf673f7",
+  "id": "20260820T052929Z-LM-CORE-RIG-handoff-45c718dd7107",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate the PASS Review; reviewer must not decide."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260820T052620Z-fresh-lm-core-software-referee-1089d07b",
+    "status": "complete",
+    "summary": "PASS: independently audited exact R28 root source Candidate f2b59c76. All three source byte counts and SHA-256 seals match; diff is exactly three new Lean sources plus work-local receipt; sole parent matches clean-main seal; scope Decision 580f837f, WorkSpec, Candidate, and runtime receipt digests recompute. Source inspection found no proof escapes. Winner-margin theorems remain conditional on supplied delta/gap/perturbation; triad results remain supplied-current algebra; attention/Jacobian bridge remains receipt-bound structural identity with explicit normalization/intertwining hypotheses. R28 remains evidence-only and no R27/R28 threshold is selected. Published Review 30839e0923d5dabbc3156f1bf5232d3c97e6b8df956c8ac771774bb4566f8242. No Lean/CI rerun.",
+    "validation": [
+      "lm-work-object-check PASS after Review publication; stage decision_pending, next_role decision_maker."
+    ]
+  },
+  "schema_version": 1
+}

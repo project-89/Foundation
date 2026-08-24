@@ -1,0 +1,78 @@
+{
+  "candidate_commit": "5c12055545708989f272e5e6d0170ee4dcd46aae",
+  "candidate_tree": "a501a88541a2e30fd9596829d8d08f301dc92aa8",
+  "changed_paths": [
+    "Foundation.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-7f9d7795520ec4dbbac9ce873fd1e591/INTEGRATE_PHYSICAL_NURSERY_GROWTH_UMBRELLA_EXACT.operational.json",
+    "generated/registry.yaml"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "59e23db5347ad6623c13db810b20d76e496a4c9f",
+    "candidate_parent_tree": "e9515bc3414fea2b0110049213b7db4567c0d437",
+    "is_clean": true,
+    "main_commit": "59e23db5347ad6623c13db810b20d76e496a4c9f",
+    "main_tree": "e9515bc3414fea2b0110049213b7db4567c0d437",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 5461,
+      "change": "modified",
+      "git_blob": "4fe225157d61c1e5f8e28a95f66dc1c3f7348f3f",
+      "mode": "100644",
+      "path": "Foundation.lean",
+      "sha256": "90a11913c9a5ac5b9e3fd4165bf0afe8584ddecfaca63ead3e45f35681692a11"
+    },
+    {
+      "bytes": 5761,
+      "change": "added",
+      "git_blob": "386d6b80aea8e871a3efd0f75412e2a5289e4ae2",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7f9d7795520ec4dbbac9ce873fd1e591/INTEGRATE_PHYSICAL_NURSERY_GROWTH_UMBRELLA_EXACT.operational.json",
+      "sha256": "8bc19e2c77ee959134b4de490ae9665fbe710945c6b17f04dd43b468bf0143c4"
+    },
+    {
+      "bytes": 165132,
+      "change": "modified",
+      "git_blob": "bf3b208e65b8d039c5f55e2183b454da2278edb7",
+      "mode": "100644",
+      "path": "generated/registry.yaml",
+      "sha256": "e52e6b7c797cc100b9e004b419092ffce62db01b3f9e99e5999dca6abfa563eb"
+    }
+  ],
+  "display_id": "LMFORMAL_PHYSICAL_NURSERY_GROWTH_UMBRELLA_INTEGRATION_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "3ddb3f3a0795ca11498ae04daf3ce2eaef980988f2949eb45b71f8fdccb23b9e",
+      "command_id": "INTEGRATE_PHYSICAL_NURSERY_GROWTH_UMBRELLA_EXACT",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 5761,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7f9d7795520ec4dbbac9ce873fd1e591/INTEGRATE_PHYSICAL_NURSERY_GROWTH_UMBRELLA_EXACT.operational.json",
+      "receipt_sha256": "8bc19e2c77ee959134b4de490ae9665fbe710945c6b17f04dd43b468bf0143c4",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 46074,
+      "stdout_sha256": "820ea672d6740314f17f04c3fa6983a7d0ae9524b488768356df12f3406bd2ea"
+    }
+  ],
+  "object_sha256": "6aca7b53cbb1bc88922af124e50facdd29a2b3f0b6b95d7a5575efd663969b58",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "e4f0f4a659d2a5f2ec6486475caa81ebc2e1fe6548c48d47e7090612399fde60"
+  ],
+  "prepublication_commit": "5c12055545708989f272e5e6d0170ee4dcd46aae",
+  "prepublication_tree": "a501a88541a2e30fd9596829d8d08f301dc92aa8",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "99ab0809515116e897cd0d735212d222f0203e9b49d3e462a2d2fc496df51876",
+    "role": "producer",
+    "session_id": "20260820T182512Z-codex-retention-builder-v1-4-4e3ba67f"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-7f9d7795520ec4dbbac9ce873fd1e591",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e4f0f4a659d2a5f2ec6486475caa81ebc2e1fe6548c48d47e7090612399fde60"
+}

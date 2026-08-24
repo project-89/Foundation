@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-22T13:17:59.432933Z",
+  "branch": "codex/review-ep-v4-scientific-preexecution-20260822",
+  "commit": "578c6a80805e4eaf41aafd5b75e29dfe42542427",
+  "content_sha256": "5d0787be71dc0203bd6cbe2f842bb34c96f3b95f7abff9d51146829202301656",
+  "id": "20260822T131759Z-LM-CORE-RIG-handoff-5d0787be71dc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Fresh software reviewer must audit implementation and readiness failure; no execution."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260822T131403Z-fresh-lm-core-contract-referee-eb5c0002",
+    "status": "complete",
+    "summary": "Published bounded PASS preregistration Review 504ee1f0dcb9f067e579ca5c8882a6a968a010bfae8dd4020ace028da8aff296; exact freeze/prereg/28,824-row seed manifest/statistics/nonce opening and no-RNG boundary reconcile.",
+    "validation": [
+      "Object-check PASS with only missing software Review; no science/test/RNG rerun."
+    ]
+  },
+  "schema_version": 1
+}
