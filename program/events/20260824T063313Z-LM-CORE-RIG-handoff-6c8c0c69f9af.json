@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-24T06:33:13.066989Z",
+  "branch": "codex/ep-v4-005-candidate-47af8be6",
+  "commit": "afe018c305e5d8f2fa7d89674b7dcd64666c4b01",
+  "content_sha256": "6c8c0c69f9af97a50b3ad40d9142142a1ccaa7b305c532419a851047ba9c3ee4",
+  "id": "20260824T063313Z-LM-CORE-RIG-handoff-6c8c0c69f9af",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Create a fresh governed source adapter correction, independently review and decide it, then derive a fresh envelope and scientific successor; never retry scientific 005."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260824T063152Z-codex-retention-builder-v1-4-74016251",
+    "status": "failed",
+    "summary": "Archived EP V4 scientific 005 readiness custody after its sole exact-command boundary returned activation-bound foundationctl drift instead of the preregistered execution-readiness refusal. Stderr is sealed at 217 bytes and SHA-256 4550e1fa0212b8770cb03c66dfda24512ac7c7dcb6495e68ccc7e209d4c3422a; no raw output or nonce reveal is included.",
+    "validation": [
+      "Warm checkout remained clean; no lease, output, RNG, Candidate, or RunReceipt exists; no process remains; exact scientific 005 command boundary is spent."
+    ]
+  },
+  "schema_version": 1
+}
