@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Static and hostile source contract for Nursery EP Mode Lineage V1."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from model import base_groups, fingerprint, fingerprint_distance, merge_carrier, split_carrier
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise RuntimeError(message)
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        while block := handle.read(1024 * 1024):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def main() -> int:
+    import numpy as np
+
+    prereg = json.loads((HERE / "preregistration.json").read_text())
+    calibration = json.loads((HERE / "calibration_summary.json").read_text())
+    qualification = json.loads((HERE / "qualification_summary.json").read_text())
+    design = ROOT / prereg["experiment_design"]
+    require(design.is_file(), "design preregistration is absent")
+    require(sha256_file(design) == prereg["experiment_design_sha256"], "design digest drift")
+    ancestor = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", prereg["experiment_design_commit"], "HEAD"],
+        cwd=ROOT,
+        check=False,
+    )
+    require(ancestor.returncode == 0, "design commit is not ancestral")
+    selected = calibration["selected"]
+    execution = prereg["execution"]
+    learning = prereg["learning"]
+    require(selected["cue_steps"] == execution["cue_steps"] == 800, "selected cue drift")
+    require(selected["query_replicates"] == execution["query_replicates"] == 8, "replicate drift")
+    require(selected["split_count"] == execution["split_count"] == 4, "split-count drift")
+    require(selected["sibling_coupling"] == execution["sibling_coupling"] == 3.0, "sibling drift")
+    require(selected["strength"] == learning["conflict_protection_strength"] == 8.0, "protection drift")
+    require(
+        selected["post_growth_base_update_scale"] == learning["post_growth_base_update_scale"] == 0.5,
+        "base-update scale drift",
+    )
+    require(qualification["passed"] is True and qualification["scientific_credit"] is False, "qualification status drift")
+    metrics = qualification["metrics"]
+    endpoints = prereg["primary_endpoints"]
+    require(metrics["final_pooled_fidelity"] >= endpoints["final_pooled_fidelity_min"], "qualified final fidelity red")
+    require(metrics["maximum_prior_fidelity_drop"] <= endpoints["maximum_prior_fidelity_drop"], "qualified interference red")
+    require(metrics["post_growth_pooled_fidelity"] >= endpoints["post_growth_pooled_fidelity_min"], "qualified growth red")
+    require(metrics["post_merge_pooled_fidelity"] >= endpoints["post_merge_pooled_fidelity_min"], "qualified merge red")
+    require(metrics["no_write_pooled_fidelity"] <= endpoints["no_write_pooled_fidelity_max"], "qualified no-write red")
+    require(metrics["restart_answers_exact"] is True, "qualified restart red")
+
+    rng = np.random.Generator(np.random.PCG64(991))
+    upper = np.triu(rng.normal(size=(32, 32)), 1)
+    coupling = upper + upper.T
+    grown, groups, selected_nodes = split_carrier(coupling, count=4, sibling_coupling=3.0)
+    require(len(selected_nodes) == 4 and grown.shape == (36, 36), "growth shape drift")
+    require(np.array_equal(merge_carrier(grown, groups), coupling), "split/merge is not exact")
+    theta = rng.normal(size=32)
+    signature = fingerprint(theta)
+    require(fingerprint_distance(signature, fingerprint(theta + 1.7)) < 1e-14, "global-phase invariance failed")
+    require(
+        fingerprint_distance(signature, fingerprint(theta[rng.permutation(32)])) < 1e-14,
+        "node-permutation invariance failed",
+    )
+    require(all(group == (index,) for index, group in enumerate(base_groups())), "base topology drift")
+
+    forbidden = subprocess.run(
+        [
+            str(ROOT / "experiments/lm_core/run_exact_python.sh"),
+            str(HERE / "runner.py"),
+            "--mode",
+            "governed",
+            "--out-dir",
+            "/tmp/nursery-mode-lineage-forbidden-governed",
+        ],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+        text=True,
+    )
+    require(forbidden.returncode != 0, "qualification runner accepted governed mode")
+    require(not Path("/tmp/nursery-mode-lineage-forbidden-governed").exists(), "forbidden mode wrote output")
+    print("MODE_LINEAGE_SOURCE_CONTRACT_PASS: 18 static/hostile predicates; no science")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

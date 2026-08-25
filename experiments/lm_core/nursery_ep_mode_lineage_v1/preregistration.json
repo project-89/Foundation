@@ -1,0 +1,47 @@
+{
+  "claim_ceiling": "Creditless protocol qualification only. No governed scientific, autonomous-growth, topology-invariant-memory, continual-learning, Nursery-wide, Living Mind, or capability claim.",
+  "experiment_id": "NURSERY_EP_MODE_LINEAGE_V1",
+  "execution": {
+    "cue_steps": 800,
+    "growth_after_write_ordinal": 2,
+    "master_seeds": [2026082501, 2026082502, 2026082503, 2026082504],
+    "phase_timeout_seconds": 900,
+    "query_replicates": 8,
+    "release_sample_count": 64,
+    "release_sample_stride": 4,
+    "release_steps": 800,
+    "split_count": 4,
+    "sibling_coupling": 3.0,
+    "transaction_order": [-2, -1, 0, 1, 2]
+  },
+  "experiment_design": "experiments/lm_core/protocols/NURSERY_EP_MODE_LINEAGE_V1_DESIGN_2026-08-25.md",
+  "experiment_design_commit": "736776cf01baf92acfacac24568534e645e1d1db",
+  "experiment_design_sha256": "bd0726ae3c95533544b9c0c9283da007ce84cc8ab61bebcd243d55f290b1a6da",
+  "learning": {
+    "conflict_protection_rule": "If nominal_delta*K_ij<0, apply nominal_delta/(1+strength*abs(K_ij)); otherwise apply nominal_delta unchanged. This uses only the local current coupling and proposed local update.",
+    "conflict_protection_strength": 8.0,
+    "post_growth_base_update_scale": 0.5,
+    "post_growth_protected_innovation": "After growth, every nominal update incident to a newly born oscillator is applied at full scale; a base-base update is multiplied by the frozen post_growth_base_update_scale. The scale is global and reads no cue, target, score, archive, or per-memory state.",
+    "post_growth_protected_innovation_enabled": true,
+    "passes_per_association": 8
+  },
+  "primary_endpoints": {
+    "final_pooled_fidelity_min": 0.8,
+    "maximum_prior_fidelity_drop": 0.25,
+    "mode_lineage_fingerprint_distance_max": 0.35,
+    "no_write_pooled_fidelity_max": 0.35,
+    "post_growth_pooled_fidelity_min": 0.75,
+    "post_merge_pooled_fidelity_min": 0.75,
+    "release_phase_lock_score_min": 0.75,
+    "restart_answers_exact": true
+  },
+  "schema": "nursery-ep-mode-lineage-v1-qualification-preregistration-v1",
+  "status": "creditless-qualification-preregistered",
+  "storage": {
+    "bulk_arrays_retained": false,
+    "git_bulk_corpus_forbidden": true,
+    "output_bytes_max": 100000000,
+    "output_files_max": 128
+  },
+  "strongest_falsifier": "The shared carrier does not recall after cue withdrawal, later writes erase earlier modes beyond the bound, the conservative split/learn/merge cycle loses behavioral or relational mode identity, no-write behaves like learning, or restart changes answers."
+}
