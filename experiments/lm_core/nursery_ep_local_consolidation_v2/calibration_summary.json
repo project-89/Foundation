@@ -1,0 +1,23 @@
+{
+  "artifact": {
+    "bytes": 5542,
+    "sha256": "6552de7cba296e16baf698f4faa52e573e07d3f9a625f35d2374f4eae8a43e64",
+    "storage": "external compact calibration result; no trajectories"
+  },
+  "claim_ceiling": "Creditless V1-seed mechanism calibration; no scientific, Nursery, Living Mind, or capability credit.",
+  "elapsed_seconds": 489.4093862080481,
+  "experiment_id": "NURSERY_EP_LOCAL_CONSOLIDATION_V2",
+  "rows": [
+    {"alpha": 0.0, "final_fidelity": 0.928125, "maximum_merge_drift": 0.43588094828250745, "maximum_seed_drop": 0.375, "new_association_fidelity": 0.921875, "passed": false},
+    {"alpha": 2.0, "final_fidelity": 0.884375, "maximum_merge_drift": 0.24998667288077306, "maximum_seed_drop": 0.375, "new_association_fidelity": 0.65625, "passed": false},
+    {"alpha": 4.0, "final_fidelity": 0.921875, "maximum_merge_drift": 0.26861959171144273, "maximum_seed_drop": 0.375, "new_association_fidelity": 0.796875, "passed": false},
+    {"alpha": 8.0, "final_fidelity": 0.784375, "maximum_merge_drift": 0.31923997693311473, "maximum_seed_drop": 0.25, "new_association_fidelity": 0.421875, "passed": false},
+    {"alpha": 16.0, "final_fidelity": 0.715625, "maximum_merge_drift": 0.34906196526055117, "maximum_seed_drop": 0.625, "new_association_fidelity": 0.21875, "passed": false},
+    {"alpha": 32.0, "final_fidelity": 0.546875, "maximum_merge_drift": 0.3637798259279307, "maximum_seed_drop": 0.5, "new_association_fidelity": 0.0625, "passed": false},
+    {"alpha": 64.0, "final_fidelity": 0.396875, "maximum_merge_drift": 0.3567808341903977, "maximum_seed_drop": 0.625, "new_association_fidelity": 0.03125, "passed": false}
+  ],
+  "schema": "nursery-ep-local-consolidation-v2-calibration-summary-v1",
+  "selected_alpha": null,
+  "scientific_credit": false,
+  "status": "calibration-negative"
+}
