@@ -53,6 +53,10 @@ biological-memory, or capability credit.
 The two write directions share initial states and free/signed noise byte-for-byte. The two supports
 and code geometries use purpose-derived streams that never include the write-direction label.
 
+The **primary routing population** is exactly `deep_sparse × balanced_harmonic`, pooled across both
+seeds and all four independently written associations. `dense_zero` and `legacy_random` are declared
+mechanism controls and remain fully emitted, but they do not vote in the terminal token.
+
 ## Frozen localization ladder
 
 ### G0 — arithmetic decoder sentinel
@@ -106,7 +110,8 @@ first six planted-return replicas and score only the other six. Centroids are di
 enter the carrier or lawful decoder. Apply all three scorers—full centroid, output centroid, and frozen
 target-template—to the source-cued terminal states. Independently cyclically relabel outcomes as a null.
 
-- Full-centroid success with output-centroid failure is
+- On source-cued terminal states, full-centroid accuracy `>=0.70` with output-centroid accuracy
+  `<0.50` is
   `OUTPUT_BOUNDARY_OBSERVABILITY_BOTTLENECK`.
 - Output-centroid accuracy `>=0.70` with template accuracy `<0.50` is
   `DECODER_GEOMETRY_BOTTLENECK`.
