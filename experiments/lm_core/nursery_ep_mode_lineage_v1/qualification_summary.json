@@ -1,11 +1,44 @@
 {
-  "artifacts": null,
+  "artifacts": {
+    "complete_sha256": "9827cb140f90ce059377c7153612d44a4302f5126255887f61c29d67f2db4922",
+    "result_bytes": 151625,
+    "result_sha256": "677b6ab42d8285bf656e3eef153e049fc108ecee858ab19040a34cad36e0693a",
+    "storage": "external temporary qualification directory; raw trajectories absent"
+  },
   "claim_ceiling": "Creditless four-seed source/protocol qualification only; no governed science or capability credit.",
   "experiment_id": "NURSERY_EP_MODE_LINEAGE_V1",
-  "metrics": null,
+  "metrics": {
+    "final_pooled_fidelity": 0.86875,
+    "maximum_growth_fingerprint_distance": 0.37350406492748367,
+    "maximum_merge_fingerprint_distance": 0.28793054742460944,
+    "maximum_prior_fidelity_drop": 0.5,
+    "mean_release_phase_lock_score": 0.9629042297423734,
+    "no_write_pooled_fidelity": 0.20625,
+    "post_growth_pooled_fidelity": 0.9895833333333334,
+    "post_merge_pooled_fidelity": 0.86875,
+    "restart_answers_exact": true,
+    "scramble_pooled_fidelity": 0.24375
+  },
   "passed": false,
+  "predicates": {
+    "final_recall": true,
+    "growth_recall": true,
+    "interference_bound": false,
+    "lineage_growth": false,
+    "lineage_merge": true,
+    "merge_recall": true,
+    "no_write_null": true,
+    "phase_lock": true,
+    "restart_exact": true,
+    "scramble_destructive": true
+  },
   "schema": "nursery-ep-mode-lineage-v1-qualification-summary-v2",
   "scientific_credit": false,
-  "status": "qualification-v2-frozen-pending",
-  "unit_terminal": []
+  "status": "qualification-negative",
+  "unit_terminal": [
+    {"final_fidelity": 0.875, "maximum_drop": 0.5, "post_growth_fidelity": 1.0, "split_nodes": [23, 28, 29, 31], "unit": 0},
+    {"final_fidelity": 0.875, "maximum_drop": 0.125, "post_growth_fidelity": 1.0, "split_nodes": [16, 18, 22, 26], "unit": 1},
+    {"final_fidelity": 0.9, "maximum_drop": 0.125, "post_growth_fidelity": 1.0, "split_nodes": [19, 23, 25, 28], "unit": 2},
+    {"final_fidelity": 0.825, "maximum_drop": 0.25, "post_growth_fidelity": 0.9583333333333334, "split_nodes": [21, 24, 28, 29], "unit": 3}
+  ]
 }

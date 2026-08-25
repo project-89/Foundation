@@ -70,15 +70,28 @@ def main() -> int:
         selected["post_growth_base_update_scale"] == learning["post_growth_base_update_scale"] == 0.5,
         "base-update scale drift",
     )
-    require(qualification["passed"] is True and qualification["scientific_credit"] is False, "qualification status drift")
+    require(qualification["passed"] is False and qualification["scientific_credit"] is False, "qualification status drift")
     metrics = qualification["metrics"]
     endpoints = prereg["primary_endpoints"]
-    require(metrics["final_pooled_fidelity"] >= endpoints["final_pooled_fidelity_min"], "qualified final fidelity red")
-    require(metrics["maximum_prior_fidelity_drop"] <= endpoints["maximum_prior_fidelity_drop"], "qualified interference red")
-    require(metrics["post_growth_pooled_fidelity"] >= endpoints["post_growth_pooled_fidelity_min"], "qualified growth red")
-    require(metrics["post_merge_pooled_fidelity"] >= endpoints["post_merge_pooled_fidelity_min"], "qualified merge red")
-    require(metrics["no_write_pooled_fidelity"] <= endpoints["no_write_pooled_fidelity_max"], "qualified no-write red")
-    require(metrics["restart_answers_exact"] is True, "qualified restart red")
+    predicates = qualification["predicates"]
+    require(metrics["final_pooled_fidelity"] >= endpoints["final_pooled_fidelity_min"], "final fidelity drift")
+    require(metrics["maximum_prior_fidelity_drop"] > endpoints["maximum_prior_fidelity_drop"], "negative interference result drift")
+    require(metrics["maximum_growth_fingerprint_distance"] > endpoints["mode_lineage_fingerprint_distance_max"], "negative lineage result drift")
+    require(metrics["maximum_merge_fingerprint_distance"] <= endpoints["mode_lineage_fingerprint_distance_max"], "merge lineage drift")
+    require(metrics["post_growth_pooled_fidelity"] >= endpoints["post_growth_pooled_fidelity_min"], "growth recall drift")
+    require(metrics["post_merge_pooled_fidelity"] >= endpoints["post_merge_pooled_fidelity_min"], "merge recall drift")
+    require(metrics["no_write_pooled_fidelity"] <= endpoints["no_write_pooled_fidelity_max"], "no-write result drift")
+    require(metrics["restart_answers_exact"] is True, "restart result drift")
+    require(
+        predicates["interference_bound"] is False
+        and predicates["lineage_growth"] is False
+        and all(
+            value is True
+            for key, value in predicates.items()
+            if key not in {"interference_bound", "lineage_growth"}
+        ),
+        "negative predicate family drift",
+    )
 
     rng = np.random.Generator(np.random.PCG64(991))
     upper = np.triu(rng.normal(size=(32, 32)), 1)
@@ -114,7 +127,7 @@ def main() -> int:
     )
     require(forbidden.returncode != 0, "qualification runner accepted governed mode")
     require(not Path("/tmp/nursery-mode-lineage-forbidden-governed").exists(), "forbidden mode wrote output")
-    print("MODE_LINEAGE_SOURCE_CONTRACT_PASS: 18 static/hostile predicates; no science")
+    print("MODE_LINEAGE_SOURCE_CONTRACT_PASS: sealed negative qualification; no science")
     return 0
 
 

@@ -11,6 +11,13 @@ cannot create governed evidence or scientific credit. Qualification uses a
 disjoint seed namespace and writes only compact summaries/checkpoints outside
 Git.
 
+Qualification V2 is terminal negative. Shared-carrier recall, autonomous
+release, merge recall, restart, and destructive controls passed, but one seed
+exceeded the frozen sequential-interference bound and the maximum post-growth
+mode-signature distance narrowly exceeded its bound. This package is retained
+as a falsified rung and mechanism probe, not as evidence for topology-invariant
+memory.
+
 The one calibrated addition to the inherited centered-EP-shaped update is a
 substrate-local conflict rule: an update that would reverse an established
 coupling is divided by `1 + 8*abs(K_ij)`. It reads no prior target, archive,
