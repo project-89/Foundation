@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-25T08:28:39.822626Z",
+  "branch": "main",
+  "commit": "fa98e2d935eaaa15dae18f9e9ff40c90160feec0",
+  "content_sha256": "f29b7223e9896c788206989e732f16ee7d88709557cbaa2d3947760efb47b190",
+  "id": "20260825T082839Z-LM-CORE-RIG-handoff-f29b7223e989",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Run final preflight, then invoke the sole scientific command under foundation-ci."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260825T082734Z-codex-sol-8edcc155",
+    "status": "complete",
+    "summary": "Canonical main now contains the readiness Candidate and three PASS pre-execution Reviews; Foundation projection is execution_ready.",
+    "validation": [
+      "Strict program check PASS; views current; Review object-check stage execution_ready with blockers empty."
+    ]
+  },
+  "schema_version": 1
+}
