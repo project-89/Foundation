@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "ORDINARY_RECEIPT_SUPPRESSION",
+      "description": "Require scientific_execution receipts to remain spent.",
+      "evidence_sha256": "59da654bf68337b2e2e4c9987d9af8017120e29ad972e7c481cdb9aaf773a448",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARTIAL_ATTEMPT_SUPPRESSION",
+      "description": "Require receiptless preparing states to remain spent.",
+      "evidence_sha256": "59da654bf68337b2e2e4c9987d9af8017120e29ad972e7c481cdb9aaf773a448",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CROSS_COMMAND_SUPPRESSION",
+      "description": "Forbid another command readiness receipt from hiding the selected command state.",
+      "evidence_sha256": "59da654bf68337b2e2e4c9987d9af8017120e29ad972e7c481cdb9aaf773a448",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNSAFE_RECEIPT_PATH",
+      "description": "Reject non-regular, linked, or unsafe receipt records.",
+      "evidence_sha256": "59da654bf68337b2e2e4c9987d9af8017120e29ad972e7c481cdb9aaf773a448",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREFLIGHT_SCOPE_WEAKENING",
+      "description": "Preserve execution_ready, actor, scope, clean-main, environment, disk, and activity gates.",
+      "evidence_sha256": "59da654bf68337b2e2e4c9987d9af8017120e29ad972e7c481cdb9aaf773a448",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POLICY_ROUTER_DRIFT",
+      "description": "Require policy to bind exact router bytes, blob, and SHA-256.",
+      "evidence_sha256": "59da654bf68337b2e2e4c9987d9af8017120e29ad972e7c481cdb9aaf773a448",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_SCIENCE",
+      "description": "Require qualification to remain experiment-free and credit-false.",
+      "evidence_sha256": "59da654bf68337b2e2e4c9987d9af8017120e29ad972e7c481cdb9aaf773a448",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SOURCE_004",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260825T084150Z-codex-retention-builder-v1-4-64013ea9"
+  },
+  "object_sha256": "0af1b4adfd8c5603877ca8776de6170eead693d69bb0a349058bf4722b1a7b6d",
+  "object_type": "review",
+  "prepublication_commit": "a9184a8afdc090deb03026d8f9b1c0b6423d470f",
+  "prepublication_tree": "a1e152b58e41d27b9ef1f71c74d2fab48b7c3ffd",
+  "punches": [],
+  "report": {
+    "bytes": 2288,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-f427f74b72f9abf75f1884eaf041bf89/NURSERY_EP_PREFLIGHT_SOURCE_SOFTWARE_REVIEW_2026-08-25.md",
+    "sha256": "59da654bf68337b2e2e4c9987d9af8017120e29ad972e7c481cdb9aaf773a448"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "59da654bf68337b2e2e4c9987d9af8017120e29ad972e7c481cdb9aaf773a448",
+    "role": "software_reviewer",
+    "session_id": "20260825T084326Z-fresh-lm-core-software-referee-8183976f"
+  },
+  "schema_version": 2,
+  "target_sha256": "0ac2c91ca1c55ba87819c2af2c24278b47143c1a536b3e0ca3b380e1bda16369",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-f427f74b72f9abf75f1884eaf041bf89",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "cac2776498fd1799b26eb2d85c03e189556721b94483ec0d484f524c63cafdf6"
+}
