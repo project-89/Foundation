@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-25T09:02:21.261649Z",
+  "branch": "codex/review-nursery-final-20260825",
+  "commit": "e930596ee0df528abb11bd979e3403642c71196a",
+  "content_sha256": "c46e3393c6607a51d5e312a17ede97915618f70b13b9f43c3fd0a12f942c8122",
+  "id": "20260825T090221Z-LM-CORE-RIG-handoff-c46e3393c660",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Canonical integration then preflight and one executor invocation."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260825T090003Z-fresh-lm-core-software-referee-79661dbb",
+    "status": "complete",
+    "summary": "PASS/no punches: final readiness Candidate and canonical preflight converge; stage execution_ready.",
+    "validation": [
+      "Software Review object-check PASS; execution_ready; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}
