@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "READINESS_SPENDS_EXECUTION",
+      "description": "Require candidate_readiness receipts to remain outside the one-shot execution census.",
+      "evidence_sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BUILDER_EXECUTES_SCIENCE",
+      "description": "Require the governed runner to refuse builder custody before seed, output, NumPy, or RNG.",
+      "evidence_sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXECUTOR_PUBLISHES_CANDIDATE",
+      "description": "Require readiness to use builder custody and scientific execution to seal no Candidate.",
+      "evidence_sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_RESULT_LAUNDERING",
+      "description": "Require result publication to accept only scientific_execution receipts.",
+      "evidence_sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETRY_OVERRIDE",
+      "description": "Require scientific retry overrides to remain forbidden after readiness.",
+      "evidence_sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AMBIENT_WORK_SUBSTITUTION",
+      "description": "Require custody selection through exact active registered WorkSpec protocol identity.",
+      "evidence_sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_SCIENCE",
+      "description": "Require qualification output and Candidate to remain experiment-free and credit-false.",
+      "evidence_sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BULK_CORPUS_SMUGGLING",
+      "description": "Require the compact 64-file and 50,000,000-byte preregistered ceilings to remain fixed.",
+      "evidence_sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SOURCE_003",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260825T080222Z-codex-retention-builder-v1-4-56092c0e"
+  },
+  "object_sha256": "4e8ca52c532cf48e63b32c5239bd29bda0c8b2f2a87bd7640b8427b42eee5839",
+  "object_type": "review",
+  "prepublication_commit": "cb4f577ecbdf15d660c8b8d84eb77b116fb60e8f",
+  "prepublication_tree": "4a2f27802e4a9d2e20bf109bf07857b4b880d68a",
+  "punches": [],
+  "report": {
+    "bytes": 4920,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-43a143551c8536777f0ad1d064dcd8f5/NURSERY_EP_READINESS_SOURCE_SOFTWARE_REVIEW_2026-08-25.md",
+    "sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "1357045bebb73b1c59650d0cdfe38b6bc21ad5e25bc9b7212051b922791cceed",
+    "role": "software_reviewer",
+    "session_id": "20260825T080430Z-fresh-lm-core-software-referee-471f6a70"
+  },
+  "schema_version": 2,
+  "target_sha256": "5b9e6941a2315fc1803e2d58be7c9b6e57c1fedb6e445cb6b06ed032c77619d7",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-43a143551c8536777f0ad1d064dcd8f5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c40359e945f88f38ef45f50dd3f802cff9860a79099b9f947ff4ed88ded3740c"
+}
