@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-25T08:22:00.407763Z",
+  "branch": "codex/review-nursery-science-20260825",
+  "commit": "fa030abd98f948a5a9d529a054cb772135729f50",
+  "content_sha256": "a731dce3d9f5a73249816b7f2572ccb9fc53e891b6084ce86e35c78fa448c7c8",
+  "id": "20260825T082200Z-LM-CORE-RIG-handoff-a731dce3d9f5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Independent preregistration Review."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260825T081942Z-fresh-lm-core-contract-referee-2ee8b104",
+    "status": "complete",
+    "summary": "PASS/no punches: exact scientific Work contract is bounded, dependent on the reviewed readiness Decision, and preserves the withdrawn predecessor scar.",
+    "validation": [
+      "Contract Review 89bda05f616b263ce2ba4e017d4f42bc41ed9e18ec422e7aff3960c048385d1a object-check PASS; only prereg and software Reviews remain."
+    ]
+  },
+  "schema_version": 1
+}
