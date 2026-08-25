@@ -1,0 +1,83 @@
+{
+  "artifact": {
+    "bytes": 954389,
+    "sha256": "3bd70937fce78a4b0486e92dfc24e86cc665b47af1278c07324b2891ef1e60cc",
+    "storage": "external calibration result; compact aggregate committed here, no trajectories or matrices"
+  },
+  "calibration_seeds": [2026082501, 2026082502],
+  "claim_ceiling": "Creditless bounded mechanism calibration; no scientific, generic NPD, growth, Nursery, Living Mind, or capability credit.",
+  "elapsed_seconds": 212.24684308306314,
+  "experiment_id": "NURSERY_NPD_CAPACITY_SURFACE_V1",
+  "first_prefix_diagnosis": {
+    "gain_0.01": {
+      "deep_pooled_fidelity": [0.5, 0.5],
+      "flat_pooled_fidelity": [1.0, 0.75],
+      "scrambled_pooled_fidelity": [1.0, 0.5],
+      "shallow_pooled_fidelity": [0.5, 0.75]
+    },
+    "gain_0.025": {
+      "deep_pooled_fidelity": [0.5, 0.75],
+      "flat_pooled_fidelity": [0.75, 0.75],
+      "scrambled_pooled_fidelity": [0.75, 0.5],
+      "shallow_pooled_fidelity": [0.25, 0.75]
+    },
+    "gain_0.05": {
+      "deep_pooled_fidelity": [0.5, 0.0],
+      "flat_pooled_fidelity": [0.25, 0.25],
+      "scrambled_pooled_fidelity": [0.5, 0.25],
+      "shallow_pooled_fidelity": [0.25, 0.25]
+    },
+    "gain_0.1": {
+      "deep_pooled_fidelity": [0.25, 0.0],
+      "flat_pooled_fidelity": [0.0, 0.0],
+      "scrambled_pooled_fidelity": [0.0, 0.0],
+      "shallow_pooled_fidelity": [0.0, 0.0]
+    }
+  },
+  "gain_rows": [
+    {
+      "capacities": {
+        "2026082501": {"deep": 0, "flat": 1, "scrambled": 1, "shallow": 0},
+        "2026082502": {"deep": 0, "flat": 0, "scrambled": 0, "shallow": 0}
+      },
+      "gain": 0.01,
+      "selectable": false
+    },
+    {
+      "capacities": {
+        "2026082501": {"deep": 0, "flat": 0, "scrambled": 0, "shallow": 0},
+        "2026082502": {"deep": 0, "flat": 0, "scrambled": 0, "shallow": 0}
+      },
+      "gain": 0.025,
+      "selectable": false
+    },
+    {
+      "capacities": {
+        "2026082501": {"deep": 0, "flat": 0, "scrambled": 0, "shallow": 0},
+        "2026082502": {"deep": 0, "flat": 0, "scrambled": 0, "shallow": 0}
+      },
+      "gain": 0.05,
+      "selectable": false
+    },
+    {
+      "capacities": {
+        "2026082501": {"deep": 0, "flat": 0, "scrambled": 0, "shallow": 0},
+        "2026082502": {"deep": 0, "flat": 0, "scrambled": 0, "shallow": 0}
+      },
+      "gain": 0.1,
+      "selectable": false
+    }
+  ],
+  "interpretation": {
+    "depth_advantage_observed": false,
+    "instrument_status": "sparse vehicle failed the positive acquisition boundary",
+    "next_discriminator": "repeat the matched depth surface on the validated dense shared-carrier support before testing slow growth",
+    "scope": "The calibration rejects the frozen degree-8 mechanism. Because nearly every arm failed at the first write, it does not isolate a general NPD-capacity effect."
+  },
+  "qualification_seeds": [2026082531, 2026082532, 2026082533, 2026082534],
+  "qualification_seeds_touched": false,
+  "schema": "nursery-npd-capacity-surface-v1-calibration-summary-v1",
+  "scientific_credit": false,
+  "selected_gain": null,
+  "status": "calibration_negative"
+}
