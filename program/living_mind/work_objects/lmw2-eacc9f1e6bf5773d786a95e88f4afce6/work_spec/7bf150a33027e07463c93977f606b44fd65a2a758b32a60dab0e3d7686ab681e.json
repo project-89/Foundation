@@ -1,0 +1,107 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "eacc9f1e6bf5773d786a95e88f4afce604fc37ba26a55fc4bf557fdf357816ad",
+    "role": "author",
+    "session_id": "20260825T190550Z-codex-retention-sensitivity-v12-author-b8a34471"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-ep-mode-lineage-v1-negative-source-contract",
+      "max_rung": 0,
+      "statement": "The compact Nursery EP Mode Lineage V1 implementation reproducibly seals a credit-false negative qualification: autonomous shared-carrier recall is present, but the frozen interference and post-growth lineage bounds are not both met. This grants no scientific, topology-invariant-memory, Nursery, Living Mind, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-ep-mode-lineage-v1-source",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "software"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "1c2f6d57063ca8dfe657b4dfbc945379f8c792fa39edda05ad43efdfbf6468f1",
+      "work_id": "lmw2-e715dea927458edf842c2a7998f5cd95",
+      "work_spec_sha256": "cd8bf309b0de52b739f967d467b36d95415d7bde915bab97da02369dd9ed8bf1"
+    }
+  ],
+  "display_id": "NURSERY_EP_MODE_LINEAGE_V1_NEGATIVE_SOURCE",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import pathlib,subprocess;C='0fe318a41dab8981fb8c490b058aacb1d529186b';P=['experiments/lm_core/nursery_ep_mode_lineage_v1','experiments/lm_core/protocols/NURSERY_EP_MODE_LINEAGE_V1_QUALIFICATION_AMENDMENT_2026-08-25.md'];assert subprocess.check_output(['git','rev-parse',C],text=True).strip()==C;subprocess.run(['git','restore','--source',C,'--worktree','--',*P],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_ep_mode_lineage_v1/tests/test_mode_lineage.py'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_ep_mode_lineage_v1/source_contract_check.py'],check=True);changed=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True).splitlines();assert len(changed)==11 and all(row.startswith('?? ') for row in changed),changed;print('NURSERY_EP_MODE_LINEAGE_V1_NEGATIVE_SOURCE_PASS')"
+      ],
+      "command_id": "SEAL_NURSERY_EP_MODE_LINEAGE_V1_NEGATIVE_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "7bf150a33027e07463c93977f606b44fd65a2a758b32a60dab0e3d7686ab681e",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "736776cf01baf92acfacac24568534e645e1d1db",
+  "prepublication_tree": "cea3e37655c8496f0dd6487afa0aac39230d17f1",
+  "question": {
+    "protocol_evidence_id": "NURSERY_EP_MODE_LINEAGE_V1_NEGATIVE_SOURCE_CONTRACT",
+    "question_key": "nursery-ep-mode-lineage-v1-negative-source-contract",
+    "statement": "Can the exact sealed V1 source package and its fresh-seed negative qualification be installed from the donor commit and validated without rerunning science or granting result credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0029.json",
+      "experiments/lm_core/protocols/NURSERY_EP_MODE_LINEAGE_V1_DESIGN_2026-08-25.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-eacc9f1e6bf5773d786a95e88f4afce6",
+      "experiments/lm_core/research_manifests/lmw2-eacc9f1e6bf5773d786a95e88f4afce6.json",
+      "experiments/lm_core/run_exact_python.sh"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_ep_mode_lineage_v1",
+      "experiments/lm_core/protocols/NURSERY_EP_MODE_LINEAGE_V1_QUALIFICATION_AMENDMENT_2026-08-25.md",
+      "experiments/lm_core/reconciliation/v2_receipts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-eacc9f1e6bf5773d786a95e88f4afce6"
+    ]
+  },
+  "work_id": "lmw2-eacc9f1e6bf5773d786a95e88f4afce6"
+}
