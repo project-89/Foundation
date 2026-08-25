@@ -1,0 +1,132 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "978a2d0982602de32dd6b172b69cd4258af736bdbda7690061b0df9bce73410c",
+    "role": "author",
+    "session_id": "20260825T074201Z-codex-retention-sensitivity-v12-author-32983b27"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-ep-associative-commit-v1-scientific-execution",
+      "max_rung": 0,
+      "statement": "One governed finite execution tests transactional acquisition and retention of five supplied directed associations under the frozen centered-EP-shaped protocol."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": true,
+    "require_separate_executor": true,
+    "required_review_kinds": [
+      "contract",
+      "prereg",
+      "software",
+      "result"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-ep-associative-commit-v1-scientific",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "65b45e583c39f70abd21694cbfac29263ce1d1438f0e99f26fa559a491e8ff05",
+      "work_id": "lmw2-581633fad6ec81968bb3fa80191a1535",
+      "work_spec_sha256": "4d9f13f62cebf1cf457525e8be01b12fddb4c01cc3e633f8de54be0091113828"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_ep_associative_commit_v1/runner.py",
+        "--mode",
+        "governed",
+        "--out-dir",
+        "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1",
+        "--lease-claim",
+        "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json"
+      ],
+      "command_id": "RUN_NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "scientific",
+  "generation": 0,
+  "object_sha256": "c219bfa46c7927f32e62a71b62187ce78228f392b9ad550911cbea902bdfcf5a",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "7d556473ff2d29a3fe753eebe27ab84bfef10ee6",
+  "prepublication_tree": "1ea43c999dc2fdfc94a688d9676659c5cece93b8",
+  "question": {
+    "protocol_evidence_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_GOVERNED",
+    "question_key": "nursery-ep-associative-commit-v1-scientific",
+    "statement": "Can a five-label addressed Nursery acquire directed associations through the centered-EP-shaped V4 update, commit them atomically, survive restart, and retain earlier committed associations?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "contract_reviewer",
+      "prereg_reviewer",
+      "software_reviewer",
+      "executor",
+      "result_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "contract_reviewer"
+      },
+      {
+        "left_role": "author",
+        "right_role": "prereg_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "result_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "result_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/hypotheses/LMHYP-0029.json",
+      "experiments/lm_core/nursery_ep_associative_commit_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-978a2d0982602de32dd6b172b69cd425",
+      "experiments/lm_core/research_manifests/lmw2-978a2d0982602de32dd6b172b69cd425.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+      "program/living_mind/work_objects/lmw2-581633fad6ec81968bb3fa80191a1535/decision/65b45e583c39f70abd21694cbfac29263ce1d1438f0e99f26fa559a491e8ff05.json",
+      "program/living_mind/work_objects/lmw2-581633fad6ec81968bb3fa80191a1535/work_spec/4d9f13f62cebf1cf457525e8be01b12fddb4c01cc3e633f8de54be0091113828.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json",
+      "experiments/lm_core/reconciliation/v2_receipts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-978a2d0982602de32dd6b172b69cd425",
+      "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1"
+    ]
+  },
+  "work_id": "lmw2-978a2d0982602de32dd6b172b69cd425"
+}
