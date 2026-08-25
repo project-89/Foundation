@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-25T08:57:57.610593Z",
+  "branch": "codex/review-nursery-final-20260825",
+  "commit": "c92bb8e068a3822b970a7901dbcad993a7b8e6bb",
+  "content_sha256": "fed3a66ed484079da109d0541880fc06b2da8876c02bc36125c218442cc92a7d",
+  "id": "20260825T085757Z-LM-CORE-RIG-handoff-fed3a66ed484",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Prereg Review."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260825T085548Z-fresh-lm-core-contract-referee-651b166d",
+    "status": "complete",
+    "summary": "PASS/no punches: final scientific contract is exact and bounded.",
+    "validation": [
+      "Contract Review object-check PASS."
+    ]
+  },
+  "schema_version": 1
+}
