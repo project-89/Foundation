@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-25T08:10:48.369989Z",
+  "branch": "codex/review-nursery-readiness-20260825",
+  "commit": "5fd2f91daf7821043d3848b49ab9ce4761b8125e",
+  "content_sha256": "bf369b59036591dcfa9055655417c5b1c560ac598d7597259b312c2bde5dca52",
+  "id": "20260825T081048Z-LM-CORE-RIG-handoff-bf369b590365",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Integrator fast-forwards the reviewed lineage, renders views, then a fresh scientific Work may depend on this Decision."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260825T080750Z-fresh-lm-core-evidence-adjudicator-96df199a",
+    "status": "complete",
+    "summary": "COMPLETE Decision 53878de7b542fbc68750dc91610f67494b50c223eb0ab019eb718b15966a20af grants only the reviewed readiness source contract; no science credit.",
+    "validation": [
+      "Decision object-check PASS; stage complete; blockers empty; merge clean."
+    ]
+  },
+  "schema_version": 1
+}
