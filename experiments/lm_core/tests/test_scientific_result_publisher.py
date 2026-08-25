@@ -394,6 +394,22 @@ class ScientificResultPublisherTests(unittest.TestCase):
             ):
                 publisher._protocol_adapter(invalid)
 
+    def test_bulk_corpus_is_refused_before_git_publication(self) -> None:
+        protocol = self.synthetic_adapter(
+            self.repo, self.spec, self.candidate, self.receipt, self.command
+        )
+        oversized = publisher.ProtocolResult(
+            **{
+                **protocol.__dict__,
+                "corpus_bytes": publisher.MAX_GIT_CORPUS_BYTES + 1,
+            }
+        )
+        with self.assertRaisesRegex(
+            publisher.PublicationError, "Git is the authority ledger"
+        ):
+            publisher._require_git_sized_corpus(oversized)
+        publisher._require_git_sized_corpus(protocol)
+
     def test_happy_path_commits_corpus_then_immutable_v2_receipt(self) -> None:
         result = self.publish()
         self.assertEqual(result["publication_status"], "receipt_submitted")

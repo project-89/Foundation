@@ -51,6 +51,8 @@ MAX_PUBLISHER_STREAM_BYTES = 64 * 1024 * 1024
 MAX_PUBLISHER_MANIFEST_BYTES = 128 * 1024 * 1024
 MAX_CORPUS_FILES = 250_000
 MAX_CORPUS_ENTRIES = MAX_CORPUS_FILES + 4_096
+MAX_GIT_CORPUS_FILES = 10_000
+MAX_GIT_CORPUS_BYTES = 2 * 1024**3
 OPERATIONAL_RECEIPT_KEYS = {
     "actual_environment",
     "argv",
@@ -861,6 +863,17 @@ class ProtocolResult:
     corpus_bytes: int
     max_output_bytes: int
     protocol_seals: dict[str, Any]
+
+
+def _require_git_sized_corpus(protocol: ProtocolResult) -> None:
+    if (
+        len(protocol.corpus_inventory) > MAX_GIT_CORPUS_FILES
+        or protocol.corpus_bytes > MAX_GIT_CORPUS_BYTES
+    ):
+        raise PublicationError(
+            "bulk scientific corpus requires a verified external content-addressed archive; "
+            "Git is the authority ledger, not the corpus warehouse"
+        )
 
 
 ProtocolAdapter = Callable[
@@ -2913,6 +2926,7 @@ def publish_result(
             worktree, spec, candidate, receipt, execution["command"]
         )
         _validate_handoff_dirty_paths(handoff, protocol)
+        _require_git_sized_corpus(protocol)
         evidence_root = (
             PurePosixPath(RECEIPT_ROOT) / work_id / "scientific-results" / run_id
         )
