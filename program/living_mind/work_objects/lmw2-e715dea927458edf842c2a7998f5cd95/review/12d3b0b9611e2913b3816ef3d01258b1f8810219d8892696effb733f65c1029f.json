@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "NO_WRITE_CONTROL",
+      "description": "The no-write control must remain below the preregistered fidelity ceiling.",
+      "evidence_sha256": "61bdc0a2ef9f7091d77d450dd3293594146f034674a80d6f1d1e90f0015b53e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TRANSACTION_ROLLBACK_RESTART",
+      "description": "Abort and restart must preserve the sealed checkpoint and answers byte-exactly.",
+      "evidence_sha256": "61bdc0a2ef9f7091d77d450dd3293594146f034674a80d6f1d1e90f0015b53e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "QUERY_MUTATION_OR_DOUBLE_OWNER",
+      "description": "Queries must remain read-only and consequences must have one owner.",
+      "evidence_sha256": "61bdc0a2ef9f7091d77d450dd3293594146f034674a80d6f1d1e90f0015b53e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OUTSIDE_SCOPE_MUTATION",
+      "description": "Matrices outside the committed association scope must remain byte-exact.",
+      "evidence_sha256": "61bdc0a2ef9f7091d77d450dd3293594146f034674a80d6f1d1e90f0015b53e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FALSE_COVARIANCE",
+      "description": "One-sided and unpermuted updates must not masquerade as simultaneous slot covariance.",
+      "evidence_sha256": "61bdc0a2ef9f7091d77d450dd3293594146f034674a80d6f1d1e90f0015b53e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PUBLISHER_WRAPPER_LAUNDERING",
+      "description": "A post-receipt wrapper defect must neither erase valid evidence nor manufacture scientific credit.",
+      "evidence_sha256": "61bdc0a2ef9f7091d77d450dd3293594146f034674a80d6f1d1e90f0015b53e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_INFLATION",
+      "description": "The exact toy-protocol result must not be inflated into general continual-learning or architecture credit.",
+      "evidence_sha256": "61bdc0a2ef9f7091d77d450dd3293594146f034674a80d6f1d1e90f0015b53e3",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC_003",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "foundation-ci",
+    "target_session_id": "20260825T090519Z-foundation-ci-07090621"
+  },
+  "object_sha256": "12d3b0b9611e2913b3816ef3d01258b1f8810219d8892696effb733f65c1029f",
+  "object_type": "review",
+  "prepublication_commit": "7dc2ee9b7fd7ff16686124c1ec39338c5cfe7dd5",
+  "prepublication_tree": "33792dfc2540f1008be78300806071ffb4f47485",
+  "punches": [],
+  "report": {
+    "bytes": 3148,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e715dea927458edf842c2a7998f5cd95/NURSERY_EP_ASSOCIATIVE_COMMIT_V1_RESULT_REVIEW_2026-08-25.md",
+    "sha256": "61bdc0a2ef9f7091d77d450dd3293594146f034674a80d6f1d1e90f0015b53e3"
+  },
+  "review_kind": "result",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "61bdc0a2ef9f7091d77d450dd3293594146f034674a80d6f1d1e90f0015b53e3",
+    "role": "result_reviewer",
+    "session_id": "20260825T091321Z-fresh-lm-core-contract-referee-41192e79"
+  },
+  "schema_version": 2,
+  "target_sha256": "8fe6631b12c02c4454b42c439852cc5381265312ef4aa03e62caea0bc5578298",
+  "target_type": "run_receipt",
+  "verdict": "PASS",
+  "work_id": "lmw2-e715dea927458edf842c2a7998f5cd95",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "cd8bf309b0de52b739f967d467b36d95415d7bde915bab97da02369dd9ed8bf1"
+}
