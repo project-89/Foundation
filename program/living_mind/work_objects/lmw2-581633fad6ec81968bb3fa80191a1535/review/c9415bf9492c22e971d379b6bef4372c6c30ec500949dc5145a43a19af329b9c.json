@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "HIDDEN_SOURCE_MUTATION",
+      "description": "Require the Candidate delta to be exactly one focused operational receipt with no source postimage.",
+      "evidence_sha256": "095f24c2e4841533f3ac027e4278185b335f448fd097630f6943489e7e60f87f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PILOT_AUTHORITY_LAUNDERING",
+      "description": "Require the source checker and Work ceiling to remain experiment-free and scientific-credit-false.",
+      "evidence_sha256": "095f24c2e4841533f3ac027e4278185b335f448fd097630f6943489e7e60f87f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNPUBLISHABLE_PROTOCOL_ALIAS",
+      "description": "Require direct protocol registration and a direct Nursery publisher adapter rather than an EP-V4 alias.",
+      "evidence_sha256": "095f24c2e4841533f3ac027e4278185b335f448fd097630f6943489e7e60f87f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BULK_CORPUS_GIT_SMUGGLING",
+      "description": "Require the 64-file and 50,000,000-byte Nursery ceilings plus the generic Git corpus ceiling.",
+      "evidence_sha256": "095f24c2e4841533f3ac027e4278185b335f448fd097630f6943489e7e60f87f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RESULT_CHAIN_SUBSTITUTION",
+      "description": "Require exact result, manifest, completion, execution-claim, predicate-set, and digest-chain validation.",
+      "evidence_sha256": "095f24c2e4841533f3ac027e4278185b335f448fd097630f6943489e7e60f87f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCHEDULER_SCAR_ERASURE",
+      "description": "Require the corrected Work question to retain the withdrawn unknown-capacity predecessor identity.",
+      "evidence_sha256": "095f24c2e4841533f3ac027e4278185b335f448fd097630f6943489e7e60f87f",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SOURCE_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260825T073121Z-codex-retention-builder-v1-4-12e672d1"
+  },
+  "object_sha256": "c9415bf9492c22e971d379b6bef4372c6c30ec500949dc5145a43a19af329b9c",
+  "object_type": "review",
+  "prepublication_commit": "94f35c20c89be3a146cc9fb198caaa5e3fe9cb64",
+  "prepublication_tree": "3c81a18a24208f365febac8ea369cd5c7bb46bea",
+  "punches": [],
+  "report": {
+    "bytes": 4316,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-581633fad6ec81968bb3fa80191a1535/NURSERY_EP_SOURCE_SOFTWARE_REVIEW_2026-08-25.md",
+    "sha256": "095f24c2e4841533f3ac027e4278185b335f448fd097630f6943489e7e60f87f"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "095f24c2e4841533f3ac027e4278185b335f448fd097630f6943489e7e60f87f",
+    "role": "software_reviewer",
+    "session_id": "20260825T073323Z-fresh-lm-core-software-referee-e075a6bc"
+  },
+  "schema_version": 2,
+  "target_sha256": "13851dee695a7dcea1e9d1483897d6f6a440ee3b91688f3d220857641776707c",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-581633fad6ec81968bb3fa80191a1535",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4d9f13f62cebf1cf457525e8be01b12fddb4c01cc3e633f8de54be0091113828"
+}
