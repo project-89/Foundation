@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-25T08:24:19.563821Z",
+  "branch": "codex/review-nursery-science-20260825",
+  "commit": "b0ecea784f9cc8961763ea5c5be5fa286365944c",
+  "content_sha256": "f756ec462306105e892646f0df79d16dd3a8993785c11efaa940ba409fc770e2",
+  "id": "20260825T082419Z-LM-CORE-RIG-handoff-f756ec462306",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Independent software Review of the readiness Candidate and execution path."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260825T082205Z-fresh-lm-core-contract-referee-0f21ef3a",
+    "status": "complete",
+    "summary": "PASS/no punches: endpoints, falsifier, seeds, controls, custody, time, and compact storage ceilings are frozen before execution.",
+    "validation": [
+      "Prereg Review 4cb30edf935df2905d9b35434cb4f356ea217c2ec2c1c7c735dca6a8ec49dad7 object-check PASS; only software Review remains."
+    ]
+  },
+  "schema_version": 1
+}
