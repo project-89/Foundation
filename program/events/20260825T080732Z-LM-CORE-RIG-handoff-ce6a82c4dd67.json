@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-25T08:07:32.333768Z",
+  "branch": "codex/review-nursery-readiness-20260825",
+  "commit": "f7bcecb2a2a59cedd633d52fdcb268f3ab322dc5",
+  "content_sha256": "ce6a82c4dd67c6c1a455502bb93613415e54bf10a10fa0f6fc77633d00ed2645",
+  "id": "20260825T080732Z-LM-CORE-RIG-handoff-ce6a82c4dd67",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Distinct adjudicator publishes the narrow source Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260825T080430Z-fresh-lm-core-software-referee-471f6a70",
+    "status": "complete",
+    "summary": "PASS/no punches: readiness Candidate is fail-closed under builder custody, does not spend scientific execution, and cannot be published as a result receipt.",
+    "validation": [
+      "Review 4e8ca52c532cf48e63b32c5239bd29bda0c8b2f2a87bd7640b8427b42eee5839 object-check PASS; stage decision_pending; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}
