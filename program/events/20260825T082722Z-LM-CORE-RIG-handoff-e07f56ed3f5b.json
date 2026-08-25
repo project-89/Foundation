@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-25T08:27:22.346449Z",
+  "branch": "codex/review-nursery-science-20260825",
+  "commit": "b57fd5f2d4c7fe3114ceeab69c7c4ae67a21eabf",
+  "content_sha256": "e07f56ed3f5b17c8d9c57409c1553aecd0af6a3955fcd1848715b0e3be5c7cd9",
+  "id": "20260825T082722Z-LM-CORE-RIG-handoff-e07f56ed3f5b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Integrator settles the three pre-execution Reviews; executor may then run once."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260825T082425Z-fresh-lm-core-software-referee-be24d84f",
+    "status": "complete",
+    "summary": "PASS/no punches: readiness Candidate is fail-closed, compact, non-spending, and cannot be laundered into result publication.",
+    "validation": [
+      "Software Review b56f5735ae0ed140702426bb15b8cf5c4f22f0ec71799044fc33822ace9ee760 object-check PASS; stage execution_ready; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}
