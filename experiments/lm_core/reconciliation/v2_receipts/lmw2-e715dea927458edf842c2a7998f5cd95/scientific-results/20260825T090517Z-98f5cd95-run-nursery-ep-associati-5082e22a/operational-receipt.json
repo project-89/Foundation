@@ -1,0 +1,97 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/nursery_ep_associative_commit_v1/runner.py",
+    "--mode",
+    "governed",
+    "--out-dir",
+    "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1",
+    "--lease-claim",
+    "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json"
+  ],
+  "authority_commit": "fc8fa858b704a08e12c9004fb84052684bdea199",
+  "authority_tree": "a4ed08a1cf03d8ce176dce00bef55529fb6731af",
+  "branch": "codex/run-98f5cd95-20260825t090517z-5082e22a",
+  "candidate_seal": {
+    "status": "not_attempted"
+  },
+  "cleanup": {
+    "activity_stopped": true,
+    "errors": [],
+    "handoff": true,
+    "handoff_event": "program/events/20260825T090611Z-LM-CORE-RIG-handoff-c63e23481ff1.json",
+    "handoff_event_committed": true
+  },
+  "command_id": "RUN_NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC",
+  "command_outcome": "passed",
+  "credit": false,
+  "cwd": ".",
+  "duration_seconds": 54.719485,
+  "execution_mode": "scientific_execution",
+  "executor": {
+    "actor_id": "foundation-ci",
+    "context_sha256": "f000aa7ab0dd02b45bef6180a3e7efa40c59792034477f398e67763dbadc7c89",
+    "execution_id": "20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a",
+    "role": "executor",
+    "session_id": "20260825T090519Z-foundation-ci-07090621"
+  },
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "finished_at": "2026-08-25T09:06:11.713268Z",
+  "git_status": [
+    "?? experiments/lm_core/execution_leases/",
+    "?? experiments/lm_core/results/"
+  ],
+  "lean_cache": {
+    "status": "not_required"
+  },
+  "lifecycle_errors": [],
+  "model": "gpt-5.6",
+  "outcome": "passed",
+  "provider": "openai",
+  "receipt_kind": "operational_execution_v2",
+  "receipt_sha256": "ecf04a37c6b5a9e69270fc0082309f9291805e31458988502f31dd9ba654c0c2",
+  "resources": {
+    "cpu_seconds": 53.666235,
+    "peak_rss_bytes": 535298048,
+    "wall_seconds": 54.719494
+  },
+  "run_id": "20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a",
+  "schema_version": 2,
+  "session_id": "20260825T090519Z-foundation-ci-07090621",
+  "signal": null,
+  "source_commit_after": "ccbefc25989260d760c212a42921ae522fbdf077",
+  "source_tree_after": "7276d70cf0c3b0ff6a2824714b174179dde91c5c",
+  "started_at": "2026-08-25T09:05:17.049190Z",
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-e715dea927458edf842c2a7998f5cd95/20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a/stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_truncated": false,
+  "stdout": {
+    "bytes": 234,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-e715dea927458edf842c2a7998f5cd95/20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a/stdout.txt",
+    "sha256": "cda94efefb669f85b2774f7186baa58db6e49a806b5226bc89c94ec4098396c3"
+  },
+  "stdout_truncated": false,
+  "timeout_seconds": 900.0,
+  "work_id": "lmw2-e715dea927458edf842c2a7998f5cd95",
+  "work_spec_sha256": "cd8bf309b0de52b739f967d467b36d95415d7bde915bab97da02369dd9ed8bf1",
+  "worktree": "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a/worktree"
+}

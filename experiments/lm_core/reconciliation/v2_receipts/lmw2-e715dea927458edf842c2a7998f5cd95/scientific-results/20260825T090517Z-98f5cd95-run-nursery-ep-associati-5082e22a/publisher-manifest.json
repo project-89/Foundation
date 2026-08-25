@@ -1,0 +1,384 @@
+{
+  "candidate": {
+    "content_inventory_merkle": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 1,
+      "sha256": "4ac4dce24a9879d2034a04599f31558a51d3bb664894e5cf1dc4450b8829d49c"
+    },
+    "object_sha256": "c0d7716cd47453f34d7fed52d94d093e1c1b6f59fb3ecc19d3b19b5ffbee911d"
+  },
+  "command": {
+    "command_id": "RUN_NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC",
+    "command_sha256": "38889a5f47b88a583a16cd04fe469487e2af04042c30a37f0fd457d0a1ca98fd",
+    "environment": [
+      {
+        "name": "GIT_CONFIG_NOSYSTEM",
+        "value": "1",
+        "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "name": "GIT_TERMINAL_PROMPT",
+        "value": "0",
+        "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "name": "HOME",
+        "value": "$RUN_HOME",
+        "value_sha256": "fa99356f7960b1c273891fedf8f15d34d0622d5598e6e084b1acacbd120f5c88"
+      },
+      {
+        "name": "LANG",
+        "value": "C",
+        "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+      },
+      {
+        "name": "LC_ALL",
+        "value": "C",
+        "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+      },
+      {
+        "name": "PATH",
+        "value": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "value_sha256": "5d6967fc178746284c521c05e2a909e8a79f20925fb0b18dc67faf8c9de798f7"
+      },
+      {
+        "name": "PYTHONDONTWRITEBYTECODE",
+        "value": "1",
+        "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "name": "PYTHONHASHSEED",
+        "value": "0",
+        "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "name": "TMPDIR",
+        "value": "$RUN_TMP",
+        "value_sha256": "00479eea95ee9f0ad277553304400818ee90ad384460daef2ca0aec3bbaf89f0"
+      },
+      {
+        "name": "TZ",
+        "value": "UTC",
+        "value_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
+      }
+    ],
+    "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+  },
+  "credit": false,
+  "dependencies": [
+    {
+      "decision_sha256": "573e544f870ce423c14aa6da8e641f1c9bd70ce8bf84a74b83ddcc70a883185c",
+      "work_id": "lmw2-f427f74b72f9abf75f1884eaf041bf89",
+      "work_spec_sha256": "cac2776498fd1799b26eb2d85c03e189556721b94483ec0d484f524c63cafdf6"
+    }
+  ],
+  "executor": {
+    "actor_id": "foundation-ci",
+    "context_sha256": "f000aa7ab0dd02b45bef6180a3e7efa40c59792034477f398e67763dbadc7c89",
+    "execution_id": "20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a",
+    "role": "executor",
+    "session_id": "20260825T090519Z-foundation-ci-07090621"
+  },
+  "lease_claim": {
+    "bytes": 384,
+    "path": "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json",
+    "sha256": "64dc84d3100a2361efaf622522b89f217a40773c89a276a651ecee9079ae041e"
+  },
+  "operational_receipt": {
+    "bytes": 4047,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e715dea927458edf842c2a7998f5cd95/scientific-results/20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a/operational-receipt.json",
+    "sha256": "865bad6d6668cec0958f826fc5eeb06a575048e13bc95c00275c69080eb3740c"
+  },
+  "protocol_seals": {
+    "engineering_authority": {
+      "decision_sha256": "573e544f870ce423c14aa6da8e641f1c9bd70ce8bf84a74b83ddcc70a883185c",
+      "work_id": "lmw2-f427f74b72f9abf75f1884eaf041bf89",
+      "work_spec_sha256": "cac2776498fd1799b26eb2d85c03e189556721b94483ec0d484f524c63cafdf6"
+    },
+    "preregistration": {
+      "bytes": 2956,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/nursery_ep_associative_commit_v1/scientific_preregistration.json",
+      "sha256": "104b254737ca15e3cca014bd9d8897310f3d23068d68e2bf0fc73f6128d6e488"
+    },
+    "protocol_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_GOVERNED"
+  },
+  "result": {
+    "completion": {
+      "bytes": 310,
+      "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/COMPLETE.json",
+      "sha256": "7c9f7bf783b9b694053b661754ecd26fc0257167831d985503c352a2b43b00a3"
+    },
+    "corpus_bytes": 729294,
+    "corpus_file_count": 36,
+    "corpus_inventory": [
+      {
+        "bytes": 310,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/COMPLETE.json",
+        "relative_path": "COMPLETE.json",
+        "sha256": "7c9f7bf783b9b694053b661754ecd26fc0257167831d985503c352a2b43b00a3"
+      },
+      {
+        "bytes": 1020,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/EXPERIMENT_JOURNAL.md",
+        "relative_path": "EXPERIMENT_JOURNAL.md",
+        "sha256": "0ff248031a74273edc844f4a13db64db1de776f707811645ed9dae6872b1a68a"
+      },
+      {
+        "bytes": 6029,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/output-manifest.json",
+        "relative_path": "output-manifest.json",
+        "sha256": "91cd0de3f4401f26a43f82cb3bac8a7abe1f4490de8f21edd3c55b11cfcf74cb"
+      },
+      {
+        "bytes": 34635,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/result.json",
+        "relative_path": "result.json",
+        "sha256": "0fec73e96f16d771c6e783c038717e0361e8e4b16f0404d75b952442c4a984a2"
+      },
+      {
+        "bytes": 230,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-0/HEAD.json",
+        "relative_path": "unit-0/HEAD.json",
+        "sha256": "a270c3e6658f57a041f93a810e455d34229de66457ad338d28cf603e5ed4dd97"
+      },
+      {
+        "bytes": 55468,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-0/checkpoints/0046d0827b954b288d6556595c7455951094b7a949e244750be83e94b31df7e3.json",
+        "relative_path": "unit-0/checkpoints/0046d0827b954b288d6556595c7455951094b7a949e244750be83e94b31df7e3.json",
+        "sha256": "0046d0827b954b288d6556595c7455951094b7a949e244750be83e94b31df7e3"
+      },
+      {
+        "bytes": 192,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-0/checkpoints/3fd230737a59e9562213d7c5cdb222c53698daec5f81bf6425ab9558c3e181d3.json",
+        "relative_path": "unit-0/checkpoints/3fd230737a59e9562213d7c5cdb222c53698daec5f81bf6425ab9558c3e181d3.json",
+        "sha256": "3fd230737a59e9562213d7c5cdb222c53698daec5f81bf6425ab9558c3e181d3"
+      },
+      {
+        "bytes": 22303,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-0/checkpoints/762f8488eb84f06fb5baa1c1c771038cfc7b310db36b428a777d793176eca427.json",
+        "relative_path": "unit-0/checkpoints/762f8488eb84f06fb5baa1c1c771038cfc7b310db36b428a777d793176eca427.json",
+        "sha256": "762f8488eb84f06fb5baa1c1c771038cfc7b310db36b428a777d793176eca427"
+      },
+      {
+        "bytes": 33358,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-0/checkpoints/c506232c4009a1e5684857a06fac4c616d7c08e96b62992f48cd1bff11e558bc.json",
+        "relative_path": "unit-0/checkpoints/c506232c4009a1e5684857a06fac4c616d7c08e96b62992f48cd1bff11e558bc.json",
+        "sha256": "c506232c4009a1e5684857a06fac4c616d7c08e96b62992f48cd1bff11e558bc"
+      },
+      {
+        "bytes": 44413,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-0/checkpoints/ca6821125fc7414e795d3f405da713f15b25bd1bde4dc815e0cf1d152dcd1582.json",
+        "relative_path": "unit-0/checkpoints/ca6821125fc7414e795d3f405da713f15b25bd1bde4dc815e0cf1d152dcd1582.json",
+        "sha256": "ca6821125fc7414e795d3f405da713f15b25bd1bde4dc815e0cf1d152dcd1582"
+      },
+      {
+        "bytes": 11247,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-0/checkpoints/db26094305dd71ed149e9c78943650be5e6fda7ff4dc6f8ffe0777c7a9a5ab03.json",
+        "relative_path": "unit-0/checkpoints/db26094305dd71ed149e9c78943650be5e6fda7ff4dc6f8ffe0777c7a9a5ab03.json",
+        "sha256": "db26094305dd71ed149e9c78943650be5e6fda7ff4dc6f8ffe0777c7a9a5ab03"
+      },
+      {
+        "bytes": 4614,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-0/journal.jsonl",
+        "relative_path": "unit-0/journal.jsonl",
+        "sha256": "c187515415f2bad7c5345bbcdaf5bb328c61593b4a1baccba5514e77bc5da611"
+      },
+      {
+        "bytes": 230,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-1/HEAD.json",
+        "relative_path": "unit-1/HEAD.json",
+        "sha256": "6156712217c0b950e615590f4965bcfccdba5e4877b685f1151473802744bebd"
+      },
+      {
+        "bytes": 22303,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-1/checkpoints/0fe1b0c3762c7a52ee15e712caba51c2b1550d5fdd8ddd424b43d5177b3604fd.json",
+        "relative_path": "unit-1/checkpoints/0fe1b0c3762c7a52ee15e712caba51c2b1550d5fdd8ddd424b43d5177b3604fd.json",
+        "sha256": "0fe1b0c3762c7a52ee15e712caba51c2b1550d5fdd8ddd424b43d5177b3604fd"
+      },
+      {
+        "bytes": 44413,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-1/checkpoints/2c4dd8752c730d705a6de1f4987ef0568fe6116432b6eb7c2fc147000cb79ecb.json",
+        "relative_path": "unit-1/checkpoints/2c4dd8752c730d705a6de1f4987ef0568fe6116432b6eb7c2fc147000cb79ecb.json",
+        "sha256": "2c4dd8752c730d705a6de1f4987ef0568fe6116432b6eb7c2fc147000cb79ecb"
+      },
+      {
+        "bytes": 11247,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-1/checkpoints/6db4ba60318c3449d890ceee56804ba9d37135ecef2994b5cbee22e5ef9ce274.json",
+        "relative_path": "unit-1/checkpoints/6db4ba60318c3449d890ceee56804ba9d37135ecef2994b5cbee22e5ef9ce274.json",
+        "sha256": "6db4ba60318c3449d890ceee56804ba9d37135ecef2994b5cbee22e5ef9ce274"
+      },
+      {
+        "bytes": 33358,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-1/checkpoints/7783d477d6cd45498bbd270966b6146d129e961b881ca7ee242636823d516302.json",
+        "relative_path": "unit-1/checkpoints/7783d477d6cd45498bbd270966b6146d129e961b881ca7ee242636823d516302.json",
+        "sha256": "7783d477d6cd45498bbd270966b6146d129e961b881ca7ee242636823d516302"
+      },
+      {
+        "bytes": 55468,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-1/checkpoints/bf923acbe5fa00b1e952378fdfe22c9c9d3ef338b5547dcf4ee789be85a2cc2e.json",
+        "relative_path": "unit-1/checkpoints/bf923acbe5fa00b1e952378fdfe22c9c9d3ef338b5547dcf4ee789be85a2cc2e.json",
+        "sha256": "bf923acbe5fa00b1e952378fdfe22c9c9d3ef338b5547dcf4ee789be85a2cc2e"
+      },
+      {
+        "bytes": 192,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-1/checkpoints/c59b7a46bfc8bfd8a549ed06a506672ae32dbf45d7059b5dcf6412e428e72f90.json",
+        "relative_path": "unit-1/checkpoints/c59b7a46bfc8bfd8a549ed06a506672ae32dbf45d7059b5dcf6412e428e72f90.json",
+        "sha256": "c59b7a46bfc8bfd8a549ed06a506672ae32dbf45d7059b5dcf6412e428e72f90"
+      },
+      {
+        "bytes": 4614,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-1/journal.jsonl",
+        "relative_path": "unit-1/journal.jsonl",
+        "sha256": "e5b5c3f9adcc76c34659b6abcfa9e43a7fdab78fb68c6566c5464535a9846d7d"
+      },
+      {
+        "bytes": 230,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-2/HEAD.json",
+        "relative_path": "unit-2/HEAD.json",
+        "sha256": "1328abd5034c656000c05afea1f2d5a7b7ae44c03aa22a7fecfaaaf4f2edd7a0"
+      },
+      {
+        "bytes": 44413,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-2/checkpoints/0678c4596ebc2448a0858f7a1dc3954bc305e26e4927cd5af0185de95eef9334.json",
+        "relative_path": "unit-2/checkpoints/0678c4596ebc2448a0858f7a1dc3954bc305e26e4927cd5af0185de95eef9334.json",
+        "sha256": "0678c4596ebc2448a0858f7a1dc3954bc305e26e4927cd5af0185de95eef9334"
+      },
+      {
+        "bytes": 22303,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-2/checkpoints/415ebdf3f9d3ec782eada5c01038d3eddbe2910781a9e8cbf16b583df28bda1a.json",
+        "relative_path": "unit-2/checkpoints/415ebdf3f9d3ec782eada5c01038d3eddbe2910781a9e8cbf16b583df28bda1a.json",
+        "sha256": "415ebdf3f9d3ec782eada5c01038d3eddbe2910781a9e8cbf16b583df28bda1a"
+      },
+      {
+        "bytes": 55468,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-2/checkpoints/6a973411a5ef2754d9bc340ed430d705984b149bb12aca47b69ef7b9d53ff71b.json",
+        "relative_path": "unit-2/checkpoints/6a973411a5ef2754d9bc340ed430d705984b149bb12aca47b69ef7b9d53ff71b.json",
+        "sha256": "6a973411a5ef2754d9bc340ed430d705984b149bb12aca47b69ef7b9d53ff71b"
+      },
+      {
+        "bytes": 11247,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-2/checkpoints/80593930938e461e770210382ea99f42bd66ebe6d45d50160b152a36ab0d4e5c.json",
+        "relative_path": "unit-2/checkpoints/80593930938e461e770210382ea99f42bd66ebe6d45d50160b152a36ab0d4e5c.json",
+        "sha256": "80593930938e461e770210382ea99f42bd66ebe6d45d50160b152a36ab0d4e5c"
+      },
+      {
+        "bytes": 192,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-2/checkpoints/96d315d79a5959a6149c4c6bab84ef7ea6fb6bc528d149859658c9512ed1e361.json",
+        "relative_path": "unit-2/checkpoints/96d315d79a5959a6149c4c6bab84ef7ea6fb6bc528d149859658c9512ed1e361.json",
+        "sha256": "96d315d79a5959a6149c4c6bab84ef7ea6fb6bc528d149859658c9512ed1e361"
+      },
+      {
+        "bytes": 33358,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-2/checkpoints/a89625d6da7aca2d1928feeafcb104e1102740e6cd17f5f415a1cb118b0ea2d7.json",
+        "relative_path": "unit-2/checkpoints/a89625d6da7aca2d1928feeafcb104e1102740e6cd17f5f415a1cb118b0ea2d7.json",
+        "sha256": "a89625d6da7aca2d1928feeafcb104e1102740e6cd17f5f415a1cb118b0ea2d7"
+      },
+      {
+        "bytes": 4614,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-2/journal.jsonl",
+        "relative_path": "unit-2/journal.jsonl",
+        "sha256": "10e34bcbc6bdbf11d9cd623374d88938fdf83f2f86e89165e416ac16340c6706"
+      },
+      {
+        "bytes": 230,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-3/HEAD.json",
+        "relative_path": "unit-3/HEAD.json",
+        "sha256": "6156df3b5db6f38fd6aa4ed8ac30f1a450480ce8544fee8e9a88d79ac84e3e11"
+      },
+      {
+        "bytes": 11247,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-3/checkpoints/3037adb42749a07a737981028b6e5f9eb6d6da724a66a7bff279d4de70cd7544.json",
+        "relative_path": "unit-3/checkpoints/3037adb42749a07a737981028b6e5f9eb6d6da724a66a7bff279d4de70cd7544.json",
+        "sha256": "3037adb42749a07a737981028b6e5f9eb6d6da724a66a7bff279d4de70cd7544"
+      },
+      {
+        "bytes": 55468,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-3/checkpoints/3bf8244405888e2b328ace65ccde40e9f993a5671accb12ce1f5f3c7cd5ae26c.json",
+        "relative_path": "unit-3/checkpoints/3bf8244405888e2b328ace65ccde40e9f993a5671accb12ce1f5f3c7cd5ae26c.json",
+        "sha256": "3bf8244405888e2b328ace65ccde40e9f993a5671accb12ce1f5f3c7cd5ae26c"
+      },
+      {
+        "bytes": 33358,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-3/checkpoints/61271db88dd290344b06afa8cabfca6044e4ba31571e4f21df7ee7ee14cd625f.json",
+        "relative_path": "unit-3/checkpoints/61271db88dd290344b06afa8cabfca6044e4ba31571e4f21df7ee7ee14cd625f.json",
+        "sha256": "61271db88dd290344b06afa8cabfca6044e4ba31571e4f21df7ee7ee14cd625f"
+      },
+      {
+        "bytes": 192,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-3/checkpoints/88a25f07f816d515b0d5eaa456328d05b8d241dfac14865a069e3c98651d27f8.json",
+        "relative_path": "unit-3/checkpoints/88a25f07f816d515b0d5eaa456328d05b8d241dfac14865a069e3c98651d27f8.json",
+        "sha256": "88a25f07f816d515b0d5eaa456328d05b8d241dfac14865a069e3c98651d27f8"
+      },
+      {
+        "bytes": 44413,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-3/checkpoints/ab12c436abafb1e5459ec443845060fc503630db2958fac72c70dc3d7a536aaa.json",
+        "relative_path": "unit-3/checkpoints/ab12c436abafb1e5459ec443845060fc503630db2958fac72c70dc3d7a536aaa.json",
+        "sha256": "ab12c436abafb1e5459ec443845060fc503630db2958fac72c70dc3d7a536aaa"
+      },
+      {
+        "bytes": 22303,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-3/checkpoints/bcf8b58eef3069340116ec19e365dc2c98aab91278e444d611f298d0bff2221f.json",
+        "relative_path": "unit-3/checkpoints/bcf8b58eef3069340116ec19e365dc2c98aab91278e444d611f298d0bff2221f.json",
+        "sha256": "bcf8b58eef3069340116ec19e365dc2c98aab91278e444d611f298d0bff2221f"
+      },
+      {
+        "bytes": 4614,
+        "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/unit-3/journal.jsonl",
+        "relative_path": "unit-3/journal.jsonl",
+        "sha256": "5d95e94bc9061399dba9dd6c94802861b04f07f476b06a0c11e6a0051f1b6cfe"
+      }
+    ],
+    "corpus_merkle": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 36,
+      "sha256": "abd5fb4dc38f72352fe0e25b910e9d0275d0e32f8fb062c201333b2761ce7c0f"
+    },
+    "max_output_bytes": 50000000,
+    "output_directory": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1",
+    "primary": {
+      "bytes": 34635,
+      "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/result.json",
+      "sha256": "0fec73e96f16d771c6e783c038717e0361e8e4b16f0404d75b952442c4a984a2"
+    },
+    "source_manifest": {
+      "bytes": 6029,
+      "path": "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1/output-manifest.json",
+      "sha256": "91cd0de3f4401f26a43f82cb3bac8a7abe1f4490de8f21edd3c55b11cfcf74cb"
+    }
+  },
+  "runtime": {
+    "authority_commit": "fc8fa858b704a08e12c9004fb84052684bdea199",
+    "authority_tree": "a4ed08a1cf03d8ce176dce00bef55529fb6731af",
+    "execution_id": "20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a",
+    "finished_at": "2026-08-25T09:06:11.713268Z",
+    "resources": {
+      "cpu_seconds": 53.666235,
+      "peak_rss_bytes": 535298048,
+      "wall_seconds": 54.719494
+    },
+    "source_commit": "ccbefc25989260d760c212a42921ae522fbdf077",
+    "source_tree": "7276d70cf0c3b0ff6a2824714b174179dde91c5c",
+    "started_at": "2026-08-25T09:05:17.049190Z"
+  },
+  "schema": "foundation-scientific-result-manifest-v1",
+  "state": "completed_corpus",
+  "streams": {
+    "stderr": {
+      "bytes": 0,
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e715dea927458edf842c2a7998f5cd95/scientific-results/20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 234,
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e715dea927458edf842c2a7998f5cd95/scientific-results/20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a/stdout.txt",
+      "sha256": "cda94efefb669f85b2774f7186baa58db6e49a806b5226bc89c94ec4098396c3"
+    }
+  },
+  "work": {
+    "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC_003",
+    "generation": 0,
+    "work_id": "lmw2-e715dea927458edf842c2a7998f5cd95",
+    "work_spec_sha256": "cd8bf309b0de52b739f967d467b36d95415d7bde915bab97da02369dd9ed8bf1"
+  }
+}
