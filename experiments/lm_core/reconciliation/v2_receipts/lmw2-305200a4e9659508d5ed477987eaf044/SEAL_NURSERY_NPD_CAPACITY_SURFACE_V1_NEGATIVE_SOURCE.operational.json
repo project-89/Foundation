@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import pathlib,subprocess;C='6a3f678d4705a043d1a025f53ea15779b0bd4969';P=['experiments/lm_core/nursery_npd_capacity_surface_v1','experiments/lm_core/protocols/NURSERY_NPD_CAPACITY_SURFACE_V1_DESIGN_2026-08-25.md','experiments/lm_core/hypotheses/LMHYP-0030.json','experiments/lm_core/hypotheses/LMHYP-0031.json'];assert subprocess.check_output(['git','rev-parse',C],text=True).strip()==C;subprocess.run(['git','restore','--source',C,'--worktree','--',*P],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_npd_capacity_surface_v1/tests/test_capacity_surface.py'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_npd_capacity_surface_v1/source_contract_check.py'],check=True);subprocess.run(['./researchctl','hypotheses','--check','--json'],check=True);changed=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True).splitlines();assert len(changed)==11 and all(row.startswith('?? ') for row in changed),changed;print('NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE_PASS')"
+  ],
+  "authority_commit": "191085a1df8fc768da434271c02c6e44a7a0fb80",
+  "authority_tree": "5b628029084b658cc6e31873c7954ca51f100224",
+  "command_id": "SEAL_NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a52afe14518578a1fb2c1a1269fa32e56564e5bb6a461ea865a56360e2dd83af",
+    "role": "producer",
+    "session_id": "20260825T215253Z-codex-retention-builder-v1-4-18f12efe"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 103,
+    "sha256": "2c4a047f7ba4e8c2c2845105de36d671f9eec79774b3674f7bbd9012e2c3aa94"
+  },
+  "stdout": {
+    "bytes": 186,
+    "sha256": "5e75c799f8ba5084a1f25d381f821ce42ec7cc923b25cec591b144d83e2601a1"
+  },
+  "work_id": "lmw2-305200a4e9659508d5ed477987eaf044",
+  "work_spec_sha256": "611105246f11d62411fcea822b7c648a713f31aa60ff75e8b9585485606aa5a1"
+}
