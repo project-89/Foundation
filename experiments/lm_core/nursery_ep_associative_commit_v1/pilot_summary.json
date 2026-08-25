@@ -1,0 +1,49 @@
+{
+  "schema": "nursery-ep-associative-commit-v1-pilot-summary-v1",
+  "experiment_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1",
+  "status": "protocol_qualification_pass",
+  "scientific_credit": false,
+  "claim_ceiling": "Deterministic four-seed protocol qualification only; no governed scientific, generic continual-learning, planning, hardware, Nursery-capability, or Living Mind credit.",
+  "runtime": {
+    "python": "3.12.11",
+    "numpy": "2.2.6",
+    "wall_seconds_first_corrected_run": 25.649171416880563,
+    "wall_seconds_exact_replay": 25.67374166706577
+  },
+  "design": {
+    "master_seed_count": 4,
+    "labels": 5,
+    "sequential_commits_per_seed": 5,
+    "centered_ep_passes_per_association": 8,
+    "query_replicates_per_source": 6,
+    "injected_precommit_abort_per_seed": 1,
+    "bulk_arrays_retained": false
+  },
+  "metrics": {
+    "new_association_pooled_fidelity": 1.0,
+    "final_retained_pooled_fidelity": 1.0,
+    "maximum_prior_fidelity_drop": 0.0,
+    "no_write_pooled_fidelity": 0.24166666666666667,
+    "shared_matrix_final_mean_fidelity": 0.925,
+    "abort_checkpoint_byte_exact": true,
+    "restart_answers_byte_exact": true,
+    "query_is_read_only": true,
+    "single_consequence_owner": true,
+    "outside_scope_matrices_byte_exact": true,
+    "simultaneous_slot_covariance_byte_exact": true,
+    "one_sided_swap_rejected_as_covariance": true
+  },
+  "artifacts": {
+    "storage_parent": "/Users/parzival/FoundationArtifacts",
+    "corrected_run_id": "nursery-ep-associative-commit-v1-pilot-20260824-v2",
+    "exact_replay_id": "nursery-ep-associative-commit-v1-pilot-20260824-replay",
+    "result_bytes_each": 34512,
+    "result_sha256_each": "f893120c2f9895c143974079e17b4024d11955559a5ad09c4a6e7cd4a1b451dc",
+    "journal_bytes_each": 943,
+    "journal_sha256_each": "586f2e093a0985ec411e60ae2daa5d3824a6a9e53b7c5eb8a80f8977bf6c9699",
+    "output_files_each": 34,
+    "output_bytes_each": 722755,
+    "inside_git": false
+  },
+  "interpretation": "The addressed local-matrix architecture qualified the centered-EP-shaped proposal and eliminated measurable retention loss in this small supplied-association regime. The shared-matrix control showed seed-dependent degradation as associations accumulated. This supports advancing to a governed experiment with more addresses, overlapping cues, and frozen interference scaling, but is not itself scientific evidence for generic continual learning."
+}
