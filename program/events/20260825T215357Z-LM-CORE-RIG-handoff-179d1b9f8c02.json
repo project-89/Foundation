@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-25T21:53:57.523704Z",
+  "branch": "codex/run-87eaf044-20260825t215251z-26bf8232",
+  "commit": "327fe15e2a55416f8500b116a5779f0c2a612a80",
+  "content_sha256": "179d1b9f8c023b662d02bc9cdbfcfa30da85fb40a22cd051c1e6c4af5e50cd5b",
+  "id": "20260825T215357Z-LM-CORE-RIG-handoff-179d1b9f8c02",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260825T215253Z-codex-retention-builder-v1-4-18f12efe",
+    "status": "complete",
+    "summary": "researchctl run 20260825T215251Z-87eaf044-seal-nursery-npd-capacit-26bf8232: passed",
+    "validation": [
+      "command=SEAL_NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE"
+    ]
+  },
+  "schema_version": 1
+}
