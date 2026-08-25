@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "13851dee695a7dcea1e9d1483897d6f6a440ee3b91688f3d220857641776707c",
+    "4d9f13f62cebf1cf457525e8be01b12fddb4c01cc3e633f8de54be0091113828",
+    "c9415bf9492c22e971d379b6bef4372c6c30ec500949dc5145a43a19af329b9c"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-ep-associative-commit-v1-source-contract",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+          "experiments/lm_core/command_center/research_registration.py",
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/hypotheses/LMHYP-0029.json",
+          "experiments/lm_core/nursery_ep_associative_commit_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-581633fad6ec81968bb3fa80191a1535",
+          "experiments/lm_core/research_manifests/lmw2-581633fad6ec81968bb3fa80191a1535.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/two_slot_delay_covariance_v4/model.py"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-581633fad6ec81968bb3fa80191a1535"
+        ]
+      },
+      "statement": "Grant only the exact rung-0 source-contract result: these frozen bytes pass the registered transaction checks and expose a direct compact Nursery scientific publication route. This grants no pilot result, scientific execution, empirical finding, seed use, retry, integration, Nursery capability, Living Mind capability, hardware, or generic continual-learning credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "50504b74b829212fbcf19eea5f5796b38cfb04cfdbef3f4e5beeef5137340e35",
+    "role": "decision_maker",
+    "session_id": "20260825T073653Z-fresh-lm-core-evidence-adjudicator-ca628aa4"
+  },
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SOURCE_002",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260825T072733Z-codex-retention-sensitivity-v12-author-cca5c9c5",
+      "20260825T073121Z-codex-retention-builder-v1-4-12e672d1",
+      "20260825T073323Z-fresh-lm-core-software-referee-e075a6bc"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "ba4d8d5883ebcfe3f63f7297e1609fd50a8f1559",
+  "integration_tree": "463ff1184f2ecaf5624476994df3102319962a68",
+  "narrowed_scope": {
+    "read_paths": [
+      "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/hypotheses/LMHYP-0029.json",
+      "experiments/lm_core/nursery_ep_associative_commit_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-581633fad6ec81968bb3fa80191a1535",
+      "experiments/lm_core/research_manifests/lmw2-581633fad6ec81968bb3fa80191a1535.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/two_slot_delay_covariance_v4/model.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-581633fad6ec81968bb3fa80191a1535"
+    ]
+  },
+  "object_sha256": "65b45e583c39f70abd21694cbfac29263ce1d1438f0e99f26fa559a491e8ff05",
+  "object_type": "decision",
+  "prepublication_commit": "25f645bdfdc9354b393021446a408bad386089ca",
+  "prepublication_tree": "db8d12bd33798c666e37b2e38c7313a01cca411c",
+  "report": {
+    "bytes": 1360,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-581633fad6ec81968bb3fa80191a1535/NURSERY_EP_SOURCE_DECISION_2026-08-25.md",
+    "sha256": "50504b74b829212fbcf19eea5f5796b38cfb04cfdbef3f4e5beeef5137340e35"
+  },
+  "review_sha256s": [
+    "c9415bf9492c22e971d379b6bef4372c6c30ec500949dc5145a43a19af329b9c"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-581633fad6ec81968bb3fa80191a1535",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4d9f13f62cebf1cf457525e8be01b12fddb4c01cc3e633f8de54be0091113828"
+}
