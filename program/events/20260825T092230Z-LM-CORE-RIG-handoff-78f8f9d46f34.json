@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-25T09:22:30.287022Z",
+  "branch": "codex/run-98f5cd95-20260825t090517z-5082e22a",
+  "commit": "9f43eb4b7ee7f38c4f86578bbf56984b289333eb",
+  "content_sha256": "78f8f9d46f3438eab3e2226bd3b2ea00d43da43c495ddb06367b20da55da3ec8",
+  "id": "20260825T092230Z-LM-CORE-RIG-handoff-78f8f9d46f34",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Integrator fast-forwards the clean complete lineage onto canonical main and renders Foundation views."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260825T091831Z-fresh-lm-core-evidence-adjudicator-b8aa0e40",
+    "status": "complete",
+    "summary": "Scientific Decision COMPLETE; exact rung-0 associative-commit claim granted, broad capability claims denied.",
+    "validation": [
+      "Decision 1c2f6d57063ca8dfe657b4dfbc945379f8c792fa39edda05ad43efdfbf6468f1 object-check PASS; stage complete; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}
