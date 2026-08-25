@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-25T23:44:30.940595Z",
+  "branch": "codex/run-a90abd6e-20260825t234226z-9c8e2034",
+  "commit": "7d40b837792f844abf94015daa04755136ed60a9",
+  "content_sha256": "859856ed13be86804fccde5da2001e583204d30acbf4898125583afca740c3e1",
+  "id": "20260825T234430Z-LM-CORE-RIG-handoff-859856ed13be",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260825T234228Z-codex-retention-builder-v1-4-2d10a4e5",
+    "status": "complete",
+    "summary": "researchctl run 20260825T234226Z-a90abd6e-run-nursery-plm-write-re-9c8e2034: passed",
+    "validation": [
+      "command=RUN_NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DIAGNOSTIC"
+    ]
+  },
+  "schema_version": 1
+}
