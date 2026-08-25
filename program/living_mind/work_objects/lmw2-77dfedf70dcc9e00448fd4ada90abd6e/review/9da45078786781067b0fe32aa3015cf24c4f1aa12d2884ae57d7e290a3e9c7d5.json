@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "LINEAGE_OR_OBJECT_SUBSTITUTION",
+      "description": "Recompute WorkSpec and Candidate identities and bind direct-parent Candidate and publication commits and trees.",
+      "evidence_sha256": "ef8ae3eda21d2bb01a8695dcf871ba24a43258a6f747c014772b929e7e7cf5da",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_DESIGN_OR_PRIMARY_POPULATION_DRIFT",
+      "description": "Bind exact donor bytes and statically inspect factor census, primary subset, thresholds, and classifier order.",
+      "evidence_sha256": "ef8ae3eda21d2bb01a8695dcf871ba24a43258a6f747c014772b929e7e7cf5da",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEED_OR_PAIRING_LEAKAGE",
+      "description": "Check registration chronology, exact frozen and synthetic seed census, and paired RNG purpose namespaces.",
+      "evidence_sha256": "ef8ae3eda21d2bb01a8695dcf871ba24a43258a6f747c014772b929e7e7cf5da",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RESULT_ARITHMETIC_OR_CLASSIFIER_PROMOTION",
+      "description": "Recompute raw-pooled metrics, G3/G4 counts, settling minimum, and the earliest frozen terminal token.",
+      "evidence_sha256": "ef8ae3eda21d2bb01a8695dcf871ba24a43258a6f747c014772b929e7e7cf5da",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_LOG_SUBSTITUTION",
+      "description": "Bind exact committed and runtime receipts, command, environment, work identity, exit, and preserved log hashes.",
+      "evidence_sha256": "ef8ae3eda21d2bb01a8695dcf871ba24a43258a6f747c014772b929e7e7cf5da",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BULK_PAYLOAD_OR_SCOPE_EXPANSION",
+      "description": "Reconcile the 11-path 141069-byte inventory and preserve the credit-false max-Rung-0 claim ceiling.",
+      "evidence_sha256": "ef8ae3eda21d2bb01a8695dcf871ba24a43258a6f747c014772b929e7e7cf5da",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DIAGNOSTIC",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260825T234228Z-codex-retention-builder-v1-4-2d10a4e5"
+  },
+  "object_sha256": "9da45078786781067b0fe32aa3015cf24c4f1aa12d2884ae57d7e290a3e9c7d5",
+  "object_type": "review",
+  "prepublication_commit": "8532ffc3433db39c676d1b58384383e56dc81870",
+  "prepublication_tree": "db7a5165b663fe3d0075acaf8c33dcaf8f92e9cc",
+  "punches": [],
+  "report": {
+    "bytes": 6813,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-77dfedf70dcc9e00448fd4ada90abd6e/NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DIAGNOSTIC_SOFTWARE_REVIEW_PASS_2026-08-25.md",
+    "sha256": "ef8ae3eda21d2bb01a8695dcf871ba24a43258a6f747c014772b929e7e7cf5da"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-plm-write-readout-bridge-software-referee",
+    "context_sha256": "ef8ae3eda21d2bb01a8695dcf871ba24a43258a6f747c014772b929e7e7cf5da",
+    "role": "software_reviewer",
+    "session_id": "20260825T235215Z-fresh-plm-write-readout-bridge-software-referee-3c1d0f00"
+  },
+  "schema_version": 2,
+  "target_sha256": "3c1d0f009b3253ee7db5192d8be17e743720d4714cf809a23145c80d67f944db",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-77dfedf70dcc9e00448fd4ada90abd6e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "17a8706f82a386741efb4553398e89d9afcb986b52657d69569ef71813be6cc5"
+}
