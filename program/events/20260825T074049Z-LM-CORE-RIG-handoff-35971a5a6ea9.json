@@ -1,0 +1,24 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-25T07:40:49.940759Z",
+  "branch": "main",
+  "commit": "075123fd8e0f7be583a1028de21ef4b890286478",
+  "content_sha256": "35971a5a6ea985692658a6da148bf5d634ebf1087d576a0cb3f56e34a6b98208",
+  "id": "20260825T074049Z-LM-CORE-RIG-handoff-35971a5a6ea9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260825T074042Z-codex-sol-52bd2dd8",
+    "status": "complete",
+    "summary": "Canonical Nursery EP source Decision settled; generated views refreshed; strict checks pass.",
+    "validation": [
+      "Decision 65b45e583c39f70abd21694cbfac29263ce1d1438f0e99f26fa559a491e8ff05; foundationctl check --strict PASS; render --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
