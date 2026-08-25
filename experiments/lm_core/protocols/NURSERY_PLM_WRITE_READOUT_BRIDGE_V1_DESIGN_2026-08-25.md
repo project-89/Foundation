@@ -70,9 +70,9 @@ On the deep balanced association zero cell, recompute the contrast with 856 and 
 cosine agreement. This distinguishes a stable sign error from an unsettled contrast estimator.
 
 The EP direction gate passes when its mean intended-energy change is negative, the legacy mean is
-positive, and the EP mean is lower by at least `0.25`. If contrast-depth cosine is below `0.80`, the
-earliest classification is `WRITE_ESTIMATOR_SETTLING_BOTTLENECK`; otherwise opposite energy motion is
-`WRITE_DIRECTION_BOTTLENECK`.
+positive, and the EP mean is lower by at least `0.25`. If either seed's contrast-depth cosine is below
+`0.80`, the earliest classification is `WRITE_ESTIMATOR_SETTLING_BOTTLENECK`; otherwise opposite
+energy motion is `WRITE_DIRECTION_BOTTLENECK`. Both seed-level cosines must be emitted.
 
 ### G2 — autonomous planted return versus unwritten persistence
 
@@ -120,9 +120,9 @@ The result chooses exactly the earliest supported token:
 2. `WRITE_ESTIMATOR_SETTLING_BOTTLENECK`
 3. `WRITE_DIRECTION_BOTTLENECK`
 4. `BASIN_INSTALLATION_BOTTLENECK`
-5. `SOURCE_TO_STATE_BINDING_BOTTLENECK`
-6. `AUTONOMOUS_RELEASE_ESCAPE_BOTTLENECK`
-7. `OUTPUT_BOUNDARY_OBSERVABILITY_BOTTLENECK`
+5. `OUTPUT_BOUNDARY_OBSERVABILITY_BOTTLENECK`
+6. `SOURCE_TO_STATE_BINDING_BOTTLENECK`
+7. `AUTONOMOUS_RELEASE_ESCAPE_BOTTLENECK`
 8. `DECODER_GEOMETRY_BOTTLENECK`
 9. `ONE_WRITE_ADDRESSABILITY_PASS`
 
