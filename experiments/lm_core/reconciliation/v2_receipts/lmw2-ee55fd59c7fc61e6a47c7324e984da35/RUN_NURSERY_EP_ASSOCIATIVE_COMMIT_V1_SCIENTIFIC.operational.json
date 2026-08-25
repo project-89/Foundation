@@ -1,0 +1,53 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/nursery_ep_associative_commit_v1/runner.py",
+    "--mode",
+    "governed",
+    "--out-dir",
+    "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1",
+    "--lease-claim",
+    "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json"
+  ],
+  "authority_commit": "e050d3ad8da9d0e011ba31028ff9cff2c1a64857",
+  "authority_tree": "0937888ad39c06f13d05766b9846ad214ead8bc1",
+  "command_id": "RUN_NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 2,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "56985f3b95a1d8457f1f936724c7bf7551aa9a30745cb2829523b907e067a492",
+    "role": "producer",
+    "session_id": "20260825T081810Z-codex-retention-builder-v1-4-9b953a6f"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 91,
+    "sha256": "c96485df707de1f1c86a450bb3c727a9961c1a635aff84d0f3732532a45a7213"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-ee55fd59c7fc61e6a47c7324e984da35",
+  "work_spec_sha256": "d3e8e685e5638246686301d36d29b8e43e489a5df04e2776896f60202beba1c3"
+}
