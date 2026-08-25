@@ -1396,11 +1396,15 @@ def _validate_nursery_ep_v1(
     prereg_artifact = _git_blob_artifact(
         worktree, str(receipt["authority_commit"]), prereg_relative
     )
+    prereg_path = _repo_path(worktree, prereg_relative, "Nursery EP preregistration")
     prereg = _strict_json_file(
-        _repo_path(worktree, prereg_relative, "Nursery EP preregistration"),
+        prereg_path,
         "Nursery EP preregistration",
+        sealed=False,
         max_bytes=2 * 1024 * 1024,
     )
+    if _sha256_file(prereg_path) != prereg_artifact["sha256"]:
+        raise PublicationError("Nursery EP preregistration differs from its Git authority blob")
     if (
         prereg.get("protocol_evidence_id") != NURSERY_EP_PROTOCOL_ID
         or prereg.get("status") != "scientific-preregistered"
@@ -1450,7 +1454,11 @@ def _validate_nursery_ep_v1(
         (output / "output-manifest.json", manifest, "output manifest"),
         (output / "COMPLETE.json", completion, "completion"),
     ):
-        if path.read_bytes() != _stable_bytes(value):
+        compact = (
+            json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+            + "\n"
+        ).encode("utf-8")
+        if path.read_bytes() != compact:
             raise PublicationError(f"Nursery EP {label} is not stable JSON")
     token = result.get("terminal_token")
     if (
