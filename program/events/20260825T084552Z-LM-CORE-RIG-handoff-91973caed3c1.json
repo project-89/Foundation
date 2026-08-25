@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-25T08:45:52.910319Z",
+  "branch": "codex/review-nursery-preflight-20260825",
+  "commit": "63e0791418e9b84624aa2e86481960d86e98cc37",
+  "content_sha256": "91973caed3c1d5dd80f551d40247f6a8d1c883a8dc8c2ad9ca30a3ba02260619",
+  "id": "20260825T084552Z-LM-CORE-RIG-handoff-91973caed3c1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Distinct adjudicator grants only the preflight-source claim."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260825T084326Z-fresh-lm-core-software-referee-8183976f",
+    "status": "complete",
+    "summary": "PASS/no punches: canonical preflight now matches executor readiness semantics without weakening any ordinary attempt or launch gate.",
+    "validation": [
+      "Review 0af1b4adfd8c5603877ca8776de6170eead693d69bb0a349058bf4722b1a7b6d object-check PASS; blockers empty."
+    ]
+  },
+  "schema_version": 1
+}
