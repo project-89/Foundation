@@ -316,6 +316,12 @@ class ResearchRuntimeTests(unittest.TestCase):
         )
         self.assertTrue(supported["scientific_completion_supported"])
 
+    def test_nursery_ep_protocol_has_a_reviewed_completion_route(self) -> None:
+        self.assertIn(
+            "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_GOVERNED",
+            registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS,
+        )
+
     def test_formal_manifest_binds_elan_environment(self) -> None:
         manifest = json.loads(
             (PROJECT_ROOT / "experiments/lm_core/research_manifest.example.json").read_text()

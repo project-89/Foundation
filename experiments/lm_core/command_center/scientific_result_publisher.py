@@ -38,6 +38,9 @@ EP_V4_PROTOCOL_ID = (
 )
 EP_V4_OUTPUT_ROOT = "experiments/lm_core/results/two_slot_delay_covariance_v4"
 EP_V4_LEASE_ROOT = "experiments/lm_core/execution_leases/two_slot_delay_covariance_v4"
+NURSERY_EP_PROTOCOL_ID = "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_GOVERNED"
+NURSERY_EP_OUTPUT = "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1"
+NURSERY_EP_CLAIM = "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json"
 RECEIPT_ROOT = "experiments/lm_core/reconciliation/v2_receipts"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -1355,6 +1358,164 @@ def _validate_ep_v4(
 
 
 PROTOCOL_ADAPTERS[EP_V4_PROTOCOL_ID] = _validate_ep_v4
+
+
+def _validate_nursery_ep_v1(
+    worktree: Path,
+    spec: Mapping[str, Any],
+    candidate: Mapping[str, Any],
+    receipt: Mapping[str, Any],
+    command: Mapping[str, Any],
+) -> ProtocolResult:
+    """Validate the compact governed Nursery transaction experiment."""
+
+    dependencies = list(spec.get("dependencies", []))
+    if len(dependencies) != 1 or dependencies[0].get("decision_sha256") is None:
+        raise PublicationError("Nursery EP WorkSpec must bind one completed source Decision")
+    expected_argv = [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_ep_associative_commit_v1/runner.py",
+        "--mode", "governed",
+        "--out-dir", NURSERY_EP_OUTPUT,
+        "--lease-claim", NURSERY_EP_CLAIM,
+    ]
+    if command.get("argv") != expected_argv or command.get("cwd") != ".":
+        raise PublicationError("Nursery EP governed command drifted")
+    if spec.get("question", {}).get("protocol_evidence_id") != NURSERY_EP_PROTOCOL_ID:
+        raise PublicationError("Nursery EP protocol identity drifted")
+    claims = spec.get("claim_ceiling", [])
+    if (
+        not isinstance(claims, list)
+        or len(claims) != 1
+        or claims[0].get("claim_id") != "nursery-ep-associative-commit-v1-scientific-execution"
+        or claims[0].get("max_rung") != 0
+    ):
+        raise PublicationError("Nursery EP scientific claim ceiling drifted")
+
+    prereg_relative = "experiments/lm_core/nursery_ep_associative_commit_v1/scientific_preregistration.json"
+    prereg_artifact = _git_blob_artifact(
+        worktree, str(receipt["authority_commit"]), prereg_relative
+    )
+    prereg = _strict_json_file(
+        _repo_path(worktree, prereg_relative, "Nursery EP preregistration"),
+        "Nursery EP preregistration",
+        max_bytes=2 * 1024 * 1024,
+    )
+    if (
+        prereg.get("protocol_evidence_id") != NURSERY_EP_PROTOCOL_ID
+        or prereg.get("status") != "scientific-preregistered"
+        or prereg.get("claim") != claims[0]
+        or prereg.get("storage", {}).get("output_files_max") != 64
+        or prereg.get("storage", {}).get("output_bytes_max") != 50_000_000
+    ):
+        raise PublicationError("Nursery EP preregistration bindings drifted")
+
+    claim = _artifact(worktree, NURSERY_EP_CLAIM)
+    claim_value = _strict_json_file(
+        _repo_path(worktree, NURSERY_EP_CLAIM, "Nursery EP execution claim"),
+        "Nursery EP execution claim",
+        max_bytes=2 * 1024 * 1024,
+    )
+    if claim_value != {
+        "credit": False,
+        "experiment_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1",
+        "output_directory": NURSERY_EP_OUTPUT,
+        "protocol_evidence_id": NURSERY_EP_PROTOCOL_ID,
+        "preregistration_sha256": prereg_artifact["sha256"],
+        "schema": "nursery-ep-associative-commit-v1-execution-claim-v1",
+    }:
+        raise PublicationError("Nursery EP execution claim differs")
+
+    output = _repo_path(worktree, NURSERY_EP_OUTPUT, "Nursery EP output")
+    allowed_dirs = {f"unit-{unit}" for unit in range(4)} | {
+        f"unit-{unit}/checkpoints" for unit in range(4)
+    }
+    inventory = _inventory_tree(output, NURSERY_EP_OUTPUT, allowed_directories=allowed_dirs)
+    if len(inventory) > 64:
+        raise PublicationError("Nursery EP corpus exceeds its preregistered file ceiling")
+    corpus_bytes = sum(row["bytes"] for row in inventory)
+    if corpus_bytes > 50_000_000:
+        raise PublicationError("Nursery EP corpus exceeds its preregistered byte ceiling")
+    by_relative = {row["relative_path"]: row for row in inventory}
+    required = {"result.json", "EXPERIMENT_JOURNAL.md", "output-manifest.json", "COMPLETE.json"}
+    if not required <= set(by_relative):
+        raise PublicationError("Nursery EP corpus lacks a terminal seal")
+    result = _strict_json_file(output / "result.json", "Nursery EP result", max_bytes=50_000_000)
+    manifest = _strict_json_file(
+        output / "output-manifest.json", "Nursery EP output manifest", max_bytes=50_000_000
+    )
+    completion = _strict_json_file(output / "COMPLETE.json", "Nursery EP completion", max_bytes=2 * 1024 * 1024)
+    for path, value, label in (
+        (output / "result.json", result, "result"),
+        (output / "output-manifest.json", manifest, "output manifest"),
+        (output / "COMPLETE.json", completion, "completion"),
+    ):
+        if path.read_bytes() != _stable_bytes(value):
+            raise PublicationError(f"Nursery EP {label} is not stable JSON")
+    token = result.get("terminal_token")
+    if (
+        result.get("schema") != "nursery-ep-associative-commit-v1-result-v1"
+        or result.get("experiment_id") != "NURSERY_EP_ASSOCIATIVE_COMMIT_V1"
+        or result.get("governed") is not True
+        or result.get("status") != "scientific_execution_complete"
+        or result.get("scientific_credit") is not False
+        or token not in {"SUPPORTED-TRANSACTIONAL-ASSOCIATIVE-COMMIT", "NEGATIVE"}
+        or result.get("preregistration", {}).get("sha256") != prereg_artifact["sha256"]
+        or bool(result.get("summary", {}).get("passed"))
+        != (token == "SUPPORTED-TRANSACTIONAL-ASSOCIATIVE-COMMIT")
+    ):
+        raise PublicationError("Nursery EP terminal result envelope drifted")
+    predicates = result.get("summary", {}).get("predicates", {})
+    if not isinstance(predicates, dict) or set(predicates) != {
+        "abort_exact", "final_retention", "interference_bound", "new_association",
+        "no_write_control", "one_sided_not_covariance", "outside_scope_exact",
+        "query_read_only", "restart_exact", "simultaneous_covariance", "single_owner",
+    }:
+        raise PublicationError("Nursery EP endpoint predicate set drifted")
+    exclusions = ["output-manifest.json", "COMPLETE.json"]
+    source_rows = manifest.get("files")
+    actual_rows = [
+        {"bytes": row["bytes"], "path": row["relative_path"], "sha256": row["sha256"]}
+        for row in inventory
+        if row["relative_path"] not in exclusions
+    ]
+    if (
+        manifest.get("schema") != "nursery-ep-associative-commit-v1-output-manifest-v1"
+        or manifest.get("credit") is not False
+        or manifest.get("exclusions") != exclusions
+        or source_rows != actual_rows
+        or manifest.get("file_count") != len(actual_rows)
+        or manifest.get("covered_bytes") != sum(row["bytes"] for row in actual_rows)
+        or manifest.get("result_path") != "result.json"
+        or manifest.get("result_sha256") != by_relative["result.json"]["sha256"]
+    ):
+        raise PublicationError("Nursery EP output manifest differs")
+    if completion != {
+        "credit": False,
+        "output_manifest_sha256": by_relative["output-manifest.json"]["sha256"],
+        "result_sha256": by_relative["result.json"]["sha256"],
+        "schema": "nursery-ep-associative-commit-v1-complete-v1",
+        "terminal_token": token,
+    }:
+        raise PublicationError("Nursery EP completion chain differs")
+    return ProtocolResult(
+        output_directory=NURSERY_EP_OUTPUT,
+        lease_claim=claim,
+        source_manifest=_artifact(worktree, by_relative["output-manifest.json"]["path"]),
+        primary_result=_artifact(worktree, by_relative["result.json"]["path"]),
+        completion=_artifact(worktree, by_relative["COMPLETE.json"]["path"]),
+        corpus_inventory=tuple(inventory),
+        corpus_bytes=corpus_bytes,
+        max_output_bytes=50_000_000,
+        protocol_seals={
+            "engineering_authority": dict(dependencies[0]),
+            "preregistration": prereg_artifact,
+            "protocol_id": NURSERY_EP_PROTOCOL_ID,
+        },
+    )
+
+
+PROTOCOL_ADAPTERS[NURSERY_EP_PROTOCOL_ID] = _validate_nursery_ep_v1
 
 
 def _run_directory(coord_home: Path, work_id: str, run_id: str) -> Path:

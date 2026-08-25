@@ -1,0 +1,58 @@
+{
+  "schema": "nursery-ep-associative-commit-v1-scientific-preregistration-v1",
+  "experiment_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1",
+  "protocol_evidence_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_GOVERNED",
+  "status": "scientific-preregistered",
+  "hypothesis_id": "LMHYP-0029",
+  "question": "Can a five-label addressed Nursery acquire directed associations through the centered-EP-shaped V4 update, commit them atomically, survive restart, and retain earlier committed associations?",
+  "claim": {
+    "claim_id": "nursery-ep-associative-commit-v1-scientific-execution",
+    "max_rung": 0,
+    "statement": "One governed finite execution tests transactional acquisition and retention of five supplied directed associations under the frozen centered-EP-shaped protocol."
+  },
+  "claim_ceiling": "Finite deterministic rung-0 evidence only. No autonomous discovery, planning, generic continual learning, learned adjoint reversal, hardware, Living Mind, or capability credit.",
+  "inherited_mechanism": {
+    "source": "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+    "rule": "CENTERED_EP_SHAPED",
+    "labels": [-2, -1, 0, 1, 2],
+    "forward_targets": {"-2": -1, "-1": 0, "0": 1, "1": 2, "2": -2},
+    "passes_per_association": 8,
+    "reverse_must_be_separately_trained": true,
+    "forward_adjoint_implies_reverse": false
+  },
+  "execution": {
+    "master_seeds": [2026082401, 2026082402, 2026082403, 2026082404],
+    "query_replicates": 6,
+    "transaction_order": [-2, -1, 0, 1, 2],
+    "injected_abort_before_address": 0,
+    "phase_timeout_seconds": 900
+  },
+  "primary_endpoints": {
+    "new_association_pooled_fidelity_min": 0.75,
+    "final_retained_pooled_fidelity_min": 0.75,
+    "maximum_prior_fidelity_drop": 0.20,
+    "abort_checkpoint_byte_exact": true,
+    "restart_answers_byte_exact": true,
+    "query_is_read_only": true,
+    "single_consequence_owner": true,
+    "outside_scope_matrices_byte_exact": true,
+    "simultaneous_slot_covariance_byte_exact": true
+  },
+  "controls": {
+    "no_write_pooled_fidelity_max": 0.35,
+    "one_sided_slot_swap_must_not_be_treated_as_covariance": true,
+    "shared_matrix_interference_is_descriptive_not_required_for_success": true,
+    "hebb_is_optional_comparison_not_family_gate": true
+  },
+  "storage": {
+    "git_bulk_corpus_forbidden": true,
+    "output_files_max": 64,
+    "output_bytes_max": 50000000,
+    "machine_result": "result.json",
+    "source_manifest": "output-manifest.json",
+    "completion": "COMPLETE.json",
+    "human_journal": "EXPERIMENT_JOURNAL.md",
+    "checkpoint_representation": "content-addressed stable JSON with base64 float64 matrices"
+  },
+  "strongest_falsifier": "A centered-EP proposal cannot acquire the supplied association above threshold, a later scoped commit changes an earlier address or drops its fidelity beyond the frozen bound, abort/restart/query changes durable state, ownership is ambiguous, or simultaneous slot covariance fails."
+}

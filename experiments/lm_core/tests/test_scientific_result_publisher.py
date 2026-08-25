@@ -394,6 +394,12 @@ class ScientificResultPublisherTests(unittest.TestCase):
             ):
                 publisher._protocol_adapter(invalid)
 
+    def test_nursery_ep_adapter_is_registered_directly(self) -> None:
+        self.assertIs(
+            publisher._protocol_adapter(publisher.NURSERY_EP_PROTOCOL_ID),
+            publisher._validate_nursery_ep_v1,
+        )
+
     def test_bulk_corpus_is_refused_before_git_publication(self) -> None:
         protocol = self.synthetic_adapter(
             self.repo, self.spec, self.candidate, self.receipt, self.command

@@ -39,7 +39,10 @@ from model import (
 
 EXPERIMENT_ID = "NURSERY_EP_ASSOCIATIVE_COMMIT_V1"
 PREREG_PATH = HERE / "preregistration.json"
+SCIENTIFIC_PREREG_PATH = HERE / "scientific_preregistration.json"
 FREEZE_PATH = ROOT / "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json"
+GOVERNED_OUTPUT = "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1"
+GOVERNED_CLAIM = "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json"
 MAX_OUTPUT_FILES = 64
 MAX_OUTPUT_BYTES = 50_000_000
 
@@ -484,7 +487,17 @@ def summarize(units: list[dict[str, Any]], prereg: Mapping[str, Any]) -> dict[st
     return {"metrics": metrics, "predicates": predicates, "passed": all(predicates.values())}
 
 
-def write_journal(path: Path, result: Mapping[str, Any]) -> None:
+def write_closed_json(path: Path, value: Mapping[str, Any]) -> bytes:
+    raw = stable_bytes(value)
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o444)
+    with os.fdopen(descriptor, "wb", closefd=True) as handle:
+        handle.write(raw)
+        handle.flush()
+        os.fsync(handle.fileno())
+    return raw
+
+
+def write_journal(path: Path, result: Mapping[str, Any], *, governed: bool) -> None:
     summary = result["summary"]
     metrics = summary["metrics"]
     lines = [
@@ -497,8 +510,13 @@ def write_journal(path: Path, result: Mapping[str, Any]) -> None:
         "",
         "## Scientific status",
         "",
-        f"Protocol qualification token: **{result['terminal_token']}**.",
-        "This is not a governed scientific run and grants no scientific or Nursery capability credit.",
+        f"Terminal token: **{result['terminal_token']}**.",
+        (
+            "This is a governed scientific execution pending independent result Review and Decision. "
+            "The execution itself grants no scientific or Nursery capability credit."
+            if governed
+            else "This is not a governed scientific run and grants no scientific or Nursery capability credit."
+        ),
         "",
         "## Compact endpoints",
         "",
@@ -533,18 +551,48 @@ def enforce_output_bound(root: Path) -> dict[str, int]:
     return {"files": len(files), "bytes": total}
 
 
+def output_inventory(root: Path, *, exclusions: set[str]) -> list[dict[str, Any]]:
+    rows = []
+    for path in sorted(item for item in root.rglob("*") if item.is_file()):
+        relative = path.relative_to(root).as_posix()
+        if relative in exclusions:
+            continue
+        info = path.stat(follow_symlinks=False)
+        pilot_require(not path.is_symlink() and stat.S_ISREG(info.st_mode), "output contains a special file")
+        pilot_require(info.st_nlink == 1 and info.st_mode & 0o222 == 0, "output file is mutable or linked")
+        rows.append({"bytes": info.st_size, "path": relative, "sha256": sha256_file(path)})
+    return rows
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--mode", choices=("pilot", "governed"), default="pilot")
+    parser.add_argument("--lease-claim", type=Path)
     args = parser.parse_args()
-    out = args.out_dir
-    pilot_require(out.is_absolute(), "--out-dir must be absolute")
+    governed = args.mode == "governed"
+    if governed:
+        pilot_require(args.out_dir.as_posix() == GOVERNED_OUTPUT, "governed output path drift")
+        pilot_require(args.lease_claim is not None and args.lease_claim.as_posix() == GOVERNED_CLAIM, "governed claim path drift")
+        out = ROOT / args.out_dir
+        claim_path = ROOT / args.lease_claim
+    else:
+        pilot_require(args.out_dir.is_absolute(), "pilot --out-dir must be absolute")
+        pilot_require(args.lease_claim is None, "pilot must not issue a governed claim")
+        out = args.out_dir
+        claim_path = None
     pilot_require(not out.exists(), "--out-dir must not already exist")
     pilot_require(sys.version_info[:3] == (3, 12, 11), "exact CPython 3.12.11 is required")
     import numpy as np
 
     pilot_require(np.__version__ == "2.2.6", "exact NumPy 2.2.6 is required")
-    prereg = load_stable_json(PREREG_PATH, "preregistration")
+    prereg_path = SCIENTIFIC_PREREG_PATH if governed else PREREG_PATH
+    prereg = load_stable_json(prereg_path, "preregistration")
+    if governed:
+        prereg = {
+            **prereg,
+            "pilot": prereg["execution"],
+        }
     freeze = load_stable_json(FREEZE_PATH, "V4 freeze")
     pilot_require(prereg["experiment_id"] == EXPERIMENT_ID, "preregistration identity drift")
     timeout = prereg["pilot"]["phase_timeout_seconds"]
@@ -557,6 +605,17 @@ def main() -> int:
     signal.alarm(timeout)
     try:
         out.mkdir(parents=True)
+        if governed:
+            pilot_require(claim_path is not None and not claim_path.exists(), "governed claim already exists")
+            claim_path.parent.mkdir(parents=True, exist_ok=True)
+            write_closed_json(claim_path, {
+                "credit": False,
+                "experiment_id": EXPERIMENT_ID,
+                "output_directory": GOVERNED_OUTPUT,
+                "protocol_evidence_id": prereg["protocol_evidence_id"],
+                "preregistration_sha256": sha256_file(prereg_path),
+                "schema": "nursery-ep-associative-commit-v1-execution-claim-v1",
+            })
         units = [
             run_unit(
                 unit_index=index,
@@ -571,13 +630,22 @@ def main() -> int:
         result = {
             "schema": "nursery-ep-associative-commit-v1-result-v1",
             "experiment_id": EXPERIMENT_ID,
-            "status": "protocol_qualification_only",
+            "governed": governed,
+            "status": "scientific_execution_complete" if governed else "protocol_qualification_only",
             "scientific_credit": False,
-            "terminal_token": "QUALIFICATION-PASS" if summary["passed"] else "QUALIFICATION-NEGATIVE",
+            "terminal_token": (
+                "SUPPORTED-TRANSACTIONAL-ASSOCIATIVE-COMMIT"
+                if governed and summary["passed"]
+                else "NEGATIVE"
+                if governed
+                else "QUALIFICATION-PASS"
+                if summary["passed"]
+                else "QUALIFICATION-NEGATIVE"
+            ),
             "preregistration": {
-                "path": str(PREREG_PATH.relative_to(ROOT)),
-                "sha256": sha256_file(PREREG_PATH),
-                "bytes": PREREG_PATH.stat().st_size,
+                "path": str(prereg_path.relative_to(ROOT)),
+                "sha256": sha256_file(prereg_path),
+                "bytes": prereg_path.stat().st_size,
             },
             "inherited_v4": {
                 "model_sha256": sha256_file(V4_ROOT / "model.py"),
@@ -591,12 +659,27 @@ def main() -> int:
         }
         result_path = out / "result.json"
         raw = stable_bytes(result)
-        descriptor = os.open(result_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o444)
-        with os.fdopen(descriptor, "wb", closefd=True) as handle:
-            handle.write(raw)
-            handle.flush()
-            os.fsync(handle.fileno())
-        write_journal(out / "EXPERIMENT_JOURNAL.md", result)
+        write_closed_json(result_path, result)
+        write_journal(out / "EXPERIMENT_JOURNAL.md", result, governed=governed)
+        if governed:
+            rows = output_inventory(out, exclusions={"output-manifest.json", "COMPLETE.json"})
+            manifest_raw = write_closed_json(out / "output-manifest.json", {
+                "covered_bytes": sum(row["bytes"] for row in rows),
+                "credit": False,
+                "exclusions": ["output-manifest.json", "COMPLETE.json"],
+                "file_count": len(rows),
+                "files": rows,
+                "result_path": "result.json",
+                "result_sha256": sha256_bytes(raw),
+                "schema": "nursery-ep-associative-commit-v1-output-manifest-v1",
+            })
+            write_closed_json(out / "COMPLETE.json", {
+                "credit": False,
+                "output_manifest_sha256": sha256_bytes(manifest_raw),
+                "result_sha256": sha256_bytes(raw),
+                "schema": "nursery-ep-associative-commit-v1-complete-v1",
+                "terminal_token": result["terminal_token"],
+            })
         inventory = enforce_output_bound(out)
         elapsed = time.monotonic() - started
         print(
