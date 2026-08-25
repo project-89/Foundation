@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-08-25T08:49:51.952267Z",
+  "branch": "main",
+  "commit": "84cca50a9d0f8033d0d9cd7c51a3b1d987b27aad",
+  "content_sha256": "6e154ca085e2fdf1aee5002841f4913ea2debb228dababd71a00294ef73f98fd",
+  "id": "20260825T084951Z-LM-CORE-RIG-handoff-6e154ca085e2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Register final Nursery scientific successor dependent on Decision 573e544f870ce423c14aa6da8e641f1c9bd70ce8bf84a74b83ddcc70a883185c."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260825T084850Z-codex-sol-0589ad6f",
+    "status": "complete",
+    "summary": "Canonical main contains the completed reviewed preflight-source lineage and current generated views.",
+    "validation": [
+      "Strict check PASS; views current; source Decision stage complete."
+    ]
+  },
+  "schema_version": 1
+}
