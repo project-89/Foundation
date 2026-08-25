@@ -250,6 +250,7 @@ class ScientificResultPublisherTests(unittest.TestCase):
             "credit": False,
             "cwd": ".",
             "duration_seconds": 1.0,
+            "execution_mode": "scientific_execution",
             "executor": {
                 "actor_id": "scientific-executor",
                 "context_sha256": "4" * 64,

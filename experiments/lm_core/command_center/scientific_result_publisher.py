@@ -69,6 +69,7 @@ OPERATIONAL_RECEIPT_KEYS = {
     "credit",
     "cwd",
     "duration_seconds",
+    "execution_mode",
     "executor",
     "exit_code",
     "expected_environment_sha256",
@@ -98,6 +99,7 @@ OPERATIONAL_RECEIPT_KEYS = {
     "work_spec_sha256",
     "worktree",
 }
+LEGACY_OPERATIONAL_RECEIPT_KEYS = OPERATIONAL_RECEIPT_KEYS - {"execution_mode"}
 JOURNAL_STAGE_KEYS = {
     "prepared": {
         "credit",
@@ -520,7 +522,10 @@ def _validate_operational_receipt(
     receipt_digest = inner.pop("receipt_sha256", None)
     if receipt_digest != _sha256_bytes(_stable_bytes(inner)):
         raise PublicationError("operational execution receipt self-digest mismatch")
-    if set(receipt) != OPERATIONAL_RECEIPT_KEYS:
+    if frozenset(receipt) not in {
+        frozenset(OPERATIONAL_RECEIPT_KEYS),
+        frozenset(LEGACY_OPERATIONAL_RECEIPT_KEYS),
+    }:
         raise PublicationError("operational execution receipt keys differ from custody v2")
     if (
         receipt.get("receipt_kind") != "operational_execution_v2"
@@ -528,6 +533,21 @@ def _validate_operational_receipt(
         or receipt.get("credit") is not False
     ):
         raise PublicationError("operational execution receipt predates scientific custody v2")
+    execution_mode = receipt.get("execution_mode")
+    protocol_id = spec.get("question", {}).get("protocol_evidence_id")
+    legacy_ep = protocol_id == EP_V4_PROTOCOL_ID or (
+        isinstance(protocol_id, str)
+        and re.fullmatch(
+            rf"{re.escape(EP_V4_PROTOCOL_ID)}_SUCCESSOR_[0-9]{{3}}_RECOVERY_ONCE",
+            protocol_id,
+        )
+        is not None
+    )
+    if execution_mode is None:
+        if not legacy_ep:
+            raise PublicationError("operational execution receipt lacks an execution mode")
+    elif execution_mode != "scientific_execution":
+        raise PublicationError("result publication requires a scientific execution receipt")
     if receipt.get("work_id") != work_id or receipt.get("run_id") != run_id:
         raise PublicationError("operational execution identity mismatch")
     if receipt.get("work_spec_sha256") != spec.get("object_sha256"):

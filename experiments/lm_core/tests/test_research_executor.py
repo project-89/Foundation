@@ -102,6 +102,7 @@ else:
         *,
         seal_candidate: bool = True,
         allow_new_attempt: bool = False,
+        scientific_readiness: bool = False,
     ):
         with mock.patch.dict(os.environ, {"FOUNDATIONCTL": str(self.fake_ctl)}):
             return executor.execute_once(
@@ -120,6 +121,7 @@ else:
                 min_free_bytes=0,
                 allow_new_attempt=allow_new_attempt,
                 seal_candidate_after_run=seal_candidate,
+                scientific_readiness=scientific_readiness,
             )
 
     def test_pass_and_failure_create_truthful_receipts_and_close_custody(self) -> None:
@@ -327,6 +329,32 @@ else:
         run_dir = Path(receipt["stdout"]["path"]).parent
         for name in ("stdout.txt", "stderr.txt", "receipt.json"):
             self.assertEqual((run_dir / name).stat().st_mode & 0o222, 0)
+
+    def test_scientific_readiness_receipt_does_not_spend_execution(self) -> None:
+        spec = self.spec(
+            "lmw2-" + "c" * 32,
+            "SCIENCE_READINESS",
+            [sys.executable, "-c", "import sys; sys.exit(2)"],
+        )
+        spec["gate"] = "scientific"
+        code, readiness = self.execute(spec, scientific_readiness=True)
+        self.assertEqual(code, 1)
+        self.assertEqual(readiness["exit_code"], 2)
+        self.assertEqual(readiness["execution_mode"], "candidate_readiness")
+        self.assertEqual(readiness["executor"]["role"], "builder")
+        self.assertEqual(
+            executor.executed_command_ids(self.coord, spec["work_id"]),
+            [],
+        )
+        self.assert_candidate_is_truthful(readiness, spec)
+
+        code, scientific = self.execute(spec, seal_candidate=False)
+        self.assertEqual(code, 1)
+        self.assertEqual(scientific["execution_mode"], "scientific_execution")
+        self.assertEqual(
+            executor.executed_command_ids(self.coord, spec["work_id"]),
+            ["SCIENCE_READINESS"],
+        )
 
     def test_partial_or_malformed_scientific_attempt_blocks_replay(self) -> None:
         spec = self.spec(

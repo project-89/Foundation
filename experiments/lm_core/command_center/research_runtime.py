@@ -704,6 +704,11 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--acknowledge-grandfather", action="store_true")
     run.add_argument("--allow-new-attempt", action="store_true")
     run.add_argument(
+        "--readiness-candidate",
+        action="store_true",
+        help="invoke a scientific command once under producer custody to seal its fail-closed readiness Candidate",
+    )
+    run.add_argument(
         "--no-seal-candidate",
         action="store_true",
         help="run operationally without publishing a single-command Candidate",
@@ -878,6 +883,12 @@ def main(argv: list[str] | None = None) -> int:
                 raise ResearchRuntimeError(
                     "scientific WorkSpecs are one-shot; --allow-new-attempt is forbidden"
                 )
+            if args.readiness_candidate and (
+                spec.get("gate") != "scientific" or args.no_seal_candidate
+            ):
+                raise ResearchRuntimeError(
+                    "--readiness-candidate requires a scientific Candidate-producing run"
+                )
             context = foundation_json(
                 repo_root,
                 "lm-context",
@@ -902,6 +913,7 @@ def main(argv: list[str] | None = None) -> int:
                 min_free_bytes=int(args.min_free_gb * 1024**3),
                 allow_new_attempt=args.allow_new_attempt,
                 seal_candidate_after_run=not args.no_seal_candidate,
+                scientific_readiness=args.readiness_candidate,
             )
             _print(receipt, args.json)
             return code

@@ -79,6 +79,31 @@ def main() -> int:
         is scientific_result_publisher._validate_nursery_ep_v1,
         "publisher has no direct reviewed Nursery adapter",
     )
+    runner_spec = importlib.util.spec_from_file_location("nursery_ep_source_contract_runner", HERE / "runner.py")
+    require(runner_spec is not None and runner_spec.loader is not None, "cannot load governed runner")
+    runner = importlib.util.module_from_spec(runner_spec)
+    sys.modules[runner_spec.name] = runner
+    runner_spec.loader.exec_module(runner)
+    registered = sorted(
+        (ROOT / "program/living_mind/work_objects").glob("*/work_spec/*.json")
+    )
+    nursery_specs = [
+        path for path in registered
+        if json.loads(path.read_text(encoding="utf-8")).get("question", {}).get("protocol_evidence_id")
+        == PROTOCOL_ID
+    ]
+    require(nursery_specs, "no registered Nursery WorkSpec is available for custody check")
+    selected_spec = nursery_specs[-1]
+    selected_work = selected_spec.parents[1].name
+    selected_sha = selected_spec.stem
+    selected = runner.select_governed_activity({"active": [{
+        "actor": "foundation-ci", "object_sha256": selected_sha, "work_id": selected_work,
+    }]})
+    require(selected["actor"] == "foundation-ci", "executor custody selector drifted")
+    refused = runner.select_governed_activity({"active": [{
+        "actor": "codex-retention-builder-v1-4", "object_sha256": selected_sha, "work_id": selected_work,
+    }]})
+    require(refused["actor"] != "foundation-ci", "producer custody was mistaken for executor custody")
     run_transaction_tests()
     print(json.dumps({
         "experiment_execution": False,
@@ -87,6 +112,7 @@ def main() -> int:
         "protocol_evidence_id": PROTOCOL_ID,
         "publisher_adapter_registered": True,
         "scientific_credit": False,
+        "executor_custody_checks": 2,
         "transaction_tests": 2,
     }, sort_keys=True))
     return 0

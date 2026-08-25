@@ -415,6 +415,8 @@ def _prior_receipt_exists(runs_root: Path, command_id: str) -> bool:
     choice rather than an accidental consequence of another registration commit.
     """
     for value in _run_attempt_records(runs_root):
+        if value.get("execution_mode") == "candidate_readiness":
+            continue
         if value.get("command_id") == command_id:
             return True
     return False
@@ -424,6 +426,8 @@ def executed_command_ids(coord_home: Path, work_id: str) -> list[str]:
     runs_root = coord_home / "research-runtime-v1" / "runs" / work_id
     command_ids: set[str] = set()
     for value in _run_attempt_records(runs_root):
+        if value.get("execution_mode") == "candidate_readiness":
+            continue
         command_id = value.get("command_id")
         if isinstance(command_id, str) and command_id:
             command_ids.add(command_id)
@@ -694,6 +698,7 @@ def execute_once(
     min_free_bytes: int,
     allow_new_attempt: bool,
     seal_candidate_after_run: bool = True,
+    scientific_readiness: bool = False,
 ) -> tuple[int, dict[str, Any]]:
     timeout_ceiling = 172800 if spec.get("gate") == "scientific" else 86400
     custody_ttl_ceiling = 49.0 if spec.get("gate") == "scientific" else 24.0
@@ -705,11 +710,15 @@ def execute_once(
         raise ExecutionError("output limit must be between 1 KiB and 1 GiB per stream")
     if min_free_bytes < 0:
         raise ExecutionError("minimum free disk must not be negative")
-    if spec.get("gate") == "scientific" and seal_candidate_after_run:
+    if spec.get("gate") == "scientific" and seal_candidate_after_run and not scientific_readiness:
         raise ExecutionError(
             "scientific execution requires --no-seal-candidate and a pre-existing "
             "independent Candidate"
         )
+    if scientific_readiness and (
+        spec.get("gate") != "scientific" or not seal_candidate_after_run
+    ):
+        raise ExecutionError("scientific readiness requires a scientific Candidate-producing run")
     if spec.get("gate") == "scientific" and allow_new_attempt:
         raise ExecutionError("scientific execution is one-shot; retry override is forbidden")
     if spec.get("gate") == "scientific" and max_output_bytes > SCIENTIFIC_MAX_STREAM_BYTES:
@@ -749,7 +758,13 @@ def execute_once(
     stdout_path, stderr_path = run_dir / "stdout.txt", run_dir / "stderr.txt"
     state_path, receipt_path = run_dir / "state.json", run_dir / "receipt.json"
     stop_path = run_dir / "stop-request.json"
-    session_role = "executor" if spec.get("gate") == "scientific" else "builder"
+    session_role = (
+        "builder"
+        if scientific_readiness
+        else "executor"
+        if spec.get("gate") == "scientific"
+        else "builder"
+    )
     session_id: str | None = None
     activity_started = False
     process: subprocess.Popen[Any] | None = None
@@ -978,6 +993,13 @@ def execute_once(
         "credit": False,
         "cwd": command["cwd"],
         "duration_seconds": round(time.monotonic() - started_clock, 6),
+        "execution_mode": (
+            "candidate_readiness"
+            if scientific_readiness
+            else "scientific_execution"
+            if spec.get("gate") == "scientific"
+            else "engineering_execution"
+        ),
         "executor": {
             "actor_id": actor,
             "context_sha256": context_sha256,

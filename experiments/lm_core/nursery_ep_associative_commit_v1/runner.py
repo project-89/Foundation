@@ -9,6 +9,7 @@ import json
 import os
 import signal
 import stat
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -72,6 +73,54 @@ def load_stable_json(path: Path, label: str) -> dict[str, Any]:
         raise PilotError(f"{label} is invalid JSON: {exc}") from exc
     pilot_require(isinstance(value, dict), f"{label} is not an object")
     return value
+
+
+def select_governed_activity(activity: Mapping[str, Any]) -> dict[str, Any]:
+    """Select this protocol's one active WorkSpec without trusting ambient argv."""
+
+    active = activity.get("active")
+    pilot_require(isinstance(active, list), "Foundation activity projection is malformed")
+    matches: list[dict[str, Any]] = []
+    for row in active:
+        if not isinstance(row, dict):
+            continue
+        work_id = row.get("work_id")
+        object_sha = row.get("object_sha256")
+        if not isinstance(work_id, str) or not isinstance(object_sha, str):
+            continue
+        path = ROOT / f"program/living_mind/work_objects/{work_id}/work_spec/{object_sha}.json"
+        if not path.is_file():
+            continue
+        spec = load_stable_json(path, "active Nursery WorkSpec")
+        if spec.get("question", {}).get("protocol_evidence_id") == (
+            "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_GOVERNED"
+        ):
+            matches.append(dict(row))
+    pilot_require(len(matches) == 1, "exactly one active Nursery scientific Work is required")
+    return matches[0]
+
+
+def require_governed_executor_custody() -> dict[str, Any]:
+    result = subprocess.run(
+        [str(ROOT / "foundationctl"), "lm-work-activity-list"],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+        timeout=120,
+    )
+    pilot_require(result.returncode == 0, "Foundation activity projection failed")
+    try:
+        activity = json.loads(result.stdout)
+    except json.JSONDecodeError as exc:
+        raise PilotError("Foundation activity projection is not JSON") from exc
+    selected = select_governed_activity(activity)
+    pilot_require(
+        selected.get("actor") == "foundation-ci",
+        "governed scientific execution requires packet-assigned executor custody",
+    )
+    return selected
 
 
 def derived_seed(master_seed: int, purpose: str) -> int:
@@ -582,6 +631,12 @@ def main() -> int:
         out = args.out_dir
         claim_path = None
     pilot_require(not out.exists(), "--out-dir must not already exist")
+    if governed:
+        try:
+            require_governed_executor_custody()
+        except PilotError as exc:
+            print(f"READINESS-REFUSAL: {exc}", file=sys.stderr)
+            return 2
     pilot_require(sys.version_info[:3] == (3, 12, 11), "exact CPython 3.12.11 is required")
     import numpy as np
 
