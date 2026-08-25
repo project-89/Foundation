@@ -15632,6 +15632,23 @@ def recorded_command_attempts(work_id: str, command_id: str) -> list[str]:
     for run_dir in sorted(root.iterdir()):
         if run_dir.is_symlink() or not run_dir.is_dir():
             raise ProgramError("research attempt registry contains an unsafe run path")
+        receipt_path = run_dir / "receipt.json"
+        if receipt_path.exists():
+            try:
+                receipt_info = receipt_path.lstat()
+            except OSError as exc:
+                raise ProgramError(
+                    f"cannot inspect research attempt record: {receipt_path}"
+                ) from exc
+            if not stat.S_ISREG(receipt_info.st_mode) or receipt_info.st_nlink != 1:
+                raise ProgramError(f"unsafe research attempt record: {receipt_path}")
+            receipt = read_json(receipt_path)
+            if (
+                isinstance(receipt, dict)
+                and receipt.get("command_id") == command_id
+                and receipt.get("execution_mode") == "candidate_readiness"
+            ):
+                continue
         for name in ("receipt.json", "state.json"):
             path = run_dir / name
             if not path.exists():

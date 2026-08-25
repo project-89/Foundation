@@ -1803,6 +1803,47 @@ class ProgramValidationTests(unittest.TestCase):
         ), self.assertRaisesRegex(CTL.ProgramError, "already has recorded attempt"):
             CTL.cmd_lm_run_preflight(args)
 
+    def test_launch_preflight_attempt_census_excludes_readiness_candidate(self):
+        work_id = "lmw2-" + "6" * 32
+        command_id = "RUN_SCIENCE_ONCE"
+        with tempfile.TemporaryDirectory() as tmp_text:
+            home = Path(tmp_text) / "coord"
+            runs = home / "research-runtime-v1" / "runs" / work_id
+            readiness = runs / "readiness"
+            readiness.mkdir(parents=True)
+            (readiness / "receipt.json").write_text(
+                json.dumps(
+                    {
+                        "command_id": command_id,
+                        "execution_mode": "candidate_readiness",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (readiness / "state.json").write_text(
+                json.dumps({"command_id": command_id, "stage": "finished"}),
+                encoding="utf-8",
+            )
+            with mock.patch.object(CTL, "coord_home", return_value=home):
+                self.assertEqual(CTL.recorded_command_attempts(work_id, command_id), [])
+
+            scientific = runs / "scientific"
+            scientific.mkdir()
+            (scientific / "receipt.json").write_text(
+                json.dumps(
+                    {
+                        "command_id": command_id,
+                        "execution_mode": "scientific_execution",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with mock.patch.object(CTL, "coord_home", return_value=home):
+                self.assertEqual(
+                    CTL.recorded_command_attempts(work_id, command_id),
+                    ["scientific"],
+                )
+
     def test_v2_scheduler_projects_hundreds_of_disjoint_lanes_deterministically(self):
         rows = [
             {

@@ -29,6 +29,10 @@ CONTROL_TEST_MODULES = (
     "experiments.lm_core.tests.test_research_runtime",
     "experiments.lm_core.tests.test_scientific_result_publisher",
 )
+FOUNDATION_CONTROL_TESTS = (
+    "ProgramValidationTests.test_launch_preflight_is_read_only_and_fail_closed",
+    "ProgramValidationTests.test_launch_preflight_attempt_census_excludes_readiness_candidate",
+)
 HYPOTHESIS_DEFINITION = "20b42008371c35ca561e5f1d3f2986c4236fd6ac6a48c2f0ab65f624ede44187"
 
 
@@ -47,6 +51,21 @@ def require(condition: bool, message: str) -> None:
 
 def run_control_tests() -> int:
     suite = unittest.defaultTestLoader.loadTestsFromNames(CONTROL_TEST_MODULES)
+    foundation_spec = importlib.util.spec_from_file_location(
+        "nursery_ep_foundation_control_tests", ROOT / "tests/test_foundationctl.py"
+    )
+    require(
+        foundation_spec is not None and foundation_spec.loader is not None,
+        "cannot load Foundation preflight tests",
+    )
+    foundation_tests = importlib.util.module_from_spec(foundation_spec)
+    sys.modules[foundation_spec.name] = foundation_tests
+    foundation_spec.loader.exec_module(foundation_tests)
+    suite.addTests(
+        unittest.defaultTestLoader.loadTestsFromNames(
+            FOUNDATION_CONTROL_TESTS, foundation_tests
+        )
+    )
     stream = io.StringIO()
     result = unittest.TextTestRunner(stream=stream, verbosity=1).run(suite)
     require(result.wasSuccessful(), f"Foundation control tests failed: {stream.getvalue()}")
