@@ -1,0 +1,54 @@
+{
+  "claim": {
+    "claim_id": "nursery-plm-write-readout-bridge-v1-diagnostic",
+    "max_rung": 0,
+    "statement": "One registered, credit-false paired diagnostic localizes the first supported one-write failure among contrast settling, EP write direction, basin installation, source-to-state binding, autonomous release, output-boundary observability, and lawful target-template decoding on the frozen 32-oscillator vehicle. It grants no generic NPD, storage-capacity, growth, Nursery, Living Mind, biological-memory, or capability credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import pathlib,subprocess;C='f3aeba0e52e650bdc6c6b86156e970007679fb7d';P=['experiments/lm_core/nursery_plm_write_readout_bridge_v1','experiments/lm_core/protocols/NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DESIGN_2026-08-25.md','experiments/lm_core/hypotheses/LMHYP-0032.json'];O=pathlib.Path('experiments/lm_core/nursery_plm_write_readout_bridge_v1/diagnostic_summary.json');assert subprocess.check_output(['git','rev-parse',C],text=True).strip()==C;assert not O.exists();subprocess.run(['git','restore','--source',C,'--worktree','--',*P],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_plm_write_readout_bridge_v1/tests/test_bridge.py'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_plm_write_readout_bridge_v1/run.py','--out',str(O),'--timeout-seconds','540'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_plm_write_readout_bridge_v1/source_contract_check.py','--result',str(O)],check=True);subprocess.run(['./researchctl','hypotheses','--check','--json'],check=True);donor=set(subprocess.check_output(['git','ls-tree','-r','--name-only',C,'--',*P],text=True).splitlines());changed=set(subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True).splitlines());expected={'?? '+row for row in donor|{str(O)}};assert changed==expected,sorted(changed^expected);print('NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DIAGNOSTIC_PASS')"
+    ],
+    "command_id": "RUN_NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DIAGNOSTIC",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "27b4e4430dd666537990df4cfdc87a4587c92a12285cc32c8269e5ae31be51b1",
+      "work_id": "lmw2-305200a4e9659508d5ed477987eaf044",
+      "work_spec_sha256": "611105246f11d62411fcea822b7c648a713f31aa60ff75e8b9585485606aa5a1"
+    }
+  ],
+  "display_id": "NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DIAGNOSTIC",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "bd9308e33b7c9b00b3d85eb9d502c506857e9e2b84c5eaea32378512071518a6",
+      "hypothesis_id": "LMHYP-0031",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_REGISTERED_DIAGNOSTIC",
+  "question": "Under paired noise and an exact 10-minute ceiling, does the EP-derived positive cosine-contrast update repair first-write acquisition, and where is the earliest remaining failure between basin installation, cue capture, autonomous release, output observability, and lawful decoder geometry?",
+  "question_key": "nursery-plm-write-readout-bridge-v1-diagnostic",
+  "read_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0031.json",
+    "experiments/lm_core/nursery_npd_capacity_surface_v1",
+    "experiments/lm_core/run_exact_python.sh"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-plm-write-readout-bridge-v1-diagnostic",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0032.json",
+    "experiments/lm_core/nursery_plm_write_readout_bridge_v1",
+    "experiments/lm_core/protocols/NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DESIGN_2026-08-25.md",
+    "experiments/lm_core/reconciliation/v2_receipts"
+  ]
+}
