@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-25T23:38:52.615779Z",
+  "branch": "codex/register-a90abd6e-73015183",
+  "commit": "0cfb356f5d3111fe81ace5d3a178315414e2aee0",
+  "content_sha256": "3092005ae5eb6607cb5a49e7773c1c38efbb9bb747b5f039677500dc1909f4ed",
+  "id": "20260825T233852Z-LM-CORE-RIG-handoff-3092005ae5eb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-77dfedf70dcc9e00448fd4ada90abd6e"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260825T233810Z-codex-retention-sensitivity-v12-author-aef6214c",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DIAGNOSTIC (lmw2-77dfedf70dcc9e00448fd4ada90abd6e).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
