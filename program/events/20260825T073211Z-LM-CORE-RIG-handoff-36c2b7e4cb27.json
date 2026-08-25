@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-25T07:32:11.909369Z",
+  "branch": "codex/run-191a1535-20260825t073119z-9232ce6b",
+  "commit": "fef29b90e98b9e360395995abe607348d154da30",
+  "content_sha256": "36c2b7e4cb271fa9904617338ac007378b309597e29f2b2f36be1e6252e689e8",
+  "id": "20260825T073211Z-LM-CORE-RIG-handoff-36c2b7e4cb27",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260825T073121Z-codex-retention-builder-v1-4-12e672d1",
+    "status": "complete",
+    "summary": "researchctl run 20260825T073119Z-191a1535-qualify-nursery-ep-sourc-9232ce6b: passed",
+    "validation": [
+      "command=QUALIFY_NURSERY_EP_SOURCE_CONTRACT"
+    ]
+  },
+  "schema_version": 1
+}
