@@ -1,0 +1,26 @@
+{
+  "actor": "codex-alpha-integrator",
+  "at": "2026-08-25T07:25:50.871252Z",
+  "branch": "agent/alpha-readout",
+  "commit": "4b5b5277508351704b951e9cb1e351b1afcaa7b5",
+  "content_sha256": "b1aec6af84ef586aeb73b9dc378b8660f54298e42fba0f09ffcf91d8172e22ae",
+  "id": "20260825T072550Z-PHY-ALPHA-READOUT-FORMAL-handoff-b1aec6af84ef",
+  "kind": "handoff",
+  "packet": "PHY-ALPHA-READOUT-FORMAL",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "Independent referee should review commit 8acda00e; the next proof packet should target tight directed-rpow and reciprocal bounds without promoting physical alpha."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260825T072450Z-codex-alpha-integrator-7b513928",
+    "status": "complete",
+    "summary": "Regenerated and verified the four deterministic program and Living Mind dashboards after the alpha candidate and author handoff.",
+    "validation": [
+      "./foundationctl render --check; ./foundationctl check --strict (31 claims, 20 packets, 824 events, 18 organs, 295 Lean nodes)"
+    ]
+  },
+  "schema_version": 1
+}
