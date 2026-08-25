@@ -10,18 +10,20 @@ or a frontier — sorted by WHAT IT WOULD TAKE to promote it. Companion to `MIGR
 "Derive a constant" means two completely different things:
 
 - **Kind A — a FORMALIZATION gap (definite evaluation).** The number is *fully determined* by the
-  inputs and a proven formula; it's just not yet kernel-certified (the cert uses floating-point;
-  "derived" = the same number bounded by **interval arithmetic** in Lean). Promotion is *mechanical*
-  Lean work — no new physics. e.g. R₀(2/π), α_BKT=137.032, the algebraic ratios.
+  stated model inputs and formula; it may still lack a tight kernel enclosure (the cert uses
+  floating-point; promotion means bounding the same model number by **interval arithmetic** in
+  Lean). This closes a mathematical evaluation gap, not the separate question of whether the
+  formula and its inputs describe nature. e.g. the tight R₀(2/π) and conditional-alpha intervals.
 - **Kind B — a PHYSICS gap (dynamical emergent).** The number is *what the dynamics settle to* — a
   fixed point, an L→∞ extrapolation, a Monte-Carlo average. There is no closed form to bound; to
   "derive" it you must **prove the dynamical theorem** (convergence / the mechanism). Promotion is
   *research*, and sometimes it's **refuted** (the mechanism doesn't hold). e.g. K_bulk→16/π².
 
-> **α is the microcosm of all of it.** `1/α = R₀⁻⁴·(π/4)^(1/√e+α/2π)`: the **structure** is PROVEN
-> (the Lean `R₀`, the algebra); the **inputs** `2/π` (imported) + `z=4` (selected) are LABELED; the
-> **bare value 137.032** is *kind A* (cert now, interval-derivable); the last **137.032→137.036**
-> needs a VP/LCE coefficient that is *kind B, OPEN*. Three rigor levels in one constant.
+> **α is the microcosm of all of it.** The displayed self-consistent map now has a kernel-proven
+> unique fixed point in `[0,1]`; the **inputs** `2/π` (imported), `z=4` (selected), and the shell and
+> exponent factors (modeled) remain explicit. The **conditional value 137.032** is still kind A at
+> tight-interval level; identifying that fixed point with physical alpha is a separate physics gap.
+> The last **137.032→137.036** also needs a VP/LCE coefficient that is kind B, OPEN.
 
 ---
 
@@ -32,15 +34,15 @@ not in the kernel. Promotion = build interval/series bounds in Lean.
 
 | Constant | Status | What it takes |
 |---|---|---|
-| **R₀(2/π) = 0.30320246** | cert (`certs/R0_value`) | **the flagship.** (1) prove the integral↔series bridge `(1/π)∫₀^π e^{K cosθ}dθ = Σ(K/2)^{2m}/(m!)²` (term-by-term integration + `∫cos^{2m}=πC(2m,m)/4^m`); (2) series tail bound (`a_{m+1}/a_m ≤ (K/2)² < 1/9` → geometric remainder); (3) `R₀=I₁/I₀`, interval-divide → `\|R₀(2/π)−0.30320246\| < 10⁻⁹` as a Lean `theorem`. **~half-day, no new physics.** |
-| **α_BKT = 137.032** | cert (`certs/alpha_readout`) | rides R₀ above + the self-consistent `(π/4)^(1/√e+α/2π)` iteration (a contraction → Banach interval). Once R₀ is interval-bounded, α_BKT is a few more steps. |
+| **R₀(2/π) = 0.30320246** | **PARTIAL KERNEL** (`R0_two_div_pi_bound`) | The integral/Taylor machinery and coarse interval `0.3031 < R₀(2/π) < 0.3033` are kernel-proven. The former `10⁻⁹` target is **not** yet met; tighten the rational enclosure if all printed digits are to be promoted. |
+| **conditional readout reciprocal ≈ 137.032** | **ANALYTIC SKELETON KERNEL; interval OPEN** (`AlphaReadout.lean`, `certs/alpha_readout`) | Strict decrease gives global fixed-point uniqueness, and endpoint brackets give a unique fixed point in `[0,1]`. Remaining kind-A work: certify tight rational endpoint brackets and reciprocal bounds. Separate physics work must justify the map and identify its fixed point with physical alpha. |
 | ratios `K_cross=8/π²`, `K_cross/K_BKT=4/π`, `R₀(K_cross)=3/8` (LT-186) | cert | mostly rational/π arithmetic (`norm_num`); the R₀(K_cross) piece rides the R₀ machinery. Easy once R₀ lands. |
 | Bessel roots `r_c=1.528` (LT-60), `K*=0.97` (LT-61), `K_eff_max` (LT-66) | cert | root-existence + interval bracketing of a Bessel-ratio equation (IVT + monotonicity + interval eval). Medium, rides R₀/R₀′ (both already in Lean). |
-| `1/R₀⁴ = 118.32` skeleton, `V=R₀⁴` (LT-106) | cert | direct interval power of the R₀ bound. Trivial once R₀ lands. |
+| `1/R₀⁴ = 118.32` skeleton, `V=R₀⁴` (LT-106) | **KERNEL (coarse)** (`inv_R0_pow4_skeleton`) | Kernel interval `118.1 < 1/R₀(2/π)^4 < 118.6`; tighter printed digits remain an interval-refinement task. |
 
-**Net:** R₀'s value is the keystone of this whole column — promote it and α_BKT, the ratios, and the
-roots follow cheaply. It is the single highest-value *formalization* task. (This is also why the
-architecture deferred in-Lean interval arithmetic: it's a self-contained sub-project.)
+**Net:** The coarse R₀ enclosure and conditional alpha fixed-point structure have landed. The next
+high-value formalization task is directed `rpow` interval arithmetic tight enough to enclose the
+conditional reciprocal near `137.032`, without promoting the separate physical identification.
 
 ---
 

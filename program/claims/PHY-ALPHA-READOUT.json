@@ -16,7 +16,12 @@
   ],
   "depends_on": [],
   "formalization": {
-    "lean_decls": [],
+    "lean_decls": [
+      "Foundation.Rung2.coordinatedAlphaMap_strictAnti",
+      "Foundation.Rung2.coordinatedAlphaMap_fixedPoint_unique",
+      "Foundation.Rung2.coordinatedAlphaMap_existsUnique_of_bracket",
+      "Foundation.Rung2.alphaReadout_existsUnique_unitInterval"
+    ],
     "certs": [
       "certs/alpha_readout/alpha_cert.py"
     ],
@@ -36,8 +41,22 @@
       "availability": "required",
       "path": "Foundation/Rung0_Substrate/R0Interval.lean",
       "status": "present"
+    },
+    {
+      "kind": "formal-carrier",
+      "repo": "foundation",
+      "availability": "required",
+      "path": "Foundation/Rung2_Matter_3D/AlphaReadout.lean",
+      "status": "present"
+    },
+    {
+      "kind": "scope-ledger",
+      "repo": "foundation",
+      "availability": "required",
+      "path": "docs/ALPHA_READOUT_FORMAL_2026-08-24.md",
+      "status": "present"
     }
   ],
   "strongest_falsifier": "The stated map has multiple or no fixed points on the certified interval, or interval evaluation fails to enclose the certificate value without adding an unrecorded physical premise.",
-  "next_obligation": "Define the readout map in Lean, prove its analytic fixed-point structure under explicit assumptions, and close a kernel-certified reciprocal interval before promoting any numeric claim."
+  "next_obligation": "The analytic fixed-point structure is kernel-proven. Next close a tight kernel-certified reciprocal interval near 137.032, then obtain independent scientific review before making any physical identification."
 }
