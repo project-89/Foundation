@@ -1,0 +1,99 @@
+{
+  "causal_inputs": [
+    "4e8ca52c532cf48e63b32c5239bd29bda0c8b2f2a87bd7640b8427b42eee5839",
+    "5b9e6941a2315fc1803e2d58be7c9b6e57c1fedb6e445cb6b06ed032c77619d7",
+    "c40359e945f88f38ef45f50dd3f802cff9860a79099b9f947ff4ed88ded3740c"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-ep-associative-commit-v1-readiness-source-contract",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/command_center/research_registration.py",
+          "experiments/lm_core/command_center/research_runtime.py",
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/hypotheses/LMHYP-0029.json",
+          "experiments/lm_core/nursery_ep_associative_commit_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-43a143551c8536777f0ad1d064dcd8f5",
+          "experiments/lm_core/research_manifests/lmw2-43a143551c8536777f0ad1d064dcd8f5.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/tests/test_research_executor.py",
+          "experiments/lm_core/tests/test_research_runtime.py",
+          "experiments/lm_core/tests/test_scientific_result_publisher.py",
+          "program/living_mind/work_objects/lmw2-581633fad6ec81968bb3fa80191a1535/decision/65b45e583c39f70abd21694cbfac29263ce1d1438f0e99f26fa559a491e8ff05.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-43a143551c8536777f0ad1d064dcd8f5"
+        ]
+      },
+      "statement": "Grant only the exact rung-0 readiness source contract: builder-custody readiness fails closed before scientific state, its typed receipt does not spend execution, foundation-ci retains the sole scientific invocation, and publication requires a scientific_execution receipt. Grant no experiment, seed, RNG, lease, result, empirical, hypothesis, retry, Nursery, Living Mind, general learning, hardware, architecture, or integration credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "7f3de3a1fad61e6a90d52826dba473f6f5a0e69e0c2386cc900fac6be060274b",
+    "role": "decision_maker",
+    "session_id": "20260825T080750Z-fresh-lm-core-evidence-adjudicator-96df199a"
+  },
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SOURCE_003",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260825T075832Z-codex-retention-sensitivity-v12-author-dcc85224",
+      "20260825T080222Z-codex-retention-builder-v1-4-56092c0e",
+      "20260825T080430Z-fresh-lm-core-software-referee-471f6a70"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "458de92d86c5184c798c88c56aa8387cf365798c",
+  "integration_tree": "8a442c9da9b007f91c9983e4bab6fb1acc76c248",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/hypotheses/LMHYP-0029.json",
+      "experiments/lm_core/nursery_ep_associative_commit_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-43a143551c8536777f0ad1d064dcd8f5",
+      "experiments/lm_core/research_manifests/lmw2-43a143551c8536777f0ad1d064dcd8f5.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/tests/test_research_executor.py",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py",
+      "program/living_mind/work_objects/lmw2-581633fad6ec81968bb3fa80191a1535/decision/65b45e583c39f70abd21694cbfac29263ce1d1438f0e99f26fa559a491e8ff05.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-43a143551c8536777f0ad1d064dcd8f5"
+    ]
+  },
+  "object_sha256": "53878de7b542fbc68750dc91610f67494b50c223eb0ab019eb718b15966a20af",
+  "object_type": "decision",
+  "prepublication_commit": "1ba55c4d1ac0791d7c30ed6461373d7a2cfeb1f1",
+  "prepublication_tree": "0372da4f6d4d790603d156e37d3937b546d9f955",
+  "report": {
+    "bytes": 1425,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-43a143551c8536777f0ad1d064dcd8f5/NURSERY_EP_READINESS_SOURCE_DECISION_2026-08-25.md",
+    "sha256": "7f3de3a1fad61e6a90d52826dba473f6f5a0e69e0c2386cc900fac6be060274b"
+  },
+  "review_sha256s": [
+    "4e8ca52c532cf48e63b32c5239bd29bda0c8b2f2a87bd7640b8427b42eee5839"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-43a143551c8536777f0ad1d064dcd8f5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c40359e945f88f38ef45f50dd3f802cff9860a79099b9f947ff4ed88ded3740c"
+}
