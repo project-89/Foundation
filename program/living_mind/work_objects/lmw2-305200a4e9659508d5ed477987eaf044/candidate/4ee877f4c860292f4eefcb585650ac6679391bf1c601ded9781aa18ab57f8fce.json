@@ -1,0 +1,159 @@
+{
+  "candidate_commit": "9c55e13524c8d52c6eebca0e7c09a57e1ddd1afd",
+  "candidate_tree": "53f72085cc2219e273f3c2f1fcbdbb182eb171cd",
+  "changed_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0030.json",
+    "experiments/lm_core/hypotheses/LMHYP-0031.json",
+    "experiments/lm_core/nursery_npd_capacity_surface_v1/README.md",
+    "experiments/lm_core/nursery_npd_capacity_surface_v1/__init__.py",
+    "experiments/lm_core/nursery_npd_capacity_surface_v1/calibrate.py",
+    "experiments/lm_core/nursery_npd_capacity_surface_v1/calibration_summary.json",
+    "experiments/lm_core/nursery_npd_capacity_surface_v1/model.py",
+    "experiments/lm_core/nursery_npd_capacity_surface_v1/source_contract_check.py",
+    "experiments/lm_core/nursery_npd_capacity_surface_v1/tests/__init__.py",
+    "experiments/lm_core/nursery_npd_capacity_surface_v1/tests/test_capacity_surface.py",
+    "experiments/lm_core/protocols/NURSERY_NPD_CAPACITY_SURFACE_V1_DESIGN_2026-08-25.md",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-305200a4e9659508d5ed477987eaf044/SEAL_NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "191085a1df8fc768da434271c02c6e44a7a0fb80",
+    "candidate_parent_tree": "5b628029084b658cc6e31873c7954ca51f100224",
+    "is_clean": true,
+    "main_commit": "191085a1df8fc768da434271c02c6e44a7a0fb80",
+    "main_tree": "5b628029084b658cc6e31873c7954ca51f100224",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 2559,
+      "change": "added",
+      "git_blob": "5389774c84a95d9336bb0368edafeae2f81ebd4a",
+      "mode": "100644",
+      "path": "experiments/lm_core/hypotheses/LMHYP-0030.json",
+      "sha256": "6b1fe4c8486f009b29bd8a168b9a188323e15dc82c37b218548ba33c7e502802"
+    },
+    {
+      "bytes": 3351,
+      "change": "added",
+      "git_blob": "d0ff7ec52370293f6bbe2210bd03672c7c900123",
+      "mode": "100644",
+      "path": "experiments/lm_core/hypotheses/LMHYP-0031.json",
+      "sha256": "633a377c1e051857946f148e3a96af67d4810019e2c1d4c3b3cda263ea726b5b"
+    },
+    {
+      "bytes": 1376,
+      "change": "added",
+      "git_blob": "d5f630ff0fcfde7e3ce4c4697c166687cd67cc24",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_npd_capacity_surface_v1/README.md",
+      "sha256": "f3fc33665f000d22687f8834ebcbcadcf8fac5a1e12ab20a1c718afab65d8356"
+    },
+    {
+      "bytes": 55,
+      "change": "added",
+      "git_blob": "1200332ce59063a744ed25e5e5f2d39c70eb7708",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_npd_capacity_surface_v1/__init__.py",
+      "sha256": "d8670186c3ede2fd1363b9f081bc59e14548048a6482216efe3ad079b1e2ca88"
+    },
+    {
+      "bytes": 4845,
+      "change": "added",
+      "git_blob": "98c23e97cc3fc403cd9d7f43a21c87dfcc8ce320",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_npd_capacity_surface_v1/calibrate.py",
+      "sha256": "5698676d988a82e96a3c32af6bc718dd034318a9171bd040ef6c142fdc360836"
+    },
+    {
+      "bytes": 3094,
+      "change": "added",
+      "git_blob": "8c4b007a7be61fb710e389f04ba1e663f4e9e380",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_npd_capacity_surface_v1/calibration_summary.json",
+      "sha256": "611beca50a37f107e588c16baa13f0294e6333ae7e047d1001df9fff206dd523"
+    },
+    {
+      "bytes": 25974,
+      "change": "added",
+      "git_blob": "f48ba2d0609a62bce7ad5d948d9a94a66b456403",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_npd_capacity_surface_v1/model.py",
+      "sha256": "0a0e780b004b1b99b63fd5702f0ebbba990e7edc2ead12b526efb3866d83b581"
+    },
+    {
+      "bytes": 3317,
+      "change": "added",
+      "git_blob": "fd40d7ebe6aa49b688e128b3b92bfc37d1cad075",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_npd_capacity_surface_v1/source_contract_check.py",
+      "sha256": "e2c631b7dd88ec76c886f137ff49e7be0991a05c56e3771c11656e6422e2c2ee"
+    },
+    {
+      "bytes": 54,
+      "change": "added",
+      "git_blob": "b963c91f1216e2983b389a72fb8b8285919ece2a",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_npd_capacity_surface_v1/tests/__init__.py",
+      "sha256": "2f88f583ef6020eaa73b1eaf991c4fec302a274472900a3e1f3b72b216d266ca"
+    },
+    {
+      "bytes": 2863,
+      "change": "added",
+      "git_blob": "2a1000937ca302b37083f7330ac2ba0b6ce1688a",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_npd_capacity_surface_v1/tests/test_capacity_surface.py",
+      "sha256": "e5e5de90c4f44247045f8114bdc55643e0e555723b9305088110ab744148a4f3"
+    },
+    {
+      "bytes": 7651,
+      "change": "added",
+      "git_blob": "b27a806da5d3c7b4e488af87ce181f51fe1e6366",
+      "mode": "100644",
+      "path": "experiments/lm_core/protocols/NURSERY_NPD_CAPACITY_SURFACE_V1_DESIGN_2026-08-25.md",
+      "sha256": "7a2ad85082e183600f204fa9ac39e69f5d2856ab5a7bfb1d48df081f76724922"
+    },
+    {
+      "bytes": 2749,
+      "change": "added",
+      "git_blob": "b7f143126b0d383f6c00b13f11b2a9a38ac20140",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-305200a4e9659508d5ed477987eaf044/SEAL_NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE.operational.json",
+      "sha256": "329d915ad4452965332fb49e3ba93a6d95439abe9f8e9a9118cc1573737a3fe8"
+    }
+  ],
+  "display_id": "NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE",
+  "focused_receipts": [
+    {
+      "argv_sha256": "7c97c68944037ac4e286dd74f5161be63540aa5c1f222cad3b2f3a2f580d7503",
+      "command_id": "SEAL_NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 2749,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-305200a4e9659508d5ed477987eaf044/SEAL_NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE.operational.json",
+      "receipt_sha256": "329d915ad4452965332fb49e3ba93a6d95439abe9f8e9a9118cc1573737a3fe8",
+      "stderr_bytes": 103,
+      "stderr_sha256": "2c4a047f7ba4e8c2c2845105de36d671f9eec79774b3674f7bbd9012e2c3aa94",
+      "stdout_bytes": 186,
+      "stdout_sha256": "5e75c799f8ba5084a1f25d381f821ce42ec7cc923b25cec591b144d83e2601a1"
+    }
+  ],
+  "object_sha256": "4ee877f4c860292f4eefcb585650ac6679391bf1c601ded9781aa18ab57f8fce",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "611105246f11d62411fcea822b7c648a713f31aa60ff75e8b9585485606aa5a1"
+  ],
+  "prepublication_commit": "9c55e13524c8d52c6eebca0e7c09a57e1ddd1afd",
+  "prepublication_tree": "53f72085cc2219e273f3c2f1fcbdbb182eb171cd",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a52afe14518578a1fb2c1a1269fa32e56564e5bb6a461ea865a56360e2dd83af",
+    "role": "producer",
+    "session_id": "20260825T215253Z-codex-retention-builder-v1-4-18f12efe"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-305200a4e9659508d5ed477987eaf044",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "611105246f11d62411fcea822b7c648a713f31aa60ff75e8b9585485606aa5a1"
+}
