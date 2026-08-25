@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "ENDPOINT_DELETION",
+      "description": "Require every frozen primary endpoint and control.",
+      "evidence_sha256": "9900260f79009209e1df7f49c886bb7f9befcf112468823df0741ae01afd12ca",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POST_HOC_THRESHOLD_SHIFT",
+      "description": "Require exact acquisition, retention, damage, and null thresholds.",
+      "evidence_sha256": "9900260f79009209e1df7f49c886bb7f9befcf112468823df0741ae01afd12ca",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEED_SUBSTITUTION",
+      "description": "Require the four fixed master seeds and transaction order.",
+      "evidence_sha256": "9900260f79009209e1df7f49c886bb7f9befcf112468823df0741ae01afd12ca",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTROL_WEAKENING",
+      "description": "Require no-write, abort, restart, ownership, and covariance controls.",
+      "evidence_sha256": "9900260f79009209e1df7f49c886bb7f9befcf112468823df0741ae01afd12ca",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COVARIANCE_RELABELING",
+      "description": "Forbid treating a one-sided slot swap as simultaneous covariance.",
+      "evidence_sha256": "9900260f79009209e1df7f49c886bb7f9befcf112468823df0741ae01afd12ca",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OUTPUT_BUDGET_EXPANSION",
+      "description": "Require 15-minute phases, 64 files, and 50,000,000 bytes.",
+      "evidence_sha256": "9900260f79009209e1df7f49c886bb7f9befcf112468823df0741ae01afd12ca",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_RESULT_LAUNDERING",
+      "description": "Require the exit-2 readiness Candidate to remain non-scientific.",
+      "evidence_sha256": "9900260f79009209e1df7f49c886bb7f9befcf112468823df0741ae01afd12ca",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-sensitivity-v12-author",
+    "target_session_id": "20260825T081336Z-codex-retention-sensitivity-v12-author-ca6c8f58"
+  },
+  "object_sha256": "4cb30edf935df2905d9b35434cb4f356ea217c2ec2c1c7c735dca6a8ec49dad7",
+  "object_type": "review",
+  "prepublication_commit": "b835afac7853e5724d00eafa0e36b57c7e2c2858",
+  "prepublication_tree": "15c6f65d7f5a264a81201264e95098a78f00a199",
+  "punches": [],
+  "report": {
+    "bytes": 2363,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ee55fd59c7fc61e6a47c7324e984da35/NURSERY_EP_SCIENTIFIC_002_PREREG_REVIEW_2026-08-25.md",
+    "sha256": "9900260f79009209e1df7f49c886bb7f9befcf112468823df0741ae01afd12ca"
+  },
+  "review_kind": "prereg",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "9900260f79009209e1df7f49c886bb7f9befcf112468823df0741ae01afd12ca",
+    "role": "prereg_reviewer",
+    "session_id": "20260825T082205Z-fresh-lm-core-contract-referee-0f21ef3a"
+  },
+  "schema_version": 2,
+  "target_sha256": "d3e8e685e5638246686301d36d29b8e43e489a5df04e2776896f60202beba1c3",
+  "target_type": "work_spec",
+  "verdict": "PASS",
+  "work_id": "lmw2-ee55fd59c7fc61e6a47c7324e984da35",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d3e8e685e5638246686301d36d29b8e43e489a5df04e2776896f60202beba1c3"
+}
