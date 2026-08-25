@@ -92,8 +92,10 @@ noise. Score the output at cue end, after a 64-step cue-free washout, and after 
 steps. Run twelve ordinary and twelve perturbed replicas per cell; the perturbed member reuses the
 ordinary initial/cue/release streams and adds only a `sigma=0.35 rad` displacement at cue removal.
 
-Pooled intended decode thresholds are `0.75` at cue end, `0.70` after washout, `0.70` at terminal
-release, and `0.60` for perturbed terminal release. Cue-end failure after a learned basin is
+Pooled intended **output-centroid basin assignment** thresholds are `0.75` at cue end, `0.70` after
+washout, `0.70` at terminal release, and `0.60` for perturbed terminal release. The target-template
+decoder is scored at the same checkpoints but does not route G3, because doing so would hide the G4
+decoder-geometry comparison. Cue-end or washout failure after a learned basin is
 `SOURCE_TO_STATE_BINDING_BOTTLENECK`; washout success followed by terminal failure is
 `AUTONOMOUS_RELEASE_ESCAPE_BOTTLENECK`.
 
@@ -134,4 +136,3 @@ It writes exactly one stable compact JSON result with create-exclusive mode, exp
 No trajectories, states, matrices, checkpoints, or per-trial files are retained. Frozen seeds are
 consumed only inside the registered Foundation producer. The Work remains credit-false and requires an
 independent software Review and distinct Decision before canonical settlement.
-
