@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_OR_INTRODUCTION_SUBSTITUTION",
+      "description": "Recompute canonical Candidate identity and bind its unique direct-child introduction, clean authority parent, candidate commit, and tree.",
+      "evidence_sha256": "9670596f0c304c11aa6b2a0aac90e9df416ecad5b10cf17dbe778580adfe0bd4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PATH_INVENTORY_DRIFT_OR_BULK_GIT_PAYLOAD",
+      "description": "Reconcile the exact 12-path Candidate inventory against Git blobs, modes, byte counts, and the compact payload ceiling.",
+      "evidence_sha256": "9670596f0c304c11aa6b2a0aac90e9df416ecad5b10cf17dbe778580adfe0bd4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_COMMAND_ENVIRONMENT_OR_WORK_SUBSTITUTION",
+      "description": "Bind exact focused receipt bytes to the Work, WorkSpec, command, environment, and successful exit.",
+      "evidence_sha256": "9670596f0c304c11aa6b2a0aac90e9df416ecad5b10cf17dbe778580adfe0bd4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TOPOLOGY_BUDGET_OR_LABEL_LEAKAGE",
+      "description": "Inspect matched topology construction, reciprocal sparse writes, purpose-separated seeds, physical decoder inputs, and query immutability without executing dynamics.",
+      "evidence_sha256": "9670596f0c304c11aa6b2a0aac90e9df416ecad5b10cf17dbe778580adfe0bd4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NEGATIVE_SUMMARY_OR_EXTERNAL_ARTIFACT_SUBSTITUTION",
+      "description": "Hash the existing external artifact and statically reconcile its gain, capacity, and first-prefix rows with the committed compact summary.",
+      "evidence_sha256": "9670596f0c304c11aa6b2a0aac90e9df416ecad5b10cf17dbe778580adfe0bd4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_CEILING_EXPANSION",
+      "description": "Preserve credit-false sparse-vehicle negative calibration source scope with no generic NPD, growth, Nursery, Living Mind, capability, or scientific credit.",
+      "evidence_sha256": "9670596f0c304c11aa6b2a0aac90e9df416ecad5b10cf17dbe778580adfe0bd4",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260825T215253Z-codex-retention-builder-v1-4-18f12efe"
+  },
+  "object_sha256": "7a3f87a68b8964eb7611d7de0c5d903add452cc0a21bbdbe98831d181a372a55",
+  "object_type": "review",
+  "prepublication_commit": "ea4a9a01fe4bce74d10c0c87f02b1350c4ff38c5",
+  "prepublication_tree": "b0be9226057d79bad84d51073f89d07c9ba4b2ee",
+  "punches": [],
+  "report": {
+    "bytes": 5867,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-305200a4e9659508d5ed477987eaf044/NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE_SOFTWARE_REVIEW_PASS_2026-08-25.md",
+    "sha256": "9670596f0c304c11aa6b2a0aac90e9df416ecad5b10cf17dbe778580adfe0bd4"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-npd-capacity-negative-software-referee",
+    "context_sha256": "9670596f0c304c11aa6b2a0aac90e9df416ecad5b10cf17dbe778580adfe0bd4",
+    "role": "software_reviewer",
+    "session_id": "20260825T220339Z-fresh-npd-capacity-negative-software-referee-4ee877f4"
+  },
+  "schema_version": 2,
+  "target_sha256": "4ee877f4c860292f4eefcb585650ac6679391bf1c601ded9781aa18ab57f8fce",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-305200a4e9659508d5ed477987eaf044",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "611105246f11d62411fcea822b7c648a713f31aa60ff75e8b9585485606aa5a1"
+}
