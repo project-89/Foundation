@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-25T19:15:50.813428Z",
+  "branch": "codex/run-23f66bdb-20260825t191450z-710cc4ea",
+  "commit": "0c3d33878da9f8380ecc2a448daa2ecd86404e56",
+  "content_sha256": "263f8cf5a0f733429c017c8bfe8f34b86b55e517a0a2c0c146aa27dbb5686146",
+  "id": "20260825T191550Z-LM-CORE-RIG-handoff-263f8cf5a0f7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260825T191452Z-codex-retention-builder-v1-4-0ebc374a",
+    "status": "complete",
+    "summary": "researchctl run 20260825T191450Z-23f66bdb-seal-nursery-ep-mode-lin-710cc4ea: passed",
+    "validation": [
+      "command=SEAL_NURSERY_EP_MODE_LINEAGE_V1_NEGATIVE_SOURCE_002"
+    ]
+  },
+  "schema_version": 1
+}
