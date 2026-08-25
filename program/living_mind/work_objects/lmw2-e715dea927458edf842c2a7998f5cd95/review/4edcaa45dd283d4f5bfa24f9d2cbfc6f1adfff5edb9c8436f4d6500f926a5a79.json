@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "HIDDEN_COMMAND",
+      "description": "hidden command",
+      "evidence_sha256": "aa3374b36cb06a714ffae30cd8142ba8a0290b48ca76da13f1f1e9e69016e5fc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_ESCALATION",
+      "description": "claim escalation",
+      "evidence_sha256": "aa3374b36cb06a714ffae30cd8142ba8a0290b48ca76da13f1f1e9e69016e5fc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEPENDENCY_SUBSTITUTION",
+      "description": "dependency substitution",
+      "evidence_sha256": "aa3374b36cb06a714ffae30cd8142ba8a0290b48ca76da13f1f1e9e69016e5fc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREDECESSOR_REVIVAL",
+      "description": "predecessor revival",
+      "evidence_sha256": "aa3374b36cb06a714ffae30cd8142ba8a0290b48ca76da13f1f1e9e69016e5fc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ROLE_COLLAPSE",
+      "description": "role collapse",
+      "evidence_sha256": "aa3374b36cb06a714ffae30cd8142ba8a0290b48ca76da13f1f1e9e69016e5fc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETRY_ESCAPE",
+      "description": "retry escape",
+      "evidence_sha256": "aa3374b36cb06a714ffae30cd8142ba8a0290b48ca76da13f1f1e9e69016e5fc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STORAGE_ESCAPE",
+      "description": "storage escape",
+      "evidence_sha256": "aa3374b36cb06a714ffae30cd8142ba8a0290b48ca76da13f1f1e9e69016e5fc",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC_003",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-sensitivity-v12-author",
+    "target_session_id": "20260825T085057Z-codex-retention-sensitivity-v12-author-74a5e269"
+  },
+  "object_sha256": "4edcaa45dd283d4f5bfa24f9d2cbfc6f1adfff5edb9c8436f4d6500f926a5a79",
+  "object_type": "review",
+  "prepublication_commit": "31e6efe2ef805c47eef47644ab599d4a7ed72d97",
+  "prepublication_tree": "8ad66addd0f170c36834fea696cd3cba9a40fbaa",
+  "punches": [],
+  "report": {
+    "bytes": 1039,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e715dea927458edf842c2a7998f5cd95/NURSERY_EP_SCIENTIFIC_003_CONTRACT_REVIEW_2026-08-25.md",
+    "sha256": "aa3374b36cb06a714ffae30cd8142ba8a0290b48ca76da13f1f1e9e69016e5fc"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "aa3374b36cb06a714ffae30cd8142ba8a0290b48ca76da13f1f1e9e69016e5fc",
+    "role": "contract_reviewer",
+    "session_id": "20260825T085548Z-fresh-lm-core-contract-referee-651b166d"
+  },
+  "schema_version": 2,
+  "target_sha256": "cd8bf309b0de52b739f967d467b36d95415d7bde915bab97da02369dd9ed8bf1",
+  "target_type": "work_spec",
+  "verdict": "PASS",
+  "work_id": "lmw2-e715dea927458edf842c2a7998f5cd95",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "cd8bf309b0de52b739f967d467b36d95415d7bde915bab97da02369dd9ed8bf1"
+}
