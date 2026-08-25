@@ -14,7 +14,14 @@ ROOT = HERE.parents[2]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from model import base_groups, fingerprint, fingerprint_distance, merge_carrier, split_carrier
+from model import (
+    base_groups,
+    fingerprint,
+    fingerprint_distance,
+    merge_carrier,
+    split_carrier,
+    topology_query_normal,
+)
 
 
 def require(condition: bool, message: str) -> None:
@@ -39,6 +46,12 @@ def main() -> int:
     design = ROOT / prereg["experiment_design"]
     require(design.is_file(), "design preregistration is absent")
     require(sha256_file(design) == prereg["experiment_design_sha256"], "design digest drift")
+    amendment = ROOT / prereg["fingerprint"]["qualification_amendment"]
+    require(amendment.is_file(), "qualification amendment is absent")
+    require(
+        sha256_file(amendment) == prereg["fingerprint"]["qualification_amendment_sha256"],
+        "qualification amendment digest drift",
+    )
     ancestor = subprocess.run(
         ["git", "merge-base", "--is-ancestor", prereg["experiment_design_commit"], "HEAD"],
         cwd=ROOT,
@@ -75,12 +88,14 @@ def main() -> int:
     require(np.array_equal(merge_carrier(grown, groups), coupling), "split/merge is not exact")
     theta = rng.normal(size=32)
     signature = fingerprint(theta)
+    require(len(signature) == 8, "fingerprint component count drift")
     require(fingerprint_distance(signature, fingerprint(theta + 1.7)) < 1e-14, "global-phase invariance failed")
-    require(
-        fingerprint_distance(signature, fingerprint(theta[rng.permutation(32)])) < 1e-14,
-        "node-permutation invariance failed",
-    )
+    cycle_rotated = np.concatenate((np.roll(theta[:16], 7), np.roll(theta[16:], 7)))
+    require(fingerprint_distance(signature, fingerprint(cycle_rotated)) < 1e-14, "cycle-origin invariance failed")
     require(all(group == (index,) for index, group in enumerate(base_groups())), "base topology drift")
+    base_bank = topology_query_normal(3, "contract/query", 32, (7,))
+    grown_bank = topology_query_normal(3, "contract/query", 36, (7,))
+    require(np.array_equal(base_bank, grown_bank[:, :32]), "query-bank logical prefix drift")
 
     forbidden = subprocess.run(
         [

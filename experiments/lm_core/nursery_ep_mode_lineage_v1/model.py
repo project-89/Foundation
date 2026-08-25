@@ -37,6 +37,24 @@ def rng_for(master_seed: int, purpose: str) -> np.random.Generator:
     return np.random.Generator(np.random.PCG64(derived_seed(master_seed, purpose)))
 
 
+def topology_query_normal(
+    master_seed: int,
+    purpose: str,
+    n: int,
+    leading_shape: tuple[int, ...] = (),
+) -> np.ndarray:
+    """Draw a query bank whose original logical coordinates survive growth exactly."""
+
+    require(n >= 32, "query topology is smaller than the logical carrier")
+    base = rng_for(master_seed, purpose + "/logical-base").standard_normal(leading_shape + (32,))
+    if n == 32:
+        return base
+    extra = rng_for(master_seed, purpose + f"/topology-extra-count={n - 32}").standard_normal(
+        leading_shape + (n - 32,)
+    )
+    return np.concatenate((base, extra), axis=-1)
+
+
 def codebook(master_seed: int) -> np.ndarray:
     offsets = rng_for(master_seed, "code-offsets").uniform(0.0, 2.0 * np.pi, 10)
     result = np.empty((2, 5, 16), dtype=np.float64)
@@ -255,12 +273,15 @@ def decode_output(coarse: np.ndarray, candidate_codes: np.ndarray) -> tuple[int,
 
 
 def fingerprint(coarse: np.ndarray) -> list[float]:
+    """Frozen topology-relative harmonic signature of the output cycle."""
+
     phase = np.asarray(coarse, dtype=np.float64)
-    delta = phase[:, None] - phase[None, :]
-    mask = ~np.eye(len(phase), dtype=bool)
+    require(phase.shape == (32,), "fingerprint expects the 32-node logical quotient")
     result: list[float] = []
+    recalled = phase[16:32]
+    edge_delta = wrap(np.roll(recalled, -1) - recalled)
     for harmonic in (1, 2, 3, 4):
-        value = np.exp(1j * harmonic * delta[mask]).mean()
+        value = np.exp(1j * harmonic * edge_delta).mean()
         result.extend((float(value.real), float(value.imag)))
     return result
 
@@ -298,10 +319,14 @@ def query(
     release_sample_stride: int,
 ) -> QueryResult:
     n = coupling.shape[0]
-    prefix = f"query/source={source}/replicate={replicate}/n={n}"
-    initial = rng_for(master_seed, prefix + "/initial").standard_normal(n)
-    pulse_noise = rng_for(master_seed, prefix + f"/pulse={cue_steps}").standard_normal((cue_steps, n))
-    release_noise = rng_for(master_seed, prefix + f"/release={release_steps}").standard_normal((release_steps, n))
+    prefix = f"query/source={source}/replicate={replicate}"
+    initial = topology_query_normal(master_seed, prefix + "/initial", n)
+    pulse_noise = topology_query_normal(
+        master_seed, prefix + f"/pulse={cue_steps}", n, (cue_steps,)
+    )
+    release_noise = topology_query_normal(
+        master_seed, prefix + f"/release={release_steps}", n, (release_steps,)
+    )
     state, _ = evolve(
         initial,
         coupling,

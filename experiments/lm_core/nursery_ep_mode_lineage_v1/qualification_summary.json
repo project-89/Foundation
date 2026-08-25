@@ -1,32 +1,11 @@
 {
-  "artifacts": {
-    "complete_sha256": "b7dd0efa3fc1deacda028272175440b938381fc127b6a4cf118afb0ff29866da",
-    "result_bytes": 153854,
-    "result_sha256": "0fca1b403dac8fd8c20ebbaf7a8a8ae81e7d136a3e75098f0e8928af32d28398",
-    "storage": "external temporary qualification directory; raw trajectories absent"
-  },
+  "artifacts": null,
   "claim_ceiling": "Creditless four-seed source/protocol qualification only; no governed science or capability credit.",
   "experiment_id": "NURSERY_EP_MODE_LINEAGE_V1",
-  "metrics": {
-    "final_pooled_fidelity": 0.925,
-    "maximum_growth_fingerprint_distance": 0.05194950861029345,
-    "maximum_merge_fingerprint_distance": 0.10752149584770127,
-    "maximum_prior_fidelity_drop": 0.125,
-    "mean_release_phase_lock_score": 0.9635050948053051,
-    "no_write_pooled_fidelity": 0.225,
-    "post_growth_pooled_fidelity": 1.0,
-    "post_merge_pooled_fidelity": 0.925,
-    "restart_answers_exact": true,
-    "scramble_pooled_fidelity": 0.21875
-  },
-  "passed": true,
-  "schema": "nursery-ep-mode-lineage-v1-qualification-summary-v1",
+  "metrics": null,
+  "passed": false,
+  "schema": "nursery-ep-mode-lineage-v1-qualification-summary-v2",
   "scientific_credit": false,
-  "status": "qualification-pass",
-  "unit_terminal": [
-    {"final_fidelity": 0.875, "maximum_drop": 0.0, "post_growth_fidelity": 1.0, "split_nodes": [17, 18, 19, 22], "unit": 0},
-    {"final_fidelity": 0.875, "maximum_drop": 0.125, "post_growth_fidelity": 1.0, "split_nodes": [18, 19, 26, 27], "unit": 1},
-    {"final_fidelity": 0.975, "maximum_drop": 0.125, "post_growth_fidelity": 1.0, "split_nodes": [17, 23, 27, 31], "unit": 2},
-    {"final_fidelity": 0.975, "maximum_drop": 0.125, "post_growth_fidelity": 1.0, "split_nodes": [17, 18, 26, 27], "unit": 3}
-  ]
+  "status": "qualification-v2-frozen-pending",
+  "unit_terminal": []
 }

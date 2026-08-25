@@ -18,6 +18,7 @@ from model import (
     fingerprint_distance,
     merge_carrier,
     split_carrier,
+    topology_query_normal,
     train_association,
 )
 
@@ -54,14 +55,33 @@ class ModeLineageTests(unittest.TestCase):
             prolonged[list(group)] = theta[base]
         self.assertTrue(np.allclose(coarse_state(prolonged, groups), theta, atol=1e-15, rtol=0.0))
 
-    def test_fingerprint_is_global_phase_and_permutation_invariant(self) -> None:
+    def test_fingerprint_is_global_phase_and_cycle_origin_invariant(self) -> None:
         theta = np.linspace(-2.0, 2.0, 32)
-        permutation = np.random.Generator(np.random.PCG64(19)).permutation(32)
         baseline = fingerprint(theta)
         shifted = fingerprint(theta + 0.713)
-        permuted = fingerprint(theta[permutation])
+        cycle_rotated = fingerprint(np.concatenate((np.roll(theta[:16], 5), np.roll(theta[16:], 5))))
         self.assertLess(fingerprint_distance(baseline, shifted), 1e-14)
-        self.assertLess(fingerprint_distance(baseline, permuted), 1e-14)
+        self.assertLess(fingerprint_distance(baseline, cycle_rotated), 1e-14)
+
+    def test_coarse_map_cancels_consistent_physical_relabeling(self) -> None:
+        theta = np.linspace(-2.0, 2.0, 32)
+        permutation = np.random.Generator(np.random.PCG64(19)).permutation(32)
+        physical = theta[permutation]
+        inverse = np.argsort(permutation)
+        relabelled_groups = tuple((int(inverse[logical]),) for logical in range(32))
+        recovered = coarse_state(physical, relabelled_groups)
+        self.assertTrue(np.allclose(recovered, theta, atol=1e-15, rtol=0.0))
+        self.assertLess(fingerprint_distance(fingerprint(recovered), fingerprint(theta)), 1e-14)
+
+    def test_query_bank_preserves_logical_coordinates_across_growth(self) -> None:
+        initial = topology_query_normal(17, "query/source=-2/replicate=3/initial", 32)
+        grown_initial = topology_query_normal(17, "query/source=-2/replicate=3/initial", 36)
+        noise = topology_query_normal(17, "query/source=-2/replicate=3/release=100", 32, (100,))
+        grown_noise = topology_query_normal(17, "query/source=-2/replicate=3/release=100", 36, (100,))
+        self.assertTrue(np.array_equal(initial, grown_initial[:32]))
+        self.assertTrue(np.array_equal(noise, grown_noise[:, :32]))
+        self.assertEqual(grown_initial.shape, (36,))
+        self.assertEqual(grown_noise.shape, (100, 36))
 
     def test_input_boundary_is_never_split(self) -> None:
         coupling = self.fixture()
