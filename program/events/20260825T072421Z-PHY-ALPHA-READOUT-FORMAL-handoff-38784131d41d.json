@@ -1,0 +1,26 @@
+{
+  "actor": "codex-alpha-integrator",
+  "at": "2026-08-25T07:24:21.061079Z",
+  "branch": "agent/alpha-readout",
+  "commit": "736232815ada44d030bc80a1758eaed7a91dd65c",
+  "content_sha256": "38784131d41d1dd77fcb69bafb2f9ce2ecf341774b0bdb37c3529ffd2c93143d",
+  "id": "20260825T072421Z-PHY-ALPHA-READOUT-FORMAL-handoff-38784131d41d",
+  "kind": "handoff",
+  "packet": "PHY-ALPHA-READOUT-FORMAL",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "Open an integration lease for the declared generated paths, render views, verify render --check, and commit only generated outputs plus the handoff event."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260825T072346Z-codex-alpha-integrator-17d8d8e6",
+    "status": "complete",
+    "summary": "Extended the alpha packet write scope to its four deterministic generated dashboards.",
+    "validation": [
+      "git diff --check"
+    ]
+  },
+  "schema_version": 1
+}
