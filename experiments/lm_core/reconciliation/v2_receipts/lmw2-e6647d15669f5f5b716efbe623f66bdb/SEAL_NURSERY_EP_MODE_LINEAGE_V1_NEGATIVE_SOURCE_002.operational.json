@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import pathlib,subprocess;C='0fe318a41dab8981fb8c490b058aacb1d529186b';P=['experiments/lm_core/nursery_ep_mode_lineage_v1','experiments/lm_core/protocols/NURSERY_EP_MODE_LINEAGE_V1_QUALIFICATION_AMENDMENT_2026-08-25.md'];assert subprocess.check_output(['git','rev-parse',C],text=True).strip()==C;subprocess.run(['git','restore','--source',C,'--worktree','--',*P],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_ep_mode_lineage_v1/tests/test_mode_lineage.py'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_ep_mode_lineage_v1/source_contract_check.py'],check=True);changed=subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True).splitlines();assert len(changed)==11 and all(row.startswith('?? ') for row in changed),changed;print('NURSERY_EP_MODE_LINEAGE_V1_NEGATIVE_SOURCE_PASS')"
+  ],
+  "authority_commit": "8c0832a585cc8acaf006df89bc3d12a5ad35ccec",
+  "authority_tree": "a8593106b99fed06c63acda845860521295c01dc",
+  "command_id": "SEAL_NURSERY_EP_MODE_LINEAGE_V1_NEGATIVE_SOURCE_002",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "f51aace101b5a21529a2b6e2384a0563eaf7543e7403996d9dae2ebcf02c4ba6",
+    "role": "producer",
+    "session_id": "20260825T191452Z-codex-retention-builder-v1-4-0ebc374a"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 110,
+    "sha256": "378835dfcd1a3745d724bbc79aa32b8ce02046db20c8d9d4d5c73615d1fe5954"
+  },
+  "stdout": {
+    "bytes": 125,
+    "sha256": "8847c76e73bd16c0393c7ea2214a0aead475838b16a485fbc4d15e201db884e3"
+  },
+  "work_id": "lmw2-e6647d15669f5f5b716efbe623f66bdb",
+  "work_spec_sha256": "6217329f9bce075661ff2386202b3aada400d8faea77cb64559c945bdda1ceb4"
+}

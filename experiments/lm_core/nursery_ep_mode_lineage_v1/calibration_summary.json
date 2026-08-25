@@ -1,0 +1,46 @@
+{
+  "claim_ceiling": "Disposable two-seed mechanism calibration only; no scientific or capability credit.",
+  "experiment_id": "NURSERY_EP_MODE_LINEAGE_V1",
+  "qualification_seeds": [2026082501, 2026082502],
+  "schema": "nursery-ep-mode-lineage-v1-calibration-summary-v1",
+  "selected": {
+    "cue_steps": 800,
+    "post_growth_base_update_scale": 0.5,
+    "query_replicates": 8,
+    "reason": "Strength 8 and an 800-step cue were the only tested pair to pass the first two-seed screen. Four strongly coupled split nodes were the smallest growth condition. A 0.5 old-core update scale then gave the highest final fidelity among the two passing stability-plasticity settings while retaining the lower maximum drop.",
+    "sibling_coupling": 3.0,
+    "split_count": 4,
+    "strength": 8.0
+  },
+  "status": "creditless-calibration-complete",
+  "cue_and_conflict_grid": [
+    {"cue_steps": 400, "final_fidelity": 0.75, "maximum_drop": 0.75, "passed": false, "strength": 0.0},
+    {"cue_steps": 400, "final_fidelity": 0.65, "maximum_drop": 0.75, "passed": false, "strength": 1.0},
+    {"cue_steps": 400, "final_fidelity": 0.75, "maximum_drop": 0.75, "passed": false, "strength": 2.0},
+    {"cue_steps": 400, "final_fidelity": 0.875, "maximum_drop": 0.5, "passed": false, "strength": 4.0},
+    {"cue_steps": 400, "final_fidelity": 0.85, "maximum_drop": 0.5, "passed": false, "strength": 8.0},
+    {"cue_steps": 800, "final_fidelity": 0.75, "maximum_drop": 1.0, "passed": false, "strength": 0.0},
+    {"cue_steps": 800, "final_fidelity": 0.85, "maximum_drop": 0.75, "passed": false, "strength": 1.0},
+    {"cue_steps": 800, "final_fidelity": 0.825, "maximum_drop": 0.5, "passed": false, "strength": 2.0},
+    {"cue_steps": 800, "final_fidelity": 0.925, "maximum_drop": 0.5, "passed": false, "strength": 4.0},
+    {"cue_steps": 800, "final_fidelity": 0.925, "maximum_drop": 0.25, "passed": true, "strength": 8.0},
+    {"cue_steps": 800, "final_fidelity": 0.775, "maximum_drop": 0.5, "passed": false, "strength": 16.0},
+    {"cue_steps": 800, "final_fidelity": 0.725, "maximum_drop": 0.5, "passed": false, "strength": 32.0}
+  ],
+  "growth_grid_on_hard_seed_pair": [
+    {"final_fidelity": 0.7, "maximum_drop": 0.75, "passed": false, "sibling_coupling": 0.5, "split_count": 8},
+    {"final_fidelity": 0.8625, "maximum_drop": 0.5, "passed": false, "sibling_coupling": 1.0, "split_count": 8},
+    {"final_fidelity": 0.8375, "maximum_drop": 0.5, "passed": false, "sibling_coupling": 3.0, "split_count": 8},
+    {"final_fidelity": 0.5875, "maximum_drop": 0.875, "passed": false, "sibling_coupling": 0.5, "split_count": 16},
+    {"final_fidelity": 0.5625, "maximum_drop": 1.0, "passed": false, "sibling_coupling": 1.0, "split_count": 16},
+    {"final_fidelity": 0.725, "maximum_drop": 0.5, "passed": false, "sibling_coupling": 3.0, "split_count": 16}
+  ],
+  "protected_innovation_scale_grid_on_hard_seed_pair": [
+    {"base_update_scale": 0.0, "final_fidelity": 0.6375, "maximum_drop": 0.125, "passed": false},
+    {"base_update_scale": 0.125, "final_fidelity": 0.7, "maximum_drop": 0.0, "passed": false},
+    {"base_update_scale": 0.25, "final_fidelity": 0.7, "maximum_drop": 0.375, "passed": false},
+    {"base_update_scale": 0.5, "final_fidelity": 0.925, "maximum_drop": 0.125, "passed": true},
+    {"base_update_scale": 0.75, "final_fidelity": 0.9, "maximum_drop": 0.25, "passed": true},
+    {"base_update_scale": 1.0, "final_fidelity": 0.75, "maximum_drop": 0.75, "passed": false}
+  ]
+}
