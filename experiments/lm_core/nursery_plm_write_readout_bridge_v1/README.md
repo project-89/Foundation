@@ -14,4 +14,3 @@ balanced harmonic codes to expose synchronization-biased decoding. Every trial i
 write direction; ordinary and perturbed queries share all randomness except the perturbation.
 
 Only aggregate JSON is retained. No trajectory, state, matrix, or per-trial file is written.
-
