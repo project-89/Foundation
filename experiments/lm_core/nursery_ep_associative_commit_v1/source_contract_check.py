@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import sys
@@ -21,6 +22,13 @@ from experiments.lm_core.command_center import scientific_result_publisher
 
 
 PROTOCOL_ID = "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_GOVERNED"
+
+
+CONTROL_TEST_MODULES = (
+    "experiments.lm_core.tests.test_research_executor",
+    "experiments.lm_core.tests.test_research_runtime",
+    "experiments.lm_core.tests.test_scientific_result_publisher",
+)
 HYPOTHESIS_DEFINITION = "20b42008371c35ca561e5f1d3f2986c4236fd6ac6a48c2f0ab65f624ede44187"
 
 
@@ -35,6 +43,14 @@ def sha256_file(path: Path) -> str:
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise RuntimeError(message)
+
+
+def run_control_tests() -> int:
+    suite = unittest.defaultTestLoader.loadTestsFromNames(CONTROL_TEST_MODULES)
+    stream = io.StringIO()
+    result = unittest.TextTestRunner(stream=stream, verbosity=1).run(suite)
+    require(result.wasSuccessful(), f"Foundation control tests failed: {stream.getvalue()}")
+    return result.testsRun
 
 
 def run_transaction_tests() -> None:
@@ -105,7 +121,9 @@ def main() -> int:
     }]})
     require(refused["actor"] != "foundation-ci", "producer custody was mistaken for executor custody")
     run_transaction_tests()
+    control_tests = run_control_tests()
     print(json.dumps({
+        "control_tests": control_tests,
         "experiment_execution": False,
         "hypothesis_definition_sha256": HYPOTHESIS_DEFINITION,
         "preregistration_sha256": sha256_file(prereg_path),
