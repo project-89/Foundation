@@ -1,0 +1,58 @@
+{
+  "claim": {
+    "claim_id": "nursery-ep-associative-commit-v1-readiness-source-contract",
+    "max_rung": 0,
+    "statement": "The compact Nursery harness has a passing reviewed readiness and receipt-mode contract: builder readiness fails closed before science, foundation-ci retains the one scientific execution, and publication requires a scientific-execution receipt. This grants no experimental result or scientific credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_ep_associative_commit_v1/source_contract_check.py"
+    ],
+    "command_id": "QUALIFY_NURSERY_EP_READINESS_SOURCE_CONTRACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "65b45e583c39f70abd21694cbfac29263ce1d1438f0e99f26fa559a491e8ff05",
+      "work_id": "lmw2-581633fad6ec81968bb3fa80191a1535",
+      "work_spec_sha256": "4d9f13f62cebf1cf457525e8be01b12fddb4c01cc3e633f8de54be0091113828"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SOURCE_003",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "20b42008371c35ca561e5f1d3f2986c4236fd6ac6a48c2f0ab65f624ede44187",
+      "hypothesis_id": "LMHYP-0029",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_READINESS_SOURCE_CONTRACT",
+  "question": "After withdrawing unexecuted scientific Work lmw2-978a2d0982602de32dd6b172b69cd425, does the repaired Nursery control path create an honest fail-closed readiness Candidate under builder custody, preserve the one scientific execution for foundation-ci, and require a scientific-execution receipt for result publication without running the experiment?",
+  "question_key": "nursery-ep-associative-commit-v1-readiness-source-contract",
+  "read_paths": [
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/research_runtime.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/hypotheses/LMHYP-0029.json",
+    "experiments/lm_core/nursery_ep_associative_commit_v1",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/tests/test_research_executor.py",
+    "experiments/lm_core/tests/test_research_runtime.py",
+    "experiments/lm_core/tests/test_scientific_result_publisher.py",
+    "program/living_mind/work_objects/lmw2-581633fad6ec81968bb3fa80191a1535/decision/65b45e583c39f70abd21694cbfac29263ce1d1438f0e99f26fa559a491e8ff05.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-ep-source-contract",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts"
+  ]
+}
