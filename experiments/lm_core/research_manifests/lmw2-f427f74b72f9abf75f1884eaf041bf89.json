@@ -1,0 +1,56 @@
+{
+  "claim": {
+    "claim_id": "nursery-ep-associative-commit-v1-preflight-source-contract",
+    "max_rung": 0,
+    "statement": "The policy-bound Foundation preflight and executor share the same readiness semantics: candidate_readiness does not spend science, while every ordinary, partial, malformed, unsafe, dirty, conflicting, or actor-mismatched attempt remains fail-closed. This grants no experimental result or scientific credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_ep_associative_commit_v1/source_contract_check.py"
+    ],
+    "command_id": "QUALIFY_NURSERY_EP_PREFLIGHT_SOURCE_CONTRACT",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "53878de7b542fbc68750dc91610f67494b50c223eb0ab019eb718b15966a20af",
+      "work_id": "lmw2-43a143551c8536777f0ad1d064dcd8f5",
+      "work_spec_sha256": "c40359e945f88f38ef45f50dd3f802cff9860a79099b9f947ff4ed88ded3740c"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SOURCE_004",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "20b42008371c35ca561e5f1d3f2986c4236fd6ac6a48c2f0ab65f624ede44187",
+      "hypothesis_id": "LMHYP-0029",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_PREFLIGHT_SOURCE_CONTRACT",
+  "question": "After withdrawing unexecuted scientific Work lmw2-ee55fd59c7fc61e6a47c7324e984da35, does canonical Foundation preflight exclude a typed candidate_readiness receipt while remaining fail-closed for scientific executions, partial attempts, malformed receipts, unsafe paths, dirty main, actor drift, scope drift, and active custody?",
+  "question_key": "nursery-ep-associative-commit-v1-preflight-source-contract",
+  "read_paths": [
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/command_center/research_runtime.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/nursery_ep_associative_commit_v1",
+    "experiments/lm_core/run_exact_python.sh",
+    "foundationctl",
+    "program/policy.json",
+    "tests/test_foundationctl.py",
+    "program/living_mind/work_objects/lmw2-43a143551c8536777f0ad1d064dcd8f5/decision/53878de7b542fbc68750dc91610f67494b50c223eb0ab019eb718b15966a20af.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-ep-source-contract",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts"
+  ]
+}

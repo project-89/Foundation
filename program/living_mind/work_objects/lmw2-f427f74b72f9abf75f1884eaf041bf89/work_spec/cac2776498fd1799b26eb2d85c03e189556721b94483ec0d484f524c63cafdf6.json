@@ -1,0 +1,110 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "f427f74b72f9abf75f1884eaf041bf89935c19336358be8c2cd01796dfab99f8",
+    "role": "author",
+    "session_id": "20260825T083830Z-codex-retention-sensitivity-v12-author-5b304a5e"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-ep-associative-commit-v1-preflight-source-contract",
+      "max_rung": 0,
+      "statement": "The policy-bound Foundation preflight and executor share the same readiness semantics: candidate_readiness does not spend science, while every ordinary, partial, malformed, unsafe, dirty, conflicting, or actor-mismatched attempt remains fail-closed. This grants no experimental result or scientific credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-ep-source-contract",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "53878de7b542fbc68750dc91610f67494b50c223eb0ab019eb718b15966a20af",
+      "work_id": "lmw2-43a143551c8536777f0ad1d064dcd8f5",
+      "work_spec_sha256": "c40359e945f88f38ef45f50dd3f802cff9860a79099b9f947ff4ed88ded3740c"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SOURCE_004",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_ep_associative_commit_v1/source_contract_check.py"
+      ],
+      "command_id": "QUALIFY_NURSERY_EP_PREFLIGHT_SOURCE_CONTRACT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "cac2776498fd1799b26eb2d85c03e189556721b94483ec0d484f524c63cafdf6",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "db3ddd17c4ebbf275f6eb82f18e88bc7781bad85",
+  "prepublication_tree": "71b806e7258ac67519b6dfc7fc4972599bb28b6c",
+  "question": {
+    "protocol_evidence_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_PREFLIGHT_SOURCE_CONTRACT",
+    "question_key": "nursery-ep-associative-commit-v1-preflight-source-contract",
+    "statement": "After withdrawing unexecuted scientific Work lmw2-ee55fd59c7fc61e6a47c7324e984da35, does canonical Foundation preflight exclude a typed candidate_readiness receipt while remaining fail-closed for scientific executions, partial attempts, malformed receipts, unsafe paths, dirty main, actor drift, scope drift, and active custody?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/nursery_ep_associative_commit_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f427f74b72f9abf75f1884eaf041bf89",
+      "experiments/lm_core/research_manifests/lmw2-f427f74b72f9abf75f1884eaf041bf89.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "foundationctl",
+      "program/living_mind/work_objects/lmw2-43a143551c8536777f0ad1d064dcd8f5/decision/53878de7b542fbc68750dc91610f67494b50c223eb0ab019eb718b15966a20af.json",
+      "program/policy.json",
+      "tests/test_foundationctl.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f427f74b72f9abf75f1884eaf041bf89"
+    ]
+  },
+  "work_id": "lmw2-f427f74b72f9abf75f1884eaf041bf89"
+}
