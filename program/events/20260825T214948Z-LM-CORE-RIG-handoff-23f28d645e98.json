@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-25T21:49:48.013873Z",
+  "branch": "codex/register-87eaf044-659ff0b8",
+  "commit": "f597273375de4dde9997dc4645e1ec30f2008a9f",
+  "content_sha256": "23f28d645e988bd5a24e119ff21823e4d0b8cea060906eb081b49cb8f4903f15",
+  "id": "20260825T214948Z-LM-CORE-RIG-handoff-23f28d645e98",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-305200a4e9659508d5ed477987eaf044"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260825T214907Z-codex-retention-sensitivity-v12-author-fb054055",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE (lmw2-305200a4e9659508d5ed477987eaf044).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
