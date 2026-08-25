@@ -7255,6 +7255,11 @@
       "id": "20260825T074236Z-LM-CORE-RIG-handoff-9e90e73e25bc",
       "kind": "handoff",
       "path": "program/events/20260825T074236Z-LM-CORE-RIG-handoff-9e90e73e25bc.json"
+    },
+    {
+      "id": "20260825T075908Z-LM-CORE-RIG-handoff-a2aab1225911",
+      "kind": "handoff",
+      "path": "program/events/20260825T075908Z-LM-CORE-RIG-handoff-a2aab1225911.json"
     }
   ],
   "evidence": {
@@ -16792,14 +16797,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 5108,
+      "bytes": 5741,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "7b53e57072185f413afa9af26a4afa1933f43d97",
+      "git_blob_oid": "2b537919450d0641bfdb49d4b27a0c39d2712a5b",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/nursery_ep_associative_commit_v1/source_contract_check.py",
-      "sha256": "a4e7bc359fac1dea0a621cff1934d58f839228dffaf8d9564d1c8212507645e1",
+      "sha256": "e02207400859c670ad246c4c5ef9a0519cf7d5a90803963db50793c3df6a5dea",
       "tracked_at_head": true
     },
     {
@@ -21554,6 +21559,17 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/research_manifests/lmw2-42beaa995af9ea4d45d8a94a7d1f6da4.json",
       "sha256": "42beaa995af9ea4d45d8a94a7d1f6da4a09f8992c2879024cb1ee38a89b91d41",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 2908,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "4d1eb6b7a26aefd56dffbe8f5386a81bd2323025",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/research_manifests/lmw2-43a143551c8536777f0ad1d064dcd8f5.json",
+      "sha256": "43a143551c8536777f0ad1d064dcd8f5f88ff8f3a2cb0dba78f148362956c6f3",
       "tracked_at_head": true
     },
     {
@@ -37777,6 +37793,16 @@
       "event_id": "20260825T074236Z-LM-CORE-RIG-handoff-9e90e73e25bc",
       "ledger_record_ids": [],
       "path": "program/events/20260825T074236Z-LM-CORE-RIG-handoff-9e90e73e25bc.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "a2aab12259117e4b611d1ad0b5820de948464a4c8dc0f650819141bdaba9e777",
+      "event_id": "20260825T075908Z-LM-CORE-RIG-handoff-a2aab1225911",
+      "ledger_record_ids": [],
+      "path": "program/events/20260825T075908Z-LM-CORE-RIG-handoff-a2aab1225911.json"
     },
     {
       "bytes": 1050005,
