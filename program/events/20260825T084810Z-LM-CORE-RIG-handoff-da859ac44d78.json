@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-25T08:48:10.896168Z",
+  "branch": "codex/review-nursery-preflight-20260825",
+  "commit": "ef7c19744f20b8e989ded37113357271ffe99887",
+  "content_sha256": "da859ac44d78716062c306d5451e9cbf3786908b60e3b012a30eff72ada5b666",
+  "id": "20260825T084810Z-LM-CORE-RIG-handoff-da859ac44d78",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Settle canonically; register final scientific successor against this Decision."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260825T084553Z-fresh-lm-core-evidence-adjudicator-eb6fc23b",
+    "status": "complete",
+    "summary": "COMPLETE Decision 573e544f870ce423c14aa6da8e641f1c9bd70ce8bf84a74b83ddcc70a883185c grants only canonical readiness-preflight semantics.",
+    "validation": [
+      "Decision object-check PASS; stage complete; blockers empty; merge clean."
+    ]
+  },
+  "schema_version": 1
+}
