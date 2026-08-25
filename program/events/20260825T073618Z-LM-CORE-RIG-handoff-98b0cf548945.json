@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-25T07:36:18.076586Z",
+  "branch": "codex/review-nursery-source-20260825",
+  "commit": "6d949b0167ec22957336164c3015237422baa081",
+  "content_sha256": "98b0cf548945db577fb33becad3ac5424e7885e72869bf4c9c0bbcb65eea77e8",
+  "id": "20260825T073618Z-LM-CORE-RIG-handoff-98b0cf548945",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260825T073323Z-fresh-lm-core-software-referee-e075a6bc",
+    "status": "complete",
+    "summary": "Nursery EP source software Review PASS; six adversarial attacks resisted; no scientific credit.",
+    "validation": [
+      "Review c9415bf9492c22e971d379b6bef4372c6c30ec500949dc5145a43a19af329b9c object-check PASS"
+    ]
+  },
+  "schema_version": 1
+}
