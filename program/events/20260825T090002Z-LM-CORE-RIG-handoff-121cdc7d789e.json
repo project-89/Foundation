@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-25T09:00:02.715390Z",
+  "branch": "codex/review-nursery-final-20260825",
+  "commit": "25dc9bb53227883d511df6ded9d0414ac5069dca",
+  "content_sha256": "121cdc7d789ee930f2faa617d3ba3991c57de0bd55219295071642d39ac3a190",
+  "id": "20260825T090002Z-LM-CORE-RIG-handoff-121cdc7d789e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Software Review."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260825T085758Z-fresh-lm-core-contract-referee-20385d50",
+    "status": "complete",
+    "summary": "PASS/no punches: final preregistration remains frozen and bounded.",
+    "validation": [
+      "Prereg Review object-check PASS."
+    ]
+  },
+  "schema_version": 1
+}
