@@ -1,0 +1,45 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0032",
+  "definition_sha256": "1baf5c7cc8c2181f9d9e2a9b6c75d5af2e53188827850e531ff6cc78993a9d07",
+  "domain_id": "living_mind",
+  "subdomain_id": "continual_learning",
+  "title": "EP descent direction restores one-write cue-addressable phase modes",
+  "statement": "On one finite reciprocal 32-oscillator carrier, changing only the cosine-contrast update from the legacy negative direction to the EP-derived positive descent direction will lower the intended joint-state energy and improve one-write source-cued selection of the intended phase-locked output, while staged planted, cue-end, washout, release, centroid, and template measurements localize any remaining failure upstream or downstream of readout.",
+  "kind": "empirical",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {
+    "max_rung": 0,
+    "statement": "One finite credit-false write/readout mechanism localization on simulated 32-oscillator carriers; no generic NPD, storage-capacity, topology-invariance, growth, Nursery, Living Mind, biological-memory, or capability credit."
+  },
+  "strongest_falsifier": "The paired fresh-seed diagnostic does not confirm lower intended-state energy for the EP-derived update than the legacy update; the contrast direction is unstable under doubled settling; or the corrected write still cannot establish a trained-over-unwritten autonomous target basin and source-cued output under the frozen staged readout gates.",
+  "synthesis_note": "The matched NPD capacity calibration phase-locked at every stage but almost never recalled the intended target. Audit of its already consumed records found that the first legacy write raised intended-state energy in every cell and that generic synchronization biased the phase-template decoder toward intrinsically concentrated random codes. This successor isolates write direction, estimator settling, basin installation, cue binding, release, output observability, and decoder geometry before any further capacity or growth experiment.",
+  "parent_hypothesis_ids": ["LMHYP-0031"],
+  "competing_hypothesis_ids": ["LMHYP-0014"],
+  "links": {
+    "work_ids": ["lmw2-305200a4e9659508d5ed477987eaf044"],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": ["LEARNING", "RETENTION"],
+    "evidence": [
+      {
+        "relation": "instrument_only",
+        "reference_type": "work",
+        "reference": "lmw2-305200a4e9659508d5ed477987eaf044",
+        "sha256": "27b4e4430dd666537990df4cfdc87a4587c92a12285cc32c8269e5ae31be51b1",
+        "bytes": null,
+        "note": "Reviewed credit-false negative calibration source contract. It establishes the acquisition floor but grants no scientific or generic NPD claim."
+      },
+      {
+        "relation": "instrument_only",
+        "reference_type": "path",
+        "reference": "experiments/ep_kuramoto/rolling_ep.py",
+        "sha256": "8874b00bc16d19fee0babefb1df32d1e9643b8ab4b4793c41d4b4aef79ea5ff5",
+        "bytes": 45578,
+        "note": "Established repository EP implementation: dH/dW=-cos followed by gradient descent, fixing the expected sign in the V1 cosine-contrast convention."
+      }
+    ]
+  }
+}
