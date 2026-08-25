@@ -10,12 +10,14 @@ records and terminal Decisions remain Foundation objects.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import sys
 from typing import Any, Iterable
@@ -38,6 +40,24 @@ WITHDRAWAL_STATES = ("active", "withdrawn")
 
 class ResearchRuntimeError(RuntimeError):
     """A bounded coordinator operation could not be completed safely."""
+
+
+@contextlib.contextmanager
+def bounded_operation_timeout(seconds: float, label: str) -> Iterable[None]:
+    if not isinstance(seconds, (int, float)) or isinstance(seconds, bool) or not 1 <= seconds <= 900:
+        raise ResearchRuntimeError(f"{label} timeout must be between 1 and 900 seconds")
+    previous_handler = signal.getsignal(signal.SIGALRM)
+
+    def expired(_signum: int, _frame: Any) -> None:
+        raise ResearchRuntimeError(f"{label} exceeded its {seconds:g}-second phase ceiling")
+
+    signal.signal(signal.SIGALRM, expired)
+    signal.setitimer(signal.ITIMER_REAL, float(seconds))
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
 
 
 def stable_json(value: Any) -> str:
@@ -487,8 +507,13 @@ def bounded_plan(
                 "compatibility": "dormant_grandfather_nonoccupying",
             })
 
+    capacity_candidates = (
+        [row for row in available if _candidate_id(row) == selected_work]
+        if selected_work
+        else available
+    )
     available = _apply_capacity_limits(
-        available,
+        capacity_candidates,
         raw_plan=raw_plan,
         repo_root=repo_root,
         suppressed=suppressed,
@@ -699,6 +724,12 @@ def build_parser() -> argparse.ArgumentParser:
         publish.add_argument("--work", required=True)
         publish.add_argument("--run", required=True)
         publish.add_argument("--actor", required=True)
+        publish.add_argument(
+            "--timeout",
+            type=float,
+            default=900.0,
+            help="hard phase ceiling in seconds (default and maximum: 900)",
+        )
         publish.add_argument("--json", action="store_true")
 
     stop = sub.add_parser("stop", help="stop one running research command")
@@ -881,13 +912,14 @@ def main(argv: list[str] | None = None) -> int:
                 if args.command == "recover-result"
                 else scientific_result_publisher.publish_result
             )
-            value = operation(
-                repo_root=repo_root,
-                coord_home=coord_home,
-                work_id=args.work,
-                run_id=args.run,
-                publisher_actor=args.actor,
-            )
+            with bounded_operation_timeout(args.timeout, args.command):
+                value = operation(
+                    repo_root=repo_root,
+                    coord_home=coord_home,
+                    work_id=args.work,
+                    run_id=args.run,
+                    publisher_actor=args.actor,
+                )
             _print(value, args.json)
             return 0
         if args.command == "stop":

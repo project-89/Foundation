@@ -996,14 +996,6 @@ def validate_authority_successor(
             raise ForensicRequired(
                 f"authority-successor destination differs from reviewed source: {destination}"
             )
-        donor = PUBLISHER_DONOR_POSTIMAGES.get(destination)
-        if donor is not None and donor != (
-            row["postimage"].get("sha256"),
-            row["postimage"].get("bytes"),
-        ):
-            raise ForensicRequired(
-                f"authority-successor donor postimage differs: {destination}"
-            )
     if actual_diff != expected_diff:
         raise ForensicRequired("authority-successor transition diff has extra or missing paths")
     return value

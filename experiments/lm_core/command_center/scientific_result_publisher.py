@@ -48,8 +48,8 @@ MANIFEST_SCHEMA = "foundation-scientific-result-manifest-v1"
 INCIDENT_SCHEMA = "foundation-scientific-result-incident-v1"
 MAX_OPERATIONAL_RECEIPT_BYTES = 2 * 1024 * 1024
 MAX_PUBLISHER_STREAM_BYTES = 64 * 1024 * 1024
-MAX_PUBLISHER_MANIFEST_BYTES = 64 * 1024 * 1024
-MAX_CORPUS_FILES = 100_000
+MAX_PUBLISHER_MANIFEST_BYTES = 128 * 1024 * 1024
+MAX_CORPUS_FILES = 250_000
 MAX_CORPUS_ENTRIES = MAX_CORPUS_FILES + 4_096
 OPERATIONAL_RECEIPT_KEYS = {
     "actual_environment",
@@ -870,6 +870,20 @@ ProtocolAdapter = Callable[
 PROTOCOL_ADAPTERS: dict[str, ProtocolAdapter] = {}
 
 
+def _protocol_adapter(protocol_id: str) -> ProtocolAdapter:
+    direct = PROTOCOL_ADAPTERS.get(protocol_id)
+    if direct is not None:
+        return direct
+    successor = re.fullmatch(
+        rf"{re.escape(EP_V4_PROTOCOL_ID)}_SUCCESSOR_[0-9]{{3}}_RECOVERY_ONCE",
+        protocol_id,
+    )
+    base = PROTOCOL_ADAPTERS.get(EP_V4_PROTOCOL_ID)
+    if successor is None or base is None:
+        raise PublicationError("scientific WorkSpec has no reviewed result-publisher adapter")
+    return base
+
+
 def _load_module(path: Path, stem: str) -> Any:
     name = f"foundation_result_publisher_{stem}_{_sha256_bytes(str(path).encode())[:12]}"
     spec = importlib.util.spec_from_file_location(name, path)
@@ -882,7 +896,8 @@ def _load_module(path: Path, stem: str) -> Any:
     try:
         spec.loader.exec_module(module)
     except Exception as exc:
-        raise PublicationError(f"cannot load governed protocol module {path}: {exc}") from exc
+        detail = str(exc).strip() or type(exc).__name__
+        raise PublicationError(f"cannot load governed protocol module {path}: {detail}") from exc
     finally:
         try:
             sys.path.remove(module_dir)
@@ -1071,7 +1086,10 @@ def _validate_ep_v4(
             post_execution=True,
         )
     except Exception as exc:
-        raise PublicationError(f"EP V4 governed post-execution seal failed: {exc}") from exc
+        detail = str(exc).strip() or type(exc).__name__
+        raise PublicationError(
+            f"EP V4 governed post-execution seal failed: {detail}"
+        ) from exc
     finally:
         for key, value in old_environment.items():
             if value is None:
@@ -1215,11 +1233,38 @@ def _validate_ep_v4(
     if any(result_value.get(key) != value for key, value in expected_result_bindings.items()):
         raise PublicationError("EP V4 terminal result authority bindings differ")
     governed_bindings = authorization.value.get("bindings", {})
+    freeze_relative = governed_bindings.get("freeze_path")
+    if not isinstance(freeze_relative, str):
+        raise PublicationError("EP V4 authorization has no governed freeze path")
+    freeze_artifact = _artifact(worktree, freeze_relative)
+    if freeze_artifact["sha256"] != governed_bindings.get("freeze_sha256"):
+        raise PublicationError("EP V4 governed freeze digest differs")
+    freeze_value = _strict_json_file(
+        _repo_path(worktree, freeze_relative, "EP V4 freeze"),
+        "EP V4 freeze",
+        max_bytes=2 * 1024 * 1024,
+    )
+    scientific_claim_ceiling = freeze_value.get("claim_ceiling")
+    claims = spec.get("claim_ceiling", [])
+    scientific_statement = (
+        claims[0].get("statement")
+        if isinstance(claims, list) and len(claims) == 1 and isinstance(claims[0], dict)
+        else None
+    )
+    if (
+        not isinstance(scientific_claim_ceiling, dict)
+        or set(scientific_claim_ceiling) != {"maximum", "forbidden"}
+        or authorization.value.get("claim_ceiling", {}).get("forbidden")
+        != scientific_claim_ceiling.get("forbidden")
+        or authorization.value.get("claim_ceiling", {}).get("scientific_maximum")
+        != scientific_statement
+    ):
+        raise PublicationError("EP V4 scientific claim-ceiling projection differs")
     if (
         result_value.get("freeze_sha256") != governed_bindings.get("freeze_sha256")
         or result_value.get("seed_manifest_sha256")
         != governed_bindings.get("seed_manifest_sha256")
-        or result_value.get("claim_ceiling") != authorization.value.get("claim_ceiling")
+        or result_value.get("claim_ceiling") != scientific_claim_ceiling
         or result_value.get("ep_refinement_status") != "UNASSESSED"
     ):
         raise PublicationError("EP V4 terminal result governed contract bindings differ")
@@ -1930,8 +1975,9 @@ def _validate_authority_snapshot(
 
 def _protocol_id(spec: Mapping[str, Any]) -> str:
     value = spec.get("question", {}).get("protocol_evidence_id")
-    if not isinstance(value, str) or value not in PROTOCOL_ADAPTERS:
+    if not isinstance(value, str):
         raise PublicationError("scientific WorkSpec has no reviewed result-publisher adapter")
+    _protocol_adapter(value)
     return value
 
 
@@ -2070,6 +2116,82 @@ def _verify_git_inventory(
 ) -> None:
     if HEX40.fullmatch(revision) is None:
         raise PublicationError("corpus verification revision is not one exact Git OID")
+    if not isinstance(inventory, (list, tuple)) or not inventory:
+        raise PublicationError("corpus verification inventory is empty or malformed")
+    expected: dict[str, dict[str, Any]] = {}
+    roots: set[str] = set()
+    relative_paths: list[str] = []
+    for row in inventory:
+        if not isinstance(row, Mapping) or set(row) != {
+            "bytes", "path", "relative_path", "sha256"
+        }:
+            raise PublicationError("corpus verification inventory row is malformed")
+        path = _safe_relative(str(row.get("path")), "committed corpus file").as_posix()
+        relative = _safe_relative(
+            str(row.get("relative_path")), "committed corpus relative file"
+        ).as_posix()
+        suffix = f"/{relative}"
+        if not path.endswith(suffix) or path in expected:
+            raise PublicationError("corpus verification path binding is duplicated or malformed")
+        size = row.get("bytes")
+        digest = str(row.get("sha256"))
+        if not isinstance(size, int) or isinstance(size, bool) or size < 0 or HEX64.fullmatch(digest) is None:
+            raise PublicationError("corpus verification size or digest is malformed")
+        expected[path] = {"bytes": size, "sha256": digest}
+        roots.add(path[:-len(suffix)])
+        relative_paths.append(relative)
+    if len(roots) != 1 or relative_paths != sorted(relative_paths) or len(set(relative_paths)) != len(relative_paths):
+        raise PublicationError("corpus verification root/order census differs")
+    corpus_root = next(iter(roots))
+    listed = _run(
+        [
+            "git", "ls-tree", "-r", "-z", "--full-tree", "-l", revision,
+            "--", corpus_root,
+        ],
+        root,
+        binary=True,
+    )
+    tree: dict[str, dict[str, Any]] = {}
+    for raw in listed.stdout.split(b"\0"):
+        if not raw:
+            continue
+        metadata, separator, path_raw = raw.partition(b"\t")
+        fields = metadata.split()
+        if separator != b"\t" or len(fields) != 4:
+            raise PublicationError("committed corpus tree entry is malformed")
+        mode, kind, oid_raw, size_raw = fields
+        try:
+            path = path_raw.decode("utf-8", errors="strict")
+            oid = oid_raw.decode("ascii", errors="strict")
+            size = int(size_raw)
+        except (UnicodeDecodeError, ValueError) as exc:
+            raise PublicationError("committed corpus tree entry cannot be decoded") from exc
+        path = _safe_relative(path, "committed corpus tree path").as_posix()
+        if (
+            path in tree
+            or mode != b"100644"
+            or kind != b"blob"
+            or HEX40.fullmatch(oid) is None
+            or size < 0
+        ):
+            raise PublicationError(f"committed corpus tree entry is not one regular blob: {path}")
+        tree[path] = {"oid": oid, "size": size}
+    if sorted(tree) != sorted(expected):
+        raise PublicationError("committed corpus path census differs")
+
+    groups: dict[str, dict[str, Any]] = {}
+    for path, row in expected.items():
+        entry = tree[path]
+        if entry["size"] != row["bytes"]:
+            raise PublicationError(f"committed corpus tree size differs: {path}")
+        signature = (row["bytes"], row["sha256"])
+        group = groups.setdefault(
+            entry["oid"], {"signature": signature, "paths": [], "size": entry["size"]}
+        )
+        if group["signature"] != signature or group["size"] != entry["size"]:
+            raise PublicationError("one committed blob maps to unequal expected evidence")
+        group["paths"].append(path)
+
     process = subprocess.Popen(
         ["git", "cat-file", "--batch"],
         cwd=root,
@@ -2077,36 +2199,49 @@ def _verify_git_inventory(
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
     )
-    assert process.stdin is not None and process.stdout is not None
+    if process.stdin is None or process.stdout is None:
+        process.kill()
+        process.wait()
+        raise PublicationError("Git corpus batch pipes are unavailable")
     try:
-        for row in inventory:
-            path = _safe_relative(str(row.get("path")), "committed corpus file").as_posix()
-            process.stdin.write(f"{revision}:{path}\n".encode("utf-8"))
+        for oid in sorted(groups):
+            process.stdin.write(f"{oid}\n".encode("ascii"))
             process.stdin.flush()
             header = process.stdout.readline()
             parts = header.rstrip(b"\n").split(b" ")
-            if len(parts) != 3 or parts[1] != b"blob":
-                raise PublicationError(f"committed corpus blob is absent: {path}")
+            if len(parts) != 3 or parts[0] != oid.encode("ascii") or parts[1] != b"blob":
+                raise PublicationError(f"committed corpus blob is absent: {oid}")
             try:
                 size = int(parts[2])
             except ValueError as exc:
-                raise PublicationError(f"committed corpus blob header is invalid: {path}") from exc
+                raise PublicationError(f"committed corpus blob header is invalid: {oid}") from exc
+            if size != groups[oid]["size"]:
+                raise PublicationError(f"committed corpus blob size differs: {oid}")
             remaining = size
             digest = hashlib.sha256()
             while remaining:
                 chunk = process.stdout.read(min(1024 * 1024, remaining))
                 if not chunk:
-                    raise PublicationError(f"committed corpus blob is truncated: {path}")
+                    raise PublicationError(f"committed corpus blob is truncated: {oid}")
                 digest.update(chunk)
                 remaining -= len(chunk)
             if process.stdout.read(1) != b"\n":
-                raise PublicationError(f"committed corpus blob framing is invalid: {path}")
-            if size != row.get("bytes") or digest.hexdigest() != row.get("sha256"):
-                raise PublicationError(f"committed corpus blob differs: {path}")
+                raise PublicationError(f"committed corpus blob framing is invalid: {oid}")
+            if digest.hexdigest() != groups[oid]["signature"][1]:
+                raise PublicationError(
+                    f"committed corpus blob differs: {groups[oid]['paths'][0]}"
+                )
+    except BaseException:
+        process.kill()
+        process.wait()
+        raise
     finally:
-        process.stdin.close()
-        process.stdout.close()
-        returncode = process.wait()
+        if process.poll() is None:
+            process.stdin.close()
+            process.stdout.close()
+            returncode = process.wait()
+        else:
+            returncode = process.returncode
     if returncode != 0:
         raise PublicationError("Git corpus batch verification failed")
 
@@ -2774,7 +2909,7 @@ def publish_result(
             list(spec.get("scope", {}).get("write_paths", [])),
         )
         protocol_id = _protocol_id(spec)
-        protocol = PROTOCOL_ADAPTERS[protocol_id](
+        protocol = _protocol_adapter(protocol_id)(
             worktree, spec, candidate, receipt, execution["command"]
         )
         _validate_handoff_dirty_paths(handoff, protocol)
@@ -2860,7 +2995,11 @@ def publish_result(
     except Exception as exc:
         if isinstance(exc, (KeyboardInterrupt, SystemExit)):
             raise
-        reason = str(exc) if isinstance(exc, Exception) else "unknown publication failure"
+        reason = (
+            str(exc).strip() or type(exc).__name__
+            if isinstance(exc, Exception)
+            else "unknown publication failure"
+        )
         _record_incident(
             run_dir,
             work_id=work_id,

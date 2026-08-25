@@ -15016,7 +15016,14 @@ def command_router_activation_recovery(
     return certificate
 
 
+@functools.lru_cache(maxsize=1)
 def living_mind_v2_certificate() -> dict[str, Any] | None:
+    """Validate the activation certificate once per CLI process.
+
+    A foundationctl invocation has one immutable HEAD and one code image.  The
+    old path repeated the complete Git/authority closure every time a command
+    moved from routing to execution, adding seconds without adding evidence.
+    """
     try:
         return _WORK_OBJECTS_MODULE.load_activation(ROOT)
     except V2WorkObjectError as exc:

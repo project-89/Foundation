@@ -147,6 +147,7 @@ class ScientificResultPublisherTests(unittest.TestCase):
             self.output / "source-manifest.json",
             b'{"credit":false,"files":["result.json"]}\n',
         )
+
         self.write_sealed(
             self.output / "COMPLETE.json",
             b'{"credit":false,"state":"complete"}\n',
@@ -378,6 +379,20 @@ class ScientificResultPublisherTests(unittest.TestCase):
                 publisher_actor="result-publisher",
                 recover=recover,
             )
+
+    def test_ep_v4_successor_alias_is_closed_and_identity_preserving(self) -> None:
+        base = publisher.PROTOCOL_ADAPTERS[publisher.EP_V4_PROTOCOL_ID]
+        successor = publisher.EP_V4_PROTOCOL_ID + "_SUCCESSOR_009_RECOVERY_ONCE"
+        self.assertIs(publisher._protocol_adapter(successor), base)
+        for invalid in (
+            publisher.EP_V4_PROTOCOL_ID + "_SUCCESSOR_9_RECOVERY_ONCE",
+            publisher.EP_V4_PROTOCOL_ID + "_SUCCESSOR_009_UNREVIEWED",
+            "UNRELATED_SUCCESSOR_009_RECOVERY_ONCE",
+        ):
+            with self.assertRaisesRegex(
+                publisher.PublicationError, "no reviewed result-publisher adapter"
+            ):
+                publisher._protocol_adapter(invalid)
 
     def test_happy_path_commits_corpus_then_immutable_v2_receipt(self) -> None:
         result = self.publish()
@@ -859,14 +874,24 @@ class ScientificResultPublisherTests(unittest.TestCase):
         output_relative = f"{publisher.EP_V4_OUTPUT_ROOT}/{nonce}"
         output = self.repo / output_relative
         output.mkdir(parents=True)
+        scientific_statement = "One governed synthetic scientific execution."
+        freeze_claim_ceiling = {
+            "maximum": "One synthetic terminal result.",
+            "forbidden": [],
+        }
+        freeze_relative = "experiments/synthetic/freeze.json"
+        self.write_sealed(
+            self.repo / freeze_relative,
+            publisher._stable_bytes({"claim_ceiling": freeze_claim_ceiling}),
+        )
         result = {
             "authorization_sha256": "",
-            "claim_ceiling": {"forbidden": []},
+            "claim_ceiling": freeze_claim_ceiling,
             "comparisons": None,
             "decision_sha256": dependency["decision_sha256"],
             "ep_refinement_status": "UNASSESSED",
             "family_pass": None,
-            "freeze_sha256": "1" * 64,
+            "freeze_sha256": publisher._sha256_file(self.repo / freeze_relative),
             "gate_receipts": {},
             "hostile_contract_mutants_rejected": 36,
             "scientific_credit": False,
@@ -966,6 +991,11 @@ class ScientificResultPublisherTests(unittest.TestCase):
         spec = deepcopy(self.spec)
         spec["display_id"] = "LMEXP_EP_V4_SYNTHETIC_ADAPTER_TEST"
         spec["exact_commands"] = [command]
+        spec["claim_ceiling"] = [{
+            "claim_id": "synthetic-scientific-execution",
+            "max_rung": 0,
+            "statement": scientific_statement,
+        }]
         receipt = deepcopy(self.receipt)
         receipt["argv"] = command["argv"]
         receipt["command_id"] = command["command_id"]
@@ -973,11 +1003,16 @@ class ScientificResultPublisherTests(unittest.TestCase):
             decision={"object_sha256": dependency["decision_sha256"]},
             value={
                 "bindings": {
-                    "freeze_sha256": "1" * 64,
+                    "freeze_path": freeze_relative,
+                    "freeze_sha256": publisher._sha256_file(self.repo / freeze_relative),
                     "max_output_bytes": 1_000_000,
                     "seed_manifest_sha256": "2" * 64,
                 },
-                "claim_ceiling": {"forbidden": []},
+                "claim_ceiling": {
+                    "engineering_maximum": "synthetic engineering only",
+                    "scientific_maximum": scientific_statement,
+                    "forbidden": [],
+                },
             },
             work_spec=spec,
         )

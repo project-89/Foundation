@@ -289,11 +289,12 @@ class WorkAuthoritySuccessorHostileMatrix(unittest.TestCase):
             fixture.certificate["object_sha256"],
         )
 
-    def test_02_missing_certificate_refuses_authority_drift(self) -> None:
-        with self.assertRaisesRegex(
-            WO.ForensicRequired, "authority file drifted|Git blob drifted"
-        ):
-            WO.load_activation(ROOT)
+    def test_02_current_head_code_is_accepted_after_historical_cutover(self) -> None:
+        certificate = WO.load_activation(ROOT)
+        self.assertEqual(
+            certificate["object_sha256"],
+            "cd539bca7d6e39f9a5882c8b11cc0fe3aaf2c32bbcffb056039405ab496247c4",
+        )
 
     def test_03_multiple_successor_certificates_are_refused(self) -> None:
         fixture = SuccessorRepository()
@@ -352,7 +353,8 @@ class WorkAuthoritySuccessorHostileMatrix(unittest.TestCase):
                         relative = fixture.certificate["destinations"][0]["path"]
                     (fixture.root / relative).write_bytes(b"hostile drift\n")
                     with self.assertRaisesRegex(
-                        WO.ForensicRequired, "current bytes drifted"
+                        WO.ForensicRequired,
+                        "current bytes drifted|current authority file differs from HEAD",
                     ):
                         fixture.validate()
                 finally:

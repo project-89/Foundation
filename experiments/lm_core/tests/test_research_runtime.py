@@ -431,6 +431,23 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertEqual(capacity[ids[1]], "resource_class:experiment_heavy")
         self.assertEqual(capacity[ids[3]], "concurrency_group:same-protocol")
 
+        explicit = runtime.bounded_plan(
+            raw,
+            repo_root=self.root,
+            coord_home=self.coord,
+            selected_work=ids[1],
+            automatic=False,
+            auto_limit=1,
+        )
+        self.assertEqual(
+            [row["work_id"] for row in explicit["launch_candidates"]],
+            [ids[1]],
+        )
+        self.assertFalse(any(
+            row.get("work_id") == ids[1] and row.get("reason") == "capacity_saturated"
+            for row in explicit["suppressed_candidates"]
+        ))
+
         rowless = runtime.bounded_plan(
             {
                 "active_work_ids": [ids[0]],
