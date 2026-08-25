@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "id": "PHY-ALPHA-READOUT",
+  "title": "Conditional alpha readout fixed point",
+  "lane": "physics",
+  "statement": "For the explicitly defined alpha readout map built from a positive R0 input and the selected z=4 shell factor, prove existence and uniqueness of its fixed point on an explicit interval and kernel-certify a rigorous enclosure of the resulting reciprocal value.",
+  "scope": "This is a conditional mathematical readout theorem. It does not derive K_BKT=2/pi, z=4, the pi/4 shell factor, the 1/sqrt(e) exponent, the Schwinger alpha/(2*pi) insertion, or the identification of the fixed point with the physical fine-structure constant.",
+  "status": "frontier",
+  "priority": "P0",
+  "object_identity": "The positive fixed point of alphaMap r a = r^4 * (pi/4)^(1/sqrt(e) + a/(2*pi)), distinguished from CODATA alpha and from the R0^-4 skeleton.",
+  "assumptions": [
+    "The critical input K_BKT=2/pi is imported rather than derived",
+    "The coordination number z=4 is selected as a model input",
+    "The shell factor pi/4 and offset 1/sqrt(e) are model inputs",
+    "The alpha/(2*pi) exponent correction is a model input rather than a derived QED loop calculation"
+  ],
+  "depends_on": [],
+  "formalization": {
+    "lean_decls": [],
+    "certs": [
+      "certs/alpha_readout/alpha_cert.py"
+    ],
+    "instrument_regressions": []
+  },
+  "evidence": [
+    {
+      "kind": "numeric-certificate",
+      "repo": "foundation",
+      "availability": "required",
+      "path": "certs/alpha_readout/alpha_cert.py",
+      "status": "present"
+    },
+    {
+      "kind": "formal-input-bound",
+      "repo": "foundation",
+      "availability": "required",
+      "path": "Foundation/Rung0_Substrate/R0Interval.lean",
+      "status": "present"
+    }
+  ],
+  "strongest_falsifier": "The stated map has multiple or no fixed points on the certified interval, or interval evaluation fails to enclose the certificate value without adding an unrecorded physical premise.",
+  "next_obligation": "Define the readout map in Lean, prove its analytic fixed-point structure under explicit assumptions, and close a kernel-certified reciprocal interval before promoting any numeric claim."
+}

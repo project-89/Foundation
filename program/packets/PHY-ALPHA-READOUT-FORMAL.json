@@ -1,0 +1,72 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "PHY-ALPHA-READOUT-FORMAL",
+  "title": "Conditional alpha readout formalization",
+  "lane": "physics",
+  "claim_ids": [
+    "PHY-ALPHA-READOUT"
+  ],
+  "stage": "scout",
+  "priority": "P0",
+  "work_kind": "formal",
+  "objective": "Formalize the alpha readout map as conditional mathematics, prove its monotonicity and fixed-point structure, and expose every physical input that remains assumed.",
+  "success_criteria": [
+    "Lean defines a generic positive coordinated exponential readout map and proves strict antitonicity under explicit base and slope hypotheses",
+    "Lean proves uniqueness of any fixed point and existence-and-uniqueness on an interval from explicit endpoint brackets",
+    "The concrete alpha readout instantiation records K_BKT=2/pi and z=4 as imported or selected inputs rather than derived facts",
+    "The documentation separates the kernel-proven analytic skeleton from the still-frontier numerical enclosure and physical identification",
+    "Focused Lean compilation, generated registry refresh, and strict Foundation checks pass"
+  ],
+  "prerequisites": [],
+  "roles": {
+    "orchestrator": "michael",
+    "scout": "codex-alpha-scout",
+    "author": "codex-alpha-author",
+    "referee": "fresh-alpha-referee",
+    "builder": "codex-alpha-builder",
+    "built_rig_referee": "fresh-alpha-built-referee",
+    "executor": "foundation-ci",
+    "adjudicator": "fresh-alpha-adjudicator",
+    "integrator": "codex-alpha-integrator"
+  },
+  "write_scope": [
+    "Foundation/Rung2_Matter_3D/AlphaReadout.lean",
+    "Foundation.lean",
+    "docs/ALPHA_READOUT_FORMAL_2026-08-24.md",
+    "docs/OPEN_DERIVATIONS.md",
+    "generated/registry.yaml",
+    "program/claims/PHY-ALPHA-READOUT.json",
+    "program/packets/PHY-ALPHA-READOUT-FORMAL.json"
+  ],
+  "artifacts": [
+    {
+      "kind": "formal-carrier",
+      "repo": "foundation",
+      "path": "Foundation/Rung2_Matter_3D/AlphaReadout.lean",
+      "status": "expected"
+    },
+    {
+      "kind": "scope-ledger",
+      "repo": "foundation",
+      "path": "docs/ALPHA_READOUT_FORMAL_2026-08-24.md",
+      "status": "expected"
+    },
+    {
+      "kind": "numeric-certificate",
+      "repo": "foundation",
+      "path": "certs/alpha_readout/alpha_cert.py",
+      "status": "present"
+    }
+  ],
+  "history": [
+    {
+      "stage": "scout",
+      "at": "2026-08-25T06:45:06Z",
+      "actor": "michael",
+      "reason": "Open a narrow formal packet for the conditional alpha readout map, with imported physical inputs kept explicit and the numerical enclosure left frontier until kernel-certified.",
+      "initial": true,
+      "event_id": "20260825T064506Z-PHY-ALPHA-READOUT-FORMAL-decision-c9c9d34ebe02"
+    }
+  ],
+  "next_action": "Prove the analytic fixed-point skeleton first. Do not promote the physical alpha claim until an explicit kernel-certified enclosure and an independent scientific referee both land."
+}

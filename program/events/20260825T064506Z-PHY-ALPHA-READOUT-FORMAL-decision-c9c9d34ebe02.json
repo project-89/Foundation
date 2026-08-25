@@ -1,0 +1,25 @@
+{
+  "actor": "michael",
+  "at": "2026-08-25T06:45:06Z",
+  "branch": "agent/alpha-readout",
+  "commit": "83606ae1f00831c6aa573555f7a4d9941b654538",
+  "content_sha256": "c9c9d34ebe021a97a2d30e393f96bcf3deb24fa59308a6ace13276e905297cac",
+  "id": "20260825T064506Z-PHY-ALPHA-READOUT-FORMAL-decision-c9c9d34ebe02",
+  "kind": "decision",
+  "packet": "PHY-ALPHA-READOUT-FORMAL",
+  "payload": {
+    "action": "packet-created",
+    "bootstrap_authority": {
+      "allowed_event_writes": [
+        "this packet-created decision event"
+      ],
+      "lease_prefix": "program/events",
+      "rationale": "The user explicitly requested starting the alpha formalization; this event opens only a scout packet and grants no scientific promotion."
+    },
+    "reason": "Open a narrow formal packet for the conditional alpha readout map, with imported physical inputs kept explicit and the numerical enclosure left frontier until kernel-certified.",
+    "role": "orchestrator",
+    "session": "20260825T064506Z-michael-alpha-bootstrap",
+    "stage": "scout"
+  },
+  "schema_version": 1
+}
