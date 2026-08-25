@@ -1,0 +1,90 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SCIENCE_BEFORE_REVIEW",
+      "description": "Require custody refusal before output, lease, NumPy, or RNG.",
+      "evidence_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTOR_SPOOFING",
+      "description": "Require Foundation active-Work actor identity rather than ambient argv.",
+      "evidence_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTIVE_WORK_AMBIGUITY",
+      "description": "Require exactly one matching active protocol Work.",
+      "evidence_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_SPENDS_ONESHOT",
+      "description": "Require readiness exclusion from command-execution censuses.",
+      "evidence_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_PUBLISHES_RESULT",
+      "description": "Require scientific_execution receipt mode for publication.",
+      "evidence_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXECUTOR_PUBLISHES_CANDIDATE",
+      "description": "Require normal science to use executor custody and no Candidate seal.",
+      "evidence_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETRY_ESCAPE",
+      "description": "Require scientific retry override to remain forbidden.",
+      "evidence_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_FILESYSTEM_MUTATION",
+      "description": "Require the Candidate inventory to contain only the focused receipt.",
+      "evidence_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BULK_PAYLOAD_REGRESSION",
+      "description": "Require the compact preregistered corpus ceilings.",
+      "evidence_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260825T081810Z-codex-retention-builder-v1-4-9b953a6f"
+  },
+  "object_sha256": "b56f5735ae0ed140702426bb15b8cf5c4f22f0ec71799044fc33822ace9ee760",
+  "object_type": "review",
+  "prepublication_commit": "b517d510ad34f88e75f14fb4b1abcec88a743da2",
+  "prepublication_tree": "3ffa044e9d84e39491d3190f885f97b1b2cf139c",
+  "punches": [],
+  "report": {
+    "bytes": 2979,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ee55fd59c7fc61e6a47c7324e984da35/NURSERY_EP_SCIENTIFIC_002_SOFTWARE_REVIEW_2026-08-25.md",
+    "sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "566ec48493f573be4b776ff6f33901b3f0ce2dca0f2ff56f3a0c591ba88e365c",
+    "role": "software_reviewer",
+    "session_id": "20260825T082425Z-fresh-lm-core-software-referee-be24d84f"
+  },
+  "schema_version": 2,
+  "target_sha256": "2630531a48d1a7208edee20cbe22fab8bc9c2278509a0e010d1dc76fa28383f2",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-ee55fd59c7fc61e6a47c7324e984da35",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d3e8e685e5638246686301d36d29b8e43e489a5df04e2776896f60202beba1c3"
+}
