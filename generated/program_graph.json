@@ -1845,6 +1845,19 @@
     },
     {
       "depends_on": [],
+      "id": "PHY-ALPHA-READOUT",
+      "lane": "physics",
+      "lean_decls": [
+        "Foundation.Rung2.coordinatedAlphaMap_strictAnti",
+        "Foundation.Rung2.coordinatedAlphaMap_fixedPoint_unique",
+        "Foundation.Rung2.coordinatedAlphaMap_existsUnique_of_bracket",
+        "Foundation.Rung2.alphaReadout_existsUnique_unitInterval"
+      ],
+      "priority": "P0",
+      "status": "frontier"
+    },
+    {
+      "depends_on": [],
       "id": "PHY-FINITE-PACKET-BILINEAR-EXPANSION",
       "lane": "physics",
       "lean_decls": [],
@@ -1915,7 +1928,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 821,
+  "event_count": 824,
   "living_mind_intake_record_count": 2,
   "packets": [
     {
@@ -2236,6 +2249,17 @@
       "priority": "P0",
       "stage": "retired",
       "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "PHY-ALPHA-READOUT"
+      ],
+      "id": "PHY-ALPHA-READOUT-FORMAL",
+      "lane": "physics",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "formal"
     },
     {
       "claim_ids": [
