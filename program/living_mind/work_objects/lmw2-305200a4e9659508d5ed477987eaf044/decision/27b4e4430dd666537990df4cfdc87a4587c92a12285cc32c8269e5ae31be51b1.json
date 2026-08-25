@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "4ee877f4c860292f4eefcb585650ac6679391bf1c601ded9781aa18ab57f8fce",
+    "611105246f11d62411fcea822b7c648a713f31aa60ff75e8b9585485606aa5a1",
+    "7a3f87a68b8964eb7611d7de0c5d903add452cc0a21bbdbe98831d181a372a55"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-npd-capacity-surface-v1-negative-source-contract",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/ep_kuramoto/deep_substrate_results.json",
+          "experiments/lm_core/hypotheses/LMHYP-0029.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-305200a4e9659508d5ed477987eaf044",
+          "experiments/lm_core/research_manifests/lmw2-305200a4e9659508d5ed477987eaf044.json",
+          "experiments/lm_core/run_exact_python.sh"
+        ],
+        "write_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0030.json",
+          "experiments/lm_core/hypotheses/LMHYP-0031.json",
+          "experiments/lm_core/nursery_npd_capacity_surface_v1",
+          "experiments/lm_core/protocols/NURSERY_NPD_CAPACITY_SURFACE_V1_DESIGN_2026-08-25.md",
+          "experiments/lm_core/reconciliation/v2_receipts",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-305200a4e9659508d5ed477987eaf044"
+        ]
+      },
+      "statement": "The compact Nursery NPD Capacity Surface V1 implementation reproducibly seals a credit-false negative calibration: all matched topology/fairness gates pass, but the frozen degree-8 sparse carrier usually fails target recall at the first association and no scaffold gain is selectable. This grants no scientific, generic NPD-capacity, growth, Nursery, Living Mind, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-npd-capacity-negative-decision-maker",
+    "context_sha256": "1b90d826ad1be94579f23e3e5c51ba7eaabe83ffdf964babd2d37061c0a70dbb",
+    "role": "decision_maker",
+    "session_id": "20260825T221500Z-fresh-npd-capacity-negative-decision-maker-7a3f87a6"
+  },
+  "display_id": "NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-npd-capacity-negative-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260825T214907Z-codex-retention-sensitivity-v12-author-fb054055",
+      "20260825T215253Z-codex-retention-builder-v1-4-18f12efe",
+      "20260825T220339Z-fresh-npd-capacity-negative-software-referee-4ee877f4"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "6d1774e5b6263ac018e89a5a2994c4c1001965d6",
+  "integration_tree": "d5563f1a7be488036ebecc2b2c443bfcf3b2acd9",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/ep_kuramoto/deep_substrate_results.json",
+      "experiments/lm_core/hypotheses/LMHYP-0029.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-305200a4e9659508d5ed477987eaf044",
+      "experiments/lm_core/research_manifests/lmw2-305200a4e9659508d5ed477987eaf044.json",
+      "experiments/lm_core/run_exact_python.sh"
+    ],
+    "write_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0030.json",
+      "experiments/lm_core/hypotheses/LMHYP-0031.json",
+      "experiments/lm_core/nursery_npd_capacity_surface_v1",
+      "experiments/lm_core/protocols/NURSERY_NPD_CAPACITY_SURFACE_V1_DESIGN_2026-08-25.md",
+      "experiments/lm_core/reconciliation/v2_receipts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-305200a4e9659508d5ed477987eaf044"
+    ]
+  },
+  "object_sha256": "27b4e4430dd666537990df4cfdc87a4587c92a12285cc32c8269e5ae31be51b1",
+  "object_type": "decision",
+  "prepublication_commit": "bb329b566c2b25845316d98fba36283de294c343",
+  "prepublication_tree": "0d7d708a04c8a1064f824271e41ae8927fc2c9e5",
+  "report": {
+    "bytes": 2617,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-305200a4e9659508d5ed477987eaf044/NURSERY_NPD_CAPACITY_SURFACE_V1_NEGATIVE_SOURCE_COMPLETE_DECISION_2026-08-25.md",
+    "sha256": "1b90d826ad1be94579f23e3e5c51ba7eaabe83ffdf964babd2d37061c0a70dbb"
+  },
+  "review_sha256s": [
+    "7a3f87a68b8964eb7611d7de0c5d903add452cc0a21bbdbe98831d181a372a55"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-305200a4e9659508d5ed477987eaf044",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "611105246f11d62411fcea822b7c648a713f31aa60ff75e8b9585485606aa5a1"
+}
