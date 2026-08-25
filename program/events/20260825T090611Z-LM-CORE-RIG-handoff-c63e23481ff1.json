@@ -1,0 +1,27 @@
+{
+  "actor": "foundation-ci",
+  "at": "2026-08-25T09:06:11.634459Z",
+  "branch": "codex/run-98f5cd95-20260825t090517z-5082e22a",
+  "commit": "fc8fa858b704a08e12c9004fb84052684bdea199",
+  "content_sha256": "c63e23481ff1e84c079dfe1af7633ff4f663ab2c048c3d35b3bd6997bc4e2333",
+  "id": "20260825T090611Z-LM-CORE-RIG-handoff-c63e23481ff1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? experiments/lm_core/execution_leases/",
+      "?? experiments/lm_core/results/"
+    ],
+    "model": "gpt-5.6",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260825T090519Z-foundation-ci-07090621",
+    "status": "complete",
+    "summary": "researchctl run 20260825T090517Z-98f5cd95-run-nursery-ep-associati-5082e22a: passed",
+    "validation": [
+      "command=RUN_NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC"
+    ]
+  },
+  "schema_version": 1
+}
