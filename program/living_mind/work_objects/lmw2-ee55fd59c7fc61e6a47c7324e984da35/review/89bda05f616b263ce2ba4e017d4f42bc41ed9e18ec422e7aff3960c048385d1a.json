@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "HIDDEN_SECOND_COMMAND",
+      "description": "Require exactly one registered scientific command and no retry authority.",
+      "evidence_sha256": "3a3cd42ef4db648879c5fab3f3dc27e3faa9bdb5b5547e42147aeaf1146059e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_CEILING_ESCALATION",
+      "description": "Require one exact rung-0 finite-execution claim.",
+      "evidence_sha256": "3a3cd42ef4db648879c5fab3f3dc27e3faa9bdb5b5547e42147aeaf1146059e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEPENDENCY_SUBSTITUTION",
+      "description": "Require the completed reviewed readiness source Decision exactly.",
+      "evidence_sha256": "3a3cd42ef4db648879c5fab3f3dc27e3faa9bdb5b5547e42147aeaf1146059e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "WITHDRAWN_PREDECESSOR_REVIVAL",
+      "description": "Require the first scientific registration to remain withdrawn and creditless.",
+      "evidence_sha256": "3a3cd42ef4db648879c5fab3f3dc27e3faa9bdb5b5547e42147aeaf1146059e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ROLE_COLLAPSE",
+      "description": "Require author/reviewer and executor/result-reviewer/decision-maker separations.",
+      "evidence_sha256": "3a3cd42ef4db648879c5fab3f3dc27e3faa9bdb5b5547e42147aeaf1146059e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BULK_STORAGE_ESCAPE",
+      "description": "Require the preregistered 64-file and 50,000,000-byte corpus ceilings.",
+      "evidence_sha256": "3a3cd42ef4db648879c5fab3f3dc27e3faa9bdb5b5547e42147aeaf1146059e3",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-sensitivity-v12-author",
+    "target_session_id": "20260825T081336Z-codex-retention-sensitivity-v12-author-ca6c8f58"
+  },
+  "object_sha256": "89bda05f616b263ce2ba4e017d4f42bc41ed9e18ec422e7aff3960c048385d1a",
+  "object_type": "review",
+  "prepublication_commit": "4bada8d1826d3d8487b5ef93b6f85be4cb640d98",
+  "prepublication_tree": "c7ee8e4067cc973460e6e67b0e5bf27be0f88b1f",
+  "punches": [],
+  "report": {
+    "bytes": 2067,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ee55fd59c7fc61e6a47c7324e984da35/NURSERY_EP_SCIENTIFIC_002_CONTRACT_REVIEW_2026-08-25.md",
+    "sha256": "3a3cd42ef4db648879c5fab3f3dc27e3faa9bdb5b5547e42147aeaf1146059e3"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "3a3cd42ef4db648879c5fab3f3dc27e3faa9bdb5b5547e42147aeaf1146059e3",
+    "role": "contract_reviewer",
+    "session_id": "20260825T081942Z-fresh-lm-core-contract-referee-2ee8b104"
+  },
+  "schema_version": 2,
+  "target_sha256": "d3e8e685e5638246686301d36d29b8e43e489a5df04e2776896f60202beba1c3",
+  "target_type": "work_spec",
+  "verdict": "PASS",
+  "work_id": "lmw2-ee55fd59c7fc61e6a47c7324e984da35",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d3e8e685e5638246686301d36d29b8e43e489a5df04e2776896f60202beba1c3"
+}
