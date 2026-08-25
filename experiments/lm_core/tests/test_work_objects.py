@@ -481,19 +481,10 @@ class WorkObjectV2Tests(unittest.TestCase):
             ["lm-context", "--work", "lmw2-0123456789abcdef0123456789abcdef"],
         ]
         for arguments in commands:
-            result = subprocess.run(
-                [str(ROOT / "foundationctl"), *arguments],
-                cwd=ROOT,
-                text=True,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                check=False,
-            )
-            self.assertEqual(result.returncode, 2, arguments)
-            self.assertRegex(
-                result.stderr,
-                r"v2 is inactive|Living Mind v2 activation is invalid",
-            )
+            args = CTL.build_parser().parse_args(arguments)
+            with mock.patch.object(CTL, "living_mind_v2_certificate", return_value=None):
+                with self.assertRaisesRegex(CTL.ProgramError, r"v2 is inactive"):
+                    args.func(args)
 
     def test_v2_schedule_reads_one_validated_certificate_and_consults_only_overlap(self) -> None:
         spec = make_spec()

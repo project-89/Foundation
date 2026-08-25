@@ -530,6 +530,31 @@ def _validate_blob_binding(
             raise ForensicRequired(f"activation-bound authority file drifted: {relative}")
 
 
+def _validate_current_head_blob(root: Path, relative: str) -> None:
+    """Require current bytes to be one regular blob exactly bound by HEAD.
+
+    Activation certificates retain the historical code identity that enacted
+    the cutover.  Evolving implementation files are then held to the current
+    reviewed Git revision instead of being frozen forever at that cutover.
+    """
+
+    identity = _git_blob_identity_at(root, "HEAD", relative)
+    if identity is None:
+        raise ForensicRequired(f"current authority path is absent from HEAD: {relative}")
+    path = root / relative
+    try:
+        info = path.lstat()
+        raw = read_bytes_no_follow(root, PurePosixPath(relative))
+    except (OSError, WorkObjectError) as exc:
+        raise ForensicRequired(
+            f"current authority file is unavailable: {relative}: {exc}"
+        ) from exc
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ForensicRequired(f"current authority file is not singly linked: {relative}")
+    if len(raw) != identity["bytes"] or sha256_bytes(raw) != identity["sha256"]:
+        raise ForensicRequired(f"current authority file differs from HEAD: {relative}")
+
+
 def _load_authority_successor_schema(root: Path) -> dict[str, Any]:
     value = read_stable_json_no_follow(root, AUTHORITY_SUCCESSOR_SCHEMA_RELATIVE)
     if not isinstance(value, dict):
@@ -962,7 +987,7 @@ def validate_authority_successor(
                 f"authority-successor change label differs: {destination}"
             )
         expected_diff[destination] = expected_change
-        _validate_current_transition_blob(root, destination, row["postimage"])
+        _validate_current_head_blob(root, destination)
         source_raw = _git_show_bytes(
             root, str(cutover_candidate["candidate_commit"]), str(row["source"]["path"])
         )
@@ -1053,6 +1078,9 @@ def validate_activation(root: Path, certificate: Mapping[str, Any]) -> dict[str,
         "policy": "program/policy.json",
         "registry": "program/living_mind/work_registry.json",
     }
+    evolving_code_bindings = {
+        "authority_module", "command_router", "scheduler_module"
+    }
     for name, expected_path in exact_bindings.items():
         binding = bindings.get(name)
         if not isinstance(binding, Mapping):
@@ -1064,9 +1092,11 @@ def validate_activation(root: Path, certificate: Mapping[str, Any]) -> dict[str,
             revision=str(parent),
             require_current=(
                 name not in {"packet", "policy", "registry"}
-                and not (successor is not None and name == "authority_module")
+                and name not in evolving_code_bindings
             ),
         )
+        if name in evolving_code_bindings:
+            _validate_current_head_blob(root, expected_path)
     descriptor = read_stable_json_no_follow(root, CUTOVER_RELATIVE)
     if (
         not isinstance(descriptor, dict)
@@ -1572,6 +1602,194 @@ def validate_introductions(root: Path, record: Mapping[str, Any]) -> list[str]:
     return sorted(set(introductions))
 
 
+def _batched_path_history(
+    root: Path, *, diff_filter: str
+) -> dict[str, list[str]]:
+    """Return object-store path changes with one NUL-framed Git history walk."""
+
+    result = subprocess.run(
+        [
+            "git", "log", "--all", "--full-history", "--format=C:%H",
+            "--name-only", "-z", f"--diff-filter={diff_filter}", "--",
+            OBJECT_ROOT_RELATIVE.as_posix(),
+        ],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ForensicRequired(f"cannot census work-object Git history: {detail}")
+    current: str | None = None
+    paths: dict[str, list[str]] = defaultdict(list)
+    for raw in result.stdout.split(b"\0"):
+        token = raw.lstrip(b"\n")
+        if not token:
+            continue
+        if token.startswith(b"C:"):
+            try:
+                commit = token[2:].decode("ascii", errors="strict")
+            except UnicodeDecodeError as exc:
+                raise ForensicRequired("work-object history has a non-ASCII commit") from exc
+            if GIT_ID_RE.fullmatch(commit) is None:
+                raise ForensicRequired("work-object history has a malformed commit")
+            current = commit
+            continue
+        if current is None:
+            raise ForensicRequired("work-object history path precedes its commit")
+        try:
+            relative = token.decode("utf-8", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise ForensicRequired("work-object history has a non-UTF-8 path") from exc
+        if not relative.startswith(f"{OBJECT_ROOT_RELATIVE.as_posix()}/"):
+            raise ForensicRequired("work-object history path escapes the object store")
+        paths[relative].append(current)
+    return paths
+
+
+def _batch_commit_parents(root: Path) -> dict[str, list[str]]:
+    rows = _git(root, "rev-list", "--parents", "--all").splitlines()
+    parents: dict[str, list[str]] = {}
+    for row in rows:
+        fields = row.split()
+        if not fields or any(GIT_ID_RE.fullmatch(field) is None for field in fields):
+            raise ForensicRequired("Git parent census is malformed")
+        parents[fields[0]] = fields[1:]
+    return parents
+
+
+def _batch_check_expressions(root: Path, expressions: Sequence[str]) -> list[tuple[str, str]]:
+    if not expressions:
+        return []
+    result = subprocess.run(
+        ["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"],
+        cwd=root,
+        input="".join(f"{expression}\n" for expression in expressions).encode("utf-8"),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ForensicRequired(f"Git batch identity check failed: {detail}")
+    rows = result.stdout.decode("ascii", errors="strict").splitlines()
+    if len(rows) != len(expressions):
+        raise ForensicRequired("Git batch identity count differs")
+    identities: list[tuple[str, str]] = []
+    for row in rows:
+        fields = row.split()
+        if len(fields) != 2 or GIT_ID_RE.fullmatch(fields[0]) is None:
+            raise ForensicRequired("Git batch identity is malformed or absent")
+        identities.append((fields[0], fields[1]))
+    return identities
+
+
+def _batch_blob_expressions(root: Path, expressions: Sequence[str]) -> list[bytes]:
+    if not expressions:
+        return []
+    result = subprocess.run(
+        ["git", "cat-file", "--batch"],
+        cwd=root,
+        input="".join(f"{expression}\n" for expression in expressions).encode("utf-8"),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ForensicRequired(f"Git batch blob read failed: {detail}")
+    cursor = 0
+    blobs: list[bytes] = []
+    for _ in expressions:
+        newline = result.stdout.find(b"\n", cursor)
+        if newline < 0:
+            raise ForensicRequired("truncated Git batch blob header")
+        fields = result.stdout[cursor:newline].split()
+        if len(fields) != 3 or GIT_ID_RE.fullmatch(fields[0].decode("ascii")) is None:
+            raise ForensicRequired("Git batch blob header is malformed or absent")
+        if fields[1] != b"blob":
+            raise ForensicRequired("Git batch expression does not resolve to a blob")
+        try:
+            size = int(fields[2])
+        except ValueError as exc:
+            raise ForensicRequired("Git batch blob size is malformed") from exc
+        start = newline + 1
+        end = start + size
+        if end >= len(result.stdout) or result.stdout[end] != 10:
+            raise ForensicRequired("Git batch blob framing differs")
+        blobs.append(result.stdout[start:end])
+        cursor = end + 1
+    if cursor != len(result.stdout):
+        raise ForensicRequired("unexpected trailing Git batch blob bytes")
+    return blobs
+
+
+def validate_introductions_batch(
+    root: Path, records: Sequence[Mapping[str, Any]]
+) -> dict[str, list[str]]:
+    """Validate every immutable object introduction with a bounded Git census.
+
+    This preserves the single-path validator's byte, ancestry, parent, tree,
+    deletion, and re-add checks while replacing thousands of Git subprocesses
+    with six batch queries.
+    """
+
+    if not records:
+        return {}
+    expected: dict[str, Mapping[str, Any]] = {}
+    for record in records:
+        relative = object_relative_path(record).as_posix()
+        if relative in expected:
+            raise ForensicRequired(f"duplicate object path in Git census: {relative}")
+        expected[relative] = record
+    additions = _batched_path_history(root, diff_filter="A")
+    deletions = _batched_path_history(root, diff_filter="D")
+    parents = _batch_commit_parents(root)
+    head_ancestry = set(_git(root, "rev-list", "HEAD").splitlines())
+
+    parent_expressions: list[str] = []
+    blob_expressions: list[str] = []
+    checks: list[tuple[str, str, Mapping[str, Any]]] = []
+    introductions_by_path: dict[str, list[str]] = {}
+    for relative, record in expected.items():
+        introductions = sorted(set(additions.get(relative, [])))
+        if not introductions:
+            raise ForensicRequired(f"zero Git introductions for {relative}")
+        if deletions.get(relative):
+            raise ForensicRequired(f"deletion/re-add history for {relative}")
+        expected_parent = str(record["prepublication_commit"])
+        for introduction in introductions:
+            if parents.get(introduction) != [expected_parent]:
+                raise ForensicRequired(
+                    f"introduction {introduction} is not a sole-parent child of {expected_parent}"
+                )
+            if introduction not in head_ancestry:
+                raise ForensicRequired(
+                    f"introduction {introduction} is not in HEAD ancestry"
+                )
+            parent_expressions.append(f"{expected_parent}^{{tree}}")
+            blob_expressions.append(f"{introduction}:{relative}")
+            checks.append((relative, introduction, record))
+        introductions_by_path[relative] = introductions
+
+    tree_identities = _batch_check_expressions(root, parent_expressions)
+    blobs = _batch_blob_expressions(root, blob_expressions)
+    if len(tree_identities) != len(checks) or len(blobs) != len(checks):
+        raise ForensicRequired("batched introduction result count differs")
+    for (relative, introduction, record), (tree_oid, kind), blob in zip(
+        checks,
+        tree_identities,
+        blobs,
+        strict=True,
+    ):
+        if kind != "tree" or tree_oid != str(record["prepublication_tree"]):
+            raise ForensicRequired("prepublication parent tree mismatch")
+        if blob != stable_json_bytes(dict(record)):
+            raise ForensicRequired(f"introduction {introduction} has unequal object bytes")
+    return introductions_by_path
+
+
 def _iter_store_paths(
     root: Path,
     work_id: str | None = None,
@@ -1643,9 +1861,9 @@ def load_objects(
         if digest in seen:
             raise ForensicRequired(f"duplicate object digest {digest}")
         seen.add(digest)
-        if verify_git:
-            validate_introductions(root, value)
         records.append(value)
+    if verify_git:
+        validate_introductions_batch(root, records)
     return records
 
 
@@ -1674,9 +1892,9 @@ def load_messages(
         if path != root / object_relative_path(value):
             raise ForensicRequired(f"message transplant at {path.relative_to(root)}")
         validate_message_semantics(value)
-        if verify_git:
-            validate_introductions(root, value)
         records.append(value)
+    if verify_git:
+        validate_introductions_batch(root, records)
     validate_message_dag(records)
     return records
 

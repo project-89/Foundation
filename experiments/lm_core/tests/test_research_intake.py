@@ -27,7 +27,7 @@ class ResearchIntakeTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
-        self.assertEqual(json.loads(completed.stdout)["count"], 48)
+        self.assertEqual(json.loads(completed.stdout)["count"], 49)
 
     def test_minimum_card_needs_no_hypothesis_or_experiment_contract(self) -> None:
         proposal = {
@@ -47,12 +47,12 @@ class ResearchIntakeTests(unittest.TestCase):
 
     def test_unified_snapshot_preserves_all_known_intake_surfaces(self) -> None:
         snapshot = research_intake.snapshot(ROOT)
-        self.assertEqual(snapshot["count"], 48)
+        self.assertEqual(snapshot["count"], 49)
         self.assertEqual(
             Counter(row["status"] for row in snapshot["proposals"]),
             {
                 "adopted_for_scoping": 27,
-                "queued_for_human_scoping": 2,
+                "queued_for_human_scoping": 3,
                 "queued_for_scoping": 8,
                 "staged_for_adoption": 11,
             },

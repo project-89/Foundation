@@ -186,6 +186,12 @@ class ResearchRuntimeTests(unittest.TestCase):
         research_hypotheses._validate_manifest_work_spec_binding(
             work_id, manifest_sha256, [work_spec]
         )
+        successor = json.loads(json.dumps(work_spec))
+        successor["generation"] = work_spec.get("generation", 0) + 1
+        successor["author"]["context_sha256"] = "1" * 64
+        research_hypotheses._validate_manifest_work_spec_binding(
+            work_id, manifest_sha256, [work_spec, successor]
+        )
         bad_spec = json.loads(json.dumps(work_spec))
         bad_spec["author"]["context_sha256"] = "0" * 64
         with self.assertRaisesRegex(
@@ -199,6 +205,12 @@ class ResearchRuntimeTests(unittest.TestCase):
         ):
             research_hypotheses._validate_manifest_work_spec_binding(
                 work_id, manifest_sha256, []
+            )
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "exactly one matching WorkSpec"
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, [work_spec, json.loads(json.dumps(work_spec))]
             )
 
     def test_unadjudicated_formal_links_do_not_promote_hypotheses(self) -> None:

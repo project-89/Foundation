@@ -52,15 +52,26 @@ def _validate_manifest_work_spec_binding(
     manifest_sha256: str,
     work_specs: list[dict[str, Any]],
 ) -> None:
-    if len(work_specs) != 1:
+    foreign_work_specs = [
+        work_spec for work_spec in work_specs
+        if work_spec.get("work_id") != work_id
+    ]
+    if foreign_work_specs:
+        raise HypothesisError(f"research manifest/WorkSpec work_id mismatch: {work_id}")
+    matching_work_specs = [
+        work_spec for work_spec in work_specs
+        if work_spec.get("author", {}).get("context_sha256") == manifest_sha256
+    ]
+    if not work_specs:
         raise HypothesisError(
             f"research manifest {work_id} requires exactly one matching WorkSpec"
         )
-    work_spec = work_specs[0]
-    if work_spec.get("work_id") != work_id:
-        raise HypothesisError(f"research manifest/WorkSpec work_id mismatch: {work_id}")
-    if work_spec.get("author", {}).get("context_sha256") != manifest_sha256:
+    if not matching_work_specs:
         raise HypothesisError(f"research manifest/WorkSpec context mismatch: {work_id}")
+    if len(matching_work_specs) != 1:
+        raise HypothesisError(
+            f"research manifest {work_id} requires exactly one matching WorkSpec"
+        )
 
 
 def load_registry(repo_root: Path) -> dict[str, dict[str, Any]]:

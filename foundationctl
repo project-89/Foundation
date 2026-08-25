@@ -20,6 +20,7 @@ import datetime as dt
 import fcntl
 import functools
 import hashlib
+import importlib
 import importlib.util
 import json
 import os
@@ -90,14 +91,9 @@ build_v2_scheduler_plan = _WORK_SLOTS_MODULE.build_v2_scheduler_plan
 
 
 def _load_work_objects_module() -> Any:
-    spec = importlib.util.spec_from_file_location(
-        "foundation_living_mind_work_objects", LM_WORK_OBJECTS_PATH
+    return importlib.import_module(
+        "experiments.lm_core.command_center.work_objects"
     )
-    if spec is None or spec.loader is None:
-        raise RuntimeError("cannot load the Living Mind v2 authority kernel")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 _WORK_OBJECTS_MODULE = _load_work_objects_module()
