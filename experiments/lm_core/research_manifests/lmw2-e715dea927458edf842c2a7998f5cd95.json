@@ -1,0 +1,66 @@
+{
+  "claim": {
+    "claim_id": "nursery-ep-associative-commit-v1-scientific-execution",
+    "max_rung": 0,
+    "statement": "One governed finite execution tests transactional acquisition and retention of five supplied directed associations under the frozen centered-EP-shaped protocol."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_ep_associative_commit_v1/runner.py",
+      "--mode",
+      "governed",
+      "--out-dir",
+      "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1",
+      "--lease-claim",
+      "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json"
+    ],
+    "command_id": "RUN_NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "573e544f870ce423c14aa6da8e641f1c9bd70ce8bf84a74b83ddcc70a883185c",
+      "work_id": "lmw2-f427f74b72f9abf75f1884eaf041bf89",
+      "work_spec_sha256": "cac2776498fd1799b26eb2d85c03e189556721b94483ec0d484f524c63cafdf6"
+    }
+  ],
+  "display_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_SCIENTIFIC_003",
+  "experiment_type": "scientific",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "20b42008371c35ca561e5f1d3f2986c4236fd6ac6a48c2f0ab65f624ede44187",
+      "hypothesis_id": "LMHYP-0029",
+      "relation": "test",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_GOVERNED",
+  "question": "With readiness and canonical preflight now sharing one reviewed attempt-census contract, can a five-label addressed Nursery acquire directed associations through the centered-EP-shaped V4 update, commit them atomically, survive restart, and retain earlier committed associations? Prior unexecuted scientific Works lmw2-978a2d0982602de32dd6b172b69cd425 and lmw2-ee55fd59c7fc61e6a47c7324e984da35 remain withdrawn.",
+  "question_key": "nursery-ep-associative-commit-v1-scientific-canonical-preflight",
+  "read_paths": [
+    "docs/TWO_SLOT_DELAY_COVARIANCE_V4_FREEZE_DRAFT_2026-08-20.json",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/command_center/research_runtime.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/hypotheses/LMHYP-0029.json",
+    "experiments/lm_core/nursery_ep_associative_commit_v1",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/two_slot_delay_covariance_v4/model.py",
+    "foundationctl",
+    "program/living_mind/work_objects/lmw2-f427f74b72f9abf75f1884eaf041bf89/decision/573e544f870ce423c14aa6da8e641f1c9bd70ce8bf84a74b83ddcc70a883185c.json",
+    "program/living_mind/work_objects/lmw2-f427f74b72f9abf75f1884eaf041bf89/work_spec/cac2776498fd1799b26eb2d85c03e189556721b94483ec0d484f524c63cafdf6.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-ep-associative-commit-v1-scientific",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json",
+    "experiments/lm_core/reconciliation/v2_receipts",
+    "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1"
+  ]
+}
