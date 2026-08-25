@@ -1,0 +1,26 @@
+{
+  "actor": "codex-alpha-author",
+  "at": "2026-08-25T07:22:58.882966Z",
+  "branch": "agent/alpha-readout",
+  "commit": "8acda00eba44b382fd367d5b87c82890fb4bba5b",
+  "content_sha256": "578483f35c77d7ac561ce3210473009b9159cac3cfe8b3fcfcb9f2a19d9d5eb9",
+  "id": "20260825T072258Z-PHY-ALPHA-READOUT-FORMAL-handoff-578483f35c77",
+  "kind": "handoff",
+  "packet": "PHY-ALPHA-READOUT-FORMAL",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Independently review commit 8acda00e, then open a separate author candidate for tight directed-rpow endpoint and reciprocal bounds near 137.032."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260825T064833Z-codex-alpha-author-ce85f4c9",
+    "status": "complete",
+    "summary": "Committed the conditional alpha readout fixed-point skeleton with explicit assumptions, registered all four cited theorems, corrected the derivation ledger, and kept the numerical/physical claim frontier.",
+    "validation": [
+      "lake build Foundation.Rung2_Matter_3D.AlphaReadout; lake build Foundation; lake env lean --run Tools/GenViews.lean (295 nodes, no sorry, rung-clean); ./foundationctl check --strict"
+    ]
+  },
+  "schema_version": 1
+}
