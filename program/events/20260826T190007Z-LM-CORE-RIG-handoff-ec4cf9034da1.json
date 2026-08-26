@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T19:00:07.298296Z",
+  "branch": "codex/review-v2-publisher-protected-activation-pass-20260826",
+  "commit": "7104ca2d2a4e3b0c7ec6e9a1536e41029bb85d22",
+  "content_sha256": "ec4cf9034da1a2ba8dbd803bded06e83386107c2884619b9800acc16de14a3e5",
+  "id": "20260826T190007Z-LM-CORE-RIG-handoff-ec4cf9034da1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A fresh distinct decision maker may adjudicate only the narrow protected-byte activation attestation for the two exact identities; any actual publish/recover operation remains separately authorized and evidence-bound."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T185552Z-fresh-lm-core-software-referee-9534b544",
+    "status": "complete",
+    "summary": "Published protected publisher-repair activation PASS software Review ccfe1d8fdd47bfd90eae04e018556837f20ff1ae574ddd41e786b856a94825e3. Static audit binds receipt-only Candidate cbfea888/commit cc5ffdf4/publication 2da16d05, zero source delta, exact two source identities, COMPLETE source Decision 33db6f6a and G3 PASS lineage, sealed receipt a74d0a9b/full file SHA d8184cf0, exit-zero 34+29+17=80 regression PASS plus two inert mocked publish/recover parity probes, isolated runtime authentication, and unchanged cache census 9f354b16. Actual publish/recover, preserved corpus, recovery, fence/journal mutation, science, seeds, result publication, and credit all remain false; source activation Decision remains pending and ceiling is only the two exact identities through isolated future dispatch. No tests, checker, Decision, or main mutation.",
+    "validation": [
+      "Static sealed-object, source/Decision/receipt/cache identity, command/AST/mock-parity, immutable stream, and authority-ceiling audit only; no test or checker executed."
+    ]
+  },
+  "schema_version": 1
+}
