@@ -34,6 +34,16 @@ class ResearchRuntimeTests(unittest.TestCase):
             registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS,
         )
 
+    def test_nursery_multiwell_v2_protocol_has_reviewed_completion_route(self) -> None:
+        self.assertIn(
+            "NURSERY_MULTIWELL_APPEND_RECALL_V2_GOVERNED",
+            registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS,
+        )
+        self.assertNotIn(
+            "NURSERY_MULTIWELL_APPEND_RECALL_V2_GOVERNED_SUCCESSOR",
+            registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS,
+        )
+
     def test_run_command_id_does_not_replace_subcommand_dispatch(self) -> None:
         args = runtime.build_parser().parse_args([
             "run", "--work", "lmw2-" + "9" * 32, "--command", "FOCUSED_PASS"
