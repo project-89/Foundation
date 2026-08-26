@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-26T09:20:26.946216Z",
+  "branch": "codex/nursery-formal-corrected-decision-20260826",
+  "commit": "dbe3e4df9d8c7df397b5294b05b4e12bc3b74ec0",
+  "content_sha256": "9ea8c12b8088d8cf7be0c710042be853a995eb7cf6c6b2625c75ced1e70dc7f3",
+  "id": "20260826T092026Z-LM-CORE-RIG-handoff-9ea8c12b8088",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct author may register generation 1 with only the exact Review-field assertion correction, then execute and obtain fresh independent Review/Decision."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260826T091726Z-fresh-lm-core-evidence-adjudicator-a8937b4f",
+    "status": "complete",
+    "summary": "Published exactly one corrected Decision 579587d84e652622563cc3ceeec6527069ad8eef46b60ef5d911734211f9c28d for generation-0 FATAL WorkSpec 331be0ad641c5d0e0f4502cdd03e7f434c631efe7095269cc6e7ed7db2a9ed40. It denies all credit, preserves the receipt-only failure, and authorizes generation 1 solely to replace the nonexistent Review candidate_sha256 lookup with target_type=candidate plus target_sha256=b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8. No Lean, tests, build, CI, science, or object-check was run.",
+    "validation": [
+      "Authority publisher accepted the stable schema-v2 Decision under a 180-second wall; exact published bytes equal the sealed input; correction-edge schema and two prior corrected-Decision precedents audited."
+    ]
+  },
+  "schema_version": 1
+}
