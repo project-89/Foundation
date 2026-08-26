@@ -418,8 +418,18 @@ class ScientificResultPublisherTests(unittest.TestCase):
             self.repo / prereg_relative,
             publisher._stable_bytes(prereg),
         )
+        for relative in publisher.NURSERY_MULTIWELL_EXECUTABLE_PYTHON_PATHS:
+            destination = self.repo / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(PROJECT_ROOT / relative, destination)
         subprocess.run(
-            ["git", "add", "--", prereg_relative],
+            [
+                "git",
+                "add",
+                "--",
+                prereg_relative,
+                *publisher.NURSERY_MULTIWELL_EXECUTABLE_PYTHON_PATHS,
+            ],
             cwd=self.repo,
             check=True,
         )
@@ -442,6 +452,13 @@ class ScientificResultPublisherTests(unittest.TestCase):
         spec["question"] = {
             "protocol_evidence_id": publisher.NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID
         }
+        spec["scope"]["write_paths"] = sorted(
+            {
+                publisher.NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,
+                publisher.NURSERY_MULTIWELL_APPEND_RECALL_CLAIM,
+                f"{publisher.RECEIPT_ROOT}/{spec['work_id']}",
+            }
+        )
         command = {
             "argv": [
                 "experiments/lm_core/run_exact_python.sh",
@@ -491,41 +508,7 @@ class ScientificResultPublisherTests(unittest.TestCase):
                 path.unlink()
             self.write_sealed(path, raw)
 
-        def write_corpus(token: str, predicates: dict[str, bool]) -> None:
-            result = {
-                "claim_ceiling": prereg["claim_ceiling"],
-                "configuration": {
-                    "cue_duration": prereg["execution"]["cue_duration"],
-                    "direct_duration": prereg["execution"]["direct_duration"],
-                    "replicates": prereg["execution"]["direct_replicates"],
-                    "rk4_dt": prereg["execution"]["rk4_dt"],
-                    "seeds": prereg["execution"]["master_seeds"],
-                    "withdrawal_duration": prereg["execution"][
-                        "withdrawal_duration"
-                    ],
-                },
-                "custody": {
-                    "preregistration": prereg_receipt,
-                    "work_id": spec["work_id"],
-                    "work_spec_sha256": spec["object_sha256"],
-                },
-                "experiment_id": publisher.NURSERY_MULTIWELL_APPEND_RECALL_EXPERIMENT_ID,
-                "governed": True,
-                "schema": "nursery-multiwell-append-recall-v1-result-v1",
-                "scientific_credit": False,
-                "status": "scientific_execution_complete",
-                "summary": {
-                    "passed": token
-                    == publisher.NURSERY_MULTIWELL_APPEND_RECALL_POSITIVE,
-                    "predicates": predicates,
-                },
-                "terminal_token": token,
-                "units": [
-                    {"seed": seed} for seed in prereg["execution"]["master_seeds"]
-                ],
-            }
-            replace_sealed(output / "result.json", publisher._stable_bytes(result))
-            replace_sealed(output / "EXPERIMENT_JOURNAL.md", b"# synthetic journal\n")
+        def seal_chain(token: str, *, bind_stdout: bool) -> None:
             rows = [
                 {
                     "bytes": (output / name).stat().st_size,
@@ -561,6 +544,55 @@ class ScientificResultPublisherTests(unittest.TestCase):
                     }
                 ),
             )
+            if bind_stdout:
+                result_path = output / "result.json"
+                stdout_raw = publisher._nursery_multiwell_stdout_bytes(
+                    result_bytes=result_path.stat().st_size,
+                    result_sha256=publisher._sha256_file(result_path),
+                    terminal_token=token,
+                )
+                receipt["stdout"] = {
+                    "bytes": len(stdout_raw),
+                    "path": self.receipt["stdout"]["path"],
+                    "sha256": hashlib.sha256(stdout_raw).hexdigest(),
+                }
+
+        def write_corpus(token: str, predicates: dict[str, bool]) -> None:
+            result = {
+                "claim_ceiling": prereg["claim_ceiling"],
+                "configuration": {
+                    "cue_duration": prereg["execution"]["cue_duration"],
+                    "direct_duration": prereg["execution"]["direct_duration"],
+                    "replicates": prereg["execution"]["direct_replicates"],
+                    "rk4_dt": prereg["execution"]["rk4_dt"],
+                    "seeds": prereg["execution"]["master_seeds"],
+                    "withdrawal_duration": prereg["execution"][
+                        "withdrawal_duration"
+                    ],
+                },
+                "custody": {
+                    "preregistration": prereg_receipt,
+                    "work_id": spec["work_id"],
+                    "work_spec_sha256": spec["object_sha256"],
+                },
+                "experiment_id": publisher.NURSERY_MULTIWELL_APPEND_RECALL_EXPERIMENT_ID,
+                "governed": True,
+                "schema": "nursery-multiwell-append-recall-v1-result-v1",
+                "scientific_credit": False,
+                "status": "scientific_execution_complete",
+                "summary": {
+                    "passed": token
+                    == publisher.NURSERY_MULTIWELL_APPEND_RECALL_POSITIVE,
+                    "predicates": predicates,
+                },
+                "terminal_token": token,
+                "units": [
+                    {"seed": seed} for seed in prereg["execution"]["master_seeds"]
+                ],
+            }
+            replace_sealed(output / "result.json", publisher._stable_bytes(result))
+            replace_sealed(output / "EXPERIMENT_JOURNAL.md", b"# synthetic journal\n")
+            seal_chain(token, bind_stdout=True)
 
         all_pass = {name: True for name in predicate_names}
         write_corpus(publisher.NURSERY_MULTIWELL_APPEND_RECALL_POSITIVE, all_pass)
@@ -619,6 +651,76 @@ class ScientificResultPublisherTests(unittest.TestCase):
             publisher._validate_nursery_multiwell_append_recall_v1(
                 self.repo, spec, self.candidate, receipt, command
             )
+
+        (output / "unexpected.json").chmod(0o600)
+        (output / "unexpected.json").unlink()
+        write_corpus(negative_token, negative)
+        receipt["stdout"]["sha256"] = "0" * 64
+        with (
+            mock.patch.object(
+                publisher, "_validate_nursery_multiwell_numeric_projection"
+            ) as numeric,
+            self.assertRaisesRegex(publisher.PublicationError, "stdout is not bound"),
+        ):
+            publisher._validate_nursery_multiwell_append_recall_v1(
+                self.repo, spec, self.candidate, receipt, command
+            )
+        numeric.assert_not_called()
+
+        write_corpus(negative_token, negative)
+        result_path = output / "result.json"
+        tampered = json.loads(result_path.read_text(encoding="utf-8"))
+        tampered["units"][0]["forged_correct"] = 16
+        replace_sealed(result_path, publisher._stable_bytes(tampered))
+        seal_chain(negative_token, bind_stdout=False)
+        with (
+            mock.patch.object(
+                publisher, "_validate_nursery_multiwell_numeric_projection"
+            ) as numeric,
+            self.assertRaisesRegex(publisher.PublicationError, "stdout is not bound"),
+        ):
+            publisher._validate_nursery_multiwell_append_recall_v1(
+                self.repo, spec, self.candidate, receipt, command
+            )
+        numeric.assert_not_called()
+
+        write_corpus(negative_token, negative)
+        broad_spec = deepcopy(spec)
+        broad_spec["scope"]["write_paths"].append("experiments/lm_core")
+        with (
+            mock.patch.object(
+                publisher, "_validate_nursery_multiwell_numeric_projection"
+            ) as numeric,
+            self.assertRaisesRegex(publisher.PublicationError, "write scope is not exact"),
+        ):
+            publisher._validate_nursery_multiwell_append_recall_v1(
+                self.repo, broad_spec, self.candidate, receipt, command
+            )
+        numeric.assert_not_called()
+
+        for relative in publisher.NURSERY_MULTIWELL_EXECUTABLE_PYTHON_PATHS:
+            with self.subTest(dirty_executable=relative):
+                write_corpus(negative_token, negative)
+                path = self.repo / relative
+                pristine = path.read_bytes()
+                path.write_bytes(pristine + b"\n# hostile local edit\n")
+                try:
+                    with (
+                        mock.patch.object(
+                            publisher,
+                            "_validate_nursery_multiwell_numeric_projection",
+                        ) as numeric,
+                        self.assertRaisesRegex(
+                            publisher.PublicationError,
+                            "executable source differs from authority",
+                        ),
+                    ):
+                        publisher._validate_nursery_multiwell_append_recall_v1(
+                            self.repo, spec, self.candidate, receipt, command
+                        )
+                    numeric.assert_not_called()
+                finally:
+                    path.write_bytes(pristine)
 
     def test_bulk_corpus_is_refused_before_git_publication(self) -> None:
         protocol = self.synthetic_adapter(

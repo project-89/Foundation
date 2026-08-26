@@ -1046,13 +1046,11 @@ def main() -> int:
                     "terminal_token": token,
                 },
             )
-        inventory = _enforce_output(out, complete=governed)
+        _enforce_output(out, complete=governed)
         print(
             json.dumps(
                 {
-                    "duration_seconds": time.monotonic() - started,
-                    "output_bytes": sum(row["bytes"] for row in inventory),
-                    "output_files": len(inventory),
+                    "result_bytes": len(result_raw),
                     "result_sha256": model.sha256_bytes(result_raw),
                     "terminal_token": token,
                 },

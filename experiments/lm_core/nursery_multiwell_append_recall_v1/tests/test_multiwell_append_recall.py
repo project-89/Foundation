@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
@@ -178,7 +179,7 @@ class MultiwellModelTests(unittest.TestCase):
             cue_duration=0.02,
             withdrawal_duration=0.02,
             dt=model.DT,
-            replicates=2,
+            replicates=16,
             deadline=deadline,
         )
         p4 = rows["p4"][str(self.seed)]["cells"]["1"]
@@ -284,7 +285,7 @@ class MultiwellModelTests(unittest.TestCase):
             cue_duration=0.02,
             withdrawal_duration=0.02,
             dt=model.DT,
-            replicates=2,
+            replicates=16,
             deadline=__import__("time").monotonic() + 60.0,
             include_controls=True,
         )
@@ -301,7 +302,7 @@ class MultiwellModelTests(unittest.TestCase):
                 "unwritten",
             },
         )
-        recomputed = validate_results.recompute_evidence(units)
+        recomputed = validate_results.recompute_evidence(units, governed=True)
         self.assertEqual(recomputed["terminal_token"], runner.classify(units))
         self.assertIs(
             recomputed["control_valid"],
@@ -312,6 +313,61 @@ class MultiwellModelTests(unittest.TestCase):
             recomputed["predicates"]["specificity"],
             controls["unwritten"]["passed"],
         )
+
+        hostile: list[tuple[str, list[dict[str, object]], str]] = []
+        missing_controls = deepcopy(units)
+        missing_controls[0]["controls"] = {}
+        missing_controls[0]["control_valid"] = True
+        missing_controls[0]["predicates"]["specificity"] = True
+        hostile.append(("missing-controls", missing_controls, "six-control census"))
+
+        bad_count = deepcopy(units)
+        bad_count[0]["prefixes"]["5"]["dynamic"]["cells"]["1"]["direct"][
+            "correct"
+        ] = 17
+        hostile.append(("direct-count", bad_count, "correct-count range"))
+
+        bad_distractors = deepcopy(units)
+        bad_distractors[0]["prefixes"]["5"]["dynamic"]["cells"]["1"][
+            "cue_withdrawal"
+        ]["per_distractor_perturbation_sha256"].pop("2")
+        hostile.append(("cue-distractors", bad_distractors, "distractor-key census"))
+
+        bad_structural = deepcopy(units)
+        bad_structural[0]["prefixes"]["3"]["structural"]["cells"]["2"][
+            "transverse_min_eigenvalue"
+        ] += 0.01
+        hostile.append(("structural", bad_structural, "structural metric recomputation"))
+
+        typed_structural = deepcopy(units)
+        typed_structural[0]["prefixes"]["1"]["structural"]["cells"]["1"][
+            "energy_abs"
+        ] = False
+        hostile.append(
+            (
+                "structural-type",
+                typed_structural,
+                "structural metric recomputation",
+            )
+        )
+
+        bad_rng = deepcopy(units)
+        bad_rng[0]["prefixes"]["5"]["dynamic"]["cells"]["1"]["direct"][
+            "perturbation_sha256"
+        ] = "0" * 64
+        hostile.append(("rng-digest", bad_rng, "direct RNG digest"))
+
+        for label, mutant, message in hostile:
+            with self.subTest(label=label), self.assertRaisesRegex(
+                model.MultiwellError, message
+            ):
+                validate_results.recompute_evidence(mutant, governed=True)
+            with self.subTest(publisher_label=label), self.assertRaisesRegex(
+                publisher.PublicationError, "numeric evidence does not recompute"
+            ):
+                publisher._validate_nursery_multiwell_numeric_projection(
+                    ROOT, {"units": mutant}, {}, "INVALID_ASSAY"
+                )
 
     def test_bulk_payload_keys_are_rejected(self) -> None:
         self.assertEqual(
@@ -348,6 +404,18 @@ class SyntheticRunnerTests(unittest.TestCase):
                 "result.json",
             ])
             result = validate_results.validate_result(out / "result.json", governed=False)
+            expected_stdout = (
+                json.dumps(
+                    {
+                        "result_bytes": (out / "result.json").stat().st_size,
+                        "result_sha256": runner.sha256_file(out / "result.json"),
+                        "terminal_token": result["terminal_token"],
+                    },
+                    sort_keys=True,
+                )
+                + "\n"
+            )
+            self.assertEqual(completed.stdout, expected_stdout)
             self.assertEqual(result["configuration"]["seeds"], [990107])
             self.assertLess(sum(path.stat().st_size for path in out.iterdir()), 5_000_000)
             self.assertNotIn("trajectories", (out / "result.json").read_text())
@@ -368,14 +436,18 @@ class SyntheticRunnerTests(unittest.TestCase):
                 "units"
             ][0]["predicates"]["direct_return"]
             with self.assertRaisesRegex(model.MultiwellError, "predicate projection"):
-                validate_results.recompute_evidence(predicate_tamper["units"])
+                validate_results.recompute_evidence(
+                    predicate_tamper["units"], governed=False
+                )
 
             numeric_tamper = json.loads(json.dumps(result))
             numeric_tamper["units"][0]["prefixes"]["1"]["dynamic"]["cells"]["1"][
                 "direct"
             ]["fidelity"] = 0.123
             with self.assertRaisesRegex(model.MultiwellError, "fidelity arithmetic"):
-                validate_results.recompute_evidence(numeric_tamper["units"])
+                validate_results.recompute_evidence(
+                    numeric_tamper["units"], governed=False
+                )
             with self.assertRaisesRegex(
                 publisher.PublicationError, "numeric evidence does not recompute"
             ):

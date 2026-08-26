@@ -73,6 +73,13 @@ NURSERY_MULTIWELL_APPEND_RECALL_TOKENS = (
     "SUPPORTED_FIVE_MODE_APPEND_RECALL_UNSPECIFIC",
     NURSERY_MULTIWELL_APPEND_RECALL_POSITIVE,
 )
+NURSERY_MULTIWELL_EXECUTABLE_PYTHON_PATHS = (
+    "experiments/lm_core/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/model.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py",
+)
 RECEIPT_ROOT = "experiments/lm_core/reconciliation/v2_receipts"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -1578,6 +1585,71 @@ def _validate_nursery_ep_v1(
 PROTOCOL_ADAPTERS[NURSERY_EP_PROTOCOL_ID] = _validate_nursery_ep_v1
 
 
+def _authenticate_nursery_multiwell_executable_python(
+    worktree: Path,
+    authority_commit: str,
+) -> dict[str, dict[str, Any]]:
+    """Bind every local Python module the sealed validator can execute."""
+
+    authenticated: dict[str, dict[str, Any]] = {}
+    for relative in NURSERY_MULTIWELL_EXECUTABLE_PYTHON_PATHS:
+        authority = _git_blob_artifact(worktree, authority_commit, relative)
+        current = _repo_path(worktree, relative, "Multiwell executable source")
+        try:
+            info = current.stat(follow_symlinks=False)
+            raw = current.read_bytes()
+        except OSError as exc:
+            raise PublicationError(
+                f"Multiwell executable source is unavailable: {relative}"
+            ) from exc
+        if (
+            current.is_symlink()
+            or not stat.S_ISREG(info.st_mode)
+            or len(raw) != authority["bytes"]
+            or _sha256_bytes(raw) != authority["sha256"]
+        ):
+            raise PublicationError(
+                f"Multiwell executable source differs from authority: {relative}"
+            )
+        authenticated[relative] = authority
+    return authenticated
+
+
+def _validate_nursery_multiwell_write_scope(spec: Mapping[str, Any]) -> None:
+    work_id = spec.get("work_id")
+    if not isinstance(work_id, str) or WORK_ID.fullmatch(work_id) is None:
+        raise PublicationError("Multiwell WorkSpec identity is malformed")
+    expected = sorted(
+        {
+            NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,
+            NURSERY_MULTIWELL_APPEND_RECALL_CLAIM,
+            f"{RECEIPT_ROOT}/{work_id}",
+        }
+    )
+    scope = spec.get("scope")
+    actual = scope.get("write_paths") if isinstance(scope, Mapping) else None
+    if actual != expected:
+        raise PublicationError(
+            "Multiwell effective scientific write scope is not exact"
+        )
+
+
+def _nursery_multiwell_stdout_bytes(
+    *, result_bytes: int, result_sha256: str, terminal_token: str
+) -> bytes:
+    return (
+        json.dumps(
+            {
+                "result_bytes": result_bytes,
+                "result_sha256": result_sha256,
+                "terminal_token": terminal_token,
+            },
+            sort_keys=True,
+        )
+        + "\n"
+    ).encode("utf-8")
+
+
 def _validate_nursery_multiwell_numeric_projection(
     worktree: Path,
     result: Mapping[str, Any],
@@ -1594,14 +1666,30 @@ def _validate_nursery_multiwell_numeric_projection(
         "Multiwell numeric validator",
     )
     try:
-        validator = _load_module(
-            validator_path, "nursery_multiwell_append_recall_validator"
+        module_names = (
+            "experiments.lm_core",
+            "experiments.lm_core.nursery_multiwell_append_recall_v1",
+            "experiments.lm_core.nursery_multiwell_append_recall_v1.model",
+            "experiments.lm_core.nursery_multiwell_append_recall_v1.runner",
         )
+        previous_modules = {
+            name: sys.modules.pop(name)
+            for name in module_names
+            if name in sys.modules
+        }
+        try:
+            validator = _load_module(
+                validator_path, "nursery_multiwell_append_recall_validator"
+            )
+        finally:
+            for name in module_names:
+                sys.modules.pop(name, None)
+            sys.modules.update(previous_modules)
         if result_path is not None:
             validated = validator.validate_result(result_path, governed=True)
             if validated != result:
                 raise PublicationError("validated Multiwell result bytes differ")
-        numeric = validator.recompute_evidence(result.get("units"))
+        numeric = validator.recompute_evidence(result.get("units"), governed=True)
     except Exception as exc:
         detail = str(exc).strip() or type(exc).__name__
         raise PublicationError(
@@ -1625,6 +1713,10 @@ def _validate_nursery_multiwell_append_recall_v1(
     """Validate the exact four-file shared-carrier multiwell result."""
 
     del candidate
+    _validate_nursery_multiwell_write_scope(spec)
+    executable_authority = _authenticate_nursery_multiwell_executable_python(
+        worktree, str(receipt.get("authority_commit"))
+    )
     dependencies = list(spec.get("dependencies", []))
     if (
         len(dependencies) != 1
@@ -1824,6 +1916,20 @@ def _validate_nursery_multiwell_append_recall_v1(
         raise PublicationError("Multiwell predicate set drifted")
     if any(type(value) is not bool for value in predicates.values()):
         raise PublicationError("Multiwell predicates are not exact booleans")
+    expected_stdout = _nursery_multiwell_stdout_bytes(
+        result_bytes=by_relative["result.json"]["bytes"],
+        result_sha256=by_relative["result.json"]["sha256"],
+        terminal_token=str(token),
+    )
+    stdout_receipt = receipt.get("stdout")
+    if (
+        not isinstance(stdout_receipt, Mapping)
+        or stdout_receipt.get("bytes") != len(expected_stdout)
+        or stdout_receipt.get("sha256") != _sha256_bytes(expected_stdout)
+    ):
+        raise PublicationError(
+            "Multiwell execution stdout is not bound to the terminal result"
+        )
     _validate_nursery_multiwell_numeric_projection(
         worktree, result, predicates, token, result_path=result_path
     )
@@ -1912,6 +2018,11 @@ def _validate_nursery_multiwell_append_recall_v1(
         max_output_bytes=NURSERY_MULTIWELL_APPEND_RECALL_MAX_BYTES,
         protocol_seals={
             "engineering_authority": dict(dependencies[0]),
+            "executable_python_authority": executable_authority,
+            "execution_stdout": {
+                "bytes": len(expected_stdout),
+                "sha256": _sha256_bytes(expected_stdout),
+            },
             "preregistration": prereg_artifact,
             "protocol_id": NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID,
         },
