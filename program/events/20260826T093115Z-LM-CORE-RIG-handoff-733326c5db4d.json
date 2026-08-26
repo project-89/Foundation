@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T09:31:15.416422Z",
+  "branch": "codex/nursery-formal-five-g1-author-20260826",
+  "commit": "a24fb78efcbeec5a56c488380296fc777a62f5d5",
+  "content_sha256": "733326c5db4db34f93a76c361bae4c51f2b420ce0ed4a3cee3ab2e8ff7ecbe75",
+  "id": "20260826T093115Z-LM-CORE-RIG-handoff-733326c5db4d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Producer executes QUALIFY_NURSERY_MULTIWELL_FIVE_MODULE_SOURCE_EXACT_G1 exactly once under repaired preflight, outer 300-second and internal 240-second walls, verified clonefile copy-on-write cache; stop at sealed Candidate for fresh software Review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T092619Z-codex-retention-sensitivity-v12-author-f8eebe7b",
+    "status": "complete",
+    "summary": "Published generation-1 Nursery multiwell five-module formal source-qualification WorkSpec d718fe7fc01b3f28b0b5d1c290a7add31f4592cda8326632810b5e6206a23b52.",
+    "validation": [
+      "Hostile exact pre-build replay PASS through four no-commit donor transplants and exact five-file staging; G0-to-G1 payload diff PASS with only authorized lineage, unique command ID, and Review target-field repair; focused lm-work-object-check PASS at registered generation 1, next_action publish_candidate."
+    ]
+  },
+  "schema_version": 1
+}
