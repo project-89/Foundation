@@ -1499,16 +1499,20 @@ def validate_proposed_object(
             row for row in combined if row.get("object_type") != "decision"
         ]
         local_closure = validate_closure(without_decisions, work_id)
-    dependency_records: list[dict[str, Any]] = []
-    for dependency in local_closure["work_spec"].get("dependencies", []):
-        dependency_records.extend(
-            load_affected_objects(
-                root,
-                str(dependency["work_id"]),
-                verify_git=True,
-                require_active=False,
-            )
+    dependency_ids = [
+        str(dependency["work_id"])
+        for dependency in local_closure["work_spec"].get("dependencies", [])
+    ]
+    dependency_records = (
+        _load_affected_objects_for_roots(
+            root,
+            dependency_ids,
+            verify_git=True,
+            require_active=False,
         )
+        if dependency_ids
+        else []
+    )
     all_records_by_digest = {
         str(row["object_sha256"]): row
         for row in [*combined, *dependency_records]
@@ -1891,6 +1895,59 @@ def load_messages(
     return records
 
 
+def _load_affected_objects_for_roots(
+    root: Path,
+    work_ids: Sequence[str],
+    *,
+    verify_git: bool = True,
+    require_active: bool = True,
+) -> list[dict[str, Any]]:
+    """Load the union of dependency closures with one Git introduction census.
+
+    Local shards are parsed and structurally validated first.  A shared
+    ``visited`` set prevents common transitive dependencies from being loaded
+    once per root.  Only after the complete union is known do we authenticate
+    every immutable object in one fail-closed batched Git validation.
+    """
+
+    if require_active:
+        require_activation(root)
+    pending = list(reversed(work_ids))
+    visited: set[str] = set()
+    record_digests: set[str] = set()
+    records: list[dict[str, Any]] = []
+    while pending:
+        current = pending.pop()
+        if current in visited:
+            continue
+        visited.add(current)
+        local = load_objects(
+            root,
+            work_id=current,
+            verify_git=False,
+            require_active=False,
+            authority_only=True,
+        )
+        closure = validate_closure(local, current)
+        for record in local:
+            digest = str(record["object_sha256"])
+            if digest in record_digests:
+                raise ForensicRequired(
+                    f"duplicate object digest across dependency shards: {digest}"
+                )
+            record_digests.add(digest)
+            records.append(record)
+        for dependency in closure["work_spec"].get("dependencies", []):
+            dependency_id = dependency.get("work_id")
+            if not isinstance(dependency_id, str):
+                raise ForensicRequired("WorkSpec dependency has no work_id")
+            if dependency_id not in visited:
+                pending.append(dependency_id)
+    if verify_git:
+        validate_introductions_batch(root, records)
+    return records
+
+
 def load_affected_objects(
     root: Path,
     work_id: str,
@@ -1905,30 +1962,12 @@ def load_affected_objects(
     has passed its own structural validation.
     """
 
-    pending = [work_id]
-    visited: set[str] = set()
-    records: list[dict[str, Any]] = []
-    while pending:
-        current = pending.pop()
-        if current in visited:
-            continue
-        visited.add(current)
-        local = load_objects(
-            root,
-            work_id=current,
-            verify_git=verify_git,
-            require_active=require_active if not records else False,
-            authority_only=True,
-        )
-        closure = validate_closure(local, current)
-        records.extend(local)
-        for dependency in closure["work_spec"].get("dependencies", []):
-            dependency_id = dependency.get("work_id")
-            if not isinstance(dependency_id, str):
-                raise ForensicRequired("WorkSpec dependency has no work_id")
-            if dependency_id not in visited:
-                pending.append(dependency_id)
-    return records
+    return _load_affected_objects_for_roots(
+        root,
+        [work_id],
+        verify_git=verify_git,
+        require_active=require_active,
+    )
 
 
 def _record_actor(record: Mapping[str, Any]) -> str | None:
@@ -3447,6 +3486,7 @@ def display_id_conflicts(
         work_dirs = sorted(store.iterdir())
     except OSError as exc:
         raise ForensicRequired(f"cannot enumerate v2 object root: {exc}") from exc
+    work_specs: list[dict[str, Any]] = []
     for work_dir in work_dirs:
         try:
             work_info = work_dir.lstat()
@@ -3496,8 +3536,6 @@ def display_id_conflicts(
                         root, PurePosixPath(path.relative_to(root).as_posix())
                     ),
                 )
-                if verify_git:
-                    validate_introductions(root, value)
             except WorkObjectError as exc:
                 raise ForensicRequired(
                     f"invalid WorkSpec shard {path.relative_to(root)}: {exc}"
@@ -3508,8 +3546,11 @@ def display_id_conflicts(
                 or root / object_relative_path(value) != path
             ):
                 raise ForensicRequired(f"WorkSpec transplant at {path.relative_to(root)}")
+            work_specs.append(value)
             if work_dir.name != work_id and value.get("display_id") == display_id:
                 conflicts.add(str(value["work_id"]))
+    if verify_git:
+        validate_introductions_batch(root, work_specs)
     return sorted(conflicts)
 
 
