@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T17:20:15.331046Z",
+  "branch": "codex/review-v2-publisher-repair-g1-fatal-20260826",
+  "commit": "e1fc6a41f79c1819c1e4327bdf394259aa519157",
+  "content_sha256": "5ba0dc70e87ac2a14d0a9ec364e9126631b41f9e5607f6f06ec6db230457cd3c",
+  "id": "20260826T172015Z-LM-CORE-RIG-handoff-5ba0dc70e87a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A separate generation successor may change only the stale precondition block to authenticate current source blobs exactly against donor postimage hashes and modes (or equivalent exact identity), preserving G1 isolated suite routing and every other boundary."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T171619Z-fresh-lm-core-software-referee-9e53c21b",
+    "status": "complete",
+    "summary": "Published terminal generation-1 FATAL software Review c8db73d8e3cb47f6155accc02216d56f51ad1de3c59c1173e1940646ffbc4975. Static audit binds exact one-receipt-path Candidate eadd5fa5..., sealed runtime receipt c4c6fc4d..., complete file SHA 4fe57e8d..., exit 1 after 105.682911 seconds, clean cleanup, and bare AssertionError at exact concatenated line 36. That stale AUTH..HEAD no-change assertion rejects legitimate G0 donor postimages already exact on current source. Failure precedes restore and all 80 tests; donor bytes remain unqualified. No tests, checker, Decision, recovery, science, or main mutation.",
+    "validation": [
+      "Static sealed-object, Git identity, receipt digest/file SHA-256/byte-count, exact command-line, and stderr audit only; no test or checker executed."
+    ]
+  },
+  "schema_version": 1
+}
