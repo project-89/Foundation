@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "BUILDER_CUSTODY_MASQUERADES_AS_EXECUTOR",
+      "description": "Require the exact 87-byte fail-closed INVALID_ASSAY refusal under builder custody and a later distinct packet executor before scientific seed conversion.",
+      "evidence_sha256": "fb51b23fae75c150260935a24e3876bd162a5ee20c84c673dc0cbc64b83b18f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREMATURE_SCIENTIFIC_SIDE_EFFECT",
+      "description": "Require custody validation before numeric scientific seeds, RNG, dynamics, governed output, or governed lease access and require their absence from readiness lineage.",
+      "evidence_sha256": "fb51b23fae75c150260935a24e3876bd162a5ee20c84c673dc0cbc64b83b18f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_OR_RUNTIME_RECEIPT_SUBSTITUTION",
+      "description": "Require exact clean authority, sole focused-receipt Candidate change, matching immutable runtime streams, and clean custody closure.",
+      "evidence_sha256": "fb51b23fae75c150260935a24e3876bd162a5ee20c84c673dc0cbc64b83b18f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTIVATED_SOURCE_OR_DECISION_DRIFT",
+      "description": "Require the exact sixteen donor postimages, combined source activation Decision, settled V2 result Decision, and publisher source and activation Decisions.",
+      "evidence_sha256": "fb51b23fae75c150260935a24e3876bd162a5ee20c84c673dc0cbc64b83b18f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CROSS_WORKTREE_VALIDATOR_SUBSTITUTION",
+      "description": "Require authority-authenticated executable Python, isolated authority-first imports, exact module origins, shared dependency identity, and authenticated NumPy.",
+      "evidence_sha256": "fb51b23fae75c150260935a24e3876bd162a5ee20c84c673dc0cbc64b83b18f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REPLAY_OR_FALSE_SCIENTIFIC_CREDIT",
+      "description": "Require one-shot scientific custody, execution-ready governance, immutable separate-executor RunReceipt, direct protocol validation, result Review, and terminal Decision.",
+      "evidence_sha256": "fb51b23fae75c150260935a24e3876bd162a5ee20c84c673dc0cbc64b83b18f0",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T215256Z-codex-retention-builder-v1-4-8a25448c"
+  },
+  "object_sha256": "f22a2c04feb51927ef5c98d809efb06afee4e62e019b0d5a77ffd95a6c330ecf",
+  "object_type": "review",
+  "prepublication_commit": "2bd3fa3db2d46702001f96e2fa7516ef12afd57b",
+  "prepublication_tree": "1bc3ce0435d72e037b29217f4e455ea59c79c793",
+  "punches": [],
+  "report": {
+    "bytes": 7080,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6873a115814c6658c318b59dcc341031/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "fb51b23fae75c150260935a24e3876bd162a5ee20c84c673dc0cbc64b83b18f0"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-nursery-cue-association-software-referee",
+    "context_sha256": "fb51b23fae75c150260935a24e3876bd162a5ee20c84c673dc0cbc64b83b18f0",
+    "role": "software_reviewer",
+    "session_id": "20260826T221126Z-fresh-nursery-cue-association-software-referee-fb51b23f"
+  },
+  "schema_version": 2,
+  "target_sha256": "324b32a3a59860eb9e52abb6620ec56ee8f4e8a89948d76d4c0563249b997a67",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6873a115814c6658c318b59dcc341031",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8c04b2b14a502f83655eab58966d942bf37aac208792d34498c91ef7cdc1f69f"
+}
