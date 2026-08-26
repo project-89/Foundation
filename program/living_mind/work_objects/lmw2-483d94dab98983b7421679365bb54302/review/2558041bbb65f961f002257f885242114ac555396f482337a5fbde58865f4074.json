@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DONOR_OR_CANONICAL_PREIMAGE_SUBSTITUTION",
+      "description": "Reconstruct donor ancestry, all seven preimage/postimage identities, candidate path status, and compact source inventory digest.",
+      "evidence_sha256": "d088e2bb2e5555f9b4a37450e2b5d9be18b15dcf8ee5725994f118db042fb758",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute WorkSpec and Candidate identities and bind the clean-main seal, exact eight-path inventory, receipt, argv, environment, output hashes, exit, and producer custody.",
+      "evidence_sha256": "d088e2bb2e5555f9b4a37450e2b5d9be18b15dcf8ee5725994f118db042fb758",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEPENDENCY_DECISION_LAUNDERING",
+      "description": "Rehash the exact source-qualification WorkSpec, Candidate, PASS Review, and COMPLETE Decision and verify the sole dependency edge and causal inputs.",
+      "evidence_sha256": "d088e2bb2e5555f9b4a37450e2b5d9be18b15dcf8ee5725994f118db042fb758",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TEST_SCAR_LAUNDERING",
+      "description": "Preserve the 29-of-31 duplicate-WorkSpec runtime scar, 600-second broad-suite timeout, and 15-second reviewer object-check timeout without rerun or conversion to green evidence.",
+      "evidence_sha256": "d088e2bb2e5555f9b4a37450e2b5d9be18b15dcf8ee5725994f118db042fb758",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTIVATION_SCOPE_ESCAPE",
+      "description": "Verify that the Candidate installs only seven previously qualified postimages plus its immutable receipt and changes no packet, policy, generated view, science, result, or seed artifact.",
+      "evidence_sha256": "d088e2bb2e5555f9b4a37450e2b5d9be18b15dcf8ee5725994f118db042fb758",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CREDIT_OR_READINESS_PARITY_OVERCLAIM",
+      "description": "Constrain PASS to exact activation source integration while carrying the excluded scientific readiness-role parity seam and denying policy, packet, science, formal, capability, and rung credit.",
+      "evidence_sha256": "d088e2bb2e5555f9b4a37450e2b5d9be18b15dcf8ee5725994f118db042fb758",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_REGISTRATION_PACKET_PREFLIGHT_ACTIVATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T072904Z-codex-retention-builder-v1-4-26859938"
+  },
+  "object_sha256": "2558041bbb65f961f002257f885242114ac555396f482337a5fbde58865f4074",
+  "object_type": "review",
+  "prepublication_commit": "4448432d5f4b4a95fa8df96b3d9da4e212c03307",
+  "prepublication_tree": "02103245da8e5f6ccf1f6513e867f1b68bf1134f",
+  "punches": [],
+  "report": {
+    "bytes": 6903,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-483d94dab98983b7421679365bb54302/ACTIVATE_REGISTRATION_PACKET_PREFLIGHT_EXACT_SEVEN_V1_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "d088e2bb2e5555f9b4a37450e2b5d9be18b15dcf8ee5725994f118db042fb758"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "d088e2bb2e5555f9b4a37450e2b5d9be18b15dcf8ee5725994f118db042fb758",
+    "role": "software_reviewer",
+    "session_id": "20260826T073458Z-fresh-lm-core-software-referee-b92018d5"
+  },
+  "schema_version": 2,
+  "target_sha256": "6eedeedd52f8e0e7add142a6603c53ff75d706c0a9e0c76d39456c5cf3e51ba3",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-483d94dab98983b7421679365bb54302",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "054b55e1dcda6cc93c3a5a90354bed8352aeae189eaf2c8262ea3ce7cff0004c"
+}
