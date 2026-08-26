@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T18:07:23.694011Z",
+  "branch": "codex/v2-publisher-repair-g3-20260826",
+  "commit": "7940494bfd30d11539eaae851b385f33bb4b2951",
+  "content_sha256": "86e8823f4893f9cfb4b545df010ef6b13460d94e01f4ef33524e78a6b754fc58",
+  "id": "20260826T180723Z-LM-CORE-RIG-handoff-86e8823f4893",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl run --work lmw2-d9bce706b000f2281ea274239b13cb28 --command QUALIFY_NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_G3 --allow-new-attempt"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T180232Z-codex-retention-sensitivity-v12-author-9db443ca",
+    "status": "complete",
+    "summary": "Published the authorized generation-3 WorkSpec with exact pre/post ignored-cache census equality.",
+    "validation": [
+      "Successor semantic delta limited to 10 authorized paths; proposed-object dry-run admissible; focused WorkSpec check PASS at generation 3 registered."
+    ]
+  },
+  "schema_version": 1
+}
