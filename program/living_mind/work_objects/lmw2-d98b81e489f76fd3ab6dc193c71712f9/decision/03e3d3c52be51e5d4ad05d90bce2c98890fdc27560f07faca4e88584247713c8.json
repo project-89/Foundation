@@ -1,0 +1,101 @@
+{
+  "causal_inputs": [
+    "5738e0f1074ca4dc39bf1609e7b2b4f4690bf21913c579af0827b21dfc08f3eb",
+    "78bbb31e3274d1596b21a424c9d85f3d35e928842bc9f15e461f3bfaa6754f8c",
+    "e773dc5f405cfab7262c9d34f6ace57022ed1cc47ccb1be012aca827107619f5"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-plm-basin-cue-withdrawal-source-qualification-only-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0032.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d98b81e489f76fd3ab6dc193c71712f9",
+          "experiments/lm_core/research_manifests/lmw2-d98b81e489f76fd3ab6dc193c71712f9.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/candidate/a70a22d3424a0abd77e9b137e149ed9d3592a30e86d7da266cb321f5cd079c3e.json",
+          "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/decision/1bd3d76386cbb1426f952f8e4bcf15e29ff9fcedc465a417862722c68ba28035.json",
+          "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/review/57e6001a71e6e04d008fd01e6ccfbae983ede346e2c6c50767edf434dd3037f7.json",
+          "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/work_spec/d718fe7fc01b3f28b0b5d1c290a7add31f4592cda8326632810b5e6206a23b52.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/CueWithdrawalRecall.lean",
+          "Foundation/Rung0_Substrate/StrongPLMBasin.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d98b81e489f76fd3ab6dc193c71712f9"
+        ]
+      },
+      "statement": "Credit-false Rung-0 formal source qualification only for the exact frozen StrongPLMBasin and CueWithdrawalRecall Lean blobs and compact focused operational receipt. This grants no basin construction or entry, uniform curvature derivation, gauge quotient, cue-pulse provenance, empirical recall, capacity, growth, science, capability, Foundation umbrella import, or generated-registry integration."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-plm-basin-cue-withdrawal-decision-maker",
+    "context_sha256": "aa7731802b09b84d32d85da120782ce358767943d5167a1721eb0764d1850c63",
+    "role": "decision_maker",
+    "session_id": "20260826T104500Z-fresh-plm-basin-cue-withdrawal-decision-maker-e773dc5f"
+  },
+  "display_id": "LMFORMAL_NURSERY_PLM_BASIN_CUE_WITHDRAWAL_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-plm-basin-cue-withdrawal-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T101849Z-codex-retention-sensitivity-v12-author-1557ce9a",
+      "20260826T102600Z-codex-retention-builder-v1-4-8f85464a",
+      "20260826T103230Z-fresh-plm-basin-cue-withdrawal-software-referee-5738e0f1"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "ea48772a387ebddb7403dfe1ac07c4c2282c6638",
+  "integration_tree": "6f278569aa0cb265fe45a24363c76d01e0940b42",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0032.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d98b81e489f76fd3ab6dc193c71712f9",
+      "experiments/lm_core/research_manifests/lmw2-d98b81e489f76fd3ab6dc193c71712f9.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/candidate/a70a22d3424a0abd77e9b137e149ed9d3592a30e86d7da266cb321f5cd079c3e.json",
+      "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/decision/1bd3d76386cbb1426f952f8e4bcf15e29ff9fcedc465a417862722c68ba28035.json",
+      "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/review/57e6001a71e6e04d008fd01e6ccfbae983ede346e2c6c50767edf434dd3037f7.json",
+      "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/work_spec/d718fe7fc01b3f28b0b5d1c290a7add31f4592cda8326632810b5e6206a23b52.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/CueWithdrawalRecall.lean",
+      "Foundation/Rung0_Substrate/StrongPLMBasin.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d98b81e489f76fd3ab6dc193c71712f9"
+    ]
+  },
+  "object_sha256": "03e3d3c52be51e5d4ad05d90bce2c98890fdc27560f07faca4e88584247713c8",
+  "object_type": "decision",
+  "prepublication_commit": "c803c0c0e7c2e88a7d513ff371e732b7d958f87b",
+  "prepublication_tree": "787c9f0da6fc80d06306374b2982d3fe5e67d00d",
+  "report": {
+    "bytes": 2807,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d98b81e489f76fd3ab6dc193c71712f9/NURSERY_PLM_BASIN_CUE_WITHDRAWAL_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "aa7731802b09b84d32d85da120782ce358767943d5167a1721eb0764d1850c63"
+  },
+  "review_sha256s": [
+    "e773dc5f405cfab7262c9d34f6ace57022ed1cc47ccb1be012aca827107619f5"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d98b81e489f76fd3ab6dc193c71712f9",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "78bbb31e3274d1596b21a424c9d85f3d35e928842bc9f15e461f3bfaa6754f8c"
+}
