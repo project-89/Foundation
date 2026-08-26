@@ -82,6 +82,15 @@ timeouts are mandatory. Run worktrees are preserved because they may contain
 experimental data. Full CI remains reserved for release, authority, recovery, or
 explicit forensic gates; focused experiment checks remain the default.
 
+New WorkSpec publication rejects any declared write path that the current
+`LM-CORE-RIG` packet and its execution role cannot lease. Immediately before a
+registered run, `researchctl` also requires Foundation's read-only launch
+preflight, bound to the exact active WorkSpec digest, command, actor, commit, and
+tree. The packet/role predicate runs first, so a stranded formal scope is refused
+before context construction, isolated-worktree creation, or Lean-cache cloning.
+Engineering retries still require explicit `--allow-new-attempt`; the same flag
+remains categorically invalid for scientific WorkSpecs.
+
 Formalization runs use a separate resource class. Before opening producer
 custody, the broker verifies canonical `.lake` with `ci/lean_cache.py`, creates a
 copy-on-write clone in the isolated worktree, and verifies that clone again.

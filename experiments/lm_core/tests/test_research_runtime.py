@@ -35,6 +35,76 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertEqual(args.command, "run")
         self.assertEqual(args.command_id, "FOCUSED_PASS")
 
+    def test_registered_launch_preflight_binds_engineering_retry_capability(self) -> None:
+        work_id = "lmw2-" + "9" * 32
+        spec_sha = "a" * 64
+        capability = {
+            "actor": "builder",
+            "allow_new_attempt": True,
+            "authority_commit": "b" * 40,
+            "authority_tree": "c" * 40,
+            "command_id": "FOCUSED_PASS",
+            "credit": False,
+            "dispatch_authorized": False,
+            "no_seal_candidate": False,
+            "readiness_candidate": False,
+            "schema_version": 1,
+            "work_id": work_id,
+            "work_spec_sha256": spec_sha,
+        }
+        raw = (
+            json.dumps(
+                capability,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=False,
+                allow_nan=False,
+            )
+            + "\n"
+        ).encode("utf-8")
+        capability["preflight_sha256"] = hashlib.sha256(raw).hexdigest()
+        with mock.patch.object(
+            runtime, "foundation_json", return_value=capability
+        ) as foundation:
+            result = runtime.registered_launch_preflight(
+                self.root,
+                work_id=work_id,
+                work_spec_sha256=spec_sha,
+                command_id="FOCUSED_PASS",
+                actor="builder",
+                authority_commit="b" * 40,
+                authority_tree="c" * 40,
+                min_free_gb=1.5,
+                allow_new_attempt=True,
+                readiness_candidate=False,
+                no_seal_candidate=False,
+            )
+        self.assertEqual(result, capability)
+        invoked = foundation.call_args.args
+        self.assertEqual(invoked[0], self.root)
+        self.assertIn("--work-spec-sha", invoked)
+        self.assertIn("--allow-new-attempt", invoked)
+        self.assertNotIn("--no-seal-candidate", invoked)
+
+        forged = dict(capability)
+        forged["preflight_sha256"] = "0" * 64
+        with mock.patch.object(runtime, "foundation_json", return_value=forged), self.assertRaisesRegex(
+            runtime.ResearchRuntimeError, "mismatched capability"
+        ):
+            runtime.registered_launch_preflight(
+                self.root,
+                work_id=work_id,
+                work_spec_sha256=spec_sha,
+                command_id="FOCUSED_PASS",
+                actor="builder",
+                authority_commit="b" * 40,
+                authority_tree="c" * 40,
+                min_free_gb=1.5,
+                allow_new_attempt=True,
+                readiness_candidate=False,
+                no_seal_candidate=False,
+            )
+
     def test_scientific_result_publication_commands_have_exact_identity_only(self) -> None:
         work_id = "lmw2-" + "9" * 32
         for command in ("publish-result", "recover-result"):
