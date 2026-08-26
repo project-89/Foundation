@@ -1,0 +1,97 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2/runner.py",
+    "--mode",
+    "governed",
+    "--out-dir",
+    "experiments/lm_core/results/nursery_multiwell_append_recall_v2/governed-v2",
+    "--lease-claim",
+    "experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v2/governed-v2.json"
+  ],
+  "authority_commit": "1f599075590ed0da9a4c5055457bd08b79ab35c4",
+  "authority_tree": "e8c2b8db59c3d852e53acda778238627749b15dd",
+  "branch": "codex/run-d373ae79-20260826t150614z-af8d4712",
+  "candidate_seal": {
+    "status": "not_attempted"
+  },
+  "cleanup": {
+    "activity_stopped": true,
+    "errors": [],
+    "handoff": true,
+    "handoff_event": "program/events/20260826T151028Z-LM-CORE-RIG-handoff-239d33334dba.json",
+    "handoff_event_committed": true
+  },
+  "command_id": "RUN_NURSERY_MULTIWELL_APPEND_RECALL_V2_SCIENTIFIC",
+  "command_outcome": "passed",
+  "credit": false,
+  "cwd": ".",
+  "duration_seconds": 254.058282,
+  "execution_mode": "scientific_execution",
+  "executor": {
+    "actor_id": "foundation-ci",
+    "context_sha256": "2c192e51b814a902c34a90c3b214beaee42104db4f98850fca5d8c54a3da85d8",
+    "execution_id": "20260826T150614Z-d373ae79-run-nursery-multiwell-ap-af8d4712",
+    "role": "executor",
+    "session_id": "20260826T150616Z-foundation-ci-ace1629e"
+  },
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "finished_at": "2026-08-26T15:10:28.766371Z",
+  "git_status": [
+    "?? experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v2/",
+    "?? experiments/lm_core/results/nursery_multiwell_append_recall_v2/"
+  ],
+  "lean_cache": {
+    "status": "not_required"
+  },
+  "lifecycle_errors": [],
+  "model": "researchctl-executor-v1",
+  "outcome": "passed",
+  "provider": "openai",
+  "receipt_kind": "operational_execution_v2",
+  "receipt_sha256": "5f8a91d22d9ed0ab55154630fa0505d449bd1aaf3ea6cc2edefa2e4195252362",
+  "resources": {
+    "cpu_seconds": 251.760547,
+    "peak_rss_bytes": 548585472,
+    "wall_seconds": 254.058295
+  },
+  "run_id": "20260826T150614Z-d373ae79-run-nursery-multiwell-ap-af8d4712",
+  "schema_version": 2,
+  "session_id": "20260826T150616Z-foundation-ci-ace1629e",
+  "signal": null,
+  "source_commit_after": "35e452618f0ded1962c13819a8270be0796609ac",
+  "source_tree_after": "9409e82565801af578bdbbc8921049442b3c48c3",
+  "started_at": "2026-08-26T15:06:14.766491Z",
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-0f845171e9ed11b4153ac7a9d373ae79/20260826T150614Z-d373ae79-run-nursery-multiwell-ap-af8d4712/stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_truncated": false,
+  "stdout": {
+    "bytes": 166,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-0f845171e9ed11b4153ac7a9d373ae79/20260826T150614Z-d373ae79-run-nursery-multiwell-ap-af8d4712/stdout.txt",
+    "sha256": "dfc256b4fd5b449374a89bc82b3f4be7bc91276e91eadbe7768de4d44cd62bb3"
+  },
+  "stdout_truncated": false,
+  "timeout_seconds": 600.0,
+  "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+  "work_spec_sha256": "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c",
+  "worktree": "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260826T150614Z-d373ae79-run-nursery-multiwell-ap-af8d4712/worktree"
+}
