@@ -2,12 +2,14 @@ from __future__ import annotations
 
 from copy import deepcopy
 import hashlib
+import importlib
 import json
 import os
 from pathlib import Path
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -721,6 +723,116 @@ class ScientificResultPublisherTests(unittest.TestCase):
                     numeric.assert_not_called()
                 finally:
                     path.write_bytes(pristine)
+
+        package_name = "experiments.lm_core.nursery_multiwell_append_recall_v1"
+        invoking_modules = {
+            "experiments.lm_core": importlib.import_module("experiments.lm_core"),
+            package_name: importlib.import_module(package_name),
+            f"{package_name}.model": importlib.import_module(f"{package_name}.model"),
+            f"{package_name}.runner": importlib.import_module(f"{package_name}.runner"),
+        }
+        marker_relatives = (
+            "experiments/lm_core/__init__.py",
+            f"{package_name.replace('.', '/')}/__init__.py",
+            f"{package_name.replace('.', '/')}/model.py",
+            f"{package_name.replace('.', '/')}/runner.py",
+        )
+        marker = b'\nAUTHORITY_IMPORT_SENTINEL = "authority-worktree"\n'
+        for relative in marker_relatives:
+            path = self.repo / relative
+            path.write_bytes(path.read_bytes() + marker)
+            self.assertNotEqual(
+                path.read_bytes(),
+                (PROJECT_ROOT / relative).read_bytes(),
+            )
+        subprocess.run(
+            ["git", "add", "--", *marker_relatives], cwd=self.repo, check=True
+        )
+        subprocess.run(
+            ["git", "commit", "-m", "add authority import sentinels"],
+            cwd=self.repo,
+            check=True,
+            capture_output=True,
+        )
+        isolation_authority = self.git("rev-parse", "HEAD")
+        authenticated = publisher._authenticate_nursery_multiwell_executable_python(
+            self.repo, isolation_authority
+        )
+        self.assertEqual(
+            set(authenticated),
+            set(publisher.NURSERY_MULTIWELL_EXECUTABLE_PYTHON_PATHS),
+        )
+
+        previous_path = list(sys.path)
+        previous_modules = {
+            name: module
+            for name, module in sys.modules.items()
+            if name == "experiments" or name.startswith("experiments.")
+        }
+
+        def assert_import_state_restored() -> None:
+            self.assertEqual(sys.path, previous_path)
+            observed = {
+                name: module
+                for name, module in sys.modules.items()
+                if name == "experiments" or name.startswith("experiments.")
+            }
+            self.assertEqual(set(observed), set(previous_modules))
+            for name, module in previous_modules.items():
+                self.assertIs(observed[name], module)
+
+        with publisher._isolated_nursery_multiwell_validator(self.repo) as validator:
+            self.assertEqual(sys.path[0], str(self.repo.resolve()))
+            namespace_paths = [
+                Path(row).resolve()
+                for row in sys.modules["experiments"].__path__
+            ]
+            self.assertEqual(namespace_paths, [(self.repo / "experiments").resolve()])
+            isolated = {
+                "experiments.lm_core": sys.modules["experiments.lm_core"],
+                package_name: sys.modules[package_name],
+                f"{package_name}.model": validator.model,
+                f"{package_name}.runner": validator.runner,
+            }
+            for name, module in isolated.items():
+                relative = {
+                    "experiments.lm_core": "experiments/lm_core/__init__.py",
+                    package_name: f"{package_name.replace('.', '/')}/__init__.py",
+                    f"{package_name}.model": f"{package_name.replace('.', '/')}/model.py",
+                    f"{package_name}.runner": f"{package_name.replace('.', '/')}/runner.py",
+                }[name]
+                origin = Path(module.__file__).resolve()
+                self.assertEqual(origin, (self.repo / relative).resolve())
+                self.assertEqual(origin.read_bytes(), (self.repo / relative).read_bytes())
+                self.assertEqual(
+                    publisher._sha256_file(origin), authenticated[relative]["sha256"]
+                )
+                self.assertEqual(
+                    module.AUTHORITY_IMPORT_SENTINEL, "authority-worktree"
+                )
+                self.assertIsNot(module, invoking_modules[name])
+            self.assertEqual(
+                Path(validator.__file__).resolve(),
+                (
+                    self.repo
+                    / "experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py"
+                ).resolve(),
+            )
+        assert_import_state_restored()
+
+        with (
+            mock.patch.object(
+                publisher.importlib.util,
+                "spec_from_file_location",
+                side_effect=RuntimeError("forced isolated load failure"),
+            ),
+            self.assertRaisesRegex(
+                publisher.PublicationError, "forced isolated load failure"
+            ),
+        ):
+            with publisher._isolated_nursery_multiwell_validator(self.repo):
+                self.fail("failed validator load unexpectedly yielded")
+        assert_import_state_restored()
 
     def test_bulk_corpus_is_refused_before_git_publication(self) -> None:
         protocol = self.synthetic_adapter(

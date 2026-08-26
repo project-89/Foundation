@@ -9,6 +9,7 @@ interprets a scientific terminal status and every record it emits remains
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 import datetime as dt
 import fcntl
@@ -23,7 +24,8 @@ import shutil
 import stat
 import subprocess
 import sys
-from typing import Any, Callable, Iterable, Mapping, Sequence
+import types
+from typing import Any, Callable, Iterable, Iterator, Mapping, Sequence
 
 from experiments.lm_core.command_center import research_executor, work_objects
 
@@ -1650,6 +1652,146 @@ def _nursery_multiwell_stdout_bytes(
     ).encode("utf-8")
 
 
+@contextmanager
+def _isolated_nursery_multiwell_validator(worktree: Path) -> Iterator[Any]:
+    """Load the validator and its package only from one authority worktree."""
+
+    worktree = worktree.resolve(strict=True)
+    validator_relative = (
+        "experiments/lm_core/nursery_multiwell_append_recall_v1/"
+        "validate_results.py"
+    )
+    validator_path = _repo_path(
+        worktree,
+        validator_relative,
+        "Multiwell numeric validator",
+    )
+    worktree_text = str(worktree)
+    worktree_resolved = worktree
+    previous_path = list(sys.path)
+    previous_experiments = {
+        name: module
+        for name, module in sys.modules.items()
+        if name == "experiments" or name.startswith("experiments.")
+    }
+    validator_name = (
+        "foundation_result_publisher_nursery_multiwell_append_recall_validator_"
+        f"{_sha256_bytes(str(validator_path).encode())[:12]}"
+    )
+    missing = object()
+    previous_validator = sys.modules.pop(validator_name, missing)
+
+    isolated_tail: list[str] = []
+    publisher_relative = Path(
+        "experiments/lm_core/command_center/scientific_result_publisher.py"
+    )
+    for entry in previous_path:
+        try:
+            resolved = Path(entry or os.getcwd()).resolve()
+        except OSError:
+            resolved = None
+        if resolved == worktree_resolved:
+            continue
+        if resolved is not None and (resolved / publisher_relative).is_file():
+            # Never leave another Foundation checkout available as an import
+            # fallback while authority-owned scientific code is executing.
+            continue
+        isolated_tail.append(entry)
+
+    for name in previous_experiments:
+        sys.modules.pop(name, None)
+    sys.path[:] = [worktree_text, *isolated_tail]
+    namespace = types.ModuleType("experiments")
+    namespace.__package__ = "experiments"
+    namespace.__path__ = [str(worktree / "experiments")]
+    sys.modules["experiments"] = namespace
+    importlib.invalidate_caches()
+
+    try:
+        try:
+            spec = importlib.util.spec_from_file_location(
+                validator_name, validator_path
+            )
+            if spec is None or spec.loader is None:
+                raise PublicationError(
+                    f"cannot load governed protocol module {validator_path}"
+                )
+            validator = importlib.util.module_from_spec(spec)
+            sys.modules[validator_name] = validator
+            spec.loader.exec_module(validator)
+            if not sys.path or sys.path[0] != worktree_text:
+                raise PublicationError(
+                    "Multiwell authority worktree lost import-path precedence"
+                )
+
+            package_name = (
+                "experiments.lm_core.nursery_multiwell_append_recall_v1"
+            )
+            loaded = {
+                "lm_core package": (
+                    sys.modules.get("experiments.lm_core"),
+                    "experiments/lm_core/__init__.py",
+                ),
+                "multiwell package": (
+                    sys.modules.get(package_name),
+                    f"{package_name.replace('.', '/')}/__init__.py",
+                ),
+                "multiwell model": (
+                    getattr(validator, "model", None),
+                    f"{package_name.replace('.', '/')}/model.py",
+                ),
+                "multiwell runner": (
+                    getattr(validator, "runner", None),
+                    f"{package_name.replace('.', '/')}/runner.py",
+                ),
+                "multiwell validator": (validator, validator_relative),
+            }
+            namespace_paths = [
+                Path(row).resolve()
+                for row in getattr(sys.modules.get("experiments"), "__path__", ())
+            ]
+            if namespace_paths != [(worktree / "experiments").resolve()]:
+                raise PublicationError(
+                    "Multiwell authority import namespace admitted a fallback checkout"
+                )
+            for label, (module, relative) in loaded.items():
+                origin = getattr(module, "__file__", None)
+                expected = (worktree / relative).resolve()
+                if not isinstance(origin, str) or Path(origin).resolve() != expected:
+                    raise PublicationError(
+                        f"{label} did not load from the authority worktree"
+                    )
+            model_name = f"{package_name}.model"
+            runner_name = f"{package_name}.runner"
+            if (
+                getattr(validator, "model", None) is not sys.modules.get(model_name)
+                or getattr(validator, "runner", None)
+                is not sys.modules.get(runner_name)
+            ):
+                raise PublicationError(
+                    "Multiwell validator dependency identity crossed worktrees"
+                )
+        except PublicationError:
+            raise
+        except Exception as exc:
+            detail = str(exc).strip() or type(exc).__name__
+            raise PublicationError(
+                f"cannot load isolated Multiwell validator: {detail}"
+            ) from exc
+        yield validator
+    finally:
+        for name in list(sys.modules):
+            if name == "experiments" or name.startswith("experiments."):
+                sys.modules.pop(name, None)
+        sys.modules.update(previous_experiments)
+        if previous_validator is missing:
+            sys.modules.pop(validator_name, None)
+        else:
+            sys.modules[validator_name] = previous_validator
+        sys.path[:] = previous_path
+        importlib.invalidate_caches()
+
+
 def _validate_nursery_multiwell_numeric_projection(
     worktree: Path,
     result: Mapping[str, Any],
@@ -1660,36 +1802,13 @@ def _validate_nursery_multiwell_numeric_projection(
 ) -> None:
     """Recompute every compact numeric gate before result publication."""
 
-    validator_path = _repo_path(
-        worktree,
-        "experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py",
-        "Multiwell numeric validator",
-    )
     try:
-        module_names = (
-            "experiments.lm_core",
-            "experiments.lm_core.nursery_multiwell_append_recall_v1",
-            "experiments.lm_core.nursery_multiwell_append_recall_v1.model",
-            "experiments.lm_core.nursery_multiwell_append_recall_v1.runner",
-        )
-        previous_modules = {
-            name: sys.modules.pop(name)
-            for name in module_names
-            if name in sys.modules
-        }
-        try:
-            validator = _load_module(
-                validator_path, "nursery_multiwell_append_recall_validator"
-            )
-        finally:
-            for name in module_names:
-                sys.modules.pop(name, None)
-            sys.modules.update(previous_modules)
-        if result_path is not None:
-            validated = validator.validate_result(result_path, governed=True)
-            if validated != result:
-                raise PublicationError("validated Multiwell result bytes differ")
-        numeric = validator.recompute_evidence(result.get("units"), governed=True)
+        with _isolated_nursery_multiwell_validator(worktree) as validator:
+            if result_path is not None:
+                validated = validator.validate_result(result_path, governed=True)
+                if validated != result:
+                    raise PublicationError("validated Multiwell result bytes differ")
+            numeric = validator.recompute_evidence(result.get("units"), governed=True)
     except Exception as exc:
         detail = str(exc).strip() or type(exc).__name__
         raise PublicationError(
