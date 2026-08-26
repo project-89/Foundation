@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "POST_OUTPUT_PREREGISTRATION_OR_SEED_SELECTION",
+      "description": "Require frozen donor identities, source activation before registration, one exact textual quartet, and refusal before scientific seed conversion.",
+      "evidence_sha256": "2c910cf612d03d8828fd2743b4a4dd1ef5d2ba88bdd59e6602e2acbcc6fe0078",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_FAILURE_LAUNDERED_AS_SCIENCE",
+      "description": "Require exact exit-2 custody refusal, empty stdout, receipt-only Candidate diff, and absent lease, output, and RunReceipt roots.",
+      "evidence_sha256": "2c910cf612d03d8828fd2743b4a4dd1ef5d2ba88bdd59e6602e2acbcc6fe0078",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CARRIER_OR_LEARNING_RULE_SUBSTITUTION",
+      "description": "Require direct V2 import, exact structural digest, carrier immutability, and the sole frozen running-mean association rule.",
+      "evidence_sha256": "2c910cf612d03d8828fd2743b4a4dd1ef5d2ba88bdd59e6602e2acbcc6fe0078",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PAIRING_CONTROL_OR_FRONTIER_SELECTION",
+      "description": "Require all 40 ordered pairs, prefix-free paired perturbations, explicit null controls, all-target/all-seed gates, and monotone frontier classification.",
+      "evidence_sha256": "2c910cf612d03d8828fd2743b4a4dd1ef5d2ba88bdd59e6602e2acbcc6fe0078",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEGRADED_CUE_RESCUE_OR_TERMINAL_REORDERING",
+      "description": "Require diagnostic-only degraded cues and the frozen failure-first terminal precedence through the retained P2-to-P5 frontier.",
+      "evidence_sha256": "2c910cf612d03d8828fd2743b4a4dd1ef5d2ba88bdd59e6602e2acbcc6fe0078",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEPENDENCY_OR_SOURCE_SUBSTITUTION",
+      "description": "Require four exact COMPLETE Decision bindings and byte identity of all sixteen activated source postimages at the readiness Candidate.",
+      "evidence_sha256": "2c910cf612d03d8828fd2743b4a4dd1ef5d2ba88bdd59e6602e2acbcc6fe0078",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CORPUS_OR_CLAIM_PROMOTION",
+      "description": "Require the exact four-file 5 MB cage, false execution credit, and finite Rung-0 claim ceiling.",
+      "evidence_sha256": "2c910cf612d03d8828fd2743b4a4dd1ef5d2ba88bdd59e6602e2acbcc6fe0078",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T215256Z-codex-retention-builder-v1-4-8a25448c"
+  },
+  "object_sha256": "7782201ed6671c727d2c579c8cddf820ff675419b20d3da5367254aa8048c369",
+  "object_type": "review",
+  "prepublication_commit": "001aa3b1f2577bd537ec23387bc0c9bbbdeae46f",
+  "prepublication_tree": "7f60d6fcafa3097dc737b7ba8edaab8cd11fb0d5",
+  "punches": [],
+  "report": {
+    "bytes": 8899,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6873a115814c6658c318b59dcc341031/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC_PREREG_REVIEW_2026-08-26.md",
+    "sha256": "2c910cf612d03d8828fd2743b4a4dd1ef5d2ba88bdd59e6602e2acbcc6fe0078"
+  },
+  "review_kind": "prereg",
+  "reviewer": {
+    "actor_id": "fresh-nursery-cue-association-prereg-referee",
+    "context_sha256": "2c910cf612d03d8828fd2743b4a4dd1ef5d2ba88bdd59e6602e2acbcc6fe0078",
+    "role": "prereg_reviewer",
+    "session_id": "20260826T220644Z-fresh-nursery-cue-association-prereg-referee-2c910cf6"
+  },
+  "schema_version": 2,
+  "target_sha256": "324b32a3a59860eb9e52abb6620ec56ee8f4e8a89948d76d4c0563249b997a67",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6873a115814c6658c318b59dcc341031",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8c04b2b14a502f83655eab58966d942bf37aac208792d34498c91ef7cdc1f69f"
+}
