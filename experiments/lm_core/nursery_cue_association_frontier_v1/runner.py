@@ -51,6 +51,10 @@ THEORY_RELATIVE = Path(
     "experiments/lm_core/nursery_cue_association_frontier_v1/"
     "NURSERY_ATTRACTOR_VS_CUE_ASSOCIATION_PLASTICITY_2026-08-26.md"
 )
+FAILED_RUN_SCAR_RELATIVE = Path(
+    "experiments/lm_core/nursery_cue_association_frontier_v1/"
+    "FAILED_RUN_CUSTODY_AND_LEASE_REPAIR_2026-08-26.md"
+)
 FORMAL_RELATIVE = Path("Foundation/Rung0_Substrate/CueWithdrawalRecall.lean")
 V2_MODEL_RELATIVE = Path("experiments/lm_core/nursery_multiwell_append_recall_v2/model.py")
 V2_RESULT_RELATIVE = Path(
@@ -65,6 +69,7 @@ SOURCE_PATHS = (
     HYPOTHESIS_RELATIVE.as_posix(),
     DESIGN_RELATIVE.as_posix(),
     THEORY_RELATIVE.as_posix(),
+    FAILED_RUN_SCAR_RELATIVE.as_posix(),
     "experiments/lm_core/nursery_cue_association_frontier_v1/__init__.py",
     "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
     "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
@@ -128,6 +133,53 @@ def write_closed_json(path: Path, value: Any) -> bytes:
     raw = model.stable_json_bytes(value)
     _write_closed(path, raw)
     return raw
+
+
+def write_governed_claim(
+    claim_path: Path,
+    activity: Mapping[str, Any],
+    *,
+    preregistration_sha256: str,
+) -> dict[str, Any]:
+    spec = activity.get("spec")
+    model.require(isinstance(spec, Mapping), "active scientific WorkSpec is malformed")
+    work_id = spec.get("work_id")
+    work_spec_sha256 = spec.get("object_sha256")
+    model.require(
+        isinstance(work_id, str)
+        and work_id.startswith("lmw2-")
+        and len(work_id) == 37
+        and all(character in "0123456789abcdef" for character in work_id[5:]),
+        "active scientific Work identity drift",
+    )
+    model.require(
+        isinstance(work_spec_sha256, str)
+        and len(work_spec_sha256) == 64
+        and all(character in "0123456789abcdef" for character in work_spec_sha256),
+        "active scientific WorkSpec identity drift",
+    )
+    model.require(
+        len(preregistration_sha256) == 64
+        and all(character in "0123456789abcdef" for character in preregistration_sha256),
+        "scientific preregistration digest drift",
+    )
+    model.require(
+        not claim_path.exists() and not claim_path.is_symlink(),
+        "lease claim already exists",
+    )
+    claim = {
+        "credit": False,
+        "experiment_id": model.EXPERIMENT_ID,
+        "output_directory": GOVERNED_OUTPUT.as_posix(),
+        "preregistration_sha256": preregistration_sha256,
+        "protocol_evidence_id": model.PROTOCOL_ID,
+        "schema": "nursery-cue-association-frontier-v1-execution-claim-v1",
+        "work_id": work_id,
+        "work_spec_sha256": work_spec_sha256,
+    }
+    write_closed_json(claim_path, claim)
+    _sealed_artifact(claim_path, GOVERNED_CLAIM.as_posix())
+    return claim
 
 
 def _sealed_artifact(path: Path, relative: str) -> dict[str, Any]:
@@ -811,11 +863,13 @@ def main() -> int:
     args = parser.parse_args()
     governed = args.mode == "governed"
     activity: Mapping[str, Any] | None = None
+    claim_path: Path | None = None
     if governed:
         model.require(args.out_dir == GOVERNED_OUTPUT, "governed output path drift")
         model.require(args.lease_claim == GOVERNED_CLAIM, "governed claim path drift")
+        out = ROOT / args.out_dir
+        claim_path = ROOT / GOVERNED_CLAIM
         activity = require_governed_executor_custody()
-        seed_values = model.scientific_seed_values(executor_custody=True)
         pulse_duration = model.CUE_DURATION
         release_duration = model.RELEASE_DURATION
         direct_duration = model.v2.DIRECT_DURATION
@@ -823,7 +877,7 @@ def main() -> int:
     else:
         model.require(args.out_dir.is_absolute(), "synthetic output must be absolute")
         model.require(args.lease_claim is None, "synthetic mode cannot issue a lease claim")
-        seed_values = (model.SYNTHETIC_SEED,)
+        out = args.out_dir
         pulse_duration = 0.02
         release_duration = 0.02
         direct_duration = 0.02
@@ -835,6 +889,17 @@ def main() -> int:
     model.require(prereg["protocol_evidence_id"] == model.PROTOCOL_ID, "protocol identity drift")
     model.require(prereg["execution"]["master_seed_text"] == list(model.SCIENTIFIC_SEED_TEXT), "seed text custody drift")
     model.require(prereg["execution"]["synthetic_seed"] == model.SYNTHETIC_SEED, "synthetic seed drift")
+    model.require(not out.exists(), "output directory already exists")
+    if governed:
+        model.require(activity is not None and claim_path is not None, "governed custody vanished")
+        write_governed_claim(
+            claim_path,
+            activity,
+            preregistration_sha256=sha256_file(ROOT / PREREG_RELATIVE),
+        )
+        seed_values = model.scientific_seed_values(executor_custody=True)
+    else:
+        seed_values = (model.SYNTHETIC_SEED,)
     started = time.monotonic()
     deadline = started + INTERNAL_TIMEOUT_SECONDS
 
@@ -856,7 +921,6 @@ def main() -> int:
             prereg=prereg,
         )
         model.require(model.all_finite(result), "result contains a nonfinite or unsupported value")
-        out = ROOT / args.out_dir if governed else args.out_dir
         write_corpus(out, result, elapsed=time.monotonic() - started)
         print(
             json.dumps(

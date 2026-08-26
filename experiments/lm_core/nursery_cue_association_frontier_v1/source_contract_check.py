@@ -27,6 +27,9 @@ HYPOTHESIS_DEFINITION_SHA256 = (
     "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073"
 )
 V2_RESULT_SHA256 = "5971d248384456ece96c46ed50ef571d00aba6effef8edc9ce5a12c2366c6e2e"
+FAILED_RUN_SCAR_SHA256 = (
+    "06130128774e3de4e8bb8a5c9f996cc232353f3442425690f33e056eda97a963"
+)
 PACKAGE_PATHS = {
     Path(relative).relative_to("experiments/lm_core/nursery_cue_association_frontier_v1")
     for relative in runner.SOURCE_PATHS
@@ -60,6 +63,11 @@ def check_static_source() -> dict[str, object]:
         runner.sha256_file(ROOT / runner.V2_RESULT_RELATIVE) == V2_RESULT_SHA256
         and predecessor["terminal_token"] == "MULTIWELL_OVERWRITE_CONTROL_FAILED",
         "sealed V2 result identity drift",
+    )
+    model.require(
+        runner.sha256_file(ROOT / runner.FAILED_RUN_SCAR_RELATIVE)
+        == FAILED_RUN_SCAR_SHA256,
+        "failed-run custody scar identity drift",
     )
     model.require(
         prereg["base_commit"] == "1e8ee407a65a5f406380d318403fee6750e390bf"
@@ -118,6 +126,21 @@ def check_static_source() -> dict[str, object]:
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
     ]
     custody_lines = [node.lineno for node in calls if node.func.id == "require_governed_executor_custody"]
+    prereg_load_lines = [node.lineno for node in calls if node.func.id == "load_json"]
+    claim_lines = [node.lineno for node in calls if node.func.id == "write_governed_claim"]
+    result_lines = [node.lineno for node in calls if node.func.id == "build_result"]
+    prereg_guard_lines = [
+        node.lineno
+        for node in ast.walk(main)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "require"
+        and any(
+            isinstance(descendant, ast.Name) and descendant.id == "prereg"
+            for argument in node.args
+            for descendant in ast.walk(argument)
+        )
+    ]
     seed_lines = [
         node.lineno
         for node in ast.walk(main)
@@ -126,8 +149,18 @@ def check_static_source() -> dict[str, object]:
         and node.func.attr == "scientific_seed_values"
     ]
     model.require(
-        len(custody_lines) == len(seed_lines) == 1 and custody_lines[0] < seed_lines[0],
-        "executor custody does not precede scientific seed conversion",
+        len(custody_lines)
+        == len(prereg_load_lines)
+        == len(claim_lines)
+        == len(seed_lines)
+        == len(result_lines)
+        == 1
+        and len(prereg_guard_lines) == 3
+        and custody_lines[0] < prereg_load_lines[0]
+        and prereg_load_lines[0] < min(prereg_guard_lines)
+        and max(prereg_guard_lines) < claim_lines[0]
+        and claim_lines[0] < seed_lines[0] < result_lines[0],
+        "custody/preregistration/claim/seed/dynamics source order drifted",
     )
     model.require(model.Carrier is model.v2.Carrier, "V2 carrier was copied or wrapped")
     model.validate_graph()

@@ -8,11 +8,151 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 import numpy as np
 
 from experiments.lm_core.nursery_cue_association_frontier_v1 import model, runner
 from experiments.lm_core.nursery_cue_association_frontier_v1 import validate_results
+
+
+class CueAssociationCustodyTests(unittest.TestCase):
+    def test_governed_claim_is_exact_sealed_and_exclusive(self) -> None:
+        activity = {
+            "spec": {
+                "object_sha256": "d" * 64,
+                "work_id": "lmw2-" + "c" * 32,
+            }
+        }
+        with tempfile.TemporaryDirectory(prefix="cue-association-claim-test-") as temporary:
+            claim_path = Path(temporary) / "lease" / "claim.json"
+            claim = runner.write_governed_claim(
+                claim_path,
+                activity,
+                preregistration_sha256="e" * 64,
+            )
+            expected = {
+                "credit": False,
+                "experiment_id": model.EXPERIMENT_ID,
+                "output_directory": runner.GOVERNED_OUTPUT.as_posix(),
+                "preregistration_sha256": "e" * 64,
+                "protocol_evidence_id": model.PROTOCOL_ID,
+                "schema": "nursery-cue-association-frontier-v1-execution-claim-v1",
+                "work_id": "lmw2-" + "c" * 32,
+                "work_spec_sha256": "d" * 64,
+            }
+            self.assertEqual(claim, expected)
+            self.assertEqual(json.loads(claim_path.read_bytes()), expected)
+            self.assertEqual(len(claim), 8)
+            info = claim_path.stat(follow_symlinks=False)
+            self.assertEqual(info.st_mode & 0o222, 0)
+            self.assertEqual(info.st_nlink, 1)
+            sealed = claim_path.read_bytes()
+            with self.assertRaisesRegex(model.AssociationError, "already exists"):
+                runner.write_governed_claim(
+                    claim_path,
+                    activity,
+                    preregistration_sha256="e" * 64,
+                )
+            self.assertEqual(claim_path.read_bytes(), sealed)
+
+    def test_readiness_refusal_and_synthetic_claim_are_side_effect_free(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="cue-association-refusal-test-") as temporary:
+            root = Path(temporary)
+            governed_argv = [
+                "runner.py",
+                "--mode",
+                "governed",
+                "--out-dir",
+                runner.GOVERNED_OUTPUT.as_posix(),
+                "--lease-claim",
+                runner.GOVERNED_CLAIM.as_posix(),
+            ]
+            with (
+                mock.patch.object(runner, "ROOT", root),
+                mock.patch.object(runner.sys, "argv", governed_argv),
+                mock.patch.object(
+                    runner,
+                    "require_governed_executor_custody",
+                    side_effect=model.AssociationError("readiness refusal"),
+                ),
+            ):
+                with self.assertRaisesRegex(model.AssociationError, "readiness refusal"):
+                    runner.main()
+            self.assertEqual(list(root.rglob("*")), [])
+
+            synthetic_out = root / "synthetic"
+            hostile_claim = root / "hostile-claim.json"
+            synthetic_argv = [
+                "runner.py",
+                "--mode",
+                "synthetic",
+                "--out-dir",
+                str(synthetic_out),
+                "--lease-claim",
+                str(hostile_claim),
+            ]
+            with mock.patch.object(runner.sys, "argv", synthetic_argv):
+                with self.assertRaisesRegex(model.AssociationError, "cannot issue"):
+                    runner.main()
+            self.assertFalse(synthetic_out.exists())
+            self.assertFalse(hostile_claim.exists())
+
+    def test_claim_exists_before_seed_conversion_and_dynamics(self) -> None:
+        prereg_raw = (runner.ROOT / runner.PREREG_RELATIVE).read_bytes()
+        activity = {
+            "spec": {
+                "object_sha256": "b" * 64,
+                "work_id": "lmw2-" + "a" * 32,
+            }
+        }
+        with tempfile.TemporaryDirectory(prefix="cue-association-order-test-") as temporary:
+            root = Path(temporary)
+            prereg_path = root / runner.PREREG_RELATIVE
+            prereg_path.parent.mkdir(parents=True)
+            prereg_path.write_bytes(prereg_raw)
+            claim_path = root / runner.GOVERNED_CLAIM
+            governed_argv = [
+                "runner.py",
+                "--mode",
+                "governed",
+                "--out-dir",
+                runner.GOVERNED_OUTPUT.as_posix(),
+                "--lease-claim",
+                runner.GOVERNED_CLAIM.as_posix(),
+            ]
+
+            def stop_at_seed(*, executor_custody: bool) -> tuple[int, ...]:
+                self.assertTrue(executor_custody)
+                self.assertTrue(claim_path.is_file())
+                claim = json.loads(claim_path.read_bytes())
+                self.assertEqual(claim["work_id"], activity["spec"]["work_id"])
+                self.assertEqual(
+                    claim["preregistration_sha256"],
+                    runner.sha256_file(prereg_path),
+                )
+                self.assertEqual(claim_path.stat().st_mode & 0o222, 0)
+                raise model.AssociationError("stop at seed gate")
+
+            with (
+                mock.patch.object(runner, "ROOT", root),
+                mock.patch.object(runner.sys, "argv", governed_argv),
+                mock.patch.object(
+                    runner,
+                    "require_governed_executor_custody",
+                    return_value=activity,
+                ),
+                mock.patch.object(
+                    runner.model,
+                    "scientific_seed_values",
+                    side_effect=stop_at_seed,
+                ),
+                mock.patch.object(runner, "build_result") as build_result,
+            ):
+                with self.assertRaisesRegex(model.AssociationError, "stop at seed gate"):
+                    runner.main()
+            build_result.assert_not_called()
+            self.assertFalse((root / runner.GOVERNED_OUTPUT).exists())
 
 
 class CueAssociationMechanicsTests(unittest.TestCase):
