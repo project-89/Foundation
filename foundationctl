@@ -15419,6 +15419,27 @@ def v2_activity_projection(
 def cmd_lm_work_object_publish(args: argparse.Namespace) -> int:
     require_living_mind_v2()
     record = read_v2_record_argument(args.record_file)
+    if record.get("object_type") == "work_spec":
+        gate = record.get("gate")
+        if gate not in {"engineering", "scientific"}:
+            raise ProgramError(f"v2 WorkSpec has unsupported launch gate {gate!r}")
+        role = "executor" if gate == "scientific" else "builder"
+        packet_context = focused_session_start_context("LM-CORE-RIG")
+        assigned = (
+            packet_context["packets"]["LM-CORE-RIG"]
+            .get("roles", {})
+            .get(role)
+        )
+        if not isinstance(assigned, str) or not assigned:
+            raise ProgramError(
+                f"v2 WorkSpec launch role {role!r} is unassigned in LM-CORE-RIG"
+            )
+        v2_launch_write_scope_admission(
+            record,
+            role=role,
+            packet_context=packet_context,
+            include_candidate_namespace=(gate == "engineering"),
+        )
     try:
         path = _WORK_OBJECTS_MODULE.publish_object(ROOT, record)
     except V2WorkObjectError as exc:
@@ -15666,10 +15687,160 @@ def recorded_command_attempts(work_id: str, command_id: str) -> list[str]:
     return found
 
 
+def v2_launch_command(spec: dict[str, Any], command_id: str | None) -> dict[str, Any]:
+    """Select one exact WorkSpec command without projecting unrelated work."""
+    commands = [
+        row
+        for row in spec.get("exact_commands", [])
+        if isinstance(row, dict)
+        and (command_id is None or row.get("command_id") == command_id)
+    ]
+    if len(commands) != 1:
+        raise ProgramError("launch preflight requires one exact command selection")
+    command = commands[0]
+    if not isinstance(command.get("command_id"), str) or not command["command_id"]:
+        raise ProgramError("launch preflight command identity is malformed")
+    return command
+
+
+def v2_launch_mode(
+    spec: dict[str, Any],
+    *,
+    no_seal_candidate: bool,
+    readiness_candidate: bool,
+    allow_new_attempt: bool,
+) -> tuple[str, str, str | None, bool]:
+    """Return role, required stage/next-role, and Candidate lease behavior."""
+    gate = spec.get("gate")
+    if gate == "scientific":
+        if allow_new_attempt:
+            raise ProgramError("scientific launch preflight forbids retry override")
+        if readiness_candidate:
+            if no_seal_candidate:
+                raise ProgramError(
+                    "scientific readiness preflight cannot use --no-seal-candidate"
+                )
+            return "builder", "registered", "producer", True
+        if not no_seal_candidate:
+            raise ProgramError(
+                "scientific launch preflight requires --no-seal-candidate"
+            )
+        return "executor", "execution_ready", None, False
+    if gate != "engineering":
+        raise ProgramError(f"launch preflight has unsupported gate {gate!r}")
+    if readiness_candidate:
+        raise ProgramError(
+            "--readiness-candidate is restricted to scientific WorkSpecs"
+        )
+    return "builder", "registered", "producer", not no_seal_candidate
+
+
+def v2_launch_write_scope_admission(
+    spec: dict[str, Any],
+    *,
+    role: str,
+    packet_context: dict[str, Any],
+    include_candidate_namespace: bool,
+) -> list[str]:
+    """Mirror the exact packet/role lease boundary before runtime preparation."""
+    raw_scopes = spec.get("scope", {}).get("write_paths", [])
+    if (
+        not isinstance(raw_scopes, list)
+        or not raw_scopes
+        or any(not isinstance(scope, str) or not scope for scope in raw_scopes)
+    ):
+        raise ProgramError("launch preflight requires a nonempty exact write scope")
+    checked_scopes = [checked_scope(scope) for scope in raw_scopes]
+    if include_candidate_namespace:
+        checked_scopes.append(
+            checked_scope(
+                f"program/living_mind/work_objects/{spec.get('work_id')}/candidate"
+            )
+        )
+    checked_scopes = sorted(set(checked_scopes))
+    packet = packet_context["packets"]["LM-CORE-RIG"]
+    packet_scopes = packet.get("write_scope", [])
+    role_scopes = packet_role_write_scopes(
+        packet, role, packet_context["policy"]
+    )
+    for scope in checked_scopes:
+        if not packet_scope_allows(scope, packet_scopes):
+            raise ProgramError(f"launch write scope escapes packet authority: {scope}")
+        # session-start treats role_write_scope as an exact lease allowlist, not
+        # a prefix allowlist.  Preflight must mirror that predicate byte-for-byte.
+        if role_scopes is not None and scope not in role_scopes:
+            raise ProgramError(f"launch write scope escapes {role} authority: {scope}")
+    return checked_scopes
+
+
+def exact_committed_v2_work_spec(work_id: str, object_sha: str) -> dict[str, Any]:
+    """Load one HEAD-bound WorkSpec for the cheap packet-scope rejection path."""
+    if not SHA256_RE.fullmatch(object_sha):
+        raise ProgramError("launch preflight WorkSpec identity is malformed")
+    relative = (
+        Path("program/living_mind/work_objects")
+        / work_id
+        / "work_spec"
+        / f"{object_sha}.json"
+    )
+    path = ROOT / relative
+    try:
+        info = path.lstat()
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise ProgramError("launch preflight cannot load the exact WorkSpec") from exc
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ProgramError("launch preflight WorkSpec is not a safe regular file")
+    head = run_git("rev-parse", "HEAD")
+    if committed_file_bytes(head, relative.as_posix()) != raw:
+        raise ProgramError("launch preflight WorkSpec differs from clean HEAD")
+    try:
+        value = _WORK_OBJECTS_MODULE.parse_json_bytes(raw)
+        spec = _WORK_OBJECTS_MODULE.validate_record(ROOT, value)
+    except V2WorkObjectError as exc:
+        raise ProgramError(f"launch preflight WorkSpec is invalid: {exc}") from exc
+    if (
+        spec.get("object_type") != "work_spec"
+        or spec.get("work_id") != work_id
+        or spec.get("object_sha256") != object_sha
+    ):
+        raise ProgramError("launch preflight WorkSpec path and content disagree")
+    return spec
+
+
 def cmd_lm_run_preflight(args: argparse.Namespace) -> int:
     """Validate one exact launch closure without session, attempt, or credit."""
     if not V2_WORK_ID_RE.fullmatch(args.work):
         raise ProgramError("lm-run-preflight requires a Living Mind v2 work id")
+    packet_context = focused_session_start_context("LM-CORE-RIG")
+    # researchctl already has the exact active digest from lm-work-show.  Use it
+    # for a cheap, HEAD-bound scope rejection before replaying the full closure.
+    # A passing scope check never authorizes dispatch; the complete checks below
+    # remain mandatory.
+    if args.work_spec_sha is not None:
+        early_spec = exact_committed_v2_work_spec(args.work, args.work_spec_sha)
+        early_command = v2_launch_command(early_spec, args.command)
+        early_role, _, _, early_candidate = v2_launch_mode(
+            early_spec,
+            no_seal_candidate=args.no_seal_candidate,
+            readiness_candidate=args.readiness_candidate,
+            allow_new_attempt=args.allow_new_attempt,
+        )
+        packet = packet_context["packets"]["LM-CORE-RIG"]
+        assigned = packet.get("roles", {}).get(early_role)
+        if assigned != args.actor:
+            raise ProgramError(
+                f"launch actor mismatch: packet assigns {early_role} to {assigned}, "
+                f"not {args.actor}"
+            )
+        v2_launch_write_scope_admission(
+            early_spec,
+            role=early_role,
+            packet_context=packet_context,
+            include_candidate_namespace=early_candidate,
+        )
+        if early_command.get("command_id") != args.command and args.command is not None:
+            raise ProgramError("launch preflight command identity moved")
     require_living_mind_v2()
     try:
         checked = _WORK_OBJECTS_MODULE.check_work(ROOT, args.work, verify_git=True)
@@ -15691,45 +15862,40 @@ def cmd_lm_run_preflight(args: argparse.Namespace) -> int:
     if len(specs) != 1:
         raise ProgramError("launch preflight cannot resolve the exact WorkSpec")
     spec = specs[0]
-    commands = [
-        row
-        for row in spec.get("exact_commands", [])
-        if isinstance(row, dict)
-        and (args.command is None or row.get("command_id") == args.command)
-    ]
-    if len(commands) != 1:
-        raise ProgramError("launch preflight requires one exact command selection")
-    command = commands[0]
-    command_id = command.get("command_id")
-    if not isinstance(command_id, str) or not command_id:
-        raise ProgramError("launch preflight command identity is malformed")
+    command = v2_launch_command(spec, args.command)
+    command_id = command["command_id"]
+    role, required_stage, required_next_role, include_candidate = v2_launch_mode(
+        spec,
+        no_seal_candidate=args.no_seal_candidate,
+        readiness_candidate=args.readiness_candidate,
+        allow_new_attempt=args.allow_new_attempt,
+    )
     gate = spec.get("gate")
-    role = "executor" if gate == "scientific" else "builder"
-    if gate == "scientific":
-        if projection.get("stage") != "execution_ready":
-            raise ProgramError("scientific launch preflight requires execution_ready")
-        if not args.no_seal_candidate:
-            raise ProgramError("scientific launch preflight requires --no-seal-candidate")
-    elif projection.get("stage") != "registered" or projection.get("next_role") != "producer":
-        raise ProgramError("producer launch preflight requires registered/producer stage")
-    packet_context = focused_session_start_context("LM-CORE-RIG")
+    if projection.get("stage") != required_stage or (
+        required_next_role is not None
+        and projection.get("next_role") != required_next_role
+    ):
+        qualifier = "scientific readiness" if args.readiness_candidate else role
+        raise ProgramError(
+            f"{qualifier} launch preflight requires {required_stage}"
+            + (
+                f"/{required_next_role} stage"
+                if required_next_role is not None
+                else " stage"
+            )
+        )
     packet = packet_context["packets"]["LM-CORE-RIG"]
     assigned = packet.get("roles", {}).get(role)
     if assigned != args.actor:
         raise ProgramError(
             f"launch actor mismatch: packet assigns {role} to {assigned}, not {args.actor}"
         )
-    write_scope = spec.get("scope", {}).get("write_paths", [])
-    if not isinstance(write_scope, list) or not write_scope:
-        raise ProgramError("launch preflight requires a nonempty exact write scope")
-    checked_scopes = [checked_scope(scope) for scope in write_scope]
-    packet_scopes = packet.get("write_scope", [])
-    role_scopes = packet_role_write_scopes(packet, role, packet_context["policy"])
-    for scope in checked_scopes:
-        if not packet_scope_allows(scope, packet_scopes):
-            raise ProgramError(f"launch write scope escapes packet authority: {scope}")
-        if role_scopes is not None and not packet_scope_allows(scope, role_scopes):
-            raise ProgramError(f"launch write scope escapes {role} authority: {scope}")
+    checked_scopes = v2_launch_write_scope_admission(
+        spec,
+        role=role,
+        packet_context=packet_context,
+        include_candidate_namespace=include_candidate,
+    )
     branch = run_git("branch", "--show-current") or "DETACHED"
     dirty = run_git("status", "--porcelain")
     if spec.get("controls", {}).get("require_clean_main_candidate") and (
@@ -15786,7 +15952,7 @@ def cmd_lm_run_preflight(args: argparse.Namespace) -> int:
     if collisions:
         raise ProgramError(f"launch write scope collides with active sessions: {collisions}")
     attempts = recorded_command_attempts(args.work, command_id)
-    if attempts:
+    if attempts and not args.allow_new_attempt:
         raise ProgramError(
             f"launch command already has recorded attempt(s): {attempts}"
         )
@@ -15802,8 +15968,10 @@ def cmd_lm_run_preflight(args: argparse.Namespace) -> int:
         "dispatch_authorized": False,
         "free_bytes": free,
         "gate": gate,
+        "allow_new_attempt": args.allow_new_attempt,
         "min_free_bytes": minimum,
         "no_seal_candidate": args.no_seal_candidate,
+        "readiness_candidate": args.readiness_candidate,
         "role": role,
         "schema_version": 1,
         "work_id": args.work,
@@ -18053,8 +18221,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     lm_v2_run_preflight.add_argument("--work", required=True)
     lm_v2_run_preflight.add_argument("--command")
+    lm_v2_run_preflight.add_argument(
+        "--work-spec-sha",
+        help="exact active WorkSpec digest for the fast HEAD-bound scope rejection path",
+    )
     lm_v2_run_preflight.add_argument("--actor", required=True)
     lm_v2_run_preflight.add_argument("--min-free-gb", type=float, default=5.0)
+    lm_v2_run_preflight.add_argument("--allow-new-attempt", action="store_true")
+    lm_v2_run_preflight.add_argument("--readiness-candidate", action="store_true")
     lm_v2_run_preflight.add_argument("--no-seal-candidate", action="store_true")
     lm_v2_run_preflight.set_defaults(func=cmd_lm_run_preflight)
 

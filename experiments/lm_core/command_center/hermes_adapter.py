@@ -591,6 +591,7 @@ def prepare_launch(
         no_seal = work_role == "executor"
         preflight_argv = [
             "./foundationctl", "lm-run-preflight", "--work", work_id,
+            "--work-spec-sha", spec["object_sha256"],
             "--command", command_id, "--actor", binding["actor"],
             "--min-free-gb", str(min_free_gb),
         ]

@@ -1748,8 +1748,11 @@ class ProgramValidationTests(unittest.TestCase):
         args = SimpleNamespace(
             work=work_id,
             command="TEST_EXACT",
+            work_spec_sha=None,
             actor="builder",
             min_free_gb=0.0,
+            allow_new_attempt=False,
+            readiness_candidate=False,
             no_seal_candidate=False,
         )
         with mock.patch.object(CTL, "require_living_mind_v2"), mock.patch.object(
@@ -1780,6 +1783,13 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertFalse(result["dispatch_authorized"])
         self.assertFalse(result["credit"])
         self.assertEqual(result["command_id"], "TEST_EXACT")
+        self.assertEqual(
+            result["write_scope"],
+            [
+                "experiments/lm_core/preflight-test",
+                f"program/living_mind/work_objects/{work_id}/candidate",
+            ],
+        )
         attempts.assert_called_once_with(work_id, "TEST_EXACT")
 
         with mock.patch.object(CTL, "require_living_mind_v2"), mock.patch.object(
@@ -1802,6 +1812,112 @@ class ProgramValidationTests(unittest.TestCase):
             ),
         ), self.assertRaisesRegex(CTL.ProgramError, "already has recorded attempt"):
             CTL.cmd_lm_run_preflight(args)
+
+        args.allow_new_attempt = True
+        with mock.patch.object(CTL, "require_living_mind_v2"), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "check_work", return_value=checked
+        ), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "load_affected_objects", return_value=[spec]
+        ), mock.patch.object(
+            CTL, "focused_session_start_context", return_value=packet_context
+        ), mock.patch.object(
+            CTL, "v2_activity_projection", return_value={"active": [], "diagnostics": []}
+        ), mock.patch.object(CTL, "active_sessions", return_value=[]), mock.patch.object(
+            CTL, "recorded_command_attempts", return_value=["engineering-scar"]
+        ), mock.patch.object(
+            CTL,
+            "run_git",
+            side_effect=lambda *parts, **_kwargs: (
+                "main" if parts[:2] == ("branch", "--show-current")
+                else "" if parts[:2] == ("status", "--porcelain")
+                else "4" * 40 if parts == ("rev-parse", "HEAD")
+                else "5" * 40 if parts == ("rev-parse", "HEAD^{tree}")
+                else ""
+            ),
+        ), redirect_stdout(StringIO()) as retry_output:
+            self.assertEqual(CTL.cmd_lm_run_preflight(args), 0)
+        self.assertTrue(json.loads(retry_output.getvalue())["allow_new_attempt"])
+
+    def test_launch_scope_admission_mirrors_exact_role_and_science_retry_law(self):
+        work_id = "lmw2-" + "7" * 32
+        source = "experiments/lm_core/exact-output"
+        candidate = f"program/living_mind/work_objects/{work_id}/candidate"
+        spec = {
+            "work_id": work_id,
+            "gate": "engineering",
+            "scope": {"write_paths": [source]},
+        }
+        context = {
+            "packets": {
+                "LM-CORE-RIG": {
+                    "write_scope": ["experiments/lm_core", "program/living_mind"],
+                    "role_write_scope": {"builder": [source, candidate]},
+                }
+            },
+            "policy": {
+                "roles": ["builder", "executor"],
+                "role_scoped_write_roles": ["builder"],
+            },
+        }
+        self.assertEqual(
+            CTL.v2_launch_write_scope_admission(
+                spec,
+                role="builder",
+                packet_context=context,
+                include_candidate_namespace=True,
+            ),
+            [source, candidate],
+        )
+        descendant = copy.deepcopy(spec)
+        descendant["scope"]["write_paths"] = [source + "/child"]
+        with self.assertRaisesRegex(CTL.ProgramError, "builder authority"):
+            CTL.v2_launch_write_scope_admission(
+                descendant,
+                role="builder",
+                packet_context=context,
+                include_candidate_namespace=True,
+            )
+        scientific = {"gate": "scientific"}
+        with self.assertRaisesRegex(CTL.ProgramError, "forbids retry override"):
+            CTL.v2_launch_mode(
+                scientific,
+                no_seal_candidate=True,
+                readiness_candidate=False,
+                allow_new_attempt=True,
+            )
+
+    def test_work_spec_publication_rejects_unleasable_scope_before_mutation(self):
+        record = {
+            "object_type": "work_spec",
+            "work_id": "lmw2-" + "8" * 32,
+            "gate": "engineering",
+            "scope": {"write_paths": ["Foundation/Rung0_Substrate/Stranded.lean"]},
+        }
+        context = {
+            "packets": {
+                "LM-CORE-RIG": {
+                    "roles": {"builder": "builder"},
+                    "write_scope": ["experiments/lm_core", "program/living_mind"],
+                    "role_write_scope": {},
+                }
+            },
+            "policy": {
+                "roles": ["builder"],
+                "role_scoped_write_roles": [],
+            },
+        }
+        args = SimpleNamespace(record_file="-")
+        with mock.patch.object(CTL, "require_living_mind_v2"), mock.patch.object(
+            CTL, "read_v2_record_argument", return_value=record
+        ), mock.patch.object(
+            CTL, "focused_session_start_context", return_value=context
+        ), mock.patch.object(
+            CTL._WORK_OBJECTS_MODULE, "publish_object"
+        ) as publish, self.assertRaisesRegex(
+            CTL.ProgramError, "escapes packet authority"
+        ):
+            CTL.cmd_lm_work_object_publish(args)
+        publish.assert_not_called()
 
     def test_launch_preflight_attempt_census_excludes_readiness_candidate(self):
         work_id = "lmw2-" + "6" * 32

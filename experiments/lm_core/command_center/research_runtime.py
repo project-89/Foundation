@@ -115,6 +115,87 @@ def foundation_json(repo_root: Path, *args: str) -> dict[str, Any]:
     return value
 
 
+def registered_launch_preflight(
+    repo_root: Path,
+    *,
+    work_id: str,
+    work_spec_sha256: str,
+    command_id: str,
+    actor: str,
+    authority_commit: str,
+    authority_tree: str,
+    min_free_gb: float,
+    allow_new_attempt: bool,
+    readiness_candidate: bool,
+    no_seal_candidate: bool,
+) -> dict[str, Any]:
+    """Require Foundation's exact launch gate before runtime preparation."""
+    argv = [
+        "lm-run-preflight",
+        "--work", work_id,
+        "--work-spec-sha", work_spec_sha256,
+        "--command", command_id,
+        "--actor", actor,
+        "--min-free-gb", str(min_free_gb),
+    ]
+    if allow_new_attempt:
+        argv.append("--allow-new-attempt")
+    if readiness_candidate:
+        argv.append("--readiness-candidate")
+    if no_seal_candidate:
+        argv.append("--no-seal-candidate")
+    result = foundation_json(repo_root, *argv)
+    expected = {
+        "actor": actor,
+        "allow_new_attempt": allow_new_attempt,
+        "authority_commit": authority_commit,
+        "authority_tree": authority_tree,
+        "command_id": command_id,
+        "credit": False,
+        "dispatch_authorized": False,
+        "no_seal_candidate": no_seal_candidate,
+        "readiness_candidate": readiness_candidate,
+        "schema_version": 1,
+        "work_id": work_id,
+        "work_spec_sha256": work_spec_sha256,
+    }
+    mismatched = {
+        key: {"expected": value, "observed": result.get(key)}
+        for key, value in expected.items()
+        if result.get(key) != value
+    }
+    digest = result.get("preflight_sha256")
+    if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+        mismatched["preflight_sha256"] = {
+            "expected": "lowercase SHA-256",
+            "observed": digest,
+        }
+    else:
+        preimage = dict(result)
+        preimage.pop("preflight_sha256", None)
+        raw = (
+            json.dumps(
+                preimage,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=False,
+                allow_nan=False,
+            )
+            + "\n"
+        ).encode("utf-8")
+        actual = hashlib.sha256(raw).hexdigest()
+        if digest != actual:
+            mismatched["preflight_sha256"] = {
+                "expected": actual,
+                "observed": digest,
+            }
+    if mismatched:
+        raise ResearchRuntimeError(
+            f"Foundation launch preflight returned a mismatched capability: {mismatched}"
+        )
+    return result
+
+
 def validate_work_id(work_id: str) -> str:
     if not WORK_ID_RE.fullmatch(work_id):
         raise ResearchRuntimeError(f"invalid work id: {work_id}")
@@ -889,6 +970,29 @@ def main(argv: list[str] | None = None) -> int:
                 raise ResearchRuntimeError(
                     "--readiness-candidate requires a scientific Candidate-producing run"
                 )
+            actor = args.actor
+            if actor is None:
+                packet = json.loads((repo_root / "program/packets/LM-CORE-RIG.json").read_text())
+                actor = packet["roles"][
+                    "builder"
+                    if args.readiness_candidate
+                    else "executor"
+                    if spec.get("gate") == "scientific"
+                    else "builder"
+                ]
+            registered_launch_preflight(
+                repo_root,
+                work_id=args.work,
+                work_spec_sha256=spec["object_sha256"],
+                command_id=command["command_id"],
+                actor=actor,
+                authority_commit=show["authority_commit"],
+                authority_tree=show["authority_tree"],
+                min_free_gb=args.min_free_gb,
+                allow_new_attempt=args.allow_new_attempt,
+                readiness_candidate=args.readiness_candidate,
+                no_seal_candidate=args.no_seal_candidate,
+            )
             context = foundation_json(
                 repo_root,
                 "lm-context",
@@ -898,12 +1002,6 @@ def main(argv: list[str] | None = None) -> int:
                 show["authority_commit"],
                 "--json",
             )
-            actor = args.actor
-            if actor is None:
-                packet = json.loads((repo_root / "program/packets/LM-CORE-RIG.json").read_text())
-                actor = packet["roles"][
-                    "executor" if spec.get("gate") == "scientific" else "builder"
-                ]
             code, receipt = research_executor.execute_once(
                 repo_root=repo_root, coord_home=coord_home, spec=spec, command=command,
                 authority_commit=show["authority_commit"], authority_tree=show["authority_tree"],

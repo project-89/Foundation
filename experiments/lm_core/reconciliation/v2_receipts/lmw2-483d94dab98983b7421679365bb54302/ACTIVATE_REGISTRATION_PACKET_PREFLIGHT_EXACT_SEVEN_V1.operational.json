@@ -1,0 +1,51 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,re,stat,subprocess,sys,time\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();R=P.cwd().resolve();START=time.monotonic();LIMIT=285.0\nBASE='7469d75ebfe63336a0d996e5258708a29e28b073';BASET='4264bd098066c77f31fd72fb114ddbbca045d439';SQ='lmw2-339594872725deb8fe1cc416ee8b471e';WS='317a171276b912cee8da9b3f96195cd2fe4cb12689c51a467c5f47e4ad0da859';CAND='e5c132b8b58597fb5a564a23b014625f6d0bd31c1241afa3e32aa67a2de7101d';REV='142a155b5e80a937af8ebea3d616e13908a390c0c9262d06881879b2d858405a';DEC='a101f7b31ff4a25f4ea3906e1008fb0c39d83bc049e3ff39e88977cb42a98f60'\nB='29f5995d4d3df44180ec8d7df71efa72aa4e8abc';BT='85bc276f645543fdf72e318e07dadc819c168652';D='6bc25604b0c4ac16494f489306b43a088c6dcb17';DT='b751fddeb6238991bfc973763341c3adcebf0079';PACK='8066b2938b0a5b1556c9f7f68c3df3310f4e832cc68b8f1efd6663cb9b5be7ee'\nE=[('M','experiments/lm_core/RESEARCH_RUNTIME.md'),('M','experiments/lm_core/command_center/hermes_adapter.py'),('M','experiments/lm_core/command_center/research_runtime.py'),('M','experiments/lm_core/tests/test_research_runtime.py'),('M','experiments/lm_core/tests/test_work_objects.py'),('M','foundationctl'),('M','tests/test_foundationctl.py')]\nDUP=['7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217','ac3ae6d835363e323a3b9603a255b7e187d533616420722f9b2419fcd0de3d96']\ndef run(a,check=True,env=None):\n rem=LIMIT-(time.monotonic()-START)\n if rem<=0:raise TimeoutError('285-second internal wall exhausted')\n q=subprocess.run(a,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,env=env,timeout=rem)\n if check and q.returncode:raise RuntimeError((a,q.returncode,q.stdout[-2000:].decode(errors='replace'),q.stderr[-2000:].decode(errors='replace')))\n return q\ndef git(*a):return run(['git',*a]).stdout\ndef rec(rev,p):\n if run(['git','cat-file','-e',f'{rev}:{p}'],check=False).returncode:return None\n b=git('show',f'{rev}:{p}');z=git('ls-tree',rev,'--',p).decode().strip().split();return {'bytes':len(b),'git_blob':z[2],'mode':z[0],'sha256':H(b)}\ndef load(kind,digest):\n p=R/'program/living_mind/work_objects'/SQ/kind/(digest+'.json');o=json.loads(p.read_text());assert o['object_sha256']==digest and o['work_id']==SQ;return o\n",
+    "assert git('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert git('rev-parse',BASE).decode().strip()==BASE and git('rev-parse',BASE+'^{tree}').decode().strip()==BASET\nassert run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nw=load('work_spec',WS);c=load('candidate',CAND);v=load('review',REV);d=load('decision',DEC)\nassert c['work_spec_sha256']==WS and v['work_spec_sha256']==WS and d['work_spec_sha256']==WS\nassert v['verdict']=='PASS' and d['disposition']=='complete' and sorted(d['causal_inputs'])==sorted([WS,CAND,REV]) and d['review_sha256s']==[REV]\nassert git('rev-parse',B).decode().strip()==B and git('rev-parse',B+'^{tree}').decode().strip()==BT\nassert git('rev-parse',D).decode().strip()==D and git('rev-parse',D+'^{tree}').decode().strip()==DT\nassert git('show','-s','--format=%P',D).decode().strip().split()==[B] and git('diff','--check',B,D)==b''\nobserved=[]\nfor line in git('diff','--name-status','--no-renames',B,D).decode().splitlines():\n s,p=line.split('\\t',1);observed.append((s,p))\nassert observed==E\nrows=[]\nfor s,p in E:\n a=rec(B,p);b=rec(D,p);rows.append({'path':p,'postimage':b,'preimage':a,'status':s});assert a is not None and b is not None and rec('HEAD',p)==a\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\nfor row in rows:\n p=R/row['path'];raw=git('show',f\"{D}:{row['path']}\");assert len(raw)==row['postimage']['bytes'] and H(raw)==row['postimage']['sha256'];p.write_bytes(raw);mode=int(row['postimage']['mode'],8)&0o7777;os.chmod(p,mode);assert stat.S_IMODE(p.stat().st_mode)==mode\nchanged=[]\nfor line in git('diff','--name-status','--no-renames','HEAD').decode().splitlines():\n s,p=line.split('\\t',1);changed.append((s,p))\nassert changed==E and git('ls-files','--others','--exclude-standard')==b'' and git('diff','--check','HEAD')==b''\nfor row in rows:\n raw=(R/row['path']).read_bytes();assert len(raw)==row['postimage']['bytes'] and H(raw)==row['postimage']['sha256']\n",
+    "focused=['tests.test_foundationctl.ProgramValidationTests.test_launch_preflight_is_read_only_and_fail_closed','tests.test_foundationctl.ProgramValidationTests.test_launch_scope_admission_mirrors_exact_role_and_science_retry_law','tests.test_foundationctl.ProgramValidationTests.test_work_spec_publication_rejects_unleasable_scope_before_mutation','experiments.lm_core.tests.test_research_runtime.ResearchRuntimeTests.test_registered_launch_preflight_binds_engineering_retry_capability','experiments.lm_core.tests.test_research_runtime.ResearchRuntimeTests.test_run_command_id_does_not_replace_subcommand_dispatch','experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_mutation_census_v1_enforces_singular_publication_and_protected_roots']\nsuites=[('focused',focused,6),('work_objects',['experiments.lm_core.tests.test_work_objects'],29),('hermes_adapter',['experiments.lm_core.tests.test_hermes_adapter'],15),('research_executor',['experiments.lm_core.tests.test_research_executor'],12)]\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1';results=[]\nfor label,selectors,count in suites:\n t0=time.monotonic();q=run([sys.executable,'-B','-m','unittest','-q',*selectors],env=env);elapsed=time.monotonic()-t0;err=q.stderr.decode(errors='replace');m=re.search(r'Ran (\\d+) tests?',err);assert q.returncode==0 and m and int(m.group(1))==count and re.search(r'(?m)^OK$',err);results.append({'label':label,'tests':count,'elapsed_seconds':round(elapsed,6)})\nchanged=[]\nfor line in git('diff','--name-status','--no-renames','HEAD').decode().splitlines():\n s,p=line.split('\\t',1);changed.append((s,p))\nassert changed==E and git('ls-files','--others','--exclude-standard')==b'' and git('diff','--check','HEAD')==b''\nelapsed=time.monotonic()-START;assert elapsed<LIMIT\nprint(json.dumps({'status':'PASS','activation':'exact-seven-postimages','source_qualification':{'work_id':SQ,'work_spec_sha256':WS,'candidate_sha256':CAND,'review_sha256':REV,'decision_sha256':DEC},'source_commit':D,'source_tree':DT,'inventory_sha256':PACK,'changed_paths':7,'test_invocations':62,'unique_tests':61,'suites':results,'internal_limit_seconds':285,'elapsed_seconds':round(elapsed,6),'runtime_suite_scar':{'prior_passed':29,'prior_total':31,'prior_errors':2,'cause':'pre-existing duplicate WorkSpecs for lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b','work_spec_sha256s':DUP,'rerun':False,'gating':False},'broad_foundationctl_scar':{'path':'tests/test_foundationctl.py','prior_timeout_seconds':600,'prior_exit_code':124,'terminal_summary':False,'rerun':False,'gating':False},'readiness_role_parity_added':False,'donor_bytes_altered':False,'packet_or_policy_altered':False,'scientific_execution':False,'scientific_seed_access':False,'result_created':False,'credit':False},sort_keys=True))"
+  ],
+  "authority_commit": "72b663e901b37d424cd84522149e0b6dbd489198",
+  "authority_tree": "795a51ea948daeef3eb75d4b0282bbffb06eaffa",
+  "command_id": "ACTIVATE_REGISTRATION_PACKET_PREFLIGHT_EXACT_SEVEN_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "8105fd5c1f7e7f3d096fc338c0899d513d74ba4f3bcd011db91e3b755e591e07",
+    "role": "producer",
+    "session_id": "20260826T072904Z-codex-retention-builder-v1-4-26859938"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1858,
+    "sha256": "e13b2565da58e8f2e41739c89595506c6f0cd9fda499b45c134c654de864bedc"
+  },
+  "work_id": "lmw2-483d94dab98983b7421679365bb54302",
+  "work_spec_sha256": "054b55e1dcda6cc93c3a5a90354bed8352aeae189eaf2c8262ea3ce7cff0004c"
+}

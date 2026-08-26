@@ -753,6 +753,23 @@ class WorkObjectV2Tests(unittest.TestCase):
                 mock.patch.object(CTL, "ROOT", root),
                 mock.patch.object(CTL, "require_living_mind_v2"),
                 mock.patch.object(CTL, "_WORK_OBJECTS_MODULE", WO),
+                mock.patch.object(
+                    CTL,
+                    "focused_session_start_context",
+                    return_value={
+                        "packets": {
+                            "LM-CORE-RIG": {
+                                "roles": {"builder": "builder"},
+                                "write_scope": ["*"],
+                                "role_write_scope": {},
+                            }
+                        },
+                        "policy": {
+                            "roles": ["builder"],
+                            "role_scoped_write_roles": [],
+                        },
+                    },
+                ),
                 mock.patch.object(WO, "require_activation"),
                 mock.patch("builtins.print"),
             ):
