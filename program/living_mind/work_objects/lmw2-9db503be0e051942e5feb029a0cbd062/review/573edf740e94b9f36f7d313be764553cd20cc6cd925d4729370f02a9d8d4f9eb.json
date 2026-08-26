@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SCAR_COPY_OR_HASH_SUBSTITUTION",
+      "description": "Bind all eight Candidate identities and byte-compare immutable runtime/Git scar copies with originals.",
+      "evidence_sha256": "cc094bf715e2f865ad393ea775b5215aaf8a79afabb5533a8935ac9a211f5d51",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EMPTY_RESULT_OR_PUBLISHER_LAUNDERING",
+      "description": "Bind the empty result tree and absence of RunReceipt, publisher, and endpoint artifacts.",
+      "evidence_sha256": "cc094bf715e2f865ad393ea775b5215aaf8a79afabb5533a8935ac9a211f5d51",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREDICATE_OR_SEED_DISCLOSURE_WIDENING",
+      "description": "Preserve only the existential hard-control predicate while withholding seed identity, disjunct, and all other findings.",
+      "evidence_sha256": "cc094bf715e2f865ad393ea775b5215aaf8a79afabb5533a8935ac9a211f5d51",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_COHORT_REUSE",
+      "description": "Bind the one-shot governed attempt and spent four-seed V1 cohort with no successor reuse.",
+      "evidence_sha256": "cc094bf715e2f865ad393ea775b5215aaf8a79afabb5533a8935ac9a211f5d51",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTIVATION_DEPENDENCY_SUBSTITUTION",
+      "description": "Bind the exact self-digest-valid COMPLETE protected-activation dependency Decision.",
+      "evidence_sha256": "cc094bf715e2f865ad393ea775b5215aaf8a79afabb5533a8935ac9a211f5d51",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_CEILING_EXPANSION",
+      "description": "Preserve engineering credit-false scar scope with no result, mechanism, science, capability, or architecture credit.",
+      "evidence_sha256": "cc094bf715e2f865ad393ea775b5215aaf8a79afabb5533a8935ac9a211f5d51",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_FAILED_SCIENCE_SCAR_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T124630Z-codex-retention-builder-v1-4-f62417e5"
+  },
+  "object_sha256": "573edf740e94b9f36f7d313be764553cd20cc6cd925d4729370f02a9d8d4f9eb",
+  "object_type": "review",
+  "prepublication_commit": "03e045e1c7b95d454479a8922208f9844a21fb5c",
+  "prepublication_tree": "432539ae8abe854389c7503dc66292ea27de1f3a",
+  "punches": [],
+  "report": {
+    "bytes": 4773,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9db503be0e051942e5feb029a0cbd062/NURSERY_MULTIWELL_V1_FAILED_SCIENCE_SCAR_SOFTWARE_REVIEW_PASS_2026-08-26.md",
+    "sha256": "cc094bf715e2f865ad393ea775b5215aaf8a79afabb5533a8935ac9a211f5d51"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-multiwell-v1-failed-scar-software-referee",
+    "context_sha256": "cc094bf715e2f865ad393ea775b5215aaf8a79afabb5533a8935ac9a211f5d51",
+    "role": "software_reviewer",
+    "session_id": "20260826T125113Z-fresh-multiwell-v1-failed-scar-software-referee-682a5ab6"
+  },
+  "schema_version": 2,
+  "target_sha256": "682a5ab6ab4499f13b702bc7bc0c0d8d0a2eca7f820e6f2384006228726be27f",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9db503be0e051942e5feb029a0cbd062",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d66c5d4bfd1b5b6fb89a61ffea783f124ed6b432aae2b96ef177f386a043fa4a"
+}
