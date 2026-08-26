@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T17:34:32.634805Z",
+  "branch": "codex/v2-publisher-repair-g2-20260826",
+  "commit": "406d8fc017426dfb6b7e54c8e94e4d6d31520787",
+  "content_sha256": "e659529681203ff640a8ea7c5e3fc2416687f155a78d7188d5da717db5e12e36",
+  "id": "20260826T173432Z-LM-CORE-RIG-handoff-e65952968120",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl run --work lmw2-d9bce706b000f2281ea274239b13cb28 --command QUALIFY_NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_G2 --allow-new-attempt"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T172957Z-codex-retention-sensitivity-v12-author-e38f0475",
+    "status": "complete",
+    "summary": "Published the authorized generation-2 WorkSpec for exact current donor-postimage authentication with no source transplant.",
+    "validation": [
+      "Successor semantic delta limited to 11 authorized paths; proposed-object dry-run admissible; focused WorkSpec check PASS at generation 2 registered."
+    ]
+  },
+  "schema_version": 1
+}
