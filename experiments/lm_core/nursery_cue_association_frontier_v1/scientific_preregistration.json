@@ -1,0 +1,169 @@
+{
+  "schema": "nursery-cue-association-frontier-v1-scientific-preregistration-v1",
+  "experiment_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1",
+  "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_GOVERNED",
+  "status": "source-donor-frozen",
+  "hypothesis_id": "LMHYP-0035",
+  "base_commit": "1e8ee407a65a5f406380d318403fee6750e390bf",
+  "question": "Can a separate locally trained cue-association pathway enter and retain requested wells of the exact frozen V2 shared carrier, and how far does that learned addressability survive as the supplied prefix grows from two to five wells?",
+  "claim_ceiling": "Finite simulated Rung-0 evidence only for one supplied-mode carrier, one explicit factor per memory, one frozen local cue-association rule, and one four-seed perturbation cohort. No Lean CueEntryReceipt construction, certified StrongPLMBasin membership, asymptotic recall, learned memory write, arbitrary cue learning, capacity, generic NPD, topology invariance, growth, biology, Nursery, Living Mind, architecture, safety, or capability credit.",
+  "predecessor": {
+    "experiment_id": "NURSERY_MULTIWELL_APPEND_RECALL_V2",
+    "result_path": "experiments/lm_core/results/nursery_multiwell_append_recall_v2/governed-v2/result.json",
+    "result_sha256": "5971d248384456ece96c46ed50ef571d00aba6effef8edc9ce5a12c2366c6e2e",
+    "result_review_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f845171e9ed11b4153ac7a9d373ae79/NURSERY_MULTIWELL_APPEND_RECALL_V2_RESULT_REVIEW_2026-08-26.md",
+    "decision_required_before_registration": true,
+    "sealed_interpretation": "Storage curvature and direct return are positive; all five final-prefix source-cue and withdrawal cells are zero; target-specific oracle transport is positive; overwrite is a valid negative terminal because old direct modes persist."
+  },
+  "selection_budget": {
+    "parameter_search": false,
+    "held_out_selection": false,
+    "early_stopping": false,
+    "retry": false,
+    "best_seed_prefix_target_or_arm": false,
+    "rule": "Every gain, duration, teacher clamp, mask, prefix, pair, ruler, threshold, and terminal order is frozen before scientific seed conversion."
+  },
+  "mechanics": {
+    "v2_model_path": "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py",
+    "nodes": 14,
+    "source_nodes": 7,
+    "output_nodes": 7,
+    "edges": 30,
+    "stored_harmonics": [1, 2, 3, 4, 5],
+    "p1_sentinel": 6,
+    "edge_stiffness": 0.2,
+    "rk4_dt": 0.005,
+    "cue_strength": 8.0,
+    "pulse_duration": 20.0,
+    "release_duration": 20.0,
+    "direct_duration": 12.0,
+    "structural_census_sha256": "74e4e06a96f866d0e35ef4b956957b05e18fdd22a307cec423d889fe5cbfa985",
+    "transverse_floor": 0.15,
+    "carrier_mutation_forbidden": true,
+    "association_drive_removed_at_release": true
+  },
+  "training": {
+    "adaptive_object": "directed complex source-to-output association matrix only",
+    "initial_association": "all zeros",
+    "target_clamp_schedule": [8.0, 4.0, 2.0, 1.0],
+    "stage_duration": 0.25,
+    "target_order": "ascending within each clamp strength",
+    "training_start": "source at target cue, output at cyclic successor distractor, zero perturbation",
+    "learning_rule": "A_n=A_(n-1)+(exp(i*(output_phase-source_phase))-A_(n-1))/n",
+    "association_drive_strength": 8.0,
+    "learning_rate_search": false,
+    "epoch_search": false,
+    "clamp_search": false,
+    "order_search": false
+  },
+  "execution": {
+    "command_id": "RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC",
+    "master_seed_text": ["2026082901", "2026082902", "2026082903", "2026082904"],
+    "scientific_seed_conversion": "only after exact packet-assigned executor custody",
+    "synthetic_seed": 990307,
+    "frontier_prefixes": [2, 3, 4, 5],
+    "p1_checksum": true,
+    "ordered_pair_count_per_seed": 40,
+    "pair_perturbation_rms": 0.1,
+    "direct_perturbation_rms": 0.2,
+    "direct_replicates": 16,
+    "internal_timeout_seconds": 480,
+    "external_timeout_seconds_max": 600,
+    "expected_runtime_seconds_range": [240, 480]
+  },
+  "arms": [
+    "direct_near_target",
+    "target_specific_oracle",
+    "learned_correct",
+    "untrained_correct",
+    "learned_wrong",
+    "learned_no_cue",
+    "learned_half_strength",
+    "learned_dropout"
+  ],
+  "degraded_cues": {
+    "half_strength": 4.0,
+    "dropout_source_mask": [true, false, true, false, true, false, true],
+    "status": "diagnostic_only_no_rescue_or_veto"
+  },
+  "primary_endpoints": {
+    "tie_tolerance": 1e-12,
+    "direct_correct_min_of_16": 15,
+    "direct_terminal_to_initial_median_ratio_max": 0.1,
+    "direct_terminal_error_median_max": 0.03,
+    "cue_correct_fraction_min": 0.75,
+    "cue_output_error_median_max": 0.25,
+    "learned_paired_no_cue_relative_advantage_median_min": 0.3,
+    "learned_paired_untrained_relative_advantage_median_min": 0.3,
+    "release_correct_fraction_min": 0.75,
+    "release_output_error_median_max": 0.25,
+    "release_fidelity_drop_max": 0.05,
+    "wrong_cue_requested_target_fidelity_max": 0.25
+  },
+  "aggregation": {
+    "target": "all ordered distractors within seed",
+    "prefix": "all targets within seed",
+    "cohort": "all four seeds",
+    "frontier_rule": "initial true prefix followed only by false; otherwise nonmonotone terminal",
+    "p1_excluded_from_frontier": true,
+    "pooling_rescue_forbidden": true
+  },
+  "formal_link": {
+    "path": "Foundation/Rung0_Substrate/CueWithdrawalRecall.lean",
+    "pulse_endpoint": "20-unit cue endpoint",
+    "release": "identity into full phase state",
+    "withdrawal_initial": "persisted pulse endpoint digest and center-distance vectors",
+    "released_mem_status": "finite-time empirical evidence only; not constructed or proved",
+    "wrong_cue_exclusion_not_claimed": true
+  },
+  "terminal_tokens_in_order": [
+    "CUE_ASSOCIATION_DIRECT_BASIN_CONTROL_FAILED",
+    "CUE_ASSOCIATION_ORACLE_NO_ENTRY",
+    "CUE_ASSOCIATION_ORACLE_NO_RELEASE_RETENTION",
+    "CUE_ASSOCIATION_WRONG_CUE_SPECIFICITY_FAILED",
+    "CUE_ASSOCIATION_FRONTIER_NONMONOTONE_PATTERN",
+    "SUPPORTED_ORACLE_ENTRY_NO_LEARNED_CUE_ENTRY",
+    "LEARNED_CUE_ENTRY_NO_AUTONOMOUS_RETENTION",
+    "SUPPORTED_LEARNED_CUE_ASSOCIATION_FRONTIER_P2",
+    "SUPPORTED_LEARNED_CUE_ASSOCIATION_FRONTIER_P3",
+    "SUPPORTED_LEARNED_CUE_ASSOCIATION_FRONTIER_P4",
+    "SUPPORTED_LEARNED_CUE_ASSOCIATION_THROUGH_P5"
+  ],
+  "invalid_assay_boundary": "INVALID_ASSAY is nonpublishable and reserved for custody, source, carrier mutation, pairing, nonfinite, timeout, schema, or corpus failure.",
+  "result_schema": {
+    "top_level_keys": [
+      "claim_ceiling",
+      "command_id",
+      "configuration",
+      "custody",
+      "experiment_id",
+      "governed",
+      "protocol_id",
+      "schema",
+      "scientific_credit",
+      "source_guards",
+      "status",
+      "summary",
+      "training",
+      "units"
+    ],
+    "endpoint_payload": "state digest; ordered full/output center-distance vectors; closest addresses; requested ranks; uniqueness; second-place margins",
+    "raw_states_or_trajectories": false
+  },
+  "storage": {
+    "output_files_exact": ["result.json", "EXPERIMENT_JOURNAL.md", "output-manifest.json", "COMPLETE.json"],
+    "output_bytes_max": 5000000,
+    "bulk_states_retained": false,
+    "association_arrays_retained": false,
+    "noise_arrays_retained": false,
+    "checkpoints_retained": false
+  },
+  "publisher_review_route": {
+    "new_direct_protocol_adapter_required": true,
+    "shared_publisher_or_registry_edits_in_donor": false,
+    "reviews": ["contract", "prereg", "software", "result"],
+    "separate_executor": true,
+    "distinct_decision_maker": true
+  },
+  "strongest_falsifier": "The learned arm fails to beat both byte-paired no-cue and untrained-source controls at the frozen 0.30 advantage, wrong cues select the requested target above 0.25, or learned entry/retention is absent or nonmonotone despite positive direct and oracle controls."
+}
