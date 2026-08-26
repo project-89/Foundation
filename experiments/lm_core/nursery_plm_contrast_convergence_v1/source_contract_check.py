@@ -46,6 +46,10 @@ DESIGN_SHA256 = "9098ca5b32f171117302e0f433e9c368eeb7b2d18fab052be8ef2d19ca090b5
 EXPECTED_HYPOTHESIS_DEFINITION = (
     "483d5fda47d87367d3e5419e731cca7ac2622b9c785118ae1341d9c061077635"
 )
+RESULT_RELATIVE = (
+    "experiments/lm_core/nursery_plm_contrast_convergence_v1/"
+    "diagnostic_summary.json"
+)
 
 
 def require(condition: bool, message: str) -> None:
@@ -78,7 +82,16 @@ def forbidden_payload_key(value: Any) -> str | None:
     return None
 
 
-def check_static_source() -> None:
+def check_package_path_census(
+    actual_paths: set[str], *, allow_result: bool
+) -> None:
+    expected_paths = set(SOURCE_PATHS)
+    if allow_result:
+        expected_paths.add(RESULT_RELATIVE)
+    require(actual_paths == expected_paths, "package contains unreviewed paths")
+
+
+def check_static_source(*, allow_result: bool = False) -> None:
     require(sha256_file(ROOT / DESIGN_RELATIVE) == DESIGN_SHA256, "design digest drift")
     hypothesis = json.loads((ROOT / HYPOTHESIS_RELATIVE).read_text(encoding="utf-8"))
     require(
@@ -96,7 +109,7 @@ def check_static_source() -> None:
         if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"
     }
     require(len(SOURCE_PATHS) == 7, "reviewed source-path census drift")
-    require(actual_paths == set(SOURCE_PATHS), "package contains unreviewed source paths")
+    check_package_path_census(actual_paths, allow_result=allow_result)
     diagnostic_seed_tokens = tuple(str(seed) for seed in SEEDS)
     test_text = (ROOT / SOURCE_PATHS[-1]).read_text(encoding="utf-8")
     require("990002" in test_text, "synthetic seed is absent from focused tests")
@@ -125,7 +138,12 @@ def main() -> int:
     group.add_argument("--result", type=Path)
     group.add_argument("--source-only", action="store_true")
     args = parser.parse_args()
-    check_static_source()
+    if args.result is not None:
+        require(
+            args.result.resolve() == (ROOT / RESULT_RELATIVE).resolve(),
+            "result path is not the canonical diagnostic output",
+        )
+    check_static_source(allow_result=args.result is not None)
     if args.source_only:
         print(
             "PLM_CONTRAST_CONVERGENCE_V1_STATIC_SOURCE_PASS: "

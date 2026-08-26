@@ -13,6 +13,9 @@ if str(ROOT) not in sys.path:
 
 from experiments.lm_core.nursery_npd_capacity_surface_v1 import model as base
 from experiments.lm_core.nursery_plm_contrast_convergence_v1 import model
+from experiments.lm_core.nursery_plm_contrast_convergence_v1 import (
+    source_contract_check as contract,
+)
 
 
 SYNTHETIC_SEED = 990002
@@ -43,6 +46,19 @@ class ContrastConvergenceTests(unittest.TestCase):
         for role in model.ROLES:
             self.assertGreater(counts[role], 0)
             self.assertFalse(np.any(np.diag(self.custody.role_masks[role])))
+
+    def test_source_census_allows_only_the_one_result_after_execution(self) -> None:
+        sources = set(contract.SOURCE_PATHS)
+        contract.check_package_path_census(sources, allow_result=False)
+        with_result = sources | {contract.RESULT_RELATIVE}
+        contract.check_package_path_census(with_result, allow_result=True)
+        with self.assertRaisesRegex(RuntimeError, "unreviewed paths"):
+            contract.check_package_path_census(with_result, allow_result=False)
+        with self.assertRaisesRegex(RuntimeError, "unreviewed paths"):
+            contract.check_package_path_census(
+                with_result | {"experiments/lm_core/nursery_plm_contrast_convergence_v1/extra.bin"},
+                allow_result=True,
+            )
 
     def test_trajectory_stream_prefix_and_purpose_custody(self) -> None:
         initial, free, signed, digests = model.generate_streams(
