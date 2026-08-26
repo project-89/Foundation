@@ -1,0 +1,146 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "0f845171e9ed11b4153ac7a9d373ae79d4619c91e1b61fdb010f0b39fec417cf",
+    "role": "author",
+    "session_id": "20260826T142342Z-codex-retention-sensitivity-v12-author-b2b1c4b6"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-multiwell-append-recall-v2-scientific-execution",
+      "max_rung": 0,
+      "statement": "One governed four-seed finite execution tests stationarity, transverse margin, direct return, source-cued autonomous recall, append retention, and specificity for five supplied harmonic phase modes in one 14-node shared local product potential."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": true,
+    "require_separate_executor": true,
+    "required_review_kinds": [
+      "contract",
+      "prereg",
+      "software",
+      "result"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-multiwell-append-recall-v2-scientific",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "ee34a5c6f4074f32c99823dc4362f667e976acef79be3bd2eb42be7ea82866f4",
+      "work_id": "lmw2-fd8727842e645937c075ff3c65764e67",
+      "work_spec_sha256": "8380ec30c398b401b813f5754ec9dbf168dc2013facebeb349d683a2819cf6a3"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V2_SCIENTIFIC_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_multiwell_append_recall_v2/runner.py",
+        "--mode",
+        "governed",
+        "--out-dir",
+        "experiments/lm_core/results/nursery_multiwell_append_recall_v2/governed-v2",
+        "--lease-claim",
+        "experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v2/governed-v2.json"
+      ],
+      "command_id": "RUN_NURSERY_MULTIWELL_APPEND_RECALL_V2_SCIENTIFIC",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "scientific",
+  "generation": 0,
+  "object_sha256": "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "5d6598525668f134517ab5226e316a409a51f49d",
+  "prepublication_tree": "7c9783844ec827476f6b3a057b5a4d7f597d7fd3",
+  "question": {
+    "protocol_evidence_id": "NURSERY_MULTIWELL_APPEND_RECALL_V2_GOVERNED",
+    "question_key": "SCIENTIFIC:NURSERY:MULTIWELL_APPEND_RECALL:FINITE_FOUR_SEED:V2",
+    "statement": "Can the V2 observability-repaired shared local multiwell carrier retain five supplied PLM fingerprints through direct perturbation, source-only cue withdrawal, and append of the fifth factor, while its per-seed overwrite and edge-scramble hard controls remain valid under the frozen [2026082801, 2026082802, 2026082803, 2026082804] governed assay?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "contract_reviewer",
+      "prereg_reviewer",
+      "software_reviewer",
+      "executor",
+      "result_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "contract_reviewer"
+      },
+      {
+        "left_role": "author",
+        "right_role": "prereg_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "result_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "result_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/hypotheses/LMHYP-0034.json",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/README.md",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/requirements-science.lock",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/runner.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/scientific_preregistration.json",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/source_contract_check.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/tests/__init__.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/tests/test_multiwell_append_recall.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/validate_results.py",
+      "experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V2_DESIGN_2026-08-26.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+      "experiments/lm_core/research_manifests/lmw2-0f845171e9ed11b4153ac7a9d373ae79.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py",
+      "foundationctl",
+      "program/living_mind/work_objects/lmw2-fd8727842e645937c075ff3c65764e67/decision/ee34a5c6f4074f32c99823dc4362f667e976acef79be3bd2eb42be7ea82866f4.json",
+      "program/living_mind/work_objects/lmw2-fd8727842e645937c075ff3c65764e67/work_spec/8380ec30c398b401b813f5754ec9dbf168dc2013facebeb349d683a2819cf6a3.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v2/governed-v2.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+      "experiments/lm_core/results/nursery_multiwell_append_recall_v2/governed-v2"
+    ]
+  },
+  "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79"
+}
