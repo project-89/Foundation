@@ -188,6 +188,15 @@ NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY = {
         "f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24"
     ),
 }
+NURSERY_CUE_ASSOCIATION_PUBLISHER_ACTIVATION_DEPENDENCY = {
+    "decision_sha256": (
+        "5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96"
+    ),
+    "work_id": "lmw2-563867e5eda4d9649ad7fa6c14de7709",
+    "work_spec_sha256": (
+        "6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081"
+    ),
+}
 RECEIPT_ROOT = "experiments/lm_core/reconciliation/v2_receipts"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -3177,10 +3186,17 @@ def _validate_nursery_cue_association_frontier_v1(
     if (
         any(not isinstance(row, Mapping) for row in dependencies)
         or NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY not in dependencies
-        or NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY not in dependencies
     ):
         raise PublicationError(
-            "Cue-association WorkSpec lacks its exact V2-result or publisher-source Decision"
+            "Cue-association WorkSpec lacks its exact V2-result Decision"
+        )
+    if NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY not in dependencies:
+        raise PublicationError(
+            "Cue-association WorkSpec lacks its exact publisher-source Decision"
+        )
+    if NURSERY_CUE_ASSOCIATION_PUBLISHER_ACTIVATION_DEPENDENCY not in dependencies:
+        raise PublicationError(
+            "Cue-association WorkSpec lacks its exact publisher-activation Decision"
         )
     expected_argv = [
         "experiments/lm_core/run_exact_python.sh",
@@ -3387,6 +3403,11 @@ def _validate_nursery_cue_association_frontier_v1(
             },
             "preregistration": prereg_artifact,
             "protocol_id": NURSERY_CUE_ASSOCIATION_PROTOCOL_ID,
+            "publisher_activation_authority": dependency_map[
+                NURSERY_CUE_ASSOCIATION_PUBLISHER_ACTIVATION_DEPENDENCY[
+                    "decision_sha256"
+                ]
+            ],
             "publisher_source_authority": dependency_map[
                 NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY[
                     "decision_sha256"

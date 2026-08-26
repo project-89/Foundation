@@ -80,6 +80,9 @@ class CueAssociationFrontierRouteTests(unittest.TestCase):
             "dependencies": [
                 dict(publisher.NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY),
                 dict(publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY),
+                dict(
+                    publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_ACTIVATION_DEPENDENCY
+                ),
             ],
             "object_sha256": self.work_spec_sha256,
             "question": {
@@ -240,16 +243,37 @@ class CueAssociationFrontierRouteTests(unittest.TestCase):
             validated.protocol_seals["publisher_source_authority"],
             publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY,
         )
+        self.assertEqual(
+            validated.protocol_seals["publisher_activation_authority"],
+            publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_ACTIVATION_DEPENDENCY,
+        )
 
     def test_missing_dependency_and_broad_write_scope_fail_closed(self) -> None:
-        missing = dict(self.spec)
-        missing["dependencies"] = [
-            dict(publisher.NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY)
+        missing_source = dict(self.spec)
+        missing_source["dependencies"] = [
+            dict(publisher.NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY),
+            dict(publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_ACTIVATION_DEPENDENCY),
         ]
         with self.assertRaisesRegex(publisher.PublicationError, "publisher-source"):
             publisher._validate_nursery_cue_association_frontier_v1(
                 self.repo,
-                missing,
+                missing_source,
+                {},
+                self.receipt,
+                self.command,
+            )
+        missing_activation = dict(self.spec)
+        missing_activation["dependencies"] = [
+            dict(publisher.NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY),
+            dict(publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY),
+        ]
+        with self.assertRaisesRegex(
+            publisher.PublicationError,
+            "publisher-activation",
+        ):
+            publisher._validate_nursery_cue_association_frontier_v1(
+                self.repo,
+                missing_activation,
                 {},
                 self.receipt,
                 self.command,
