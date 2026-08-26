@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T10:19:40.191541Z",
+  "branch": "codex/register-c71712f9-4b104356",
+  "commit": "84dd1e5e3be591bedec72b0c623522eed69ddc3f",
+  "content_sha256": "becf4a25bb027ddb7c8e5da5aeebcc33fb13eaae9a8448fb170b4cc37a7ecda2",
+  "id": "20260826T101940Z-LM-CORE-RIG-handoff-becf4a25bb02",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-d98b81e489f76fd3ab6dc193c71712f9"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T101849Z-codex-retention-sensitivity-v12-author-1557ce9a",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_NURSERY_PLM_BASIN_CUE_WITHDRAWAL_001 (lmw2-d98b81e489f76fd3ab6dc193c71712f9).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
