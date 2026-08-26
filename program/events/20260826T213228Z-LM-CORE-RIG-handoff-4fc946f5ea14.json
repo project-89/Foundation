@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T21:32:28.920655Z",
+  "branch": "codex/register-cc341031-cc10338a",
+  "commit": "d60dcbe055985ba26f42ec3b27d8199f25b79c2b",
+  "content_sha256": "4fc946f5ea14c05bd9499957661a99fd87f5c63db62e38238af6cb6d17871293",
+  "id": "20260826T213228Z-LM-CORE-RIG-handoff-4fc946f5ea14",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-6873a115814c6658c318b59dcc341031"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T213102Z-codex-retention-sensitivity-v12-author-4d4c9aa4",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC_001 (lmw2-6873a115814c6658c318b59dcc341031).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
