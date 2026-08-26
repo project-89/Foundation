@@ -1,0 +1,118 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "563867e5eda4d9649ad7fa6c14de77097cbe26e1f65b85bdc68ad4506fca8ae2",
+    "role": "author",
+    "session_id": "20260826T184027Z-codex-retention-sensitivity-v12-author-bd54e548"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-multiwell-v2-publisher-repair-protected-source-activation-only",
+      "max_rung": 0,
+      "statement": "Engineering, credit-false protected-byte activation attestation only. Consume COMPLETE publisher-repair source Decision 33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc for Work lmw2-d9bce706b000f2281ea274239b13cb28 / generation-3 WorkSpec f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24 / receipt-only Candidate 71d976c9bb0eb9d8d954a896887627cbb7e3da03d819659898bff58950fb3146 / PASS software Review 2f0a0b62f4eb33b606e33daffc8929306ead1c9dba180c5da26c292a1bbf38b2. Attest without rewriting exactly the two reviewed donor postimages already present on clean canonical main: scientific_result_publisher.py at blob 7112317fa15166676b654161b51d7313108bb673 / SHA-256 8d2cd70b8042d22b97357acb1f26654d9c5f9b8745abdf8893fbee7bf1e75fd0 and test_scientific_result_publisher.py at blob 31fa71e53b972181feddbb03d022b710615da1de / SHA-256 b7b4ba6393f5ed0de82223c264b1c8904a9c2540f35808529380dc37500de5d3. Re-run the exact corrected generation-3 pinned isolated command: all 34 publisher tests, all 29 work-object tests, and the 17-test synthetic V2 source contract, with exact pre/post cache-census equality. Add static and mocked-dispatch controls proving that publish-result and recover-result share the authenticated CPython 3.12.11 / NumPy 2.2.6 route and that recovery delegates to publication with recover=True before any fence or journal mutation. The Candidate may add only its compact operational receipt and must change zero source bytes. This grants protected activation of only those two exact identities. It grants no actual publication, recovery, fence or journal mutation, preserved-run access, scientific Work, seed access, execution, RunReceipt, result reinterpretation, finding, capability, safety, Nursery or Living Mind capability, architecture rung, or empirical credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-multiwell-v2-publisher-repair-protected-activation",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc",
+      "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+      "work_spec_sha256": "f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_PROTECTED_ACTIVATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import ast,hashlib,json,os,pathlib,re,signal,subprocess,sys,time\nfrom unittest import mock\nP=pathlib.Path;ROOT=P.cwd().resolve();START=time.monotonic();LIMIT=285.0\nSOURCE_WORK='lmw2-d9bce706b000f2281ea274239b13cb28';SOURCE_SPEC='f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24';SOURCE_CAND='71d976c9bb0eb9d8d954a896887627cbb7e3da03d819659898bff58950fb3146';SOURCE_REVIEW='2f0a0b62f4eb33b606e33daffc8929306ead1c9dba180c5da26c292a1bbf38b2';SOURCE_DECISION='33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc';SOURCE_INTEGRATION='0b9bfb1a1b816b80fa107f2337d78f8a4d375adf';SOURCE_TREE='3421bcbc2e4b4cf562aef5583598f120ae4802f0'\nSOURCE_RECEIPT=f'experiments/lm_core/reconciliation/v2_receipts/{SOURCE_WORK}/QUALIFY_NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_G3.operational.json'\nPATHS=['experiments/lm_core/command_center/scientific_result_publisher.py','experiments/lm_core/tests/test_scientific_result_publisher.py']\nEXPECTED={PATHS[0]:{'bytes':188390,'git_blob':'7112317fa15166676b654161b51d7313108bb673','mode':'100644','sha256':'8d2cd70b8042d22b97357acb1f26654d9c5f9b8745abdf8893fbee7bf1e75fd0'},PATHS[1]:{'bytes':87648,'git_blob':'31fa71e53b972181feddbb03d022b710615da1de','mode':'100644','sha256':'b7b4ba6393f5ed0de82223c264b1c8904a9c2540f35808529380dc37500de5d3'}}\nG3_COMMAND_SOURCE_SHA='4e7d48a0fd547d2411141eec8d8dc9c80d0bd069f37cf22d84d5749443710a04';RUNNER_SHA='1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6'\ndef expired(*_):raise TimeoutError('285-second publisher-repair protected-activation wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(285)\n",
+        "def run(argv,check=True,text=False,env=None):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';r=subprocess.run(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env=env)\n if check and r.returncode:raise RuntimeError((argv,r.returncode,r.stdout,r.stderr))\n return r\ndef gout(*args):return run(['git',*args]).stdout\ndef gtext(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(value):return (json.dumps(value,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef object_sha(value):\n pre=dict(value);pre.pop('object_sha256',None);return H(stable(pre))\ndef load(kind,digest):\n path=ROOT/'program/living_mind/work_objects'/SOURCE_WORK/kind/(digest+'.json');value=json.loads(path.read_bytes());assert value['work_id']==SOURCE_WORK and value['object_sha256']==digest and object_sha(value)==digest;return value\ndef identity(revision,path):\n raw=gout('show',f'{revision}:{path}');fields=gtext('ls-tree',revision,'--',path).split();assert len(fields)>=4 and fields[1]=='blob';return {'bytes':len(raw),'git_blob':fields[2],'mode':fields[0],'sha256':H(raw)}\nCACHE_ROOTS=[ROOT/P('experiments/lm_core/command_center'),ROOT/P('experiments/lm_core/tests'),ROOT/P('experiments/lm_core/nursery_multiwell_append_recall_v2')];CACHE_DIR='experiments/lm_core/command_center/__pycache__'\ndef cache_census():\n out=[]\n for base in CACHE_ROOTS:\n  assert base.is_dir() and not base.is_symlink()\n  for path in sorted(base.rglob('*')):\n   if path.name!='__pycache__' and path.suffix!='.pyc':continue\n   info=path.lstat();rel=path.relative_to(ROOT).as_posix();assert not path.is_symlink()\n   if path.name=='__pycache__':assert path.is_dir();out.append({'path':rel,'type':'directory','mode':info.st_mode&0o777})\n   else:assert path.is_file() and info.st_nlink==1;raw=path.read_bytes();out.append({'path':rel,'type':'file','mode':info.st_mode&0o777,'bytes':len(raw),'sha256':H(raw)})\n return out\n",
+        "assert sys.version_info[:3]==(3,12,11) and sys.flags.isolated==1 and sys.flags.dont_write_bytecode==1 and sys.flags.no_user_site==1\nassert H(P(sys.executable).read_bytes())=='7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2' and H((ROOT/'experiments/lm_core/run_exact_python.sh').read_bytes())==RUNNER_SHA\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert run(['git','merge-base','--is-ancestor',SOURCE_INTEGRATION,'HEAD'],check=False).returncode==0\nassert gtext('rev-parse',SOURCE_INTEGRATION)==SOURCE_INTEGRATION and gtext('rev-parse',SOURCE_INTEGRATION+'^{tree}')==SOURCE_TREE\nbaseline={path:identity('HEAD',path) for path in PATHS};assert baseline==EXPECTED\nfor path,expected in EXPECTED.items():\n raw=(ROOT/path).read_bytes();fields=gtext('ls-files','-s','--',path).split();assert not (ROOT/path).is_symlink() and {'bytes':len(raw),'git_blob':gtext('hash-object',path),'mode':fields[0],'sha256':H(raw)}==expected\nCACHE_BEFORE=cache_census()\nfor item in CACHE_BEFORE:\n if item['type']=='directory':assert item['path']==CACHE_DIR\n else:assert item['type']=='file' and P(item['path']).parent.as_posix()==CACHE_DIR and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*\\.cpython-314\\.pyc',P(item['path']).name)\nspec=load('work_spec',SOURCE_SPEC);candidate=load('candidate',SOURCE_CAND);review=load('review',SOURCE_REVIEW);decision=load('decision',SOURCE_DECISION)\nassert spec['generation']==3 and spec['authorizing_decision_sha256']=='62d1bda8d67b24e0da2b3f2508f80c6c68f86a8f0a02a866652e6d26adfcde58'\nassert candidate['work_spec_sha256']==SOURCE_SPEC and candidate['candidate_commit']==SOURCE_INTEGRATION and candidate['candidate_tree']==SOURCE_TREE and candidate['changed_paths']==[SOURCE_RECEIPT]\nassert [row['path'] for row in candidate['content_inventory']]==[SOURCE_RECEIPT]\nassert review['target_type']=='candidate' and review['target_sha256']==SOURCE_CAND and review['work_spec_sha256']==SOURCE_SPEC and review['verdict']=='PASS' and review['review_kind']=='software'\nassert decision['work_spec_sha256']==SOURCE_SPEC and decision['disposition']=='complete' and decision['integration_commit']==SOURCE_INTEGRATION and decision['integration_tree']==SOURCE_TREE and decision['review_sha256s']==[SOURCE_REVIEW]\nassert sorted(decision['causal_inputs'])==sorted([SOURCE_SPEC,SOURCE_CAND,SOURCE_REVIEW])\n",
+        "g3=spec['exact_commands'];assert len(g3)==1 and g3[0]['command_id']=='QUALIFY_NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_G3' and g3[0]['cwd']=='.'\nassert g3[0]['argv'][:3]==['experiments/lm_core/run_exact_python.sh','-c',\"import sys;exec(''.join(sys.argv[1:]))\"] and H(''.join(g3[0]['argv'][3:]).encode())==G3_COMMAND_SOURCE_SHA\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\nqualified=run(g3[0]['argv'],text=True,env=env)\nif qualified.stdout:print(qualified.stdout,end='')\nif qualified.stderr:print(qualified.stderr,end='',file=sys.stderr)\nqout=json.loads(qualified.stdout.strip().splitlines()[-1])\nassert qout['status']=='PASS' and qout['publisher_tests']==34 and qout['work_object_tests']==29 and qout['v2_focused_tests']==17 and qout['total_tests']==80\nassert qout['runtime']=='authenticated-cpython-3.12.11-numpy-2.2.6' and qout['current_postimages_exact'] is True and qout['source_transplant'] is False and qout['cache_census_unchanged'] is True\nfor denied in ['scientific_execution','scientific_seed_access','preserved_run_corpus_access','recovery','scientific_result_publication','fence_mutation','journal_mutation','source_activation','credit']:assert qout[denied] is False\npublisher_source=(ROOT/PATHS[0]).read_text(encoding='utf-8');tree=ast.parse(publisher_source);funcs={node.name:node for node in tree.body if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))}\nrecover=funcs['recover_result'];assert len(recover.body)==1 and isinstance(recover.body[0],ast.Return);call=recover.body[0].value;assert isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id=='publish_result' and call.args==[]\nkeywords={kw.arg:kw.value for kw in call.keywords};assert set(keywords)=={'repo_root','coord_home','work_id','run_id','publisher_actor','recover'} and isinstance(keywords['recover'],ast.Constant) and keywords['recover'].value is True\nfor name in ['repo_root','coord_home','work_id','run_id','publisher_actor']:assert isinstance(keywords[name],ast.Name) and keywords[name].id==name\npublish=funcs['publish_result'];auth=[i for i,node in enumerate(publish.body) if isinstance(node,ast.Expr) and isinstance(node.value,ast.Call) and isinstance(node.value.func,ast.Name) and node.value.func.id=='_load_authenticated_nursery_multiwell_v2_numpy'];tries=[i for i,node in enumerate(publish.body) if isinstance(node,ast.Try)];assert len(auth)==1 and len(tries)==1 and auth[0]<tries[0]\n",
+        "sys.path.insert(0,str(ROOT));from experiments.lm_core.command_center import research_runtime as runtime\nPROBE_WORK='lmw2-'+'7'*32;seen={}\ndef probe(command,attribute):\n calls=[]\n def inert(**kwargs):calls.append(kwargs);return {'credit':False,'route':command}\n with mock.patch.object(runtime.scientific_result_publisher,attribute,side_effect=inert),mock.patch.object(runtime,'_print'):\n  code=runtime.main(['--repo-root',str(ROOT),command,'--work',PROBE_WORK,'--run','sealed-static-parity-probe','--actor','static-parity-probe','--timeout','1','--json'])\n assert code==0 and len(calls)==1;kwargs=calls[0];assert kwargs['repo_root']==ROOT and kwargs['work_id']==PROBE_WORK and kwargs['run_id']=='sealed-static-parity-probe' and kwargs['publisher_actor']=='static-parity-probe';seen[command]=sorted(kwargs)\nprobe('publish-result','publish_result');probe('recover-result','recover_result');assert seen['publish-result']==seen['recover-result']==['coord_home','publisher_actor','repo_root','run_id','work_id']\nassert {path:identity('HEAD',path) for path in PATHS}==baseline==EXPECTED\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b'' and gout('diff','--cached','--check')==b''\nCACHE_AFTER=cache_census();assert CACHE_AFTER==CACHE_BEFORE\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','activation':'exact-two-current-postimage-attestation','source_work_id':SOURCE_WORK,'source_work_spec_sha256':SOURCE_SPEC,'source_candidate_sha256':SOURCE_CAND,'source_review_sha256':SOURCE_REVIEW,'source_decision_sha256':SOURCE_DECISION,'source_postimages_attested':2,'source_bytes_changed':0,'receipt_only_candidate':True,'publisher_tests':34,'work_object_tests':29,'v2_focused_tests':17,'total_tests':80,'future_publish_recover_operational_parity':True,'operational_parity_probes':2,'future_route':'run_exact_python.sh isolated research_runtime dispatch','cache_baseline_entries':len(CACHE_BEFORE),'cache_baseline_sha256':H(json.dumps(CACHE_BEFORE,sort_keys=True,separators=(',',':')).encode()),'cache_census_unchanged':True,'internal_limit_seconds':285,'elapsed_seconds':round(elapsed,6),'runtime':'authenticated-cpython-3.12.11-numpy-2.2.6','actual_publish_result':False,'actual_recover_result':False,'preserved_run_corpus_access':False,'scientific_execution':False,'scientific_seed_access':False,'fence_mutation':False,'journal_mutation':False,'source_activation_decision_pending':True,'credit':False},sort_keys=True,separators=(',',':')))\n"
+      ],
+      "command_id": "ACTIVATE_NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_PROTECTED_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "a4a79f621a2140424775dc270f1defeafee82755",
+  "prepublication_tree": "aeac93bda6be1bd3796f95619d3355c0bd5d2763",
+  "question": {
+    "protocol_evidence_id": "NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_PROTECTED_ACTIVATION_2_FILES_80_TESTS_2_PARITY_PROBES",
+    "question_key": "CONTROL:NURSERY:MULTIWELL_APPEND_RECALL:V2:PUBLISHER_RUNTIME_RECEIPT_REPAIR:PROTECTED_ACTIVATION:V1",
+    "statement": "Can the already-canonical exact two-postimage V2 publisher runtime and receipt-handoff repair receive its separately required protected-byte activation authority, without rewriting a source byte, after re-running the corrected pinned isolated 80-test qualification with unchanged cache census and proving static, non-operational publish-result/recover-result routing parity?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/hypotheses/LMHYP-0034.json",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-563867e5eda4d9649ad7fa6c14de7709",
+      "experiments/lm_core/research_manifests/lmw2-563867e5eda4d9649ad7fa6c14de7709.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "foundationctl",
+      "program/living_mind/work_objects/lmw2-d9bce706b000f2281ea274239b13cb28",
+      "program/packets/LM-CORE-RIG.json",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-563867e5eda4d9649ad7fa6c14de7709",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py"
+    ]
+  },
+  "work_id": "lmw2-563867e5eda4d9649ad7fa6c14de7709"
+}
