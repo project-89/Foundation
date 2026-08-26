@@ -34,4 +34,3 @@ python experiments/lm_core/nursery_plm_contrast_convergence_v1/source_contract_c
 No result from this package grants storage-capacity, NPD, topology-invariance,
 growth, Nursery, Living Mind, biological-memory, scientific, architectural, or
 capability credit.
-
