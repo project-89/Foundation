@@ -48,7 +48,8 @@ DESIGN_RELATIVE = Path(
 )
 HYPOTHESIS_RELATIVE = Path("experiments/lm_core/hypotheses/LMHYP-0035.json")
 THEORY_RELATIVE = Path(
-    "docs/NURSERY_ATTRACTOR_VS_CUE_ASSOCIATION_PLASTICITY_2026-08-26.md"
+    "experiments/lm_core/nursery_cue_association_frontier_v1/"
+    "NURSERY_ATTRACTOR_VS_CUE_ASSOCIATION_PLASTICITY_2026-08-26.md"
 )
 FORMAL_RELATIVE = Path("Foundation/Rung0_Substrate/CueWithdrawalRecall.lean")
 V2_MODEL_RELATIVE = Path("experiments/lm_core/nursery_multiwell_append_recall_v2/model.py")
