@@ -1,0 +1,55 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,re,shutil,subprocess,tempfile,time\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();START=time.monotonic();LIMIT=240.0\nBASE='3d4abbe0c669e9e78d69dae5391d26405ff6ead5';PW='lmw2-80fcf170ea8f33481d41078e0d960f4e';PWS='26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708';PC='b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8';PR='784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370';PD='c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035'\nC=[('e4c1746deff3db1d8fb1cc4d640fe9c717dac741',BASE,'2b588c0cefd12f009f8737a55304fbae030c45df',['Foundation/Rung0_Substrate/EstimatorDescentMargin.lean','Foundation/Rung0_Substrate/SupportedStationarityGeometry.lean']),('fd34b514235555918dcd0aff6f8f12082c760136','e4c1746deff3db1d8fb1cc4d640fe9c717dac741','ad861ccfbf9bc7db2e3128596f3bf085b73a55dc',['Foundation/Rung0_Substrate/SupportedKuramotoStationarity.lean']),('e5406197cf4aa4682ca2e8b3ebb8bc6721158ba7','fd34b514235555918dcd0aff6f8f12082c760136','849f84f7e26ae70a2e76af1159b591baef98d2ec',['Foundation/Rung0_Substrate/MultiwellPhaseMemory.lean']),('4dbd427b2c331a418949eb0f94f07a4cf7714b26','e5406197cf4aa4682ca2e8b3ebb8bc6721158ba7','92590ca298745e9922fcca286ec60763f634fe61',['Foundation/Rung0_Substrate/MultiwellPhaseMemoryCurvature.lean'])]\n",
+    "A={'Foundation/Rung0_Substrate/SupportedStationarityGeometry.lean':('f280686d8a4a8bb9078ee71579173c715aa86e95',5069,'201da8e94d2eb8083d6a13d2a3caa65e61ff0c2070efd362344139082466a386'),'Foundation/Rung0_Substrate/EstimatorDescentMargin.lean':('30c2c104c077515226716411b56fa92e15e1ea06',5652,'21c90b13e3722dd23189bb012283d12d6570f180472406822468b6d47a784c24'),'Foundation/Rung0_Substrate/SupportedKuramotoStationarity.lean':('387d51fe6e2300374e85fd5d8b6e9080c4241097',7121,'ab85bb87015d44cce93234ba1af8161b5d1f9de862ad3c64e7509df578e48f3a'),'Foundation/Rung0_Substrate/MultiwellPhaseMemory.lean':('4b3bdd58f44a4ea2b8dc35c09b70957b4242fffb',12252,'63f3a74c61450c6d6e298f7f1c87db5c6e794e119d5ca9cff2c787e8c6059c09'),'Foundation/Rung0_Substrate/MultiwellPhaseMemoryCurvature.lean':('f0b386e22c48c7e07d6d0bc61685709aa3fa22eb',16241,'0a335bfd9b9ea5329269da4dfbfd79d038cf6dbab8e1da1de1b8ddfd536e212c')}\nT=['Foundation.Rung0_Substrate.SupportedStationarityGeometry','Foundation.Rung0_Substrate.EstimatorDescentMargin','Foundation.Rung0_Substrate.SupportedKuramotoStationarity','Foundation.Rung0_Substrate.MultiwellPhaseMemory','Foundation.Rung0_Substrate.MultiwellPhaseMemoryCurvature']\nN='Foundation.Rung0.'\nD=[N+x for x in 'exists_stationarityCorrection_iff_neg_mem_range sub_mem_ker_of_stationarityCorrections norm_le_of_stationarityCorrection_mem_ker_orthogonal exists_minimumNorm_stationarityCorrection no_stationarityCorrection_of_normBudget_lt_minimum no_bounded_stationarityCorrection_of_radius_lt_minimum estimator_inner_lower_bound estimator_inner_pos_of_error_lt_norm loss_strictly_decreases_of_upperModel_alignment loss_strictly_decreases_of_estimator_error supportedKuramotoEdgeDriftMap_apply supportedKuramotoEdgeDrift_add exists_supportedKuramotoCorrection_iff_neg_mem_range exists_minimumNorm_supportedKuramotoCorrection neg_baseWeight_is_stationarityCorrection no_bounded_supportedKuramotoCorrection_of_radius_lt_minimum'.split()]\n",
+    "D += [N+x for x in 'phaseMemoryFactor_eq_zero_of_realizes phaseMemoryFactor_line_hasDerivAt phaseMemoryFactor_line_hasDerivAt_zero_of_realizes multiwellEdgePotential_line_hasDerivAt_zero multiwellPhasePotential_line_hasDerivAt_zero multiwellPhasePotential_insert_preserves_prior_stationarity multiwellStoredCurvatureWeight_nonneg multiwellStoredCurvatureWeight_insert multiwellStoredCurvatureWeight_insert_eq_zero_of_cos_eq_one multiwellEdgePotential_line_hasDerivAt multiwellPhasePotential_line_hasDerivAt multiwellPhasePotential_line_deriv_eq multiwellEdgeLineDerivative_hasDerivAt_zero multiwellPhaseLineDerivative_hasDerivAt_zero multiwellPhasePotential_line_secondDeriv multiwellStoredCurvatureWeight_pos weightedEdgeDirichlet_pos_of_detectsGauge multiwellPhasePotential_line_secondDeriv_pos_of_discrimination'.split()]\ndef run(a,check=True,**kw):\n left=LIMIT-(time.monotonic()-START);assert left>0,'240-second internal wall exhausted';r=subprocess.run(a,timeout=left,check=False,**kw)\n if check and r.returncode:raise RuntimeError((a,r.returncode,getattr(r,'stdout',None),getattr(r,'stderr',None)))\n return r\ndef git(*a):return run(['git',*a],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()\ndef load(k,d):\n q=P('program/living_mind/work_objects')/PW/k/(d+'.json');o=json.loads(q.read_text());assert o['object_sha256']==d and o['work_id']==PW;return o\nassert len(A)==5 and len(T)==5 and len(D)==34 and len(set(D))==34\nassert git('status','--porcelain')=='' and run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\n",
+    "w=load('work_spec',PWS);c=load('candidate',PC);v=load('review',PR);d=load('decision',PD)\nassert c['work_spec_sha256']==PWS and v['work_spec_sha256']==PWS and v['candidate_sha256']==PC and v['verdict']=='PASS'\nassert d['work_spec_sha256']==PWS and d['disposition']=='complete' and d['review_sha256s']==[PR] and sorted(d['causal_inputs'])==sorted([PWS,PC,PR])\npacket=P('program/packets/LM-CORE-RIG.json').read_bytes();assert len(packet)==9840 and H(packet)=='41976a891ada5e7d4fe1dee91db81340396a3c38c07643c3d5a26a10ff909820'\nfor p in A:assert not P(p).exists() and not P(p).is_symlink(),('destination exists',p)\nfor commit,parent,tree,paths in C:\n assert git('rev-parse',commit)==commit and git('rev-parse',commit+'^')==parent and git('rev-parse',commit+'^{tree}')==tree\n assert sorted(git('diff-tree','--no-commit-id','--name-only','-r',commit).splitlines())==sorted(paths)\n for p in paths:\n  blob,n,h=A[p];assert git('rev-parse',commit+':'+p)==blob\n  raw=run(['git','cat-file','blob',blob],stdout=subprocess.PIPE).stdout;assert len(raw)==n and H(raw)==h and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\nrun(['git','cherry-pick','--no-commit',*[x[0] for x in C]],stdout=subprocess.PIPE,stderr=subprocess.PIPE)\npaths=sorted(A);assert git('diff','--cached','--name-only').splitlines()==paths;run(['git','diff','--cached','--check'])\nfor p,(blob,n,h) in A.items():\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and git('hash-object',p)==blob and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\n",
+    "assert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nW={x.strip() for x in P('AXIOM_ALLOWLIST.txt').read_text().splitlines() if x.strip() and not x.lstrip().startswith('#')};assert W=={'propext','Classical.choice','Quot.sound'}\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink() and (Z/'packages').is_dir() and not (Z/'packages').is_symlink();assert git('-C',str(M),'rev-parse','HEAD')=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nlake=shutil.which('lake');assert lake is not None\nb=run([lake,'--no-cache','build',*T],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)\nsource='import Foundation.Rung0_Substrate.SupportedStationarityGeometry\\nimport Foundation.Rung0_Substrate.EstimatorDescentMargin\\nimport Foundation.Rung0_Substrate.SupportedKuramotoStationarity\\nimport Foundation.Rung0_Substrate.MultiwellPhaseMemory\\nimport Foundation.Rung0_Substrate.MultiwellPhaseMemoryCurvature\\n\\n'+'\\n'.join('#print axioms '+x for x in D)+'\\n'\nq=None\ntry:\n with tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='nursery_multiwell_five_axioms_',dir=os.environ['TMPDIR'],delete=False,encoding='utf-8') as f:f.write(source);q=f.name\n a=run([lake,'env','lean',q],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)\nfinally:\n if q is not None:P(q).unlink(missing_ok=True)\nassert a.stderr=='';out=a.stdout;assert 'sorryAx' not in out and all((\"'\"+x+\"'\") in out for x in D)\n",
+    "bases=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',out,re.S)\nfor basis in bases:assert {x.strip() for x in re.sub(r'\\s+',' ',basis).split(',') if x.strip()}<=W\nassert len(bases)+out.count('does not depend on any axioms')==len(D)\nfor p,(blob,n,h) in A.items():\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and git('hash-object',p)==blob\nstatus=git('status','--porcelain=v1','--untracked-files=all').splitlines();assert status==['A  '+p for p in paths],status\nelapsed=time.monotonic()-START;assert elapsed<=LIMIT\nprint(json.dumps({'status':'PASS','credit':False,'source_files':5,'donor_commits':[x[0] for x in C],'focused_targets':5,'theorem_declarations':34,'forbidden_tokens':['admit','axiom','opaque','sorry','unsafe'],'axiom_allowlist':sorted(W),'build_stdout_sha256':H(b.stdout.encode()),'build_stderr_sha256':H(b.stderr.encode()),'axiom_stdout_sha256':H(out.encode()),'axiom_stderr_sha256':H(a.stderr.encode()),'packet_lineage':{'work_id':PW,'work_spec_sha256':PWS,'candidate_sha256':PC,'review_sha256':PR,'decision_sha256':PD},'internal_limit_seconds':240,'elapsed_seconds':round(elapsed,6),'foundation_umbrella':False,'generated_registry':False,'scientific_execution':False,'scientific_seed_access':False},sort_keys=True))\n"
+  ],
+  "authority_commit": "d380e06179d9d1d88c5da7412d310595d68b0715",
+  "authority_tree": "f5de3783c3fdab68e03eab519af4eb4b4f03759e",
+  "command_id": "QUALIFY_NURSERY_MULTIWELL_FIVE_MODULE_SOURCE_EXACT_V1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "d8a625955f677200210850f7fc61d67318b529e8e59e3dff13d41f265d7aee5a",
+    "role": "producer",
+    "session_id": "20260826T085635Z-codex-retention-builder-v1-4-486c8070"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 229,
+    "sha256": "d88deee5a5aeb363079116658a2b9eb29449608fff5f752dc75ba079f910c2eb"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-d47ae9d81c2c935f59e7629fc158e23f",
+  "work_spec_sha256": "331be0ad641c5d0e0f4502cdd03e7f434c631efe7095269cc6e7ed7db2a9ed40"
+}
