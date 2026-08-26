@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-26T06:10:12.973791Z",
+  "branch": "codex/decision-stranded-packet-scope-20260826",
+  "commit": "b0d94ef26f9515dada912b0666314826876880e1",
+  "content_sha256": "3f427062ae4ce70f8d243729d975220ebccbee2410544d62714070e073a02665",
+  "id": "20260826T061012Z-LM-CORE-RIG-handoff-3f427062ae4c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260826T060242Z-fresh-lm-core-evidence-adjudicator-a33cf9ed",
+    "status": "complete",
+    "summary": "Published COMPLETE Decision ad16fb29 for the exact credit-false stranded-four packet-scope amendment; granted only future packet path authority and preserved every source, theorem, Lean, scientific, integration, capability, and rung denial.",
+    "validation": [
+      "Exactly one targeted lm-work-object-check was run for Decision ad16fb29; final read-only projection is PASS, stage complete, merge_state clean, blockers empty, next_action none, projection 749f43d9."
+    ]
+  },
+  "schema_version": 1
+}
