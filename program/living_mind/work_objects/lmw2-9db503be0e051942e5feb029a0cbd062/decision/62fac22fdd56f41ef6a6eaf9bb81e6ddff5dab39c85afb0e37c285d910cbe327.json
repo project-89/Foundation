@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "573edf740e94b9f36f7d313be764553cd20cc6cd925d4729370f02a9d8d4f9eb",
+    "682a5ab6ab4499f13b702bc7bc0c0d8d0a2eca7f820e6f2384006228726be27f",
+    "d66c5d4bfd1b5b6fb89a61ffea783f124ed6b432aae2b96ef177f386a043fa4a"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-multiwell-append-recall-v1-failed-science-scar-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0034.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9db503be0e051942e5feb029a0cbd062",
+          "experiments/lm_core/research_manifests/lmw2-3d99631d07b393f5276dfdf8739453a0.json",
+          "experiments/lm_core/research_manifests/lmw2-9db503be0e051942e5feb029a0cbd062.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-3d99631d07b393f5276dfdf8739453a0/work_spec/e62dfe26b6ff5c8def54b9bbe0074dd3a149a3dd55e72ff7da6c477dace30b07.json",
+          "program/living_mind/work_objects/lmw2-74fb25952df6ca55a049f2b2b5540e0d/decision/b7ba9ea5361d2ec5a27e9a75fe1e3b15f7ada7435ade03bb0fe898c65c5ab08c.json",
+          "program/living_mind/work_objects/lmw2-74fb25952df6ca55a049f2b2b5540e0d/work_spec/2bd78f5ff290e571825cdc9ad92848603bcbc2943c73baabdc4921d713bb38ab.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9db503be0e051942e5feb029a0cbd062"
+        ]
+      },
+      "statement": "Credit-false forensic preservation only. The sole retained scientific statement is existential: at least one seed had (not overwrite_valid) or scramble_full_pass. No seed identity or true disjunct is retained. All four V1 cohort seeds are consumed and may not be retried, rerun, or reused. This grants no scientific result, endpoint, mechanism, capacity, Nursery, Living Mind, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-multiwell-v1-failed-scar-decision-maker",
+    "context_sha256": "67a9b318ab1cf81c8a9bb94ce0202529634357cd116bbb8ac0a9dd9416626bf6",
+    "role": "decision_maker",
+    "session_id": "20260826T130000Z-fresh-multiwell-v1-failed-scar-decision-maker-573edf74"
+  },
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_FAILED_SCIENCE_SCAR_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-multiwell-v1-failed-scar-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T123928Z-codex-retention-sensitivity-v12-author-0bb1585f",
+      "20260826T124630Z-codex-retention-builder-v1-4-f62417e5",
+      "20260826T125113Z-fresh-multiwell-v1-failed-scar-software-referee-682a5ab6"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "d183e15ea5b7f09a9c2f8881c35991d423026f98",
+  "integration_tree": "6411d720198200b46dbd12d3a1b35cfcfbe8e9a6",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0034.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9db503be0e051942e5feb029a0cbd062",
+      "experiments/lm_core/research_manifests/lmw2-3d99631d07b393f5276dfdf8739453a0.json",
+      "experiments/lm_core/research_manifests/lmw2-9db503be0e051942e5feb029a0cbd062.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-3d99631d07b393f5276dfdf8739453a0/work_spec/e62dfe26b6ff5c8def54b9bbe0074dd3a149a3dd55e72ff7da6c477dace30b07.json",
+      "program/living_mind/work_objects/lmw2-74fb25952df6ca55a049f2b2b5540e0d/decision/b7ba9ea5361d2ec5a27e9a75fe1e3b15f7ada7435ade03bb0fe898c65c5ab08c.json",
+      "program/living_mind/work_objects/lmw2-74fb25952df6ca55a049f2b2b5540e0d/work_spec/2bd78f5ff290e571825cdc9ad92848603bcbc2943c73baabdc4921d713bb38ab.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9db503be0e051942e5feb029a0cbd062"
+    ]
+  },
+  "object_sha256": "62fac22fdd56f41ef6a6eaf9bb81e6ddff5dab39c85afb0e37c285d910cbe327",
+  "object_type": "decision",
+  "prepublication_commit": "f907a08f312fdde34596467e79b7a31d82875095",
+  "prepublication_tree": "5b1346bed3ee24b74e9997ccc8dac27c071dfd57",
+  "report": {
+    "bytes": 2612,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9db503be0e051942e5feb029a0cbd062/NURSERY_MULTIWELL_V1_FAILED_SCIENCE_SCAR_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "67a9b318ab1cf81c8a9bb94ce0202529634357cd116bbb8ac0a9dd9416626bf6"
+  },
+  "review_sha256s": [
+    "573edf740e94b9f36f7d313be764553cd20cc6cd925d4729370f02a9d8d4f9eb"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-9db503be0e051942e5feb029a0cbd062",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d66c5d4bfd1b5b6fb89a61ffea783f124ed6b432aae2b96ef177f386a043fa4a"
+}
