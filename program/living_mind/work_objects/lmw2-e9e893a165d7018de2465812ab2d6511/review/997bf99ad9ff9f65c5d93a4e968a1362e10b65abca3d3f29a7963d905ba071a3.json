@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DONOR_PREIMAGE_SUBSTITUTION",
+      "description": "Bind each historical donor parent, tree, single-path delta, Git blob, byte count, SHA-256, and Candidate postimage.",
+      "evidence_sha256": "2ac34bd3fce3f4debb692e6ea55b04a783a62a567f2f8171b9e93b907d057a21",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_INVENTORY_ESCALATION",
+      "description": "Require the Candidate delta to contain exactly four sources plus one focused operational receipt, with publication and close adding only their authority objects.",
+      "evidence_sha256": "2ac34bd3fce3f4debb692e6ea55b04a783a62a567f2f8171b9e93b907d057a21",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ADMITTED_PROOF_OR_AXIOM_INJECTION",
+      "description": "Scan all four exact sources for forbidden declarations and bind all fifteen retained axiom outputs to the three-entry allowlist.",
+      "evidence_sha256": "2ac34bd3fce3f4debb692e6ea55b04a783a62a567f2f8171b9e93b907d057a21",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_OUTPUT_SUBSTITUTION",
+      "description": "Replay focused and external receipt identities and bind registered argv, environment, authority, producer, stdout, stderr, exit, and candidate seals.",
+      "evidence_sha256": "2ac34bd3fce3f4debb692e6ea55b04a783a62a567f2f8171b9e93b907d057a21",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_ATTEMPT_ERASURE_OR_RETRY_BYPASS",
+      "description": "Require the read-only launch-error scar to remain intact and the second attempt to descend from the separately reviewed packet-scope Decision authority.",
+      "evidence_sha256": "2ac34bd3fce3f4debb692e6ea55b04a783a62a567f2f8171b9e93b907d057a21",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SHARED_CACHE_CONTAMINATION",
+      "description": "Require verified copy-on-write clonefile custody and matching content-addressed source/worktree cache verification.",
+      "evidence_sha256": "2ac34bd3fce3f4debb692e6ea55b04a783a62a567f2f8171b9e93b907d057a21",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_QUALIFICATION_TO_CAPABILITY_LAUNDERING",
+      "description": "Constrain PASS to exact Rung-0 source and focused elaboration/axiom evidence, denying all wider semantic, scientific, runtime, capacity, basin, learning, integration, and capability credit.",
+      "evidence_sha256": "2ac34bd3fce3f4debb692e6ea55b04a783a62a567f2f8171b9e93b907d057a21",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_STRANDED_FOUR_MODULE_SOURCE_QUALIFICATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T061716Z-codex-retention-builder-v1-4-f85ced50"
+  },
+  "object_sha256": "997bf99ad9ff9f65c5d93a4e968a1362e10b65abca3d3f29a7963d905ba071a3",
+  "object_type": "review",
+  "prepublication_commit": "65c43ddaa5be2e1d695e6b13f888b29859d3c513",
+  "prepublication_tree": "eea2136f6a92593ba8c44ea82c9801db0822eda5",
+  "punches": [],
+  "report": {
+    "bytes": 4996,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511/QUALIFY_STRANDED_FOUR_MODULE_SOURCE_EXACT_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "2ac34bd3fce3f4debb692e6ea55b04a783a62a567f2f8171b9e93b907d057a21"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "2ac34bd3fce3f4debb692e6ea55b04a783a62a567f2f8171b9e93b907d057a21",
+    "role": "software_reviewer",
+    "session_id": "20260826T062209Z-fresh-lm-core-software-referee-c60b37f6"
+  },
+  "schema_version": 2,
+  "target_sha256": "fdddea14933b162ecd06c63a51db1e24dcf0d3e939814b5ebfe00238f6af1990",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-e9e893a165d7018de2465812ab2d6511",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c"
+}
