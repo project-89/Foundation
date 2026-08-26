@@ -1,0 +1,89 @@
+{
+  "causal_inputs": [
+    "142a155b5e80a937af8ebea3d616e13908a390c0c9262d06881879b2d858405a",
+    "317a171276b912cee8da9b3f96195cd2fe4cb12689c51a467c5f47e4ad0da859",
+    "e5c132b8b58597fb5a564a23b014625f6d0bd31c1241afa3e32aa67a2de7101d"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "registration-packet-preflight-exact-source-qualification-only-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-339594872725deb8fe1cc416ee8b471e",
+          "experiments/lm_core/research_manifests/lmw2-339594872725deb8fe1cc416ee8b471e.json",
+          "foundationctl",
+          "program/living_mind",
+          "program/packets/LM-CORE-RIG.json",
+          "researchctl",
+          "tests/test_foundationctl.py"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/source_qualification_scratch/registration_packet_preflight_6bc25604_receipt_only_v1.marker",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-339594872725deb8fe1cc416ee8b471e"
+        ]
+      },
+      "statement": "Inert, credit-false source qualification only. On packet-amended authority milestone f69e48d46f832b2a3b05a3d1443abfeee1bd8771 / tree 894334b5a9dc919d38d46915422a341b3d0ba3c3 and COMPLETE dependency Decision ad16fb29470ea8560533aff64d4ba706ab503e1721297a54e89e9d15f44de0b7, qualify exact donor commit 6bc25604b0c4ac16494f489306b43a088c6dcb17 / tree b751fddeb6238991bfc973763341c3adcebf0079, whose sole parent is 29f5995d4d3df44180ec8d7df71efa72aa4e8abc / tree 85bc276f645543fdf72e318e07dadc819c168652. The donor modifies exactly seven paths and its canonical compact-JSON preimage/postimage inventory SHA-256 is 8066b2938b0a5b1556c9f7f68c3df3310f4e832cc68b8f1efd6663cb9b5be7ee. Postimages are RESEARCH_RUNTIME.md 5815362193b65c42a2f9f01009c62177c6f011d66e2d0aade5ef2c7d63d9f18d / 10,378 bytes; hermes_adapter.py 1dab487dd7851ecadc19eca92a1d122fde3e725503d3e249531d9b587ec8ea00 / 32,741; research_runtime.py 5b34df495e2ee6dbe10f761ef6b05806623d96b152f5527cf7175787af2d39c4 / 41,981; test_research_runtime.py 9ce6fc652d743058e7bf2b2e27312bb97694237c66855c8159c34ad7f0ff0fd0 / 36,967; test_work_objects.py 9cb6f18797fd186cacdc46467b30d7bf1572df6a33cc40129893dc06714a8756 / 62,707; foundationctl 25f1b18d98ba34b4e57dfd059cc736adc8ac80172f9efdcd34d962dc2173649d / 844,735; tests/test_foundationctl.py 393b8722ae079a652925bb4eedefe2832de5d93e58710c9b74ebac546b2724df / 445,989. Run only the previously green bounded surface: six focused admission/runtime tests, all 29 work-object tests, all 15 Hermes-adapter tests, and all 12 research-executor tests, for 62 test invocations / 61 unique tests, under a 285-second internal wall; the operator wrapper must remain at or below 360 seconds. Deliberately do not rerun the 31-test research-runtime module: its prior donor audit ended 29 passed / 31 total with two pre-existing errors caused by the two WorkSpecs 7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217 and ac3ae6d835363e323a3b9603a255b7e187d533616420722f9b2419fcd0de3d96 for lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b. Deliberately do not rerun the broad tests/test_foundationctl.py suite: its prior audit hit the 600-second hard cap, exited 124, and produced no terminal summary. Those scars are preserved as non-gating limitations, not converted into passes. The command reconstructs the donor only in a disposable checkout and writes no canonical source. This Work does not activate, import, integrate, cut over, alter policy or packet authority, retry science, execute a scientific unit, instantiate a scientific seed, create a scientific result, or grant theorem, formal, scientific, empirical, capability, safety, Nursery, Living Mind, or architecture-rung credit. Importing the exact seven postimages requires a later distinct activation-aware Foundation Work, independent Review, and Decision consuming this Work's later Decision."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "3d8672a580654ec0087bac0200f981bd82c66657407629b4dbe9da7f8a15d0f1",
+    "role": "decision_maker",
+    "session_id": "20260826T070827Z-fresh-lm-core-evidence-adjudicator-19354500"
+  },
+  "display_id": "LMEXP_REGISTRATION_PACKET_PREFLIGHT_SOURCE_QUAL_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T064603Z-codex-retention-sensitivity-v12-author-3bfa1d4c",
+      "20260826T065203Z-codex-retention-builder-v1-4-e1f4fe67",
+      "20260826T070051Z-fresh-lm-core-software-referee-9499d370"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b9447a021a115d714498d2819bc5bdc959a3a0d3",
+  "integration_tree": "0821bbce995977281d5ddd6e4ff9d9a245ecfd9a",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-339594872725deb8fe1cc416ee8b471e",
+      "experiments/lm_core/research_manifests/lmw2-339594872725deb8fe1cc416ee8b471e.json",
+      "foundationctl",
+      "program/living_mind",
+      "program/packets/LM-CORE-RIG.json",
+      "researchctl",
+      "tests/test_foundationctl.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/source_qualification_scratch/registration_packet_preflight_6bc25604_receipt_only_v1.marker",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-339594872725deb8fe1cc416ee8b471e"
+    ]
+  },
+  "object_sha256": "a101f7b31ff4a25f4ea3906e1008fb0c39d83bc049e3ff39e88977cb42a98f60",
+  "object_type": "decision",
+  "prepublication_commit": "477713226d3471d6ad231cb90aad4ec37d492973",
+  "prepublication_tree": "631d3c6773077b619734c6194cddd3e414f388b0",
+  "report": {
+    "bytes": 4338,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-339594872725deb8fe1cc416ee8b471e/QUALIFY_REGISTRATION_PACKET_PREFLIGHT_SOURCE_EXACT_INERT_V1_DECISION_2026-08-26.md",
+    "sha256": "3d8672a580654ec0087bac0200f981bd82c66657407629b4dbe9da7f8a15d0f1"
+  },
+  "review_sha256s": [
+    "142a155b5e80a937af8ebea3d616e13908a390c0c9262d06881879b2d858405a"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-339594872725deb8fe1cc416ee8b471e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "317a171276b912cee8da9b3f96195cd2fe4cb12689c51a467c5f47e4ad0da859"
+}
