@@ -1,0 +1,101 @@
+{
+  "causal_inputs": [
+    "2548d8719f951d732fd20b299f4064b19c1b651c9783f244079057dfd4665c75",
+    "eee5f86122ce10122c492d6bccadc98fbafed8ffbd2c87d8c027b68255fd2f2d",
+    "f3ae1b531ee3a5f96ec695432c017f794629964137ffdf09d856d7cd58adf62b"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-mass-weighted-topology-transport-source-qualification-only-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0032.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b",
+          "experiments/lm_core/research_manifests/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/candidate/b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8.json",
+          "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/decision/c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035.json",
+          "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/review/784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370.json",
+          "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/work_spec/26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean",
+          "Foundation/Rung0_Substrate/MassWeightedModeMap.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b"
+        ]
+      },
+      "statement": "Credit-false Rung-0 source qualification only for exact static representation invariance and exact static finite-sum transport of total mass, ordered coupling, energy, and fiber-summed gradient on the equal-sibling prolongation manifold. This grants no manifold invariance, adiabatic growth, basin, memory, recall, capacity, science, capability, Foundation umbrella import, NodeMeta discovery, registry generation, or generated-view integration."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-formal-transport-pair-decision-maker",
+    "context_sha256": "7bdc9e023d24ec9ca420f2db70257b5f211e86956716e82f8acfbaf8a99f1d36",
+    "role": "decision_maker",
+    "session_id": "20260826T132000Z-fresh-formal-transport-pair-decision-maker-2548d871"
+  },
+  "display_id": "LMFORMAL_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-formal-transport-pair-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T125905Z-codex-retention-sensitivity-v12-author-1cf73454",
+      "20260826T130645Z-codex-retention-builder-v1-4-c0a85a2b",
+      "20260826T131500Z-fresh-formal-transport-pair-software-referee-f3ae1b53"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b9a484b48dde2ebb3700f18a3270f853cd3fa4e0",
+  "integration_tree": "5399dfbd2b0a298c08d967d85e7ce73b32e9d4f2",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0032.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b",
+      "experiments/lm_core/research_manifests/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/candidate/b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8.json",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/decision/c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035.json",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/review/784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370.json",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/work_spec/26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean",
+      "Foundation/Rung0_Substrate/MassWeightedModeMap.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b"
+    ]
+  },
+  "object_sha256": "979178a196649b483db084438c975b2a98fe49838204d1e4b170fe852cd6e2db",
+  "object_type": "decision",
+  "prepublication_commit": "221965f8e394370abc8d981bbbb30ede8af242b8",
+  "prepublication_tree": "f91f086a31bd92e5f6aaebf6b11a07e304465f12",
+  "report": {
+    "bytes": 2977,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b/NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "7bdc9e023d24ec9ca420f2db70257b5f211e86956716e82f8acfbaf8a99f1d36"
+  },
+  "review_sha256s": [
+    "2548d8719f951d732fd20b299f4064b19c1b651c9783f244079057dfd4665c75"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-60e2e8d25e8dd4c4def4b4bbe625550b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "eee5f86122ce10122c492d6bccadc98fbafed8ffbd2c87d8c027b68255fd2f2d"
+}
