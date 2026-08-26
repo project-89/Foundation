@@ -411,6 +411,368 @@ class ScientificResultPublisherTests(unittest.TestCase):
             publisher._validate_nursery_multiwell_append_recall_v1,
         )
 
+    def test_nursery_multiwell_v2_adapter_is_registered_directly(self) -> None:
+        self.assertIs(
+            publisher._protocol_adapter(publisher.NURSERY_MULTIWELL_V2_PROTOCOL_ID),
+            publisher._validate_nursery_multiwell_append_recall_v2,
+        )
+        with self.assertRaisesRegex(
+            publisher.PublicationError, "no reviewed result-publisher adapter"
+        ):
+            publisher._protocol_adapter(
+                publisher.NURSERY_MULTIWELL_V2_PROTOCOL_ID + "_SUCCESSOR"
+            )
+
+    def test_nursery_multiwell_v2_adapter_enforces_hard_control_completion(
+        self,
+    ) -> None:
+        prereg_relative = publisher.NURSERY_MULTIWELL_V2_PREREG
+        prereg = json.loads(
+            (PROJECT_ROOT / prereg_relative).read_text(encoding="utf-8")
+        )
+        self.write_sealed(
+            self.repo / prereg_relative,
+            publisher._stable_bytes(prereg),
+        )
+        for relative in publisher.NURSERY_MULTIWELL_V2_EXECUTABLE_PYTHON_PATHS:
+            destination = self.repo / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(PROJECT_ROOT / relative, destination)
+        subprocess.run(
+            [
+                "git",
+                "add",
+                "--",
+                prereg_relative,
+                *publisher.NURSERY_MULTIWELL_V2_EXECUTABLE_PYTHON_PATHS,
+            ],
+            cwd=self.repo,
+            check=True,
+        )
+        subprocess.run(
+            ["git", "commit", "-m", "add synthetic multiwell V2 authority"],
+            cwd=self.repo,
+            check=True,
+            capture_output=True,
+        )
+        authority_commit = self.git("rev-parse", "HEAD")
+        prereg_path = self.repo / prereg_relative
+        prereg_receipt = {
+            "bytes": prereg_path.stat().st_size,
+            "path": prereg_relative,
+            "sha256": publisher._sha256_file(prereg_path),
+        }
+        spec = deepcopy(self.spec)
+        spec["claim_ceiling"] = [prereg["claim"]]
+        spec["question"] = {
+            "protocol_evidence_id": publisher.NURSERY_MULTIWELL_V2_PROTOCOL_ID
+        }
+        spec["scope"]["write_paths"] = sorted(
+            {
+                publisher.NURSERY_MULTIWELL_V2_OUTPUT,
+                publisher.NURSERY_MULTIWELL_V2_CLAIM,
+                f"{publisher.RECEIPT_ROOT}/{spec['work_id']}",
+            }
+        )
+        command = {
+            "argv": [
+                "experiments/lm_core/run_exact_python.sh",
+                "experiments/lm_core/nursery_multiwell_append_recall_v2/runner.py",
+                "--mode",
+                "governed",
+                "--out-dir",
+                publisher.NURSERY_MULTIWELL_V2_OUTPUT,
+                "--lease-claim",
+                publisher.NURSERY_MULTIWELL_V2_CLAIM,
+            ],
+            "command_id": publisher.NURSERY_MULTIWELL_V2_COMMAND_ID,
+            "cwd": ".",
+        }
+        receipt = deepcopy(self.receipt)
+        receipt["authority_commit"] = authority_commit
+        receipt["command_id"] = publisher.NURSERY_MULTIWELL_V2_COMMAND_ID
+        self.write_sealed(
+            self.repo / publisher.NURSERY_MULTIWELL_V2_CLAIM,
+            publisher._stable_bytes(
+                {
+                    "credit": False,
+                    "experiment_id": publisher.NURSERY_MULTIWELL_V2_EXPERIMENT_ID,
+                    "output_directory": publisher.NURSERY_MULTIWELL_V2_OUTPUT,
+                    "preregistration_sha256": prereg_receipt["sha256"],
+                    "protocol_evidence_id": publisher.NURSERY_MULTIWELL_V2_PROTOCOL_ID,
+                    "schema": "nursery-multiwell-append-recall-v2-execution-claim-v1",
+                    "work_id": spec["work_id"],
+                    "work_spec_sha256": spec["object_sha256"],
+                }
+            ),
+        )
+        output = self.repo / publisher.NURSERY_MULTIWELL_V2_OUTPUT
+        output.mkdir(parents=True)
+        predicates = {
+            key: True
+            for key in (
+                "append_retention",
+                "cue_withdrawal",
+                "direct_return",
+                "nonerasure",
+                "source_capture",
+                "specificity",
+                "transverse_margin",
+            )
+        }
+
+        def replace_sealed(path: Path, raw: bytes) -> None:
+            if path.exists():
+                path.chmod(0o600)
+                path.unlink()
+            self.write_sealed(path, raw)
+
+        def write_corpus(token: str) -> None:
+            result = {
+                "claim_ceiling": prereg["claim_ceiling"],
+                "configuration": {
+                    "cue_duration": prereg["execution"]["cue_duration"],
+                    "direct_duration": prereg["execution"]["direct_duration"],
+                    "replicates": prereg["execution"]["direct_replicates"],
+                    "rk4_dt": prereg["execution"]["rk4_dt"],
+                    "seeds": prereg["execution"]["master_seeds"],
+                    "withdrawal_duration": prereg["execution"][
+                        "withdrawal_duration"
+                    ],
+                },
+                "custody": {
+                    "preregistration": prereg_receipt,
+                    "work_id": spec["work_id"],
+                    "work_spec_sha256": spec["object_sha256"],
+                },
+                "experiment_id": publisher.NURSERY_MULTIWELL_V2_EXPERIMENT_ID,
+                "governed": True,
+                "schema": "nursery-multiwell-append-recall-v2-result-v1",
+                "scientific_credit": False,
+                "status": "scientific_execution_complete",
+                "summary": {
+                    "passed": token == publisher.NURSERY_MULTIWELL_V2_POSITIVE,
+                    "predicates": predicates,
+                },
+                "terminal_token": token,
+                "units": [
+                    {"seed": seed} for seed in prereg["execution"]["master_seeds"]
+                ],
+            }
+            replace_sealed(output / "result.json", publisher._stable_bytes(result))
+            replace_sealed(
+                output / "EXPERIMENT_JOURNAL.md", b"# synthetic V2 journal\n"
+            )
+            rows = [
+                {
+                    "bytes": (output / name).stat().st_size,
+                    "path": name,
+                    "sha256": publisher._sha256_file(output / name),
+                }
+                for name in ("EXPERIMENT_JOURNAL.md", "result.json")
+            ]
+            manifest = {
+                "covered_bytes": sum(row["bytes"] for row in rows),
+                "credit": False,
+                "exclusions": ["output-manifest.json", "COMPLETE.json"],
+                "file_count": 2,
+                "files": rows,
+                "result_path": "result.json",
+                "result_sha256": publisher._sha256_file(output / "result.json"),
+                "schema": "nursery-multiwell-append-recall-v2-output-manifest-v1",
+            }
+            replace_sealed(
+                output / "output-manifest.json", publisher._stable_bytes(manifest)
+            )
+            replace_sealed(
+                output / "COMPLETE.json",
+                publisher._stable_bytes(
+                    {
+                        "credit": False,
+                        "output_manifest_sha256": publisher._sha256_file(
+                            output / "output-manifest.json"
+                        ),
+                        "result_sha256": publisher._sha256_file(
+                            output / "result.json"
+                        ),
+                        "schema": "nursery-multiwell-append-recall-v2-complete-v1",
+                        "terminal_token": token,
+                    }
+                ),
+            )
+            stdout = publisher._nursery_multiwell_stdout_bytes(
+                result_bytes=(output / "result.json").stat().st_size,
+                result_sha256=publisher._sha256_file(output / "result.json"),
+                terminal_token=token,
+            )
+            receipt["stdout"] = {
+                "bytes": len(stdout),
+                "path": self.receipt["stdout"]["path"],
+                "sha256": hashlib.sha256(stdout).hexdigest(),
+            }
+
+        for token in (
+            "MULTIWELL_BOTH_HARD_CONTROLS_FAILED",
+            "MULTIWELL_OVERWRITE_CONTROL_FAILED",
+            "MULTIWELL_SCRAMBLE_CONTROL_FAILED",
+            "SUPPORTED_TRANSVERSE_MODES_NO_DIRECT_RETURN",
+        ):
+            with self.subTest(token=token):
+                write_corpus(token)
+                with mock.patch.object(
+                    publisher, "_validate_nursery_multiwell_v2_numeric_projection"
+                ) as numeric:
+                    validated = publisher._validate_nursery_multiwell_append_recall_v2(
+                        self.repo, spec, self.candidate, receipt, command
+                    )
+                self.assertEqual(
+                    validated.output_directory,
+                    publisher.NURSERY_MULTIWELL_V2_OUTPUT,
+                )
+                numeric.assert_called_once()
+
+        write_corpus("INVALID_ASSAY")
+        with self.assertRaisesRegex(
+            publisher.PublicationError, "terminal vocabulary"
+        ):
+            publisher._validate_nursery_multiwell_append_recall_v2(
+                self.repo, spec, self.candidate, receipt, command
+            )
+
+        write_corpus("MULTIWELL_OVERWRITE_CONTROL_FAILED")
+        bad_command = {**command, "command_id": "RUN_WRONG"}
+        with self.assertRaisesRegex(publisher.PublicationError, "command identity"):
+            publisher._validate_nursery_multiwell_append_recall_v2(
+                self.repo, spec, self.candidate, receipt, bad_command
+            )
+
+        broad_spec = deepcopy(spec)
+        broad_spec["scope"]["write_paths"].append("experiments/lm_core")
+        with self.assertRaisesRegex(publisher.PublicationError, "write scope"):
+            publisher._validate_nursery_multiwell_append_recall_v2(
+                self.repo, broad_spec, self.candidate, receipt, command
+            )
+
+        complete = json.loads((output / "COMPLETE.json").read_text(encoding="utf-8"))
+        complete["result_sha256"] = "0" * 64
+        replace_sealed(output / "COMPLETE.json", publisher._stable_bytes(complete))
+        with (
+            mock.patch.object(
+                publisher, "_validate_nursery_multiwell_v2_numeric_projection"
+            ),
+            self.assertRaisesRegex(publisher.PublicationError, "result envelope"),
+        ):
+            publisher._validate_nursery_multiwell_append_recall_v2(
+                self.repo, spec, self.candidate, receipt, command
+            )
+
+    def test_nursery_multiwell_v2_validator_chamber_is_authority_exact(self) -> None:
+        for relative in publisher.NURSERY_MULTIWELL_V2_EXECUTABLE_PYTHON_PATHS:
+            destination = self.repo / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(PROJECT_ROOT / relative, destination)
+        marker = b'\nAUTHORITY_IMPORT_SENTINEL = "multiwell-v2-authority"\n'
+        for relative in publisher.NURSERY_MULTIWELL_V2_EXECUTABLE_PYTHON_PATHS:
+            path = self.repo / relative
+            path.write_bytes(path.read_bytes() + marker)
+        subprocess.run(
+            [
+                "git",
+                "add",
+                "--",
+                *publisher.NURSERY_MULTIWELL_V2_EXECUTABLE_PYTHON_PATHS,
+            ],
+            cwd=self.repo,
+            check=True,
+        )
+        subprocess.run(
+            ["git", "commit", "-m", "add V2 authority import sentinels"],
+            cwd=self.repo,
+            check=True,
+            capture_output=True,
+        )
+        authority = self.git("rev-parse", "HEAD")
+        authenticated = publisher._authenticate_nursery_multiwell_v2_executable_python(
+            self.repo, authority
+        )
+        self.assertEqual(
+            set(authenticated),
+            set(publisher.NURSERY_MULTIWELL_V2_EXECUTABLE_PYTHON_PATHS),
+        )
+        previous_path = list(sys.path)
+        previous_modules = {
+            name: module
+            for name, module in sys.modules.items()
+            if name == "experiments" or name.startswith("experiments.")
+        }
+        package = "experiments.lm_core.nursery_multiwell_append_recall_v2"
+        with publisher._isolated_nursery_multiwell_v2_validator(
+            self.repo
+        ) as validator:
+            self.assertEqual(sys.path[0], str(self.repo.resolve()))
+            self.assertEqual(
+                [Path(row).resolve() for row in sys.modules["experiments"].__path__],
+                [(self.repo / "experiments").resolve()],
+            )
+            for module, relative in (
+                (sys.modules[package], f"{package.replace('.', '/')}/__init__.py"),
+                (validator.model, f"{package.replace('.', '/')}/model.py"),
+                (validator.runner, f"{package.replace('.', '/')}/runner.py"),
+                (
+                    validator,
+                    "experiments/lm_core/nursery_multiwell_append_recall_v2/"
+                    "validate_results.py",
+                ),
+            ):
+                self.assertEqual(
+                    Path(module.__file__).resolve(), (self.repo / relative).resolve()
+                )
+                self.assertEqual(
+                    module.AUTHORITY_IMPORT_SENTINEL, "multiwell-v2-authority"
+                )
+        self.assertEqual(sys.path, previous_path)
+        observed = {
+            name: module
+            for name, module in sys.modules.items()
+            if name == "experiments" or name.startswith("experiments.")
+        }
+        self.assertEqual(set(observed), set(previous_modules))
+        for name, module in previous_modules.items():
+            self.assertIs(observed[name], module)
+
+        hostile = self.repo / publisher.NURSERY_MULTIWELL_V2_EXECUTABLE_PYTHON_PATHS[2]
+        pristine = hostile.read_bytes()
+        hostile.write_bytes(pristine + b"\n# hostile local edit\n")
+        with self.assertRaisesRegex(
+            publisher.PublicationError, "differs from authority"
+        ):
+            publisher._authenticate_nursery_multiwell_v2_executable_python(
+                self.repo, authority
+            )
+        hostile.write_bytes(pristine)
+
+        with (
+            mock.patch.object(
+                publisher.importlib.util,
+                "spec_from_file_location",
+                side_effect=RuntimeError("forced V2 isolated load failure"),
+            ),
+            self.assertRaisesRegex(
+                publisher.PublicationError, "forced V2 isolated load failure"
+            ),
+        ):
+            with publisher._isolated_nursery_multiwell_v2_validator(self.repo):
+                self.fail("failed V2 validator load unexpectedly yielded")
+        self.assertEqual(sys.path, previous_path)
+        observed = {
+            name: module
+            for name, module in sys.modules.items()
+            if name == "experiments" or name.startswith("experiments.")
+        }
+        self.assertEqual(set(observed), set(previous_modules))
+        for name, module in previous_modules.items():
+            self.assertIs(observed[name], module)
+
     def test_nursery_multiwell_adapter_enforces_terminal_corpus_and_negative_completion(
         self,
     ) -> None:
