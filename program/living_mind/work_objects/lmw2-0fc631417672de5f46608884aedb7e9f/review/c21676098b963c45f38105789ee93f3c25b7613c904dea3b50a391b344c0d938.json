@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DONOR_OR_PREIMAGE_SUBSTITUTION",
+      "description": "Reconcile the exact 17-row donor inventory, base/donor lineage, authority-parent preimages, and Candidate postimages.",
+      "evidence_sha256": "793421a2c6db3679ab9e72f602bee9958310600384a46f0561c73dbfa9c322c4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute WorkSpec, Candidate, and runtime receipt identities and bind exact Candidate lineage, inventory, and streams.",
+      "evidence_sha256": "793421a2c6db3679ab9e72f602bee9958310600384a46f0561c73dbfa9c322c4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREREG_OR_CLAIM_PROMOTION",
+      "description": "Bind design, preregistration, hypothesis, dependency, and explicit credit-false max-Rung-0 ceilings.",
+      "evidence_sha256": "793421a2c6db3679ab9e72f602bee9958310600384a46f0561c73dbfa9c322c4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC_SEED_OR_LONG_RUN_LEAKAGE",
+      "description": "Check seed literal custody, synthetic-only test source, default-null long-run flags, and sealed qualification stdout.",
+      "evidence_sha256": "793421a2c6db3679ab9e72f602bee9958310600384a46f0561c73dbfa9c322c4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PUBLISHER_IMPORT_OR_EXECUTABLE_DRIFT",
+      "description": "Inspect authority-byte authentication, isolated module origins, hostile fallback tests, and import-state restoration.",
+      "evidence_sha256": "793421a2c6db3679ab9e72f602bee9958310600384a46f0561c73dbfa9c322c4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "WRITE_SCOPE_RESULT_OR_STDOUT_DRIFT",
+      "description": "Inspect exact future write roots, four-file corpus, result-derived stdout, numeric recomputation, and completion chain.",
+      "evidence_sha256": "793421a2c6db3679ab9e72f602bee9958310600384a46f0561c73dbfa9c322c4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENGINEERING_SCAR_ERASURE",
+      "description": "Require the prior unregistered-synthetic-lane scar and its no-science/no-endpoint/no-tuning exclusions to remain explicit.",
+      "evidence_sha256": "793421a2c6db3679ab9e72f602bee9958310600384a46f0561c73dbfa9c322c4",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T104733Z-codex-retention-builder-v1-4-8d36de77"
+  },
+  "object_sha256": "c21676098b963c45f38105789ee93f3c25b7613c904dea3b50a391b344c0d938",
+  "object_type": "review",
+  "prepublication_commit": "690ce5aa43815dca6c4d4abae6cf7ba722b8ac74",
+  "prepublication_tree": "bf37b50188fc43df5aa09f3f569118b529169db0",
+  "punches": [],
+  "report": {
+    "bytes": 8250,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0fc631417672de5f46608884aedb7e9f/NURSERY_MULTIWELL_APPEND_RECALL_V1_SOURCE_SOFTWARE_REVIEW_PASS_2026-08-26.md",
+    "sha256": "793421a2c6db3679ab9e72f602bee9958310600384a46f0561c73dbfa9c322c4"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-multiwell-source-software-referee",
+    "context_sha256": "793421a2c6db3679ab9e72f602bee9958310600384a46f0561c73dbfa9c322c4",
+    "role": "software_reviewer",
+    "session_id": "20260826T105329Z-fresh-multiwell-source-software-referee-3fc35615"
+  },
+  "schema_version": 2,
+  "target_sha256": "3fc3561549f2604cb1650d69ebc48389954110f682445af875349e15f7585e03",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0fc631417672de5f46608884aedb7e9f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4d9182ffeaa891b0b00bba278588ccf6053784f4759d364c48aee1c6f81fe1bf"
+}
