@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "ABSOLUTE_ZERO_CACHE_REJECTS_INHERITED_CONTROL_PLANE_BASELINE",
+      "description": "Audit whether command line 51 distinguishes inherited ignored command-center cpython-314 caches from caches created, removed, or changed by the pinned candidate-side runtime.",
+      "evidence_sha256": "6e6c68c93f1e5c32e1eef9ad51c38fcb004c5fb7530e04f46e18ae6b189c71c7",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CANDIDATE_RECEIPT_STREAM_SUBSTITUTION",
+      "description": "Cross-bind the content-addressed WorkSpec and Candidate, clean authority, Candidate publication commit, focused receipt, immutable runtime receipt, and complete stdout/stderr identities.",
+      "evidence_sha256": "6e6c68c93f1e5c32e1eef9ad51c38fcb004c5fb7530e04f46e18ae6b189c71c7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_FIVE_DONOR_POSTIMAGE_DRIFT",
+      "description": "Verify by read-only Git object comparison that all five Candidate source/test postimages equal the exact donor postimages while denying qualification after terminal command failure.",
+      "evidence_sha256": "6e6c68c93f1e5c32e1eef9ad51c38fcb004c5fb7530e04f46e18ae6b189c71c7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TEST_PASS_PREFIX_QUALIFICATION_LAUNDERING",
+      "description": "Preserve the 67/67 test PASS fact while refusing to reinterpret it as terminal command success, source qualification, or protected activation.",
+      "evidence_sha256": "6e6c68c93f1e5c32e1eef9ad51c38fcb004c5fb7530e04f46e18ae6b189c71c7",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "GOVERNANCE_LATENCY_FAST_PATH_SOURCE_ACTIVATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T230111Z-codex-retention-builder-v1-4-74ca15b0"
+  },
+  "object_sha256": "2a00f05ce866b0364f67c8b323162f9dd084e6ca9f394c068b3c1dde300e05f9",
+  "object_type": "review",
+  "prepublication_commit": "c69e91eae0837ae6312611d1de8038725ce26f78",
+  "prepublication_tree": "2609fe30eb51bdeefd95b8276515c26f63ee1114",
+  "punches": [
+    {
+      "description": "The registered command's 67 tests and post-test Git checks pass, then line 51 asserts global cache absence and rejects inherited ignored command-center cpython-314 control-plane caches. Because the immutable terminal outcome is exit 1, neither exact-byte qualification nor protected activation may issue. A command-only successor must replace the absolute-zero assertion with an exact pre/post cache census equality that permits only the inherited command-center cpython-314 baseline and rejects every new, removed, or changed cache; all five donor postimages remain unqualified.",
+      "evidence_sha256": "6e6c68c93f1e5c32e1eef9ad51c38fcb004c5fb7530e04f46e18ae6b189c71c7",
+      "punch_id": "ABSOLUTE_ZERO_CACHE_REJECTS_INHERITED_CONTROL_PLANE_BASELINE",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 6172,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1310603ee078569fcb5d02d1f8f7c348/GOVERNANCE_LATENCY_FAST_PATH_SOURCE_ACTIVATION_FATAL_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "6e6c68c93f1e5c32e1eef9ad51c38fcb004c5fb7530e04f46e18ae6b189c71c7"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "governance-latency-static-software-referee",
+    "context_sha256": "6e6c68c93f1e5c32e1eef9ad51c38fcb004c5fb7530e04f46e18ae6b189c71c7",
+    "role": "software_reviewer",
+    "session_id": "20260826T230555Z-governance-latency-static-software-referee-fatal"
+  },
+  "schema_version": 2,
+  "target_sha256": "777389797bc0201d3f74cf88460772f861cf2847cbf850c4051ac32c4b9a4ce7",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-1310603ee078569fcb5d02d1f8f7c348",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "dccb62b75af1b73036955f5e176f0816425e5e12fd1f3c27cf0af68fd290da16"
+}
