@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T12:40:24.934892Z",
+  "branch": "codex/register-a0cbd062-12442076",
+  "commit": "710327863b464b657a75bf1af92238bda94f7c14",
+  "content_sha256": "bfe4209030c30855f09b0f5f957e9ec11a83e6f5d787613d6c8fc9f19f6f31b8",
+  "id": "20260826T124024Z-LM-CORE-RIG-handoff-bfe4209030c3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex-scar-author-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-9db503be0e051942e5feb029a0cbd062"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T123928Z-codex-retention-sensitivity-v12-author-0bb1585f",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_MULTIWELL_APPEND_RECALL_V1_FAILED_SCIENCE_SCAR_001 (lmw2-9db503be0e051942e5feb029a0cbd062).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
