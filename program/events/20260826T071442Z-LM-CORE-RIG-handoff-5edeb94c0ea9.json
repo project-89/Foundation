@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-26T07:14:42.294782Z",
+  "branch": "main",
+  "commit": "6cc05c383eff8e2d1b4f73819ffbad7bdcc3defc",
+  "content_sha256": "5edeb94c0ea991c04f98b6026da5585882b5171a28f3efc6920eafb2e5f11d5a",
+  "id": "20260826T071442Z-LM-CORE-RIG-handoff-5edeb94c0ea9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Consume this Decision only in a distinct activation-aware Foundation Work with independent Review and Decision; test combined scientific-readiness publication before claiming cutover complete."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260826T070827Z-fresh-lm-core-evidence-adjudicator-19354500",
+    "status": "complete",
+    "summary": "Distinct Decision completed exact inert seven-path registration-preflight source qualification only; Decision a101f7b31ff4 published with readiness-role parity limitation and both test scars preserved.",
+    "validation": [
+      "Review closure 2d65cbe4/tree 226f7395 fast-forwarded exactly from clean canonical main.",
+      "Decision a101f7b31ff4 stable object digest independently recomputed; publisher accepted the affected closure.",
+      "No object-check, test, broad validator, source activation, or scientific command was run in the Decision lane."
+    ]
+  },
+  "schema_version": 1
+}
