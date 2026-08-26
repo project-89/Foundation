@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PACKET_PREIMAGE_SUBSTITUTION",
+      "description": "Bind the exact authority commit/tree and packet preimage byte, SHA-256, and Git-blob identities before accepting the amendment.",
+      "evidence_sha256": "03b1fa574ec1894468ad1a3ef4b4d3d60f4d234368abc512c04e6610a6de88fb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_DUPLICATED_OR_REORDERED_SCOPE",
+      "description": "Compare parsed packet objects and require the original 84 unique paths as an exact prefix followed by only the four registered unique paths in order.",
+      "evidence_sha256": "03b1fa574ec1894468ad1a3ef4b4d3d60f4d234368abc512c04e6610a6de88fb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ROLE_WRITE_SCOPE_ESCALATION",
+      "description": "Require role_write_scope to remain absent and every top-level field except write_scope to remain invariant.",
+      "evidence_sha256": "03b1fa574ec1894468ad1a3ef4b4d3d60f4d234368abc512c04e6610a6de88fb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_CUSTODY_SUBSTITUTION",
+      "description": "Bind focused and external receipts, registered argv/environment, authority and candidate topology, exact outputs, Candidate publication, and producer close tip.",
+      "evidence_sha256": "03b1fa574ec1894468ad1a3ef4b4d3d60f4d234368abc512c04e6610a6de88fb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_AUTHORITY_TO_CREDIT_LAUNDERING",
+      "description": "Constrain PASS to future packet path authority only and deny source, Lean, formal, scientific, capability, safety, integration, and architecture credit.",
+      "evidence_sha256": "03b1fa574ec1894468ad1a3ef4b4d3d60f4d234368abc512c04e6610a6de88fb",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_STRANDED_FOUR_MODULE_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T054750Z-codex-retention-builder-v1-4-8306ca44"
+  },
+  "object_sha256": "2236aca2d8340a2e3541bd2a7351ca7aba552ee6ae68059b6b49ab41d87cefc6",
+  "object_type": "review",
+  "prepublication_commit": "47d439545d30ac69c24237f3ca214ff8b4740d54",
+  "prepublication_tree": "a4c2c1931934f7510cc4879a45b29db59755cb93",
+  "punches": [],
+  "report": {
+    "bytes": 3060,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ab675493b40239c4b629141b4ae467c4/AMEND_NURSERY_STRANDED_FOUR_MODULE_SOURCE_SCOPE_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "03b1fa574ec1894468ad1a3ef4b4d3d60f4d234368abc512c04e6610a6de88fb"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "03b1fa574ec1894468ad1a3ef4b4d3d60f4d234368abc512c04e6610a6de88fb",
+    "role": "software_reviewer",
+    "session_id": "20260826T055217Z-fresh-lm-core-software-referee-a8760636"
+  },
+  "schema_version": 2,
+  "target_sha256": "c8dbec6fbece9bf6743e9b0cb65356d706a973633f2d864c6c031736bd606916",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-ab675493b40239c4b629141b4ae467c4",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "014050c98778f3c266233a0f31732f9333e7e95945616d5af7b406a2b2d5dac4"
+}
