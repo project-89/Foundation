@@ -143,7 +143,7 @@ Arms:
 
 No decay, clipping, conflict transform, repeated write, or adaptive norm is allowed. The runner must assert exact norm within `1e-12`, reciprocity, zero diagonal, support custody, and exact +/- negation.
 
-For EP arms emit intended joint-state energy delta, target drift RMS before/after and ratio, gauge-removed tangent Hessian minimum eigenvalue, and the alignment cosine with the exact target-energy descent coordinate `cos(theta_i-theta_j)` on the same support. Energy decrease is algebraic direction evidence only; it is not called a basin.
+For EP arms emit intended joint-state energy delta, target drift RMS before/after and ratio, gauge-removed tangent Hessian minimum eigenvalue, and the alignment cosine with the exact target-energy descent coordinate `cos(theta_i-theta_j)` on the same support. Gauge removal uses an explicit orthonormal basis for the subspace perpendicular to the all-ones vector; selecting a positional eigenvalue from the unreduced Hessian is forbidden because negative transverse modes need not sort after the gauge mode. Energy decrease is algebraic direction evidence only; it is not called a basin.
 
 The sign gate requires, independently in every cell:
 
@@ -161,7 +161,7 @@ Compute the minimum-norm stationarity correction
 
 `xp = pinv(A, rcond=1e-12) @ (-d0)`.
 
-The fixed-norm oracle is feasible iff `||xp|| <= rho + 1e-12`. In the nullspace of A, choose the residual component of the exact energy-descent coordinate and select the sign that maximizes energy lowering, with remaining norm `sqrt(max(0, rho^2-||xp||^2))`. Degenerate nullspace is handled explicitly. Verify:
+The fixed-norm oracle is feasible only when both `||xp|| <= rho + 1e-12` and the affine consistency residual `||d0 + A @ xp||_2 <= 1e-10` hold. In the nullspace of A, choose the residual component of the exact energy-descent coordinate and select the sign that maximizes energy lowering, with remaining norm `sqrt(max(0, rho^2-||xp||^2))`. Degenerate nullspace is handled explicitly. Verify:
 
 - exact variable support and norm;
 - `||drift(target, base+oracle)||_2 <= 1e-10`;
@@ -179,7 +179,7 @@ For every seed x association x coupling arm, generate eight gauge-centered Gauss
 - phase-lock score;
 - target drift RMS and tangent Hessian diagnostic.
 
-An arm passes a cell only if:
+The contraction gate uses the mean of the eight **terminal** paired separation ratios. The final-window mean is emitted as a diagnostic but cannot replace the terminal statistic. An arm passes a cell only if:
 
 - mean final target error is <= 0.90 times its own mean initial error;
 - mean final target error is <= 0.90 times the paired unwritten final error;
