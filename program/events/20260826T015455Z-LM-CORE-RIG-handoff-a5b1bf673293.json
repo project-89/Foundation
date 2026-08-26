@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T01:54:55.497277Z",
+  "branch": "codex/plm-contrast-convergence-v1-g1-author-foundation-plm-contrast-g1-author.NtQ4Jx",
+  "commit": "45787be5fc93b55b2a63e5fe53636a38d2412500",
+  "content_sha256": "a5b1bf673293b62b65b7520d797f0dfedf93265a7c4a800c547538a2873daa12",
+  "id": "20260826T015455Z-LM-CORE-RIG-handoff-a5b1bf673293",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Producer executes the single receipt-only recovery command; then independent software Review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T014842Z-codex-retention-sensitivity-v12-author-c9e42a8b",
+    "status": "complete",
+    "summary": "Published generation-1 validation-only WorkSpec ac3ae6d835363e323a3b9603a255b7e187d533616420722f9b2419fcd0de3d96; no dynamics or diagnostic seeds invoked.",
+    "validation": [
+      "lm-work-object-check PASS: stage registered, merge_state clean, next_action publish_candidate."
+    ]
+  },
+  "schema_version": 1
+}
