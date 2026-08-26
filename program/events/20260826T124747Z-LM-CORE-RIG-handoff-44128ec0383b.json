@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-26T12:47:47.024449Z",
+  "branch": "codex/run-a0cbd062-20260826t124627z-503637ee",
+  "commit": "7f3e24338cbae13b91e93dc89098c17bc5b0bd2e",
+  "content_sha256": "44128ec0383bd183c055682409381d3d6fa259585e7454365165902609678fda",
+  "id": "20260826T124747Z-LM-CORE-RIG-handoff-44128ec0383b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex-scar-producer-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260826T124630Z-codex-retention-builder-v1-4-f62417e5",
+    "status": "complete",
+    "summary": "researchctl run 20260826T124627Z-a0cbd062-preserve-nursery-multiwe-503637ee: passed",
+    "validation": [
+      "command=PRESERVE_NURSERY_MULTIWELL_V1_FAILED_SCIENCE_SCAR"
+    ]
+  },
+  "schema_version": 1
+}
