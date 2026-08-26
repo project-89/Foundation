@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "2e01e7788b9b64bc64c12b326d99955e3da23b2d4e588ec5997e1d39f06fc3b9",
+    "78e9dc3594b245b48d4d2ed7a7aff3ed02a23c32bcc813755fdd88921cdbf4ff",
+    "796e97cb121230544bc1ab1f5a800b83b1edb8a55f0ad7abb2d15f4911741480"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-association-frontier-v1-failed-publication-scar-lease-repair-and-protected-activation-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-869d167ba3230292e617fcd0045a6504",
+          "experiments/lm_core/research_manifests/lmw2-869d167ba3230292e617fcd0045a6504.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-6873a115814c6658c318b59dcc341031",
+          "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_cue_association_frontier_v1/FAILED_RUN_CUSTODY_AND_LEASE_REPAIR_2026-08-26.md",
+          "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-869d167ba3230292e617fcd0045a6504"
+        ]
+      },
+      "statement": "Grant only credit-false engineering custody, exact-byte source qualification, and protected activation of the four reviewed donor postimages: the failed-run custody scar, repaired runner, strengthened source contract, and focused custody tests, bound by donor e4987bf0bdf5c77848c0cabf56d6792ad9c031d1 and inventory 79b199bb5fc1c3bba677c57aef645ad67ebd8486b1ef0bc1625ea8e57cbe1081. This single COMPLETE Decision grants both source qualification and protected activation; no later activation-only Work is required. Preserve run 20260826T222007Z-cc341031-run-nursery-cue-associat-c87d7b3b only as a credit-false custody scar. Its claim and scientific RunReceipt remain absent; no post-hoc claim, recovery, evidence commit, result publication, retry, or seed reuse is authorized. The scar carries only the provisional distinction that stable wells and explicit oracle transport worked while the tested learned association failed; it is not a governed scientific finding and grants no learned recall. Grant no scientific Work, fresh seed access, execution, RunReceipt, empirical result, capability, safety, Nursery, Living Mind, architecture-rung, or promotion credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "cue-lease-repair-credit-false-decision-maker",
+    "context_sha256": "1bb6069e4c09d2312797359085797243efc5240171d2899f41c1e3a227239a01",
+    "role": "decision_maker",
+    "session_id": "20260826T233000Z-cue-lease-repair-credit-false-decision-maker-one-ruling"
+  },
+  "display_id": "NURSERY_CUE_ASSOCIATION_LEASE_REPAIR_AND_SCAR_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "cue-lease-repair-independent-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T230312Z-codex-retention-sensitivity-v12-author-a5651a36",
+      "20260826T231218Z-codex-retention-builder-v1-4-209beef9",
+      "20260826T232100Z-cue-lease-repair-independent-software-referee-pass"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "af527b83e1e10f37c8056308456f8d4a5a54d477",
+  "integration_tree": "1be8e704847c324531a2c5d6a046a31db6b1eb03",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-869d167ba3230292e617fcd0045a6504",
+      "experiments/lm_core/research_manifests/lmw2-869d167ba3230292e617fcd0045a6504.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-6873a115814c6658c318b59dcc341031",
+      "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_cue_association_frontier_v1/FAILED_RUN_CUSTODY_AND_LEASE_REPAIR_2026-08-26.md",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-869d167ba3230292e617fcd0045a6504"
+    ]
+  },
+  "object_sha256": "a8b680476b110c5a86d1f5e02bb2c1814b01ac4b3eee127637273d182d5a3615",
+  "object_type": "decision",
+  "prepublication_commit": "a2a776abb33a9624ec1522425c1366f0c4b1bbcd",
+  "prepublication_tree": "abf778209cbeec9dada6de8d1b841e12b85ad317",
+  "report": {
+    "bytes": 3413,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-869d167ba3230292e617fcd0045a6504/NURSERY_CUE_ASSOCIATION_LEASE_REPAIR_AND_SCAR_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "1bb6069e4c09d2312797359085797243efc5240171d2899f41c1e3a227239a01"
+  },
+  "review_sha256s": [
+    "78e9dc3594b245b48d4d2ed7a7aff3ed02a23c32bcc813755fdd88921cdbf4ff"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-869d167ba3230292e617fcd0045a6504",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2e01e7788b9b64bc64c12b326d99955e3da23b2d4e588ec5997e1d39f06fc3b9"
+}
