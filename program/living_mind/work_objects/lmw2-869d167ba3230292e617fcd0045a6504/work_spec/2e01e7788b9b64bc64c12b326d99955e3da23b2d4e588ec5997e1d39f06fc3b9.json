@@ -1,0 +1,113 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "869d167ba3230292e617fcd0045a6504be4e5c16473d6bed0ac11d83e79e0a8a",
+    "role": "author",
+    "session_id": "20260826T230312Z-codex-retention-sensitivity-v12-author-a5651a36"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-cue-association-frontier-v1-failed-publication-scar-lease-repair-and-protected-activation-only",
+      "max_rung": 0,
+      "statement": "Credit-false engineering custody, source qualification, and protected activation only. Bind failed scientific Work lmw2-6873a115814c6658c318b59dcc341031 / WorkSpec 8c04b2b14a502f83655eab58966d942bf37aac208792d34498c91ef7cdc1f69f / readiness Candidate 324b32a3a59860eb9e52abb6620ec56ee8f4e8a89948d76d4c0563249b997a67 / PASS contract, prereg, and software Reviews 34d1199146161f0bb851e68c946e3c85c18308946abb84a46339b87041e549a4, 7782201ed6671c727d2c579c8cddf820ff675419b20d3da5367254aa8048c369, and f22a2c04feb51927ef5c98d809efb06afee4e62e019b0d5a77ffd95a6c330ecf. Preserve run 20260826T222007Z-cc341031-run-nursery-cue-associat-c87d7b3b only as an immutable failed-publication scar: runtime receipt file 842dee53c2235a1ef323d55b1523622dc6d95a60513dfd9a37323935d205ddd5, incident 72a8ec60110e92e43fd5a18b51917f7649552991405a286e8216798f0552ac28, publication fence caf2aefc534b3501e93dab1a3ea38f756b477c8b65c57df4c64831ea72f5ebe4, handoff blob 34fd0dc270612338e9fea528009b5abc76b8182a95482353ccf9c28744cebf33, and corpus result/journal/manifest/completion hashes 66037d807bd7e91427638307cb3addd6e22248483b755f13930cb82006a453bb, b0be0346d1dbca37169307b04f0fe98164ed4254a32d1028e995790bbd31f3f5, de9820f6104e5e7807e1b1669944c3ce1899adad1def67fec0d10f95e57fff23, and 97ba061dd27e4b8befe58e0359c468d53c69da04b557db718faca78e4a2942e2. The exact defect is that the runner created no execution claim before converting the scientific seeds; publication failed at its first claim artifact with artifact parent is unavailable. No post-hoc claim, recovery, RunReceipt, evidence commit, seed reuse, result credit, or retry is authorized. Transplant exact four-path donor e4987bf0bdf5c77848c0cabf56d6792ad9c031d1 / tree fea612facec52be3fef672a1e2cf46a6ef0d6acf atop clean authority ab94d3bf6a1990fdc86fec213768c0c554822091 / tree 1ac4413477444fddf3a12e128bde5b00a18b66ab with compact preimage/postimage inventory SHA-256 79b199bb5fc1c3bba677c57aef645ad67ebd8486b1ef0bc1625ea8e57cbe1081. The repaired runner must write the publisher-exact eight-field exclusive read-only claim after executor custody and frozen preregistration validation, before scientific seed conversion or dynamics; readiness refusal and synthetic mode create no execution lease. Run only the 14-test synthetic/mocked source contract and six direct route tests. The scar carries the provisional mechanism distinction without scientific credit: memory plasticity stabilized the wells; target-specific oracle transport entered and retained them in 160/160 ordered P2-P5 trials; the learned association failed entry and retention at every P2-P5 prefix. A successor must distinguish direct basin, oracle transport, and learned association, with paired cue-target training, teacher fade, degraded/wrong/no-cue controls, withdrawal, and interference measurement. The Candidate may contain only the four donor postimages and its focused operational receipt. One independent software Review and one COMPLETE Decision on this Work may grant exact-byte source qualification and protected activation of those four postimages; no later activation-only Work is required. This grants no scientific result, empirical finding, learned recall, fresh seed access, retry, recovery, capability, safety, Nursery, Living Mind, architecture-rung, or promotion credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-cue-association-lease-repair-and-scar",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a",
+      "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+      "work_spec_sha256": "f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_LEASE_REPAIR_AND_SCAR_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import hashlib,json,os,pathlib,re,signal,stat,subprocess,sys,time\nP=pathlib.Path;R=P.cwd().resolve();START=time.monotonic();LIMIT=120.0\nBASE='ab94d3bf6a1990fdc86fec213768c0c554822091';BT='1ac4413477444fddf3a12e128bde5b00a18b66ab';DONOR='e4987bf0bdf5c77848c0cabf56d6792ad9c031d1';DT='fea612facec52be3fef672a1e2cf46a6ef0d6acf';PACK='79b199bb5fc1c3bba677c57aef645ad67ebd8486b1ef0bc1625ea8e57cbe1081'\nSW='lmw2-6873a115814c6658c318b59dcc341031';SS='8c04b2b14a502f83655eab58966d942bf37aac208792d34498c91ef7cdc1f69f';SC='324b32a3a59860eb9e52abb6620ec56ee8f4e8a89948d76d4c0563249b997a67'\nREVIEWS=(('contract','34d1199146161f0bb851e68c946e3c85c18308946abb84a46339b87041e549a4'),('prereg','7782201ed6671c727d2c579c8cddf820ff675419b20d3da5367254aa8048c369'),('software','f22a2c04feb51927ef5c98d809efb06afee4e62e019b0d5a77ffd95a6c330ecf'))\nAW='lmw2-de56eb0b2fbddc3ed7306de60422f8aa';AS='f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe';AD='5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a'\nRUN_ID='20260826T222007Z-cc341031-run-nursery-cue-associat-c87d7b3b';BRANCH='codex/run-cc341031-20260826t222007z-c87d7b3b';CLOSE='f5fcdc6ae515dcaa3ad26add8a7e42f4dba29222';CLOSE_TREE='b5d35e279cc301c8f49ad1a39429558fb4ba12d0'\nHANDOFF='program/events/20260826T222449Z-LM-CORE-RIG-handoff-570a76a5b8d0.json'\nPATHS=('experiments/lm_core/nursery_cue_association_frontier_v1/FAILED_RUN_CUSTODY_AND_LEASE_REPAIR_2026-08-26.md','experiments/lm_core/nursery_cue_association_frontier_v1/runner.py','experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py','experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py')\ndef expired(*_):raise TimeoutError('120-second cue lease-repair wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(120)\n",
+        "def run(argv,check=True,text=False,cwd=R,env=None):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';q=subprocess.run(argv,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env=env)\n if check and q.returncode:raise RuntimeError((argv,q.returncode,q.stdout,q.stderr))\n return q\ndef gout(*args):return run(['git',*args]).stdout\ndef gt(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(v):return (json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef obj(v):\n p=dict(v);p.pop('object_sha256',None);return H(stable(p))\ndef ident(rev,path):\n if run(['git','cat-file','-e',f'{rev}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{rev}:{path}');fields=gt('ls-tree',rev,'--',path).split();assert len(fields)>=4 and fields[1]=='blob';return {'bytes':len(raw),'git_blob':fields[2],'mode':fields[0],'sha256':H(raw)}\ndef load(work,kind,digest):\n path=R/'program/living_mind/work_objects'/work/kind/(digest+'.json');value=json.loads(path.read_bytes());assert value['work_id']==work and value['object_sha256']==digest and obj(value)==digest;return value\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert gt('rev-parse',BASE)==BASE and gt('rev-parse',BASE+'^{tree}')==BT and gt('rev-parse',DONOR)==DONOR and gt('rev-parse',DONOR+'^{tree}')==DT\nassert gt('rev-list','--count',BASE+'..'+DONOR)=='1' and run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nrows=[]\nfor line in gt('diff','--name-status','--no-renames',BASE,DONOR).splitlines():\n status,path=line.split('\\t',1);rows.append({'path':path,'postimage':ident(DONOR,path),'preimage':ident(BASE,path),'status':status})\nassert tuple(row['path'] for row in rows)==PATHS and H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\nassert all(ident('HEAD',row['path'])==row['preimage'] for row in rows)\nactivation=load(AW,'decision',AD);assert activation['work_spec_sha256']==AS and activation['disposition']=='complete'\nspec=load(SW,'work_spec',SS);candidate=load(SW,'candidate',SC);assert candidate['work_spec_sha256']==SS and candidate['focused_receipts'][0]['passed'] is False and candidate['focused_receipts'][0]['exit_code']==2\nfor kind,digest in REVIEWS:\n review=load(SW,'review',digest);assert review['work_spec_sha256']==SS and review['review_kind']==kind and review['verdict']=='PASS'\n",
+        "common=P(gt('rev-parse','--git-common-dir')).resolve();coord=common/'foundation-coordination-v1/research-runtime-v1/runs'/SW/RUN_ID\nfiles={'receipt.json':'842dee53c2235a1ef323d55b1523622dc6d95a60513dfd9a37323935d205ddd5','scientific-result-incident.json':'72a8ec60110e92e43fd5a18b51917f7649552991405a286e8216798f0552ac28','scientific-result-publication-v1/publication.lock':'caf2aefc534b3501e93dab1a3ea38f756b477c8b65c57df4c64831ea72f5ebe4'}\nfor relative,digest in files.items():assert H((coord/relative).read_bytes())==digest\nreceipt=json.loads((coord/'receipt.json').read_bytes());incident=json.loads((coord/'scientific-result-incident.json').read_bytes());fence=json.loads((coord/'scientific-result-publication-v1/publication.lock').read_bytes())\nassert receipt['receipt_sha256']=='501494830dcc7bb2e1e516da12030ab34184b7405c704caf9cc45c01194a37d6' and receipt['work_id']==SW and receipt['work_spec_sha256']==SS and receipt['run_id']==RUN_ID and receipt['exit_code']==0 and receipt['execution_mode']=='scientific_execution' and receipt['authority_commit']==BASE and receipt['authority_tree']==BT\nassert incident['record_sha256']=='eb77d1671697c36ecea15f4df82ba5b362989108a2520f62885ec087dc95049a' and incident['reason']=='artifact parent is unavailable' and incident['scientific_result_credit'] is False\nassert fence['record_sha256']=='0384b667942fcdc82b1808db5bd0c22df63a71812f78f072b6b1b725159da6d0' and fence['stage']=='publication_fence' and fence['credit'] is False\nassert sorted(path.relative_to(coord/'scientific-result-publication-v1').as_posix() for path in (coord/'scientific-result-publication-v1').rglob('*') if path.is_file())==['publication.lock']\nwt=P(receipt['worktree']).resolve(strict=True);wgit=lambda *a:run(['git','-C',str(wt),*a]).stdout\nassert wgit('rev-parse','--abbrev-ref','HEAD').decode().strip()==BRANCH and wgit('rev-parse','HEAD').decode().strip()==CLOSE and wgit('rev-parse','HEAD^{tree}').decode().strip()==CLOSE_TREE\nassert wgit('status','--porcelain=v1','--untracked-files=normal')==b'?? experiments/lm_core/results/nursery_cue_association_frontier_v1/\\n'\nhandoff=wgit('cat-file','blob','HEAD:'+HANDOFF);assert H(handoff)=='34fd0dc270612338e9fea528009b5abc76b8182a95482353ccf9c28744cebf33' and json.loads(handoff)['content_sha256']=='570a76a5b8d0e48136c8231477410f6a2a8045ba550426d14c0f7cfd0267a8ad'\noutput=wt/'experiments/lm_core/results/nursery_cue_association_frontier_v1/governed-v1';corpus={'result.json':'66037d807bd7e91427638307cb3addd6e22248483b755f13930cb82006a453bb','EXPERIMENT_JOURNAL.md':'b0be0346d1dbca37169307b04f0fe98164ed4254a32d1028e995790bbd31f3f5','output-manifest.json':'de9820f6104e5e7807e1b1669944c3ce1899adad1def67fec0d10f95e57fff23','COMPLETE.json':'97ba061dd27e4b8befe58e0359c468d53c69da04b557db718faca78e4a2942e2'}\nassert sorted(path.name for path in output.iterdir())==sorted(corpus)\nfor name,digest in corpus.items():assert H((output/name).read_bytes())==digest\nclaim=wt/'experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1/governed-v1.json';assert not claim.exists() and not claim.is_symlink()\nassert not (R/'experiments/lm_core/reconciliation/v2_receipts'/SW/'scientific-results'/RUN_ID).exists()\n",
+        "run(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nexpected=[('A' if row['preimage'] is None else 'M',row['path']) for row in rows]\ndef staged():return [tuple(line.split('\\t',1)) for line in gt('diff','--cached','--name-status','--no-renames').splitlines()]\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\nsource=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py'],text=True,env=env);contract=json.loads(source.stdout);assert source.stderr=='' and contract['status']=='NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE_PASS' and contract['synthetic_tests']==14 and contract['static']['package_paths']==12 and contract['static']['scientific_seed_instantiation'] is False\nroute=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/tests/test_cue_association_frontier_route.py','-q'],text=True,env=env);assert re.search(r'Ran 6 tests',route.stderr) and route.stderr.rstrip().endswith('OK')\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b'' and gout('diff','--cached','--check')==b''\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','donor_commit':DONOR,'donor_tree':DT,'inventory_sha256':PACK,'candidate_paths':4,'source_contract_tests':14,'route_tests':6,'total_test_invocations':20,'synthetic_seed_only':990307,'failed_run_id':RUN_ID,'failed_run_credit':False,'post_hoc_claim':False,'recovery':False,'seed_reuse':False,'scientific_seed_instantiation':False,'scientific_execution':False,'source_qualification':True,'protected_activation':True,'activation':True,'activation_scope':'exact-four-candidate-postimages','activation_effective_on_complete_decision':True,'credit':False,'elapsed_seconds':round(elapsed,6)},sort_keys=True))"
+      ],
+      "command_id": "QUALIFY_ACTIVATE_CUE_LEASE_REPAIR_SCAR_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "2e01e7788b9b64bc64c12b326d99955e3da23b2d4e588ec5997e1d39f06fc3b9",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "8d9ab38e0372542936f3fa67166f919589fc8dde",
+  "prepublication_tree": "e174789b4d1637d599fbeccafb2cdc04d19062fa",
+  "question": {
+    "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_V1_FAILED_PUBLICATION_SCAR_LEASE_REPAIR_ACTIVATION_4_PATHS_20_TESTS",
+    "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:FAILED_PUBLICATION_SCAR_AND_LEASE_REPAIR:V1",
+    "statement": "Can one credit-false engineering Work preserve the exact missing-lease failed-publication scar, source-qualify and protected-activate the exact four-path lease repair, prove custody and preregistration precede an exclusive sealed claim which precedes seed conversion and dynamics, and retain the memory-plasticity versus association-plasticity mechanism boundary without laundering the unpublishable corpus into scientific credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-869d167ba3230292e617fcd0045a6504",
+      "experiments/lm_core/research_manifests/lmw2-869d167ba3230292e617fcd0045a6504.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-6873a115814c6658c318b59dcc341031",
+      "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_cue_association_frontier_v1/FAILED_RUN_CUSTODY_AND_LEASE_REPAIR_2026-08-26.md",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-869d167ba3230292e617fcd0045a6504"
+    ]
+  },
+  "work_id": "lmw2-869d167ba3230292e617fcd0045a6504"
+}
