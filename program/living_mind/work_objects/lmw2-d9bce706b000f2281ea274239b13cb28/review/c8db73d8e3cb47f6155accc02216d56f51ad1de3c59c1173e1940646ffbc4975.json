@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "G1_STALE_AUTH_TO_HEAD_NO_CHANGE_PRECONDITION",
+      "description": "Audit exact concatenated command line 36 against the current corrected lineage and distinguish historical path-change rejection from exact donor-postimage identity authentication.",
+      "evidence_sha256": "dc67e481f5e064412aa7f3234c4e8b6684941e41fde5021b5d1a1509ce9de9c8",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "G1_CANDIDATE_AND_RECEIPT_SUBSTITUTION",
+      "description": "Cross-bind the one-path Candidate, clean parent, publication commit, sealed runtime receipt, complete file hash, and stderr identity.",
+      "evidence_sha256": "dc67e481f5e064412aa7f3234c4e8b6684941e41fde5021b5d1a1509ce9de9c8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G1_DONOR_POSTIMAGE_DRIFT",
+      "description": "Compare both current source identities with the exact donor postimage blobs, modes, sizes, and SHA-256 hashes.",
+      "evidence_sha256": "dc67e481f5e064412aa7f3234c4e8b6684941e41fde5021b5d1a1509ce9de9c8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G1_PRETEST_FAILURE_LAUNDERING",
+      "description": "Reject all qualification credit because failure precedes donor restore, isolated unittest execution, and the V2 source contract.",
+      "evidence_sha256": "dc67e481f5e064412aa7f3234c4e8b6684941e41fde5021b5d1a1509ce9de9c8",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T170809Z-codex-retention-builder-v1-4-afcda64f"
+  },
+  "object_sha256": "c8db73d8e3cb47f6155accc02216d56f51ad1de3c59c1173e1940646ffbc4975",
+  "object_type": "review",
+  "prepublication_commit": "43d876101c8c3c5fdd1f5ec340e73295c022f4ad",
+  "prepublication_tree": "cef5c5c5d538de358fdf8033bcb873c55f38668a",
+  "punches": [
+    {
+      "description": "Exact command line 36 requires no donor-path changes between old authority 5d221b6b and HEAD. Corrected lineage legitimately contains the G0 donor postimages, which exactly match current donor blobs and modes. The stale historical predicate raises before restore or any of the 80 tests, so G1 cannot qualify the bytes.",
+      "evidence_sha256": "dc67e481f5e064412aa7f3234c4e8b6684941e41fde5021b5d1a1509ce9de9c8",
+      "punch_id": "G1_STALE_AUTH_TO_HEAD_NO_CHANGE_PRECONDITION",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 5322,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28/NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_G1_FATAL_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "dc67e481f5e064412aa7f3234c4e8b6684941e41fde5021b5d1a1509ce9de9c8"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "dc67e481f5e064412aa7f3234c4e8b6684941e41fde5021b5d1a1509ce9de9c8",
+    "role": "software_reviewer",
+    "session_id": "20260826T171619Z-fresh-lm-core-software-referee-9e53c21b"
+  },
+  "schema_version": 2,
+  "target_sha256": "eadd5fa57150d831668b3c9cf3967b78126d012bc91d88c865bf8974d5fdb50f",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "63d250e9c77db48c9727e57b3fbb2fa06f66715d46465c3938fdd527cbca9f28"
+}
