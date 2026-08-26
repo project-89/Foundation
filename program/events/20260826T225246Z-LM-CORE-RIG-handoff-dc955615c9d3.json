@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T22:52:46.314160Z",
+  "branch": "codex/register-f8f7c348-9e059c15",
+  "commit": "595c1434dd22f37fae7e083588350464683f78de",
+  "content_sha256": "dc955615c9d337059474a55ba69893d206b0d57d16786655908951346aab29e8",
+  "id": "20260826T225246Z-LM-CORE-RIG-handoff-dc955615c9d3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-1310603ee078569fcb5d02d1f8f7c348"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T225126Z-codex-retention-sensitivity-v12-author-d843f8e7",
+    "status": "complete",
+    "summary": "Registered bounded research manifest GOVERNANCE_LATENCY_FAST_PATH_SOURCE_ACTIVATION_001 (lmw2-1310603ee078569fcb5d02d1f8f7c348).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
