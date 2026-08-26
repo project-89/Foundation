@@ -4,7 +4,6 @@ import json
 import hashlib
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -206,34 +205,87 @@ else:
         with self.assertRaisesRegex(executor.ExecutionError, "main advance does not reset"):
             self.execute(spec)
 
-    def test_formal_cache_is_verified_and_cloned_copy_on_write(self) -> None:
-        source = self.repo / ".lake"
-        source.mkdir()
-        (source / "marker").write_text("verified\n", encoding="utf-8")
+    def test_formal_cache_links_shared_dependencies_and_keeps_build_local(self) -> None:
         worktree = self.root / "formal-worktree"
         worktree.mkdir()
+        helper = worktree / "ci/lean_workspace.py"
+        helper.parent.mkdir()
+        helper.write_text("# exact committed helper fixture\n", encoding="utf-8")
         spec = self.spec("lmw2-" + "8" * 32, "FORMAL", ["lake", "env", "lean", "X.lean"])
         spec["controls"] = {"scheduling": {"resource_class": "formalization"}}
 
-        verifier_calls: list[Path] = []
+        verifier_calls: list[tuple[list[str], Path]] = []
+        shared = self.root / "shared-packages"
+        shared.mkdir()
 
         def fake_run(argv, cwd, *, check=True):
-            verifier_calls.append(cwd)
-            return subprocess.CompletedProcess(argv, 0, stdout="Mathlib cache verified: key (8113 artifacts)\n", stderr="")
+            verifier_calls.append((argv, cwd))
+            lake = worktree / ".lake"
+            lake.mkdir()
+            os.symlink(shared, lake / "packages", target_is_directory=True)
+            record = {
+                "artifact_count": 8113,
+                "entry": str(shared.parent),
+                "identity": {"key": "foundation-lean-v1-test"},
+                "local_build_shared": False,
+                "status": "verified_shared_dependencies",
+            }
+            return subprocess.CompletedProcess(
+                argv, 0, stdout=json.dumps(record) + "\n", stderr=""
+            )
 
-        def fake_clone(cache_source: Path, cache_target: Path) -> str:
-            self.assertEqual(cache_source, source)
-            shutil.copytree(cache_source, cache_target)
-            return "test-clone"
-
-        with mock.patch.object(executor, "run_command", side_effect=fake_run), mock.patch.object(
-            executor, "_clone_tree_copy_on_write", side_effect=fake_clone
-        ):
+        with mock.patch.object(executor, "run_command", side_effect=fake_run):
             result = executor.prepare_lean_cache(self.repo, worktree, spec)
-        self.assertEqual(result["status"], "verified_copy_on_write")
-        self.assertEqual(result["clone_method"], "test-clone")
-        self.assertEqual(verifier_calls, [self.repo, worktree])
-        self.assertEqual((worktree / ".lake/marker").read_text(), "verified\n")
+        self.assertEqual(result["status"], "verified_shared_dependencies")
+        self.assertFalse(result["local_build_shared"])
+        self.assertEqual(len(verifier_calls), 1)
+        argv, cwd = verifier_calls[0]
+        self.assertEqual(cwd, worktree)
+        self.assertEqual(
+            argv,
+            [
+                sys.executable,
+                "-I",
+                "-S",
+                str(helper),
+                "--repo",
+                str(worktree),
+                "verify",
+            ],
+        )
+        self.assertTrue((worktree / ".lake/packages").is_symlink())
+        self.assertFalse((worktree / ".lake/build").exists())
+
+    def test_formal_command_is_transparently_serialized_under_shared_lock(self) -> None:
+        worktree = self.root / "formal-command-worktree"
+        helper = worktree / "ci/lean_workspace.py"
+        helper.parent.mkdir(parents=True)
+        helper.write_text("# exact committed helper fixture\n", encoding="utf-8")
+        spec = self.spec("lmw2-" + "8" * 32, "FORMAL", ["lake", "--no-cache", "build", "X"])
+        spec["controls"] = {"scheduling": {"resource_class": "formalization"}}
+        command = spec["exact_commands"][0]
+        self.assertEqual(
+            executor.execution_argv(worktree, spec, command),
+            [
+                sys.executable,
+                "-I",
+                "-S",
+                str(helper),
+                "--repo",
+                str(worktree),
+                "lock-run",
+                "--",
+                "lake",
+                "--no-cache",
+                "build",
+                "X",
+            ],
+        )
+        plain = self.spec("lmw2-" + "7" * 32, "PLAIN", ["python3", "-c", "pass"])
+        self.assertEqual(
+            executor.execution_argv(worktree, plain, plain["exact_commands"][0]),
+            ["python3", "-c", "pass"],
+        )
 
     def test_nonformal_run_does_not_touch_lean_cache(self) -> None:
         spec = self.spec("lmw2-" + "9" * 32, "PLAIN", [sys.executable, "-c", "pass"])

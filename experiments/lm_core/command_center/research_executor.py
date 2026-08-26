@@ -439,70 +439,80 @@ def _needs_lean_cache(spec: dict[str, Any]) -> bool:
     return scheduling.get("resource_class") == "formalization"
 
 
-def _clone_tree_copy_on_write(source: Path, target: Path) -> str:
-    """Clone a large cache without silently falling back to a physical copy."""
-    attempts = (
-        (["cp", "-cR", str(source), str(target)], "clonefile"),
-        (["cp", "-a", "--reflink=always", str(source), str(target)], "reflink"),
-    )
-    failures: list[str] = []
-    for argv, method in attempts:
-        result = subprocess.run(
-            argv,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            check=False,
-        )
-        if result.returncode == 0:
-            return method
-        failures.append(result.stderr.strip() or f"exit {result.returncode}")
-    raise ExecutionError(
-        "verified Lean cache cannot be cloned copy-on-write; refusing a physical "
-        f"Mathlib copy: {'; '.join(failures)}"
-    )
-
-
 def prepare_lean_cache(
     repo_root: Path, worktree: Path, spec: dict[str, Any]
 ) -> dict[str, Any]:
-    """Seed a formal run from the verified local cache, never from the network."""
+    """Link exact shared dependencies while keeping project outputs local."""
     if not _needs_lean_cache(spec):
         return {"status": "not_required"}
-    source = repo_root / ".lake"
     target = worktree / ".lake"
-    if source.is_symlink() or not source.is_dir():
-        raise ExecutionError("formal execution requires a regular verified canonical .lake cache")
     if target.exists() or target.is_symlink():
         raise ExecutionError("isolated formal worktree unexpectedly already contains .lake")
-    verifier = repo_root / "ci" / "lean_cache.py"
-    before = run_command(
-        [sys.executable, "-B", str(verifier), "--repo", str(repo_root), "verify"],
-        repo_root,
-        check=False,
-    )
-    if before.returncode != 0:
-        raise ExecutionError(
-            "canonical Lean cache failed verification: "
-            + (before.stderr.strip() or before.stdout.strip() or f"exit {before.returncode}")
-        )
-    method = _clone_tree_copy_on_write(source, target)
-    after = run_command(
-        [sys.executable, "-B", str(verifier), "--repo", str(worktree), "verify"],
+    workspace_helper = worktree / "ci" / "lean_workspace.py"
+    if workspace_helper.is_symlink() or not workspace_helper.is_file():
+        raise ExecutionError("formal execution requires the committed Lean workspace helper")
+    verified = run_command(
+        [
+            sys.executable,
+            "-I",
+            "-S",
+            str(workspace_helper),
+            "--repo",
+            str(worktree),
+            "verify",
+        ],
         worktree,
         check=False,
     )
-    if after.returncode != 0:
+    if verified.returncode != 0:
         raise ExecutionError(
-            "copy-on-write Lean cache failed isolated verification: "
-            + (after.stderr.strip() or after.stdout.strip() or f"exit {after.returncode}")
+            "shared Lean dependencies failed isolated verification: "
+            + (
+                verified.stderr.strip()
+                or verified.stdout.strip()
+                or f"exit {verified.returncode}"
+            )
         )
-    return {
-        "clone_method": method,
-        "source_verification": before.stdout.strip(),
-        "status": "verified_copy_on_write",
-        "worktree_verification": after.stdout.strip(),
-    }
+    try:
+        record = json.loads(verified.stdout)
+    except (json.JSONDecodeError, TypeError) as exc:
+        raise ExecutionError("shared Lean verifier returned invalid JSON") from exc
+    if (
+        not isinstance(record, dict)
+        or record.get("status") != "verified_shared_dependencies"
+        or record.get("local_build_shared") is not False
+    ):
+        raise ExecutionError("shared Lean verifier returned an invalid contract")
+    packages = target / "packages"
+    if not packages.is_symlink():
+        raise ExecutionError("formal worktree dependencies are not a shared symlink")
+    build = target / "build"
+    if build.is_symlink():
+        raise ExecutionError("formal worktree project build must remain local")
+    return record
+
+
+def execution_argv(
+    worktree: Path, spec: dict[str, Any], command: dict[str, Any]
+) -> list[str]:
+    """Wrap formal commands in the same cache lock without changing their identity."""
+
+    if not _needs_lean_cache(spec):
+        return list(command["argv"])
+    workspace_helper = worktree / "ci" / "lean_workspace.py"
+    if workspace_helper.is_symlink() or not workspace_helper.is_file():
+        raise ExecutionError("formal execution requires the committed Lean workspace helper")
+    return [
+        sys.executable,
+        "-I",
+        "-S",
+        str(workspace_helper),
+        "--repo",
+        str(worktree),
+        "lock-run",
+        "--",
+        *command["argv"],
+    ]
 
 
 def seal_candidate(
@@ -835,7 +845,7 @@ def execute_once(
         if worktree.resolve() not in (cwd, *cwd.parents) or not cwd.is_dir():
             raise ExecutionError(f"registered cwd escapes or is absent: {command['cwd']}")
         process = subprocess.Popen(
-            command["argv"], cwd=cwd, env=environment,
+            execution_argv(worktree, spec, command), cwd=cwd, env=environment,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True,
         )
         assert process.stdout is not None and process.stderr is not None

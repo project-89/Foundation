@@ -38,6 +38,7 @@ PREFLIGHT_ARGV = (
 )
 MIN_MATHLIB_OLEANS = 1000
 OFFLINE_ENV = "FOUNDATION_OFFLINE"
+SHARED_LOCK_ENV = "FOUNDATION_LEAN_LOCK_KEY"
 
 
 class CacheError(RuntimeError):
@@ -337,6 +338,25 @@ def assert_forensic(repo: Path) -> None:
         )
 
 
+def assert_shared_cache_lock(repo: Path) -> None:
+    """Reject standalone writers when ``.lake/packages`` is shared.
+
+    The workspace helper holds the advisory lock and places the exact cache key
+    in the child environment.  A repository-local cache needs no cross-worktree
+    serialization, while a symlinked dependency cache must never be rehashed or
+    acquired by a bare command.
+    """
+
+    packages = repo / ".lake/packages"
+    if packages.is_symlink():
+        expected = str(cache_identity(repo)["key"])
+        if os.environ.get(SHARED_LOCK_ENV) != expected:
+            raise CacheError(
+                "shared .lake/packages requires the workspace lock; run "
+                "'python3 ci/lean_workspace.py lake ...' or a repository gate"
+            )
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", type=Path, default=Path.cwd())
@@ -356,6 +376,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "key":
             print(cache_identity(repo)["key"])
         elif args.command == "acquire":
+            assert_shared_cache_lock(repo)
             value = acquire(repo, offline=args.offline)
             print(
                 "Mathlib cache ready:",
@@ -363,6 +384,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"({value['artifacts']['artifact_count']} artifacts)",
             )
         elif args.command == "verify":
+            assert_shared_cache_lock(repo)
             value = verify(repo)
             print(
                 "Mathlib cache verified:",
@@ -375,11 +397,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     except CacheError as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         if args.command in {"verify", "acquire"}:
-            print(
-                "Run 'python3 ci/lean_cache.py acquire' with network access, "
-                "or restore the exact content-addressed cache before retrying.",
-                file=sys.stderr,
-            )
+            if (repo / ".lake/packages").is_symlink():
+                print(
+                    "Use 'python3 ci/lean_workspace.py lake ...' so the shared "
+                    "cache remains serialized.",
+                    file=sys.stderr,
+                )
+            else:
+                print(
+                    "Run 'python3 ci/lean_cache.py acquire' with network access, "
+                    "or restore the exact content-addressed cache before retrying.",
+                    file=sys.stderr,
+                )
         return 42
     return 0
 
