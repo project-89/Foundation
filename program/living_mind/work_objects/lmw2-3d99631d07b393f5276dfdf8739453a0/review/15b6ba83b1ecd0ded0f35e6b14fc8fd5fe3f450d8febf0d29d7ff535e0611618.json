@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "LINEAGE_OR_SOURCE_SUBSTITUTION",
+      "description": "Require self-digest-valid gate objects, exact Candidate ancestry, protected COMPLETE activation, and all 17 current donor postimages.",
+      "evidence_sha256": "1024c6d6e0fef3e0666cf07b57105ad1d19d6997a9d5a65af2561e655399a604",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REVIEW_OR_ACTIVATION_LAUNDERING",
+      "description": "Require distinct contract and prereg PASS gates while preserving the protected activation's credit-false ceiling.",
+      "evidence_sha256": "1024c6d6e0fef3e0666cf07b57105ad1d19d6997a9d5a65af2561e655399a604",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_EXECUTION_CONFUSION",
+      "description": "Bind the exit-2 refusal, empty stdout, absent science paths, custody-before-seed control flow, and readiness-excluded attempt census.",
+      "evidence_sha256": "1024c6d6e0fef3e0666cf07b57105ad1d19d6997a9d5a65af2561e655399a604",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "GOVERNED_CENSUS_OR_RNG_DRIFT",
+      "description": "Require exact seed-unit, replicate, and structural censuses plus RNG purpose-domain restrictions.",
+      "evidence_sha256": "1024c6d6e0fef3e0666cf07b57105ad1d19d6997a9d5a65af2561e655399a604",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PUBLISHER_IMPORT_OR_WRITE_SCOPE_ESCAPE",
+      "description": "Require authority-byte authentication, isolated module origins with restoration, exact roots, and the four-file compact corpus.",
+      "evidence_sha256": "1024c6d6e0fef3e0666cf07b57105ad1d19d6997a9d5a65af2561e655399a604",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RESULT_STDOUT_OR_CORPUS_SUBSTITUTION",
+      "description": "Require execution stdout/result byte, hash, and terminal-token binding followed by independent validator recomputation.",
+      "evidence_sha256": "1024c6d6e0fef3e0666cf07b57105ad1d19d6997a9d5a65af2561e655399a604",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_PROMOTION",
+      "description": "Keep all scientific result, capability, capacity, NPD, growth, biology, safety, architecture, Nursery, and Living Mind credit outside this software-readiness Review.",
+      "evidence_sha256": "1024c6d6e0fef3e0666cf07b57105ad1d19d6997a9d5a65af2561e655399a604",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T113408Z-codex-retention-builder-v1-4-39322605"
+  },
+  "object_sha256": "15b6ba83b1ecd0ded0f35e6b14fc8fd5fe3f450d8febf0d29d7ff535e0611618",
+  "object_type": "review",
+  "prepublication_commit": "76829b28884e35b5c7ba3aa4974ae26b92750aef",
+  "prepublication_tree": "3b5cf6000993b792edcf09628c4d49ae46f58d02",
+  "punches": [],
+  "report": {
+    "bytes": 7037,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d99631d07b393f5276dfdf8739453a0/NURSERY_MULTIWELL_APPEND_RECALL_V1_SCIENTIFIC_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "1024c6d6e0fef3e0666cf07b57105ad1d19d6997a9d5a65af2561e655399a604"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-nursery-multiwell-scientific-software-referee",
+    "context_sha256": "1024c6d6e0fef3e0666cf07b57105ad1d19d6997a9d5a65af2561e655399a604",
+    "role": "software_reviewer",
+    "session_id": "20260826T115508Z-fresh-nursery-multiwell-scientific-software-referee-1024c6d6"
+  },
+  "schema_version": 2,
+  "target_sha256": "a4bfde4c001ee2e75f5f78eed2a194c15cda8a39d6ecea08adbf641c4b6e92cb",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-3d99631d07b393f5276dfdf8739453a0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e62dfe26b6ff5c8def54b9bbe0074dd3a149a3dd55e72ff7da6c477dace30b07"
+}
