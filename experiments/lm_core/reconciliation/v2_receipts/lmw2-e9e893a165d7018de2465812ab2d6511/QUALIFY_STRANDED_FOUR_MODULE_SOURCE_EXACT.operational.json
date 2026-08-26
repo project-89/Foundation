@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,os,pathlib,re,shutil,subprocess,tempfile,time\nP=pathlib.Path\nH=lambda b:hashlib.sha256(b).hexdigest()\nBASE='6f5c52f284ef7c56c5dfceda285833ef589655e2'\nS=[('Foundation/Rung0_Substrate/NestedAddressCount.lean','1dc0960de41decd3ab725fd8415f17c14d361420','6bf9de8f052dc893391da97d4c50132bb7e52100','54a7e311569124d34976f5f0bd1b45d59a5420d4',2016,'0731d03a9d95a350e52c6673efb172417928bb55972cb84f5719d310a65bfaf8'),('Foundation/Rung0_Substrate/BindingSettledState.lean','ac7654ae5484bd35f45560a9a10e975df27eeb2b','78b79a74e60684a33305ec3778904d1b3e8a05a2','3efcc557a6bba709774cf2e6516f015ee1426767',7613,'4250a41d5c5e5581ea9ba91a0f1743ca261be0eaa6e84bfb6999103e5fe0c903'),('Foundation/Rung0_Substrate/EndpointArrowBlind.lean','b3276fff19b714f615eeca308c8b2e4bcf2df919','48eda57aea82c12eeb863f8a087f78aa40aa2e7d','9b05a17317f0039fd60a19835704127a2b2fe39f',5555,'89efad2c5da9c0ce00dcc099537e8ef3dad7145af62da9acc65ad6e1871e32d0'),('Foundation/Rung0_Substrate/EPAlternation.lean','de2e1813736393c33875837bae3bd22c368e75a6','809482c1bcf34958475927256b3cb07425981305','e468c55ea84a54bc99d8c8faf3da5f6bbbba27cc',6941,'702cfdaf2ad18a71aba25c7167ebdc8a1b966e8785729ef38004f36f786eae1f')]\nT=['Foundation.Rung0_Substrate.NestedAddressCount','Foundation.Rung0_Substrate.BindingSettledState','Foundation.Rung0_Substrate.EndpointArrowBlind','Foundation.Rung0_Substrate.EPAlternation']\nD=['Foundation.Rung0.addrCount_succ','Foundation.Rung0.addrCount_uniform','Foundation.Rung0.addrDepth_le_nodes','Foundation.Rung0.binding_omegaLimit_eq_singleton','Foundation.Rung0.binding_settledState_indep_of_init','Foundation.Rung0.restrictedKuramoto_omegaLimit_eq_singleton','Foundation.Rung0.restrictedKuramoto_settledState_indep_of_init','Foundation.Rung0.endpoint_write_symm_of_involution','Foundation.Rung0.endpoint_sin_write_symm_of_involution','Foundation.Rung0.endpointWitness_isMirror','Foundation.Rung0.endpointWitness_finish_eq_mirror','Foundation.Rung0.path_write_asym_witness','Foundation.Rung0.inert_gain_flow_eq_symmetric','Foundation.Rung0.ep_premises_of_inert','Foundation.Rung0.alternation_no_leak']\n",
+    "assert len(S)==4 and len(T)==4 and len(D)==15\nassert subprocess.check_output(['git','status','--porcelain'],text=True)==''\nsubprocess.run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=True)\nfor p,c,t,b,n,h in S:\n assert not P(p).exists() and not P(p).is_symlink(),('destination exists',p)\n assert subprocess.check_output(['git','rev-parse',c],text=True).strip()==c\n assert subprocess.check_output(['git','rev-parse',c+'^'],text=True).strip()==BASE\n assert subprocess.check_output(['git','rev-parse',c+'^{tree}'],text=True).strip()==t\n assert subprocess.check_output(['git','rev-parse',c+':'+p],text=True).strip()==b\n assert subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','-r',c],text=True).splitlines()==[p]\n raw=subprocess.check_output(['git','cat-file','blob',b])\n assert len(raw)==n and H(raw)==h and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\nsubprocess.run(['git','cherry-pick','--no-commit',*[c for _,c,_,_,_,_ in S]],check=True)\npaths=[p for p,_,_,_,_,_ in S]\nassert subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()==sorted(paths)\nsubprocess.run(['git','diff','--cached','--check'],check=True)\nfor p,_,_,b,n,h in S:\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and subprocess.check_output(['git','hash-object',p],text=True).strip()==b\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nW={x.strip() for x in P('AXIOM_ALLOWLIST.txt').read_text().splitlines() if x.strip() and not x.lstrip().startswith('#')}\nassert W=={'propext','Classical.choice','Quot.sound'}\nlake=shutil.which('lake');assert lake is not None\nassert subprocess.check_output(['git','-C','.lake/packages/mathlib','rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950'\nstart=time.monotonic();budget=540.0\ndef run(a,**kw):\n left=budget-(time.monotonic()-start);assert left>0,'internal verification budget exhausted';return subprocess.run(a,timeout=left,check=True,**kw)\nrun([lake,'--no-cache','build',*T])\n",
+    "source='import Foundation.Rung0_Substrate.NestedAddressCount\\nimport Foundation.Rung0_Substrate.BindingSettledState\\nimport Foundation.Rung0_Substrate.EndpointArrowBlind\\nimport Foundation.Rung0_Substrate.EPAlternation\\n\\n'+'\\n'.join('#print axioms '+d for d in D)+'\\n'\nq=None\ntry:\n with tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='stranded_four_axiom_audit_',delete=False,encoding='utf-8') as f:f.write(source);q=f.name\n result=run([lake,'env','lean',q],text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nfinally:\n if q is not None:P(q).unlink(missing_ok=True)\nassert result.stderr==''\nout=result.stdout\nassert 'sorryAx' not in out and all((\"'\"+d+\"'\") in out for d in D)\nbases=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',out,re.S)\nfor basis in bases:assert {x.strip() for x in re.sub(r'\\s+',' ',basis).split(',') if x.strip()}<=W\nassert len(bases)+out.count('does not depend on any axioms')==len(D)\nfor p,_,_,b,n,h in S:\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and subprocess.check_output(['git','hash-object',p],text=True).strip()==b\nstatus=subprocess.check_output(['git','status','--porcelain'],text=True).splitlines()\nassert status==['A  '+p for p in sorted(paths)],status\nassert time.monotonic()-start<=budget\nprint(out,end='')\nprint('STRANDED_FOUR_MODULE_FORMAL_OK: four exact historical source blobs transplanted; one focused four-target build; all 15 theorem declarations pass forbidden-token and allowlisted-axiom audits; internal budget <=540s; conditional Rung-0 source qualification only')"
+  ],
+  "authority_commit": "f69e48d46f832b2a3b05a3d1443abfeee1bd8771",
+  "authority_tree": "894334b5a9dc919d38d46915422a341b3d0ba3c3",
+  "command_id": "QUALIFY_STRANDED_FOUR_MODULE_SOURCE_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "f07172c713abaaaf3c6fa8d3b239d59df47092c8214420622e8a4ed5a1ead6e1",
+    "role": "producer",
+    "session_id": "20260826T061716Z-codex-retention-builder-v1-4-f85ced50"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 3884,
+    "sha256": "38dba37ca099b4b9cff66ac9b7434162579daf62867d36b3ca200a34743ba361"
+  },
+  "work_id": "lmw2-e9e893a165d7018de2465812ab2d6511",
+  "work_spec_sha256": "f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c"
+}
