@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "23e204a6495f46576edaf8d68623695b97870348d00ab1dd61c67a94c6e6d941",
+    "3adc634d61c75cda60fd8cef19ea6d7092dd620222c5ffc5683abcb366221184",
+    "46f701e9f87a6518a9aa479a3240b4b33312b7d40494f3b36169ac7e4b942725"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "3adc634d61c75cda60fd8cef19ea6d7092dd620222c5ffc5683abcb366221184",
+      "reason": "change only the 34-test and 29-test unittest child routing from sys.executable -B -m unittest to the exact pinned experiments/lm_core/run_exact_python.sh isolated bootstrap with -I -B; preserve both source postimages, the unchanged 17-test wrapper, both dependencies, exact scope and role separations, 80-test composition, 240-second wall, environment binding, claim ceiling, and every no-science/no-recovery prohibition"
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-multiwell-v2-publisher-runtime-receipt-repair-source-only",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28"
+        ]
+      },
+      "statement": "Deny generation-0 publisher-repair source qualification. The isolated-runtime guard rejected the first 34-test child after the registered helper dropped -I; the 29-test suite and unchanged 17-test contract did not run. Grant no source, execution, recovery, result, scientific, empirical, integration, capability, safety, Nursery, Living Mind, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-v2-publisher-repair-evidence-adjudicator",
+    "context_sha256": "98c023ed25f2dd160a85e3881c1072283fb566ac9d99047e5658b913051a4ad5",
+    "role": "decision_maker",
+    "session_id": "20260826T170000Z-fresh-v2-publisher-repair-evidence-adjudicator-b65f2e91"
+  },
+  "display_id": "NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_001",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T155122Z-codex-retention-sensitivity-v12-author-8a9e9222",
+      "20260826T160556Z-codex-retention-builder-v1-4-258132d8",
+      "20260826T161256Z-fresh-lm-core-software-referee-4f13e87c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28"
+    ]
+  },
+  "object_sha256": "fb87bb4c9f20ea8f8b6e2114bc23cf837b95e2f9b7943d416638b363349fa55a",
+  "object_type": "decision",
+  "prepublication_commit": "09e5d43ffae82a417fdf7705dea9009d86ef58b5",
+  "prepublication_tree": "3f7ab457e6023f6842df26351774b826737e71fa",
+  "report": {
+    "bytes": 3715,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28/NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_CORRECTED_DECISION_2026-08-26.md",
+    "sha256": "98c023ed25f2dd160a85e3881c1072283fb566ac9d99047e5658b913051a4ad5"
+  },
+  "review_sha256s": [
+    "23e204a6495f46576edaf8d68623695b97870348d00ab1dd61c67a94c6e6d941"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3adc634d61c75cda60fd8cef19ea6d7092dd620222c5ffc5683abcb366221184"
+}
