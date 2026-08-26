@@ -50,6 +50,25 @@ RESULT_RELATIVE = (
     "experiments/lm_core/nursery_plm_contrast_convergence_v1/"
     "diagnostic_summary.json"
 )
+RECOVERY_CANDIDATE_SHA256 = (
+    "134b6a8647a3480a1ee4884eafb5e3a462e9705e7c6fe98f63cb1a528f28ff99"
+)
+RECOVERY_CANDIDATE_RELATIVE = (
+    "program/living_mind/work_objects/"
+    "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b/candidate/"
+    f"{RECOVERY_CANDIDATE_SHA256}.json"
+)
+RECOVERY_RESULT_SHA256 = (
+    "21f5419ef6d1baf261a4e2b180bb234fb9680a4c83d571f0b998a3a9d422b611"
+)
+RECOVERY_CHANGED_SOURCE_PATHS = frozenset(
+    {
+        "experiments/lm_core/nursery_plm_contrast_convergence_v1/"
+        "source_contract_check.py",
+        "experiments/lm_core/nursery_plm_contrast_convergence_v1/"
+        "tests/test_contrast_convergence.py",
+    }
+)
 
 
 def require(condition: bool, message: str) -> None:
@@ -89,6 +108,56 @@ def check_package_path_census(
     if allow_result:
         expected_paths.add(RESULT_RELATIVE)
     require(actual_paths == expected_paths, "package contains unreviewed paths")
+
+
+def check_recovery_source_transition(
+    sealed_source: dict[str, str], current_source: dict[str, str]
+) -> None:
+    expected_paths = set(SOURCE_PATHS)
+    require(set(sealed_source) == expected_paths, "sealed source manifest path drift")
+    require(set(current_source) == expected_paths, "current source manifest path drift")
+    changed = {
+        path
+        for path in expected_paths
+        if sealed_source[path] != current_source[path]
+    }
+    require(
+        changed == RECOVERY_CHANGED_SOURCE_PATHS,
+        "recovery source changes exceed the validator/test correction",
+    )
+
+
+def recovery_candidate_source_manifest(
+    candidate: dict[str, Any], *, result_sha256: str
+) -> dict[str, str]:
+    require(
+        candidate.get("object_sha256") == RECOVERY_CANDIDATE_SHA256,
+        "recovery Candidate identity drift",
+    )
+    require(
+        candidate.get("work_spec_sha256")
+        == "7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217",
+        "recovery Candidate WorkSpec drift",
+    )
+    rows = candidate.get("content_inventory")
+    require(isinstance(rows, list), "recovery Candidate inventory absent")
+    by_path = {row.get("path"): row for row in rows if isinstance(row, dict)}
+    require(len(by_path) == len(rows), "recovery Candidate inventory duplicates paths")
+    require(
+        by_path.get(RESULT_RELATIVE, {}).get("sha256")
+        == result_sha256
+        == RECOVERY_RESULT_SHA256,
+        "sealed result differs from recovery Candidate",
+    )
+    manifest = {
+        path: str(by_path.get(path, {}).get("sha256", ""))
+        for path in SOURCE_PATHS
+    }
+    require(
+        all(len(value) == 64 for value in manifest.values()),
+        "recovery Candidate source inventory is incomplete",
+    )
+    return manifest
 
 
 def check_static_source(*, allow_result: bool = False) -> None:
@@ -137,7 +206,16 @@ def main() -> int:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--result", type=Path)
     group.add_argument("--source-only", action="store_true")
+    parser.add_argument(
+        "--historical-candidate",
+        type=Path,
+        help="exact predecessor Candidate for no-rerun sealed-result recovery",
+    )
     args = parser.parse_args()
+    require(
+        args.historical_candidate is None or args.result is not None,
+        "historical Candidate requires result validation",
+    )
     if args.result is not None:
         require(
             args.result.resolve() == (ROOT / RESULT_RELATIVE).resolve(),
@@ -193,7 +271,26 @@ def main() -> int:
         custody["hypothesis_sha256"] == sha256_file(ROOT / HYPOTHESIS_RELATIVE),
         "result hypothesis file custody drift",
     )
-    require(custody["source_sha256"] == source_manifest(), "source manifest drift")
+    current_source = source_manifest()
+    if args.historical_candidate is None:
+        require(custody["source_sha256"] == current_source, "source manifest drift")
+    else:
+        require(
+            args.historical_candidate.resolve()
+            == (ROOT / RECOVERY_CANDIDATE_RELATIVE).resolve(),
+            "historical Candidate path is not the exact recovery authority",
+        )
+        candidate_raw = args.historical_candidate.read_bytes()
+        candidate = json.loads(candidate_raw)
+        require(candidate_raw == stable_bytes(candidate), "historical Candidate is not stable JSON")
+        sealed_source = recovery_candidate_source_manifest(
+            candidate, result_sha256=sha256_file(args.result)
+        )
+        require(
+            custody["source_sha256"] == sealed_source,
+            "result source custody differs from recovery Candidate inventory",
+        )
+        check_recovery_source_transition(sealed_source, current_source)
     require(custody["stream_purpose_unique"] is True, "stream purpose custody failed")
 
     cells = result["cells"]
