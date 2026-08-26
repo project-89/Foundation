@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-26T05:48:52.078400Z",
+  "branch": "codex/run-4ae467c4-20260826t054748z-bf5abf3e",
+  "commit": "1c3903596857737db9003ac1ec97900121c70175",
+  "content_sha256": "ef912262d6a7888f0ed1a2c305459c524d25f3ec6bef6526f7d7f3780df4bc45",
+  "id": "20260826T054852Z-LM-CORE-RIG-handoff-ef912262d6a7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260826T054750Z-codex-retention-builder-v1-4-8306ca44",
+    "status": "complete",
+    "summary": "researchctl run 20260826T054748Z-4ae467c4-amend-nursery-stranded-f-bf5abf3e: passed",
+    "validation": [
+      "command=AMEND_NURSERY_STRANDED_FOUR_MODULE_SOURCE_SCOPE"
+    ]
+  },
+  "schema_version": 1
+}
