@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "G3_CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Bind the receipt-only Candidate, clean main parent, Candidate commit/tree, publication commit, focused receipt, immutable runtime receipt, and complete stream identities.",
+      "evidence_sha256": "4fed81defcad1e81c5eb6da326614d00763a4cb3abb9ffdb5e6023ebaf869636",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G3_CURRENT_SOURCE_OR_DONOR_DRIFT",
+      "description": "Require both source paths already on main and at the Candidate commit to equal the frozen donor postimage blobs, modes, sizes, SHA-256 identities, and compact inventory.",
+      "evidence_sha256": "4fed81defcad1e81c5eb6da326614d00763a4cb3abb9ffdb5e6023ebaf869636",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G3_RUNTIME_OR_RECEIPT_PENDING_SEMANTICS_DRIFT",
+      "description": "Bind exact isolated CPython 3.12.11 and NumPy 2.2.6 routing and require the tested normal/orphan receipt_submitted projection to retain only missing_review:result.",
+      "evidence_sha256": "4fed81defcad1e81c5eb6da326614d00763a4cb3abb9ffdb5e6023ebaf869636",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G3_PARTIAL_OR_FABRICATED_80_TEST_PASS",
+      "description": "Cross-bind immutable stderr and terminal stdout to 34 publisher, 29 work-object, and 17 V2 contract cases, exact total 80, exit zero, and the internal wall.",
+      "evidence_sha256": "4fed81defcad1e81c5eb6da326614d00763a4cb3abb9ffdb5e6023ebaf869636",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G3_CACHE_BASELINE_OR_DELTA_SUBSTITUTION",
+      "description": "Reconstruct the four-entry CPython 3.14 baseline census and require the sealed before/after equality digest with no CPython 3.12 or other added cache.",
+      "evidence_sha256": "4fed81defcad1e81c5eb6da326614d00763a4cb3abb9ffdb5e6023ebaf869636",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G3_CORRECTION_SCAR_ERASURE",
+      "description": "Require the exact G3-to-G0 WorkSpec chain and retain each G0, G1, and G2 FATAL Review with its corrected Decision.",
+      "evidence_sha256": "4fed81defcad1e81c5eb6da326614d00763a4cb3abb9ffdb5e6023ebaf869636",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G3_SCIENCE_RECOVERY_OR_CREDIT_WIDENING",
+      "description": "Require the terminal PASS record to deny science, seeds, preserved corpus access, recovery, result publication, fence/journal mutation, activation, source transplant, and credit.",
+      "evidence_sha256": "4fed81defcad1e81c5eb6da326614d00763a4cb3abb9ffdb5e6023ebaf869636",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T181544Z-codex-retention-builder-v1-4-8c5722e6"
+  },
+  "object_sha256": "2f0a0b62f4eb33b606e33daffc8929306ead1c9dba180c5da26c292a1bbf38b2",
+  "object_type": "review",
+  "prepublication_commit": "7bbf0cacea63dac4d8f80c7d729d4eae9f0b0b80",
+  "prepublication_tree": "aad2599206f965bb54ae65e0b1b74fcc8e501f6f",
+  "punches": [],
+  "report": {
+    "bytes": 6717,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28/NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_G3_PASS_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "4fed81defcad1e81c5eb6da326614d00763a4cb3abb9ffdb5e6023ebaf869636"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "4fed81defcad1e81c5eb6da326614d00763a4cb3abb9ffdb5e6023ebaf869636",
+    "role": "software_reviewer",
+    "session_id": "20260826T182009Z-fresh-lm-core-software-referee-4c48a9f5"
+  },
+  "schema_version": 2,
+  "target_sha256": "71d976c9bb0eb9d8d954a896887627cbb7e3da03d819659898bff58950fb3146",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+  "work_spec_generation": 3,
+  "work_spec_sha256": "f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24"
+}
