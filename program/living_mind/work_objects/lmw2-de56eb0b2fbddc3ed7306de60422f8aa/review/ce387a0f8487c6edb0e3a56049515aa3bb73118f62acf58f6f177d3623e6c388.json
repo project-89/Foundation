@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "STALE_PREIMAGE_TRANSPLANT_ON_POSTIMAGE_MAIN",
+      "description": "Map the exact traceback line to the registered command and test whether its base-preimage assumption remains true at the clean generation-1 authority commit.",
+      "evidence_sha256": "5de9fd9d66be3754eec5e9fa085c49d348e57332d471aa5af13d6fcefe57fe4e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CANDIDATE_RECEIPT_STREAM_SUBSTITUTION",
+      "description": "Cross-bind the content-addressed Candidate, sole clean authority parent, Candidate and publication commits, focused receipt, immutable runtime receipt, and complete stdout/stderr identities.",
+      "evidence_sha256": "5de9fd9d66be3754eec5e9fa085c49d348e57332d471aa5af13d6fcefe57fe4e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_SIXTEEN_CURRENT_POSTIMAGE_DRIFT",
+      "description": "Reconstruct the frozen base-to-donor inventory and verify all sixteen current authority paths exactly match the donor modes, blobs, sizes, and SHA-256 postimages.",
+      "evidence_sha256": "5de9fd9d66be3754eec5e9fa085c49d348e57332d471aa5af13d6fcefe57fe4e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNEXECUTED_TEST_CREDIT_LAUNDERING",
+      "description": "Use exact concatenated-command control flow to determine whether restore, cache census, any of the 11+6+34 tests, or the PASS record could execute after the line-33 failure.",
+      "evidence_sha256": "5de9fd9d66be3754eec5e9fa085c49d348e57332d471aa5af13d6fcefe57fe4e",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOC_FRONTIER_V1_SOURCE_ACTIVATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T203411Z-codex-retention-builder-v1-4-ed69434e"
+  },
+  "object_sha256": "ce387a0f8487c6edb0e3a56049515aa3bb73118f62acf58f6f177d3623e6c388",
+  "object_type": "review",
+  "prepublication_commit": "8f0351adba94e51725f47671fcc7971e6519a295",
+  "prepublication_tree": "68dece8f4cd417b08c3be232cd7320d4d88a7f44",
+  "punches": [
+    {
+      "description": "Generation 1 requires base preimages and attempts a donor transplant even though its clean authority lineage already contains the exact sixteen donor postimages. Line 33 therefore aborts before restore, cache census, or all 51 intended tests, so neither qualification nor protected activation may issue.",
+      "evidence_sha256": "5de9fd9d66be3754eec5e9fa085c49d348e57332d471aa5af13d6fcefe57fe4e",
+      "punch_id": "STALE_PREIMAGE_TRANSPLANT_ON_POSTIMAGE_MAIN",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 6442,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-de56eb0b2fbddc3ed7306de60422f8aa/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE_ACTIVATION_G1_FATAL_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "5de9fd9d66be3754eec5e9fa085c49d348e57332d471aa5af13d6fcefe57fe4e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "cue-association-g1-static-software-referee",
+    "context_sha256": "5de9fd9d66be3754eec5e9fa085c49d348e57332d471aa5af13d6fcefe57fe4e",
+    "role": "software_reviewer",
+    "session_id": "20260826T204000Z-cue-association-g1-static-software-referee-fatal"
+  },
+  "schema_version": 2,
+  "target_sha256": "eacebba0a11bb60e0393f80ce622182646d9650a18c115b7ac806d4c1e2119c0",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "460e5f9166eb2070fde6a1758261f9697c3e60a2e60fc9b8be8bda747b123df2"
+}
