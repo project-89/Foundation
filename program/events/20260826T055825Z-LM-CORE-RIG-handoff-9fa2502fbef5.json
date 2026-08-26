@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T05:58:25.607776Z",
+  "branch": "codex/review-stranded-packet-scope-20260826",
+  "commit": "8c191a2548309195c5a471f7a7eb840367e9d8a5",
+  "content_sha256": "9fa2502fbef55cf13e7f5d9df36fb8bd73a8c603de6a5f828f190d787abe56d8",
+  "id": "20260826T055825Z-LM-CORE-RIG-handoff-9fa2502fbef5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision maker may adjudicate the packet-scope-only Work; do not treat this Review as source, Lean, formal, scientific, capability, or rung credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T055217Z-fresh-lm-core-software-referee-a8760636",
+    "status": "complete",
+    "summary": "Independent software PASS for the exact creditless LM-CORE-RIG stranded-four packet scope amendment; review object 2236aca2d8340a2e3541bd2a7351ca7aba552ee6ae68059b6b49ab41d87cefc6.",
+    "validation": [
+      "One affected-closure lm-work-object-check PASS; object_count=3; stage=decision_pending; projection_sha256=9c5f116784faa17fe2637647fd30b839e08b598a3b82fdda3302297dfa4aa46c."
+    ]
+  },
+  "schema_version": 1
+}
