@@ -6,6 +6,14 @@ set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$(dirname "$0")/.."
 
+# The dependency cache is shared between Git worktrees, so all commands which
+# may refresh Lake metadata run under the exact toolchain+manifest cache lock.
+LEAN_LOCK_KEY="$(python3 -I -S ci/lean_cache.py --repo "$PWD" key)"
+if [[ "${FOUNDATION_LEAN_LOCK_KEY:-}" != "$LEAN_LOCK_KEY" ]]; then
+  exec python3 -I -S ci/lean_workspace.py --repo "$PWD" \
+    lock-run -- bash ci/check.sh
+fi
+
 # Program tooling is stdlib-only, but numeric/empirical certs require numpy+scipy.
 # Worktrees may live outside the parent project, so discover the shared repo's venv
 # through git-common-dir before falling back to ordinary local candidates.

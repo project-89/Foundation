@@ -89,14 +89,25 @@ docs/                    the axiomatic spine + migrated papers (incoming)
 
 ```sh
 elan toolchain install $(cat lean-toolchain)   # pinned Lean
-python3 ci/lean_cache.py acquire                # explicit networked Mathlib cache acquisition
-python3 ci/lean_cache.py verify                 # rehashing, offline/no-build cache precondition
-lake --no-cache build                           # all proofs green; no implicit remote artifact fetch
-lake exe gen_views && git diff --exit-code generated/   # registry matches the build
+python3 ci/lean_workspace.py migrate            # once: acquire/verify and atomically share dependencies
+python3 ci/lean_workspace.py link               # each additional worktree; no dependency copy
+python3 ci/lean_workspace.py lake --no-cache build
+python3 ci/lean_workspace.py lake env lean --run Tools/GenViews.lean
+git diff --exit-code generated/                 # registry matches the build
 ```
 
-Focused and ordinary gates never acquire dependencies implicitly: restore or
-run `acquire` first. `verify` and `acquire --offline` run only Lake's
+Only `.lake/packages` is shared. Every worktree retains its own `.lake/build`,
+so branch-local OLean files cannot overwrite one another. The shared entry
+lives below the Git common directory, is keyed by the exact `lean-toolchain`
+and `lake-manifest.json` bytes, and serializes every repository gate or wrapped
+Lake command. `migrate` uses a same-filesystem rename, not a copy; it refuses to
+hide a populated cache. For an old worktree that already has a duplicate, use
+`link --quarantine-local`: the duplicate is moved aside under
+`.lake/unshared-dependency-caches/` and is never deleted automatically.
+
+Focused and ordinary gates never acquire dependencies implicitly: run the
+one-time `migrate`, or explicitly restore and run `ci/lean_cache.py acquire`,
+first. `verify` and `acquire --offline` run only Lake's
 `--rehash --no-build --no-cache` preflight, so a missing artifact fails instead
 of downloading or compiling. CI transports only Mathlib `.ltar` payloads under
 an OS/architecture key whose remaining digest binds the exact

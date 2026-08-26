@@ -7,6 +7,12 @@ set -uo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$(dirname "$0")/.."
 
+LEAN_LOCK_KEY="$(python3 -I -S ci/lean_cache.py --repo "$PWD" key)"
+if [[ "${FOUNDATION_LEAN_LOCK_KEY:-}" != "$LEAN_LOCK_KEY" ]]; then
+  exec python3 -I -S ci/lean_workspace.py --repo "$PWD" \
+    lock-run -- bash ci/rung_negative_test.sh
+fi
+
 case "${FOUNDATION_LEAN_BUILD_MODE:-default}" in
   default)
     python3 -I -S ci/lean_cache.py --repo "$PWD" verify || exit $?
