@@ -355,7 +355,12 @@ class ScientificResultPublisherTests(unittest.TestCase):
 
     def publish(self, *, recover: bool = False):
         checked = {
-            "projection": {"blockers": [], "stage": "receipt_submitted"},
+            "projection": {
+                "blockers": ["missing_review:result"],
+                "next_action": "review_result",
+                "next_role": "result_reviewer",
+                "stage": "receipt_submitted",
+            },
             "verdict": "PASS",
         }
         with (
@@ -421,6 +426,124 @@ class ScientificResultPublisherTests(unittest.TestCase):
         ):
             publisher._protocol_adapter(
                 publisher.NURSERY_MULTIWELL_V2_PROTOCOL_ID + "_SUCCESSOR"
+            )
+
+    def test_receipt_submitted_projection_requires_exact_result_review_handoff(
+        self,
+    ) -> None:
+        exact = {
+            "blockers": ["missing_review:result"],
+            "next_action": "review_result",
+            "next_role": "result_reviewer",
+            "stage": "receipt_submitted",
+        }
+        self.assertTrue(
+            publisher._is_exact_receipt_submitted_projection(exact, self.spec)
+        )
+        mutants = (
+            {**exact, "blockers": []},
+            {**exact, "blockers": ["missing_review:software"]},
+            {
+                **exact,
+                "blockers": ["missing_review:result", "missing_review:software"],
+            },
+            {**exact, "next_action": "publish_decision"},
+            {**exact, "next_role": "decision_maker"},
+            {**exact, "stage": "decision_pending"},
+        )
+        for mutant in mutants:
+            with self.subTest(mutant=mutant):
+                self.assertFalse(
+                    publisher._is_exact_receipt_submitted_projection(
+                        mutant, self.spec
+                    )
+                )
+        no_result_review = deepcopy(self.spec)
+        no_result_review["controls"]["required_review_kinds"] = ["software"]
+        self.assertFalse(
+            publisher._is_exact_receipt_submitted_projection(
+                exact, no_result_review
+            )
+        )
+
+    def test_orphaned_receipt_requires_same_exact_result_review_handoff(
+        self,
+    ) -> None:
+        receipt_path = (
+            f"program/living_mind/work_objects/{self.work_id}/run_receipt/"
+            f"{'9' * 64}.json"
+        )
+        record = {
+            "execution": {"execution_id": self.run_id},
+            "object_sha256": "9" * 64,
+            "prepublication_commit": self.source_commit,
+            "work_id": self.work_id,
+        }
+        closure = {
+            "run_receipts": [record],
+            "work_spec": self.spec,
+        }
+        exact = {
+            "blockers": ["missing_review:result"],
+            "next_action": "review_result",
+            "next_role": "result_reviewer",
+            "stage": "receipt_submitted",
+        }
+        def patched_work_objects():
+            return mock.patch.multiple(
+                work_objects,
+                validate_record=mock.DEFAULT,
+                object_relative_path=mock.DEFAULT,
+                load_affected_objects=mock.DEFAULT,
+                validate_dependency_closure=mock.DEFAULT,
+                validate_introductions=mock.DEFAULT,
+                validate_git_causality=mock.DEFAULT,
+            )
+
+        with patched_work_objects() as methods, mock.patch.object(
+            work_objects, "project_work", return_value=exact
+        ):
+            methods["validate_record"].return_value = record
+            methods["object_relative_path"].return_value = Path(receipt_path)
+            methods["load_affected_objects"].return_value = [record]
+            methods["validate_dependency_closure"].return_value = {
+                self.work_id: closure
+            }
+            self.assertIs(
+                publisher._validate_orphaned_receipt_record(
+                    self.repo,
+                    record,
+                    work_id=self.work_id,
+                    run_id=self.run_id,
+                    evidence_commit=self.source_commit,
+                    receipt_path=receipt_path,
+                ),
+                self.spec,
+            )
+        with (
+            patched_work_objects() as methods,
+            mock.patch.object(
+                work_objects,
+                "project_work",
+                return_value={**exact, "blockers": []},
+            ),
+            self.assertRaisesRegex(
+                publisher.PublicationError, "does not refine"
+            ),
+        ):
+            methods["validate_record"].return_value = record
+            methods["object_relative_path"].return_value = Path(receipt_path)
+            methods["load_affected_objects"].return_value = [record]
+            methods["validate_dependency_closure"].return_value = {
+                self.work_id: closure
+            }
+            publisher._validate_orphaned_receipt_record(
+                self.repo,
+                record,
+                work_id=self.work_id,
+                run_id=self.run_id,
+                evidence_commit=self.source_commit,
+                receipt_path=receipt_path,
             )
 
     def test_nursery_multiwell_v2_adapter_enforces_hard_control_completion(
@@ -710,6 +833,10 @@ class ScientificResultPublisherTests(unittest.TestCase):
             self.repo
         ) as validator:
             self.assertEqual(sys.path[0], str(self.repo.resolve()))
+            self.assertIs(validator.np, sys.modules["numpy"])
+            self.assertIs(validator.model.np, sys.modules["numpy"])
+            self.assertIs(validator.runner.np, sys.modules["numpy"])
+            self.assertEqual(sys.modules["numpy"].__version__, "2.2.6")
             self.assertEqual(
                 [Path(row).resolve() for row in sys.modules["experiments"].__path__],
                 [(self.repo / "experiments").resolve()],
@@ -772,6 +899,85 @@ class ScientificResultPublisherTests(unittest.TestCase):
         self.assertEqual(set(observed), set(previous_modules))
         for name, module in previous_modules.items():
             self.assertIs(observed[name], module)
+
+    def test_nursery_multiwell_v2_numpy_runtime_rejects_ambient_and_shadow(
+        self,
+    ) -> None:
+        with (
+            mock.patch.object(
+                publisher.sys,
+                "executable",
+                str(self.repo / "ambient-python"),
+            ),
+            self.assertRaisesRegex(
+                publisher.PublicationError, "run_exact_python.sh"
+            ),
+        ):
+            publisher._load_authenticated_nursery_multiwell_v2_numpy()
+
+        hostile = self.root / "hostile-import"
+        hostile.mkdir()
+        (hostile / "numpy.py").write_text(
+            'raise RuntimeError("hostile NumPy shadow imported")\n',
+            encoding="utf-8",
+        )
+        bootstrap = (
+            "import pathlib,sys;"
+            "root=pathlib.Path(sys.argv[1]).resolve();"
+            "hostile=pathlib.Path(sys.argv[2]).resolve();"
+            "sys.path.insert(0,str(root));"
+            "from experiments.lm_core.command_center import "
+            "scientific_result_publisher as p;"
+            "sys.path.insert(0,str(hostile));"
+            "n=p._load_authenticated_nursery_multiwell_v2_numpy();"
+            "assert pathlib.Path(n.__file__).resolve()!=hostile/'numpy.py';"
+            "assert n.__version__=='2.2.6';"
+            "print('AUTHENTICATED_NUMPY_SHADOW_REJECTED')"
+        )
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-c",
+                bootstrap,
+                str(PROJECT_ROOT),
+                str(hostile),
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(
+            completed.stdout.strip(), "AUTHENTICATED_NUMPY_SHADOW_REJECTED"
+        )
+
+        injected = (
+            "import pathlib,sys,types;"
+            "root=pathlib.Path(sys.argv[1]).resolve();"
+            "sys.path.insert(0,str(root));"
+            "from experiments.lm_core.command_center import "
+            "scientific_result_publisher as p;"
+            "fake=types.ModuleType('numpy');"
+            "fake.__file__=str(root/'numpy.py');"
+            "fake.__version__='2.2.6';"
+            "sys.modules['numpy']=fake;"
+            "caught=False;"
+            "\ntry:p._load_authenticated_nursery_multiwell_v2_numpy()"
+            "\nexcept p.PublicationError as exc:"
+            " caught='NumPy identity differs' in str(exc)"
+            "\nassert caught;"
+            "print('PRELOADED_NUMPY_REJECTED')"
+        )
+        completed = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", injected, str(PROJECT_ROOT)],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(completed.stdout.strip(), "PRELOADED_NUMPY_REJECTED")
 
     def test_nursery_multiwell_adapter_enforces_terminal_corpus_and_negative_completion(
         self,
