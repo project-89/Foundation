@@ -1,0 +1,49 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "POST_RESULT_SOURCE_CENSUS_SELF_INCLUSION",
+      "description": "Attempt to complete the registered exact command after its required sole result has been created in the reviewed package.",
+      "evidence_sha256": "0b4bf8a328d5ae57deec82622f167fe1ee5a85423f7be1429a72be6c96fe3536",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T011256Z-codex-retention-builder-v1-4-df07d0ce"
+  },
+  "object_sha256": "65cc7a53ea643ab779f19e8ba11fdf97a87fa46d901e52327cff42cacd4a04ae",
+  "object_type": "review",
+  "prepublication_commit": "a5f479633de912450a04edbda14815fa0a1aa874",
+  "prepublication_tree": "e75f4e9f3329493e896b2229e4a8e47db8afed4a",
+  "punches": [
+    {
+      "description": "The required diagnostic result makes the post-result recursive source census include diagnostic_summary.json, so the registered exact command deterministically exits 1 after sealing otherwise valid credit-false evidence.",
+      "evidence_sha256": "0b4bf8a328d5ae57deec82622f167fe1ee5a85423f7be1429a72be6c96fe3536",
+      "punch_id": "POST_RESULT_SOURCE_CENSUS_SELF_INCLUSION",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 3976,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b/NURSERY_PLM_CONTRAST_CONVERGENCE_V1_SOFTWARE_REVIEW_FATAL_2026-08-25.md",
+    "sha256": "0b4bf8a328d5ae57deec82622f167fe1ee5a85423f7be1429a72be6c96fe3536"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "0b4bf8a328d5ae57deec82622f167fe1ee5a85423f7be1429a72be6c96fe3536",
+    "role": "software_reviewer",
+    "session_id": "20260826T012855Z-fresh-lm-core-software-referee-1c99f55c"
+  },
+  "schema_version": 2,
+  "target_sha256": "134b6a8647a3480a1ee4884eafb5e3a462e9705e7c6fe98f63cb1a528f28ff99",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217"
+}
