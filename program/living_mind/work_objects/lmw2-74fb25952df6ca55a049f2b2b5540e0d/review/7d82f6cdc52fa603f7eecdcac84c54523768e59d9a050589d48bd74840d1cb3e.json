@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "RECEIPT_ONLY_OR_SOURCE_DELTA",
+      "description": "Bind the exact one-path receipt-only Candidate diff and zero source changes.",
+      "evidence_sha256": "b711c2de3e2634a4a991c9f727757aea9db682536e4e09b09b00a50ddd480d82",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POSTIMAGE_OR_INVENTORY_SUBSTITUTION",
+      "description": "Bind all 17 current mode/blob/byte/SHA postimages and canonical inventory digest.",
+      "evidence_sha256": "b711c2de3e2634a4a991c9f727757aea9db682536e4e09b09b00a50ddd480d82",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_DECISION_SUBSTITUTION",
+      "description": "Bind the COMPLETE self-digest-valid source WorkSpec, Candidate, PASS Review, and Decision chain.",
+      "evidence_sha256": "b711c2de3e2634a4a991c9f727757aea9db682536e4e09b09b00a50ddd480d82",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TEST_COUNT_OR_SCIENCE_LAUNDERING",
+      "description": "Bind exact recorded 16+4 evidence, synthetic seed only, no long dynamics, and no scientific seed access.",
+      "evidence_sha256": "b711c2de3e2634a4a991c9f727757aea9db682536e4e09b09b00a50ddd480d82",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_ROLE_WRITE_SCOPE_DRIFT",
+      "description": "Bind recorded future producer/executor, output/lease/receipt roots, Candidate custody, and readiness-not-attempt parity.",
+      "evidence_sha256": "b711c2de3e2634a4a991c9f727757aea9db682536e4e09b09b00a50ddd480d82",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_CEILING_EXPANSION",
+      "description": "Preserve credit-false protected activation only with no science, execution, result, capacity, NPD, growth, or capability credit.",
+      "evidence_sha256": "b711c2de3e2634a4a991c9f727757aea9db682536e4e09b09b00a50ddd480d82",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_PROTECTED_ACTIVATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T111401Z-codex-retention-builder-v1-4-b9d5bb19"
+  },
+  "object_sha256": "7d82f6cdc52fa603f7eecdcac84c54523768e59d9a050589d48bd74840d1cb3e",
+  "object_type": "review",
+  "prepublication_commit": "3dcbd75ebe239dc7d63895546dbf0c7b39aaec4d",
+  "prepublication_tree": "35688932deab92e7cf4b5ed29a4b9602b7a00c84",
+  "punches": [],
+  "report": {
+    "bytes": 4592,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-74fb25952df6ca55a049f2b2b5540e0d/NURSERY_MULTIWELL_APPEND_RECALL_PROTECTED_ACTIVATION_SOFTWARE_REVIEW_PASS_2026-08-26.md",
+    "sha256": "b711c2de3e2634a4a991c9f727757aea9db682536e4e09b09b00a50ddd480d82"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-multiwell-protected-activation-software-referee",
+    "context_sha256": "b711c2de3e2634a4a991c9f727757aea9db682536e4e09b09b00a50ddd480d82",
+    "role": "software_reviewer",
+    "session_id": "20260826T111833Z-fresh-multiwell-protected-activation-software-referee-f0a0b33e"
+  },
+  "schema_version": 2,
+  "target_sha256": "f0a0b33ea9897ad6c8633dc1bfed5d66c11f0881f38a2488dc3988b81bf5358c",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-74fb25952df6ca55a049f2b2b5540e0d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2bd78f5ff290e571825cdc9ad92848603bcbc2943c73baabdc4921d713bb38ab"
+}
