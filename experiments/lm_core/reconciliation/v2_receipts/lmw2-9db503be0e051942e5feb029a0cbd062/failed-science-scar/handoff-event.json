@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-ci",
+  "at": "2026-08-26T12:09:10.445846Z",
+  "branch": "codex/run-739453a0-20260826t120502z-a294edd3",
+  "commit": "991c67b2b830fd33e8f6e2d93ababb5e9a052a67",
+  "content_sha256": "992fe34c3eac8e9d1258069b2eded8c50cfc9e14e220f88f12c3514521219b7d",
+  "id": "20260826T120910Z-LM-CORE-RIG-handoff-992fe34c3eac",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v1/"
+    ],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260826T120504Z-foundation-ci-5067c59a",
+    "status": "failed",
+    "summary": "researchctl run 20260826T120502Z-739453a0-run-nursery-multiwell-ap-a294edd3: failed",
+    "validation": [
+      "command=RUN_NURSERY_MULTIWELL_APPEND_RECALL_V1_SCIENTIFIC"
+    ]
+  },
+  "schema_version": 1
+}

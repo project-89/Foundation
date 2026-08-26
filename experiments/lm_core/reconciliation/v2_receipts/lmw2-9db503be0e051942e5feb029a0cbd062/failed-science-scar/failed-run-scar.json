@@ -1,0 +1,62 @@
+{
+  "credit": false,
+  "failed_run": {
+    "authority_commit": "991c67b2b830fd33e8f6e2d93ababb5e9a052a67",
+    "authority_tree": "a1c954e3b189db07563492e4a368f231a2497344",
+    "branch": "codex/run-739453a0-20260826t120502z-a294edd3",
+    "closed_parent": "991c67b2b830fd33e8f6e2d93ababb5e9a052a67",
+    "closed_tip": "fa1c5830b6d835f3fc144af3002ed26761ba8e5e",
+    "closed_tree": "6df866930a281977a4e59113e22c8178cc9fc233",
+    "exit_code": 2,
+    "handoff_path": "program/events/20260826T120910Z-LM-CORE-RIG-handoff-992fe34c3eac.json",
+    "run_id": "20260826T120502Z-739453a0-run-nursery-multiwell-ap-a294edd3",
+    "runtime_receipt_file_sha256": "8c58fb18b52145bebc4446a8e1284daf680d2e33cca18fc9330c806881c11e74",
+    "runtime_receipt_self_sha256": "b8e3f2aa1dde38197af5a13e2355bc8e4de0b0c55434c4df361957a52befb760",
+    "state_sha256": "89ec83e75a058760b739fdc3edd3e9cfd6b6aaa80c8ba3693f52b2e79320b75c",
+    "stderr_sha256": "e7d2d7b91e1e0c07dfe938f13b34075482cfd3e13f993944e9137d270a210761",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work_id": "lmw2-3d99631d07b393f5276dfdf8739453a0",
+    "work_spec_sha256": "e62dfe26b6ff5c8def54b9bbe0074dd3a149a3dd55e72ff7da6c477dace30b07"
+  },
+  "finding_boundary": {
+    "all_other_scientific_findings": "withheld",
+    "endpoint_artifacts_retained": false,
+    "predicate": "(not overwrite_valid) or scramble_full_pass",
+    "supported_statement": "at_least_one_seed_satisfied_the_predicate",
+    "which_disjunct": "not_retained",
+    "which_seed": "not_retained"
+  },
+  "preserved_evidence": {
+    "consumed-lease.json": {
+      "bytes": 561,
+      "sha256": "26c85793692047071ae5bbd73b2991d3c6daf1371382e3d103772fb3dae7e502"
+    },
+    "failed-runtime-receipt.json": {
+      "bytes": 4069,
+      "sha256": "8c58fb18b52145bebc4446a8e1284daf680d2e33cca18fc9330c806881c11e74"
+    },
+    "failed-runtime-state.json": {
+      "bytes": 692,
+      "sha256": "89ec83e75a058760b739fdc3edd3e9cfd6b6aaa80c8ba3693f52b2e79320b75c"
+    },
+    "failed-stderr.txt": {
+      "bytes": 54,
+      "sha256": "e7d2d7b91e1e0c07dfe938f13b34075482cfd3e13f993944e9137d270a210761"
+    },
+    "failed-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "handoff-event.json": {
+      "bytes": 928,
+      "sha256": "b469c460779f8a81caf5f86ee5c123771771fb20709c25351ef2e9fc4d625a0a"
+    }
+  },
+  "proof_boundary": {
+    "empty_result_directory": true,
+    "publisher_invoked": false,
+    "run_receipt": false,
+    "scientific_credit": false
+  },
+  "schema": "nursery-multiwell-append-recall-v1-failed-science-scar-v1"
+}
