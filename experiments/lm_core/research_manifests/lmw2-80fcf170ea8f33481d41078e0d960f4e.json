@@ -1,0 +1,58 @@
+{
+  "claim": {
+    "claim_id": "nursery-lean-ladder-source-path-scope-only",
+    "max_rung": 0,
+    "statement": "The LM-CORE-RIG packet write scope appends exactly Foundation/Rung0_Substrate/SupportedStationarityGeometry.lean, Foundation/Rung0_Substrate/SupportedKuramotoStationarity.lean, Foundation/Rung0_Substrate/EstimatorDescentMargin.lean, Foundation/Rung0_Substrate/MultiwellPhaseMemory.lean, Foundation/Rung0_Substrate/MultiwellPhaseMemoryCurvature.lean, Foundation/Rung0_Substrate/StrongPLMBasin.lean, Foundation/Rung0_Substrate/CueWithdrawalRecall.lean, Foundation/Rung0_Substrate/MassWeightedModeMap.lean, and Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean, once each and in that order, while preserving all prior entries and every other packet field. This creditless precursor grants only future packet path authority. It does not create, inspect, build, execute, validate, review, qualify, adjudicate, activate, or integrate any Lean source and grants no theorem, formal, scientific, empirical, multiwell-memory, stationarity, curvature, basin, recall, topology-transport, storage-capacity, NPD, growth, Nursery-wide, Living Mind, safety, capability, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import hashlib,json,os,pathlib,subprocess;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert (len(raw),hashlib.sha256(raw).hexdigest(),subprocess.check_output(['git','hash-object',str(p)],text=True).strip())==(9274,'f91deb89a1845a55564a4b0ddfe4126d333c697d162707c7087264c985ad9230','5c3974a6f1adb18f13566c3bf2e1cb7e3fc0e558');d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;assert 'role_write_scope' not in d;add=['Foundation/Rung0_Substrate/SupportedStationarityGeometry.lean','Foundation/Rung0_Substrate/SupportedKuramotoStationarity.lean','Foundation/Rung0_Substrate/EstimatorDescentMargin.lean','Foundation/Rung0_Substrate/MultiwellPhaseMemory.lean','Foundation/Rung0_Substrate/MultiwellPhaseMemoryCurvature.lean','Foundation/Rung0_Substrate/StrongPLMBasin.lean','Foundation/Rung0_Substrate/CueWithdrawalRecall.lean','Foundation/Rung0_Substrate/MassWeightedModeMap.lean','Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean'];before=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};assert len(before)==len(set(before))==88 and len(add)==len(set(add))==9 and all(x not in before for x in add);d['write_scope']=before+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (len(out),hashlib.sha256(out).hexdigest(),subprocess.check_output(['git','hash-object','--stdin'],input=out).decode().strip())==(9840,'41976a891ada5e7d4fe1dee91db81340396a3c38c07643c3d5a26a10ff909820','8b901376d63841cb572a2fe1024f4a7c8145cb75');t=p.with_name(p.name+'.nursery-lean-ladder-scope.tmp');assert not t.exists() and not t.is_symlink();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert p.read_bytes()==out and {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+add and len(z['write_scope'])==len(set(z['write_scope']))==97 and all(z['write_scope'].count(x)==1 for x in add) and 'role_write_scope' not in z;print('NURSERY_LEAN_LADDER_PACKET_SCOPE_OK: exactly nine ordered paths; packet scope only; no source, formal, scientific, capability, or rung credit; sha256='+hashlib.sha256(out).hexdigest())"
+    ],
+    "command_id": "AMEND_NURSERY_LEAN_LADDER_SOURCE_SCOPE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_NURSERY_LEAN_LADDER_SCOPE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "bd9308e33b7c9b00b3d85eb9d502c506857e9e2b84c5eaea32378512071518a6",
+      "hypothesis_id": "LMHYP-0031",
+      "relation": "instrument",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "c4e581a85673b08b89cdc184f8f60527e04bebb36e41590b33050945b451287b",
+      "hypothesis_id": "LMHYP-0003",
+      "relation": "instrument",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "838e577be98bd6ca092761bfccd3ef97c40ecec2e778868d08f07ad93a3cc588",
+      "hypothesis_id": "LMHYP-0004",
+      "relation": "instrument",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_LEAN_LADDER_PACKET_SCOPE_V1",
+  "question": "Can LM-CORE-RIG append exactly the nine planned Rung-0 Nursery Lean ladder paths without mutating or inspecting Lean source and without laundering packet permission into formal or scientific credit?",
+  "question_key": "CONTROL:LM_CORE_RIG:NURSERY_LEAN_LADDER_PACKET_SCOPE:V1",
+  "read_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0003.json",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/hypotheses/LMHYP-0031.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "packet-scope-nursery-lean-ladder",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}
