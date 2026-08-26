@@ -18,6 +18,6 @@ rev = "v4.31.0-rc1"
 [[lean_lib]]
 name = "Foundation"
 
-[[lean_exe]]
-name = "gen_views"
-root = "Tools.GenViews"
+# GenViews is intentionally interpreted with
+# `lake env lean --run Tools/GenViews.lean`.  A native `lean_exe` target makes
+# Lake compile a second native Mathlib graph for a one-shot registry generator.

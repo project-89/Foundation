@@ -372,8 +372,11 @@ feasibility or steering evidence.
 **Repo hygiene (mechanical, load-bearing):**
 - **Foundation is its own git repository.** The primary checkout is nested in wayfaring; linked worktrees
   may live elsewhere. **Never stage Foundation from the parent** — you can capture it as a blob and corrupt state.
-- **ONE lake user at a time.** `lake build` / `ci/check.sh` hold a build lock; do not launch concurrent lake
-  builds. `gen_views` runs *interpreted* (`lake env lean --run`) — no native mathlib compile.
+- **ONE serialized dependency-cache writer at a time.** Worktrees share only the exact-keyed
+  `.lake/packages`; each keeps its own `.lake/build`. Run targeted commands through
+  `python3 ci/lean_workspace.py lake ...`; `ci/check.sh` and both negative gates take the same lock
+  automatically. `gen_views` runs *interpreted* (`lake env lean --run Tools/GenViews.lean`) — no native
+  Mathlib compile.
 - **The gate is machine-enforced:** `bash ci/check.sh` runs build · axiom gate · generated-purity · certs.
   A sorry'd `proven` node or a cross-rung leak turns it red. The standalone workflow is installed at
   `.github/workflows/foundation-ci.yml`; local full-gate receipts remain authoritative until a remote run exists.
