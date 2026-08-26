@@ -1,0 +1,121 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "e9e893a165d7018de2465812ab2d6511fac71b8d491ac6c796f4ad940ad27d92",
+    "role": "author",
+    "session_id": "20260826T052354Z-codex-retention-sensitivity-v12-author-d179dac5"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-stranded-four-module-source-qualification-only",
+      "max_rung": 0,
+      "statement": "Under the pinned Lean toolchain and a verified content-addressed formalization cache, exact historical single-file donors NestedAddressCount.lean (commit 1dc0960de41decd3ab725fd8415f17c14d361420, Git blob 54a7e311569124d34976f5f0bd1b45d59a5420d4, SHA-256 0731d03a9d95a350e52c6673efb172417928bb55972cb84f5719d310a65bfaf8, 2,016 bytes), BindingSettledState.lean (commit ac7654ae5484bd35f45560a9a10e975df27eeb2b, Git blob 3efcc557a6bba709774cf2e6516f015ee1426767, SHA-256 4250a41d5c5e5581ea9ba91a0f1743ca261be0eaa6e84bfb6999103e5fe0c903, 7,613 bytes), EndpointArrowBlind.lean (commit b3276fff19b714f615eeca308c8b2e4bcf2df919, Git blob 9b05a17317f0039fd60a19835704127a2b2fe39f, SHA-256 89efad2c5da9c0ce00dcc099537e8ef3dad7145af62da9acc65ad6e1871e32d0, 5,555 bytes), and EPAlternation.lean (commit de2e1813736393c33875837bae3bd22c368e75a6, Git blob e468c55ea84a54bc99d8c8faf3da5f6bbbba27cc, SHA-256 702cfdaf2ad18a71aba25c7167ebdc8a1b966e8785729ef38004f36f786eae1f, 6,941 bytes) can be transplanted from their common exact parent 6f5c52f284ef7c56c5dfceda285833ef589655e2 and elaborate together in one focused four-target build, with the complete set of fifteen theorem declarations passing whole-word sorry/admit/axiom/unsafe/opaque source scans and focused #print axioms checks against exactly propext, Classical.choice, and Quot.sound. The internal verification budget is at most 540 seconds and the outer producer ceiling must be 600 seconds. NestedAddressCount proves only finite representational product arithmetic and an exponent/node upper bound under an explicitly supplied address-depth premise; it proves no dynamical, stable, learned, reachable, topology-invariant, or storage capacity. BindingSettledState packages explicitly nonempty omega-limit sets already wholly contained in one supplied strict-monotonicity region as singletons/equal sets; it proves no omega-limit existence, point convergence, basin entry, trapping, stability, or global selection. EndpointArrowBlind proves symmetry only for endpoint writes satisfying its explicit involutive fixed-phase-sum mirror premise and gives one finite path-asymmetry witness; it proves no general splay theorem, dynamics, path-learning efficacy, or routing. EPAlternation proves only source-level measurement-slot scheduler facts and pointwise vector-field equalities, with reciprocity and differentiability supplied where stated; it proves no runtime conformance, buffer custody, trajectory equality, settling, learning, performance, experiment result, or capability. The Candidate may contain only these four exact source files and its focused operational receipt. It grants no Foundation.lean umbrella import, NodeMeta or generated-registry discovery, full-project or CI qualification, scientific, empirical, capacity, basin, runtime, integration, Nursery-wide, Living Mind, safety, capability, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-nursery-stranded-four-module-bundle",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_STRANDED_FOUR_MODULE_SOURCE_QUALIFICATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import hashlib,os,pathlib,re,shutil,subprocess,tempfile,time\nP=pathlib.Path\nH=lambda b:hashlib.sha256(b).hexdigest()\nBASE='6f5c52f284ef7c56c5dfceda285833ef589655e2'\nS=[('Foundation/Rung0_Substrate/NestedAddressCount.lean','1dc0960de41decd3ab725fd8415f17c14d361420','6bf9de8f052dc893391da97d4c50132bb7e52100','54a7e311569124d34976f5f0bd1b45d59a5420d4',2016,'0731d03a9d95a350e52c6673efb172417928bb55972cb84f5719d310a65bfaf8'),('Foundation/Rung0_Substrate/BindingSettledState.lean','ac7654ae5484bd35f45560a9a10e975df27eeb2b','78b79a74e60684a33305ec3778904d1b3e8a05a2','3efcc557a6bba709774cf2e6516f015ee1426767',7613,'4250a41d5c5e5581ea9ba91a0f1743ca261be0eaa6e84bfb6999103e5fe0c903'),('Foundation/Rung0_Substrate/EndpointArrowBlind.lean','b3276fff19b714f615eeca308c8b2e4bcf2df919','48eda57aea82c12eeb863f8a087f78aa40aa2e7d','9b05a17317f0039fd60a19835704127a2b2fe39f',5555,'89efad2c5da9c0ce00dcc099537e8ef3dad7145af62da9acc65ad6e1871e32d0'),('Foundation/Rung0_Substrate/EPAlternation.lean','de2e1813736393c33875837bae3bd22c368e75a6','809482c1bcf34958475927256b3cb07425981305','e468c55ea84a54bc99d8c8faf3da5f6bbbba27cc',6941,'702cfdaf2ad18a71aba25c7167ebdc8a1b966e8785729ef38004f36f786eae1f')]\nT=['Foundation.Rung0_Substrate.NestedAddressCount','Foundation.Rung0_Substrate.BindingSettledState','Foundation.Rung0_Substrate.EndpointArrowBlind','Foundation.Rung0_Substrate.EPAlternation']\nD=['Foundation.Rung0.addrCount_succ','Foundation.Rung0.addrCount_uniform','Foundation.Rung0.addrDepth_le_nodes','Foundation.Rung0.binding_omegaLimit_eq_singleton','Foundation.Rung0.binding_settledState_indep_of_init','Foundation.Rung0.restrictedKuramoto_omegaLimit_eq_singleton','Foundation.Rung0.restrictedKuramoto_settledState_indep_of_init','Foundation.Rung0.endpoint_write_symm_of_involution','Foundation.Rung0.endpoint_sin_write_symm_of_involution','Foundation.Rung0.endpointWitness_isMirror','Foundation.Rung0.endpointWitness_finish_eq_mirror','Foundation.Rung0.path_write_asym_witness','Foundation.Rung0.inert_gain_flow_eq_symmetric','Foundation.Rung0.ep_premises_of_inert','Foundation.Rung0.alternation_no_leak']\n",
+        "assert len(S)==4 and len(T)==4 and len(D)==15\nassert subprocess.check_output(['git','status','--porcelain'],text=True)==''\nsubprocess.run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=True)\nfor p,c,t,b,n,h in S:\n assert not P(p).exists() and not P(p).is_symlink(),('destination exists',p)\n assert subprocess.check_output(['git','rev-parse',c],text=True).strip()==c\n assert subprocess.check_output(['git','rev-parse',c+'^'],text=True).strip()==BASE\n assert subprocess.check_output(['git','rev-parse',c+'^{tree}'],text=True).strip()==t\n assert subprocess.check_output(['git','rev-parse',c+':'+p],text=True).strip()==b\n assert subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','-r',c],text=True).splitlines()==[p]\n raw=subprocess.check_output(['git','cat-file','blob',b])\n assert len(raw)==n and H(raw)==h and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\nsubprocess.run(['git','cherry-pick','--no-commit',*[c for _,c,_,_,_,_ in S]],check=True)\npaths=[p for p,_,_,_,_,_ in S]\nassert subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()==sorted(paths)\nsubprocess.run(['git','diff','--cached','--check'],check=True)\nfor p,_,_,b,n,h in S:\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and subprocess.check_output(['git','hash-object',p],text=True).strip()==b\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nW={x.strip() for x in P('AXIOM_ALLOWLIST.txt').read_text().splitlines() if x.strip() and not x.lstrip().startswith('#')}\nassert W=={'propext','Classical.choice','Quot.sound'}\nlake=shutil.which('lake');assert lake is not None\nassert subprocess.check_output(['git','-C','.lake/packages/mathlib','rev-parse','HEAD'],text=True).strip()=='d568c8c09630de097a046763c17b9ea99f95f950'\nstart=time.monotonic();budget=540.0\ndef run(a,**kw):\n left=budget-(time.monotonic()-start);assert left>0,'internal verification budget exhausted';return subprocess.run(a,timeout=left,check=True,**kw)\nrun([lake,'--no-cache','build',*T])\n",
+        "source='import Foundation.Rung0_Substrate.NestedAddressCount\\nimport Foundation.Rung0_Substrate.BindingSettledState\\nimport Foundation.Rung0_Substrate.EndpointArrowBlind\\nimport Foundation.Rung0_Substrate.EPAlternation\\n\\n'+'\\n'.join('#print axioms '+d for d in D)+'\\n'\nq=None\ntry:\n with tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='stranded_four_axiom_audit_',delete=False,encoding='utf-8') as f:f.write(source);q=f.name\n result=run([lake,'env','lean',q],text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nfinally:\n if q is not None:P(q).unlink(missing_ok=True)\nassert result.stderr==''\nout=result.stdout\nassert 'sorryAx' not in out and all((\"'\"+d+\"'\") in out for d in D)\nbases=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',out,re.S)\nfor basis in bases:assert {x.strip() for x in re.sub(r'\\s+',' ',basis).split(',') if x.strip()}<=W\nassert len(bases)+out.count('does not depend on any axioms')==len(D)\nfor p,_,_,b,n,h in S:\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and subprocess.check_output(['git','hash-object',p],text=True).strip()==b\nstatus=subprocess.check_output(['git','status','--porcelain'],text=True).splitlines()\nassert status==['A  '+p for p in sorted(paths)],status\nassert time.monotonic()-start<=budget\nprint(out,end='')\nprint('STRANDED_FOUR_MODULE_FORMAL_OK: four exact historical source blobs transplanted; one focused four-target build; all 15 theorem declarations pass forbidden-token and allowlisted-axiom audits; internal budget <=540s; conditional Rung-0 source qualification only')"
+      ],
+      "command_id": "QUALIFY_STRANDED_FOUR_MODULE_SOURCE_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "3d4abbe0c669e9e78d69dae5391d26405ff6ead5",
+  "prepublication_tree": "5ff40185d36e3a7d74faa1011b497d3217055a6f",
+  "question": {
+    "protocol_evidence_id": "NURSERY_STRANDED_FOUR_MODULE_0731D03A_4250A41D_89EFAD2C_702CFDAF",
+    "question_key": "FORMAL:NURSERY:STRANDED_FOUR_MODULE_SOURCE_QUALIFICATION:V1",
+    "statement": "Can the four exact, current-main-compatible historical Lean source blobs for nested representational address counting, conditional settled-state packaging, endpoint mirror arrow-blindness, and source-level EP alternation be introduced and qualified together in one bounded Rung-0 Candidate, with all fifteen theorem declarations audited, without laundering them into capacity, basin, runtime, learning, experiment, or capability claims?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation/Rung0_Substrate/Cancellation.lean",
+      "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+      "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+      "Foundation/Rung0_Substrate/NestedDepth.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "Foundation/Rung0_Substrate/RestrictedKuramotoFlow.lean",
+      "ci/lean_cache.py",
+      "docs/intake/FABLE_INTAKE_2026-08-17/FOUNDATION_INTAKE_LEDGER_2026-08-17.md",
+      "docs/intake/FABLE_INTAKE_2026-08-17/manifests/manifest_N-ENDPOINT-ARROW-BLIND.json",
+      "docs/intake/FABLE_INTAKE_2026-08-17/manifests/manifest_N-EP-ALTERNATION.json",
+      "experiments/lm_core/hypotheses/LMHYP-0003.json",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0031.json",
+      "experiments/lm_core/protocols/NURSERY_NPD_CAPACITY_SURFACE_V1_DESIGN_2026-08-25.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511",
+      "experiments/lm_core/research_manifests/lmw2-e9e893a165d7018de2465812ab2d6511.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/BindingSettledState.lean",
+      "Foundation/Rung0_Substrate/EPAlternation.lean",
+      "Foundation/Rung0_Substrate/EndpointArrowBlind.lean",
+      "Foundation/Rung0_Substrate/NestedAddressCount.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511"
+    ]
+  },
+  "work_id": "lmw2-e9e893a165d7018de2465812ab2d6511"
+}
