@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SEALED_CORPUS_OR_HASH_CHAIN_SUBSTITUTION",
+      "description": "Require the exact four-file corpus and result/manifest/completion hash chain committed under the RunReceipt.",
+      "evidence_sha256": "508ddcace6bee3e6d2a3cb23022eea8805e2c0f92041ada533d550e1fe816de6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RUN_RECEIPT_OR_CUSTODY_SUBSTITUTION",
+      "description": "Require the self-hashed RunReceipt, all bound artifacts, exact prepublication Git identity, distinct executor, frozen command/environment, and clean closure.",
+      "evidence_sha256": "508ddcace6bee3e6d2a3cb23022eea8805e2c0f92041ada533d550e1fe816de6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TERMINAL_LAUNDERING",
+      "description": "Recompute the frozen priority and reject relabelling OVERWRITE as BOTH, SCRAMBLE, INVALID_ASSAY, or a positive terminal.",
+      "evidence_sha256": "508ddcace6bee3e6d2a3cb23022eea8805e2c0f92041ada533d550e1fe816de6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEED_CHERRY_PICKING",
+      "description": "Require the per-seed overwrite and scramble dispositions across all four frozen units.",
+      "evidence_sha256": "508ddcace6bee3e6d2a3cb23022eea8805e2c0f92041ada533d550e1fe816de6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIMARY_ENDPOINT_INFLATION",
+      "description": "Keep direct-return, curvature, nonerasure, specificity, and oracle observations diagnostic under hard-control precedence and failed cue/source-capture endpoints.",
+      "evidence_sha256": "508ddcace6bee3e6d2a3cb23022eea8805e2c0f92041ada533d550e1fe816de6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RERUN_OR_RNG_CONTAMINATION",
+      "description": "Recompute only from sealed persisted evidence under the authenticated validator, without dynamics, scientific RNG, seed reuse, or rerun.",
+      "evidence_sha256": "508ddcace6bee3e6d2a3cb23022eea8805e2c0f92041ada533d550e1fe816de6",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V2_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "foundation-ci",
+    "target_session_id": "20260826T150616Z-foundation-ci-ace1629e"
+  },
+  "object_sha256": "f31666f6bf38e0800bffaf1ba19a022931a807a2dba3a27d6551d372d5cd0ef2",
+  "object_type": "review",
+  "prepublication_commit": "161a3fbda1ee2c12ef1f380fef99867a8e6a5690",
+  "prepublication_tree": "302e4ef2e04b40bb4bd684e27b8467cd3129ae01",
+  "punches": [],
+  "report": {
+    "bytes": 8023,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f845171e9ed11b4153ac7a9d373ae79/NURSERY_MULTIWELL_APPEND_RECALL_V2_RESULT_REVIEW_2026-08-26.md",
+    "sha256": "508ddcace6bee3e6d2a3cb23022eea8805e2c0f92041ada533d550e1fe816de6"
+  },
+  "review_kind": "result",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "508ddcace6bee3e6d2a3cb23022eea8805e2c0f92041ada533d550e1fe816de6",
+    "role": "result_reviewer",
+    "session_id": "20260826T152654Z-fresh-lm-core-contract-referee-8c9af606"
+  },
+  "schema_version": 2,
+  "target_sha256": "8c9af60676ee9279b07e2f145a9410ca39d4b5ba13ca60826ccc1908b5ed7a91",
+  "target_type": "run_receipt",
+  "verdict": "PASS",
+  "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c"
+}
