@@ -1,0 +1,102 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "ab675493b40239c4b629141b4ae467c47136a804ede1d1dfd79dab3c5c428371",
+    "role": "author",
+    "session_id": "20260826T054136Z-codex-retention-sensitivity-v12-author-a1afbd1e"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-stranded-four-module-source-path-scope-only",
+      "max_rung": 0,
+      "statement": "The LM-CORE-RIG packet write scope appends exactly Foundation/Rung0_Substrate/NestedAddressCount.lean, Foundation/Rung0_Substrate/BindingSettledState.lean, Foundation/Rung0_Substrate/EndpointArrowBlind.lean, and Foundation/Rung0_Substrate/EPAlternation.lean, once each and in that order, while preserving all prior entries and every other packet field. This creditless precursor grants only future packet path authority. It does not retry, execute, supersede, complete, review, or adjudicate lmw2-e9e893a165d7018de2465812ab2d6511 and grants no source, theorem, Lean, build, checker, formal, scientific, empirical, storage-capacity, basin, runtime, trajectory, learning, integration, Nursery-wide, Living Mind, safety, capability, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "packet-scope-nursery-stranded-four",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_STRANDED_FOUR_MODULE_SCOPE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,json,os,pathlib,subprocess;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert (len(raw),hashlib.sha256(raw).hexdigest(),subprocess.check_output(['git','hash-object',str(p)],text=True).strip())==(9046,'1d2e32593511228fb5de61086a94cf00c6a1a07f2a9947a4f4ebbdc55687a7e7','c0075a249f67bad392a363d1dd78117b1c5a4670');d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;assert 'role_write_scope' not in d;add=['Foundation/Rung0_Substrate/NestedAddressCount.lean','Foundation/Rung0_Substrate/BindingSettledState.lean','Foundation/Rung0_Substrate/EndpointArrowBlind.lean','Foundation/Rung0_Substrate/EPAlternation.lean'];before=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};assert len(before)==len(set(before))==84 and len(add)==len(set(add))==4 and all(x not in before for x in add);d['write_scope']=before+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (len(out),hashlib.sha256(out).hexdigest(),subprocess.check_output(['git','hash-object','--stdin'],input=out).decode().strip())==(9274,'f91deb89a1845a55564a4b0ddfe4126d333c697d162707c7087264c985ad9230','5c3974a6f1adb18f13566c3bf2e1cb7e3fc0e558');t=p.with_name(p.name+'.stranded-four-scope.tmp');assert not t.exists() and not t.is_symlink();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert p.read_bytes()==out and {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+add and len(z['write_scope'])==len(set(z['write_scope']))==88 and all(z['write_scope'].count(x)==1 for x in add) and 'role_write_scope' not in z;print('STRANDED_FOUR_PACKET_SCOPE_OK: exactly four ordered paths; packet scope only; no source, formal, scientific, capability, or rung credit; sha256='+hashlib.sha256(out).hexdigest())"
+      ],
+      "command_id": "AMEND_NURSERY_STRANDED_FOUR_MODULE_SOURCE_SCOPE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "014050c98778f3c266233a0f31732f9333e7e95945616d5af7b406a2b2d5dac4",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "29f5995d4d3df44180ec8d7df71efa72aa4e8abc",
+  "prepublication_tree": "85bc276f645543fdf72e318e07dadc819c168652",
+  "question": {
+    "protocol_evidence_id": "NURSERY_STRANDED_FOUR_MODULE_SOURCE_SCOPE_V1",
+    "question_key": "CONTROL:LM_CORE_RIG:NURSERY_STRANDED_FOUR_MODULE_SOURCE_SCOPE:V1",
+    "statement": "Can LM-CORE-RIG append exactly the four absent Rung-0 Lean paths required by the already registered stranded-module source qualification, without mutating source or laundering the packet permission into formal or scientific credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0003.json",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0031.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ab675493b40239c4b629141b4ae467c4",
+      "experiments/lm_core/research_manifests/lmw2-ab675493b40239c4b629141b4ae467c4.json",
+      "experiments/lm_core/research_manifests/lmw2-e9e893a165d7018de2465812ab2d6511.json",
+      "program/living_mind/work_objects/lmw2-e9e893a165d7018de2465812ab2d6511/work_spec/f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ab675493b40239c4b629141b4ae467c4",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "work_id": "lmw2-ab675493b40239c4b629141b4ae467c4"
+}
