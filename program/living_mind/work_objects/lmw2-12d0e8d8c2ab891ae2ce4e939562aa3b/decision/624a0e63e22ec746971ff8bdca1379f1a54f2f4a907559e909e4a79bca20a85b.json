@@ -1,0 +1,81 @@
+{
+  "causal_inputs": [
+    "134b6a8647a3480a1ee4884eafb5e3a462e9705e7c6fe98f63cb1a528f28ff99",
+    "65cc7a53ea643ab779f19e8ba11fdf97a87fa46d901e52327cff42cacd4a04ae",
+    "7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217",
+      "reason": "repair post-result path-census self-collision AND validate the sealed result against its original Candidate source inventory, never against descendant validator bytes"
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-plm-contrast-convergence-v1-diagnostic",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_plm_contrast_convergence_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+        ]
+      },
+      "statement": "Deny the generation-0 exact diagnostic claim because its registered command exited 1 after the required result triggered a post-result source-census self-collision. Preserve sealed result SHA-256 21f5419ef6d1baf261a4e2b180bb234fb9680a4c83d571f0b998a3a9d422b611 and terminal MULTIROLE_SAMPLING_VARIANCE only as credit-false recovery evidence. Grant no storage-capacity, NPD, topology-invariance, growth, Nursery, Living Mind, biological-memory, scientific, architectural, safety, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "83cb40fa3efe2cd9ab153bcd340624fd0ca31b9cfd9239b46eace6d6734bfe11",
+    "role": "decision_maker",
+    "session_id": "20260826T014202Z-fresh-lm-core-evidence-adjudicator-cf32417f"
+  },
+  "display_id": "NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T010758Z-codex-retention-sensitivity-v12-author-ee4c4093",
+      "20260826T011256Z-codex-retention-builder-v1-4-df07d0ce",
+      "20260826T012855Z-fresh-lm-core-software-referee-1c99f55c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_plm_contrast_convergence_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+    ]
+  },
+  "object_sha256": "624a0e63e22ec746971ff8bdca1379f1a54f2f4a907559e909e4a79bca20a85b",
+  "object_type": "decision",
+  "prepublication_commit": "d49f3ce56b16411f1cd8641781817e00da7a7dcb",
+  "prepublication_tree": "de14d826fefda91265436fcfa8ec3b55807035c4",
+  "report": {
+    "bytes": 3003,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b/NURSERY_PLM_CONTRAST_CONVERGENCE_V1_GEN0_CORRECTED_DECISION_2026-08-25.md",
+    "sha256": "83cb40fa3efe2cd9ab153bcd340624fd0ca31b9cfd9239b46eace6d6734bfe11"
+  },
+  "review_sha256s": [
+    "65cc7a53ea643ab779f19e8ba11fdf97a87fa46d901e52327cff42cacd4a04ae"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217"
+}
