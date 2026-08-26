@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T17:55:29.303981Z",
+  "branch": "codex/review-v2-publisher-repair-g2-fatal-20260826",
+  "commit": "213b48fa9e5d05c8e1f3a772a3a33ae8dec7c2b8",
+  "content_sha256": "25f63a36c8a7643543dbd7eb167454ce1ecf340fe20f5a818a1497f4a92e6253",
+  "id": "20260826T175529Z-LM-CORE-RIG-handoff-25f63a36c8a7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A separate generation successor may replace only global zero-cache absence with fail-closed exact pre/post cache census equality and explicit rejection of any new or changed cpython-312 or other cache, preserving exact source blobs, G2 current-postimage authentication, G1 isolated routing, and every other boundary."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T175133Z-fresh-lm-core-software-referee-2784c582",
+    "status": "complete",
+    "summary": "Published terminal generation-2 FATAL software Review 64e58005fadf9ec5fcf2e330cc8e23a8b83c4d89de1c3f1a8dbaf05eb2665699. Static audit binds receipt-only Candidate c32f20b5..., sealed receipt c377408d..., full receipt SHA a6924048..., exit 1 after 124.831242 seconds, clean cleanup, and line-63 global zero-cache failure. Immutable stderr binds publisher 34 PASS and work_objects 29 PASS; control flow to line 63 proves the V2 17-test PASS assertions completed. Exact scan-root census contains only three ignored cpython-314 control-plane preflight files, non-Candidate and impossible for pinned CPython 3.12.11 -I -B no-bytecode children to create. Donor bytes remain unqualified because terminal command failed. No tests, checker, Decision, recovery, science, or main mutation.",
+    "validation": [
+      "Static sealed-object, Git/source/cache identity, receipt digest/file SHA-256, exact line/control-flow, ignored-file, and immutable stderr audit only; no test or checker executed."
+    ]
+  },
+  "schema_version": 1
+}
