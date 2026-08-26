@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-26T11:35:37.750168Z",
+  "branch": "codex/run-739453a0-20260826t113406z-b1a95cb2",
+  "commit": "1540ee07e8a18509b71b43a39c2f7b6176ceebd0",
+  "content_sha256": "8fb5f0431dea72a0c11b0977cf243c0765618e7ad8ad3fb2269cde2d1230900b",
+  "id": "20260826T113537Z-LM-CORE-RIG-handoff-8fb5f0431dea",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260826T113408Z-codex-retention-builder-v1-4-39322605",
+    "status": "failed",
+    "summary": "researchctl run 20260826T113406Z-739453a0-run-nursery-multiwell-ap-b1a95cb2: failed",
+    "validation": [
+      "command=RUN_NURSERY_MULTIWELL_APPEND_RECALL_V1_SCIENTIFIC"
+    ]
+  },
+  "schema_version": 1
+}
