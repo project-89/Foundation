@@ -1,0 +1,67 @@
+{
+  "claim": {
+    "claim_id": "nursery-plm-basin-cue-withdrawal-source-qualification-only-v1",
+    "max_rung": 0,
+    "statement": "Credit-false formal source qualification only. Conditional on COMPLETE parent Work lmw2-d47ae9d81c2c935f59e7629fc158e23f, active generation-1 WorkSpec d718fe7fc01b3f28b0b5d1c290a7add31f4592cda8326632810b5e6206a23b52, and Decision 1bd3d76386cbb1426f952f8e4bcf15e29ff9fcedc465a417862722c68ba28035, donor commit 185d8adcaade441aa7065a644b95c558ca0d784c with exact parent 4dbd427b2c331a418949eb0f94f07a4cf7714b26, tree 3147690e3b028ca2699a2c8f685b56b94b79c187, and binary delta SHA-256 6ce5ff89a3a1f3117b87fe22951c79a3451a337241847bf4bfeb22e47d6cbafe adds exactly StrongPLMBasin.lean blob a40102ab9094a2862ae0b8df9ab2e100e9349891 / SHA-256 1ad9094017609aad937dbc1ff9e505d9a36565a5f70b7ff4c401a8e1446f45ed / 10,070 bytes and CueWithdrawalRecall.lean blob b1d3cd554727a0ecc855665aef5cda3c281576a5 / SHA-256 442662428dbd95b3a8387c6b1fffaff79979fb4a41d43e3a85a079cc961b0942 / 8,023 bytes. Under the pinned Lean toolchain and the formalization runner's verified clonefile copy-on-write cache, the two exact focused targets elaborate together within one 240-second internal wall, and all 23 public declarations pass whole-word sorry, admit, axiom, unsafe, and opaque scans plus focused #print axioms checks allowing only propext, Classical.choice, and Quot.sound. StrongPLMBasin proves exponential convergence and singleton omega-limit only from explicit uniform strong-monotonicity, critical-center, forward-invariance, and exact negative-gradient-flow premises; its restricted-Kuramoto wrapper supplies only the exact velocity bridge and does not prove a gauge quotient, isometric gauge slice, uniform modulus, or invariant neighbourhood. CueWithdrawalRecall begins from a separately supplied CueEntryReceipt, keeps pulse and autonomous state types distinct through an explicit release map, and derives autonomous convergence and readout bounds; wrong-code rejection requires an explicit decoder separation margin and does not prove wrong-cue basin exclusion. The Candidate may contain only these two exact source blobs and its compact focused operational receipt. This grants no Foundation.lean umbrella import, generated-registry or NodeMeta discovery, full-project or CI qualification, pointwise-Hessian-to-basin implication, existence of a basin or cue-entry mechanism, learned write, finite-time exact recall, topology transport or invariance, mass-weighted fingerprint theorem, capacity, growth, generic NPD, empirical result, frozen-seed access, Nursery-wide or Living Mind capability, integration, safety, science, or architecture-rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,json,os,pathlib,re,shutil,subprocess,tempfile,time\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();START=time.monotonic();LIMIT=240.0\nBASE='1aaa8a4cc681af6ce97052867b6ae3b6698d50bf';DONOR='185d8adcaade441aa7065a644b95c558ca0d784c';PARENT='4dbd427b2c331a418949eb0f94f07a4cf7714b26';TREE='3147690e3b028ca2699a2c8f685b56b94b79c187';DELTA='6ce5ff89a3a1f3117b87fe22951c79a3451a337241847bf4bfeb22e47d6cbafe'\nPW='lmw2-d47ae9d81c2c935f59e7629fc158e23f';PWS='d718fe7fc01b3f28b0b5d1c290a7add31f4592cda8326632810b5e6206a23b52';PC='a70a22d3424a0abd77e9b137e149ed9d3592a30e86d7da266cb321f5cd079c3e';PR='57e6001a71e6e04d008fd01e6ccfbae983ede346e2c6c50767edf434dd3037f7';PD='1bd3d76386cbb1426f952f8e4bcf15e29ff9fcedc465a417862722c68ba28035'\n",
+      "A={'Foundation/Rung0_Substrate/StrongPLMBasin.lean':('a40102ab9094a2862ae0b8df9ab2e100e9349891',10070,'1ad9094017609aad937dbc1ff9e505d9a36565a5f70b7ff4c401a8e1446f45ed'),'Foundation/Rung0_Substrate/CueWithdrawalRecall.lean':('b1d3cd554727a0ecc855665aef5cda3c281576a5',8023,'442662428dbd95b3a8387c6b1fffaff79979fb4a41d43e3a85a079cc961b0942')}\nPATHS=sorted(A);T=['Foundation.Rung0_Substrate.StrongPLMBasin','Foundation.Rung0_Substrate.CueWithdrawalRecall'];N='Foundation.Rung0.'\nD=[N+x for x in 'StrongMonoGradOn StrongMonoGradOn.strictMonoGradOn StrongPLMBasin StrongPLMBasin.hasDerivAt_sqDistToCenter StrongPLMBasin.sqDistVelocity_le StrongPLMBasin.sqNorm_sub_center_le_exp StrongPLMBasin.dist_to_center_le_exp StrongPLMBasin.tendsto_center StrongPLMBasin.omegaLimit_eq_singleton RestrictedKuramotoStrongPLMBasin restrictedKuramotoStrongPLMBasin_of'.split()]\nD += [N+x for x in 'CueEntryReceipt CueEntryReceipt.withdrawalInitial hardClampRelease hardClampRelease_apply withdrawnTrajectory cueWithdrawal_dist_to_plm_le_exp cueWithdrawal_tendsto_plm cueWithdrawal_readout_tendsto cueWithdrawal_readout_dist_le_exp HasDecoderMargin closer_to_target_of_error_lt_half_margin cueWithdrawal_readout_closer_than_wrong'.split()]\n",
+      "def run(a,check=True,**kw):\n left=LIMIT-(time.monotonic()-START);assert left>0,'240-second internal wall exhausted';r=subprocess.run(a,timeout=left,check=False,**kw)\n if check and r.returncode:raise RuntimeError((a,r.returncode,getattr(r,'stdout',None),getattr(r,'stderr',None)))\n return r\ndef git(*a):return run(['git',*a],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()\ndef load(k,d):\n q=P('program/living_mind/work_objects')/PW/k/(d+'.json');o=json.loads(q.read_text());assert o['object_sha256']==d and o['work_id']==PW;return o\nassert len(A)==2 and len(T)==2 and len(D)==23 and len(set(D))==23\nassert git('status','--porcelain')=='' and run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\n",
+      "w=load('work_spec',PWS);c=load('candidate',PC);v=load('review',PR);d=load('decision',PD)\nassert w['generation']==1 and c['work_spec_sha256']==PWS\nassert v['work_spec_sha256']==PWS and v['target_type']=='candidate' and v['target_sha256']==PC and v['verdict']=='PASS'\nassert d['work_spec_sha256']==PWS and d['disposition']=='complete' and d['review_sha256s']==[PR] and sorted(d['causal_inputs'])==sorted([PWS,PC,PR])\npacket=P('program/packets/LM-CORE-RIG.json').read_bytes();assert len(packet)==9840 and H(packet)=='41976a891ada5e7d4fe1dee91db81340396a3c38c07643c3d5a26a10ff909820';po=json.loads(packet);assert all(p in po['write_scope'] for p in PATHS)\nfor p in PATHS:assert not P(p).exists() and not P(p).is_symlink(),('destination exists',p)\nassert git('rev-parse',DONOR)==DONOR and git('rev-parse',DONOR+'^')==PARENT and git('rev-parse',DONOR+'^{tree}')==TREE\nassert git('diff-tree','--no-commit-id','--name-only','-r',DONOR).splitlines()==PATHS\ndelta=run(['git','diff','--binary','--full-index',PARENT,DONOR,'--',*PATHS],stdout=subprocess.PIPE).stdout;assert H(delta)==DELTA\nfor p,(blob,n,h) in A.items():\n assert git('rev-parse',DONOR+':'+p)==blob\n raw=run(['git','cat-file','blob',blob],stdout=subprocess.PIPE).stdout;assert len(raw)==n and H(raw)==h and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\n",
+      "run(['git','cherry-pick','--no-commit',DONOR],stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nassert git('diff','--cached','--name-only').splitlines()==PATHS;run(['git','diff','--cached','--check'])\nfor p,(blob,n,h) in A.items():\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and git('hash-object',p)==blob and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nW={x.strip() for x in P('AXIOM_ALLOWLIST.txt').read_text().splitlines() if x.strip() and not x.lstrip().startswith('#')};assert W=={'propext','Classical.choice','Quot.sound'}\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink() and (Z/'packages').is_dir() and not (Z/'packages').is_symlink();assert git('-C',str(M),'rev-parse','HEAD')=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nlake=shutil.which('lake');assert lake is not None\nb=run([lake,'--no-cache','build',*T],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)\n",
+      "source='import Foundation.Rung0_Substrate.StrongPLMBasin\\nimport Foundation.Rung0_Substrate.CueWithdrawalRecall\\n\\n'+'\\n'.join('#print axioms '+x for x in D)+'\\n';q=None\ntry:\n with tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='nursery_plm_basin_cue_axioms_',dir=os.environ['TMPDIR'],delete=False,encoding='utf-8') as f:f.write(source);q=f.name\n a=run([lake,'env','lean',q],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)\nfinally:\n if q is not None:P(q).unlink(missing_ok=True)\nassert a.stderr=='';out=a.stdout;assert 'sorryAx' not in out and all((\"'\"+x+\"'\") in out for x in D)\nbases=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',out,re.S)\nfor basis in bases:assert {x.strip() for x in re.sub(r'\\s+',' ',basis).split(',') if x.strip()}<=W\nassert len(bases)+out.count('does not depend on any axioms')==len(D)\nfor p,(blob,n,h) in A.items():\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and git('hash-object',p)==blob\nstatus=git('status','--porcelain=v1','--untracked-files=all').splitlines();assert status==['A  '+p for p in PATHS],status\nelapsed=time.monotonic()-START;assert elapsed<=LIMIT\n",
+      "print(json.dumps({'status':'PASS','credit':False,'source_files':2,'donor_commit':DONOR,'donor_parent':PARENT,'donor_tree':TREE,'delta_sha256':DELTA,'focused_targets':2,'public_declarations':23,'forbidden_tokens':['admit','axiom','opaque','sorry','unsafe'],'axiom_allowlist':sorted(W),'build_stdout_sha256':H(b.stdout.encode()),'build_stderr_sha256':H(b.stderr.encode()),'axiom_stdout_sha256':H(out.encode()),'axiom_stderr_sha256':H(a.stderr.encode()),'dependency':{'work_id':PW,'work_spec_sha256':PWS,'candidate_sha256':PC,'review_sha256':PR,'decision_sha256':PD},'internal_limit_seconds':240,'elapsed_seconds':round(elapsed,6),'foundation_umbrella':False,'generated_registry':False,'scientific_execution':False,'scientific_seed_access':False},sort_keys=True))\n"
+    ],
+    "command_id": "QUALIFY_NURSERY_PLM_BASIN_CUE_WITHDRAWAL_EXACT_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "1bd3d76386cbb1426f952f8e4bcf15e29ff9fcedc465a417862722c68ba28035",
+      "work_id": "lmw2-d47ae9d81c2c935f59e7629fc158e23f",
+      "work_spec_sha256": "d718fe7fc01b3f28b0b5d1c290a7add31f4592cda8326632810b5e6206a23b52"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_PLM_BASIN_CUE_WITHDRAWAL_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "1baf5c7cc8c2181f9d9e2a9b6c75d5af2e53188827850e531ff6cc78993a9d07",
+      "hypothesis_id": "LMHYP-0032",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_PLM_BASIN_CUE_WITHDRAWAL_1AD90940_44266242",
+  "question": "Can the exact sealed StrongPLMBasin and CueWithdrawalRecall Lean sources be restored unchanged from their one exact donor commit and elaborate together in one bounded focused build, with all 23 public declarations passing forbidden-token and allowlisted-axiom audits, while preserving the explicit conditional basin, pulse-entry, clamp-release, and decoder-margin scope ceilings?",
+  "question_key": "FORMAL:NURSERY:PLM_BASIN_CUE_WITHDRAWAL_SOURCE_QUALIFICATION:V1",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "experiments/lm_core/hypotheses/LMHYP-0032.json",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/candidate/a70a22d3424a0abd77e9b137e149ed9d3592a30e86d7da266cb321f5cd079c3e.json",
+    "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/decision/1bd3d76386cbb1426f952f8e4bcf15e29ff9fcedc465a417862722c68ba28035.json",
+    "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/review/57e6001a71e6e04d008fd01e6ccfbae983ede346e2c6c50767edf434dd3037f7.json",
+    "program/living_mind/work_objects/lmw2-d47ae9d81c2c935f59e7629fc158e23f/work_spec/d718fe7fc01b3f28b0b5d1c290a7add31f4592cda8326632810b5e6206a23b52.json",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-nursery-plm-basin-cue-withdrawal-source",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/CueWithdrawalRecall.lean",
+    "Foundation/Rung0_Substrate/StrongPLMBasin.lean"
+  ]
+}
