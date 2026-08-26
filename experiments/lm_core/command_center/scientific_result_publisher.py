@@ -128,6 +128,66 @@ NURSERY_MULTIWELL_V2_PYTHON_SHA256 = (
 )
 NURSERY_MULTIWELL_V2_NUMPY_VERSION = "2.2.6"
 _AUTHENTICATED_NURSERY_MULTIWELL_V2_NUMPY: Any | None = None
+NURSERY_CUE_ASSOCIATION_PROTOCOL_ID = (
+    "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_GOVERNED"
+)
+NURSERY_CUE_ASSOCIATION_EXPERIMENT_ID = "NURSERY_CUE_ASSOCIATION_FRONTIER_V1"
+NURSERY_CUE_ASSOCIATION_COMMAND_ID = (
+    "RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC"
+)
+NURSERY_CUE_ASSOCIATION_PREREG = (
+    "experiments/lm_core/nursery_cue_association_frontier_v1/"
+    "scientific_preregistration.json"
+)
+NURSERY_CUE_ASSOCIATION_OUTPUT = (
+    "experiments/lm_core/results/nursery_cue_association_frontier_v1/governed-v1"
+)
+NURSERY_CUE_ASSOCIATION_CLAIM = (
+    "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1/"
+    "governed-v1.json"
+)
+NURSERY_CUE_ASSOCIATION_MAX_FILES = 4
+NURSERY_CUE_ASSOCIATION_MAX_BYTES = 5_000_000
+NURSERY_CUE_ASSOCIATION_TOKENS = (
+    "CUE_ASSOCIATION_DIRECT_BASIN_CONTROL_FAILED",
+    "CUE_ASSOCIATION_ORACLE_NO_ENTRY",
+    "CUE_ASSOCIATION_ORACLE_NO_RELEASE_RETENTION",
+    "CUE_ASSOCIATION_WRONG_CUE_SPECIFICITY_FAILED",
+    "CUE_ASSOCIATION_FRONTIER_NONMONOTONE_PATTERN",
+    "SUPPORTED_ORACLE_ENTRY_NO_LEARNED_CUE_ENTRY",
+    "LEARNED_CUE_ENTRY_NO_AUTONOMOUS_RETENTION",
+    "SUPPORTED_LEARNED_CUE_ASSOCIATION_FRONTIER_P2",
+    "SUPPORTED_LEARNED_CUE_ASSOCIATION_FRONTIER_P3",
+    "SUPPORTED_LEARNED_CUE_ASSOCIATION_FRONTIER_P4",
+    "SUPPORTED_LEARNED_CUE_ASSOCIATION_THROUGH_P5",
+)
+NURSERY_CUE_ASSOCIATION_EXECUTABLE_PYTHON_PATHS = (
+    "experiments/lm_core/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py",
+)
+NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY = {
+    "decision_sha256": (
+        "ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec"
+    ),
+    "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+    "work_spec_sha256": (
+        "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c"
+    ),
+}
+NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY = {
+    "decision_sha256": (
+        "33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc"
+    ),
+    "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+    "work_spec_sha256": (
+        "f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24"
+    ),
+}
 RECEIPT_ROOT = "experiments/lm_core/reconciliation/v2_receipts"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -2858,6 +2918,489 @@ def _validate_nursery_multiwell_append_recall_v2(
 
 PROTOCOL_ADAPTERS[NURSERY_MULTIWELL_V2_PROTOCOL_ID] = (
     _validate_nursery_multiwell_append_recall_v2
+)
+
+
+def _authenticate_nursery_cue_association_executable_python(
+    worktree: Path,
+    authority_commit: str,
+) -> dict[str, dict[str, Any]]:
+    """Bind every cue-association module executed by its isolated validator."""
+
+    authenticated: dict[str, dict[str, Any]] = {}
+    for relative in NURSERY_CUE_ASSOCIATION_EXECUTABLE_PYTHON_PATHS:
+        authority = _git_blob_artifact(worktree, authority_commit, relative)
+        current = _repo_path(
+            worktree,
+            relative,
+            "Cue-association executable source",
+        )
+        try:
+            info = current.stat(follow_symlinks=False)
+            raw = current.read_bytes()
+        except OSError as exc:
+            raise PublicationError(
+                f"Cue-association executable source is unavailable: {relative}"
+            ) from exc
+        if (
+            current.is_symlink()
+            or not stat.S_ISREG(info.st_mode)
+            or len(raw) != authority["bytes"]
+            or _sha256_bytes(raw) != authority["sha256"]
+        ):
+            raise PublicationError(
+                f"Cue-association executable source differs from authority: {relative}"
+            )
+        authenticated[relative] = authority
+    return authenticated
+
+
+def _validate_nursery_cue_association_write_scope(
+    spec: Mapping[str, Any],
+) -> None:
+    work_id = spec.get("work_id")
+    if not isinstance(work_id, str) or WORK_ID.fullmatch(work_id) is None:
+        raise PublicationError("Cue-association WorkSpec identity is malformed")
+    expected = sorted(
+        {
+            NURSERY_CUE_ASSOCIATION_OUTPUT,
+            NURSERY_CUE_ASSOCIATION_CLAIM,
+            f"{RECEIPT_ROOT}/{work_id}",
+        }
+    )
+    scope = spec.get("scope")
+    actual = scope.get("write_paths") if isinstance(scope, Mapping) else None
+    if actual != expected:
+        raise PublicationError(
+            "Cue-association effective scientific write scope is not exact"
+        )
+
+
+@contextmanager
+def _isolated_nursery_cue_association_validator(
+    worktree: Path,
+) -> Iterator[Any]:
+    """Load the cue-association validator only from one authority checkout."""
+
+    authenticated_numpy = _load_authenticated_nursery_multiwell_v2_numpy()
+    worktree = worktree.resolve(strict=True)
+    validator_relative = (
+        "experiments/lm_core/nursery_cue_association_frontier_v1/"
+        "validate_results.py"
+    )
+    validator_path = _repo_path(
+        worktree,
+        validator_relative,
+        "Cue-association numeric validator",
+    )
+    worktree_text = str(worktree)
+    previous_path = list(sys.path)
+    previous_experiments = {
+        name: module
+        for name, module in sys.modules.items()
+        if name == "experiments" or name.startswith("experiments.")
+    }
+    validator_name = (
+        "foundation_result_publisher_nursery_cue_association_validator_"
+        f"{_sha256_bytes(str(validator_path).encode())[:12]}"
+    )
+    missing = object()
+    previous_validator = sys.modules.pop(validator_name, missing)
+
+    isolated_tail: list[str] = []
+    publisher_relative = Path(
+        "experiments/lm_core/command_center/scientific_result_publisher.py"
+    )
+    for entry in previous_path:
+        try:
+            resolved = Path(entry or os.getcwd()).resolve()
+        except OSError:
+            resolved = None
+        if resolved == worktree:
+            continue
+        if resolved is not None and (resolved / publisher_relative).is_file():
+            continue
+        isolated_tail.append(entry)
+
+    for name in previous_experiments:
+        sys.modules.pop(name, None)
+    sys.path[:] = [worktree_text, *isolated_tail]
+    namespace = types.ModuleType("experiments")
+    namespace.__package__ = "experiments"
+    namespace.__path__ = [str(worktree / "experiments")]
+    sys.modules["experiments"] = namespace
+    importlib.invalidate_caches()
+
+    try:
+        try:
+            module_spec = importlib.util.spec_from_file_location(
+                validator_name,
+                validator_path,
+            )
+            if module_spec is None or module_spec.loader is None:
+                raise PublicationError(
+                    f"cannot load governed protocol module {validator_path}"
+                )
+            validator = importlib.util.module_from_spec(module_spec)
+            sys.modules[validator_name] = validator
+            module_spec.loader.exec_module(validator)
+            if not sys.path or sys.path[0] != worktree_text:
+                raise PublicationError(
+                    "Cue-association authority worktree lost import-path precedence"
+                )
+
+            cue_package = "experiments.lm_core.nursery_cue_association_frontier_v1"
+            v2_package = "experiments.lm_core.nursery_multiwell_append_recall_v2"
+            loaded = {
+                "lm_core package": (
+                    sys.modules.get("experiments.lm_core"),
+                    "experiments/lm_core/__init__.py",
+                ),
+                "cue-association package": (
+                    sys.modules.get(cue_package),
+                    f"{cue_package.replace('.', '/')}/__init__.py",
+                ),
+                "cue-association model": (
+                    getattr(validator, "model", None),
+                    f"{cue_package.replace('.', '/')}/model.py",
+                ),
+                "cue-association runner": (
+                    getattr(validator, "runner", None),
+                    f"{cue_package.replace('.', '/')}/runner.py",
+                ),
+                "cue-association validator": (validator, validator_relative),
+                "V2 package": (
+                    sys.modules.get(v2_package),
+                    f"{v2_package.replace('.', '/')}/__init__.py",
+                ),
+                "V2 model": (
+                    getattr(getattr(validator, "model", None), "v2", None),
+                    f"{v2_package.replace('.', '/')}/model.py",
+                ),
+            }
+            namespace_paths = [
+                Path(row).resolve()
+                for row in getattr(sys.modules.get("experiments"), "__path__", ())
+            ]
+            if namespace_paths != [(worktree / "experiments").resolve()]:
+                raise PublicationError(
+                    "Cue-association authority import namespace admitted a fallback checkout"
+                )
+            for label, (module, relative) in loaded.items():
+                origin = getattr(module, "__file__", None)
+                expected = (worktree / relative).resolve()
+                if not isinstance(origin, str) or Path(origin).resolve() != expected:
+                    raise PublicationError(
+                        f"{label} did not load from the authority worktree"
+                    )
+            model_name = f"{cue_package}.model"
+            runner_name = f"{cue_package}.runner"
+            v2_model_name = f"{v2_package}.model"
+            if (
+                getattr(validator, "model", None) is not sys.modules.get(model_name)
+                or getattr(validator, "runner", None)
+                is not sys.modules.get(runner_name)
+                or getattr(validator.runner, "model", None)
+                is not getattr(validator, "model", None)
+                or getattr(validator.model, "v2", None)
+                is not sys.modules.get(v2_model_name)
+            ):
+                raise PublicationError(
+                    "Cue-association validator dependency identity crossed worktrees"
+                )
+            if any(
+                getattr(module, "np", None) is not authenticated_numpy
+                for module in (
+                    validator,
+                    validator.model,
+                    validator.runner,
+                    validator.model.v2,
+                )
+            ):
+                raise PublicationError(
+                    "Cue-association validator did not retain authenticated NumPy"
+                )
+        except PublicationError:
+            raise
+        except Exception as exc:
+            detail = str(exc).strip() or type(exc).__name__
+            raise PublicationError(
+                f"cannot load isolated cue-association validator: {detail}"
+            ) from exc
+        yield validator
+    finally:
+        for name in list(sys.modules):
+            if name == "experiments" or name.startswith("experiments."):
+                sys.modules.pop(name, None)
+        sys.modules.update(previous_experiments)
+        if previous_validator is missing:
+            sys.modules.pop(validator_name, None)
+        else:
+            sys.modules[validator_name] = previous_validator
+        sys.path[:] = previous_path
+        importlib.invalidate_caches()
+
+
+def _nursery_cue_association_stdout_bytes(
+    *,
+    result_sha256: str,
+    terminal_token: str,
+) -> bytes:
+    return (
+        json.dumps(
+            {
+                "result_sha256": result_sha256,
+                "terminal_token": terminal_token,
+            },
+            sort_keys=True,
+        )
+        + "\n"
+    ).encode("utf-8")
+
+
+def _validate_nursery_cue_association_frontier_v1(
+    worktree: Path,
+    spec: Mapping[str, Any],
+    candidate: Mapping[str, Any],
+    receipt: Mapping[str, Any],
+    command: Mapping[str, Any],
+) -> ProtocolResult:
+    """Validate the exact four-file cue-association frontier result."""
+
+    del candidate
+    _validate_nursery_cue_association_write_scope(spec)
+    executable_authority = _authenticate_nursery_cue_association_executable_python(
+        worktree,
+        str(receipt.get("authority_commit")),
+    )
+    dependencies = list(spec.get("dependencies", []))
+    if (
+        any(not isinstance(row, Mapping) for row in dependencies)
+        or NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY not in dependencies
+        or NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY not in dependencies
+    ):
+        raise PublicationError(
+            "Cue-association WorkSpec lacks its exact V2-result or publisher-source Decision"
+        )
+    expected_argv = [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+        "--mode",
+        "governed",
+        "--out-dir",
+        NURSERY_CUE_ASSOCIATION_OUTPUT,
+        "--lease-claim",
+        NURSERY_CUE_ASSOCIATION_CLAIM,
+    ]
+    if (
+        command.get("command_id") != NURSERY_CUE_ASSOCIATION_COMMAND_ID
+        or command.get("argv") != expected_argv
+        or command.get("cwd") != "."
+        or receipt.get("command_id") != NURSERY_CUE_ASSOCIATION_COMMAND_ID
+    ):
+        raise PublicationError("Cue-association governed command identity drifted")
+    if (
+        spec.get("question", {}).get("protocol_evidence_id")
+        != NURSERY_CUE_ASSOCIATION_PROTOCOL_ID
+    ):
+        raise PublicationError("Cue-association protocol identity drifted")
+    claims = spec.get("claim_ceiling")
+    if (
+        not isinstance(claims, list)
+        or len(claims) != 1
+        or not isinstance(claims[0], Mapping)
+        or claims[0].get("claim_id")
+        != "nursery-cue-association-frontier-v1-scientific-execution"
+        or claims[0].get("max_rung") != 0
+    ):
+        raise PublicationError("Cue-association scientific claim ceiling drifted")
+
+    prereg_artifact = _git_blob_artifact(
+        worktree,
+        str(receipt["authority_commit"]),
+        NURSERY_CUE_ASSOCIATION_PREREG,
+    )
+    prereg_path = _repo_path(
+        worktree,
+        NURSERY_CUE_ASSOCIATION_PREREG,
+        "Cue-association preregistration",
+    )
+    prereg = _strict_json_file(
+        prereg_path,
+        "Cue-association preregistration",
+        max_bytes=2 * 1024 * 1024,
+        sealed=False,
+    )
+    if (
+        _sha256_file(prereg_path) != prereg_artifact["sha256"]
+        or prereg.get("schema")
+        != "nursery-cue-association-frontier-v1-scientific-preregistration-v1"
+        or prereg.get("experiment_id") != NURSERY_CUE_ASSOCIATION_EXPERIMENT_ID
+        or prereg.get("protocol_evidence_id") != NURSERY_CUE_ASSOCIATION_PROTOCOL_ID
+        or prereg.get("status") != "source-donor-frozen"
+        or prereg.get("hypothesis_id") != "LMHYP-0035"
+        or prereg.get("execution", {}).get("command_id")
+        != NURSERY_CUE_ASSOCIATION_COMMAND_ID
+        or prereg.get("execution", {}).get("synthetic_seed") != 990307
+        or prereg.get("execution", {}).get("internal_timeout_seconds") != 480
+        or prereg.get("execution", {}).get("external_timeout_seconds_max") != 600
+        or prereg.get("storage", {}).get("output_files_exact")
+        != ["result.json", "EXPERIMENT_JOURNAL.md", "output-manifest.json", "COMPLETE.json"]
+        or prereg.get("storage", {}).get("output_bytes_max")
+        != NURSERY_CUE_ASSOCIATION_MAX_BYTES
+        or prereg.get("terminal_tokens_in_order")
+        != list(NURSERY_CUE_ASSOCIATION_TOKENS)
+    ):
+        raise PublicationError("Cue-association preregistration bindings drifted")
+
+    claim = _artifact(worktree, NURSERY_CUE_ASSOCIATION_CLAIM)
+    claim_value = _strict_json_file(
+        _repo_path(
+            worktree,
+            NURSERY_CUE_ASSOCIATION_CLAIM,
+            "Cue-association execution claim",
+        ),
+        "Cue-association execution claim",
+        max_bytes=2 * 1024 * 1024,
+    )
+    expected_claim = {
+        "credit": False,
+        "experiment_id": NURSERY_CUE_ASSOCIATION_EXPERIMENT_ID,
+        "output_directory": NURSERY_CUE_ASSOCIATION_OUTPUT,
+        "preregistration_sha256": prereg_artifact["sha256"],
+        "protocol_evidence_id": NURSERY_CUE_ASSOCIATION_PROTOCOL_ID,
+        "schema": "nursery-cue-association-frontier-v1-execution-claim-v1",
+        "work_id": spec.get("work_id"),
+        "work_spec_sha256": spec.get("object_sha256"),
+    }
+    if claim_value != expected_claim:
+        raise PublicationError("Cue-association execution claim differs")
+
+    output = _repo_path(
+        worktree,
+        NURSERY_CUE_ASSOCIATION_OUTPUT,
+        "Cue-association output",
+    )
+    inventory = _inventory_tree(
+        output,
+        NURSERY_CUE_ASSOCIATION_OUTPUT,
+        allowed_directories=set(),
+    )
+    expected_paths = {
+        "result.json",
+        "EXPERIMENT_JOURNAL.md",
+        "output-manifest.json",
+        "COMPLETE.json",
+    }
+    corpus_bytes = sum(row["bytes"] for row in inventory)
+    if (
+        {row["relative_path"] for row in inventory} != expected_paths
+        or len(inventory) != NURSERY_CUE_ASSOCIATION_MAX_FILES
+        or corpus_bytes > NURSERY_CUE_ASSOCIATION_MAX_BYTES
+    ):
+        raise PublicationError("Cue-association corpus path or byte census drifted")
+    by_relative = {row["relative_path"]: row for row in inventory}
+    result = _strict_json_file(
+        output / "result.json",
+        "Cue-association result",
+        max_bytes=NURSERY_CUE_ASSOCIATION_MAX_BYTES,
+    )
+    completion = _strict_json_file(
+        output / "COMPLETE.json",
+        "Cue-association completion",
+        max_bytes=2 * 1024 * 1024,
+    )
+    try:
+        with _isolated_nursery_cue_association_validator(worktree) as validator:
+            validated = validator.validate_corpus(output, governed=True)
+    except Exception as exc:
+        detail = str(exc).strip() or type(exc).__name__
+        raise PublicationError(
+            f"Cue-association numeric evidence does not recompute: {detail}"
+        ) from exc
+    if validated != result:
+        raise PublicationError("validated cue-association result bytes differ")
+
+    token = result.get("summary", {}).get("terminal_token")
+    expected_completion = {
+        "credit": False,
+        "output_manifest_sha256": by_relative["output-manifest.json"]["sha256"],
+        "result_sha256": by_relative["result.json"]["sha256"],
+        "schema": "nursery-cue-association-frontier-v1-complete-v1",
+        "terminal_token": token,
+    }
+    if (
+        token not in NURSERY_CUE_ASSOCIATION_TOKENS
+        or completion != expected_completion
+        or result.get("schema")
+        != "nursery-cue-association-frontier-v1-result-v1"
+        or result.get("experiment_id") != NURSERY_CUE_ASSOCIATION_EXPERIMENT_ID
+        or result.get("protocol_id") != NURSERY_CUE_ASSOCIATION_PROTOCOL_ID
+        or result.get("command_id") != NURSERY_CUE_ASSOCIATION_COMMAND_ID
+        or result.get("governed") is not True
+        or result.get("scientific_credit") is not False
+        or result.get("status") != "scientific_execution_complete"
+        or result.get("claim_ceiling") != prereg.get("claim_ceiling")
+        or result.get("configuration", {}).get("unit_count") != 4
+        or result.get("configuration", {}).get("master_seed_text")
+        != prereg.get("execution", {}).get("master_seed_text")
+        or result.get("custody", {}).get("work_id") != spec.get("work_id")
+        or result.get("custody", {}).get("work_spec_sha256")
+        != spec.get("object_sha256")
+    ):
+        raise PublicationError("Cue-association terminal result envelope drifted")
+    expected_stdout = _nursery_cue_association_stdout_bytes(
+        result_sha256=by_relative["result.json"]["sha256"],
+        terminal_token=str(token),
+    )
+    stdout_receipt = receipt.get("stdout")
+    if (
+        not isinstance(stdout_receipt, Mapping)
+        or stdout_receipt.get("bytes") != len(expected_stdout)
+        or stdout_receipt.get("sha256") != _sha256_bytes(expected_stdout)
+    ):
+        raise PublicationError(
+            "Cue-association execution stdout is not bound to the terminal result"
+        )
+    dependency_map = {
+        row["decision_sha256"]: dict(row)
+        for row in dependencies
+        if isinstance(row.get("decision_sha256"), str)
+    }
+    return ProtocolResult(
+        output_directory=NURSERY_CUE_ASSOCIATION_OUTPUT,
+        lease_claim=claim,
+        source_manifest=_artifact(
+            worktree,
+            by_relative["output-manifest.json"]["path"],
+        ),
+        primary_result=_artifact(worktree, by_relative["result.json"]["path"]),
+        completion=_artifact(worktree, by_relative["COMPLETE.json"]["path"]),
+        corpus_inventory=tuple(inventory),
+        corpus_bytes=corpus_bytes,
+        max_output_bytes=NURSERY_CUE_ASSOCIATION_MAX_BYTES,
+        protocol_seals={
+            "executable_python_authority": executable_authority,
+            "execution_stdout": {
+                "bytes": len(expected_stdout),
+                "sha256": _sha256_bytes(expected_stdout),
+            },
+            "preregistration": prereg_artifact,
+            "protocol_id": NURSERY_CUE_ASSOCIATION_PROTOCOL_ID,
+            "publisher_source_authority": dependency_map[
+                NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY[
+                    "decision_sha256"
+                ]
+            ],
+            "v2_result_authority": dependency_map[
+                NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY["decision_sha256"]
+            ],
+        },
+    )
+
+
+PROTOCOL_ADAPTERS[NURSERY_CUE_ASSOCIATION_PROTOCOL_ID] = (
+    _validate_nursery_cue_association_frontier_v1
 )
 
 
