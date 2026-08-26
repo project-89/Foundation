@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "G2_GLOBAL_ZERO_PYCACHE_REJECTS_PREFLIGHT_BASELINE",
+      "description": "Audit whether exact command line 63 distinguishes inherited ambient preflight cache entries from cache entries created by the pinned qualification runtime.",
+      "evidence_sha256": "36327dddd4d6a13d54786563cdfdca80a12aa8012f468c0761b85b63b1d25ee3",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "G2_CANDIDATE_AND_RECEIPT_SUBSTITUTION",
+      "description": "Cross-bind the receipt-only Candidate, clean parent, publication commit, sealed runtime receipt, complete file hash, and diagnostic identity.",
+      "evidence_sha256": "36327dddd4d6a13d54786563cdfdca80a12aa8012f468c0761b85b63b1d25ee3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G2_CURRENT_SOURCE_POSTIMAGE_DRIFT",
+      "description": "Verify both current source blobs, modes, sizes, and SHA-256 identities remain exact donor postimages under G2 authentication.",
+      "evidence_sha256": "36327dddd4d6a13d54786563cdfdca80a12aa8012f468c0761b85b63b1d25ee3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G2_CACHE_PROVENANCE_LAUNDERING",
+      "description": "Census every cache under the three scanned roots and distinguish ignored CPython 3.14 preflight residue from pinned CPython 3.12 output or Candidate content.",
+      "evidence_sha256": "36327dddd4d6a13d54786563cdfdca80a12aa8012f468c0761b85b63b1d25ee3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G2_SUITE_PASS_QUALIFICATION_LAUNDERING",
+      "description": "Preserve the 34-, 29-, and 17-test PASS facts while denying source qualification because the terminal sealed-command invariant failed.",
+      "evidence_sha256": "36327dddd4d6a13d54786563cdfdca80a12aa8012f468c0761b85b63b1d25ee3",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T174621Z-codex-retention-builder-v1-4-75c3fa1c"
+  },
+  "object_sha256": "64e58005fadf9ec5fcf2e330cc8e23a8b83c4d89de1c3f1a8dbaf05eb2665699",
+  "object_type": "review",
+  "prepublication_commit": "445ac147d2498f26a40785e5f2d06b04fd2f7c07",
+  "prepublication_tree": "2cbb5df614dd9fafdc531e05e1fa43417cd64c2d",
+  "punches": [
+    {
+      "description": "Exact command line 63 requires a globally empty cache census after all 80 tests/contracts pass. The only matching files are three ignored cpython-314 preflight artifacts outside the Candidate and impossible for the pinned CPython 3.12.11 -I -B no-bytecode runtime to author. The inherited baseline makes G2 fail without detecting candidate-created cache, so source qualification cannot issue.",
+      "evidence_sha256": "36327dddd4d6a13d54786563cdfdca80a12aa8012f468c0761b85b63b1d25ee3",
+      "punch_id": "G2_GLOBAL_ZERO_PYCACHE_REJECTS_PREFLIGHT_BASELINE",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 6567,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28/NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_G2_FATAL_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "36327dddd4d6a13d54786563cdfdca80a12aa8012f468c0761b85b63b1d25ee3"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "36327dddd4d6a13d54786563cdfdca80a12aa8012f468c0761b85b63b1d25ee3",
+    "role": "software_reviewer",
+    "session_id": "20260826T175133Z-fresh-lm-core-software-referee-2784c582"
+  },
+  "schema_version": 2,
+  "target_sha256": "c32f20b5431dd011d9b4019ba1b4bc25810463ae6f8590780bf8be10df99db04",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+  "work_spec_generation": 2,
+  "work_spec_sha256": "02c13ba044a76855b8f53fb72dc16f8582001f619ba7c231dd1aa999e77ec2ac"
+}
