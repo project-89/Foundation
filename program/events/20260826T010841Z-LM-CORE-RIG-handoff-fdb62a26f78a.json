@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T01:08:41.935267Z",
+  "branch": "codex/register-9562aa3b-6c81a8de",
+  "commit": "7e4024641fc75e976ffd6e8e8a0c73e0e02dbd0e",
+  "content_sha256": "fdb62a26f78a0b1cdad472ea48f3f8719c4d23f76101fe9c25f5a72773792668",
+  "id": "20260826T010841Z-LM-CORE-RIG-handoff-fdb62a26f78a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T010758Z-codex-retention-sensitivity-v12-author-ee4c4093",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC (lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
