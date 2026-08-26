@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,re,signal,subprocess,sys,time\nP=pathlib.Path;R=P.cwd().resolve();START=time.monotonic();LIMIT=120.0\nBASE='ab94d3bf6a1990fdc86fec213768c0c554822091';BT='1ac4413477444fddf3a12e128bde5b00a18b66ab';DONOR='1ed84e3b995f484c0ad91345e84453f90ca65375';DT='7c557f84d899aa7d0ae27e5e175bacb5c1234699';PACK='061356f8bed59144e9ec14ee8a388f41960ce854f40c3b78648456b4b9d936e3'\nPATHS=('experiments/lm_core/RESEARCH_RUNTIME.md','experiments/lm_core/command_center/scientific_result_publisher.py','experiments/lm_core/command_center/work_objects.py','experiments/lm_core/tests/test_scientific_result_publisher.py','experiments/lm_core/tests/test_work_objects.py')\nINFRAW='lmw2-483d94dab98983b7421679365bb54302';INFRAS='054b55e1dcda6cc93c3a5a90354bed8352aeae189eaf2c8262ea3ce7cff0004c';INFRAD='510d5234e62fea6495a32ff6b3846b4114ad22022fa49271fcee8c6303efd8b1'\nPUBW='lmw2-de56eb0b2fbddc3ed7306de60422f8aa';PUBS='f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe';PUBD='5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a'\ndef expired(*_):raise TimeoutError('120-second governance source wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(120)\n",
+    "def run(argv,check=True,text=False,env=None):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';q=subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env=env)\n if check and q.returncode:raise RuntimeError((argv,q.returncode,q.stdout,q.stderr))\n return q\ndef gout(*args):return run(['git',*args]).stdout\ndef gt(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(v):return (json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef obj(v):\n p=dict(v);p.pop('object_sha256',None);return H(stable(p))\ndef ident(rev,path):\n if run(['git','cat-file','-e',f'{rev}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{rev}:{path}');f=gt('ls-tree',rev,'--',path).split();assert len(f)>=4 and f[1]=='blob';return {'bytes':len(raw),'git_blob':f[2],'mode':f[0],'sha256':H(raw)}\ndef load(work,kind,digest):\n p=R/'program/living_mind/work_objects'/work/kind/(digest+'.json');v=json.loads(p.read_bytes());assert v['work_id']==work and v['object_sha256']==digest and obj(v)==digest;return v\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert gt('rev-parse',BASE)==BASE and gt('rev-parse',BASE+'^{tree}')==BT\nassert gt('rev-parse',DONOR)==DONOR and gt('rev-parse',DONOR+'^{tree}')==DT\nassert run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\n",
+    "rows=[]\nfor line in gt('diff','--name-status','--no-renames',BASE,DONOR).splitlines():\n s,p=line.split('\\t',1);rows.append({'path':p,'postimage':ident(DONOR,p),'preimage':ident(BASE,p),'status':s})\nassert tuple(r['path'] for r in rows)==PATHS and all(r['status']=='M' for r in rows)\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\nassert gout('diff','--name-only','--no-renames',BASE,'HEAD','--',*PATHS)==b''\nassert all(ident('HEAD',r['path'])==r['preimage'] for r in rows)\ninfra=load(INFRAW,'decision',INFRAD);pub=load(PUBW,'decision',PUBD)\nassert infra['work_spec_sha256']==INFRAS and infra['disposition']=='complete'\nassert pub['work_spec_sha256']==PUBS and pub['disposition']=='complete'\nCACHE_ROOTS=(R/P('experiments/lm_core/command_center'),R/P('experiments/lm_core/tests'));CACHE_DIR='experiments/lm_core/command_center/__pycache__'\ndef cache_census():\n out=[]\n for base in CACHE_ROOTS:\n  assert base.is_dir() and not base.is_symlink()\n  for path in sorted(base.rglob('*')):\n   if path.name!='__pycache__' and path.suffix!='.pyc':continue\n   info=path.lstat();rel=path.relative_to(R).as_posix();assert not path.is_symlink()\n   if path.name=='__pycache__':assert path.is_dir();out.append({'path':rel,'type':'directory','mode':info.st_mode})\n   else:\n    assert path.is_file() and info.st_nlink==1;raw=path.read_bytes();out.append({'path':rel,'type':'file','mode':info.st_mode,'bytes':len(raw),'sha256':H(raw)})\n return out\nCACHE_BEFORE=cache_census()\nfor item in CACHE_BEFORE:\n if item['type']=='directory':assert item['path']==CACHE_DIR\n else:assert item['type']=='file' and P(item['path']).parent.as_posix()==CACHE_DIR and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*\\.cpython-314\\.pyc',P(item['path']).name)\nrun(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nexpected=[('M',p) for p in PATHS]\ndef staged():return [tuple(x.split('\\t',1)) for x in gt('diff','--cached','--name-status','--no-renames').splitlines()]\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nfor row in rows:\n path=row['path'];raw=(R/path).read_bytes();fields=gt('ls-files','-s','--',path).split();assert {'bytes':len(raw),'git_blob':gt('hash-object',path),'mode':fields[0],'sha256':H(raw)}==row['postimage']\n",
+    "env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\ncode='import pathlib,sys,unittest;assert sys.flags.isolated==1 and sys.flags.dont_write_bytecode==1 and sys.flags.no_user_site==1;root=pathlib.Path(sys.argv[1]).resolve(strict=True);sys.path.insert(0,str(root));suite=unittest.defaultTestLoader.loadTestsFromNames(sys.argv[2:]);result=unittest.TextTestRunner(verbosity=0).run(suite);raise SystemExit(0 if result.wasSuccessful() else 1)'\ntests=run(['experiments/lm_core/run_exact_python.sh','-c',code,str(R),'experiments.lm_core.tests.test_work_objects','experiments.lm_core.tests.test_scientific_result_publisher'],text=True,env=env)\nif tests.stdout:print(tests.stdout,end='')\nif tests.stderr:print(tests.stderr,end='',file=sys.stderr)\nm=re.search(r'Ran (\\d+) tests?',tests.stderr);assert m and int(m.group(1))==67 and re.search(r'(?m)^OK$',tests.stderr)\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b'' and gout('diff','--cached','--check')==b''\nassert cache_census()==CACHE_BEFORE\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','donor_commit':DONOR,'donor_tree':DT,'inventory_sha256':PACK,'candidate_paths':5,'combined_tests':67,'source_qualification':True,'protected_activation':True,'activation':True,'activation_scope':'exact-five-candidate-postimages','activation_effective_on_complete_decision':True,'scientific_seed_access':False,'scientific_execution':False,'result_publication':False,'result_recovery':False,'publication_fence_access':False,'credit':False,'elapsed_seconds':round(elapsed,6)},sort_keys=True))"
+  ],
+  "authority_commit": "16ce9ab6f6a9c3d00ac7baa5777563aba253e786",
+  "authority_tree": "b64dfd0d642d07ba392e0bb61b0e658b519b18b1",
+  "command_id": "QUALIFY_AND_ACTIVATE_GOVERNANCE_LATENCY_FAST_PATH_V1_G1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3d61f9b9f76f376ea38ce24a7ac5f06897fa617ed79da2e662388db49ea5cbf3",
+    "role": "producer",
+    "session_id": "20260826T234602Z-codex-retention-builder-v1-4-d7e045ed"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 99,
+    "sha256": "9361efefe971aa77379bd6f7cf92c64bf5fe9f8da015273ebfd13c2bf40a90df"
+  },
+  "stdout": {
+    "bytes": 656,
+    "sha256": "513a31edba7cfe4e39f58022b8b9a6d8c1ea3c0688b519ec7709e730605bf6d8"
+  },
+  "work_id": "lmw2-1310603ee078569fcb5d02d1f8f7c348",
+  "work_spec_sha256": "a15094ea11e9a15dd3b60639e163422fb00e8e2c34bdb4524b083f266aa26064"
+}

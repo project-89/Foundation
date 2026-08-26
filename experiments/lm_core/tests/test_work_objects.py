@@ -1133,6 +1133,85 @@ class WorkObjectV2Tests(unittest.TestCase):
             "FORENSIC_REQUIRED",
         )
 
+    def test_multi_root_dependency_union_loads_diamond_once_and_batches_git(self) -> None:
+        root_id = "lmw2-11111111111111111111111111111111"
+        left_id = "lmw2-22222222222222222222222222222222"
+        right_id = "lmw2-33333333333333333333333333333333"
+        shared_id = "lmw2-44444444444444444444444444444444"
+        dependencies = {
+            root_id: [left_id, right_id],
+            left_id: [shared_id],
+            right_id: [shared_id],
+            shared_id: [],
+        }
+        shards = {
+            work_id: [{"object_sha256": str(index) * 64}]
+            for index, work_id in enumerate(dependencies, start=1)
+        }
+        loads: list[tuple[str, bool, bool, bool]] = []
+
+        def load_shard(
+            _root: Path,
+            *,
+            work_id: str,
+            verify_git: bool,
+            require_active: bool,
+            authority_only: bool,
+        ) -> list[dict]:
+            loads.append((work_id, verify_git, require_active, authority_only))
+            return shards[work_id]
+
+        def close_shard(_records: list[dict], work_id: str) -> dict:
+            return {
+                "work_spec": {
+                    "dependencies": [
+                        {"work_id": dependency_id}
+                        for dependency_id in dependencies[work_id]
+                    ]
+                }
+            }
+
+        with (
+            mock.patch.object(WO, "require_activation") as activate,
+            mock.patch.object(WO, "load_objects", side_effect=load_shard),
+            mock.patch.object(WO, "validate_closure", side_effect=close_shard),
+            mock.patch.object(WO, "validate_introductions_batch") as introductions,
+        ):
+            records = WO._load_affected_objects_for_roots(
+                Path("/unused"), [root_id, right_id]
+            )
+
+        activate.assert_called_once_with(Path("/unused"))
+        self.assertEqual({row[0] for row in loads}, set(dependencies))
+        self.assertEqual(len(loads), len(dependencies))
+        self.assertTrue(all(row[1:] == (False, False, True) for row in loads))
+        introductions.assert_called_once_with(Path("/unused"), records)
+
+    def test_dependency_union_does_not_authenticate_partial_structural_load(self) -> None:
+        root_id = "lmw2-11111111111111111111111111111111"
+        bad_id = "lmw2-22222222222222222222222222222222"
+        root_record = {"object_sha256": "1" * 64}
+        bad_record = {"object_sha256": "2" * 64}
+
+        def load_shard(_root: Path, *, work_id: str, **_kwargs: object) -> list[dict]:
+            return [root_record if work_id == root_id else bad_record]
+
+        def close_shard(_records: list[dict], work_id: str) -> dict:
+            if work_id == bad_id:
+                raise WO.ForensicRequired("bad dependency shard")
+            return {"work_spec": {"dependencies": [{"work_id": bad_id}]}}
+
+        with (
+            mock.patch.object(WO, "require_activation"),
+            mock.patch.object(WO, "load_objects", side_effect=load_shard),
+            mock.patch.object(WO, "validate_closure", side_effect=close_shard),
+            mock.patch.object(WO, "validate_introductions_batch") as introductions,
+        ):
+            with self.assertRaisesRegex(WO.ForensicRequired, "bad dependency shard"):
+                WO._load_affected_objects_for_roots(Path("/unused"), [root_id])
+
+        introductions.assert_not_called()
+
     def test_duplicate_display_id_is_global_projection_forensic(self) -> None:
         left = make_spec(work_id="lmw2-11111111111111111111111111111111")
         right = make_spec(work_id="lmw2-22222222222222222222222222222222")
@@ -1160,6 +1239,85 @@ class WorkObjectV2Tests(unittest.TestCase):
                     "LMWORK_DUPLICATE",
                     verify_git=False,
                 )
+
+    def test_global_display_scan_git_subprocess_count_is_constant(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            schema_dir = root / "program/living_mind"
+            schema_dir.mkdir(parents=True)
+            shutil.copy(
+                ROOT / "program/living_mind/work_spec.schema.json",
+                schema_dir / "work_spec.schema.json",
+            )
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+
+            specs = []
+            for index in range(1, 5):
+                parent = subprocess.check_output(
+                    ["git", "rev-parse", "HEAD"], cwd=root, text=True
+                ).strip()
+                parent_tree = subprocess.check_output(
+                    ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+                ).strip()
+                spec = make_spec(
+                    suffix=f"scan_{index}",
+                    work_id=f"lmw2-{index:032x}",
+                )
+                spec.update({
+                    "display_id": "LMWORK_DUPLICATE",
+                    "prepublication_commit": parent,
+                    "prepublication_tree": parent_tree,
+                })
+                spec = reseal(spec)
+                relative = WO.object_relative_path(spec)
+                path = root / relative
+                path.parent.mkdir(parents=True)
+                path.write_bytes(WO.stable_json_bytes(spec))
+                subprocess.run(["git", "add", relative.as_posix()], cwd=root, check=True)
+                subprocess.run(
+                    ["git", "commit", "-qm", f"spec {index}"], cwd=root, check=True
+                )
+                specs.append(spec)
+
+            original_run = subprocess.run
+            with mock.patch.object(WO.subprocess, "run", wraps=original_run) as legacy_run:
+                for spec in specs:
+                    WO.validate_introductions(root, spec)
+            with mock.patch.object(WO.subprocess, "run", wraps=original_run) as git_run:
+                self.assertEqual(
+                    WO.display_id_conflicts(
+                        root,
+                        specs[0]["work_id"],
+                        "LMWORK_DUPLICATE",
+                        verify_git=True,
+                    ),
+                    [row["work_id"] for row in specs[1:]],
+                )
+            # The legacy loop used six Git subprocesses per WorkSpec (24 here).
+            # The batched census uses six total, independent of WorkSpec count.
+            self.assertEqual(legacy_run.call_count, 24)
+            self.assertEqual(git_run.call_count, 6)
+
+            with mock.patch.object(
+                WO,
+                "validate_introductions_batch",
+                side_effect=WO.ForensicRequired("batch census failed"),
+            ):
+                with self.assertRaisesRegex(WO.ForensicRequired, "batch census failed"):
+                    WO.display_id_conflicts(
+                        root,
+                        specs[0]["work_id"],
+                        "LMWORK_DUPLICATE",
+                        verify_git=True,
+                    )
 
     def test_dangling_activation_symlink_is_forensic_not_inactive(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

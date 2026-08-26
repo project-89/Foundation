@@ -4900,7 +4900,6 @@ def _commit_run_receipt(
             if not recover or destination.read_bytes() != raw:
                 raise PublicationError("RunReceipt destination already exists with unequal authority")
         else:
-            work_objects.validate_proposed_object(worktree, record)
             published = work_objects.publish_object(worktree, record)
             if published.relative_to(worktree).as_posix() != relative:
                 raise PublicationError("RunReceipt publisher returned a different object path")
