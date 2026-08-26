@@ -1,0 +1,89 @@
+{
+  "causal_inputs": [
+    "014050c98778f3c266233a0f31732f9333e7e95945616d5af7b406a2b2d5dac4",
+    "2236aca2d8340a2e3541bd2a7351ca7aba552ee6ae68059b6b49ab41d87cefc6",
+    "c8dbec6fbece9bf6743e9b0cb65356d706a973633f2d864c6c031736bd606916"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-stranded-four-module-source-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0003.json",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0031.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-ab675493b40239c4b629141b4ae467c4",
+          "experiments/lm_core/research_manifests/lmw2-ab675493b40239c4b629141b4ae467c4.json",
+          "experiments/lm_core/research_manifests/lmw2-e9e893a165d7018de2465812ab2d6511.json",
+          "program/living_mind/work_objects/lmw2-e9e893a165d7018de2465812ab2d6511/work_spec/f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-ab675493b40239c4b629141b4ae467c4",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope appends exactly Foundation/Rung0_Substrate/NestedAddressCount.lean, Foundation/Rung0_Substrate/BindingSettledState.lean, Foundation/Rung0_Substrate/EndpointArrowBlind.lean, and Foundation/Rung0_Substrate/EPAlternation.lean, once each and in that order, while preserving all prior entries and every other packet field. This creditless precursor grants only future packet path authority. It does not retry, execute, supersede, complete, review, or adjudicate lmw2-e9e893a165d7018de2465812ab2d6511 and grants no source, theorem, Lean, build, checker, formal, scientific, empirical, storage-capacity, basin, runtime, trajectory, learning, integration, Nursery-wide, Living Mind, safety, capability, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "7aec521a440fedeaabaab332372dab64f0559ea0eef93ac3be37a7170f3e518a",
+    "role": "decision_maker",
+    "session_id": "20260826T060242Z-fresh-lm-core-evidence-adjudicator-a33cf9ed"
+  },
+  "display_id": "LMFORMAL_STRANDED_FOUR_MODULE_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T054136Z-codex-retention-sensitivity-v12-author-a1afbd1e",
+      "20260826T054750Z-codex-retention-builder-v1-4-8306ca44",
+      "20260826T055217Z-fresh-lm-core-software-referee-a8760636"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "2e02e391dc72b60192b36ab3f59a2f08f04bdb77",
+  "integration_tree": "ace9c5ecee2075dfafa5b6412a64565cfc4146e9",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0003.json",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0031.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ab675493b40239c4b629141b4ae467c4",
+      "experiments/lm_core/research_manifests/lmw2-ab675493b40239c4b629141b4ae467c4.json",
+      "experiments/lm_core/research_manifests/lmw2-e9e893a165d7018de2465812ab2d6511.json",
+      "program/living_mind/work_objects/lmw2-e9e893a165d7018de2465812ab2d6511/work_spec/f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ab675493b40239c4b629141b4ae467c4",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "ad16fb29470ea8560533aff64d4ba706ab503e1721297a54e89e9d15f44de0b7",
+  "object_type": "decision",
+  "prepublication_commit": "a2b22c8c7cc80a4efabc5bac721cef2dd2f4750b",
+  "prepublication_tree": "a52746c78f44e0caac31dc9e91c8788da5f9e324",
+  "report": {
+    "bytes": 2703,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ab675493b40239c4b629141b4ae467c4/AMEND_NURSERY_STRANDED_FOUR_MODULE_SOURCE_SCOPE_DECISION_2026-08-26.md",
+    "sha256": "7aec521a440fedeaabaab332372dab64f0559ea0eef93ac3be37a7170f3e518a"
+  },
+  "review_sha256s": [
+    "2236aca2d8340a2e3541bd2a7351ca7aba552ee6ae68059b6b49ab41d87cefc6"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-ab675493b40239c4b629141b4ae467c4",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "014050c98778f3c266233a0f31732f9333e7e95945616d5af7b406a2b2d5dac4"
+}
