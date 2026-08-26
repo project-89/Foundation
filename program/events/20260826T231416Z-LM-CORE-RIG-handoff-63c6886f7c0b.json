@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-26T23:14:16.302005Z",
+  "branch": "codex/run-045a6504-20260826t231212z-0aefb6b6",
+  "commit": "84e57beae441c7ee4ef74c2d3b381d86306bc1c3",
+  "content_sha256": "63c6886f7c0bccd69400d9624852a512aa80d730229500a7dbf619b0c7b97dec",
+  "id": "20260826T231416Z-LM-CORE-RIG-handoff-63c6886f7c0b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260826T231218Z-codex-retention-builder-v1-4-209beef9",
+    "status": "complete",
+    "summary": "researchctl run 20260826T231212Z-045a6504-qualify-activate-cue-lea-0aefb6b6: passed",
+    "validation": [
+      "command=QUALIFY_ACTIVATE_CUE_LEASE_REPAIR_SCAR_V1"
+    ]
+  },
+  "schema_version": 1
+}
