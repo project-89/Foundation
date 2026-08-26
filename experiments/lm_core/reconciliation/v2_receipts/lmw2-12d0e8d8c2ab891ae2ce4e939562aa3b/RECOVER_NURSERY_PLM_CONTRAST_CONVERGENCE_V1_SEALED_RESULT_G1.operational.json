@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,pathlib,stat,subprocess;O=pathlib.Path('experiments/lm_core/nursery_plm_contrast_convergence_v1/diagnostic_summary.json');C=pathlib.Path('program/living_mind/work_objects/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b/candidate/134b6a8647a3480a1ee4884eafb5e3a462e9705e7c6fe98f63cb1a528f28ff99.json');S=pathlib.Path('experiments/lm_core/nursery_plm_contrast_convergence_v1/source_contract_check.py');T=pathlib.Path('experiments/lm_core/nursery_plm_contrast_convergence_v1/tests/test_contrast_convergence.py');H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert H(O)=='21f5419ef6d1baf261a4e2b180bb234fb9680a4c83d571f0b998a3a9d422b611';assert H(C)=='b035f64998421806a22f359a32f6fcc0354f710349fd9bc03213cc8b06c8feba';assert H(S)=='94790dca65e4e7c495a02ea6cb25e1d2852119d0c14d9c1ae552a437ced6179f';assert H(T)=='a87ca26d3f6ed4f10a2adbff8851bf7db29bd6145f103bb77b63b297bdcfc319';m=O.stat(follow_symlinks=False);assert stat.S_ISREG(m.st_mode) and m.st_nlink==1 and m.st_size==183070;O.chmod(0o444);subprocess.run(['experiments/lm_core/run_exact_python.sh',str(T)],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh',str(S),'--result',str(O),'--historical-candidate',str(C)],check=True);m=O.stat(follow_symlinks=False);assert H(O)=='21f5419ef6d1baf261a4e2b180bb234fb9680a4c83d571f0b998a3a9d422b611' and stat.S_IMODE(m.st_mode)==0o444 and m.st_nlink==1 and m.st_size==183070;assert subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'])==b'';print('NURSERY_PLM_CONTRAST_CONVERGENCE_V1_SEALED_RESULT_RECOVERY_G1_PASS')"
+  ],
+  "authority_commit": "f9df96aefe2b4a2354c65f51019aa4d4a8d992f1",
+  "authority_tree": "f372a472435bd9a712053dceb16ed3520b3dea98",
+  "command_id": "RECOVER_NURSERY_PLM_CONTRAST_CONVERGENCE_V1_SEALED_RESULT_G1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "dcdade10973ec467cb7bd9b09c03f1db7d068c8f0c44109bc9412d418b11ec48",
+    "role": "producer",
+    "session_id": "20260826T015754Z-codex-retention-builder-v1-4-70af3f8e"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 116,
+    "sha256": "74c76037e93eafe52b26ecdb366113d9481bb4be0b57250aa51a930dbb4c65fc"
+  },
+  "stdout": {
+    "bytes": 149,
+    "sha256": "711433b944a7c74d6c8ebd3de05dd7acfc7211b267ea2a28507eeaf4036f2882"
+  },
+  "work_id": "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b",
+  "work_spec_sha256": "ac3ae6d835363e323a3b9603a255b7e187d533616420722f9b2419fcd0de3d96"
+}
