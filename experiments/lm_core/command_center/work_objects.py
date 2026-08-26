@@ -3447,6 +3447,7 @@ def display_id_conflicts(
         work_dirs = sorted(store.iterdir())
     except OSError as exc:
         raise ForensicRequired(f"cannot enumerate v2 object root: {exc}") from exc
+    work_specs: list[dict[str, Any]] = []
     for work_dir in work_dirs:
         try:
             work_info = work_dir.lstat()
@@ -3496,8 +3497,6 @@ def display_id_conflicts(
                         root, PurePosixPath(path.relative_to(root).as_posix())
                     ),
                 )
-                if verify_git:
-                    validate_introductions(root, value)
             except WorkObjectError as exc:
                 raise ForensicRequired(
                     f"invalid WorkSpec shard {path.relative_to(root)}: {exc}"
@@ -3508,8 +3507,11 @@ def display_id_conflicts(
                 or root / object_relative_path(value) != path
             ):
                 raise ForensicRequired(f"WorkSpec transplant at {path.relative_to(root)}")
+            work_specs.append(value)
             if work_dir.name != work_id and value.get("display_id") == display_id:
                 conflicts.add(str(value["work_id"]))
+    if verify_git:
+        validate_introductions_batch(root, work_specs)
     return sorted(conflicts)
 
 
