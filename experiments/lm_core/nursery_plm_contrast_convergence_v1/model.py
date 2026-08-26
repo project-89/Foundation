@@ -492,11 +492,17 @@ def role_gates(summary: Mapping[str, Any]) -> dict[str, dict[str, bool]]:
     result: dict[str, dict[str, bool]] = {}
     for role in ROLES:
         ll = summary["configurations"]["LL"][role]
+        fl = summary["configurations"]["FL"][role]
+        ls = summary["configurations"]["LS"][role]
         free = summary["horizons"][role]["free_FL_LL"]
         signed = summary["horizons"][role]["signed_LS_LL"]
         sampling = bool(ll["valid"] and ll["half_cosine"] >= 0.80 and ll["snr"] >= 2.0)
-        free_pass = bool(free["valid"] and free["cosine"] >= 0.80)
-        signed_pass = bool(signed["valid"] and signed["cosine"] >= 0.80)
+        free_pass = bool(
+            ll["valid"] and fl["valid"] and free["valid"] and free["cosine"] >= 0.80
+        )
+        signed_pass = bool(
+            ll["valid"] and ls["valid"] and signed["valid"] and signed["cosine"] >= 0.80
+        )
         result[role] = {
             "all": sampling and free_pass and signed_pass,
             "free": free_pass,

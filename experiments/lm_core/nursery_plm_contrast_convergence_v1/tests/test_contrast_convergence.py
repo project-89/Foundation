@@ -168,6 +168,39 @@ class ContrastConvergenceTests(unittest.TestCase):
         self.assertFalse(np.any(update[~self.custody.role_masks["NONSS"]]))
         self.assertTrue(np.array_equal(np.diag(update), np.zeros(model.N)))
 
+    def test_horizon_cosine_cannot_rescue_invalid_split_half(self) -> None:
+        valid_ensemble = {
+            "valid": True,
+            "half_cosine": 1.0,
+            "snr": 10.0,
+        }
+        valid_horizon = {"valid": True, "cosine": 1.0}
+        summary = {
+            "configurations": {
+                configuration: {
+                    role: dict(valid_ensemble) for role in model.ROLES
+                }
+                for configuration in model.CONFIGURATIONS
+            },
+            "horizons": {
+                role: {
+                    "free_FL_LL": dict(valid_horizon),
+                    "signed_LS_LL": dict(valid_horizon),
+                }
+                for role in model.ROLES
+            },
+        }
+        summary["configurations"]["FL"]["NONSS"]["valid"] = False
+        gates = model.role_gates(summary)
+        self.assertTrue(gates["NONSS"]["sampling"])
+        self.assertFalse(gates["NONSS"]["free"])
+        self.assertTrue(gates["NONSS"]["signed"])
+        summary["configurations"]["FL"]["NONSS"]["valid"] = True
+        summary["configurations"]["LS"]["NONSS"]["valid"] = False
+        gates = model.role_gates(summary)
+        self.assertTrue(gates["NONSS"]["free"])
+        self.assertFalse(gates["NONSS"]["signed"])
+
     def test_dense_oracle_identity_and_sparse_association_three_range_failure(self) -> None:
         target = model.joint_state(self.sources[3], self.targets[3])
         sparse = model.stationarity_oracle(
