@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T16:18:07.233656Z",
+  "branch": "codex/review-v2-publisher-repair-fatal-20260826",
+  "commit": "97c57a89d27d60f166aa44147c7be5aaf8e4fbdc",
+  "content_sha256": "1273d6a77fcf1024665d091613c74e3bab25369ee1d7ade4f184f458db60f016",
+  "id": "20260826T161807Z-LM-CORE-RIG-handoff-1273d6a77fcf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Register a separate successor that changes only command routing to exact run_exact_python / -I -B while preserving donor source and test postimages and every other authority, scope, test-count, wall, and credit boundary."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T161256Z-fresh-lm-core-software-referee-4f13e87c",
+    "status": "complete",
+    "summary": "Published terminal FATAL software Review 23e204a6495f46576edaf8d68623695b97870348d00ab1dd61c67a94c6e6d941. Static audit binds exact three-path Candidate, immutable runtime receipt a27a455e..., stderr 88187603..., and manifest defect: unittest child uses sys.executable -B without required -I. Patched publisher correctly refuses; 34 tests end 12 failures plus 5 errors; downstream 29 and 17 suites did not run. Donor bytes remain unqualified. No tests, checker, recovery, science, or main mutation.",
+    "validation": [
+      "Static sealed-object, Git identity, receipt SHA-256/byte-count, and stderr audit only; no test or checker executed."
+    ]
+  },
+  "schema_version": 1
+}
