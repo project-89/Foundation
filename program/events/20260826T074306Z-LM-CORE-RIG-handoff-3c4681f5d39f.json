@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T07:43:06.496203Z",
+  "branch": "codex/review-registration-preflight-activation-20260826",
+  "commit": "059a45657fe1b655b0c3ea8ff6fb1be7ff38e4c4",
+  "content_sha256": "3c4681f5d39fbb1f29ee39219e55bf308002734f6ed6aceaddde90a91f3db126",
+  "id": "20260826T074306Z-LM-CORE-RIG-handoff-3c4681f5d39f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision maker adjudicates exact Candidate and sole PASS Review before canonical settlement."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T073458Z-fresh-lm-core-software-referee-b92018d5",
+    "status": "complete",
+    "summary": "Independent software PASS Review 2558041bbb65f961f002257f885242114ac555396f482337a5fbde58865f4074 for exact seven-postimage registration/preflight activation Candidate; all known scars preserved and readiness-role parity explicitly excluded.",
+    "validation": [
+      "Exact dependency, donor pre/postimages, eight-path Candidate inventory, receipt/output, 62 invocations / 61 unique tests, and linear custody independently verified; no tests, Lean, science, seeds, or broad suites rerun.",
+      "Sole actual narrow object check timed out at 15 seconds with no output and was not retried; bounded hash/ancestry verifier passed."
+    ]
+  },
+  "schema_version": 1
+}
