@@ -1,0 +1,117 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "60e2e8d25e8dd4c4def4b4bbe625550b11b54bbacd7767f1766f05d61fd8ae52",
+    "role": "author",
+    "session_id": "20260826T125905Z-codex-retention-sensitivity-v12-author-1cf73454"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-mass-weighted-topology-transport-source-qualification-only-v1",
+      "max_rung": 0,
+      "statement": "Credit-false Rung-0 formal source qualification only. Conditional on COMPLETE packet-authority Decision c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035, exact donor commit cc248d52322ecb8fd6e08544e40914e005f600a8 with parent b02385d138afd11ca91b37839ba2e51751041122, tree 57b1123cf2fe9ac0d3f0d234dcb6b2f27811f37e, and binary-delta SHA-256 71d6c0d9767515625a6504092603fe023023ca124a0f9dbed578b449b73bc094 adds exactly MassWeightedModeMap.lean blob 774d7673b68f6c9b325ddb15d7d7fdecdf4f2c85 / SHA-256 eb5754847938e3043eb92f2513fae0b4298b4826f1d94795bc05e533f8d5f720 / 13,507 bytes and KuramotoTopologyTransport.lean blob fda66572e7ff780167f92bc1bcd2f763283f4f60 / SHA-256 6072a5757102113e548f4a3b538598d98e991c39ec8633b54da58ad102b9e928 / 17,965 bytes. Under the pinned Lean toolchain and the formalization runner's verified clonefile copy-on-write cache, the two exact focused targets elaborate together inside one 240-second internal wall, and all 40 public declarations pass whole-word sorry, admit, axiom, unsafe, and opaque scans plus focused #print axioms checks allowing only propext, Classical.choice, and Quot.sound. MassWeightedModeMap proves exact static gauge, relabeling, and conservative equal-phase finite-refinement invariance for a total-mass-normalized all-ordered-pairs harmonic fingerprint, including diagonal terms. KuramotoTopologyTransport proves exact static finite-sum transport of total mass, ordered coupling, energy, and fiber-summed gradient on the equal-sibling prolongation manifold, plus only child-critical-to-parent-critical and two-step energy composition. The six node_* NodeMeta values already present inside the exact topology source are included in the 40-declaration axiom census, but no NodeMeta discovery, registry generation, GenViews, umbrella import, or metadata artifact is run or admitted. The Candidate may contain only these two source blobs and its compact focused operational receipt. This grants no Foundation.lean umbrella qualification, generated-registry discovery, full-project build or CI, nonnegative-mass physicality, unequal-phase split/merge invariance, childwise-gradient conjugacy, parent-critical-to-child-critical converse, invariant equal-sibling dynamics, slow or adiabatic growth, basin survival, write, storage, addressability, recall, capacity increase, generic NPD, empirical result, frozen-seed access, Nursery-wide or Living Mind capability, integration, safety, science, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-nursery-mass-weighted-topology-transport-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035",
+      "work_id": "lmw2-80fcf170ea8f33481d41078e0d960f4e",
+      "work_spec_sha256": "26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import hashlib,json,os,pathlib,re,shutil,subprocess,tempfile,time\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();START=time.monotonic();LIMIT=240.0\nANCHOR='a72bf277f72352feca5a29e1e1965ec12458409a';DONOR='cc248d52322ecb8fd6e08544e40914e005f600a8';PARENT='b02385d138afd11ca91b37839ba2e51751041122';TREE='57b1123cf2fe9ac0d3f0d234dcb6b2f27811f37e';DELTA='71d6c0d9767515625a6504092603fe023023ca124a0f9dbed578b449b73bc094'\nPW='lmw2-80fcf170ea8f33481d41078e0d960f4e';PWS='26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708';PC='b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8';PR='784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370';PD='c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035'\nA={'Foundation/Rung0_Substrate/MassWeightedModeMap.lean':('774d7673b68f6c9b325ddb15d7d7fdecdf4f2c85',13507,'eb5754847938e3043eb92f2513fae0b4298b4826f1d94795bc05e533f8d5f720'),'Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean':('fda66572e7ff780167f92bc1bcd2f763283f4f60',17965,'6072a5757102113e548f4a3b538598d98e991c39ec8633b54da58ad102b9e928')}\nPATHS=sorted(A);T=['Foundation.Rung0_Substrate.MassWeightedModeMap','Foundation.Rung0_Substrate.KuramotoTopologyTransport'];N='Foundation.Rung0.'\nD=[N+x for x in 'modeTotalMass massWeightedPhasor massWeightedReversePhasor massWeightedHarmonicMoment massWeightedFingerprint massWeightedHarmonicMoment_eq_phasor_mul_reverse massWeightedHarmonicMoment_phase_shift massWeightedFingerprint_phase_shift massWeightedHarmonicMoment_perm modeTotalMass_perm massWeightedFingerprint_perm modeTotalMass_conservative_refinement massWeightedPhasor_conservative_refinement massWeightedReversePhasor_conservative_refinement massWeightedHarmonicMoment_conservative_refinement massWeightedFingerprint_conservative_refinement'.split()]\nD += [N+x for x in 'fiberAggregate fiberAggregate_total prolongPhase prolongPhase_apply restrictForce restrictForce_apply pushforwardCoupling doubleSum_mul_eq_pushforward totalMass_eq_of_fiber_conservative totalCoupling_eq_of_fiber_conservative kuramotoEnergy_prolong_pushforward kuramotoEnergy_conservative_transport kuramotoGrad_apply_transport kuramotoGrad_restrict_prolong_pushforward kuramotoGrad_conservative_transport parent_critical_of_child_critical prolongPhase_comp kuramotoEnergy_two_step_transport node_totalMass_eq_of_fiber_conservative node_totalCoupling_eq_of_fiber_conservative node_kuramotoEnergy_conservative_transport node_kuramotoGrad_conservative_transport node_parent_critical_of_child_critical node_kuramotoEnergy_two_step_transport'.split()]\ndef run(a,check=True,**kw):\n left=LIMIT-(time.monotonic()-START);assert left>0,'240-second internal wall exhausted';r=subprocess.run(a,timeout=left,check=False,**kw)\n if check and r.returncode:raise RuntimeError((a,r.returncode,getattr(r,'stdout',None),getattr(r,'stderr',None)))\n return r\ndef git(*a):return run(['git',*a],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()\ndef stable(o):return (json.dumps(o,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef load(k,d):\n q=P('program/living_mind/work_objects')/PW/k/(d+'.json');o=json.loads(q.read_bytes());assert o['object_sha256']==d and H(stable({x:y for x,y in o.items() if x!='object_sha256'}))==d and o['work_id']==PW;return o\nassert len(A)==2 and len(T)==2 and len(D)==40 and len(set(D))==40\nassert git('status','--porcelain')=='' and run(['git','merge-base','--is-ancestor',ANCHOR,'HEAD'],check=False).returncode==0 and run(['git','merge-base','--is-ancestor',PARENT,'HEAD'],check=False).returncode==0\nw=load('work_spec',PWS);c=load('candidate',PC);v=load('review',PR);d=load('decision',PD)\nassert c['work_spec_sha256']==PWS and v['work_spec_sha256']==PWS and v['target_type']=='candidate' and v['target_sha256']==PC and v['verdict']=='PASS'\n",
+        "assert d['work_spec_sha256']==PWS and d['disposition']=='complete' and d['review_sha256s']==[PR] and sorted(d['causal_inputs'])==sorted([PWS,PC,PR]) and d['integration_commit']==ANCHOR\npacket=P('program/packets/LM-CORE-RIG.json').read_bytes();assert len(packet)==9840 and H(packet)=='41976a891ada5e7d4fe1dee91db81340396a3c38c07643c3d5a26a10ff909820';po=json.loads(packet);assert all(po['write_scope'].count(p)==1 for p in PATHS)\nfor p in PATHS:assert not P(p).exists() and not P(p).is_symlink(),('destination exists',p)\nassert git('rev-parse',DONOR)==DONOR and git('rev-parse',DONOR+'^')==PARENT and git('rev-parse',DONOR+'^{tree}')==TREE\nassert git('diff-tree','--no-commit-id','--name-only','-r',DONOR).splitlines()==PATHS\ndelta=run(['git','diff','--binary','--full-index',PARENT,DONOR,'--',*PATHS],stdout=subprocess.PIPE).stdout;assert H(delta)==DELTA\nfor p,(blob,n,h) in A.items():\n assert git('rev-parse',DONOR+':'+p)==blob\n raw=run(['git','cat-file','blob',blob],stdout=subprocess.PIPE).stdout;assert len(raw)==n and H(raw)==h and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\nrun(['git','cherry-pick','--no-commit',DONOR],stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nassert git('diff','--cached','--name-only').splitlines()==PATHS;run(['git','diff','--cached','--check'])\nfor p,(blob,n,h) in A.items():\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and git('hash-object',p)==blob and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nW={x.strip() for x in P('AXIOM_ALLOWLIST.txt').read_text().splitlines() if x.strip() and not x.lstrip().startswith('#')};assert W=={'propext','Classical.choice','Quot.sound'}\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink() and (Z/'packages').is_dir() and not (Z/'packages').is_symlink();assert git('-C',str(M),'rev-parse','HEAD')=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nlake=shutil.which('lake');assert lake is not None\nb=run([lake,'--no-cache','build',*T],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)\nsource='import Foundation.Rung0_Substrate.MassWeightedModeMap\\nimport Foundation.Rung0_Substrate.KuramotoTopologyTransport\\n\\n'+'\\n'.join('#print axioms '+x for x in D)+'\\n';q=None\ntry:\n with tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='nursery_mass_topology_axioms_',dir=os.environ['TMPDIR'],delete=False,encoding='utf-8') as f:f.write(source);q=f.name\n a=run([lake,'env','lean',q],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)\nfinally:\n if q is not None:P(q).unlink(missing_ok=True)\nassert a.stderr=='';out=a.stdout;assert 'sorryAx' not in out and all((\"'\"+x+\"'\") in out for x in D)\nbases=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',out,re.S)\nfor basis in bases:assert {x.strip() for x in re.sub(r'\\s+',' ',basis).split(',') if x.strip()}<=W\nassert len(bases)+out.count('does not depend on any axioms')==len(D)\nfor p,(blob,n,h) in A.items():\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and git('hash-object',p)==blob\nstatus=git('status','--porcelain=v1','--untracked-files=all').splitlines();assert status==['A  '+p for p in PATHS],status\nelapsed=time.monotonic()-START;assert elapsed<=LIMIT\n",
+        "print(json.dumps({'status':'PASS','credit':False,'source_files':2,'donor_commit':DONOR,'donor_parent':PARENT,'donor_tree':TREE,'delta_sha256':DELTA,'focused_targets':2,'public_declarations':40,'forbidden_tokens':['admit','axiom','opaque','sorry','unsafe'],'axiom_allowlist':sorted(W),'build_stdout_sha256':H(b.stdout.encode()),'build_stderr_sha256':H(b.stderr.encode()),'axiom_stdout_sha256':H(out.encode()),'axiom_stderr_sha256':H(a.stderr.encode()),'packet_lineage':{'work_id':PW,'work_spec_sha256':PWS,'candidate_sha256':PC,'review_sha256':PR,'decision_sha256':PD},'internal_limit_seconds':240,'elapsed_seconds':round(elapsed,6),'foundation_umbrella':False,'node_meta_generation':False,'generated_views':False,'full_ci':False,'scientific_execution':False,'scientific_seed_access':False},sort_keys=True))\n"
+      ],
+      "command_id": "QUALIFY_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_EXACT_V1",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "eee5f86122ce10122c492d6bccadc98fbafed8ffbd2c87d8c027b68255fd2f2d",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "a4d8ac36f14542f6508a3c25a9b0454198f60af4",
+  "prepublication_tree": "41bd1ce52097b434baa960548a86af7e0dd22b67",
+  "question": {
+    "protocol_evidence_id": "NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_EB575484_6072A575",
+    "question_key": "FORMAL:NURSERY:MASS_WEIGHTED_MODE_MAP_KURAMOTO_TOPOLOGY_TRANSPORT:V1",
+    "statement": "Can the exact sealed MassWeightedModeMap and KuramotoTopologyTransport Lean postimages be transplanted unchanged and elaborate together in one bounded focused build, with all 40 public declarations passing forbidden-token and allowlisted-axiom audits, while preserving the exact static representation and topology-transport scope ceilings?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0032.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b",
+      "experiments/lm_core/research_manifests/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/candidate/b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8.json",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/decision/c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035.json",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/review/784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370.json",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/work_spec/26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean",
+      "Foundation/Rung0_Substrate/MassWeightedModeMap.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b"
+    ]
+  },
+  "work_id": "lmw2-60e2e8d25e8dd4c4def4b4bbe625550b"
+}
