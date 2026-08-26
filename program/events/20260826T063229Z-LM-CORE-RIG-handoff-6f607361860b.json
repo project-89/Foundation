@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T06:32:29.303941Z",
+  "branch": "codex/review-stranded-four-modules-20260826",
+  "commit": "a8fca80d9a1ad5f16632e6e075c77b7634ed1340",
+  "content_sha256": "6f607361860b35d4a99afbcea5c67a81c185b7c095193f5694a8561b85eb5373",
+  "id": "20260826T063229Z-LM-CORE-RIG-handoff-6f607361860b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision maker adjudicates the exact Review and Candidate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T062209Z-fresh-lm-core-software-referee-c60b37f6",
+    "status": "complete",
+    "summary": "Independent software Review PASS for the exact stranded four-module source Candidate; no punches within the bounded Rung-0 source-only ceiling.",
+    "validation": [
+      "Static donor/custody/receipt/axiom audit PASS; read-only work projection decision_pending with zero blockers; no Lean or CI rerun."
+    ]
+  },
+  "schema_version": 1
+}
