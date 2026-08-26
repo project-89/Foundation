@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-26T13:08:49.203873Z",
+  "branch": "codex/run-e625550b-20260826t130551z-303e0d7d",
+  "commit": "2e47539f367359bb62de7fcfc286a4008244ae80",
+  "content_sha256": "29aaee3ba126d75f031bef55e13c7e68cdfa5ce00198f7dbf003dc111d670a3f",
+  "id": "20260826T130849Z-LM-CORE-RIG-handoff-29aaee3ba126",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260826T130645Z-codex-retention-builder-v1-4-c0a85a2b",
+    "status": "complete",
+    "summary": "researchctl run 20260826T130551Z-e625550b-qualify-nursery-mass-wei-303e0d7d: passed",
+    "validation": [
+      "command=QUALIFY_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_EXACT_V1"
+    ]
+  },
+  "schema_version": 1
+}
