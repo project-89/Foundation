@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T08:49:26.554917Z",
+  "branch": "codex/register-c158e23f-9222954f",
+  "commit": "9f3566f622c17ea5e80a31c0a4d7749344480355",
+  "content_sha256": "c2e8bbca6d7fe8cf327f056a1f84a986299e6bb89aabc4adc37f05e5ef4ec284",
+  "id": "20260826T084926Z-LM-CORE-RIG-handoff-c2e8bbca6d7f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-d47ae9d81c2c935f59e7629fc158e23f"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T084837Z-codex-retention-sensitivity-v12-author-4682a21f",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_NURSERY_MULTIWELL_FIVE_MODULE_QUALIFICATION_001 (lmw2-d47ae9d81c2c935f59e7629fc158e23f).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
