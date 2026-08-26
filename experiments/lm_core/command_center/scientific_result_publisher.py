@@ -9,6 +9,7 @@ interprets a scientific terminal status and every record it emits remains
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 import datetime as dt
 import fcntl
@@ -23,7 +24,8 @@ import shutil
 import stat
 import subprocess
 import sys
-from typing import Any, Callable, Iterable, Mapping, Sequence
+import types
+from typing import Any, Callable, Iterable, Iterator, Mapping, Sequence
 
 from experiments.lm_core.command_center import research_executor, work_objects
 
@@ -41,6 +43,45 @@ EP_V4_LEASE_ROOT = "experiments/lm_core/execution_leases/two_slot_delay_covarian
 NURSERY_EP_PROTOCOL_ID = "NURSERY_EP_ASSOCIATIVE_COMMIT_V1_GOVERNED"
 NURSERY_EP_OUTPUT = "experiments/lm_core/results/nursery_ep_associative_commit_v1/governed-v1"
 NURSERY_EP_CLAIM = "experiments/lm_core/execution_leases/nursery_ep_associative_commit_v1/governed-v1.json"
+NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID = (
+    "NURSERY_MULTIWELL_APPEND_RECALL_V1_GOVERNED"
+)
+NURSERY_MULTIWELL_APPEND_RECALL_EXPERIMENT_ID = (
+    "NURSERY_MULTIWELL_APPEND_RECALL_V1"
+)
+NURSERY_MULTIWELL_APPEND_RECALL_PREREG = (
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/"
+    "scientific_preregistration.json"
+)
+NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT = (
+    "experiments/lm_core/results/nursery_multiwell_append_recall_v1/governed-v1"
+)
+NURSERY_MULTIWELL_APPEND_RECALL_CLAIM = (
+    "experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v1/"
+    "governed-v1.json"
+)
+NURSERY_MULTIWELL_APPEND_RECALL_MAX_FILES = 4
+NURSERY_MULTIWELL_APPEND_RECALL_MAX_BYTES = 5_000_000
+NURSERY_MULTIWELL_APPEND_RECALL_POSITIVE = (
+    "SUPPORTED_FIVE_MODE_MULTIWELL_APPEND_RECALL"
+)
+NURSERY_MULTIWELL_APPEND_RECALL_TOKENS = (
+    "MULTIWELL_NONERASURE_FAILURE",
+    "STATIONARY_WITHOUT_TRANSVERSE_MARGIN",
+    "SUPPORTED_TRANSVERSE_MODES_NO_DIRECT_RETURN",
+    "SUPPORTED_LOCAL_FIVE_MODE_CARRIER_NO_SOURCE_CAPTURE",
+    "SUPPORTED_SOURCE_CAPTURE_NO_CUE_WITHDRAWAL",
+    "SUPPORTED_CUE_RECALL_NOT_APPEND_RETAINED",
+    "SUPPORTED_FIVE_MODE_APPEND_RECALL_UNSPECIFIC",
+    NURSERY_MULTIWELL_APPEND_RECALL_POSITIVE,
+)
+NURSERY_MULTIWELL_EXECUTABLE_PYTHON_PATHS = (
+    "experiments/lm_core/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/model.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py",
+)
 RECEIPT_ROOT = "experiments/lm_core/reconciliation/v2_receipts"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -1544,6 +1585,572 @@ def _validate_nursery_ep_v1(
 
 
 PROTOCOL_ADAPTERS[NURSERY_EP_PROTOCOL_ID] = _validate_nursery_ep_v1
+
+
+def _authenticate_nursery_multiwell_executable_python(
+    worktree: Path,
+    authority_commit: str,
+) -> dict[str, dict[str, Any]]:
+    """Bind every local Python module the sealed validator can execute."""
+
+    authenticated: dict[str, dict[str, Any]] = {}
+    for relative in NURSERY_MULTIWELL_EXECUTABLE_PYTHON_PATHS:
+        authority = _git_blob_artifact(worktree, authority_commit, relative)
+        current = _repo_path(worktree, relative, "Multiwell executable source")
+        try:
+            info = current.stat(follow_symlinks=False)
+            raw = current.read_bytes()
+        except OSError as exc:
+            raise PublicationError(
+                f"Multiwell executable source is unavailable: {relative}"
+            ) from exc
+        if (
+            current.is_symlink()
+            or not stat.S_ISREG(info.st_mode)
+            or len(raw) != authority["bytes"]
+            or _sha256_bytes(raw) != authority["sha256"]
+        ):
+            raise PublicationError(
+                f"Multiwell executable source differs from authority: {relative}"
+            )
+        authenticated[relative] = authority
+    return authenticated
+
+
+def _validate_nursery_multiwell_write_scope(spec: Mapping[str, Any]) -> None:
+    work_id = spec.get("work_id")
+    if not isinstance(work_id, str) or WORK_ID.fullmatch(work_id) is None:
+        raise PublicationError("Multiwell WorkSpec identity is malformed")
+    expected = sorted(
+        {
+            NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,
+            NURSERY_MULTIWELL_APPEND_RECALL_CLAIM,
+            f"{RECEIPT_ROOT}/{work_id}",
+        }
+    )
+    scope = spec.get("scope")
+    actual = scope.get("write_paths") if isinstance(scope, Mapping) else None
+    if actual != expected:
+        raise PublicationError(
+            "Multiwell effective scientific write scope is not exact"
+        )
+
+
+def _nursery_multiwell_stdout_bytes(
+    *, result_bytes: int, result_sha256: str, terminal_token: str
+) -> bytes:
+    return (
+        json.dumps(
+            {
+                "result_bytes": result_bytes,
+                "result_sha256": result_sha256,
+                "terminal_token": terminal_token,
+            },
+            sort_keys=True,
+        )
+        + "\n"
+    ).encode("utf-8")
+
+
+@contextmanager
+def _isolated_nursery_multiwell_validator(worktree: Path) -> Iterator[Any]:
+    """Load the validator and its package only from one authority worktree."""
+
+    worktree = worktree.resolve(strict=True)
+    validator_relative = (
+        "experiments/lm_core/nursery_multiwell_append_recall_v1/"
+        "validate_results.py"
+    )
+    validator_path = _repo_path(
+        worktree,
+        validator_relative,
+        "Multiwell numeric validator",
+    )
+    worktree_text = str(worktree)
+    worktree_resolved = worktree
+    previous_path = list(sys.path)
+    previous_experiments = {
+        name: module
+        for name, module in sys.modules.items()
+        if name == "experiments" or name.startswith("experiments.")
+    }
+    validator_name = (
+        "foundation_result_publisher_nursery_multiwell_append_recall_validator_"
+        f"{_sha256_bytes(str(validator_path).encode())[:12]}"
+    )
+    missing = object()
+    previous_validator = sys.modules.pop(validator_name, missing)
+
+    isolated_tail: list[str] = []
+    publisher_relative = Path(
+        "experiments/lm_core/command_center/scientific_result_publisher.py"
+    )
+    for entry in previous_path:
+        try:
+            resolved = Path(entry or os.getcwd()).resolve()
+        except OSError:
+            resolved = None
+        if resolved == worktree_resolved:
+            continue
+        if resolved is not None and (resolved / publisher_relative).is_file():
+            # Never leave another Foundation checkout available as an import
+            # fallback while authority-owned scientific code is executing.
+            continue
+        isolated_tail.append(entry)
+
+    for name in previous_experiments:
+        sys.modules.pop(name, None)
+    sys.path[:] = [worktree_text, *isolated_tail]
+    namespace = types.ModuleType("experiments")
+    namespace.__package__ = "experiments"
+    namespace.__path__ = [str(worktree / "experiments")]
+    sys.modules["experiments"] = namespace
+    importlib.invalidate_caches()
+
+    try:
+        try:
+            spec = importlib.util.spec_from_file_location(
+                validator_name, validator_path
+            )
+            if spec is None or spec.loader is None:
+                raise PublicationError(
+                    f"cannot load governed protocol module {validator_path}"
+                )
+            validator = importlib.util.module_from_spec(spec)
+            sys.modules[validator_name] = validator
+            spec.loader.exec_module(validator)
+            if not sys.path or sys.path[0] != worktree_text:
+                raise PublicationError(
+                    "Multiwell authority worktree lost import-path precedence"
+                )
+
+            package_name = (
+                "experiments.lm_core.nursery_multiwell_append_recall_v1"
+            )
+            loaded = {
+                "lm_core package": (
+                    sys.modules.get("experiments.lm_core"),
+                    "experiments/lm_core/__init__.py",
+                ),
+                "multiwell package": (
+                    sys.modules.get(package_name),
+                    f"{package_name.replace('.', '/')}/__init__.py",
+                ),
+                "multiwell model": (
+                    getattr(validator, "model", None),
+                    f"{package_name.replace('.', '/')}/model.py",
+                ),
+                "multiwell runner": (
+                    getattr(validator, "runner", None),
+                    f"{package_name.replace('.', '/')}/runner.py",
+                ),
+                "multiwell validator": (validator, validator_relative),
+            }
+            namespace_paths = [
+                Path(row).resolve()
+                for row in getattr(sys.modules.get("experiments"), "__path__", ())
+            ]
+            if namespace_paths != [(worktree / "experiments").resolve()]:
+                raise PublicationError(
+                    "Multiwell authority import namespace admitted a fallback checkout"
+                )
+            for label, (module, relative) in loaded.items():
+                origin = getattr(module, "__file__", None)
+                expected = (worktree / relative).resolve()
+                if not isinstance(origin, str) or Path(origin).resolve() != expected:
+                    raise PublicationError(
+                        f"{label} did not load from the authority worktree"
+                    )
+            model_name = f"{package_name}.model"
+            runner_name = f"{package_name}.runner"
+            if (
+                getattr(validator, "model", None) is not sys.modules.get(model_name)
+                or getattr(validator, "runner", None)
+                is not sys.modules.get(runner_name)
+            ):
+                raise PublicationError(
+                    "Multiwell validator dependency identity crossed worktrees"
+                )
+        except PublicationError:
+            raise
+        except Exception as exc:
+            detail = str(exc).strip() or type(exc).__name__
+            raise PublicationError(
+                f"cannot load isolated Multiwell validator: {detail}"
+            ) from exc
+        yield validator
+    finally:
+        for name in list(sys.modules):
+            if name == "experiments" or name.startswith("experiments."):
+                sys.modules.pop(name, None)
+        sys.modules.update(previous_experiments)
+        if previous_validator is missing:
+            sys.modules.pop(validator_name, None)
+        else:
+            sys.modules[validator_name] = previous_validator
+        sys.path[:] = previous_path
+        importlib.invalidate_caches()
+
+
+def _validate_nursery_multiwell_numeric_projection(
+    worktree: Path,
+    result: Mapping[str, Any],
+    predicates: Mapping[str, Any],
+    token: Any,
+    *,
+    result_path: Path | None = None,
+) -> None:
+    """Recompute every compact numeric gate before result publication."""
+
+    try:
+        with _isolated_nursery_multiwell_validator(worktree) as validator:
+            if result_path is not None:
+                validated = validator.validate_result(result_path, governed=True)
+                if validated != result:
+                    raise PublicationError("validated Multiwell result bytes differ")
+            numeric = validator.recompute_evidence(result.get("units"), governed=True)
+    except Exception as exc:
+        detail = str(exc).strip() or type(exc).__name__
+        raise PublicationError(
+            f"Multiwell numeric evidence does not recompute: {detail}"
+        ) from exc
+    if (
+        numeric.get("control_valid") is not True
+        or numeric.get("predicates") != predicates
+        or numeric.get("terminal_token") != token
+    ):
+        raise PublicationError("Multiwell numeric gates differ from terminal projection")
+
+
+def _validate_nursery_multiwell_append_recall_v1(
+    worktree: Path,
+    spec: Mapping[str, Any],
+    candidate: Mapping[str, Any],
+    receipt: Mapping[str, Any],
+    command: Mapping[str, Any],
+) -> ProtocolResult:
+    """Validate the exact four-file shared-carrier multiwell result."""
+
+    del candidate
+    _validate_nursery_multiwell_write_scope(spec)
+    executable_authority = _authenticate_nursery_multiwell_executable_python(
+        worktree, str(receipt.get("authority_commit"))
+    )
+    dependencies = list(spec.get("dependencies", []))
+    if (
+        len(dependencies) != 1
+        or not isinstance(dependencies[0], Mapping)
+        or not isinstance(dependencies[0].get("decision_sha256"), str)
+    ):
+        raise PublicationError(
+            "Multiwell WorkSpec must bind one completed source-bundle Decision"
+        )
+    expected_argv = [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+        "--mode",
+        "governed",
+        "--out-dir",
+        NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,
+        "--lease-claim",
+        NURSERY_MULTIWELL_APPEND_RECALL_CLAIM,
+    ]
+    if command.get("argv") != expected_argv or command.get("cwd") != ".":
+        raise PublicationError("Multiwell governed command drifted")
+    if (
+        spec.get("question", {}).get("protocol_evidence_id")
+        != NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID
+    ):
+        raise PublicationError("Multiwell protocol identity drifted")
+    claims = spec.get("claim_ceiling")
+    if (
+        not isinstance(claims, list)
+        or len(claims) != 1
+        or not isinstance(claims[0], Mapping)
+        or claims[0].get("claim_id")
+        != "nursery-multiwell-append-recall-v1-scientific-execution"
+        or claims[0].get("max_rung") != 0
+    ):
+        raise PublicationError("Multiwell scientific claim ceiling drifted")
+
+    prereg_artifact = _git_blob_artifact(
+        worktree,
+        str(receipt["authority_commit"]),
+        NURSERY_MULTIWELL_APPEND_RECALL_PREREG,
+    )
+    if prereg_artifact["bytes"] > 2 * 1024 * 1024:
+        raise PublicationError("Multiwell preregistration exceeds its byte ceiling")
+    prereg_path = _repo_path(
+        worktree,
+        NURSERY_MULTIWELL_APPEND_RECALL_PREREG,
+        "Multiwell preregistration",
+    )
+    prereg = _strict_json_file(
+        prereg_path,
+        "Multiwell preregistration",
+        sealed=False,
+    )
+    if _sha256_file(prereg_path) != prereg_artifact["sha256"]:
+        raise PublicationError(
+            "Multiwell preregistration differs from its Git authority blob"
+        )
+    if (
+        prereg.get("schema")
+        != "nursery-multiwell-append-recall-v1-scientific-preregistration-v1"
+        or prereg.get("experiment_id")
+        != NURSERY_MULTIWELL_APPEND_RECALL_EXPERIMENT_ID
+        or prereg.get("protocol_evidence_id")
+        != NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID
+        or prereg.get("status") != "scientific-preregistered"
+        or prereg.get("claim") != claims[0]
+        or prereg.get("execution", {}).get("master_seeds")
+        != [2026082701, 2026082702, 2026082703, 2026082704]
+        or prereg.get("execution", {}).get("rk4_dt") != 0.005
+        or prereg.get("execution", {}).get("rk4_dt_source_amendment")
+        != {
+            "baseline_dt": 0.002,
+            "candidate_dt": 0.005,
+            "categorical_fields_identical": 468,
+            "comparison_duration_seconds": 119.63731583300978,
+            "endpoint_delta_tolerance": 0.001,
+            "maximum_endpoint_delta": 8.461853440167033e-11,
+            "numeric_fields_compared": 132,
+            "scenario_count": 8,
+            "scientific_seeds_accessed": False,
+            "synthetic_master_seed": 990107,
+        }
+        or prereg.get("execution", {}).get("phase_timeout_seconds") != 480
+        or prereg.get("geometry", {}).get("structural_census_sha256")
+        != "74e4e06a96f866d0e35ef4b956957b05e18fdd22a307cec423d889fe5cbfa985"
+        or prereg.get("storage", {}).get("output_files_exact")
+        != NURSERY_MULTIWELL_APPEND_RECALL_MAX_FILES
+        or prereg.get("storage", {}).get("output_bytes_max")
+        != NURSERY_MULTIWELL_APPEND_RECALL_MAX_BYTES
+        or prereg.get("terminal_predicates")
+        != [
+            "append_retention",
+            "cue_withdrawal",
+            "direct_return",
+            "nonerasure",
+            "source_capture",
+            "specificity",
+            "transverse_margin",
+        ]
+        or prereg.get("terminal_tokens_in_order")
+        != ["INVALID_ASSAY", *NURSERY_MULTIWELL_APPEND_RECALL_TOKENS]
+    ):
+        raise PublicationError("Multiwell preregistration bindings drifted")
+
+    claim = _artifact(worktree, NURSERY_MULTIWELL_APPEND_RECALL_CLAIM)
+    claim_value = _strict_json_file(
+        _repo_path(
+            worktree,
+            NURSERY_MULTIWELL_APPEND_RECALL_CLAIM,
+            "Multiwell execution claim",
+        ),
+        "Multiwell execution claim",
+        max_bytes=2 * 1024 * 1024,
+    )
+    expected_claim = {
+        "credit": False,
+        "experiment_id": NURSERY_MULTIWELL_APPEND_RECALL_EXPERIMENT_ID,
+        "output_directory": NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,
+        "preregistration_sha256": prereg_artifact["sha256"],
+        "protocol_evidence_id": NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID,
+        "schema": "nursery-multiwell-append-recall-v1-execution-claim-v1",
+        "work_id": spec.get("work_id"),
+        "work_spec_sha256": spec.get("object_sha256"),
+    }
+    if claim_value != expected_claim:
+        raise PublicationError("Multiwell execution claim differs")
+
+    output = _repo_path(
+        worktree,
+        NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,
+        "Multiwell output",
+    )
+    inventory = _inventory_tree(
+        output,
+        NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,
+        allowed_directories=set(),
+    )
+    expected_paths = {
+        "result.json",
+        "EXPERIMENT_JOURNAL.md",
+        "output-manifest.json",
+        "COMPLETE.json",
+    }
+    if {row["relative_path"] for row in inventory} != expected_paths:
+        raise PublicationError("Multiwell corpus path census drifted")
+    corpus_bytes = sum(row["bytes"] for row in inventory)
+    if (
+        len(inventory) != NURSERY_MULTIWELL_APPEND_RECALL_MAX_FILES
+        or corpus_bytes > NURSERY_MULTIWELL_APPEND_RECALL_MAX_BYTES
+    ):
+        raise PublicationError("Multiwell corpus exceeds its frozen ceiling")
+    by_relative = {row["relative_path"]: row for row in inventory}
+    result_path = output / "result.json"
+    manifest_path = output / "output-manifest.json"
+    completion_path = output / "COMPLETE.json"
+    result = _strict_json_file(
+        result_path, "Multiwell result", max_bytes=NURSERY_MULTIWELL_APPEND_RECALL_MAX_BYTES
+    )
+    manifest = _strict_json_file(
+        manifest_path,
+        "Multiwell output manifest",
+        max_bytes=NURSERY_MULTIWELL_APPEND_RECALL_MAX_BYTES,
+    )
+    completion = _strict_json_file(
+        completion_path, "Multiwell completion", max_bytes=2 * 1024 * 1024
+    )
+    for path, value, label in (
+        (result_path, result, "result"),
+        (manifest_path, manifest, "output manifest"),
+        (completion_path, completion, "completion"),
+    ):
+        if path.read_bytes() != _stable_bytes(value):
+            raise PublicationError(f"Multiwell {label} is not stable JSON")
+
+    token = result.get("terminal_token")
+    units = result.get("units")
+    if (
+        not isinstance(units, list)
+        or len(units) != 4
+        or any(not isinstance(unit, dict) for unit in units)
+        or [unit.get("seed") for unit in units]
+        != prereg["execution"]["master_seeds"]
+    ):
+        raise PublicationError("Multiwell unit seed census drifted")
+    predicates = result.get("summary", {}).get("predicates")
+    predicate_keys = {
+        "append_retention",
+        "cue_withdrawal",
+        "direct_return",
+        "nonerasure",
+        "source_capture",
+        "specificity",
+        "transverse_margin",
+    }
+    if not isinstance(predicates, dict) or set(predicates) != predicate_keys:
+        raise PublicationError("Multiwell predicate set drifted")
+    if any(type(value) is not bool for value in predicates.values()):
+        raise PublicationError("Multiwell predicates are not exact booleans")
+    expected_stdout = _nursery_multiwell_stdout_bytes(
+        result_bytes=by_relative["result.json"]["bytes"],
+        result_sha256=by_relative["result.json"]["sha256"],
+        terminal_token=str(token),
+    )
+    stdout_receipt = receipt.get("stdout")
+    if (
+        not isinstance(stdout_receipt, Mapping)
+        or stdout_receipt.get("bytes") != len(expected_stdout)
+        or stdout_receipt.get("sha256") != _sha256_bytes(expected_stdout)
+    ):
+        raise PublicationError(
+            "Multiwell execution stdout is not bound to the terminal result"
+        )
+    _validate_nursery_multiwell_numeric_projection(
+        worktree, result, predicates, token, result_path=result_path
+    )
+    expected_token = NURSERY_MULTIWELL_APPEND_RECALL_POSITIVE
+    for key, failure in (
+        ("nonerasure", "MULTIWELL_NONERASURE_FAILURE"),
+        ("transverse_margin", "STATIONARY_WITHOUT_TRANSVERSE_MARGIN"),
+        ("direct_return", "SUPPORTED_TRANSVERSE_MODES_NO_DIRECT_RETURN"),
+        ("source_capture", "SUPPORTED_LOCAL_FIVE_MODE_CARRIER_NO_SOURCE_CAPTURE"),
+        ("cue_withdrawal", "SUPPORTED_SOURCE_CAPTURE_NO_CUE_WITHDRAWAL"),
+        ("append_retention", "SUPPORTED_CUE_RECALL_NOT_APPEND_RETAINED"),
+        ("specificity", "SUPPORTED_FIVE_MODE_APPEND_RECALL_UNSPECIFIC"),
+    ):
+        if not predicates[key]:
+            expected_token = failure
+            break
+    prereg_receipt = result.get("custody", {}).get("preregistration")
+    expected_prereg_receipt = _artifact_without_media(prereg_artifact)
+    if (
+        result.get("schema") != "nursery-multiwell-append-recall-v1-result-v1"
+        or result.get("experiment_id")
+        != NURSERY_MULTIWELL_APPEND_RECALL_EXPERIMENT_ID
+        or result.get("governed") is not True
+        or result.get("status") != "scientific_execution_complete"
+        or result.get("scientific_credit") is not False
+        or result.get("claim_ceiling") != prereg.get("claim_ceiling")
+        or token not in NURSERY_MULTIWELL_APPEND_RECALL_TOKENS
+        or token != expected_token
+        or result.get("summary", {}).get("passed")
+        is not (token == NURSERY_MULTIWELL_APPEND_RECALL_POSITIVE)
+        or result.get("configuration", {}).get("seeds")
+        != prereg["execution"]["master_seeds"]
+        or result.get("configuration", {}).get("rk4_dt")
+        != prereg["execution"]["rk4_dt"]
+        or result.get("configuration", {}).get("direct_duration")
+        != prereg["execution"]["direct_duration"]
+        or result.get("configuration", {}).get("cue_duration")
+        != prereg["execution"]["cue_duration"]
+        or result.get("configuration", {}).get("withdrawal_duration")
+        != prereg["execution"]["withdrawal_duration"]
+        or result.get("configuration", {}).get("replicates")
+        != prereg["execution"]["direct_replicates"]
+        or prereg_receipt != expected_prereg_receipt
+        or result.get("custody", {}).get("work_id") != spec.get("work_id")
+        or result.get("custody", {}).get("work_spec_sha256")
+        != spec.get("object_sha256")
+    ):
+        raise PublicationError("Multiwell terminal result envelope drifted")
+
+    exclusions = ["output-manifest.json", "COMPLETE.json"]
+    actual_rows = [
+        {"bytes": row["bytes"], "path": row["relative_path"], "sha256": row["sha256"]}
+        for row in inventory
+        if row["relative_path"] not in exclusions
+    ]
+    if (
+        manifest.get("schema")
+        != "nursery-multiwell-append-recall-v1-output-manifest-v1"
+        or manifest.get("credit") is not False
+        or manifest.get("exclusions") != exclusions
+        or manifest.get("files") != actual_rows
+        or manifest.get("file_count") != len(actual_rows)
+        or manifest.get("covered_bytes")
+        != sum(row["bytes"] for row in actual_rows)
+        or manifest.get("result_path") != "result.json"
+        or manifest.get("result_sha256") != by_relative["result.json"]["sha256"]
+    ):
+        raise PublicationError("Multiwell output manifest differs")
+    expected_completion = {
+        "credit": False,
+        "output_manifest_sha256": by_relative["output-manifest.json"]["sha256"],
+        "result_sha256": by_relative["result.json"]["sha256"],
+        "schema": "nursery-multiwell-append-recall-v1-complete-v1",
+        "terminal_token": token,
+    }
+    if completion != expected_completion:
+        raise PublicationError("Multiwell completion chain differs")
+    return ProtocolResult(
+        output_directory=NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,
+        lease_claim=claim,
+        source_manifest=_artifact(worktree, by_relative["output-manifest.json"]["path"]),
+        primary_result=_artifact(worktree, by_relative["result.json"]["path"]),
+        completion=_artifact(worktree, by_relative["COMPLETE.json"]["path"]),
+        corpus_inventory=tuple(inventory),
+        corpus_bytes=corpus_bytes,
+        max_output_bytes=NURSERY_MULTIWELL_APPEND_RECALL_MAX_BYTES,
+        protocol_seals={
+            "engineering_authority": dict(dependencies[0]),
+            "executable_python_authority": executable_authority,
+            "execution_stdout": {
+                "bytes": len(expected_stdout),
+                "sha256": _sha256_bytes(expected_stdout),
+            },
+            "preregistration": prereg_artifact,
+            "protocol_id": NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID,
+        },
+    )
+
+
+PROTOCOL_ADAPTERS[NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID] = (
+    _validate_nursery_multiwell_append_recall_v1
+)
 
 
 def _run_directory(coord_home: Path, work_id: str, run_id: str) -> Path:
@@ -3243,6 +3850,7 @@ __all__ = [
     "EP_V4_PROTOCOL_ID",
     "INCIDENT_SCHEMA",
     "MANIFEST_SCHEMA",
+    "NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID",
     "PROTOCOL_ADAPTERS",
     "ProtocolResult",
     "PublicationError",
