@@ -118,6 +118,22 @@ receipt in one Git tree. Review and Decision remain separate custody: the
 producer cannot review or approve its own Candidate. `researchctl status --json`
 reports whether the Candidate was published, deferred, or failed.
 
+## Bounded engineering fast path
+
+One engineering Work may qualify exact source bytes and request their protected
+activation when both acts use the same closed inventory, claim ceiling, and
+focused test command. Seal one Candidate, publish one independent software
+Review, and let one terminal Decision make the activation grant. This fast path
+never grants scientific credit or authority to run science, publish or recover a
+result, or alter a publication fence.
+
+After the Candidate bytes are frozen, independent contract, preregistration, and
+software audits may run in parallel, but their immutable objects publish
+linearly from one Git tip. Do not add a receipt-only activation Work, duplicate
+dry-run or checker pass, or route audit without a concrete blocker. Successful
+clean registration worktrees may be removed after verifying that no process is
+using them; preserve failed, dirty, and experiment-run worktrees.
+
 ## Scientific result publication
 
 Scientific execution and result publication are separate custody steps. Run an
