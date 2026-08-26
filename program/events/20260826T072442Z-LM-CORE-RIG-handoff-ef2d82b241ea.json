@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T07:24:42.710701Z",
+  "branch": "codex/register-5bb54302-d4dd5463",
+  "commit": "e165ee13e8efb0543a4d87c86cc636eaef0d3c02",
+  "content_sha256": "ef2d82b241ead7edcd067162e0014e155f51776ae2938fd7e297b87f13b2b11c",
+  "id": "20260826T072442Z-LM-CORE-RIG-handoff-ef2d82b241ea",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-483d94dab98983b7421679365bb54302"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T072354Z-codex-retention-sensitivity-v12-author-5661f6b8",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMEXP_REGISTRATION_PACKET_PREFLIGHT_ACTIVATION_001 (lmw2-483d94dab98983b7421679365bb54302).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
