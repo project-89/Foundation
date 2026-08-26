@@ -1,0 +1,120 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "483d94dab98983b7421679365bb543021b4ca51b5fa6366a2983bb1b23340a7a",
+    "role": "author",
+    "session_id": "20260826T072354Z-codex-retention-sensitivity-v12-author-5661f6b8"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "registration-packet-preflight-exact-source-activation-only-v1",
+      "max_rung": 0,
+      "statement": "Engineering, credit-false activation only. Consume COMPLETE source-qualification Decision a101f7b31ff4a25f4ea3906e1008fb0c39d83bc049e3ff39e88977cb42a98f60 for Work lmw2-339594872725deb8fe1cc416ee8b471e / WorkSpec 317a171276b912cee8da9b3f96195cd2fe4cb12689c51a467c5f47e4ad0da859 / Candidate e5c132b8b58597fb5a564a23b014625f6d0bd31c1241afa3e32aa67a2de7101d / PASS Review 142a155b5e80a937af8ebea3d616e13908a390c0c9262d06881879b2d858405a. Import exactly the seven reviewed postimages from donor 6bc25604b0c4ac16494f489306b43a088c6dcb17 / tree b751fddeb6238991bfc973763341c3adcebf0079, sole parent 29f5995d4d3df44180ec8d7df71efa72aa4e8abc / tree 85bc276f645543fdf72e318e07dadc819c168652, only when all seven canonical files still equal their exact parent preimages and the source inventory SHA-256 is 8066b2938b0a5b1556c9f7f68c3df3310f4e832cc68b8f1efd6663cb9b5be7ee. The postimages are RESEARCH_RUNTIME.md 5815362193b65c42a2f9f01009c62177c6f011d66e2d0aade5ef2c7d63d9f18d / 10,378 bytes; hermes_adapter.py 1dab487dd7851ecadc19eca92a1d122fde3e725503d3e249531d9b587ec8ea00 / 32,741; research_runtime.py 5b34df495e2ee6dbe10f761ef6b05806623d96b152f5527cf7175787af2d39c4 / 41,981; test_research_runtime.py 9ce6fc652d743058e7bf2b2e27312bb97694237c66855c8159c34ad7f0ff0fd0 / 36,967; test_work_objects.py 9cb6f18797fd186cacdc46467b30d7bf1572df6a33cc40129893dc06714a8756 / 62,707; foundationctl 25f1b18d98ba34b4e57dfd059cc736adc8ac80172f9efdcd34d962dc2173649d / 844,735; and tests/test_foundationctl.py 393b8722ae079a652925bb4eedefe2832de5d93e58710c9b74ebac546b2724df / 445,989. After import, run only the bounded previously green surface: six focused admission/runtime tests, all 29 work-object tests, all 15 Hermes-adapter tests, and all 12 research-executor tests, for 62 invocations / 61 unique tests under a 285-second internal wall and a 360-second operator wall. Preserve, without rerunning, the prior research-runtime scar of 29/31 with two pre-existing duplicate-WorkSpec errors and the broad tests/test_foundationctl.py scar of timeout 600 / exit 124 / no terminal summary. Change no bytes beyond the exact seven reviewed postimages. This activation does not add readiness-role parity, modify the donor, alter packet/policy authority, rerun science, access scientific seeds, create a scientific result, or grant theorem, formal, scientific, empirical, capability, safety, Nursery, Living Mind, or architecture-rung credit. A fresh software Review and distinct Decision remain mandatory before canonical settlement."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "registration-packet-preflight-activation",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "a101f7b31ff4a25f4ea3906e1008fb0c39d83bc049e3ff39e88977cb42a98f60",
+      "work_id": "lmw2-339594872725deb8fe1cc416ee8b471e",
+      "work_spec_sha256": "317a171276b912cee8da9b3f96195cd2fe4cb12689c51a467c5f47e4ad0da859"
+    }
+  ],
+  "display_id": "LMEXP_REGISTRATION_PACKET_PREFLIGHT_ACTIVATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import hashlib,json,os,pathlib,re,stat,subprocess,sys,time\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();R=P.cwd().resolve();START=time.monotonic();LIMIT=285.0\nBASE='7469d75ebfe63336a0d996e5258708a29e28b073';BASET='4264bd098066c77f31fd72fb114ddbbca045d439';SQ='lmw2-339594872725deb8fe1cc416ee8b471e';WS='317a171276b912cee8da9b3f96195cd2fe4cb12689c51a467c5f47e4ad0da859';CAND='e5c132b8b58597fb5a564a23b014625f6d0bd31c1241afa3e32aa67a2de7101d';REV='142a155b5e80a937af8ebea3d616e13908a390c0c9262d06881879b2d858405a';DEC='a101f7b31ff4a25f4ea3906e1008fb0c39d83bc049e3ff39e88977cb42a98f60'\nB='29f5995d4d3df44180ec8d7df71efa72aa4e8abc';BT='85bc276f645543fdf72e318e07dadc819c168652';D='6bc25604b0c4ac16494f489306b43a088c6dcb17';DT='b751fddeb6238991bfc973763341c3adcebf0079';PACK='8066b2938b0a5b1556c9f7f68c3df3310f4e832cc68b8f1efd6663cb9b5be7ee'\nE=[('M','experiments/lm_core/RESEARCH_RUNTIME.md'),('M','experiments/lm_core/command_center/hermes_adapter.py'),('M','experiments/lm_core/command_center/research_runtime.py'),('M','experiments/lm_core/tests/test_research_runtime.py'),('M','experiments/lm_core/tests/test_work_objects.py'),('M','foundationctl'),('M','tests/test_foundationctl.py')]\nDUP=['7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217','ac3ae6d835363e323a3b9603a255b7e187d533616420722f9b2419fcd0de3d96']\ndef run(a,check=True,env=None):\n rem=LIMIT-(time.monotonic()-START)\n if rem<=0:raise TimeoutError('285-second internal wall exhausted')\n q=subprocess.run(a,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,env=env,timeout=rem)\n if check and q.returncode:raise RuntimeError((a,q.returncode,q.stdout[-2000:].decode(errors='replace'),q.stderr[-2000:].decode(errors='replace')))\n return q\ndef git(*a):return run(['git',*a]).stdout\ndef rec(rev,p):\n if run(['git','cat-file','-e',f'{rev}:{p}'],check=False).returncode:return None\n b=git('show',f'{rev}:{p}');z=git('ls-tree',rev,'--',p).decode().strip().split();return {'bytes':len(b),'git_blob':z[2],'mode':z[0],'sha256':H(b)}\ndef load(kind,digest):\n p=R/'program/living_mind/work_objects'/SQ/kind/(digest+'.json');o=json.loads(p.read_text());assert o['object_sha256']==digest and o['work_id']==SQ;return o\n",
+        "assert git('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert git('rev-parse',BASE).decode().strip()==BASE and git('rev-parse',BASE+'^{tree}').decode().strip()==BASET\nassert run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nw=load('work_spec',WS);c=load('candidate',CAND);v=load('review',REV);d=load('decision',DEC)\nassert c['work_spec_sha256']==WS and v['work_spec_sha256']==WS and d['work_spec_sha256']==WS\nassert v['verdict']=='PASS' and d['disposition']=='complete' and sorted(d['causal_inputs'])==sorted([WS,CAND,REV]) and d['review_sha256s']==[REV]\nassert git('rev-parse',B).decode().strip()==B and git('rev-parse',B+'^{tree}').decode().strip()==BT\nassert git('rev-parse',D).decode().strip()==D and git('rev-parse',D+'^{tree}').decode().strip()==DT\nassert git('show','-s','--format=%P',D).decode().strip().split()==[B] and git('diff','--check',B,D)==b''\nobserved=[]\nfor line in git('diff','--name-status','--no-renames',B,D).decode().splitlines():\n s,p=line.split('\\t',1);observed.append((s,p))\nassert observed==E\nrows=[]\nfor s,p in E:\n a=rec(B,p);b=rec(D,p);rows.append({'path':p,'postimage':b,'preimage':a,'status':s});assert a is not None and b is not None and rec('HEAD',p)==a\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\nfor row in rows:\n p=R/row['path'];raw=git('show',f\"{D}:{row['path']}\");assert len(raw)==row['postimage']['bytes'] and H(raw)==row['postimage']['sha256'];p.write_bytes(raw);mode=int(row['postimage']['mode'],8)&0o7777;os.chmod(p,mode);assert stat.S_IMODE(p.stat().st_mode)==mode\nchanged=[]\nfor line in git('diff','--name-status','--no-renames','HEAD').decode().splitlines():\n s,p=line.split('\\t',1);changed.append((s,p))\nassert changed==E and git('ls-files','--others','--exclude-standard')==b'' and git('diff','--check','HEAD')==b''\nfor row in rows:\n raw=(R/row['path']).read_bytes();assert len(raw)==row['postimage']['bytes'] and H(raw)==row['postimage']['sha256']\n",
+        "focused=['tests.test_foundationctl.ProgramValidationTests.test_launch_preflight_is_read_only_and_fail_closed','tests.test_foundationctl.ProgramValidationTests.test_launch_scope_admission_mirrors_exact_role_and_science_retry_law','tests.test_foundationctl.ProgramValidationTests.test_work_spec_publication_rejects_unleasable_scope_before_mutation','experiments.lm_core.tests.test_research_runtime.ResearchRuntimeTests.test_registered_launch_preflight_binds_engineering_retry_capability','experiments.lm_core.tests.test_research_runtime.ResearchRuntimeTests.test_run_command_id_does_not_replace_subcommand_dispatch','experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_mutation_census_v1_enforces_singular_publication_and_protected_roots']\nsuites=[('focused',focused,6),('work_objects',['experiments.lm_core.tests.test_work_objects'],29),('hermes_adapter',['experiments.lm_core.tests.test_hermes_adapter'],15),('research_executor',['experiments.lm_core.tests.test_research_executor'],12)]\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1';results=[]\nfor label,selectors,count in suites:\n t0=time.monotonic();q=run([sys.executable,'-B','-m','unittest','-q',*selectors],env=env);elapsed=time.monotonic()-t0;err=q.stderr.decode(errors='replace');m=re.search(r'Ran (\\d+) tests?',err);assert q.returncode==0 and m and int(m.group(1))==count and re.search(r'(?m)^OK$',err);results.append({'label':label,'tests':count,'elapsed_seconds':round(elapsed,6)})\nchanged=[]\nfor line in git('diff','--name-status','--no-renames','HEAD').decode().splitlines():\n s,p=line.split('\\t',1);changed.append((s,p))\nassert changed==E and git('ls-files','--others','--exclude-standard')==b'' and git('diff','--check','HEAD')==b''\nelapsed=time.monotonic()-START;assert elapsed<LIMIT\nprint(json.dumps({'status':'PASS','activation':'exact-seven-postimages','source_qualification':{'work_id':SQ,'work_spec_sha256':WS,'candidate_sha256':CAND,'review_sha256':REV,'decision_sha256':DEC},'source_commit':D,'source_tree':DT,'inventory_sha256':PACK,'changed_paths':7,'test_invocations':62,'unique_tests':61,'suites':results,'internal_limit_seconds':285,'elapsed_seconds':round(elapsed,6),'runtime_suite_scar':{'prior_passed':29,'prior_total':31,'prior_errors':2,'cause':'pre-existing duplicate WorkSpecs for lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b','work_spec_sha256s':DUP,'rerun':False,'gating':False},'broad_foundationctl_scar':{'path':'tests/test_foundationctl.py','prior_timeout_seconds':600,'prior_exit_code':124,'terminal_summary':False,'rerun':False,'gating':False},'readiness_role_parity_added':False,'donor_bytes_altered':False,'packet_or_policy_altered':False,'scientific_execution':False,'scientific_seed_access':False,'result_created':False,'credit':False},sort_keys=True))"
+      ],
+      "command_id": "ACTIVATE_REGISTRATION_PACKET_PREFLIGHT_EXACT_SEVEN_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "054b55e1dcda6cc93c3a5a90354bed8352aeae189eaf2c8262ea3ce7cff0004c",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "7469d75ebfe63336a0d996e5258708a29e28b073",
+  "prepublication_tree": "4264bd098066c77f31fd72fb114ddbbca045d439",
+  "question": {
+    "protocol_evidence_id": "PACKET_PREFLIGHT_6BC25604_7_PATHS_ACTIVATION_62_GREEN_2_SCARS",
+    "question_key": "ENGINEERING:REGISTRATION_PACKET_PREFLIGHT:EXACT_SEVEN_POSTIMAGE_ACTIVATION:SCARBOUND:V1",
+    "statement": "Can the exact seven reviewed packet-preflight repair postimages be installed onto still-exact canonical preimages, pass only the bounded 61-unique-test green surface, and stop as a credit-false Candidate for fresh Review and Decision without adding readiness-role parity, changing donor bytes, rerunning known-scarred broad suites, or opening any science, seed, result, theorem, Nursery, Living Mind, or capability channel?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/RESEARCH_RUNTIME.md",
+      "experiments/lm_core/command_center/hermes_adapter.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-483d94dab98983b7421679365bb54302",
+      "experiments/lm_core/research_manifests/lmw2-483d94dab98983b7421679365bb54302.json",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "foundationctl",
+      "program/living_mind/work_objects/lmw2-339594872725deb8fe1cc416ee8b471e",
+      "program/packets/LM-CORE-RIG.json",
+      "tests/test_foundationctl.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/RESEARCH_RUNTIME.md",
+      "experiments/lm_core/command_center/hermes_adapter.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-483d94dab98983b7421679365bb54302",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "foundationctl",
+      "tests/test_foundationctl.py"
+    ]
+  },
+  "work_id": "lmw2-483d94dab98983b7421679365bb54302"
+}
