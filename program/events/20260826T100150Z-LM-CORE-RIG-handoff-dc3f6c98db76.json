@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T10:01:50.618273Z",
+  "branch": "codex/review-nursery-multiwell-five-module-g1-20260826",
+  "commit": "3da8b30765345c79a433fe153b069a59a23a9ec6",
+  "content_sha256": "dc3f6c98db76ea9c53139f9f6c47ed3bb0b1754f4a63691ed95e88f4e04fad2e",
+  "id": "20260826T100150Z-LM-CORE-RIG-handoff-dc3f6c98db76",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct decision maker may adjudicate Work lmw2-d47ae9d81c2c935f59e7629fc158e23f against Review 57e6001a71e6e04d008fd01e6ccfbae983ede346e2c6c50767edf434dd3037f7."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T095036Z-fresh-lm-core-software-referee-e1a042e3",
+    "status": "complete",
+    "summary": "Published the second and final software Review for Nursery multiwell five-module generation 1: PASS with no punches; no Lean/build/test/CI rerun.",
+    "validation": [
+      "independent static and cryptographic audit PASS",
+      "optional object check stopped at the 15-second bound (exit 124)"
+    ]
+  },
+  "schema_version": 1
+}
