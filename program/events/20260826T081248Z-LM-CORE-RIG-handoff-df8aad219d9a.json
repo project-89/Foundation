@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T08:12:48.132427Z",
+  "branch": "codex/register-0d960f4e-1327e547",
+  "commit": "27ed9b5a3b9d6e0bf9e55c4ec78ea7395933f65e",
+  "content_sha256": "df8aad219d9a91b106faa63d6e2db75bfa32ccc96007ed19d489d241c054ed1d",
+  "id": "20260826T081248Z-LM-CORE-RIG-handoff-df8aad219d9a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-80fcf170ea8f33481d41078e0d960f4e"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T081201Z-codex-retention-sensitivity-v12-author-4ab94a8d",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_NURSERY_LEAN_LADDER_SCOPE_001 (lmw2-80fcf170ea8f33481d41078e0d960f4e).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
