@@ -1,0 +1,78 @@
+{
+  "candidate_commit": "4d8d7b9aac3013e90890910fe6a2df7bce4684ef",
+  "candidate_tree": "b8eabc07e4fecdcd559b6e5b2be910d7c4f397a2",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean",
+    "Foundation/Rung0_Substrate/MassWeightedModeMap.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b/QUALIFY_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_EXACT_V1.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "b81f031d78ffa4d3609817e67d7b0a392f82fdb2",
+    "candidate_parent_tree": "dca90ecfcb74b7178d8af4fadc2f4d9c7fdfc5e1",
+    "is_clean": true,
+    "main_commit": "b81f031d78ffa4d3609817e67d7b0a392f82fdb2",
+    "main_tree": "dca90ecfcb74b7178d8af4fadc2f4d9c7fdfc5e1",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 17965,
+      "change": "added",
+      "git_blob": "fda66572e7ff780167f92bc1bcd2f763283f4f60",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean",
+      "sha256": "6072a5757102113e548f4a3b538598d98e991c39ec8633b54da58ad102b9e928"
+    },
+    {
+      "bytes": 13507,
+      "change": "added",
+      "git_blob": "774d7673b68f6c9b325ddb15d7d7fdecdf4f2c85",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/MassWeightedModeMap.lean",
+      "sha256": "eb5754847938e3043eb92f2513fae0b4298b4826f1d94795bc05e533f8d5f720"
+    },
+    {
+      "bytes": 9751,
+      "change": "added",
+      "git_blob": "3538724ecaba820eef4e996ee4ea30dcfd37ce08",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b/QUALIFY_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_EXACT_V1.operational.json",
+      "sha256": "75d1efcecedc98f4049c6a4c201b1703dd9bdf20e3b56d57cde15243ddea9cad"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "51cc5a9dd5c206d876211d259de9c37dfbec1dad7974cb5c2065a712a5eb11f8",
+      "command_id": "QUALIFY_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_EXACT_V1",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 9751,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-60e2e8d25e8dd4c4def4b4bbe625550b/QUALIFY_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_EXACT_V1.operational.json",
+      "receipt_sha256": "75d1efcecedc98f4049c6a4c201b1703dd9bdf20e3b56d57cde15243ddea9cad",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1515,
+      "stdout_sha256": "4b94269e5c6b6f7127f5b381ca00b67b0029176b8864577a46af0396d84fed03"
+    }
+  ],
+  "object_sha256": "f3ae1b531ee3a5f96ec695432c017f794629964137ffdf09d856d7cd58adf62b",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "eee5f86122ce10122c492d6bccadc98fbafed8ffbd2c87d8c027b68255fd2f2d"
+  ],
+  "prepublication_commit": "4d8d7b9aac3013e90890910fe6a2df7bce4684ef",
+  "prepublication_tree": "b8eabc07e4fecdcd559b6e5b2be910d7c4f397a2",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "84b447c2f94853aa882e7088e8aec2056998c09a703767928b991c4c4f42ff99",
+    "role": "producer",
+    "session_id": "20260826T130645Z-codex-retention-builder-v1-4-c0a85a2b"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-60e2e8d25e8dd4c4def4b4bbe625550b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "eee5f86122ce10122c492d6bccadc98fbafed8ffbd2c87d8c027b68255fd2f2d"
+}
