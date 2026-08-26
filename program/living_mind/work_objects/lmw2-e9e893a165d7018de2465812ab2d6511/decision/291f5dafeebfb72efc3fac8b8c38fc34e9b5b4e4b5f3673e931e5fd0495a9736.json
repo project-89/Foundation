@@ -1,0 +1,121 @@
+{
+  "causal_inputs": [
+    "997bf99ad9ff9f65c5d93a4e968a1362e10b65abca3d3f29a7963d905ba071a3",
+    "f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c",
+    "fdddea14933b162ecd06c63a51db1e24dcf0d3e939814b5ebfe00238f6af1990"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-stranded-four-module-source-qualification-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation/Rung0_Substrate/Cancellation.lean",
+          "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+          "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+          "Foundation/Rung0_Substrate/NestedDepth.lean",
+          "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+          "Foundation/Rung0_Substrate/RestrictedKuramotoFlow.lean",
+          "ci/lean_cache.py",
+          "docs/intake/FABLE_INTAKE_2026-08-17/FOUNDATION_INTAKE_LEDGER_2026-08-17.md",
+          "docs/intake/FABLE_INTAKE_2026-08-17/manifests/manifest_N-ENDPOINT-ARROW-BLIND.json",
+          "docs/intake/FABLE_INTAKE_2026-08-17/manifests/manifest_N-EP-ALTERNATION.json",
+          "experiments/lm_core/hypotheses/LMHYP-0003.json",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0031.json",
+          "experiments/lm_core/protocols/NURSERY_NPD_CAPACITY_SURFACE_V1_DESIGN_2026-08-25.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511",
+          "experiments/lm_core/research_manifests/lmw2-e9e893a165d7018de2465812ab2d6511.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/BindingSettledState.lean",
+          "Foundation/Rung0_Substrate/EPAlternation.lean",
+          "Foundation/Rung0_Substrate/EndpointArrowBlind.lean",
+          "Foundation/Rung0_Substrate/NestedAddressCount.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511"
+        ]
+      },
+      "statement": "Under the pinned Lean toolchain and a verified content-addressed formalization cache, exact historical single-file donors NestedAddressCount.lean (commit 1dc0960de41decd3ab725fd8415f17c14d361420, Git blob 54a7e311569124d34976f5f0bd1b45d59a5420d4, SHA-256 0731d03a9d95a350e52c6673efb172417928bb55972cb84f5719d310a65bfaf8, 2,016 bytes), BindingSettledState.lean (commit ac7654ae5484bd35f45560a9a10e975df27eeb2b, Git blob 3efcc557a6bba709774cf2e6516f015ee1426767, SHA-256 4250a41d5c5e5581ea9ba91a0f1743ca261be0eaa6e84bfb6999103e5fe0c903, 7,613 bytes), EndpointArrowBlind.lean (commit b3276fff19b714f615eeca308c8b2e4bcf2df919, Git blob 9b05a17317f0039fd60a19835704127a2b2fe39f, SHA-256 89efad2c5da9c0ce00dcc099537e8ef3dad7145af62da9acc65ad6e1871e32d0, 5,555 bytes), and EPAlternation.lean (commit de2e1813736393c33875837bae3bd22c368e75a6, Git blob e468c55ea84a54bc99d8c8faf3da5f6bbbba27cc, SHA-256 702cfdaf2ad18a71aba25c7167ebdc8a1b966e8785729ef38004f36f786eae1f, 6,941 bytes) can be transplanted from their common exact parent 6f5c52f284ef7c56c5dfceda285833ef589655e2 and elaborate together in one focused four-target build, with the complete set of fifteen theorem declarations passing whole-word sorry/admit/axiom/unsafe/opaque source scans and focused #print axioms checks against exactly propext, Classical.choice, and Quot.sound. The internal verification budget is at most 540 seconds and the outer producer ceiling must be 600 seconds. NestedAddressCount proves only finite representational product arithmetic and an exponent/node upper bound under an explicitly supplied address-depth premise; it proves no dynamical, stable, learned, reachable, topology-invariant, or storage capacity. BindingSettledState packages explicitly nonempty omega-limit sets already wholly contained in one supplied strict-monotonicity region as singletons/equal sets; it proves no omega-limit existence, point convergence, basin entry, trapping, stability, or global selection. EndpointArrowBlind proves symmetry only for endpoint writes satisfying its explicit involutive fixed-phase-sum mirror premise and gives one finite path-asymmetry witness; it proves no general splay theorem, dynamics, path-learning efficacy, or routing. EPAlternation proves only source-level measurement-slot scheduler facts and pointwise vector-field equalities, with reciprocity and differentiability supplied where stated; it proves no runtime conformance, buffer custody, trajectory equality, settling, learning, performance, experiment result, or capability. The Candidate may contain only these four exact source files and its focused operational receipt. It grants no Foundation.lean umbrella import, NodeMeta or generated-registry discovery, full-project or CI qualification, scientific, empirical, capacity, basin, runtime, integration, Nursery-wide, Living Mind, safety, capability, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "a5c0661d35e42dc61343baebe5edb4b9e7c978b8d91882d12e799cba4e4d1b85",
+    "role": "decision_maker",
+    "session_id": "20260826T063653Z-fresh-lm-core-evidence-adjudicator-478ccf7b"
+  },
+  "display_id": "LMFORMAL_STRANDED_FOUR_MODULE_SOURCE_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T052354Z-codex-retention-sensitivity-v12-author-d179dac5",
+      "20260826T061716Z-codex-retention-builder-v1-4-f85ced50",
+      "20260826T062209Z-fresh-lm-core-software-referee-c60b37f6"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "6c2fb0b119df50a30888d50a561646e243c97b2a",
+  "integration_tree": "3c1c1658e9bdbc0f6fdc22253c3c154130a06e28",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation/Rung0_Substrate/Cancellation.lean",
+      "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+      "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+      "Foundation/Rung0_Substrate/NestedDepth.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "Foundation/Rung0_Substrate/RestrictedKuramotoFlow.lean",
+      "ci/lean_cache.py",
+      "docs/intake/FABLE_INTAKE_2026-08-17/FOUNDATION_INTAKE_LEDGER_2026-08-17.md",
+      "docs/intake/FABLE_INTAKE_2026-08-17/manifests/manifest_N-ENDPOINT-ARROW-BLIND.json",
+      "docs/intake/FABLE_INTAKE_2026-08-17/manifests/manifest_N-EP-ALTERNATION.json",
+      "experiments/lm_core/hypotheses/LMHYP-0003.json",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0031.json",
+      "experiments/lm_core/protocols/NURSERY_NPD_CAPACITY_SURFACE_V1_DESIGN_2026-08-25.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511",
+      "experiments/lm_core/research_manifests/lmw2-e9e893a165d7018de2465812ab2d6511.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/BindingSettledState.lean",
+      "Foundation/Rung0_Substrate/EPAlternation.lean",
+      "Foundation/Rung0_Substrate/EndpointArrowBlind.lean",
+      "Foundation/Rung0_Substrate/NestedAddressCount.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511"
+    ]
+  },
+  "object_sha256": "291f5dafeebfb72efc3fac8b8c38fc34e9b5b4e4b5f3673e931e5fd0495a9736",
+  "object_type": "decision",
+  "prepublication_commit": "cdde124e8e6388045a86cc829a1015212a67170f",
+  "prepublication_tree": "f1e37fcc59d98745080ed6e48aab4b2b5957612c",
+  "report": {
+    "bytes": 4796,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511/QUALIFY_STRANDED_FOUR_MODULE_SOURCE_EXACT_DECISION_2026-08-26.md",
+    "sha256": "a5c0661d35e42dc61343baebe5edb4b9e7c978b8d91882d12e799cba4e4d1b85"
+  },
+  "review_sha256s": [
+    "997bf99ad9ff9f65c5d93a4e968a1362e10b65abca3d3f29a7963d905ba071a3"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-e9e893a165d7018de2465812ab2d6511",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c"
+}
