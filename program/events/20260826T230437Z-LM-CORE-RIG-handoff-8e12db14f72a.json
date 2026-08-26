@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T23:04:37.506159Z",
+  "branch": "codex/register-045a6504-bce5cddb",
+  "commit": "a10168f8e405be964adcfe03bfcbaf649092bb31",
+  "content_sha256": "8e12db14f72a943cbbc71842a06f19540021c2d7537acd96be9ce6a4dd1bbf72",
+  "id": "20260826T230437Z-LM-CORE-RIG-handoff-8e12db14f72a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-869d167ba3230292e617fcd0045a6504"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T230312Z-codex-retention-sensitivity-v12-author-a5651a36",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_CUE_ASSOCIATION_LEASE_REPAIR_AND_SCAR_001 (lmw2-869d167ba3230292e617fcd0045a6504).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
