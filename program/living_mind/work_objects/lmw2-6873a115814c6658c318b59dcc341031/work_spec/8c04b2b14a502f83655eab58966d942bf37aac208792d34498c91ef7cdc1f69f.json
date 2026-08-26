@@ -1,0 +1,173 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "6873a115814c6658c318b59dcc3410318d70c07d94e69539f638122e643a66ba",
+    "role": "author",
+    "session_id": "20260826T213102Z-codex-retention-sensitivity-v12-author-4d4c9aa4"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-cue-association-frontier-v1-scientific-execution",
+      "max_rung": 0,
+      "statement": "One governed four-seed finite simulated assay tests direct autonomous basin return, target-specific oracle entry and release retention, and frozen learned cue-association entry and withdrawal across P2 through P5 in one supplied-mode 14-node carrier. No Lean CueEntryReceipt construction, certified StrongPLMBasin membership, asymptotic recall, learned memory write, arbitrary cue learning, capacity, generic NPD, topology invariance, growth, biology, Nursery, Living Mind, architecture, safety, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": true,
+    "require_separate_executor": true,
+    "required_review_kinds": [
+      "contract",
+      "prereg",
+      "software",
+      "result"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-cue-association-frontier-v1-scientific",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec",
+      "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+      "work_spec_sha256": "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c"
+    },
+    {
+      "decision_sha256": "5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96",
+      "work_id": "lmw2-563867e5eda4d9649ad7fa6c14de7709",
+      "work_spec_sha256": "6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081"
+    },
+    {
+      "decision_sha256": "33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc",
+      "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+      "work_spec_sha256": "f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24"
+    },
+    {
+      "decision_sha256": "5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a",
+      "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+      "work_spec_sha256": "f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+        "--mode",
+        "governed",
+        "--out-dir",
+        "experiments/lm_core/results/nursery_cue_association_frontier_v1/governed-v1",
+        "--lease-claim",
+        "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1/governed-v1.json"
+      ],
+      "command_id": "RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "scientific",
+  "generation": 0,
+  "object_sha256": "8c04b2b14a502f83655eab58966d942bf37aac208792d34498c91ef7cdc1f69f",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "456806d7b7dcc2cc58d5e36ea64d2738e2320a8a",
+  "prepublication_tree": "0b42f3e1d48f1b70b3a8a55cd4e2d5932c1dfba1",
+  "question": {
+    "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_GOVERNED",
+    "question_key": "SCIENTIFIC:NURSERY:CUE_ASSOCIATION_FRONTIER:FINITE_FOUR_SEED:V1",
+    "statement": "Can a separate locally trained cue-association pathway enter and retain requested wells of the exact frozen V2 shared carrier, and how far does that learned addressability survive as the supplied prefix grows from two to five wells under the frozen [2026082901, 2026082902, 2026082903, 2026082904] governed assay?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "contract_reviewer",
+      "prereg_reviewer",
+      "software_reviewer",
+      "executor",
+      "result_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "contract_reviewer"
+      },
+      {
+        "left_role": "author",
+        "right_role": "prereg_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "result_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "result_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/CueWithdrawalRecall.lean",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/NURSERY_ATTRACTOR_VS_CUE_ASSOCIATION_PLASTICITY_2026-08-26.md",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/README.md",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/__init__.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/requirements-science.lock",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/scientific_preregistration.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/tests/__init__.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py",
+      "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_DESIGN_2026-08-26.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f845171e9ed11b4153ac7a9d373ae79/NURSERY_MULTIWELL_APPEND_RECALL_V2_RESULT_REVIEW_2026-08-26.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6873a115814c6658c318b59dcc341031",
+      "experiments/lm_core/research_manifests/lmw2-6873a115814c6658c318b59dcc341031.json",
+      "experiments/lm_core/results/nursery_multiwell_append_recall_v2/governed-v2/result.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/tests/test_cue_association_frontier_route.py",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py",
+      "foundationctl",
+      "program/living_mind/work_objects/lmw2-0f845171e9ed11b4153ac7a9d373ae79/decision/ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec.json",
+      "program/living_mind/work_objects/lmw2-0f845171e9ed11b4153ac7a9d373ae79/work_spec/6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c.json",
+      "program/living_mind/work_objects/lmw2-563867e5eda4d9649ad7fa6c14de7709/decision/5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96.json",
+      "program/living_mind/work_objects/lmw2-563867e5eda4d9649ad7fa6c14de7709/work_spec/6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081.json",
+      "program/living_mind/work_objects/lmw2-d9bce706b000f2281ea274239b13cb28/decision/33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc.json",
+      "program/living_mind/work_objects/lmw2-d9bce706b000f2281ea274239b13cb28/work_spec/f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24.json",
+      "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa/decision/5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a.json",
+      "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa/work_spec/f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1/governed-v1.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6873a115814c6658c318b59dcc341031",
+      "experiments/lm_core/results/nursery_cue_association_frontier_v1/governed-v1"
+    ]
+  },
+  "work_id": "lmw2-6873a115814c6658c318b59dcc341031"
+}
