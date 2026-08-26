@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_AND_INTRODUCTION_SUBSTITUTION",
+      "description": "Recompute WorkSpec, Candidate, predecessor Decision, and historical Candidate identities and bind unique direct-child introductions, exact commits, trees, generation, and ancestry.",
+      "evidence_sha256": "a53e2d0eeac90daba163136a2873ab9dd30bbfd9b674642d05c64c3e4d963ca5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FOCUSED_AND_WRAPPER_RECEIPT_CONFLATION",
+      "description": "Separate the Git-tracked focused receipt raw identity from the wrapper raw and canonical self-identities while cross-binding argv, environment, authority, actor/session, outputs, exit, and Candidate seal.",
+      "evidence_sha256": "a53e2d0eeac90daba163136a2873ab9dd30bbfd9b674642d05c64c3e4d963ca5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HISTORICAL_SOURCE_CUSTODY_DRIFT",
+      "description": "Reconcile all seven historical source inventory rows to Candidate Git blobs and the sealed result custody map, permitting only the exact checker and test repair.",
+      "evidence_sha256": "a53e2d0eeac90daba163136a2873ab9dd30bbfd9b674642d05c64c3e4d963ca5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_RESULT_SUBSTITUTION_OR_REWRITE",
+      "description": "Bind the identical 183070-byte result SHA-256 and Git blob across generation-0 Candidate, generation-1 authority, Candidate, publication, and reviewed main without regenerating it.",
+      "evidence_sha256": "a53e2d0eeac90daba163136a2873ab9dd30bbfd9b674642d05c64c3e4d963ca5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REAL_SEED_RERUN_OR_RESULT_GENERATION",
+      "description": "Inspect the exact command and guarded call paths to exclude run.py main, real-seed RNG, diagnostic rerun, and result generation while retaining only 17 synthetic-seed tests and existing-result validation.",
+      "evidence_sha256": "a53e2d0eeac90daba163136a2873ab9dd30bbfd9b674642d05c64c3e4d963ca5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_CEILING_EXPANSION",
+      "description": "Preserve validation-only, rung-0, credit-false mechanism localization with no scientific execution, new result, capacity, NPD, growth, promotion, architecture, safety, or capability claim.",
+      "evidence_sha256": "a53e2d0eeac90daba163136a2873ab9dd30bbfd9b674642d05c64c3e4d963ca5",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T015754Z-codex-retention-builder-v1-4-70af3f8e"
+  },
+  "object_sha256": "aa425aaf322ef972a3b11af579ac4cf1f7b6acae22c02c740cd65578b21f82a7",
+  "object_type": "review",
+  "prepublication_commit": "11eadc1534c69f64d348837585fefa3223a5c742",
+  "prepublication_tree": "eab001750195e4f6dec1de0874c73758f44ed982",
+  "punches": [],
+  "report": {
+    "bytes": 6083,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b/NURSERY_PLM_CONTRAST_CONVERGENCE_V1_G1_SOFTWARE_REVIEW_PASS_2026-08-25.md",
+    "sha256": "a53e2d0eeac90daba163136a2873ab9dd30bbfd9b674642d05c64c3e4d963ca5"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-plm-contrast-g1-software-referee",
+    "context_sha256": "a53e2d0eeac90daba163136a2873ab9dd30bbfd9b674642d05c64c3e4d963ca5",
+    "role": "software_reviewer",
+    "session_id": "20260826T020313Z-fresh-plm-contrast-g1-software-referee-95e2e44e"
+  },
+  "schema_version": 2,
+  "target_sha256": "95e2e44e20a98f52dd892d31de1f87ae15539771dd5d79d46f75762f0660038a",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "ac3ae6d835363e323a3b9603a255b7e187d533616420722f9b2419fcd0de3d96"
+}
