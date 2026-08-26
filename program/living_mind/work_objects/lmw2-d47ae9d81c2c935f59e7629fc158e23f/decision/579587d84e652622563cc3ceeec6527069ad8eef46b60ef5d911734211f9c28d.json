@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "331be0ad641c5d0e0f4502cdd03e7f434c631efe7095269cc6e7ed7db2a9ed40",
+    "4e9b562a3f1ed61f8088558b062d713facdef61849d2650af75fea6f7dfe41bc",
+    "d7f5ee9b6f3c1cc5b2c7faa1f3a13d593966535782fcf067a0f36a5e7c0e15ac"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "331be0ad641c5d0e0f4502cdd03e7f434c631efe7095269cc6e7ed7db2a9ed40",
+      "reason": "replace the nonexistent packet Review candidate_sha256 lookup solely with exact target_type == 'candidate' and target_sha256 == b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8 while preserving every other command and claim boundary"
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-multiwell-five-module-source-qualification-only-v1",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f"
+        ]
+      },
+      "statement": "Deny generation-0 source-qualification credit. The command exited on the malformed Review-field assertion before donor transplantation, source inspection, Lean build, or axiom audit. Preserve the compact failed receipt only as an immutable operational scar. Grant no source, theorem, formal, integration, empirical, scientific, seed, Nursery, Living Mind, safety, capacity, topology, NPD, basin, attraction, cue, recall, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "b0c59b8f0edab00e481a0981f029fb4294c5a9b21525b1448614f0b0cd56e2da",
+    "role": "decision_maker",
+    "session_id": "20260826T091726Z-fresh-lm-core-evidence-adjudicator-a8937b4f"
+  },
+  "display_id": "LMFORMAL_NURSERY_MULTIWELL_FIVE_MODULE_QUALIFICATION_001",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T084837Z-codex-retention-sensitivity-v12-author-4682a21f",
+      "20260826T085635Z-codex-retention-builder-v1-4-486c8070",
+      "20260826T090559Z-fresh-lm-core-software-referee-bd597a09"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f"
+    ]
+  },
+  "object_sha256": "579587d84e652622563cc3ceeec6527069ad8eef46b60ef5d911734211f9c28d",
+  "object_type": "decision",
+  "prepublication_commit": "e52b9c044b40e1b5492c05e9b5bb5e18b7f16b4e",
+  "prepublication_tree": "12dd9214e0d128c45fd07f3008171d5d5b9efe80",
+  "report": {
+    "bytes": 2335,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f/NURSERY_MULTIWELL_FIVE_MODULE_SOURCE_QUALIFICATION_CORRECTED_DECISION_2026-08-26.md",
+    "sha256": "b0c59b8f0edab00e481a0981f029fb4294c5a9b21525b1448614f0b0cd56e2da"
+  },
+  "review_sha256s": [
+    "4e9b562a3f1ed61f8088558b062d713facdef61849d2650af75fea6f7dfe41bc"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d47ae9d81c2c935f59e7629fc158e23f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "331be0ad641c5d0e0f4502cdd03e7f434c631efe7095269cc6e7ed7db2a9ed40"
+}
