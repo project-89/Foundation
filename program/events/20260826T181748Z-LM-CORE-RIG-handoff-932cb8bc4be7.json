@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-26T18:17:48.473138Z",
+  "branch": "codex/run-9b13cb28-20260826t181541z-feafabcf",
+  "commit": "15356360733e1aec11f393d0719933dacfc0b003",
+  "content_sha256": "932cb8bc4be7f8e5cb3655d34c99f5bb02764dc750efb02c31bf9f28a92babec",
+  "id": "20260826T181748Z-LM-CORE-RIG-handoff-932cb8bc4be7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260826T181544Z-codex-retention-builder-v1-4-8c5722e6",
+    "status": "complete",
+    "summary": "researchctl run 20260826T181541Z-9b13cb28-qualify-nursery-multiwel-feafabcf: passed",
+    "validation": [
+      "command=QUALIFY_NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_G3"
+    ]
+  },
+  "schema_version": 1
+}
