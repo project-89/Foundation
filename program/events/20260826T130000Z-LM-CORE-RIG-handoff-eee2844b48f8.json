@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T13:00:00.051319Z",
+  "branch": "codex/register-e625550b-23d91aac",
+  "commit": "36765803fa3c0495b259c619a9fce006701974a7",
+  "content_sha256": "eee2844b48f8f340aca3d46a06a41efc9db0f273b3f3e177a414e83a7151efd9",
+  "id": "20260826T130000Z-LM-CORE-RIG-handoff-eee2844b48f8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-60e2e8d25e8dd4c4def4b4bbe625550b"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T125905Z-codex-retention-sensitivity-v12-author-1cf73454",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_001 (lmw2-60e2e8d25e8dd4c4def4b4bbe625550b).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
