@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "REVIEW_SCHEMA_BINDING",
+      "description": "Execute the immutable registered packet-Review binding against the actual schema-v2 Review fields.",
+      "evidence_sha256": "cfa566f0f6b7ffac53e688e6a8cb737e1549daf318cca976a0b8e4bde12052f6",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "RECEIPT_ONLY_FAILURE_LAUNDERING",
+      "description": "Attempt to treat a receipt-only failed Candidate as transplanted, built, or formally qualified source evidence.",
+      "evidence_sha256": "cfa566f0f6b7ffac53e688e6a8cb737e1549daf318cca976a0b8e4bde12052f6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SUCCESSOR_BLOCKER_CENSUS",
+      "description": "Hostile static audit of every registered command segment after the failing Review assertion for another confirmed successor blocker.",
+      "evidence_sha256": "cfa566f0f6b7ffac53e688e6a8cb737e1549daf318cca976a0b8e4bde12052f6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COW_CACHE_CUSTODY",
+      "description": "Check whether the failed execution stranded its per-run Lean cache or execution worktree.",
+      "evidence_sha256": "cfa566f0f6b7ffac53e688e6a8cb737e1549daf318cca976a0b8e4bde12052f6",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_MULTIWELL_FIVE_MODULE_QUALIFICATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T085635Z-codex-retention-builder-v1-4-486c8070"
+  },
+  "object_sha256": "4e9b562a3f1ed61f8088558b062d713facdef61849d2650af75fea6f7dfe41bc",
+  "object_type": "review",
+  "prepublication_commit": "14f5ff880e27ccf70b2ac0e2b4975bb1a377de74",
+  "prepublication_tree": "b1bb497d9cba47d94ed9f2d29ac37dc6beadf34e",
+  "punches": [
+    {
+      "description": "The exact command reads nonexistent Review field candidate_sha256; the bound Review uses target_type=candidate and target_sha256=b4dd5095..., so execution exits before transplantation or build.",
+      "evidence_sha256": "cfa566f0f6b7ffac53e688e6a8cb737e1549daf318cca976a0b8e4bde12052f6",
+      "punch_id": "REVIEW_SCHEMA_CANDIDATE_SHA256_KEYERROR",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 3633,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f/NURSERY_MULTIWELL_FIVE_MODULE_SOURCE_QUALIFICATION_SOFTWARE_REVIEW_FATAL_2026-08-26.md",
+    "sha256": "cfa566f0f6b7ffac53e688e6a8cb737e1549daf318cca976a0b8e4bde12052f6"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "cfa566f0f6b7ffac53e688e6a8cb737e1549daf318cca976a0b8e4bde12052f6",
+    "role": "software_reviewer",
+    "session_id": "20260826T090559Z-fresh-lm-core-software-referee-bd597a09"
+  },
+  "schema_version": 2,
+  "target_sha256": "d7f5ee9b6f3c1cc5b2c7faa1f3a13d593966535782fcf067a0f36a5e7c0e15ac",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-d47ae9d81c2c935f59e7629fc158e23f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "331be0ad641c5d0e0f4502cdd03e7f434c631efe7095269cc6e7ed7db2a9ed40"
+}
