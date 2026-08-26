@@ -1,0 +1,85 @@
+{
+  "causal_inputs": [
+    "26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708",
+    "784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370",
+    "b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-lean-ladder-source-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0003.json",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0031.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-80fcf170ea8f33481d41078e0d960f4e",
+          "experiments/lm_core/research_manifests/lmw2-80fcf170ea8f33481d41078e0d960f4e.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-80fcf170ea8f33481d41078e0d960f4e",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope appends exactly Foundation/Rung0_Substrate/SupportedStationarityGeometry.lean, Foundation/Rung0_Substrate/SupportedKuramotoStationarity.lean, Foundation/Rung0_Substrate/EstimatorDescentMargin.lean, Foundation/Rung0_Substrate/MultiwellPhaseMemory.lean, Foundation/Rung0_Substrate/MultiwellPhaseMemoryCurvature.lean, Foundation/Rung0_Substrate/StrongPLMBasin.lean, Foundation/Rung0_Substrate/CueWithdrawalRecall.lean, Foundation/Rung0_Substrate/MassWeightedModeMap.lean, and Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean, once each and in that order, while preserving all prior entries and every other packet field. This creditless precursor grants only future packet path authority. It does not create, inspect, build, execute, validate, review, qualify, adjudicate, activate, or integrate any Lean source and grants no theorem, formal, scientific, empirical, multiwell-memory, stationarity, curvature, basin, recall, topology-transport, storage-capacity, NPD, growth, Nursery-wide, Living Mind, safety, capability, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "17b30682dce7dd38a1af12a2620c96cfa7c496efae125b26ab905892915458f5",
+    "role": "decision_maker",
+    "session_id": "20260826T083359Z-fresh-lm-core-evidence-adjudicator-e7e033f2"
+  },
+  "display_id": "LMFORMAL_NURSERY_LEAN_LADDER_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T081201Z-codex-retention-sensitivity-v12-author-4ab94a8d",
+      "20260826T081817Z-codex-retention-builder-v1-4-2d620d65",
+      "20260826T082648Z-fresh-lm-core-software-referee-dfb96ea9"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "a72bf277f72352feca5a29e1e1965ec12458409a",
+  "integration_tree": "6a3e789987993ddadfaea2b7bb9d502aff63fab3",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0003.json",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0031.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-80fcf170ea8f33481d41078e0d960f4e",
+      "experiments/lm_core/research_manifests/lmw2-80fcf170ea8f33481d41078e0d960f4e.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-80fcf170ea8f33481d41078e0d960f4e",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035",
+  "object_type": "decision",
+  "prepublication_commit": "d072b941a4883fd08c665bc08bf93ed2f3fe0217",
+  "prepublication_tree": "7d4ac0fc4072c252f10d934bb2c1d581f97582e7",
+  "report": {
+    "bytes": 3305,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-80fcf170ea8f33481d41078e0d960f4e/AMEND_NURSERY_LEAN_LADDER_SOURCE_SCOPE_DECISION_2026-08-26.md",
+    "sha256": "17b30682dce7dd38a1af12a2620c96cfa7c496efae125b26ab905892915458f5"
+  },
+  "review_sha256s": [
+    "784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-80fcf170ea8f33481d41078e0d960f4e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708"
+}
