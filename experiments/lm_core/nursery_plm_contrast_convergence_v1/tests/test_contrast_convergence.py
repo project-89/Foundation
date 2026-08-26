@@ -60,6 +60,22 @@ class ContrastConvergenceTests(unittest.TestCase):
                 allow_result=True,
             )
 
+    def test_recovery_preserves_historical_source_custody(self) -> None:
+        sealed = {path: "a" * 64 for path in contract.SOURCE_PATHS}
+        current = dict(sealed)
+        for index, path in enumerate(sorted(contract.RECOVERY_CHANGED_SOURCE_PATHS)):
+            current[path] = str(index + 1) * 64
+        contract.check_recovery_source_transition(sealed, current)
+
+        nonvalidator = next(
+            path
+            for path in contract.SOURCE_PATHS
+            if path not in contract.RECOVERY_CHANGED_SOURCE_PATHS
+        )
+        current[nonvalidator] = "f" * 64
+        with self.assertRaisesRegex(RuntimeError, "exceed"):
+            contract.check_recovery_source_transition(sealed, current)
+
     def test_trajectory_stream_prefix_and_purpose_custody(self) -> None:
         initial, free, signed, digests = model.generate_streams(
             SYNTHETIC_SEED,
