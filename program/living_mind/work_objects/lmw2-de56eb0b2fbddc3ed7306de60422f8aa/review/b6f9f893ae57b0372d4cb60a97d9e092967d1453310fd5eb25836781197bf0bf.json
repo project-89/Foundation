@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CORRECTED_LINEAGE_SUBSTITUTION",
+      "description": "Recompute all three WorkSpecs, both earlier FATAL Reviews, both CORRECTED Decisions, and the exact generation-0 to generation-2 predecessor and authorization edges.",
+      "evidence_sha256": "29d5e68a3173c7ddfe713a90d2fac4d98d1d46ba7ac74ce03a77503d01be6b77",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CURRENT_POSTIMAGE_INVENTORY_DRIFT",
+      "description": "Reconstruct the exact base-to-donor sixteen-path compact inventory and require every current authority mode, blob, byte length, and SHA-256 to equal its donor postimage.",
+      "evidence_sha256": "29d5e68a3173c7ddfe713a90d2fac4d98d1d46ba7ac74ce03a77503d01be6b77",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_STREAM_OR_CANDIDATE_SUBSTITUTION",
+      "description": "Cross-bind the receipt-only Candidate, authority parent, Candidate and publication commits, focused receipt, read-only outer receipt, semantic self-digest, and complete stdout and stderr identities.",
+      "evidence_sha256": "29d5e68a3173c7ddfe713a90d2fac4d98d1d46ba7ac74ce03a77503d01be6b77",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_EQUALITY_OR_51_TEST_PASS_FABRICATION",
+      "description": "Use the exact exit-zero command control flow and sealed PASS stream to bind equal pre/post cache censuses, 11 synthetic source tests, 6 hostile route tests, and 34 publisher regressions.",
+      "evidence_sha256": "29d5e68a3173c7ddfe713a90d2fac4d98d1d46ba7ac74ce03a77503d01be6b77",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_ONLY_CANDIDATE_ESCAPE",
+      "description": "Require the Candidate commit to be a direct child of the clean authority and to change only the one focused operational receipt, with zero source or science paths.",
+      "evidence_sha256": "29d5e68a3173c7ddfe713a90d2fac4d98d1d46ba7ac74ce03a77503d01be6b77",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTIVATION_BEFORE_COMPLETE_DECISION",
+      "description": "Require the WorkSpec and PASS stream to make protected activation effective only on a later COMPLETE Decision and to leave the present Review credit-false and non-executing.",
+      "evidence_sha256": "29d5e68a3173c7ddfe713a90d2fac4d98d1d46ba7ac74ce03a77503d01be6b77",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREMATURE_SCIENCE_OR_CREDIT_WIDENING",
+      "description": "Bind synthetic seed 990307 only, scientific seed instantiation false, execution and publication false, and deny all scientific, empirical, capability, safety, Nursery, Living Mind, and architecture credit.",
+      "evidence_sha256": "29d5e68a3173c7ddfe713a90d2fac4d98d1d46ba7ac74ce03a77503d01be6b77",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOC_FRONTIER_V1_SOURCE_ACTIVATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T210358Z-codex-retention-builder-v1-4-8b02db11"
+  },
+  "object_sha256": "b6f9f893ae57b0372d4cb60a97d9e092967d1453310fd5eb25836781197bf0bf",
+  "object_type": "review",
+  "prepublication_commit": "b3e68eb843b72fedc84867a12c56ac4d069de89b",
+  "prepublication_tree": "3f00369fd587d65e51b590c1ca628f97ab3b3c94",
+  "punches": [],
+  "report": {
+    "bytes": 9255,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-de56eb0b2fbddc3ed7306de60422f8aa/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE_ACTIVATION_G2_PASS_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "29d5e68a3173c7ddfe713a90d2fac4d98d1d46ba7ac74ce03a77503d01be6b77"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "cue-association-g2-independent-software-referee",
+    "context_sha256": "29d5e68a3173c7ddfe713a90d2fac4d98d1d46ba7ac74ce03a77503d01be6b77",
+    "role": "software_reviewer",
+    "session_id": "20260826T211627Z-cue-association-g2-independent-software-referee-pass"
+  },
+  "schema_version": 2,
+  "target_sha256": "eb45c0cea274ecc5e486bd64e9e4045b162e618986e3e5ce56656a0fc2ee66fa",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+  "work_spec_generation": 2,
+  "work_spec_sha256": "f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe"
+}
