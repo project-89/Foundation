@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "02c13ba044a76855b8f53fb72dc16f8582001f619ba7c231dd1aa999e77ec2ac",
+    "64e58005fadf9ec5fcf2e330cc8e23a8b83c4d89de1c3f1a8dbaf05eb2665699",
+    "c32f20b5431dd011d9b4019ba1b4bc25810463ae6f8590780bf8be10df99db04"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 3,
+      "predecessor_work_spec_sha256": "02c13ba044a76855b8f53fb72dc16f8582001f619ba7c231dd1aa999e77ec2ac",
+      "reason": "replace only the global zero-pycache predicate with a fail-closed exact pre/post cache census requiring identical paths and immutable identities and rejecting every new, removed, or changed non-ambient __pycache__ or .pyc entry; preserve current donor authentication, isolated suite routing, both source blobs, all test bytes, exact scope, both dependencies, role and actor separations, 34+29+17 test counts, 80-test composition, 240-second wall, environment binding, claim ceiling, receipt-only execution, and every no-science/no-recovery prohibition"
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-multiwell-v2-publisher-runtime-receipt-repair-source-only",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28"
+        ]
+      },
+      "statement": "Deny generation-2 publisher-repair source qualification. All 80 required cases completed, but the terminal global-zero-cache assertion rejected inherited ambient preflight caches and the command never emitted PASS. Grant no source, execution, recovery, result, scientific, empirical, integration, capability, safety, Nursery, Living Mind, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-v2-publisher-repair-g2-adjudicator",
+    "context_sha256": "fede48bbd579184bbf1023000cc43946f67351a8c097c8bd4cd850850f3597a1",
+    "role": "decision_maker",
+    "session_id": "20260826T180000Z-fresh-v2-publisher-repair-g2-adjudicator-a51e807c"
+  },
+  "display_id": "NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_001",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T172957Z-codex-retention-sensitivity-v12-author-e38f0475",
+      "20260826T174621Z-codex-retention-builder-v1-4-75c3fa1c",
+      "20260826T175133Z-fresh-lm-core-software-referee-2784c582"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28"
+    ]
+  },
+  "object_sha256": "62d1bda8d67b24e0da2b3f2508f80c6c68f86a8f0a02a866652e6d26adfcde58",
+  "object_type": "decision",
+  "prepublication_commit": "69f610dda5f6d68515376cb1cb13b350e7024255",
+  "prepublication_tree": "70c22337e59eae775bf4ccfa73f57e355551ae7f",
+  "report": {
+    "bytes": 4279,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28/NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_G2_CORRECTED_DECISION_2026-08-26.md",
+    "sha256": "fede48bbd579184bbf1023000cc43946f67351a8c097c8bd4cd850850f3597a1"
+  },
+  "review_sha256s": [
+    "64e58005fadf9ec5fcf2e330cc8e23a8b83c4d89de1c3f1a8dbaf05eb2665699"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+  "work_spec_generation": 2,
+  "work_spec_sha256": "02c13ba044a76855b8f53fb72dc16f8582001f619ba7c231dd1aa999e77ec2ac"
+}
