@@ -1,0 +1,107 @@
+{
+  "causal_inputs": [
+    "57e6001a71e6e04d008fd01e6ccfbae983ede346e2c6c50767edf434dd3037f7",
+    "a70a22d3424a0abd77e9b137e149ed9d3592a30e86d7da266cb321f5cd079c3e",
+    "d718fe7fc01b3f28b0b5d1c290a7add31f4592cda8326632810b5e6206a23b52"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-multiwell-five-module-source-qualification-only-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0032.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f",
+          "experiments/lm_core/research_manifests/lmw2-d47ae9d81c2c935f59e7629fc158e23f.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/candidate/b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8.json",
+          "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/decision/c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035.json",
+          "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/review/784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370.json",
+          "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/work_spec/26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708.json",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/EstimatorDescentMargin.lean",
+          "Foundation/Rung0_Substrate/MultiwellPhaseMemory.lean",
+          "Foundation/Rung0_Substrate/MultiwellPhaseMemoryCurvature.lean",
+          "Foundation/Rung0_Substrate/SupportedKuramotoStationarity.lean",
+          "Foundation/Rung0_Substrate/SupportedStationarityGeometry.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f"
+        ]
+      },
+      "statement": "Credit-false formal source qualification only. Conditional on COMPLETE packet-authority Decision c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035 and under the pinned Lean toolchain plus the formalization runner's verified clonefile copy-on-write cache, exact donor commits e4c1746deff3db1d8fb1cc4d640fe9c717dac741, fd34b514235555918dcd0aff6f8f12082c760136, e5406197cf4aa4682ca2e8b3ebb8bc6721158ba7, and 4dbd427b2c331a418949eb0f94f07a4cf7714b26 transplant unchanged the exact five sources SupportedStationarityGeometry.lean SHA-256 201da8e94d2eb8083d6a13d2a3caa65e61ff0c2070efd362344139082466a386 / 5,069 bytes, EstimatorDescentMargin.lean SHA-256 21c90b13e3722dd23189bb012283d12d6570f180472406822468b6d47a784c24 / 5,652 bytes, SupportedKuramotoStationarity.lean SHA-256 ab85bb87015d44cce93234ba1af8161b5d1f9de862ad3c64e7509df578e48f3a / 7,121 bytes, MultiwellPhaseMemory.lean SHA-256 63f3a74c61450c6d6e298f7f1c87db5c6e794e119d5ca9cff2c787e8c6059c09 / 12,252 bytes, and MultiwellPhaseMemoryCurvature.lean SHA-256 0a335bfd9b9ea5329269da4dfbfd79d038cf6dbab8e1da1de1b8ddfd536e212c / 16,241 bytes. They elaborate together in exactly one focused five-target build under a 240-second internal wall, and all 34 theorem declarations pass whole-word sorry, admit, axiom, unsafe, and opaque source scans plus focused #print axioms checks permitting only propext, Classical.choice, and Quot.sound. SupportedStationarityGeometry and SupportedKuramotoStationarity prove exact static range, nullspace, minimum-norm, and norm-budget facts under their finite-dimensional and feasibility premises; they do not prove dynamics or numerical-pseudoinverse correctness. EstimatorDescentMargin proves finite-step loss descent only from a supplied quadratic upper model, certified estimator error, positive step, and explicit margin. MultiwellPhaseMemory proves stationary supplied patterns and append-preserved stationarity for a finite product-of-wells carrier whose harmonic order grows with the supplied stored set; it explicitly exposes possible curvature annihilation. MultiwellPhaseMemoryCurvature identifies the exact pointwise second directional derivative and proves strict nongauge positivity only under strictly positive stiffness, per-edge discrimination from every other stored gap, and an explicit edge-differences-detect-global-gauge premise. The Candidate may contain only these five exact source blobs and its compact focused operational receipt. This grants no Foundation.lean umbrella import, NodeMeta or generated-registry discovery, full-project or CI qualification, neighbourhood coercivity, basin, attraction, source capture, cue withdrawal, finite-time recall, learned write, fixed-complexity or unbounded capacity, generic NPD, topology growth or invariance, empirical result, frozen-seed access, Nursery-wide or Living Mind capability, integration, safety, or architecture-rung credit. Every analytic, dynamical, graph, discrimination, learning, physical, capacity, and causal bridge remains a later obligation."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "bf403ef1f205703efe7bf641e9d746ec2fe2ea67ec98cfe5171aee55f69f9179",
+    "role": "decision_maker",
+    "session_id": "20260826T100536Z-fresh-lm-core-evidence-adjudicator-32579446"
+  },
+  "display_id": "LMFORMAL_NURSERY_MULTIWELL_FIVE_MODULE_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T092619Z-codex-retention-sensitivity-v12-author-f8eebe7b",
+      "20260826T094250Z-codex-retention-builder-v1-4-5622cff7",
+      "20260826T095036Z-fresh-lm-core-software-referee-e1a042e3"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "00da0a6ee32e6b42af0662b53b925f97d378341f",
+  "integration_tree": "e6008bcfebd52fc7204dd73cd8fcbaf37c36e7e5",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0032.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f",
+      "experiments/lm_core/research_manifests/lmw2-d47ae9d81c2c935f59e7629fc158e23f.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/candidate/b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8.json",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/decision/c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035.json",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/review/784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370.json",
+      "program/living_mind/work_objects/lmw2-80fcf170ea8f33481d41078e0d960f4e/work_spec/26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/EstimatorDescentMargin.lean",
+      "Foundation/Rung0_Substrate/MultiwellPhaseMemory.lean",
+      "Foundation/Rung0_Substrate/MultiwellPhaseMemoryCurvature.lean",
+      "Foundation/Rung0_Substrate/SupportedKuramotoStationarity.lean",
+      "Foundation/Rung0_Substrate/SupportedStationarityGeometry.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f"
+    ]
+  },
+  "object_sha256": "1bd3d76386cbb1426f952f8e4bcf15e29ff9fcedc465a417862722c68ba28035",
+  "object_type": "decision",
+  "prepublication_commit": "f61e023af464a8ca877479aab2d547f5afda110c",
+  "prepublication_tree": "f7c5735ce896d130db66e6df88247b6a3ea34d5f",
+  "report": {
+    "bytes": 3048,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d47ae9d81c2c935f59e7629fc158e23f/NURSERY_MULTIWELL_FIVE_MODULE_SOURCE_QUALIFICATION_G1_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "bf403ef1f205703efe7bf641e9d746ec2fe2ea67ec98cfe5171aee55f69f9179"
+  },
+  "review_sha256s": [
+    "57e6001a71e6e04d008fd01e6ccfbae983ede346e2c6c50767edf434dd3037f7"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d47ae9d81c2c935f59e7629fc158e23f",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "d718fe7fc01b3f28b0b5d1c290a7add31f4592cda8326632810b5e6206a23b52"
+}
