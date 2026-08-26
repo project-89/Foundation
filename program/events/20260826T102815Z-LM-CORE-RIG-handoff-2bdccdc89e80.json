@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-26T10:28:15.083602Z",
+  "branch": "codex/run-c71712f9-20260826t102504z-bef5824b",
+  "commit": "fccefea498c7b686e67db51b4be6eef39a1aecef",
+  "content_sha256": "2bdccdc89e808402e7a8aea9e542e97833e326ea697c45bbaac4fb5f45683b0e",
+  "id": "20260826T102815Z-LM-CORE-RIG-handoff-2bdccdc89e80",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260826T102600Z-codex-retention-builder-v1-4-8f85464a",
+    "status": "complete",
+    "summary": "researchctl run 20260826T102504Z-c71712f9-qualify-nursery-plm-basi-bef5824b: passed",
+    "validation": [
+      "command=QUALIFY_NURSERY_PLM_BASIN_CUE_WITHDRAWAL_EXACT_V1"
+    ]
+  },
+  "schema_version": 1
+}
