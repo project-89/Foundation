@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "ACTIVATION_CANDIDATE_OR_SOURCE_DELTA_SUBSTITUTION",
+      "description": "Bind the receipt-only Candidate, clean main parent, Candidate/publication commits, focused and runtime receipts, exact two source identities, and zero source-byte delta.",
+      "evidence_sha256": "35d73b1e88d5703d6d8779a6d0ed5230a9b760845ed6d3fa53a11f3bdaba324c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_QUALIFICATION_DECISION_SUBSTITUTION",
+      "description": "Require exact COMPLETE source Decision 33db6f6a, its generation-3 WorkSpec, receipt-only Candidate, PASS Review, integration commit/tree, and narrow no-activation grant.",
+      "evidence_sha256": "35d73b1e88d5703d6d8779a6d0ed5230a9b760845ed6d3fa53a11f3bdaba324c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTIVATION_RUNTIME_OR_82_CHECK_PASS_FABRICATION",
+      "description": "Cross-bind isolated CPython 3.12.11 and NumPy 2.2.6 authentication, 34+29+17 regression cases, two parity probes, exit zero, complete streams, and internal walls.",
+      "evidence_sha256": "35d73b1e88d5703d6d8779a6d0ed5230a9b760845ed6d3fa53a11f3bdaba324c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARITY_PROBE_OPERATIONAL_ESCAPE",
+      "description": "Require publish-result and recover-result to be mocked before dispatch, called once with equal routing fields, and bind both actual-operation booleans false.",
+      "evidence_sha256": "35d73b1e88d5703d6d8779a6d0ed5230a9b760845ed6d3fa53a11f3bdaba324c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECOVER_ROUTE_OR_AUTHENTICATION_ORDER_DRIFT",
+      "description": "Audit the source AST for recover_result delegation with recover=True and publisher runtime authentication before the guarded mutation block.",
+      "evidence_sha256": "35d73b1e88d5703d6d8779a6d0ed5230a9b760845ed6d3fa53a11f3bdaba324c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTIVATION_CACHE_BASELINE_OR_DELTA_SUBSTITUTION",
+      "description": "Reconstruct the four-entry inherited cache census and require exact pre/post equality with no CPython 3.12 or other cache addition.",
+      "evidence_sha256": "35d73b1e88d5703d6d8779a6d0ed5230a9b760845ed6d3fa53a11f3bdaba324c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRESERVED_EVIDENCE_SCIENCE_OR_ACTIVATION_CEILING_WIDENING",
+      "description": "Deny present publication, recovery, preserved corpus access, fence/journal mutation, science, seeds, result, capability and credit; limit future activation to the two exact identities and isolated dispatch route pending Decision.",
+      "evidence_sha256": "35d73b1e88d5703d6d8779a6d0ed5230a9b760845ed6d3fa53a11f3bdaba324c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_PROTECTED_ACTIVATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T185126Z-codex-retention-builder-v1-4-941eca3c"
+  },
+  "object_sha256": "ccfe1d8fdd47bfd90eae04e018556837f20ff1ae574ddd41e786b856a94825e3",
+  "object_type": "review",
+  "prepublication_commit": "a5f5422ee3b560b2f005de0afee7974f39d9155a",
+  "prepublication_tree": "4bc472d861270598586545675ed1303bb89f0332",
+  "punches": [],
+  "report": {
+    "bytes": 7768,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-563867e5eda4d9649ad7fa6c14de7709/NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_PROTECTED_ACTIVATION_PASS_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "35d73b1e88d5703d6d8779a6d0ed5230a9b760845ed6d3fa53a11f3bdaba324c"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "35d73b1e88d5703d6d8779a6d0ed5230a9b760845ed6d3fa53a11f3bdaba324c",
+    "role": "software_reviewer",
+    "session_id": "20260826T185552Z-fresh-lm-core-software-referee-9534b544"
+  },
+  "schema_version": 2,
+  "target_sha256": "cbfea888fa690c1c7a7cb12b74c6f7cca7ccb40c53c29f85b96c9dc4ef099fc4",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-563867e5eda4d9649ad7fa6c14de7709",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081"
+}
