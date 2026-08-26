@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,os,pathlib,subprocess;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert (len(raw),hashlib.sha256(raw).hexdigest(),subprocess.check_output(['git','hash-object',str(p)],text=True).strip())==(9046,'1d2e32593511228fb5de61086a94cf00c6a1a07f2a9947a4f4ebbdc55687a7e7','c0075a249f67bad392a363d1dd78117b1c5a4670');d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;assert 'role_write_scope' not in d;add=['Foundation/Rung0_Substrate/NestedAddressCount.lean','Foundation/Rung0_Substrate/BindingSettledState.lean','Foundation/Rung0_Substrate/EndpointArrowBlind.lean','Foundation/Rung0_Substrate/EPAlternation.lean'];before=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};assert len(before)==len(set(before))==84 and len(add)==len(set(add))==4 and all(x not in before for x in add);d['write_scope']=before+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (len(out),hashlib.sha256(out).hexdigest(),subprocess.check_output(['git','hash-object','--stdin'],input=out).decode().strip())==(9274,'f91deb89a1845a55564a4b0ddfe4126d333c697d162707c7087264c985ad9230','5c3974a6f1adb18f13566c3bf2e1cb7e3fc0e558');t=p.with_name(p.name+'.stranded-four-scope.tmp');assert not t.exists() and not t.is_symlink();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert p.read_bytes()==out and {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+add and len(z['write_scope'])==len(set(z['write_scope']))==88 and all(z['write_scope'].count(x)==1 for x in add) and 'role_write_scope' not in z;print('STRANDED_FOUR_PACKET_SCOPE_OK: exactly four ordered paths; packet scope only; no source, formal, scientific, capability, or rung credit; sha256='+hashlib.sha256(out).hexdigest())"
+  ],
+  "authority_commit": "f63809f293d780bdfab2b00b461d621d7cc6e05c",
+  "authority_tree": "669afb2e4a66023ba744ea145b10d3cbcc26fa22",
+  "command_id": "AMEND_NURSERY_STRANDED_FOUR_MODULE_SOURCE_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "8830e4b6929e9313302202f216d36da1a0f720edad416294921ce655e048d99d",
+    "role": "producer",
+    "session_id": "20260826T054750Z-codex-retention-builder-v1-4-8306ca44"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 209,
+    "sha256": "d320afa0c75ab62855bf29744c8d4cb7da407aac087fefa8584c3c94c8df5050"
+  },
+  "work_id": "lmw2-ab675493b40239c4b629141b4ae467c4",
+  "work_spec_sha256": "014050c98778f3c266233a0f31732f9333e7e95945616d5af7b406a2b2d5dac4"
+}
