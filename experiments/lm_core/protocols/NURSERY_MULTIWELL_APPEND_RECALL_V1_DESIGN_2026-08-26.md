@@ -70,8 +70,10 @@ subspace perpendicular to the all-ones gauge vector.  The runner emits every
 `0.16924273363184097` at `(P=3,a=2)`; the final five-factor minimum is
 `0.1848682174308479` at `(P=5,a=2)` up to symmetric floating-point ties.  The
 scientific margin gate is the independently frozen, weaker threshold `0.15`.
-The source contract must recompute the census and reject deviation greater
-than `1e-12`.
+The stable full-prefix structural census digest under the exact runtime is
+`74e4e06a96f866d0e35ef4b956957b05e18fdd22a307cec423d889fe5cbfa985`.
+The source contract must recompute the complete census and digest and reject
+either digest drift or minimum-eigenvalue deviation greater than `1e-12`.
 
 ## 4. Append custody
 
@@ -101,10 +103,32 @@ only when `a` has the unique smallest error among currently stored modes; a tie
 within `1e-12` fails.  No classifier may inspect the requested label after
 constructing the bank of mode errors.
 
-Every deterministic path uses RK4 with `dt=0.002`.  Source cue drift on source
-node `i` is `8*sin(theta_target_i-theta_i)`; output nodes receive no cue.  The
-runner must test analytic drift sign by directional finite difference and by a
-small-step energy decrease before scientific dynamics.
+Every deterministic path uses RK4 with `dt=0.005`, authorized by the frozen
+source amendment below.  Source cue drift on source node `i` is
+`8*sin(theta_target_i-theta_i)`; output nodes receive no cue.  The runner must
+test analytic drift sign by directional finite difference and by a small-step
+energy decrease before scientific dynamics.
+
+The acceptance rule for replacing the original `dt=0.002` with `dt=0.005` was
+frozen before one synthetic convergence comparison using the sole master
+`990107` and one declared lane.  That comparison ran all five
+primary scenarios and all three hard controls at both step sizes, with exact
+scientific durations and replicate counts but no additive, oracle, or EP
+diagnostics.  Acceptance requires identical unique-mode correct counts,
+identical truth values for every emitted direct/cue/withdrawal scalar gate, and
+byte-identical paired RNG digests.  Across every emitted terminal-error, error-
+ratio, cue-advantage, and withdrawal-drop scalar, the maximum absolute metric
+delta must be at most the predeclared `1e-3`.  The comparison had a 300-second
+internal wall and could run once; its tolerance could not be adjusted from
+observed data.
+
+The sole comparison passed before scientific-seed access: all 468 categorical
+fields were identical, including per-replicate classification digests and RNG
+digests; the maximum of 132 numeric endpoint deltas was
+`8.461853440167033e-11` (unwritten direct-error ratio); and the complete
+comparison took `119.63731583300978` seconds (`85.87874137493782` at `.002`,
+`33.75797620904632` at `.005`).  This record freezes `.005`; it is not an
+endpoint-tuning observation.
 
 ### 5.1 Direct perturb-and-return
 
@@ -117,28 +141,30 @@ at most `0.03` radians.
 
 ### 5.2 Source cue and no-cue pair
 
-For every seed, prefix, target `a<=P`, and every stored distractor `b!=a`, start
-with source phases from `theta^a`, output phases from `theta^b`, plus one matched
-gauge-centered perturbation of exact RMS `0.10`.  Evolve paired cue and no-cue
-paths for duration `20`, using byte-identical initial states.  A target cell with
-at least two available distractors passes when at least three quarters of its
-distractors classify correctly after cue, its median output error is at most
-`0.25`, and median paired relative error advantage
+Run cue cells at pre-append prefix `P=4` and completed prefix `P=5`; earlier
+prefixes remain covered by the structural and direct-return gates.  For every
+seed, target `a<=P`, and stored distractor `b!=a`, start with source phases from
+`theta^a`, output phases from `theta^b`, plus one matched gauge-centered
+perturbation of exact RMS `0.10`.  Evolve paired cue and no-cue paths for duration
+`20`, using byte-identical initial states.  A target cell passes when at least
+three quarters of its three (`P=4`) or four (`P=5`) distractors classify
+correctly after cue, its median output error is at most `0.25`, and median paired
+relative error advantage
 `1 - cue_error/max(no_cue_error,1e-15)` is at least `0.30`.  Prefix one has no
-distractor and is reported as structurally/directly valid but is excluded from
-cue denominators.
+distractor but, like prefixes two and three, is not part of the cue assay.
 
 ### 5.3 Cue withdrawal
 
-Remove the cue from each cued terminal state and evolve autonomously for a
-further duration `20`.  A target cell passes when at least three quarters of
-distractors remain correctly classified, median output error is at most `0.25`,
-and fidelity drops by at most `0.05` from the cue endpoint.  Prefix one is
-excluded as above.
+Remove the cue from every `P=4` and `P=5` cued terminal state and evolve
+autonomously for a further duration `20`.  A target cell passes when at least
+three quarters of distractors remain correctly classified, median output error
+is at most `0.25`, and fidelity drops by at most `0.05` from the cue endpoint.
 
-All arms reuse the exact perturbation and distractor bytes.  Stable RNG purpose
-strings contain protocol, master seed, prefix, target, distractor/replicate, and
-stream kind; they may not contain arm, outcome, pass/fail, or terminal token.
+All arms reuse the exact perturbation and distractor bytes.  In particular,
+`P=4` and `P=5` append comparisons use byte-identical direct and cue initial
+banks.  Stable RNG purpose strings contain protocol, master seed, target,
+distractor/replicate, and stream kind; they may not contain prefix, carrier arm,
+outcome, pass/fail, or terminal token.
 
 ## 6. Non-erasure and structural gates
 

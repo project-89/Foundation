@@ -23,12 +23,25 @@
     "edge_stiffness": 0.2,
     "product_factor": "1-cos(edge_gap-desired_gap)",
     "minimum_transverse_prefix_census": 0.16924273363184097,
+    "structural_census_sha256": "74e4e06a96f866d0e35ef4b956957b05e18fdd22a307cec423d889fe5cbfa985",
     "minimum_transverse_gate": 0.15
   },
   "execution": {
     "master_seeds": [2026082701, 2026082702, 2026082703, 2026082704],
     "synthetic_test_seed": 990107,
-    "rk4_dt": 0.002,
+    "rk4_dt": 0.005,
+    "rk4_dt_source_amendment": {
+      "baseline_dt": 0.002,
+      "candidate_dt": 0.005,
+      "synthetic_master_seed": 990107,
+      "scenario_count": 8,
+      "categorical_fields_identical": 468,
+      "numeric_fields_compared": 132,
+      "endpoint_delta_tolerance": 0.001,
+      "maximum_endpoint_delta": 8.461853440167033e-11,
+      "comparison_duration_seconds": 119.63731583300978,
+      "scientific_seeds_accessed": false
+    },
     "direct_replicates": 16,
     "direct_perturbation_rms": 0.2,
     "direct_duration": 12.0,
@@ -68,6 +81,15 @@
     "supported_oracle_is_diagnostic": true,
     "nested_ep_is_diagnostic": true
   },
+  "terminal_predicates": [
+    "append_retention",
+    "cue_withdrawal",
+    "direct_return",
+    "nonerasure",
+    "source_capture",
+    "specificity",
+    "transverse_margin"
+  ],
   "terminal_tokens_in_order": [
     "INVALID_ASSAY",
     "MULTIWELL_NONERASURE_FAILURE",
