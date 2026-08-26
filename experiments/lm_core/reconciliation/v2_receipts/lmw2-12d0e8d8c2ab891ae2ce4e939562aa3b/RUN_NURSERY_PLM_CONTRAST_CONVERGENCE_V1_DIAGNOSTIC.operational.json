@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,pathlib,stat,subprocess;C='c802b24cc5950f19f64cbbd37f133d7dc67e3ac3';F='289380d44ec7a0afedb08593f19287cfa9847e64';P=['experiments/lm_core/hypotheses/LMHYP-0033.json','experiments/lm_core/nursery_plm_contrast_convergence_v1/README.md','experiments/lm_core/nursery_plm_contrast_convergence_v1/__init__.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/model.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/run.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/source_contract_check.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/tests/__init__.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/tests/test_contrast_convergence.py','experiments/lm_core/protocols/NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DESIGN_2026-08-25.md'];O=pathlib.Path('experiments/lm_core/nursery_plm_contrast_convergence_v1/diagnostic_summary.json');assert subprocess.check_output(['git','rev-parse',C],text=True).strip()==C;assert subprocess.run(['git','merge-base','--is-ancestor',F,C]).returncode==0;donor=set(subprocess.check_output(['git','ls-tree','-r','--name-only',C,'--',*P],text=True).splitlines());assert donor==set(P),sorted(donor^set(P));assert subprocess.run(['git','cat-file','-e',f'{C}:{O.as_posix()}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0;assert not O.exists();subprocess.run(['git','restore','--source',C,'--worktree','--',*P],check=True);D=pathlib.Path(P[-1]);assert hashlib.sha256(D.read_bytes()).hexdigest()=='9098ca5b32f171117302e0f433e9c368eeb7b2d18fab052be8ef2d19ca090b59';subprocess.run(['./researchctl','hypotheses','--check','--json'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_plm_contrast_convergence_v1/tests/test_contrast_convergence.py'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_plm_contrast_convergence_v1/run.py','--out',str(O),'--timeout-seconds','180'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_plm_contrast_convergence_v1/source_contract_check.py','--result',str(O)],check=True);m=O.stat(follow_symlinks=False);assert stat.S_ISREG(m.st_mode) and stat.S_IMODE(m.st_mode)==0o444 and m.st_nlink==1 and 0<m.st_size<=524288;changed=set(subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True).splitlines());expected={'?? '+row for row in donor|{O.as_posix()}};assert changed==expected,sorted(changed^expected);print('NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC_PASS')"
+  ],
+  "authority_commit": "a28680ed71a035e4d4aa380d84f5b7a8b078c9b3",
+  "authority_tree": "a6326fce657ef2ea893c8ab15b844b6485f80b4f",
+  "command_id": "RUN_NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "4606a820cf0823a8a5bb022942c820717cd0a6e5d2144c23c34eef3c85e65bb5",
+    "role": "producer",
+    "session_id": "20260826T011256Z-codex-retention-builder-v1-4-df07d0ce"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 2129,
+    "sha256": "1ba4daf36d4fb83a17da3194a7aefe5d00e376e2c06d9211eb46014a89481c2a"
+  },
+  "stdout": {
+    "bytes": 285,
+    "sha256": "cd9ed0e8fd594a6946f92a90b2364baa8b53e3eda5df2cd95abaaa8804b04011"
+  },
+  "work_id": "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b",
+  "work_spec_sha256": "7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217"
+}
