@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "READINESS_FAILURE_LAUNDERED_AS_SCIENCE",
+      "description": "Require the exact exit-2 builder refusal, empty stdout, candidate_readiness mode, credit false, and absent scientific RunReceipt.",
+      "evidence_sha256": "da722f448fe5a958611d8759dc016b94671e8d184fd1d044a91822f8045f7d97",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREMATURE_SCIENTIFIC_ACCESS",
+      "description": "Require executor custody to precede scientific seed conversion, RNG, dynamics, output access or creation, and lease access or issuance.",
+      "evidence_sha256": "da722f448fe5a958611d8759dc016b94671e8d184fd1d044a91822f8045f7d97",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ENV_OR_CUSTODY_SUBSTITUTION",
+      "description": "Require exact argv, cwd, environment identity, Candidate lineage, producer custody, and later packet-assigned separate execution.",
+      "evidence_sha256": "da722f448fe5a958611d8759dc016b94671e8d184fd1d044a91822f8045f7d97",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "WRITE_OR_RESOURCE_ENVELOPE_BROADENING",
+      "description": "Require exactly three write roots, four corpus files, 5,000,000 aggregate bytes, and a 480-second inner wall below the 600-second outer ceiling.",
+      "evidence_sha256": "da722f448fe5a958611d8759dc016b94671e8d184fd1d044a91822f8045f7d97",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEPENDENCY_OR_ADAPTER_SUBSTITUTION",
+      "description": "Require all four exact completed ancestral Decisions and the direct cue-association publisher adapter with authority-authenticated isolated validation.",
+      "evidence_sha256": "da722f448fe5a958611d8759dc016b94671e8d184fd1d044a91822f8045f7d97",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_MUTATION_REPLAY_OR_FALSE_CREDIT",
+      "description": "Require matching focused/runtime seals, sole-parent Candidate publication, clean custody closure, no retry override, and no scientific credit.",
+      "evidence_sha256": "da722f448fe5a958611d8759dc016b94671e8d184fd1d044a91822f8045f7d97",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T215256Z-codex-retention-builder-v1-4-8a25448c"
+  },
+  "object_sha256": "34d1199146161f0bb851e68c946e3c85c18308946abb84a46339b87041e549a4",
+  "object_type": "review",
+  "prepublication_commit": "7c558ea5d32289fd4aa4a82a2fdb979ef648ecda",
+  "prepublication_tree": "349042b97e25517104c256ac75bfaf11fe5e9a13",
+  "punches": [],
+  "report": {
+    "bytes": 7496,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6873a115814c6658c318b59dcc341031/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC_CONTRACT_REVIEW_2026-08-26.md",
+    "sha256": "da722f448fe5a958611d8759dc016b94671e8d184fd1d044a91822f8045f7d97"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-nursery-cue-association-contract-referee",
+    "context_sha256": "da722f448fe5a958611d8759dc016b94671e8d184fd1d044a91822f8045f7d97",
+    "role": "contract_reviewer",
+    "session_id": "20260826T220144Z-fresh-nursery-cue-association-contract-referee-da722f44"
+  },
+  "schema_version": 2,
+  "target_sha256": "324b32a3a59860eb9e52abb6620ec56ee8f4e8a89948d76d4c0563249b997a67",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6873a115814c6658c318b59dcc341031",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8c04b2b14a502f83655eab58966d942bf37aac208792d34498c91ef7cdc1f69f"
+}
