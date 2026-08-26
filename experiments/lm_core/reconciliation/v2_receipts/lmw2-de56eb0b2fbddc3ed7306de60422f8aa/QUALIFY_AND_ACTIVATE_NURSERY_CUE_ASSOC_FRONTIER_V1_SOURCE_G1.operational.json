@@ -1,0 +1,51 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,re,signal,subprocess,sys,time\nP=pathlib.Path;R=P.cwd().resolve();START=time.monotonic();LIMIT=240.0\nBASE='463d8d0f8c4b6c6637f0d13d355825426dd78000';BT='cd21f49923cdbbc36fe3007c3e459c48ff097c27';DONOR='20634f98ac325dda40def7729fd0d4cd65c6eaff';DT='d5de9dd1a2e9cba112c33bb6bb8516844cee5327';PACK='fee62dc4da794240e47fe227eb7e87f692a62437bbd722ec3b8a1e32fdb4eee2'\nV2W='lmw2-0f845171e9ed11b4153ac7a9d373ae79';V2S='6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c';V2D='ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec'\nPUBW='lmw2-d9bce706b000f2281ea274239b13cb28';PUBS='f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24';PUBD='33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc'\nACTW='lmw2-563867e5eda4d9649ad7fa6c14de7709';ACTS='6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081';ACTD='5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96';ACTI='cc5ffdf457e3890c4facc106dbb0fc0cdd1c76de';ACTT='21f00a5739f41a9ecaaffcf74c435f1298a7ad65'\nPATHS=('experiments/lm_core/command_center/research_registration.py','experiments/lm_core/command_center/scientific_result_publisher.py','experiments/lm_core/hypotheses/LMHYP-0035.json','experiments/lm_core/nursery_cue_association_frontier_v1/NURSERY_ATTRACTOR_VS_CUE_ASSOCIATION_PLASTICITY_2026-08-26.md','experiments/lm_core/nursery_cue_association_frontier_v1/README.md','experiments/lm_core/nursery_cue_association_frontier_v1/__init__.py','experiments/lm_core/nursery_cue_association_frontier_v1/model.py','experiments/lm_core/nursery_cue_association_frontier_v1/requirements-science.lock','experiments/lm_core/nursery_cue_association_frontier_v1/runner.py','experiments/lm_core/nursery_cue_association_frontier_v1/scientific_preregistration.json','experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py','experiments/lm_core/nursery_cue_association_frontier_v1/tests/__init__.py','experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py','experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py','experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_DESIGN_2026-08-26.md','experiments/lm_core/tests/test_cue_association_frontier_route.py')\ndef expired(*_):raise TimeoutError('240-second cue-association source wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(240)\n",
+    "def run(argv,check=True,text=False,env=None):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';q=subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env=env)\n if check and q.returncode:raise RuntimeError((argv,q.returncode,q.stdout,q.stderr))\n return q\ndef gout(*args):return run(['git',*args]).stdout\ndef gt(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(v):return (json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef obj(v):\n p=dict(v);p.pop('object_sha256',None);return H(stable(p))\ndef ident(rev,path):\n if run(['git','cat-file','-e',f'{rev}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{rev}:{path}');f=gt('ls-tree',rev,'--',path).split();assert len(f)>=4 and f[1]=='blob';return {'bytes':len(raw),'git_blob':f[2],'mode':f[0],'sha256':H(raw)}\ndef load(work,kind,digest):\n p=R/'program/living_mind/work_objects'/work/kind/(digest+'.json');v=json.loads(p.read_bytes());assert v['work_id']==work and v['object_sha256']==digest and obj(v)==digest;return v\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert gt('rev-parse',BASE)==BASE and gt('rev-parse',BASE+'^{tree}')==BT\nassert gt('rev-parse',DONOR)==DONOR and gt('rev-parse',DONOR+'^{tree}')==DT and int(gt('rev-list','--count',BASE+'..'+DONOR))==5\nassert run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nrows=[]\nfor line in gt('diff','--name-status','--no-renames',BASE,DONOR).splitlines():\n s,p=line.split('\\t',1);rows.append({'path':p,'postimage':ident(DONOR,p),'preimage':ident(BASE,p),'status':s})\nassert tuple(r['path'] for r in rows)==PATHS and H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\nassert gout('diff','--name-only','--no-renames',BASE,'HEAD','--',*PATHS)==b''\nassert all(ident('HEAD',r['path'])==r['preimage'] for r in rows)\nv2=load(V2W,'decision',V2D);pub=load(PUBW,'decision',PUBD);act=load(ACTW,'decision',ACTD)\nassert v2['work_spec_sha256']==V2S and v2['disposition']=='complete' and pub['work_spec_sha256']==PUBS and pub['disposition']=='complete'\nassert act['work_spec_sha256']==ACTS and act['disposition']=='complete' and act['integration_commit']==ACTI and act['integration_tree']==ACTT\nassert run(['git','merge-base','--is-ancestor',ACTI,'HEAD'],check=False).returncode==0\n",
+    "run(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nexpected=[('A' if r['preimage'] is None else 'M',r['path']) for r in rows]\ndef staged():return [tuple(x.split('\\t',1)) for x in gt('diff','--cached','--name-status','--no-renames').splitlines()]\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nCACHE_ROOTS=[R/P('experiments/lm_core/nursery_cue_association_frontier_v1'),R/P('experiments/lm_core/command_center'),R/P('experiments/lm_core/tests')];CACHE_DIR='experiments/lm_core/command_center/__pycache__'\ndef cache_census():\n out=[]\n for base in CACHE_ROOTS:\n  assert base.is_dir() and not base.is_symlink()\n  for path in sorted(base.rglob('*')):\n   if path.name!='__pycache__' and path.suffix!='.pyc':continue\n   info=path.lstat();rel=path.relative_to(R).as_posix();assert not path.is_symlink()\n   if path.name=='__pycache__':assert path.is_dir();out.append({'path':rel,'type':'directory','mode':info.st_mode&0o777})\n   else:\n    assert path.is_file() and info.st_nlink==1;raw=path.read_bytes();out.append({'path':rel,'type':'file','mode':info.st_mode&0o777,'bytes':len(raw),'sha256':H(raw)})\n return out\nCACHE_BEFORE=cache_census()\nfor item in CACHE_BEFORE:\n if item['type']=='directory':assert item['path']==CACHE_DIR\n else:assert item['type']=='file' and P(item['path']).parent.as_posix()==CACHE_DIR and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*\\.cpython-314\\.pyc',P(item['path']).name)\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\nsource=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py'],text=True,env=env);contract=json.loads(source.stdout);assert source.stderr=='' and contract['status']=='NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE_PASS' and contract['synthetic_tests']==11 and contract['static']['scientific_seed_instantiation'] is False\nroute=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/tests/test_cue_association_frontier_route.py','-q'],text=True,env=env);assert re.search(r'Ran 6 tests',route.stderr) and route.stderr.rstrip().endswith('OK')\ncode='import sys,unittest;sys.path.insert(0,\".\");s=unittest.defaultTestLoader.loadTestsFromName(\"experiments.lm_core.tests.test_scientific_result_publisher\");r=unittest.TextTestRunner(verbosity=1).run(s);raise SystemExit(0 if r.wasSuccessful() else 1)'\npubtests=run(['experiments/lm_core/run_exact_python.sh','-c',code],text=True,env=env);assert re.search(r'Ran 34 tests',pubtests.stderr) and pubtests.stderr.rstrip().endswith('OK')\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b'' and gout('diff','--cached','--check')==b''\nCACHE_AFTER=cache_census();assert CACHE_AFTER==CACHE_BEFORE\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','donor_commit':DONOR,'donor_tree':DT,'inventory_sha256':PACK,'candidate_paths':16,'source_contract_tests':11,'route_tests':6,'publisher_tests':34,'total_test_invocations':51,'synthetic_seed_only':990307,'publisher_activation_decision_sha256':ACTD,'scientific_seed_instantiation':False,'scientific_execution':False,'registration':False,'publication':False,'source_qualification':True,'protected_activation':True,'activation':True,'activation_scope':'exact-sixteen-candidate-postimages','activation_effective_on_complete_decision':True,'credit':False,'elapsed_seconds':round(elapsed,6)},sort_keys=True))"
+  ],
+  "authority_commit": "fe72c719fbaa5392aaf155f36163d4347d836881",
+  "authority_tree": "29940572a6d55d42ac9cb2916c4f7296ac1227d8",
+  "command_id": "QUALIFY_AND_ACTIVATE_NURSERY_CUE_ASSOC_FRONTIER_V1_SOURCE_G1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "12824623f647fc14bfabb3e4ad6707a1583eae4825bb1fa0f25088f3bdc7973f",
+    "role": "producer",
+    "session_id": "20260826T203411Z-codex-retention-builder-v1-4-ed69434e"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 129,
+    "sha256": "1a862969c1f35783d1e127bca48f1a14e301bd7ba182e9898dcccfdb50248c18"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+  "work_spec_sha256": "460e5f9166eb2070fde6a1758261f9697c3e60a2e60fc9b8be8bda747b123df2"
+}
