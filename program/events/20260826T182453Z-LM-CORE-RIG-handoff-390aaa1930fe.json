@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T18:24:53.752342Z",
+  "branch": "codex/review-v2-publisher-repair-g3-pass-20260826",
+  "commit": "c4ebc38032feefe21e9e10c2c4a9bedbf07afc41",
+  "content_sha256": "390aaa1930fe8dfb87b2664f3cf23df770b4f8585967ab8c0681cd62c6b83d2f",
+  "id": "20260826T182453Z-LM-CORE-RIG-handoff-390aaa1930fe",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A fresh distinct decision maker may statically adjudicate only the narrow credit-false source-qualification claim; source activation and operational use remain separate protected work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T182009Z-fresh-lm-core-software-referee-4c48a9f5",
+    "status": "complete",
+    "summary": "Published generation-3 PASS software Review 2f0a0b62f4eb33b606e33daffc8929306ead1c9dba180c5da26c292a1bbf38b2. Static audit binds receipt-only Candidate 71d976c9/commit 0b9bfb1a/publication 15356360, sealed receipt bc30625f/full file SHA 6b14f0a9, exact donor source blobs already on clean main, exit-zero 34+29+17=80 PASS under isolated CPython3.12.11/NumPy2.2.6, canonical receipt_submitted missing_review:result semantics, reconstructed four-entry cache census 3a2b7d1a unchanged, and exact G0/G1/G2 FATAL Review/corrected Decision lineage. Terminal record denies science, seeds, preserved corpus, recovery, result publication, fence/journal mutation, activation, transplant, and credit. No tests, checker, Decision, or main mutation.",
+    "validation": [
+      "Static sealed-object, Git/source/cache identity, receipt/stream SHA-256, exact command/test-semantics, and correction-lineage audit only; no test or checker executed."
+    ]
+  },
+  "schema_version": 1
+}
