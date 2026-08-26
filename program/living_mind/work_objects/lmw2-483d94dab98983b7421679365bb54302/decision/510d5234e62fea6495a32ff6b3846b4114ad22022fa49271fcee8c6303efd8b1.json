@@ -1,0 +1,107 @@
+{
+  "causal_inputs": [
+    "054b55e1dcda6cc93c3a5a90354bed8352aeae189eaf2c8262ea3ce7cff0004c",
+    "2558041bbb65f961f002257f885242114ac555396f482337a5fbde58865f4074",
+    "6eedeedd52f8e0e7add142a6603c53ff75d706c0a9e0c76d39456c5cf3e51ba3"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "registration-packet-preflight-exact-source-activation-only-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/RESEARCH_RUNTIME.md",
+          "experiments/lm_core/command_center/hermes_adapter.py",
+          "experiments/lm_core/command_center/research_runtime.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-483d94dab98983b7421679365bb54302",
+          "experiments/lm_core/research_manifests/lmw2-483d94dab98983b7421679365bb54302.json",
+          "experiments/lm_core/tests/test_research_runtime.py",
+          "experiments/lm_core/tests/test_work_objects.py",
+          "foundationctl",
+          "program/living_mind/work_objects/lmw2-339594872725deb8fe1cc416ee8b471e",
+          "program/packets/LM-CORE-RIG.json",
+          "tests/test_foundationctl.py"
+        ],
+        "write_paths": [
+          "experiments/lm_core/RESEARCH_RUNTIME.md",
+          "experiments/lm_core/command_center/hermes_adapter.py",
+          "experiments/lm_core/command_center/research_runtime.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-483d94dab98983b7421679365bb54302",
+          "experiments/lm_core/tests/test_research_runtime.py",
+          "experiments/lm_core/tests/test_work_objects.py",
+          "foundationctl",
+          "tests/test_foundationctl.py"
+        ]
+      },
+      "statement": "Engineering, credit-false activation only. Consume COMPLETE source-qualification Decision a101f7b31ff4a25f4ea3906e1008fb0c39d83bc049e3ff39e88977cb42a98f60 for Work lmw2-339594872725deb8fe1cc416ee8b471e / WorkSpec 317a171276b912cee8da9b3f96195cd2fe4cb12689c51a467c5f47e4ad0da859 / Candidate e5c132b8b58597fb5a564a23b014625f6d0bd31c1241afa3e32aa67a2de7101d / PASS Review 142a155b5e80a937af8ebea3d616e13908a390c0c9262d06881879b2d858405a. Import exactly the seven reviewed postimages from donor 6bc25604b0c4ac16494f489306b43a088c6dcb17 / tree b751fddeb6238991bfc973763341c3adcebf0079, sole parent 29f5995d4d3df44180ec8d7df71efa72aa4e8abc / tree 85bc276f645543fdf72e318e07dadc819c168652, only when all seven canonical files still equal their exact parent preimages and the source inventory SHA-256 is 8066b2938b0a5b1556c9f7f68c3df3310f4e832cc68b8f1efd6663cb9b5be7ee. The postimages are RESEARCH_RUNTIME.md 5815362193b65c42a2f9f01009c62177c6f011d66e2d0aade5ef2c7d63d9f18d / 10,378 bytes; hermes_adapter.py 1dab487dd7851ecadc19eca92a1d122fde3e725503d3e249531d9b587ec8ea00 / 32,741; research_runtime.py 5b34df495e2ee6dbe10f761ef6b05806623d96b152f5527cf7175787af2d39c4 / 41,981; test_research_runtime.py 9ce6fc652d743058e7bf2b2e27312bb97694237c66855c8159c34ad7f0ff0fd0 / 36,967; test_work_objects.py 9cb6f18797fd186cacdc46467b30d7bf1572df6a33cc40129893dc06714a8756 / 62,707; foundationctl 25f1b18d98ba34b4e57dfd059cc736adc8ac80172f9efdcd34d962dc2173649d / 844,735; and tests/test_foundationctl.py 393b8722ae079a652925bb4eedefe2832de5d93e58710c9b74ebac546b2724df / 445,989. After import, run only the bounded previously green surface: six focused admission/runtime tests, all 29 work-object tests, all 15 Hermes-adapter tests, and all 12 research-executor tests, for 62 invocations / 61 unique tests under a 285-second internal wall and a 360-second operator wall. Preserve, without rerunning, the prior research-runtime scar of 29/31 with two pre-existing duplicate-WorkSpec errors and the broad tests/test_foundationctl.py scar of timeout 600 / exit 124 / no terminal summary. Change no bytes beyond the exact seven reviewed postimages. This activation does not add readiness-role parity, modify the donor, alter packet/policy authority, rerun science, access scientific seeds, create a scientific result, or grant theorem, formal, scientific, empirical, capability, safety, Nursery, Living Mind, or architecture-rung credit. A fresh software Review and distinct Decision remain mandatory before canonical settlement."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "51568c4cc258c6c9d4f7af6a885adfa31e90a94002bc93af81a3e8858f6ef876",
+    "role": "decision_maker",
+    "session_id": "20260826T074639Z-fresh-lm-core-evidence-adjudicator-b51be1a0"
+  },
+  "display_id": "LMEXP_REGISTRATION_PACKET_PREFLIGHT_ACTIVATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T072354Z-codex-retention-sensitivity-v12-author-5661f6b8",
+      "20260826T072904Z-codex-retention-builder-v1-4-26859938",
+      "20260826T073458Z-fresh-lm-core-software-referee-b92018d5"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "2ff990321e76d86ebec0dac96899de43f0258988",
+  "integration_tree": "e3bf7912e8d1f54757a0041d67f25fabd47f910f",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/RESEARCH_RUNTIME.md",
+      "experiments/lm_core/command_center/hermes_adapter.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-483d94dab98983b7421679365bb54302",
+      "experiments/lm_core/research_manifests/lmw2-483d94dab98983b7421679365bb54302.json",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "foundationctl",
+      "program/living_mind/work_objects/lmw2-339594872725deb8fe1cc416ee8b471e",
+      "program/packets/LM-CORE-RIG.json",
+      "tests/test_foundationctl.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/RESEARCH_RUNTIME.md",
+      "experiments/lm_core/command_center/hermes_adapter.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-483d94dab98983b7421679365bb54302",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "foundationctl",
+      "tests/test_foundationctl.py"
+    ]
+  },
+  "object_sha256": "510d5234e62fea6495a32ff6b3846b4114ad22022fa49271fcee8c6303efd8b1",
+  "object_type": "decision",
+  "prepublication_commit": "cc15454c2cbb88cb3ccf8cf0fe9590c93ee79969",
+  "prepublication_tree": "2238024e840ad2b727df559135e5c483b6a9791a",
+  "report": {
+    "bytes": 5730,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-483d94dab98983b7421679365bb54302/ACTIVATE_REGISTRATION_PACKET_PREFLIGHT_EXACT_SEVEN_V1_DECISION_2026-08-26.md",
+    "sha256": "51568c4cc258c6c9d4f7af6a885adfa31e90a94002bc93af81a3e8858f6ef876"
+  },
+  "review_sha256s": [
+    "2558041bbb65f961f002257f885242114ac555396f482337a5fbde58865f4074"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-483d94dab98983b7421679365bb54302",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "054b55e1dcda6cc93c3a5a90354bed8352aeae189eaf2c8262ea3ce7cff0004c"
+}
