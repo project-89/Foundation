@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-26T08:19:22.523693Z",
+  "branch": "codex/run-0d960f4e-20260826t081815z-3915828c",
+  "commit": "4dceba5cb2ed7b363103d2289de27682c0a23a93",
+  "content_sha256": "d61809d412aee147ec0b2c26650eaf5fdc053640604aae8e222d4fd76705ad49",
+  "id": "20260826T081922Z-LM-CORE-RIG-handoff-d61809d412ae",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260826T081817Z-codex-retention-builder-v1-4-2d620d65",
+    "status": "complete",
+    "summary": "researchctl run 20260826T081815Z-0d960f4e-amend-nursery-lean-ladde-3915828c: passed",
+    "validation": [
+      "command=AMEND_NURSERY_LEAN_LADDER_SOURCE_SCOPE"
+    ]
+  },
+  "schema_version": 1
+}
