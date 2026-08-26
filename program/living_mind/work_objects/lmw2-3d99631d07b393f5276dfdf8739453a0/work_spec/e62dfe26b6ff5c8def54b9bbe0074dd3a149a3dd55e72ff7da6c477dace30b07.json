@@ -1,0 +1,146 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "3d99631d07b393f5276dfdf8739453a066d642854fc13f911062ac4ea4125316",
+    "role": "author",
+    "session_id": "20260826T112740Z-codex-retention-sensitivity-v12-author-839d49db"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-multiwell-append-recall-v1-scientific-execution",
+      "max_rung": 0,
+      "statement": "One governed four-seed finite execution tests stationarity, transverse margin, direct return, source-cued autonomous recall, append retention, and specificity for five supplied harmonic phase modes in one 14-node shared local product potential. The source contains one explicit supplied factor per memory. Execution is one-shot with no retry override, an operator wall no greater than 600 seconds, the runner's frozen 480-second internal alarm, a 4 MiB per-stream ceiling, a 5 GiB free-space floor, and exactly four compact result files totaling at most 5,000,000 bytes. This grants no result before execution, no learned write law, fixed-complexity or unbounded storage, generic NPD, topology invariance, growth, biological memory, Nursery, Living Mind, architecture, safety, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": true,
+    "require_separate_executor": true,
+    "required_review_kinds": [
+      "contract",
+      "prereg",
+      "software",
+      "result"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-multiwell-append-recall-v1-scientific",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "b7ba9ea5361d2ec5a27e9a75fe1e3b15f7ada7435ade03bb0fe898c65c5ab08c",
+      "work_id": "lmw2-74fb25952df6ca55a049f2b2b5540e0d",
+      "work_spec_sha256": "2bd78f5ff290e571825cdc9ad92848603bcbc2943c73baabdc4921d713bb38ab"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_SCIENTIFIC_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+        "--mode",
+        "governed",
+        "--out-dir",
+        "experiments/lm_core/results/nursery_multiwell_append_recall_v1/governed-v1",
+        "--lease-claim",
+        "experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v1/governed-v1.json"
+      ],
+      "command_id": "RUN_NURSERY_MULTIWELL_APPEND_RECALL_V1_SCIENTIFIC",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "scientific",
+  "generation": 0,
+  "object_sha256": "e62dfe26b6ff5c8def54b9bbe0074dd3a149a3dd55e72ff7da6c477dace30b07",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "4562813946f2a29ddcd72f76494ab5778f05a743",
+  "prepublication_tree": "a8a649f4c5984d32d714b0bc541bd8869a2432e7",
+  "question": {
+    "protocol_evidence_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_GOVERNED",
+    "question_key": "SCIENTIFIC:NURSERY:MULTIWELL_APPEND_RECALL:FINITE_FOUR_SEED:V1",
+    "statement": "Can one small shared local multiwell oscillator carrier retain five supplied PLM fingerprints through direct perturbation, source-only cue withdrawal, and append of the fifth factor, under the frozen four-seed governed assay and its exact specificity controls?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "contract_reviewer",
+      "prereg_reviewer",
+      "software_reviewer",
+      "executor",
+      "result_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "contract_reviewer"
+      },
+      {
+        "left_role": "author",
+        "right_role": "prereg_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "result_reviewer"
+      },
+      {
+        "left_role": "executor",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "result_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/hypotheses/LMHYP-0034.json",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/README.md",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/__init__.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/model.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/requirements-science.lock",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/scientific_preregistration.json",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/source_contract_check.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/__init__.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/test_multiwell_append_recall.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py",
+      "experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V1_DESIGN_2026-08-26.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d99631d07b393f5276dfdf8739453a0",
+      "experiments/lm_core/research_manifests/lmw2-3d99631d07b393f5276dfdf8739453a0.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py",
+      "foundationctl",
+      "program/living_mind/work_objects/lmw2-74fb25952df6ca55a049f2b2b5540e0d/decision/b7ba9ea5361d2ec5a27e9a75fe1e3b15f7ada7435ade03bb0fe898c65c5ab08c.json",
+      "program/living_mind/work_objects/lmw2-74fb25952df6ca55a049f2b2b5540e0d/work_spec/2bd78f5ff290e571825cdc9ad92848603bcbc2943c73baabdc4921d713bb38ab.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v1/governed-v1.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d99631d07b393f5276dfdf8739453a0",
+      "experiments/lm_core/results/nursery_multiwell_append_recall_v1/governed-v1"
+    ]
+  },
+  "work_id": "lmw2-3d99631d07b393f5276dfdf8739453a0"
+}

@@ -1,0 +1,77 @@
+{
+  "claim": {
+    "claim_id": "nursery-multiwell-append-recall-v1-scientific-execution",
+    "max_rung": 0,
+    "statement": "One governed four-seed finite execution tests stationarity, transverse margin, direct return, source-cued autonomous recall, append retention, and specificity for five supplied harmonic phase modes in one 14-node shared local product potential. The source contains one explicit supplied factor per memory. Execution is one-shot with no retry override, an operator wall no greater than 600 seconds, the runner's frozen 480-second internal alarm, a 4 MiB per-stream ceiling, a 5 GiB free-space floor, and exactly four compact result files totaling at most 5,000,000 bytes. This grants no result before execution, no learned write law, fixed-complexity or unbounded storage, generic NPD, topology invariance, growth, biological memory, Nursery, Living Mind, architecture, safety, or capability credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+      "--mode",
+      "governed",
+      "--out-dir",
+      "experiments/lm_core/results/nursery_multiwell_append_recall_v1/governed-v1",
+      "--lease-claim",
+      "experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v1/governed-v1.json"
+    ],
+    "command_id": "RUN_NURSERY_MULTIWELL_APPEND_RECALL_V1_SCIENTIFIC",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "b7ba9ea5361d2ec5a27e9a75fe1e3b15f7ada7435ade03bb0fe898c65c5ab08c",
+      "work_id": "lmw2-74fb25952df6ca55a049f2b2b5540e0d",
+      "work_spec_sha256": "2bd78f5ff290e571825cdc9ad92848603bcbc2943c73baabdc4921d713bb38ab"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_SCIENTIFIC_001",
+  "experiment_type": "scientific",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "96882a1ef5d0f22dc0f31d8dbb9d9819dee6a4bdb850405572d68f16a7964079",
+      "hypothesis_id": "LMHYP-0034",
+      "relation": "test",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_GOVERNED",
+  "question": "Can one small shared local multiwell oscillator carrier retain five supplied PLM fingerprints through direct perturbation, source-only cue withdrawal, and append of the fifth factor, under the frozen four-seed governed assay and its exact specificity controls?",
+  "question_key": "SCIENTIFIC:NURSERY:MULTIWELL_APPEND_RECALL:FINITE_FOUR_SEED:V1",
+  "read_paths": [
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/research_runtime.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/hypotheses/LMHYP-0034.json",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/README.md",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/model.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/requirements-science.lock",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/scientific_preregistration.json",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/source_contract_check.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/test_multiwell_append_recall.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py",
+    "experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V1_DESIGN_2026-08-26.md",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/tests/test_research_runtime.py",
+    "experiments/lm_core/tests/test_scientific_result_publisher.py",
+    "foundationctl",
+    "program/living_mind/work_objects/lmw2-74fb25952df6ca55a049f2b2b5540e0d/decision/b7ba9ea5361d2ec5a27e9a75fe1e3b15f7ada7435ade03bb0fe898c65c5ab08c.json",
+    "program/living_mind/work_objects/lmw2-74fb25952df6ca55a049f2b2b5540e0d/work_spec/2bd78f5ff290e571825cdc9ad92848603bcbc2943c73baabdc4921d713bb38ab.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-multiwell-append-recall-v1-scientific",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/execution_leases/nursery_multiwell_append_recall_v1/governed-v1.json",
+    "experiments/lm_core/results/nursery_multiwell_append_recall_v1/governed-v1"
+  ]
+}
