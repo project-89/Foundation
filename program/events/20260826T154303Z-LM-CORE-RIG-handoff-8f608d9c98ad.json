@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-26T15:43:03.005982Z",
+  "branch": "codex/decision-nursery-multiwell-v2-result-20260826",
+  "commit": "1451f122d98e713994903372eed8fbd2b9fb9dc5",
+  "content_sha256": "8f608d9c98ad9ee91fc9222a5614926581cb927fe8d717b2f63d84dadfbaa76a",
+  "id": "20260826T154303Z-LM-CORE-RIG-handoff-8f608d9c98ad",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "M generated/program_graph.json",
+      " M generated/program_status.md"
+    ],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260826T153738Z-fresh-lm-core-evidence-adjudicator-0320c016",
+    "status": "complete",
+    "summary": "Published COMPLETE Decision ef3c72ff for the exact credit-false multiwell V2 overwrite-control failure and cue-entry/addressability localization; no positive recall, capacity, Nursery, Living Mind, or capability credit.",
+    "validation": [
+      "Static Work/WorkSpec/Candidate/four Reviews/RunReceipt/corpus audit PASS; projection complete and blocker-free; hashes and four-file census match; no checker, tests, dynamics, seeds, fence, or recovery."
+    ]
+  },
+  "schema_version": 1
+}
