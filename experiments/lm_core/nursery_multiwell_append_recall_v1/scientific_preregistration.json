@@ -1,0 +1,93 @@
+{
+  "schema": "nursery-multiwell-append-recall-v1-scientific-preregistration-v1",
+  "experiment_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1",
+  "protocol_evidence_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_GOVERNED",
+  "status": "scientific-preregistered",
+  "hypothesis_id": "LMHYP-0034",
+  "question": "Can one small shared local multiwell oscillator carrier retain five supplied PLM fingerprints through direct perturbation, source-only cue withdrawal, and append of the fifth factor?",
+  "claim": {
+    "claim_id": "nursery-multiwell-append-recall-v1-scientific-execution",
+    "max_rung": 0,
+    "statement": "One governed four-seed finite execution tests stationarity, transverse margin, direct return, source-cued autonomous recall, append retention, and specificity for five supplied harmonic phase modes in one 14-node shared local product potential."
+  },
+  "claim_ceiling": "Finite simulated Rung-0 shared-carrier evidence only. The potential contains one explicit supplied factor per memory. No learned write law, fixed-complexity or unbounded storage, generic NPD, topology invariance, growth, biological memory, Nursery, Living Mind, architecture, safety, or capability credit.",
+  "geometry": {
+    "nodes": 14,
+    "source_nodes": 7,
+    "output_nodes": 7,
+    "edges": 30,
+    "colors": 7,
+    "degree_vector": [5, 4, 5, 4, 4, 4, 4, 3, 5, 4, 5, 4, 4, 5],
+    "stored_harmonics": [1, 2, 3, 4, 5],
+    "unwritten_harmonic": 6,
+    "edge_stiffness": 0.2,
+    "product_factor": "1-cos(edge_gap-desired_gap)",
+    "minimum_transverse_prefix_census": 0.16924273363184097,
+    "minimum_transverse_gate": 0.15
+  },
+  "execution": {
+    "master_seeds": [2026082701, 2026082702, 2026082703, 2026082704],
+    "synthetic_test_seed": 990107,
+    "rk4_dt": 0.002,
+    "direct_replicates": 16,
+    "direct_perturbation_rms": 0.2,
+    "direct_duration": 12.0,
+    "cue_perturbation_rms": 0.1,
+    "cue_strength": 8.0,
+    "cue_duration": 20.0,
+    "withdrawal_duration": 20.0,
+    "ep_nested_chain_counts": [32, 128, 512],
+    "phase_timeout_seconds": 480
+  },
+  "primary_endpoints": {
+    "target_energy_abs_max": 1e-12,
+    "target_gradient_rms_max": 1e-11,
+    "transverse_min_eigenvalue_min": 0.15,
+    "direct_correct_min_of_16": 15,
+    "direct_terminal_to_initial_median_ratio_max": 0.1,
+    "direct_terminal_error_median_max": 0.03,
+    "cue_correct_fraction_min": 0.75,
+    "cue_output_error_median_max": 0.25,
+    "cue_paired_no_cue_relative_advantage_median_min": 0.3,
+    "withdrawal_correct_fraction_min": 0.75,
+    "withdrawal_output_error_median_max": 0.25,
+    "withdrawal_fidelity_drop_max": 0.05,
+    "append_old_direct_fidelity_drop_max": 0.05,
+    "append_old_cue_fidelity_drop_max": 0.1,
+    "append_old_withdrawal_fidelity_drop_max": 0.1
+  },
+  "controls": {
+    "unwritten_address": 6,
+    "unwritten_withdrawal_intended_fidelity_max": 0.25,
+    "unwritten_target_gradient_rms_min_exclusive": 0.1,
+    "edge_scramble_permutation": "pi(q)=(23*q+25)%30",
+    "edge_scramble_must_fail_full_stack": true,
+    "overwrite_memory5_must_pass": true,
+    "overwrite_old_pooled_fidelity_max": 0.25,
+    "additive_pairwise_is_diagnostic": true,
+    "supported_oracle_is_diagnostic": true,
+    "nested_ep_is_diagnostic": true
+  },
+  "terminal_tokens_in_order": [
+    "INVALID_ASSAY",
+    "MULTIWELL_NONERASURE_FAILURE",
+    "STATIONARY_WITHOUT_TRANSVERSE_MARGIN",
+    "SUPPORTED_TRANSVERSE_MODES_NO_DIRECT_RETURN",
+    "SUPPORTED_LOCAL_FIVE_MODE_CARRIER_NO_SOURCE_CAPTURE",
+    "SUPPORTED_SOURCE_CAPTURE_NO_CUE_WITHDRAWAL",
+    "SUPPORTED_CUE_RECALL_NOT_APPEND_RETAINED",
+    "SUPPORTED_FIVE_MODE_APPEND_RECALL_UNSPECIFIC",
+    "SUPPORTED_FIVE_MODE_MULTIWELL_APPEND_RECALL"
+  ],
+  "storage": {
+    "git_bulk_corpus_forbidden": true,
+    "output_files_exact": 4,
+    "output_bytes_max": 5000000,
+    "machine_result": "result.json",
+    "human_journal": "EXPERIMENT_JOURNAL.md",
+    "source_manifest": "output-manifest.json",
+    "completion": "COMPLETE.json",
+    "bulk_states_retained": false
+  },
+  "strongest_falsifier": "Any old mode loses exact stationarity or the 0.15 transverse floor after append; the shared carrier fails direct, cue, withdrawal, or append-retention endpoints; or an unwritten/scrambled carrier passes the same specificity stack."
+}
