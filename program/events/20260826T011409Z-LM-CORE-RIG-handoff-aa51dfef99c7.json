@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-26T01:14:09.850696Z",
+  "branch": "codex/run-9562aa3b-20260826t011254z-545e47fa",
+  "commit": "37b684a0f5c4f3e71f65638eeb2eac3eb9f43dc0",
+  "content_sha256": "aa51dfef99c757b21435f5386a76e33fbb64827559ae5f6d0c71400d3193c71e",
+  "id": "20260826T011409Z-LM-CORE-RIG-handoff-aa51dfef99c7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260826T011256Z-codex-retention-builder-v1-4-df07d0ce",
+    "status": "failed",
+    "summary": "researchctl run 20260826T011254Z-9562aa3b-run-nursery-plm-contrast-545e47fa: failed",
+    "validation": [
+      "command=RUN_NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC"
+    ]
+  },
+  "schema_version": 1
+}
