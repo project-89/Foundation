@@ -363,6 +363,7 @@ class ScientificResultPublisherTests(unittest.TestCase):
             },
             "verdict": "PASS",
         }
+        proposed_validator = mock.Mock(return_value={"status": "admissible"})
         with (
             mock.patch.dict(
                 publisher.PROTOCOL_ADAPTERS,
@@ -375,11 +376,11 @@ class ScientificResultPublisherTests(unittest.TestCase):
             mock.patch.object(
                 work_objects,
                 "validate_proposed_object",
-                return_value={"status": "admissible"},
+                side_effect=proposed_validator,
             ),
             mock.patch.object(work_objects, "check_work", return_value=checked),
         ):
-            return publisher.publish_result(
+            result = publisher.publish_result(
                 repo_root=self.canonical,
                 coord_home=self.coord,
                 work_id=self.work_id,
@@ -387,6 +388,12 @@ class ScientificResultPublisherTests(unittest.TestCase):
                 publisher_actor="result-publisher",
                 recover=recover,
             )
+        self.proposed_validation_calls = proposed_validator.call_count
+        return result
+
+    def test_run_receipt_uses_single_mutation_boundary_validation(self) -> None:
+        self.publish()
+        self.assertEqual(self.proposed_validation_calls, 1)
 
     def test_ep_v4_successor_alias_is_closed_and_identity_preserving(self) -> None:
         base = publisher.PROTOCOL_ADAPTERS[publisher.EP_V4_PROTOCOL_ID]
