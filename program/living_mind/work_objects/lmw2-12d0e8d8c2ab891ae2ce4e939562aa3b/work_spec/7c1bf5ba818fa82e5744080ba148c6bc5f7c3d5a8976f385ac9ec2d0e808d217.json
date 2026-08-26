@@ -1,0 +1,108 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "12d0e8d8c2ab891ae2ce4e939562aa3be34c42ad2f88372f4333fef5fe397918",
+    "role": "author",
+    "session_id": "20260826T010758Z-codex-retention-sensitivity-v12-author-ee4c4093"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-plm-contrast-convergence-v1-diagnostic",
+      "max_rung": 0,
+      "statement": "One registered, credit-false two-seed, four-association, 32-chain contrast-estimator and one-step local-contraction diagnostic on one simulated 32-oscillator vehicle localizes the first supported failure among role sampling, free settling, signed branch variance or decoherence, EP write direction, support-constrained stationarity, and local contraction. It grants no storage-capacity, NPD, topology-invariance, growth, Nursery, Living Mind, biological-memory, scientific, architectural, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-plm-contrast-convergence-v1-diagnostic",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "96f6babd6776b1142a56e557fa88e892b0c4312d4a6bbf026c000a822f54b4ad",
+      "work_id": "lmw2-77dfedf70dcc9e00448fd4ada90abd6e",
+      "work_spec_sha256": "17a8706f82a386741efb4553398e89d9afcb986b52657d69569ef71813be6cc5"
+    }
+  ],
+  "display_id": "NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import hashlib,pathlib,stat,subprocess;C='c802b24cc5950f19f64cbbd37f133d7dc67e3ac3';F='289380d44ec7a0afedb08593f19287cfa9847e64';P=['experiments/lm_core/hypotheses/LMHYP-0033.json','experiments/lm_core/nursery_plm_contrast_convergence_v1/README.md','experiments/lm_core/nursery_plm_contrast_convergence_v1/__init__.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/model.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/run.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/source_contract_check.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/tests/__init__.py','experiments/lm_core/nursery_plm_contrast_convergence_v1/tests/test_contrast_convergence.py','experiments/lm_core/protocols/NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DESIGN_2026-08-25.md'];O=pathlib.Path('experiments/lm_core/nursery_plm_contrast_convergence_v1/diagnostic_summary.json');assert subprocess.check_output(['git','rev-parse',C],text=True).strip()==C;assert subprocess.run(['git','merge-base','--is-ancestor',F,C]).returncode==0;donor=set(subprocess.check_output(['git','ls-tree','-r','--name-only',C,'--',*P],text=True).splitlines());assert donor==set(P),sorted(donor^set(P));assert subprocess.run(['git','cat-file','-e',f'{C}:{O.as_posix()}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0;assert not O.exists();subprocess.run(['git','restore','--source',C,'--worktree','--',*P],check=True);D=pathlib.Path(P[-1]);assert hashlib.sha256(D.read_bytes()).hexdigest()=='9098ca5b32f171117302e0f433e9c368eeb7b2d18fab052be8ef2d19ca090b59';subprocess.run(['./researchctl','hypotheses','--check','--json'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_plm_contrast_convergence_v1/tests/test_contrast_convergence.py'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_plm_contrast_convergence_v1/run.py','--out',str(O),'--timeout-seconds','180'],check=True);subprocess.run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_plm_contrast_convergence_v1/source_contract_check.py','--result',str(O)],check=True);m=O.stat(follow_symlinks=False);assert stat.S_ISREG(m.st_mode) and stat.S_IMODE(m.st_mode)==0o444 and m.st_nlink==1 and 0<m.st_size<=524288;changed=set(subprocess.check_output(['git','status','--porcelain=v1','--untracked-files=all'],text=True).splitlines());expected={'?? '+row for row in donor|{O.as_posix()}};assert changed==expected,sorted(changed^expected);print('NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC_PASS')"
+      ],
+      "command_id": "RUN_NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DIAGNOSTIC",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "aa7751c157d5e155da427089c8d68fd0b72cb94b",
+  "prepublication_tree": "57a9cef09615848c4422741afbb7cc22fb3f6777",
+  "question": {
+    "protocol_evidence_id": "NURSERY_PLM_CONTRAST_CONVERGENCE_V1_REGISTERED_DIAGNOSTIC",
+    "question_key": "nursery-plm-contrast-convergence-v1-diagnostic",
+    "statement": "On the exact frozen deep-sparse 32-oscillator vehicle, do 32-chain role-stratified paired estimates converge across predeclared split halves and isolated free/signed horizons, and if so does one norm-matched NONSS EP update or an exact support-constrained stationarity oracle localize the first remaining failure in write direction, support stationarity, or local contraction?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0032.json",
+      "experiments/lm_core/nursery_npd_capacity_surface_v1",
+      "experiments/lm_core/nursery_plm_write_readout_bridge_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b",
+      "experiments/lm_core/research_manifests/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b.json",
+      "experiments/lm_core/run_exact_python.sh"
+    ],
+    "write_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0033.json",
+      "experiments/lm_core/nursery_plm_contrast_convergence_v1",
+      "experiments/lm_core/protocols/NURSERY_PLM_CONTRAST_CONVERGENCE_V1_DESIGN_2026-08-25.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+    ]
+  },
+  "work_id": "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+}
