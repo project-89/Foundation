@@ -1,0 +1,74 @@
+{
+  "claim": {
+    "claim_id": "nursery-cue-association-frontier-v1-source-qualification-only",
+    "max_rung": 0,
+    "statement": "Credit-false engineering source qualification only. Conditional on settled V2 negative-result Decision ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec and publisher-repair source Decision 33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc, transplant exact 16-path donor 4a6e19cb6b9e6304bb50dd13fbc96061b5e703d0 / tree 0442edec85db4f0b487d67a3fff3994e54def9db atop clean authority a4a79f621a2140424775dc270f1defeafee82755 / tree aeac93bda6be1bd3796f95619d3355c0bd5d2763 with compact preimage/postimage inventory SHA-256 af0709179a45eeac2bf98e95d8bc6970ec46c5912fdf6bad602fab56b1eb9620. Preserve the original thirteen learned-association source SHA-256 values exactly; only the direct publisher adapter, scientific registration allowlist, and one hostile route-test module are additional. Under authenticated CPython 3.12.11 / NumPy 2.2.6, run the 11-test synthetic-990307 source contract, 6 direct-route hostile tests, and all 34 already-qualified publisher tests within 240 seconds. No scientific seed conversion, governed dynamics, result publication, registration mutation, lease, fence, journal, canonical source, or activation write is authorized. The Candidate may contain only the sixteen exact donor postimages and its operational receipt. This grants no scientific result, empirical finding, learned recall, basin certificate, capacity, generic NPD, growth, Nursery, Living Mind, architecture, safety, or capability credit. Actual registration remains blocked until a separate protected publisher-activation Review and Decision lands."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,json,os,pathlib,re,signal,subprocess,sys,time\nP=pathlib.Path;R=P.cwd().resolve();START=time.monotonic();LIMIT=240.0\nBASE='a4a79f621a2140424775dc270f1defeafee82755';BT='aeac93bda6be1bd3796f95619d3355c0bd5d2763';DONOR='4a6e19cb6b9e6304bb50dd13fbc96061b5e703d0';DT='0442edec85db4f0b487d67a3fff3994e54def9db';PACK='af0709179a45eeac2bf98e95d8bc6970ec46c5912fdf6bad602fab56b1eb9620'\nV2W='lmw2-0f845171e9ed11b4153ac7a9d373ae79';V2S='6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c';V2D='ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec'\nPUBW='lmw2-d9bce706b000f2281ea274239b13cb28';PUBS='f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24';PUBD='33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc'\nPATHS=('docs/NURSERY_ATTRACTOR_VS_CUE_ASSOCIATION_PLASTICITY_2026-08-26.md','experiments/lm_core/command_center/research_registration.py','experiments/lm_core/command_center/scientific_result_publisher.py','experiments/lm_core/hypotheses/LMHYP-0035.json','experiments/lm_core/nursery_cue_association_frontier_v1/README.md','experiments/lm_core/nursery_cue_association_frontier_v1/__init__.py','experiments/lm_core/nursery_cue_association_frontier_v1/model.py','experiments/lm_core/nursery_cue_association_frontier_v1/requirements-science.lock','experiments/lm_core/nursery_cue_association_frontier_v1/runner.py','experiments/lm_core/nursery_cue_association_frontier_v1/scientific_preregistration.json','experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py','experiments/lm_core/nursery_cue_association_frontier_v1/tests/__init__.py','experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py','experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py','experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_DESIGN_2026-08-26.md','experiments/lm_core/tests/test_cue_association_frontier_route.py')\ndef expired(*_):raise TimeoutError('240-second cue-association source wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(240)\n",
+      "def run(argv,check=True,text=False,env=None):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';q=subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env=env)\n if check and q.returncode:raise RuntimeError((argv,q.returncode,q.stdout,q.stderr))\n return q\ndef gout(*args):return run(['git',*args]).stdout\ndef gt(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(v):return (json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef obj(v):\n p=dict(v);p.pop('object_sha256',None);return H(stable(p))\ndef ident(rev,path):\n if run(['git','cat-file','-e',f'{rev}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{rev}:{path}');f=gt('ls-tree',rev,'--',path).split();assert len(f)>=4 and f[1]=='blob';return {'bytes':len(raw),'git_blob':f[2],'mode':f[0],'sha256':H(raw)}\ndef load(work,kind,digest):\n p=R/'program/living_mind/work_objects'/work/kind/(digest+'.json');v=json.loads(p.read_bytes());assert v['work_id']==work and v['object_sha256']==digest and obj(v)==digest;return v\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert gt('rev-parse',BASE)==BASE and gt('rev-parse',BASE+'^{tree}')==BT\nassert gt('rev-parse',DONOR)==DONOR and gt('rev-parse',DONOR+'^{tree}')==DT and int(gt('rev-list','--count',BASE+'..'+DONOR))==3\nassert run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nrows=[]\nfor line in gt('diff','--name-status','--no-renames',BASE,DONOR).splitlines():\n s,p=line.split('\\t',1);rows.append({'path':p,'postimage':ident(DONOR,p),'preimage':ident(BASE,p),'status':s})\nassert tuple(r['path'] for r in rows)==PATHS and H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\nassert gout('diff','--name-only','--no-renames',BASE,'HEAD','--',*PATHS)==b''\nassert all(ident('HEAD',r['path'])==r['preimage'] for r in rows)\nv2=load(V2W,'decision',V2D);pub=load(PUBW,'decision',PUBD)\nassert v2['work_spec_sha256']==V2S and v2['disposition']=='complete' and pub['work_spec_sha256']==PUBS and pub['disposition']=='complete'\n",
+      "run(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nexpected=[('A' if r['preimage'] is None else 'M',r['path']) for r in rows]\ndef staged():return [tuple(x.split('\\t',1)) for x in gt('diff','--cached','--name-status','--no-renames').splitlines()]\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\nsource=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py'],text=True,env=env);contract=json.loads(source.stdout);assert source.stderr=='' and contract['status']=='NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE_PASS' and contract['synthetic_tests']==11 and contract['static']['scientific_seed_instantiation'] is False\nroute=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/tests/test_cue_association_frontier_route.py','-q'],text=True,env=env);assert re.search(r'Ran 6 tests',route.stderr) and route.stderr.rstrip().endswith('OK')\ncode='import sys,unittest;sys.path.insert(0,\".\");s=unittest.defaultTestLoader.loadTestsFromName(\"experiments.lm_core.tests.test_scientific_result_publisher\");r=unittest.TextTestRunner(verbosity=1).run(s);raise SystemExit(0 if r.wasSuccessful() else 1)'\npubtests=run(['experiments/lm_core/run_exact_python.sh','-c',code],text=True,env=env);assert re.search(r'Ran 34 tests',pubtests.stderr) and pubtests.stderr.rstrip().endswith('OK')\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b'' and gout('diff','--cached','--check')==b''\nassert not any(p.name=='__pycache__' or p.suffix=='.pyc' for root in [P('experiments/lm_core/nursery_cue_association_frontier_v1'),P('experiments/lm_core/command_center'),P('experiments/lm_core/tests')] for p in root.rglob('*'))\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','donor_commit':DONOR,'donor_tree':DT,'inventory_sha256':PACK,'candidate_paths':16,'source_contract_tests':11,'route_tests':6,'publisher_tests':34,'total_test_invocations':51,'synthetic_seed_only':990307,'scientific_seed_instantiation':False,'scientific_execution':False,'registration':False,'publication':False,'activation':False,'credit':False,'elapsed_seconds':round(elapsed,6)},sort_keys=True))"
+    ],
+    "command_id": "QUALIFY_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec",
+      "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+      "work_spec_sha256": "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c"
+    },
+    {
+      "decision_sha256": "33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc",
+      "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+      "work_spec_sha256": "f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "hypothesis_id": "LMHYP-0035",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE_DONOR_16_PATHS_51_TESTS",
+  "question": "Can the exact cue-association frontier donor be source-qualified as a credit-false frozen-carrier mechanism assay, with its thirteen scientific source hashes preserved, its direct publisher and registration routes fail-closed, and only synthetic seed 990307 exercised?",
+  "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:FRONTIER_V1:SOURCE_QUALIFICATION",
+  "read_paths": [
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+    "program/living_mind/work_objects/lmw2-d9bce706b000f2281ea274239b13cb28"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-cue-association-frontier-v1-source",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "docs/NURSERY_ATTRACTOR_VS_CUE_ASSOCIATION_PLASTICITY_2026-08-26.md",
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/hypotheses/LMHYP-0035.json",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/README.md",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/requirements-science.lock",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/scientific_preregistration.json",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/source_contract_check.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/tests/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_DESIGN_2026-08-26.md",
+    "experiments/lm_core/tests/test_cue_association_frontier_route.py"
+  ]
+}
