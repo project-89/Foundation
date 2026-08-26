@@ -14,6 +14,7 @@ from dataclasses import dataclass
 import datetime as dt
 import fcntl
 import hashlib
+import importlib
 import importlib.util
 import json
 import math
@@ -121,6 +122,12 @@ NURSERY_MULTIWELL_V2_EXECUTABLE_PYTHON_PATHS = (
     "experiments/lm_core/nursery_multiwell_append_recall_v2/runner.py",
     "experiments/lm_core/nursery_multiwell_append_recall_v2/validate_results.py",
 )
+NURSERY_MULTIWELL_V2_PYTHON_VERSION = (3, 12, 11)
+NURSERY_MULTIWELL_V2_PYTHON_SHA256 = (
+    "7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2"
+)
+NURSERY_MULTIWELL_V2_NUMPY_VERSION = "2.2.6"
+_AUTHENTICATED_NURSERY_MULTIWELL_V2_NUMPY: Any | None = None
 RECEIPT_ROOT = "experiments/lm_core/reconciliation/v2_receipts"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -2192,6 +2199,139 @@ PROTOCOL_ADAPTERS[NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID] = (
 )
 
 
+def _load_authenticated_nursery_multiwell_v2_numpy() -> Any:
+    """Load NumPy only from Foundation's exact isolated research runtime."""
+
+    global _AUTHENTICATED_NURSERY_MULTIWELL_V2_NUMPY
+
+    publisher_root = Path(__file__).resolve(strict=True).parents[3]
+    runtime_root = (
+        _git_common_directory(publisher_root)
+        / "foundation-coordination-v1/research-runtime-v1/toolchains/cpython-3.12.11"
+    )
+    expected_python = runtime_root / "bin/python3.12"
+    expected_site = runtime_root / "lib/python3.12/site-packages"
+    try:
+        python_info = expected_python.stat(follow_symlinks=False)
+        actual_python = Path(sys.executable).resolve(strict=True)
+    except OSError as exc:
+        raise PublicationError(
+            "Multiwell V2 publisher exact research Python is unavailable; "
+            "launch researchctl through experiments/lm_core/run_exact_python.sh"
+        ) from exc
+    if (
+        expected_python.is_symlink()
+        or not stat.S_ISREG(python_info.st_mode)
+        or python_info.st_nlink != 1
+        or python_info.st_mode & 0o111 == 0
+        or actual_python != expected_python.resolve(strict=True)
+        or sys.version_info[:3] != NURSERY_MULTIWELL_V2_PYTHON_VERSION
+        or sys.flags.isolated != 1
+        or sys.flags.no_user_site != 1
+        or not sys.dont_write_bytecode
+        or _sha256_file(expected_python) != NURSERY_MULTIWELL_V2_PYTHON_SHA256
+    ):
+        raise PublicationError(
+            "Multiwell V2 publisher requires exact isolated CPython 3.12.11; "
+            "launch researchctl through experiments/lm_core/run_exact_python.sh"
+        )
+
+    numpy_module = _AUTHENTICATED_NURSERY_MULTIWELL_V2_NUMPY
+    if numpy_module is None:
+        preloaded = sorted(
+            name
+            for name in sys.modules
+            if name == "numpy" or name.startswith("numpy.")
+        )
+        if preloaded:
+            numpy_module = sys.modules.get("numpy")
+            if numpy_module is None:
+                raise PublicationError(
+                    "Multiwell V2 NumPy namespace is only partially loaded"
+                )
+        else:
+            previous_path = list(sys.path)
+            runtime_import_path = [
+                runtime_root / "lib/python312.zip",
+                runtime_root / "lib/python3.12",
+                runtime_root / "lib/python3.12/lib-dynload",
+                expected_site,
+            ]
+            try:
+                sys.path[:] = [str(path) for path in runtime_import_path]
+                importlib.invalidate_caches()
+                numpy_module = importlib.import_module("numpy")
+            except Exception as exc:
+                for name in list(sys.modules):
+                    if name == "numpy" or name.startswith("numpy."):
+                        sys.modules.pop(name, None)
+                detail = str(exc).strip() or type(exc).__name__
+                raise PublicationError(
+                    f"cannot load NumPy from exact Multiwell V2 runtime: {detail}"
+                ) from exc
+            finally:
+                sys.path[:] = previous_path
+                importlib.invalidate_caches()
+
+    if sys.modules.get("numpy") is not numpy_module:
+        raise PublicationError("Multiwell V2 authenticated NumPy identity changed")
+    origin = getattr(numpy_module, "__file__", None)
+    try:
+        expected_init = (expected_site / "numpy/__init__.py").resolve(strict=True)
+        resolved_numpy_origin = (
+            Path(origin).resolve(strict=True) if isinstance(origin, str) else None
+        )
+    except OSError as exc:
+        raise PublicationError(
+            "Multiwell V2 NumPy identity differs from exact runtime"
+        ) from exc
+    if (
+        getattr(numpy_module, "__version__", None)
+        != NURSERY_MULTIWELL_V2_NUMPY_VERSION
+        or resolved_numpy_origin != expected_init
+    ):
+        raise PublicationError("Multiwell V2 NumPy identity differs from exact runtime")
+    numpy_root = expected_init.parent
+    for name, module in sys.modules.items():
+        if name != "numpy" and not name.startswith("numpy."):
+            continue
+        module_origin = getattr(module, "__file__", None)
+        try:
+            resolved_origin = (
+                Path(module_origin).resolve(strict=True)
+                if isinstance(module_origin, str)
+                else None
+            )
+        except OSError as exc:
+            raise PublicationError(
+                f"Multiwell V2 NumPy module origin is unavailable: {name}"
+            ) from exc
+        namespace_paths = []
+        if resolved_origin is None:
+            try:
+                namespace_paths = [
+                    Path(path).resolve(strict=True)
+                    for path in getattr(module, "__path__", ())
+                ]
+            except OSError as exc:
+                raise PublicationError(
+                    f"Multiwell V2 NumPy namespace is unavailable: {name}"
+                ) from exc
+        origin_inside = resolved_origin is not None and (
+            resolved_origin == numpy_root or numpy_root in resolved_origin.parents
+        )
+        namespace_inside = bool(namespace_paths) and all(
+            path == numpy_root or numpy_root in path.parents
+            for path in namespace_paths
+        )
+        if not origin_inside and not namespace_inside:
+            raise PublicationError(
+                f"Multiwell V2 NumPy module escaped exact runtime: {name}"
+            )
+    _AUTHENTICATED_NURSERY_MULTIWELL_V2_NUMPY = numpy_module
+    return numpy_module
+
+
 def _authenticate_nursery_multiwell_v2_executable_python(
     worktree: Path,
     authority_commit: str,
@@ -2245,6 +2385,7 @@ def _validate_nursery_multiwell_v2_write_scope(spec: Mapping[str, Any]) -> None:
 def _isolated_nursery_multiwell_v2_validator(worktree: Path) -> Iterator[Any]:
     """Load only the authenticated V2 package from one authority checkout."""
 
+    authenticated_numpy = _load_authenticated_nursery_multiwell_v2_numpy()
     worktree = worktree.resolve(strict=True)
     validator_relative = (
         "experiments/lm_core/nursery_multiwell_append_recall_v2/"
@@ -2353,6 +2494,17 @@ def _isolated_nursery_multiwell_v2_validator(worktree: Path) -> Iterator[Any]:
             ):
                 raise PublicationError(
                     "Multiwell V2 validator dependency identity crossed worktrees"
+                )
+            if any(
+                getattr(module, "np", None) is not authenticated_numpy
+                for module in (
+                    validator,
+                    getattr(validator, "model", None),
+                    getattr(validator, "runner", None),
+                )
+            ):
+                raise PublicationError(
+                    "Multiwell V2 validator did not retain authenticated NumPy"
                 )
         except PublicationError:
             raise
@@ -3033,7 +3185,9 @@ def _validate_orphaned_receipt_record(
             work_objects.validate_introductions(worktree, row)
     work_objects.validate_git_causality(worktree, records)
     projection = work_objects.project_work(records, work_id)
-    if projection.get("stage") != "receipt_submitted" or projection.get("blockers") != []:
+    if not _is_exact_receipt_submitted_projection(
+        projection, closure["work_spec"]
+    ):
         raise PublicationError("orphaned RunReceipt does not refine the governed closure")
     return closure["work_spec"]
 
@@ -3298,8 +3452,14 @@ def _load_governance(
     ):
         raise PublicationError("scientific WorkSpec lacks the result-refinement controls")
     projection = work_objects.project_work(records, work_id)
-    allowed = {"execution_ready", "receipt_submitted"} if recover else {"execution_ready"}
-    if projection.get("stage") not in allowed or projection.get("blockers") != []:
+    execution_ready = (
+        projection.get("stage") == "execution_ready"
+        and projection.get("blockers") == []
+    )
+    receipt_submitted = recover and _is_exact_receipt_submitted_projection(
+        projection, spec
+    )
+    if not execution_ready and not receipt_submitted:
         raise PublicationError(
             f"scientific WorkSpec is not publication-ready: {projection.get('stage')}"
         )
@@ -4035,6 +4195,23 @@ def _build_run_receipt(
     return work_objects.seal_object(record)
 
 
+def _is_exact_receipt_submitted_projection(
+    projection: Mapping[str, Any],
+    spec: Mapping[str, Any],
+) -> bool:
+    required = spec.get("controls", {}).get("required_review_kinds", [])
+    expected_blockers = sorted(
+        f"missing_review:{kind}" for kind in required if kind == "result"
+    )
+    return (
+        expected_blockers == ["missing_review:result"]
+        and projection.get("stage") == "receipt_submitted"
+        and projection.get("blockers") == expected_blockers
+        and projection.get("next_role") == "result_reviewer"
+        and projection.get("next_action") == "review_result"
+    )
+
+
 def _validate_receipt_commit(
     *,
     worktree: Path,
@@ -4074,8 +4251,9 @@ def _validate_receipt_commit(
     )
     if (
         checked.get("verdict") != "PASS"
-        or checked.get("projection", {}).get("stage") != "receipt_submitted"
-        or checked.get("projection", {}).get("blockers") != []
+        or not _is_exact_receipt_submitted_projection(
+            checked.get("projection", {}), spec
+        )
     ):
         raise PublicationError("published RunReceipt did not refine to receipt_submitted")
     _validate_publisher_manifest_at_evidence(worktree, record)
@@ -4221,6 +4399,10 @@ def publish_result(
         or len(publisher_actor) > 128
     ):
         raise PublicationError("publisher actor must be a bounded nonempty identifier")
+    # Publication is one custody boundary regardless of protocol.  Enter it
+    # only through the same exact interpreter/runtime that executed the
+    # numeric authority, before a fence or incident can be written.
+    _load_authenticated_nursery_multiwell_v2_numpy()
     repo_root = repo_root.resolve(strict=True)
     run_dir = _run_directory(coord_home, work_id, run_id)
     fence: int | None = None
