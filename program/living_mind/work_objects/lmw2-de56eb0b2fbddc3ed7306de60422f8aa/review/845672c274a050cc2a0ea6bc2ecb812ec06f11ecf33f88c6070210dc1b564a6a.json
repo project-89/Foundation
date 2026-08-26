@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "ABSOLUTE_ZERO_CACHE_REJECTS_CONTROL_PLANE_BASELINE",
+      "description": "Audit whether command line 49 distinguishes inherited ignored control-plane caches from caches created or changed by the pinned candidate-side runtime.",
+      "evidence_sha256": "1878c240c6cd8875d4483c1a20a66f0af6f887fed0cf78877f357e46fc4ef0e4",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CANDIDATE_RECEIPT_STREAM_SUBSTITUTION",
+      "description": "Cross-bind the content-addressed Candidate, clean authority parent, publication commit, focused receipt, immutable runtime receipt, and complete stdout/stderr identities.",
+      "evidence_sha256": "1878c240c6cd8875d4483c1a20a66f0af6f887fed0cf78877f357e46fc4ef0e4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_SIXTEEN_DONOR_POSTIMAGE_DRIFT",
+      "description": "Reconstruct the compact base-to-donor inventory and verify all sixteen Candidate source paths match the exact donor modes, blobs, sizes, and SHA-256 postimages.",
+      "evidence_sha256": "1878c240c6cd8875d4483c1a20a66f0af6f887fed0cf78877f357e46fc4ef0e4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_PROVENANCE_LAUNDERING",
+      "description": "Census every matching entry under the three scan roots and distinguish ignored CPython 3.14 pre-command control-plane residue from pinned CPython 3.12.11 no-bytecode execution output.",
+      "evidence_sha256": "1878c240c6cd8875d4483c1a20a66f0af6f887fed0cf78877f357e46fc4ef0e4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TEST_PASS_QUALIFICATION_ACTIVATION_LAUNDERING",
+      "description": "Preserve the 11-, 6-, and 34-test PASS facts and post-test Git cleanliness while denying both source qualification and protected activation because the terminal registered command failed.",
+      "evidence_sha256": "1878c240c6cd8875d4483c1a20a66f0af6f887fed0cf78877f357e46fc4ef0e4",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOC_FRONTIER_V1_SOURCE_ACTIVATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T200242Z-codex-retention-builder-v1-4-f9ca511b"
+  },
+  "object_sha256": "845672c274a050cc2a0ea6bc2ecb812ec06f11ecf33f88c6070210dc1b564a6a",
+  "object_type": "review",
+  "prepublication_commit": "d272991a932c324d838ba4740fc5bf34f78400b3",
+  "prepublication_tree": "804796cb65c300921ad55a5de29058013e028e62",
+  "punches": [
+    {
+      "description": "Command line 49 requires global cache absence after all 51 intended test invocations and post-test Git checks pass. The sole matches are three ignored cpython-314 control-plane files born twenty seconds before the pinned child streams; the CPython 3.12.11 -I -B no-bytecode runtime could not create them. This ambient baseline falsely rejects the exact donor, so neither qualification nor activation may issue.",
+      "evidence_sha256": "1878c240c6cd8875d4483c1a20a66f0af6f887fed0cf78877f357e46fc4ef0e4",
+      "punch_id": "ABSOLUTE_ZERO_CACHE_REJECTS_CONTROL_PLANE_BASELINE",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 7200,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-de56eb0b2fbddc3ed7306de60422f8aa/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE_ACTIVATION_FATAL_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "1878c240c6cd8875d4483c1a20a66f0af6f887fed0cf78877f357e46fc4ef0e4"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "cue-association-static-software-referee",
+    "context_sha256": "1878c240c6cd8875d4483c1a20a66f0af6f887fed0cf78877f357e46fc4ef0e4",
+    "role": "software_reviewer",
+    "session_id": "20260826T201155Z-cue-association-static-software-referee-fatal"
+  },
+  "schema_version": 2,
+  "target_sha256": "af5876e3b4640ca8021dff1ce00407d4cf75deea71e620fc0e2aa4db040de149",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3c77ecea00db579f4cbaecea964ab6dfe72ab9fe21989fb75270ce3b18b03498"
+}
