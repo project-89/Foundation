@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DONOR_PREIMAGE_OR_INVENTORY_SUBSTITUTION",
+      "description": "Reconstruct the sole parent, donor tree, seven-path status list, every preimage/postimage blob, byte count, SHA-256, and compact inventory digest.",
+      "evidence_sha256": "d19ea7437facd893e311ef37e21e962f303058390bf1a2b2c470f7289d67d36b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute WorkSpec and Candidate object identities and bind the clean-main seal, single receipt delta, receipt postimage, argv, environment, stdout, stderr, exit, and producer custody.",
+      "evidence_sha256": "d19ea7437facd893e311ef37e21e962f303058390bf1a2b2c470f7289d67d36b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_OR_ROLE_SCOPE_ESCAPE",
+      "description": "Inspect publication and launch admission for packet containment, exact role-local membership, derived Candidate scope, collision scope, and pre-worktree ordering.",
+      "evidence_sha256": "d19ea7437facd893e311ef37e21e962f303058390bf1a2b2c470f7289d67d36b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREFLIGHT_CAPABILITY_FORGERY_OR_TOCTOU",
+      "description": "Inspect digest verification and binding of WorkSpec, command, actor, retry/readiness flags, authority commit, and authority tree before context and execution preparation.",
+      "evidence_sha256": "d19ea7437facd893e311ef37e21e962f303058390bf1a2b2c470f7289d67d36b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TEST_SCAR_LAUNDERING",
+      "description": "Preserve the 29-of-31 duplicate-WorkSpec runtime scar and the 600-second broad-suite timeout as explicit non-passes; do not rerun or convert either into green evidence.",
+      "evidence_sha256": "d19ea7437facd893e311ef37e21e962f303058390bf1a2b2c470f7289d67d36b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_QUALIFICATION_TO_ACTIVATION_OR_CREDIT_LAUNDERING",
+      "description": "Constrain PASS to exact inert source qualification and deny activation, import, integration, policy, formal, scientific, empirical, Nursery, Living Mind, architecture-rung, and capability credit.",
+      "evidence_sha256": "d19ea7437facd893e311ef37e21e962f303058390bf1a2b2c470f7289d67d36b",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMEXP_REGISTRATION_PACKET_PREFLIGHT_SOURCE_QUAL_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T065203Z-codex-retention-builder-v1-4-e1f4fe67"
+  },
+  "object_sha256": "142a155b5e80a937af8ebea3d616e13908a390c0c9262d06881879b2d858405a",
+  "object_type": "review",
+  "prepublication_commit": "7742d1e926eb56fbec435426e35bbaddc3a7a78a",
+  "prepublication_tree": "ee8f79ed6c289018dfac4f911f483c656b853a2a",
+  "punches": [],
+  "report": {
+    "bytes": 5855,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-339594872725deb8fe1cc416ee8b471e/QUALIFY_REGISTRATION_PACKET_PREFLIGHT_SOURCE_EXACT_INERT_V1_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "d19ea7437facd893e311ef37e21e962f303058390bf1a2b2c470f7289d67d36b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "d19ea7437facd893e311ef37e21e962f303058390bf1a2b2c470f7289d67d36b",
+    "role": "software_reviewer",
+    "session_id": "20260826T070051Z-fresh-lm-core-software-referee-9499d370"
+  },
+  "schema_version": 2,
+  "target_sha256": "e5c132b8b58597fb5a564a23b014625f6d0bd31c1241afa3e32aa67a2de7101d",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-339594872725deb8fe1cc416ee8b471e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "317a171276b912cee8da9b3f96195cd2fe4cb12689c51a467c5f47e4ad0da859"
+}
