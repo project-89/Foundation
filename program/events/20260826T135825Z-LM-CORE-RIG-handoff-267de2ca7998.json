@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-26T13:58:25.226477Z",
+  "branch": "codex/register-65764e67-a2aa66f2",
+  "commit": "cba69c27afc9c091e8afcc2b5a2da534a3ff8c41",
+  "content_sha256": "267de2ca7998ddf49a6959b53181a7bd80aa4d315e0f6d11a26b2a95c76a9b70",
+  "id": "20260826T135825Z-LM-CORE-RIG-handoff-267de2ca7998",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-fd8727842e645937c075ff3c65764e67"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260826T135713Z-codex-retention-sensitivity-v12-author-387e2efc",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_MULTIWELL_APPEND_RECALL_V2_PROTECTED_ACTIVATION_001 (lmw2-fd8727842e645937c075ff3c65764e67).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
