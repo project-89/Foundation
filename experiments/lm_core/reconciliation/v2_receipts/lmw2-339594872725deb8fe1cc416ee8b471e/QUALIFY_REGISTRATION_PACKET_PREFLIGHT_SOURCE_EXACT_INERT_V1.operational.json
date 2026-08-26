@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,re,subprocess,sys,tempfile,time\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();R=P.cwd().resolve();START=time.monotonic();LIMIT=285.0\nCAN='f69e48d46f832b2a3b05a3d1443abfeee1bd8771';CANT='894334b5a9dc919d38d46915422a341b3d0ba3c3';DEC='ad16fb29470ea8560533aff64d4ba706ab503e1721297a54e89e9d15f44de0b7';DEP='lmw2-ab675493b40239c4b629141b4ae467c4';DEPWS='014050c98778f3c266233a0f31732f9333e7e95945616d5af7b406a2b2d5dac4'\nB='29f5995d4d3df44180ec8d7df71efa72aa4e8abc';BT='85bc276f645543fdf72e318e07dadc819c168652';D='6bc25604b0c4ac16494f489306b43a088c6dcb17';DT='b751fddeb6238991bfc973763341c3adcebf0079';PACK='8066b2938b0a5b1556c9f7f68c3df3310f4e832cc68b8f1efd6663cb9b5be7ee'\nE=[('M','experiments/lm_core/RESEARCH_RUNTIME.md'),('M','experiments/lm_core/command_center/hermes_adapter.py'),('M','experiments/lm_core/command_center/research_runtime.py'),('M','experiments/lm_core/tests/test_research_runtime.py'),('M','experiments/lm_core/tests/test_work_objects.py'),('M','foundationctl'),('M','tests/test_foundationctl.py')]\nFOUR=['Foundation/Rung0_Substrate/NestedAddressCount.lean','Foundation/Rung0_Substrate/BindingSettledState.lean','Foundation/Rung0_Substrate/EndpointArrowBlind.lean','Foundation/Rung0_Substrate/EPAlternation.lean']\nDUP=['7c1bf5ba818fa82e5744080ba148c6bc5f7c3d5a8976f385ac9ec2d0e808d217','ac3ae6d835363e323a3b9603a255b7e187d533616420722f9b2419fcd0de3d96']\ndef run(a,cwd=R,check=True,env=None):\n rem=LIMIT-(time.monotonic()-START)\n if rem<=0:raise TimeoutError('285-second internal wall exhausted')\n q=subprocess.run(a,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,env=env,timeout=rem)\n if check and q.returncode:raise RuntimeError((a,q.returncode,q.stdout[-2000:].decode(errors='replace'),q.stderr[-2000:].decode(errors='replace')))\n return q\ndef git(*a,cwd=R):return run(['git',*a],cwd=cwd).stdout\ndef rec(rev,p,cwd=R):\n if run(['git','cat-file','-e',f'{rev}:{p}'],cwd=cwd,check=False).returncode:return None\n b=git('show',f'{rev}:{p}',cwd=cwd);z=git('ls-tree',rev,'--',p,cwd=cwd).decode().strip().split();return {'bytes':len(b),'git_blob':z[2],'mode':z[0],'sha256':H(b)}\n",
+    "assert git('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert git('rev-parse',CAN).decode().strip()==CAN and git('rev-parse',CAN+'^{tree}').decode().strip()==CANT\nassert run(['git','merge-base','--is-ancestor',CAN,'HEAD'],check=False).returncode==0\ndp=R/'program/living_mind/work_objects'/DEP/'decision'/(DEC+'.json');dobj=json.loads(dp.read_text());assert dobj['object_sha256']==DEC and dobj['disposition']=='complete' and dobj['work_spec_sha256']==DEPWS\npacket=json.loads((R/'program/packets/LM-CORE-RIG.json').read_text());scope=packet['write_scope'];assert scope[-4:]==FOUR and all(scope.count(p)==1 for p in FOUR)\nassert git('rev-parse',B).decode().strip()==B and git('rev-parse',B+'^{tree}').decode().strip()==BT\nassert git('rev-parse',D).decode().strip()==D and git('rev-parse',D+'^{tree}').decode().strip()==DT\nparents=git('show','-s','--format=%P',D).decode().strip().split();assert parents==[B]\nassert run(['git','merge-base','--is-ancestor',B,CAN],check=False).returncode==0 and git('diff','--check',B,D)==b''\nobserved=[]\nfor line in git('diff','--name-status','--no-renames',B,D).decode().splitlines():\n s,p=line.split('\\t',1);observed.append((s,p))\nassert observed==E\nrows=[]\nfor s,p in E:\n a=rec(B,p);b=rec(D,p);rows.append({'path':p,'postimage':b,'preimage':a,'status':s});assert a is not None and b is not None and rec('HEAD',p)==a\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\n",
+    "focused=['tests.test_foundationctl.ProgramValidationTests.test_launch_preflight_is_read_only_and_fail_closed','tests.test_foundationctl.ProgramValidationTests.test_launch_scope_admission_mirrors_exact_role_and_science_retry_law','tests.test_foundationctl.ProgramValidationTests.test_work_spec_publication_rejects_unleasable_scope_before_mutation','experiments.lm_core.tests.test_research_runtime.ResearchRuntimeTests.test_registered_launch_preflight_binds_engineering_retry_capability','experiments.lm_core.tests.test_research_runtime.ResearchRuntimeTests.test_run_command_id_does_not_replace_subcommand_dispatch','experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_mutation_census_v1_enforces_singular_publication_and_protected_roots']\nsuites=[('focused',focused,6),('work_objects',['experiments.lm_core.tests.test_work_objects'],29),('hermes_adapter',['experiments.lm_core.tests.test_hermes_adapter'],15),('research_executor',['experiments.lm_core.tests.test_research_executor'],12)]\nenv=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1';results=[]\nwith tempfile.TemporaryDirectory(prefix='registration-preflight-source-qualification-') as td:\n Q=P(td)/'checkout';run(['git','clone','--shared','--no-checkout','--quiet',str(R),str(Q)]);run(['git','checkout','--detach','--quiet',D],cwd=Q)\n assert git('rev-parse','HEAD',cwd=Q).decode().strip()==D and git('rev-parse','HEAD^{tree}',cwd=Q).decode().strip()==DT and git('status','--porcelain=v1','-z','--untracked-files=all',cwd=Q)==b''\n for row in rows:\n  b=(Q/row['path']).read_bytes();assert len(b)==row['postimage']['bytes'] and H(b)==row['postimage']['sha256']\n scarroot=Q/'program/living_mind/work_objects/lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b/work_spec';assert sorted(p.stem for p in scarroot.glob('*.json'))==DUP\n for label,selectors,count in suites:\n  t0=time.monotonic();q=run([sys.executable,'-B','-m','unittest','-q',*selectors],cwd=Q,env=env);elapsed=time.monotonic()-t0;err=q.stderr.decode(errors='replace');m=re.search(r'Ran (\\d+) tests?',err);assert q.returncode==0 and m and int(m.group(1))==count and re.search(r'(?m)^OK$',err);results.append({'label':label,'tests':count,'elapsed_seconds':round(elapsed,6)})\n assert git('status','--porcelain=v1','-z','--untracked-files=all',cwd=Q)==b''\n",
+    "assert git('status','--porcelain=v1','-z','--untracked-files=all')==b''\nelapsed=time.monotonic()-START;assert elapsed<LIMIT\nprint(json.dumps({'status':'PASS','source_commit':D,'source_tree':DT,'inventory_sha256':PACK,'changed_paths':7,'test_invocations':62,'unique_tests':61,'suites':results,'internal_limit_seconds':285,'elapsed_seconds':round(elapsed,6),'runtime_suite_scar':{'prior_passed':29,'prior_total':31,'prior_errors':2,'cause':'pre-existing duplicate WorkSpecs for lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b','work_spec_sha256s':DUP,'rerun':False,'gating':False},'broad_foundationctl_scar':{'path':'tests/test_foundationctl.py','prior_timeout_seconds':600,'prior_exit_code':124,'terminal_summary':False,'rerun':False,'gating':False},'canonical_source_writes':0,'activation_performed':False,'integration_performed':False,'scientific_execution':False,'scientific_seed_instantiated':False,'result_created':False,'credit':False},sort_keys=True))"
+  ],
+  "authority_commit": "7831b9a1999277fde71182e247b5b1e137017a64",
+  "authority_tree": "b5743dd3917ef9c0cc62ebcb57aa96078c834a40",
+  "command_id": "QUALIFY_REGISTRATION_PACKET_PREFLIGHT_SOURCE_EXACT_INERT_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "1314ee088ed660e1726efc0f6acbc07ea77577c7ddbc941b6822feb711452070",
+    "role": "producer",
+    "session_id": "20260826T065203Z-codex-retention-builder-v1-4-e1f4fe67"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1388,
+    "sha256": "b2a01c564f651b8f8a1255600d792f7c901bc44f92fd9c2f69bed0a7e434408c"
+  },
+  "work_id": "lmw2-339594872725deb8fe1cc416ee8b471e",
+  "work_spec_sha256": "317a171276b912cee8da9b3f96195cd2fe4cb12689c51a467c5f47e4ad0da859"
+}
