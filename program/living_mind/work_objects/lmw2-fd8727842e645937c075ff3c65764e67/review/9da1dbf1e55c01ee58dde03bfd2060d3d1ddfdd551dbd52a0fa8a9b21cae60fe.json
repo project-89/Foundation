@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "RECEIPT_ONLY_OR_SOURCE_DELTA",
+      "description": "Bind the exact sole receipt path and zero delta across all sixteen authenticated source identities.",
+      "evidence_sha256": "6324fcfaef9c41846f28dcea4db1cf7f3f319142653d18bf2c60f02794e5ba64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POSTIMAGE_OR_INVENTORY_SUBSTITUTION",
+      "description": "Bind donor ancestry/tree, canonical sixteen-row inventory digest, and every current mode/blob/byte/SHA-256 postimage.",
+      "evidence_sha256": "6324fcfaef9c41846f28dcea4db1cf7f3f319142653d18bf2c60f02794e5ba64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_DECISION_SUBSTITUTION",
+      "description": "Bind the complete self-digest-valid source WorkSpec/Candidate/PASS Review/COMPLETE Decision chain and integration anchor.",
+      "evidence_sha256": "6324fcfaef9c41846f28dcea4db1cf7f3f319142653d18bf2c60f02794e5ba64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TEST_COUNT_OR_SEED_LAUNDERING",
+      "description": "Bind immutable receipt/stdout evidence for 17+4 PASS, synthetic seed 990207 only, no long dynamics, and no scientific seed access.",
+      "evidence_sha256": "6324fcfaef9c41846f28dcea4db1cf7f3f319142653d18bf2c60f02794e5ba64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FUTURE_ROLE_OR_WRITE_SCOPE_DRIFT",
+      "description": "Bind sealed readiness parity, authenticated registration/publisher controls, packet roles/scope, fresh output/lease roots, and work-derived receipt custody.",
+      "evidence_sha256": "6324fcfaef9c41846f28dcea4db1cf7f3f319142653d18bf2c60f02794e5ba64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_CEILING_EXPANSION",
+      "description": "Preserve engineering credit-false protected activation only, excluding scientific execution, result, memory findings, capacity, NPD, growth, and capability credit.",
+      "evidence_sha256": "6324fcfaef9c41846f28dcea4db1cf7f3f319142653d18bf2c60f02794e5ba64",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V2_PROTECTED_ACTIVATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T140340Z-codex-retention-builder-v1-4-1e7b2ed4"
+  },
+  "object_sha256": "9da1dbf1e55c01ee58dde03bfd2060d3d1ddfdd551dbd52a0fa8a9b21cae60fe",
+  "object_type": "review",
+  "prepublication_commit": "9485125b40faf3314c238722c59b5b67e3d36844",
+  "prepublication_tree": "d9ac678da0921debc3f9d16f4d01d4a332b5ff68",
+  "punches": [],
+  "report": {
+    "bytes": 5608,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-fd8727842e645937c075ff3c65764e67/NURSERY_MULTIWELL_APPEND_RECALL_V2_PROTECTED_ACTIVATION_SOFTWARE_REVIEW_PASS_2026-08-26.md",
+    "sha256": "6324fcfaef9c41846f28dcea4db1cf7f3f319142653d18bf2c60f02794e5ba64"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-multiwell-v2-protected-activation-software-referee",
+    "context_sha256": "6324fcfaef9c41846f28dcea4db1cf7f3f319142653d18bf2c60f02794e5ba64",
+    "role": "software_reviewer",
+    "session_id": "20260826T141000Z-fresh-multiwell-v2-protected-activation-software-referee-ca79da17"
+  },
+  "schema_version": 2,
+  "target_sha256": "ca79da177b57a2b332a4ec8868d644d2556fe52202099456b466929fd102e8da",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-fd8727842e645937c075ff3c65764e67",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8380ec30c398b401b813f5754ec9dbf168dc2013facebeb349d683a2819cf6a3"
+}
