@@ -1,0 +1,96 @@
+{
+  "candidate_commit": "6c2fb0b119df50a30888d50a561646e243c97b2a",
+  "candidate_tree": "3c1c1658e9bdbc0f6fdc22253c3c154130a06e28",
+  "changed_paths": [
+    "Foundation/Rung0_Substrate/BindingSettledState.lean",
+    "Foundation/Rung0_Substrate/EPAlternation.lean",
+    "Foundation/Rung0_Substrate/EndpointArrowBlind.lean",
+    "Foundation/Rung0_Substrate/NestedAddressCount.lean",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511/QUALIFY_STRANDED_FOUR_MODULE_SOURCE_EXACT.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "f69e48d46f832b2a3b05a3d1443abfeee1bd8771",
+    "candidate_parent_tree": "894334b5a9dc919d38d46915422a341b3d0ba3c3",
+    "is_clean": true,
+    "main_commit": "f69e48d46f832b2a3b05a3d1443abfeee1bd8771",
+    "main_tree": "894334b5a9dc919d38d46915422a341b3d0ba3c3",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 7613,
+      "change": "added",
+      "git_blob": "3efcc557a6bba709774cf2e6516f015ee1426767",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/BindingSettledState.lean",
+      "sha256": "4250a41d5c5e5581ea9ba91a0f1743ca261be0eaa6e84bfb6999103e5fe0c903"
+    },
+    {
+      "bytes": 6941,
+      "change": "added",
+      "git_blob": "e468c55ea84a54bc99d8c8faf3da5f6bbbba27cc",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/EPAlternation.lean",
+      "sha256": "702cfdaf2ad18a71aba25c7167ebdc8a1b966e8785729ef38004f36f786eae1f"
+    },
+    {
+      "bytes": 5555,
+      "change": "added",
+      "git_blob": "9b05a17317f0039fd60a19835704127a2b2fe39f",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/EndpointArrowBlind.lean",
+      "sha256": "89efad2c5da9c0ce00dcc099537e8ef3dad7145af62da9acc65ad6e1871e32d0"
+    },
+    {
+      "bytes": 2016,
+      "change": "added",
+      "git_blob": "54a7e311569124d34976f5f0bd1b45d59a5420d4",
+      "mode": "100644",
+      "path": "Foundation/Rung0_Substrate/NestedAddressCount.lean",
+      "sha256": "0731d03a9d95a350e52c6673efb172417928bb55972cb84f5719d310a65bfaf8"
+    },
+    {
+      "bytes": 7465,
+      "change": "added",
+      "git_blob": "40b8b78a0f91f29b9eb3bb8de8753f991e3aa7c0",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511/QUALIFY_STRANDED_FOUR_MODULE_SOURCE_EXACT.operational.json",
+      "sha256": "07db3e99362bbb770912af8775fcbadea1087d6fa27fb52404fe50b0764396a5"
+    }
+  ],
+  "display_id": "LMFORMAL_STRANDED_FOUR_MODULE_SOURCE_QUALIFICATION_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "50dc3fec25c18f1a8262befb35053c9f1de79a6109e58cda343d4339c0247814",
+      "command_id": "QUALIFY_STRANDED_FOUR_MODULE_SOURCE_EXACT",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 7465,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e9e893a165d7018de2465812ab2d6511/QUALIFY_STRANDED_FOUR_MODULE_SOURCE_EXACT.operational.json",
+      "receipt_sha256": "07db3e99362bbb770912af8775fcbadea1087d6fa27fb52404fe50b0764396a5",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3884,
+      "stdout_sha256": "38dba37ca099b4b9cff66ac9b7434162579daf62867d36b3ca200a34743ba361"
+    }
+  ],
+  "object_sha256": "fdddea14933b162ecd06c63a51db1e24dcf0d3e939814b5ebfe00238f6af1990",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c"
+  ],
+  "prepublication_commit": "6c2fb0b119df50a30888d50a561646e243c97b2a",
+  "prepublication_tree": "3c1c1658e9bdbc0f6fdc22253c3c154130a06e28",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "f07172c713abaaaf3c6fa8d3b239d59df47092c8214420622e8a4ed5a1ead6e1",
+    "role": "producer",
+    "session_id": "20260826T061716Z-codex-retention-builder-v1-4-f85ced50"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-e9e893a165d7018de2465812ab2d6511",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f07cfa53e99c4f1f0be8cb210559885a6a615643b375ac5a47cbc370f363573c"
+}
