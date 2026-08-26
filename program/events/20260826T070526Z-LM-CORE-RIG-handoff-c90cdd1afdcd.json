@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T07:05:26.889774Z",
+  "branch": "codex/review-registration-preflight-source-20260826",
+  "commit": "6b1c30ba3122853c9eeeb42b48c2b985df460bf4",
+  "content_sha256": "c90cdd1afdcd7ab624e5a3c0b4a0d7c2e5c3078f376b1f5404d0da93a2fc5690",
+  "id": "20260826T070526Z-LM-CORE-RIG-handoff-c90cdd1afdcd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision maker adjudicates exact Candidate and Review; activation remains a separate Work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T070051Z-fresh-lm-core-software-referee-9499d370",
+    "status": "complete",
+    "summary": "Independent software Review PASS for exact inert registration packet preflight source qualification; future scientific readiness role-parity seam carried as a nonblocking limitation.",
+    "validation": [
+      "Static donor/custody/receipt review PASS; one narrow causal object check was stopped at 15 seconds with no output and was not retried; no test or broad-suite rerun."
+    ]
+  },
+  "schema_version": 1
+}
