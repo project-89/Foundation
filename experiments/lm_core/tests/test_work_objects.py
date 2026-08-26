@@ -1161,6 +1161,85 @@ class WorkObjectV2Tests(unittest.TestCase):
                     verify_git=False,
                 )
 
+    def test_global_display_scan_git_subprocess_count_is_constant(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            schema_dir = root / "program/living_mind"
+            schema_dir.mkdir(parents=True)
+            shutil.copy(
+                ROOT / "program/living_mind/work_spec.schema.json",
+                schema_dir / "work_spec.schema.json",
+            )
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+
+            specs = []
+            for index in range(1, 5):
+                parent = subprocess.check_output(
+                    ["git", "rev-parse", "HEAD"], cwd=root, text=True
+                ).strip()
+                parent_tree = subprocess.check_output(
+                    ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+                ).strip()
+                spec = make_spec(
+                    suffix=f"scan_{index}",
+                    work_id=f"lmw2-{index:032x}",
+                )
+                spec.update({
+                    "display_id": "LMWORK_DUPLICATE",
+                    "prepublication_commit": parent,
+                    "prepublication_tree": parent_tree,
+                })
+                spec = reseal(spec)
+                relative = WO.object_relative_path(spec)
+                path = root / relative
+                path.parent.mkdir(parents=True)
+                path.write_bytes(WO.stable_json_bytes(spec))
+                subprocess.run(["git", "add", relative.as_posix()], cwd=root, check=True)
+                subprocess.run(
+                    ["git", "commit", "-qm", f"spec {index}"], cwd=root, check=True
+                )
+                specs.append(spec)
+
+            original_run = subprocess.run
+            with mock.patch.object(WO.subprocess, "run", wraps=original_run) as legacy_run:
+                for spec in specs:
+                    WO.validate_introductions(root, spec)
+            with mock.patch.object(WO.subprocess, "run", wraps=original_run) as git_run:
+                self.assertEqual(
+                    WO.display_id_conflicts(
+                        root,
+                        specs[0]["work_id"],
+                        "LMWORK_DUPLICATE",
+                        verify_git=True,
+                    ),
+                    [row["work_id"] for row in specs[1:]],
+                )
+            # The legacy loop used six Git subprocesses per WorkSpec (24 here).
+            # The batched census uses six total, independent of WorkSpec count.
+            self.assertEqual(legacy_run.call_count, 24)
+            self.assertEqual(git_run.call_count, 6)
+
+            with mock.patch.object(
+                WO,
+                "validate_introductions_batch",
+                side_effect=WO.ForensicRequired("batch census failed"),
+            ):
+                with self.assertRaisesRegex(WO.ForensicRequired, "batch census failed"):
+                    WO.display_id_conflicts(
+                        root,
+                        specs[0]["work_id"],
+                        "LMWORK_DUPLICATE",
+                        verify_git=True,
+                    )
+
     def test_dangling_activation_symlink_is_forensic_not_inactive(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
