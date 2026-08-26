@@ -1,0 +1,65 @@
+{
+  "claim": {
+    "claim_id": "governance-latency-fast-path-exact-source-and-protected-activation-v1",
+    "max_rung": 0,
+    "statement": "Credit-false engineering source qualification plus protected activation only. From exact clean authority base ab94d3bf6a1990fdc86fec213768c0c554822091 / tree 1ac4413477444fddf3a12e128bde5b00a18b66ab, transplant the exact five postimages at donor 1ed84e3b995f484c0ad91345e84453f90ca65375 / tree 7c557f84d899aa7d0ae27e5e175bacb5c1234699, bound by compact preimage/postimage inventory SHA-256 061356f8bed59144e9ec14ee8a388f41960ce854f40c3b78648456b4b9d936e3. The source changes preserve fail-closed Git introduction authentication while replacing the global display-ID loop with one six-subprocess batch census; load the union of overlapping dependency closures with one shared traversal and one final six-subprocess authentication; and remove only the scientific publisher's redundant explicit proposed-RunReceipt validation because publish_object still performs that validation at the mutation boundary. The paired tests bind corrupt/untracked introduction failures, unique diamond traversal, constant Git call counts, failure before authentication of a partial structural load, and exactly one mutation-boundary proposed-object validation. The documentation adds only the bounded operator fast path: one exact engineering Work, one independent software Review, and one terminal Decision; parallel audits may publish only linearly; duplicate dry runs, receipt-only activation Works, blocker-free route audits, and abandoned clean registration worktrees are not required. Run the two impacted exact-runtime modules once as one 67-test suite under authenticated CPython 3.12.11. The Candidate may contain only the five exact donor postimages and its dedicated operational receipt. One COMPLETE Decision on this Work may jointly grant exact-byte source qualification and protected activation of those five postimages; no later activation-only Work is required. This Work and any Decision on it grant no authority to run or retry science, access or convert scientific seeds, execute dynamics, publish or recover a result, touch a lease, journal, incident, preserved run, or publication fence, or alter the current cue-association failed-publication state. It grants no scientific, empirical, theorem, result, Nursery, Living Mind, architecture, safety, or capability credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,json,os,pathlib,re,signal,subprocess,sys,time\nP=pathlib.Path;R=P.cwd().resolve();START=time.monotonic();LIMIT=120.0\nBASE='ab94d3bf6a1990fdc86fec213768c0c554822091';BT='1ac4413477444fddf3a12e128bde5b00a18b66ab';DONOR='1ed84e3b995f484c0ad91345e84453f90ca65375';DT='7c557f84d899aa7d0ae27e5e175bacb5c1234699';PACK='061356f8bed59144e9ec14ee8a388f41960ce854f40c3b78648456b4b9d936e3'\nPATHS=('experiments/lm_core/RESEARCH_RUNTIME.md','experiments/lm_core/command_center/scientific_result_publisher.py','experiments/lm_core/command_center/work_objects.py','experiments/lm_core/tests/test_scientific_result_publisher.py','experiments/lm_core/tests/test_work_objects.py')\nINFRAW='lmw2-483d94dab98983b7421679365bb54302';INFRAS='054b55e1dcda6cc93c3a5a90354bed8352aeae189eaf2c8262ea3ce7cff0004c';INFRAD='510d5234e62fea6495a32ff6b3846b4114ad22022fa49271fcee8c6303efd8b1'\nPUBW='lmw2-de56eb0b2fbddc3ed7306de60422f8aa';PUBS='f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe';PUBD='5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a'\ndef expired(*_):raise TimeoutError('120-second governance source wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(120)\n",
+      "def run(argv,check=True,text=False,env=None):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';q=subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env=env)\n if check and q.returncode:raise RuntimeError((argv,q.returncode,q.stdout,q.stderr))\n return q\ndef gout(*args):return run(['git',*args]).stdout\ndef gt(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(v):return (json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef obj(v):\n p=dict(v);p.pop('object_sha256',None);return H(stable(p))\ndef ident(rev,path):\n if run(['git','cat-file','-e',f'{rev}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{rev}:{path}');f=gt('ls-tree',rev,'--',path).split();assert len(f)>=4 and f[1]=='blob';return {'bytes':len(raw),'git_blob':f[2],'mode':f[0],'sha256':H(raw)}\ndef load(work,kind,digest):\n p=R/'program/living_mind/work_objects'/work/kind/(digest+'.json');v=json.loads(p.read_bytes());assert v['work_id']==work and v['object_sha256']==digest and obj(v)==digest;return v\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert gt('rev-parse',BASE)==BASE and gt('rev-parse',BASE+'^{tree}')==BT\nassert gt('rev-parse',DONOR)==DONOR and gt('rev-parse',DONOR+'^{tree}')==DT\nassert run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\n",
+      "rows=[]\nfor line in gt('diff','--name-status','--no-renames',BASE,DONOR).splitlines():\n s,p=line.split('\\t',1);rows.append({'path':p,'postimage':ident(DONOR,p),'preimage':ident(BASE,p),'status':s})\nassert tuple(r['path'] for r in rows)==PATHS and all(r['status']=='M' for r in rows)\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\nassert gout('diff','--name-only','--no-renames',BASE,'HEAD','--',*PATHS)==b''\nassert all(ident('HEAD',r['path'])==r['preimage'] for r in rows)\ninfra=load(INFRAW,'decision',INFRAD);pub=load(PUBW,'decision',PUBD)\nassert infra['work_spec_sha256']==INFRAS and infra['disposition']=='complete'\nassert pub['work_spec_sha256']==PUBS and pub['disposition']=='complete'\nrun(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nexpected=[('M',p) for p in PATHS]\ndef staged():return [tuple(x.split('\\t',1)) for x in gt('diff','--cached','--name-status','--no-renames').splitlines()]\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nfor row in rows:\n path=row['path'];raw=(R/path).read_bytes();fields=gt('ls-files','-s','--',path).split();assert {'bytes':len(raw),'git_blob':gt('hash-object',path),'mode':fields[0],'sha256':H(raw)}==row['postimage']\n",
+      "env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONNOUSERSITE']='1'\ncode='import pathlib,sys,unittest;assert sys.flags.isolated==1 and sys.flags.dont_write_bytecode==1 and sys.flags.no_user_site==1;root=pathlib.Path(sys.argv[1]).resolve(strict=True);sys.path.insert(0,str(root));suite=unittest.defaultTestLoader.loadTestsFromNames(sys.argv[2:]);result=unittest.TextTestRunner(verbosity=0).run(suite);raise SystemExit(0 if result.wasSuccessful() else 1)'\ntests=run(['experiments/lm_core/run_exact_python.sh','-c',code,str(R),'experiments.lm_core.tests.test_work_objects','experiments.lm_core.tests.test_scientific_result_publisher'],text=True,env=env)\nif tests.stdout:print(tests.stdout,end='')\nif tests.stderr:print(tests.stderr,end='',file=sys.stderr)\nm=re.search(r'Ran (\\d+) tests?',tests.stderr);assert m and int(m.group(1))==67 and re.search(r'(?m)^OK$',tests.stderr)\nassert staged()==expected and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b'' and gout('diff','--cached','--check')==b''\nassert not any(p.name=='__pycache__' or p.suffix=='.pyc' for root in [P('experiments/lm_core/command_center'),P('experiments/lm_core/tests')] for p in root.rglob('*'))\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','donor_commit':DONOR,'donor_tree':DT,'inventory_sha256':PACK,'candidate_paths':5,'combined_tests':67,'source_qualification':True,'protected_activation':True,'activation':True,'activation_scope':'exact-five-candidate-postimages','activation_effective_on_complete_decision':True,'scientific_seed_access':False,'scientific_execution':False,'result_publication':False,'result_recovery':False,'publication_fence_access':False,'credit':False,'elapsed_seconds':round(elapsed,6)},sort_keys=True))"
+    ],
+    "command_id": "QUALIFY_AND_ACTIVATE_GOVERNANCE_LATENCY_FAST_PATH_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "510d5234e62fea6495a32ff6b3846b4114ad22022fa49271fcee8c6303efd8b1",
+      "work_id": "lmw2-483d94dab98983b7421679365bb54302",
+      "work_spec_sha256": "054b55e1dcda6cc93c3a5a90354bed8352aeae189eaf2c8262ea3ce7cff0004c"
+    },
+    {
+      "decision_sha256": "5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a",
+      "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+      "work_spec_sha256": "f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe"
+    }
+  ],
+  "display_id": "GOVERNANCE_LATENCY_FAST_PATH_SOURCE_ACTIVATION_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "hypothesis_id": "LMHYP-0035",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "GOVERNANCE_LATENCY_FAST_PATH_V1_EXACT_5_PATHS_67_TESTS",
+  "question": "Can one credit-false engineering Work safely qualify and protected-activate an exact five-path governance latency bundle that collapses repeated Git authentication into bounded batches, preserves fail-closed semantics, removes one duplicate publisher validation, and records the one-Work/one-Review/one-Decision operator path?",
+  "question_key": "CONTROL:GOVERNANCE:LATENCY:EXACT_BATCHING_AND_FAST_PATH_V1",
+  "read_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0035.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-483d94dab98983b7421679365bb54302",
+    "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+  ],
+  "scheduling": {
+    "concurrency_group": "governance-latency-fast-path-v1-source-activation",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/RESEARCH_RUNTIME.md",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/command_center/work_objects.py",
+    "experiments/lm_core/tests/test_scientific_result_publisher.py",
+    "experiments/lm_core/tests/test_work_objects.py"
+  ]
+}
