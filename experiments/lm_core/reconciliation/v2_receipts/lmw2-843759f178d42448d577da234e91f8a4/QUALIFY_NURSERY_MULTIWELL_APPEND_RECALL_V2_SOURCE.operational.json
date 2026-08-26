@@ -1,0 +1,53 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,pathlib,signal,subprocess,time\nP=pathlib.Path;ROOT=P.cwd().resolve();START=time.monotonic();LIMIT=285.0\nBASE='a4d8ac36f14542f6508a3c25a9b0454198f60af4';DONOR='4f05e9e6ca2df3ac80761bab3201f79523e3961d';TREE='2aa40927cb14a8319f566906e217da27765c81eb';INVENTORY_SHA256='8116474fa537336955d3221216ba7d8ddd8b176fe8a783e9007d13fb456365b3'\nSCAR_WORK='lmw2-9db503be0e051942e5feb029a0cbd062';SCAR_SPEC='d66c5d4bfd1b5b6fb89a61ffea783f124ed6b432aae2b96ef177f386a043fa4a';SCAR_DECISION='62fac22fdd56f41ef6a6eaf9bb81e6ddff5dab39c85afb0e37c285d910cbe327'\n",
+    "PATHS=['experiments/lm_core/command_center/research_registration.py','experiments/lm_core/command_center/scientific_result_publisher.py','experiments/lm_core/nursery_multiwell_append_recall_v2/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md','experiments/lm_core/nursery_multiwell_append_recall_v2/README.md','experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py','experiments/lm_core/nursery_multiwell_append_recall_v2/model.py','experiments/lm_core/nursery_multiwell_append_recall_v2/requirements-science.lock','experiments/lm_core/nursery_multiwell_append_recall_v2/runner.py','experiments/lm_core/nursery_multiwell_append_recall_v2/scientific_preregistration.json','experiments/lm_core/nursery_multiwell_append_recall_v2/source_contract_check.py','experiments/lm_core/nursery_multiwell_append_recall_v2/tests/__init__.py','experiments/lm_core/nursery_multiwell_append_recall_v2/tests/test_multiwell_append_recall.py','experiments/lm_core/nursery_multiwell_append_recall_v2/validate_results.py','experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V2_DESIGN_2026-08-26.md','experiments/lm_core/tests/test_research_runtime.py','experiments/lm_core/tests/test_scientific_result_publisher.py']\nWS_PATH=f'program/living_mind/work_objects/{SCAR_WORK}/work_spec/{SCAR_SPEC}.json';DECISION_PATH=f'program/living_mind/work_objects/{SCAR_WORK}/decision/{SCAR_DECISION}.json'\n",
+    "def expired(*_):raise TimeoutError('285-second V2 source-qualification wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(285)\ndef run(argv,check=True,text=False):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';r=subprocess.run(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left)\n if check and r.returncode:raise RuntimeError((argv,r.returncode,r.stdout,r.stderr))\n return r\ndef gout(*args):return run(['git',*args]).stdout\ndef gtext(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(value):return (json.dumps(value,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef object_sha(value):\n pre=dict(value);pre.pop('object_sha256',None);return H(stable(pre))\ndef identity(revision,path):\n if run(['git','cat-file','-e',f'{revision}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{revision}:{path}');fields=gtext('ls-tree',revision,'--',path).split();assert len(fields)>=4 and fields[1]=='blob'\n return {'bytes':len(raw),'git_blob':fields[2],'mode':fields[0],'sha256':H(raw)}\n",
+    "assert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert gtext('rev-parse',DONOR)==DONOR and gtext('rev-parse',DONOR+'^')==BASE and gtext('rev-parse',DONOR+'^{tree}')==TREE\nassert run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nrows=[]\nfor line in gtext('diff','--name-status','--no-renames',BASE,DONOR).splitlines():\n status,path=line.split('\\t',1);rows.append({'path':path,'postimage':identity(DONOR,path),'preimage':identity(BASE,path),'status':status})\nraw=json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode();assert len(rows)==16 and [x['path'] for x in rows]==PATHS and H(raw)==INVENTORY_SHA256\nassert all(identity('HEAD',row['path'])==row['preimage'] for row in rows)\n",
+    "spec=json.loads(P(WS_PATH).read_bytes());decision=json.loads(P(DECISION_PATH).read_bytes())\nassert spec['work_id']==SCAR_WORK and spec['object_sha256']==SCAR_SPEC and object_sha(spec)==SCAR_SPEC\nassert decision['work_id']==SCAR_WORK and decision['work_spec_sha256']==SCAR_SPEC and decision['object_sha256']==SCAR_DECISION and object_sha(decision)==SCAR_DECISION and decision['disposition']=='complete'\nrun(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nobserved=[tuple(line.split('\\t',1)) for line in gtext('diff','--cached','--name-status','--no-renames').splitlines()];expected=[(row['status'],row['path']) for row in rows];assert observed==expected,(observed,expected)\nfor row in rows:\n path=row['path'];raw=P(path).read_bytes();post=row['postimage'];assert {'bytes':len(raw),'git_blob':gtext('hash-object',path),'mode':gtext('ls-files','-s','--',path).split()[0],'sha256':H(raw)}==post\nresult=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_multiwell_append_recall_v2/source_contract_check.py'],text=True);assert result.stderr==''\ncontract=json.loads(result.stdout);assert contract['schema']=='nursery-multiwell-append-recall-v2-source-contract-pass-v1' and contract['focused_tests']==17 and contract['synthetic_seed_only'] is True and contract['benchmark'] is None and contract['dt_comparison'] is None\nassert contract['static']['package_paths']==11 and contract['static']['mechanics_ast_identical'] is True and contract['static']['scar_decision_sha256']==SCAR_DECISION and abs(contract['static']['global_transverse_min']-0.16924273363184097)<=1e-12\nassert not any(x.name=='__pycache__' or x.suffix=='.pyc' for x in P('experiments/lm_core/nursery_multiwell_append_recall_v2').rglob('*'))\nassert [tuple(line.split('\\t',1)) for line in gtext('diff','--cached','--name-status','--no-renames').splitlines()]==expected\nassert time.monotonic()-START<LIMIT;signal.alarm(0)\nprint(json.dumps({'candidate_source_files':16,'credit':False,'donor_commit':DONOR,'focused_tests':17,'internal_limit_seconds':285,'long_dynamics':False,'mechanics_ast_identical':True,'scar_decision_sha256':SCAR_DECISION,'scientific_seed_access':False,'status':'PASS','synthetic_master_seed':990207},sort_keys=True,separators=(',',':')))\n"
+  ],
+  "authority_commit": "e06f648bfbbd2d50af64afb67c2fd7a91cf8dba7",
+  "authority_tree": "f2062f3d603ee0e53ef59224d2e7c20c8dde5026",
+  "command_id": "QUALIFY_NURSERY_MULTIWELL_APPEND_RECALL_V2_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "815141213c0cf5aa9160bdd3f1e24e0c8c504d6f9ad52771065c51fdd21ebf73",
+    "role": "producer",
+    "session_id": "20260826T133608Z-codex-retention-builder-v1-4-4d9ad33b"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 372,
+    "sha256": "baba6850eb25af8908d5dd2cb6483991193c44dd5b684dfa22462f164635483d"
+  },
+  "work_id": "lmw2-843759f178d42448d577da234e91f8a4",
+  "work_spec_sha256": "c6466f34369b8b5c65930e3f603ff533217b48943bfaa8ab32ec1272206c4cb2"
+}
