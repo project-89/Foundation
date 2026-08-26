@@ -1,0 +1,89 @@
+{
+  "causal_inputs": [
+    "17a8706f82a386741efb4553398e89d9afcb986b52657d69569ef71813be6cc5",
+    "3c1d0f009b3253ee7db5192d8be17e743720d4714cf809a23145c80d67f944db",
+    "9da45078786781067b0fe32aa3015cf24c4f1aa12d2884ae57d7e290a3e9c7d5"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-plm-write-readout-bridge-v1-diagnostic",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0031.json",
+          "experiments/lm_core/nursery_npd_capacity_surface_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-77dfedf70dcc9e00448fd4ada90abd6e",
+          "experiments/lm_core/research_manifests/lmw2-77dfedf70dcc9e00448fd4ada90abd6e.json",
+          "experiments/lm_core/run_exact_python.sh"
+        ],
+        "write_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0032.json",
+          "experiments/lm_core/nursery_plm_write_readout_bridge_v1",
+          "experiments/lm_core/protocols/NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DESIGN_2026-08-25.md",
+          "experiments/lm_core/reconciliation/v2_receipts",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-77dfedf70dcc9e00448fd4ada90abd6e"
+        ]
+      },
+      "statement": "On the exact registered finite 32-oscillator bridge, the earliest frozen boundary is WRITE_ESTIMATOR_SETTLING_BOTTLENECK because both 856-versus-1712 contrast cosines are below 0.80. The sign and readout evidence remains bounded and suggestive only. This is a credit-false Rung-0 engineering localization and grants no scientific, generic NPD, capacity, growth, Nursery, Living Mind, biological-memory, architecture-rung, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-plm-write-readout-bridge-decision-maker",
+    "context_sha256": "7f52a16ece0cb910407398c1bff3e932a65bfa882cf438851c18b8fe64389f72",
+    "role": "decision_maker",
+    "session_id": "20260826T000050Z-fresh-plm-write-readout-bridge-decision-maker-9da45078"
+  },
+  "display_id": "NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DIAGNOSTIC",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-plm-write-readout-bridge-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260825T233810Z-codex-retention-sensitivity-v12-author-aef6214c",
+      "20260825T234228Z-codex-retention-builder-v1-4-2d10a4e5",
+      "20260825T235215Z-fresh-plm-write-readout-bridge-software-referee-3c1d0f00"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "fe05a606056af509b6d781aeb1ed235c9fdffdec",
+  "integration_tree": "348cbee0f33be5e787f4938ec5273ba67cdc7bff",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0031.json",
+      "experiments/lm_core/nursery_npd_capacity_surface_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-77dfedf70dcc9e00448fd4ada90abd6e",
+      "experiments/lm_core/research_manifests/lmw2-77dfedf70dcc9e00448fd4ada90abd6e.json",
+      "experiments/lm_core/run_exact_python.sh"
+    ],
+    "write_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0032.json",
+      "experiments/lm_core/nursery_plm_write_readout_bridge_v1",
+      "experiments/lm_core/protocols/NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DESIGN_2026-08-25.md",
+      "experiments/lm_core/reconciliation/v2_receipts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-77dfedf70dcc9e00448fd4ada90abd6e"
+    ]
+  },
+  "object_sha256": "96f6babd6776b1142a56e557fa88e892b0c4312d4a6bbf026c000a822f54b4ad",
+  "object_type": "decision",
+  "prepublication_commit": "7b1b0b43970e7ad7cfd897bdbacf3c3900cbc0bd",
+  "prepublication_tree": "e70cf5f1fa1e4fe33a3f066cc1395338ec7c807f",
+  "report": {
+    "bytes": 2991,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-77dfedf70dcc9e00448fd4ada90abd6e/NURSERY_PLM_WRITE_READOUT_BRIDGE_V1_DIAGNOSTIC_COMPLETE_DECISION_2026-08-25.md",
+    "sha256": "7f52a16ece0cb910407398c1bff3e932a65bfa882cf438851c18b8fe64389f72"
+  },
+  "review_sha256s": [
+    "9da45078786781067b0fe32aa3015cf24c4f1aa12d2884ae57d7e290a3e9c7d5"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-77dfedf70dcc9e00448fd4ada90abd6e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "17a8706f82a386741efb4553398e89d9afcb986b52657d69569ef71813be6cc5"
+}
