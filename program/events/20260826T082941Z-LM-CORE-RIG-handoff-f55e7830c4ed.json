@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T08:29:41.053420Z",
+  "branch": "codex/review-nursery-lean-ladder-packet-20260826",
+  "commit": "14ae5736f0374befcfae1260a08113dc482e7fc5",
+  "content_sha256": "f55e7830c4ed22c339f48f5ca9399a122c06342734dd4eb0952e69530b21a585",
+  "id": "20260826T082941Z-LM-CORE-RIG-handoff-f55e7830c4ed",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "A distinct decision maker may adjudicate this packet-scope-only Work; do not treat the Review as Lean, formal, scientific, capability, or rung credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T082648Z-fresh-lm-core-software-referee-dfb96ea9",
+    "status": "complete",
+    "summary": "Independent software PASS for the exact creditless LM-CORE-RIG Nursery Lean-ladder packet-scope amendment; Review 784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370.",
+    "validation": [
+      "Direct byte/topology/receipt/inventory/custody audit PASS: 88/9274/f91deb preimage to 97/9840/41976 postimage with exactly nine ordered additions and every other field invariant.",
+      "One optional lm-work-object-check emitted no output within 15 seconds and was interrupted with no retry; it contributes no positive evidence."
+    ]
+  },
+  "schema_version": 1
+}
