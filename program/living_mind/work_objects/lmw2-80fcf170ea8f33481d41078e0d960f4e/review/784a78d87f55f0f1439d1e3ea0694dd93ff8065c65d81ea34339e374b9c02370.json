@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PACKET_PREIMAGE_SUBSTITUTION",
+      "description": "Bind exact authority and Candidate topology plus packet preimage byte, SHA-256, and Git-blob identities.",
+      "evidence_sha256": "9dc931ad09801d531b62cbc12f65123ba476f1101a267f507d38504e50302ac3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTRA_DUPLICATED_OR_REORDERED_SCOPE",
+      "description": "Require the original 88 unique paths as an exact prefix followed only by the nine registered unique paths in order.",
+      "evidence_sha256": "9dc931ad09801d531b62cbc12f65123ba476f1101a267f507d38504e50302ac3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OTHER_FIELD_OR_ROLE_SCOPE_ESCALATION",
+      "description": "Require role_write_scope to remain absent and every packet field except write_scope to remain byte-semantically invariant.",
+      "evidence_sha256": "9dc931ad09801d531b62cbc12f65123ba476f1101a267f507d38504e50302ac3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_INVENTORY_OR_CUSTODY_SUBSTITUTION",
+      "description": "Bind registered argv/environment, focused receipt, exact Candidate inventory, clean authority parent, Candidate publication, and clean producer close tip.",
+      "evidence_sha256": "9dc931ad09801d531b62cbc12f65123ba476f1101a267f507d38504e50302ac3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_AUTHORITY_TO_CREDIT_LAUNDERING",
+      "description": "Constrain PASS to future packet path authority only and deny Lean, formal, scientific, empirical, capability, safety, integration, and rung credit.",
+      "evidence_sha256": "9dc931ad09801d531b62cbc12f65123ba476f1101a267f507d38504e50302ac3",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NURSERY_LEAN_LADDER_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T081817Z-codex-retention-builder-v1-4-2d620d65"
+  },
+  "object_sha256": "784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370",
+  "object_type": "review",
+  "prepublication_commit": "917e6d9ecfb7c022c369ee05f3b4c092767144ef",
+  "prepublication_tree": "6b1f6b2f38a82271c2cecc3cc5161a8d5a809844",
+  "punches": [],
+  "report": {
+    "bytes": 3616,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-80fcf170ea8f33481d41078e0d960f4e/AMEND_NURSERY_LEAN_LADDER_SOURCE_SCOPE_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "9dc931ad09801d531b62cbc12f65123ba476f1101a267f507d38504e50302ac3"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "9dc931ad09801d531b62cbc12f65123ba476f1101a267f507d38504e50302ac3",
+    "role": "software_reviewer",
+    "session_id": "20260826T082648Z-fresh-lm-core-software-referee-dfb96ea9"
+  },
+  "schema_version": 2,
+  "target_sha256": "b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-80fcf170ea8f33481d41078e0d960f4e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708"
+}
