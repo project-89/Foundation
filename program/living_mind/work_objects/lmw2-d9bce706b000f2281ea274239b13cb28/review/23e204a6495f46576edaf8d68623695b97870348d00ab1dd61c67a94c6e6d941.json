@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "QUALIFICATION_CHILD_DROPS_ISOLATION_FLAG",
+      "description": "Audit whether the exact sealed qualification command preserves the publisher's required isolated CPython boundary in every unittest child and whether the complete 80-test claim was established.",
+      "evidence_sha256": "ac752bd74500f83cb4e81fae22c6de2043483e0d282dd9d33f4371bef26f6eff",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CANDIDATE_SCOPE_SUBSTITUTION",
+      "description": "Bind the reviewed Candidate to its exact three authorized paths, content inventory, commit, tree, and clean parent seal.",
+      "evidence_sha256": "ac752bd74500f83cb4e81fae22c6de2043483e0d282dd9d33f4371bef26f6eff",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_RECEIPT_OR_STDERR_SUBSTITUTION",
+      "description": "Cross-bind the committed focused receipt to the immutable runtime receipt and full stderr identities before interpreting the failure.",
+      "evidence_sha256": "ac752bd74500f83cb4e81fae22c6de2043483e0d282dd9d33f4371bef26f6eff",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARTIAL_SUITE_QUALIFICATION_LAUNDERING",
+      "description": "Reject qualification credit when the first 34-test suite fails and the required downstream 29-test and 17-test suites do not run.",
+      "evidence_sha256": "ac752bd74500f83cb4e81fae22c6de2043483e0d282dd9d33f4371bef26f6eff",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T160556Z-codex-retention-builder-v1-4-258132d8"
+  },
+  "object_sha256": "23e204a6495f46576edaf8d68623695b97870348d00ab1dd61c67a94c6e6d941",
+  "object_type": "review",
+  "prepublication_commit": "f0af9bfe3f7694376ad40db18bab67f22b4b9a9e",
+  "prepublication_tree": "2a6db56ebf92f13530b8babf2f6e8a04c431bc8e",
+  "punches": [
+    {
+      "description": "The manifest's unittest helper invokes sys.executable with -B but omits required -I. The patched publisher correctly refuses the non-isolated child; the 34-test suite ends with 12 failures and 5 errors, and the downstream 29- and 17-test suites do not run. The donor source postimages are therefore not qualified.",
+      "evidence_sha256": "ac752bd74500f83cb4e81fae22c6de2043483e0d282dd9d33f4371bef26f6eff",
+      "punch_id": "QUALIFICATION_CHILD_DROPS_ISOLATION_FLAG",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 4985,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d9bce706b000f2281ea274239b13cb28/NURSERY_MULTIWELL_V2_PUBLISHER_REPAIR_SOURCE_FATAL_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "ac752bd74500f83cb4e81fae22c6de2043483e0d282dd9d33f4371bef26f6eff"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ac752bd74500f83cb4e81fae22c6de2043483e0d282dd9d33f4371bef26f6eff",
+    "role": "software_reviewer",
+    "session_id": "20260826T161256Z-fresh-lm-core-software-referee-4f13e87c"
+  },
+  "schema_version": 2,
+  "target_sha256": "46f701e9f87a6518a9aa479a3240b4b33312b7d40494f3b36169ac7e4b942725",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3adc634d61c75cda60fd8cef19ea6d7092dd620222c5ffc5683abcb366221184"
+}
