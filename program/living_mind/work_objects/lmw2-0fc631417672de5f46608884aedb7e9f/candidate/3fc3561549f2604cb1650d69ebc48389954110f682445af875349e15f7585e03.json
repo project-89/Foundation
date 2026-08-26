@@ -1,0 +1,213 @@
+{
+  "candidate_commit": "c55fc8c7688156f0001f8fac1dd03564abfbb0ba",
+  "candidate_tree": "7d98a2ff18c6a6c463a731c586750bc9ceb18083",
+  "changed_paths": [
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/hypotheses/LMHYP-0034.json",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/README.md",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/model.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/requirements-science.lock",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/scientific_preregistration.json",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/source_contract_check.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/test_multiwell_append_recall.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py",
+    "experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V1_DESIGN_2026-08-26.md",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0fc631417672de5f46608884aedb7e9f/QUALIFY_NURSERY_MULTIWELL_APPEND_RECALL_V1_SOURCE.operational.json",
+    "experiments/lm_core/tests/test_research_runtime.py",
+    "experiments/lm_core/tests/test_scientific_result_publisher.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "986095789a8197f29ffdeab9fc6457022c426559",
+    "candidate_parent_tree": "d2f7fa974ceed087779bd5c9ff7ad6eba13c41e8",
+    "is_clean": true,
+    "main_commit": "986095789a8197f29ffdeab9fc6457022c426559",
+    "main_tree": "d2f7fa974ceed087779bd5c9ff7ad6eba13c41e8",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 17569,
+      "change": "modified",
+      "git_blob": "7c1da5c062603f2c1d621808ce6b2d24e7ba7895",
+      "mode": "100644",
+      "path": "experiments/lm_core/command_center/research_registration.py",
+      "sha256": "2690a22d373dc85fd6fd8ece9c49eb083ca88ee6329076d3a79076f0f6b2de5f"
+    },
+    {
+      "bytes": 158751,
+      "change": "modified",
+      "git_blob": "770c782cce16dc90f2ecf8f3f40c3ce41125fe20",
+      "mode": "100644",
+      "path": "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "sha256": "e08a545591a2d25b2062aacceecafdb8c608a7f7b85255e76d87990ac12b41da"
+    },
+    {
+      "bytes": 2365,
+      "change": "added",
+      "git_blob": "1a9c753d0e5baf3ee6f7234bde316b515ca00a86",
+      "mode": "100644",
+      "path": "experiments/lm_core/hypotheses/LMHYP-0034.json",
+      "sha256": "38a6799f6fe6cd2223d7e047f6e89f7d253390c2bb9af1bf2ddfdfbaad4e4da0"
+    },
+    {
+      "bytes": 2630,
+      "change": "added",
+      "git_blob": "d68025e220d5480ae9440472955b1b5871c8558e",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md",
+      "sha256": "31928946aa289106348bfb63ae8e934940a5ad89215c89c8489bfb84f6621774"
+    },
+    {
+      "bytes": 3573,
+      "change": "added",
+      "git_blob": "a6a8f1cda8b7277862cb1c0bef741a4ed0c035be",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/README.md",
+      "sha256": "532fd3bb1cb729fee0ab66999b9967368bff64d3fdd894d1ac8bca9dc38c6118"
+    },
+    {
+      "bytes": 68,
+      "change": "added",
+      "git_blob": "b3fa36fe30630711450435f96bfe5a5c53d9fb99",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/__init__.py",
+      "sha256": "c79e260fb7720d0cf3c9e1a0a66e0acc9d962c25d18ad1e31737b39c223b17bd"
+    },
+    {
+      "bytes": 25695,
+      "change": "added",
+      "git_blob": "1f0c396c457bafe8774e7ac7fcff6e0085bf23d7",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/model.py",
+      "sha256": "c2af0796d98ea49405113143233831f22f22d32c20f58a5bf9cbc38103966fee"
+    },
+    {
+      "bytes": 152,
+      "change": "added",
+      "git_blob": "e6ccf0471e06023216e91978d4448ba72bcfa79f",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/requirements-science.lock",
+      "sha256": "977bb76e4d65bf6fc26e87c567ec5dc3ca15fcb2114b3951e035b1407c627a81"
+    },
+    {
+      "bytes": 45218,
+      "change": "added",
+      "git_blob": "01a13d2ef315f60c61d02895b64e5dd39eb19806",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+      "sha256": "bbd4322793a20598697f8df0f1e10e0e374e81d654ec51f4741e009bca215af5"
+    },
+    {
+      "bytes": 4986,
+      "change": "added",
+      "git_blob": "eecb6698db6cbdb4d37411ca9509a9b1efc29167",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/scientific_preregistration.json",
+      "sha256": "465eacedd8f8f4c7f3f033347abe38167a6c5dded2bec80d26662836a6e9ea4d"
+    },
+    {
+      "bytes": 17355,
+      "change": "added",
+      "git_blob": "7665b0b55d1a4056bfbd902e2c22c449f94ce0d0",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/source_contract_check.py",
+      "sha256": "1b455f5441cf410a1173f5687928506cb613ac7a1aa92d55ce68a03a1fda1641"
+    },
+    {
+      "bytes": 64,
+      "change": "added",
+      "git_blob": "c9dbb22ab5bb5925f8b52db95fcd5cf3d6092c12",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/__init__.py",
+      "sha256": "1d0bb92c343a93e1e1e454d344c767dc49167601fa82ddb3090984353ce7ba8e"
+    },
+    {
+      "bytes": 19243,
+      "change": "added",
+      "git_blob": "baa463e82936dc764358920e1423b5b187a8e03b",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/test_multiwell_append_recall.py",
+      "sha256": "da1ba4eef6e93b54d77c1043a89c202d86443facbe10c431f32761ccaf085ee6"
+    },
+    {
+      "bytes": 39776,
+      "change": "added",
+      "git_blob": "9acfe4a9a0b8b6ad4901afdd7af3f9a87a903fcd",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py",
+      "sha256": "c66c9081f22f5d349d5c1046187c0fe8bedf99463df2395fd219b4fb532d007e"
+    },
+    {
+      "bytes": 13870,
+      "change": "added",
+      "git_blob": "1b79d9a4d01e62829a0ccb995519a80b3c07d899",
+      "mode": "100644",
+      "path": "experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V1_DESIGN_2026-08-26.md",
+      "sha256": "715668a7e083df357f8342982d821bdb7d3703a3a767e0dfbbf2e614b7cf470b"
+    },
+    {
+      "bytes": 7856,
+      "change": "added",
+      "git_blob": "20d3a00d6ab4b6d21dfdeae4a9cdf6cc1664ae50",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0fc631417672de5f46608884aedb7e9f/QUALIFY_NURSERY_MULTIWELL_APPEND_RECALL_V1_SOURCE.operational.json",
+      "sha256": "7119694aa53243a23abe582e62e7622b1e064a5975a44836916788235ae62026"
+    },
+    {
+      "bytes": 37209,
+      "change": "modified",
+      "git_blob": "4b106ec8ed59799084a267f5f554a4d918628ddb",
+      "mode": "100644",
+      "path": "experiments/lm_core/tests/test_research_runtime.py",
+      "sha256": "fd8b4fda4fe3359f38fabe31f86c2a46b18d19904113c4c012f7f7726656cfca"
+    },
+    {
+      "bytes": 64510,
+      "change": "modified",
+      "git_blob": "49a7052cecac6af802775d582bfaefeed3ce75d8",
+      "mode": "100644",
+      "path": "experiments/lm_core/tests/test_scientific_result_publisher.py",
+      "sha256": "d2c317402de896c83aa6de5278e5a5de1b0e9c00d8c4c33bee74c0a9371903e2"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_SOURCE_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "0d0657a6cb3b77a6af9424ef258c18eac7985384e5193c845f79a7de4b4592c2",
+      "command_id": "QUALIFY_NURSERY_MULTIWELL_APPEND_RECALL_V1_SOURCE",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 7856,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0fc631417672de5f46608884aedb7e9f/QUALIFY_NURSERY_MULTIWELL_APPEND_RECALL_V1_SOURCE.operational.json",
+      "receipt_sha256": "7119694aa53243a23abe582e62e7622b1e064a5975a44836916788235ae62026",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 343,
+      "stdout_sha256": "6c1de6b01d731a54285203a44c283759dc96c8c527736afed08b40965b66b163"
+    }
+  ],
+  "object_sha256": "3fc3561549f2604cb1650d69ebc48389954110f682445af875349e15f7585e03",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "4d9182ffeaa891b0b00bba278588ccf6053784f4759d364c48aee1c6f81fe1bf"
+  ],
+  "prepublication_commit": "c55fc8c7688156f0001f8fac1dd03564abfbb0ba",
+  "prepublication_tree": "7d98a2ff18c6a6c463a731c586750bc9ceb18083",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e5e0cf0734172c582092611103e9d6edb8faf6f13868d9ec856c2edd77ea3579",
+    "role": "producer",
+    "session_id": "20260826T104733Z-codex-retention-builder-v1-4-8d36de77"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-0fc631417672de5f46608884aedb7e9f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4d9182ffeaa891b0b00bba278588ccf6053784f4759d364c48aee1c6f81fe1bf"
+}
