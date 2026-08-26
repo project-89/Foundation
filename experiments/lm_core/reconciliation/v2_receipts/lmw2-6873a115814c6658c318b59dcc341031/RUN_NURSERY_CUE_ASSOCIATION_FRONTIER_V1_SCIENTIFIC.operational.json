@@ -1,0 +1,53 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+    "--mode",
+    "governed",
+    "--out-dir",
+    "experiments/lm_core/results/nursery_cue_association_frontier_v1/governed-v1",
+    "--lease-claim",
+    "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1/governed-v1.json"
+  ],
+  "authority_commit": "595fb5cc927f6b221b5cd572cdd5eef6974780c9",
+  "authority_tree": "c25898143acf58498358b78d8f7b5b234b1d794f",
+  "command_id": "RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SCIENTIFIC",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 2,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "d1e7455835f1b0f6dc1e82f103cef1ffbf0c8a5d12b40c3a97c00b6f21bd7d7b",
+    "role": "producer",
+    "session_id": "20260826T215256Z-codex-retention-builder-v1-4-8a25448c"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 87,
+    "sha256": "1de403327fc8db433d02807f7d52bf749701e74aa8e541f3c8efa63f94ae6bd7"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-6873a115814c6658c318b59dcc341031",
+  "work_spec_sha256": "8c04b2b14a502f83655eab58966d942bf37aac208792d34498c91ef7cdc1f69f"
+}
