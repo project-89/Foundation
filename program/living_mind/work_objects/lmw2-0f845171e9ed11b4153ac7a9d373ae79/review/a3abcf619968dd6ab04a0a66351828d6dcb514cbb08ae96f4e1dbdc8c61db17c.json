@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SPENT_COHORT_REUSE_OR_FRESH_SEED_SELECTION",
+      "description": "Require the COMPLETE V1 scar Decision, exact disjoint V2 quartet, one-shot semantics, and synthetic-990207 source custody.",
+      "evidence_sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POST_OUTPUT_PREREGISTRATION_OR_READINESS_LAUNDERING",
+      "description": "Require frozen source identities to predate V2 registration and a side-effect-free custody refusal before seed selection.",
+      "evidence_sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "GRAPH_MODE_OR_PREFIX_SUBSTITUTION",
+      "description": "Bind the exact graph, degree/color census, harmonics, prefixes, structural digest, and transverse floor.",
+      "evidence_sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MECHANICS_DURATION_REPLICATE_OR_THRESHOLD_DRIFT",
+      "description": "Require static V1/V2 equality for mechanics, durations, replicates, scoring rules, and quantitative gates.",
+      "evidence_sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTROL_ERASURE_OR_DIAGNOSTIC_RESCUE",
+      "description": "Bind the exact hard-control census, per-seed diagnostics, and non-gating status of additive, oracle, and nested-EP arms.",
+      "evidence_sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTROL_FAILURE_LAUNDERED_AS_INVALID_OR_RETRYABLE",
+      "description": "Require explicit publishable credit-false control terminals and the integrity-only INVALID boundary.",
+      "evidence_sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TERMINAL_REORDERING_OR_POSITIVE_OVERRUN",
+      "description": "Require BOTH, OVERWRITE, and SCRAMBLE precedence before all seven primary failure rungs and the sole positive terminal.",
+      "evidence_sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CORPUS_OR_CLAIM_PROMOTION",
+      "description": "Require the exact four-file 5 MB cage, false execution credit, and finite Rung-0 claim ceiling.",
+      "evidence_sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V2_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260826T142955Z-codex-retention-builder-v1-4-41ae7a89"
+  },
+  "object_sha256": "a3abcf619968dd6ab04a0a66351828d6dcb514cbb08ae96f4e1dbdc8c61db17c",
+  "object_type": "review",
+  "prepublication_commit": "5f2f2f3c007206fedc2defe680fabced1e5d19d8",
+  "prepublication_tree": "39e6678d283bce67685503f82bb62304ebda47aa",
+  "punches": [],
+  "report": {
+    "bytes": 9288,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f845171e9ed11b4153ac7a9d373ae79/NURSERY_MULTIWELL_APPEND_RECALL_V2_PREREG_REVIEW_2026-08-26.md",
+    "sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095"
+  },
+  "review_kind": "prereg",
+  "reviewer": {
+    "actor_id": "fresh-nursery-multiwell-v2-prereg-referee",
+    "context_sha256": "e3ee3b6cee1281560cb8ef946649243236fe41ce802763a503af649754df9095",
+    "role": "prereg_reviewer",
+    "session_id": "20260826T144412Z-fresh-nursery-multiwell-v2-prereg-referee-e3ee3b6c"
+  },
+  "schema_version": 2,
+  "target_sha256": "84ddb8cee639a3aff097ad06e5044cdabae08e00f4c0499a6d80b88b9b63eeeb",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c"
+}
