@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,re,shutil,subprocess,tempfile,time\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest();START=time.monotonic();LIMIT=240.0\nANCHOR='a72bf277f72352feca5a29e1e1965ec12458409a';DONOR='cc248d52322ecb8fd6e08544e40914e005f600a8';PARENT='b02385d138afd11ca91b37839ba2e51751041122';TREE='57b1123cf2fe9ac0d3f0d234dcb6b2f27811f37e';DELTA='71d6c0d9767515625a6504092603fe023023ca124a0f9dbed578b449b73bc094'\nPW='lmw2-80fcf170ea8f33481d41078e0d960f4e';PWS='26fd92fcf7a2b377694d7071b0333e4ce0d7776735729a26b891bd7826f86708';PC='b4dd5095b3bf36918eb90929590077d3b3a94c9078cfb1afa2867d9aa3deabd8';PR='784a78d87f55f0f1439d1e3ea0694dd93ff8065c65d81ea34339e374b9c02370';PD='c449811ee322f8b1155681aefbd9899809bce6fd24ef759b9a9c480bd704a035'\nA={'Foundation/Rung0_Substrate/MassWeightedModeMap.lean':('774d7673b68f6c9b325ddb15d7d7fdecdf4f2c85',13507,'eb5754847938e3043eb92f2513fae0b4298b4826f1d94795bc05e533f8d5f720'),'Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean':('fda66572e7ff780167f92bc1bcd2f763283f4f60',17965,'6072a5757102113e548f4a3b538598d98e991c39ec8633b54da58ad102b9e928')}\nPATHS=sorted(A);T=['Foundation.Rung0_Substrate.MassWeightedModeMap','Foundation.Rung0_Substrate.KuramotoTopologyTransport'];N='Foundation.Rung0.'\nD=[N+x for x in 'modeTotalMass massWeightedPhasor massWeightedReversePhasor massWeightedHarmonicMoment massWeightedFingerprint massWeightedHarmonicMoment_eq_phasor_mul_reverse massWeightedHarmonicMoment_phase_shift massWeightedFingerprint_phase_shift massWeightedHarmonicMoment_perm modeTotalMass_perm massWeightedFingerprint_perm modeTotalMass_conservative_refinement massWeightedPhasor_conservative_refinement massWeightedReversePhasor_conservative_refinement massWeightedHarmonicMoment_conservative_refinement massWeightedFingerprint_conservative_refinement'.split()]\nD += [N+x for x in 'fiberAggregate fiberAggregate_total prolongPhase prolongPhase_apply restrictForce restrictForce_apply pushforwardCoupling doubleSum_mul_eq_pushforward totalMass_eq_of_fiber_conservative totalCoupling_eq_of_fiber_conservative kuramotoEnergy_prolong_pushforward kuramotoEnergy_conservative_transport kuramotoGrad_apply_transport kuramotoGrad_restrict_prolong_pushforward kuramotoGrad_conservative_transport parent_critical_of_child_critical prolongPhase_comp kuramotoEnergy_two_step_transport node_totalMass_eq_of_fiber_conservative node_totalCoupling_eq_of_fiber_conservative node_kuramotoEnergy_conservative_transport node_kuramotoGrad_conservative_transport node_parent_critical_of_child_critical node_kuramotoEnergy_two_step_transport'.split()]\ndef run(a,check=True,**kw):\n left=LIMIT-(time.monotonic()-START);assert left>0,'240-second internal wall exhausted';r=subprocess.run(a,timeout=left,check=False,**kw)\n if check and r.returncode:raise RuntimeError((a,r.returncode,getattr(r,'stdout',None),getattr(r,'stderr',None)))\n return r\ndef git(*a):return run(['git',*a],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()\ndef stable(o):return (json.dumps(o,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef load(k,d):\n q=P('program/living_mind/work_objects')/PW/k/(d+'.json');o=json.loads(q.read_bytes());assert o['object_sha256']==d and H(stable({x:y for x,y in o.items() if x!='object_sha256'}))==d and o['work_id']==PW;return o\nassert len(A)==2 and len(T)==2 and len(D)==40 and len(set(D))==40\nassert git('status','--porcelain')=='' and run(['git','merge-base','--is-ancestor',ANCHOR,'HEAD'],check=False).returncode==0 and run(['git','merge-base','--is-ancestor',PARENT,'HEAD'],check=False).returncode==0\nw=load('work_spec',PWS);c=load('candidate',PC);v=load('review',PR);d=load('decision',PD)\nassert c['work_spec_sha256']==PWS and v['work_spec_sha256']==PWS and v['target_type']=='candidate' and v['target_sha256']==PC and v['verdict']=='PASS'\n",
+    "assert d['work_spec_sha256']==PWS and d['disposition']=='complete' and d['review_sha256s']==[PR] and sorted(d['causal_inputs'])==sorted([PWS,PC,PR]) and d['integration_commit']==ANCHOR\npacket=P('program/packets/LM-CORE-RIG.json').read_bytes();assert len(packet)==9840 and H(packet)=='41976a891ada5e7d4fe1dee91db81340396a3c38c07643c3d5a26a10ff909820';po=json.loads(packet);assert all(po['write_scope'].count(p)==1 for p in PATHS)\nfor p in PATHS:assert not P(p).exists() and not P(p).is_symlink(),('destination exists',p)\nassert git('rev-parse',DONOR)==DONOR and git('rev-parse',DONOR+'^')==PARENT and git('rev-parse',DONOR+'^{tree}')==TREE\nassert git('diff-tree','--no-commit-id','--name-only','-r',DONOR).splitlines()==PATHS\ndelta=run(['git','diff','--binary','--full-index',PARENT,DONOR,'--',*PATHS],stdout=subprocess.PIPE).stdout;assert H(delta)==DELTA\nfor p,(blob,n,h) in A.items():\n assert git('rev-parse',DONOR+':'+p)==blob\n raw=run(['git','cat-file','blob',blob],stdout=subprocess.PIPE).stdout;assert len(raw)==n and H(raw)==h and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\nrun(['git','cherry-pick','--no-commit',DONOR],stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nassert git('diff','--cached','--name-only').splitlines()==PATHS;run(['git','diff','--cached','--check'])\nfor p,(blob,n,h) in A.items():\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and git('hash-object',p)==blob and re.search(rb'\\b(?:sorry|admit|axiom|unsafe|opaque)\\b',raw) is None\nassert P('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.31.0-rc1'\nW={x.strip() for x in P('AXIOM_ALLOWLIST.txt').read_text().splitlines() if x.strip() and not x.lstrip().startswith('#')};assert W=={'propext','Classical.choice','Quot.sound'}\nZ=P('.lake');M=Z/'packages/mathlib';assert Z.is_dir() and not Z.is_symlink() and (Z/'packages').is_dir() and not (Z/'packages').is_symlink();assert git('-C',str(M),'rev-parse','HEAD')=='d568c8c09630de097a046763c17b9ea99f95f950';assert sum(1 for x in (M/'.lake/build/lib/lean').rglob('*.olean'))>=8113\nlake=shutil.which('lake');assert lake is not None\nb=run([lake,'--no-cache','build',*T],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)\nsource='import Foundation.Rung0_Substrate.MassWeightedModeMap\\nimport Foundation.Rung0_Substrate.KuramotoTopologyTransport\\n\\n'+'\\n'.join('#print axioms '+x for x in D)+'\\n';q=None\ntry:\n with tempfile.NamedTemporaryFile(mode='w',suffix='.lean',prefix='nursery_mass_topology_axioms_',dir=os.environ['TMPDIR'],delete=False,encoding='utf-8') as f:f.write(source);q=f.name\n a=run([lake,'env','lean',q],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)\nfinally:\n if q is not None:P(q).unlink(missing_ok=True)\nassert a.stderr=='';out=a.stdout;assert 'sorryAx' not in out and all((\"'\"+x+\"'\") in out for x in D)\nbases=re.findall(r'depends on axioms: \\[([^\\]]*)\\]',out,re.S)\nfor basis in bases:assert {x.strip() for x in re.sub(r'\\s+',' ',basis).split(',') if x.strip()}<=W\nassert len(bases)+out.count('does not depend on any axioms')==len(D)\nfor p,(blob,n,h) in A.items():\n raw=P(p).read_bytes();assert len(raw)==n and H(raw)==h and git('hash-object',p)==blob\nstatus=git('status','--porcelain=v1','--untracked-files=all').splitlines();assert status==['A  '+p for p in PATHS],status\nelapsed=time.monotonic()-START;assert elapsed<=LIMIT\n",
+    "print(json.dumps({'status':'PASS','credit':False,'source_files':2,'donor_commit':DONOR,'donor_parent':PARENT,'donor_tree':TREE,'delta_sha256':DELTA,'focused_targets':2,'public_declarations':40,'forbidden_tokens':['admit','axiom','opaque','sorry','unsafe'],'axiom_allowlist':sorted(W),'build_stdout_sha256':H(b.stdout.encode()),'build_stderr_sha256':H(b.stderr.encode()),'axiom_stdout_sha256':H(out.encode()),'axiom_stderr_sha256':H(a.stderr.encode()),'packet_lineage':{'work_id':PW,'work_spec_sha256':PWS,'candidate_sha256':PC,'review_sha256':PR,'decision_sha256':PD},'internal_limit_seconds':240,'elapsed_seconds':round(elapsed,6),'foundation_umbrella':False,'node_meta_generation':False,'generated_views':False,'full_ci':False,'scientific_execution':False,'scientific_seed_access':False},sort_keys=True))\n"
+  ],
+  "authority_commit": "b81f031d78ffa4d3609817e67d7b0a392f82fdb2",
+  "authority_tree": "dca90ecfcb74b7178d8af4fadc2f4d9c7fdfc5e1",
+  "command_id": "QUALIFY_NURSERY_MASS_WEIGHTED_TOPOLOGY_TRANSPORT_EXACT_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "84b447c2f94853aa882e7088e8aec2056998c09a703767928b991c4c4f42ff99",
+    "role": "producer",
+    "session_id": "20260826T130645Z-codex-retention-builder-v1-4-c0a85a2b"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1515,
+    "sha256": "4b94269e5c6b6f7127f5b381ca00b67b0029176b8864577a46af0396d84fed03"
+  },
+  "work_id": "lmw2-60e2e8d25e8dd4c4def4b4bbe625550b",
+  "work_spec_sha256": "eee5f86122ce10122c492d6bccadc98fbafed8ffbd2c87d8c027b68255fd2f2d"
+}
