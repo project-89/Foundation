@@ -1,0 +1,128 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "843759f178d42448d577da234e91f8a440b3627b79ca2158e549f2c29221e34f",
+    "role": "author",
+    "session_id": "20260826T132841Z-codex-retention-sensitivity-v12-author-e13ffbe7"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-multiwell-append-recall-v2-source-qualification-only",
+      "max_rung": 0,
+      "statement": "Credit-false engineering source qualification only. With exact COMPLETE V1 scar dependency lmw2-9db503be0e051942e5feb029a0cbd062 / WorkSpec d66c5d4bfd1b5b6fb89a61ffea783f124ed6b432aae2b96ef177f386a043fa4a / Decision 62fac22fdd56f41ef6a6eaf9bb81e6ddff5dab39c85afb0e37c285d910cbe327 already closed, transplant the exact 16-file observability-repair donor commit 4f05e9e6ca2df3ac80761bab3201f79523e3961d / tree 2aa40927cb14a8319f566906e217da27765c81eb / compact preimage-postimage inventory SHA-256 8116474fa537336955d3221216ba7d8ddd8b176fe8a783e9007d13fb456365b3 atop exact clean-main ancestor a4d8ac36f14542f6508a3c25a9b0454198f60af4. Run only the default synthetic-990207 source contract under a 285-second internal wall; its 17 focused and hostile tests, exact mechanics-AST comparison, graph/curvature/force checks, direct publisher route, per-seed hard-control recomputation, authority-worktree import isolation, exact command/root/corpus custody, and invalid-assay boundary must pass. Do not invoke long dynamics, optional benchmark/calibration flags, broad CI, V1 result evidence, or any scientific seed lane. This grants no empirical result, basin or recall finding, learned write, capacity, generic NPD, growth, Nursery, Living Mind, architecture, safety, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-multiwell-append-recall-v2-source",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "62fac22fdd56f41ef6a6eaf9bb81e6ddff5dab39c85afb0e37c285d910cbe327",
+      "work_id": "lmw2-9db503be0e051942e5feb029a0cbd062",
+      "work_spec_sha256": "d66c5d4bfd1b5b6fb89a61ffea783f124ed6b432aae2b96ef177f386a043fa4a"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V2_SOURCE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys;exec(''.join(sys.argv[1:]))",
+        "import hashlib,json,pathlib,signal,subprocess,time\nP=pathlib.Path;ROOT=P.cwd().resolve();START=time.monotonic();LIMIT=285.0\nBASE='a4d8ac36f14542f6508a3c25a9b0454198f60af4';DONOR='4f05e9e6ca2df3ac80761bab3201f79523e3961d';TREE='2aa40927cb14a8319f566906e217da27765c81eb';INVENTORY_SHA256='8116474fa537336955d3221216ba7d8ddd8b176fe8a783e9007d13fb456365b3'\nSCAR_WORK='lmw2-9db503be0e051942e5feb029a0cbd062';SCAR_SPEC='d66c5d4bfd1b5b6fb89a61ffea783f124ed6b432aae2b96ef177f386a043fa4a';SCAR_DECISION='62fac22fdd56f41ef6a6eaf9bb81e6ddff5dab39c85afb0e37c285d910cbe327'\n",
+        "PATHS=['experiments/lm_core/command_center/research_registration.py','experiments/lm_core/command_center/scientific_result_publisher.py','experiments/lm_core/nursery_multiwell_append_recall_v2/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md','experiments/lm_core/nursery_multiwell_append_recall_v2/README.md','experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py','experiments/lm_core/nursery_multiwell_append_recall_v2/model.py','experiments/lm_core/nursery_multiwell_append_recall_v2/requirements-science.lock','experiments/lm_core/nursery_multiwell_append_recall_v2/runner.py','experiments/lm_core/nursery_multiwell_append_recall_v2/scientific_preregistration.json','experiments/lm_core/nursery_multiwell_append_recall_v2/source_contract_check.py','experiments/lm_core/nursery_multiwell_append_recall_v2/tests/__init__.py','experiments/lm_core/nursery_multiwell_append_recall_v2/tests/test_multiwell_append_recall.py','experiments/lm_core/nursery_multiwell_append_recall_v2/validate_results.py','experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V2_DESIGN_2026-08-26.md','experiments/lm_core/tests/test_research_runtime.py','experiments/lm_core/tests/test_scientific_result_publisher.py']\nWS_PATH=f'program/living_mind/work_objects/{SCAR_WORK}/work_spec/{SCAR_SPEC}.json';DECISION_PATH=f'program/living_mind/work_objects/{SCAR_WORK}/decision/{SCAR_DECISION}.json'\n",
+        "def expired(*_):raise TimeoutError('285-second V2 source-qualification wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(285)\ndef run(argv,check=True,text=False):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';r=subprocess.run(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left)\n if check and r.returncode:raise RuntimeError((argv,r.returncode,r.stdout,r.stderr))\n return r\ndef gout(*args):return run(['git',*args]).stdout\ndef gtext(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(value):return (json.dumps(value,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef object_sha(value):\n pre=dict(value);pre.pop('object_sha256',None);return H(stable(pre))\ndef identity(revision,path):\n if run(['git','cat-file','-e',f'{revision}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{revision}:{path}');fields=gtext('ls-tree',revision,'--',path).split();assert len(fields)>=4 and fields[1]=='blob'\n return {'bytes':len(raw),'git_blob':fields[2],'mode':fields[0],'sha256':H(raw)}\n",
+        "assert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert gtext('rev-parse',DONOR)==DONOR and gtext('rev-parse',DONOR+'^')==BASE and gtext('rev-parse',DONOR+'^{tree}')==TREE\nassert run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nrows=[]\nfor line in gtext('diff','--name-status','--no-renames',BASE,DONOR).splitlines():\n status,path=line.split('\\t',1);rows.append({'path':path,'postimage':identity(DONOR,path),'preimage':identity(BASE,path),'status':status})\nraw=json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode();assert len(rows)==16 and [x['path'] for x in rows]==PATHS and H(raw)==INVENTORY_SHA256\nassert all(identity('HEAD',row['path'])==row['preimage'] for row in rows)\n",
+        "spec=json.loads(P(WS_PATH).read_bytes());decision=json.loads(P(DECISION_PATH).read_bytes())\nassert spec['work_id']==SCAR_WORK and spec['object_sha256']==SCAR_SPEC and object_sha(spec)==SCAR_SPEC\nassert decision['work_id']==SCAR_WORK and decision['work_spec_sha256']==SCAR_SPEC and decision['object_sha256']==SCAR_DECISION and object_sha(decision)==SCAR_DECISION and decision['disposition']=='complete'\nrun(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nobserved=[tuple(line.split('\\t',1)) for line in gtext('diff','--cached','--name-status','--no-renames').splitlines()];expected=[(row['status'],row['path']) for row in rows];assert observed==expected,(observed,expected)\nfor row in rows:\n path=row['path'];raw=P(path).read_bytes();post=row['postimage'];assert {'bytes':len(raw),'git_blob':gtext('hash-object',path),'mode':gtext('ls-files','-s','--',path).split()[0],'sha256':H(raw)}==post\nresult=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_multiwell_append_recall_v2/source_contract_check.py'],text=True);assert result.stderr==''\ncontract=json.loads(result.stdout);assert contract['schema']=='nursery-multiwell-append-recall-v2-source-contract-pass-v1' and contract['focused_tests']==17 and contract['synthetic_seed_only'] is True and contract['benchmark'] is None and contract['dt_comparison'] is None\nassert contract['static']['package_paths']==11 and contract['static']['mechanics_ast_identical'] is True and contract['static']['scar_decision_sha256']==SCAR_DECISION and abs(contract['static']['global_transverse_min']-0.16924273363184097)<=1e-12\nassert not any(x.name=='__pycache__' or x.suffix=='.pyc' for x in P('experiments/lm_core/nursery_multiwell_append_recall_v2').rglob('*'))\nassert [tuple(line.split('\\t',1)) for line in gtext('diff','--cached','--name-status','--no-renames').splitlines()]==expected\nassert time.monotonic()-START<LIMIT;signal.alarm(0)\nprint(json.dumps({'candidate_source_files':16,'credit':False,'donor_commit':DONOR,'focused_tests':17,'internal_limit_seconds':285,'long_dynamics':False,'mechanics_ast_identical':True,'scar_decision_sha256':SCAR_DECISION,'scientific_seed_access':False,'status':'PASS','synthetic_master_seed':990207},sort_keys=True,separators=(',',':')))\n"
+      ],
+      "command_id": "QUALIFY_NURSERY_MULTIWELL_APPEND_RECALL_V2_SOURCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "c6466f34369b8b5c65930e3f603ff533217b48943bfaa8ab32ec1272206c4cb2",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "2db0709c52447a48ea838105c9c09e8cfbf7e319",
+  "prepublication_tree": "11ab91dc2865138629b4b322619f14a42b89e3e9",
+  "question": {
+    "protocol_evidence_id": "NURSERY_MULTIWELL_APPEND_RECALL_V2_SOURCE_CONTRACT_16_FILES_17_TESTS",
+    "question_key": "CONTROL:NURSERY:MULTIWELL_APPEND_RECALL:SOURCE_QUALIFICATION:V2",
+    "statement": "Can the exact V2 observability-repair donor be transplanted as a 16-file Candidate after the exact separate V1 scar Work is COMPLETE, with mechanics and all gates unchanged, and pass the bounded synthetic-990207 source, publisher, import-isolation, hard-control observability, custody, and hostile contract without long dynamics or scientific-seed access?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0034.json",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/model.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v1/scientific_preregistration.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-843759f178d42448d577da234e91f8a4",
+      "experiments/lm_core/research_manifests/lmw2-843759f178d42448d577da234e91f8a4.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-9db503be0e051942e5feb029a0cbd062/decision/62fac22fdd56f41ef6a6eaf9bb81e6ddff5dab39c85afb0e37c285d910cbe327.json",
+      "program/living_mind/work_objects/lmw2-9db503be0e051942e5feb029a0cbd062/work_spec/d66c5d4bfd1b5b6fb89a61ffea783f124ed6b432aae2b96ef177f386a043fa4a.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/README.md",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/requirements-science.lock",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/runner.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/scientific_preregistration.json",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/source_contract_check.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/tests/__init__.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/tests/test_multiwell_append_recall.py",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/validate_results.py",
+      "experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V2_DESIGN_2026-08-26.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-843759f178d42448d577da234e91f8a4",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py"
+    ]
+  },
+  "work_id": "lmw2-843759f178d42448d577da234e91f8a4"
+}
