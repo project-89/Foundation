@@ -1,0 +1,80 @@
+{
+  "claim": {
+    "claim_id": "nursery-multiwell-append-recall-v1-protected-source-activation-only",
+    "max_rung": 0,
+    "statement": "Engineering, credit-false protected-byte activation only. Consume COMPLETE source Decision 49ce97877cadf206069a018ce5562f810b15eaeffa309de96c5750765bd4f38b for Work lmw2-0fc631417672de5f46608884aedb7e9f / WorkSpec 4d9182ffeaa891b0b00bba278588ccf6053784f4759d364c48aee1c6f81fe1bf / Candidate 3fc3561549f2604cb1650d69ebc48389954110f682445af875349e15f7585e03 / PASS software Review c21676098b963c45f38105789ee93f3c25b7613c904dea3b50a391b344c0d938. Attest, without rewriting, exactly the 17 reviewed postimages from donor 328b0e19158aec2fef60cb048296f1ef65c92932 / tree c52b74a76d8306d67e13ac888fc285479d1f50ae and inventory SHA-256 4a03b405a5675d779a11f91b871c7f120cbb6fdda9cd94a978f745b8c74fa80a already present on clean canonical main. Re-run only the sealed 16-test synthetic-990107 source contract and four bounded readiness/control-plane tests; explicitly bind the future scientific producer/executor role set, exact output/lease/receipt write roots, readiness builder Candidate custody, and readiness-not-execution attempt law. The Candidate may add only its compact operational receipt and must change zero source bytes. This grants protected activation of only those 17 exact source identities. It grants no scientific Work, seed access, execution, RunReceipt, result, basin or recall finding, learned write, capacity, generic NPD, topology invariance, growth, biology, Nursery or Living Mind capability, architecture rung, safety, or empirical credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,io,json,pathlib,re,signal,subprocess,sys,time,unittest\nP=pathlib.Path;ROOT=P.cwd().resolve();START=time.monotonic();LIMIT=285.0\nSOURCE_WORK='lmw2-0fc631417672de5f46608884aedb7e9f';SOURCE_SPEC='4d9182ffeaa891b0b00bba278588ccf6053784f4759d364c48aee1c6f81fe1bf';SOURCE_CAND='3fc3561549f2604cb1650d69ebc48389954110f682445af875349e15f7585e03';SOURCE_REVIEW='c21676098b963c45f38105789ee93f3c25b7613c904dea3b50a391b344c0d938';SOURCE_DECISION='49ce97877cadf206069a018ce5562f810b15eaeffa309de96c5750765bd4f38b';SOURCE_INTEGRATION='64a2e8560566312a8abae8ca43692c4a61fa5020'\nDONOR_BASE='1aaa8a4cc681af6ce97052867b6ae3b6698d50bf';DONOR='328b0e19158aec2fef60cb048296f1ef65c92932';DONOR_TREE='c52b74a76d8306d67e13ac888fc285479d1f50ae';INVENTORY_SHA256='4a03b405a5675d779a11f91b871c7f120cbb6fdda9cd94a978f745b8c74fa80a'\n",
+      "PATHS=['experiments/lm_core/command_center/research_registration.py','experiments/lm_core/command_center/scientific_result_publisher.py','experiments/lm_core/hypotheses/LMHYP-0034.json','experiments/lm_core/nursery_multiwell_append_recall_v1/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md','experiments/lm_core/nursery_multiwell_append_recall_v1/README.md','experiments/lm_core/nursery_multiwell_append_recall_v1/__init__.py','experiments/lm_core/nursery_multiwell_append_recall_v1/model.py','experiments/lm_core/nursery_multiwell_append_recall_v1/requirements-science.lock','experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py','experiments/lm_core/nursery_multiwell_append_recall_v1/scientific_preregistration.json','experiments/lm_core/nursery_multiwell_append_recall_v1/source_contract_check.py','experiments/lm_core/nursery_multiwell_append_recall_v1/tests/__init__.py','experiments/lm_core/nursery_multiwell_append_recall_v1/tests/test_multiwell_append_recall.py','experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py','experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V1_DESIGN_2026-08-26.md','experiments/lm_core/tests/test_research_runtime.py','experiments/lm_core/tests/test_scientific_result_publisher.py']\nSOURCE_RECEIPT=f'experiments/lm_core/reconciliation/v2_receipts/{SOURCE_WORK}/QUALIFY_NURSERY_MULTIWELL_APPEND_RECALL_V1_SOURCE.operational.json'\ndef expired(*_):raise TimeoutError('285-second protected-activation wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(285)\ndef run(argv,check=True,text=False):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';r=subprocess.run(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left)\n if check and r.returncode:raise RuntimeError((argv,r.returncode,r.stdout,r.stderr))\n return r\ndef gout(*args):return run(['git',*args]).stdout\ndef gtext(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(value):return (json.dumps(value,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef object_sha(value):\n pre=dict(value);pre.pop('object_sha256',None);return H(stable(pre))\n",
+      "def identity(revision,path):\n if run(['git','cat-file','-e',f'{revision}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{revision}:{path}');fields=gtext('ls-tree',revision,'--',path).split();assert len(fields)>=4 and fields[1]=='blob'\n return {'bytes':len(raw),'git_blob':fields[2],'mode':fields[0],'sha256':H(raw)}\ndef load(kind,digest):\n path=ROOT/'program/living_mind/work_objects'/SOURCE_WORK/kind/(digest+'.json');value=json.loads(path.read_bytes());assert value['work_id']==SOURCE_WORK and value['object_sha256']==digest and object_sha(value)==digest;return value\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert gtext('rev-parse',DONOR)==DONOR and gtext('rev-parse',DONOR+'^')==DONOR_BASE and gtext('rev-parse',DONOR+'^{tree}')==DONOR_TREE\nassert run(['git','merge-base','--is-ancestor',SOURCE_INTEGRATION,'HEAD'],check=False).returncode==0\nrows=[]\nfor line in gtext('diff','--name-status','--no-renames',DONOR_BASE,DONOR).splitlines():\n status,path=line.split('\\t',1);rows.append({'path':path,'postimage':identity(DONOR,path),'preimage':identity(DONOR_BASE,path),'status':status})\nassert len(rows)==17 and [row['path'] for row in rows]==PATHS\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==INVENTORY_SHA256\nassert all(identity('HEAD',row['path'])==row['postimage'] for row in rows)\nbaseline=[identity('HEAD',path) for path in PATHS]\n",
+      "spec=load('work_spec',SOURCE_SPEC);candidate=load('candidate',SOURCE_CAND);review=load('review',SOURCE_REVIEW);decision=load('decision',SOURCE_DECISION)\nassert candidate['work_spec_sha256']==SOURCE_SPEC and candidate['candidate_commit']=='c55fc8c7688156f0001f8fac1dd03564abfbb0ba'\nassert review['target_type']=='candidate' and review['target_sha256']==SOURCE_CAND and review['work_spec_sha256']==SOURCE_SPEC and review['verdict']=='PASS'\nassert decision['work_spec_sha256']==SOURCE_SPEC and decision['disposition']=='complete' and decision['review_sha256s']==[SOURCE_REVIEW]\nassert sorted(decision['causal_inputs'])==sorted([SOURCE_SPEC,SOURCE_CAND,SOURCE_REVIEW]) and decision['integration_commit']==SOURCE_INTEGRATION\ninventory={row['path']:row for row in candidate['content_inventory']};assert set(PATHS).issubset(inventory) and set(candidate['changed_paths'])==set(PATHS+[SOURCE_RECEIPT])\nfor row in rows:\n item=inventory[row['path']];post=row['postimage'];assert item['bytes']==post['bytes'] and item['git_blob']==post['git_blob'] and item['mode']==post['mode'] and item['sha256']==post['sha256'] and item['change']=={'A':'added','M':'modified'}[row['status']]\ncontract_run=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_multiwell_append_recall_v1/source_contract_check.py'],text=True);assert contract_run.stderr==''\ncontract=json.loads(contract_run.stdout);assert contract['schema']=='nursery-multiwell-append-recall-v1-source-contract-pass-v1' and contract['focused_tests']==16 and contract['synthetic_seed_only'] is True and contract['benchmark'] is None and contract['dt_comparison'] is None\nassert contract['static']['package_paths']==11 and abs(contract['static']['global_transverse_min']-0.16924273363184097)<=1e-12\n",
+      "control_names=['experiments.lm_core.tests.test_research_runtime.ResearchRuntimeTests.test_scientific_manifest_gets_full_review_and_executor_boundary','experiments.lm_core.tests.test_research_executor.ResearchExecutorTests.test_scientific_readiness_receipt_does_not_spend_execution','tests.test_foundationctl.ProgramValidationTests.test_launch_scope_admission_mirrors_exact_role_and_science_retry_law','tests.test_foundationctl.ProgramValidationTests.test_launch_preflight_attempt_census_excludes_readiness_candidate']\ncontrol_code=\"import pathlib,sys,unittest;sys.path.insert(0,str(pathlib.Path.cwd()));names=\"+repr(control_names)+\";r=unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.loadTestsFromNames(names));assert r.wasSuccessful() and r.testsRun==4\"\ncontrols=run(['experiments/lm_core/run_exact_python.sh','-c',\"import sys;exec(''.join(sys.argv[1:]))\",control_code],text=True);assert controls.stdout=='' and re.search(r'Ran 4 tests',controls.stderr) and re.search(r'(?m)^OK$',controls.stderr)\nsys.path.insert(0,str(ROOT));from experiments.lm_core.command_center import research_registration as rr;from experiments.lm_core.command_center import scientific_result_publisher as pub\nfuture={'claim':{'claim_id':'parity-probe','max_rung':0,'statement':'Static parity probe only.'},'command':{'argv':['experiments/lm_core/run_exact_python.sh','experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py','--mode','governed','--out-dir',pub.NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,'--lease-claim',pub.NURSERY_MULTIWELL_APPEND_RECALL_CLAIM],'command_id':'PARITY_PROBE_ONLY','cwd':'.'},'dependencies':[{'decision_sha256':SOURCE_DECISION,'work_id':SOURCE_WORK,'work_spec_sha256':SOURCE_SPEC}],'display_id':'PARITY_PROBE_ONLY','experiment_type':'scientific','hypothesis_links':[{'hypothesis_definition_sha256':'96882a1ef5d0f22dc0f31d8dbb9d9819dee6a4bdb850405572d68f16a7964079','hypothesis_id':'LMHYP-0034','relation':'test','role':'primary'}],'protocol_evidence_id':pub.NURSERY_MULTIWELL_APPEND_RECALL_PROTOCOL_ID,'question':'Static parity probe only?','question_key':'CONTROL:NURSERY:MULTIWELL:PARITY:PROBE','read_paths':['experiments/lm_core/nursery_multiwell_append_recall_v1'],'scheduling':{'concurrency_group':'parity-probe','conflicts_with':[],'priority':'P1','resource_class':'experiment_light'},'schema_version':2,'write_paths':[pub.NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,pub.NURSERY_MULTIWELL_APPEND_RECALL_CLAIM]}\nfuture_spec,projection=rr.compile_work_spec(future,repo_root=ROOT,authority_commit='a'*40,authority_tree='b'*40,actor='author',session_id='session')\nexpected=sorted([pub.NURSERY_MULTIWELL_APPEND_RECALL_OUTPUT,pub.NURSERY_MULTIWELL_APPEND_RECALL_CLAIM,projection['receipt_root']]);assert future_spec['scope']['write_paths']==expected and projection['scientific_completion_supported'] is True\nassert future_spec['controls']['required_review_kinds']==['contract','prereg','software','result'] and future_spec['controls']['require_separate_executor'] is True and future_spec['controls']['require_immutable_run_receipt'] is True\nassert {'producer','executor'}.issubset(future_spec['roles']['allowed_roles'])\npacket=json.loads((ROOT/'program/packets/LM-CORE-RIG.json').read_bytes());roots=packet['write_scope'];candidate_root=f\"program/living_mind/work_objects/{future_spec['work_id']}/candidate\";assert packet['roles']['builder']=='codex-retention-builder-v1-4' and all(any(path==root or path.startswith(root+'/') for root in roots) for path in expected+[candidate_root])\n",
+      "assert [identity('HEAD',path) for path in PATHS]==baseline\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert not any(path.name=='__pycache__' or path.suffix=='.pyc' for path in P('experiments/lm_core/nursery_multiwell_append_recall_v1').rglob('*'))\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'activation':'exact-seventeen-current-postimage-attestation','control_tests':4,'credit':False,'focused_tests':16,'future_readiness_role_write_scope_parity':True,'internal_limit_seconds':285,'long_dynamics':False,'scientific_seed_access':False,'source_bytes_changed':0,'source_decision_sha256':SOURCE_DECISION,'source_postimages_attested':17,'status':'PASS','synthetic_master_seed':990107},sort_keys=True,separators=(',',':')))\n"
+    ],
+    "command_id": "ACTIVATE_NURSERY_MULTIWELL_APPEND_RECALL_V1_PROTECTED_SOURCE",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "49ce97877cadf206069a018ce5562f810b15eaeffa309de96c5750765bd4f38b",
+      "work_id": "lmw2-0fc631417672de5f46608884aedb7e9f",
+      "work_spec_sha256": "4d9182ffeaa891b0b00bba278588ccf6053784f4759d364c48aee1c6f81fe1bf"
+    }
+  ],
+  "display_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_PROTECTED_ACTIVATION_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "96882a1ef5d0f22dc0f31d8dbb9d9819dee6a4bdb850405572d68f16a7964079",
+      "hypothesis_id": "LMHYP-0034",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_MULTIWELL_APPEND_RECALL_V1_PROTECTED_ACTIVATION_17_FILES_20_TESTS",
+  "question": "Can the already-canonical exact 17-postimage multiwell bundle receive its separately required protected-byte activation authority, without rewriting a source byte, after rechecking the sealed 16-test source contract and four readiness/control-plane parity tests?",
+  "question_key": "CONTROL:NURSERY:MULTIWELL_APPEND_RECALL:PROTECTED_ACTIVATION:V1",
+  "read_paths": [
+    "experiments/lm_core/hypothesis.schema.json",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1",
+    "experiments/lm_core/research_manifest.example.json",
+    "experiments/lm_core/research_manifest.schema.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/tests/test_research_executor.py",
+    "foundationctl",
+    "program/living_mind/work_objects/lmw2-0fc631417672de5f46608884aedb7e9f",
+    "program/packets/LM-CORE-RIG.json",
+    "tests/test_foundationctl.py"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-multiwell-append-recall-v1-protected-activation",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/hypotheses/LMHYP-0034.json",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/PUBLISHER_ADAPTER_ACTIVATION_PLAN.md",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/README.md",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/model.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/requirements-science.lock",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/runner.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/scientific_preregistration.json",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/source_contract_check.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/tests/test_multiwell_append_recall.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v1/validate_results.py",
+    "experiments/lm_core/protocols/NURSERY_MULTIWELL_APPEND_RECALL_V1_DESIGN_2026-08-26.md",
+    "experiments/lm_core/tests/test_research_runtime.py",
+    "experiments/lm_core/tests/test_scientific_result_publisher.py"
+  ]
+}
