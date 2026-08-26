@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-26T09:13:25.533148Z",
+  "branch": "codex/review-nursery-multiwell-five-module-fatal-20260826",
+  "commit": "59807c37a8bbe64157a798a0617096f8c5af7925",
+  "content_sha256": "334cdcfb738af8a989e46c8a5e19564dbc2f2acc5e9fddc31da96698e4ddf4c6",
+  "id": "20260826T091325Z-LM-CORE-RIG-handoff-334cdcfb738a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Adjudicate Work lmw2-d47ae9d81c2c935f59e7629fc158e23f against FATAL Review 4e9b562a3f1ed61f8088558b062d713facdef61849d2650af75fea6f7dfe41bc, then register a governed engineering successor whose exact assertion uses target_type/target_sha256."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260826T090559Z-fresh-lm-core-software-referee-bd597a09",
+    "status": "complete",
+    "summary": "Published one independent FATAL software Review for failed Nursery multiwell five-module formal Work. The exact command uses nonexistent Review field candidate_sha256; schema-v2 binding is target_type=candidate and target_sha256. The failed Candidate remains receipt-only and credit-false, with no source transplant or build.",
+    "validation": [
+      "Review 4e9b562a3f1ed61f8088558b062d713facdef61849d2650af75fea6f7dfe41bc published once after zero-state audit and committed at 59807c37.",
+      "Report 3633 bytes SHA-256 cfa566f0f6b7ffac53e688e6a8cb737e1549daf318cca976a0b8e4bde12052f6.",
+      "Operational receipt eedf8dc29d64588018c220517899ddfa5b364c759819e2a721cc0db02e4f8621 records KeyError candidate_sha256 before transplant/build.",
+      "No optional object-check, Lean, build, CI, or science was run; exact three-path additive coordination scope only."
+    ]
+  },
+  "schema_version": 1
+}
