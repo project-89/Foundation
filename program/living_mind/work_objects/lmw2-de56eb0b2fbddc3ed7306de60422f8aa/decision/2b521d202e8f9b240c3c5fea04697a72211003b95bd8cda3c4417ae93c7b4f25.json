@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "460e5f9166eb2070fde6a1758261f9697c3e60a2e60fc9b8be8bda747b123df2",
+    "eacebba0a11bb60e0393f80ce622182646d9650a18c115b7ac806d4c1e2119c0",
+    "ce387a0f8487c6edb0e3a56049515aa3bb73118f62acf58f6f177d3623e6c388"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 2,
+      "predecessor_work_spec_sha256": "460e5f9166eb2070fde6a1758261f9697c3e60a2e60fc9b8be8bda747b123df2",
+      "reason": "replace only the stale BASE-to-HEAD preimage, donor-transplant, source-staging, and expected-staging logic with fail-closed current-HEAD authentication that all 16 paths exactly equal the frozen donor postimages, including path, mode, blob, bytes, and SHA-256, plus empty donor-versus-HEAD name-only diff; perform no source restore, staging, or write; require clean index, tracked worktree, and untracked census before cache census and after tests so the Candidate is receipt-only; preserve the exact generation-1 donor and compact inventory, claim and question, three dependencies and authority identities, scope and scheduling, roles and separations, fail-closed cache census, 11+6+34 tests, synthetic seed 990307 only, runtime and environment binding, 240-second internal wall and all external custody bounds, combined qualification-plus-protected-activation boundary, receipt fields, and every no-science/no-registration/no-publication prohibition"
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-association-frontier-v1-source-qualification-and-protected-activation-only",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+        ]
+      },
+      "statement": "Deny the exact generation-1 rung-0 combined source-qualification and protected-activation claim. The command failed on its stale current-authority preimage assertion before mutation, cache census, all 51 intended tests, or PASS; its Candidate is receipt-only and its sole independent Review is FATAL. Grant no source qualification, protected activation, activation, execution, recovery, result, scientific, empirical, learned-recall, association, basin, capacity, generic-NPD, growth, integration, capability, safety, Nursery, Living Mind, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "cue-association-g1-corrected-decision-maker",
+    "context_sha256": "9f63d2ee43503c09a1e5049b9063184f98b4825a3cd6cf94f21e3f2d5c418b35",
+    "role": "decision_maker",
+    "session_id": "20260826T204727Z-cue-association-g1-corrected-decision-maker-current-postimages"
+  },
+  "display_id": "NURSERY_CUE_ASSOC_FRONTIER_V1_SOURCE_ACTIVATION_001",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "cue-association-g1-corrected-author",
+      "cue-association-g1-static-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T202041Z-cue-association-g1-corrected-author-cache-census",
+      "20260826T203411Z-codex-retention-builder-v1-4-ed69434e",
+      "20260826T204000Z-cue-association-g1-static-software-referee-fatal"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+    ]
+  },
+  "object_sha256": "2b521d202e8f9b240c3c5fea04697a72211003b95bd8cda3c4417ae93c7b4f25",
+  "object_type": "decision",
+  "prepublication_commit": "dcde7e75ba123702f7618a6e33f5c191c5fab957",
+  "prepublication_tree": "0de164bbf63a14b22ffad6deb024c01ef69b235c",
+  "report": {
+    "bytes": 5037,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-de56eb0b2fbddc3ed7306de60422f8aa/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_SOURCE_ACTIVATION_G1_CORRECTED_DECISION_2026-08-26.md",
+    "sha256": "9f63d2ee43503c09a1e5049b9063184f98b4825a3cd6cf94f21e3f2d5c418b35"
+  },
+  "review_sha256s": [
+    "ce387a0f8487c6edb0e3a56049515aa3bb73118f62acf58f6f177d3623e6c388"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "460e5f9166eb2070fde6a1758261f9697c3e60a2e60fc9b8be8bda747b123df2"
+}
