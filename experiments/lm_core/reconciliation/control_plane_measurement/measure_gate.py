@@ -1081,7 +1081,7 @@ SAFE_ROOT_TEMPLATES: dict[str, tuple[str, ...]] = {
         "test_foundationctl*.py",
     ),
     "living-mind-tests": (
-        "<python>", "-m", "unittest", "discover", "-s",
+        "<python>", "ci/run_living_mind_unittest.py", "discover", "-s",
         "experiments/lm_core/tests", "-p", "test_*.py",
     ),
     "n2-regressions": ("<python>", "certs/n2_strict_minima/test_checker.py"),
