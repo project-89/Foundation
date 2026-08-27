@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-27T01:49:18.757790Z",
+  "branch": "codex/decision-cue-p2-field-alignment-v1-final-20260827",
+  "commit": "d091e5f1a9419a353a29b29749e19052de8cd5be",
+  "content_sha256": "9c4186ed7d5f30565cfd2e37e0cf653990652f66547153b59090538da733c3b6",
+  "id": "20260827T014918Z-LM-CORE-RIG-handoff-9c4186ed7d5f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260827T014524Z-fresh-lm-core-evidence-adjudicator-a309a773",
+    "status": "complete",
+    "summary": "Published COMPLETE Decision 3992c6df for the cue P2 field-alignment diagnostic; granted only credit-false rung-0 P2 mechanism localization and protected activation of seven exact source postimages while retaining summary and receipt as evidence.",
+    "validation": [
+      "Static custody audit only: WorkSpec, Candidate, sole PASS Review, report, result, seven-source manifest, Git inventory, and guarded canonical fast-forwards matched exact identities; no checker, test, dynamics, seed, CI, or global validator run."
+    ]
+  },
+  "schema_version": 1
+}
