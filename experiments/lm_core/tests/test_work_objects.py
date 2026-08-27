@@ -1742,6 +1742,36 @@ class WorkObjectV2Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
             subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.name", "Work Object Fixture"],
+                cwd=root,
+                check=True,
+            )
+            subprocess.run(
+                ["git", "config", "user.email", "work-object-fixture@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            (root / ".fixture-ref-witness").write_text(
+                "stable ref witness\n", encoding="utf-8"
+            )
+            subprocess.run(
+                ["git", "add", "--", ".fixture-ref-witness"], cwd=root, check=True
+            )
+            commit_environment = {
+                **os.environ,
+                "GIT_AUTHOR_DATE": "2000-01-01T00:00:00+00:00",
+                "GIT_COMMITTER_DATE": "2000-01-01T00:00:00+00:00",
+            }
+            subprocess.run(
+                [
+                    "git", "-c", "commit.gpgsign=false", "commit", "-q", "-m",
+                    "test: establish fixture ref witness",
+                ],
+                cwd=root,
+                env=commit_environment,
+                check=True,
+            )
             target = root / "program/living_mind"
             target.mkdir(parents=True)
             for name in (
