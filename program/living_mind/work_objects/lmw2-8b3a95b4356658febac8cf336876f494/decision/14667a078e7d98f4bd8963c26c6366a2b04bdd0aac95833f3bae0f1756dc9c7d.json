@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "9071d98be352cf9d1625411ece7ddf641c067c7cf1a1933a60af27be1bfb24ea",
+    "926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254",
+    "f8c88b574cdd81a3e32612fccaf56580dd84d1cdc3f466c46275d898ccaa9e7f"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254",
+      "reason": "repair only P0 REF_SNAPSHOT_ALLOWS_MIXED_VIEW: bind exact direct and symbolic HEAD identity plus the complete ref namespace at operation entry; resolve every moving authority root once and require every history, ancestry, blob, tree, Candidate-custody, dependency, and semantic Git authority read to use explicit immutable OIDs from that single captured view or fail closed before admission/publication; add hostile tests for S-to-T-to-S ABA between distinct first-seen reads, attached-to-detached HEAD at one OID, same-OID symbolic HEAD retargeting, and worker/cache cleanup on every failure edge. Preserve the exact three-path source surface, allowing only strictly necessary repair/test deltas in work_objects.py and test_work_objects.py while foundationctl remains byte-exact; preserve the exact question, claim ceiling, dependency, read/write scope, scheduling, two-module command, environment binding, generation-bound receipt and no-replace/historical behavior, roles and separations, and every no-science/no-recovery/no-preserved-run prohibition."
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "governance-append-latency-root-fix-v1-exact-source-and-protected-activation",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+        ]
+      },
+      "statement": "Deny the exact generation-0 rung-0 combined exact-byte source-qualification and protected-activation claim. The sole software Review is FATAL because boundary-only ref comparison permits S-to-T-to-S ABA to mix live Git authority views and resolved-OID-only HEAD capture misses same-OID direct/symbolic identity drift. Passing captured tests do not cure the false central invariant. Grant no source qualification, protected activation, activation, execution, integration, science or scientific retry, seed/corpus/result or preserved-run access, result publication or recovery, empirical or theorem result, lease, journal, incident, publication-fence mutation, Nursery, Living Mind, architecture, safety, promotion, capability, or other credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "governance-append-latency-g0-corrected-decision-maker",
+    "context_sha256": "634d7fe5879029c76450fb7b5df9668bd92e7cd6865206d3461e80aaef1e0361",
+    "role": "decision_maker",
+    "session_id": "20260827T065331Z-governance-append-latency-g0-corrected-decision-maker-ref-snapshot"
+  },
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T062715Z-codex-retention-sensitivity-v12-author-9b40970b",
+      "20260827T063543Z-codex-retention-builder-v1-4-e9ca5302",
+      "20260827T064635Z-fresh-lm-core-software-referee-724aace1"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+    ]
+  },
+  "object_sha256": "14667a078e7d98f4bd8963c26c6366a2b04bdd0aac95833f3bae0f1756dc9c7d",
+  "object_type": "decision",
+  "prepublication_commit": "55170fbad14bf292c85d46940057563b04808deb",
+  "prepublication_tree": "9cec8a5feb62e75f3e1085dad64b482d636e19c5",
+  "report": {
+    "bytes": 6687,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1_G0_CORRECTED_DECISION_2026-08-26.md",
+    "sha256": "634d7fe5879029c76450fb7b5df9668bd92e7cd6865206d3461e80aaef1e0361"
+  },
+  "review_sha256s": [
+    "f8c88b574cdd81a3e32612fccaf56580dd84d1cdc3f466c46275d898ccaa9e7f"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254"
+}
