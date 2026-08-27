@@ -405,8 +405,73 @@ def _create_git_validation_view(
     return str(view), environment
 
 
+def _capture_unbound_git_root(root: Path) -> tuple[str, dict[str, Any]] | None:
+    """Hold an absent ``.git`` marker as an operation-terminal sentinel."""
+
+    root_key = str(root.resolve(strict=True))
+    flags = os.O_RDONLY | os.O_DIRECTORY | getattr(os, "O_CLOEXEC", 0)
+    flags |= getattr(os, "O_NOFOLLOW", 0)
+    try:
+        directory_fd = os.open(root_key, flags)
+    except OSError as exc:
+        raise ForensicRequired(f"cannot bind unbound Git root: {exc}") from exc
+    try:
+        before = os.fstat(directory_fd)
+        if not stat.S_ISDIR(before.st_mode):
+            raise ForensicRequired("unbound Git root is not a directory")
+        try:
+            os.stat(".git", dir_fd=directory_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        except OSError as exc:
+            raise ForensicRequired(f"cannot inspect Git repository marker: {exc}") from exc
+        else:
+            os.close(directory_fd)
+            return None
+        return root_key, {
+            "directory_fd": directory_fd,
+            "directory_identity": (
+                before.st_dev, before.st_ino, before.st_mode, before.st_nlink,
+                before.st_mtime_ns, before.st_ctime_ns,
+            ),
+        }
+    except BaseException:
+        os.close(directory_fd)
+        raise
+
+
+def _validate_unbound_git_roots(snapshot: dict[str, Any]) -> None:
+    """Require every sentinel marker and containing directory to stay unchanged."""
+
+    for state in snapshot["unbound_roots"].values():
+        directory_fd = state["directory_fd"]
+        try:
+            os.stat(".git", dir_fd=directory_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        except OSError as exc:
+            raise ForensicRequired(f"cannot recheck Git repository marker: {exc}") from exc
+        else:
+            raise ForensicRequired(
+                "Git repository marker changed during terminally unbound validation snapshot"
+            )
+        after = os.fstat(directory_fd)
+        identity = (
+            after.st_dev, after.st_ino, after.st_mode, after.st_nlink,
+            after.st_mtime_ns, after.st_ctime_ns,
+        )
+        if identity != state["directory_identity"]:
+            raise ForensicRequired(
+                "Git repository marker changed during terminally unbound validation snapshot"
+            )
+
+
 def _remember_git_root(snapshot: dict[str, Any], root: Path) -> str:
     root_key = str(root.resolve(strict=True))
+    if snapshot["unbound_roots"]:
+        raise ForensicRequired(
+            "Git authority query attempted under a terminally unbound validation snapshot"
+        )
     roots = snapshot["roots"]
     if root_key not in roots:
         layout = _git_repository_layout(Path(root_key))
@@ -464,6 +529,22 @@ def _close_git_validation_views(snapshot: dict[str, Any]) -> None:
         shutil.rmtree(state["view"], ignore_errors=True)
 
 
+def _discard_git_validation_snapshot(snapshot: dict[str, Any]) -> None:
+    """Release every operation-local view, sentinel, worker cache, and memo."""
+
+    _close_git_validation_views(snapshot)
+    for state in snapshot["unbound_roots"].values():
+        try:
+            os.close(state["directory_fd"])
+        except OSError:
+            pass
+    for name in (
+        "queries", "roots", "unbound_roots", "validations", "workers", "blobs",
+        "commit_parents", "ancestry",
+    ):
+        snapshot[name].clear()
+
+
 @contextlib.contextmanager
 def git_validation_snapshot(root: Path) -> Iterable[None]:
     """Deduplicate Git reads inside one captured immutable authority view.
@@ -474,8 +555,10 @@ def git_validation_snapshot(root: Path) -> Iterable[None]:
     those names over the immutable object store, and directs every authority
     query to that frozen view.  Live S-to-T-to-S ref movement therefore cannot
     mix two query results even if the endpoint maps match.  Mutable filesystem
-    reads are never cached.  Nested callers share the bounded view; ref drift is
-    rejected and all temporary names and caches are discarded at the boundary.
+    reads are never cached.  An initially absent repository installs an active
+    terminal sentinel, so later marker restoration cannot reopen live Git.
+    Nested callers share the bounded state; drift is rejected and all temporary
+    names, sentinels, and caches are discarded at the boundary.
     """
 
     active = _GIT_VALIDATION_SNAPSHOT.get()
@@ -486,6 +569,7 @@ def git_validation_snapshot(root: Path) -> Iterable[None]:
     snapshot: dict[str, Any] = {
         "queries": {},
         "roots": {},
+        "unbound_roots": {},
         "validations": {},
         "workers": {},
         "blobs": {},
@@ -495,18 +579,11 @@ def git_validation_snapshot(root: Path) -> Iterable[None]:
     try:
         _remember_git_root(snapshot, root)
     except ForensicRequired:
-        try:
-            (root / ".git").lstat()
-        except FileNotFoundError:
-            # Preserve non-repository precondition errors (for example an
-            # activation-path symlink rejection) without pretending that an
-            # authority view exists.  A repository whose view cannot be bound
-            # always fails closed.
-            yield
-            return
-        except OSError as exc:
-            raise ForensicRequired(f"cannot inspect Git repository marker: {exc}") from exc
-        raise
+        sentinel = _capture_unbound_git_root(root)
+        if sentinel is None:
+            raise
+        root_key, state = sentinel
+        snapshot["unbound_roots"][root_key] = state
     token = _GIT_VALIDATION_SNAPSHOT.set(snapshot)
     try:
         yield
@@ -525,8 +602,9 @@ def git_validation_snapshot(root: Path) -> Iterable[None]:
             )
             if after != state["refs"]:
                 raise ForensicRequired("Git refs changed during validation snapshot")
+        _validate_unbound_git_roots(snapshot)
     finally:
-        _close_git_validation_views(snapshot)
+        _discard_git_validation_snapshot(snapshot)
         _GIT_VALIDATION_SNAPSHOT.reset(token)
 
 

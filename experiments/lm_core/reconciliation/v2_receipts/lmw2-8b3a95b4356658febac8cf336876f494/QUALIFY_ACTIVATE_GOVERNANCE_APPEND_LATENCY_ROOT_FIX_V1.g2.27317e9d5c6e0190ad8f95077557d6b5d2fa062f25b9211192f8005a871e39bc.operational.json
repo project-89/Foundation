@@ -1,0 +1,65 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "--repo-root",
+    ".",
+    "--base",
+    "4cfc3f06064f66cb74b3a42b344073a3a2c339c5",
+    "--donor",
+    "9b3cdfbc31c215756ea01f7032d761751bc03a7a",
+    "--path",
+    "experiments/lm_core/command_center/work_objects.py",
+    "--path",
+    "experiments/lm_core/tests/test_work_objects.py",
+    "--test",
+    "experiments.lm_core.tests.test_research_executor",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects",
+    "--cache-root",
+    "experiments/lm_core/command_center",
+    "--cache-root",
+    "experiments/lm_core/tests"
+  ],
+  "authority_commit": "2c422ae705bda7cd643537844e967a8fd426e198",
+  "authority_tree": "20f908e28fc0d0f0e124abf636c6077e1664c21b",
+  "command_id": "QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a01f2985f94ab77b216c3fb452dac5dcd22804a1ed968286843dbc809a53229e",
+    "role": "producer",
+    "session_id": "20260827T074315Z-codex-retention-builder-v1-4-21808bf5"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 3452,
+    "sha256": "0304205c57d466931c103b720db9788be1e244a485f8e90b3ba29695893b20f6"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494",
+  "work_spec_sha256": "27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc"
+}

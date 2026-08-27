@@ -1021,6 +1021,100 @@ class WorkObjectV2Tests(unittest.TestCase):
             with WO.git_validation_snapshot(root):
                 self.assertEqual(WO._git(root, "rev-parse", "HEAD"), advanced)
 
+    def test_git_validation_unbound_sentinel_blocks_restored_repository(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            marker = root / "marker.txt"
+            marker.write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            head = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            hidden = root / ".git.hidden"
+            os.rename(root / ".git", hidden)
+            original_run = subprocess.run
+
+            with mock.patch.object(WO.subprocess, "run", wraps=original_run) as git_run:
+                with self.assertRaisesRegex(WO.ForensicRequired, "marker changed"):
+                    with WO.git_validation_snapshot(root):
+                        snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
+                        self.assertIsNotNone(snapshot)
+                        root_key = str(root.resolve(strict=True))
+                        self.assertEqual(snapshot["roots"], {})
+                        self.assertEqual(list(snapshot["unbound_roots"]), [root_key])
+                        directory_fd = snapshot["unbound_roots"][root_key]["directory_fd"]
+                        os.rename(hidden, root / ".git")
+                        with self.assertRaisesRegex(
+                            WO.ForensicRequired, "terminally unbound"
+                        ):
+                            WO._git(root, "rev-parse", "HEAD")
+                        with self.assertRaisesRegex(
+                            WO.ForensicRequired, "terminally unbound"
+                        ):
+                            WO._git_show_bytes(root, "HEAD", "marker.txt")
+                        with self.assertRaisesRegex(
+                            WO.ForensicRequired, "terminally unbound"
+                        ):
+                            WO._is_ancestor(root, head, "HEAD")
+                        with self.assertRaisesRegex(
+                            WO.ForensicRequired, "terminally unbound"
+                        ):
+                            with WO.git_validation_snapshot(root):
+                                self.fail("nested sentinel context yielded")
+
+            self.assertEqual(git_run.call_count, 1)
+            self.assertFalse(
+                any(
+                    call.args and call.args[0] == ["git", "rev-parse", "HEAD"]
+                    for call in git_run.call_args_list
+                )
+            )
+            for name in (
+                "queries", "roots", "unbound_roots", "validations", "workers", "blobs",
+                "commit_parents", "ancestry",
+            ):
+                self.assertEqual(snapshot[name], {})
+            with self.assertRaises(OSError):
+                os.fstat(directory_fd)
+            self.assertIsNone(WO._GIT_VALIDATION_SNAPSHOT.get())
+
+    def test_git_validation_unbound_sentinel_cleans_success_and_body_failure(self) -> None:
+        for body_failure in (False, True):
+            with self.subTest(body_failure=body_failure), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                expected = (
+                    self.assertRaisesRegex(RuntimeError, "hostile body failure")
+                    if body_failure
+                    else contextlib.nullcontext()
+                )
+                snapshot = None
+                directory_fd = None
+                with expected:
+                    with WO.git_validation_snapshot(root):
+                        snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
+                        root_key = str(root.resolve(strict=True))
+                        directory_fd = snapshot["unbound_roots"][root_key]["directory_fd"]
+                        if body_failure:
+                            raise RuntimeError("hostile body failure")
+                self.assertIsNotNone(snapshot)
+                self.assertIsNotNone(directory_fd)
+                for name in (
+                    "queries", "roots", "unbound_roots", "validations", "workers", "blobs",
+                    "commit_parents", "ancestry",
+                ):
+                    self.assertEqual(snapshot[name], {})
+                with self.assertRaises(OSError):
+                    os.fstat(directory_fd)
+                self.assertIsNone(WO._GIT_VALIDATION_SNAPSHOT.get())
+
     def test_canonical_parser_rejects_duplicate_keys_and_nonfinite_values(self) -> None:
         with self.assertRaisesRegex(WO.WorkObjectError, "duplicate JSON key"):
             WO.parse_json_bytes(b'{"value": 1, "value": 2}\n', require_stable=False)
