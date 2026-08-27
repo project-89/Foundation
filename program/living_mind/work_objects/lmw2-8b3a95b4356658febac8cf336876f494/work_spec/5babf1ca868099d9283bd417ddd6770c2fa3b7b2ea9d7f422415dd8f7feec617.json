@@ -1,0 +1,125 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "8b3a95b4356658febac8cf336876f494a4d63d01a1c5233264381afda32a7d22",
+    "role": "author",
+    "session_id": "20260827T071508Z-codex-retention-sensitivity-v12-author-225977e1"
+  },
+  "authorizing_decision_sha256": "14667a078e7d98f4bd8963c26c6366a2b04bdd0aac95833f3bae0f1756dc9c7d",
+  "claim_ceiling": [
+    {
+      "claim_id": "governance-append-latency-root-fix-v1-exact-source-and-protected-activation",
+      "max_rung": 0,
+      "statement": "Credit-false engineering source qualification plus protected activation only. Qualify the exact frozen three-path postimage surface from donor fc344a9ea6be52de3c3471e0cda3998b278cbf72 / tree 0e20de7ab892ef4ff1d6e83689b51c9529c1e822 against exact clean base 8a9f78a89b96638faf9ad0413bcbe42129f445ff / tree 6ac9537e473a57ef2dd8d86eb1305c8ed5bff153. The base already contains the reviewed generation-0 performance postimages. Generation 1 changes only work_objects.py and test_work_objects.py to repair P0 REF_SNAPSHOT_ALLOWS_MIXED_VIEW; the reviewed foundationctl postimage remains byte-for-byte unchanged. Preserve the generation-0 performance mechanism: repeated immutable Git queries and semantic validations share one bounded operation cache, causal blobs use one operation-local git cat-file worker, and repeated ancestry checks use one all-ref-plus-HEAD commit graph. The repair captures raw direct-or-symbolic HEAD identity plus the sorted complete ref namespace, including symbolic targets and resolved OIDs, requires two equal entry captures, materializes those captured names in a private operation-local Git namespace over the immutable object store, and routes every Git authority query and cat-file worker through that frozen namespace. Repository binding and ambient Git redirects are pinned; a repository whose immutable view cannot be bound fails closed; nested calls cannot fall back to live names; mutation-census HEAD reads use the frozen view while mutable filesystem inventory remains uncached; terminal repository-layout, direct/symbolic HEAD, and complete-ref drift fails closed; workers, query caches, blob caches, and temporary namespaces are discarded at the operation boundary. Hostile tests prove distinct first-seen reads remain on S across live S-to-T-to-S ABA, same-OID symbolic HEAD retargeting is rejected, attached-to-detached HEAD at the same OID is rejected, ordinary ref drift fails closed, and worker/view cleanup holds on success and failure. Historical byte-exact validation, inactive non-repository precondition behavior, command identity, object schemas, no-replace publication, and all unaffected semantics remain unchanged. Exact donor postimages are work_objects.py SHA-256 fd399cfedbf36f9560a9daf81cc5bccf7377cdbcf9eeff48b507bbf653cc05d3 / blob 97ff4ca9bae477e39a61678a7a34a445db66b201 / 176083 bytes / mode 100644; test_work_objects.py SHA-256 845d89d8a98adad2794062455a8573abd884132df11ed80f5b7ef916f04d89f0 / blob 30002b3273de77d954c07d575dc1c6617dfa7d09 / 80603 bytes / mode 100644; and frozen foundationctl SHA-256 19854d5382b27a5a854c3c2d91e8927fc81e60d44a2c99b5b8c77677906760a5 / blob aef95e83423fc4f20c05b5f1d5338bff774ad5c6 / 844872 bytes / mode 100755. Run only the same two focused unittest modules named by the exact command. The Candidate may change only the two repaired postimages, must preserve the frozen foundationctl postimage, and may add only its generation-and-WorkSpec-bound focused operational receipt. One independent SOFTWARE Review and one COMPLETE Decision may jointly grant exact-byte qualification and protected activation of precisely this frozen three-path surface; no activation sequel is authorized. This Work grants no scientific, empirical, theorem, Nursery, Living Mind, architectural, safety, promotion, or capability credit; no authority to run or retry science, access or reinterpret seeds, corpora, results, or preserved runs, publish or recover a result, or touch a lease, publication fence, incident, recovery artifact, or journal."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "governance-append-latency-root-fix-v1",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "5a71003be695afba95346d9fc0dee5517fcbc706ead64692c39be3d7efa28787",
+      "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "work_spec_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8"
+    }
+  ],
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/command_center/qualification_transaction.py",
+        "--repo-root",
+        ".",
+        "--base",
+        "8a9f78a89b96638faf9ad0413bcbe42129f445ff",
+        "--donor",
+        "fc344a9ea6be52de3c3471e0cda3998b278cbf72",
+        "--path",
+        "experiments/lm_core/command_center/work_objects.py",
+        "--path",
+        "experiments/lm_core/tests/test_work_objects.py",
+        "--test",
+        "experiments.lm_core.tests.test_research_executor",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects",
+        "--cache-root",
+        "experiments/lm_core/command_center",
+        "--cache-root",
+        "experiments/lm_core/tests"
+      ],
+      "command_id": "QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 1,
+  "object_sha256": "5babf1ca868099d9283bd417ddd6770c2fa3b7b2ea9d7f422415dd8f7feec617",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254",
+  "prepublication_commit": "8a9f78a89b96638faf9ad0413bcbe42129f445ff",
+  "prepublication_tree": "6ac9537e473a57ef2dd8d86eb1305c8ed5bff153",
+  "question": {
+    "protocol_evidence_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1_3_PATHS_2_MODULES",
+    "question_key": "CONTROL:GOVERNANCE:APPEND_LATENCY_ROOT_FIX_V1",
+    "statement": "Can common Work-object validation reuse immutable Git blobs, exact queries, and ancestry within one complete-ref-stable operation while preserving historical, byte-exact, no-replace, and ref-drift-fail-closed guarantees?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494",
+      "experiments/lm_core/research_manifests/lmw2-8b3a95b4356658febac8cf336876f494.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "foundationctl"
+    ]
+  },
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494"
+}
