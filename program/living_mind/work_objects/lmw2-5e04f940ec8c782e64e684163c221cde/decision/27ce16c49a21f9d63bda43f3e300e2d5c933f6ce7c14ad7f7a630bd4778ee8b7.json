@@ -1,0 +1,73 @@
+{
+  "causal_inputs": [
+    "aa71a45e960b2d8dcc676c2bb849302f2876400b6d6ba518ddeb5b543548e6f1",
+    "afe03dbd48624f7c7976afc277901a02720d2b4abafa7715e7f8286eb6c71681",
+    "e434040770ccd4e4f0bbf21835fe3ce275d7ea3b0df5f86f10555a39f7999298"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "researchctl-root-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The exact LM-CORE-RIG packet postimage has SHA-256 87bab37f85c4424cb843ce94c5c62c001f31d37d846a7f7ccac9d2e96e2e95e7 and 98 unique write_scope paths, differing from the authenticated 97-path preimage only by appending the absent root researchctl path once at the tail. This is credit:false future packet path authority only. It does not activate any researchctl source or test postimage, authorize any process invocation, publish or recover the V1.2 result, launch science, or grant source, test, CI, execution, result, publication, recovery, scientific, learning, memory, capability, integration, promotion, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "5d735f048fa8e85c1f7e14688a0dd133454516f0bd462fb933c5a85834a5af2e",
+    "role": "decision_maker",
+    "session_id": "20260827T155837Z-fresh-lm-core-evidence-adjudicator-3c221cde"
+  },
+  "display_id": "LMCONTROL_RESEARCHCTL_ROOT_PACKET_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T154022Z-codex-retention-sensitivity-v12-author-41e21ad2",
+      "20260827T154314Z-codex-retention-builder-v1-4-47e1267c",
+      "20260827T154734Z-fresh-lm-core-software-referee-b95d8da7"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "bf04416bec7cf0ece44e796b850626f38babed87",
+  "integration_tree": "bfcda4da00d14b784c71fffe95f1750725459939",
+  "narrowed_scope": {
+    "read_paths": [
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "27ce16c49a21f9d63bda43f3e300e2d5c933f6ce7c14ad7f7a630bd4778ee8b7",
+  "object_type": "decision",
+  "prepublication_commit": "2d38235f0a87e1d11689ea5e767c0559f60e2ed2",
+  "prepublication_tree": "1d5559ffb7152024053223bd718dd42a354dc1bc",
+  "report": {
+    "bytes": 3156,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5e04f940ec8c782e64e684163c221cde/RESEARCHCTL_ROOT_PACKET_SCOPE_DECISION_2026-08-27.md",
+    "sha256": "5d735f048fa8e85c1f7e14688a0dd133454516f0bd462fb933c5a85834a5af2e"
+  },
+  "review_sha256s": [
+    "e434040770ccd4e4f0bbf21835fe3ce275d7ea3b0df5f86f10555a39f7999298"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-5e04f940ec8c782e64e684163c221cde",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "afe03dbd48624f7c7976afc277901a02720d2b4abafa7715e7f8286eb6c71681"
+}
