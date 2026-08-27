@@ -1,0 +1,90 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_DEPENDENCY_SUBSTITUTION",
+      "description": "Bind all fifteen activated V1.2 source/orchestration postimages and all eight exact COMPLETE dependency tuples, including the V1.2 source Decision.",
+      "evidence_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEGACY_TRAINER_OR_OPEN_LOOP_SUBSTITUTION",
+      "description": "Trace production training through current-A transient, local decaying teacher trace, source-held association-off completion, literal complex NLMS, and updated-A feedback into learned pulse arms.",
+      "evidence_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TEACHER_TRACE_RECALL_LEAK",
+      "description": "Bind trace locality and disposal before CNLMS return and inference; pulse/release receive neither teacher nor trace and release removes association drive.",
+      "evidence_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CROSS_VERSION_RELABEL_OR_MODULE_BLEED",
+      "description": "Bind distinct V1.2 identities, direct registration/publisher route, authority-byte authentication, isolated module origins, V1.1/V1/V2 pins, and restoration of mutable bindings.",
+      "evidence_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CUSTODY_BYPASS_OR_EARLY_SEED_CONVERSION",
+      "description": "Bind exact path guards, packet-assigned executor activity, preregistration and fresh-root guards, exclusive sealed lease, seed conversion, then dynamics ordering.",
+      "evidence_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEASE_OUTPUT_COLLISION_OR_PARTIAL_CORPUS",
+      "description": "Bind absent fresh roots, O_EXCL closed writes, exact four-file sealed corpus, five-million-byte ceiling, and publisher write-scope/corpus validation.",
+      "evidence_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_FAILURE_LAUNDERED_AS_SCIENCE",
+      "description": "Bind receipt-only Candidate, exact packet-custody refusal, empty stdout, absent lease/result/RunReceipt, and zero readiness seed or dynamics authority.",
+      "evidence_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETRY_SEED_SELECTION_OR_ATTEMPT_LAUNDERING",
+      "description": "Bind disjoint committed textual quartet, frozen no-search budget, readiness exclusion from attempt consumption, and forbidden scientific retry override.",
+      "evidence_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOFTWARE_READINESS_CLAIM_ESCALATION",
+      "description": "Keep PASS at execution readiness only under false execution credit, finite simulated Rung-0 ceiling, and later independent RESULT Review and Decision.",
+      "evidence_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T142002Z-codex-retention-builder-v1-4-0421e472"
+  },
+  "object_sha256": "c8d0c00ad82ea6edecf52304e8f2b22f9d03e2e6322fcec0ce72b56e4d07315f",
+  "object_type": "review",
+  "prepublication_commit": "354d2e5e335b9bfc2d25f2de22fc3996a998a6b0",
+  "prepublication_tree": "1aa514d9906327f68f3012aaacb630c1f746358e",
+  "punches": [],
+  "report": {
+    "bytes": 14520,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac1383d300a12efc587be5473469137f/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_SCIENTIFIC_SOFTWARE_REVIEW_PASS_2026-08-27.md",
+    "sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa",
+    "role": "software_reviewer",
+    "session_id": "20260827T143918Z-fresh-lm-core-software-referee-e9a003e0"
+  },
+  "schema_version": 2,
+  "target_sha256": "c0dbd43da4a93995ac6e8bb256e258952792dd764f0e14a730e0968c90572043",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-ac1383d300a12efc587be5473469137f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "002aa2d4eb741d0125db343c5c2defc155223e67eef573e61b9729ebe2511e3b"
+}
