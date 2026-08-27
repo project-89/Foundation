@@ -1,0 +1,71 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import json,subprocess,sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nCONTRACT='experiments/lm_core/nursery_cue_association_frontier_v1_2/source_contract_check.py'\nDECISIONS=['ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec','33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc','5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96','5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a','5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464','1da50142d517bf22f4663a09f7885d2b87d77a8127aeb61a5344f092f16485c4','a20ea81d718fdfbe8270fcb013f636a5d70b2c87ff2cbf8efddeb6e14f4e52b5']\nseen=[]\ndef run_contract(root,tests):\n if list(tests)!=[CONTRACT] or seen: raise q.QualificationError('source-contract invocation census drift')\n completed=subprocess.run(['experiments/lm_core/run_exact_python.sh',CONTRACT],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,check=False)\n if completed.returncode!=0 or completed.stderr!='': raise q.QualificationError('V1.2 source contract failed or wrote stderr')\n try: payload=json.loads(completed.stdout)\n except json.JSONDecodeError as exc: raise q.QualificationError('V1.2 source contract emitted invalid JSON') from exc\n static=payload.get('static')\n exact=(payload.get('status')=='NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_SOURCE_PASS' and payload.get('focused_tests')==18 and isinstance(static,dict) and static.get('authority_decisions')==DECISIONS and static.get('publisher_dependencies')==7 and static.get('package_paths')==10 and static.get('local_repair_functions')==7 and static.get('delegated_inference_functions')==2 and static.get('seedless_closed_loop_qualification') is True and static.get('seedless_closed_loop_cells')==20 and static.get('seedless_correct_cue_cells')==14 and static.get('seedless_no_cue_cells')==6 and static.get('scientific_rng_calls')==0 and static.get('scientific_seed_conversion') is False and static.get('governed_fresh_seed_assay_executed') is False)\n if not exact: raise q.QualificationError('V1.2 source contract result census drift')\n seen.append(payload)\noriginal=q.run_tests\nq.run_tests=run_contract\ntry: transaction=q.qualify(root=Path('.'),base=sys.argv[1],donor=sys.argv[2],paths=sys.argv[3:18],tests=[CONTRACT],cache_roots=sys.argv[18:])\nfinally: q.run_tests=original\nif len(seen)!=1: raise q.QualificationError('source contract did not execute exactly once')\nsys.stdout.buffer.write(q.stable_json({'source_contract':seen[0],'transaction':transaction}))",
+    "9328b6c12e0ee2c280a1052232ffc1cca174edc8",
+    "9de3e768a623e1f941d823ea21b96a635485810e",
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/README.md",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/requirements-science.lock",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/runner.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/scientific_preregistration.json",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/source_contract_check.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/tests/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/tests/test_successor_bindings.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/validate_results.py",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_DESIGN_2026-08-27.md",
+    "experiments/lm_core/tests/test_research_runtime.py",
+    "experiments/lm_core/tests/test_scientific_result_publisher.py",
+    "experiments/lm_core/command_center",
+    "experiments/lm_core/nursery_cue_association_frontier_v1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2",
+    "experiments/lm_core/tests"
+  ],
+  "authority_commit": "347dabe7e9720b83f6c308efba773da7d9ae4528",
+  "authority_tree": "42eb4bf496d4bbc9065865a786c7974ffea2a248",
+  "command_id": "QUALIFY_ACTIVATE_NURSERY_CUE_FRONTIER_V1_2_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "96cfe478ad08a85fc1b064f2245a41a040c2dc60c015ff76e6d283fac532f4bf",
+    "role": "producer",
+    "session_id": "20260827T135109Z-codex-retention-builder-v1-4-48a0c21a"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 2835,
+    "sha256": "9fd3d7abde8798cf87a979aa52d8d64d2019112e127e7c8e78994dcc89fbd924"
+  },
+  "work_id": "lmw2-e22be950df04f46e935daaae495081b6",
+  "work_spec_sha256": "00f00264ba986953ef55a8b9e9c61ddb473c2a1c0795cdcde9599490127e6f8d"
+}
