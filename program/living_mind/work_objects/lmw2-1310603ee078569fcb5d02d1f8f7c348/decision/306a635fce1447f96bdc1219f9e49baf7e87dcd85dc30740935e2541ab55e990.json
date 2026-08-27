@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "3171e512beb1f4405ebc10c115af20c5401f8a946deafb29dd8d0afd15d64bfa",
+    "7f6701b9851e294c0d8004fbd2af66603102763813235f8c4c65806df06ad436",
+    "a15094ea11e9a15dd3b60639e163422fb00e8e2c34bdb4524b083f266aa26064"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "governance-latency-fast-path-exact-source-and-protected-activation-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-1310603ee078569fcb5d02d1f8f7c348",
+          "experiments/lm_core/research_manifests/lmw2-1310603ee078569fcb5d02d1f8f7c348.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-483d94dab98983b7421679365bb54302",
+          "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+        ],
+        "write_paths": [
+          "experiments/lm_core/RESEARCH_RUNTIME.md",
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/command_center/work_objects.py",
+          "experiments/lm_core/tests/test_scientific_result_publisher.py",
+          "experiments/lm_core/tests/test_work_objects.py"
+        ]
+      },
+      "statement": "Grant only credit-false engineering source qualification and immediate protected operational activation of the exact five reviewed donor postimages: RESEARCH_RUNTIME.md, scientific_result_publisher.py, work_objects.py, test_scientific_result_publisher.py, and test_work_objects.py, bound by donor 1ed84e3b995f484c0ad91345e84453f90ca65375, tree 7c557f84d899aa7d0ae27e5e175bacb5c1234699, and inventory 061356f8bed59144e9ec14ee8a388f41960ce854f40c3b78648456b4b9d936e3. This one COMPLETE Decision jointly grants source qualification and protected activation, so no separate receipt-only or activation-only Work is required. The focused receipt and governance objects remain evidence rather than activated source. Grant no science or scientific retry, seed access or conversion, dynamics, RunReceipt, empirical or theorem result, result publication or recovery, lease, journal, incident, preserved-run mutation, publication-fence mutation, Nursery, Living Mind, architecture, safety, promotion, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "governance-latency-g1-credit-false-decision-maker",
+    "context_sha256": "822bb7fa4006cc7eca9b8b1ad6ab27f65e0c01c33376d83b6d5af6774fce4849",
+    "role": "decision_maker",
+    "session_id": "20260827T000100Z-governance-latency-g1-credit-false-decision-maker-one-ruling"
+  },
+  "display_id": "GOVERNANCE_LATENCY_FAST_PATH_SOURCE_ACTIVATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "governance-latency-g1-cache-census-author",
+      "governance-latency-g1-independent-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260826T233520Z-governance-latency-g1-cache-census-author-67a23c59",
+      "20260826T234602Z-codex-retention-builder-v1-4-d7e045ed",
+      "20260826T235431Z-governance-latency-g1-independent-software-referee-pass"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "1a95b4a9b34c89024a98a8a7dacd9a8a043a9f33",
+  "integration_tree": "cb7531659f4cde904b0297fe892fa3799a650341",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-1310603ee078569fcb5d02d1f8f7c348",
+      "experiments/lm_core/research_manifests/lmw2-1310603ee078569fcb5d02d1f8f7c348.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-483d94dab98983b7421679365bb54302",
+      "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa"
+    ],
+    "write_paths": [
+      "experiments/lm_core/RESEARCH_RUNTIME.md",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py",
+      "experiments/lm_core/tests/test_work_objects.py"
+    ]
+  },
+  "object_sha256": "306a635fce1447f96bdc1219f9e49baf7e87dcd85dc30740935e2541ab55e990",
+  "object_type": "decision",
+  "prepublication_commit": "54b1e31cf7dbc4aa543f0355f851cb6e01489d9e",
+  "prepublication_tree": "f03e95f05a7ba22a5f3d12a760f3c2afe0e374e8",
+  "report": {
+    "bytes": 4069,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1310603ee078569fcb5d02d1f8f7c348/GOVERNANCE_LATENCY_FAST_PATH_SOURCE_ACTIVATION_G1_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "822bb7fa4006cc7eca9b8b1ad6ab27f65e0c01c33376d83b6d5af6774fce4849"
+  },
+  "review_sha256s": [
+    "3171e512beb1f4405ebc10c115af20c5401f8a946deafb29dd8d0afd15d64bfa"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-1310603ee078569fcb5d02d1f8f7c348",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "a15094ea11e9a15dd3b60639e163422fb00e8e2c34bdb4524b083f266aa26064"
+}
