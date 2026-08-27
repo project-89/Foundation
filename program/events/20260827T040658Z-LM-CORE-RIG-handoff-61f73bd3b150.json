@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T04:06:58.865763Z",
+  "branch": "codex/review-nursery-cue-association-v1-1-scientific-software-20260826",
+  "commit": "c4f5af1bf4c039eed7aa3b9d2cd5f116880bd96a",
+  "content_sha256": "61f73bd3b15095901b9e95072090d8ce886f642925067753c22951de1e0ab70f",
+  "id": "20260827T040658Z-LM-CORE-RIG-handoff-61f73bd3b150",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Preserve exact review lineage for the governed one-shot execution gate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T040455Z-fresh-lm-core-software-referee-8bd5f9ea",
+    "status": "complete",
+    "summary": "Published the sole independent software PASS for V1.1 scientific readiness atop the closed preregistration Review.",
+    "validation": [
+      "Static sealed-evidence audit only; no tests, checker, dynamics, RNG, scientific seed conversion, main mutation, or Decision."
+    ]
+  },
+  "schema_version": 1
+}
