@@ -1,0 +1,60 @@
+{
+  "claim": {
+    "claim_id": "nursery-cue-association-crm-repair-v1-source-qualification-and-protected-activation",
+    "max_rung": 0,
+    "statement": "Credit-false exact-byte ENGINEERING source qualification and protected activation only. Consume directly COMPLETE rule-probe Decision 5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464 for Work lmw2-3d02b7649019dfd1213d951c8cdad5c0 / WorkSpec 4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6. Authenticate original four-path repair donor a0ac2eb262ce1e5121466417700d59215224d94f / tree a21e42e841abc160b462e61a69e40b0e2d934597, its conflict-free composition e68691c683cdec44dfa5725f884f8f7adab7cfb5 / tree 80070a1248dd843f288697e0eb54dce39b71d750 on live clean authority cc066c659f560edd9554c9f06db47cf8076fd9a1, and compact preimage/postimage inventory SHA-256 a0be11c7d52ea176ddb624f27a46656d63ccddf59b55ccd562895488838b4d98. Change only label timing in the activated online cue-association training path: plasticity remains closed at the teacher-clamped transient endpoint, the exact existing autonomous shared-carrier completion interval runs without cue, teacher, or association drive, and only then does local correlation enter the unchanged single running mean. Run only the bounded three-test exact seedless P2 repair suite and the already-bounded eight-test mechanics-plus-repair suite. The old transient running mean digest c0af8eaae2c726a50677ba8777e34737d91a1ce6e108b58ea9f02b0e62d15865 must fail P2 cue entry at errors 0.9966693530470511 and 1.139793901563151; repaired CRM digest 0750fd2b94f75f6881fb029385e6e229bbe52acfed374a255e34b93ad6841aea must pass at 0.005001523171817798 and 0.007722195255714775 and retain both targets after autonomous release. The Candidate may contain only the four authenticated postimages and its generated operational receipt root. One independent SOFTWARE Review and one COMPLETE Decision may jointly grant exact-byte qualification and protected activation of only these four repaired source/doc/test postimages; no duplicate activation Work is authorized. Grant no scientific result or credit, learned-recall or frontier claim, P3-P5 generalization, capacity, growth, biology, biological-memory, Nursery, Living Mind, architecture, safety, integration, promotion, or capability credit, and no scientific seed conversion, preregistration, lease, publisher, result recovery, preserved-run access, RunReceipt, journal, incident, retry, override, or publication-fence authority."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,io,json,os,pathlib,signal,subprocess,sys,time,unittest\nP=pathlib.Path;R=P.cwd().resolve();START=time.monotonic();LIMIT=90.0\nLINEAGE='cfa5dba280ef17018a20eb589b99c9e5362fe300';LT='6a120be0eb5880604b907bacfe61caece2eac4f3';BASE='cc066c659f560edd9554c9f06db47cf8076fd9a1';BT='d32d71f9634509f366ebf7d65189cd8ea3a98fce'\nORIG='a0ac2eb262ce1e5121466417700d59215224d94f';OT='a21e42e841abc160b462e61a69e40b0e2d934597';DONOR='e68691c683cdec44dfa5725f884f8f7adab7cfb5';DT='80070a1248dd843f288697e0eb54dce39b71d750';PACK='a0be11c7d52ea176ddb624f27a46656d63ccddf59b55ccd562895488838b4d98'\nDEPW='lmw2-3d02b7649019dfd1213d951c8cdad5c0';DEPS='4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6';DEPD='5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464'\nPK='experiments/lm_core/nursery_cue_association_frontier_v1';PATHS=(PK+'/README.md',PK+'/model.py',PK+'/tests/test_cue_association_frontier.py',PK+'/validate_results.py')\ndef expired(*_):raise TimeoutError('90-second CRM repair qualification wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(90)\n",
+      "def run(argv,check=True,text=False):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';q=subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1'});\n if check and q.returncode:raise RuntimeError((argv,q.returncode,q.stdout,q.stderr))\n return q\ndef gout(*a):return run(['git',*a]).stdout\ndef gt(*a):return gout(*a).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(v):return (json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef obj(v):\n p=dict(v);p.pop('object_sha256',None);return H(stable(p))\ndef ident(rev,path):\n if run(['git','cat-file','-e',f'{rev}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{rev}:{path}');f=gt('ls-tree',rev,'--',path).split();assert len(f)>=4 and f[1]=='blob';return {'bytes':len(raw),'git_blob':f[2],'mode':f[0],'sha256':H(raw)}\ndef load(work,kind,digest):\n p=R/'program/living_mind/work_objects'/work/kind/(digest+'.json');v=json.loads(p.read_bytes());assert v['work_id']==work and v['object_sha256']==digest and obj(v)==digest;return v\ndef staged():return [tuple(x.split('\\t',1)) for x in gt('diff','--cached','--name-status','--no-renames').splitlines()]\n",
+      "assert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nfor rev,tree in ((LINEAGE,LT),(BASE,BT),(ORIG,OT),(DONOR,DT)):assert gt('rev-parse',rev)==rev and gt('rev-parse',rev+'^{tree}')==tree\nassert gt('rev-parse',DONOR+'^')==BASE and gt('rev-list','--count',BASE+'..'+DONOR)=='1' and run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nintake=set(gt('diff','--name-only',LINEAGE,BASE).splitlines());assert intake=={'experiments/lm_core/intake/R34_THREE_OWNER_COHERENCE_POWER_FORMALIZATION_2026-08-26.proposal.json','program/research_backlog/RSCH-8ddd78d3fdb6af99d1cc.json'} and intake.isdisjoint(PATHS)\nrows=[]\nfor line in gt('diff','--name-status','--no-renames',BASE,DONOR).splitlines():\n s,p=line.split('\\t',1);rows.append({'path':p,'postimage':ident(DONOR,p),'preimage':ident(BASE,p),'status':s})\nassert tuple(r['path'] for r in rows)==PATHS and all(r['status']=='M' and r['preimage'] is not None for r in rows)\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\nassert all(ident(ORIG,r['path'])==r['postimage'] and ident('HEAD',r['path'])==r['preimage'] for r in rows)\ndecision=load(DEPW,'decision',DEPD);assert decision['work_spec_sha256']==DEPS and decision['disposition']=='complete'\nrun(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nassert staged()==[('M',p) for p in PATHS] and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nfor row in rows:\n raw=(R/row['path']).read_bytes();f=gt('ls-files','-s','--',row['path']).split();assert {'bytes':len(raw),'git_blob':gt('hash-object',row['path']),'mode':f[0],'sha256':H(raw)}==row['postimage']\n",
+      "sys.path.insert(0,str(R));TEST='experiments.lm_core.nursery_cue_association_frontier_v1.tests.test_cue_association_frontier';loader=unittest.defaultTestLoader\ndef test_names(names):\n suite=unittest.TestSuite();[suite.addTests(loader.loadTestsFromName(name)) for name in names];stream=io.StringIO();result=unittest.TextTestRunner(stream=stream,verbosity=1).run(suite);assert result.wasSuccessful(),stream.getvalue();return result.testsRun\nrepair=test_names([TEST+'.CompletionGatedRunningMeanRepairTests']);combined=test_names([TEST+'.CueAssociationMechanicsTests',TEST+'.CompletionGatedRunningMeanRepairTests']);assert repair==3 and combined==8\nfrom experiments.lm_core.nursery_cue_association_frontier_v1 import model\nassert model.TRAIN_COMPLETION_DURATION==model.RELEASE_DURATION and model.TRAINING_LEARNING_RULE=='completion_gated_online_running_mean(exp(i*(output_phase-source_phase)))'\nassert staged()==[('M',p) for p in PATHS] and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b'' and gout('diff','--cached','--check')==b''\nassert not any(p.name=='__pycache__' or p.suffix=='.pyc' for p in (R/PK).rglob('*'))\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','original_donor_commit':ORIG,'original_donor_tree':OT,'composed_donor_commit':DONOR,'composed_donor_tree':DT,'inventory_sha256':PACK,'candidate_source_paths':4,'repair_tests':repair,'combined_mechanics_repair_tests':combined,'old_trm_sha256':'c0af8eaae2c726a50677ba8777e34737d91a1ce6e108b58ea9f02b0e62d15865','crm_sha256':'0750fd2b94f75f6881fb029385e6e229bbe52acfed374a255e34b93ad6841aea','trm_cue_errors':[0.9966693530470511,1.139793901563151],'crm_cue_errors':[0.005001523171817798,0.007722195255714775],'crm_release_errors':[1.4220825365994743e-05,4.465704034147622e-05],'zero_perturbation_p2':True,'scientific_seed_instantiation':False,'scientific_execution':False,'frontier_assay':False,'source_qualification':True,'protected_activation':True,'activation_effective_on_complete_decision':True,'credit':False,'elapsed_seconds':round(elapsed,6)},sort_keys=True))"
+    ],
+    "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_CRM_REPAIR_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464",
+      "work_id": "lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+      "work_spec_sha256": "4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_CRM_REPAIR_V1_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "hypothesis_id": "LMHYP-0035",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_CRM_REPAIR_V1_ENGINEERING",
+  "question": "Does the smallest completion-gated repair to the exact activated online cue-association training path preserve its single running-mean aggregation while moving plasticity after autonomous shared-carrier completion, and thereby repair deterministic seedless P2 cue entry without adding an oracle, target-index bank, inverse, new gain, new duration, or scientific authority?",
+  "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:P2_CRM_REPAIR:V1",
+  "read_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0035.json",
+    "experiments/lm_core/nursery_cue_association_frontier_v1",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-3d02b7649019dfd1213d951c8cdad5c0"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-cue-association-crm-repair-v1",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/nursery_cue_association_frontier_v1/README.md",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py"
+  ]
+}
