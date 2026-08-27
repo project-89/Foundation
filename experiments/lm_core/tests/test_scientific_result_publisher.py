@@ -455,6 +455,81 @@ class ScientificResultPublisherTests(unittest.TestCase):
                 publisher.NURSERY_CUE_ASSOCIATION_V1_1_PROTOCOL_ID + "_SUCCESSOR"
             )
 
+    def test_nursery_cue_v1_1_retains_only_authenticated_numpy(self) -> None:
+        authenticated_numpy = (
+            publisher._load_authenticated_nursery_multiwell_v2_numpy()
+        )
+        previous_path = list(sys.path)
+        previous_experiments = {
+            name: module
+            for name, module in sys.modules.items()
+            if name == "experiments" or name.startswith("experiments.")
+        }
+        hostile = self.root / "hostile-cue-numpy"
+        hostile.mkdir()
+        (hostile / "numpy.py").write_text(
+            'raise RuntimeError("hostile cue NumPy shadow imported")\n',
+            encoding="utf-8",
+        )
+        sys.path.insert(0, str(hostile))
+        try:
+            with publisher._use_nursery_cue_association_binding(
+                publisher.NURSERY_CUE_ASSOCIATION_V1_1_BINDING
+            ):
+                with publisher._isolated_nursery_cue_association_validator(
+                    PROJECT_ROOT
+                ) as validator:
+                    base_package = (
+                        publisher.NURSERY_CUE_ASSOCIATION_BASE_PACKAGE
+                    )
+                    self.assertIsNotNone(base_package)
+                    numpy_modules = (
+                        validator,
+                        validator.model,
+                        validator.runner,
+                        validator.model.v2,
+                        sys.modules[f"{base_package}.model"],
+                        sys.modules[f"{base_package}.runner"],
+                    )
+                    for module in numpy_modules:
+                        self.assertIs(module.np, authenticated_numpy)
+                    self.assertFalse(
+                        hasattr(
+                            sys.modules[f"{base_package}.validate_results"],
+                            "np",
+                        )
+                    )
+        finally:
+            sys.path[:] = previous_path
+        self.assertIs(sys.modules["numpy"], authenticated_numpy)
+        observed_experiments = {
+            name: module
+            for name, module in sys.modules.items()
+            if name == "experiments" or name.startswith("experiments.")
+        }
+        self.assertEqual(set(observed_experiments), set(previous_experiments))
+        for name, module in previous_experiments.items():
+            self.assertIs(observed_experiments[name], module)
+
+        fake_numpy = SimpleNamespace(
+            __file__=str(hostile / "numpy.py"),
+            __version__="2.2.6",
+        )
+        with (
+            mock.patch.dict(sys.modules, {"numpy": fake_numpy}),
+            publisher._use_nursery_cue_association_binding(
+                publisher.NURSERY_CUE_ASSOCIATION_V1_1_BINDING
+            ),
+            self.assertRaisesRegex(
+                publisher.PublicationError,
+                "authenticated NumPy identity changed",
+            ),
+        ):
+            with publisher._isolated_nursery_cue_association_validator(
+                PROJECT_ROOT
+            ):
+                self.fail("unauthenticated NumPy unexpectedly entered validator")
+
     def test_receipt_submitted_projection_requires_exact_result_review_handoff(
         self,
     ) -> None:
