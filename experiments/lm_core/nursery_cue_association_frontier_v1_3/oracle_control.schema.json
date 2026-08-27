@@ -1,0 +1,46 @@
+{
+  "$id": "urn:foundation:nursery-cue-association-frontier-v1-3:oracle-control",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "V1.3 target-specific oracle transport summary. The paired learned-no-cue ratio is diagnostic only and cannot determine a control key.",
+  "properties": {
+    "cue_correct": {"minimum": 0, "type": "integer"},
+    "cue_fidelity": {"maximum": 1.0, "minimum": 0.0, "type": "number"},
+    "cue_output_error_median": {"minimum": 0.0, "type": "number"},
+    "entry_passed": {"type": "boolean"},
+    "paired_no_cue_relative_advantage_median": {"type": "number"},
+    "paired_untrained_relative_advantage_median": {"const": null},
+    "release_correct": {"minimum": 0, "type": "integer"},
+    "release_fidelity": {"maximum": 1.0, "minimum": 0.0, "type": "number"},
+    "release_fidelity_drop": {"type": "number"},
+    "release_output_error_median": {"minimum": 0.0, "type": "number"},
+    "release_passed": {"type": "boolean"},
+    "retained_entry_passed": {"type": "boolean"},
+    "trial_count": {"minimum": 1, "type": "integer"}
+  },
+  "required": [
+    "cue_correct",
+    "cue_fidelity",
+    "cue_output_error_median",
+    "entry_passed",
+    "paired_no_cue_relative_advantage_median",
+    "paired_untrained_relative_advantage_median",
+    "release_correct",
+    "release_fidelity",
+    "release_fidelity_drop",
+    "release_output_error_median",
+    "release_passed",
+    "retained_entry_passed",
+    "trial_count"
+  ],
+  "title": "Nursery Cue-Association Frontier V1.3 absolute oracle control",
+  "type": "object",
+  "x-control-key-semantics": {
+    "entry_passed": "cue_fidelity >= 0.75 AND cue_output_error_median <= 0.25",
+    "oracle_entry_passed": "AND of entry_passed over every target, prefix P2-P5, and all four seeds",
+    "oracle_retention_passed": "AND of retained_entry_passed over every target, prefix P2-P5, and all four seeds",
+    "paired_no_cue_relative_advantage_median": "retained diagnostic only; forbidden from entry_passed, release_passed, retained_entry_passed, oracle_entry_passed, oracle_retention_passed, and terminal selection",
+    "release_passed": "release_fidelity >= 0.75 AND release_output_error_median <= 0.25 AND release_fidelity_drop <= 0.05",
+    "retained_entry_passed": "entry_passed AND release_passed"
+  }
+}

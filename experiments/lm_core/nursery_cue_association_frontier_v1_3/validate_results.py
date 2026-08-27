@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Independent V1.3 validator binding with absolute oracle control arithmetic."""
+
+from __future__ import annotations
+
+from contextlib import contextmanager
+import json
+from pathlib import Path
+import sys
+from typing import Any, Iterator, Mapping, Sequence
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from experiments.lm_core.nursery_cue_association_frontier_v1_2 import (
+    validate_results as v1,
+)
+from experiments.lm_core.nursery_cue_association_frontier_v1_3 import model, runner
+
+
+_validator = v1._validator
+_BASE_TRANSPORT = _validator._transport
+
+
+def _median(rows: Sequence[dict[str, Any]]) -> float:
+    values = np.asarray(
+        [row["output_requested_error"] for row in rows], dtype=np.float64
+    )
+    model.require(
+        values.size > 0 and bool(np.isfinite(values).all()),
+        "oracle validator median drift",
+    )
+    return float(np.median(values))
+
+
+def _oracle_summary(
+    cue: Sequence[dict[str, Any]],
+    release: Sequence[dict[str, Any]],
+    no_cue: Sequence[dict[str, Any]],
+) -> dict[str, Any]:
+    """Recompute V1.3 control semantics without calling the model adjudicator."""
+
+    count = len(cue)
+    model.require(
+        count > 0 and len(release) == len(no_cue) == count,
+        "oracle validator census drift",
+    )
+    cue_correct = sum(bool(row["requested_output_correct"]) for row in cue)
+    release_correct = sum(bool(row["requested_output_correct"]) for row in release)
+    cue_fidelity = cue_correct / count
+    release_fidelity = release_correct / count
+    cue_error = _median(cue)
+    release_error = _median(release)
+    relative = float(
+        np.median(
+            np.asarray(
+                [
+                    1.0
+                    - left["output_requested_error"]
+                    / max(right["output_requested_error"], 1e-15)
+                    for left, right in zip(cue, no_cue, strict=True)
+                ],
+                dtype=np.float64,
+            )
+        )
+    )
+    entry = bool(
+        cue_fidelity >= model.CUE_FIDELITY_MIN
+        and cue_error <= model.CUE_OUTPUT_ERROR_MAX
+    )
+    fidelity_drop = cue_fidelity - release_fidelity
+    release_passed = bool(
+        release_fidelity >= model.RELEASE_FIDELITY_MIN
+        and release_error <= model.RELEASE_OUTPUT_ERROR_MAX
+        and fidelity_drop <= model.RELEASE_FIDELITY_DROP_MAX + 1e-15
+    )
+    return {
+        "cue_correct": cue_correct,
+        "cue_fidelity": cue_fidelity,
+        "cue_output_error_median": cue_error,
+        "entry_passed": entry,
+        "paired_no_cue_relative_advantage_median": relative,
+        "paired_untrained_relative_advantage_median": None,
+        "release_correct": release_correct,
+        "release_fidelity": release_fidelity,
+        "release_fidelity_drop": fidelity_drop,
+        "release_output_error_median": release_error,
+        "release_passed": release_passed,
+        "retained_entry_passed": bool(entry and release_passed),
+        "trial_count": count,
+    }
+
+
+def _transport(
+    actual: Any,
+    cue: Sequence[dict[str, Any]],
+    release: Sequence[dict[str, Any]],
+    no_cue: Sequence[dict[str, Any]],
+    untrained: Sequence[dict[str, Any]] | None,
+    label: str,
+) -> dict[str, Any]:
+    if label != "oracle":
+        return _BASE_TRANSPORT(actual, cue, release, no_cue, untrained, label)
+    model.require(untrained is None, "oracle acquired an untrained gate")
+    row = _validator._exact(actual, _validator.TRANSPORT_KEYS, label)
+    _validator._same(row, _oracle_summary(cue, release, no_cue), label)
+    return row
+
+
+@contextmanager
+def bound_validator() -> Iterator[None]:
+    previous_model = _validator.model
+    previous_runner = _validator.runner
+    previous_transport = _validator._transport
+    _validator.model = model
+    _validator.runner = runner
+    _validator._transport = _transport
+    try:
+        yield
+    finally:
+        _validator.model = previous_model
+        _validator.runner = previous_runner
+        _validator._transport = previous_transport
+
+
+def validate_result(result: Any, *, governed: bool) -> dict[str, Any]:
+    with bound_validator():
+        return _validator.validate_result(result, governed=governed)
+
+
+def validate_corpus(out: Path, *, governed: bool) -> dict[str, Any]:
+    with bound_validator():
+        return _validator.validate_corpus(out, governed=governed)
+
+
+def main() -> int:
+    with bound_validator():
+        return _validator.main()
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (model.AssociationError, OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"INVALID_ASSAY: {exc}", file=sys.stderr)
+        raise SystemExit(2)
