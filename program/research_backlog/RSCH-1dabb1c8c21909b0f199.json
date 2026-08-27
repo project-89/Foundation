@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "1dabb1c8c21909b0f19938c310ec9bb82836cc3614527690bd1ebfe25cab5044",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P1",
+  "proposal_id": "RSCH-1dabb1c8c21909b0f199",
+  "risks": [
+    "Direct A-B leakage, a hard-coded mediator, continuing X or teacher forcing, post-hoc latent metrics, or nonspecific ablation damage can counterfeit generalization.",
+    "Directed association cannot be hidden in the antisymmetric part of an ordinary scalar Kuramoto energy; use an explicit non-gradient transport mechanism and remove it before autonomous retention is scored.",
+    "Even a successful conjunctive metastable mode does not by itself establish symbolic language, human-like abstraction, general intelligence, arbitrary composition, consciousness, or unseen-domain generalization.",
+    "Excessive overlap can collapse unrelated memories into a universal favorite basin; inhibition, budgets, decorrelation, context controls, and preservation tests are required.",
+    "Identical outputs from disjoint latent states are behavioral convergence, not a shared dynamical equivalence class."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "continual_learning",
+  "submitted_at": "2026-08-27T00:47:17.914979Z",
+  "submitted_by": {
+    "actor": "codex-nursery-intake-scribe",
+    "commit": "82d7567721d2b851e998bc3e705543f10b6b0c25",
+    "provider": "openai",
+    "tree": "6ddf9c0ad17abe1cdf7338cb2fddde47ab320819"
+  },
+  "success_criteria": [
+    "Demonstrate cue-specific basin entry and autonomous completion first, with wrong-cue and no-cue controls, so failed transport cannot masquerade as failed generalization.",
+    "Require the shared mode to produce the same downstream causal consequence, and require targeted mediator ablation to remove transfer while preserving cue perception and unrelated memories; shuffled-consequence, frozen-plasticity, context-swap, direct-edge, and sham-ablation controls must fail or preserve exactly as preregistered.",
+    "Train A to X and B to X in separate episodes with no A-B co-presentation or direct coupling, then show after frozen plasticity and full withdrawal that both enter the same preregistered persistent latent mode while a matched C-to-Y control remains distinct.",
+    "Treat a phase-specific A+B included-middle mode as a separate successor requiring distinction from A, B, and every mixture control plus a novel causal consequence and triadic-mediator ablation sensitivity."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/Cancellation.lean",
+    "docs/BINDING_ATOM_LEAN_2026-07-08.md",
+    "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md",
+    "experiments/lm_core/hypotheses/LMHYP-0035.json",
+    "experiments/lm_core/intake/LMINTAKE_PROVISIONAL_GROUNDED_SYMBOL_LANGUAGE_2026-08-10.md",
+    "experiments/lm_core/intake/NURSERY_GENERALIZED_LEARNING_SHARED_CAUSAL_MODES_2026-08-26.md",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/NURSERY_ATTRACTOR_VS_CUE_ASSOCIATION_PLASTICITY_2026-08-26.md"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/nursery_shared_consequence_generalization_v1",
+    "experiments/lm_core/protocols/NURSERY_SHARED_CONSEQUENCE_GENERALIZATION_V1_DESIGN.md"
+  ],
+  "summary": "Generalization should be tested as learned shared causal dynamics, not merely coactivation or identical output. After cue-specific basin transport works, train perceptually disjoint cues A and B separately to predict the same consequence X without ever pairing A with B. Freeze plasticity and remove cue, teacher, and routing drives; then require both cues to enter the same persistent latent mode or trajectory class, retain distinct original memories, and cause the same downstream expectation or action. A mediator ablation must destroy the transfer without damaging cue perception or unrelated memories. A later, separate successor may test whether phase-specific A+B creates a novel conjunctive metastable mode M_AB rather than a mixture.",
+  "title": "Shared-consequence quotienting: separate cues to a reusable latent mode",
+  "work_kind": "empirical"
+}
