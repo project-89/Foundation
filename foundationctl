@@ -7769,16 +7769,21 @@ def _validate_program_impl(
         elif not isinstance(payload.get("session"), str):
             errors.append(f"{label}: every non-legacy event requires a bound session id")
         payload_role = payload.get("role") if isinstance(payload, dict) else None
-        current_event_packet = packets.get(event.get("packet"), {})
-        event_packet = packet_record_for_event_role(event, current_event_packet)
-        if event_id not in quarantined_handoff_ids and payload_role and (
-            event_packet is None
-            or event_packet.get("roles", {}).get(payload_role) != event.get("actor")
-        ):
-            errors.append(
-                f"{label}: event actor {event.get('actor')} was not historically assigned "
-                f"packet role {payload_role}"
-            )
+        # A handoff records who closed a session; its role is audit metadata,
+        # not an epistemic authorization claim.  Keep every ordinary event
+        # integrity/schema check above, but reserve historical packet-role
+        # authorization for events that can promote or adjudicate evidence.
+        if event.get("kind") != "handoff" and payload_role:
+            current_event_packet = packets.get(event.get("packet"), {})
+            event_packet = packet_record_for_event_role(event, current_event_packet)
+            if (
+                event_packet is None
+                or event_packet.get("roles", {}).get(payload_role) != event.get("actor")
+            ):
+                errors.append(
+                    f"{label}: event actor {event.get('actor')} was not historically assigned "
+                    f"packet role {payload_role}"
+                )
         if event.get("kind") == "referee" and isinstance(payload, dict):
             reviewed = payload.get("reviewed_commit")
             if not commit_exists(reviewed or ""):

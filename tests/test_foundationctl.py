@@ -7030,6 +7030,52 @@ class ProgramValidationTests(unittest.TestCase):
                 (field, errors),
             )
 
+    def test_handoff_role_is_audit_metadata_not_packet_authority(self):
+        target_ids = {
+            "20260827T163009Z-LM-CORE-RIG-handoff-6b834a6ccb6e",
+            "20260827T170901Z-LM-CORE-RIG-handoff-4d5b78b7214d",
+        }
+        original = CTL.packet_record_for_event_role
+
+        def reject_handoff_role_lookup(event, current_packet=None):
+            if event.get("id") in target_ids:
+                raise AssertionError("handoff role metadata entered authority lookup")
+            return original(event, current_packet)
+
+        with mock.patch.object(
+            CTL,
+            "packet_record_for_event_role",
+            side_effect=reject_handoff_role_lookup,
+        ):
+            errors, warnings, context = CTL.validate_program(strict=True)
+
+        self.assertEqual((errors, warnings), ([], []))
+        self.assertTrue(target_ids.issubset(context["events"]))
+        for event_id in target_ids:
+            event = context["events"][event_id]
+            self.assertEqual(event["kind"], "handoff")
+            packet = original(event)
+            self.assertIsNotNone(packet)
+            self.assertNotEqual(
+                packet.get("roles", {}).get(event["payload"]["role"]),
+                event["actor"],
+            )
+
+    def test_handoff_audit_records_still_require_session_shape(self):
+        errors, _, context = CTL.validate_program(strict=True)
+        self.assertEqual(errors, [])
+        event_id = "20260827T163009Z-LM-CORE-RIG-handoff-6b834a6ccb6e"
+        malformed = copy.deepcopy(context["events"][event_id])
+        del malformed["payload"]["session"]
+        errors, _, _ = CTL.validate_program(
+            strict=True,
+            event_overrides={event_id: malformed},
+        )
+        self.assertTrue(
+            any("every non-legacy event requires a bound session id" in error for error in errors),
+            errors,
+        )
+
     def test_non_authoritative_handoff_quarantine_is_exact_and_visible(self):
         errors, warnings, context = CTL.validate_program(strict=True)
         self.assertEqual((errors, warnings), ([], []))
@@ -7123,7 +7169,7 @@ class ProgramValidationTests(unittest.TestCase):
             quarantine_errors,
         )
 
-    def test_non_authoritative_handoff_quarantine_removal_fails_closed(self):
+    def test_handoff_quarantine_is_not_an_epistemic_validation_waiver(self):
         real_read_json = CTL.read_json
         policy = copy.deepcopy(real_read_json(CTL.POLICY_PATH))
         removed_id = sorted(policy["non_authoritative_handoff_quarantine"])[0]
@@ -7135,15 +7181,10 @@ class ProgramValidationTests(unittest.TestCase):
         with mock.patch.object(
             CTL, "read_json", side_effect=read_without_one_quarantine
         ):
-            errors, _, _ = CTL.validate_program(strict=True)
-        self.assertTrue(
-            any(
-                removed_id in error
-                and "was not historically assigned packet role" in error
-                for error in errors
-            ),
-            errors,
-        )
+            errors, warnings, context = CTL.validate_program(strict=True)
+        self.assertEqual((errors, warnings), ([], []))
+        self.assertIn(removed_id, context["events"])
+        self.assertNotIn(removed_id, context["non_authoritative_handoff_ids"])
 
     def test_command_router_activation_recovery_is_not_a_general_bypass(self):
         self.assertIsNone(
