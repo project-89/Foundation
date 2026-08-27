@@ -1,0 +1,83 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "--repo-root",
+    ".",
+    "--base",
+    "350ea13750142988920ad1a61c1878e1d0a3a644",
+    "--donor",
+    "28d7d7275287b336681848be11d71c01a7e91eb8",
+    "--path",
+    "experiments/lm_core/command_center/work_objects.py",
+    "--path",
+    "experiments/lm_core/tests/test_work_objects.py",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_freezes_and_rejects_relevant_ref_aba",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_ignores_unrelated_ref_movement",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_rejects_explicit_queried_ref_drift",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_rejects_symbolic_head_identity_drift",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_ref_drift_fails_and_discards_cache",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_unbound_sentinel_blocks_restored_repository",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_unbound_sentinel_cleans_success_and_body_failure",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_rejects_absent_ref_without_aba_witness",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_rejects_packed_ref_without_aba_witness",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_head_ancestry_census_ignores_side_scar_but_rejects_lineage_readd",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_merged_sibling_introduction_authenticates_at_original_commit",
+    "--cache-root",
+    "experiments/lm_core/command_center",
+    "--cache-root",
+    "experiments/lm_core/tests"
+  ],
+  "authority_commit": "054c12a2663ad0340213064154d450b8aad57f25",
+  "authority_tree": "b68d02c516d812016a609bfed0577791746955b1",
+  "command_id": "QUALIFY_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "54dee6e93da7865ac77163cf211654958b101a6aadb6b8b762fe65307f12ba8b",
+    "role": "producer",
+    "session_id": "20260827T123958Z-codex-retention-builder-v1-4-04d32e84"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 1078,
+    "sha256": "e48d1a4185853da5d4cc4f3065c89f5772844af31d04c5569f1824b17db7cb7c"
+  },
+  "stdout": {
+    "bytes": 1884,
+    "sha256": "34ad2d1c92e7376ec46b0a38ef0bf5908480571267dddbd2a9e2835c986f96f7"
+  },
+  "work_id": "lmw2-f902200eab2330f51e3ab5d2e2b98065",
+  "work_spec_sha256": "81e0712b1b610fca6b910338a324c4e235fe131f1555cdef825fc5a78c8639ac"
+}

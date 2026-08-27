@@ -443,17 +443,6 @@ def _git_ref_snapshot_once(root: Path, head_path: Path) -> dict[str, Any]:
         "by_name": by_name,
         "relevant_refs": {
             "HEAD": {"kind": "head", "lease": head_lease_before},
-            **(
-                {
-                    head_symbolic: {
-                        "kind": "ref",
-                        "value": by_name.get(head_symbolic),
-                        "storage": head_ref_before,
-                    }
-                }
-                if head_symbolic is not None
-                else {}
-            ),
         },
     }
 
@@ -515,13 +504,17 @@ def _git_exact_ref_value(
 def _capture_relevant_ref_lease(
     root: Path, head_path: Path, name: str
 ) -> dict[str, Any]:
-    """Bind one ref value plus mutation sensors, rejecting an in-flight write."""
+    """Bind one ref only when its backend exposes an ABA mutation witness."""
 
     storage_before = _git_ref_storage_lease(root, head_path, name)
     value = _git_exact_ref_value(root, head_path, name)
     storage_after = _git_ref_storage_lease(root, head_path, name)
     if storage_before != storage_after:
         raise ForensicRequired(f"relevant Git ref changed while it was bound: {name}")
+    if storage_before[1][0] != "file" and storage_before[3][0] != "file":
+        raise ForensicRequired(
+            f"relevant Git ref has no backend-stable ABA witness: {name}"
+        )
     return {"kind": "ref", "value": value, "storage": storage_before}
 
 
@@ -771,7 +764,7 @@ def _remember_git_root(snapshot: dict[str, Any], root: Path) -> str:
             "view": view,
         }
         try:
-            if refs["head_symbolic"] is not None:
+            if refs["head_symbolic"] is not None and refs["head_oid"] is not None:
                 _bind_relevant_ref(
                     Path(root_key), roots[root_key], refs["head_symbolic"]
                 )
@@ -846,11 +839,14 @@ def git_validation_snapshot(root: Path) -> Iterable[None]:
     query consumes receive mutation-sensitive leases; unrelated names remain
     available for frozen ``--all`` history but cannot abort the operation merely
     because another worker advances them.  Live S-to-T-to-S movement of a leased
-    ref therefore cannot mix results or hide behind equal endpoint OIDs.  Mutable
-    filesystem reads are never cached.  An initially absent repository installs
-    an active terminal sentinel, so later marker restoration cannot reopen live
-    Git.  Nested callers share the bounded state; relevant drift is rejected and
-    all temporary names, sentinels, and caches are discarded at the boundary.
+    ref therefore cannot mix results or hide behind equal endpoint OIDs.  A ref
+    whose backend exposes neither a loose-ref identity nor a reflog identity is
+    rejected before its frozen query runs; absence is never mistaken for an ABA
+    witness.  Mutable filesystem reads are never cached.  An initially absent
+    repository installs an active terminal sentinel, so later marker restoration
+    cannot reopen live Git.  Nested callers share the bounded state; relevant
+    drift is rejected and all temporary names, sentinels, and caches are discarded
+    at the boundary.
     """
 
     active = _GIT_VALIDATION_SNAPSHOT.get()

@@ -1090,6 +1090,163 @@ class WorkObjectV2Tests(unittest.TestCase):
             self.assertFalse(view.exists())
             self.assertIsNone(WO._GIT_VALIDATION_SNAPSHOT.get())
 
+    def test_git_validation_snapshot_rejects_absent_ref_without_aba_witness(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            marker = root / "marker.txt"
+            marker.write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            transient = subprocess.check_output(
+                ["git", "commit-tree", "HEAD^{tree}", "-p", "HEAD"],
+                cwd=root,
+                input="absent ABA target\n",
+                text=True,
+            ).strip()
+            absent = "refs/heads/absent"
+            original_exact = WO._git_exact_ref_value
+
+            def absent_aba(repo: Path, head_path: Path, name: str):
+                if name == absent:
+                    subprocess.run(
+                        ["git", "update-ref", absent, transient], cwd=root, check=True
+                    )
+                    subprocess.run(
+                        ["git", "update-ref", "-d", absent, transient],
+                        cwd=root,
+                        check=True,
+                    )
+                return original_exact(repo, head_path, name)
+
+            with mock.patch.object(
+                WO, "_git_exact_ref_value", side_effect=absent_aba
+            ):
+                with WO.git_validation_snapshot(root):
+                    snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
+                    root_key = str(root.resolve(strict=True))
+                    state = snapshot["roots"][root_key]
+                    view = Path(state["view"])
+                    with self.assertRaisesRegex(
+                        WO.ForensicRequired, "no backend-stable ABA witness"
+                    ):
+                        WO._run_git_query(
+                            ["git", "rev-parse", "--verify", absent], cwd=root
+                        )
+                    self.assertNotIn(absent, state["relevant_refs"])
+                    self.assertNotEqual(
+                        subprocess.run(
+                            ["git", "show-ref", "--verify", "--quiet", absent],
+                            cwd=root,
+                            check=False,
+                        ).returncode,
+                        0,
+                    )
+
+            self.assertFalse(view.exists())
+            self.assertIsNone(WO._GIT_VALIDATION_SNAPSHOT.get())
+
+    def test_git_validation_snapshot_rejects_packed_ref_without_aba_witness(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            marker = root / "marker.txt"
+            marker.write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            head = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            transient = subprocess.check_output(
+                ["git", "commit-tree", "HEAD^{tree}", "-p", "HEAD"],
+                cwd=root,
+                input="packed ABA target\n",
+                text=True,
+            ).strip()
+            packed = "refs/heads/packed-only"
+            subprocess.run(
+                ["git", "config", "core.logAllRefUpdates", "false"],
+                cwd=root,
+                check=True,
+            )
+            subprocess.run(
+                ["git", "update-ref", "--no-create-reflog", packed, head],
+                cwd=root,
+                check=True,
+            )
+            packed_log = root / ".git/logs/refs/heads/packed-only"
+            packed_log.unlink(missing_ok=True)
+            subprocess.run(["git", "pack-refs", "--all", "--prune"], cwd=root, check=True)
+            packed_loose = root / ".git/refs/heads/packed-only"
+            self.assertFalse(packed_loose.exists())
+            self.assertFalse(packed_log.exists())
+            original_exact = WO._git_exact_ref_value
+
+            def packed_aba(repo: Path, head_path: Path, name: str):
+                if name == packed:
+                    subprocess.run(
+                        [
+                            "git", "update-ref", "--no-create-reflog", packed,
+                            transient, head,
+                        ],
+                        cwd=root,
+                        check=True,
+                    )
+                    subprocess.run(
+                        [
+                            "git", "update-ref", "--no-create-reflog", packed,
+                            head, transient,
+                        ],
+                        cwd=root,
+                        check=True,
+                    )
+                    subprocess.run(
+                        ["git", "pack-refs", "--all", "--prune"],
+                        cwd=root,
+                        check=True,
+                    )
+                    packed_log.unlink(missing_ok=True)
+                return original_exact(repo, head_path, name)
+
+            with mock.patch.object(
+                WO, "_git_exact_ref_value", side_effect=packed_aba
+            ):
+                with WO.git_validation_snapshot(root):
+                    snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
+                    root_key = str(root.resolve(strict=True))
+                    state = snapshot["roots"][root_key]
+                    view = Path(state["view"])
+                    with self.assertRaisesRegex(
+                        WO.ForensicRequired, "no backend-stable ABA witness"
+                    ):
+                        WO._run_git_query(
+                            ["git", "rev-parse", "--verify", packed], cwd=root
+                        )
+                    self.assertNotIn(packed, state["relevant_refs"])
+                    self.assertEqual(
+                        subprocess.check_output(
+                            ["git", "rev-parse", packed], cwd=root, text=True
+                        ).strip(),
+                        head,
+                    )
+                    self.assertFalse(packed_loose.exists())
+                    self.assertFalse(packed_log.exists())
+
+            self.assertFalse(view.exists())
+            self.assertIsNone(WO._GIT_VALIDATION_SNAPSHOT.get())
+
     def test_git_validation_snapshot_rejects_explicit_queried_ref_drift(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
