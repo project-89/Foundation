@@ -18541,12 +18541,16 @@ def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
     try:
-        if args.command in {"lm-work-register", "lm-work-register-batch"} and living_mind_v2_active():
-            raise ProgramError(
-                "legacy work registration is closed after Living Mind v2 activation; "
-                "publish a WorkSpec with lm-work-object-publish"
-            )
-        return int(args.func(args))
+        with _WORK_OBJECTS_MODULE.git_validation_snapshot(ROOT):
+            if (
+                args.command in {"lm-work-register", "lm-work-register-batch"}
+                and living_mind_v2_active()
+            ):
+                raise ProgramError(
+                    "legacy work registration is closed after Living Mind v2 activation; "
+                    "publish a WorkSpec with lm-work-object-publish"
+                )
+            return int(args.func(args))
     except ProgramError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
