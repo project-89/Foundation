@@ -28,8 +28,8 @@ experiments/lm_core/run_exact_python.sh \
   experiments/lm_core/nursery_cue_association_decaying_trace_v1/source_contract_check.py \
   --result experiments/lm_core/nursery_cue_association_decaying_trace_v1/diagnostic_summary.json
 
-experiments/lm_core/run_exact_python.sh -m unittest \
-  experiments.lm_core.tests.test_cue_association_decaying_trace
+experiments/lm_core/run_exact_python.sh \
+  experiments/lm_core/tests/test_cue_association_decaying_trace.py
 ```
 
 No result from this package is scientific evidence.  A supported deterministic
