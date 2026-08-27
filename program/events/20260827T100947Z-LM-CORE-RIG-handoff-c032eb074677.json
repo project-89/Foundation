@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T10:09:47.357349Z",
+  "branch": "codex/review-nursery-cue-completion-gate-g0-pass-20260827",
+  "commit": "64be4808071180697d507216c2996eb3f1476611",
+  "content_sha256": "c032eb074677a0c05db789c96211eedf6e2600f4e1e2a06177ca3f480ef30bbb",
+  "id": "20260827T100947Z-LM-CORE-RIG-handoff-c032eb074677",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision maker may adjudicate the exact Review 77f6b91612482218789a318cc248876e7224755dfb1302131e8f19edc795e52c under the WorkSpec credit ceiling."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T100605Z-fresh-lm-core-software-referee-2abac6e7",
+    "status": "complete",
+    "summary": "Published the sole independent static PASS SOFTWARE Review for completion-gate Candidate f240d8f340cac6aae1396b5e1b011e5652572025ea9cc3d9221b1e76bf5d1b54; no blocker and no extra execution authority.",
+    "validation": [
+      "Static immutable commit/tree/object/source/result/receipt/runtime authentication only; no rerun, tests, dynamics, checker, RNG, recovery, or canonical-main mutation."
+    ]
+  },
+  "schema_version": 1
+}
