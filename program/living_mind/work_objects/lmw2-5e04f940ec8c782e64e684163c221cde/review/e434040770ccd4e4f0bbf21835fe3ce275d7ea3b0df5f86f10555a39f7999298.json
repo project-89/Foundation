@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_ACTOR_OR_GENERATION_SUBSTITUTION",
+      "description": "Recompute the exact generation-0 WorkSpec and Candidate digests; bind the engineering gate, credit-false ceiling, author/producer/reviewer separation, and exact target custody.",
+      "evidence_sha256": "6aa3624245f00f1ed55aefea7b17452d40e7e3f358a0d96a3ce516fbfcf29d52",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_BYTE_SCOPE_SMUGGLING",
+      "description": "Compare the exact stable-JSON packet preimage and postimage: preserve all 97 unique prior write_scope entries in order, append researchctl once as entry 98, and preserve every other field and byte.",
+      "evidence_sha256": "6aa3624245f00f1ed55aefea7b17452d40e7e3f358a0d96a3ce516fbfcf29d52",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ENVIRONMENT_OR_RECEIPT_SUBSTITUTION",
+      "description": "Authenticate without rerun the sole exact command argv and environment identities, focused receipt bytes, authority coordinates, actor/session, exit-zero outcome, and captured stream identities.",
+      "evidence_sha256": "6aa3624245f00f1ed55aefea7b17452d40e7e3f358a0d96a3ce516fbfcf29d52",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_INVENTORY_OR_LINEAGE_TRANSPLANT",
+      "description": "Bind the two-path Candidate inventory and the linear sole-parent registration, settlement, Candidate, Candidate-publication, and producer-closure topology with no competing Review, Decision, RunReceipt, or result object.",
+      "evidence_sha256": "6aa3624245f00f1ed55aefea7b17452d40e7e3f358a0d96a3ce516fbfcf29d52",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_PROCESS_OR_SCIENCE_AUTHORITY_ESCALATION",
+      "description": "Verify that researchctl source mode/blob/bytes remain unchanged and that the Candidate supplies only future packet path eligibility, with no source postimage, process grant, publication or recovery authority, science, learning, memory, capability, or rung credit.",
+      "evidence_sha256": "6aa3624245f00f1ed55aefea7b17452d40e7e3f358a0d96a3ce516fbfcf29d52",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMCONTROL_RESEARCHCTL_ROOT_PACKET_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T154314Z-codex-retention-builder-v1-4-47e1267c"
+  },
+  "object_sha256": "e434040770ccd4e4f0bbf21835fe3ce275d7ea3b0df5f86f10555a39f7999298",
+  "object_type": "review",
+  "prepublication_commit": "4f2c50f1d1af359466316fb11a67cfc6b791dee2",
+  "prepublication_tree": "3d5e8328fd44ddee7aa81ff0ebd9f04c43304a49",
+  "punches": [],
+  "report": {
+    "bytes": 7977,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5e04f940ec8c782e64e684163c221cde/LM_CORE_RIG_RESEARCHCTL_ROOT_PACKET_SCOPE_SOFTWARE_REVIEW_PASS_2026-08-27.md",
+    "sha256": "6aa3624245f00f1ed55aefea7b17452d40e7e3f358a0d96a3ce516fbfcf29d52"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6aa3624245f00f1ed55aefea7b17452d40e7e3f358a0d96a3ce516fbfcf29d52",
+    "role": "software_reviewer",
+    "session_id": "20260827T154734Z-fresh-lm-core-software-referee-b95d8da7"
+  },
+  "schema_version": 2,
+  "target_sha256": "aa71a45e960b2d8dcc676c2bb849302f2876400b6d6ba518ddeb5b543548e6f1",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-5e04f940ec8c782e64e684163c221cde",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "afe03dbd48624f7c7976afc277901a02720d2b4abafa7715e7f8286eb6c71681"
+}
