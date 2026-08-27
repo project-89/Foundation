@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-27T11:39:05.620590Z",
+  "branch": "codex/run-ddbce8d7-20260827t113841z-3fff97ec",
+  "commit": "04b58a46aa714a7e14a42021638f7b2578971126",
+  "content_sha256": "05b839945a3ea81c0685c41797ab7c09314db8eee94fb9ab45be448f7f0f99fb",
+  "id": "20260827T113905Z-LM-CORE-RIG-handoff-05b839945a3e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260827T113844Z-codex-retention-builder-v1-4-81f6c97c",
+    "status": "complete",
+    "summary": "researchctl run 20260827T113841Z-ddbce8d7-qualify-head-ancestral-o-3fff97ec: passed",
+    "validation": [
+      "command=QUALIFY_HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1"
+    ]
+  },
+  "schema_version": 1
+}
