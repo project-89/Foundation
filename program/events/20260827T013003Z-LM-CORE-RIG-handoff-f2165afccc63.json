@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-27T01:30:03.388255Z",
+  "branch": "codex/register-b10c3021-5ccaa9d6",
+  "commit": "c495d390d31f8a21522c8c69d839f36631423161",
+  "content_sha256": "f2165afccc63dc7fb07cf5dcd2561f3023fae01bb2cdc2491a1d554ce02a4ce1",
+  "id": "20260827T013003Z-LM-CORE-RIG-handoff-f2165afccc63",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-726595d37fa91dc22838655db10c3021"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260827T012940Z-codex-retention-sensitivity-v12-author-00fefd5a",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_CUE_P2_FIELD_ALIGNMENT_V1_DIAGNOSTIC_001 (lmw2-726595d37fa91dc22838655db10c3021).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
