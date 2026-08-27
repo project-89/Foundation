@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-27T10:51:04.911528Z",
+  "branch": "codex/register-001d3a4b-41fc36f7",
+  "commit": "2056e85424b73d06b0d1ce5c48112f25870b66fc",
+  "content_sha256": "08b26fba8e39742509fa167f7a732e4416bcaa218e67e55b5cc45080594a22bf",
+  "id": "20260827T105104Z-LM-CORE-RIG-handoff-08b26fba8e39",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-aa852af5a2d61f01c431b5c1001d3a4b"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260827T105056Z-codex-retention-sensitivity-v12-author-f90f2c24",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_CUE_ASSOCIATION_OUTPUT_LATCH_FACTORIAL_V1_001 (lmw2-aa852af5a2d61f01c431b5c1001d3a4b).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
