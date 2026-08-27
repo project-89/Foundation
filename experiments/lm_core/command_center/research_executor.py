@@ -223,6 +223,36 @@ def _candidate_receipt_root(spec: dict[str, Any]) -> str | None:
     return roots[0] if len(roots) == 1 else None
 
 
+def _focused_receipt_relative_path(
+    receipt_root: str, spec: dict[str, Any], command: dict[str, Any]
+) -> str:
+    """Bind a focused receipt path to its complete registered command authority.
+
+    ``command_id`` is intentionally stable across corrective WorkSpec generations.
+    It therefore remains the logical command identity, but cannot by itself name an
+    immutable receipt.  The generation and full WorkSpec digest distinguish those
+    separately authorized executions while making an exact replay resolve to the
+    same path, where exclusive creation remains fail-closed.
+    """
+    command_id = command.get("command_id")
+    generation = spec.get("generation")
+    work_spec_sha256 = spec.get("object_sha256")
+    if not isinstance(command_id, str) or re.fullmatch(
+        r"[A-Z][A-Z0-9_-]{1,63}", command_id
+    ) is None:
+        raise ExecutionError("focused receipt requires a valid registered command id")
+    if isinstance(generation, bool) or not isinstance(generation, int) or generation < 0:
+        raise ExecutionError("focused receipt requires a valid WorkSpec generation")
+    if not isinstance(work_spec_sha256, str) or re.fullmatch(
+        r"[0-9a-f]{64}", work_spec_sha256
+    ) is None:
+        raise ExecutionError("focused receipt requires a valid WorkSpec digest")
+    filename = (
+        f"{command_id}.g{generation}.{work_spec_sha256}.operational.json"
+    )
+    return (PurePosixPath(receipt_root) / filename).as_posix()
+
+
 def _changed_paths(worktree: Path) -> list[str]:
     tracked = run_command(
         ["git", "diff", "--name-only", "--no-renames", "-z", "HEAD"], worktree
@@ -559,7 +589,7 @@ def seal_candidate(
     )
     stdout = _output_record(stdout_path)
     stderr = _output_record(stderr_path)
-    receipt_relative = f"{receipt_root.rstrip('/')}/{command['command_id']}.operational.json"
+    receipt_relative = _focused_receipt_relative_path(receipt_root, spec, command)
     receipt_file = worktree / receipt_relative
     focused_record = {
         "actual_environment": actual_environment,
