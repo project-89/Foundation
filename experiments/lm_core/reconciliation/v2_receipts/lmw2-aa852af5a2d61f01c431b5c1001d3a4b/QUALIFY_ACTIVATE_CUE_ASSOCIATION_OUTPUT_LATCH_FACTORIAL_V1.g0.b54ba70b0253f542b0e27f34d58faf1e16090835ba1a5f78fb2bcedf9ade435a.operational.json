@@ -1,0 +1,75 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "--repo-root",
+    ".",
+    "--base",
+    "6dccde0bbac2d5dcf8acf1c3922fbdf52fd0ea4f",
+    "--donor",
+    "8c62adb3fbabbf680394af4098b61727b1fd32fd",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/README.md",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/__init__.py",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/diagnostic_summary.json",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/model.py",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/runner.py",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/source_contract_check.py",
+    "--path",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_OUTPUT_LATCH_FACTORIAL_V1_DESIGN_2026-08-27.md",
+    "--path",
+    "experiments/lm_core/tests/test_cue_association_output_latch_factorial.py",
+    "--test",
+    "experiments.lm_core.tests.test_cue_association_output_latch_factorial",
+    "--cache-root",
+    "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1",
+    "--cache-root",
+    "experiments/lm_core/tests"
+  ],
+  "authority_commit": "00842d17a65d09990545a0225cf8abeb360fba7a",
+  "authority_tree": "b950f8f22babb214d45cad7b0d20d810168afd42",
+  "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_OUTPUT_LATCH_FACTORIAL_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "6b7a7e09d3f0e270bc9108a5c150a92a214b6c9ea072a4a2da520c71ed193cd8",
+    "role": "producer",
+    "session_id": "20260827T105301Z-codex-retention-builder-v1-4-c3501075"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 107,
+    "sha256": "8ca6cbe01dbeceb4c0b2e9da0d05840f0866ccb3a80eb0612d765ca389172004"
+  },
+  "stdout": {
+    "bytes": 1105,
+    "sha256": "f62811277298b19db1b5731a7d42e9d1b4cddf235ec3dfe0f5142ea92af165ba"
+  },
+  "work_id": "lmw2-aa852af5a2d61f01c431b5c1001d3a4b",
+  "work_spec_sha256": "b54ba70b0253f542b0e27f34d58faf1e16090835ba1a5f78fb2bcedf9ade435a"
+}
