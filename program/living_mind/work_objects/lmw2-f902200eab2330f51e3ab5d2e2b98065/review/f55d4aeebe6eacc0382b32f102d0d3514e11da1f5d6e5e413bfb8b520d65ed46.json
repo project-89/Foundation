@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "UNRELATED_REF_MOVEMENT_GLOBAL_ABORT",
+      "description": "Audit the frozen namespace and relevant-ref set: movement of a captured but unqueried sibling branch cannot alter frozen query results and is absent from boundary leases.",
+      "evidence_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RELEVANT_ENDPOINT_DRIFT",
+      "description": "Trace explicit full-name/alias extraction, recursive symbolic-target binding, exact live-value comparison, and boundary recapture for ordinary relevant endpoint movement.",
+      "evidence_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REFLOG_FREE_RELEVANT_ABA",
+      "description": "Bind an absent or packed-only relevant ref with no reflog and follow create/delete or move/restore/repack: exact endpoint, loose path, and reflog path all return to their initial identities because packed storage is not leased.",
+      "evidence_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "DIRECT_SYMBOLIC_HEAD_IDENTITY_RETARGET",
+      "description": "Audit raw HEAD file leases, attached target leases, direct-to-symbolic and symbolic-to-direct identity changes, same-OID retargets, and recursive symbolic target chains.",
+      "evidence_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FROZEN_NAMESPACE_LIVE_FALLBACK",
+      "description": "Verify every authority query and persistent object reader is directed to the private captured GIT_DIR over the immutable object store, with no original-ref namespace fallback.",
+      "evidence_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NESTED_CLEANUP_AND_TERMINAL_UNBOUND",
+      "description": "Trace nested state sharing plus success, body-failure, worker-failure, and initial-unbound exits through view, descriptor, worker, memo, and ContextVar cleanup.",
+      "evidence_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HEAD_ANCESTRAL_HISTORY_REGRESSION",
+      "description": "Verify side-scar exclusion, HEAD-lineage delete/re-add rejection, original merged-sibling introduction attribution, and unchanged stable-byte, sole-parent, tree, ancestry, and no-replace gates.",
+      "evidence_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_DONOR_RECEIPT_OR_CAPACITY_SUBSTITUTION",
+      "description": "Recompute WorkSpec and Candidate digests; bind clean Candidate/publication/closed custody, exact donor postimages, sole generated receipt, and its immutable PASS fields without rerun; classify the pre-custody 5-GiB refusal only as a non-command capacity scar.",
+      "evidence_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "GOVERNANCE_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T120337Z-codex-retention-builder-v1-4-2142bec4"
+  },
+  "object_sha256": "f55d4aeebe6eacc0382b32f102d0d3514e11da1f5d6e5e413bfb8b520d65ed46",
+  "object_type": "review",
+  "prepublication_commit": "04b592224fc8ca84aa6c08c468312ce2f6b00dff",
+  "prepublication_tree": "ba1e82aa21104a90cbb5f0ae4405a382b1d48b11",
+  "punches": [
+    {
+      "description": "The boundary leases only the exact resolved value, loose-ref file identity, and reflog file identity. A relevant absent ref or packed-only ref without a reflog can round-trip through another value and finish with all three observations identical; packed-refs/reftable storage is not leased and the Candidate accepts the ABA. This directly falsifies the WorkSpec question and unqualified fail-closed ABA claim, so activation is forbidden pending a causally new correction and hostile.",
+      "evidence_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+      "punch_id": "P1_REFLOG_FREE_RELEVANT_REF_ABA_UNDETECTED",
+      "severity": "P1"
+    }
+  ],
+  "report": {
+    "bytes": 8635,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-f902200eab2330f51e3ab5d2e2b98065/GOVERNANCE_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1_FATAL_SOFTWARE_REVIEW_2026-08-27.md",
+    "sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "5423bcac9ce23e5a1508faf092490d7b70c00c4d23061832c848f05f010a6098",
+    "role": "software_reviewer",
+    "session_id": "20260827T121314Z-fresh-lm-core-software-referee-d4f5fe36"
+  },
+  "schema_version": 2,
+  "target_sha256": "18c8f836365ca86ff4c90e8b3ee678ecbaf5a7510246106b3a12dc6baaa77074",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-f902200eab2330f51e3ab5d2e2b98065",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3a17564faae725fcbc9b463999093a51b14e7f4c9c236ec83f41e326816497b5"
+}
