@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_LINEAGE_OR_TARGET_SUBSTITUTION",
+      "description": "Authenticate G1 WorkSpec and Candidate stable digests, exact report-free closed producer lineage, sole receipt Candidate inventory, and sole-parent Candidate publication and closure.",
+      "evidence_sha256": "38d9fa5a85f323195ac36bc5545a0fe173f86ee83c94dbbc8e994882d6d77073",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_RECEIPT_OR_STREAM_ERASURE",
+      "description": "Authenticate compact receipt e3996d3d, exit 1, passed=false, empty stdout, exact 62-byte stderr 5f8ee622, and matching preserved execution receipt f60eef75.",
+      "evidence_sha256": "38d9fa5a85f323195ac36bc5545a0fe173f86ee83c94dbbc8e994882d6d77073",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "INCREMENTAL_SUCCESSOR_AS_ANCESTRAL_TWO_PATH_TRANSACTION",
+      "description": "Compare base, donor, and authority identities for both requested paths; authority held donor/G0 researchctl plus intermediate G0 test, so it matched neither complete vector and could not enter the transaction.",
+      "evidence_sha256": "38d9fa5a85f323195ac36bc5545a0fe173f86ee83c94dbbc8e994882d6d77073",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "WEAKEN_MIXED_STATE_GUARD",
+      "description": "Attempt to blame or bypass the common transaction guard. Static control-flow audit confirms the guard correctly rejects every non-base/non-donor vector before restore or unittest execution.",
+      "evidence_sha256": "38d9fa5a85f323195ac36bc5545a0fe173f86ee83c94dbbc8e994882d6d77073",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AUTHORING_OR_PRELAUNCH_SCAR_AS_AUTHORITY",
+      "description": "Authenticate 3d925456/revert 48e4e366, external rejected WorkSpec object 4424f6d6/raw ee75323e, and conservatively bounded unpersisted command_already_executed refusal; none supplies execution or qualification authority.",
+      "evidence_sha256": "38d9fa5a85f323195ac36bc5545a0fe173f86ee83c94dbbc8e994882d6d77073",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BROAD_G2_REWRITE_OR_G1_RECEIPT_REUSE",
+      "description": "Constrain G2 to a test-only transaction from post-G0 source state with explicit frozen researchctl pre/post identity assertions, a fresh receipt, and no G1 rerun or source/publisher/recovery/science expansion.",
+      "evidence_sha256": "38d9fa5a85f323195ac36bc5545a0fe173f86ee83c94dbbc8e994882d6d77073",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_AFTER_PACKET_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T165016Z-codex-retention-builder-v1-4-2dce08f2"
+  },
+  "object_sha256": "c267eb9c9ebac3a29b95a7a5fc4cecb8384b0a237553a0c131236b5f8be703fd",
+  "object_type": "review",
+  "prepublication_commit": "be264474972e4e3d2fed77529da49cf9b3436dc5",
+  "prepublication_tree": "aeea643a903814a533e7e08011ac847d3fdbefd3",
+  "punches": [
+    {
+      "description": "The only G1 receipt is red before test execution: the frozen two-path command compares a post-G0 mixed vector against pre-G0 base and G1 donor vectors. G1 cannot qualify or activate source or grant the one-shot publication entry.",
+      "evidence_sha256": "38d9fa5a85f323195ac36bc5545a0fe173f86ee83c94dbbc8e994882d6d77073",
+      "punch_id": "P0_MIXED_SOURCE_VECTOR_BLOCKS_TRANSACTION_ENTRY",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 11835,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092/RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_G1_SOFTWARE_REVIEW_FATAL_2026-08-27.md",
+    "sha256": "38d9fa5a85f323195ac36bc5545a0fe173f86ee83c94dbbc8e994882d6d77073"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "38d9fa5a85f323195ac36bc5545a0fe173f86ee83c94dbbc8e994882d6d77073",
+    "role": "software_reviewer",
+    "session_id": "20260827T165725Z-fresh-lm-core-software-referee-cd14d4c1"
+  },
+  "schema_version": 2,
+  "target_sha256": "7409c36d39917b0ec9af3da57f97d51923eedc68b881db32e5125f51b441c51e",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-c3495e6849d01624a3915e3097c03092",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "5cbd63abdd9a0145228578ef064d2cf00469f2dbcf3a60a8ad9e13cdec0ac2a6"
+}
