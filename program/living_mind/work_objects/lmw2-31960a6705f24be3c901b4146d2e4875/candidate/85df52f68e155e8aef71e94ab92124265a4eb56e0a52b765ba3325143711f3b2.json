@@ -1,0 +1,132 @@
+{
+  "candidate_commit": "7c42153ee43cec681f8c2aef8f679e968fd04e77",
+  "candidate_tree": "2b82dd26c107d874d929fe62e6bf9b27f9a2cbb6",
+  "changed_paths": [
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/README.md",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/__init__.py",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/diagnostic_summary.json",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/model.py",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/runner.py",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/source_contract_check.py",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1_DESIGN_2026-08-27.md",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-31960a6705f24be3c901b4146d2e4875/QUALIFY_ACTIVATE_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1.g0.f3db8c3929870706979398f36151e0ed543580221361b101ff63126df20c68ae.operational.json",
+    "experiments/lm_core/tests/test_cue_association_p2_p4_localization.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "8544c14b6b3256d131ec9c6ec362079c581d0cfe",
+    "candidate_parent_tree": "c08ece9bc401b917ada81f36e5454023347af9dd",
+    "is_clean": true,
+    "main_commit": "8544c14b6b3256d131ec9c6ec362079c581d0cfe",
+    "main_tree": "c08ece9bc401b917ada81f36e5454023347af9dd",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 1924,
+      "change": "added",
+      "git_blob": "0eef853050b9a0426744ed031dd28ab3aef598da",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/README.md",
+      "sha256": "faf9ed6931382194bb3cf68861e0bf50f01539bfcf3198d891adb90d95783918"
+    },
+    {
+      "bytes": 69,
+      "change": "added",
+      "git_blob": "885b38251169a3a81bad5386f24b16c4d621fb0f",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/__init__.py",
+      "sha256": "34bfd08f64f24401d6c907c09c9f7e6d3dfa386d04b76c32ad9ab19d30a2a1fc"
+    },
+    {
+      "bytes": 595994,
+      "change": "added",
+      "git_blob": "b74bd866c4a2050af755e47be1ef98c1eea73137",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/diagnostic_summary.json",
+      "sha256": "83695d5190e0f4dc26cea7ea638dafb9f8ea6d604b79b2694e01abd981080c4a"
+    },
+    {
+      "bytes": 36688,
+      "change": "added",
+      "git_blob": "776f7af0df6fe5e6c490a8e5f152f980e9caae86",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/model.py",
+      "sha256": "f56b2dc13d6af2739904572f803b05a9ab4cc1d33a48defdbc8034d486052aba"
+    },
+    {
+      "bytes": 9398,
+      "change": "added",
+      "git_blob": "8ee01e447d532d831d2ad24d7b67588fcda85836",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/runner.py",
+      "sha256": "0e40e5ce1fa8a1f37a65960d23c086748aa83fc1954b2798cd93abf54a0e3929"
+    },
+    {
+      "bytes": 9799,
+      "change": "added",
+      "git_blob": "91036f3e3536381b4e53f104cf567c28544f5e78",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/source_contract_check.py",
+      "sha256": "722c12df6db2d84bba6efd8d96254fc2061b4a7fa0051ecb66242b7e2a7b3294"
+    },
+    {
+      "bytes": 5999,
+      "change": "added",
+      "git_blob": "eec80349831ce0675faf4eca67e7c8e6471243d3",
+      "mode": "100644",
+      "path": "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1_DESIGN_2026-08-27.md",
+      "sha256": "5503d1e1fe9d115d65ecaafee30e621f99bf1f7c144d89285a45c17262c4281f"
+    },
+    {
+      "bytes": 2905,
+      "change": "added",
+      "git_blob": "76e998831d9f813079abd08fbfc9f3ac71d32383",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-31960a6705f24be3c901b4146d2e4875/QUALIFY_ACTIVATE_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1.g0.f3db8c3929870706979398f36151e0ed543580221361b101ff63126df20c68ae.operational.json",
+      "sha256": "f7b19f60646248d442cd24b0e0337ceaed5d55ded9f7baf5f9985ab6e762acf9"
+    },
+    {
+      "bytes": 7751,
+      "change": "added",
+      "git_blob": "7fe55709bb443257df6985740679927c50bf18ba",
+      "mode": "100644",
+      "path": "experiments/lm_core/tests/test_cue_association_p2_p4_localization.py",
+      "sha256": "840d9621f1378f905e75dbad84e2b62911278fe4948708970a61548b83486e9c"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "36c8285bd9739f20d3709c47086c637b323e2dda48db7390ec438a4509e37aa6",
+      "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 2905,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-31960a6705f24be3c901b4146d2e4875/QUALIFY_ACTIVATE_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1.g0.f3db8c3929870706979398f36151e0ed543580221361b101ff63126df20c68ae.operational.json",
+      "receipt_sha256": "f7b19f60646248d442cd24b0e0337ceaed5d55ded9f7baf5f9985ab6e762acf9",
+      "stderr_bytes": 105,
+      "stderr_sha256": "0b18ef9edd873b7239e14f464a0d8e351398c5fdef9e298df264aaeb46c85b6f",
+      "stdout_bytes": 1069,
+      "stdout_sha256": "1918d3dacc035191e5aa3b4b8a1ae67193836b78da5a8194a2a623b4da0b2612"
+    }
+  ],
+  "object_sha256": "85df52f68e155e8aef71e94ab92124265a4eb56e0a52b765ba3325143711f3b2",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "f3db8c3929870706979398f36151e0ed543580221361b101ff63126df20c68ae"
+  ],
+  "prepublication_commit": "7c42153ee43cec681f8c2aef8f679e968fd04e77",
+  "prepublication_tree": "2b82dd26c107d874d929fe62e6bf9b27f9a2cbb6",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "0c03c675e5fd101f75915b4c7f0a688079a19d062720e588a8b11c61f70b5fb6",
+    "role": "producer",
+    "session_id": "20260827T093403Z-codex-retention-builder-v1-4-e1a96861"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-31960a6705f24be3c901b4146d2e4875",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f3db8c3929870706979398f36151e0ed543580221361b101ff63126df20c68ae"
+}
