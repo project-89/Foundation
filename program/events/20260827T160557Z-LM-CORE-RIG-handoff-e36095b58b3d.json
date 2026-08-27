@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-27T16:05:57.437449Z",
+  "branch": "codex/register-97c03092-bfb1b893",
+  "commit": "c092a74490cea71bf5b97fc6c4b5dae4e996a566",
+  "content_sha256": "e36095b58b3d89611cef4a3c94fa632f46e1d4edb254f4790ff24bdc9843c6ec",
+  "id": "20260827T160557Z-LM-CORE-RIG-handoff-e36095b58b3d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-c3495e6849d01624a3915e3097c03092"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260827T160549Z-codex-retention-sensitivity-v12-author-55f1dd08",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_AFTER_PACKET_V1 (lmw2-c3495e6849d01624a3915e3097c03092).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
