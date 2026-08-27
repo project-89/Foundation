@@ -1051,7 +1051,7 @@ def _path_introductions(root: Path, relative: str) -> list[str]:
         for line in _git(
             root,
             "log",
-            "--all",
+            "HEAD",
             "--full-history",
             "--format=%H",
             "--diff-filter=A",
@@ -2109,7 +2109,7 @@ def validate_introductions(root: Path, record: Mapping[str, Any]) -> list[str]:
     deletions = _git(
         root,
         "log",
-        "--all",
+        "HEAD",
         "--full-history",
         "--format=%H",
         "--diff-filter=D",
@@ -2144,7 +2144,7 @@ def _batched_path_history(
 
     result = _run_git_query(
         [
-            "git", "log", "--all", "--full-history", "--format=C:%H",
+            "git", "log", "HEAD", "--full-history", "--format=C:%H",
             "--name-only", "-z", f"--diff-filter={diff_filter}", "--",
             OBJECT_ROOT_RELATIVE.as_posix(),
         ],
@@ -2184,7 +2184,7 @@ def _batched_path_history(
 
 
 def _batch_commit_parents(root: Path) -> dict[str, list[str]]:
-    rows = _git(root, "rev-list", "--parents", "--all", "HEAD").splitlines()
+    rows = _git(root, "rev-list", "--parents", "HEAD").splitlines()
     parents: dict[str, list[str]] = {}
     for row in rows:
         fields = row.split()

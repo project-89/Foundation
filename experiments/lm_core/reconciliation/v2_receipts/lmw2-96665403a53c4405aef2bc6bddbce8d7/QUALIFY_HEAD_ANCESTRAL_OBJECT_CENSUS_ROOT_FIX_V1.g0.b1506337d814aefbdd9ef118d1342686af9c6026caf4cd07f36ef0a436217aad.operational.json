@@ -1,0 +1,67 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "--repo-root",
+    ".",
+    "--base",
+    "55b51078acb8d64c79cea026edf4909d1e792b53",
+    "--donor",
+    "9973b17923efd45545aead5a7d285c6a48c80ed5",
+    "--path",
+    "experiments/lm_core/command_center/work_objects.py",
+    "--path",
+    "experiments/lm_core/tests/test_work_objects.py",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_head_ancestry_census_ignores_side_scar_but_rejects_lineage_readd",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_merged_sibling_introduction_authenticates_at_original_commit",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_freezes_aba_ref_queries_and_deduplicates",
+    "--cache-root",
+    "experiments/lm_core/command_center",
+    "--cache-root",
+    "experiments/lm_core/tests"
+  ],
+  "authority_commit": "ff7c7cb1538dc3f6e991bcdaebe73550b00a060e",
+  "authority_tree": "04e499643bd44d1ae3c853445c9e7220cd603daf",
+  "command_id": "QUALIFY_HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e5d593045b790198f7bce799915c16f4fbf9df67a8e28384fcbfef96459a8eec",
+    "role": "producer",
+    "session_id": "20260827T113844Z-codex-retention-builder-v1-4-81f6c97c"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 294,
+    "sha256": "e1cc1f8bd9caee7a238b9d7790cd81c0cf406e8c3b433348c34c1fead5fbc8bb"
+  },
+  "stdout": {
+    "bytes": 813,
+    "sha256": "4e7830365c76e8a28cb910abdd9679e42988ef33794b47916549464653d9b0dc"
+  },
+  "work_id": "lmw2-96665403a53c4405aef2bc6bddbce8d7",
+  "work_spec_sha256": "b1506337d814aefbdd9ef118d1342686af9c6026caf4cd07f36ef0a436217aad"
+}
