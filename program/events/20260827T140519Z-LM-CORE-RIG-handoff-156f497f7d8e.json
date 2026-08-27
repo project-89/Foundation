@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T14:05:19.289835Z",
+  "branch": "review/v12-source-static-20260827",
+  "commit": "8f1bc0763572112c0ff4163776daf79e6553ece0",
+  "content_sha256": "156f497f7d8e96a9102ac60b488e929a1d37933933c3f115020cc8c225ad921d",
+  "id": "20260827T140519Z-LM-CORE-RIG-handoff-156f497f7d8e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision_maker may publish one COMPLETE credit-false source/orchestration Decision consuming Review 3b024e954ff7932d3ae4e9465865a063eceee7e23832fe999cd3d277939e3e8b."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T140109Z-fresh-lm-core-software-referee-9ca4f475",
+    "status": "complete",
+    "summary": "Independent static software PASS Review published for exact V1.2 source Candidate 2f4bdc871a21a0722175ae73efa76db173d4f6a261b1bf5eaa99fe8fb9f11b16; no rerun, checker, science, seed conversion, or main mutation.",
+    "validation": [
+      "Review report SHA-256 cc6e83cd7dfef43d827ce44c05f4bce504b4f18e0c01d5772bf7fe19071c9cef; 11947 bytes.",
+      "Review publication commit 8f1bc0763572112c0ff4163776daf79e6553ece0 tree 00ce4df157b0507d284bb16f199bfd96097e59ba."
+    ]
+  },
+  "schema_version": 1
+}
