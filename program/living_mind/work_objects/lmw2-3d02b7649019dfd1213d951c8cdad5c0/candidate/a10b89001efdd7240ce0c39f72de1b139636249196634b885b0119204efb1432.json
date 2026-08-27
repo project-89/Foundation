@@ -1,0 +1,132 @@
+{
+  "candidate_commit": "f88a1360c4a6d5ec357b1a3e87163e865d268c25",
+  "candidate_tree": "4df1da1b1e8c763d579e256afcac819ecc2b4cb4",
+  "changed_paths": [
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/README.md",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/__init__.py",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/diagnostic_summary.json",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/model.py",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/runner.py",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/source_contract_check.py",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_DESIGN_2026-08-26.md",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d02b7649019dfd1213d951c8cdad5c0/QUALIFY_ACTIVATE_CUE_ASSOCIATION_RULE_PROBE_V1.operational.json",
+    "experiments/lm_core/tests/test_cue_association_rule_probe.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "76b7a015560221f534a4e5f8fcba304e9aec3eb4",
+    "candidate_parent_tree": "a65869980362ec6ebdd3d9de1828e4bbc7511723",
+    "is_clean": true,
+    "main_commit": "76b7a015560221f534a4e5f8fcba304e9aec3eb4",
+    "main_tree": "a65869980362ec6ebdd3d9de1828e4bbc7511723",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 1853,
+      "change": "added",
+      "git_blob": "016b5796b417ebfbdb228eb9504855ace2ef19fb",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_rule_probe_v1/README.md",
+      "sha256": "0a13736035ce2f11c389256e15388fd1d312be5840b2f6d2e711579cba6f1bec"
+    },
+    {
+      "bytes": 55,
+      "change": "added",
+      "git_blob": "0a4bb68b4b42259d556b33b10f236163ecf24f6f",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_rule_probe_v1/__init__.py",
+      "sha256": "a9e87c2beb3bc14d01a787ed0c7518c6ea4ac016c8ade95a471b4a91c845cef1"
+    },
+    {
+      "bytes": 95391,
+      "change": "added",
+      "git_blob": "72294ab414954d66f16dbc76eb9f5ae0dc13818f",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_rule_probe_v1/diagnostic_summary.json",
+      "sha256": "43fe4ad8d23869080b62b7a6ad342ca776fedae3fce31a80c6fdbed9a9c41ac1"
+    },
+    {
+      "bytes": 24100,
+      "change": "added",
+      "git_blob": "9a3ac64926a6691a402d0b38e1c94b84fa225ab8",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_rule_probe_v1/model.py",
+      "sha256": "0397f397a7a25f385eb37725ed9ec1debf0705fe6410b3dd28546750518ef56a"
+    },
+    {
+      "bytes": 6056,
+      "change": "added",
+      "git_blob": "88c050c57e02efdf9552ec6057baf6a3e3bc2753",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_rule_probe_v1/runner.py",
+      "sha256": "2e42cca6a3fcff9e4c3691088ead15b6b3cc588245e6eae1f57a96ca586baefb"
+    },
+    {
+      "bytes": 8172,
+      "change": "added",
+      "git_blob": "2f28ed96d729781f646b723e83c76d19b050ad4a",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_rule_probe_v1/source_contract_check.py",
+      "sha256": "35c97f4aee6de7fccbfb842521a38530ecc552260cc5d5b4a0ff641e0311b94d"
+    },
+    {
+      "bytes": 4016,
+      "change": "added",
+      "git_blob": "888762ae109da263866c3195ab8fb1721b007d23",
+      "mode": "100644",
+      "path": "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_DESIGN_2026-08-26.md",
+      "sha256": "2d3b52fb658e313e320d7629c2780a56c5887f9e19161922aa3510eb9ef5aa3d"
+    },
+    {
+      "bytes": 8008,
+      "change": "added",
+      "git_blob": "fd0f1298f839e20920b0efa29d77fd85b38a0a9f",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d02b7649019dfd1213d951c8cdad5c0/QUALIFY_ACTIVATE_CUE_ASSOCIATION_RULE_PROBE_V1.operational.json",
+      "sha256": "f73e02a8c63cdc7addcf2f38c2e14886f637338e8fd7631390a38bf6f316cf88"
+    },
+    {
+      "bytes": 6577,
+      "change": "added",
+      "git_blob": "ac971902209be2367333390687cdb4d9bdb979c8",
+      "mode": "100644",
+      "path": "experiments/lm_core/tests/test_cue_association_rule_probe.py",
+      "sha256": "3911ebf1719b43dda476fce74e624cdd9fcbd10b05a051ecc7b3e0ad920bcce8"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "cc8cc1d22fd0134c939bfd87c93de0a827ea99dd3566f0e460b26d591509a0ba",
+      "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_RULE_PROBE_V1",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 8008,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d02b7649019dfd1213d951c8cdad5c0/QUALIFY_ACTIVATE_CUE_ASSOCIATION_RULE_PROBE_V1.operational.json",
+      "receipt_sha256": "f73e02a8c63cdc7addcf2f38c2e14886f637338e8fd7631390a38bf6f316cf88",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1015,
+      "stdout_sha256": "862070224a153321423c0d825a5625da5e05e0c4ab964b60c53cdf5746788fda"
+    }
+  ],
+  "object_sha256": "a10b89001efdd7240ce0c39f72de1b139636249196634b885b0119204efb1432",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6"
+  ],
+  "prepublication_commit": "f88a1360c4a6d5ec357b1a3e87163e865d268c25",
+  "prepublication_tree": "4df1da1b1e8c763d579e256afcac819ecc2b4cb4",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "5ad51a18c879c141f7d8e02ad429efbaff2ee56931b21993a5e18589320660cb",
+    "role": "producer",
+    "session_id": "20260827T021340Z-codex-retention-builder-v1-4-c142b5ef"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6"
+}
