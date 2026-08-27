@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T13:16:38.155961Z",
+  "branch": "review/e20-decaying-trace-software-20260827",
+  "commit": "47b43280e5c974b1a270270e29bff4c0e2d329a8",
+  "content_sha256": "a05540f116dc6b155c3107605c2aa24f7bee91e456c606662cc885b2b5b8ff4a",
+  "id": "20260827T131638Z-LM-CORE-RIG-handoff-a05540f116dc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Decision maker consume Review 1b08b207 and adjudicate within the credit-false engineering ceiling."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T131036Z-fresh-lm-core-software-referee-50a04feb",
+    "status": "complete",
+    "summary": "Independent static software Review PASS for exact decaying output trace Candidate 83c991dd; Review 1b08b207 published.",
+    "validation": [
+      "static-only: exact donor/Candidate/result/receipt audit; no rerun, checker, RNG, seed, science, or main mutation"
+    ]
+  },
+  "schema_version": 1
+}
