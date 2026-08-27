@@ -811,6 +811,77 @@ class WorkObjectV2Tests(unittest.TestCase):
             ):
                 WO.publish_object(root, hostile)
 
+    def test_git_validation_snapshot_deduplicates_and_ref_drift_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            marker = root / "marker.txt"
+            marker.write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            head = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            original_run = subprocess.run
+
+            with mock.patch.object(WO.subprocess, "run", wraps=original_run) as git_run:
+                with WO.git_validation_snapshot(root):
+                    self.assertEqual(WO._git(root, "rev-parse", "HEAD"), head)
+                    self.assertEqual(WO._git(root, "rev-parse", "HEAD"), head)
+                    with WO.git_validation_snapshot(root):
+                        self.assertEqual(WO._git_show_bytes(root, "HEAD", "marker.txt"), b"base\n")
+                        self.assertEqual(WO._git_show_bytes(root, "HEAD", "marker.txt"), b"base\n")
+                        WO._require_ancestor(root, head, "HEAD", "test binding")
+                        WO._require_ancestor(root, head, "HEAD", "test binding")
+                        snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
+                        self.assertEqual(len(snapshot["workers"]), 1)
+                self.assertEqual(snapshot["workers"], {})
+            exact_queries = [
+                call
+                for call in git_run.call_args_list
+                if call.args
+                and call.args[0]
+                in (
+                    ["git", "rev-parse", "HEAD"],
+                    ["git", "show", "HEAD:marker.txt"],
+                    ["git", "rev-list", "--parents", "--all", "HEAD"],
+                )
+            ]
+            self.assertEqual(
+                [call.args[0] for call in exact_queries],
+                [
+                    ["git", "rev-parse", "HEAD"],
+                    ["git", "rev-list", "--parents", "--all", "HEAD"],
+                ],
+            )
+            self.assertFalse(
+                any(
+                    call.args
+                    and call.args[0][0:3] == ["git", "merge-base", "--is-ancestor"]
+                    for call in git_run.call_args_list
+                )
+            )
+
+            with self.assertRaisesRegex(WO.ForensicRequired, "refs changed"):
+                with WO.git_validation_snapshot(root):
+                    self.assertEqual(WO._git(root, "rev-parse", "HEAD"), head)
+                    marker.write_text("advanced\n", encoding="utf-8")
+                    original_run(["git", "add", "marker.txt"], cwd=root, check=True)
+                    original_run(["git", "commit", "-qm", "advance"], cwd=root, check=True)
+
+            advanced = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            self.assertNotEqual(advanced, head)
+            with WO.git_validation_snapshot(root):
+                self.assertEqual(WO._git(root, "rev-parse", "HEAD"), advanced)
+
     def test_canonical_parser_rejects_duplicate_keys_and_nonfinite_values(self) -> None:
         with self.assertRaisesRegex(WO.WorkObjectError, "duplicate JSON key"):
             WO.parse_json_bytes(b'{"value": 1, "value": 2}\n', require_stable=False)
