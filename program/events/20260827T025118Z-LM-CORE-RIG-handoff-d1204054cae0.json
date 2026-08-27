@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T02:51:18.412152Z",
+  "branch": "codex/review-cue-crm-source-repair-20260827",
+  "commit": "d53e9b9fcd15eb09db5bc572acc7de09a5763df2",
+  "content_sha256": "d1204054cae09d4b603e2deda55d0e7eff19f1b7492a4a0fd9e4817cc99c9b0a",
+  "id": "20260827T025118Z-LM-CORE-RIG-handoff-d1204054cae0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision maker may assess the PASS Review and Candidate; this reviewer grants no Decision or activation authority."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T024525Z-fresh-lm-core-software-referee-1ebfc4db",
+    "status": "complete",
+    "summary": "PASS software Review published for the CRM source-repair Candidate; exact custody, donor postimages, source order, receipt evidence, and authority ceiling authenticated by static inspection only.",
+    "validation": [
+      "Static source, object, Git-custody, hash, and receipt inspection only; no tests, checker, dynamics, scientific seed, main, or Decision run."
+    ]
+  },
+  "schema_version": 1
+}
