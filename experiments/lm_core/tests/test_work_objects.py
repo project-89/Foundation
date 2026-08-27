@@ -719,6 +719,129 @@ class WorkObjectV2Tests(unittest.TestCase):
             sorted([work_0057["work_id"], work_0060["work_id"]]),
         )
 
+    def test_head_ancestry_census_ignores_side_scar_but_rejects_lineage_readd(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            marker = root / "marker.txt"
+            marker.write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            base = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            base_tree = subprocess.check_output(
+                ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+            ).strip()
+            spec = make_spec(
+                suffix="head_history",
+                work_id="lmw2-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            )
+            spec.update({
+                "prepublication_commit": base,
+                "prepublication_tree": base_tree,
+            })
+            spec = reseal(spec)
+            relative = WO.object_relative_path(spec).as_posix()
+            object_path = root / relative
+            object_path.parent.mkdir(parents=True)
+            object_path.write_bytes(WO.stable_json_bytes(spec))
+            subprocess.run(["git", "add", relative], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "introduce"], cwd=root, check=True)
+            introduction = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+
+            subprocess.run(["git", "checkout", "-qb", "side-scar"], cwd=root, check=True)
+            subprocess.run(["git", "rm", "-q", relative], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "side delete"], cwd=root, check=True)
+            object_path.parent.mkdir(parents=True, exist_ok=True)
+            object_path.write_bytes(WO.stable_json_bytes(spec))
+            subprocess.run(["git", "add", relative], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "side re-add"], cwd=root, check=True)
+            subprocess.run(["git", "checkout", "-q", "main"], cwd=root, check=True)
+
+            self.assertEqual(WO.validate_introductions(root, spec), [introduction])
+            self.assertEqual(
+                WO.validate_introductions_batch(root, [spec]),
+                {relative: [introduction]},
+            )
+
+            subprocess.run(["git", "rm", "-q", relative], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "lineage delete"], cwd=root, check=True)
+            object_path.parent.mkdir(parents=True, exist_ok=True)
+            object_path.write_bytes(WO.stable_json_bytes(spec))
+            subprocess.run(["git", "add", relative], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "lineage re-add"], cwd=root, check=True)
+
+            with self.assertRaisesRegex(WO.ForensicRequired, "deletion/re-add history"):
+                WO.validate_introductions(root, spec)
+            with self.assertRaisesRegex(WO.ForensicRequired, "deletion/re-add history"):
+                WO.validate_introductions_batch(root, [spec])
+
+    def test_merged_sibling_introduction_authenticates_at_original_commit(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            marker = root / "marker.txt"
+            marker.write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            base = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            base_tree = subprocess.check_output(
+                ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+            ).strip()
+
+            subprocess.run(["git", "checkout", "-qb", "sibling"], cwd=root, check=True)
+            spec = make_spec(
+                suffix="merged_sibling",
+                work_id="lmw2-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            )
+            spec.update({
+                "prepublication_commit": base,
+                "prepublication_tree": base_tree,
+            })
+            spec = reseal(spec)
+            relative = WO.object_relative_path(spec).as_posix()
+            object_path = root / relative
+            object_path.parent.mkdir(parents=True)
+            object_path.write_bytes(WO.stable_json_bytes(spec))
+            subprocess.run(["git", "add", relative], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "sibling introduction"], cwd=root, check=True)
+            introduction = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+
+            subprocess.run(["git", "checkout", "-q", "main"], cwd=root, check=True)
+            marker.write_text("main\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "main advance"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "merge", "-q", "--no-ff", "sibling", "-m", "merge sibling"],
+                cwd=root,
+                check=True,
+            )
+
+            self.assertEqual(WO.validate_introductions(root, spec), [introduction])
+            self.assertEqual(
+                WO.validate_introductions_batch(root, [spec]),
+                {relative: [introduction]},
+            )
+
     def test_mutation_census_v1_enforces_singular_publication_and_protected_roots(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             outer = Path(temporary)
@@ -890,7 +1013,7 @@ class WorkObjectV2Tests(unittest.TestCase):
                     ["git", "rev-parse", "HEAD"],
                     ["git", "rev-parse", "HEAD^{tree}"],
                     ["git", "show", "HEAD:marker.txt"],
-                    ["git", "rev-list", "--parents", "--all", "HEAD"],
+                    ["git", "rev-list", "--parents", "HEAD"],
                 )
             ]
             self.assertEqual(
@@ -898,7 +1021,7 @@ class WorkObjectV2Tests(unittest.TestCase):
                 [
                     ["git", "rev-parse", "HEAD"],
                     ["git", "rev-parse", "HEAD^{tree}"],
-                    ["git", "rev-list", "--parents", "--all", "HEAD"],
+                    ["git", "rev-list", "--parents", "HEAD"],
                 ],
             )
             for call in exact_queries:
