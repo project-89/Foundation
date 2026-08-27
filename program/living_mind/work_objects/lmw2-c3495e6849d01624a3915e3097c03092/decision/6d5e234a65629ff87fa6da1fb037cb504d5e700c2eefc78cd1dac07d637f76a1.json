@@ -1,0 +1,99 @@
+{
+  "causal_inputs": [
+    "70379a3edcc9367b3491fd9d41363c0f1b09bc84a94a1780f5456e1197ff5642",
+    "3e1d11dda84cc62d16df02d10ef42c338f524fbabb489f5b9498de13fb92df95",
+    "f5b8f04a827555c5a779386b39665d7d60ddfd9fe95f53e0d604251494937a4c"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "researchctl-exact-publication-bootstrap-after-packet-v1-source-and-one-shot-publish-entry",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092",
+          "experiments/lm_core/research_manifests/lmw2-c3495e6849d01624a3915e3097c03092.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-5e04f940ec8c782e64e684163c221cde/decision/27ce16c49a21f9d63bda43f3e300e2d5c933f6ce7c14ad7f7a630bd4778ee8b7.json",
+          "program/living_mind/work_objects/lmw2-5e04f940ec8c782e64e684163c221cde/work_spec/afe03dbd48624f7c7976afc277901a02720d2b4abafa7715e7f8286eb6c71681.json",
+          "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/candidate/c0dbd43da4a93995ac6e8bb256e258952792dd764f0e14a730e0968c90572043.json",
+          "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/review/2e08b74a987ac81fae6447cd2a69eeff11ab3b665d863f6d48e780fa9112d723.json",
+          "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/review/c8d0c00ad82ea6edecf52304e8f2b22f9d03e2e6322fcec0ce72b56e4d07315f.json",
+          "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/review/eaf8a89f7e76a5b9adcc6b286113bcaec2e841c770a604af1b8f021108be1277.json",
+          "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/work_spec/002aa2d4eb741d0125db343c5c2defc155223e67eef573e61b9729ebe2511e3b.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092",
+          "experiments/lm_core/tests/test_research_runtime.py",
+          "researchctl"
+        ]
+      },
+      "statement": "Grant only credit-false P0 engineering exact-byte qualification and protected activation of researchctl SHA-256 108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b / blob fe43ee52e2b6ce8e07ca21fc2ff9cc44ed3749d1 / 3761 bytes / mode 100755 and experiments/lm_core/tests/test_research_runtime.py SHA-256 b2005f2491420c1ad2f22ce8a238dd7e376f21850425883412d8b31db071b809 / blob e5c7d0d1d1f8f6031f1c27660b710594745a52e9 / 48646 bytes / mode 100644, at reviewed integration commit/tree 9fc5bbebe988b61b054296523c7416ef7978c4ca / 0dcd664b679cfb639c0b9cca695fc06a27a193f9. Separately grant exactly one later process entry, conditional on the frozen target absence boundary remaining true, from cwd /private/tmp/foundation-npd-main.Gq79sU/worktree with exact argv [\"./researchctl\",\"publish-result\",\"--work\",\"lmw2-ac1383d300a12efc587be5473469137f\",\"--run\",\"20260827T145215Z-3469137f-run-nursery-cue-associat-0cc64e69\",\"--actor\",\"codex-nursery-v1-2-result-publisher\",\"--timeout\",\"240\",\"--json\"]. The process-entry authority is consumed when started regardless of exit, signal, timeout, validation, or publication outcome; the reviewed entrypoint's exact-runtime self-exec remains inside that one entry. The sole target is scientific Work lmw2-ac1383d300a12efc587be5473469137f / WorkSpec 002aa2d4eb741d0125db343c5c2defc155223e67eef573e61b9729ebe2511e3b / Candidate c0dbd43da4a93995ac6e8bb256e258952792dd764f0e14a730e0968c90572043 / run 20260827T145215Z-3469137f-run-nursery-cue-associat-0cc64e69 and its three frozen pre-result PASS Reviews and execution/output seals. At grant time its coordination run directory contains only home, receipt.json, state.json, stderr.txt, stdout.txt, and tmp; scientific-result-publication-v1, publication.lock, 00/10/15/20/30 journals, scientific-result-incident.json, publication evidence commit, RunReceipt, result Review, and scientific Decision are absent. The later entry may exercise only the existing scientific WorkSpec scope and schema-valid credit-false RunReceipt route and may end only at receipt_submitted for independent RESULT Review and terminal Decision. Preserve the ambient exit-2 publication attempt, denied readiness run, rejected authoring object/revert, G0 failed receipt/FATAL Review/corrected Decision, and G1 mixed-vector receipt/FATAL Review/corrected Decision as non-authorizing scars. Grant no recover-result, retry, rerun, readiness rerun, second entry, second publication, alternate cwd/executable/argument/actor/Work/run/timeout, source-worktree rewrite, seed conversion, seed or science rerun, corpus edit, evidence replacement, result interpretation, result Review, terminal scientific Decision, result/scientific/empirical/finding, learned-recall/frontier/capacity/generic-NPD/biology/Nursery/Living-Mind/architecture/safety/promotion/integration/capability, or other credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "researchctl-bootstrap-g2-credit-false-adjudicator",
+    "context_sha256": "cff78590044cb080fde6b88accded7f957ac1dbaf6c3660d83486dc9ccfdd4d8",
+    "role": "decision_maker",
+    "session_id": "20260827T173845Z-researchctl-bootstrap-g2-credit-false-adjudicator-one-entry"
+  },
+  "display_id": "RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_AFTER_PACKET_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T172034Z-codex-retention-sensitivity-v12-author-8205289a",
+      "20260827T172249Z-codex-retention-builder-v1-4-b9355af6",
+      "20260827T172951Z-fresh-lm-core-software-referee-6fcb6172"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "9fc5bbebe988b61b054296523c7416ef7978c4ca",
+  "integration_tree": "0dcd664b679cfb639c0b9cca695fc06a27a193f9",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092",
+      "experiments/lm_core/research_manifests/lmw2-c3495e6849d01624a3915e3097c03092.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-5e04f940ec8c782e64e684163c221cde/decision/27ce16c49a21f9d63bda43f3e300e2d5c933f6ce7c14ad7f7a630bd4778ee8b7.json",
+      "program/living_mind/work_objects/lmw2-5e04f940ec8c782e64e684163c221cde/work_spec/afe03dbd48624f7c7976afc277901a02720d2b4abafa7715e7f8286eb6c71681.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/candidate/c0dbd43da4a93995ac6e8bb256e258952792dd764f0e14a730e0968c90572043.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/review/2e08b74a987ac81fae6447cd2a69eeff11ab3b665d863f6d48e780fa9112d723.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/review/c8d0c00ad82ea6edecf52304e8f2b22f9d03e2e6322fcec0ce72b56e4d07315f.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/review/eaf8a89f7e76a5b9adcc6b286113bcaec2e841c770a604af1b8f021108be1277.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/work_spec/002aa2d4eb741d0125db343c5c2defc155223e67eef573e61b9729ebe2511e3b.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "researchctl"
+    ]
+  },
+  "object_sha256": "6d5e234a65629ff87fa6da1fb037cb504d5e700c2eefc78cd1dac07d637f76a1",
+  "object_type": "decision",
+  "prepublication_commit": "5f4b2ff4ccb2c8c9006c8bf55676de8fe142484a",
+  "prepublication_tree": "f99685c2deef6e5cd18143d986ccd9c244efbca1",
+  "report": {
+    "bytes": 11477,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092/RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_G2_COMPLETE_DECISION_2026-08-27.md",
+    "sha256": "cff78590044cb080fde6b88accded7f957ac1dbaf6c3660d83486dc9ccfdd4d8"
+  },
+  "review_sha256s": [
+    "f5b8f04a827555c5a779386b39665d7d60ddfd9fe95f53e0d604251494937a4c"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-c3495e6849d01624a3915e3097c03092",
+  "work_spec_generation": 2,
+  "work_spec_sha256": "70379a3edcc9367b3491fd9d41363c0f1b09bc84a94a1780f5456e1197ff5642"
+}
