@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T17:33:26.181938Z",
+  "branch": "review/researchctl-bootstrap-g2-pass-20260827",
+  "commit": "06bee0a296eb75ebbbdb32287a1800d323c5a819",
+  "content_sha256": "cd02082187193537ade5901c1e941574ee17b168c1fb9283bce84c0dbe7809c1",
+  "id": "20260827T173326Z-LM-CORE-RIG-handoff-cd0208218719",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/living_mind/work_objects/lmw2-c3495e6849d01624a3915e3097c03092/review/f5b8f04a827555c5a779386b39665d7d60ddfd9fe95f53e0d604251494937a4c.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T172951Z-fresh-lm-core-software-referee-6fcb6172",
+    "status": "complete",
+    "summary": "Published exactly one fresh generation-2 SOFTWARE Review f5b8f04a827555c5a779386b39665d7d60ddfd9fe95f53e0d604251494937a4c with PASS verdict. Authenticated Decision 8d10 and all red G0/G1 scars, metadata-only main, the exact-child test-only donor, frozen researchctl pre/post witness, fresh six-of-six PASS receipt, and exact two-path Candidate confinement without rerunning tests, checker, publication, recovery, or science.",
+    "validation": [
+      "review=f5b8f04a827555c5a779386b39665d7d60ddfd9fe95f53e0d604251494937a4c",
+      "verdict=PASS"
+    ]
+  },
+  "schema_version": 1
+}
