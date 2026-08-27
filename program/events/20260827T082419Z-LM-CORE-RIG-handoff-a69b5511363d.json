@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-27T08:24:19.669853Z",
+  "branch": "codex/publisher-reconciliation-g1-author-20260827",
+  "commit": "b7a7a80aa7b53a941fde509f52f7227201b809dd",
+  "content_sha256": "a69b5511363d88a02e7da7d05782c894e512c897ae15db1a4d2d1c3053806500",
+  "id": "20260827T082419Z-LM-CORE-RIG-handoff-a69b5511363d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run exactly one authorized G1 producer with --allow-new-attempt and stop at Candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260827T082129Z-codex-retention-sensitivity-v12-author-f3ab9f22",
+    "status": "complete",
+    "summary": "Published publisher recovery reconciliation G1 WorkSpec 7dfa1d68c397d2c17ba1852af2ec89e8b6d0f2395eb647b7ea4cd708a2e70b5d under corrected Decision da487d0e.",
+    "validation": [
+      "Registered exactly one G1 WorkSpec using the protected qualification transaction; exact two donor postimages, 47 test executions, G0 scars, and the frozen one-shot recovery envelope are bound; no science, recovery, checker, or producer ran."
+    ]
+  },
+  "schema_version": 1
+}
