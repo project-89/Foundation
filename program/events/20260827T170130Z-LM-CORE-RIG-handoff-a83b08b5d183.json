@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T17:01:30.483681Z",
+  "branch": "codex/researchctl-bootstrap-g1-fatal-review-20260827",
+  "commit": "ef0d548f7b174cbfded17b298a70df4dc4767b1f",
+  "content_sha256": "a83b08b5d1832f9562c66d397a42508b408fdf713874ac11c3693a0afdc1c838",
+  "id": "20260827T170130Z-LM-CORE-RIG-handoff-a83b08b5d183",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct decision maker should publish one blocked G1 Decision, then authorize G2 only as a test-only transaction from post-G0 source state with exact frozen researchctl pre/post assertions."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T165725Z-fresh-lm-core-software-referee-cd14d4c1",
+    "status": "complete",
+    "summary": "Published exactly one generation-1 FATAL SOFTWARE Review c267eb9c9ebac3a29b95a7a5fc4cecb8384b0a237553a0c131236b5f8be703fd for researchctl bootstrap Work lmw2-c3495e6849d01624a3915e3097c03092. The two-path base25-to-donor7c transaction met a post-G0 mixed vector and failed closed before transplant or tests; no activation or one-shot publication entry is admissible.",
+    "validation": [
+      "Authenticated WorkSpec 5cbd63ab, Candidate 7409c36d, compact receipt e3996d3d, 62-byte stderr SHA-256 5f8ee622, Candidate publication bdfb0017, and closed tip 67de9510 without rerunning tests or invoking checker/scientific publisher/recovery/science."
+    ]
+  },
+  "schema_version": 1
+}
