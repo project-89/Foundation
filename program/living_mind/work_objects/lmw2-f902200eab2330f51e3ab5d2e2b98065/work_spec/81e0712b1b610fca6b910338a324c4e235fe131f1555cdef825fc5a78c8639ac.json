@@ -1,0 +1,142 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "f902200eab2330f51e3ab5d2e2b98065db7b1ff7c1fee0cb4d4465cd77a94adf",
+    "role": "author",
+    "session_id": "20260827T123108Z-codex-retention-sensitivity-v12-author-a8f9e96f"
+  },
+  "authorizing_decision_sha256": "bb66776b8387fdd4106376723ccbda2c8334d7ec1e45adb6442033347345aa80",
+  "claim_ceiling": [
+    {
+      "claim_id": "governance-relevant-ref-validation-snapshot-fix-v1-exact-source-and-protected-activation",
+      "max_rung": 0,
+      "statement": "Credit-false engineering source qualification plus protected activation only. Qualify exact two-path donor 28d7d7275287b336681848be11d71c01a7e91eb8 / tree f24b9177e6412b9b601b164c1aaa8680014cebd0 against exact clean base 350ea13750142988920ad1a61c1878e1d0a3a644 / tree a4cb6a3551aa623b54b3d7435429a3b596b8f076. Generation 1 changes only work_objects.py and test_work_objects.py to repair P1 REFLOG_FREE_RELEVANT_REF_ABA_UNDETECTED. Preserve the generation-0 immutable frozen Git namespace for every authority query, including frozen --all history and no live-ref fallback, while repository-wide drift rejection remains replaced by mutation-sensitive leases for only HEAD, its direct or symbolic target chain, and explicitly queried named refs. The repair admits a named relevant ref only when its backend exposes a stable loose-ref-file or reflog-file ABA witness; refs whose storage exposes neither witness, including absent and packed-only no-reflog refs, fail closed while binding and before the frozen authority query executes. Exact ref values plus every admitted storage witness reject relevant endpoint drift and S-to-T-to-S ABA. Direct and symbolic HEAD identity, relevant symbolic-target drift, repository identity, nested snapshot sharing, unbound sentinels, persistent object-reader cleanup, query and validation cache cleanup, historical bytes, HEAD-ancestral object history, and no-replace publication semantics remain fail-closed. Unrelated branch/ref movement remains irrelevant and cannot abort a validation boundary. Run only the nine focused snapshot/ref hostile selectors and two inherited HEAD-census hostile selectors named by the exact command through the common qualification transaction. The exact donor postimages are work_objects.py SHA-256 2786cdf23295edf49d6f15a8272d9f876d45c0b4b9a16d090ef5daa1ba832e0d / Git blob d4f3d465c16b478fa97323082cb18196f00df656 / 189760 bytes / mode 100644 and test_work_objects.py SHA-256 d7c5ac520eb0ee5e9918242d1af5e7b9e6d4f18ef828eb5db985c8c191d98daf / Git blob 0ec707be8fab5ee1d65e05fe8a7d5e4187abb77d / 104425 bytes / mode 100644. The Candidate may contain only those two postimages and its generated generation-and-WorkSpec-bound focused operational receipt. One independent SOFTWARE Review and one COMPLETE Decision may jointly grant exact-byte qualification and protected activation of precisely those postimages; no activation sequel is authorized. This Work grants no scientific, empirical, theorem, Nursery, Living Mind, architectural, safety, promotion, capability, result, recovery, or other credit and no authority to run or retry science, access or reinterpret RNG, seeds, corpora, results, or preserved runs, publish or recover a result, or touch a lease, publication fence, incident, recovery artifact, or journal."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "governance-relevant-ref-validation-snapshot-fix-v1",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "eb039375e6b269569167e26a97f5c278a5d3df2455e42b9186af98785ee3cd39",
+      "work_id": "lmw2-96665403a53c4405aef2bc6bddbce8d7",
+      "work_spec_sha256": "b1506337d814aefbdd9ef118d1342686af9c6026caf4cd07f36ef0a436217aad"
+    }
+  ],
+  "display_id": "GOVERNANCE_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/command_center/qualification_transaction.py",
+        "--repo-root",
+        ".",
+        "--base",
+        "350ea13750142988920ad1a61c1878e1d0a3a644",
+        "--donor",
+        "28d7d7275287b336681848be11d71c01a7e91eb8",
+        "--path",
+        "experiments/lm_core/command_center/work_objects.py",
+        "--path",
+        "experiments/lm_core/tests/test_work_objects.py",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_freezes_and_rejects_relevant_ref_aba",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_ignores_unrelated_ref_movement",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_rejects_explicit_queried_ref_drift",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_rejects_symbolic_head_identity_drift",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_ref_drift_fails_and_discards_cache",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_unbound_sentinel_blocks_restored_repository",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_unbound_sentinel_cleans_success_and_body_failure",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_rejects_absent_ref_without_aba_witness",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_rejects_packed_ref_without_aba_witness",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_head_ancestry_census_ignores_side_scar_but_rejects_lineage_readd",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_merged_sibling_introduction_authenticates_at_original_commit",
+        "--cache-root",
+        "experiments/lm_core/command_center",
+        "--cache-root",
+        "experiments/lm_core/tests"
+      ],
+      "command_id": "QUALIFY_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 1,
+  "object_sha256": "81e0712b1b610fca6b910338a324c4e235fe131f1555cdef825fc5a78c8639ac",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "3a17564faae725fcbc9b463999093a51b14e7f4c9c236ec83f41e326816497b5",
+  "prepublication_commit": "350ea13750142988920ad1a61c1878e1d0a3a644",
+  "prepublication_tree": "a4cb6a3551aa623b54b3d7435429a3b596b8f076",
+  "question": {
+    "protocol_evidence_id": "GOVERNANCE_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1_2_PATHS_9_HOSTILES",
+    "question_key": "CONTROL:GOVERNANCE:RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1",
+    "statement": "Can a frozen Git validation view ignore unrelated ref movement while remaining fail-closed for direct or symbolic HEAD drift, explicitly queried ref drift, and relevant-ref ABA?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f902200eab2330f51e3ab5d2e2b98065",
+      "experiments/lm_core/research_manifests/lmw2-f902200eab2330f51e3ab5d2e2b98065.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-96665403a53c4405aef2bc6bddbce8d7"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f902200eab2330f51e3ab5d2e2b98065",
+      "experiments/lm_core/tests/test_work_objects.py"
+    ]
+  },
+  "work_id": "lmw2-f902200eab2330f51e3ab5d2e2b98065"
+}
