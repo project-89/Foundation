@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "3c46cbf2adcf3f456d3d7f6f48a6fd0bf2deeada0f430c2235b1b820784bddb3",
+    "5babf1ca868099d9283bd417ddd6770c2fa3b7b2ea9d7f422415dd8f7feec617",
+    "a6c0329cbe534e714c0ade7fd25f444ed1ea0b503e319ee77f925abf81885049"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 2,
+      "predecessor_work_spec_sha256": "5babf1ca868099d9283bd417ddd6770c2fa3b7b2ea9d7f422415dd8f7feec617",
+      "reason": "repair only P0 INITIAL_BIND_FALLBACK_REOPENS_LIVE_GIT: before any yielded body, successful immutable-view binding must be required or an explicit active operation-local unbound sentinel must be installed; filesystem-only precondition errors may be preserved under the sentinel, but every Git authority query, blob/ancestry read, root bind, and nested context must fail closed and never execute live Git or env=None fallback; context exit must require the repository marker to remain identically absent, so absent-then-restored .git is terminal. Add a hostile absent-to-restored .git test that attempts an authority read after restoration and proves sentinel, worker, cache, temporary-view, and ContextVar cleanup on every edge. Preserve the exact three-path surface, allowing only strictly necessary sentinel/test deltas in work_objects.py and test_work_objects.py while foundationctl remains byte-exact; preserve the complete generation-1 frozen ref/OID view, bound-view ABA and direct/symbolic HEAD repairs and tests, exact question, claim ceiling, dependency, read/write scope, scheduling, two-module command, environment binding, generation-bound receipt and no-replace/historical behavior, roles and separations, and every no-science/no-recovery/no-preserved-run prohibition."
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "governance-append-latency-root-fix-v1-exact-source-and-protected-activation",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+        ]
+      },
+      "statement": "Deny the exact generation-1 rung-0 combined exact-byte source-qualification and protected-activation claim. The sole generation-1 software Review is FATAL because an initial repository-bind failure with absent .git yields with no active snapshot; restoring .git during the body reopens live Git and the mixed-view ABA class. Passing captured tests cover only successfully bound views and do not cure this terminal fallback. Grant no source qualification, protected activation, activation, execution, integration, science or scientific retry, seed/corpus/result or preserved-run access, result publication or recovery, empirical or theorem result, lease, journal, incident, publication-fence mutation, Nursery, Living Mind, architecture, safety, promotion, capability, or other credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "governance-append-latency-g1-corrected-decision-maker",
+    "context_sha256": "2fd1bb46846c04ad37f59bb5a5851fdc5a0b8da9c240fb33fae24a4f940a7cf6",
+    "role": "decision_maker",
+    "session_id": "20260827T073230Z-governance-append-latency-g1-corrected-decision-maker-initial-bind"
+  },
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T071508Z-codex-retention-sensitivity-v12-author-225977e1",
+      "20260827T071704Z-codex-retention-builder-v1-4-6a9ccb92",
+      "20260827T072651Z-fresh-lm-core-software-referee-90ebee8b"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+    ]
+  },
+  "object_sha256": "1190bbea317aa57769dc9d2306b23ac83146d0a0dfcc73eeeed88cb0f0d53aa1",
+  "object_type": "decision",
+  "prepublication_commit": "3480dc448d3b7e4f905274a60eb04a4acb021f2f",
+  "prepublication_tree": "c51438af192ad74594718bf5d92a8f8f553fbe27",
+  "report": {
+    "bytes": 7981,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1_G1_CORRECTED_DECISION_2026-08-27.md",
+    "sha256": "2fd1bb46846c04ad37f59bb5a5851fdc5a0b8da9c240fb33fae24a4f940a7cf6"
+  },
+  "review_sha256s": [
+    "3c46cbf2adcf3f456d3d7f6f48a6fd0bf2deeada0f430c2235b1b820784bddb3"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "5babf1ca868099d9283bd417ddd6770c2fa3b7b2ea9d7f422415dd8f7feec617"
+}
