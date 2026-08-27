@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T14:44:15.893036Z",
+  "branch": "review/v12-scientific-software-20260827",
+  "commit": "cda56eadaa147e162a41c4314d43564a039e640d",
+  "content_sha256": "a6419fce3de6469256f3e752f9c3e54e89fac63187822f412adb181c642ca18b",
+  "id": "20260827T144415Z-LM-CORE-RIG-handoff-a6419fce3de6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Scheduler may grant one packet-assigned executor attempt after linear integration of CONTRACT, PREREG, and SOFTWARE PASS Reviews."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T143918Z-fresh-lm-core-software-referee-e9a003e0",
+    "status": "complete",
+    "summary": "Independent static SOFTWARE PASS published for exact V1.2 scientific readiness Candidate c0dbd43da4a93995ac6e8bb256e258952792dd764f0e14a730e0968c90572043; no tests, RNG, seed conversion, scientific execution, or main mutation.",
+    "validation": [
+      "Report SHA-256 4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa; 14520 bytes.",
+      "Review c8d0c00ad82ea6edecf52304e8f2b22f9d03e2e6322fcec0ce72b56e4d07315f published at commit cda56eadaa147e162a41c4314d43564a039e640d / tree a1a5b7e64d15f2314dd94a32ca28a2ff3ba8112f."
+    ]
+  },
+  "schema_version": 1
+}
