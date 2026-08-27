@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T16:21:33.675184Z",
+  "branch": "review/researchctl-bootstrap-g0-fatal-20260827",
+  "commit": "33fa3fd6018228be0db8641e0b1da7ea28f5d824",
+  "content_sha256": "664f2b038a7388a3bf086403e077bb17382cbb6a51f42ca735c06b4d6d5e35ea",
+  "id": "20260827T162133Z-LM-CORE-RIG-handoff-664f2b038a73",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator should block generation 0; successor should correct only the synthetic test namespace binding while retaining the exact researchctl postimage, then qualify all six tests under fresh Work authority."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T161418Z-fresh-lm-core-software-referee-3060d5ff",
+    "status": "complete",
+    "summary": "Published one FATAL SOFTWARE Review: production bootstrap is statically sound, but the sole frozen receipt is exit 1 because the runpy probe patched a copied mapping rather than main.__globals__; no activation or publisher entry is admissible.",
+    "validation": [
+      "Authenticated Candidate/postimage/receipt/stderr identities and exact CPython 3.12.11 runpy copy semantics without rerun, checker, publication, recovery, science, or main mutation."
+    ]
+  },
+  "schema_version": 1
+}
