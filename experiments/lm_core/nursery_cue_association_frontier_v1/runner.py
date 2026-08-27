@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+from dataclasses import dataclass
 import hashlib
 import json
 import os
@@ -33,6 +35,12 @@ OUTPUT_FILES = (
     "output-manifest.json",
     "COMPLETE.json",
 )
+CLAIM_SCHEMA = "nursery-cue-association-frontier-v1-execution-claim-v1"
+RESULT_SCHEMA = "nursery-cue-association-frontier-v1-result-v1"
+OUTPUT_MANIFEST_SCHEMA = "nursery-cue-association-frontier-v1-output-manifest-v1"
+COMPLETE_SCHEMA = "nursery-cue-association-frontier-v1-complete-v1"
+JOURNAL_TITLE = "NURSERY_CUE_ASSOCIATION_FRONTIER_V1"
+VALIDATION_PASS_TOKEN = "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_RESULT_PASS"
 GOVERNED_OUTPUT = Path(
     "experiments/lm_core/results/nursery_cue_association_frontier_v1/governed-v1"
 )
@@ -85,6 +93,66 @@ SOURCE_PATHS = (
     V2_RESULT_RELATIVE.as_posix(),
     V2_RESULT_REVIEW_RELATIVE.as_posix(),
 )
+
+
+@dataclass(frozen=True)
+class ProtocolRuntimeBinding:
+    """Identity/custody shell around the frozen cue-association mechanics."""
+
+    model_module: Any
+    governed_output: Path
+    governed_claim: Path
+    prereg_relative: Path
+    design_relative: Path
+    source_paths: tuple[str, ...]
+    claim_schema: str
+    result_schema: str
+    output_manifest_schema: str
+    complete_schema: str
+    journal_title: str
+    validation_pass_token: str
+
+
+V1_RUNTIME_BINDING = ProtocolRuntimeBinding(
+    model_module=model,
+    governed_output=GOVERNED_OUTPUT,
+    governed_claim=GOVERNED_CLAIM,
+    prereg_relative=PREREG_RELATIVE,
+    design_relative=DESIGN_RELATIVE,
+    source_paths=SOURCE_PATHS,
+    claim_schema=CLAIM_SCHEMA,
+    result_schema=RESULT_SCHEMA,
+    output_manifest_schema=OUTPUT_MANIFEST_SCHEMA,
+    complete_schema=COMPLETE_SCHEMA,
+    journal_title=JOURNAL_TITLE,
+    validation_pass_token=VALIDATION_PASS_TOKEN,
+)
+
+
+@contextmanager
+def use_runtime_binding(binding: ProtocolRuntimeBinding):
+    """Temporarily bind one versioned envelope; mechanics functions stay shared."""
+
+    replacements = {
+        "model": binding.model_module,
+        "GOVERNED_OUTPUT": binding.governed_output,
+        "GOVERNED_CLAIM": binding.governed_claim,
+        "PREREG_RELATIVE": binding.prereg_relative,
+        "DESIGN_RELATIVE": binding.design_relative,
+        "SOURCE_PATHS": binding.source_paths,
+        "CLAIM_SCHEMA": binding.claim_schema,
+        "RESULT_SCHEMA": binding.result_schema,
+        "OUTPUT_MANIFEST_SCHEMA": binding.output_manifest_schema,
+        "COMPLETE_SCHEMA": binding.complete_schema,
+        "JOURNAL_TITLE": binding.journal_title,
+        "VALIDATION_PASS_TOKEN": binding.validation_pass_token,
+    }
+    previous = {name: globals()[name] for name in replacements}
+    globals().update(replacements)
+    try:
+        yield
+    finally:
+        globals().update(previous)
 
 
 def sha256_file(path: Path) -> str:
@@ -173,7 +241,7 @@ def write_governed_claim(
         "output_directory": GOVERNED_OUTPUT.as_posix(),
         "preregistration_sha256": preregistration_sha256,
         "protocol_evidence_id": model.PROTOCOL_ID,
-        "schema": "nursery-cue-association-frontier-v1-execution-claim-v1",
+        "schema": CLAIM_SCHEMA,
         "work_id": work_id,
         "work_spec_sha256": work_spec_sha256,
     }
@@ -788,7 +856,7 @@ def build_result(
         "experiment_id": model.EXPERIMENT_ID,
         "governed": governed,
         "protocol_id": model.PROTOCOL_ID,
-        "schema": "nursery-cue-association-frontier-v1-result-v1",
+        "schema": RESULT_SCHEMA,
         "scientific_credit": False,
         "source_guards": {
             "graph": model.graph_census(),
@@ -804,7 +872,7 @@ def build_result(
 
 def _journal(result: Mapping[str, Any], elapsed: float) -> bytes:
     return (
-        "# NURSERY_CUE_ASSOCIATION_FRONTIER_V1 experiment journal\n\n"
+        f"# {JOURNAL_TITLE} experiment journal\n\n"
         f"- Terminal: `{result['summary']['terminal_token']}`\n"
         f"- Scientific credit at execution: `{str(result['scientific_credit']).lower()}`\n"
         f"- Units completed: `{len(result['units'])}`\n"
@@ -836,7 +904,7 @@ def write_corpus(out: Path, result: Mapping[str, Any], *, elapsed: float) -> Non
             "files": covered,
             "result_path": "result.json",
             "result_sha256": model.sha256_bytes(result_raw),
-            "schema": "nursery-cue-association-frontier-v1-output-manifest-v1",
+            "schema": OUTPUT_MANIFEST_SCHEMA,
         },
     )
     write_closed_json(
@@ -845,7 +913,7 @@ def write_corpus(out: Path, result: Mapping[str, Any], *, elapsed: float) -> Non
             "credit": False,
             "output_manifest_sha256": model.sha256_bytes(manifest_raw),
             "result_sha256": model.sha256_bytes(result_raw),
-            "schema": "nursery-cue-association-frontier-v1-complete-v1",
+            "schema": COMPLETE_SCHEMA,
             "terminal_token": result["summary"]["terminal_token"],
         },
     )

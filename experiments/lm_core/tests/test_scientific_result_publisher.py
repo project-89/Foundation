@@ -435,6 +435,26 @@ class ScientificResultPublisherTests(unittest.TestCase):
                 publisher.NURSERY_MULTIWELL_V2_PROTOCOL_ID + "_SUCCESSOR"
             )
 
+    def test_nursery_cue_v1_1_adapter_is_registered_directly(self) -> None:
+        self.assertIs(
+            publisher._protocol_adapter(
+                publisher.NURSERY_CUE_ASSOCIATION_V1_1_PROTOCOL_ID
+            ),
+            publisher._validate_nursery_cue_association_frontier_v1_1,
+        )
+        binding = publisher.NURSERY_CUE_ASSOCIATION_V1_1_BINDING
+        self.assertEqual(len(binding.required_dependencies), 6)
+        self.assertEqual(
+            binding.required_dependencies[-1],
+            publisher.NURSERY_CUE_ASSOCIATION_CRM_ACTIVATION_DEPENDENCY,
+        )
+        with self.assertRaisesRegex(
+            publisher.PublicationError, "no reviewed result-publisher adapter"
+        ):
+            publisher._protocol_adapter(
+                publisher.NURSERY_CUE_ASSOCIATION_V1_1_PROTOCOL_ID + "_SUCCESSOR"
+            )
+
     def test_receipt_submitted_projection_requires_exact_result_review_handoff(
         self,
     ) -> None:

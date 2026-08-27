@@ -39,6 +39,16 @@ class ResearchRuntimeTests(unittest.TestCase):
             "NURSERY_MULTIWELL_APPEND_RECALL_V2_GOVERNED",
             registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS,
         )
+
+    def test_nursery_cue_v1_1_protocol_has_reviewed_completion_route(self) -> None:
+        self.assertIn(
+            "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_GOVERNED",
+            registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS,
+        )
+        self.assertNotIn(
+            "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_GOVERNED_SUCCESSOR",
+            registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS,
+        )
         self.assertNotIn(
             "NURSERY_MULTIWELL_APPEND_RECALL_V2_GOVERNED_SUCCESSOR",
             registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS,

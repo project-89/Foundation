@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys;exec(''.join(sys.argv[1:]))",
+    "import hashlib,json,os,pathlib,signal,subprocess,time\nP=pathlib.Path;R=P.cwd().resolve();START=time.monotonic();LIMIT=90.0\nBASE='4801112f856c64a8b3b0e30e95c5ef8a732bb8e9';BT='be7b55b58c6952358632f0bdde7e096974f35de5';DONOR='ec14a5a626513b5b1af0e42dda047414d47d89c6';DT='9d9f0ef881ec4b6ecaa8df9eaec358ea029ef3fe';PACK='00187f5d37e676ac326affe31fe34637cf6254cd12a9554b571dc57d75a80dc5'\nC='experiments/lm_core/';V=C+'nursery_cue_association_frontier_v1/';N=C+'nursery_cue_association_frontier_v1_1/'\nPATHS=(C+'command_center/research_registration.py',C+'command_center/scientific_result_publisher.py',V+'runner.py',V+'validate_results.py',N+'README.md',N+'__init__.py',N+'model.py',N+'requirements-science.lock',N+'runner.py',N+'scientific_preregistration.json',N+'source_contract_check.py',N+'tests/__init__.py',N+'tests/test_successor_bindings.py',N+'validate_results.py',C+'protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_DESIGN_2026-08-27.md',C+'tests/test_research_runtime.py',C+'tests/test_scientific_result_publisher.py')\nSTATUSES=('M','M','M','M','A','A','A','A','A','A','A','A','A','A','A','M','M')\nDEPS=(('lmw2-0f845171e9ed11b4153ac7a9d373ae79','6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c','ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec'),('lmw2-d9bce706b000f2281ea274239b13cb28','f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24','33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc'),('lmw2-563867e5eda4d9649ad7fa6c14de7709','6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081','5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96'))\ndef expired(*_):raise TimeoutError('90-second V1.1 source-activation wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(90)\n",
+    "DEPS+=(('lmw2-de56eb0b2fbddc3ed7306de60422f8aa','f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe','5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a'),('lmw2-3d02b7649019dfd1213d951c8cdad5c0','4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6','5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464'),('lmw2-dfa073d341ce8a21b8296fd6b404bb64','4558ee0eb84721d4a217dcdd93651df789bec8b5e740b794dd05a81ac78e7d1a','1da50142d517bf22f4663a09f7885d2b87d77a8127aeb61a5344f092f16485c4'))\ndef run(argv,check=True,text=False):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';q=subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1'})\n if check and q.returncode:raise RuntimeError((argv,q.returncode,q.stdout,q.stderr))\n return q\ndef gout(*args):return run(['git',*args]).stdout\ndef gt(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(value):return (json.dumps(value,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef object_sha(value):\n row=dict(value);row.pop('object_sha256',None);return H(stable(row))\n",
+    "def ident(revision,candidate_path):\n if run(['git','cat-file','-e',f'{revision}:{candidate_path}'],check=False).returncode:return None\n raw=gout('show',f'{revision}:{candidate_path}');fields=gt('ls-tree',revision,'--',candidate_path).split();assert len(fields)>=4 and fields[1]=='blob';return {'bytes':len(raw),'git_blob':fields[2],'mode':fields[0],'sha256':H(raw)}\ndef load(work_id,work_spec_sha256,decision_sha256):\n candidate_path=R/'program/living_mind/work_objects'/work_id/'decision'/(decision_sha256+'.json');value=json.loads(candidate_path.read_bytes());assert value['work_id']==work_id and value['work_spec_sha256']==work_spec_sha256 and value['object_sha256']==decision_sha256 and object_sha(value)==decision_sha256 and value['disposition']=='complete';return value\ndef staged():return [tuple(row.split('\\t',1)) for row in gt('diff','--cached','--name-status','--no-renames').splitlines()]\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nfor revision,tree in ((BASE,BT),(DONOR,DT)):assert gt('rev-parse',revision)==revision and gt('rev-parse',revision+'^{tree}')==tree\nassert gt('rev-parse',DONOR+'^')==BASE and gt('rev-list','--count',BASE+'..'+DONOR)=='1' and run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nassert all(ident('HEAD',candidate_path)==ident(BASE,candidate_path) for candidate_path in PATHS)\nactual=[]\nfor line in gt('diff','--name-status','--no-renames',BASE,DONOR).splitlines():status,candidate_path=line.split('\\t',1);actual.append((status,candidate_path))\nassert tuple(actual)==tuple(zip(STATUSES,PATHS))\n",
+    "inventory=[]\nfor candidate_path in PATHS:\n post=ident(DONOR,candidate_path);assert post is not None;inventory.append(f'{candidate_path}\\t{post[\"mode\"]}\\t{post[\"git_blob\"]}\\t{post[\"bytes\"]}\\t{post[\"sha256\"]}\\n')\nassert H(''.join(inventory).encode())==PACK\nfor dependency in DEPS:load(*dependency)\nrun(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nassert staged()==list(zip(STATUSES,PATHS)) and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nfor candidate_path in PATHS:\n raw=(R/candidate_path).read_bytes();fields=gt('ls-files','-s','--',candidate_path).split();assert {'bytes':len(raw),'git_blob':gt('hash-object',candidate_path),'mode':fields[0],'sha256':H(raw)}==ident(DONOR,candidate_path)\ncontract_run=run([C+'run_exact_python.sh',N+'source_contract_check.py'],text=True);assert contract_run.stderr==''\ncontract=json.loads(contract_run.stdout);assert contract['status']=='NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SOURCE_PASS' and contract['focused_tests']==10 and contract['static']['activated_learning_functions_reused']==2 and contract['static']['publisher_dependencies']==6 and contract['static']['scientific_dynamics_executed'] is False and contract['static']['scientific_seed_conversion'] is False\nassert staged()==list(zip(STATUSES,PATHS)) and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b'' and gout('diff','--cached','--check')==b''\nassert not any(item.name=='__pycache__' or item.suffix=='.pyc' for item in (R/N).rglob('*'))\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','base_commit':BASE,'base_tree':BT,'donor_commit':DONOR,'donor_tree':DT,'inventory_sha256':PACK,'candidate_source_paths':len(PATHS),'focused_tests':contract['focused_tests'],'authority_decisions':len(DEPS),'source_qualification':True,'protected_activation':True,'activation_effective_on_complete_decision':True,'scientific_seed_conversion':False,'scientific_dynamics':False,'scientific_execution':False,'lease_operation':False,'result_publication':False,'result_recovery':False,'credit':False,'elapsed_seconds':round(elapsed,6)},sort_keys=True))"
+  ],
+  "authority_commit": "e5ab032b4ffebf3bb5ef47d80b7de94dc4666685",
+  "authority_tree": "c75bf1008039f03ef542e8f3d381c76612d8eb0a",
+  "command_id": "QUALIFY_ACTIVATE_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "0d278d6325cdf7cf12eb6d7d91826166870c38afec35028c0ce5f79161965f37",
+    "role": "producer",
+    "session_id": "20260827T032851Z-codex-retention-builder-v1-4-33794d0b"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 754,
+    "sha256": "596ea54f0a973ae12853bc516a9a349e33f3145b1dc5718bc5cfbc1786d75c60"
+  },
+  "work_id": "lmw2-15ae6d674abc4ad4d8d447faeba5e5cb",
+  "work_spec_sha256": "457f57e74bc8ee98f00d8db0a1eec1e98175b5f6f33fd15bfb2e455b4c97323f"
+}
