@@ -1,0 +1,2694 @@
+{
+  "claim_ceiling": "Exact deterministic P2 zero-start engineering localization and one candidate source-local prediction-error update only. No learned-recall or scientific credit, P3-P5 frontier, generalization, capacity, growth, biological-memory, Nursery, Living Mind, safety, architecture, or capability claim.",
+  "classification_inputs": {
+    "baseline_failure_reproduced": true,
+    "completion_label_control_pass": true,
+    "endpoint_replay_matches": true,
+    "ideal_control_pass": true,
+    "probe_valid": true,
+    "rule_pass": {
+      "CNLMS": true,
+      "CRM": true,
+      "TNLMS": false,
+      "TRM": false
+    },
+    "zero_control_pass": true
+  },
+  "configuration": {
+    "association_strength": 8.0,
+    "cue_strength": 8.0,
+    "fields": [
+      "A0",
+      "TRM",
+      "CRM",
+      "TNLMS",
+      "CNLMS",
+      "A_STAR"
+    ],
+    "nlms_denominator": 7.0,
+    "nlms_learning_rate": 1.0,
+    "output_error_max": 0.25,
+    "prefix": 2,
+    "pulse_duration": 20.0,
+    "release_duration": 20.0,
+    "rng_calls": 0,
+    "scientific_seed_instantiation": false,
+    "targets": [
+      1,
+      2
+    ],
+    "training_presentations": 8,
+    "zero_perturbation": true
+  },
+  "controls": {
+    "completed_labels": true,
+    "ideal_algebra": {
+      "max_abs_error_by_target": {
+        "1": 1.3877787807814457e-16,
+        "2": 1.3877787807814457e-16
+      },
+      "passed": true,
+      "tolerance": 1e-12
+    },
+    "ideal_map": {
+      "field": "A_STAR",
+      "map_clean": true,
+      "targets": [
+        {
+          "alpha": {
+            "imag": 9.888753337750611e-18,
+            "real": 1.0
+          },
+          "beta": {
+            "imag": 3.516701110931314e-18,
+            "real": -1.2704239782071606e-16
+          },
+          "cosine_to_rank_one": 0.9999999999999999,
+          "field_norm": 1.8708286933869707,
+          "leakage": 1.2709106196243977e-16,
+          "orthogonal_residual": 1.18687833744435e-16,
+          "rank_one_field_norm": 1.8708286933869704,
+          "response_error": 1.0024233360935956e-16,
+          "signed_gain": 1.0,
+          "target": 1
+        },
+        {
+          "alpha": {
+            "imag": -7.19609876596158e-18,
+            "real": 1.0
+          },
+          "beta": {
+            "imag": 9.403047589335625e-18,
+            "real": -1.195011432424571e-16
+          },
+          "cosine_to_rank_one": 0.9999999999999999,
+          "field_norm": 1.8708286933869707,
+          "leakage": 1.1987051572518392e-16,
+          "orthogonal_residual": 1.1899022361986105e-16,
+          "rank_one_field_norm": 1.8708286933869704,
+          "response_error": 8.463118815733551e-17,
+          "signed_gain": 1.0,
+          "target": 2
+        }
+      ]
+    },
+    "ideal_transport": true,
+    "zero_transport": true
+  },
+  "diagnostic_id": "NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1",
+  "dynamics_cells": [
+    {
+      "association_sha256": "0c37ddc45244523ca3b841e3ea85e147a1d35c6ae1cd767e8c30dabf057516fd",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          0.06977348537891945,
+          1.8642688803727623
+        ],
+        "full_margin_to_second": 1.794495394993843,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          0.07340756634007542,
+          1.9404221103793529
+        ],
+        "output_margin_to_second": 1.8670145440392774,
+        "output_requested_error": 0.07340756634007542,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "b428d193a0f5e292f03249085d412b80f639e826e71f3de02ef307a333a9d7a9"
+      },
+      "field": "A0",
+      "initial_sha256": "0870c05f1c49f0e50eb41f1e2c5f9e7d9c4d92c326e317bc2342d338ebd2c5a1",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          0.00041517909454636,
+          1.862962772424095
+        ],
+        "full_margin_to_second": 1.8625475933295486,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          0.000363026512167868,
+          1.939033116643792
+        ],
+        "output_margin_to_second": 1.938670090131624,
+        "output_requested_error": 0.000363026512167868,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "4d06fd4506dc2ed5df76c8fc9b1b6607d7fd26576a6034c74ae888e2ebaeecf9"
+      },
+      "target": 1
+    },
+    {
+      "association_sha256": "11adf19987a331e61fbcfd983da4bfee7ada67fbd9c4c3395b897f5e679ee537",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": false,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          0.6805618794877629,
+          1.8409893402345432
+        ],
+        "full_margin_to_second": 1.1604274607467802,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          0.9966693530470511,
+          1.7992808918229857
+        ],
+        "output_margin_to_second": 0.8026115387759346,
+        "output_requested_error": 0.9966693530470511,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "85cd2b26db91ae9012c6bf773efb3cac07fb260d12e46a157fb0ae7d8f567afa"
+      },
+      "field": "TRM",
+      "initial_sha256": "0870c05f1c49f0e50eb41f1e2c5f9e7d9c4d92c326e317bc2342d338ebd2c5a1",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          0.00252004126672883,
+          1.8629644305977437
+        ],
+        "full_margin_to_second": 1.860444389331015,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          0.002017754199929783,
+          1.9390341324961509
+        ],
+        "output_margin_to_second": 1.937016378296221,
+        "output_requested_error": 0.002017754199929783,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "7a125cfb2ea99fac9e2913478c43b27695eec50c3d50baf9678e03773924cce8"
+      },
+      "target": 1
+    },
+    {
+      "association_sha256": "61b5accfb7155843fe73e8406ee09ec8075ddb1af3b047e7a3841f81d32ad735",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          0.005324679579641681,
+          1.8629703355869667
+        ],
+        "full_margin_to_second": 1.857645656007325,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          0.007709561678109306,
+          1.939048409141545
+        ],
+        "output_margin_to_second": 1.9313388474634356,
+        "output_requested_error": 0.007709561678109306,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "1fa7f5f680aaccbf8eae77e7ecab2def5d595b1d8aee43f83b06b61cb2f4ac83"
+      },
+      "field": "CRM",
+      "initial_sha256": "0870c05f1c49f0e50eb41f1e2c5f9e7d9c4d92c326e317bc2342d338ebd2c5a1",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          2.4210027249732453e-05,
+          1.8629627263180857
+        ],
+        "full_margin_to_second": 1.8629385162908358,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          1.988696694795187e-05,
+          1.939033082762793
+        ],
+        "output_margin_to_second": 1.9390131957958452,
+        "output_requested_error": 1.988696694795187e-05,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "553f2bc34f18977edbcea8b026082c6acba1a2a58518ca5f883de18b6901a375"
+      },
+      "target": 1
+    },
+    {
+      "association_sha256": "1c8b1b4910a1226f5bf4670d74acd080a9d8094a32f99f2eb22801c99da15a34",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": false,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          1.045871399393986,
+          1.728844753660135
+        ],
+        "full_margin_to_second": 0.6829733542661489,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.517125806709041,
+          1.2339924833750788
+        ],
+        "output_margin_to_second": 0.28313332333396213,
+        "output_requested_error": 1.517125806709041,
+        "output_requested_rank": 2,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": false,
+        "state_sha256": "07bcedef92cd2907edd9104487a6d5f5fa4c4e3a4713cacf3b4244c00e39a22e"
+      },
+      "field": "TNLMS",
+      "initial_sha256": "0870c05f1c49f0e50eb41f1e2c5f9e7d9c4d92c326e317bc2342d338ebd2c5a1",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          0.0074740668669351674,
+          1.862977718798569
+        ],
+        "full_margin_to_second": 1.855503651931634,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          0.0063779592104132865,
+          1.9390435719747965
+        ],
+        "output_margin_to_second": 1.9326656127643833,
+        "output_requested_error": 0.0063779592104132865,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "efcff2702584bd2a28c0f0a8e634bf6c3bfe07e5876916df38beec1e0cbe6bca"
+      },
+      "target": 1
+    },
+    {
+      "association_sha256": "44feb2daf1e6637a9d9f515ebabf9dd787c5be1690443dd1ab120816e2e0524b",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          0.0061276280846241414,
+          1.8629728035831152
+        ],
+        "full_margin_to_second": 1.8568451754984912,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          0.00825501278314026,
+          1.9390506545444188
+        ],
+        "output_margin_to_second": 1.9307956417612786,
+        "output_requested_error": 0.00825501278314026,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "885b175fcb8914b471bc5e582bea95276fada9578c8adca43ddd1438839b5c22"
+      },
+      "field": "CNLMS",
+      "initial_sha256": "0870c05f1c49f0e50eb41f1e2c5f9e7d9c4d92c326e317bc2342d338ebd2c5a1",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          5.057048914579771e-05,
+          1.8629627268471487
+        ],
+        "full_margin_to_second": 1.862912156358003,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          4.312361186741054e-05,
+          1.9390330831403406
+        ],
+        "output_margin_to_second": 1.9389899595284732,
+        "output_requested_error": 4.312361186741054e-05,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "9e6253e54c657cea59a8e9a65b4072eeab0b259b1858019ca835d446d953ea8f"
+      },
+      "target": 1
+    },
+    {
+      "association_sha256": "fbd6de50a8d66f63e9042d9dd9cb7434508f2cd263c55657067c4a8b6624a14f",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          9.175114605746629e-15,
+          1.8629627261607757
+        ],
+        "full_margin_to_second": 1.8629627261607666,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          8.184585422305616e-15,
+          1.939033082660811
+        ],
+        "output_margin_to_second": 1.9390330826608029,
+        "output_requested_error": 8.184585422305616e-15,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "86561bc4e698a9de6d215aab6c979340a650888a2f0a36457a29a8c93fbae58e"
+      },
+      "field": "A_STAR",
+      "initial_sha256": "0870c05f1c49f0e50eb41f1e2c5f9e7d9c4d92c326e317bc2342d338ebd2c5a1",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 1,
+        "full_distance_by_address": [
+          9.175114605746629e-15,
+          1.8629627261607757
+        ],
+        "full_margin_to_second": 1.8629627261607666,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          8.184585422305616e-15,
+          1.939033082660811
+        ],
+        "output_margin_to_second": 1.9390330826608029,
+        "output_requested_error": 8.184585422305616e-15,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 1,
+        "requested_output_correct": true,
+        "state_sha256": "86561bc4e698a9de6d215aab6c979340a650888a2f0a36457a29a8c93fbae58e"
+      },
+      "target": 1
+    },
+    {
+      "association_sha256": "0c37ddc45244523ca3b841e3ea85e147a1d35c6ae1cd767e8c30dabf057516fd",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.864268880372762,
+          0.06977348537892009
+        ],
+        "full_margin_to_second": 1.794495394993842,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.940422110379353,
+          0.07340756634007732
+        ],
+        "output_margin_to_second": 1.8670145440392758,
+        "output_requested_error": 0.07340756634007732,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "2d35628a38b72cc4d8bdcf523d8525316f351e8209f3cab2638b46587d143412"
+      },
+      "field": "A0",
+      "initial_sha256": "cd6d421b0cb7762dd923a2bb639b6d31e3a1859720bd737ba8498d70b752fd6a",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.8629627724240947,
+          0.00041517909454181947
+        ],
+        "full_margin_to_second": 1.8625475933295528,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.939033116643792,
+          0.00036302651216622264
+        ],
+        "output_margin_to_second": 1.9386700901316258,
+        "output_requested_error": 0.00036302651216622264,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "efd0dd1f4646eeadd195dcfc21f0658a74cf52d776b19f58096b10a84ac0acf4"
+      },
+      "target": 2
+    },
+    {
+      "association_sha256": "11adf19987a331e61fbcfd983da4bfee7ada67fbd9c4c3395b897f5e679ee537",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": false,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.8120647651249837,
+          0.7785063307841412
+        ],
+        "full_margin_to_second": 1.0335584343408426,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.6593177875472422,
+          1.139793901563151
+        ],
+        "output_margin_to_second": 0.5195238859840912,
+        "output_requested_error": 1.139793901563151,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "f875a8ab77b399b69272521d1db0c0a3bd7fccf5cad69af2846b0543cdf02924"
+      },
+      "field": "TRM",
+      "initial_sha256": "cd6d421b0cb7762dd923a2bb639b6d31e3a1859720bd737ba8498d70b752fd6a",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.8629653295157982,
+          0.003114468416423881
+        ],
+        "full_margin_to_second": 1.8598508610993743,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.9390347172854872,
+          0.002517773881924588
+        ],
+        "output_margin_to_second": 1.9365169434035625,
+        "output_requested_error": 0.002517773881924588,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "7b022272ac269ca001b6395db7a58540a8ed03aa276a2117ad6a3463d4d610c7"
+      },
+      "target": 2
+    },
+    {
+      "association_sha256": "61b5accfb7155843fe73e8406ee09ec8075ddb1af3b047e7a3841f81d32ad735",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.8630101427608656,
+          0.013291838302951983
+        ],
+        "full_margin_to_second": 1.8497183044579137,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.939097885654684,
+          0.01585290185985057
+        ],
+        "output_margin_to_second": 1.9232449837948336,
+        "output_requested_error": 0.01585290185985057,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "66f261fb65c36ad76b54ae4944478242db3d6b2089ea90789baac8d899511631"
+      },
+      "field": "CRM",
+      "initial_sha256": "cd6d421b0cb7762dd923a2bb639b6d31e3a1859720bd737ba8498d70b752fd6a",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.8629627285442938,
+          9.423805356066461e-05
+        ],
+        "full_margin_to_second": 1.862868490490733,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.9390330843645645,
+          8.128510076498413e-05
+        ],
+        "output_margin_to_second": 1.9389517992637995,
+        "output_requested_error": 8.128510076498413e-05,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "b69879664bf1e1dd0a2758bf5b796fdbbb5c3263e4f9bc4b4f11e6230b89b2da"
+      },
+      "target": 2
+    },
+    {
+      "association_sha256": "1c8b1b4910a1226f5bf4670d74acd080a9d8094a32f99f2eb22801c99da15a34",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": false,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.7036569565340334,
+          1.1390854519150022
+        ],
+        "full_margin_to_second": 0.5645715046190312,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 1,
+        "output_distance_by_address": [
+          1.074390298961393,
+          1.6264688285726132
+        ],
+        "output_margin_to_second": 0.5520785296112203,
+        "output_requested_error": 1.6264688285726132,
+        "output_requested_rank": 2,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": false,
+        "state_sha256": "2f3323d301cde5eec61ecca5550811b4207123edc19d95e16c4d6b604a90bf98"
+      },
+      "field": "TNLMS",
+      "initial_sha256": "cd6d421b0cb7762dd923a2bb639b6d31e3a1859720bd737ba8498d70b752fd6a",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.8639361572002566,
+          0.060231877391208624
+        ],
+        "full_margin_to_second": 1.803704279809048,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.9399062683971764,
+          0.05819823462587894
+        ],
+        "output_margin_to_second": 1.8817080337712975,
+        "output_requested_error": 0.05819823462587894,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "2dd934d4fc917370461e5af7829becf280d9a7b9030a6bdff433d17684a17d58"
+      },
+      "target": 2
+    },
+    {
+      "association_sha256": "44feb2daf1e6637a9d9f515ebabf9dd787c5be1690443dd1ab120816e2e0524b",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.8637724516130796,
+          0.05493298032548037
+        ],
+        "full_margin_to_second": 1.8088394712875993,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.9402146755622716,
+          0.0677029660659102
+        ],
+        "output_margin_to_second": 1.8725117094963615,
+        "output_requested_error": 0.0677029660659102,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "7be11eddea9f2df5e4e1c63e2277b618c96614a341c1668c89d4d0ad1949c0d4"
+      },
+      "field": "CNLMS",
+      "initial_sha256": "cd6d421b0cb7762dd923a2bb639b6d31e3a1859720bd737ba8498d70b752fd6a",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.8629627592172149,
+          0.00035094989534161436
+        ],
+        "full_margin_to_second": 1.8626118093218733,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.939033106366862,
+          0.00030320559580444237
+        ],
+        "output_margin_to_second": 1.9387299007710574,
+        "output_requested_error": 0.00030320559580444237,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "a9737e12476855409050c301c4a780437fbd61a060f945fa90f7237fedc317ae"
+      },
+      "target": 2
+    },
+    {
+      "association_sha256": "fbd6de50a8d66f63e9042d9dd9cb7434508f2cd263c55657067c4a8b6624a14f",
+      "cue_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.862962726160776,
+          8.601136498605844e-15
+        ],
+        "full_margin_to_second": 1.8629627261607673,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.9390330826608113,
+          6.5504502534765855e-15
+        ],
+        "output_margin_to_second": 1.9390330826608047,
+        "output_requested_error": 6.5504502534765855e-15,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "0610a063135f3dce8a8d5bb79c87a96cc834d5453063c2039a126a8ff95cee32"
+      },
+      "field": "A_STAR",
+      "initial_sha256": "cd6d421b0cb7762dd923a2bb639b6d31e3a1859720bd737ba8498d70b752fd6a",
+      "release_endpoint": {
+        "addresses": [
+          1,
+          2
+        ],
+        "endpoint_pass": true,
+        "full_closest_address": 2,
+        "full_distance_by_address": [
+          1.862962726160776,
+          8.601136498605844e-15
+        ],
+        "full_margin_to_second": 1.8629627261607673,
+        "full_requested_rank": 1,
+        "full_unique": true,
+        "output_closest_address": 2,
+        "output_distance_by_address": [
+          1.9390330826608113,
+          6.5504502534765855e-15
+        ],
+        "output_margin_to_second": 1.9390330826608047,
+        "output_requested_error": 6.5504502534765855e-15,
+        "output_requested_rank": 1,
+        "output_unique": true,
+        "requested": 2,
+        "requested_output_correct": true,
+        "state_sha256": "0610a063135f3dce8a8d5bb79c87a96cc834d5453063c2039a126a8ff95cee32"
+      },
+      "target": 2
+    }
+  ],
+  "predecessor_binding": {
+    "decision_sha256": "3992c6df7825b3c3dbec3437827f638db9bbbe51ea15eb8758a034ed4d9a926a",
+    "result_sha256": "dcc07fe2df5c8f68c3490000391563d6f24a7ced0c0625538c31e18e929a8705"
+  },
+  "rule_receipts": {
+    "CNLMS": {
+      "association_frobenius_norm": 9.902481888990126,
+      "association_norm_to_ideal": 1.0003017277545558,
+      "association_sha256": "44feb2daf1e6637a9d9f515ebabf9dd787c5be1690443dd1ab120816e2e0524b",
+      "final_response_by_target": [
+        {
+          "alpha": {
+            "imag": 0.0034475965960932917,
+            "real": 0.9993668874400127
+          },
+          "beta": {
+            "imag": -0.005167887488337653,
+            "real": -0.0013895833185154736
+          },
+          "leakage": 0.005354807024309566,
+          "response_error": 0.007851689259140667,
+          "target": 1
+        },
+        {
+          "alpha": {
+            "imag": -0.042337775798802595,
+            "real": 0.9989688927945652
+          },
+          "beta": {
+            "imag": 0.024911737282918213,
+            "real": -0.015476646022155663
+          },
+          "leakage": 0.02933176387862632,
+          "response_error": 0.06683368711666239,
+          "target": 2
+        }
+      ],
+      "map": {
+        "field": "CNLMS",
+        "map_clean": true,
+        "targets": [
+          {
+            "alpha": {
+              "imag": 0.0034475965960932917,
+              "real": 0.9993668874400127
+            },
+            "beta": {
+              "imag": -0.005167887488337653,
+              "real": -0.0013895833185154736
+            },
+            "cosine_to_rank_one": 0.9999581297136364,
+            "field_norm": 1.8704661681060777,
+            "leakage": 0.005354807024309566,
+            "orthogonal_residual": 0.009149118497606025,
+            "rank_one_field_norm": 1.8708286933869704,
+            "response_error": 0.007851689259140667,
+            "signed_gain": 0.9997643599135809,
+            "target": 1
+          },
+          {
+            "alpha": {
+              "imag": -0.042337775798802595,
+              "real": 0.9989688927945652
+            },
+            "beta": {
+              "imag": 0.024911737282918213,
+              "real": -0.015476646022155663
+            },
+            "cosine_to_rank_one": 0.9979885780184501,
+            "field_norm": 1.8754127338094306,
+            "leakage": 0.02933176387862632,
+            "orthogonal_residual": 0.06354932395752443,
+            "rank_one_field_norm": 1.8708286933869704,
+            "response_error": 0.06683368711666239,
+            "signed_gain": 1.0004339221587026,
+            "target": 2
+          }
+        ]
+      },
+      "max_prior_response_regression": 0.06209149770249987,
+      "rule": "CNLMS",
+      "rule_pass": true,
+      "transport_pass": true,
+      "updates": [
+        {
+          "association_frobenius_norm": 7.0,
+          "association_norm_to_ideal": 0.7071067811865476,
+          "association_sha256": "23b16d7d80ad1da35e23705a81583b9867fbcb929343af03fe5ccf9ef4170e04",
+          "presentation": 1,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0003663853632247792,
+                "real": 0.9999983620012005
+              },
+              "beta": {
+                "imag": -9.577863937563565e-05,
+                "real": 0.0003460314956677206
+              },
+              "leakage": 0.0003590428230225968,
+              "prior_response_regression": 0.0,
+              "response_error": 0.0010223424560064534,
+              "target": 1,
+              "was_seen_before_update": false
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 1.2412670766236366e-16
+        },
+        {
+          "association_frobenius_norm": 9.89948424273545,
+          "association_norm_to_ideal": 0.999998919755373,
+          "association_sha256": "d0d7510c0d7b1e470304364d643642fc7da599cd6378a0ccae6b689c27c635ae",
+          "presentation": 2,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0003667932793725099,
+                "real": 0.9999961398036589
+              },
+              "beta": {
+                "imag": 0.0009349933746038458,
+                "real": 0.0005678358178219096
+              },
+              "leakage": 0.0010939191945570689,
+              "prior_response_regression": 0.00043109053419572115,
+              "response_error": 0.0014534329902021745,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.0003967586612959812,
+                "real": 0.9999982731109142
+              },
+              "beta": {
+                "imag": 0.0011358006057386153,
+                "real": 0.00012718099964045314
+              },
+              "leakage": 0.0011429008392865288,
+              "prior_response_regression": 0.0,
+              "response_error": 0.0015205374101878147,
+              "target": 2,
+              "was_seen_before_update": false
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 1.1102230246251565e-16
+        },
+        {
+          "association_frobenius_norm": 9.899495592102513,
+          "association_norm_to_ideal": 1.0000000662145747,
+          "association_sha256": "6eba2d8d7c2559c411d49f28675ee92f26a736649053963e396925625be65d82",
+          "presentation": 3,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0004705381902684722,
+                "real": 1.00000073246216
+              },
+              "beta": {
+                "imag": -0.0013198676594162984,
+                "real": 0.00013991956523838855
+              },
+              "leakage": 0.0013272622771805026,
+              "prior_response_regression": 0.00031826899889788435,
+              "response_error": 0.001771701989100059,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.0003968398406961481,
+                "real": 0.9999954611232795
+              },
+              "beta": {
+                "imag": 0.001135822412096198,
+                "real": 0.00012730640468169068
+              },
+              "leakage": 0.0011429396856860376,
+              "prior_response_regression": 0.0,
+              "response_error": 0.0015205290817095006,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 2.220446049250313e-16
+        },
+        {
+          "association_frobenius_norm": 9.899528072390313,
+          "association_norm_to_ideal": 1.0000033472191117,
+          "association_sha256": "151da4b263e2d9d143cf783b88f5e0c7f4b91a5df992782cccb38628f4910d82",
+          "presentation": 4,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0004707199867524551,
+                "real": 0.9999998530764156
+              },
+              "beta": {
+                "imag": -0.0013199669150277078,
+                "real": 0.000140332022597983
+              },
+              "leakage": 0.001327405688052484,
+              "prior_response_regression": 0.0,
+              "response_error": 0.00177164705827771,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.0006649612314583097,
+                "real": 1.0000013789978914
+              },
+              "beta": {
+                "imag": 0.0017026601640247442,
+                "real": 9.646104383251518e-05
+              },
+              "leakage": 0.001705387656788259,
+              "prior_response_regression": 0.0007945775893121434,
+              "response_error": 0.002315106671021644,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 1.1103585416259206e-16
+        },
+        {
+          "association_frobenius_norm": 9.899550055891684,
+          "association_norm_to_ideal": 1.0000055678880964,
+          "association_sha256": "759d4e0a4a434061b35bd0d830973829afee7a6a1ed9ed11e94c45aed675d559",
+          "presentation": 5,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0009519183748170079,
+                "real": 1.0000030029219953
+              },
+              "beta": {
+                "imag": -0.0022275754727989843,
+                "real": 9.75031463636888e-06
+              },
+              "leakage": 0.002227589113198363,
+              "prior_response_regression": 0.0013072698704869846,
+              "response_error": 0.0030789169287646946,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.0006652629702764553,
+                "real": 0.9999995008088165
+              },
+              "beta": {
+                "imag": 0.0017029510202995846,
+                "real": 9.74160276407774e-05
+              },
+              "leakage": 0.0017057355237904723,
+              "prior_response_regression": 0.0,
+              "response_error": 0.0023149905361213403,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 2.482534153247273e-16
+        },
+        {
+          "association_frobenius_norm": 9.899600868263043,
+          "association_norm_to_ideal": 1.0000107007127188,
+          "association_sha256": "dab844b92fd8109006c177950c4048980b35b38a5741c9dc34884007000019a9",
+          "presentation": 6,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0009522620648953695,
+                "real": 0.999997986978493
+              },
+              "beta": {
+                "imag": -0.0022288950769154387,
+                "real": 1.2678113361855926e-05
+              },
+              "leakage": 0.0022289346099171833,
+              "prior_response_regression": 0.0,
+              "response_error": 0.0030787051523925822,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.0017122616086297133,
+                "real": 1.0000062177977254
+              },
+              "beta": {
+                "imag": 0.0032362077116377557,
+                "real": -0.00048224842106846027
+              },
+              "leakage": 0.0032719167741441994,
+              "prior_response_regression": 0.0024276267151659503,
+              "response_error": 0.004742617251287291,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 2.2887833992611187e-16
+        },
+        {
+          "association_frobenius_norm": 9.89971538674828,
+          "association_norm_to_ideal": 1.000022268826645,
+          "association_sha256": "a5aca240c3d6c23b77ace031e3f137d2e4d261f3f5dc093e3da1ec82d65d7224",
+          "presentation": 7,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.00317421328995038,
+                "real": 1.0000112731096913
+              },
+              "beta": {
+                "imag": -0.0042414534557844745,
+                "real": -0.001943384910728354
+              },
+              "leakage": 0.004665400548733542,
+              "prior_response_regression": 0.00423751573420326,
+              "response_error": 0.007316220886595842,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.0017109620421591391,
+                "real": 0.9999940464416367
+              },
+              "beta": {
+                "imag": 0.0032421404238678576,
+                "real": -0.0004745854710158751
+              },
+              "leakage": 0.0032767060152744244,
+              "prior_response_regression": 0.0,
+              "response_error": 0.004742189414162518,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 2.482534153247273e-16
+        },
+        {
+          "association_frobenius_norm": 9.902481888990126,
+          "association_norm_to_ideal": 1.0003017277545558,
+          "association_sha256": "44feb2daf1e6637a9d9f515ebabf9dd787c5be1690443dd1ab120816e2e0524b",
+          "presentation": 8,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0034475965960932917,
+                "real": 0.9993668874400127
+              },
+              "beta": {
+                "imag": -0.005167887488337653,
+                "real": -0.0013895833185154736
+              },
+              "leakage": 0.005354807024309566,
+              "prior_response_regression": 0.0005354683725448256,
+              "response_error": 0.007851689259140667,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.042337775798802595,
+                "real": 0.9989688927945652
+              },
+              "beta": {
+                "imag": 0.024911737282918213,
+                "real": -0.015476646022155663
+              },
+              "leakage": 0.02933176387862632,
+              "prior_response_regression": 0.06209149770249987,
+              "response_error": 0.06683368711666239,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 1.5700924586837752e-16
+        }
+      ]
+    },
+    "CRM": {
+      "association_frobenius_norm": 4.9485658331169,
+      "association_norm_to_ideal": 0.49988063682071676,
+      "association_sha256": "61b5accfb7155843fe73e8406ee09ec8075ddb1af3b047e7a3841f81d32ad735",
+      "final_response_by_target": [
+        {
+          "alpha": {
+            "imag": 0.0006649424336286077,
+            "real": 0.499994495283937
+          },
+          "beta": {
+            "imag": 0.0021595829812829496,
+            "real": 0.003378875735272149
+          },
+          "leakage": 0.008020205864839241,
+          "response_error": 0.5000230620665869,
+          "target": 1
+        },
+        {
+          "alpha": {
+            "imag": -0.005651083226716711,
+            "real": 0.49966391493847706
+          },
+          "beta": {
+            "imag": 0.0004892960853482967,
+            "real": 0.001550942089771017
+          },
+          "leakage": 0.003254567530434035,
+          "response_error": 0.5004026027931445,
+          "target": 2
+        }
+      ],
+      "map": {
+        "field": "CRM",
+        "map_clean": true,
+        "targets": [
+          {
+            "alpha": {
+              "imag": 0.0006649424336286077,
+              "real": 0.499994495283937
+            },
+            "beta": {
+              "imag": 0.0021595829812829496,
+              "real": 0.003378875735272149
+            },
+            "cosine_to_rank_one": 0.9999783249484526,
+            "field_norm": 0.9355131259462359,
+            "leakage": 0.008020205864839241,
+            "orthogonal_residual": 0.0032923695557236037,
+            "rank_one_field_norm": 1.8708286933869704,
+            "response_error": 0.5000230620665869,
+            "signed_gain": 0.50004196106132,
+            "target": 1
+          },
+          {
+            "alpha": {
+              "imag": -0.005651083226716711,
+              "real": 0.49966391493847706
+            },
+            "beta": {
+              "imag": 0.0004892960853482967,
+              "real": 0.001550942089771017
+            },
+            "cosine_to_rank_one": 0.9998993538638605,
+            "field_norm": 0.935226194268072,
+            "leakage": 0.003254567530434035,
+            "orthogonal_residual": 0.007092270046103755,
+            "rank_one_field_norm": 1.8708286933869704,
+            "response_error": 0.5004026027931445,
+            "signed_gain": 0.49984911535231386,
+            "target": 2
+          }
+        ]
+      },
+      "max_prior_response_regression": 0.49897901996600363,
+      "rule": "CRM",
+      "rule_pass": true,
+      "transport_pass": true,
+      "updates": [
+        {
+          "association_frobenius_norm": 7.0,
+          "association_norm_to_ideal": 0.7071067811865476,
+          "association_sha256": "23b16d7d80ad1da35e23705a81583b9867fbcb929343af03fe5ccf9ef4170e04",
+          "presentation": 1,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0003663853632247792,
+                "real": 0.9999983620012005
+              },
+              "beta": {
+                "imag": -9.577863937563565e-05,
+                "real": 0.0003460314956677206
+              },
+              "leakage": 0.0003590428230225968,
+              "prior_response_regression": 0.0,
+              "response_error": 0.0010223424560064534,
+              "target": 1,
+              "was_seen_before_update": false
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 1.2412670766236366e-16
+        },
+        {
+          "association_frobenius_norm": 4.949747167547373,
+          "association_norm_to_ideal": 0.49999996961880766,
+          "association_sha256": "a8ee6d888151eca7fdf437db0755babfbee7a911515a599a14065629af6b831c",
+          "presentation": 2,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.00018338437179847344,
+                "real": 0.4999991656864381
+              },
+              "beta": {
+                "imag": 0.00046749657796541394,
+                "real": 0.00028391828687247806
+              },
+              "leakage": 0.001093917002648487,
+              "prior_response_regression": 0.49897901996600363,
+              "response_error": 0.5000013624220101,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.00019875158554947953,
+                "real": 0.49999911044067885
+              },
+              "beta": {
+                "imag": -0.00045065389933477014,
+                "real": 0.00027044273687203683
+              },
+              "leakage": 0.0010511501322909666,
+              "prior_response_regression": 0.0,
+              "response_error": 0.500001417012843,
+              "target": 2,
+              "was_seen_before_update": false
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 0.5010390939419024
+        },
+        {
+          "association_frobenius_norm": 5.217491600716323,
+          "association_norm_to_ideal": 0.5270462416643381,
+          "association_sha256": "6105f1170d9901b2f864ef01173cd2a3d52a87868a8ba333d89203a3a730b9d6",
+          "presentation": 3,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.00027926482522119345,
+                "real": 0.6666653202025185
+              },
+              "beta": {
+                "imag": 0.00027082684154128127,
+                "real": 0.00032398200802451427
+              },
+              "leakage": 0.000633405454162637,
+              "prior_response_regression": 0.0,
+              "response_error": 0.3333357033883788,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.00013267306236487144,
+                "real": 0.333332726858071
+              },
+              "beta": {
+                "imag": -0.0006994375286343068,
+                "real": 0.00026821211010078324
+              },
+              "leakage": 0.002247303475204299,
+              "prior_response_regression": 0.1666663606785913,
+              "response_error": 0.6666677776914343,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 0.3340935259711478
+        },
+        {
+          "association_frobenius_norm": 4.949746737948149,
+          "association_norm_to_ideal": 0.49999992622273276,
+          "association_sha256": "c59cbee420599b68330f7634ddd32a3d9b53e607fed12306040613bc9960c37b",
+          "presentation": 4,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.00020965794804881431,
+                "real": 0.4999989746702538
+              },
+              "beta": {
+                "imag": 0.0005854032325291323,
+                "real": 0.0003442270629590088
+              },
+              "leakage": 0.0013582209333230335,
+              "prior_response_regression": 0.16666606651921523,
+              "response_error": 0.500001769907594,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.0002659513397455986,
+                "real": 0.49999854281175227
+              },
+              "beta": {
+                "imag": -0.00048132311316259114,
+                "real": 0.00032660403799547523
+              },
+              "leakage": 0.0011633469186718808,
+              "prior_response_regression": 0.0,
+              "response_error": 0.5000022072276272,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 0.5013531645523212
+        },
+        {
+          "association_frobenius_norm": 5.047769870596794,
+          "association_norm_to_ideal": 0.5099017579097336,
+          "association_sha256": "71c5854cee04f95d15e68030c21a32221df447a825248411acdeba0cd05324f4",
+          "presentation": 5,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0003584067152469089,
+                "real": 0.5999977769018963
+              },
+              "beta": {
+                "imag": 0.00041895654899055387,
+                "real": 0.00040124248330391415
+              },
+              "leakage": 0.0009668426477873385,
+              "prior_response_regression": 0.0,
+              "response_error": 0.4000035460579744,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.0002130408247709237,
+                "real": 0.3999988141845499
+              },
+              "beta": {
+                "imag": -0.0007810486531375919,
+                "real": 0.00038514119197811047
+              },
+              "leakage": 0.0021771182467589883,
+              "prior_response_regression": 0.09999982995974377,
+              "response_error": 0.600002037187371,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 0.40135546216945894
+        },
+        {
+          "association_frobenius_norm": 4.949742464466229,
+          "association_norm_to_ideal": 0.49999949453586917,
+          "association_sha256": "54415d5d54a0b253cf35737b57827d097ea195da705717dfbe6fd526b27a2833",
+          "presentation": 6,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0002991393979317141,
+                "real": 0.49999810946157625
+              },
+              "beta": {
+                "imag": 0.0008134528239271422,
+                "real": 0.0005482053000039192
+              },
+              "leakage": 0.0019618781612417307,
+              "prior_response_regression": 0.09999980738575331,
+              "response_error": 0.5000033534437277,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.0004635055569713197,
+                "real": 0.4999963265966372
+              },
+              "beta": {
+                "imag": -0.0005761545096906636,
+                "real": 0.00045423713831744243
+              },
+              "leakage": 0.001467368861220491,
+              "prior_response_regression": 0.0,
+              "response_error": 0.5000052031326794,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 0.5022224845669182
+        },
+        {
+          "association_frobenius_norm": 4.999983728042931,
+          "association_norm_to_ideal": 0.5050746285602216,
+          "association_sha256": "7516757a615adb61aa4084c73959ea9920676c9a664b6b9c219b2db041b5c9aa",
+          "presentation": 7,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0007111608875570254,
+                "real": 0.5714217924960476
+              },
+              "beta": {
+                "imag": 0.0005812720189446611,
+                "real": 0.0005776111658044131
+              },
+              "leakage": 0.0014340678345023936,
+              "prior_response_regression": 0.0,
+              "response_error": 0.42858125189251367,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.000397972281005776,
+                "real": 0.4285681716740497
+              },
+              "beta": {
+                "imag": -0.000982985441475357,
+                "real": 0.0007752606411271221
+              },
+              "leakage": 0.002921154329865817,
+              "prior_response_regression": 0.07142863263557875,
+              "response_error": 0.5714338357682581,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 0.43107389945332125
+        },
+        {
+          "association_frobenius_norm": 4.9485658331169,
+          "association_norm_to_ideal": 0.49988063682071676,
+          "association_sha256": "61b5accfb7155843fe73e8406ee09ec8075ddb1af3b047e7a3841f81d32ad735",
+          "presentation": 8,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0006649424336286077,
+                "real": 0.499994495283937
+              },
+              "beta": {
+                "imag": 0.0021595829812829496,
+                "real": 0.003378875735272149
+              },
+              "leakage": 0.008020205864839241,
+              "prior_response_regression": 0.0714418101740732,
+              "response_error": 0.5000230620665869,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.005651083226716711,
+                "real": 0.49966391493847706
+              },
+              "beta": {
+                "imag": 0.0004892960853482967,
+                "real": 0.001550942089771017
+              },
+              "leakage": 0.003254567530434035,
+              "prior_response_regression": 0.0,
+              "response_error": 0.5004026027931445,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 0.5145483950619766
+        }
+      ]
+    },
+    "TNLMS": {
+      "association_frobenius_norm": 9.88236521807125,
+      "association_norm_to_ideal": 0.9982696371228936,
+      "association_sha256": "1c8b1b4910a1226f5bf4670d74acd080a9d8094a32f99f2eb22801c99da15a34",
+      "final_response_by_target": [
+        {
+          "alpha": {
+            "imag": 0.028695490373870702,
+            "real": 0.5610459367215688
+          },
+          "beta": {
+            "imag": 0.0318886638854857,
+            "real": 0.7079924104391631
+          },
+          "leakage": 1.2615455986054045,
+          "response_error": 0.936126770778946,
+          "target": 1
+        },
+        {
+          "alpha": {
+            "imag": -0.028372648689548124,
+            "real": 0.4914007013575092
+          },
+          "beta": {
+            "imag": -0.04072792369413234,
+            "real": 0.7675394496117092
+          },
+          "leakage": 1.5615388350950354,
+          "response_error": 1.005546399133342,
+          "target": 2
+        }
+      ],
+      "map": {
+        "field": "TNLMS",
+        "map_clean": false,
+        "targets": [
+          {
+            "alpha": {
+              "imag": 0.028695490373870702,
+              "real": 0.5610459367215688
+            },
+            "beta": {
+              "imag": 0.0318886638854857,
+              "real": 0.7079924104391631
+            },
+            "cosine_to_rank_one": 0.924721455514655,
+            "field_norm": 1.809268432407529,
+            "leakage": 1.2615455986054045,
+            "orthogonal_residual": 0.3681192547346189,
+            "rank_one_field_norm": 1.8708286933869704,
+            "response_error": 0.936126770778946,
+            "signed_gain": 0.8942931782832899,
+            "target": 1
+          },
+          {
+            "alpha": {
+              "imag": -0.028372648689548124,
+              "real": 0.4914007013575092
+            },
+            "beta": {
+              "imag": -0.04072792369413234,
+              "real": 0.7675394496117092
+            },
+            "cosine_to_rank_one": 0.9296585621021014,
+            "field_norm": 1.6478249786264996,
+            "leakage": 1.5615388350950354,
+            "orthogonal_residual": 0.3245061380886942,
+            "rank_one_field_norm": 1.8708286933869704,
+            "response_error": 1.005546399133342,
+            "signed_gain": 0.8188427971202651,
+            "target": 2
+          }
+        ]
+      },
+      "max_prior_response_regression": 0.1970074306696924,
+      "rule": "TNLMS",
+      "rule_pass": false,
+      "transport_pass": false,
+      "updates": [
+        {
+          "association_frobenius_norm": 7.0,
+          "association_norm_to_ideal": 0.7071067811865476,
+          "association_sha256": "576530434875b872cd42ff6fdb6a9afa9d63c6e81a6020773dc4c9eea5baaa46",
+          "presentation": 1,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.01650917304658865,
+                "real": 0.8527663326879245
+              },
+              "beta": {
+                "imag": 0.005899594145521016,
+                "real": 0.3330896295762244
+              },
+              "leakage": 0.3905870187193297,
+              "prior_response_regression": 0.0,
+              "response_error": 0.5423196639181654,
+              "target": 1,
+              "was_seen_before_update": false
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 1.1102230246251565e-16
+        },
+        {
+          "association_frobenius_norm": 9.898164128707068,
+          "association_norm_to_ideal": 0.999865568100886,
+          "association_sha256": "0585a68c9d5ed4eea39f8d1f3a2e76ace0d9bb0976918a2115823c1bd66ff5df",
+          "presentation": 2,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.020002230200829918,
+                "real": 0.8510616289733519
+              },
+              "beta": {
+                "imag": 0.014934890039422062,
+                "real": 0.3292507792315116
+              },
+              "leakage": 0.3871615497976488,
+              "prior_response_regression": 0.0,
+              "response_error": 0.5396491025550268,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.028049005801142793,
+                "real": 0.854842284725809
+              },
+              "beta": {
+                "imag": -0.0011871532414665965,
+                "real": 0.3352037042159944
+              },
+              "leakage": 0.39191499194958207,
+              "prior_response_regression": 0.0,
+              "response_error": 0.5438764214741151,
+              "target": 2,
+              "was_seen_before_update": false
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 2.2887833992611187e-16
+        },
+        {
+          "association_frobenius_norm": 9.932892448058817,
+          "association_norm_to_ideal": 1.0033736581170052,
+          "association_sha256": "db11b5f65b4c1f6629f4e5e9b240a1360b48100f9177ba6dc3c89f8452c544ca",
+          "presentation": 3,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.02822163594383118,
+                "real": 0.8182929373411815
+              },
+              "beta": {
+                "imag": 0.002494775969943833,
+                "real": 0.4045538054390849
+              },
+              "leakage": 0.4941031389839782,
+              "prior_response_regression": 0.06993351244248347,
+              "response_error": 0.6095826149975103,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.02882327044273757,
+                "real": 0.8542339061479255
+              },
+              "beta": {
+                "imag": -0.000867653982613088,
+                "real": 0.33550017514359326
+              },
+              "leakage": 0.3925277064480765,
+              "prior_response_regression": 0.00038450078249541164,
+              "response_error": 0.5442609222566105,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 2.2210558292432945e-16
+        },
+        {
+          "association_frobenius_norm": 9.935266316001128,
+          "association_norm_to_ideal": 1.0036134549912408,
+          "association_sha256": "fb4f15c73ae47d7d7c3197fcb957af564efc3fc7d833a2963abaed7ef43c0f5f",
+          "presentation": 4,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.030098817132020783,
+                "real": 0.8177038550274183
+              },
+              "beta": {
+                "imag": 0.0013159850278372492,
+                "real": 0.40508417016629555
+              },
+              "leakage": 0.4950596214069861,
+              "prior_response_regression": 0.0006051070918056123,
+              "response_error": 0.6101877220893159,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.03341738025221755,
+                "real": 0.7493299465081861
+              },
+              "beta": {
+                "imag": -0.012834358171697629,
+                "real": 0.49487594420700476
+              },
+              "leakage": 0.6599907014296948,
+              "prior_response_regression": 0.16805502536698724,
+              "response_error": 0.7123159476235977,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 1.1295700899707568e-16
+        },
+        {
+          "association_frobenius_norm": 9.927525339201928,
+          "association_norm_to_ideal": 1.0028314982501376,
+          "association_sha256": "4a8b9cf7b505f85238f8cf273598b8c9d1bbbe0f3bf2f195d73440c47ae8e48c",
+          "presentation": 5,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.029974684153309797,
+                "real": 0.6765311838214871
+              },
+              "beta": {
+                "imag": 0.01954409100976632,
+                "real": 0.5884871153507888
+              },
+              "leakage": 0.8694861228604599,
+              "prior_response_regression": 0.1970074306696924,
+              "response_error": 0.8071951527590083,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.035718282296720756,
+                "real": 0.7488645804093973
+              },
+              "beta": {
+                "imag": -0.011115373155067713,
+                "real": 0.49540344499712213
+              },
+              "leakage": 0.660954524601421,
+              "prior_response_regression": 0.0006136254213007231,
+              "response_error": 0.7129295730448985,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 2.482534153247273e-16
+        },
+        {
+          "association_frobenius_norm": 9.91321243838,
+          "association_norm_to_ideal": 1.0013856769316183,
+          "association_sha256": "af22b545ab2c14dcab445c046e11919b1213716e55da5a173a62ff024817b11a",
+          "presentation": 6,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.03211570680290737,
+                "real": 0.6765359609855408
+              },
+              "beta": {
+                "imag": 0.01770597945007381,
+                "real": 0.5886296724551396
+              },
+              "leakage": 0.8694785371726936,
+              "prior_response_regression": 0.00012953594983566852,
+              "response_error": 0.807324688708844,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.031152098475393814,
+                "real": 0.6000389780269704
+              },
+              "beta": {
+                "imag": -0.03014989903777389,
+                "real": 0.6672666072590863
+              },
+              "leakage": 1.1116761948047809,
+              "prior_response_regression": 0.1814357165034124,
+              "response_error": 0.8943652895483108,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 2.220446049250313e-16
+        },
+        {
+          "association_frobenius_norm": 9.897992986687134,
+          "association_norm_to_ideal": 0.9998482801461944,
+          "association_sha256": "7df26f791aaa0f5d0751944f0c2bc4a9e2fb67734bedf44ba1873a40c33f3e20",
+          "presentation": 7,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.0274146649223279,
+                "real": 0.5606986870056085
+              },
+              "beta": {
+                "imag": 0.03329475746116069,
+                "real": 0.7082551150120892
+              },
+              "leakage": 1.263051421186655,
+              "prior_response_regression": 0.12923177773738248,
+              "response_error": 0.9365564664462265,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.03269762485526801,
+                "real": 0.60015688031118
+              },
+              "beta": {
+                "imag": -0.02866044878137726,
+                "real": 0.6672857975410053
+              },
+              "leakage": 1.1112293760573444,
+              "prior_response_regression": 0.0,
+              "response_error": 0.8943212746182277,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 2.2887833992611187e-16
+        },
+        {
+          "association_frobenius_norm": 9.88236521807125,
+          "association_norm_to_ideal": 0.9982696371228936,
+          "association_sha256": "1c8b1b4910a1226f5bf4670d74acd080a9d8094a32f99f2eb22801c99da15a34",
+          "presentation": 8,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.028695490373870702,
+                "real": 0.5610459367215688
+              },
+              "beta": {
+                "imag": 0.0318886638854857,
+                "real": 0.7079924104391631
+              },
+              "leakage": 1.2615455986054045,
+              "prior_response_regression": 0.0,
+              "response_error": 0.936126770778946,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.028372648689548124,
+                "real": 0.4914007013575092
+              },
+              "beta": {
+                "imag": -0.04072792369413234,
+                "real": 0.7675394496117092
+              },
+              "leakage": 1.5615388350950354,
+              "prior_response_regression": 0.11122512451511424,
+              "response_error": 1.005546399133342,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 2.3479724158959924e-16
+        }
+      ]
+    },
+    "TRM": {
+      "association_frobenius_norm": 4.833717052994516,
+      "association_norm_to_ideal": 0.4882791580727824,
+      "association_sha256": "11adf19987a331e61fbcfd983da4bfee7ada67fbd9c4c3395b897f5e679ee537",
+      "final_response_by_target": [
+        {
+          "alpha": {
+            "imag": 0.018500916924801002,
+            "real": 0.3627905677331416
+          },
+          "beta": {
+            "imag": 0.014954684251601659,
+            "real": 0.2526704373085758
+          },
+          "leakage": 0.6967770064962875,
+          "response_error": 0.7173285774308203,
+          "target": 1
+        },
+        {
+          "alpha": {
+            "imag": -0.021274584450356078,
+            "real": 0.3359366851459427
+          },
+          "beta": {
+            "imag": -0.019161673837124377,
+            "real": 0.28098050752381026
+          },
+          "leakage": 0.8366756927136727,
+          "response_error": 0.7513776299049445,
+          "target": 2
+        }
+      ],
+      "map": {
+        "field": "TRM",
+        "map_clean": false,
+        "targets": [
+          {
+            "alpha": {
+              "imag": 0.018500916924801002,
+              "real": 0.3627905677331416
+            },
+            "beta": {
+              "imag": 0.014954684251601659,
+              "real": 0.2526704373085758
+            },
+            "cosine_to_rank_one": 0.9310250385750195,
+            "field_norm": 1.0335277204947515,
+            "leakage": 0.6967770064962875,
+            "orthogonal_residual": 0.20161729927327535,
+            "rank_one_field_norm": 1.8708286933869704,
+            "response_error": 0.7173285774308203,
+            "signed_gain": 0.5143390141723382,
+            "target": 1
+          },
+          {
+            "alpha": {
+              "imag": -0.021274584450356078,
+              "real": 0.3359366851459427
+            },
+            "beta": {
+              "imag": -0.019161673837124377,
+              "real": 0.28098050752381026
+            },
+            "cosine_to_rank_one": 0.9321514855068944,
+            "field_norm": 0.9894362448142605,
+            "leakage": 0.8366756927136727,
+            "orthogonal_residual": 0.19148931758508575,
+            "rank_one_field_norm": 1.8708286933869704,
+            "response_error": 0.7513776299049445,
+            "signed_gain": 0.492992473697966,
+            "target": 2
+          }
+        ]
+      },
+      "max_prior_response_regression": 0.10727150294079846,
+      "rule": "TRM",
+      "rule_pass": false,
+      "transport_pass": false,
+      "updates": [
+        {
+          "association_frobenius_norm": 7.0,
+          "association_norm_to_ideal": 0.7071067811865476,
+          "association_sha256": "576530434875b872cd42ff6fdb6a9afa9d63c6e81a6020773dc4c9eea5baaa46",
+          "presentation": 1,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.01650917304658865,
+                "real": 0.8527663326879245
+              },
+              "beta": {
+                "imag": 0.005899594145521016,
+                "real": 0.3330896295762244
+              },
+              "leakage": 0.3905870187193297,
+              "prior_response_regression": 0.0,
+              "response_error": 0.5423196639181654,
+              "target": 1,
+              "was_seen_before_update": false
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 1.1102230246251565e-16
+        },
+        {
+          "association_frobenius_norm": 4.935388608096535,
+          "association_norm_to_ideal": 0.4985495360822708,
+          "association_sha256": "989e8a13d367373880b7b6d888f526d8c964cb042004e6877d6a7320f9a06a53",
+          "presentation": 2,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.01000466501860181,
+                "real": 0.4256440744687359
+              },
+              "beta": {
+                "imag": 0.007468758698859391,
+                "real": 0.16466962971847077
+              },
+              "leakage": 0.38716245192455656,
+              "prior_response_regression": 0.0879028002645641,
+              "response_error": 0.6302224641827295,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.017581175473371676,
+                "real": 0.4259148284343671
+              },
+              "beta": {
+                "imag": -0.00970588413573807,
+                "real": 0.1637603185260697
+              },
+              "leakage": 0.38483776475387255,
+              "prior_response_regression": 0.0,
+              "response_error": 0.6297999555844794,
+              "target": 2,
+              "was_seen_before_update": false
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 0.5115775700075089
+        },
+        {
+          "association_frobenius_norm": 5.200447470533415,
+          "association_norm_to_ideal": 0.5253245245169438,
+          "association_sha256": "998b4db8a46211971705f57ff1333f98e5b3285f1f0ea8cf1866e0893f58c8d4",
+          "presentation": 3,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.017342746300882412,
+                "real": 0.5558020202723267
+              },
+              "beta": {
+                "imag": 0.009098165061443543,
+                "real": 0.2429884748232758
+              },
+              "leakage": 0.43727883174028137,
+              "prior_response_regression": 0.0,
+              "response_error": 0.5749403832714731,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.013252696603812963,
+                "real": 0.283162440634472
+              },
+              "beta": {
+                "imag": -0.009613111204763458,
+                "real": 0.10760460671303917
+              },
+              "leakage": 0.38110644342846706,
+              "prior_response_regression": 0.10727150294079846,
+              "response_error": 0.7370714585252779,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 0.34689496848603185
+        },
+        {
+          "association_frobenius_norm": 4.918709609965375,
+          "association_norm_to_ideal": 0.4968647028419935,
+          "association_sha256": "38a7bfed81b04330876a9743a4512ebfe9cd62f3dc834c9cf81000379fb3beae",
+          "presentation": 4,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.014437870360996655,
+                "real": 0.41635566988507494
+              },
+              "beta": {
+                "imag": 0.009003898860046825,
+                "real": 0.1814991001165337
+              },
+              "leakage": 0.4361971046705351,
+              "prior_response_regression": 0.06947960792037156,
+              "response_error": 0.6444199911918447,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.019456726892047766,
+                "real": 0.3992259064062392
+              },
+              "beta": {
+                "imag": -0.012796066660935777,
+                "real": 0.203589530117726
+              },
+              "leakage": 0.5103612543254592,
+              "prior_response_regression": 0.0,
+              "response_error": 0.6686772939301848,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 0.5242720980650053
+        },
+        {
+          "association_frobenius_norm": 4.9927453489883415,
+          "association_norm_to_ideal": 0.5043434418581789,
+          "association_sha256": "dcf06cb256ef24dc6af7f3735f5f5af0c569ac50b03ad35552901aa375051038",
+          "presentation": 5,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.01876277690333532,
+                "real": 0.46802881358365944
+              },
+              "beta": {
+                "imag": 0.012965440229875549,
+                "real": 0.26242298592861046
+              },
+              "leakage": 0.5609317129990404,
+              "prior_response_regression": 0.0002742974158286282,
+              "response_error": 0.6446942886076733,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.01701395934959175,
+                "real": 0.31901160219502656
+              },
+              "beta": {
+                "imag": -0.0119065809517817,
+                "real": 0.16245375047355629
+              },
+              "leakage": 0.5098821550015987,
+              "prior_response_regression": 0.05161054416166433,
+              "response_error": 0.7202878380918492,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 0.4683194698312572
+        },
+        {
+          "association_frobenius_norm": 4.874453624853928,
+          "association_norm_to_ideal": 0.49239417324479423,
+          "association_sha256": "a7045daf5e6a7f1e710bcb7e51827d72cb908fb415040ddb9376ed68e9919804",
+          "presentation": 6,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.01701207418300775,
+                "real": 0.3899546841598015
+              },
+              "beta": {
+                "imag": 0.012042785881870327,
+                "real": 0.21863129075550483
+              },
+              "leakage": 0.5609745279144182,
+              "prior_response_regression": 0.03671186214148414,
+              "response_error": 0.6814061507491574,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.020586678507349448,
+                "real": 0.36573851137629987
+              },
+              "beta": {
+                "imag": -0.016346190414332995,
+                "real": 0.24649668575331984
+              },
+              "leakage": 0.6743825224590816,
+              "prior_response_regression": 0.0,
+              "response_error": 0.7134342207096755,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 0.5700976113892628
+        },
+        {
+          "association_frobenius_norm": 4.900711755519167,
+          "association_norm_to_ideal": 0.4950466449954618,
+          "association_sha256": "c7a664cb30c86fffae11dfc495872b813694ada447731b89438b96ac2aab63bb",
+          "presentation": 7,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.01972869798939483,
+                "real": 0.4143201258204119
+              },
+              "beta": {
+                "imag": 0.016185335749505207,
+                "real": 0.28856272501715374
+              },
+              "leakage": 0.696778083163649,
+              "prior_response_regression": 0.014653834961108392,
+              "response_error": 0.6960599857102658,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.01894771619374259,
+                "real": 0.3134959406983868
+              },
+              "beta": {
+                "imag": -0.015041914559721797,
+                "real": 0.21129395090740768
+              },
+              "leakage": 0.6744675501104596,
+              "prior_response_regression": 0.028036116720748128,
+              "response_error": 0.7414703374304237,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 1,
+          "training_interpolation_max_abs_residual": 0.5352420757016753
+        },
+        {
+          "association_frobenius_norm": 4.833717052994516,
+          "association_norm_to_ideal": 0.4882791580727824,
+          "association_sha256": "11adf19987a331e61fbcfd983da4bfee7ada67fbd9c4c3395b897f5e679ee537",
+          "presentation": 8,
+          "response_by_seen_target": [
+            {
+              "alpha": {
+                "imag": 0.018500916924801002,
+                "real": 0.3627905677331416
+              },
+              "beta": {
+                "imag": 0.014954684251601659,
+                "real": 0.2526704373085758
+              },
+              "leakage": 0.6967770064962875,
+              "prior_response_regression": 0.02126859172055451,
+              "response_error": 0.7173285774308203,
+              "target": 1,
+              "was_seen_before_update": true
+            },
+            {
+              "alpha": {
+                "imag": -0.021274584450356078,
+                "real": 0.3359366851459427
+              },
+              "beta": {
+                "imag": -0.019161673837124377,
+                "real": 0.28098050752381026
+              },
+              "leakage": 0.8366756927136727,
+              "prior_response_regression": 0.009907292474520824,
+              "response_error": 0.7513776299049445,
+              "target": 2,
+              "was_seen_before_update": true
+            }
+          ],
+          "sample_target": 2,
+          "training_interpolation_max_abs_residual": 0.603557012823751
+        }
+      ]
+    }
+  },
+  "schema": "nursery-cue-association-rule-probe-v1-diagnostic-v1",
+  "scientific_credit": false,
+  "source_manifest": {
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/README.md": "0a13736035ce2f11c389256e15388fd1d312be5840b2f6d2e711579cba6f1bec",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/__init__.py": "a9e87c2beb3bc14d01a787ed0c7518c6ea4ac016c8ade95a471b4a91c845cef1",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/model.py": "0397f397a7a25f385eb37725ed9ec1debf0705fe6410b3dd28546750518ef56a",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/runner.py": "2e42cca6a3fcff9e4c3691088ead15b6b3cc588245e6eae1f57a96ca586baefb",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/source_contract_check.py": "35c97f4aee6de7fccbfb842521a38530ecc552260cc5d5b4a0ff641e0311b94d",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_DESIGN_2026-08-26.md": "2d3b52fb658e313e320d7629c2780a56c5887f9e19161922aa3510eb9ef5aa3d",
+    "experiments/lm_core/tests/test_cue_association_rule_probe.py": "3911ebf1719b43dda476fce74e624cdd9fcbd10b05a051ecc7b3e0ad920bcce8"
+  },
+  "status": "diagnostic_complete",
+  "terminal_token": "P2_RULE_TRANSIENT_LABEL_CHOICE_DOMINANT",
+  "training_replay": {
+    "baseline_association_sha256": "c0af8eaae2c726a50677ba8777e34737d91a1ce6e108b58ea9f02b0e62d15865",
+    "endpoint_replay_matches": true,
+    "presentations": [
+      {
+        "baseline_association_sha256_after": "13c47a4122cdf1190652cd5875acac9dcbdeb5a110d19490f447cdc022d6e4ac",
+        "clamp_strength": 8.0,
+        "completed_endpoint": {
+          "addresses": [
+            1,
+            2
+          ],
+          "endpoint_pass": true,
+          "full_closest_address": 1,
+          "full_distance_by_address": [
+            0.0018589559761033466,
+            1.8629636536394665
+          ],
+          "full_margin_to_second": 1.8611046976633632,
+          "full_requested_rank": 1,
+          "full_unique": true,
+          "output_closest_address": 1,
+          "output_distance_by_address": [
+            0.0014579230764254789,
+            1.9390336307534188
+          ],
+          "output_margin_to_second": 1.9375757076769933,
+          "output_requested_error": 0.0014579230764254789,
+          "output_requested_rank": 1,
+          "output_unique": true,
+          "requested": 1,
+          "requested_output_correct": true,
+          "state_sha256": "5c862782eb85219f6076cfc0464b4f6ad314b2aec0dac072d5c529bd71b084ab"
+        },
+        "completed_endpoint_sha256": "5c862782eb85219f6076cfc0464b4f6ad314b2aec0dac072d5c529bd71b084ab",
+        "distractor": 2,
+        "presentation": 1,
+        "target": 1,
+        "transient_endpoint_output_error": 0.860472201334844,
+        "transient_endpoint_relational_error": 0.5850419018464486,
+        "transient_endpoint_sha256": "4f09e3cbeafda3d2bf5efc9e4ebe8b1cc237e34d4ae910c7413a8ac7f55d5d68"
+      },
+      {
+        "baseline_association_sha256_after": "13ed41c7574f52b187a3b2043526d674b35f663aa3d976b3e08668dd018b4b99",
+        "clamp_strength": 8.0,
+        "completed_endpoint": {
+          "addresses": [
+            1,
+            2
+          ],
+          "endpoint_pass": true,
+          "full_closest_address": 2,
+          "full_distance_by_address": [
+            1.8629637143453919,
+            0.0019188285982062233
+          ],
+          "full_margin_to_second": 1.8610448857471857,
+          "full_requested_rank": 1,
+          "full_unique": true,
+          "output_closest_address": 2,
+          "output_distance_by_address": [
+            1.9390336727168638,
+            0.0015127051136258987
+          ],
+          "output_margin_to_second": 1.9375209676032379,
+          "output_requested_error": 0.0015127051136258987,
+          "output_requested_rank": 1,
+          "output_unique": true,
+          "requested": 2,
+          "requested_output_correct": true,
+          "state_sha256": "d5434436986ae2fb6a12717450f59e513c8dda9ecb64a343107fe55c50e0fed2"
+        },
+        "completed_endpoint_sha256": "d5434436986ae2fb6a12717450f59e513c8dda9ecb64a343107fe55c50e0fed2",
+        "distractor": 1,
+        "presentation": 2,
+        "target": 2,
+        "transient_endpoint_output_error": 0.857241076417782,
+        "transient_endpoint_relational_error": 0.5833327501800627,
+        "transient_endpoint_sha256": "c0180f5ef1aa9d2e2e9c0500f7a97ebb0aed907993046ed5e8e6cacf64b48172"
+      },
+      {
+        "baseline_association_sha256_after": "1b5fd2601936d3366e75d9bd62d7e9c3d7189ae0959b379a583d79cd08503a5e",
+        "clamp_strength": 4.0,
+        "completed_endpoint": {
+          "addresses": [
+            1,
+            2
+          ],
+          "endpoint_pass": true,
+          "full_closest_address": 1,
+          "full_distance_by_address": [
+            0.0022331148812614614,
+            1.8629640645665881
+          ],
+          "full_margin_to_second": 1.8607309496853266,
+          "full_requested_rank": 1,
+          "full_unique": true,
+          "output_closest_address": 1,
+          "output_distance_by_address": [
+            0.0017636997353501667,
+            1.9390338847709305
+          ],
+          "output_margin_to_second": 1.9372701850355805,
+          "output_requested_error": 0.0017636997353501667,
+          "output_requested_rank": 1,
+          "output_unique": true,
+          "requested": 1,
+          "requested_output_correct": true,
+          "state_sha256": "b0586e1e9bb3cd94f2b8741bb88ab08f8c7f8e0770702c6858ce380ee27c70ef"
+        },
+        "completed_endpoint_sha256": "b0586e1e9bb3cd94f2b8741bb88ab08f8c7f8e0770702c6858ce380ee27c70ef",
+        "distractor": 2,
+        "presentation": 3,
+        "target": 1,
+        "transient_endpoint_output_error": 0.9660302370910789,
+        "transient_endpoint_relational_error": 0.6572957866549245,
+        "transient_endpoint_sha256": "6b6fbd1f8c2f05c7bbb9c2f4815d8a148d7502ec9c275d4a9703f82b96ae5afd"
+      },
+      {
+        "baseline_association_sha256_after": "f5d17945edc225a2251de54d950783c02b4ec851c5a5744dd661e331833cd61d",
+        "clamp_strength": 4.0,
+        "completed_endpoint": {
+          "addresses": [
+            1,
+            2
+          ],
+          "endpoint_pass": true,
+          "full_closest_address": 2,
+          "full_distance_by_address": [
+            1.8629649797743462,
+            0.0028977234582756354
+          ],
+          "full_margin_to_second": 1.8600672563160705,
+          "full_requested_rank": 1,
+          "full_unique": true,
+          "output_closest_address": 2,
+          "output_distance_by_address": [
+            1.9390344597426796,
+            0.002310934118035958
+          ],
+          "output_margin_to_second": 1.9367235256246436,
+          "output_requested_error": 0.002310934118035958,
+          "output_requested_rank": 1,
+          "output_unique": true,
+          "requested": 2,
+          "requested_output_correct": true,
+          "state_sha256": "f34921560ad1b91d85d5cc25addac0a7dcee5f1c719a91eacc71dffcdd58a8b8"
+        },
+        "completed_endpoint_sha256": "f34921560ad1b91d85d5cc25addac0a7dcee5f1c719a91eacc71dffcdd58a8b8",
+        "distractor": 1,
+        "presentation": 4,
+        "target": 2,
+        "transient_endpoint_output_error": 1.151590767456863,
+        "transient_endpoint_relational_error": 0.7835772428832118,
+        "transient_endpoint_sha256": "a20475f40f92579942e377e3d75c2820abacaa49e9b9712a2e92cafda13a9e2b"
+      },
+      {
+        "baseline_association_sha256_after": "21f514fa38a87e1f41057a9557d9d5f05dbe804671b56d94f46dfb6398ef6770",
+        "clamp_strength": 2.0,
+        "completed_endpoint": {
+          "addresses": [
+            1,
+            2
+          ],
+          "endpoint_pass": true,
+          "full_closest_address": 1,
+          "full_distance_by_address": [
+            0.0038233536858442723,
+            1.862966649486189
+          ],
+          "full_margin_to_second": 1.8591432958003447,
+          "full_requested_rank": 1,
+          "full_unique": true,
+          "output_closest_address": 1,
+          "output_distance_by_address": [
+            0.00307914691723952,
+            1.9390355274720539
+          ],
+          "output_margin_to_second": 1.9359563805548143,
+          "output_requested_error": 0.00307914691723952,
+          "output_requested_rank": 1,
+          "output_unique": true,
+          "requested": 1,
+          "requested_output_correct": true,
+          "state_sha256": "c95f59fc10344bdc89f7abf28db8ae4b680820fb6c0e84393b0cdb7c273993ed"
+        },
+        "completed_endpoint_sha256": "c95f59fc10344bdc89f7abf28db8ae4b680820fb6c0e84393b0cdb7c273993ed",
+        "distractor": 2,
+        "presentation": 5,
+        "target": 1,
+        "transient_endpoint_output_error": 1.325667210250218,
+        "transient_endpoint_relational_error": 0.9017846731966184,
+        "transient_endpoint_sha256": "525df03214fd301b56ee1245d3661060584d32905a27921897aa7a6596e4fd25"
+      },
+      {
+        "baseline_association_sha256_after": "d5a83dd62133d72c04f6298037a6af67726adbf60220568278fb78c81ecff384",
+        "clamp_strength": 2.0,
+        "completed_endpoint": {
+          "addresses": [
+            1,
+            2
+          ],
+          "endpoint_pass": true,
+          "full_closest_address": 2,
+          "full_distance_by_address": [
+            1.862971614201098,
+            0.0057546724194473065
+          ],
+          "full_margin_to_second": 1.8572169417816506,
+          "full_requested_rank": 1,
+          "full_unique": true,
+          "output_closest_address": 2,
+          "output_distance_by_address": [
+            1.9390389067771703,
+            0.004752509075775089
+          ],
+          "output_margin_to_second": 1.934286397701395,
+          "output_requested_error": 0.004752509075775089,
+          "output_requested_rank": 1,
+          "output_unique": true,
+          "requested": 2,
+          "requested_output_correct": true,
+          "state_sha256": "68df3cb653f72aa0adead82720d320afce3425a2b9afca3a0230282cf6c7cce3"
+        },
+        "completed_endpoint_sha256": "68df3cb653f72aa0adead82720d320afce3425a2b9afca3a0230282cf6c7cce3",
+        "distractor": 1,
+        "presentation": 6,
+        "target": 2,
+        "transient_endpoint_output_error": 1.4735101689702346,
+        "transient_endpoint_relational_error": 1.0111191371098462,
+        "transient_endpoint_sha256": "14ec00ce8a257881726df5d7afd3af3107b7519aabbe55acd657dfc467aaeddb"
+      },
+      {
+        "baseline_association_sha256_after": "fd6b06a773bb95dbc74c473b58c650fd52470f46f1736164248d03ab7872e603",
+        "clamp_strength": 1.0,
+        "completed_endpoint": {
+          "addresses": [
+            1,
+            2
+          ],
+          "endpoint_pass": true,
+          "full_closest_address": 1,
+          "full_distance_by_address": [
+            0.008504008184531167,
+            1.8629821355073677
+          ],
+          "full_margin_to_second": 1.8544781273228366,
+          "full_requested_rank": 1,
+          "full_unique": true,
+          "output_closest_address": 1,
+          "output_distance_by_address": [
+            0.007303085913008729,
+            1.9390468356171653
+          ],
+          "output_margin_to_second": 1.9317437497041565,
+          "output_requested_error": 0.007303085913008729,
+          "output_requested_rank": 1,
+          "output_unique": true,
+          "requested": 1,
+          "requested_output_correct": true,
+          "state_sha256": "3431773349d07cbd73fd2cc74515d0fc204645f7a039f7f27976f9fe0cbdae87"
+        },
+        "completed_endpoint_sha256": "3431773349d07cbd73fd2cc74515d0fc204645f7a039f7f27976f9fe0cbdae87",
+        "distractor": 2,
+        "presentation": 7,
+        "target": 1,
+        "transient_endpoint_output_error": 1.5316778006210798,
+        "transient_endpoint_relational_error": 1.058116784570499,
+        "transient_endpoint_sha256": "060866d8dcae4dd6621a5077222e1ab1fce02dad498c9815ad61716d84162077"
+      },
+      {
+        "baseline_association_sha256_after": "c0af8eaae2c726a50677ba8777e34737d91a1ce6e108b58ea9f02b0e62d15865",
+        "clamp_strength": 1.0,
+        "completed_endpoint": {
+          "addresses": [
+            1,
+            2
+          ],
+          "endpoint_pass": true,
+          "full_closest_address": 2,
+          "full_distance_by_address": [
+            1.8642439239759487,
+            0.0691034660263403
+          ],
+          "full_margin_to_second": 1.7951404579496084,
+          "full_requested_rank": 1,
+          "full_unique": true,
+          "output_closest_address": 2,
+          "output_distance_by_address": [
+            1.9402242320261893,
+            0.06797628180863212
+          ],
+          "output_margin_to_second": 1.8722479502175573,
+          "output_requested_error": 0.06797628180863212,
+          "output_requested_rank": 1,
+          "output_unique": true,
+          "requested": 2,
+          "requested_output_correct": true,
+          "state_sha256": "135b9bb4e09db05cb86ae872a52424445806eac53d4b8570b4fa01467df6440c"
+        },
+        "completed_endpoint_sha256": "135b9bb4e09db05cb86ae872a52424445806eac53d4b8570b4fa01467df6440c",
+        "distractor": 1,
+        "presentation": 8,
+        "target": 2,
+        "transient_endpoint_output_error": 1.6298146091244219,
+        "transient_endpoint_relational_error": 1.1416764950120077,
+        "transient_endpoint_sha256": "34c33c885d5979adc0bdc15f2f35aad604b5048c669299b0baf1ffa6c4a71f08"
+      }
+    ]
+  }
+}
