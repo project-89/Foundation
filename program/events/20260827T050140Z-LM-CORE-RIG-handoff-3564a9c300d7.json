@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T05:01:40.591813Z",
+  "branch": "codex/review-v11-publisher-recovery-fatal-20260827",
+  "commit": "6cdd33c3e9263af9d5d8258fd184597ef9929be2",
+  "content_sha256": "3564a9c300d787f7102e9550498d3ae86621b14a3486a811c1968991033f7b09",
+  "id": "20260827T050140Z-LM-CORE-RIG-handoff-3564a9c300d7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T045901Z-fresh-lm-core-software-referee-60d7277b",
+    "status": "complete",
+    "summary": "Published one terminal FATAL software Review for the exact failed V1.1 publisher-repair/recovery-authority Candidate; correction confined to final postimage assertion/authentication mode.",
+    "validation": [
+      "Review=978611fc68816c794c07afd97ba5f2227d0298f26be1f9d5bbe1e4bbd5435a05",
+      "report=6aedd2086bbb67a1e6f78a706a1d74b9bd8e7e97e63efb4679c3139da41c3f6e"
+    ]
+  },
+  "schema_version": 1
+}
