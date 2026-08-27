@@ -1,0 +1,64 @@
+{
+  "claim": {
+    "claim_id": "nursery-cue-association-rule-probe-v1-source-qualification-and-protected-activation",
+    "max_rung": 0,
+    "statement": "Credit-false deterministic mechanism localization plus exact-byte source qualification and protected activation only. Consume COMPLETE P2 field-alignment Decision 3992c6df7825b3c3dbec3437827f638db9bbbe51ea15eb8758a034ed4d9a926a for Work lmw2-726595d37fa91dc22838655db10c3021 / WorkSpec fad25881b48840b251c523f70a256d21cb87ffe2e0cf5f3ea93a978737587319 and its evidence-only result dcc07fe2df5c8f68c3490000391563d6f24a7ced0c0625538c31e18e929a8705. From clean authority af1837b07e741b7bbcc4d6c9c4edcf9f8e44815e / tree 7a919dcf94bedaba12d24d914928fb70965613b8, transplant exact eight added postimages at donor ea8b2a7c6deafba7bc9d5bcc0a10e3cdc8387993 / tree 6e04784d7b396b7a830d2de68f8ea96f3c271b79, bound by compact preimage/postimage inventory SHA-256 73fcd00f659652805bbe2bbbde3f85c161241a47eab8af6dba87cb2be7d96cc4. Seven paths are the bounded rule-probe design, implementation, source contract, and focused tests; the eighth is immutable deterministic summary 43fe4ad8d23869080b62b7a6ad342ca776fedae3fce31a80c6fdbed9a9c41ac1 with first-true terminal P2_RULE_TRANSIENT_LABEL_CHOICE_DOMINANT. The exact seedless two-by-two result reproduces failure for transient running mean and transient NLMS, passes completed-label running mean and completed-label NLMS, and passes zero, ideal-field, and completed-label controls. It therefore localizes label timing as sufficient to repair this exact frozen P2 transport while exonerating running-mean aggregation as the dominant cause; completion-gated NLMS remains a source-local candidate, not a learned-recall claim. Run one six-test synthetic suite and one exact summary recomputation under authenticated CPython 3.12.11 / NumPy 2.2.6, with zero perturbation and zero RNG calls. The Candidate may contain only these eight postimages and its operational receipt. One independent software Review and one COMPLETE Decision on this Work may jointly recognize only this deterministic P2 rule localization and grant exact-byte qualification plus protected activation of the seven source paths; no later activation-only Work is required. This grants no scientific result, fresh scientific seed access, learned-recall or frontier credit, P3-P5 generalization, capacity, growth, Nursery, Living Mind, architecture, safety, biological-memory, or capability credit, and no retry, recovery, RunReceipt, result-publication, lease, journal, incident, preserved-run, or publication-fence authority."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,json,os,pathlib,re,signal,subprocess,sys,time\nP=pathlib.Path;R=P.cwd().resolve();START=time.monotonic();LIMIT=120.0\nBASE='af1837b07e741b7bbcc4d6c9c4edcf9f8e44815e';BT='7a919dcf94bedaba12d24d914928fb70965613b8';DONOR='ea8b2a7c6deafba7bc9d5bcc0a10e3cdc8387993';DT='6e04784d7b396b7a830d2de68f8ea96f3c271b79';PACK='73fcd00f659652805bbe2bbbde3f85c161241a47eab8af6dba87cb2be7d96cc4'\nDEPW='lmw2-726595d37fa91dc22838655db10c3021';DEPS='fad25881b48840b251c523f70a256d21cb87ffe2e0cf5f3ea93a978737587319';DEPD='3992c6df7825b3c3dbec3437827f638db9bbbe51ea15eb8758a034ed4d9a926a'\nPK='experiments/lm_core/nursery_cue_association_rule_probe_v1';RESULT=PK+'/diagnostic_summary.json';RESULT_SHA='43fe4ad8d23869080b62b7a6ad342ca776fedae3fce31a80c6fdbed9a9c41ac1';TOKEN='P2_RULE_TRANSIENT_LABEL_CHOICE_DOMINANT'\nPATHS=(PK+'/README.md',PK+'/__init__.py',RESULT,PK+'/model.py',PK+'/runner.py',PK+'/source_contract_check.py','experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_DESIGN_2026-08-26.md','experiments/lm_core/tests/test_cue_association_rule_probe.py');SOURCE=tuple(p for p in PATHS if p!=RESULT)\ndef expired(*_):raise TimeoutError('120-second P2 rule-probe wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(120)\n",
+      "def run(argv,check=True,text=False):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';q=subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1'});\n if check and q.returncode:raise RuntimeError((argv,q.returncode,q.stdout,q.stderr))\n return q\ndef gout(*a):return run(['git',*a]).stdout\ndef gt(*a):return gout(*a).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(v):return (json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef obj(v):\n p=dict(v);p.pop('object_sha256',None);return H(stable(p))\ndef ident(rev,path):\n if run(['git','cat-file','-e',f'{rev}:{path}'],check=False).returncode:return None\n raw=gout('show',f'{rev}:{path}');f=gt('ls-tree',rev,'--',path).split();assert len(f)>=4 and f[1]=='blob';return {'bytes':len(raw),'git_blob':f[2],'mode':f[0],'sha256':H(raw)}\ndef load(work,kind,digest):\n p=R/'program/living_mind/work_objects'/work/kind/(digest+'.json');v=json.loads(p.read_bytes());assert v['work_id']==work and v['object_sha256']==digest and obj(v)==digest;return v\ndef staged():return [tuple(x.split('\\t',1)) for x in gt('diff','--cached','--name-status','--no-renames').splitlines()]\n",
+      "assert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nassert gt('rev-parse',BASE)==BASE and gt('rev-parse',BASE+'^{tree}')==BT and gt('rev-parse',DONOR)==DONOR and gt('rev-parse',DONOR+'^{tree}')==DT\nassert gt('rev-list','--count',BASE+'..'+DONOR)=='1' and run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nrows=[]\nfor line in gt('diff','--name-status','--no-renames',BASE,DONOR).splitlines():\n s,p=line.split('\\t',1);rows.append({'path':p,'postimage':ident(DONOR,p),'preimage':ident(BASE,p),'status':s})\nassert tuple(r['path'] for r in rows)==PATHS and all(r['status']=='A' and r['preimage'] is None for r in rows)\nassert H(json.dumps(rows,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())==PACK\nassert all(ident('HEAD',r['path']) is None for r in rows)\ndecision=load(DEPW,'decision',DEPD);assert decision['work_spec_sha256']==DEPS and decision['disposition']=='complete'\nrun(['git','restore','--source',DONOR,'--staged','--worktree','--',*SOURCE]);run(['git','diff','--cached','--check'])\nassert staged()==[('A',p) for p in SOURCE] and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nsource=run(['experiments/lm_core/run_exact_python.sh',PK+'/source_contract_check.py','--source-only'],text=True);source_o=json.loads(source.stdout);assert source.stderr=='' and source_o['status']=='NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_SOURCE_PASS' and source_o['static']['scientific_seed_instantiation'] is False and source_o['static']['rng_calls']==0\n",
+      "run(['git','restore','--source',DONOR,'--staged','--worktree','--',RESULT]);(R/RESULT).chmod(0o444);run(['git','diff','--cached','--check'])\nassert staged()==[('A',p) for p in PATHS] and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nresult=run(['experiments/lm_core/run_exact_python.sh',PK+'/source_contract_check.py','--result',RESULT],text=True);result_o=json.loads(result.stdout);assert result.stderr=='' and result_o['result']['result_sha256']==RESULT_SHA and result_o['result']['terminal_token']==TOKEN\ntests=run(['experiments/lm_core/run_exact_python.sh','experiments/lm_core/tests/test_cue_association_rule_probe.py','-q'],text=True);assert tests.stdout=='' and re.search(r'Ran 6 tests',tests.stderr) and tests.stderr.rstrip().endswith('OK')\nassert staged()==[('A',p) for p in PATHS] and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b'' and gout('diff','--cached','--check')==b''\nassert not any(p.name=='__pycache__' or p.suffix=='.pyc' for p in (R/PK).rglob('*'))\nfor row in rows:\n raw=(R/row['path']).read_bytes();f=gt('ls-files','-s','--',row['path']).split();assert {'bytes':len(raw),'git_blob':gt('hash-object',row['path']),'mode':f[0],'sha256':H(raw)}==row['postimage']\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','donor_commit':DONOR,'donor_tree':DT,'inventory_sha256':PACK,'candidate_paths':8,'activated_source_paths':7,'diagnostic_paths':1,'focused_tests':6,'result_sha256':RESULT_SHA,'terminal_token':TOKEN,'rule_pass':{'TRM':False,'CRM':True,'TNLMS':False,'CNLMS':True},'zero_perturbation':True,'rng_calls':0,'scientific_seed_instantiation':False,'scientific_execution':False,'source_qualification':True,'protected_activation':True,'activation':True,'activation_scope':'exact-seven-source-postimages','activation_effective_on_complete_decision':True,'deterministic_diagnostic_recognition':True,'result_publication':False,'result_recovery':False,'preserved_run_access':False,'credit':False,'elapsed_seconds':round(elapsed,6)},sort_keys=True))"
+    ],
+    "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_RULE_PROBE_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "3992c6df7825b3c3dbec3437827f638db9bbbe51ea15eb8758a034ed4d9a926a",
+      "work_id": "lmw2-726595d37fa91dc22838655db10c3021",
+      "work_spec_sha256": "fad25881b48840b251c523f70a256d21cb87ffe2e0cf5f3ea93a978737587319"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "hypothesis_id": "LMHYP-0035",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_BOUNDED_DIAGNOSTIC",
+  "question": "On the exact activated P2 cue-association carrier, does a seedless two-by-two comparison of transient versus autonomously completed labels and running-mean versus normalized local prediction-error aggregation localize whether label timing, aggregation, or their interaction causes the frozen learned-field failure?",
+  "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:P2_RULE_PROBE:V1",
+  "read_paths": [
+    "experiments/lm_core/hypotheses/LMHYP-0035.json",
+    "experiments/lm_core/nursery_cue_association_frontier_v1",
+    "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-726595d37fa91dc22838655db10c3021"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-cue-association-rule-probe-v1",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/README.md",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/__init__.py",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/diagnostic_summary.json",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/model.py",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/runner.py",
+    "experiments/lm_core/nursery_cue_association_rule_probe_v1/source_contract_check.py",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_DESIGN_2026-08-26.md",
+    "experiments/lm_core/tests/test_cue_association_rule_probe.py"
+  ]
+}
