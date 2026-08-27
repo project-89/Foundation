@@ -91,14 +91,62 @@ build_v2_scheduler_plan = _WORK_SLOTS_MODULE.build_v2_scheduler_plan
 
 
 def _load_work_objects_module() -> Any:
-    return importlib.import_module(
-        "experiments.lm_core.command_center.work_objects"
-    )
+    """Load the optional v2 authority module on its first real use.
+
+    Historical control-plane fixtures intentionally contain only the legacy
+    renderer's dependencies.  Importing the v2 package while importing
+    ``foundationctl`` made those otherwise complete fixtures unbootable.  Keep
+    the successful module identity process-local and install its exact
+    exception types together so an exception raised by the first v2 call is
+    caught by the same aliases used by every later call.
+    """
+    global _WORK_OBJECTS_MODULE_VALUE, V2WorkObjectError, V2ForensicRequired
+    if _WORK_OBJECTS_MODULE_VALUE is not None:
+        return _WORK_OBJECTS_MODULE_VALUE
+    try:
+        module = importlib.import_module(
+            "experiments.lm_core.command_center.work_objects"
+        )
+    except ImportError as exc:
+        raise ProgramError(
+            "Living Mind v2 work-object authority module is unavailable: "
+            "experiments.lm_core.command_center.work_objects"
+        ) from exc
+    work_error = getattr(module, "WorkObjectError", None)
+    forensic_error = getattr(module, "ForensicRequired", None)
+    if (
+        not isinstance(work_error, type)
+        or not issubclass(work_error, BaseException)
+        or not isinstance(forensic_error, type)
+        or not issubclass(forensic_error, work_error)
+    ):
+        raise ProgramError(
+            "Living Mind v2 work-object authority module has invalid exception types"
+        )
+    V2WorkObjectError, V2ForensicRequired = work_error, forensic_error
+    _WORK_OBJECTS_MODULE_VALUE = module
+    return module
 
 
-_WORK_OBJECTS_MODULE = _load_work_objects_module()
-V2WorkObjectError = _WORK_OBJECTS_MODULE.WorkObjectError
-V2ForensicRequired = _WORK_OBJECTS_MODULE.ForensicRequired
+class _UnloadedV2WorkObjectError(ValueError):
+    """Temporary alias used only before the optional v2 module is loaded."""
+
+
+class _UnloadedV2ForensicRequired(_UnloadedV2WorkObjectError):
+    """Temporary forensic alias paired with the unloaded work-object alias."""
+
+
+class _LazyWorkObjectsModule:
+    """Attribute proxy that preserves the existing v2 call sites."""
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(_load_work_objects_module(), name)
+
+
+_WORK_OBJECTS_MODULE_VALUE: Any | None = None
+_WORK_OBJECTS_MODULE = _LazyWorkObjectsModule()
+V2WorkObjectError = _UnloadedV2WorkObjectError
+V2ForensicRequired = _UnloadedV2ForensicRequired
 V2_WORK_ID_RE = re.compile(r"^lmw2-[0-9a-f]{32}$")
 LM_V2_ACTIVATION_PATH = PROGRAM / "living_mind" / "work_activation.json"
 LM_V2_ACTIVATION_REVIEW = "20260814T182854Z-LM-CORE-RIG-referee-9965e10386c9"
@@ -18542,11 +18590,44 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def command_uses_v2_work_objects(args: argparse.Namespace) -> bool:
+    """Return whether one parsed command can consult v2 work-object authority."""
+    direct_v2_commands = {
+        cmd_lm_work_cutover_activate,
+        cmd_lm_work_object_publish,
+        cmd_lm_work_object_check,
+        cmd_lm_work_message_send,
+        cmd_lm_work_message_list,
+        cmd_lm_work_activity_start,
+        cmd_lm_work_activity_stop,
+        cmd_lm_work_activity_list,
+        cmd_lm_run_preflight,
+        cmd_lm_schedule,
+        cmd_lm_work_register,
+        cmd_lm_work_register_batch,
+        cmd_lm_operation_reconcile,
+    }
+    if args.func in direct_v2_commands:
+        return True
+    return (
+        args.func in {cmd_lm_work_show, cmd_lm_context}
+        and isinstance(getattr(args, "work", None), str)
+        and V2_WORK_ID_RE.fullmatch(args.work) is not None
+    )
+
+
+def command_validation_snapshot(args: argparse.Namespace) -> Any:
+    """Bind v2 Git validation only for commands that can enter the v2 lane."""
+    if not command_uses_v2_work_objects(args):
+        return contextlib.nullcontext()
+    return _WORK_OBJECTS_MODULE.git_validation_snapshot(ROOT)
+
+
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
     try:
-        with _WORK_OBJECTS_MODULE.git_validation_snapshot(ROOT):
+        with command_validation_snapshot(args):
             if (
                 args.command in {"lm-work-register", "lm-work-register-batch"}
                 and living_mind_v2_active()

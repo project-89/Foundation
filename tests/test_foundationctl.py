@@ -12,7 +12,7 @@ import tempfile
 import time
 import tomllib
 import unittest
-from contextlib import ExitStack, redirect_stdout
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
@@ -27,10 +27,81 @@ CTL = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(CTL)
 
 
+def load_fresh_foundationctl(name):
+    loader = importlib.machinery.SourceFileLoader(name, str(ROOT / "foundationctl"))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    assert spec is not None
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
 class ProgramValidationTests(unittest.TestCase):
     _living_mind_import_cache = None
     _living_mind_command_context_cache = None
     _formal_release_binding_cache = {}
+
+    def test_legacy_render_import_does_not_load_v2_work_objects(self):
+        with mock.patch.object(
+            importlib,
+            "import_module",
+            side_effect=AssertionError("legacy render imported v2 work objects"),
+        ) as import_module:
+            module = load_fresh_foundationctl("foundationctl_without_v2_for_render")
+            with mock.patch.object(
+                module, "cmd_render", return_value=0
+            ) as render, mock.patch.object(
+                sys, "argv", ["foundationctl", "render", "--check"]
+            ):
+                self.assertEqual(module.main(), 0)
+        import_module.assert_not_called()
+        render.assert_called_once()
+
+    def test_v2_work_objects_load_once_and_install_exact_exception_aliases(self):
+        class ExactWorkObjectError(ValueError):
+            pass
+
+        class ExactForensicRequired(ExactWorkObjectError):
+            pass
+
+        marker = object()
+        work_objects = SimpleNamespace(
+            WorkObjectError=ExactWorkObjectError,
+            ForensicRequired=ExactForensicRequired,
+            marker=marker,
+        )
+        with mock.patch.object(
+            importlib, "import_module", return_value=work_objects
+        ) as import_module:
+            module = load_fresh_foundationctl("foundationctl_with_lazy_v2")
+            self.assertIs(module._WORK_OBJECTS_MODULE.marker, marker)
+            self.assertIs(module._WORK_OBJECTS_MODULE.marker, marker)
+        import_module.assert_called_once_with(
+            "experiments.lm_core.command_center.work_objects"
+        )
+        self.assertIs(module.V2WorkObjectError, ExactWorkObjectError)
+        self.assertIs(module.V2ForensicRequired, ExactForensicRequired)
+
+    def test_v2_command_reports_missing_work_objects_explicitly(self):
+        missing = ModuleNotFoundError("work_objects deliberately absent")
+        with mock.patch.object(
+            importlib, "import_module", side_effect=missing
+        ) as import_module:
+            module = load_fresh_foundationctl("foundationctl_without_v2_for_command")
+            with mock.patch.object(
+                sys,
+                "argv",
+                ["foundationctl", "lm-work-object-check", "--work", "lmw2-" + "1" * 32],
+            ), redirect_stderr(StringIO()) as stderr:
+                self.assertEqual(module.main(), 2)
+        import_module.assert_called_once_with(
+            "experiments.lm_core.command_center.work_objects"
+        )
+        self.assertEqual(
+            stderr.getvalue(),
+            "ERROR: Living Mind v2 work-object authority module is unavailable: "
+            "experiments.lm_core.command_center.work_objects\n",
+        )
 
     def test_committed_program_is_strictly_valid(self):
         errors, warnings, context = CTL.validate_program(strict=True)
@@ -410,6 +481,149 @@ class ProgramValidationTests(unittest.TestCase):
                 self.assertEqual(CTL.cmd_render(args), 1)
         self.assertEqual(output.getvalue(), "FAIL: missing required file: authority.json\n")
 
+    def _assert_rendered_handoff_authority_case(
+        self, stage, publish_count, session, event, args
+    ):
+        real_atomic_write_group = CTL.atomic_write_group
+        real_require_exact_rendered_outputs = CTL.require_exact_rendered_outputs
+        with ExitStack() as stack:
+            temporary = stack.enter_context(tempfile.TemporaryDirectory())
+            root = Path(temporary)
+            event_path = root / "program" / "events" / "event-one.json"
+            for name, value in (
+                ("ROOT", root),
+                ("RENDER_AUTHORITY_PATHS", ("program",)),
+                ("EVENTS_DIR", event_path.parent),
+                ("GENERATED_STATUS", root / "generated" / "program_status.md"),
+                ("GENERATED_GRAPH", root / "generated" / "program_graph.json"),
+                (
+                    "GENERATED_LM_STATUS",
+                    root / "generated" / "living_mind_status.md",
+                ),
+                (
+                    "GENERATED_LM_INVENTORY",
+                    root / "generated" / "living_mind_inventory.json",
+                ),
+            ):
+                stack.enter_context(mock.patch.object(CTL, name, value))
+            for name, return_value in (
+                ("coord_home", root / "coord"),
+                ("bus_lock", ExitStack()),
+                ("find_session", (root / "coord" / "session.json", session)),
+                ("authorize_session", (root / "coord" / "session.json", session)),
+                ("read_json", {"roles": ["author"]}),
+                ("active_work_claims", []),
+                ("build_durable_event", (event_path, event)),
+                ("validate_program", ([], [], {"prospective": True})),
+            ):
+                stack.enter_context(
+                    mock.patch.object(CTL, name, return_value=return_value)
+                )
+
+            event_path.parent.mkdir(parents=True)
+            root.joinpath("coord").mkdir()
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            subprocess.run(
+                [
+                    "git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                    "commit", "--allow-empty", "-qm", "initial",
+                ],
+                cwd=root,
+                check=True,
+            )
+            publish_calls = 0
+            output_verify_calls = 0
+
+            def generated_contents(*_args, **_kwargs):
+                if stage == "before":
+                    (root / "program" / "unrelated.json").write_text(
+                        "changed\n", encoding="utf-8"
+                    )
+                return ((root / "generated" / "program_status.md", "status"),)
+
+            def publish(writes):
+                nonlocal publish_calls
+                publish_calls += 1
+                real_atomic_write_group(writes)
+                if stage == "after":
+                    (root / "program" / "unrelated.json").write_text(
+                        "changed\n", encoding="utf-8"
+                    )
+                elif stage == "event":
+                    event_path.write_text("tampered\n", encoding="utf-8")
+                elif stage == "event-delete":
+                    event_path.unlink()
+                elif stage == "event-replace":
+                    replacement = root / "replacement-event.json"
+                    replacement.write_text("tampered\n", encoding="utf-8")
+                    event_path.unlink()
+                    event_path.symlink_to(replacement)
+                elif stage == "output":
+                    (root / "generated" / "program_status.md").write_text(
+                        "tampered", encoding="utf-8"
+                    )
+
+            def verify_outputs(writes):
+                nonlocal output_verify_calls
+                output_verify_calls += 1
+                real_require_exact_rendered_outputs(writes)
+                if stage == "source-last-output" and output_verify_calls == 2:
+                    (root / "program" / "unrelated.json").write_text(
+                        "changed\n", encoding="utf-8"
+                    )
+
+            stack.enter_context(
+                mock.patch.object(
+                    CTL,
+                    "require_exact_rendered_outputs",
+                    side_effect=verify_outputs,
+                )
+            )
+            stack.enter_context(
+                mock.patch.object(
+                    CTL,
+                    "authority_bound_generated_view_contents",
+                    side_effect=generated_contents,
+                )
+            )
+            stack.enter_context(
+                mock.patch.object(CTL, "atomic_write_group", side_effect=publish)
+            )
+            if stage == "exact":
+                with redirect_stdout(StringIO()) as output:
+                    self.assertEqual(CTL.cmd_handoff(args), 0)
+                self.assertEqual(output.getvalue(), "program/events/event-one.json\n")
+                self.assertEqual(
+                    event_path.read_text(encoding="utf-8"), CTL.stable_json(event)
+                )
+            elif stage == "before":
+                with self.assertRaisesRegex(
+                    CTL.ProgramError, "render authority changed"
+                ):
+                    CTL.cmd_handoff(args)
+                self.assertFalse(event_path.exists())
+                self.assertFalse((root / "coord" / "session.json").exists())
+            else:
+                with self.assertRaisesRegex(
+                    CTL.RecoveryRequiredError,
+                    r"publication completed at event program/events/event-one.json "
+                    r"and closed session session-one.*do not retry.*strict/render recovery",
+                ):
+                    CTL.cmd_handoff(args)
+                if stage == "event-delete":
+                    self.assertFalse(event_path.exists())
+                else:
+                    self.assertTrue(event_path.exists())
+                closed_session = json.loads(
+                    (root / "coord" / "session.json").read_text(encoding="utf-8")
+                )
+                self.assertEqual(closed_session["status"], "paused")
+                self.assertEqual(
+                    closed_session["handoff_event"],
+                    "program/events/event-one.json",
+                )
+            self.assertEqual(publish_calls, publish_count)
+
     def test_rendered_handoff_rechecks_authority_around_publication(self):
         session = {
             "id": "session-one",
@@ -439,148 +653,11 @@ class ProgramValidationTests(unittest.TestCase):
             ("output", 1),
             ("source-last-output", 1),
         )
-        real_atomic_write_group = CTL.atomic_write_group
-        real_require_exact_rendered_outputs = CTL.require_exact_rendered_outputs
         for stage, publish_count in cases:
-            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as temporary, mock.patch.object(
-                CTL, "ROOT", Path(temporary)
-            ) as root, mock.patch.object(
-                CTL, "RENDER_AUTHORITY_PATHS", ("program",)
-            ), mock.patch.object(
-                CTL, "EVENTS_DIR", root / "program" / "events"
-            ), mock.patch.object(
-                CTL, "GENERATED_STATUS", root / "generated" / "program_status.md"
-            ), mock.patch.object(
-                CTL, "GENERATED_GRAPH", root / "generated" / "program_graph.json"
-            ), mock.patch.object(
-                CTL, "GENERATED_LM_STATUS", root / "generated" / "living_mind_status.md"
-            ), mock.patch.object(
-                CTL, "GENERATED_LM_INVENTORY", root / "generated" / "living_mind_inventory.json"
-            ), mock.patch.object(
-                CTL, "coord_home", return_value=root / "coord"
-            ), mock.patch.object(
-                CTL, "bus_lock", return_value=ExitStack()
-            ), mock.patch.object(
-                CTL, "find_session", return_value=(root / "coord" / "session.json", session)
-            ), mock.patch.object(
-                CTL,
-                "authorize_session",
-                return_value=(root / "coord" / "session.json", session),
-            ), mock.patch.object(
-                CTL, "read_json", return_value={"roles": ["author"]}
-            ), mock.patch.object(
-                CTL, "active_work_claims", return_value=[]
-            ), mock.patch.object(
-                CTL,
-                "build_durable_event",
-                return_value=(root / "program" / "events" / "event-one.json", event),
-            ), mock.patch.object(
-                CTL, "validate_program", return_value=([], [], {"prospective": True})
-            ):
-                root.joinpath("program", "events").mkdir(parents=True)
-                root.joinpath("coord").mkdir()
-                subprocess.run(["git", "init", "-q", str(root)], check=True)
-                subprocess.run(
-                    [
-                        "git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
-                        "commit", "--allow-empty", "-qm", "initial",
-                    ],
-                    cwd=root,
-                    check=True,
+            with self.subTest(stage=stage):
+                self._assert_rendered_handoff_authority_case(
+                    stage, publish_count, session, event, args
                 )
-                event_path = root / "program" / "events" / "event-one.json"
-                publish_calls = 0
-                output_verify_calls = 0
-
-                def generated_contents(*_args, **_kwargs):
-                    if stage == "before":
-                        (root / "program" / "unrelated.json").write_text(
-                            "changed\n", encoding="utf-8"
-                        )
-                    return ((root / "generated" / "program_status.md", "status"),)
-
-                def publish(writes):
-                    nonlocal publish_calls
-                    publish_calls += 1
-                    real_atomic_write_group(writes)
-                    if stage == "after":
-                        (root / "program" / "unrelated.json").write_text(
-                            "changed\n", encoding="utf-8"
-                        )
-                    elif stage == "event":
-                        event_path.write_text("tampered\n", encoding="utf-8")
-                    elif stage == "event-delete":
-                        event_path.unlink()
-                    elif stage == "event-replace":
-                        replacement = root / "replacement-event.json"
-                        replacement.write_text("tampered\n", encoding="utf-8")
-                        event_path.unlink()
-                        event_path.symlink_to(replacement)
-                    elif stage == "output":
-                        (root / "generated" / "program_status.md").write_text(
-                            "tampered", encoding="utf-8"
-                        )
-
-                def verify_outputs(writes):
-                    nonlocal output_verify_calls
-                    output_verify_calls += 1
-                    real_require_exact_rendered_outputs(writes)
-                    if stage == "source-last-output" and output_verify_calls == 2:
-                        (root / "program" / "unrelated.json").write_text(
-                            "changed\n", encoding="utf-8"
-                        )
-
-                self.addCleanup(
-                    setattr,
-                    CTL,
-                    "require_exact_rendered_outputs",
-                    real_require_exact_rendered_outputs,
-                )
-                CTL.require_exact_rendered_outputs = mock.Mock(side_effect=verify_outputs)
-                with mock.patch.object(
-                    CTL,
-                    "authority_bound_generated_view_contents",
-                    side_effect=generated_contents,
-                ), mock.patch.object(
-                    CTL, "atomic_write_group", side_effect=publish
-                ):
-                    if stage == "exact":
-                        with redirect_stdout(StringIO()) as output:
-                            self.assertEqual(CTL.cmd_handoff(args), 0)
-                        self.assertEqual(
-                            output.getvalue(), "program/events/event-one.json\n"
-                        )
-                        self.assertEqual(
-                            event_path.read_text(encoding="utf-8"), CTL.stable_json(event)
-                        )
-                    elif stage == "before":
-                        with self.assertRaisesRegex(
-                            CTL.ProgramError, "render authority changed"
-                        ):
-                            CTL.cmd_handoff(args)
-                        self.assertFalse(event_path.exists())
-                        self.assertFalse((root / "coord" / "session.json").exists())
-                    else:
-                        with self.assertRaisesRegex(
-                            CTL.RecoveryRequiredError,
-                            r"publication completed at event program/events/event-one.json "
-                            r"and closed session session-one.*do not retry.*strict/render recovery",
-                        ):
-                            CTL.cmd_handoff(args)
-                        if stage == "event-delete":
-                            self.assertFalse(event_path.exists())
-                        else:
-                            self.assertTrue(event_path.exists())
-                        closed_session = json.loads(
-                            (root / "coord" / "session.json").read_text(encoding="utf-8")
-                        )
-                        self.assertEqual(closed_session["status"], "paused")
-                        self.assertEqual(
-                            closed_session["handoff_event"],
-                            "program/events/event-one.json",
-                        )
-                self.assertEqual(publish_calls, publish_count)
-                CTL.require_exact_rendered_outputs = real_require_exact_rendered_outputs
 
     def test_living_mind_formal_declaration_map_is_current(self):
         checker = (
