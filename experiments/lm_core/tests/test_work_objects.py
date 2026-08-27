@@ -254,6 +254,83 @@ def make_message(
     return reseal(record)
 
 
+def init_report_causality_repo(root: Path) -> tuple[str, str]:
+    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+    subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+    subprocess.run(
+        ["git", "config", "user.email", "test@example.invalid"],
+        cwd=root,
+        check=True,
+    )
+    (root / "marker.txt").write_text("base\n", encoding="utf-8")
+    subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+    subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+    head = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
+    tree = subprocess.check_output(
+        ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+    ).strip()
+    return head, tree
+
+
+def make_report_causality_record(
+    object_type: str,
+    parent: str,
+    parent_tree: str,
+    report_path: str,
+    report_bytes: bytes,
+) -> dict:
+    record = {
+        "schema_version": 2,
+        "work_id": "lmw2-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "object_type": object_type,
+        "prepublication_commit": parent,
+        "prepublication_tree": parent_tree,
+        "report": {
+            "path": report_path,
+            "sha256": WO.sha256_bytes(report_bytes),
+            "bytes": len(report_bytes),
+        },
+    }
+    if object_type == "review":
+        record.update({"work_spec_sha256": None, "target_sha256": None})
+    elif object_type == "decision":
+        record.update({
+            "work_spec_sha256": None,
+            "causal_inputs": [],
+            "review_sha256s": [],
+            "integration_commit": None,
+            "integration_tree": None,
+        })
+    else:  # pragma: no cover - test-helper guard
+        raise ValueError(object_type)
+    return reseal(record)
+
+
+def commit_report_causality_record(
+    root: Path,
+    record: dict,
+    *,
+    report_bytes: bytes | None,
+) -> str:
+    relative = WO.object_relative_path(record)
+    object_path = root / relative
+    object_path.parent.mkdir(parents=True)
+    object_path.write_bytes(WO.stable_json_bytes(record))
+    paths = [relative.as_posix()]
+    if report_bytes is not None:
+        report_path = root / record["report"]["path"]
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_bytes(report_bytes)
+        paths.append(record["report"]["path"])
+    subprocess.run(["git", "add", *paths], cwd=root, check=True)
+    subprocess.run(["git", "commit", "-qm", "introduce report object"], cwd=root, check=True)
+    return subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
+
+
 class WorkObjectV2Tests(unittest.TestCase):
     def test_i6_cutover_command_constructs_one_transaction_and_fails_closed(self) -> None:
         head, tree = "a" * 40, "b" * 40
@@ -841,6 +918,130 @@ class WorkObjectV2Tests(unittest.TestCase):
                 WO.validate_introductions_batch(root, [spec]),
                 {relative: [introduction]},
             )
+
+    def test_review_and_decision_reports_may_be_exactly_co_introduced(self) -> None:
+        report_bytes = b"exact co-introduced report\n"
+        for object_type in ("review", "decision"):
+            with self.subTest(object_type=object_type), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                parent, parent_tree = init_report_causality_repo(root)
+                record = make_report_causality_record(
+                    object_type,
+                    parent,
+                    parent_tree,
+                    f"reports/{object_type}.md",
+                    report_bytes,
+                )
+                introduction = commit_report_causality_record(
+                    root, record, report_bytes=report_bytes
+                )
+
+                self.assertEqual(WO.validate_introductions(root, record), [introduction])
+                WO.validate_git_causality(root, [record])
+
+    def test_report_absent_at_parent_and_object_introduction_stays_invalid(self) -> None:
+        report_bytes = b"late report cannot repair causality\n"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            parent, parent_tree = init_report_causality_repo(root)
+            record = make_report_causality_record(
+                "decision",
+                parent,
+                parent_tree,
+                "reports/late-decision.md",
+                report_bytes,
+            )
+            commit_report_causality_record(root, record, report_bytes=None)
+
+            with self.assertRaisesRegex(WO.ForensicRequired, "is absent"):
+                WO.validate_git_causality(root, [record])
+
+            report_path = root / record["report"]["path"]
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_bytes(report_bytes)
+            subprocess.run(
+                ["git", "add", record["report"]["path"]], cwd=root, check=True
+            )
+            subprocess.run(
+                ["git", "commit", "-qm", "unrelated later report"], cwd=root, check=True
+            )
+            with self.assertRaisesRegex(WO.ForensicRequired, "is absent"):
+                WO.validate_git_causality(root, [record])
+
+    def test_report_identity_rejects_wrong_introduction_and_current_bytes(self) -> None:
+        exact = b"exact report bytes\n"
+        wrong = b"wrong report bytes\n"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            parent, parent_tree = init_report_causality_repo(root)
+            record = make_report_causality_record(
+                "decision",
+                parent,
+                parent_tree,
+                "reports/wrong-at-introduction.md",
+                exact,
+            )
+            commit_report_causality_record(root, record, report_bytes=wrong)
+            with self.assertRaisesRegex(WO.ForensicRequired, "bytes differ"):
+                WO.validate_git_causality(root, [record])
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            parent, parent_tree = init_report_causality_repo(root)
+            record = make_report_causality_record(
+                "decision",
+                parent,
+                parent_tree,
+                "reports/wrong-at-head.md",
+                exact,
+            )
+            commit_report_causality_record(root, record, report_bytes=exact)
+            report_path = root / record["report"]["path"]
+            report_path.write_bytes(wrong)
+            subprocess.run(
+                ["git", "add", record["report"]["path"]], cwd=root, check=True
+            )
+            subprocess.run(
+                ["git", "commit", "-qm", "drift report bytes"], cwd=root, check=True
+            )
+            with self.assertRaisesRegex(
+                WO.ForensicRequired, "Decision report at current closure bytes differ"
+            ):
+                WO.validate_git_causality(root, [record])
+
+    def test_report_compatibility_does_not_waive_object_role_or_digest_checks(self) -> None:
+        report_bytes = b"exact report bytes\n"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            parent, parent_tree = init_report_causality_repo(root)
+            (root / "marker.txt").write_text("intervening\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "commit", "-qm", "intervening commit"], cwd=root, check=True
+            )
+            record = make_report_causality_record(
+                "decision",
+                parent,
+                parent_tree,
+                "reports/bad-object-introduction.md",
+                report_bytes,
+            )
+            commit_report_causality_record(root, record, report_bytes=report_bytes)
+            with self.assertRaisesRegex(
+                WO.ForensicRequired, "is not a sole-parent child"
+            ):
+                WO.validate_introductions(root, record)
+
+        wrong_role = fixture("decision")
+        wrong_role["decision_maker"]["role"] = "producer"
+        wrong_role = reseal(wrong_role)
+        with self.assertRaises(WO.WorkObjectError):
+            WO.validate_record(ROOT, wrong_role)
+
+        wrong_digest = fixture("decision")
+        wrong_digest["object_sha256"] = "0" * 64
+        with self.assertRaisesRegex(WO.WorkObjectError, "object_sha256 mismatch"):
+            WO.validate_record(ROOT, wrong_digest)
 
     def test_mutation_census_v1_enforces_singular_publication_and_protected_roots(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
