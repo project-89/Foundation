@@ -1,0 +1,86 @@
+{
+  "claim": {
+    "claim_id": "nursery-cue-association-p2-p4-localization-v1-source-qualification-and-protected-activation",
+    "max_rung": 0,
+    "statement": "Credit-false deterministic P2/P4 carrier and completion-gate localization plus exact-byte engineering source qualification and protected activation only. Depend directly on COMPLETE V1.1 terminal Decision 1133fb928bda1a19d7c0e15c59a53376ad6f0fd83eccf2867391fc22cacc63d4 for Work lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d / WorkSpec f3d9c0f43bec62ddf83207656c680374e92b0a80cf3a8e31fb8062e0f82dea04. From exact clean base 0ba939c3c5e64bbaf9d2c0e17abfa8f6b34aa89b / tree 877169f647df96551713af455632366ab3571c75, transplant exactly eight added postimages from composed donor cac40eca46a6893e447d1d7e40a3800e757f6161 / tree e5a27114bbb275f7806e2455b83b58efd0b2672d. Seven paths are the bounded implementation, source contract, design, README, package marker, runner, and focused test: README.md SHA-256 faf9ed6931382194bb3cf68861e0bf50f01539bfcf3198d891adb90d95783918; __init__.py 34bfd08f64f24401d6c907c09c9f7e6d3dfa386d04b76c32ad9ab19d30a2a1fc; model.py f56b2dc13d6af2739904572f803b05a9ab4cc1d33a48defdbc8034d486052aba; runner.py 0e40e5ce1fa8a1f37a65960d23c086748aa83fc1954b2798cd93abf54a0e3929; source_contract_check.py 722c12df6db2d84bba6efd8d96254fc2061b4a7fa0051ecb66242b7e2a7b3294; design 5503d1e1fe9d115d65ecaafee30e621f99bf1f7c144d89285a45c17262c4281f; focused test 840d9621f1378f905e75dbad84e2b62911278fe4948708970a61548b83486e9c. The eighth postimage is immutable evidence-only diagnostic_summary.json SHA-256 83695d5190e0f4dc26cea7ea638dafb9f8ea6d604b79b2694e01abd981080c4a with first-true terminal CARRIER_ONLY_BIAS_OR_TRANSPORT, probe_valid true, 210 zero-perturbation cells, 420 pulse/release endpoint receipts, zero RNG calls, and no scientific seed instantiation. In this exact bounded assay, all learned and bounded-control fields pass P2; at P4 the A0-neutral and BLS-neutral distractor-retention controls fail, BLS correct and mismatched conditions pass, cue geometry and the local NLMS update pass, and completion labels fail. Recognize only that finite localization: the failure is already present in cue-independent neutral carrier retention and P4 completion-label quality, so neither running-mean dilution nor insufficient cue span is established and a gain-only repair is not justified. Run only the named focused unittest module through the common exact qualification transaction. The Candidate may contain only the eight exact postimages and its generated WorkSpec-bound operational receipt. One independent SOFTWARE Review and one COMPLETE Decision may jointly recognize only this deterministic localization and grant exact-byte qualification plus protected activation of the seven source/design/test postimages; the diagnostic summary and receipt remain evidence-only and carry no source or execution authority. Grant no scientific or positive learned-recall result, generalized-learning credit, P3/P5 or frontier claim, capacity, growth, biology, biological memory, Nursery, Living Mind or LM, architecture, safety, promotion, or capability credit. Grant no authority for scientific execution, random-number or seed instantiation, fresh or spent seed access, preregistration, rerun, retry, recovery, result publication, RunReceipt publication, lease, journal, incident, publication fence, preserved-run or corpus access, or reinterpretation."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "--repo-root",
+      ".",
+      "--base",
+      "0ba939c3c5e64bbaf9d2c0e17abfa8f6b34aa89b",
+      "--donor",
+      "cac40eca46a6893e447d1d7e40a3800e757f6161",
+      "--path",
+      "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/README.md",
+      "--path",
+      "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/__init__.py",
+      "--path",
+      "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/diagnostic_summary.json",
+      "--path",
+      "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/model.py",
+      "--path",
+      "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/runner.py",
+      "--path",
+      "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/source_contract_check.py",
+      "--path",
+      "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1_DESIGN_2026-08-27.md",
+      "--path",
+      "experiments/lm_core/tests/test_cue_association_p2_p4_localization.py",
+      "--test",
+      "experiments.lm_core.tests.test_cue_association_p2_p4_localization",
+      "--cache-root",
+      "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1",
+      "--cache-root",
+      "experiments/lm_core/tests"
+    ],
+    "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "1133fb928bda1a19d7c0e15c59a53376ad6f0fd83eccf2867391fc22cacc63d4",
+      "work_id": "lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+      "work_spec_sha256": "f3d9c0f43bec62ddf83207656c680374e92b0a80cf3a8e31fb8062e0f82dea04"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "hypothesis_id": "LMHYP-0035",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1_BOUNDED_DIAGNOSTIC",
+  "question": "On the exact V1.1 cue-association carrier, does the sealed seedless zero-perturbation P2/P4 comparison of zero association, completion-gated running mean, literal prefix-scaled running mean, completion-gated normalized residual learning, and bounded least squares localize failure among carrier bias, cue geometry or span, completion-label quality, and local update mechanics without consuming scientific seeds?",
+  "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:P2_P4_CAUSAL_LOCALIZATION:V1",
+  "read_paths": [
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/hypotheses/LMHYP-0035.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-cue-association-p2-p4-localization-v1",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/README.md",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/__init__.py",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/diagnostic_summary.json",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/model.py",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/runner.py",
+    "experiments/lm_core/nursery_cue_association_p2_p4_localization_v1/source_contract_check.py",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1_DESIGN_2026-08-27.md",
+    "experiments/lm_core/tests/test_cue_association_p2_p4_localization.py"
+  ]
+}
