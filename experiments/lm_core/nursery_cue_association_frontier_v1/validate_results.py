@@ -344,7 +344,7 @@ def _training(training: Any) -> None:
 def validate_result(result: Any, *, governed: bool) -> dict[str, Any]:
     top = _exact(result, TOP_KEYS, "result")
     model.require(model.all_finite(top), "result contains nonfinite/unsupported data")
-    model.require(top["schema"] == "nursery-cue-association-frontier-v1-result-v1", "result schema drift")
+    model.require(top["schema"] == runner.RESULT_SCHEMA, "result schema drift")
     model.require(top["experiment_id"] == model.EXPERIMENT_ID, "experiment identity drift")
     model.require(top["protocol_id"] == model.PROTOCOL_ID, "protocol identity drift")
     model.require(top["command_id"] == model.COMMAND_ID, "command identity drift")
@@ -592,7 +592,7 @@ def validate_corpus(out: Path, *, governed: bool) -> dict[str, Any]:
     )
     model.require(
         manifest["schema"]
-        == "nursery-cue-association-frontier-v1-output-manifest-v1"
+        == runner.OUTPUT_MANIFEST_SCHEMA
         and manifest["credit"] is False
         and manifest["exclusions"] == ["output-manifest.json", "COMPLETE.json"]
         and manifest["file_count"] == 2
@@ -626,7 +626,7 @@ def validate_corpus(out: Path, *, governed: bool) -> dict[str, Any]:
         "completion marker",
     )
     model.require(
-        complete["schema"] == "nursery-cue-association-frontier-v1-complete-v1"
+        complete["schema"] == runner.COMPLETE_SCHEMA
         and complete["credit"] is False,
         "completion marker contract drift",
     )
@@ -644,7 +644,7 @@ def main() -> int:
     args = parser.parse_args()
     result = validate_corpus(args.result_dir, governed=args.mode == "governed")
     print(
-        "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_RESULT_PASS: "
+        f"{runner.VALIDATION_PASS_TOKEN}: "
         f"{result['summary']['terminal_token']} {_sha256(args.result_dir / 'result.json')}"
     )
     return 0
