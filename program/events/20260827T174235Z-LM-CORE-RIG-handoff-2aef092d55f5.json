@@ -1,0 +1,33 @@
+{
+  "actor": "researchctl-bootstrap-g2-credit-false-adjudicator",
+  "at": "2026-08-27T17:42:35Z",
+  "branch": "main",
+  "commit": "1761fcb24b5d1550e466732e7516c076545d0b3e",
+  "content_sha256": "2aef092d55f5a96f501a21a606a13262bec9bd2d671b7191b608eca1ee7c2a55",
+  "id": "20260827T174235Z-LM-CORE-RIG-handoff-2aef092d55f5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? program/living_mind/work_objects/lmw2-c3495e6849d01624a3915e3097c03092/decision/6d5e234a65629ff87fa6da1fb037cb504d5e700c2eefc78cd1dac07d637f76a1.json"
+    ],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "From cwd /private/tmp/foundation-npd-main.Gq79sU/worktree, start exactly one process with argv ./researchctl publish-result --work lmw2-ac1383d300a12efc587be5473469137f --run 20260827T145215Z-3469137f-run-nursery-cue-associat-0cc64e69 --actor codex-nursery-v1-2-result-publisher --timeout 240 --json; starting it consumes the grant regardless of outcome.",
+      "If publication submits a RunReceipt, obtain one independent RESULT Review and one terminal scientific Decision before any result credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_integrator",
+    "session": "20260827T173845Z-researchctl-bootstrap-g2-credit-false-adjudicator-one-entry",
+    "status": "complete",
+    "summary": "Guarded-fast-forwarded clean main 39a14f60 to closed reviewed G2 tip 5f420a69, published exactly one COMPLETE credit-false Decision 6d5e234a65629ff87fa6da1fb037cb504d5e700c2eefc78cd1dac07d637f76a1, jointly qualified and protected-activated frozen researchctl 108401c3 and corrected test b2005f24, and granted exactly one future process entry for the exact V1.2 publish-result envelope conditional on the still-absent publication boundary. Denied recovery, retry, rerun, second or alternate entry, seed conversion, corpus or evidence edits, result interpretation, science, and credit. Ran no test, checker, publisher, recovery route, or science.",
+    "validation": [
+      "decision=6d5e234a65629ff87fa6da1fb037cb504d5e700c2eefc78cd1dac07d637f76a1",
+      "disposition=complete",
+      "integration=9fc5bbebe988b61b054296523c7416ef7978c4ca/0dcd664b679cfb639c0b9cca695fc06a27a193f9",
+      "publication=1761fcb24b5d1550e466732e7516c076545d0b3e/2c5b030363cad51371d661545d2efcab12d1f170",
+      "future_process_entries=1"
+    ]
+  },
+  "schema_version": 1
+}
