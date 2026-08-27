@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "2f74eb67bf4fd7bd9b42f83036c70f4df80a626738bec4b412bcb3f8990b17c4",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P0",
+  "proposal_id": "RSCH-2f74eb67bf4fd7bd9b42",
+  "risks": [
+    "A zero resultant phasor has no well-defined meta-phase. The construction must carry a nondegeneracy premise or remain in an unnormalized phasor representation.",
+    "Common-rotation invariance/equivariance must be exact in the real/complex carrier; rounded runtime units require a separate perturbation bridge.",
+    "Do not claim an exact scalar Kuramoto or Lohe meta-oscillator for a dispersed cluster; exact closure generally requires perfect lock or a richer effective coupling object, and the dispersed case needs an error residual.",
+    "Do not derive semantic addressing, NLL repair, arbitrary-text recall, continual-memory safety, or transformer speed from quotient algebra alone.",
+    "Do not equate binary age levels in the current Fold cache with measured NPD; one is an LSM storage schedule and the other is coherence-gated geometric depth.",
+    "Do not identify value current, resultant coherence power, Fiedler gap, residual power, and Shannon information as the same object; connect them only through named bridge predicates or proved inequalities.",
+    "Do not replace the honest general NPD depth bound with log N. Logarithmic depth requires a new explicit balanced-contraction premise and a separately checked runtime invariant.",
+    "The historical attention-sink Fold addressing route was retracted; any runtime bridge must use fresh causal custody and the newer physical/coherence authorizer rather than revive that mechanism."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "causal_geometry",
+  "submitted_at": "2026-08-27T22:25:16.352395Z",
+  "submitted_by": {
+    "actor": "codex-geometric-compression",
+    "commit": "5edefaedddbadf175d870236f0189cd0c44f9c13",
+    "provider": "openai",
+    "tree": "724afb5ccf853daaa4ef0da9377bbe0831849ac8"
+  },
+  "success_criteria": [
+    "Add a separate balanced-contraction theorem: if every accepted level reduces live nodes by a fixed factor greater than one, depth is logarithmic and bounded-branch top-down traversal costs O(branching times depth); keep this distinct from the existing general NPD bound of at most N.",
+    "Define a finite cluster quotient with positive child mass, total parent mass, nonzero resultant phasor, a gauge-equivariant meta-phase or phasor carrier, and exact child provenance.",
+    "Define the induced directed inter-cluster coupling/current as the sum over microscopic boundary bonds and prove conservation under quotienting; do not silently replace a complex/effective boundary interaction by an ordinary scalar sine bond unless the needed lock hypothesis is present.",
+    "Instantiate the geometric component-count map required by NestedDepth.lean and prove that a genuine coherence split raises structural NPD while a fully coherent connected block is the NPD-zero anchor.",
+    "Prove an epsilon-lock approximation bound separating intra-cluster phase diameter, boundary coupling norm, nonreciprocal residual power, and grounded/Fiedler gap; expose every constant rather than importing an empirical threshold.",
+    "Prove exact coarse dynamics for perfectly phase-locked fibers: mass-weighted internal modes cancel and the parent motion/current equals the quotient motion/current under explicitly stated reciprocity or directed residual assumptions.",
+    "Prove quotient composition or conservative-refinement compatibility so folding children into parents and parents into grandparents agrees with the corresponding one-shot coarse representation on the exact-lock slice.",
+    "Register compiled theorem nodes with no sorry and pass the focused Lean build, theorem registry, axiom allowlist, rung-clean checks, and strict Foundation validation available at the candidate commit.",
+    "State a query-response stability bridge sufficient for hierarchical Fold: when a coarse winner margin exceeds the accumulated quotient error, top-one branch selection is unchanged; exact semantic recovery remains an empirical obligation."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean",
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+    "Foundation/Rung0_Substrate/MassWeightedModeMap.lean",
+    "Foundation/Rung0_Substrate/NestedDepth.lean",
+    "Foundation/Rung0_Substrate/NetworkComposition.lean",
+    "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
+    "Foundation/Rung0_Substrate/ValueCurrentResidualPowerBridge.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/NestedFoldComplexity.lean",
+    "Foundation/Rung0_Substrate/NestedGeometricCoarsening.lean"
+  ],
+  "summary": "Close the explicit geometric-coarsening seam in NestedDepth.lean for hierarchical Fold. Construct an amplitude/mass-weighted circular-mean super-node for each coherence-connected cluster, induce the inter-cluster directed coupling/current from microscopic boundary bonds, and prove exact reduction on a perfectly locked fiber plus a declared-error approximate reduction for epsilon-locked fibers. Connect this quotient to the existing structural NPD recursion, massWeightedFingerprint conservative-refinement theorem, Fold current/coherence integrity, and a balanced-contraction complexity theorem. The intended runtime use is a reversible hierarchy of token -> fact -> episode -> topic meta-oscillators traversed by the frozen physical/coherence authorizer, but no semantic-retrieval or speed claim is to be promoted from the pure mathematics alone.",
+  "title": "NPD-Fold geometric super-nodes, induced coupling, and recursive retrieval complexity",
+  "work_kind": "formal"
+}
