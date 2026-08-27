@@ -37,6 +37,9 @@ import Foundation.Rung0_Substrate.BindingRelaxation
 import Foundation.Rung0_Substrate.ProjectedAscent
 import Foundation.Rung0_Substrate.BesselTuran
 import Foundation.Rung0_Substrate.NestedDepth
+import Foundation.Rung0_Substrate.WeightedDirectedQuotient
+import Foundation.Rung0_Substrate.ApproximateLockedQuotient
+import Foundation.Rung0_Substrate.NPDGeometricCoarsening
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
 import Foundation.Rung0_Substrate.NonreciprocalFlow
