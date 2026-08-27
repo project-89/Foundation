@@ -102,7 +102,10 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         return temporary
 
     def synthetic_verify_run(
-        self, *, with_source: bool = False
+        self,
+        *,
+        with_source: bool = False,
+        foundation_additions: tuple[str, ...] = (),
     ) -> tuple[object, dict[str, object]]:
         gate = load_gate_module()
         temporary = self.new_temporary()
@@ -110,6 +113,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         output = temporary / "telemetry"
         output.mkdir(mode=0o700)
         foundation_test_id = "test_foundationctl.SyntheticTests.test_one"
+        foundation_test_ids = [foundation_test_id, *foundation_additions]
         living_mind_test_id = "test_synthetic.SyntheticTests.test_one"
         baseline_path = (
             repo
@@ -249,21 +253,33 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
                     )
                 )
             suite: str | None = None
-            test_id: str | None = None
+            test_ids: list[str] = []
             if label == "foundation-tests":
                 suite = "foundation"
-                test_id = foundation_test_id
+                test_ids = foundation_test_ids
             elif label == "living-mind-tests":
                 suite = "living-mind"
-                test_id = living_mind_test_id
-            if suite is not None and test_id is not None:
-                events.append(
-                    hashed_event(
-                        "subprocess_spawn", run_id, label, test_id, root_pid,
-                        is_python=False, is_foundationctl=False, is_git=True,
-                        observation_blind_spots=["opaque_cwd_not_inspected"],
+                test_ids = [living_mind_test_id]
+            if suite is not None:
+                for test_id in test_ids:
+                    events.extend(
+                        [
+                            hashed_event(
+                                "subprocess_spawn", run_id, label, test_id,
+                                root_pid, is_python=False,
+                                is_foundationctl=False, is_git=True,
+                                observation_blind_spots=[
+                                    "opaque_cwd_not_inspected"
+                                ],
+                            ),
+                            hashed_event(
+                                "test_finished", run_id, label, test_id,
+                                root_pid, safe_test_id=test_id,
+                                status="success", wall_seconds=0.01,
+                                cpu={"total_seconds": 0.01},
+                            ),
+                        ]
                     )
-                )
                 if suite == "living-mind":
                     events.append(
                         hashed_event(
@@ -273,29 +289,22 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
                             observation_blind_spots=["opaque_cwd_not_inspected"],
                         )
                     )
-                events.extend(
-                    [
-                        hashed_event(
-                            "test_finished", run_id, label, test_id, root_pid,
-                            safe_test_id=test_id, status="success",
-                            wall_seconds=0.01,
-                            cpu={"total_seconds": 0.01},
-                        ),
-                        hashed_event(
-                            "test_run_summary", run_id, label,
-                            "__unattributed__", root_pid, suite=suite,
-                            result_present=True, successful=True, tests_run=1,
-                            failures=0, errors=0, skipped=0,
-                            expected_failures=0, unexpected_successes=0,
-                            timing_row_count=1, running_row_count=0,
-                            unknown_row_count=0, unsafe_test_id_count=0,
-                            unpaired_outcome_count=0,
-                            strict_wrapper_installed=suite == "foundation",
-                            started_monotonic_ns=1,
-                            finished_monotonic_ns=10_000_001,
-                            cpu={"total_seconds": 0.01},
-                        ),
-                    ]
+                events.append(
+                    hashed_event(
+                        "test_run_summary", run_id, label,
+                        "__unattributed__", root_pid, suite=suite,
+                        result_present=True, successful=True,
+                        tests_run=len(test_ids), failures=0, errors=0,
+                        skipped=0, expected_failures=0,
+                        unexpected_successes=0,
+                        timing_row_count=len(test_ids), running_row_count=0,
+                        unknown_row_count=0, unsafe_test_id_count=0,
+                        unpaired_outcome_count=0,
+                        strict_wrapper_installed=suite == "foundation",
+                        started_monotonic_ns=1,
+                        finished_monotonic_ns=10_000_001,
+                        cpu={"total_seconds": 0.01 * len(test_ids)},
+                    )
                 )
                 test_events[suite] = events
 
@@ -1288,6 +1297,117 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         forged["tests"][0]["test_id"] = "experiments.lm_core.tests.test_other.X.test_y"
         with self.assertRaises(gate.TelemetryError):
             gate.validate_observer_self_test_lower_bounds(receipt, forged)
+
+    def test_foundation_manifest_reconciliation_allows_only_surfaced_additions(
+        self,
+    ) -> None:
+        gate = load_gate_module()
+        measurement = gate._load_test_measurement_module(PACKAGE)
+        baseline = [
+            "tests.test_alpha.AlphaTests.test_one",
+            "tests.test_beta.BetaTests.test_two",
+            "tests.test_gamma.GammaTests.test_three",
+        ]
+        additions = [
+            "tests.test_new.NewTests.test_first",
+            "tests.test_new.NewTests.test_second",
+        ]
+        current = [
+            baseline[0], additions[0], baseline[1], baseline[2], additions[1]
+        ]
+        reconciled = measurement.reconcile_foundation_manifest(current, baseline)
+        self.assertTrue(reconciled["compatible"])
+        self.assertEqual(
+            reconciled["relation"], "immutable_baseline_ordered_subsequence"
+        )
+        self.assertTrue(reconciled["baseline_ids_unique"])
+        self.assertTrue(reconciled["current_ids_unique"])
+        self.assertTrue(reconciled["baseline_order_preserved"])
+        self.assertEqual(reconciled["baseline_count"], len(baseline))
+        self.assertEqual(reconciled["current_count"], len(current))
+        self.assertEqual(reconciled["addition_count"], len(additions))
+        self.assertEqual(
+            reconciled["current_count"],
+            reconciled["baseline_count"] + reconciled["addition_count"],
+        )
+        self.assertEqual(reconciled["addition_ids_in_order"], additions)
+        self.assertEqual(
+            reconciled["addition_ids_sha256"],
+            hashlib.sha256("\n".join(additions).encode()).hexdigest(),
+        )
+
+        hostile = {
+            "missing_baseline_id": (
+                [baseline[0], baseline[2]], baseline, "baseline_order_preserved"
+            ),
+            "reordered_baseline": (
+                [baseline[1], baseline[0], baseline[2]],
+                baseline,
+                "baseline_order_preserved",
+            ),
+            "duplicate_baseline": (
+                baseline,
+                [baseline[0], baseline[1], baseline[1], baseline[2]],
+                "baseline_ids_unique",
+            ),
+            "duplicate_current": (
+                [baseline[0], additions[0], additions[0], *baseline[1:]],
+                baseline,
+                "current_ids_unique",
+            ),
+        }
+        for case, (
+            hostile_current, hostile_baseline, failed_invariant
+        ) in hostile.items():
+            with self.subTest(case=case):
+                reconciled = measurement.reconcile_foundation_manifest(
+                    hostile_current, hostile_baseline
+                )
+                self.assertFalse(reconciled["compatible"])
+                self.assertFalse(reconciled[failed_invariant])
+
+    def test_verify_run_reconstructs_foundation_manifest_addition_metadata(
+        self,
+    ) -> None:
+        additions = (
+            "test_foundationctl.SyntheticTests.test_added_one",
+            "test_foundationctl.SyntheticTests.test_added_two",
+        )
+        gate, fixture = self.synthetic_verify_run(
+            foundation_additions=additions
+        )
+        report_path = fixture["reports"]["foundation"]
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        compatibility = report["manifest"]["compatibility"]
+        self.assertTrue(report["manifest"]["match"])
+        self.assertEqual(compatibility["addition_count"], len(additions))
+        self.assertEqual(compatibility["addition_ids_in_order"], list(additions))
+        self.assertEqual(
+            compatibility["addition_ids_sha256"],
+            hashlib.sha256("\n".join(additions).encode()).hexdigest(),
+        )
+        self.assertEqual(gate.verify_run(fixture["argv"]), 0)
+
+        for case in ("count", "list", "digest"):
+            with self.subTest(case=case):
+                gate, fixture = self.synthetic_verify_run(
+                    foundation_additions=additions
+                )
+                report_path = fixture["reports"]["foundation"]
+                report = json.loads(report_path.read_text(encoding="utf-8"))
+                compatibility = report["manifest"]["compatibility"]
+                if case == "count":
+                    compatibility["addition_count"] += 1
+                elif case == "list":
+                    compatibility["addition_ids_in_order"].reverse()
+                else:
+                    compatibility["addition_ids_sha256"] = "0" * 64
+                report_path.write_text(
+                    json.dumps(report, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaises(gate.TelemetryError):
+                    gate.verify_run(fixture["argv"])
 
     def test_verify_run_accepts_only_transcript_proved_lower_bounds(self) -> None:
         gate, fixture = self.synthetic_verify_run(with_source=True)

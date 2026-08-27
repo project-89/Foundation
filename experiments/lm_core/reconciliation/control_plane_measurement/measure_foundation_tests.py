@@ -331,6 +331,46 @@ def baseline_manifest(repo: Path) -> tuple[list[str], dict[str, Any]]:
     }
 
 
+def test_id_digest(ids_in_order: Iterable[str]) -> str:
+    return hashlib.sha256("\n".join(ids_in_order).encode("utf-8")).hexdigest()
+
+
+def reconcile_foundation_manifest(
+    current_ids: list[str], baseline_ids: list[str]
+) -> dict[str, Any]:
+    """Keep the historical census immutable while admitting explicit additions.
+
+    Every baseline ID must remain present in its original relative order.  New
+    IDs may appear anywhere, but are surfaced in current discovery order.  A
+    duplicate on either side, a removed baseline ID, or a reordered baseline ID
+    makes the relation non-compatible.
+    """
+
+    if any(type(value) is not str for value in [*baseline_ids, *current_ids]):
+        raise ValueError("Foundation test manifest IDs must be strings")
+    baseline_unique = len(baseline_ids) == len(set(baseline_ids))
+    current_unique = len(current_ids) == len(set(current_ids))
+    baseline_set = set(baseline_ids)
+    observed_baseline_ids = [
+        test_id for test_id in current_ids if test_id in baseline_set
+    ]
+    additions = [test_id for test_id in current_ids if test_id not in baseline_set]
+    order_preserved = observed_baseline_ids == baseline_ids
+    return {
+        "relation": "immutable_baseline_ordered_subsequence",
+        "compatible": baseline_unique and current_unique and order_preserved,
+        "baseline_count": len(baseline_ids),
+        "baseline_ids_sha256": test_id_digest(baseline_ids),
+        "baseline_ids_unique": baseline_unique,
+        "current_count": len(current_ids),
+        "current_ids_unique": current_unique,
+        "baseline_order_preserved": order_preserved,
+        "addition_count": len(additions),
+        "addition_ids_in_order": additions,
+        "addition_ids_sha256": test_id_digest(additions),
+    }
+
+
 _PRIMARY_RESULT: unittest.TextTestResult | None = None
 _TEST_TELEMETRY_INSTALLED = False
 _TEST_TELEMETRY_STARTED_NS = 0
@@ -450,9 +490,16 @@ def build_attached_test_report(
     merge_operation_counts(timings, events)
     ids_in_order = [row["test_id"] for row in timings]
     summary = summary_rows[0] if len(summary_rows) == 1 else {}
-    manifest_match: bool | None = None
+    manifest_compatibility: dict[str, Any] | None = None
     if suite_name == "foundation" and full_manifest:
-        manifest_match = ids_in_order == (expected_foundation_ids or [])
+        manifest_compatibility = reconcile_foundation_manifest(
+            ids_in_order, expected_foundation_ids or []
+        )
+    manifest_match = (
+        manifest_compatibility["compatible"]
+        if manifest_compatibility is not None
+        else None
+    )
     strict_expected = suite_name == "foundation"
     strict_installed = summary.get("strict_wrapper_installed") is True
     tests_run = summary.get("tests_run")
@@ -493,10 +540,9 @@ def build_attached_test_report(
         },
         "manifest": {
             "match": manifest_match,
+            "compatibility": manifest_compatibility,
             "ids_in_order": ids_in_order,
-            "ids_sha256": hashlib.sha256(
-                "\n".join(ids_in_order).encode("utf-8")
-            ).hexdigest(),
+            "ids_sha256": test_id_digest(ids_in_order),
             "baseline": foundation_baseline,
             "previous_two_stale_map_outcomes_are_historical_non_green_cost_evidence": True,
         },
@@ -767,10 +813,20 @@ def main(argv: list[str]) -> int:
             raise SystemExit("discovered test ID is not safe telemetry text")
     if args.suite == "foundation":
         expected_ids, baseline = baseline_manifest(repo)
-        manifest_match = discovered_ids == expected_ids if not args.selectors else None
+        manifest_compatibility = (
+            reconcile_foundation_manifest(discovered_ids, expected_ids)
+            if not args.selectors
+            else None
+        )
+        manifest_match = (
+            manifest_compatibility["compatible"]
+            if manifest_compatibility is not None
+            else None
+        )
     else:
         expected_ids = []
         baseline = None
+        manifest_compatibility = None
         manifest_match = None
     if manifest_match is False:
         report = {
@@ -781,14 +837,11 @@ def main(argv: list[str]) -> int:
             "selection": selection,
             "manifest": {
                 "match": False,
+                "compatibility": manifest_compatibility,
                 "discovered_count": len(discovered_ids),
                 "expected_count": len(expected_ids),
-                "discovered_ids_sha256": hashlib.sha256(
-                    "\n".join(discovered_ids).encode("utf-8")
-                ).hexdigest(),
-                "expected_ids_sha256": hashlib.sha256(
-                    "\n".join(expected_ids).encode("utf-8")
-                ).hexdigest(),
+                "discovered_ids_sha256": test_id_digest(discovered_ids),
+                "expected_ids_sha256": test_id_digest(expected_ids),
                 "baseline": baseline,
             },
             "result": {"successful": False, "tests_run": 0},
@@ -849,10 +902,9 @@ def main(argv: list[str]) -> int:
         },
         "manifest": {
             "match": manifest_match,
+            "compatibility": manifest_compatibility,
             "ids_in_order": discovered_ids,
-            "ids_sha256": hashlib.sha256(
-                "\n".join(discovered_ids).encode("utf-8")
-            ).hexdigest(),
+            "ids_sha256": test_id_digest(discovered_ids),
             "baseline": baseline,
             "previous_two_stale_map_outcomes_are_historical_non_green_cost_evidence": True,
         },
