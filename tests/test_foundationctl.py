@@ -7153,115 +7153,101 @@ class ProgramValidationTests(unittest.TestCase):
             errors,
         )
 
-    def test_non_authoritative_handoff_quarantine_is_exact_and_visible(self):
-        errors, warnings, context = CTL.validate_program(strict=True)
-        self.assertEqual((errors, warnings), ([], []))
-        expected = {
-            "20260822T222859Z-LM-CORE-RIG-handoff-165b36003fab",
-            "20260822T222904Z-LM-CORE-RIG-handoff-21fe4a08ab39",
-            "20260822T224225Z-LM-CORE-RIG-handoff-cfd19ee16c1e",
-        }
-        self.assertEqual(context["non_authoritative_handoff_ids"], expected)
-        accepted, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
-            context["policy"], context["events"]
-        )
-        self.assertEqual((accepted, quarantine_errors), (expected, []))
-        for event_id in expected:
-            event = context["events"][event_id]
-            self.assertEqual(event["kind"], "handoff")
-            self.assertEqual(
-                event["content_sha256"],
-                context["policy"]["non_authoritative_handoff_quarantine"][
-                    event_id
-                ]["content_sha256"],
-            )
-        for work_id in CTL.living_mind_work_index(
-            context["living_mind_work_registry"]
-        ):
-            disposition = CTL.living_mind_work_disposition(work_id, context)
-            self.assertTrue(
-                expected.isdisjoint(disposition["handoff_event_ids"]),
-                (work_id, disposition["handoff_event_ids"]),
-            )
-
-    def test_non_authoritative_handoff_quarantine_rejects_broadening(self):
-        errors, _, context = CTL.validate_program(strict=True)
-        self.assertEqual(errors, [])
-        base_policy = context["policy"]
-        events = context["events"]
-        first_id = sorted(base_policy["non_authoritative_handoff_quarantine"])[0]
-
-        wrong_hash = copy.deepcopy(base_policy)
-        wrong_hash["non_authoritative_handoff_quarantine"][first_id][
-            "content_sha256"
-        ] = "0" * 64
-        accepted, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
-            wrong_hash, events
-        )
-        self.assertNotIn(first_id, accepted)
-        self.assertTrue(
-            any("content SHA-256 mismatch" in error for error in quarantine_errors),
-            quarantine_errors,
-        )
-
-        unknown = copy.deepcopy(base_policy)
-        unknown["non_authoritative_handoff_quarantine"]["*"] = {
-            "content_sha256": "0" * 64,
-            "effect": CTL.NON_AUTHORITATIVE_HANDOFF_EFFECT,
-            "reason": "wildcards are forbidden",
-        }
-        _, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
-            unknown, events
-        )
-        self.assertTrue(
-            any("event does not exist" in error for error in quarantine_errors),
-            quarantine_errors,
-        )
-
-        valid_handoff = next(
-            event
-            for event in events.values()
-            if event.get("kind") == "handoff"
-            and isinstance(event.get("payload", {}).get("role"), str)
-            and (
-                packet := CTL.packet_record_for_event_role(event)
-            ) is not None
-            and packet.get("roles", {}).get(event["payload"]["role"])
-            == event.get("actor")
-        )
-        unnecessary = copy.deepcopy(base_policy)
-        unnecessary["non_authoritative_handoff_quarantine"][valid_handoff["id"]] = {
-            "content_sha256": valid_handoff["content_sha256"],
-            "effect": CTL.NON_AUTHORITATIVE_HANDOFF_EFFECT,
-            "reason": "must be rejected because authority is valid",
-        }
-        _, quarantine_errors = CTL.non_authoritative_handoff_quarantine(
-            unnecessary, events
-        )
-        self.assertTrue(
-            any(
-                "historically authorized handoff cannot be quarantined" in error
-                for error in quarantine_errors
-            ),
-            quarantine_errors,
-        )
-
-    def test_handoff_quarantine_is_not_an_epistemic_validation_waiver(self):
+    def test_handoff_quarantine_policy_is_inert_audit_annotation(self):
         real_read_json = CTL.read_json
-        policy = copy.deepcopy(real_read_json(CTL.POLICY_PATH))
-        removed_id = sorted(policy["non_authoritative_handoff_quarantine"])[0]
-        del policy["non_authoritative_handoff_quarantine"][removed_id]
+        base_errors, base_warnings, base_context = CTL.validate_program(strict=True)
+        self.assertEqual((base_errors, base_warnings), ([], []))
+        self.assertNotIn("non_authoritative_handoff_ids", base_context)
 
-        def read_without_one_quarantine(path):
-            return policy if path == CTL.POLICY_PATH else real_read_json(path)
+        def authority_projection(context):
+            work_ids = CTL.living_mind_work_index(
+                context["living_mind_work_registry"]
+            )
+            return {
+                "claims": context["claims"],
+                "packet_stages_and_roles": {
+                    packet_id: (packet.get("stage"), packet.get("roles"))
+                    for packet_id, packet in context["packets"].items()
+                },
+                "capability_paths": context["architecture"]["capability_paths"],
+                "capability_profiles": context["architecture"]["capability_profiles"],
+                "work_dispositions": {
+                    work_id: CTL.living_mind_work_disposition(work_id, context)
+                    for work_id in work_ids
+                },
+                "rendered_views": CTL.generated_program_view_contents(context),
+            }
 
-        with mock.patch.object(
-            CTL, "read_json", side_effect=read_without_one_quarantine
-        ):
-            errors, warnings, context = CTL.validate_program(strict=True)
-        self.assertEqual((errors, warnings), ([], []))
-        self.assertIn(removed_id, context["events"])
-        self.assertNotIn(removed_id, context["non_authoritative_handoff_ids"])
+        expected = authority_projection(base_context)
+        for annotation in (None, "legacy prose", {"missing-event": {"wrong": True}}):
+            policy = copy.deepcopy(base_context["policy"])
+            if annotation is None:
+                policy.pop("non_authoritative_handoff_quarantine", None)
+            else:
+                policy["non_authoritative_handoff_quarantine"] = annotation
+
+            def read_with_audit_annotation(path, *, _policy=policy):
+                return _policy if path == CTL.POLICY_PATH else real_read_json(path)
+
+            with mock.patch.object(
+                CTL, "read_json", side_effect=read_with_audit_annotation
+            ):
+                errors, warnings, context = CTL.validate_program(strict=True)
+            self.assertEqual((errors, warnings), (base_errors, base_warnings))
+            self.assertEqual(authority_projection(context), expected)
+
+    def test_router_recovery_ignores_legacy_quarantine_annotation(self):
+        router_bytes = b"exact router bytes\n"
+        router_sha256 = hashlib.sha256(router_bytes).hexdigest()
+        router_blob = "1" * 40
+        activation_sha256 = "2" * 64
+        certificate = {"object_sha256": activation_sha256}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "foundationctl").write_bytes(router_bytes)
+            base_recovery = {
+                "activation_object_sha256": activation_sha256,
+                "command_router": {
+                    "bytes": len(router_bytes),
+                    "git_blob": router_blob,
+                    "path": "foundationctl",
+                    "sha256": router_sha256,
+                },
+                "effect": CTL.COMMAND_ROUTER_RECOVERY_EFFECT,
+                "quarantine_event_ids": ["historical-audit-row"],
+                "reason": "exact router recovery",
+            }
+            for annotation in (["historical-audit-row"], "wrong", None):
+                recovery = copy.deepcopy(base_recovery)
+                if annotation is None:
+                    del recovery["quarantine_event_ids"]
+                else:
+                    recovery["quarantine_event_ids"] = annotation
+                policy = {"command_router_activation_recovery": recovery}
+                work_objects = SimpleNamespace(
+                    _validate_blob_binding=lambda *_args, **_kwargs: None,
+                    load_activation=lambda _root: certificate,
+                )
+
+                def read_recovery_inputs(path, *, _policy=policy):
+                    return _policy if path == CTL.POLICY_PATH else certificate
+
+                with mock.patch.object(CTL, "ROOT", root), mock.patch.object(
+                    CTL, "read_json", side_effect=read_recovery_inputs
+                ), mock.patch.object(
+                    CTL, "run_git", return_value=router_blob
+                ), mock.patch.object(
+                    CTL, "validate_program", return_value=([], [], {})
+                ), mock.patch.object(
+                    CTL, "_WORK_OBJECTS_MODULE", work_objects
+                ):
+                    recovered = CTL.command_router_activation_recovery(
+                        CTL.V2WorkObjectError(
+                            "activation-bound authority file drifted: foundationctl"
+                        )
+                    )
+                self.assertEqual(recovered, certificate)
 
     def test_command_router_activation_recovery_is_not_a_general_bypass(self):
         self.assertIsNone(
