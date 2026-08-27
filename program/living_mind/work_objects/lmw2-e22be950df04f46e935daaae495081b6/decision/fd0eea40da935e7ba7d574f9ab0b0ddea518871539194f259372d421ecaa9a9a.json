@@ -1,0 +1,125 @@
+{
+  "causal_inputs": [
+    "00f00264ba986953ef55a8b9e9c61ddb473c2a1c0795cdcde9599490127e6f8d",
+    "2f4bdc871a21a0722175ae73efa76db173d4f6a261b1bf5eaa99fe8fb9f11b16",
+    "3b024e954ff7932d3ae4e9465865a063eceee7e23832fe999cd3d277939e3e8b"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-association-frontier-v1-2-source-qualification-and-protected-activation",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e22be950df04f46e935daaae495081b6",
+          "experiments/lm_core/research_manifests/lmw2-e22be950df04f46e935daaae495081b6.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+          "program/living_mind/work_objects/lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+          "program/living_mind/work_objects/lmw2-563867e5eda4d9649ad7fa6c14de7709",
+          "program/living_mind/work_objects/lmw2-5c60bc398454c1ac2232f33cf57fdb30",
+          "program/living_mind/work_objects/lmw2-d9bce706b000f2281ea274239b13cb28",
+          "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+          "program/living_mind/work_objects/lmw2-dfa073d341ce8a21b8296fd6b404bb64"
+        ],
+        "write_paths": [
+          "experiments/lm_core/command_center/research_registration.py",
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/README.md",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/__init__.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/model.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/requirements-science.lock",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/runner.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/scientific_preregistration.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/source_contract_check.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/tests/__init__.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/tests/test_successor_bindings.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2/validate_results.py",
+          "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_DESIGN_2026-08-27.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e22be950df04f46e935daaae495081b6",
+          "experiments/lm_core/tests/test_research_runtime.py",
+          "experiments/lm_core/tests/test_scientific_result_publisher.py"
+        ]
+      },
+      "statement": "Grant only credit-false exact-byte engineering source/orchestration qualification and protected activation of fifteen regular mode-100644 postimages from sole-parent donor 9de3e768a623e1f941d823ea21b96a635485810e / tree 8315402af0b29469f2437c12e7dc514b02a9addc: research_registration.py aec973c4d85b40f3b9584009f218b3c02c1cfac90ef7b1bef90d5dce84707898 / 261b1753bd3a97e0bc601cbb1551051cd640d897; scientific_result_publisher.py 5e952a5d34d9cb13819c8dd503808b88d565a80bb943e84f505cbea35994574c / 9b39f9f7c07c91e9f82f524788b588769d75da10; V1.2 README d4635e10d74bcf0d6d3a555d294849acc5f965bce55899e8ac358989725cc4b2 / d7a8e40c67b6f0553b406396b765b36b1f577cda; __init__ 4460c5fe018f5243cc4a0d8f8fe264e1618e5f1e02e56bed5c85be758d8547dd / ded04d8c90f927203d25b3287cddf05837e929fc; model fd779322fd53fa570f9dafe61fc023c73296665f90f766cbd5236861baaa7dbe / 72656b1fa1d7191f39221f24f0b8ec53219384e2; requirements lock c52b5c58a630fa323bbc9ae984af5369ad9e87e0890f0b92156326656f7b48e3 / e6d080a3a08e49629362c0714a7734913031b435; runner efc00211ee22a12fd2a83af8dbd43ce1c924e8b79824eb7fb92fe4a6c01f6643 / f5e5056a2a20e962fee8ac72f5f4b5b19c746c48; preregistration da463421903642e4dcab56caaa4d28553e2dea5ca40c84b38b0a820d8f8b4a52 / 82fa06a4b364de86b752211c396aa71a8402f5dd; source contract 18670514a7160e414a02904d55a62cb87812dce84269658ed2fcc0976fe4e205 / a2010dda573b3a81872208fad33f00d5003aaf81; tests __init__ 9f3fb8f3e556899b48339fbfda1850a76d23b5048c3ff7a33aad6eec4329b43c / d7aeeb02f443a62fcd6ab0d633b363a9031a6d33; successor tests 1d1105575c38049ace02e80324ff0b84ef16db1983762598d39d027d823eb8c7 / 626c20cb3fdd950646b83578879346005b8c5573; validator b34682cbe581d47e46fffb9b8f3c9000399b023df20a6355164228027d6316c2 / 40360c75bee34922ab4b4e671d572675163cfc4a; design 1969ecb73fe249d4252107051a02bdc216ac45cc645596dddeae13cb00a41faf / 87ece1b1858512a8cc252cfd0a4340de829598e1; research-runtime test 2495678f31d60fa5331164f8c9709509b0f0093dd5271bf0f2dbab3180afba0c / fc3cc787919f39eef6b9130cc5c7e2fe49c05481; publisher test d2a78e3b589f20849feda8c7c6e926255ec564adf26967a38b870c8b9fc56ea4 / 653044843ef2cadf467035e0ea222093b60acf16. Keep operational receipt 04dcdde68d3f51a1e1366fe05a637a554fed57be554c93e8caba166c56e3295c evidence-only. Joint qualification and protected activation occur here; no activation sequel. Preserve direct closure over seven COMPLETE dependencies, V1.1 and rejected-donor scars, E20 open-loop ceiling, and seeds 2026083101-2026083104 as unconverted text. Grant no scientific result or execution, RNG or seed authority, seed conversion, dynamics, P2-P5 result, learned recall, generalized learning, biology, capacity, Nursery, Living Mind, architecture, safety, preregistration execution, retry, rerun, recovery, result or RunReceipt publication, preserved-run/corpus access, lease, journal, incident, publication-fence mutation, promotion, capability, reinterpretation, or successor-experiment authority."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "75218e4b52dfc3b3f822346503651ba15a9af0604c75a2e978fa5788bad52f6d",
+    "role": "decision_maker",
+    "session_id": "20260827T140644Z-fresh-lm-core-evidence-adjudicator-6ff4060f"
+  },
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_SOURCE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T134743Z-codex-retention-sensitivity-v12-author-5649cbfc",
+      "20260827T135109Z-codex-retention-builder-v1-4-48a0c21a",
+      "20260827T140109Z-fresh-lm-core-software-referee-9ca4f475"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "8f1bc0763572112c0ff4163776daf79e6553ece0",
+  "integration_tree": "00ce4df157b0507d284bb16f199bfd96097e59ba",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e22be950df04f46e935daaae495081b6",
+      "experiments/lm_core/research_manifests/lmw2-e22be950df04f46e935daaae495081b6.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+      "program/living_mind/work_objects/lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+      "program/living_mind/work_objects/lmw2-563867e5eda4d9649ad7fa6c14de7709",
+      "program/living_mind/work_objects/lmw2-5c60bc398454c1ac2232f33cf57fdb30",
+      "program/living_mind/work_objects/lmw2-d9bce706b000f2281ea274239b13cb28",
+      "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+      "program/living_mind/work_objects/lmw2-dfa073d341ce8a21b8296fd6b404bb64"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/README.md",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/__init__.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/model.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/requirements-science.lock",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/runner.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/scientific_preregistration.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/source_contract_check.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/tests/__init__.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/tests/test_successor_bindings.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/validate_results.py",
+      "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_DESIGN_2026-08-27.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e22be950df04f46e935daaae495081b6",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py"
+    ]
+  },
+  "object_sha256": "fd0eea40da935e7ba7d574f9ab0b0ddea518871539194f259372d421ecaa9a9a",
+  "object_type": "decision",
+  "prepublication_commit": "07efb19f9d2b1e5f220317c4f798f5116a45e9c3",
+  "prepublication_tree": "99dcbf1554beeaecce04dd794e166d8d39ef9fb8",
+  "report": {
+    "bytes": 11441,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e22be950df04f46e935daaae495081b6/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_SOURCE_COMPLETE_DECISION_2026-08-27.md",
+    "sha256": "75218e4b52dfc3b3f822346503651ba15a9af0604c75a2e978fa5788bad52f6d"
+  },
+  "review_sha256s": [
+    "3b024e954ff7932d3ae4e9465865a063eceee7e23832fe999cd3d277939e3e8b"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-e22be950df04f46e935daaae495081b6",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "00f00264ba986953ef55a8b9e9c61ddb473c2a1c0795cdcde9599490127e6f8d"
+}
