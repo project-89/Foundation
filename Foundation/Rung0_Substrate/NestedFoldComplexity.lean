@@ -350,7 +350,7 @@ theorem pairwiseScorePerturbation_of_pointwise
     |(foldedScore i - foldedScore j) - (score i - score j)| =
         |(foldedScore i - score i) - (foldedScore j - score j)| := by ring_nf
     _ ≤ |foldedScore i - score i| + |foldedScore j - score j| := by
-      simpa only [abs_neg] using
+      simpa only [sub_eq_add_neg, abs_neg] using
         (abs_add (foldedScore i - score i) (-(foldedScore j - score j)))
     _ ≤ error + error := add_le_add hi hj
     _ = 2 * error := by ring
