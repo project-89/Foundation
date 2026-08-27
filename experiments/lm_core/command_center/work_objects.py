@@ -24,8 +24,10 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import secrets
+import shutil
 import stat
 import subprocess
+import tempfile
 from typing import Any
 
 
@@ -180,37 +182,248 @@ _GIT_VALIDATION_SNAPSHOT: contextvars.ContextVar[dict[str, Any] | None] = (
 )
 
 
-def _git_ref_snapshot(root: Path) -> tuple[bytes, bytes]:
-    """Capture every ref plus detached/symbolic HEAD without using the query cache."""
+def _clean_git_environment() -> dict[str, str]:
+    """Remove ambient repository/config redirects from control-plane Git reads."""
 
-    head = subprocess.run(
-        ["git", "rev-parse", "--verify", "HEAD"],
+    environment = dict(os.environ)
+    unsafe_environment = {
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR",
+        "GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM", "GIT_CONFIG_PARAMETERS",
+        "GIT_CONFIG_SYSTEM", "GIT_DIR", "GIT_INDEX_FILE", "GIT_NAMESPACE",
+        "GIT_NO_REPLACE_OBJECTS", "GIT_OBJECT_DIRECTORY", "GIT_OPTIONAL_LOCKS",
+        "GIT_REPLACE_REF_BASE", "GIT_SHALLOW_FILE", "GIT_WORK_TREE",
+    }
+    for name in tuple(environment):
+        if (
+            name in unsafe_environment
+            or name == "GIT_CONFIG_COUNT"
+            or name.startswith("GIT_CONFIG_KEY_")
+            or name.startswith("GIT_CONFIG_VALUE_")
+        ):
+            environment.pop(name, None)
+    environment.update({
+        "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+    })
+    return environment
+
+
+def _git_repository_layout(root: Path) -> dict[str, str]:
+    """Resolve non-authoritative repository paths needed by a frozen Git view."""
+
+    result = subprocess.run(
+        [
+            "git", "rev-parse", "--path-format=absolute", "--git-path", "HEAD",
+            "--git-path", "objects", "--git-path", "index", "--show-object-format",
+        ],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=False,
+        env=_clean_git_environment(),
+    )
+    fields = result.stdout.splitlines()
+    if result.returncode != 0 or len(fields) != 4 or fields[3] not in {"sha1", "sha256"}:
+        detail = result.stderr.strip() or result.stdout.strip()
+        raise ForensicRequired(f"cannot locate Git validation repository: {detail}")
+    head = Path(fields[0])
+    objects = Path(fields[1])
+    index = Path(fields[2])
+    if not head.is_absolute() or not objects.is_absolute() or not index.is_absolute():
+        raise ForensicRequired("Git validation repository paths are not absolute")
+    return {
+        "head": str(head),
+        "objects": str(objects),
+        "index": str(index),
+        "object_format": fields[3],
+    }
+
+
+def _read_git_head(path: Path) -> bytes:
+    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        handle = os.open(path, flags)
+    except OSError as exc:
+        raise ForensicRequired(f"cannot read symbolic Git HEAD: {exc}") from exc
+    try:
+        info = os.fstat(handle)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > 4096:
+            raise ForensicRequired("Git HEAD is not a bounded singly linked regular file")
+        chunks: list[bytes] = []
+        while True:
+            chunk = os.read(handle, 4097)
+            if not chunk:
+                break
+            chunks.append(chunk)
+            if sum(len(value) for value in chunks) > 4096:
+                raise ForensicRequired("Git HEAD identity is too large")
+        raw = b"".join(chunks)
+    finally:
+        os.close(handle)
+    if not raw:
+        raise ForensicRequired("Git HEAD identity is empty")
+    return raw
+
+
+def _safe_git_ref_name(value: str) -> bool:
+    path = PurePosixPath(value)
+    return (
+        value.startswith("refs/")
+        and not path.is_absolute()
+        and "." not in path.parts
+        and ".." not in path.parts
+        and all(character not in value for character in ("\0", "\n", "\r"))
+    )
+
+
+def _git_ref_snapshot_once(root: Path, head_path: Path) -> dict[str, Any]:
+    """Capture every ref plus HEAD's symbolic bytes around one ref iteration."""
+
+    head_before = _read_git_head(head_path)
+    result = subprocess.run(
+        [
+            "git", "for-each-ref", "--sort=refname",
+            "--format=%(refname)%00%(objectname)%00%(symref)",
+        ],
         cwd=root,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=False,
+        env={
+            **_clean_git_environment(),
+            "GIT_DIR": str(head_path.parent),
+        },
     )
-    refs = subprocess.run(
-        ["git", "for-each-ref", "--format=%(refname) %(objectname)"],
-        cwd=root,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        check=False,
-    )
-    if head.returncode != 0 or refs.returncode != 0:
-        detail = (
-            head.stderr.decode("utf-8", errors="replace").strip()
-            or refs.stderr.decode("utf-8", errors="replace").strip()
-        )
-        raise ForensicRequired(f"cannot bind Git validation snapshot: {detail}")
-    return head.stdout, refs.stdout
+    head_after = _read_git_head(head_path)
+    if result.returncode != 0:
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ForensicRequired(f"cannot bind Git validation refs: {detail}")
+    if head_before != head_after:
+        raise ForensicRequired("symbolic Git HEAD changed while refs were captured")
+    refs: list[tuple[str, str, str | None]] = []
+    by_name: dict[str, str] = {}
+    for row in result.stdout.splitlines():
+        fields = row.split(b"\0")
+        if len(fields) != 3:
+            raise ForensicRequired("Git validation ref row is malformed")
+        try:
+            name = fields[0].decode("utf-8", errors="strict")
+            oid = fields[1].decode("ascii", errors="strict")
+            symbolic = fields[2].decode("utf-8", errors="strict") or None
+        except UnicodeDecodeError as exc:
+            raise ForensicRequired("Git validation ref identity is not canonical text") from exc
+        if (
+            not _safe_git_ref_name(name)
+            or GIT_ID_RE.fullmatch(oid) is None
+            or (symbolic is not None and not _safe_git_ref_name(symbolic))
+            or name in by_name
+        ):
+            raise ForensicRequired("Git validation ref identity is malformed")
+        refs.append((name, oid, symbolic))
+        by_name[name] = oid
+    for _name, _oid, symbolic in refs:
+        if symbolic is not None and symbolic not in by_name:
+            raise ForensicRequired("Git symbolic ref target is absent from the captured map")
+    stripped_head = head_before.strip()
+    if stripped_head.startswith(b"ref: "):
+        try:
+            head_symbolic = stripped_head[5:].decode("utf-8", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise ForensicRequired("symbolic Git HEAD is not UTF-8") from exc
+        if not _safe_git_ref_name(head_symbolic):
+            raise ForensicRequired("symbolic Git HEAD target is malformed")
+        # An absent target is a valid unborn HEAD.  Keeping the symbolic bytes
+        # in the frozen view preserves Git's native empty-repository behavior.
+        head_oid = by_name.get(head_symbolic)
+    else:
+        try:
+            head_oid = stripped_head.decode("ascii", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise ForensicRequired("detached Git HEAD is not ASCII") from exc
+        if GIT_ID_RE.fullmatch(head_oid) is None:
+            raise ForensicRequired("detached Git HEAD identity is malformed")
+        head_symbolic = None
+    return {
+        "head_oid": head_oid,
+        "head_raw": head_before,
+        "head_symbolic": head_symbolic,
+        "refs": tuple(refs),
+    }
+
+
+def _git_ref_snapshot(root: Path, head_path: Path) -> dict[str, Any]:
+    """Require two equal captures, including symbolic HEAD, before validation."""
+
+    first = _git_ref_snapshot_once(root, head_path)
+    second = _git_ref_snapshot_once(root, head_path)
+    if first != second:
+        raise ForensicRequired("Git refs were unstable while validation view was captured")
+    return first
+
+
+def _create_git_validation_view(
+    root: Path, layout: Mapping[str, str], refs: Mapping[str, Any]
+) -> tuple[str, dict[str, str]]:
+    """Materialize immutable captured names over the repository's object store."""
+
+    view = Path(tempfile.mkdtemp(prefix="living-mind-git-view-"))
+    try:
+        (view / "objects").mkdir()
+        (view / "refs").mkdir()
+        config = "[core]\n\trepositoryformatversion = 0\n\tbare = false\n"
+        if layout["object_format"] == "sha256":
+            config = (
+                "[core]\n\trepositoryformatversion = 1\n\tbare = false\n"
+                "[extensions]\n\tobjectformat = sha256\n"
+            )
+        (view / "config").write_text(config, encoding="utf-8")
+        (view / "HEAD").write_bytes(bytes(refs["head_raw"]))
+        packed = [b"# pack-refs with: sorted\n"]
+        for name, oid, symbolic in refs["refs"]:
+            if symbolic is None:
+                packed.append(f"{oid} {name}\n".encode("utf-8"))
+                continue
+            target = view / PurePosixPath(name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(f"ref: {symbolic}\n", encoding="utf-8")
+        (view / "packed-refs").write_bytes(b"".join(packed))
+    except BaseException:
+        shutil.rmtree(view, ignore_errors=True)
+        raise
+    environment = _clean_git_environment()
+    environment.update({
+        "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_DIR": str(view),
+        "GIT_INDEX_FILE": layout["index"],
+        "GIT_OBJECT_DIRECTORY": layout["objects"],
+        "GIT_OPTIONAL_LOCKS": "0",
+        "GIT_WORK_TREE": str(root),
+    })
+    return str(view), environment
 
 
 def _remember_git_root(snapshot: dict[str, Any], root: Path) -> str:
     root_key = str(root.resolve(strict=True))
     roots = snapshot["roots"]
     if root_key not in roots:
-        roots[root_key] = _git_ref_snapshot(Path(root_key))
+        layout = _git_repository_layout(Path(root_key))
+        refs = _git_ref_snapshot(Path(root_key), Path(layout["head"]))
+        if _git_repository_layout(Path(root_key)) != layout:
+            raise ForensicRequired(
+                "Git repository identity changed while validation view was captured"
+            )
+        view, environment = _create_git_validation_view(
+            Path(root_key), layout, refs
+        )
+        roots[root_key] = {
+            "environment": environment,
+            "layout": layout,
+            "refs": refs,
+            "view": view,
+        }
     return root_key
 
 
@@ -246,25 +459,28 @@ def _close_git_batch_workers(snapshot: dict[str, Any], *, strict: bool) -> None:
         raise ForensicRequired("Git object reader failed: " + "; ".join(errors))
 
 
+def _close_git_validation_views(snapshot: dict[str, Any]) -> None:
+    for state in snapshot["roots"].values():
+        shutil.rmtree(state["view"], ignore_errors=True)
+
+
 @contextlib.contextmanager
 def git_validation_snapshot(root: Path) -> Iterable[None]:
-    """Deduplicate immutable Git reads inside one ref-stable validation operation.
+    """Deduplicate Git reads inside one captured immutable authority view.
 
     Historical validation used to launch the same exact Git command hundreds of
     times while recursively checking activation and dependency closures.  A
-    snapshot caches only Git query results, never mutable filesystem reads.  The
-    complete ref set and HEAD are compared at the operation boundary, so a
-    concurrent authority change fails closed instead of validating mixed views.
-    Nested callers share the same snapshot and the cache is always discarded.
+    snapshot captures every ref OID plus HEAD's symbolic identity, materializes
+    those names over the immutable object store, and directs every authority
+    query to that frozen view.  Live S-to-T-to-S ref movement therefore cannot
+    mix two query results even if the endpoint maps match.  Mutable filesystem
+    reads are never cached.  Nested callers share the bounded view; ref drift is
+    rejected and all temporary names and caches are discarded at the boundary.
     """
 
     active = _GIT_VALIDATION_SNAPSHOT.get()
     if active is not None:
-        try:
-            _remember_git_root(active, root)
-        except ForensicRequired:
-            yield
-            return
+        _remember_git_root(active, root)
         yield
         return
     snapshot: dict[str, Any] = {
@@ -279,11 +495,18 @@ def git_validation_snapshot(root: Path) -> Iterable[None]:
     try:
         _remember_git_root(snapshot, root)
     except ForensicRequired:
-        # Preserve the underlying operation's own inactive/non-repository error
-        # semantics.  A query cache is an optimization, never a new admission
-        # prerequisite.
-        yield
-        return
+        try:
+            (root / ".git").lstat()
+        except FileNotFoundError:
+            # Preserve non-repository precondition errors (for example an
+            # activation-path symlink rejection) without pretending that an
+            # authority view exists.  A repository whose view cannot be bound
+            # always fails closed.
+            yield
+            return
+        except OSError as exc:
+            raise ForensicRequired(f"cannot inspect Git repository marker: {exc}") from exc
+        raise
     token = _GIT_VALIDATION_SNAPSHOT.set(snapshot)
     try:
         yield
@@ -292,10 +515,18 @@ def git_validation_snapshot(root: Path) -> Iterable[None]:
         raise
     else:
         _close_git_batch_workers(snapshot, strict=True)
-        for root_key, before in snapshot["roots"].items():
-            if _git_ref_snapshot(Path(root_key)) != before:
+        for root_key, state in snapshot["roots"].items():
+            if _git_repository_layout(Path(root_key)) != state["layout"]:
+                raise ForensicRequired(
+                    "Git refs changed during validation snapshot (repository identity drift)"
+                )
+            after = _git_ref_snapshot(
+                Path(root_key), Path(state["layout"]["head"])
+            )
+            if after != state["refs"]:
                 raise ForensicRequired("Git refs changed during validation snapshot")
     finally:
+        _close_git_validation_views(snapshot)
         _GIT_VALIDATION_SNAPSHOT.reset(token)
 
 
@@ -313,24 +544,22 @@ def _run_git_query(
 
     snapshot = _GIT_VALIDATION_SNAPSHOT.get()
     cache_key: tuple[Any, ...] | None = None
+    environment: Mapping[str, str] | None = None
     if snapshot is not None:
-        try:
-            root_key = _remember_git_root(snapshot, cwd)
-        except ForensicRequired:
-            root_key = None
-        if root_key is not None:
-            cache_key = (
-                root_key,
-                tuple(argv),
-                input,
-                stdout,
-                stderr,
-                text,
-                check,
-            )
-            cached = snapshot["queries"].get(cache_key)
-            if cached is not None:
-                return cached
+        root_key = _remember_git_root(snapshot, cwd)
+        environment = snapshot["roots"][root_key]["environment"]
+        cache_key = (
+            root_key,
+            tuple(argv),
+            input,
+            stdout,
+            stderr,
+            text,
+            check,
+        )
+        cached = snapshot["queries"].get(cache_key)
+        if cached is not None:
+            return cached
     result = subprocess.run(
         list(argv),
         cwd=cwd,
@@ -339,6 +568,7 @@ def _run_git_query(
         stderr=stderr,
         text=text,
         check=check,
+        env=environment,
     )
     if cache_key is not None:
         snapshot["queries"][cache_key] = result
@@ -351,13 +581,7 @@ def _git_blob_bytes(root: Path, expression: str) -> bytes | None:
     if any(character in expression for character in ("\0", "\n", "\r")):
         raise ForensicRequired("Git object expression contains a control character")
     snapshot = _GIT_VALIDATION_SNAPSHOT.get()
-    root_key: str | None = None
-    if snapshot is not None:
-        try:
-            root_key = _remember_git_root(snapshot, root)
-        except ForensicRequired:
-            root_key = None
-    if snapshot is None or root_key is None:
+    if snapshot is None:
         result = _run_git_query(
             ["git", "show", expression],
             cwd=root,
@@ -366,6 +590,7 @@ def _git_blob_bytes(root: Path, expression: str) -> bytes | None:
             check=False,
         )
         return result.stdout if result.returncode == 0 else None
+    root_key = _remember_git_root(snapshot, root)
 
     cache_key = (root_key, expression)
     if cache_key in snapshot["blobs"]:
@@ -378,6 +603,7 @@ def _git_blob_bytes(root: Path, expression: str) -> bytes | None:
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
+            env=snapshot["roots"][root_key]["environment"],
         )
         snapshot["workers"][root_key] = worker
     if worker.stdin is None or worker.stdout is None:
@@ -427,10 +653,7 @@ def _validation_memo_key(
     snapshot = _GIT_VALIDATION_SNAPSHOT.get()
     if snapshot is None:
         return None
-    try:
-        root_key = _remember_git_root(snapshot, root)
-    except ForensicRequired:
-        return None
+    root_key = _remember_git_root(snapshot, root)
     record_digests = tuple(
         sha256_bytes(stable_json_bytes(dict(record))) for record in records
     )
@@ -1506,7 +1729,7 @@ def mutation_census_v1(root: Path) -> dict[str, Any]:
             "mutation census Git inventory failed: "
             + listed.stderr.decode("utf-8", errors="replace").strip()
         )
-    tree = subprocess.run(
+    tree = _run_git_query(
         ["git", "ls-tree", "-rz", "HEAD"],
         cwd=root,
         stdout=subprocess.PIPE,
@@ -1897,13 +2120,7 @@ def _is_ancestor(root: Path, ancestor: str, descendant: str) -> bool:
     """Answer ancestry from one operation-local commit graph when possible."""
 
     snapshot = _GIT_VALIDATION_SNAPSHOT.get()
-    root_key: str | None = None
-    if snapshot is not None:
-        try:
-            root_key = _remember_git_root(snapshot, root)
-        except ForensicRequired:
-            root_key = None
-    if snapshot is None or root_key is None:
+    if snapshot is None:
         return _run_git_query(
             ["git", "merge-base", "--is-ancestor", ancestor, descendant],
             cwd=root,
@@ -1911,6 +2128,7 @@ def _is_ancestor(root: Path, ancestor: str, descendant: str) -> bool:
             stderr=subprocess.DEVNULL,
             check=False,
         ).returncode == 0
+    root_key = _remember_git_root(snapshot, root)
 
     def resolve(revision: str) -> str:
         if GIT_ID_RE.fullmatch(revision) is not None:
