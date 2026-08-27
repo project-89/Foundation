@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-27T12:33:24.386567Z",
+  "branch": "codex/governance-relevant-ref-snapshot-g1-register-20260827",
+  "commit": "e3164181d0464d6093de819e52c8233c0a36c43a",
+  "content_sha256": "e84d1e025fbb51f94058e84b40c00aa34a81bb945053414497f4b7fc96efee12",
+  "id": "20260827T123324Z-LM-CORE-RIG-handoff-e84d1e025fbb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "Producer may run the exact G1 command once with --allow-new-attempt and stop at Candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260827T123108Z-codex-retention-sensitivity-v12-author-a8f9e96f",
+    "status": "complete",
+    "summary": "Published exact Decision-authorized generation-1 relevant-ref snapshot WorkSpec 81e0712b1b610fca6b910338a324c4e235fe131f1555cdef825fc5a78c8639ac from clean main.",
+    "validation": [
+      "Single G1 WorkSpec introduced; G0 WorkSpec, Candidate, FATAL Review, corrected Decision, science, recovery, and preserved runs remain unchanged."
+    ]
+  },
+  "schema_version": 1
+}
