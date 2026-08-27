@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "AUTHORIZER_OR_RED_SCAR_SUBSTITUTION",
+      "description": "Recompute G0, G1, and G2 causal-object digests; authenticate Decision 8d10 as the sole G2 authorizer; and preserve every failed receipt, FATAL Review, corrected Decision, rejected-authoring, prelaunch, ambient-publication, and readiness scar as non-authorizing.",
+      "evidence_sha256": "8c7a2df928df1f9f651ddbe9adb3efe35827e78574e97c05aba83991c457c5b4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "METADATA_BASE_OR_DONOR_WIDENING",
+      "description": "Authenticate metadata-only canonical main, exact base/tree, exact-child donor/tree, and its sole corrected test postimage; reject any production-source or additional-path donor change.",
+      "evidence_sha256": "8c7a2df928df1f9f651ddbe9adb3efe35827e78574e97c05aba83991c457c5b4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FROZEN_RESEARCHCTL_DRIFT_OR_REQUALIFICATION",
+      "description": "Bind researchctl mode, blob, executability, byte count, and SHA-256 across base, donor, main, Candidate, publication, and closure; verify it is a pre/post witness and never a transaction path.",
+      "evidence_sha256": "8c7a2df928df1f9f651ddbe9adb3efe35827e78574e97c05aba83991c457c5b4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RUNPY_COPY_OR_WRAPPER_POSTCHECK_BYPASS",
+      "description": "Inspect the eight-addition/two-deletion test-only repair through main.__globals__, the forbidden early-dispatch sentinel, and wrapper control flow that preserves transaction status while enforcing both frozen-source checks.",
+      "evidence_sha256": "8c7a2df928df1f9f651ddbe9adb3efe35827e78574e97c05aba83991c457c5b4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_RECEIPT_REUSE_OR_SIX_TEST_ERASURE",
+      "description": "Authenticate the fresh WorkSpec-bound 2,851-byte G2 receipt and matching preserved coordinator receipt and streams: exact one-path transaction, one six-test class, cache census, six dots, exit zero, no truncation, and clean closure.",
+      "evidence_sha256": "8c7a2df928df1f9f651ddbe9adb3efe35827e78574e97c05aba83991c457c5b4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_SURFACE_OR_PROCESS_GRANT_ESCALATION",
+      "description": "Authenticate the clean Candidate as exactly corrected test plus fresh G2 receipt and constrain this PASS to review evidence only, leaving activation and the one-shot process entry to a distinct Decision and forbidding publication, recovery, science, or credit escalation.",
+      "evidence_sha256": "8c7a2df928df1f9f651ddbe9adb3efe35827e78574e97c05aba83991c457c5b4",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_AFTER_PACKET_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T172249Z-codex-retention-builder-v1-4-b9355af6"
+  },
+  "object_sha256": "f5b8f04a827555c5a779386b39665d7d60ddfd9fe95f53e0d604251494937a4c",
+  "object_type": "review",
+  "prepublication_commit": "06bee0a296eb75ebbbdb32287a1800d323c5a819",
+  "prepublication_tree": "f5607e68753f3c4c47a32401e95e215f00e4296b",
+  "punches": [],
+  "report": {
+    "bytes": 11115,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092/RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_G2_SOFTWARE_REVIEW_PASS_2026-08-27.md",
+    "sha256": "8c7a2df928df1f9f651ddbe9adb3efe35827e78574e97c05aba83991c457c5b4"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "8c7a2df928df1f9f651ddbe9adb3efe35827e78574e97c05aba83991c457c5b4",
+    "role": "software_reviewer",
+    "session_id": "20260827T172951Z-fresh-lm-core-software-referee-6fcb6172"
+  },
+  "schema_version": 2,
+  "target_sha256": "3e1d11dda84cc62d16df02d10ef42c338f524fbabb489f5b9498de13fb92df95",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-c3495e6849d01624a3915e3097c03092",
+  "work_spec_generation": 2,
+  "work_spec_sha256": "70379a3edcc9367b3491fd9d41363c0f1b09bc84a94a1780f5456e1197ff5642"
+}
