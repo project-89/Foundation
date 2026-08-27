@@ -1,0 +1,6 @@
+=== baseline (frozen init S0,a0) ===
+    frozen-init: strong-oracle acc=0.350
+=== EP full arm: KCAP=0.1 epochs=120 lr_k=0.15 (looser budget) ===
+    driftS=0.114 drifta=0.039  ridge-mouth acc=0.258 pred_max=0.28
+    EP-final-couplings: strong-oracle acc=0.389
+=== EP full arm: KCAP=0.3 epochs=200 lr_k=0.3 (looser budget) ===

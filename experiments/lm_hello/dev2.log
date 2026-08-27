@@ -1,0 +1,9 @@
+== LM-HELLO DEV readout ==
+== CALIBRATION (mechanism, NOT a verdict) ==
+  teacher: acc=0.9990  V=14 d_model=32 layers=2
+  chance=0.250  teacher=0.999  linear_probe=0.573  bptt_ceiling=0.530
+  room_ok(teacher>probe+.15)=True  feasible(ceil>chance+.15)=True
+  teacher=0.999 probe=0.573 ceil=0.530 chance=0.250
+  full=0.418 frozen_k=0.338 shuffle=0.408  margin=0.210
+  VERDICT TOKEN [DEVELOPMENT]: FAIL-NO-COMPETENCE
+  wrote lm_hello_results_dev.json

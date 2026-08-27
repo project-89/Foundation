@@ -1,0 +1,76 @@
+  [D-RING-2] settle-depth override n2_settle=400 (disclosed deviation, development-tier exploratory; prereg SS12)
+=== phase 2 on winner R1: {'name': 'R1', 'form': 'pairlocal', 'wire': 'bank', 'n_bank': 8, 'n_hid': 8, 'beta': 4.0, 'h2': 4.0, 'N2': 32, 'K_ARY': 3}  (n2_settle=400) ===
+  R6 K-gradcheck @ n2_settle=400: cos_S=0.961 cos_a=0.985 (pass_S=True pass_a=True)
+  === seed 0 ===
+      [full] ep=  0 driftS=0.002 drifta=0.000
+      [full] ep= 10 driftS=0.009 drifta=0.002
+      [full] ep= 20 driftS=0.018 drifta=0.004
+      [full] ep= 30 driftS=0.029 drifta=0.006
+      [full] ep= 40 driftS=0.039 drifta=0.008
+      [full] ep= 50 driftS=0.050 drifta=0.009
+    [full seed=0] acc=0.211 pred_max=0.26 (353s)
+      [frozen] ep=  0 driftS=0.000 drifta=0.000
+      [frozen] ep= 10 driftS=0.000 drifta=0.000
+      [frozen] ep= 20 driftS=0.000 drifta=0.000
+      [frozen] ep= 30 driftS=0.000 drifta=0.000
+      [frozen] ep= 40 driftS=0.000 drifta=0.000
+      [frozen] ep= 50 driftS=0.000 drifta=0.000
+    [frozen seed=0] acc=0.211 pred_max=0.26 (116s)
+      [shuffle] ep=  0 driftS=0.001 drifta=0.000
+      [shuffle] ep= 10 driftS=0.009 drifta=0.003
+      [shuffle] ep= 20 driftS=0.015 drifta=0.005
+      [shuffle] ep= 30 driftS=0.023 drifta=0.008
+      [shuffle] ep= 40 driftS=0.029 drifta=0.007
+      [shuffle] ep= 50 driftS=0.037 drifta=0.009
+    [shuffle seed=0] acc=0.211 pred_max=0.29 (355s)
+  === seed 1 ===
+      [full] ep=  0 driftS=0.002 drifta=0.000
+      [full] ep= 10 driftS=0.015 drifta=0.003
+      [full] ep= 20 driftS=0.025 drifta=0.007
+      [full] ep= 30 driftS=0.040 drifta=0.012
+      [full] ep= 40 driftS=0.061 drifta=0.016
+      [full] ep= 50 driftS=0.069 drifta=0.020
+    [full seed=1] acc=0.197 pred_max=0.37 (422s)
+      [frozen] ep=  0 driftS=0.000 drifta=0.000
+      [frozen] ep= 10 driftS=0.000 drifta=0.000
+      [frozen] ep= 20 driftS=0.000 drifta=0.000
+      [frozen] ep= 30 driftS=0.000 drifta=0.000
+      [frozen] ep= 40 driftS=0.000 drifta=0.000
+      [frozen] ep= 50 driftS=0.000 drifta=0.000
+    [frozen seed=1] acc=0.214 pred_max=0.39 (139s)
+      [shuffle] ep=  0 driftS=0.002 drifta=0.000
+      [shuffle] ep= 10 driftS=0.008 drifta=0.002
+      [shuffle] ep= 20 driftS=0.015 drifta=0.003
+      [shuffle] ep= 30 driftS=0.025 drifta=0.004
+      [shuffle] ep= 40 driftS=0.034 drifta=0.006
+      [shuffle] ep= 50 driftS=0.044 drifta=0.009
+    [shuffle seed=1] acc=0.228 pred_max=0.36 (360s)
+  === seed 2 ===
+      [full] ep=  0 driftS=0.004 drifta=0.001
+      [full] ep= 10 driftS=0.019 drifta=0.003
+      [full] ep= 20 driftS=0.035 drifta=0.007
+      [full] ep= 30 driftS=0.052 drifta=0.010
+      [full] ep= 40 driftS=0.068 drifta=0.012
+      [full] ep= 50 driftS=0.082 drifta=0.014
+    [full seed=2] acc=0.192 pred_max=0.27 (359s)
+      [frozen] ep=  0 driftS=0.000 drifta=0.000
+      [frozen] ep= 10 driftS=0.000 drifta=0.000
+      [frozen] ep= 20 driftS=0.000 drifta=0.000
+      [frozen] ep= 30 driftS=0.000 drifta=0.000
+      [frozen] ep= 40 driftS=0.000 drifta=0.000
+      [frozen] ep= 50 driftS=0.000 drifta=0.000
+    [frozen seed=2] acc=0.219 pred_max=0.26 (119s)
+      [shuffle] ep=  0 driftS=0.003 drifta=0.001
+      [shuffle] ep= 10 driftS=0.022 drifta=0.004
+      [shuffle] ep= 20 driftS=0.038 drifta=0.006
+      [shuffle] ep= 30 driftS=0.052 drifta=0.007
+      [shuffle] ep= 40 driftS=0.063 drifta=0.008
+      [shuffle] ep= 50 driftS=0.077 drifta=0.010
+    [shuffle seed=2] acc=0.206 pred_max=0.27 (357s)
+
+=== PHASE-2 ARM TABLE (TRACK-FINAL, 3 seeds) ===
+  floor=0.238  bptt(cited)=0.907
+  full     0.200  vals=['0.211', '0.197', '0.192']  collapsed=False
+  frozen   0.215  vals=['0.211', '0.214', '0.219']  collapsed=False
+  shuffle  0.215  vals=['0.211', '0.228', '0.206']  collapsed=False
+  TOKEN: V4-RING-LEARNER-FAIL

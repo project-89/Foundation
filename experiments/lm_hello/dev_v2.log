@@ -1,0 +1,9 @@
+== LM-HELLO v2 DEV readout ==
+== CALIBRATION (mechanism, NOT a verdict) ==
+  mode=tailpair  chance=0.333  majority=0.353  teacher=1.000  pooled_probe=0.387  floor=0.387
+  bptt_ceiling=0.392  reservoir_ceiling=0.357  k_gradcheck_cos@config=0.780
+  feasible_vs_majority(ceil>maj+.15)=False  lattice_room_over_static=False  reservoir_insufficient=False
+  teacher=1.000 pooled=0.387 majority=0.353 floor=0.387 bptt_ceil=0.382 reservoir=0.357
+  term=0.326(collapsed=True) elig=0.326 frozen_k=0.326 shuffle=0.326  margin=0.013
+  STATIC TOKEN [DEVELOPMENT]: VOID-INFEASIBLE   ELIG: ELIG-NOT-TRIGGERED
+  wrote lm_hello_v2_results_dev.json

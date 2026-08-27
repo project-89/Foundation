@@ -1,0 +1,48 @@
+  === diagnostics seed 0 ===
+    [diag seed=0] wire=0.247 wire_n1=0.247 (decode ['1.00', '1.00', '1.00']) bary=0.244 ladder=1.000 twist=1.000
+  === diagnostics seed 1 ===
+    [diag seed=1] wire=0.242 wire_n1=0.242 (decode ['1.00', '1.00', '1.00']) bary=0.203 ladder=1.000 twist=1.000
+  === diagnostics seed 2 ===
+    [diag seed=2] wire=0.214 wire_n1=0.214 (decode ['1.00', '1.00', '1.00']) bary=0.306 ladder=1.000 twist=1.000
+  === config R1: {'name': 'R1', 'form': 'pairlocal', 'wire': 'bank', 'n_bank': 8, 'n_hid': 8, 'beta': 4.0, 'h2': 4.0} ===
+/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/lm_hello/lm_hello_v4.py:362: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:837.)
+  print(f"      bptt ep={ep:4d} loss={float(loss):.4f} train_acc={tr_acc:.3f}", flush=True)
+      bptt ep=   0 loss=1.6094 train_acc=0.215
+      bptt ep=  50 loss=0.3163 train_acc=0.912
+      bptt ep= 100 loss=0.0384 train_acc=1.000
+      bptt ep= 150 loss=0.0118 train_acc=1.000
+      bptt ep= 200 loss=0.0060 train_acc=1.000
+      bptt ep= 250 loss=0.0038 train_acc=1.000
+      bptt ep= 300 loss=0.0026 train_acc=1.000
+      bptt ep= 350 loss=0.0019 train_acc=1.000
+    [R1 seed=0] maj=0.253 bptt=0.906 (train 1.000, 4360s) orN2=0.336 orWIRE=0.247 fid=['1.00', '1.00', '1.00']
+      bptt ep=   0 loss=1.6094 train_acc=0.177
+      bptt ep=  50 loss=0.3566 train_acc=0.935
+      bptt ep= 100 loss=0.0451 train_acc=1.000
+      bptt ep= 150 loss=0.0144 train_acc=1.000
+      bptt ep= 200 loss=0.0079 train_acc=1.000
+      bptt ep= 250 loss=0.0051 train_acc=1.000
+      bptt ep= 300 loss=0.0036 train_acc=1.000
+      bptt ep= 350 loss=0.0027 train_acc=1.000
+    [R1 seed=1] maj=0.225 bptt=0.892 (train 1.000, 196s) orN2=0.372 orWIRE=0.242 fid=['1.00', '1.00', '1.00']
+      bptt ep=   0 loss=1.6094 train_acc=0.192
+      bptt ep=  50 loss=0.3953 train_acc=0.858
+      bptt ep= 100 loss=0.0530 train_acc=1.000
+      bptt ep= 150 loss=0.0163 train_acc=1.000
+      bptt ep= 200 loss=0.0084 train_acc=1.000
+      bptt ep= 250 loss=0.0051 train_acc=1.000
+      bptt ep= 300 loss=0.0035 train_acc=1.000
+      bptt ep= 350 loss=0.0026 train_acc=1.000
+    [R1 seed=2] maj=0.236 bptt=0.925 (train 1.000, 196s) orN2=0.342 orWIRE=0.214 fid=['1.00', '1.00', '1.00']
+  [R1] TOKEN=RING-GATE-PASS  bptt=0.907 (need>=0.388) frozen_max=0.350 room=+0.557 fid=1.00
+
+wrote /Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/experiments/lm_hello/lm_hello_v4_ringgate_results.json (4755s)
+
+=== PHASE-1 RING-GATE TABLE ===
+  R1 maj=0.238 bptt=0.907 (train 1.000) orN2=0.350 orWIRE=0.234 room=+0.557 -> RING-GATE-PASS
+  R2 (not run -- earlier config passed)
+  R3 (not run -- earlier config passed)
+  DIAGNOSTICS (mechanism localization, 3-seed mean): wire_n1decode=0.234 barycenter=0.251 ladder=1.000 twistsettle=1.000
+
+WINNER: R1
