@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-27T14:31:32.361649Z",
+  "branch": "codex/review-v12-scientific-contract-20260827-foundation-v12-contract-review.6qdnhv",
+  "commit": "01058fdd3659a94a234b3344e030707ecd40aaa4",
+  "content_sha256": "4517d12d510e74b21ea9af5694fdd5185542f41d21c7b62c88b3e584d0db5bfb",
+  "id": "20260827T143132Z-LM-CORE-RIG-handoff-4517d12d510e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Integrate Review publication commit 01058fdd3659a94a234b3344e030707ecd40aaa4, then obtain independent PREREG and SOFTWARE Reviews before the one-shot packet-executor run."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260827T142721Z-fresh-lm-core-contract-referee-92ebf1c5",
+    "status": "complete",
+    "summary": "Independent static CONTRACT PASS Review published for exact V1.2 scientific readiness Candidate c0dbd43da4a93995ac6e8bb256e258952792dd764f0e14a730e0968c90572043; no tests, dynamics, seed conversion, lease, result, Decision, or main mutation.",
+    "validation": [
+      "Review eaf8a89f7e76a5b9adcc6b286113bcaec2e841c770a604af1b8f021108be1277; report SHA-256 9971eee3424276c49cd09cb9cbaea2e99395dc82d90cae64a46d3fbef1219333.",
+      "Publication commit 01058fdd3659a94a234b3344e030707ecd40aaa4 tree a32d8cb504b56832c3299106659eae43f636e7e6; targeted object check PASS."
+    ]
+  },
+  "schema_version": 1
+}
