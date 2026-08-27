@@ -1,0 +1,140 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "f159827f5c1304d46ba4622ac4e820f4de6316218cac09bf7f3894c20bfd4ffa",
+    "role": "author",
+    "session_id": "20260827T095925Z-codex-retention-sensitivity-v12-author-a75506f5"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-cue-association-completion-gate-v1-source-qualification-and-protected-activation",
+      "max_rung": 0,
+      "statement": "Credit-false deterministic P2/P4 completion-gate localization plus exact-byte engineering source qualification and protected activation only. Depend directly on COMPLETE Decision 9ab6986aa404524d21d775ae34272b9026a5352cbb7ce68b4ee969c1ba572dd4 for Work lmw2-31960a6705f24be3c901b4146d2e4875 / WorkSpec f3db8c3929870706979398f36151e0ed543580221361b101ff63126df20c68ae. From exact clean base 03073c4c6892cecb90ad721773b7d6b35c4db06d / tree 020f439db36b69c2f295cb3ff025f8575222894c, transplant exactly eight added postimages from composed donor 3b271027b2f246ad7c2dc56a065e4b470687ca3b / tree ae4c29a4926545a957875287c5de258b75dfe66a. Seven postimages are bounded source, design, and focused test: README.md SHA-256 c0c0073d032e9fdc442fc111d2eaf185d0f046a5bca50d688cf0b80fb3e8132e; __init__.py 3ebe76aee6b4d5e2d5a14b65b3c817274ab2e23c4fc37b50c4ceb9c517454a1c; model.py 2548d99fb06680a9cf70241c1aabbc63b8528b0eaa7839fc9944b86046c34be3; runner.py ff99217e87f718c67b54dfd5c10e88dea851a8ba5b33e6bee2f18d40e26a7034; source_contract_check.py 9490317a8f67e7ae77c532273d15f5a4d1b814c4d649c856737602761906f822; design 00df5efef89ddd958238b71b99af26f4f771139c0d0c5b90fd9d012ac366fe6e; focused test f3f277957cbf1bc81f767370627acced2595575baac6b44648df87cb021de0f6. The eighth postimage is immutable evidence-only diagnostic_summary.json SHA-256 f45bf5e635af82e495575a3cc6392a6ee1a4fb02ab331781c2826c061fbb767c with first-true terminal SOURCE_HELD_COMPLETION_OUTPUT_LATCH_FAILED, status diagnostic_complete, scientific_credit false, 24 frozen teacher endpoints, 80 carrier-compatible dynamic cells, 160 pulse/release receipts, 48 completion receipts, 208 compact endpoint receipts total, zero RNG calls, and no scientific seed instantiation. Recognize only this finite deterministic localization: exact teacher and autonomous replay pass; carrier-compatible h_d retention passes; bounded least squares address transport passes at P2 and P4; and the source-held P4 source control passes with fidelity 1.0 and median error 0.012072465057996893, while the source-held P4 output latch fails with fidelity 0.0 and median error 1.5822741016715947. P2 held output passage remains 1.0. All dynamics start from full h_d; s0 is static leakage algebra only and is never dynamically evolved. This fixes and exonerates the carrier-compatible null/address measurement interface for this assay; it does not fix, validate, or relabel the completion-output latch. Holding the source cue repairs source addressing but does not repair the P4 completion label. Run only experiments.lm_core.tests.test_cue_association_completion_gate through the common qualification_transaction. The Candidate may contain only the eight exact postimages and its generated WorkSpec-bound operational receipt. One independent SOFTWARE Review and one COMPLETE Decision may jointly recognize only this localization and grant exact-byte qualification plus protected activation of the seven source/design/test postimages; diagnostic_summary.json and the operational receipt remain evidence-only and carry no source or execution authority. Grant no scientific result or execution, RNG or seed authority, fresh or spent seed access, P3/P5 or frontier claim, learned-recall or generalized-learning credit, capacity, growth, Nursery, Living Mind or LM, biology or biological-memory, architecture, safety, recovery, promotion, capability, preregistration, rerun, retry, result or RunReceipt publication, lease, journal, incident, publication-fence mutation, preserved-run or corpus access, reinterpretation, or successor experiment authority."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-cue-association-completion-gate-v1",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "9ab6986aa404524d21d775ae34272b9026a5352cbb7ce68b4ee969c1ba572dd4",
+      "work_id": "lmw2-31960a6705f24be3c901b4146d2e4875",
+      "work_spec_sha256": "f3db8c3929870706979398f36151e0ed543580221361b101ff63126df20c68ae"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_COMPLETION_GATE_V1_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/command_center/qualification_transaction.py",
+        "--repo-root",
+        ".",
+        "--base",
+        "03073c4c6892cecb90ad721773b7d6b35c4db06d",
+        "--donor",
+        "3b271027b2f246ad7c2dc56a065e4b470687ca3b",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_completion_gate_v1/README.md",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_completion_gate_v1/__init__.py",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_completion_gate_v1/diagnostic_summary.json",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_completion_gate_v1/model.py",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_completion_gate_v1/runner.py",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_completion_gate_v1/source_contract_check.py",
+        "--path",
+        "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_COMPLETION_GATE_V1_DESIGN_2026-08-27.md",
+        "--path",
+        "experiments/lm_core/tests/test_cue_association_completion_gate.py",
+        "--test",
+        "experiments.lm_core.tests.test_cue_association_completion_gate",
+        "--cache-root",
+        "experiments/lm_core/nursery_cue_association_completion_gate_v1",
+        "--cache-root",
+        "experiments/lm_core/tests"
+      ],
+      "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_COMPLETION_GATE_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "f24002aec53533e31251fc3596d701c4f73e48e2f2e756e7f26bc88644c85190",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "03073c4c6892cecb90ad721773b7d6b35c4db06d",
+  "prepublication_tree": "020f439db36b69c2f295cb3ff025f8575222894c",
+  "question": {
+    "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_COMPLETION_GATE_V1_BOUNDED_DIAGNOSTIC",
+    "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:COMPLETION_GATE_LOCALIZATION:V1",
+    "statement": "On the exact frozen P2/P4 teacher endpoints, does the sealed seedless comparison of autonomous completion against source-cue-held completion, from common carrier-compatible h_d starts with static-only s0 leakage, localize failure after h_d retention, bounded least squares transport, and source-held source controls pass but the P4 source-held output latch remains failed?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f159827f5c1304d46ba4622ac4e820f4",
+      "experiments/lm_core/research_manifests/lmw2-f159827f5c1304d46ba4622ac4e820f4.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-31960a6705f24be3c901b4146d2e4875"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_cue_association_completion_gate_v1/README.md",
+      "experiments/lm_core/nursery_cue_association_completion_gate_v1/__init__.py",
+      "experiments/lm_core/nursery_cue_association_completion_gate_v1/diagnostic_summary.json",
+      "experiments/lm_core/nursery_cue_association_completion_gate_v1/model.py",
+      "experiments/lm_core/nursery_cue_association_completion_gate_v1/runner.py",
+      "experiments/lm_core/nursery_cue_association_completion_gate_v1/source_contract_check.py",
+      "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_COMPLETION_GATE_V1_DESIGN_2026-08-27.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f159827f5c1304d46ba4622ac4e820f4",
+      "experiments/lm_core/tests/test_cue_association_completion_gate.py"
+    ]
+  },
+  "work_id": "lmw2-f159827f5c1304d46ba4622ac4e820f4"
+}
