@@ -1,0 +1,96 @@
+{
+  "candidate_commit": "78ad3abee40aea968e8f498eef71c2786fef830e",
+  "candidate_tree": "3e00596caac4202e9375f2ea8c8f3289eba2ab1e",
+  "changed_paths": [
+    "experiments/lm_core/nursery_cue_association_frontier_v1/README.md",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-dfa073d341ce8a21b8296fd6b404bb64/QUALIFY_ACTIVATE_CUE_ASSOCIATION_CRM_REPAIR_V1.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "98dfa920677a534ccbc451798243656c6655fd80",
+    "candidate_parent_tree": "79c8dab427dec1a1422dca130e861d0261bf6ba5",
+    "is_clean": true,
+    "main_commit": "98dfa920677a534ccbc451798243656c6655fd80",
+    "main_tree": "79c8dab427dec1a1422dca130e861d0261bf6ba5",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 2876,
+      "change": "modified",
+      "git_blob": "cc104f45334ba70ed3c75835bb382fcd259d64cd",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_frontier_v1/README.md",
+      "sha256": "5bf11838b34f74b126b4a9ce11254b6d3493b535de935c3179026f31cb922c88"
+    },
+    {
+      "bytes": 24121,
+      "change": "modified",
+      "git_blob": "f837b7d4bb547b030927e47a1d3380a2d529ee15",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+      "sha256": "150a61e0872139eff22892b303e724246b6d7bbfc216844e31e62a4a519a3043"
+    },
+    {
+      "bytes": 24834,
+      "change": "modified",
+      "git_blob": "ca0256cacd7ba8bd48ca44b11626ab14e319a12a",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+      "sha256": "ae32137034041a0286b5b7745e1f64ed9aa03af21af4a4efb2f2080edc4333c8"
+    },
+    {
+      "bytes": 30930,
+      "change": "modified",
+      "git_blob": "e18ca4d80d6d95a07fef8e9a4508d3e27c1b9781",
+      "mode": "100644",
+      "path": "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py",
+      "sha256": "a322cb9762ae1e97d7a12e50e0c531b840863b9fbc949d297b7274dbf557e543"
+    },
+    {
+      "bytes": 8055,
+      "change": "added",
+      "git_blob": "f52f0336595221889ebd77dc33ea6eee5f91843b",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dfa073d341ce8a21b8296fd6b404bb64/QUALIFY_ACTIVATE_CUE_ASSOCIATION_CRM_REPAIR_V1.operational.json",
+      "sha256": "93c97b0ad94e4156a54d44083d935ada372d5c34cca0f1d814ebe964aae9e179"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_CRM_REPAIR_V1_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "71dedc3615dd4517bf4578a6c40856aed1c5c2ae7998b9280e1a7afdb2c7e1a4",
+      "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_CRM_REPAIR_V1",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 8055,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dfa073d341ce8a21b8296fd6b404bb64/QUALIFY_ACTIVATE_CUE_ASSOCIATION_CRM_REPAIR_V1.operational.json",
+      "receipt_sha256": "93c97b0ad94e4156a54d44083d935ada372d5c34cca0f1d814ebe964aae9e179",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1111,
+      "stdout_sha256": "ba2f51679af480debafea73de90e09eb58d0a5885e73976fd6f61e90dfd31323"
+    }
+  ],
+  "object_sha256": "1f1ad404951ea2bc1b71d0a1c62fa07e41a8e31afe27796fe8cd60c65be4c238",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "4558ee0eb84721d4a217dcdd93651df789bec8b5e740b794dd05a81ac78e7d1a"
+  ],
+  "prepublication_commit": "78ad3abee40aea968e8f498eef71c2786fef830e",
+  "prepublication_tree": "3e00596caac4202e9375f2ea8c8f3289eba2ab1e",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "0abc518cddc638147d5ad1fa188403c8dda390f546f4ba9a526c86d464d6882b",
+    "role": "producer",
+    "session_id": "20260827T024237Z-codex-retention-builder-v1-4-b4685810"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-dfa073d341ce8a21b8296fd6b404bb64",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4558ee0eb84721d4a217dcdd93651df789bec8b5e740b794dd05a81ac78e7d1a"
+}
