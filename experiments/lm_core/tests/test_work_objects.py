@@ -934,7 +934,7 @@ class WorkObjectV2Tests(unittest.TestCase):
             ):
                 WO.publish_object(root, hostile)
 
-    def test_git_validation_snapshot_freezes_aba_ref_queries_and_deduplicates(self) -> None:
+    def test_git_validation_snapshot_freezes_and_rejects_relevant_ref_aba(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
@@ -968,40 +968,45 @@ class WorkObjectV2Tests(unittest.TestCase):
             original_run = subprocess.run
 
             with mock.patch.object(WO.subprocess, "run", wraps=original_run) as git_run:
-                with WO.git_validation_snapshot(root):
-                    snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
-                    root_key = str(root.resolve(strict=True))
-                    view = Path(snapshot["roots"][root_key]["view"])
-                    self.assertTrue(view.is_dir())
-                    self.assertEqual(
-                        snapshot["roots"][root_key]["refs"]["head_symbolic"],
-                        "refs/heads/main",
-                    )
-                    self.assertEqual(WO._git(root, "rev-parse", "HEAD"), head)
-                    self.assertEqual(WO._git(root, "rev-parse", "HEAD"), head)
-                    # Move the live ref S -> T between two distinct uncached
-                    # queries.  Both authority reads must still resolve in S.
-                    original_run(
-                        ["git", "update-ref", "refs/heads/main", transient],
-                        cwd=root,
-                        check=True,
-                    )
-                    self.assertNotEqual(head_tree, transient_tree)
-                    self.assertEqual(WO._git(root, "rev-parse", "HEAD^{tree}"), head_tree)
+                with self.assertRaisesRegex(WO.ForensicRequired, "relevant refs changed"):
                     with WO.git_validation_snapshot(root):
-                        self.assertEqual(WO._git_show_bytes(root, "HEAD", "marker.txt"), b"base\n")
-                        self.assertEqual(WO._git_show_bytes(root, "HEAD", "marker.txt"), b"base\n")
-                        WO._require_ancestor(root, head, "HEAD", "test binding")
-                        WO._require_ancestor(root, head, "HEAD", "test binding")
-                        self.assertEqual(len(snapshot["workers"]), 1)
-                    # Restore T -> S before the boundary.  Endpoint-only
-                    # comparison cannot see this ABA, so the frozen query view
-                    # above is the property under test.
-                    original_run(
-                        ["git", "update-ref", "refs/heads/main", head],
-                        cwd=root,
-                        check=True,
-                    )
+                        snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
+                        root_key = str(root.resolve(strict=True))
+                        view = Path(snapshot["roots"][root_key]["view"])
+                        self.assertTrue(view.is_dir())
+                        self.assertEqual(
+                            snapshot["roots"][root_key]["refs"]["head_symbolic"],
+                            "refs/heads/main",
+                        )
+                        self.assertEqual(WO._git(root, "rev-parse", "HEAD"), head)
+                        self.assertEqual(WO._git(root, "rev-parse", "HEAD"), head)
+                        # Move the live ref S -> T between two distinct uncached
+                        # queries.  Both authority reads must still resolve in S.
+                        original_run(
+                            ["git", "update-ref", "refs/heads/main", transient],
+                            cwd=root,
+                            check=True,
+                        )
+                        self.assertNotEqual(head_tree, transient_tree)
+                        self.assertEqual(WO._git(root, "rev-parse", "HEAD^{tree}"), head_tree)
+                        with WO.git_validation_snapshot(root):
+                            self.assertEqual(
+                                WO._git_show_bytes(root, "HEAD", "marker.txt"), b"base\n"
+                            )
+                            self.assertEqual(
+                                WO._git_show_bytes(root, "HEAD", "marker.txt"), b"base\n"
+                            )
+                            WO._require_ancestor(root, head, "HEAD", "test binding")
+                            WO._require_ancestor(root, head, "HEAD", "test binding")
+                            self.assertEqual(len(snapshot["workers"]), 1)
+                        # Restore T -> S before the boundary.  The frozen view
+                        # remains coherent, and the ref/reflog lease still sees
+                        # the otherwise invisible ABA write.
+                        original_run(
+                            ["git", "update-ref", "refs/heads/main", head],
+                            cwd=root,
+                            check=True,
+                        )
                 self.assertEqual(snapshot["workers"], {})
                 self.assertFalse(view.exists())
             exact_queries = [
@@ -1033,6 +1038,101 @@ class WorkObjectV2Tests(unittest.TestCase):
                     for call in git_run.call_args_list
                 )
             )
+
+    def test_git_validation_snapshot_ignores_unrelated_ref_movement(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            marker = root / "marker.txt"
+            marker.write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            head = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            head_tree = subprocess.check_output(
+                ["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True
+            ).strip()
+            other = subprocess.check_output(
+                ["git", "commit-tree", "HEAD^{tree}", "-p", "HEAD"],
+                cwd=root,
+                input="unrelated ref target\n",
+                text=True,
+            ).strip()
+            subprocess.run(
+                ["git", "branch", "unrelated", head], cwd=root, check=True
+            )
+
+            with WO.git_validation_snapshot(root):
+                snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
+                root_key = str(root.resolve(strict=True))
+                state = snapshot["roots"][root_key]
+                view = Path(state["view"])
+                self.assertEqual(WO._git(root, "rev-parse", "HEAD"), head)
+                self.assertEqual(
+                    set(state["relevant_refs"]), {"HEAD", "refs/heads/main"}
+                )
+                subprocess.run(
+                    ["git", "update-ref", "refs/heads/unrelated", other],
+                    cwd=root,
+                    check=True,
+                )
+                self.assertEqual(
+                    WO._git(root, "rev-parse", "HEAD^{tree}"), head_tree
+                )
+
+            self.assertFalse(view.exists())
+            self.assertIsNone(WO._GIT_VALIDATION_SNAPSHOT.get())
+
+    def test_git_validation_snapshot_rejects_explicit_queried_ref_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", "-b", "main"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "user.email", "test@example.invalid"],
+                cwd=root,
+                check=True,
+            )
+            marker = root / "marker.txt"
+            marker.write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "add", "marker.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            head = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            other = subprocess.check_output(
+                ["git", "commit-tree", "HEAD^{tree}", "-p", "HEAD"],
+                cwd=root,
+                input="queried ref target\n",
+                text=True,
+            ).strip()
+            subprocess.run(["git", "branch", "queried", head], cwd=root, check=True)
+
+            with self.assertRaisesRegex(WO.ForensicRequired, "relevant refs changed"):
+                with WO.git_validation_snapshot(root):
+                    snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
+                    root_key = str(root.resolve(strict=True))
+                    state = snapshot["roots"][root_key]
+                    view = Path(state["view"])
+                    self.assertEqual(
+                        WO._git(root, "rev-parse", "refs/heads/queried"), head
+                    )
+                    self.assertIn("refs/heads/queried", state["relevant_refs"])
+                    subprocess.run(
+                        ["git", "update-ref", "refs/heads/queried", other],
+                        cwd=root,
+                        check=True,
+                    )
+
+            self.assertFalse(view.exists())
+            self.assertIsNone(WO._GIT_VALIDATION_SNAPSHOT.get())
 
     def test_git_validation_snapshot_rejects_symbolic_head_identity_drift(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
