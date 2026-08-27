@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "1f1ad404951ea2bc1b71d0a1c62fa07e41a8e31afe27796fe8cd60c65be4c238",
+    "4558ee0eb84721d4a217dcdd93651df789bec8b5e740b794dd05a81ac78e7d1a",
+    "57965587f90cdce5c3dd4fce4260a672afb093bba26e36c287024d7c7acd14f0"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-association-crm-repair-v1-source-qualification-and-protected-activation",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1",
+          "experiments/lm_core/nursery_multiwell_append_recall_v2",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-dfa073d341ce8a21b8296fd6b404bb64",
+          "experiments/lm_core/research_manifests/lmw2-dfa073d341ce8a21b8296fd6b404bb64.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-3d02b7649019dfd1213d951c8cdad5c0"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_cue_association_frontier_v1/README.md",
+          "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py"
+        ]
+      },
+      "statement": "Grant only rung-0, credit-false exact-byte source qualification and protected activation of the four reviewed completion-gated running-mean repair postimages. The repair changes label timing only: plasticity remains closed at the teacher-clamped transient endpoint, the existing autonomous shared-carrier completion interval runs without cue, teacher, or association drive, and only then does local correlation enter the unchanged single running mean. The four postimages are bound by original donor a0ac2eb262ce1e5121466417700d59215224d94f, tree a21e42e841abc160b462e61a69e40b0e2d934597, composed donor e68691c683cdec44dfa5725f884f8f7adab7cfb5, tree 80070a1248dd843f288697e0eb54dce39b71d750, and inventory a0be11c7d52ea176ddb624f27a46656d63ccddf59b55ccd562895488838b4d98. The generated receipt remains evidence rather than activated source; this COMPLETE Decision requires and authorizes no separate activation Work. Grant no scientific result or credit, scientific seed conversion or access, learned-recall or frontier credit, P3-P5 generalization, capacity, growth, biology or biological-memory, Nursery, Living Mind, architecture, safety, integration, promotion, or capability credit, and no preregistration, execution, publisher, retry, override, recovery, RunReceipt, result-publication, preserved-run, lease, journal, incident, or publication-fence authority."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "78f6f046ea19f1de7f6220bfdd09762dc1c67d7f9777a76bc1e393f7a331811a",
+    "role": "decision_maker",
+    "session_id": "20260827T025205Z-fresh-lm-core-evidence-adjudicator-9cb2164c"
+  },
+  "display_id": "NURSERY_CUE_ASSOCIATION_CRM_REPAIR_V1_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T023848Z-codex-retention-sensitivity-v12-author-34a7f525",
+      "20260827T024237Z-codex-retention-builder-v1-4-b4685810",
+      "20260827T024525Z-fresh-lm-core-software-referee-1ebfc4db"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "09d28e00a21953b1bfb8f13e6c99f86a8ca29885",
+  "integration_tree": "c5b22bc14c9ec3881c767d5ac1ed7a89b416973b",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dfa073d341ce8a21b8296fd6b404bb64",
+      "experiments/lm_core/research_manifests/lmw2-dfa073d341ce8a21b8296fd6b404bb64.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-3d02b7649019dfd1213d951c8cdad5c0"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_cue_association_frontier_v1/README.md",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/tests/test_cue_association_frontier.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py"
+    ]
+  },
+  "object_sha256": "1da50142d517bf22f4663a09f7885d2b87d77a8127aeb61a5344f092f16485c4",
+  "object_type": "decision",
+  "prepublication_commit": "36b84299b898b2b56a74f2a48c60ce99905f4072",
+  "prepublication_tree": "f70ebd1efa7182ffca8715e401a4e84156ca59a0",
+  "report": {
+    "bytes": 5109,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dfa073d341ce8a21b8296fd6b404bb64/NURSERY_CUE_ASSOCIATION_CRM_REPAIR_V1_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "78f6f046ea19f1de7f6220bfdd09762dc1c67d7f9777a76bc1e393f7a331811a"
+  },
+  "review_sha256s": [
+    "57965587f90cdce5c3dd4fce4260a672afb093bba26e36c287024d7c7acd14f0"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-dfa073d341ce8a21b8296fd6b404bb64",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4558ee0eb84721d4a217dcdd93651df789bec8b5e740b794dd05a81ac78e7d1a"
+}
