@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-27T06:01:37.252094Z",
+  "branch": "codex/run-244118f6-20260827t060036z-8fed4d8d",
+  "commit": "4694fa2ec952032bcf8763397cfc84911e6cb64f",
+  "content_sha256": "7f4ba10834dd8cccbfb4036d7f0fc3163a6e06332ef07b06047bebc2024888bd",
+  "id": "20260827T060137Z-LM-CORE-RIG-handoff-7f4ba10834dd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260827T060039Z-codex-retention-builder-v1-4-d68a0567",
+    "status": "complete",
+    "summary": "researchctl run 20260827T060036Z-244118f6-qualify-activate-governa-8fed4d8d: passed",
+    "validation": [
+      "command=QUALIFY_ACTIVATE_GOVERNANCE_TRANSACTION_ROOT_FIX_V1"
+    ]
+  },
+  "schema_version": 1
+}
