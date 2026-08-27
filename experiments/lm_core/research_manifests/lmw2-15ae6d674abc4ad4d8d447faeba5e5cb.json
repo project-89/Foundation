@@ -1,0 +1,107 @@
+{
+  "claim": {
+    "claim_id": "nursery-cue-association-frontier-v1-1-source-qualification-and-protected-activation",
+    "max_rung": 0,
+    "statement": "Credit-false exact-byte ENGINEERING source qualification and protected activation only. Authenticate exact clean authority 4801112f856c64a8b3b0e30e95c5ef8a732bb8e9 / tree be7b55b58c6952358632f0bdde7e096974f35de5 and sealed 17-path donor ec14a5a626513b5b1af0e42dda047414d47d89c6 / tree 9d9f0ef881ec4b6ecaa8df9eaec358ea029ef3fe / stable inventory SHA-256 00187f5d37e676ac326affe31fe34637cf6254cd12a9554b571dc57d75a80dc5. Consume directly the six exact COMPLETE authority Decisions for the V2 result, publisher source qualification, publisher protected activation, base V1 source activation, deterministic P2 rule localization, and completion-gated running-mean repair activation. Qualify only the V1.1 identity, textual-seed custody, runner/validator schema bindings, corrected preregistration/design, registration allowlist, isolated publisher adapter, and exact route tests while reusing the activated V1 completion_gated_observation and train_association function objects without copying or changing carrier dynamics, learning mechanics, arms, gains, durations, masks, thresholds, gates, or terminal order. Run exactly once the existing bounded V1.1 source contract, which performs ten static/mocked tests and no scientific dynamics or scientific seed conversion. The Candidate may contain only the 17 authenticated donor postimages and its generated operational receipt root. One independent SOFTWARE Review and one COMPLETE Decision may jointly grant exact-byte qualification and protected activation of only these 17 source, protocol, preregistration, and test postimages; no duplicate activation Work is authorized. Grant no scientific Work, execution, fresh-seed conversion, result, finding, learned-recall or frontier credit, P2-P5 generalization, capacity, growth, biology, biological memory, Nursery, Living Mind, architecture, safety, integration, promotion, or capability credit, and no lease, publish-result, recovery, preserved-run access, RunReceipt, publication journal, incident, retry, override, or publication-fence authority. The future scientific Work must separately depend on the resulting COMPLETE source Decision; no future tuple is fabricated here."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys;exec(''.join(sys.argv[1:]))",
+      "import hashlib,json,os,pathlib,signal,subprocess,time\nP=pathlib.Path;R=P.cwd().resolve();START=time.monotonic();LIMIT=90.0\nBASE='4801112f856c64a8b3b0e30e95c5ef8a732bb8e9';BT='be7b55b58c6952358632f0bdde7e096974f35de5';DONOR='ec14a5a626513b5b1af0e42dda047414d47d89c6';DT='9d9f0ef881ec4b6ecaa8df9eaec358ea029ef3fe';PACK='00187f5d37e676ac326affe31fe34637cf6254cd12a9554b571dc57d75a80dc5'\nC='experiments/lm_core/';V=C+'nursery_cue_association_frontier_v1/';N=C+'nursery_cue_association_frontier_v1_1/'\nPATHS=(C+'command_center/research_registration.py',C+'command_center/scientific_result_publisher.py',V+'runner.py',V+'validate_results.py',N+'README.md',N+'__init__.py',N+'model.py',N+'requirements-science.lock',N+'runner.py',N+'scientific_preregistration.json',N+'source_contract_check.py',N+'tests/__init__.py',N+'tests/test_successor_bindings.py',N+'validate_results.py',C+'protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_DESIGN_2026-08-27.md',C+'tests/test_research_runtime.py',C+'tests/test_scientific_result_publisher.py')\nSTATUSES=('M','M','M','M','A','A','A','A','A','A','A','A','A','A','A','M','M')\nDEPS=(('lmw2-0f845171e9ed11b4153ac7a9d373ae79','6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c','ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec'),('lmw2-d9bce706b000f2281ea274239b13cb28','f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24','33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc'),('lmw2-563867e5eda4d9649ad7fa6c14de7709','6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081','5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96'))\ndef expired(*_):raise TimeoutError('90-second V1.1 source-activation wall exhausted')\nsignal.signal(signal.SIGALRM,expired);signal.alarm(90)\n",
+      "DEPS+=(('lmw2-de56eb0b2fbddc3ed7306de60422f8aa','f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe','5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a'),('lmw2-3d02b7649019dfd1213d951c8cdad5c0','4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6','5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464'),('lmw2-dfa073d341ce8a21b8296fd6b404bb64','4558ee0eb84721d4a217dcdd93651df789bec8b5e740b794dd05a81ac78e7d1a','1da50142d517bf22f4663a09f7885d2b87d77a8127aeb61a5344f092f16485c4'))\ndef run(argv,check=True,text=False):\n left=LIMIT-(time.monotonic()-START);assert left>0,'internal wall exhausted';q=subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,text=text,timeout=left,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1'})\n if check and q.returncode:raise RuntimeError((argv,q.returncode,q.stdout,q.stderr))\n return q\ndef gout(*args):return run(['git',*args]).stdout\ndef gt(*args):return gout(*args).decode().strip()\ndef H(raw):return hashlib.sha256(raw).hexdigest()\ndef stable(value):return (json.dumps(value,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\ndef object_sha(value):\n row=dict(value);row.pop('object_sha256',None);return H(stable(row))\n",
+      "def ident(revision,candidate_path):\n if run(['git','cat-file','-e',f'{revision}:{candidate_path}'],check=False).returncode:return None\n raw=gout('show',f'{revision}:{candidate_path}');fields=gt('ls-tree',revision,'--',candidate_path).split();assert len(fields)>=4 and fields[1]=='blob';return {'bytes':len(raw),'git_blob':fields[2],'mode':fields[0],'sha256':H(raw)}\ndef load(work_id,work_spec_sha256,decision_sha256):\n candidate_path=R/'program/living_mind/work_objects'/work_id/'decision'/(decision_sha256+'.json');value=json.loads(candidate_path.read_bytes());assert value['work_id']==work_id and value['work_spec_sha256']==work_spec_sha256 and value['object_sha256']==decision_sha256 and object_sha(value)==decision_sha256 and value['disposition']=='complete';return value\ndef staged():return [tuple(row.split('\\t',1)) for row in gt('diff','--cached','--name-status','--no-renames').splitlines()]\nassert gout('status','--porcelain=v1','-z','--untracked-files=all')==b''\nfor revision,tree in ((BASE,BT),(DONOR,DT)):assert gt('rev-parse',revision)==revision and gt('rev-parse',revision+'^{tree}')==tree\nassert gt('rev-parse',DONOR+'^')==BASE and gt('rev-list','--count',BASE+'..'+DONOR)=='1' and run(['git','merge-base','--is-ancestor',BASE,'HEAD'],check=False).returncode==0\nassert all(ident('HEAD',candidate_path)==ident(BASE,candidate_path) for candidate_path in PATHS)\nactual=[]\nfor line in gt('diff','--name-status','--no-renames',BASE,DONOR).splitlines():status,candidate_path=line.split('\\t',1);actual.append((status,candidate_path))\nassert tuple(actual)==tuple(zip(STATUSES,PATHS))\n",
+      "inventory=[]\nfor candidate_path in PATHS:\n post=ident(DONOR,candidate_path);assert post is not None;inventory.append(f'{candidate_path}\\t{post[\"mode\"]}\\t{post[\"git_blob\"]}\\t{post[\"bytes\"]}\\t{post[\"sha256\"]}\\n')\nassert H(''.join(inventory).encode())==PACK\nfor dependency in DEPS:load(*dependency)\nrun(['git','restore','--source',DONOR,'--staged','--worktree','--',*PATHS]);run(['git','diff','--cached','--check'])\nassert staged()==list(zip(STATUSES,PATHS)) and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b''\nfor candidate_path in PATHS:\n raw=(R/candidate_path).read_bytes();fields=gt('ls-files','-s','--',candidate_path).split();assert {'bytes':len(raw),'git_blob':gt('hash-object',candidate_path),'mode':fields[0],'sha256':H(raw)}==ident(DONOR,candidate_path)\ncontract_run=run([C+'run_exact_python.sh',N+'source_contract_check.py'],text=True);assert contract_run.stderr==''\ncontract=json.loads(contract_run.stdout);assert contract['status']=='NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SOURCE_PASS' and contract['focused_tests']==10 and contract['static']['activated_learning_functions_reused']==2 and contract['static']['publisher_dependencies']==6 and contract['static']['scientific_dynamics_executed'] is False and contract['static']['scientific_seed_conversion'] is False\nassert staged()==list(zip(STATUSES,PATHS)) and gout('diff','--name-status','--no-renames')==b'' and gout('ls-files','--others','--exclude-standard')==b'' and gout('diff','--cached','--check')==b''\nassert not any(item.name=='__pycache__' or item.suffix=='.pyc' for item in (R/N).rglob('*'))\nelapsed=time.monotonic()-START;assert elapsed<LIMIT;signal.alarm(0)\nprint(json.dumps({'status':'PASS','base_commit':BASE,'base_tree':BT,'donor_commit':DONOR,'donor_tree':DT,'inventory_sha256':PACK,'candidate_source_paths':len(PATHS),'focused_tests':contract['focused_tests'],'authority_decisions':len(DEPS),'source_qualification':True,'protected_activation':True,'activation_effective_on_complete_decision':True,'scientific_seed_conversion':False,'scientific_dynamics':False,'scientific_execution':False,'lease_operation':False,'result_publication':False,'result_recovery':False,'credit':False,'elapsed_seconds':round(elapsed,6)},sort_keys=True))"
+    ],
+    "command_id": "QUALIFY_ACTIVATE_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SOURCE",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec",
+      "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+      "work_spec_sha256": "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c"
+    },
+    {
+      "decision_sha256": "33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc",
+      "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+      "work_spec_sha256": "f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24"
+    },
+    {
+      "decision_sha256": "5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96",
+      "work_id": "lmw2-563867e5eda4d9649ad7fa6c14de7709",
+      "work_spec_sha256": "6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081"
+    },
+    {
+      "decision_sha256": "5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a",
+      "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+      "work_spec_sha256": "f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe"
+    },
+    {
+      "decision_sha256": "5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464",
+      "work_id": "lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+      "work_spec_sha256": "4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6"
+    },
+    {
+      "decision_sha256": "1da50142d517bf22f4663a09f7885d2b87d77a8127aeb61a5344f092f16485c4",
+      "work_id": "lmw2-dfa073d341ce8a21b8296fd6b404bb64",
+      "work_spec_sha256": "4558ee0eb84721d4a217dcdd93651df789bec8b5e740b794dd05a81ac78e7d1a"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SOURCE_ACTIVATION_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "hypothesis_id": "LMHYP-0035",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SOURCE_ACTIVATION_ENGINEERING",
+  "question": "Can the exact sealed V1.1 identity and custody shell be source-qualified and protected-activated over the already activated completion-gated running-mean cue mechanics without changing any scientific mechanism, accessing scientific seeds, or running scientific dynamics?",
+  "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:V1_1_SOURCE_ACTIVATION:V1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate/CueWithdrawalRecall.lean",
+    "experiments/lm_core/command_center",
+    "experiments/lm_core/hypotheses/LMHYP-0035.json",
+    "experiments/lm_core/nursery_cue_association_frontier_v1",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+    "experiments/lm_core/results/nursery_multiwell_append_recall_v2/governed-v2/result.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+    "program/living_mind/work_objects/lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+    "program/living_mind/work_objects/lmw2-563867e5eda4d9649ad7fa6c14de7709",
+    "program/living_mind/work_objects/lmw2-d9bce706b000f2281ea274239b13cb28",
+    "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+    "program/living_mind/work_objects/lmw2-dfa073d341ce8a21b8296fd6b404bb64"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-cue-association-v1-1-source-activation",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/README.md",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/requirements-science.lock",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/runner.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/scientific_preregistration.json",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/source_contract_check.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/tests/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/tests/test_successor_bindings.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/validate_results.py",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_DESIGN_2026-08-27.md",
+    "experiments/lm_core/tests/test_research_runtime.py",
+    "experiments/lm_core/tests/test_scientific_result_publisher.py"
+  ]
+}
