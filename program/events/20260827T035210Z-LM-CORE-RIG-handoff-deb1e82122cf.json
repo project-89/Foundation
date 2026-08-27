@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-27T03:52:10.488271Z",
+  "branch": "codex/run-ca0e7c5d-20260827t035109z-84931693",
+  "commit": "fd240856f9e5c4792489bcc7349707fa02cf867a",
+  "content_sha256": "deb1e82122cfe91104711316b4ffbec53b860a6f9ebe642bd89248f47cfbdb6f",
+  "id": "20260827T035210Z-LM-CORE-RIG-handoff-deb1e82122cf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260827T035111Z-codex-retention-builder-v1-4-f51ee54b",
+    "status": "failed",
+    "summary": "researchctl run 20260827T035109Z-ca0e7c5d-run-nursery-cue-associat-84931693: failed",
+    "validation": [
+      "command=RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SCIENTIFIC"
+    ]
+  },
+  "schema_version": 1
+}
