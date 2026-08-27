@@ -231,13 +231,35 @@ The dated journal is often the real story behind a polished paper. Surface on de
 ## §4. Surfacing prior work without loading everything
 
 1. Start from the spine's ledger, not a blank search.
-2. Fan out a read-only search over `journal/theory/`, `papers/`, `out/`. The dated journals record what
+2. **Search Foundation before leaving Foundation.** List and search both `docs/` and `experiments/`,
+   then bind relevant artifacts back to `program/claims/`, `program/packets/`, and
+   `program/architecture/living_mind.json`. This repository is the primary Living Mind archive, not
+   merely its proof layer. A Living Mind audit that omits either `docs/` or `experiments/` is incomplete.
+3. Before declaring a mechanism absent, open, refuted, or solved, distinguish the artifact classes:
+   design/derivation, preregistration, implementation, run output, referee/adjudication, and
+   machine-checked claim closure. A preregistration is a plan, a run is not automatically a verdict,
+   and a dedicated document means prior work exists even when its claim remains frontier.
+4. Preserve exact scope when reconciling results. Sequence length, retention interval, reader class,
+   control arm, sign condition, and substrate are part of the claim. Over-retraction is the mirror
+   image of stale promotion.
+5. Fan out a read-only search over `journal/theory/`, `papers/`, `out/`. The dated journals record what
    was *actually found*, including walk-backs the papers omit — the dated trail usually beats the paper.
-3. **Read the actual artifact, not a summary.** If a claim rests on a number, open the file that holds it.
-4. Cross-check the polished claim against the saved data — papers here have stated "DERIVED / N-of-N
+   If a supplied correction resolves only in the parent corpus, report it as `external/unindexed`;
+   use `foundationctl record-import` to identify its canonical source before proposing migration.
+   Absence from Foundation is an indexing gap, not evidence that the work does not exist.
+6. **Read the actual artifact, not a summary.** If a claim rests on a number, open the file that holds it.
+7. Cross-check the polished claim against the saved data — papers here have stated "DERIVED / N-of-N
    converged" over data that is `converged:false`. The data directory is ground truth; the abstract is a claim.
-5. When you spawn sub-agents, treat their output like a paper: **verify their file/number claims** — a
-   sub-agent in this program cited result files that did not exist while reporting numbers from another file.
+8. When you spawn sub-agents, give every relevant agent the Foundation root explicitly, partition by
+   open question rather than directory, and treat their output like a paper: **verify their file/number
+   claims** — a sub-agent in this program cited result files that did not exist while reporting numbers
+   from another file.
+9. Track retrieval state independently of scientific status. Use `indexed`, `external/unindexed`,
+   `retrieved/unreconciled`, and `reconciled`; discovery never promotes a claim, and retrieval failure
+   never retracts one. Any absence report must name the searched roots and terms.
+10. A hold is valid only while its named premise remains valid. Record the premise, its supporting
+    artifact, and a concrete expiry or recheck condition. A changed premise turns the hold into
+    `recheck-required`, not an inherited veto.
 
 ---
 
