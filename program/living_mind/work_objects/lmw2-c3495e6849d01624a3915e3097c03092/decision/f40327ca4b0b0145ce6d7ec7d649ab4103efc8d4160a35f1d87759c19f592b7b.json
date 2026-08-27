@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "416d8a07c104882c7e36ffb75cb9e6dc0cab62d4f5f6e154da036d88addb95e4",
+    "afa13e0b0ecac6b30dd495e6422cc1161ed0895b3abb8a0c5b6fb62680ba95ed",
+    "cbffa960eb7257121fa87c9ecf84bdaaa89c370fe1237e454a880843f1f9d319"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "416d8a07c104882c7e36ffb75cb9e6dc0cab62d4f5f6e154da036d88addb95e4",
+      "reason": "repair only the synthetic runpy probe that patched the copied mapping returned by runpy.run_path instead of entrypoint['main'].__globals__: freeze researchctl exactly at SHA-256 108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b / Git blob fe43ee52e2b6ce8e07ca21fc2ff9cc44ed3749d1 / 3761 bytes / mode 100755, and permit a delta only in experiments/lm_core/tests/test_research_runtime.py so the one ambient-publication synthetic probe obtains the live namespace through entrypoint['main'].__globals__, installs the hostile _runtime_process_state there, and routes its intercept through that namespace; preserve every other test and assertion byte-for-byte except strictly necessary references caused by that local binding. Preserve the original question, dependency, credit-false rung-0 ceiling, exact two-source-path surface, roles and separations, scheduling, common qualification transaction, exact six-test class and cache census, environment binding, immutable fresh generation-bound receipt, all V1.2 Work/Candidate/Review/run/output/absence seals, the failed ambient publication and denied readiness scars, and the exact future cwd/argv/actor/timeout process envelope. Only a fresh six-of-six PASS receipt, independent SOFTWARE Review, and distinct COMPLETE Decision may qualify and activate the successor bytes and mint exactly one future process entry. Grant generation 1 only; no generation-0 retry or receipt reuse and no current activation, process grant, publish-result, recover-result, publisher, recovery, scientific execution, preserved-run mutation, fence, journal, incident, RunReceipt, result interpretation, or credit."
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "researchctl-exact-publication-bootstrap-after-packet-v1-source-and-one-shot-publish-entry",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092"
+        ]
+      },
+      "statement": "Deny the exact generation-0 credit-false rung-0 source-qualification, protected-activation, activation, and one-shot publication-process-entry claim. The sole focused receipt exited 1 because the synthetic runpy probe patched a copied mapping rather than main.__globals__, and the sole applicable SOFTWARE Review is FATAL. Five passing tests and statically coherent production mechanics do not satisfy the frozen six-of-six gate. Candidate source/test postimages remain evidence only. Grant no qualification, activation, one-shot entry, execution, publication, recovery, retry, rerun, readiness rerun, preserved-run access, fence, journal, incident, RunReceipt, source, result, empirical, scientific, Nursery, Living Mind, architecture, safety, integration, promotion, capability, or other credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-researchctl-bootstrap-g0-adjudicator",
+    "context_sha256": "7c0d5578bfe6304946883f04c74a1b4294504608906536a4a30b2687f33c62ce",
+    "role": "decision_maker",
+    "session_id": "20260827T162715Z-fresh-researchctl-bootstrap-g0-adjudicator-runpy-live-globals"
+  },
+  "display_id": "RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_AFTER_PACKET_V1",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T160549Z-codex-retention-sensitivity-v12-author-55f1dd08",
+      "20260827T160814Z-codex-retention-builder-v1-4-675a3678",
+      "20260827T161418Z-fresh-lm-core-software-referee-3060d5ff"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092"
+    ]
+  },
+  "object_sha256": "f40327ca4b0b0145ce6d7ec7d649ab4103efc8d4160a35f1d87759c19f592b7b",
+  "object_type": "decision",
+  "prepublication_commit": "628b047ca8f3b89384e6488a2cfd2e356097e2d6",
+  "prepublication_tree": "d038d34c82de6a88b25fa7c12ed1333c40ea3dd1",
+  "report": {
+    "bytes": 9269,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092/RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_G0_CORRECTED_DECISION_2026-08-27.md",
+    "sha256": "7c0d5578bfe6304946883f04c74a1b4294504608906536a4a30b2687f33c62ce"
+  },
+  "review_sha256s": [
+    "afa13e0b0ecac6b30dd495e6422cc1161ed0895b3abb8a0c5b6fb62680ba95ed"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-c3495e6849d01624a3915e3097c03092",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "416d8a07c104882c7e36ffb75cb9e6dc0cab62d4f5f6e154da036d88addb95e4"
+}
