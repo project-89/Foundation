@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-27T11:54:59.800289Z",
+  "branch": "codex/output-latch-factorial-complete-activated-20260827",
+  "commit": "ea4c0668dd4fa95f0e0c8356cb92738b15090e2f",
+  "content_sha256": "a88d91b7ce8b629d97a740451549d2497cb182001eb833d4f53d6cf15e28c657",
+  "id": "20260827T115459Z-LM-CORE-RIG-handoff-a88d91b7ce8b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Guarded fast-forward Decision lineage to canonical main; no activation sequel."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260827T115254Z-fresh-lm-core-evidence-adjudicator-61dab665",
+    "status": "complete",
+    "summary": "Completed sole output-latch factorial Decision 70d2045c8c71a8cce7ff50f83ec9a558dfc560a77bd5571606b8c75873b67c9b after HEAD-ancestral census activation.",
+    "validation": [
+      "Sole SOFTWARE PASS authenticated; exact seven postimages jointly qualified and protected-activated; evidence result remains credit-false; no tests or checker rerun."
+    ]
+  },
+  "schema_version": 1
+}
