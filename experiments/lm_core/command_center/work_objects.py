@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
+import contextlib
+import contextvars
 import datetime as dt
+import functools
 import hashlib
 import json
 import os
@@ -170,6 +173,163 @@ class WorkObjectError(ValueError):
 
 class ForensicRequired(WorkObjectError):
     """The affected closure is ambiguous and must not launch work."""
+
+
+_GIT_VALIDATION_SNAPSHOT: contextvars.ContextVar[dict[str, Any] | None] = (
+    contextvars.ContextVar("living_mind_git_validation_snapshot", default=None)
+)
+
+
+def _git_ref_snapshot(root: Path) -> tuple[bytes, bytes]:
+    """Capture every ref plus detached/symbolic HEAD without using the query cache."""
+
+    head = subprocess.run(
+        ["git", "rev-parse", "--verify", "HEAD"],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    refs = subprocess.run(
+        ["git", "for-each-ref", "--format=%(refname) %(objectname)"],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if head.returncode != 0 or refs.returncode != 0:
+        detail = (
+            head.stderr.decode("utf-8", errors="replace").strip()
+            or refs.stderr.decode("utf-8", errors="replace").strip()
+        )
+        raise ForensicRequired(f"cannot bind Git validation snapshot: {detail}")
+    return head.stdout, refs.stdout
+
+
+def _remember_git_root(snapshot: dict[str, Any], root: Path) -> str:
+    root_key = str(root.resolve(strict=True))
+    roots = snapshot["roots"]
+    if root_key not in roots:
+        roots[root_key] = _git_ref_snapshot(Path(root_key))
+    return root_key
+
+
+@contextlib.contextmanager
+def git_validation_snapshot(root: Path) -> Iterable[None]:
+    """Deduplicate immutable Git reads inside one ref-stable validation operation.
+
+    Historical validation used to launch the same exact Git command hundreds of
+    times while recursively checking activation and dependency closures.  A
+    snapshot caches only Git query results, never mutable filesystem reads.  The
+    complete ref set and HEAD are compared at the operation boundary, so a
+    concurrent authority change fails closed instead of validating mixed views.
+    Nested callers share the same snapshot and the cache is always discarded.
+    """
+
+    active = _GIT_VALIDATION_SNAPSHOT.get()
+    if active is not None:
+        try:
+            _remember_git_root(active, root)
+        except ForensicRequired:
+            yield
+            return
+        yield
+        return
+    snapshot: dict[str, Any] = {"queries": {}, "roots": {}, "validations": {}}
+    try:
+        _remember_git_root(snapshot, root)
+    except ForensicRequired:
+        # Preserve the underlying operation's own inactive/non-repository error
+        # semantics.  A query cache is an optimization, never a new admission
+        # prerequisite.
+        yield
+        return
+    token = _GIT_VALIDATION_SNAPSHOT.set(snapshot)
+    try:
+        yield
+    except BaseException:
+        raise
+    else:
+        for root_key, before in snapshot["roots"].items():
+            if _git_ref_snapshot(Path(root_key)) != before:
+                raise ForensicRequired("Git refs changed during validation snapshot")
+    finally:
+        _GIT_VALIDATION_SNAPSHOT.reset(token)
+
+
+def _run_git_query(
+    argv: Sequence[str],
+    *,
+    cwd: Path,
+    input: bytes | str | None = None,
+    stdout: int | None = subprocess.PIPE,
+    stderr: int | None = subprocess.PIPE,
+    text: bool = False,
+    check: bool = False,
+) -> subprocess.CompletedProcess[Any]:
+    """Run or reuse one exact Git query in the active validation snapshot."""
+
+    snapshot = _GIT_VALIDATION_SNAPSHOT.get()
+    cache_key: tuple[Any, ...] | None = None
+    if snapshot is not None:
+        try:
+            root_key = _remember_git_root(snapshot, cwd)
+        except ForensicRequired:
+            root_key = None
+        if root_key is not None:
+            cache_key = (
+                root_key,
+                tuple(argv),
+                input,
+                stdout,
+                stderr,
+                text,
+                check,
+            )
+            cached = snapshot["queries"].get(cache_key)
+            if cached is not None:
+                return cached
+    result = subprocess.run(
+        list(argv),
+        cwd=cwd,
+        input=input,
+        stdout=stdout,
+        stderr=stderr,
+        text=text,
+        check=check,
+    )
+    if cache_key is not None:
+        snapshot["queries"][cache_key] = result
+    return result
+
+
+def _git_snapshot_operation(function: Any) -> Any:
+    """Give direct library callers the same bounded query snapshot as the CLI."""
+
+    @functools.wraps(function)
+    def wrapped(root: Path, *args: Any, **kwargs: Any) -> Any:
+        with git_validation_snapshot(root):
+            return function(root, *args, **kwargs)
+
+    return wrapped
+
+
+def _validation_memo_key(
+    root: Path, namespace: str, records: Sequence[Mapping[str, Any]]
+) -> tuple[Any, ...] | None:
+    """Bind a semantic-validation memo to exact canonical record bytes."""
+
+    snapshot = _GIT_VALIDATION_SNAPSHOT.get()
+    if snapshot is None:
+        return None
+    try:
+        root_key = _remember_git_root(snapshot, root)
+    except ForensicRequired:
+        return None
+    record_digests = tuple(
+        sha256_bytes(stable_json_bytes(dict(record))) for record in records
+    )
+    return root_key, namespace, record_digests
 
 
 def stable_json(value: Any) -> str:
@@ -623,7 +783,7 @@ def _load_authority_successor_file(root: Path) -> dict[str, Any] | None:
 def _git_blob_identity_at(
     root: Path, revision: str, relative: str
 ) -> dict[str, Any] | None:
-    listed = subprocess.run(
+    listed = _run_git_query(
         ["git", "ls-tree", revision, "--", relative],
         cwd=root,
         stdout=subprocess.PIPE,
@@ -879,7 +1039,7 @@ def validate_authority_successor(
             f"authority-successor certificate has {len(introductions)} Git introductions"
         )
     introduction = introductions[0]
-    if subprocess.run(
+    if _run_git_query(
         ["git", "merge-base", "--is-ancestor", introduction, "HEAD"],
         cwd=root,
         stdout=subprocess.DEVNULL,
@@ -1024,7 +1184,7 @@ def validate_activation(root: Path, certificate: Mapping[str, Any]) -> dict[str,
             f"activation certificate has {len(introductions)} HEAD-ancestral introductions"
         )
     introduction = introductions[0]
-    if subprocess.run(
+    if _run_git_query(
         ["git", "merge-base", "--is-ancestor", introduction, "HEAD"],
         cwd=root,
         stdout=subprocess.DEVNULL,
@@ -1049,7 +1209,7 @@ def validate_activation(root: Path, certificate: Mapping[str, Any]) -> dict[str,
     ):
         raise ForensicRequired("activation certificate was deleted or reintroduced")
     raw = stable_json_bytes(value)
-    shown = subprocess.run(
+    shown = _run_git_query(
         ["git", "show", f"{introduction}:{relative}"],
         cwd=root,
         stdout=subprocess.PIPE,
@@ -1136,6 +1296,7 @@ def validate_activation(root: Path, certificate: Mapping[str, Any]) -> dict[str,
     return value
 
 
+@_git_snapshot_operation
 def load_activation(root: Path) -> dict[str, Any] | None:
     """Read and validate one exact activation-certificate snapshot."""
 
@@ -1428,6 +1589,7 @@ def publish_bytes_no_replace(root: Path, relative: PurePosixPath, raw: bytes) ->
         os.close(directory_fd)
 
 
+@_git_snapshot_operation
 def publish_object(root: Path, record: Mapping[str, Any]) -> Path:
     require_activation(root)
     validated = validate_record(root, dict(record))
@@ -1445,6 +1607,7 @@ def publish_object(root: Path, record: Mapping[str, Any]) -> Path:
     return path
 
 
+@_git_snapshot_operation
 def validate_proposed_object(
     root: Path, record: Mapping[str, Any]
 ) -> dict[str, Any]:
@@ -1536,7 +1699,7 @@ def validate_proposed_object(
 
 
 def _git(root: Path, *args: str, check: bool = True) -> str:
-    result = subprocess.run(
+    result = _run_git_query(
         ["git", *args],
         cwd=root,
         stdout=subprocess.PIPE,
@@ -1578,7 +1741,7 @@ def validate_introductions(root: Path, record: Mapping[str, Any]) -> list[str]:
             )
         if _git(root, "rev-parse", f"{expected_parent}^{{tree}}") != expected_tree:
             raise ForensicRequired("prepublication parent tree mismatch")
-        blob = subprocess.run(
+        blob = _run_git_query(
             ["git", "show", f"{introduction}:{relative}"],
             cwd=root,
             stdout=subprocess.PIPE,
@@ -1587,7 +1750,7 @@ def validate_introductions(root: Path, record: Mapping[str, Any]) -> list[str]:
         )
         if blob.returncode != 0 or blob.stdout != expected_raw:
             raise ForensicRequired(f"introduction {introduction} has unequal object bytes")
-        if subprocess.run(
+        if _run_git_query(
             ["git", "merge-base", "--is-ancestor", introduction, "HEAD"],
             cwd=root,
             stdout=subprocess.DEVNULL,
@@ -1603,7 +1766,7 @@ def _batched_path_history(
 ) -> dict[str, list[str]]:
     """Return object-store path changes with one NUL-framed Git history walk."""
 
-    result = subprocess.run(
+    result = _run_git_query(
         [
             "git", "log", "--all", "--full-history", "--format=C:%H",
             "--name-only", "-z", f"--diff-filter={diff_filter}", "--",
@@ -1658,7 +1821,7 @@ def _batch_commit_parents(root: Path) -> dict[str, list[str]]:
 def _batch_check_expressions(root: Path, expressions: Sequence[str]) -> list[tuple[str, str]]:
     if not expressions:
         return []
-    result = subprocess.run(
+    result = _run_git_query(
         ["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"],
         cwd=root,
         input="".join(f"{expression}\n" for expression in expressions).encode("utf-8"),
@@ -1684,7 +1847,7 @@ def _batch_check_expressions(root: Path, expressions: Sequence[str]) -> list[tup
 def _batch_blob_expressions(root: Path, expressions: Sequence[str]) -> list[bytes]:
     if not expressions:
         return []
-    result = subprocess.run(
+    result = _run_git_query(
         ["git", "cat-file", "--batch"],
         cwd=root,
         input="".join(f"{expression}\n" for expression in expressions).encode("utf-8"),
@@ -1733,6 +1896,13 @@ def validate_introductions_batch(
 
     if not records:
         return {}
+    memo_key = _validation_memo_key(root, "introductions", records)
+    snapshot = _GIT_VALIDATION_SNAPSHOT.get()
+    if memo_key is not None and memo_key in snapshot["validations"]:
+        return {
+            path: list(introductions)
+            for path, introductions in snapshot["validations"][memo_key].items()
+        }
     expected: dict[str, Mapping[str, Any]] = {}
     for record in records:
         relative = object_relative_path(record).as_posix()
@@ -1783,6 +1953,11 @@ def validate_introductions_batch(
             raise ForensicRequired("prepublication parent tree mismatch")
         if blob != stable_json_bytes(dict(record)):
             raise ForensicRequired(f"introduction {introduction} has unequal object bytes")
+    if memo_key is not None:
+        snapshot["validations"][memo_key] = {
+            path: list(introductions)
+            for path, introductions in introductions_by_path.items()
+        }
     return introductions_by_path
 
 
@@ -1948,6 +2123,7 @@ def _load_affected_objects_for_roots(
     return records
 
 
+@_git_snapshot_operation
 def load_affected_objects(
     root: Path,
     work_id: str,
@@ -2575,7 +2751,7 @@ def validate_dependency_closure(
 
 
 def _git_show_bytes(root: Path, revision: str, relative: str) -> bytes:
-    result = subprocess.run(
+    result = _run_git_query(
         ["git", "show", f"{revision}:{relative}"],
         cwd=root,
         stdout=subprocess.PIPE,
@@ -2594,7 +2770,7 @@ def _tree_blobs_at(
 ) -> list[tuple[str, str, str, bytes]]:
     """Read a bound tree slice with one ls-tree and one cat-file batch."""
 
-    listed = subprocess.run(
+    listed = _run_git_query(
         ["git", "ls-tree", "-r", "-z", revision, "--", *paths],
         cwd=root,
         stdout=subprocess.PIPE,
@@ -2626,7 +2802,7 @@ def _tree_blobs_at(
         metadata.append((mode, oid, path))
     if not metadata:
         return []
-    batch = subprocess.run(
+    batch = _run_git_query(
         ["git", "cat-file", "--batch"],
         cwd=root,
         input="".join(f"{oid}\n" for _, oid, _ in metadata).encode("ascii"),
@@ -2858,7 +3034,7 @@ def activation_roots(
 
 
 def _require_ancestor(root: Path, ancestor: str, descendant: str, label: str) -> None:
-    result = subprocess.run(
+    result = _run_git_query(
         ["git", "merge-base", "--is-ancestor", ancestor, descendant],
         cwd=root,
         stdout=subprocess.DEVNULL,
@@ -2912,6 +3088,10 @@ def _causal_digests(record: Mapping[str, Any]) -> list[str]:
 def validate_git_causality(root: Path, records: Sequence[Mapping[str, Any]]) -> None:
     """Require every declared causal parent to exist byte-exact before its child."""
 
+    memo_key = _validation_memo_key(root, "git_causality", records)
+    snapshot = _GIT_VALIDATION_SNAPSHOT.get()
+    if memo_key is not None and memo_key in snapshot["validations"]:
+        return
     by_digest = {str(row["object_sha256"]): row for row in records}
     for child in records:
         prepublication = str(child["prepublication_commit"])
@@ -2963,7 +3143,7 @@ def validate_git_causality(root: Path, records: Sequence[Mapping[str, Any]]) -> 
                 ):
                     continue
                 relative = object_relative_path(review).as_posix()
-                shown = subprocess.run(
+                shown = _run_git_query(
                     ["git", "show", f"{prepublication}:{relative}"],
                     cwd=root,
                     stdout=subprocess.PIPE,
@@ -2991,6 +3171,8 @@ def validate_git_causality(root: Path, records: Sequence[Mapping[str, Any]]) -> 
                             str(commit),
                             "Candidate to Decision integration",
                         )
+    if memo_key is not None:
+        snapshot["validations"][memo_key] = True
 
 
 def _validate_file_identity_at(
@@ -3047,6 +3229,10 @@ def _candidate_inventory(root: Path, parent: str, commit: str) -> tuple[list[str
 
 
 def validate_candidate_git_seal(root: Path, candidate: Mapping[str, Any]) -> None:
+    memo_key = _validation_memo_key(root, "candidate_git_seal", [candidate])
+    snapshot = _GIT_VALIDATION_SNAPSHOT.get()
+    if memo_key is not None and memo_key in snapshot["validations"]:
+        return
     commit = str(candidate["candidate_commit"])
     tree = str(candidate["candidate_tree"])
     seal = candidate.get("clean_main_seal", {})
@@ -3086,6 +3272,8 @@ def validate_candidate_git_seal(root: Path, candidate: Mapping[str, Any]) -> Non
             },
             f"Candidate focused receipt[{index}]",
         )
+    if memo_key is not None:
+        snapshot["validations"][memo_key] = True
 
 
 def _reviews_by_kind(closure: Mapping[str, Any]) -> dict[str, list[dict[str, Any]]]:
@@ -3573,6 +3761,7 @@ def work_context(records: Sequence[Mapping[str, Any]], work_id: str) -> dict[str
     return bundle
 
 
+@_git_snapshot_operation
 def check_work(
     root: Path,
     work_id: str,
@@ -3649,6 +3838,7 @@ __all__ = [
     "object_relative_path",
     "mutation_census_v1",
     "enforce_publication_mutation_v1",
+    "git_validation_snapshot",
     "object_sha256",
     "overlay_activity",
     "parse_json_bytes",
