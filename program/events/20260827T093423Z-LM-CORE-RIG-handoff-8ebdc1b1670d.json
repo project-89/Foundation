@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-27T09:34:23.990471Z",
+  "branch": "codex/run-6d2e4875-20260827t093400z-8cfcad2a",
+  "commit": "e763c1dd061ecae1f05e64696412281189b8f90a",
+  "content_sha256": "8ebdc1b1670df237e92c1b507247ecc8757ce541a4e280bbde844873aff2053a",
+  "id": "20260827T093423Z-LM-CORE-RIG-handoff-8ebdc1b1670d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260827T093403Z-codex-retention-builder-v1-4-e1a96861",
+    "status": "complete",
+    "summary": "researchctl run 20260827T093400Z-6d2e4875-qualify-activate-cue-ass-8cfcad2a: passed",
+    "validation": [
+      "command=QUALIFY_ACTIVATE_CUE_ASSOCIATION_P2_P4_LOCALIZATION_V1"
+    ]
+  },
+  "schema_version": 1
+}
