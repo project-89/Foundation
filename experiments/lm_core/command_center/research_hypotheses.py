@@ -20,7 +20,6 @@ DOMAIN_SCHEMA = Path("experiments/lm_core/hypothesis_domains.schema.json")
 HYPOTHESIS_ROOT = Path("experiments/lm_core/hypotheses")
 MANIFEST_ROOT = Path("experiments/lm_core/research_manifests")
 MANIFEST_SCHEMA = Path("experiments/lm_core/research_manifest.schema.json")
-WORK_OBJECT_ROOT = Path("program/living_mind/work_objects")
 
 
 class HypothesisError(RuntimeError):
@@ -50,28 +49,57 @@ def _load_json(path: Path) -> Any:
 def _validate_manifest_work_spec_binding(
     work_id: str,
     manifest_sha256: str,
-    work_specs: list[dict[str, Any]],
-) -> None:
-    foreign_work_specs = [
-        work_spec for work_spec in work_specs
-        if work_spec.get("work_id") != work_id
+    work_records: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Validate one local authority lineage and return its active WorkSpec.
+
+    A research manifest binds the founding generation.  Later WorkSpecs are
+    selected only through the validated correction/supersession lineage, so a
+    legitimate successor neither duplicates nor rewrites that frozen binding.
+    """
+    foreign_records = [
+        record for record in work_records
+        if record.get("work_id") != work_id
     ]
-    if foreign_work_specs:
+    if foreign_records:
         raise HypothesisError(f"research manifest/WorkSpec work_id mismatch: {work_id}")
-    matching_work_specs = [
-        work_spec for work_spec in work_specs
-        if work_spec.get("author", {}).get("context_sha256") == manifest_sha256
-    ]
-    if not work_specs:
+    if not work_records:
         raise HypothesisError(
-            f"research manifest {work_id} requires exactly one matching WorkSpec"
+            f"research manifest {work_id} requires an affected Work closure"
         )
-    if not matching_work_specs:
+    try:
+        closure = work_objects.validate_closure(work_records, work_id)
+    except work_objects.WorkObjectError as exc:
+        raise HypothesisError(
+            f"invalid affected Work closure for research manifest {work_id}: {exc}"
+        ) from exc
+    founding_work_spec = next(
+        record
+        for record in closure["all_records"]
+        if record.get("object_type") == "work_spec" and record.get("generation") == 0
+    )
+    active_work_spec = closure["work_spec"]
+    if founding_work_spec.get("author", {}).get("context_sha256") != manifest_sha256:
         raise HypothesisError(f"research manifest/WorkSpec context mismatch: {work_id}")
-    if len(matching_work_specs) != 1:
-        raise HypothesisError(
-            f"research manifest {work_id} requires exactly one matching WorkSpec"
+    return active_work_spec
+
+
+def _load_affected_work_records(
+    repo_root: Path, work_id: str
+) -> list[dict[str, Any]]:
+    """Load one manifest-indexed authority shard without a global-store walk."""
+    try:
+        return work_objects.load_objects(
+            repo_root,
+            work_id=work_id,
+            verify_git=False,
+            require_active=False,
+            authority_only=True,
         )
+    except work_objects.WorkObjectError as exc:
+        raise HypothesisError(
+            f"invalid affected Work closure for research manifest {work_id}: {exc}"
+        ) from exc
 
 
 def load_registry(repo_root: Path) -> dict[str, dict[str, Any]]:
@@ -256,13 +284,9 @@ def snapshot(
         expected_work_id = "lmw2-" + hashlib.sha256(raw).hexdigest()[:32]
         if path.stem != expected_work_id:
             raise HypothesisError(f"research manifest filename/identity mismatch: {path}")
-        work_spec_paths = sorted(
-            (repo_root / WORK_OBJECT_ROOT / path.stem / "work_spec").glob("*.json")
-        )
+        affected_records = _load_affected_work_records(repo_root, path.stem)
         _validate_manifest_work_spec_binding(
-            path.stem,
-            hashlib.sha256(raw).hexdigest(),
-            [_load_json(item) for item in work_spec_paths],
+            path.stem, hashlib.sha256(raw).hexdigest(), affected_records
         )
         for link in value.get("hypothesis_links", []):
             target = link.get("hypothesis_id")

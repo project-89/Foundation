@@ -6,6 +6,7 @@ import importlib.util
 import json
 import datetime as dt
 from pathlib import Path
+import shutil
 import tempfile
 import subprocess
 import sys
@@ -17,6 +18,7 @@ from experiments.lm_core.command_center import research_backlog
 from experiments.lm_core.command_center import research_hypotheses
 from experiments.lm_core.command_center import research_registration as registration
 from experiments.lm_core.command_center import research_runtime as runtime
+from experiments.lm_core.command_center import work_objects
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -555,44 +557,132 @@ class ResearchRuntimeTests(unittest.TestCase):
         self.assertIn("never promotes", snapshot["state_semantics"])
 
     def test_committed_manifest_is_bound_to_exact_work_spec_context(self) -> None:
-        manifest_path = sorted(
-            (PROJECT_ROOT / "experiments/lm_core/research_manifests").glob("*.json")
-        )[0]
-        work_id = manifest_path.stem
-        work_spec_path = next(
-            (PROJECT_ROOT / "program/living_mind/work_objects" / work_id / "work_spec").glob("*.json")
+        work_id = "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+        manifest_path = (
+            PROJECT_ROOT / "experiments/lm_core/research_manifests" / f"{work_id}.json"
         )
-        work_spec = json.loads(work_spec_path.read_text())
         manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
-        research_hypotheses._validate_manifest_work_spec_binding(
-            work_id, manifest_sha256, [work_spec]
+        records = research_hypotheses._load_affected_work_records(PROJECT_ROOT, work_id)
+        selected = research_hypotheses._validate_manifest_work_spec_binding(
+            work_id, manifest_sha256, records
         )
-        successor = json.loads(json.dumps(work_spec))
-        successor["generation"] = work_spec.get("generation", 0) + 1
-        successor["author"]["context_sha256"] = "1" * 64
-        research_hypotheses._validate_manifest_work_spec_binding(
-            work_id, manifest_sha256, [work_spec, successor]
+        self.assertEqual(selected["generation"], 1)
+        self.assertEqual(
+            selected["object_sha256"],
+            "ac3ae6d835363e323a3b9603a255b7e187d533616420722f9b2419fcd0de3d96",
         )
-        bad_spec = json.loads(json.dumps(work_spec))
-        bad_spec["author"]["context_sha256"] = "0" * 64
+
+    def test_manifest_binding_rejects_work_spec_forks_gaps_and_stale_authority(self) -> None:
+        work_id = "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+        manifest_path = (
+            PROJECT_ROOT / "experiments/lm_core/research_manifests" / f"{work_id}.json"
+        )
+        manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        records = research_hypotheses._load_affected_work_records(PROJECT_ROOT, work_id)
+        active = max(
+            (row for row in records if row.get("object_type") == "work_spec"),
+            key=lambda row: row["generation"],
+        )
+
+        fork = json.loads(json.dumps(active))
+        fork["question"]["statement"] += " Hostile same-generation fork."
+        fork["object_sha256"] = work_objects.object_sha256(fork)
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "same-generation WorkSpec fork"
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, [*records, fork]
+            )
+
+        without_founder = [
+            row
+            for row in records
+            if not (
+                row.get("object_type") == "work_spec" and row.get("generation") == 0
+            )
+        ]
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError, "WorkSpec generation gap"
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, without_founder
+            )
+
+        stale_successor = json.loads(json.dumps(active))
+        stale_successor["authorizing_decision_sha256"] = "0" * 64
+        stale_successor["object_sha256"] = work_objects.object_sha256(stale_successor)
+        without_active = [row for row in records if row is not active]
+        with self.assertRaisesRegex(
+            research_hypotheses.HypothesisError,
+            "successor lacks correcting/superseding Decision",
+        ):
+            research_hypotheses._validate_manifest_work_spec_binding(
+                work_id, manifest_sha256, [*without_active, stale_successor]
+            )
+
+    def test_manifest_binding_is_frozen_to_founder_context(self) -> None:
+        work_id = "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+        manifest_path = (
+            PROJECT_ROOT / "experiments/lm_core/research_manifests" / f"{work_id}.json"
+        )
+        manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        records = research_hypotheses._load_affected_work_records(PROJECT_ROOT, work_id)
+        founder = next(
+            json.loads(json.dumps(row))
+            for row in records
+            if row.get("object_type") == "work_spec" and row.get("generation") == 0
+        )
+        founder["author"]["context_sha256"] = "0" * 64
+        founder["object_sha256"] = work_objects.object_sha256(founder)
         with self.assertRaisesRegex(
             research_hypotheses.HypothesisError, "context mismatch"
         ):
             research_hypotheses._validate_manifest_work_spec_binding(
-                work_id, manifest_sha256, [bad_spec]
+                work_id, manifest_sha256, [founder]
             )
+
+    def test_affected_work_loader_ignores_foreign_poison_but_rejects_local_malformed(self) -> None:
+        work_id = "lmw2-12d0e8d8c2ab891ae2ce4e939562aa3b"
+        living_mind = self.root / "program/living_mind"
+        living_mind.mkdir(parents=True)
+        for source in (PROJECT_ROOT / "program/living_mind").glob("*.schema.json"):
+            shutil.copy2(source, living_mind / source.name)
+        object_root = living_mind / "work_objects"
+        shutil.copytree(
+            PROJECT_ROOT / "program/living_mind/work_objects" / work_id,
+            object_root / work_id,
+        )
+
+        foreign = object_root / ("lmw2-" + "f" * 32) / "hostile-global-poison"
+        foreign.mkdir(parents=True)
+        records = research_hypotheses._load_affected_work_records(self.root, work_id)
+        self.assertEqual(
+            max(
+                row["generation"]
+                for row in records
+                if row.get("object_type") == "work_spec"
+            ),
+            1,
+        )
+
+        malformed_path = object_root / work_id / "candidate" / ("0" * 64 + ".json")
+        malformed_path.write_text(
+            json.dumps(
+                {
+                    "object_sha256": "0" * 64,
+                    "object_type": "candidate",
+                    "work_id": work_id,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         with self.assertRaisesRegex(
-            research_hypotheses.HypothesisError, "exactly one matching WorkSpec"
+            research_hypotheses.HypothesisError, "invalid affected Work closure"
         ):
-            research_hypotheses._validate_manifest_work_spec_binding(
-                work_id, manifest_sha256, []
-            )
-        with self.assertRaisesRegex(
-            research_hypotheses.HypothesisError, "exactly one matching WorkSpec"
-        ):
-            research_hypotheses._validate_manifest_work_spec_binding(
-                work_id, manifest_sha256, [work_spec, json.loads(json.dumps(work_spec))]
-            )
+            research_hypotheses._load_affected_work_records(self.root, work_id)
 
     def test_unadjudicated_formal_links_do_not_promote_hypotheses(self) -> None:
         snapshot = research_hypotheses.snapshot(PROJECT_ROOT)
