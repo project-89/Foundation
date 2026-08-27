@@ -109,6 +109,13 @@ CUE_STRENGTH = v2.CUE_STRENGTH
 TRANSVERSE_GATE = v2.TRANSVERSE_GATE
 EXPECTED_STRUCTURAL_CENSUS_SHA256 = v2.EXPECTED_STRUCTURAL_CENSUS_SHA256
 
+# The completion-gated repair changes label timing only.  It deliberately
+# reuses the already-frozen autonomous withdrawal interval.
+TRAIN_COMPLETION_DURATION = RELEASE_DURATION
+TRAINING_LEARNING_RULE = (
+    "completion_gated_online_running_mean(exp(i*(output_phase-source_phase)))"
+)
+
 
 def stable_seed(master_seed: int, purpose: str) -> int:
     lowered = purpose.lower()
@@ -331,8 +338,31 @@ def evolve_association_rk4_batched(
     return state
 
 
+def completion_gated_observation(
+    transient_endpoint: np.ndarray,
+    carrier: Carrier,
+    *,
+    deadline: float | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Complete with the carrier alone, then expose one local plasticity label.
+
+    This gate intentionally accepts neither an association nor a target.  The
+    teacher-clamped transient state is therefore not a plasticity sample, and
+    the completion interval has no cue, teacher, or association drive.
+    """
+
+    completed = evolve_rk4(
+        transient_endpoint,
+        carrier,
+        duration=TRAIN_COMPLETION_DURATION,
+        dt=DT,
+        deadline=deadline,
+    )
+    return completed, local_correlation(completed)
+
+
 def train_association(prefix: int, *, deadline: float | None = None) -> tuple[np.ndarray, dict[str, Any]]:
-    """Frozen online running-mean Hebbian co-training, target order 1..P."""
+    """Completion-gated running-mean co-training, target order 1..P."""
 
     carrier = shared_carrier(prefix)
     before = carrier.bank.digest()
@@ -345,7 +375,7 @@ def train_association(prefix: int, *, deadline: float | None = None) -> tuple[np
             distractor = target % prefix + 1 if prefix > 1 else P1_SENTINEL
             initial = cue_initial_state(target, distractor, np.zeros(N, dtype=np.float64))
             row, active, additive = padded_carrier(carrier)
-            endpoint = evolve_association_rk4_batched(
+            transient_endpoint = evolve_association_rk4_batched(
                 initial[None, :],
                 row[None, ...],
                 active[None, ...],
@@ -360,13 +390,19 @@ def train_association(prefix: int, *, deadline: float | None = None) -> tuple[np
                 output_clamp_strengths=np.asarray([clamp_strength]),
                 deadline=deadline,
             )[0]
+            _completed_endpoint, observation = completion_gated_observation(
+                transient_endpoint,
+                carrier,
+                deadline=deadline,
+            )
             presentations += 1
-            observation = local_correlation(endpoint)
             association += (observation - association) / presentations
             endpoint_digests.append(
                 {
                     "clamp_strength": clamp_strength,
-                    "endpoint_sha256": digest_float64(endpoint),
+                    # Preserve the established receipt field's transient
+                    # meaning; label timing is enforced by source and tests.
+                    "endpoint_sha256": digest_float64(transient_endpoint),
                     "presentation": presentations,
                     "target": target,
                 }
@@ -376,7 +412,7 @@ def train_association(prefix: int, *, deadline: float | None = None) -> tuple[np
         "association_sha256": association_digest(association),
         "carrier_bytes_preserved": True,
         "endpoint_receipts": endpoint_digests,
-        "learning_rule": "online_running_mean(exp(i*(output_phase-source_phase)))",
+        "learning_rule": TRAINING_LEARNING_RULE,
         "presentation_count": presentations,
         "target_clamp_schedule": list(TRAIN_TARGET_CLAMP_SCHEDULE),
         "target_order": list(addresses),
