@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "18c8f836365ca86ff4c90e8b3ee678ecbaf5a7510246106b3a12dc6baaa77074",
+    "3a17564faae725fcbc9b463999093a51b14e7f4c9c236ec83f41e326816497b5",
+    "f55d4aeebe6eacc0382b32f102d0d3514e11da1f5d6e5e413bfb8b520d65ed46"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "3a17564faae725fcbc9b463999093a51b14e7f4c9c236ec83f41e326816497b5",
+      "reason": "repair only P1 REFLOG_FREE_RELEVANT_REF_ABA_UNDETECTED: preserve the immutable frozen Git namespace for every authority query, including frozen --all history and no live-ref fallback, and preserve relevance filtering to HEAD, its direct or recursively symbolic target chain, and explicitly queried refs so unrelated ref movement remains irrelevant; for every accepted relevant-ref state, install a mutation-sensitive witness sufficient to reject endpoint-preserving ABA across loose, packed, and any supported reftable storage, or fail closed at bind before yielding authority when such a witness cannot be proved. Add focused hostiles for an absent reflog-free relevant ref performing absent-to-T-to-absent and a packed-only no-reflog relevant ref performing S-to-T-to-S with repack/prune, requiring terminal rejection and complete cleanup. Preserve the inherited HEAD-ancestral history repair, direct/symbolic HEAD and relevant-target drift defenses, repository identity, nested sharing, terminal-unbound sentinel, worker/cache/view/ContextVar cleanup, exact bytes/parent/tree/blob/ancestry and no-replace publication gates, original question, credit-false rung-0 ceiling, dependency, roles and separations, scheduling, common qualification transaction, exact-command and environment binding, and generation-bound receipt. Permit only strictly necessary repair/test deltas in work_objects.py and test_work_objects.py plus the focused receipt; foundationctl, schemas, publishers, routers, qualification machinery, science, and every other surface remain byte-exact. Grant generation 1 only and preserve every no-science/no-recovery/no-preserved-run prohibition."
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "governance-relevant-ref-validation-snapshot-fix-v1-exact-source-and-protected-activation",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-f902200eab2330f51e3ab5d2e2b98065"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-f902200eab2330f51e3ab5d2e2b98065"
+        ]
+      },
+      "statement": "Deny the exact generation-0 rung-0 combined exact-byte source-qualification and protected-activation claim. The sole applicable software Review is FATAL because absent and packed-only relevant refs without reflogs can complete endpoint-preserving ABA with no leased mutation witness. The coherent frozen namespace and other resisted attacks do not cure that false central invariant. Candidate source/test postimages and its passing focused receipt remain evidence only. Grant no qualification, protected activation, activation, execution, integration, science or scientific retry, RNG/seed/corpus/result or preserved-run access, result publication or recovery, empirical or theorem result, lease, publication-fence mutation, incident, recovery artifact, journal, Nursery, Living Mind, biological, architecture, safety, promotion, capability, or other credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "f05d452d788e7be4c0e2a04abc32222e08f2bd23b5634b2eb882e6f8025ee6ee",
+    "role": "decision_maker",
+    "session_id": "20260827T122129Z-fresh-lm-core-evidence-adjudicator-f262d7f6"
+  },
+  "display_id": "GOVERNANCE_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T120010Z-codex-retention-sensitivity-v12-author-59c388b5",
+      "20260827T120337Z-codex-retention-builder-v1-4-2142bec4",
+      "20260827T121314Z-fresh-lm-core-software-referee-d4f5fe36"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f902200eab2330f51e3ab5d2e2b98065"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f902200eab2330f51e3ab5d2e2b98065"
+    ]
+  },
+  "object_sha256": "bb66776b8387fdd4106376723ccbda2c8334d7ec1e45adb6442033347345aa80",
+  "object_type": "decision",
+  "prepublication_commit": "d137e21b20b65ffaad3aebac0115f3df724711c9",
+  "prepublication_tree": "233f6d656940df4dd3fc57e43cb2bb9879f3617c",
+  "report": {
+    "bytes": 8036,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-f902200eab2330f51e3ab5d2e2b98065/GOVERNANCE_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1_G0_CORRECTED_DECISION_2026-08-27.md",
+    "sha256": "f05d452d788e7be4c0e2a04abc32222e08f2bd23b5634b2eb882e6f8025ee6ee"
+  },
+  "review_sha256s": [
+    "f55d4aeebe6eacc0382b32f102d0d3514e11da1f5d6e5e413bfb8b520d65ed46"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-f902200eab2330f51e3ab5d2e2b98065",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3a17564faae725fcbc9b463999093a51b14e7f4c9c236ec83f41e326816497b5"
+}
