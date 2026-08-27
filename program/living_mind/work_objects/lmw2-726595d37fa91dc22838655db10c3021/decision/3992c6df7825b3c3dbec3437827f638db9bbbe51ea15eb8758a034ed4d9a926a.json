@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "b04aa9aa511c049a0770c0c6ec4e90232a44a4702f9226ac350f659a68c6cc45",
+    "bca544146af115aa0c08b608a09db0b65ceb40116d83a772fc72104070e0beac",
+    "fad25881b48840b251c523f70a256d21cb87ffe2e0cf5f3ea93a978737587319"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-p2-field-alignment-v1-diagnostic-source-qualification-and-protected-activation",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-726595d37fa91dc22838655db10c3021",
+          "experiments/lm_core/research_manifests/lmw2-726595d37fa91dc22838655db10c3021.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-869d167ba3230292e617fcd0045a6504"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/README.md",
+          "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/__init__.py",
+          "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/run.py",
+          "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/source_contract_check.py",
+          "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/tests/__init__.py",
+          "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/tests/test_p2_field_alignment.py",
+          "experiments/lm_core/protocols/NURSERY_CUE_P2_FIELD_ALIGNMENT_V1_DIAGNOSTIC_DESIGN_2026-08-26.md"
+        ]
+      },
+      "statement": "Grant only rung-0, credit-false deterministic P2 mechanism localization for immutable summary SHA-256 dcc07fe2df5c8f68c3490000391563d6f24a7ced0c0625538c31e18e929a8705 and first-true terminal P2_CLAMP_CONTAMINATED_LABELS, plus exact-byte source qualification and protected activation of the seven reviewed design, implementation, source-contract, and focused-test postimages bound by donor 0cbb9b0773d041b7ca3e4ddbab950957218fd8e1, tree 5368335a06a7e1ed509349ec64f2edb1532ae997, and inventory 4d519aed259ca2d0bf64901dba2236e012c24dceddd9e273889749b55c93246e. The summary and focused receipt remain evidence rather than activated source; this COMPLETE Decision requires no later activation-only Work. Grant no scientific result or credit, fresh scientific seed access, learned-recall or frontier credit, P3-P5 generalization, capacity, growth, Nursery, Living Mind, biology or biological-memory, architecture, safety, promotion, or capability credit, and no execution, retry, recovery, RunReceipt, result-publication, preserved-run, lease, journal, incident, or publication-fence authority."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "3479282017abfc7d43ae9f903854dc69a288c154dad70447e308400edcbaa0cf",
+    "role": "decision_maker",
+    "session_id": "20260827T014524Z-fresh-lm-core-evidence-adjudicator-a309a773"
+  },
+  "display_id": "NURSERY_CUE_P2_FIELD_ALIGNMENT_V1_DIAGNOSTIC_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T012940Z-codex-retention-sensitivity-v12-author-00fefd5a",
+      "20260827T013332Z-codex-retention-builder-v1-4-b1da78db",
+      "20260827T013854Z-fresh-lm-core-software-referee-67ecaab1"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "d4cd8bbb40706b0b6118d09e874b36c4652dd736",
+  "integration_tree": "e492e2902fadc49ceb1817de5279faa36aa0b10a",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-726595d37fa91dc22838655db10c3021",
+      "experiments/lm_core/research_manifests/lmw2-726595d37fa91dc22838655db10c3021.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-869d167ba3230292e617fcd0045a6504"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/README.md",
+      "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/__init__.py",
+      "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/run.py",
+      "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/source_contract_check.py",
+      "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/tests/__init__.py",
+      "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/tests/test_p2_field_alignment.py",
+      "experiments/lm_core/protocols/NURSERY_CUE_P2_FIELD_ALIGNMENT_V1_DIAGNOSTIC_DESIGN_2026-08-26.md"
+    ]
+  },
+  "object_sha256": "3992c6df7825b3c3dbec3437827f638db9bbbe51ea15eb8758a034ed4d9a926a",
+  "object_type": "decision",
+  "prepublication_commit": "802345a94107cca4c3eb771d2dc3231554c6b58b",
+  "prepublication_tree": "33dfbfd5901f82f29e8c3d925da8bb3647dd5c3e",
+  "report": {
+    "bytes": 4910,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-726595d37fa91dc22838655db10c3021/NURSERY_CUE_P2_FIELD_ALIGNMENT_V1_DIAGNOSTIC_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "3479282017abfc7d43ae9f903854dc69a288c154dad70447e308400edcbaa0cf"
+  },
+  "review_sha256s": [
+    "b04aa9aa511c049a0770c0c6ec4e90232a44a4702f9226ac350f659a68c6cc45"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-726595d37fa91dc22838655db10c3021",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "fad25881b48840b251c523f70a256d21cb87ffe2e0cf5f3ea93a978737587319"
+}
