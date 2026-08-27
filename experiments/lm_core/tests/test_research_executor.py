@@ -163,6 +163,134 @@ else:
         work_objects._validate_candidate_semantics(candidate, spec)
         work_objects.validate_candidate_git_seal(worktree, candidate)
 
+    def integrate_candidate(self, receipt: dict) -> None:
+        publication_commit = receipt["candidate_seal"]["publication_commit"]
+        subprocess.run(
+            ["git", "merge", "--ff-only", publication_commit],
+            cwd=self.repo,
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        self.commit = self.git("rev-parse", "HEAD")
+        self.tree = self.git("rev-parse", "HEAD^{tree}")
+
+    def test_focused_receipt_identity_separates_work_spec_generations(self) -> None:
+        work_id = "lmw2-" + "d" * 32
+        g0 = self.spec(
+            work_id,
+            "SAME_COMMAND",
+            [sys.executable, "-c", "print('generation zero')"],
+        )
+        code, first = self.execute(g0)
+        self.assertEqual(code, 0)
+        self.assert_candidate_is_truthful(first, g0)
+        first_worktree = Path(first["worktree"])
+        first_candidate = json.loads(
+            (first_worktree / first["candidate_seal"]["object_path"]).read_text(
+                encoding="utf-8"
+            )
+        )
+        first_path = first_candidate["focused_receipts"][0]["receipt_path"]
+        first_raw = (first_worktree / first_path).read_bytes()
+        self.assertTrue(
+            first_path.endswith(
+                f"/SAME_COMMAND.g0.{g0['object_sha256']}.operational.json"
+            )
+        )
+
+        self.integrate_candidate(first)
+        g1 = json.loads(json.dumps(g0))
+        g1["generation"] = 1
+        g1["object_sha256"] = "e" * 64
+        code, second = self.execute(g1, allow_new_attempt=True)
+        self.assertEqual(code, 0)
+        self.assert_candidate_is_truthful(second, g1)
+        second_worktree = Path(second["worktree"])
+        second_candidate = json.loads(
+            (second_worktree / second["candidate_seal"]["object_path"]).read_text(
+                encoding="utf-8"
+            )
+        )
+        second_path = second_candidate["focused_receipts"][0]["receipt_path"]
+        self.assertTrue(
+            second_path.endswith(
+                f"/SAME_COMMAND.g1.{g1['object_sha256']}.operational.json"
+            )
+        )
+        self.assertNotEqual(first_path, second_path)
+        self.assertEqual((second_worktree / first_path).read_bytes(), first_raw)
+        self.assertTrue((second_worktree / second_path).is_file())
+
+    def test_exact_focused_receipt_identity_never_replaces_existing_evidence(self) -> None:
+        spec = self.spec(
+            "lmw2-" + "e" * 32,
+            "NO_REPLACE",
+            [sys.executable, "-c", "print('first authority')"],
+        )
+        code, first = self.execute(spec)
+        self.assertEqual(code, 0)
+        self.integrate_candidate(first)
+        first_candidate = json.loads(
+            (
+                Path(first["worktree"])
+                / first["candidate_seal"]["object_path"]
+            ).read_text(encoding="utf-8")
+        )
+        receipt_path = first_candidate["focused_receipts"][0]["receipt_path"]
+
+        code, replay = self.execute(spec, allow_new_attempt=True)
+        self.assertEqual(code, 1)
+        self.assertEqual(replay["outcome"], "candidate_error")
+        self.assertEqual(replay["candidate_seal"]["status"], "error")
+        self.assertIn("File exists", replay["candidate_seal"]["reason"])
+        replay_worktree = Path(replay["worktree"])
+        self.assertEqual(
+            (replay_worktree / receipt_path).read_bytes(),
+            (Path(first["worktree"]) / receipt_path).read_bytes(),
+        )
+
+    def test_historical_command_only_receipt_paths_remain_valid(self) -> None:
+        spec = self.spec(
+            "lmw2-" + "f" * 32,
+            "LEGACY_PATH",
+            [sys.executable, "-c", "print('historical')"],
+        )
+        command = spec["exact_commands"][0]
+        legacy_path = (
+            f"experiments/receipts/{spec['work_id']}/"
+            f"{command['command_id']}.operational.json"
+        )
+        candidate = {
+            "changed_paths": [legacy_path],
+            "content_inventory": [{"path": legacy_path}],
+            "focused_receipts": [{
+                "argv_sha256": hashlib.sha256(
+                    executor.stable_json(command["argv"]).encode()
+                ).hexdigest(),
+                "command_id": command["command_id"],
+                "environment_sha256": command["environment_sha256"],
+                "exit_code": 0,
+                "passed": True,
+                "receipt_path": legacy_path,
+            }],
+        }
+
+        # The validator remains path-shape agnostic, so already sealed v1
+        # Candidates retain their original meaning after the naming cutover.
+        work_objects._validate_candidate_semantics(candidate, spec)
+        historical = json.loads(
+            (
+                PROJECT_ROOT
+                / "experiments/lm_core/tests/fixtures/work_objects/candidate.valid.json"
+            ).read_text(encoding="utf-8")
+        )
+        schema = json.loads(
+            (PROJECT_ROOT / "program/living_mind/candidate.schema.json").read_text()
+        )
+        self.assertNotIn(".g0.", historical["focused_receipts"][0]["receipt_path"])
+        self.assertEqual(work_objects.schema_errors(historical, schema), [])
+
     def test_timeout_is_not_retried_and_output_is_bounded(self) -> None:
         timed = self.spec(
             "lmw2-" + "3" * 32,
