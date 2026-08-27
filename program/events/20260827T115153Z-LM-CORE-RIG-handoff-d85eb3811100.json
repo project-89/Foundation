@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-27T11:51:53.504253Z",
+  "branch": "codex/head-ancestry-census-rootfix-decision-20260827",
+  "commit": "f06f165b4d1ccf98595464cdfa49a78763f742df",
+  "content_sha256": "d85eb3811100edfdaabdcfe153244c0ceafbcff60b4fb71f9e41c6a59aa19e15",
+  "id": "20260827T115153Z-LM-CORE-RIG-handoff-d85eb3811100",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.4",
+    "next_actions": [
+      "Guarded fast-forward Decision lineage to canonical main, then resume held output-latch Decision publication."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260827T114925Z-fresh-lm-core-evidence-adjudicator-d4d3bca1",
+    "status": "complete",
+    "summary": "Completed credit-false HEAD-ancestral immutable-object census root fix Decision eb039375e6b269569167e26a97f5c278a5d3df2455e42b9186af98785ee3cd39.",
+    "validation": [
+      "Sole SOFTWARE PASS authenticated; exact two postimages jointly qualified and protected-activated; no tests or checker rerun."
+    ]
+  },
+  "schema_version": 1
+}
