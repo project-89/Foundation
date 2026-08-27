@@ -3798,6 +3798,11 @@ def validate_git_causality(root: Path, records: Sequence[Mapping[str, Any]]) -> 
     snapshot = _GIT_VALIDATION_SNAPSHOT.get()
     if memo_key is not None and memo_key in snapshot["validations"]:
         return
+    report_introductions = (
+        _batched_path_history(root, diff_filter="A")
+        if any(row.get("object_type") in {"review", "decision"} for row in records)
+        else {}
+    )
     by_digest = {str(row["object_sha256"]): row for row in records}
     for child in records:
         prepublication = str(child["prepublication_commit"])
@@ -3816,8 +3821,8 @@ def validate_git_causality(root: Path, records: Sequence[Mapping[str, Any]]) -> 
         if child.get("object_type") == "candidate":
             validate_candidate_git_seal(root, child)
         if child.get("object_type") == "review":
-            _validate_file_identity_at(
-                root, prepublication, child.get("report", {}), "Review report"
+            _validate_report_identity_for_object(
+                root, child, report_introductions, "Review report"
             )
         if child.get("object_type") == "run_receipt":
             _validate_file_identity_at(
@@ -3830,8 +3835,8 @@ def validate_git_causality(root: Path, records: Sequence[Mapping[str, Any]]) -> 
                     root, prepublication, artifact, f"RunReceipt artifact[{index}]"
                 )
         if child.get("object_type") == "decision":
-            _validate_file_identity_at(
-                root, prepublication, child.get("report", {}), "Decision report"
+            _validate_report_identity_for_object(
+                root, child, report_introductions, "Decision report"
             )
             causal = set(child.get("causal_inputs", []))
             visible_reviews: list[str] = []
@@ -3887,6 +3892,49 @@ def _validate_file_identity_at(
     raw = _git_show_bytes(root, revision, path)
     if len(raw) != identity.get("bytes") or sha256_bytes(raw) != identity.get("sha256"):
         raise ForensicRequired(f"{label} bytes differ from bound identity")
+
+
+def _validate_report_identity_for_object(
+    root: Path,
+    record: Mapping[str, Any],
+    introductions_by_path: Mapping[str, Sequence[str]],
+    label: str,
+) -> None:
+    """Bind a report to the immutable object that names it, not its parent.
+
+    New objects still require their report at prepublication so the prospective
+    publisher path is unchanged.  For an already introduced Review or Decision,
+    the report may instead have arrived in the same commit as the object.  Exact
+    bytes must be visible both at every object introduction and at the current
+    HEAD, so an unrelated later report cannot retroactively satisfy the binding.
+    """
+
+    relative = object_relative_path(record).as_posix()
+    introductions = sorted(set(introductions_by_path.get(relative, [])))
+    identity = record.get("report", {})
+    if not introductions:
+        if _git_blob_bytes(root, f"HEAD:{relative}") is not None:
+            raise ForensicRequired(f"zero Git introductions for {relative}")
+        _validate_file_identity_at(
+            root,
+            str(record["prepublication_commit"]),
+            identity,
+            label,
+        )
+        return
+    for introduction in introductions:
+        _validate_file_identity_at(
+            root,
+            introduction,
+            identity,
+            f"{label} at object introduction {introduction}",
+        )
+    _validate_file_identity_at(
+        root,
+        "HEAD",
+        identity,
+        f"{label} at current closure",
+    )
 
 
 def _candidate_inventory(root: Path, parent: str, commit: str) -> tuple[list[str], list[dict[str, Any]]]:
