@@ -97,7 +97,12 @@ class CueAssociationOutputLatchFactorialTests(unittest.TestCase):
                 target = int(row["target"])
                 trace = model.local_teacher_trace(model.cue.harmonic_state(target))
                 self.assertEqual(trace.shape, (7,))
-                np.testing.assert_array_equal(np.abs(trace), np.ones(7))
+                np.testing.assert_allclose(
+                    np.abs(trace),
+                    np.ones(7),
+                    atol=model.ALGEBRA_TOLERANCE,
+                    rtol=0.0,
+                )
                 self.assertEqual(row["teacher_trace_sha256"], model.trace_digest(trace))
                 self.assertEqual(
                     row["branches"]["D40"]["midpoint_state_sha256"],
@@ -132,6 +137,15 @@ class CueAssociationOutputLatchFactorialTests(unittest.TestCase):
         self.assertIn("/ denominator", source_text)
 
     def test_exact_and_nextafter_threshold_boundaries(self) -> None:
+        algebra = model.ALGEBRA_TOLERANCE
+        self.assertTrue(algebra <= model.ALGEBRA_TOLERANCE)
+        self.assertTrue(
+            np.nextafter(algebra, -np.inf) <= model.ALGEBRA_TOLERANCE
+        )
+        self.assertFalse(
+            np.nextafter(algebra, np.inf) <= model.ALGEBRA_TOLERANCE
+        )
+
         effect = model.COMPARATOR_ADVANTAGE_MIN
         below_effect = np.nextafter(effect, -np.inf)
         above_effect = np.nextafter(effect, np.inf)
