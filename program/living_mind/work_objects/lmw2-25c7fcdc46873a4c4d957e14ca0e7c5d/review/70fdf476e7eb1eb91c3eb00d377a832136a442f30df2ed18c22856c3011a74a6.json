@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DEPENDENCY_SUBSTITUTION",
+      "description": "Require all seven exact WorkSpec dependency Decisions to be present and COMPLETE.",
+      "evidence_sha256": "5bd64e70b4b2a9bd3f6a210b6b54a516f3346fdb80e8037d6ea3bd8a0ea46551",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRODUCER_SELF_EXECUTION",
+      "description": "Require producer refusal before lease claim, seed conversion, dynamics, or result creation.",
+      "evidence_sha256": "5bd64e70b4b2a9bd3f6a210b6b54a516f3346fdb80e8037d6ea3bd8a0ea46551",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ENV_PATH_SUBSTITUTION",
+      "description": "Require one exact argv, cwd, environment identity, output root, and lease path.",
+      "evidence_sha256": "5bd64e70b4b2a9bd3f6a210b6b54a516f3346fdb80e8037d6ea3bd8a0ea46551",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TIME_CORPUS_BROADENING",
+      "description": "Require internal 480 seconds, outer no greater than 600 seconds, exact four-file corpus, and 5000000-byte aggregate ceiling.",
+      "evidence_sha256": "5bd64e70b4b2a9bd3f6a210b6b54a516f3346fdb80e8037d6ea3bd8a0ea46551",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_RESULT_OR_LEASE_FABRICATION",
+      "description": "Require exact exit-2 refusal receipt, empty stdout, exact stderr, and absent result and lease paths.",
+      "evidence_sha256": "5bd64e70b4b2a9bd3f6a210b6b54a516f3346fdb80e8037d6ea3bd8a0ea46551",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PUBLISHER_VALIDATOR_SUBSTITUTION",
+      "description": "Require the direct V1.1 adapter and authority-exact executable and validator identities.",
+      "evidence_sha256": "5bd64e70b4b2a9bd3f6a210b6b54a516f3346fdb80e8037d6ea3bd8a0ea46551",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETRY_RECOVERY_SMUGGLING",
+      "description": "Require frozen no-retry semantics and no recovery or publication authority from this readiness Candidate.",
+      "evidence_sha256": "5bd64e70b4b2a9bd3f6a210b6b54a516f3346fdb80e8037d6ea3bd8a0ea46551",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T035111Z-codex-retention-builder-v1-4-f51ee54b"
+  },
+  "object_sha256": "70fdf476e7eb1eb91c3eb00d377a832136a442f30df2ed18c22856c3011a74a6",
+  "object_type": "review",
+  "prepublication_commit": "f3e729ebee90528559d2ee4b55ad7b6a96370144",
+  "prepublication_tree": "68f24c85c3d399f56df40bada34d225d7a47605c",
+  "punches": [],
+  "report": {
+    "bytes": 5463,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SCIENTIFIC_CONTRACT_REVIEW_2026-08-27.md",
+    "sha256": "5bd64e70b4b2a9bd3f6a210b6b54a516f3346fdb80e8037d6ea3bd8a0ea46551"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "5bd64e70b4b2a9bd3f6a210b6b54a516f3346fdb80e8037d6ea3bd8a0ea46551",
+    "role": "contract_reviewer",
+    "session_id": "20260827T035602Z-fresh-lm-core-contract-referee-8d5d0a57"
+  },
+  "schema_version": 2,
+  "target_sha256": "045e96410146831534fdb8b16b4bba72b5dc0660b82577525b2d7f4d6ab37e9d",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f3d9c0f43bec62ddf83207656c680374e92b0a80cf3a8e31fb8062e0f82dea04"
+}
