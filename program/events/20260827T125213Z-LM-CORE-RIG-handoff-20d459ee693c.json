@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T12:52:13.016300Z",
+  "branch": "codex/review-relevant-ref-validation-snapshot-g1-20260827",
+  "commit": "212af5568ebd1e1c72bf6c6c0cd9867175920814",
+  "content_sha256": "20d459ee693c301a78a07f14debf26200498091b969a28255732ccd778f9f815",
+  "id": "20260827T125213Z-LM-CORE-RIG-handoff-20d459ee693c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision maker may issue one terminal COMPLETE Decision for exact-byte qualification and protected activation only."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T124908Z-fresh-lm-core-software-referee-99d21ffb",
+    "status": "complete",
+    "summary": "Published the sole generation-1 SOFTWARE Review c37cea32145051820b14e39798047f60c9a635604cdb672ecf2eab65b2962712 with PASS. Static audit authenticates the corrected Decision, exact two postimages and receipt, confirms absent and packed-only no-reflog relevant refs fail closed before authority query, and finds unrelated-ref freedom, frozen-view, HEAD/symbolic target, cleanup, and inherited HEAD-census invariants intact.",
+    "validation": [
+      "Static source, Git-object, correction-edge, Candidate, and committed-receipt audit only; no rerun, checker, main mutation, science, or recovery."
+    ]
+  },
+  "schema_version": 1
+}
