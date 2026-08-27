@@ -241,32 +241,6 @@ def _git_repository_layout(root: Path) -> dict[str, str]:
     }
 
 
-def _read_git_head(path: Path) -> bytes:
-    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
-    try:
-        handle = os.open(path, flags)
-    except OSError as exc:
-        raise ForensicRequired(f"cannot read symbolic Git HEAD: {exc}") from exc
-    try:
-        info = os.fstat(handle)
-        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > 4096:
-            raise ForensicRequired("Git HEAD is not a bounded singly linked regular file")
-        chunks: list[bytes] = []
-        while True:
-            chunk = os.read(handle, 4097)
-            if not chunk:
-                break
-            chunks.append(chunk)
-            if sum(len(value) for value in chunks) > 4096:
-                raise ForensicRequired("Git HEAD identity is too large")
-        raw = b"".join(chunks)
-    finally:
-        os.close(handle)
-    if not raw:
-        raise ForensicRequired("Git HEAD identity is empty")
-    return raw
-
-
 def _safe_git_ref_name(value: str) -> bool:
     path = PurePosixPath(value)
     return (
@@ -278,10 +252,126 @@ def _safe_git_ref_name(value: str) -> bool:
     )
 
 
-def _git_ref_snapshot_once(root: Path, head_path: Path) -> dict[str, Any]:
-    """Capture every ref plus HEAD's symbolic bytes around one ref iteration."""
+def _git_file_lease(path: Path, *, max_bytes: int | None) -> tuple[Any, ...]:
+    """Capture mutation-sensitive identity for one Git authority file."""
 
-    head_before = _read_git_head(head_path)
+    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        handle = os.open(path, flags)
+    except FileNotFoundError:
+        return ("absent",)
+    except OSError as exc:
+        raise ForensicRequired(f"cannot bind Git authority file {path}: {exc}") from exc
+    try:
+        info = os.fstat(handle)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ForensicRequired(f"Git authority file is not singly linked: {path}")
+        raw: bytes | None = None
+        if max_bytes is not None:
+            if info.st_size > max_bytes:
+                raise ForensicRequired(f"Git authority file is too large: {path}")
+            chunks: list[bytes] = []
+            while True:
+                chunk = os.read(handle, max_bytes + 1)
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                if sum(len(value) for value in chunks) > max_bytes:
+                    raise ForensicRequired(f"Git authority file is too large: {path}")
+            raw = b"".join(chunks)
+        return (
+            "file",
+            info.st_dev,
+            info.st_ino,
+            info.st_mode,
+            info.st_nlink,
+            info.st_size,
+            info.st_mtime_ns,
+            info.st_ctime_ns,
+            raw,
+        )
+    finally:
+        os.close(handle)
+
+
+def _git_ref_storage_paths(root: Path, head_path: Path, name: str) -> tuple[Path, Path]:
+    """Resolve the loose-ref and reflog paths for one exact safe ref."""
+
+    if not _safe_git_ref_name(name):
+        raise ForensicRequired("Git validation ref name is malformed")
+    result = subprocess.run(
+        [
+            "git", "rev-parse", "--path-format=absolute",
+            "--git-path", name, "--git-path", f"logs/{name}",
+        ],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=False,
+        env={
+            **_clean_git_environment(),
+            "GIT_DIR": str(head_path.parent),
+        },
+    )
+    fields = result.stdout.splitlines()
+    if result.returncode != 0 or len(fields) != 2:
+        detail = result.stderr.strip() or result.stdout.strip()
+        raise ForensicRequired(f"cannot locate relevant Git ref storage: {detail}")
+    paths = tuple(Path(value) for value in fields)
+    if any(not path.is_absolute() for path in paths):
+        raise ForensicRequired("relevant Git ref storage path is not absolute")
+    return paths[0], paths[1]
+
+
+def _git_ref_storage_lease(root: Path, head_path: Path, name: str) -> tuple[Any, ...]:
+    ref_path, log_path = _git_ref_storage_paths(root, head_path, name)
+    return (
+        str(ref_path),
+        _git_file_lease(ref_path, max_bytes=4096),
+        str(log_path),
+        _git_file_lease(log_path, max_bytes=None),
+    )
+
+
+def _git_head_file_lease(head_path: Path) -> tuple[Any, ...]:
+    lease = _git_file_lease(head_path, max_bytes=4096)
+    if lease[0] != "file" or not lease[-1]:
+        raise ForensicRequired("Git HEAD identity is empty")
+    return lease
+
+
+def _git_head_raw(lease: tuple[Any, ...]) -> bytes:
+    raw = lease[-1]
+    if not isinstance(raw, bytes) or not raw:
+        raise ForensicRequired("Git HEAD identity is malformed")
+    return raw
+
+
+def _git_head_symbolic(raw: bytes) -> str | None:
+    stripped = raw.strip()
+    if not stripped.startswith(b"ref: "):
+        return None
+    try:
+        symbolic = stripped[5:].decode("utf-8", errors="strict")
+    except UnicodeDecodeError as exc:
+        raise ForensicRequired("symbolic Git HEAD is not UTF-8") from exc
+    if not _safe_git_ref_name(symbolic):
+        raise ForensicRequired("symbolic Git HEAD target is malformed")
+    return symbolic
+
+
+def _git_ref_snapshot_once(root: Path, head_path: Path) -> dict[str, Any]:
+    """Capture a frozen namespace while holding HEAD's authority ref stable."""
+
+    head_lease_before = _git_head_file_lease(head_path)
+    head_before = _git_head_raw(head_lease_before)
+    head_symbolic = _git_head_symbolic(head_before)
+    head_ref_before = (
+        _git_ref_storage_lease(root, head_path, head_symbolic)
+        if head_symbolic is not None
+        else None
+    )
     result = subprocess.run(
         [
             "git", "for-each-ref", "--sort=refname",
@@ -296,14 +386,19 @@ def _git_ref_snapshot_once(root: Path, head_path: Path) -> dict[str, Any]:
             "GIT_DIR": str(head_path.parent),
         },
     )
-    head_after = _read_git_head(head_path)
+    head_lease_after = _git_head_file_lease(head_path)
+    head_ref_after = (
+        _git_ref_storage_lease(root, head_path, head_symbolic)
+        if head_symbolic is not None
+        else None
+    )
     if result.returncode != 0:
         detail = result.stderr.decode("utf-8", errors="replace").strip()
         raise ForensicRequired(f"cannot bind Git validation refs: {detail}")
-    if head_before != head_after:
-        raise ForensicRequired("symbolic Git HEAD changed while refs were captured")
+    if head_lease_before != head_lease_after or head_ref_before != head_ref_after:
+        raise ForensicRequired("Git HEAD authority changed while refs were captured")
     refs: list[tuple[str, str, str | None]] = []
-    by_name: dict[str, str] = {}
+    by_name: dict[str, tuple[str, str | None]] = {}
     for row in result.stdout.splitlines():
         fields = row.split(b"\0")
         if len(fields) != 3:
@@ -322,21 +417,16 @@ def _git_ref_snapshot_once(root: Path, head_path: Path) -> dict[str, Any]:
         ):
             raise ForensicRequired("Git validation ref identity is malformed")
         refs.append((name, oid, symbolic))
-        by_name[name] = oid
+        by_name[name] = (oid, symbolic)
     for _name, _oid, symbolic in refs:
         if symbolic is not None and symbolic not in by_name:
             raise ForensicRequired("Git symbolic ref target is absent from the captured map")
     stripped_head = head_before.strip()
-    if stripped_head.startswith(b"ref: "):
-        try:
-            head_symbolic = stripped_head[5:].decode("utf-8", errors="strict")
-        except UnicodeDecodeError as exc:
-            raise ForensicRequired("symbolic Git HEAD is not UTF-8") from exc
-        if not _safe_git_ref_name(head_symbolic):
-            raise ForensicRequired("symbolic Git HEAD target is malformed")
+    if head_symbolic is not None:
         # An absent target is a valid unborn HEAD.  Keeping the symbolic bytes
         # in the frozen view preserves Git's native empty-repository behavior.
-        head_oid = by_name.get(head_symbolic)
+        entry = by_name.get(head_symbolic)
+        head_oid = entry[0] if entry is not None else None
     else:
         try:
             head_oid = stripped_head.decode("ascii", errors="strict")
@@ -350,17 +440,206 @@ def _git_ref_snapshot_once(root: Path, head_path: Path) -> dict[str, Any]:
         "head_raw": head_before,
         "head_symbolic": head_symbolic,
         "refs": tuple(refs),
+        "by_name": by_name,
+        "relevant_refs": {
+            "HEAD": {"kind": "head", "lease": head_lease_before},
+            **(
+                {
+                    head_symbolic: {
+                        "kind": "ref",
+                        "value": by_name.get(head_symbolic),
+                        "storage": head_ref_before,
+                    }
+                }
+                if head_symbolic is not None
+                else {}
+            ),
+        },
     }
 
 
 def _git_ref_snapshot(root: Path, head_path: Path) -> dict[str, Any]:
-    """Require two equal captures, including symbolic HEAD, before validation."""
+    """Capture one immutable namespace without leasing unrelated live refs."""
 
-    first = _git_ref_snapshot_once(root, head_path)
-    second = _git_ref_snapshot_once(root, head_path)
-    if first != second:
-        raise ForensicRequired("Git refs were unstable while validation view was captured")
-    return first
+    return _git_ref_snapshot_once(root, head_path)
+
+
+def _git_exact_ref_value(
+    root: Path, head_path: Path, name: str
+) -> tuple[str, str | None] | None:
+    """Read one exact live ref without making sibling refs authoritative."""
+
+    if not _safe_git_ref_name(name):
+        raise ForensicRequired("Git validation ref name is malformed")
+    result = subprocess.run(
+        [
+            "git", "for-each-ref", "--sort=refname",
+            "--format=%(refname)%00%(objectname)%00%(symref)", name,
+        ],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+        env={
+            **_clean_git_environment(),
+            "GIT_DIR": str(head_path.parent),
+        },
+    )
+    if result.returncode != 0:
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ForensicRequired(f"cannot bind relevant Git ref {name}: {detail}")
+    exact: tuple[str, str | None] | None = None
+    for row in result.stdout.splitlines():
+        fields = row.split(b"\0")
+        if len(fields) != 3:
+            raise ForensicRequired("relevant Git ref row is malformed")
+        try:
+            found = fields[0].decode("utf-8", errors="strict")
+            oid = fields[1].decode("ascii", errors="strict")
+            symbolic = fields[2].decode("utf-8", errors="strict") or None
+        except UnicodeDecodeError as exc:
+            raise ForensicRequired("relevant Git ref identity is not canonical text") from exc
+        if (
+            not _safe_git_ref_name(found)
+            or GIT_ID_RE.fullmatch(oid) is None
+            or (symbolic is not None and not _safe_git_ref_name(symbolic))
+        ):
+            raise ForensicRequired("relevant Git ref identity is malformed")
+        if found == name:
+            if exact is not None:
+                raise ForensicRequired("relevant Git ref appears more than once")
+            exact = (oid, symbolic)
+    return exact
+
+
+def _capture_relevant_ref_lease(
+    root: Path, head_path: Path, name: str
+) -> dict[str, Any]:
+    """Bind one ref value plus mutation sensors, rejecting an in-flight write."""
+
+    storage_before = _git_ref_storage_lease(root, head_path, name)
+    value = _git_exact_ref_value(root, head_path, name)
+    storage_after = _git_ref_storage_lease(root, head_path, name)
+    if storage_before != storage_after:
+        raise ForensicRequired(f"relevant Git ref changed while it was bound: {name}")
+    return {"kind": "ref", "value": value, "storage": storage_before}
+
+
+def _captured_ref_aliases(refs: Mapping[str, Any]) -> dict[str, tuple[str, ...]]:
+    aliases: defaultdict[str, set[str]] = defaultdict(set)
+    for name, _oid, _symbolic in refs["refs"]:
+        aliases[name].add(name)
+        for prefix in ("refs/heads/", "refs/tags/", "refs/remotes/"):
+            if name.startswith(prefix):
+                aliases[name[len(prefix):]].add(name)
+    return {
+        alias: tuple(sorted(names))
+        for alias, names in aliases.items()
+    }
+
+
+def _bind_relevant_ref(
+    root: Path, state: dict[str, Any], name: str, *, seen: set[str] | None = None
+) -> None:
+    """Lease an explicitly consumed ref and every symbolic target it carries."""
+
+    if seen is None:
+        seen = set()
+    if name in seen:
+        raise ForensicRequired("relevant Git symbolic-ref cycle")
+    seen.add(name)
+    frozen = state["refs"]["by_name"].get(name)
+    leases = state["relevant_refs"]
+    if name not in leases:
+        current = _capture_relevant_ref_lease(
+            root, Path(state["layout"]["head"]), name
+        )
+        if current["value"] != frozen:
+            raise ForensicRequired(
+                f"relevant Git ref changed before its frozen query: {name}"
+            )
+        leases[name] = current
+    if frozen is not None and frozen[1] is not None:
+        _bind_relevant_ref(root, state, frozen[1], seen=seen)
+    seen.remove(name)
+
+
+def _git_revision_atoms(
+    argv: Sequence[str], input_value: bytes | str | None
+) -> set[str]:
+    """Extract explicit ref-like revision atoms from internal Git queries."""
+
+    values: list[str] = []
+    for argument in argv[2:]:
+        if argument == "--":
+            break
+        if not argument.startswith("-"):
+            values.append(argument)
+    if input_value is not None:
+        if isinstance(input_value, bytes):
+            try:
+                input_text = input_value.decode("utf-8", errors="strict")
+            except UnicodeDecodeError as exc:
+                raise ForensicRequired("Git authority query input is not UTF-8") from exc
+        else:
+            input_text = input_value
+        values.extend(input_text.splitlines())
+
+    atoms: set[str] = set()
+    for value in values:
+        for part in re.split(r"\.{2,3}", value):
+            part = part.lstrip("^")
+            if not part:
+                continue
+            cut = len(part)
+            for marker in ("@{", "^", "~", ":"):
+                position = part.find(marker)
+                if position >= 0:
+                    cut = min(cut, position)
+            atom = part[:cut]
+            if atom:
+                atoms.add(atom)
+    return atoms
+
+
+def _record_git_query_refs(
+    snapshot: dict[str, Any],
+    root_key: str,
+    argv: Sequence[str],
+    input_value: bytes | str | None,
+) -> None:
+    """Lease only explicit names that an authority query actually consumes."""
+
+    state = snapshot["roots"][root_key]
+    root = Path(root_key)
+    for atom in _git_revision_atoms(argv, input_value):
+        if atom in {"HEAD", "@"}:
+            symbolic = state["refs"]["head_symbolic"]
+            if symbolic is not None:
+                _bind_relevant_ref(root, state, symbolic)
+            continue
+        names = state["ref_aliases"].get(atom, ())
+        if not names and atom.startswith("refs/"):
+            if not _safe_git_ref_name(atom):
+                raise ForensicRequired("Git authority query contains a malformed ref")
+            names = (atom,)
+        for name in names:
+            _bind_relevant_ref(root, state, name)
+
+
+def _validate_relevant_git_refs(root: Path, state: dict[str, Any]) -> None:
+    """Reject endpoint drift and ABA only for refs carrying queried authority."""
+
+    head_path = Path(state["layout"]["head"])
+    for name, expected in tuple(state["relevant_refs"].items()):
+        if name == "HEAD":
+            current = {"kind": "head", "lease": _git_head_file_lease(head_path)}
+        else:
+            current = _capture_relevant_ref_lease(root, head_path, name)
+        if current != expected:
+            raise ForensicRequired(
+                f"Git relevant refs changed during validation snapshot: {name}"
+            )
 
 
 def _create_git_validation_view(
@@ -487,8 +766,19 @@ def _remember_git_root(snapshot: dict[str, Any], root: Path) -> str:
             "environment": environment,
             "layout": layout,
             "refs": refs,
+            "ref_aliases": _captured_ref_aliases(refs),
+            "relevant_refs": dict(refs["relevant_refs"]),
             "view": view,
         }
+        try:
+            if refs["head_symbolic"] is not None:
+                _bind_relevant_ref(
+                    Path(root_key), roots[root_key], refs["head_symbolic"]
+                )
+        except BaseException:
+            roots.pop(root_key, None)
+            shutil.rmtree(view, ignore_errors=True)
+            raise
     return root_key
 
 
@@ -551,14 +841,16 @@ def git_validation_snapshot(root: Path) -> Iterable[None]:
 
     Historical validation used to launch the same exact Git command hundreds of
     times while recursively checking activation and dependency closures.  A
-    snapshot captures every ref OID plus HEAD's symbolic identity, materializes
-    those names over the immutable object store, and directs every authority
-    query to that frozen view.  Live S-to-T-to-S ref movement therefore cannot
-    mix two query results even if the endpoint maps match.  Mutable filesystem
-    reads are never cached.  An initially absent repository installs an active
-    terminal sentinel, so later marker restoration cannot reopen live Git.
-    Nested callers share the bounded state; drift is rejected and all temporary
-    names, sentinels, and caches are discarded at the boundary.
+    snapshot materializes a frozen namespace over the immutable object store and
+    directs every authority query to that view.  HEAD and any explicit ref a
+    query consumes receive mutation-sensitive leases; unrelated names remain
+    available for frozen ``--all`` history but cannot abort the operation merely
+    because another worker advances them.  Live S-to-T-to-S movement of a leased
+    ref therefore cannot mix results or hide behind equal endpoint OIDs.  Mutable
+    filesystem reads are never cached.  An initially absent repository installs
+    an active terminal sentinel, so later marker restoration cannot reopen live
+    Git.  Nested callers share the bounded state; relevant drift is rejected and
+    all temporary names, sentinels, and caches are discarded at the boundary.
     """
 
     active = _GIT_VALIDATION_SNAPSHOT.get()
@@ -597,11 +889,7 @@ def git_validation_snapshot(root: Path) -> Iterable[None]:
                 raise ForensicRequired(
                     "Git refs changed during validation snapshot (repository identity drift)"
                 )
-            after = _git_ref_snapshot(
-                Path(root_key), Path(state["layout"]["head"])
-            )
-            if after != state["refs"]:
-                raise ForensicRequired("Git refs changed during validation snapshot")
+            _validate_relevant_git_refs(Path(root_key), state)
         _validate_unbound_git_roots(snapshot)
     finally:
         _discard_git_validation_snapshot(snapshot)
@@ -625,6 +913,7 @@ def _run_git_query(
     environment: Mapping[str, str] | None = None
     if snapshot is not None:
         root_key = _remember_git_root(snapshot, cwd)
+        _record_git_query_refs(snapshot, root_key, argv, input)
         environment = snapshot["roots"][root_key]["environment"]
         cache_key = (
             root_key,
@@ -669,6 +958,9 @@ def _git_blob_bytes(root: Path, expression: str) -> bytes | None:
         )
         return result.stdout if result.returncode == 0 else None
     root_key = _remember_git_root(snapshot, root)
+    _record_git_query_refs(
+        snapshot, root_key, ("git", "cat-file", "--batch"), expression + "\n"
+    )
 
     cache_key = (root_key, expression)
     if cache_key in snapshot["blobs"]:
