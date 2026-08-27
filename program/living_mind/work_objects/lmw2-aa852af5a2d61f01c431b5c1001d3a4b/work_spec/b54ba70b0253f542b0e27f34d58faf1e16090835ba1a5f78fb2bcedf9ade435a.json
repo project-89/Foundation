@@ -1,0 +1,140 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "aa852af5a2d61f01c431b5c1001d3a4be4898f2d522abd545a975938d21b9678",
+    "role": "author",
+    "session_id": "20260827T105056Z-codex-retention-sensitivity-v12-author-f90f2c24"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-cue-association-output-latch-factorial-v1-source-qualification-and-protected-activation",
+      "max_rung": 0,
+      "statement": "Credit-false deterministic P2/P4 output-latch factor localization plus exact-byte engineering source qualification and protected activation only. Depend directly on COMPLETE Decision 358dc2f7efa3f4001970bfb498210d6b3e6f338694b77c3996b5488b34b7610e for Work lmw2-f159827f5c1304d46ba4622ac4e820f4 / WorkSpec f24002aec53533e31251fc3596d701c4f73e48e2f2e756e7f26bc88644c85190. From exact clean base 6dccde0bbac2d5dcf8acf1c3922fbdf52fd0ea4f / tree 239eff7c615ab6c986fa6da0dd541cfde0a39cea, transplant exactly eight added postimages from composed donor 8c62adb3fbabbf680394af4098b61727b1fd32fd / tree 62c7dd37b77660e17713703c4c4f6dd3868e34d2. Seven postimages are bounded source, design, and focused test: README.md SHA-256 ef2583ac7650eeba6146e72a75fff8b58ce07f2dd8ed965ba02fc5440afb5550; __init__.py 8b1456e4a7376818d06b748a0e41f04225d6fc1a982183c3ec22ba59930beb91; model.py 7107ff718112e7568fe2bf87c120b2221010ffd05d5d1dce31d3f5955ed19cde; runner.py d410d21bd60b845f6f0f8e1eaf0f3bf738e14816a99315c097529cab5ebf029d; source_contract_check.py 2bfc1eaf51546b01fc847b4f4b62e5b8c4b77d0b52492986d1f2b5b4217aa430; design 4dc2276129351ccc48dd60ad3f387069d674af332cc1d4931380d0c78330b06e; focused test 2ec0ccffe90c5c837a7667e109a9b4900c3dccd227e4aa3c6f5ae3ced11d2b41. The eighth postimage is immutable evidence-only diagnostic_summary.json SHA-256 48e237351c69d9f7f90ceae73169d2a9c0d36edf40a2cf17749735a2c6174f73 with first-true terminal OUTPUT_TEACHER_LATCH_REPAIR_SUPPORTED, status diagnostic_complete, scientific_credit false, the literal 2x2 S20/C20/L20/CL20 factorial plus exact D40 midpoint control, 24 frozen teacher endpoints, 144 completion endpoint receipts, 80 carrier-compatible dynamic cells, 160 pulse/release endpoint receipts, 328 compact endpoint receipts total, zero RNG calls, and no scientific seed instantiation. Recognize only this finite deterministic localization: at P4, D40 does not repair (fidelity lift 0.0; paired error advantage 0.00007525151330811664) and C20 does not repair (lift 0.0; advantage 0.13092039436411262), while L20 fully repairs (lift 1.0; advantage 0.9999999999999922) and CL20 fully repairs (lift 1.0; advantage 0.9342890319453636); both L20 and CL20 pass their own same-branch passage-to-map-to-transport chains and candidate-specific P2 nonregression. The seven-cell teacher trace is an engineered ideal local eligibility ceiling copied one-to-one from the teacher channel, not evidence of biological plausibility. Run only experiments.lm_core.tests.test_cue_association_output_latch_factorial through the common qualification_transaction. The Candidate may contain only the eight exact postimages and its generated WorkSpec-bound operational receipt. One independent SOFTWARE Review and one COMPLETE Decision may jointly recognize only this deterministic P2/P4 localization and grant exact-byte qualification plus protected activation of the seven source/design/test postimages; diagnostic_summary.json and the operational receipt remain evidence-only and carry no source or execution authority. Grant no scientific result or execution, RNG or seed authority, fresh or spent scientific seed access, P3/P5 or frontier claim, generalized-learning or learned-recall credit, capacity, growth, Nursery, Living Mind or LM, biology or biological-memory, architecture, safety, recovery, promotion, capability, preregistration, rerun, retry, result or RunReceipt publication, lease, journal, incident, publication-fence mutation, preserved-run or corpus access, reinterpretation, or successor experiment authority."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-cue-association-output-latch-factorial-v1",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "358dc2f7efa3f4001970bfb498210d6b3e6f338694b77c3996b5488b34b7610e",
+      "work_id": "lmw2-f159827f5c1304d46ba4622ac4e820f4",
+      "work_spec_sha256": "f24002aec53533e31251fc3596d701c4f73e48e2f2e756e7f26bc88644c85190"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_OUTPUT_LATCH_FACTORIAL_V1_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/command_center/qualification_transaction.py",
+        "--repo-root",
+        ".",
+        "--base",
+        "6dccde0bbac2d5dcf8acf1c3922fbdf52fd0ea4f",
+        "--donor",
+        "8c62adb3fbabbf680394af4098b61727b1fd32fd",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/README.md",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/__init__.py",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/diagnostic_summary.json",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/model.py",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/runner.py",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/source_contract_check.py",
+        "--path",
+        "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_OUTPUT_LATCH_FACTORIAL_V1_DESIGN_2026-08-27.md",
+        "--path",
+        "experiments/lm_core/tests/test_cue_association_output_latch_factorial.py",
+        "--test",
+        "experiments.lm_core.tests.test_cue_association_output_latch_factorial",
+        "--cache-root",
+        "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1",
+        "--cache-root",
+        "experiments/lm_core/tests"
+      ],
+      "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_OUTPUT_LATCH_FACTORIAL_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "b54ba70b0253f542b0e27f34d58faf1e16090835ba1a5f78fb2bcedf9ade435a",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "6dccde0bbac2d5dcf8acf1c3922fbdf52fd0ea4f",
+  "prepublication_tree": "239eff7c615ab6c986fa6da0dd541cfde0a39cea",
+  "question": {
+    "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_OUTPUT_LATCH_FACTORIAL_V1_BOUNDED_DIAGNOSTIC",
+    "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:OUTPUT_LATCH_FACTORIAL:V1",
+    "statement": "On the exact frozen P2/P4 teacher endpoints, does a seedless factorial of held source only, ongoing pre-presentation output coupling, an engineered ideal local seven-cell teacher eligibility trace, their combination, and an exact D40 duration control distinguish output teacher-latch sufficiency from insufficient completion duration or source-output coupling?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-aa852af5a2d61f01c431b5c1001d3a4b",
+      "experiments/lm_core/research_manifests/lmw2-aa852af5a2d61f01c431b5c1001d3a4b.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-f159827f5c1304d46ba4622ac4e820f4"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/README.md",
+      "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/__init__.py",
+      "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/diagnostic_summary.json",
+      "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/model.py",
+      "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/runner.py",
+      "experiments/lm_core/nursery_cue_association_output_latch_factorial_v1/source_contract_check.py",
+      "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_OUTPUT_LATCH_FACTORIAL_V1_DESIGN_2026-08-27.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-aa852af5a2d61f01c431b5c1001d3a4b",
+      "experiments/lm_core/tests/test_cue_association_output_latch_factorial.py"
+    ]
+  },
+  "work_id": "lmw2-aa852af5a2d61f01c431b5c1001d3a4b"
+}
