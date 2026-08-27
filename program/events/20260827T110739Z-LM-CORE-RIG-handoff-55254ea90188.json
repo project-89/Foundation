@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T11:07:39.911669Z",
+  "branch": "codex/review-nursery-cue-output-latch-factorial-g0-pass-20260827",
+  "commit": "cf6589792e0ebde3e7c77c80f67643d94b37ae28",
+  "content_sha256": "55254ea9018846b837bad4768bbe98351df66f29f7a81c06d71b4d1c80f5cc51",
+  "id": "20260827T110739Z-LM-CORE-RIG-handoff-55254ea90188",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Integrate exact Review publication commit 55b51078acb8d64c79cea026edf4909d1e792b53 (parent report commit fc9765eb9eddf1562632c202434f55cf359b8ace); retain this failed handoff only as the truthful custody scar."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T105751Z-fresh-lm-core-software-referee-5432c911",
+    "status": "failed",
+    "summary": "Static SOFTWARE verdict is PASS and Review 67f746aed903fcbd86a98f4f1c1153857f046acc6ff1d4d70a3dc9c803ef5222 was validly published at commit 55b51078acb8d64c79cea026edf4909d1e792b53 over committed report fc9765eb9eddf1562632c202434f55cf359b8ace. Session closure is marked failed solely because its lease mistakenly included only the report receipt root and omitted program/living_mind/work_objects/lmw2-aa852af5a2d61f01c431b5c1001d3a4b/review. One explicit custody-repair revert removed only the published Review path from this closure tip; it did not alter the report, verdict, or exact publication commit. Consume 55b51078acb8d64c79cea026edf4909d1e792b53 as the Review integration target; do not consume the revert tip as the Review object.",
+    "validation": [
+      "Static audit PASS. No rerun, tests, diagnostic dynamics, checker, RNG, recovery execution, duplicate publication, lease mutation, report revert, amend, or canonical-main mutation. Closure failure is a governance/session-scope scar only."
+    ]
+  },
+  "schema_version": 1
+}
