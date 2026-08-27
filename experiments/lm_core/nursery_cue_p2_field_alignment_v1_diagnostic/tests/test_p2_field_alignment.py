@@ -65,7 +65,14 @@ class P2FieldAlignmentTests(unittest.TestCase):
         self.assertEqual(len(rows), 8)
         self.assertTrue(all(not row["label_clean"] for row in rows))
         self.assertTrue(all(row["autonomous_release"]["passed"] for row in rows))
-        self.assertGreater(min(row["observation_to_ideal_rms_error"] for row in rows), 0.5)
+        self.assertGreater(min(row["epsilon_label"] for row in rows), 0.5)
+        self.assertTrue(
+            all(
+                row["epsilon_label"]
+                < row["observation_matrix_to_ideal_rms_error"]
+                for row in rows
+            )
+        )
 
     def test_learned_sign_is_positive_but_pulse_hurts_zero_control(self) -> None:
         inputs = self.summary["classification_inputs"]

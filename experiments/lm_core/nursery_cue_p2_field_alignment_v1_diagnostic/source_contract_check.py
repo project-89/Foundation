@@ -19,7 +19,7 @@ from experiments.lm_core.nursery_cue_association_frontier_v1 import model as cue
 from experiments.lm_core.nursery_cue_p2_field_alignment_v1_diagnostic import run
 
 
-DESIGN_SHA256 = "ea41a89d8d945829ca39e435810c2a6fba9d172f84a4f6e0397c214fc3a3895a"
+DESIGN_SHA256 = "fd655139a16e3e0c90e15949f927ddb29ef0d99c6268f3efc70cb4a7b01de4a9"
 CUE_MODEL_SHA256 = "4ca1dc7c6c1eaa39d016a197d27ff477276c06eb4dfd73d37566c1128e26337c"
 
 

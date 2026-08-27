@@ -131,6 +131,23 @@ def complex_rms(value: np.ndarray) -> float:
     return float(np.sqrt(np.mean(np.abs(array) ** 2)))
 
 
+def label_response_error(observation: np.ndarray, target_state: np.ndarray) -> float:
+    """Relative output-phasor error induced by the commanded ideal source."""
+
+    matrix = np.asarray(observation, dtype=np.complex128)
+    target = np.asarray(target_state, dtype=np.float64)
+    require(matrix.shape == (cue.N_OUTPUT, cue.N_SOURCE), "label matrix shape drift")
+    require(target.shape == (cue.N,), "label target shape drift")
+    source = np.exp(1j * target[: cue.N_SOURCE])
+    desired_output = np.exp(1j * target[cue.N_SOURCE :])
+    response = matrix @ source / cue.N_SOURCE
+    error = float(
+        np.linalg.norm(response - desired_output) / np.linalg.norm(desired_output)
+    )
+    require(math.isfinite(error), "nonfinite label response error")
+    return error
+
+
 def _carrier_envelope(count: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     carrier = cue.shared_carrier(PREFIX)
     rows, active, additive = cue.padded_carrier(carrier)
@@ -294,6 +311,8 @@ def replay_training(*, deadline: float) -> tuple[np.ndarray, list[dict[str, Any]
             )[0]
             observation = cue.local_correlation(endpoint)
             ideal = cue.local_correlation(target_state)
+            epsilon_label = label_response_error(observation, target_state)
+            matrix_error = complex_rms(observation - ideal)
             presentation += 1
             association += (observation - association) / presentation
             endpoint_sha256 = cue.digest_float64(endpoint)
@@ -310,10 +329,9 @@ def replay_training(*, deadline: float) -> tuple[np.ndarray, list[dict[str, Any]
                         cue.relational_error(endpoint, target_state)
                     ),
                     "endpoint_sha256": endpoint_sha256,
-                    "label_clean": bool(
-                        complex_rms(observation - ideal) <= LABEL_ERROR_MAX
-                    ),
-                    "observation_to_ideal_rms_error": complex_rms(observation - ideal),
+                    "epsilon_label": epsilon_label,
+                    "label_clean": bool(epsilon_label <= LABEL_ERROR_MAX),
+                    "observation_matrix_to_ideal_rms_error": matrix_error,
                     "presentation": presentation,
                     "target": target,
                 }

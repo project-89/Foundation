@@ -107,11 +107,11 @@
   "source_manifest": {
     "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/README.md": "f2e8098f5abea4ee61b135f9ddec8bc6946f1541509af540cdee7e482f83b286",
     "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/__init__.py": "28b24a2a6e923155f3ff32404dea02617bcf6da100f42b28916eaddfea37b47c",
-    "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/run.py": "34625553c5d1cb6fe034d10939708611e6e3ad98ca6d44fef3d5a5c0f48df63e",
-    "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/source_contract_check.py": "db567b317543cb438d97942f27bf957cf6c58cc799f9d47b6d65a76ea85581b8",
+    "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/run.py": "78ec303c91e6846955022a54317a82e4ca4fac261a94df99237c54259c637049",
+    "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/source_contract_check.py": "1322a0f8736e814aa1770cef065c9517dc8341bbbf858c3f71f1f2a8bbb327e7",
     "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/tests/__init__.py": "410e81310e014e791efda699b0e611191113b4799a86b1ae4abac350ae952561",
-    "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/tests/test_p2_field_alignment.py": "8c9c2721f5b7351de309249ceadb2d598c46cc372362b434e1bea325a2237a6a",
-    "experiments/lm_core/protocols/NURSERY_CUE_P2_FIELD_ALIGNMENT_V1_DIAGNOSTIC_DESIGN_2026-08-26.md": "ea41a89d8d945829ca39e435810c2a6fba9d172f84a4f6e0397c214fc3a3895a"
+    "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic/tests/test_p2_field_alignment.py": "d48540de34a7e9f83a537c267769f949fa32b05ff64fa0d7a93732a6514189a7",
+    "experiments/lm_core/protocols/NURSERY_CUE_P2_FIELD_ALIGNMENT_V1_DIAGNOSTIC_DESIGN_2026-08-26.md": "fd655139a16e3e0c90e15949f927ddb29ef0d99c6268f3efc70cb4a7b01de4a9"
   },
   "status": "diagnostic_complete",
   "terminal_token": "P2_CLAMP_CONTAMINATED_LABELS",
@@ -129,8 +129,9 @@
       "endpoint_output_error": 0.860472201334844,
       "endpoint_relational_error": 0.5850419018464486,
       "endpoint_sha256": "4f09e3cbeafda3d2bf5efc9e4ebe8b1cc237e34d4ae910c7413a8ac7f55d5d68",
+      "epsilon_label": 0.5423196639181653,
       "label_clean": false,
-      "observation_to_ideal_rms_error": 0.5426484447818413,
+      "observation_matrix_to_ideal_rms_error": 0.5426484447818413,
       "presentation": 1,
       "target": 1
     },
@@ -147,8 +148,9 @@
       "endpoint_output_error": 0.857241076417782,
       "endpoint_relational_error": 0.5833327501800627,
       "endpoint_sha256": "c0180f5ef1aa9d2e2e9c0500f7a97ebb0aed907993046ed5e8e6cacf64b48172",
+      "epsilon_label": 0.5412360351674832,
       "label_clean": false,
-      "observation_to_ideal_rms_error": 0.5415542932417138,
+      "observation_matrix_to_ideal_rms_error": 0.5415542932417138,
       "presentation": 2,
       "target": 2
     },
@@ -165,8 +167,9 @@
       "endpoint_output_error": 0.9660302370910789,
       "endpoint_relational_error": 0.6572957866549245,
       "endpoint_sha256": "6b6fbd1f8c2f05c7bbb9c2f4815d8a148d7502ec9c275d4a9703f82b96ae5afd",
+      "epsilon_label": 0.606094932802866,
       "label_clean": false,
-      "observation_to_ideal_rms_error": 0.6064356323971926,
+      "observation_matrix_to_ideal_rms_error": 0.6064356323971926,
       "presentation": 3,
       "target": 1
     },
@@ -183,8 +186,9 @@
       "endpoint_output_error": 1.151590767456863,
       "endpoint_relational_error": 0.7835772428832118,
       "endpoint_sha256": "a20475f40f92579942e377e3d75c2820abacaa49e9b9712a2e92cafda13a9e2b",
+      "epsilon_label": 0.7104405517832998,
       "label_clean": false,
-      "observation_to_ideal_rms_error": 0.710751287411369,
+      "observation_matrix_to_ideal_rms_error": 0.710751287411369,
       "presentation": 4,
       "target": 2
     },
@@ -201,8 +205,9 @@
       "endpoint_output_error": 1.325667210250218,
       "endpoint_relational_error": 0.9017846731966184,
       "endpoint_sha256": "525df03214fd301b56ee1245d3661060584d32905a27921897aa7a6596e4fd25",
+      "epsilon_label": 0.8062505810238559,
       "label_clean": false,
-      "observation_to_ideal_rms_error": 0.8065712759849596,
+      "observation_matrix_to_ideal_rms_error": 0.8065712759849596,
       "presentation": 5,
       "target": 1
     },
@@ -219,8 +224,9 @@
       "endpoint_output_error": 1.4735101689702346,
       "endpoint_relational_error": 1.0111191371098462,
       "endpoint_sha256": "14ec00ce8a257881726df5d7afd3af3107b7519aabbe55acd657dfc467aaeddb",
+      "epsilon_label": 0.8947979078027481,
       "label_clean": false,
-      "observation_to_ideal_rms_error": 0.895127859824878,
+      "observation_matrix_to_ideal_rms_error": 0.895127859824878,
       "presentation": 6,
       "target": 2
     },
@@ -237,8 +243,9 @@
       "endpoint_output_error": 1.5316778006210798,
       "endpoint_relational_error": 1.058116784570499,
       "endpoint_sha256": "060866d8dcae4dd6621a5077222e1ab1fce02dad498c9815ad61716d84162077",
+      "epsilon_label": 0.9371885177925282,
       "label_clean": false,
-      "observation_to_ideal_rms_error": 0.9375363717914376,
+      "observation_matrix_to_ideal_rms_error": 0.9375363717914376,
       "presentation": 7,
       "target": 1
     },
@@ -255,8 +262,9 @@
       "endpoint_output_error": 1.6298146091244219,
       "endpoint_relational_error": 1.1416764950120077,
       "endpoint_sha256": "34c33c885d5979adc0bdc15f2f35aad604b5048c669299b0baf1ffa6c4a71f08",
+      "epsilon_label": 1.006575902992934,
       "label_clean": false,
-      "observation_to_ideal_rms_error": 1.006953925183437,
+      "observation_matrix_to_ideal_rms_error": 1.006953925183437,
       "presentation": 8,
       "target": 2
     }

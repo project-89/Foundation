@@ -22,9 +22,18 @@ frontier, or trajectory retention is allowed.
 
 Replay the exact eight online running-mean training presentations in their
 frozen clamp/target order. For every endpoint emit output and relational error,
-the RMS complex error between the observed local correlation and the ideal
-target correlation, and a 20-second association-free autonomous-release
-receipt. A label is clean exactly when its complex RMS error is at most `0.25`.
+the response error below, the diagnostic full-matrix RMS error between the
+observed and ideal correlations, and a 20-second association-free autonomous
+release receipt. For observation matrix `O`, the commanded-source response and
+label error are exactly
+
+\[
+r=Os_t/7,\qquad
+\epsilon_{label}=\lVert r-u_t\rVert/\lVert u_t\rVert.
+\]
+
+A label is clean exactly when `epsilon_label <= 0.25`; the full-matrix error is
+diagnostic only and never gates classification.
 
 For target `t`, let source and output phasors be `s_t` and `u_t`. The exact
 target operator is
