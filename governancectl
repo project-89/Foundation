@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Thin executable for the versioned governance v3 closure transaction."""
+
+from experiments.lm_core.command_center.governance_v3 import main
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
