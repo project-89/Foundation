@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-27T14:10:26.591570Z",
+  "branch": "decision/v12-source-complete-20260827T140636Z",
+  "commit": "c8f2a1fc29e7952fa263c8bcdfd64bb8fbe4f40f",
+  "content_sha256": "ce7bb69d51f10fd0f6030324db2f5d683223dacc3f7ed734a3d763f33d48d36d",
+  "id": "20260827T141026Z-LM-CORE-RIG-handoff-ce7bb69d51f1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "No activation sequel or successor is authorized; retain the fifteen protected postimages under this source Decision."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260827T140644Z-fresh-lm-core-evidence-adjudicator-6ff4060f",
+    "status": "complete",
+    "summary": "Published exactly one COMPLETE Decision fd0eea40da935e7ba7d574f9ab0b0ddea518871539194f259372d421ecaa9a9a for V1.2 source Work lmw2-e22be950df04f46e935daaae495081b6. Jointly qualified/protected-activated exactly fifteen source/orchestration postimages at credit false; the receipt remains evidence-only. No scientific execution, seed conversion, results, recovery, or sequel authority.",
+    "validation": [
+      "Static causal/dependency/Git/report/receipt authentication and intrinsic no-replace Decision publication only; no tests, checker, global validator, science, RNG, seed conversion, recovery, or rerun."
+    ]
+  },
+  "schema_version": 1
+}
