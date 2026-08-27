@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DONOR_CANDIDATE_OR_PUBLICATION_SUBSTITUTION",
+      "description": "Bind the exact four donor postimages, Candidate sole-parent commit/tree and five-path inventory, and closed Candidate publication commit.",
+      "evidence_sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MIXED_PREIMAGE_POSTIMAGE_OR_SCOPE_ESCAPE",
+      "description": "Require a complete base preimage or complete donor postimage, exact index/worktree identities, exact staged inventory, and no unstaged or untracked escape.",
+      "evidence_sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "IGNORED_PYTHON_CACHE_MUTATION",
+      "description": "Authenticate exact pre/post cache-census semantics across __pycache__, pyc, and pyo residue and isolated no-bytecode focused-test startup.",
+      "evidence_sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CROSS_GENERATION_RECEIPT_COLLISION_OR_REPLACEMENT",
+      "description": "Bind future focused receipt names to command, generation, and full WorkSpec digest while retaining exact-authority O_EXCL no-replace behavior.",
+      "evidence_sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HISTORICAL_RECEIPT_INVALIDATION",
+      "description": "Verify Candidate validation remains path-shape agnostic so sealed command-only receipts, including this bootstrap receipt, retain their original identity.",
+      "evidence_sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTROL_PLANE_BYTECODE_RESIDUE",
+      "description": "Verify every executor foundationctl subprocess receives forced no-bytecode and no-user-site startup environment overrides.",
+      "evidence_sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_TEST_OUTPUT_FABRICATION",
+      "description": "Recompute the sealed operational receipt digest and authenticate immutable stdout/stderr hashes and the captured 5+16+32 top-level PASS summaries without rerun.",
+      "evidence_sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEPENDENCY_OR_CREDIT_CEILING_WIDENING",
+      "description": "Bind the exact complete dependency Decision and exclude science, theorem, Nursery, Living Mind, capability, Decision, integration, and recovery authority.",
+      "evidence_sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "GOVERNANCE_TRANSACTION_ROOT_FIX_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T060039Z-codex-retention-builder-v1-4-d68a0567"
+  },
+  "object_sha256": "f34a596e2df21520ec6788dcbec5699e713b880494621ebdd5fee5b27344ff2b",
+  "object_type": "review",
+  "prepublication_commit": "64e265b12e9f30019d5bdf551ec5e6ba3efd47ed",
+  "prepublication_tree": "8599f3f9e5032fb1d31d6182bc78f286122ad310",
+  "punches": [],
+  "report": {
+    "bytes": 8317,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6fcdd35e71e54e61c7340263244118f6/GOVERNANCE_TRANSACTION_ROOT_FIX_V1_SOFTWARE_REVIEW_PASS_2026-08-26.md",
+    "sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "07837aac8138cb989422cbfaf4b4460b0cfc7be2c526cf01759a43d228b16acc",
+    "role": "software_reviewer",
+    "session_id": "20260827T061138Z-fresh-lm-core-software-referee-f16cf913"
+  },
+  "schema_version": 2,
+  "target_sha256": "4ebad383acc1339b1a9d649a2b6c776118859e03ba439e79744267bdab8c7f5e",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8"
+}
