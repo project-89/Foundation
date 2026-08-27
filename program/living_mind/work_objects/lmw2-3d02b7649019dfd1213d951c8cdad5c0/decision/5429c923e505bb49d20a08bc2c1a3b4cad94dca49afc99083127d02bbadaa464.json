@@ -1,0 +1,97 @@
+{
+  "causal_inputs": [
+    "33b63087163daef1169072d6492c49cc0bccfb90c6cc44f3af100f0f0fff8b28",
+    "4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6",
+    "a10b89001efdd7240ce0c39f72de1b139636249196634b885b0119204efb1432"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-association-rule-probe-v1-source-qualification-and-protected-activation",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1",
+          "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+          "experiments/lm_core/research_manifests/lmw2-3d02b7649019dfd1213d951c8cdad5c0.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-726595d37fa91dc22838655db10c3021"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_cue_association_rule_probe_v1/README.md",
+          "experiments/lm_core/nursery_cue_association_rule_probe_v1/__init__.py",
+          "experiments/lm_core/nursery_cue_association_rule_probe_v1/model.py",
+          "experiments/lm_core/nursery_cue_association_rule_probe_v1/runner.py",
+          "experiments/lm_core/nursery_cue_association_rule_probe_v1/source_contract_check.py",
+          "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_DESIGN_2026-08-26.md",
+          "experiments/lm_core/tests/test_cue_association_rule_probe.py"
+        ]
+      },
+      "statement": "Grant only rung-0, credit-false deterministic P2 rule localization for immutable summary SHA-256 43fe4ad8d23869080b62b7a6ad342ca776fedae3fce31a80c6fdbed9a9c41ac1 and first-true terminal P2_RULE_TRANSIENT_LABEL_CHOICE_DOMINANT: TRM and TNLMS fail while CRM and CNLMS pass, so completed-label timing is sufficient to repair both aggregation arms on this exact seedless vehicle and NLMS alone is not sufficient under transient labels. Also grant exact-byte qualification and protected activation of the seven reviewed design, implementation, source-contract, and focused-test postimages bound by donor ea8b2a7c6deafba7bc9d5bcc0a10e3cdc8387993, tree 6e04784d7b396b7a830d2de68f8ea96f3c271b79, and inventory 73fcd00f659652805bbe2bbbde3f85c161241a47eab8af6dba87cb2be7d96cc4. The summary and operational receipt remain evidence rather than activated source; this COMPLETE Decision requires no later activation-only Work. Grant no scientific result or credit, fresh scientific seed access, learned-recall or frontier credit, P3-P5 generalization, capacity, growth, Nursery, Living Mind, biology or biological-memory, architecture, safety, promotion, integration, or capability credit, and no execution, retry, recovery, RunReceipt, result-publication, preserved-run, lease, journal, incident, or publication-fence authority."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "b22b11a6e47c28de731c64b177d1d2774506d63fae7872aec466bcbcad3be2ab",
+    "role": "decision_maker",
+    "session_id": "20260827T022323Z-fresh-lm-core-evidence-adjudicator-1991e0dd"
+  },
+  "display_id": "NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T021006Z-codex-retention-sensitivity-v12-author-f0e082d4",
+      "20260827T021340Z-codex-retention-builder-v1-4-c142b5ef",
+      "20260827T021720Z-fresh-lm-core-software-referee-2c9923c1"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "719f1efb5f5ddb938c0c760bae1a298230f41211",
+  "integration_tree": "ca7f5c15b58c326234bf1658ced0134e2ca13bbc",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1",
+      "experiments/lm_core/nursery_cue_p2_field_alignment_v1_diagnostic",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+      "experiments/lm_core/research_manifests/lmw2-3d02b7649019dfd1213d951c8cdad5c0.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-726595d37fa91dc22838655db10c3021"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_cue_association_rule_probe_v1/README.md",
+      "experiments/lm_core/nursery_cue_association_rule_probe_v1/__init__.py",
+      "experiments/lm_core/nursery_cue_association_rule_probe_v1/model.py",
+      "experiments/lm_core/nursery_cue_association_rule_probe_v1/runner.py",
+      "experiments/lm_core/nursery_cue_association_rule_probe_v1/source_contract_check.py",
+      "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_DESIGN_2026-08-26.md",
+      "experiments/lm_core/tests/test_cue_association_rule_probe.py"
+    ]
+  },
+  "object_sha256": "5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464",
+  "object_type": "decision",
+  "prepublication_commit": "e89d5fcbc3779b891bc0a4f8b2e760952e3414ef",
+  "prepublication_tree": "1fd24c4d12e45095e677072879900fe3940e9fb0",
+  "report": {
+    "bytes": 5494,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3d02b7649019dfd1213d951c8cdad5c0/NURSERY_CUE_ASSOCIATION_RULE_PROBE_V1_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "b22b11a6e47c28de731c64b177d1d2774506d63fae7872aec466bcbcad3be2ab"
+  },
+  "review_sha256s": [
+    "33b63087163daef1169072d6492c49cc0bccfb90c6cc44f3af100f0f0fff8b28"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6"
+}
