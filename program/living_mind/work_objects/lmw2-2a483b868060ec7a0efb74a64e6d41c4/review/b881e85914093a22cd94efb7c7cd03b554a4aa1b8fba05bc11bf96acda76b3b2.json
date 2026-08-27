@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "ABSOLUTE_ZERO_CACHE_REJECTS_INHERITED_CONTROL_PLANE_BASELINE",
+      "description": "Audit whether line 65 distinguishes inherited command-center CPython 3.14 cache residue from cache created or changed by the pinned candidate runtime.",
+      "evidence_sha256": "ba88e3598b4f90c58b413a6be05bf9c815e1520876134fbb722613b9be13d333",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SUBTEST_PASS_LAUNDERED_AS_COMMAND_PASS",
+      "description": "Preserve publisher 37/37 and V1.1 contract 10 PASS while denying qualification, activation, and recovery authority because the registered command exited 1.",
+      "evidence_sha256": "ba88e3598b4f90c58b413a6be05bf9c815e1520876134fbb722613b9be13d333",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_OR_CANDIDATE_SUBSTITUTION",
+      "description": "Require a receipt-only Candidate and the exact donor postimages simultaneously at HEAD, index, and worktree.",
+      "evidence_sha256": "ba88e3598b4f90c58b413a6be05bf9c815e1520876134fbb722613b9be13d333",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "G0_G1_SCAR_OR_RECEIPT_SUBSTITUTION",
+      "description": "Cross-bind the old Work scars, runtime receipt/state/streams, and the new Work unique focused receipt.",
+      "evidence_sha256": "ba88e3598b4f90c58b413a6be05bf9c815e1520876134fbb722613b9be13d333",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECOVERY_AUTHORITY_EXPANSION",
+      "description": "Confine correction to cache provenance and generation-specific command/receipt identity while preserving every actor, argv, seal, entry, timeout, denial, and ceiling.",
+      "evidence_sha256": "ba88e3598b4f90c58b413a6be05bf9c815e1520876134fbb722613b9be13d333",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T052810Z-codex-retention-builder-v1-4-520abf50"
+  },
+  "object_sha256": "b881e85914093a22cd94efb7c7cd03b554a4aa1b8fba05bc11bf96acda76b3b2",
+  "object_type": "review",
+  "prepublication_commit": "87e27a70adfb6d7f95d2219a70a441a003a90b13",
+  "prepublication_tree": "415845156bcef95356d8c9d7eaef65667a2916d9",
+  "punches": [
+    {
+      "description": "Final command line 65 requires absolute absence of every __pycache__ directory and .pyc file. It therefore rejects inherited command-center CPython 3.14 control-plane residue after all 37 publisher tests, all 10 V1.1 contract tests, and final source/Git checks pass. The registered command exits 1 and cannot qualify, activate, or authorize recovery.",
+      "evidence_sha256": "ba88e3598b4f90c58b413a6be05bf9c815e1520876134fbb722613b9be13d333",
+      "punch_id": "ABSOLUTE_ZERO_CACHE_REJECTS_INHERITED_CONTROL_PLANE_BASELINE",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 6668,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4/NURSERY_CUE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_FATAL_SOFTWARE_REVIEW_2026-08-27.md",
+    "sha256": "ba88e3598b4f90c58b413a6be05bf9c815e1520876134fbb722613b9be13d333"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ba88e3598b4f90c58b413a6be05bf9c815e1520876134fbb722613b9be13d333",
+    "role": "software_reviewer",
+    "session_id": "20260827T053152Z-fresh-lm-core-software-referee-f4aa96a3"
+  },
+  "schema_version": 2,
+  "target_sha256": "b2c7aa740adba0ca0b9a75b02efa6ccb5954972a2cfc75653a3336f180032840",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "24d5002d9c86d17ee40d93a6b8c6e64987de9806908510caef845327e11756d0"
+}
