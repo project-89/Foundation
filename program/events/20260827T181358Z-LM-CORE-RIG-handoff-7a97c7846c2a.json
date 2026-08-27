@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-27T18:13:58.974094Z",
+  "branch": "decision/researchctl-bootstrap-g2-corrected-sibling-20260827",
+  "commit": "302a927885db031437335eab978ff8cb13573509",
+  "content_sha256": "7a97c7846c2ad83964c05fecbabb9fa9a054a1a6ed5b22a2e9b85fbc9a5b4843",
+  "id": "20260827T181358Z-LM-CORE-RIG-handoff-7a97c7846c2a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Coordinator: preserve invalid side tip 5edefaedddbadf175d870236f0189cd0c44f9c13 on an explicit quarantine ref, authenticate this closed sibling, then CAS-move canonical main without merging the invalid Decision; only afterward may the still-unconsumed exact publish-result entry be delegated."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260827T180915Z-fresh-lm-core-evidence-adjudicator-ca62e098",
+    "status": "complete",
+    "summary": "From exact valid base 5f4b2ff4/f99685c2, committed an identity-correction report alone at 2896383a/5114c6aa, then used active work_objects.seal_object/stable_json and normal immutable publication to create the sole corrected G2 COMPLETE Decision d5ffb39cb321c9da2fdfb1ac6b09036a69b09e4729842f6a3eefdcab72a7e5e7 at 302a9278/a41f782e. Causal inputs are sorted unique; fresh decision-maker custody, report seal, and prepublication boundary are exact. The complete substantive one-entry grant and all denials are byte-identical to the attempted object. Invalid 6d5e234a and side intro/closed tip 1761fcb2/5edefaed remain non-authorizing scars outside this ancestry. Publisher preflight refused before top-level process entry, produced zero publication artifacts, and left the one-shot entry unconsumed. Procedural scar: I unnecessarily ran read-only argv ./foundationctl lm-work-object-check --work lmw2-c3495e6849d01624a3915e3097c03092 in this sibling; it returned PASS, decision_pending, no blockers, created zero mutations/artifacts, and authorizes nothing. No test, scientific publisher, recovery, process entry, source checker, or science was run.",
+    "validation": [
+      "corrected_decision=d5ffb39cb321c9da2fdfb1ac6b09036a69b09e4729842f6a3eefdcab72a7e5e7",
+      "report_prepublication=2896383ad48c4e7d60f5595352509a5bffdd7c45/5114c6aa8cc6c100c8e71bbd8018fb7136106f6f",
+      "decision_publication=302a927885db031437335eab978ff8cb13573509/a41f782ec9cc1e142c55d52a5fa3d511f09a91e6",
+      "active_validate_record+validate_closure+dependency+git_causality=PASS",
+      "scientific_process_entries=0;authorized_entry_unconsumed=true"
+    ]
+  },
+  "schema_version": 1
+}
