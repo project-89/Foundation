@@ -1042,7 +1042,16 @@ class WorkObjectV2Tests(unittest.TestCase):
             os.rename(root / ".git", hidden)
             original_run = subprocess.run
 
-            with mock.patch.object(WO.subprocess, "run", wraps=original_run) as git_run:
+            def fail_initial_bind(repo: Path) -> dict[str, str]:
+                self.assertFalse((repo / ".git").exists())
+                raise WO.ForensicRequired("injected initial repository bind failure")
+
+            with (
+                mock.patch.object(
+                    WO, "_git_repository_layout", side_effect=fail_initial_bind
+                ) as bind,
+                mock.patch.object(WO.subprocess, "run", wraps=original_run) as git_run,
+            ):
                 with self.assertRaisesRegex(WO.ForensicRequired, "marker changed"):
                     with WO.git_validation_snapshot(root):
                         snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
@@ -1070,7 +1079,8 @@ class WorkObjectV2Tests(unittest.TestCase):
                             with WO.git_validation_snapshot(root):
                                 self.fail("nested sentinel context yielded")
 
-            self.assertEqual(git_run.call_count, 1)
+            self.assertEqual(bind.call_count, 1)
+            self.assertEqual(git_run.call_count, 0)
             self.assertFalse(
                 any(
                     call.args and call.args[0] == ["git", "rev-parse", "HEAD"]
@@ -1098,12 +1108,20 @@ class WorkObjectV2Tests(unittest.TestCase):
                 snapshot = None
                 directory_fd = None
                 with expected:
-                    with WO.git_validation_snapshot(root):
-                        snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
-                        root_key = str(root.resolve(strict=True))
-                        directory_fd = snapshot["unbound_roots"][root_key]["directory_fd"]
-                        if body_failure:
-                            raise RuntimeError("hostile body failure")
+                    with mock.patch.object(
+                        WO,
+                        "_git_repository_layout",
+                        side_effect=WO.ForensicRequired(
+                            "injected initial repository bind failure"
+                        ),
+                    ) as bind:
+                        with WO.git_validation_snapshot(root):
+                            snapshot = WO._GIT_VALIDATION_SNAPSHOT.get()
+                            root_key = str(root.resolve(strict=True))
+                            directory_fd = snapshot["unbound_roots"][root_key]["directory_fd"]
+                            if body_failure:
+                                raise RuntimeError("hostile body failure")
+                        self.assertEqual(bind.call_count, 1)
                 self.assertIsNotNone(snapshot)
                 self.assertIsNotNone(directory_fd)
                 for name in (
