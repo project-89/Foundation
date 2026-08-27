@@ -48,6 +48,11 @@ def branchCount (level : ℕ) (p : hierarchy.Node level) : ℕ := by
   letI := hierarchy.decEqNode level
   exact Fintype.card { child : hierarchy.Node (level + 1) // hierarchy.parent level child = p }
 
+/-- Sum of all parent-fiber cardinalities at one level. -/
+def branchSum (level : ℕ) : ℕ := by
+  letI := hierarchy.fintypeNode level
+  exact ∑ p, hierarchy.branchCount level p
+
 /-- Coverage is explicit: every child inhabits the fiber of its parent. -/
 theorem child_covered (level : ℕ) (child : hierarchy.Node (level + 1)) :
     ∃ p, hierarchy.parent level child = p :=
@@ -63,7 +68,7 @@ theorem child_fibers_disjoint (level : ℕ) {p q : hierarchy.Node level}
 /-- Consecutive-level cardinality is the sum of the parent-fiber cardinalities.  This is the
 finite coverage/disjointness identity on which both branching directions rest. -/
 theorem levelCard_succ_eq_sum_branchCount (level : ℕ) :
-    hierarchy.levelCard (level + 1) = ∑ p, hierarchy.branchCount level p := by
+    hierarchy.levelCard (level + 1) = hierarchy.branchSum level := by
   classical
   letI := hierarchy.fintypeNode level
   letI := hierarchy.fintypeNode (level + 1)
@@ -80,6 +85,7 @@ theorem levelCard_succ_eq_sum_branchCount (level : ℕ) :
         subst p
         rfl
       right_inv := fun child ↦ rfl }
+  unfold branchSum
   change Fintype.card (hierarchy.Node (level + 1)) =
     ∑ p, Fintype.card { child : hierarchy.Node (level + 1) // hierarchy.parent level child = p }
   rw [← Fintype.card_sigma]
@@ -93,9 +99,10 @@ theorem minBranching_level_step (level cMin : ℕ)
   classical
   letI := hierarchy.fintypeNode level
   rw [hierarchy.levelCard_succ_eq_sum_branchCount level]
+  unfold branchSum
   calc
     cMin * hierarchy.levelCard level = ∑ _p : hierarchy.Node level, cMin := by
-      simp [levelCard]
+      simp [levelCard, Nat.mul_comm]
     _ ≤ ∑ p : hierarchy.Node level, hierarchy.branchCount level p := by
       exact Finset.sum_le_sum fun p _ ↦ hmin p
 
@@ -107,12 +114,13 @@ theorem maxBranching_level_step (level cMax : ℕ)
   classical
   letI := hierarchy.fintypeNode level
   rw [hierarchy.levelCard_succ_eq_sum_branchCount level]
+  unfold branchSum
   calc
     (∑ p : hierarchy.Node level, hierarchy.branchCount level p) ≤
         ∑ _p : hierarchy.Node level, cMax := by
       exact Finset.sum_le_sum fun p _ ↦ hmax p
     _ = cMax * hierarchy.levelCard level := by
-      simp [levelCard]
+      simp [levelCard, Nat.mul_comm]
 
 end FiniteRootedHierarchy
 
@@ -130,7 +138,7 @@ theorem pow_mul_le_of_min_level_growth (size : ℕ → ℕ) (c depth : ℕ)
       have hind := ih size hprefix
       calc
         c ^ (d + 1) * size 0 = c * (c ^ d * size 0) := by
-          simp [pow_succ, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+          simp [pow_succ, Nat.mul_assoc, Nat.mul_comm]
         _ ≤ c * size d := Nat.mul_le_mul_left c hind
         _ ≤ size (d + 1) := hstep d (Nat.lt_succ_self d)
 
@@ -148,7 +156,7 @@ theorem level_size_le_pow_mul_of_max_growth (size : ℕ → ℕ) (c depth : ℕ)
         size (d + 1) ≤ c * size d := hstep d (Nat.lt_succ_self d)
         _ ≤ c * (c ^ d * size 0) := Nat.mul_le_mul_left c hind
         _ = c ^ (d + 1) * size 0 := by
-          simp [pow_succ, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+          simp [pow_succ, Nat.mul_assoc, Nat.mul_comm]
 
 /-- Full-depth minimum branching gives a lower leaf bound.  The full-depth hypothesis is
 essential: an early leaf would not contribute `cMin` descendants at every later level. -/
@@ -228,7 +236,7 @@ theorem contraction_power_bound (size : ℕ → ℕ) (c depth : ℕ)
       have hfirst := hcontract 0 (Nat.zero_lt_succ d)
       calc
         c ^ (d + 1) * size (d + 1) = c * (c ^ d * tail d) := by
-          simp [tail, pow_succ, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+          simp [tail, pow_succ, Nat.mul_assoc, Nat.mul_comm]
         _ ≤ c * tail 0 := Nat.mul_le_mul_left c hind
         _ = c * size 1 := rfl
         _ ≤ size 0 := hfirst
@@ -379,7 +387,7 @@ theorem pairwiseScorePerturbation_of_pointwise
         |(foldedScore i - score i) - (foldedScore j - score j)| := by ring_nf
     _ ≤ |foldedScore i - score i| + |foldedScore j - score j| := by
       simpa only [sub_eq_add_neg, abs_neg] using
-        (abs_add (foldedScore i - score i) (-(foldedScore j - score j)))
+        (abs_add_le (foldedScore i - score i) (-(foldedScore j - score j)))
     _ ≤ error + error := add_le_add hi hj
     _ = 2 * error := by ring
 
