@@ -33,6 +33,7 @@ FRAME = re.compile(
 UNITTEST_ELAPSED = re.compile(rb"(?m)^(Ran [0-9]+ tests? in )[0-9.]+s$")
 FULL_GATE_LABELS = [
     "lean-build", "genviews-axiom", "program-strict", "program-views",
+    "research-hypotheses", "research-backlog",
     "living-mind-status", "foundation-tests", "living-mind-tests",
     "n2-regressions", "generated-diff", "cert-r0-value",
     "cert-clr-repulsion", "cert-alpha-readout", "cert-noise-band",
@@ -190,7 +191,10 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
             observer_pid = 4000 + sequence
             root_pid = 5000 + sequence
             run_id = f"{clock}-{observer_pid}-{sequence:03d}-{label}"
-            native = label in {"lean-build", "genviews-axiom", "generated-diff"}
+            native = label in {
+                "lean-build", "genviews-axiom", "research-hypotheses",
+                "research-backlog", "generated-diff",
+            }
             observations = (
                 ["native_root_descendant_launches_unobservable"]
                 if native else []
@@ -407,7 +411,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
             argv.extend(
                 (
                     "--source-vault", str(source),
-                    "--source-file-count", "40",
+                    "--source-file-count", "44",
                     "--source-total-bytes", str(total_bytes),
                     "--source-manifest-sha256",
                     hashlib.sha256(b"".join(rows)).hexdigest(),
@@ -1291,7 +1295,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         self.assertFalse(summary["process_accounting"]["global_complete"])
         self.assertEqual(summary["process_accounting"]["exact_gate_count"], 11)
         self.assertEqual(
-            summary["process_accounting"]["explicit_lower_bound_gate_count"], 8
+            summary["process_accounting"]["explicit_lower_bound_gate_count"], 10
         )
         self.assertTrue(
             summary["replay_source"]["source_and_destination_distinct"]
@@ -1600,6 +1604,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         script = (REPO / "ci/check.sh").read_text(encoding="utf-8")
         expected_labels = [
             "lean-build", "genviews-axiom", "program-strict", "program-views",
+            "research-hypotheses", "research-backlog",
             "living-mind-status", "foundation-tests", "living-mind-tests",
             "n2-regressions", "generated-diff", "cert-r0-value",
             "cert-clr-repulsion", "cert-alpha-readout", "cert-noise-band",
@@ -1616,6 +1621,8 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
             "run_gate genviews-axiom lake env lean --run Tools/GenViews.lean",
             "run_gate program-strict ./foundationctl check --strict",
             "run_gate program-views ./foundationctl render --check",
+            "run_gate research-hypotheses ./researchctl hypotheses --check --json",
+            "run_gate research-backlog ./researchctl backlog check --json",
             'run_gate foundation-tests "$CERT_PYTHON" -m unittest discover -s tests -p \'test_foundationctl*.py\'',
             'run_gate living-mind-tests "$CERT_PYTHON" -m unittest discover -s experiments/lm_core/tests -p \'test_*.py\'',
         )
@@ -1648,6 +1655,45 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
                 gate.safe_root_argv_binding(
                     "lean-build", ["lake", "build"], REPO, output_dir
                 )
+
+    def test_research_gate_labels_bind_only_exact_ci_roots(self) -> None:
+        gate = load_gate_module()
+        roots = {
+            "research-hypotheses": [
+                "./researchctl", "hypotheses", "--check", "--json",
+            ],
+            "research-backlog": [
+                "./researchctl", "backlog", "check", "--json",
+            ],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            output_dir = Path(temporary)
+            for label, argv in roots.items():
+                with self.subTest(label=label):
+                    self.assertEqual(gate.validate_public_label(label), label)
+                    binding = gate.safe_root_argv_binding(
+                        label, argv, REPO, output_dir
+                    )
+                    self.assertTrue(binding["exact"])
+                    self.assertEqual(binding["template_id"], label)
+                    self.assertEqual(binding["argc"], 4)
+
+                    wrong_root = [str(REPO / "researchctl"), *argv[1:]]
+                    with self.assertRaises(gate.TelemetryError):
+                        gate.safe_root_argv_binding(
+                            label, wrong_root, REPO, output_dir
+                        )
+
+                    wrong_argv = [*argv[:-1], "--jsonl"]
+                    with self.assertRaises(gate.TelemetryError):
+                        gate.safe_root_argv_binding(
+                            label, wrong_argv, REPO, output_dir
+                        )
+
+        for label in ("research-hypothesis", "research-backlogs"):
+            with self.subTest(unregistered_label=label):
+                with self.assertRaises(gate.TelemetryError):
+                    gate.validate_public_label(label)
 
     def test_run_gate_preserves_nonzero_status_inside_if_context(self) -> None:
         script = (REPO / "ci/check.sh").read_text(encoding="utf-8")
