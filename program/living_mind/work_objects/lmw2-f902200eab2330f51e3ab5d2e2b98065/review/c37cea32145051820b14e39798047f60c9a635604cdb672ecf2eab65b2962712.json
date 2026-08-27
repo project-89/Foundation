@@ -1,0 +1,90 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CORRECTION_EDGE_OR_AUTHORITY_SUBSTITUTION",
+      "description": "Recompute the generation-0 corrected Decision, generation-1 WorkSpec, and Candidate digests; verify the exact predecessor/correction edge, authorized generation, dependency, role separations, and credit-false ceiling.",
+      "evidence_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ABSENT_REFLOG_FREE_RELEVANT_REF_ABA",
+      "description": "Trace an initially absent full relevant ref through absent-to-T-to-absent inside bind: with neither loose-ref nor reflog file, generation 1 rejects the state before the frozen authority query and never admits its lease.",
+      "evidence_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKED_ONLY_NO_REFLOG_RELEVANT_REF_ABA",
+      "description": "Trace a packed-only no-reflog ref through S-to-T-to-S plus repack/prune: endpoint equality cannot authorize it because the absence of both per-ref file witnesses now causes fail-closed rejection before query execution.",
+      "evidence_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNRELATED_REF_MOVEMENT_GLOBAL_ABORT",
+      "description": "Verify captured but unqueried sibling refs remain outside relevant_refs and boundary recapture, including packed siblings, while their immutable captured names remain available to frozen --all history.",
+      "evidence_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HEAD_SYMBOLIC_TARGET_OR_QUERIED_REF_DRIFT",
+      "description": "Audit raw HEAD leasing, attached target binding before context yield, explicit full-name/alias extraction, recursive symbolic-target binding, endpoint comparison, accepted-state ABA witnesses, and boundary recapture.",
+      "evidence_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FROZEN_NAMESPACE_LIVE_FALLBACK",
+      "description": "Verify authority commands and the persistent object reader remain directed to the private captured GIT_DIR over the immutable object store; live reads are limited to repository identity and mutation sensors.",
+      "evidence_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BIND_FAILURE_NESTED_AND_TERMINAL_CLEANUP",
+      "description": "Trace success, nested, body-failure, ref-bind-failure, worker-failure, and initially-unbound exits through worker, view, descriptor, memo, cache, and ContextVar cleanup.",
+      "evidence_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HEAD_ANCESTRAL_HISTORY_REGRESSION",
+      "description": "Verify nonancestor deletion scars remain irrelevant, HEAD-lineage delete/re-add remains fatal, merged sibling introductions retain original attribution, and stable-byte, sole-parent, tree, ancestry, and no-replace gates are unchanged.",
+      "evidence_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_DONOR_RECEIPT_OR_CREDIT_SUBSTITUTION",
+      "description": "Bind clean Candidate/publication/closed custody, authenticate the exact two donor postimages and sole generation-bound receipt, inspect its immutable PASS fields without rerun, and preserve the rung-0 credit-false ceiling.",
+      "evidence_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "GOVERNANCE_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T123958Z-codex-retention-builder-v1-4-04d32e84"
+  },
+  "object_sha256": "c37cea32145051820b14e39798047f60c9a635604cdb672ecf2eab65b2962712",
+  "object_type": "review",
+  "prepublication_commit": "3a504a8f8751df5a3ec384cf0c98746c1167e966",
+  "prepublication_tree": "24ce56efad2e24bb29bddc24ad6a51330bb57125",
+  "punches": [],
+  "report": {
+    "bytes": 9607,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-f902200eab2330f51e3ab5d2e2b98065/GOVERNANCE_RELEVANT_REF_VALIDATION_SNAPSHOT_FIX_V1_G1_SOFTWARE_REVIEW_PASS_2026-08-27.md",
+    "sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "9c69ff462d14bb914b8d6bea1b25d4f181a460bc8dbbb04df44af1a579e23932",
+    "role": "software_reviewer",
+    "session_id": "20260827T124908Z-fresh-lm-core-software-referee-99d21ffb"
+  },
+  "schema_version": 2,
+  "target_sha256": "b5cb3a7513be606cb4904973784bfd0276ead375a9f51296e582664389e5e4f1",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-f902200eab2330f51e3ab5d2e2b98065",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "81e0712b1b610fca6b910338a324c4e235fe131f1555cdef825fc5a78c8639ac"
+}
