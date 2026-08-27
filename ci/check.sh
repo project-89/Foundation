@@ -108,7 +108,7 @@ run_gate research-hypotheses ./researchctl hypotheses --check --json
 run_gate research-backlog ./researchctl backlog check --json
 run_gate living-mind-status "$CERT_PYTHON" experiments/lm_core/render_status.py --check
 run_gate foundation-tests "$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl*.py'
-run_gate living-mind-tests "$CERT_PYTHON" -m unittest discover -s experiments/lm_core/tests -p 'test_*.py'
+run_gate living-mind-tests "$CERT_PYTHON" ci/run_living_mind_unittest.py discover -s experiments/lm_core/tests -p 'test_*.py'
 
 echo "== Gate 3.6: quarantined N2 strict-minimum instrument regressions =="
 # This is a schema-v1 self-test, not C9 feasibility evidence. Its three executable

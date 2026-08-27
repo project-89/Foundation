@@ -1627,7 +1627,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
             "run_gate research-hypotheses ./researchctl hypotheses --check --json",
             "run_gate research-backlog ./researchctl backlog check --json",
             'run_gate foundation-tests "$CERT_PYTHON" -m unittest discover -s tests -p \'test_foundationctl*.py\'',
-            'run_gate living-mind-tests "$CERT_PYTHON" -m unittest discover -s experiments/lm_core/tests -p \'test_*.py\'',
+            'run_gate living-mind-tests "$CERT_PYTHON" ci/run_living_mind_unittest.py discover -s experiments/lm_core/tests -p \'test_*.py\'',
         )
         for command in exact_commands:
             self.assertIn(command, script)
@@ -1641,6 +1641,40 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         self.assertNotIn('mkdir -p "$TELEMETRY_OUTPUT_DIR"', script)
         self.assertNotIn("Foundation telemetry directory:", script)
         self.assertNotIn("Foundation telemetry summary:", script)
+
+    def test_living_mind_gate_binds_only_split_runtime_launcher(self) -> None:
+        gate = load_gate_module()
+        with tempfile.TemporaryDirectory() as temporary:
+            output_dir = Path(temporary)
+            exact = [
+                str(PYTHON),
+                "ci/run_living_mind_unittest.py",
+                "discover",
+                "-s",
+                "experiments/lm_core/tests",
+                "-p",
+                "test_*.py",
+            ]
+            binding = gate.safe_root_argv_binding(
+                "living-mind-tests", exact, REPO, output_dir
+            )
+            self.assertTrue(binding["exact"])
+            self.assertEqual(binding["template_id"], "living-mind-tests")
+            hostiles = (
+                [
+                    str(PYTHON), "-m", "unittest", "discover", "-s",
+                    "experiments/lm_core/tests", "-p", "test_*.py",
+                ],
+                [*exact[:2], "direct", *exact[3:]],
+                [*exact[:-1], "test_scientific_result_publisher.py"],
+            )
+            for argv in hostiles:
+                with self.subTest(argv=argv), self.assertRaises(
+                    gate.TelemetryError
+                ):
+                    gate.safe_root_argv_binding(
+                        "living-mind-tests", argv, REPO, output_dir
+                    )
 
     def test_lean_build_root_binding_requires_no_cache_argv(self) -> None:
         gate = load_gate_module()
