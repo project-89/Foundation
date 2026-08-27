@@ -2926,10 +2926,18 @@ class ProgramValidationTests(unittest.TestCase):
             "question_key": work["question_key"],
             "operation_id": "a" * 64,
         }
-        self.assertEqual(
-            CTL.effective_active_work_ids(registry, [claim], [reservation]),
-            [work["id"]],
+        # Other canonical work may also be submitted.  The invariant here is
+        # set union across all three authority surfaces, not a frozen singleton.
+        expected = sorted(
+            row["id"]
+            for row in registry["work_items"]
+            if row["queue_state"] == "submitted"
         )
+        effective = CTL.effective_active_work_ids(
+            registry, [claim], [reservation]
+        )
+        self.assertEqual(effective, expected)
+        self.assertEqual(effective.count(work["id"]), 1)
 
     def test_effective_active_work_ids_rejects_split_brain_live_claims(self):
         registry = copy.deepcopy(CTL.read_json(CTL.LM_WORK_REGISTRY_PATH))
@@ -3839,7 +3847,57 @@ class ProgramValidationTests(unittest.TestCase):
         self.assertIn("LMWORK-0038", work["LMWORK-0039"]["depends_on"])
         self.assertEqual(work["LMWORK-0040"]["queue_state"], "paused")
         self.assertIn("LMWORK-0039", work["LMWORK-0040"]["depends_on"])
-        plan = CTL.build_scheduler_plan(registry)
+
+        # Exercise this chain without allowing unrelated canonical submissions
+        # to consume its scheduler capacity.  The registry is living authority:
+        # occupancy elsewhere may advance while these four records and their
+        # dependency relationship remain exactly correct.
+        isolated_ids = {
+            "LMWORK-0033",
+            "LMWORK-0038",
+            "LMWORK-0039",
+            "LMWORK-0040",
+        }
+        pending = list(isolated_ids)
+        while pending:
+            work_id = pending.pop()
+            for dependency in work[work_id].get("depends_on", []):
+                if dependency not in isolated_ids:
+                    isolated_ids.add(dependency)
+                    pending.append(dependency)
+        isolated_registry = copy.deepcopy(registry)
+        isolated_registry["work_items"] = [
+            row
+            for row in isolated_registry["work_items"]
+            if row["id"] in isolated_ids
+        ]
+        for row in isolated_registry["work_items"]:
+            row["conflicts_with"] = [
+                work_id
+                for work_id in row.get("conflicts_with", [])
+                if work_id in isolated_ids
+            ]
+        capacity = len(isolated_registry["work_items"])
+        isolated_registry["max_active_claims"] = capacity
+        isolated_registry["concurrency_limits"] = {
+            row["concurrency_group"]: capacity
+            for row in isolated_registry["work_items"]
+        }
+        isolated_registry["resource_limits"] = {
+            row.get("resource_class", row["concurrency_group"]): capacity
+            for row in isolated_registry["work_items"]
+        }
+        isolated_registry["scheduler_policy"] = {
+            "manual_only_work_ids": [
+                work_id
+                for work_id in registry.get("scheduler_policy", {}).get(
+                    "manual_only_work_ids", []
+                )
+                if work_id in isolated_ids
+            ]
+        }
+
+        plan = CTL.build_scheduler_plan(isolated_registry)
         launch_ids = {row["work_id"] for row in plan["launch_candidates"]}
         self.assertIn("LMWORK-0038", launch_ids)
         self.assertNotIn("LMWORK-0033", launch_ids)
@@ -4042,12 +4100,16 @@ class ProgramValidationTests(unittest.TestCase):
         work = CTL.living_mind_work_index(context["living_mind_work_registry"])[
             "LMWORK-0010"
         ]
+        # The abandonment seam is defined only for ready work.  Construct that
+        # pre-claim state locally instead of inheriting the canonical row's
+        # current lifecycle position.
+        work["queue_state"] = "ready"
         session_id = "session-one"
         execution_id = "execution-one"
         idempotency_key = "claim-one"
         started_at = "2026-08-11T00:00:00Z"
         claim_id = (
-            "20260811T000000Z-LMWORK-0010-"
+            f"20260811T000000Z-{work['id']}-"
             + hashlib.sha256(
                 (session_id + execution_id + idempotency_key).encode()
             ).hexdigest()[:8]
