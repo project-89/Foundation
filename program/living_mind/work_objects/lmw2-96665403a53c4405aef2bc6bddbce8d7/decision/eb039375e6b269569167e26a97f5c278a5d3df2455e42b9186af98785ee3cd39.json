@@ -1,0 +1,87 @@
+{
+  "causal_inputs": [
+    "1977b785452f6f54d04a478f3cd6271192853c34fdeb0371d082cc9a9ae7de05",
+    "ad43e85e55cc5d3770b76003f0da4860028492d2e1e3a61a7d0ba7060a718b69",
+    "b1506337d814aefbdd9ef118d1342686af9c6026caf4cd07f36ef0a436217aad"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "governance-head-ancestral-object-census-root-fix-v1-exact-source-and-protected-activation",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-96665403a53c4405aef2bc6bddbce8d7",
+          "experiments/lm_core/research_manifests/lmw2-96665403a53c4405aef2bc6bddbce8d7.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-8b3a95b4356658febac8cf336876f494"
+        ],
+        "write_paths": [
+          "experiments/lm_core/command_center/work_objects.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-96665403a53c4405aef2bc6bddbce8d7",
+          "experiments/lm_core/tests/test_work_objects.py"
+        ]
+      },
+      "statement": "Grant only credit-false exact-byte engineering qualification and protected activation of two regular mode-100644 postimages from donor 9973b17923efd45545aead5a7d285c6a48c80ed5 / tree ec6e9cc45b5f9f2b120999ccea9d7061f7aa550e: experiments/lm_core/command_center/work_objects.py SHA-256 21d56e209880ee6aff58bb567c785eab433369b86f388732a14cee79be968d1c / blob 3ed2d3685d580cfc2cd554b4aa2f124d19505039 / 179017 bytes; and experiments/lm_core/tests/test_work_objects.py SHA-256 459154a4bceb7e876f2478d0c508498ba7e025c04f40ee0c74c5e6f5c66a8cba / blob cb7bad93580b64c8832e429c310a03f0d943e7f9 / 92556 bytes. Joint qualification and protected activation occur in this one COMPLETE Decision; no separate activation Work or sequel is required or authorized. Keep the focused operational receipt SHA-256 4c768c09b5646e93908b0129727c66218e8272abfd77cd2827946b05c60c5ef1 evidence-only with no source or execution authority. Recognize only the HEAD-ancestral immutable-object census invariant: additions, deletions, and parent graphs are rooted at the frozen Candidate HEAD; a delete or delete/re-add reachable only from a nonancestor ref is irrelevant; every HEAD-ancestral deletion or delete/re-add remains terminal and fail-closed; and a merged sibling introduction authenticates only at its original sole-parent commit. Preserve stable bytes, no-replace publication, declared parent/tree, sole-parent introduction, exact blob equality, HEAD ancestry, frozen-view, symbolic-HEAD/ABA, cleanup, schema, Candidate-seal, and activation gates. The bounded producer bootstrap bypassed only poisoned global schedule/activity enumeration and is historical custody evidence, not reusable bypass, retry, execution, recovery, or precedent authority. Grant no science, empirical result, theorem, RNG/seed or frontier authority, learning, recall, generalization, capacity, Nursery, Living Mind/LM, biology, architecture, safety, promotion, capability, or other credit; authorize no scientific execution, preregistration, rerun, retry, recovery, result/RunReceipt publication, lease, journal, incident, publication-fence mutation, preserved-run/corpus access, reinterpretation, or successor experiment."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "0b97df15689f0393f8613701929ef0853e832b8a8b534705e662a6d355c9dd90",
+    "role": "decision_maker",
+    "session_id": "20260827T114925Z-fresh-lm-core-evidence-adjudicator-d4d3bca1"
+  },
+  "display_id": "GOVERNANCE_HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-governance-head-census-author",
+      "codex-retention-builder-v1-4",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T112126Z-codex-governance-head-census-author-96665403",
+      "20260827T113844Z-codex-retention-builder-v1-4-81f6c97c",
+      "20260827T114254Z-fresh-lm-core-software-referee-e22a85ab"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "ada14337a4704515e19ebb47dcd1117fc5a003a9",
+  "integration_tree": "a0e9a26ba858ebad4e93bd77a74753af115ea436",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-96665403a53c4405aef2bc6bddbce8d7",
+      "experiments/lm_core/research_manifests/lmw2-96665403a53c4405aef2bc6bddbce8d7.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-8b3a95b4356658febac8cf336876f494"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-96665403a53c4405aef2bc6bddbce8d7",
+      "experiments/lm_core/tests/test_work_objects.py"
+    ]
+  },
+  "object_sha256": "eb039375e6b269569167e26a97f5c278a5d3df2455e42b9186af98785ee3cd39",
+  "object_type": "decision",
+  "prepublication_commit": "5c39a74b498f4c34a5ce1b71ee35cda7299c0c98",
+  "prepublication_tree": "b38415a3d015c45c7eaf9163d1f8e4dd81539a33",
+  "report": {
+    "bytes": 7276,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-96665403a53c4405aef2bc6bddbce8d7/GOVERNANCE_HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1_COMPLETE_DECISION_2026-08-27.md",
+    "sha256": "0b97df15689f0393f8613701929ef0853e832b8a8b534705e662a6d355c9dd90"
+  },
+  "review_sha256s": [
+    "1977b785452f6f54d04a478f3cd6271192853c34fdeb0371d082cc9a9ae7de05"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-96665403a53c4405aef2bc6bddbce8d7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b1506337d814aefbdd9ef118d1342686af9c6026caf4cd07f36ef0a436217aad"
+}
