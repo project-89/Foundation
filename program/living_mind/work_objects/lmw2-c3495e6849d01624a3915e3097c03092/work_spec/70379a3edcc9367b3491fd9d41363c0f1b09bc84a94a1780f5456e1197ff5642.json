@@ -1,0 +1,113 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "4d99fda8160a89618a5bd763f0caaf1660c87b04b427315bfdc2781ed99379d1",
+    "role": "author",
+    "session_id": "20260827T172034Z-codex-retention-sensitivity-v12-author-8205289a"
+  },
+  "authorizing_decision_sha256": "8d10a65f32af0485b30da545a28ad81f8294cd92c594158fbe7a9f61bba1cde1",
+  "claim_ceiling": [
+    {
+      "claim_id": "researchctl-exact-publication-bootstrap-after-packet-v1-source-and-one-shot-publish-entry",
+      "max_rung": 0,
+      "statement": "Generation-2 credit-false P0 ENGINEERING exact-byte source qualification, protected activation, and one narrowly frozen future publication-process entry only. Use exact clean canonical base 20d7761f775998f98bde3d547a48490fab0a74dd / tree bf079c5be872461036dde12532ea110a76de47c8, descending from packet-complete boundary 25e22efb5bbb3eafd9329afef0e1c3d577ef6db6 / tree ae0e51b5d2e13c0be4959a9dad7e3065afec070f. LM-CORE-RIG packet SHA-256 87bab37f85c4424cb843ce94c5c62c001f31d37d846a7f7ccac9d2e96e2e95e7 admits researchctl under COMPLETE packet Work lmw2-5e04f940ec8c782e64e684163c221cde / WorkSpec afe03dbd48624f7c7976afc277901a02720d2b4abafa7715e7f8286eb6c71681 / Decision 27ce16c49a21f9d63bda43f3e300e2d5c933f6ce7c14ad7f7a630bd4778ee8b7. The base has researchctl mode 100755 / blob fe43ee52e2b6ce8e07ca21fc2ff9cc44ed3749d1 / 3761 bytes / SHA-256 108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b and test_research_runtime.py mode 100644 / blob 8741cebb562e1242368a67979cf0f3c0c3de2ff7 / 48441 bytes / SHA-256 d34dce7794561eaea65f6c68abe504eec8bde2319287d102edc2ee9d48be290b. Use exact child donor cfbd4f7b5606fc523b820a4899d5d0372f81ebd4 / tree 032e37c3d571d8384655cfa495b400649c4f6f5e only for experiments/lm_core/tests/test_research_runtime.py, whose postimage is mode 100644 / blob e5c7d0d1d1f8f6031f1c27660b710594745a52e9 / 48646 bytes / SHA-256 b2005f2491420c1ad2f22ce8a238dd7e376f21850425883412d8b31db071b809. The compact exact base/donor inventory SHA-256 is 4ed67686db29f96eb84839dcf5c1a1eed390f9c0af072168f75e547f260091e5. Run the common qualification transaction once with only that test path, the six-test ResearchCtlEntrypointTests selector, and exact pre/post cache-census equality over experiments/lm_core/command_center and experiments/lm_core/tests. Independently fail closed both before and after the transaction unless researchctl retains that exact mode/blob/bytes/SHA-256; never request, restore, rewrite, transplant, or requalify researchctl as a base-to-donor path. Preserve the G0 repair semantics: pre-import exact-runtime re-exec, isolated checkout import, exact CPython 3.12.11 flags, unchanged argv, single publication dispatch, and unchanged ordinary dispatch. Candidate changes: corrected test plus fresh G2/WorkSpec-bound receipt only; researchctl stays frozen. One independent SOFTWARE Review and distinct COMPLETE Decision may qualify and activate both paths, then mint one future process entry from cwd /private/tmp/foundation-npd-main.Gq79sU/worktree with argv [\"./researchctl\",\"publish-result\",\"--work\",\"lmw2-ac1383d300a12efc587be5473469137f\",\"--run\",\"20260827T145215Z-3469137f-run-nursery-cue-associat-0cc64e69\",\"--actor\",\"codex-nursery-v1-2-result-publisher\",\"--timeout\",\"240\",\"--json\"]. That entry is consumed at process start regardless of exit, signal, timeout, validation, or publication outcome. The only target remains scientific Work lmw2-ac1383d300a12efc587be5473469137f, WorkSpec 002aa2d4eb741d0125db343c5c2defc155223e67eef573e61b9729ebe2511e3b / file bfb7ee8429731b69d61efbfe450336f415d15cc49c1744dffcfdc2b4df1e87fa, Candidate c0dbd43da4a93995ac6e8bb256e258952792dd764f0e14a730e0968c90572043 / file 582f7aa9a4b88b805a758ab0232c7119407bf1b3c463b3331dcbc1170c8c7f66 / commit 3fdfaefbeea55b57c2d68d63814a7be479dcb804 / tree d9e8b894f31457a2f3e157bb6633d3bcf3ed2bf8, and exactly three pre-result PASS Reviews: CONTRACT eaf8a89f7e76a5b9adcc6b286113bcaec2e841c770a604af1b8f021108be1277 / file 25c746daa371d243fbacba523ea5dccb6d01bacbd9a5a2cce587f819b01c25f8 / report 9971eee3424276c49cd09cb9cbaea2e99395dc82d90cae64a46d3fbef1219333; PREREG 2e08b74a987ac81fae6447cd2a69eeff11ab3b665d863f6d48e780fa9112d723 / file bff6c7d8aa05480707ef417d732e42e96a739d95583d7f158879489bfba4124f / report f75d19d6e61b3332964a061c537e21f1c2aaa1a8b79cdedc2346c6ddebb22118; SOFTWARE c8d0c00ad82ea6edecf52304e8f2b22f9d03e2e6322fcec0ce72b56e4d07315f / file 6d3fa67c534e8135c65d0eafe2a7b8dc2d48877b4fab7984ee899937847e4e30 / report 4fd3c190a9bbc7a0f91f7043e152c7bc5cb2c5a177b4a379e00f0679861819fa. Bind passed run authority 32b66aa0d22d3db5fad32852ce264369f76724ec / tree f1d1233489a33d5ca909b3efc1fb280f647052fe, branch codex/run-3469137f-20260827t145215z-0cc64e69, runtime receipt file/record 525684074087705991303969270be7d340731ed0d84b2325a93821b1b226110f / a3ea10dbecfbc8354a053cf045ca120d60ae93fe3ad6d31400da44ff271e3f30, state/stdout/stderr 875edc9e1b9f24719abdc1d41951885f38d9ef921e32a70f93f4675cd71aec51 / eecb20c02e2fd94fefb8ae7eb5719bd8a81e6cd30c77ba367504749c5672d181 / e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, exit zero, closed tip/tree 2c11a6674cf609e132df82511b5ed8536c3d0066 / 863a92cdf3ece8c1b8931193e86361743a675e9b, and five outputs: lease 1698a9bcdc066dd8a344898fb0f30b80f766d6c029102dc01be944e7a7bae0c2; COMPLETE 097c5d22ad79e6c6d1093c45ec0607c9d0eaa841b4f7fa92cf05888fb5ec96c7; journal 2ec849d93720740f6661fa6b396d773ba0d2bc2e89fa7272d600edc17158f035; manifest 3eac78c673aec2f1e793a28376b00dffd7e6bdfd5fbe8110b5ac31b33ea8053c; result 772bc86d63a098815a9b2a0927d59095332404e97badc8dccd3f5a116ba89241. At authoring and any later grant the target must still lack its scientific-result-publication-v1 directory, lock, 00/10/15/20/30 journals, incident, evidence commit, RunReceipt, result Review, and Decision. Preserve non-authorizing scars: rejected uncommitted authoring object 4424f6d6bb9cb8b9e51f9cd95e23e9d7e8f86aa3bbfee199649329fb33cf6c7c / raw ee75323e1f11007633972ce679261e13e21d9b6ea8612f771dee107c9cdfdd6e at mistaken commit/tree 3d925456cf5fa6373e85cca571403aad5dcebb88 / a84ecf422dacbe604c408116f557afc8fd721918, reverted at 48e4e3667ecbea7a71784774ce4be9c0600286ea / d8c492961578de1cee1155ffc9c8a4ccf682778e; G0 WorkSpec 416d8a07c104882c7e36ffb75cb9e6dc0cab62d4f5f6e154da036d88addb95e4, Candidate cbffa960eb7257121fa87c9ecf84bdaaa89c370fe1237e454a880843f1f9d319, failed receipt e96b4343b91b4250122b2e3f12fa259f2b1377842b13649cda8ada4c9014660d, FATAL Review afa13e0b0ecac6b30dd495e6422cc1161ed0895b3abb8a0c5b6fb62680ba95ed, corrected Decision f40327ca4b0b0145ce6d7ec7d649ab4103efc8d4160a35f1d87759c19f592b7b; G1 WorkSpec 5cbd63abdd9a0145228578ef064d2cf00469f2dbcf3a60a8ad9e13cdec0ac2a6, Candidate 7409c36d39917b0ec9af3da57f97d51923eedc68b881db32e5125f51b441c51e, mixed-vector receipt e3996d3d76f9984dd2e2d966e96c301b4c880413915d2913786d254048d21923 with stderr 5f8ee62285be5b3f1956981bf71db53e96dc8f60e47504b6071b8cfbe0883c58, FATAL Review c267eb9c9ebac3a29b95a7a5fc4cecb8384b0a237553a0c131236b5f8be703fd, corrected Decision 8d10a65f32af0485b30da545a28ad81f8294cd92c594158fbe7a9f61bba1cde1. Preserve the prior ambient target publication scar: exact future cwd/argv, exit 2, wall 0.027478666 seconds, merged 138 bytes / SHA-256 aa05c0c5ebc77f8d9cc640f31880f0c352e1404d39e3efe60acd0ee0bab64382, exact one-line runtime error plus LF, no created publication artifact and no authority consumed. Deny readiness run 20260827T142000Z-3469137f-run-nursery-cue-associat-99de8180: authority/tree d34520f4533591213f7b25015b4d565e429e8b62 / 94801e85b4a8b9804014b5b1de8be82a6665f90c, exit 2, receipt file/record bdf04094eb1de85077d68981ac503f6a3d6f36bbf0b9990213c74814b8177e70 / 21ed6764d66b486ca288a943ce0811c82fbb8a95a4afc8785cbb4fc95fbfd676, state/stdout/stderr 5614340118f26718e31a00aa8613a06740ae3e0533b6ec6f0305dab0f7cc32eb / e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 / 1de403327fc8db433d02807f7d52bf749701e74aa8e541f3c8efa63f94ae6bd7, Candidate publication 6bdb7a179749499086a8a918024b9f925d413857, closed tip/tree ab2be85cf0edb39da1df36a46f4a82492ac52622 / b585d2db40330447ddca504e305e0218f294be53; it is never a publication target. This producer gets no preserved-run, corpus, lease, fence, incident, publication-journal, or runtime-receipt access and must not invoke publication, recovery, or science. Deny G1 rerun/receipt reuse, retry, readiness rerun, generation 3, second publication, override, alternate envelope, source-worktree rewrite, evidence replacement, result/scientific/empirical/finding, learned-recall/frontier/capacity/generic-NPD/biology/Nursery/Living-Mind/architecture/safety/promotion/integration/capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "researchctl-exact-publication-bootstrap-after-packet-v1",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "27ce16c49a21f9d63bda43f3e300e2d5c933f6ce7c14ad7f7a630bd4778ee8b7",
+      "work_id": "lmw2-5e04f940ec8c782e64e684163c221cde",
+      "work_spec_sha256": "afe03dbd48624f7c7976afc277901a02720d2b4abafa7715e7f8286eb6c71681"
+    }
+  ],
+  "display_id": "RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_AFTER_PACKET_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "set -eu\nverify_researchctl() {\n    set -- $(git ls-files -s -- researchctl)\n    [ \"$#\" -eq 4 ] && [ \"$1\" = \"100755\" ] && \\\n        [ \"$2\" = \"fe43ee52e2b6ce8e07ca21fc2ff9cc44ed3749d1\" ] && \\\n        [ \"$3\" = \"0\" ] && [ \"$4\" = \"researchctl\" ] && [ -x researchctl ] && \\\n        [ \"$(git hash-object -- researchctl)\" = \"fe43ee52e2b6ce8e07ca21fc2ff9cc44ed3749d1\" ] && \\\n        [ \"$(wc -c < researchctl | awk '{print $1}')\" = \"3761\" ] && \\\n        [ \"$(shasum -a 256 researchctl | awk '{print $1}')\" = \"108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b\" ] || {\n        echo \"researchctl frozen identity mismatch\" >&2\n        return 91\n    }\n}\nverify_researchctl\nset +e\nexperiments/lm_core/run_exact_python.sh experiments/lm_core/command_center/qualification_transaction.py --repo-root . --base 20d7761f775998f98bde3d547a48490fab0a74dd --donor cfbd4f7b5606fc523b820a4899d5d0372f81ebd4 --path experiments/lm_core/tests/test_research_runtime.py --test experiments.lm_core.tests.test_research_runtime.ResearchCtlEntrypointTests --cache-root experiments/lm_core/command_center --cache-root experiments/lm_core/tests\ntransaction_rc=$?\nset -e\nverify_researchctl\nexit \"$transaction_rc\""
+      ],
+      "command_id": "QUALIFY_RESEARCHCTL_EXACT_PUBLISH_BOOTSTRAP_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 2,
+  "object_sha256": "70379a3edcc9367b3491fd9d41363c0f1b09bc84a94a1780f5456e1197ff5642",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "5cbd63abdd9a0145228578ef064d2cf00469f2dbcf3a60a8ad9e13cdec0ac2a6",
+  "prepublication_commit": "20d7761f775998f98bde3d547a48490fab0a74dd",
+  "prepublication_tree": "bf079c5be872461036dde12532ea110a76de47c8",
+  "question": {
+    "protocol_evidence_id": "RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_AFTER_PACKET_V1_2_PATHS_6_TESTS",
+    "question_key": "CONTROL:GOVERNANCE:RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_AFTER_PACKET_V1",
+    "statement": "Can researchctl enter exact isolated no-bytecode publication custody before importing Foundation, preserve ordinary dispatch, and support one separately frozen post-COMPLETE publication-process entry for the already-sealed V1.2 run? Generation-2 binds predecessor 5cbd63abdd9a0145228578ef064d2cf00469f2dbcf3a60a8ad9e13cdec0ac2a6 and authorizer 8d10a65f32af0485b30da545a28ad81f8294cd92c594158fbe7a9f61bba1cde1 at clean base 20d7761f775998f98bde3d547a48490fab0a74dd / bf079c5be872461036dde12532ea110a76de47c8. It transplants only corrected test postimage b2005f2491420c1ad2f22ce8a238dd7e376f21850425883412d8b31db071b809 / blob e5c7d0d1d1f8f6031f1c27660b710594745a52e9 from exact-child donor cfbd4f7b5606fc523b820a4899d5d0372f81ebd4, while researchctl must remain byte-frozen before and after at 108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b / blob fe43ee52e2b6ce8e07ca21fc2ff9cc44ed3749d1 / mode 100755 / 3761 bytes and is not a transaction path. Only the corrected test and a fresh G2 receipt may be new. All original V1.2 seals, exact future process envelope, publication-absence boundary, failed ambient publication, denied readiness run, rejected authoring record/revert, and immutable G0/G1 FATAL Candidate/receipt/Review/corrected-Decision scars remain bound by the claim ceiling; none is retried, erased, credited, or treated as authority for the future process."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092",
+      "experiments/lm_core/research_manifests/lmw2-c3495e6849d01624a3915e3097c03092.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-5e04f940ec8c782e64e684163c221cde/decision/27ce16c49a21f9d63bda43f3e300e2d5c933f6ce7c14ad7f7a630bd4778ee8b7.json",
+      "program/living_mind/work_objects/lmw2-5e04f940ec8c782e64e684163c221cde/work_spec/afe03dbd48624f7c7976afc277901a02720d2b4abafa7715e7f8286eb6c71681.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/candidate/c0dbd43da4a93995ac6e8bb256e258952792dd764f0e14a730e0968c90572043.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/review/2e08b74a987ac81fae6447cd2a69eeff11ab3b665d863f6d48e780fa9112d723.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/review/c8d0c00ad82ea6edecf52304e8f2b22f9d03e2e6322fcec0ce72b56e4d07315f.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/review/eaf8a89f7e76a5b9adcc6b286113bcaec2e841c770a604af1b8f021108be1277.json",
+      "program/living_mind/work_objects/lmw2-ac1383d300a12efc587be5473469137f/work_spec/002aa2d4eb741d0125db343c5c2defc155223e67eef573e61b9729ebe2511e3b.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092",
+      "experiments/lm_core/tests/test_research_runtime.py",
+      "researchctl"
+    ]
+  },
+  "work_id": "lmw2-c3495e6849d01624a3915e3097c03092"
+}
