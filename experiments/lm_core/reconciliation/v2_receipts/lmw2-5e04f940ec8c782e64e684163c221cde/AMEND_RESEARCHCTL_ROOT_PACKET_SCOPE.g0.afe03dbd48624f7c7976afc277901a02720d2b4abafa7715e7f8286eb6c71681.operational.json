@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,os,pathlib,subprocess;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert (len(raw),hashlib.sha256(raw).hexdigest(),subprocess.check_output(['git','hash-object',str(p)],text=True).strip())==(9840,'41976a891ada5e7d4fe1dee91db81340396a3c38c07643c3d5a26a10ff909820','8b901376d63841cb572a2fe1024f4a7c8145cb75');d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;assert 'role_write_scope' not in d;before=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};add='researchctl';assert len(before)==len(set(before))==97 and add not in before;d['write_scope']=before+[add];out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();needle=b'    \"Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean\"\\n  ]\\n}\\n';replacement=b'    \"Foundation/Rung0_Substrate/KuramotoTopologyTransport.lean\",\\n    \"researchctl\"\\n  ]\\n}\\n';assert raw.count(needle)==1 and out==raw.replace(needle,replacement);assert (len(out),hashlib.sha256(out).hexdigest(),subprocess.check_output(['git','hash-object','--stdin'],input=out).decode().strip())==(9859,'87bab37f85c4424cb843ce94c5c62c001f31d37d846a7f7ccac9d2e96e2e95e7','ec6346d1511e81ab0cf85044b354ad0d594b25df');t=p.with_name(p.name+'.researchctl-root-scope.tmp');assert not t.exists() and not t.is_symlink();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);post=p.read_bytes();z=json.loads(post);assert post==out and {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+[add] and len(z['write_scope'])==len(set(z['write_scope']))==98 and z['write_scope'].count(add)==1 and 'role_write_scope' not in z;print('RESEARCHCTL_ROOT_PACKET_SCOPE_OK: exactly one root path appended; packet authority only; credit:false; no source, execution, publication, recovery, scientific, capability, or rung credit; sha256='+hashlib.sha256(post).hexdigest())"
+  ],
+  "authority_commit": "82fcf1bba7c2dd9b36a9ef656a1380d538fc7d1f",
+  "authority_tree": "0ae6fcaf0cc2acf04d02a3914c24ae837af8b5e2",
+  "command_id": "AMEND_RESEARCHCTL_ROOT_PACKET_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "5c0670cd9a2b457d0fa081bdeea548cebc0b330293161bf527f0664220480af2",
+    "role": "producer",
+    "session_id": "20260827T154314Z-codex-retention-builder-v1-4-47e1267c"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 260,
+    "sha256": "ec35c19bf590834406ac96e828fbfc8f7d10b39046b1a70afb5a8bef50db571f"
+  },
+  "work_id": "lmw2-5e04f940ec8c782e64e684163c221cde",
+  "work_spec_sha256": "afe03dbd48624f7c7976afc277901a02720d2b4abafa7715e7f8286eb6c71681"
+}
