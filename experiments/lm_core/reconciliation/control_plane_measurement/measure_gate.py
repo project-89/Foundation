@@ -57,6 +57,7 @@ SECRET_PATTERN = re.compile(
 SAFE_LABEL_PATTERN = re.compile(r"[A-Za-z0-9_.:/ -]{1,128}\Z")
 ALLOWED_GATE_LABELS = {
     "lean-build", "genviews-axiom", "program-strict", "program-views",
+    "research-hypotheses", "research-backlog",
     "living-mind-status", "foundation-tests", "living-mind-tests",
     "n2-regressions", "generated-diff", "cert-r0-value", "cert-clr-repulsion",
     "cert-alpha-readout", "cert-noise-band", "cert-bessel-ratios",
@@ -122,6 +123,14 @@ EXPLICIT_LOWER_BOUND_REASON_VOCABULARY = {
     "genviews-axiom": {"native_root_descendant_launches_unobservable"},
     "program-strict": {"opaque_cwd_not_inspected"},
     "program-views": {"opaque_cwd_not_inspected"},
+    "research-hypotheses": {
+        "native_root_descendant_launches_unobservable",
+        "opaque_cwd_not_inspected",
+    },
+    "research-backlog": {
+        "native_root_descendant_launches_unobservable",
+        "opaque_cwd_not_inspected",
+    },
     "living-mind-status": {"opaque_cwd_not_inspected"},
     "foundation-tests": {"opaque_cwd_not_inspected"},
     "living-mind-tests": {
@@ -1062,6 +1071,10 @@ SAFE_ROOT_TEMPLATES: dict[str, tuple[str, ...]] = {
     "genviews-axiom": ("lake", "env", "lean", "--run", "Tools/GenViews.lean"),
     "program-strict": ("./foundationctl", "check", "--strict"),
     "program-views": ("./foundationctl", "render", "--check"),
+    "research-hypotheses": (
+        "./researchctl", "hypotheses", "--check", "--json",
+    ),
+    "research-backlog": ("./researchctl", "backlog", "check", "--json"),
     "living-mind-status": ("<python>", "experiments/lm_core/render_status.py", "--check"),
     "foundation-tests": (
         "<python>", "-m", "unittest", "discover", "-s", "tests", "-p",
