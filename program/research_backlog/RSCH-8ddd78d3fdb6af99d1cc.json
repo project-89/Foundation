@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "8ddd78d3fdb6af99d1cc112687021af5e68e66dbe8586aa4ef22682236da1fee",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "08c852dc9fe5c66aaa99605e1a6183d6d15faf24bb1cb3264f0d31673b7c6715",
+      "hypothesis_id": "LMHYP-0025"
+    }
+  ],
+  "priority": "P0",
+  "proposal_id": "RSCH-8ddd78d3fdb6af99d1cc",
+  "risks": [
+    "Do not call independently rounded integer cosine/sine units exactly common-rotation invariant; prove invariance for exact real phasors and require a separate error-bound bridge for stored units.",
+    "Do not identify resultant coherence power with directed current, residual power, work, Shannon information, or semantic benefit without a separately supplied bridge.",
+    "Do not import R34's empirical inequality as a theorem hypothesis that makes the desired semantic conclusion circular.",
+    "The R34 result is scoped to Gemma E2B, a synthetic 64-fact bank, three owner layers, six placements, budget one, and a relation-oracle candidate set."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "causal_geometry",
+  "submitted_at": "2026-08-27T02:29:19.736786Z",
+  "submitted_by": {
+    "actor": "codex-geometric-compression",
+    "commit": "276184a80b977826046dae6ddf061cbdd4bd951a",
+    "provider": "openai",
+    "tree": "36cf0f4fd076a3b6b3bea9f6188f1ec457451abd"
+  },
+  "success_criteria": [
+    "Define coherence nonweakening as an order predicate and prove that a two-lock deployed selector falls back exactly to native whenever either lock abstains.",
+    "Define finite phasor resultant power and prove exact invariance under a common phase rotation.",
+    "For three unit phasors, prove the exact pairwise-cosine expansion and its equality to nine times squared mean phase order.",
+    "Keep the empirical bridge explicit: no Lean theorem may infer semantic NLL improvement, retrieval correctness, arbitrary-text transfer, or exact continuous-time Lohe integration from coherence nonweakening alone.",
+    "Prove a perturbation bound for squared resultant power and a comparison-stability theorem whose strict margin dominates declared cosine/sine quantization error for both candidates."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean",
+    "Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean",
+    "Foundation/Rung0_Substrate/Growth.lean",
+    "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
+    "experiments/lm_core/intake/QUERY_DEPENDENT_FLOW_AUTHORIZER_FORMALIZATION_PROPOSAL_2026-08-22.md"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/FoldCoherencePower.lean"
+  ],
+  "summary": "Formalize the exact common-rotation-invariant resultant-power predicate prospectively supported by geometric-compression R34: C(theta) = (sum cos theta_i)^2 + (sum sin theta_i)^2, with R34 frozen-law seal e80fea3732f1aa0b4fb562dd02a544925306763eea6ac6314ac70552c2ed7434 and fresh causal adjudication seal 333f08fdb53ddeaec64aeead1f764bd3dc6fa2852fdd145d9ee1b542a4751b06. Keep the pure phasor theorem, stored-integer comparison, quantization bridge, and empirical semantic claim as distinct objects.",
+  "title": "Three-owner coherence-power authorizer and quantized comparison stability",
+  "work_kind": "formal"
+}
