@@ -1,0 +1,97 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/runner.py",
+    "--mode",
+    "governed",
+    "--out-dir",
+    "experiments/lm_core/results/nursery_cue_association_frontier_v1_1/governed-v1-1",
+    "--lease-claim",
+    "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/governed-v1-1.json"
+  ],
+  "authority_commit": "aeabca5201ee7d52045503e41354d5fc2939bb2e",
+  "authority_tree": "fd5d3b3245b4f7b97398b114373fe75d201c51c7",
+  "branch": "codex/run-ca0e7c5d-20260827t042215z-4b75fad8",
+  "candidate_seal": {
+    "status": "not_attempted"
+  },
+  "cleanup": {
+    "activity_stopped": true,
+    "errors": [],
+    "handoff": true,
+    "handoff_event": "program/events/20260827T042721Z-LM-CORE-RIG-handoff-a98a8f78d158.json",
+    "handoff_event_committed": true
+  },
+  "command_id": "RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SCIENTIFIC",
+  "command_outcome": "passed",
+  "credit": false,
+  "cwd": ".",
+  "duration_seconds": 305.420753,
+  "execution_mode": "scientific_execution",
+  "executor": {
+    "actor_id": "foundation-ci",
+    "context_sha256": "1253173b025e6f571509b3ce1ff8d68c635783890764377415e28f883c348f20",
+    "execution_id": "20260827T042215Z-ca0e7c5d-run-nursery-cue-associat-4b75fad8",
+    "role": "executor",
+    "session_id": "20260827T042218Z-foundation-ci-aa21aabf"
+  },
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "finished_at": "2026-08-27T04:27:21.164054Z",
+  "git_status": [
+    "?? experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/",
+    "?? experiments/lm_core/results/nursery_cue_association_frontier_v1_1/"
+  ],
+  "lean_cache": {
+    "status": "not_required"
+  },
+  "lifecycle_errors": [],
+  "model": "researchctl-executor-v1",
+  "outcome": "passed",
+  "provider": "openai",
+  "receipt_kind": "operational_execution_v2",
+  "receipt_sha256": "e4bb5fd4abe356916721b54ac37d3a076a64e3e8e91ef68f11b6df28397d46f3",
+  "resources": {
+    "cpu_seconds": 298.15431,
+    "peak_rss_bytes": 518569984,
+    "wall_seconds": 305.420769
+  },
+  "run_id": "20260827T042215Z-ca0e7c5d-run-nursery-cue-associat-4b75fad8",
+  "schema_version": 2,
+  "session_id": "20260827T042218Z-foundation-ci-aa21aabf",
+  "signal": null,
+  "source_commit_after": "607a8be21a2e7595bc7f3fd80ecbe920ad28e263",
+  "source_tree_after": "bbc0f31d873cec683678727bef6288959175b0b7",
+  "started_at": "2026-08-27T04:22:15.810310Z",
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d/20260827T042215Z-ca0e7c5d-run-nursery-cue-associat-4b75fad8/stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_truncated": false,
+  "stdout": {
+    "bytes": 152,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d/20260827T042215Z-ca0e7c5d-run-nursery-cue-associat-4b75fad8/stdout.txt",
+    "sha256": "1388f3be00c488a26b008575700d7adecd9806dfb8134d36e2ed5e2661031c07"
+  },
+  "stdout_truncated": false,
+  "timeout_seconds": 480.0,
+  "work_id": "lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+  "work_spec_sha256": "f3d9c0f43bec62ddf83207656c680374e92b0a80cf3a8e31fb8062e0f82dea04",
+  "worktree": "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260827T042215Z-ca0e7c5d-run-nursery-cue-associat-4b75fad8/worktree"
+}
