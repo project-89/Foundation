@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import inspect
 import json
 from pathlib import Path
 import tempfile
@@ -218,6 +219,7 @@ class CueAssociationMechanicsTests(unittest.TestCase):
         self.assertTrue(first_receipt["carrier_bytes_preserved"])
         self.assertEqual(first_receipt["target_clamp_schedule"], [8.0, 4.0, 2.0, 1.0])
         self.assertEqual(first_receipt["presentation_count"], 12)
+        self.assertEqual(model.TRAIN_COMPLETION_DURATION, model.RELEASE_DURATION)
 
     def test_endpoint_receipt_contains_every_prefix_center(self) -> None:
         receipt = model.endpoint_receipt(model.harmonic_state(2), 5, 2)
@@ -227,6 +229,243 @@ class CueAssociationMechanicsTests(unittest.TestCase):
         self.assertEqual(receipt["output_closest_address"], 2)
         self.assertEqual(receipt["output_requested_rank"], 1)
         self.assertTrue(receipt["requested_output_correct"])
+
+
+class CompletionGatedRunningMeanRepairTests(unittest.TestCase):
+    OLD_TRANSIENT_RUNNING_MEAN_SHA256 = (
+        "c0af8eaae2c726a50677ba8777e34737d91a1ce6e108b58ea9f02b0e62d15865"
+    )
+    COMPLETION_GATED_RUNNING_MEAN_SHA256 = (
+        "0750fd2b94f75f6881fb029385e6e229bbe52acfed374a255e34b93ad6841aea"
+    )
+
+    @staticmethod
+    def _transient_running_mean() -> np.ndarray:
+        """Exact pre-repair P2 rule, retained only as an engineering control."""
+
+        carrier = model.shared_carrier(2)
+        association = model.zero_association()
+        presentation = 0
+        row, active, additive = model.padded_carrier(carrier)
+        for clamp_strength in model.TRAIN_TARGET_CLAMP_SCHEDULE:
+            for target in (1, 2):
+                initial = model.cue_initial_state(
+                    target,
+                    3 - target,
+                    np.zeros(model.N, dtype=np.float64),
+                )
+                transient = model.evolve_association_rk4_batched(
+                    initial[None, :],
+                    row[None, ...],
+                    active[None, ...],
+                    np.asarray([additive], dtype=bool),
+                    association[None, ...],
+                    duration=model.TRAIN_STAGE_DURATION,
+                    cue_targets=model.harmonic_state(target)[None, :],
+                    cue_strengths=np.asarray([model.CUE_STRENGTH]),
+                    source_masks=np.ones((1, model.N_SOURCE), dtype=np.float64),
+                    association_strengths=np.asarray(
+                        [model.ASSOCIATION_DRIVE_STRENGTH]
+                    ),
+                    output_targets=model.harmonic_state(target)[None, :],
+                    output_clamp_strengths=np.asarray([clamp_strength]),
+                )[0]
+                presentation += 1
+                observation = model.local_correlation(transient)
+                association += (observation - association) / presentation
+        return association
+
+    @staticmethod
+    def _p2_transport(
+        associations: dict[str, np.ndarray],
+    ) -> dict[str, dict[int, dict[str, object]]]:
+        cells = [
+            (name, target, association)
+            for target in (1, 2)
+            for name, association in associations.items()
+        ]
+        initial = np.stack(
+            [
+                model.cue_initial_state(
+                    target,
+                    3 - target,
+                    np.zeros(model.N, dtype=np.float64),
+                )
+                for _name, target, _association in cells
+            ]
+        )
+        cue_targets = np.stack(
+            [model.harmonic_state(target) for _name, target, _association in cells]
+        )
+        matrices = np.stack([association for _name, _target, association in cells])
+        row, active, additive = model.padded_carrier(model.shared_carrier(2))
+        count = len(cells)
+        rows = np.repeat(row[None, ...], count, axis=0)
+        active_rows = np.repeat(active[None, ...], count, axis=0)
+        additive_rows = np.full(count, additive, dtype=bool)
+        cue_end = model.evolve_association_rk4_batched(
+            initial,
+            rows,
+            active_rows,
+            additive_rows,
+            matrices,
+            duration=model.CUE_DURATION,
+            cue_targets=cue_targets,
+            cue_strengths=np.full(count, model.CUE_STRENGTH),
+            source_masks=np.ones((count, model.N_SOURCE), dtype=np.float64),
+            association_strengths=np.full(
+                count, model.ASSOCIATION_DRIVE_STRENGTH
+            ),
+        )
+        release_end = model.v2.evolve_rk4_batched_carriers(
+            cue_end,
+            rows,
+            active_rows,
+            additive_rows,
+            duration=model.RELEASE_DURATION,
+            dt=model.DT,
+        )
+        result: dict[str, dict[int, dict[str, object]]] = {
+            name: {} for name in associations
+        }
+        for index, (name, target, _association) in enumerate(cells):
+            cue_receipt = model.endpoint_receipt(cue_end[index], 2, target)
+            release_receipt = model.endpoint_receipt(release_end[index], 2, target)
+
+            def passed(receipt: dict[str, object]) -> bool:
+                return bool(
+                    receipt["output_unique"]
+                    and receipt["output_closest_address"] == target
+                    and float(receipt["output_requested_error"])
+                    <= model.CUE_OUTPUT_ERROR_MAX
+                )
+
+            result[name][target] = {
+                "cue_error": cue_receipt["output_requested_error"],
+                "cue_pass": passed(cue_receipt),
+                "release_error": release_receipt["output_requested_error"],
+                "release_pass": passed(release_receipt),
+            }
+        return result
+
+    def test_gate_order_is_teacher_then_carrier_only_completion_then_label(self) -> None:
+        events: list[str] = []
+        teacher_associations: list[np.ndarray] = []
+        transient = np.zeros(model.N, dtype=np.float64)
+        completed = np.ones(model.N, dtype=np.float64)
+        original_correlation = model.local_correlation
+
+        def fake_teacher(*args: object, **_kwargs: object) -> np.ndarray:
+            events.append("teacher")
+            teacher_associations.append(
+                np.asarray(args[4], dtype=np.complex128)[0].copy()
+            )
+            return transient[None, :]
+
+        def fake_completion(
+            initial: np.ndarray, carrier: model.Carrier, **kwargs: object
+        ) -> np.ndarray:
+            events.append("completion")
+            np.testing.assert_array_equal(initial, transient)
+            self.assertIsInstance(carrier, model.Carrier)
+            self.assertEqual(
+                kwargs,
+                {
+                    "deadline": None,
+                    "dt": model.DT,
+                    "duration": model.TRAIN_COMPLETION_DURATION,
+                },
+            )
+            return completed.copy()
+
+        def fake_correlation(state: np.ndarray) -> np.ndarray:
+            events.append("label")
+            np.testing.assert_array_equal(state, completed)
+            return original_correlation(state)
+
+        with (
+            mock.patch.object(
+                model, "evolve_association_rk4_batched", side_effect=fake_teacher
+            ),
+            mock.patch.object(model, "evolve_rk4", side_effect=fake_completion),
+            mock.patch.object(
+                model, "local_correlation", side_effect=fake_correlation
+            ),
+        ):
+            association, receipt = model.train_association(1)
+
+        self.assertEqual(events, ["teacher", "completion", "label"] * 4)
+        np.testing.assert_array_equal(teacher_associations[0], model.zero_association())
+        for observed in teacher_associations[1:]:
+            np.testing.assert_allclose(observed, original_correlation(completed))
+        np.testing.assert_allclose(association, original_correlation(completed))
+        self.assertEqual(
+            [row["endpoint_sha256"] for row in receipt["endpoint_receipts"]],
+            [model.digest_float64(transient)] * 4,
+        )
+        self.assertEqual(receipt["learning_rule"], model.TRAINING_LEARNING_RULE)
+
+    def test_gate_has_no_target_bank_inverse_or_oracle_surface(self) -> None:
+        signature = inspect.signature(model.completion_gated_observation)
+        self.assertEqual(
+            tuple(signature.parameters),
+            ("transient_endpoint", "carrier", "deadline"),
+        )
+        source = inspect.getsource(model.completion_gated_observation)
+        training_source = inspect.getsource(model.train_association)
+        for forbidden in (
+            "harmonic_state",
+            "target_oracle_carrier",
+            "MemoryBank",
+            "desired_gap_row",
+            "np.linalg",
+            "pinv",
+            "lstsq",
+            "solve(",
+        ):
+            self.assertNotIn(forbidden, source)
+        for forbidden in (
+            "target_oracle_carrier",
+            "MemoryBank",
+            "desired_gap_row",
+            "np.linalg",
+            "pinv",
+            "lstsq",
+            "association_by_target",
+        ):
+            self.assertNotIn(forbidden, training_source)
+        self.assertEqual(training_source.count("association = zero_association()"), 1)
+        self.assertIn("association += (observation - association) / presentations", training_source)
+
+    def test_exact_seedless_p2_reproduces_trm_failure_and_crm_repair(self) -> None:
+        transient = self._transient_running_mean()
+        completed, _receipt = model.train_association(2)
+        self.assertEqual(
+            model.association_digest(transient),
+            self.OLD_TRANSIENT_RUNNING_MEAN_SHA256,
+        )
+        self.assertNotEqual(
+            model.association_digest(completed),
+            model.association_digest(transient),
+        )
+        self.assertEqual(
+            model.association_digest(completed),
+            self.COMPLETION_GATED_RUNNING_MEAN_SHA256,
+        )
+        transport = self._p2_transport({"TRM": transient, "CRM": completed})
+        self.assertEqual(
+            [transport["TRM"][target]["cue_pass"] for target in (1, 2)],
+            [False, False],
+        )
+        self.assertEqual(
+            [transport["CRM"][target]["cue_pass"] for target in (1, 2)],
+            [True, True],
+        )
+        for rule in ("TRM", "CRM"):
+            self.assertEqual(
+                [transport[rule][target]["release_pass"] for target in (1, 2)],
+                [True, True],
+            )
 
 
 class CueAssociationTerminalTests(unittest.TestCase):
