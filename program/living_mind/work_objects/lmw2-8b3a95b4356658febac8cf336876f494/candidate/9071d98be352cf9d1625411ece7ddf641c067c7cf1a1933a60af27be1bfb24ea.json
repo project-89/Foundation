@@ -1,0 +1,87 @@
+{
+  "candidate_commit": "4950037b09de4fd57dc8a6a326ad3b1118f0c0a6",
+  "candidate_tree": "e8ac4bb006d8a00868fcef71c2d5148079f3c093",
+  "changed_paths": [
+    "experiments/lm_core/command_center/work_objects.py",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1.g0.926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254.operational.json",
+    "experiments/lm_core/tests/test_work_objects.py",
+    "foundationctl"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "e0120ef1a632e724deba77ef6b5e931003ad3117",
+    "candidate_parent_tree": "6ef5b937fd3dc2f4e945b2ef71985159bc7d64c5",
+    "is_clean": true,
+    "main_commit": "e0120ef1a632e724deba77ef6b5e931003ad3117",
+    "main_tree": "6ef5b937fd3dc2f4e945b2ef71985159bc7d64c5",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 166982,
+      "change": "modified",
+      "git_blob": "cc88d1eed4c26011875da9cb3cfef9a403df62a1",
+      "mode": "100644",
+      "path": "experiments/lm_core/command_center/work_objects.py",
+      "sha256": "43fc4f2fb7466c9f793111bb36a2989ce16d71776d1a5cbb548e9985ef2b1b0e"
+    },
+    {
+      "bytes": 2276,
+      "change": "added",
+      "git_blob": "888947d89680813ba546ec1c8b511b6e03d33ec4",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1.g0.926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254.operational.json",
+      "sha256": "6ceed7a26b17e93bd088b334111b873123a708066bac31d0ec3706448f72070c"
+    },
+    {
+      "bytes": 73239,
+      "change": "modified",
+      "git_blob": "ad8395843ecbf524b6beb630376b5eb3d7fa850a",
+      "mode": "100644",
+      "path": "experiments/lm_core/tests/test_work_objects.py",
+      "sha256": "c34d62329ad3c6ccdf13f60635b80191dc4bd7affcb641f111e537cc6482284d"
+    },
+    {
+      "bytes": 844872,
+      "change": "modified",
+      "git_blob": "aef95e83423fc4f20c05b5f1d5338bff774ad5c6",
+      "mode": "100755",
+      "path": "foundationctl",
+      "sha256": "19854d5382b27a5a854c3c2d91e8927fc81e60d44a2c99b5b8c77677906760a5"
+    }
+  ],
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "focused_receipts": [
+    {
+      "argv_sha256": "977788c489217a91370f054b6a5dc1d7914e4fdf211b2844aabd1124d3caebbb",
+      "command_id": "QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 2276,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1.g0.926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254.operational.json",
+      "receipt_sha256": "6ceed7a26b17e93bd088b334111b873123a708066bac31d0ec3706448f72070c",
+      "stderr_bytes": 247,
+      "stderr_sha256": "48b467105635975bd16a2f1f69edc70240e6cdc3c51671240d74c571ff228f94",
+      "stdout_bytes": 528,
+      "stdout_sha256": "258bc94167eca7817bc2899dd4e69daa915c833e4c8ca7caa134cd5cdf77ef33"
+    }
+  ],
+  "object_sha256": "9071d98be352cf9d1625411ece7ddf641c067c7cf1a1933a60af27be1bfb24ea",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254"
+  ],
+  "prepublication_commit": "4950037b09de4fd57dc8a6a326ad3b1118f0c0a6",
+  "prepublication_tree": "e8ac4bb006d8a00868fcef71c2d5148079f3c093",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "62aeece0f4ed05ada09b75749fcda699066184c75045b369f4defa668ec0ad3e",
+    "role": "producer",
+    "session_id": "20260827T063543Z-codex-retention-builder-v1-4-e9ca5302"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254"
+}
