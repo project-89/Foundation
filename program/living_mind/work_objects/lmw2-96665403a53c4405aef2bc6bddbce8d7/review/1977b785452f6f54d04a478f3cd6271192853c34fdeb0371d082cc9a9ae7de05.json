@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OFF_HEAD_SCAR_GLOBAL_POISON",
+      "description": "Audit both singleton and batched history censuses: a delete/re-add reachable only from a nonancestor ref is excluded by the frozen Candidate HEAD revision set while the retained object's original introduction remains authenticated.",
+      "evidence_sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HEAD_ANCESTRAL_DELETE_READD_LAUNDER",
+      "description": "Verify both validators retain the full-history deletion census on HEAD ancestry and fail terminally before accepting any lineage re-add.",
+      "evidence_sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MERGED_SIBLING_INTRO_MISATTRIBUTION",
+      "description": "Verify a sibling introduction merged into HEAD is discovered at its original commit, not attributed to the merge, and passes the unchanged declared-parent/tree checks in singleton and batch paths.",
+      "evidence_sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BYTE_PARENT_TREE_OR_ANCESTRY_WEAKENING",
+      "description": "Authenticate that the exact four-line production delta changes only revision-set roots; stable object bytes, sole-parent identity, prepublication tree, HEAD ancestry, deletion, duplicate-path, and batch blob/tree checks remain byte-exact.",
+      "evidence_sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NO_REPLACE_PUBLICATION_OR_CANDIDATE_SEAL_WEAKENING",
+      "description": "Verify no-replace publication, stable parsing and sealing, no-follow reads, Candidate clean-parent/tree binding, activation, schemas, and publisher paths are outside the production delta and unchanged.",
+      "evidence_sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FROZEN_GIT_VIEW_OR_ABA_REGRESSION",
+      "description": "Audit HEAD and its parent graph inside the immutable snapshot Git view; the test-only query expectation follows the new HEAD-only parent census while ABA, symbolic-HEAD, ref-drift, no-live-fallback, and cleanup mechanisms remain unchanged.",
+      "evidence_sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_DONOR_OR_RECEIPT_SUBSTITUTION",
+      "description": "Recompute WorkSpec and Candidate digests, bind clean Candidate/publication/closed custody, authenticate both exact donor postimages and the sole generated receipt, and inspect its exact command/environment/capture identities and PASS exit without rerun.",
+      "evidence_sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEPENDENCY_OR_CREDIT_CEILING_WIDENING",
+      "description": "Bind the authorized dependency and restrict this PASS to credit-false rung-0 exact-byte engineering qualification and protected activation contingent on one independent COMPLETE Decision, excluding science, recovery, results, retries, and capability claims.",
+      "evidence_sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "GOVERNANCE_HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T113844Z-codex-retention-builder-v1-4-81f6c97c"
+  },
+  "object_sha256": "1977b785452f6f54d04a478f3cd6271192853c34fdeb0371d082cc9a9ae7de05",
+  "object_type": "review",
+  "prepublication_commit": "40319483be6fb554e0758077b979530469444819",
+  "prepublication_tree": "34bd2a9e2a94bf73e6028752179fd63b8de2a259",
+  "punches": [],
+  "report": {
+    "bytes": 7502,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-96665403a53c4405aef2bc6bddbce8d7/GOVERNANCE_HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1_SOFTWARE_REVIEW_PASS_2026-08-27.md",
+    "sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "f881e7375fea11e7e9249ae867110f412bc28495542e7a67dad3256fe39f2748",
+    "role": "software_reviewer",
+    "session_id": "20260827T114254Z-fresh-lm-core-software-referee-e22a85ab"
+  },
+  "schema_version": 2,
+  "target_sha256": "ad43e85e55cc5d3770b76003f0da4860028492d2e1e3a61a7d0ba7060a718b69",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-96665403a53c4405aef2bc6bddbce8d7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b1506337d814aefbdd9ef118d1342686af9c6026caf4cd07f36ef0a436217aad"
+}
