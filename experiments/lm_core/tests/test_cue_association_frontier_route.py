@@ -249,36 +249,39 @@ class CueAssociationFrontierRouteTests(unittest.TestCase):
         )
 
     def test_missing_dependency_and_broad_write_scope_fail_closed(self) -> None:
-        missing_source = dict(self.spec)
-        missing_source["dependencies"] = [
-            dict(publisher.NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY),
-            dict(publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_ACTIVATION_DEPENDENCY),
+        required = [
+            dict(row)
+            for row in publisher.NURSERY_CUE_ASSOCIATION_REQUIRED_DEPENDENCIES
         ]
-        with self.assertRaisesRegex(publisher.PublicationError, "publisher-source"):
-            publisher._validate_nursery_cue_association_frontier_v1(
-                self.repo,
-                missing_source,
-                {},
-                self.receipt,
-                self.command,
-            )
-        missing_activation = dict(self.spec)
-        missing_activation["dependencies"] = [
-            dict(publisher.NURSERY_CUE_ASSOCIATION_V2_RESULT_DEPENDENCY),
-            dict(publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY),
-        ]
-        with self.assertRaisesRegex(
-            publisher.PublicationError,
-            "publisher-activation",
+        for label, omitted in (
+            (
+                "publisher-source",
+                publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_SOURCE_DEPENDENCY,
+            ),
+            (
+                "publisher-activation",
+                publisher.NURSERY_CUE_ASSOCIATION_PUBLISHER_ACTIVATION_DEPENDENCY,
+            ),
         ):
-            publisher._validate_nursery_cue_association_frontier_v1(
-                self.repo,
-                missing_activation,
-                {},
-                self.receipt,
-                self.command,
-            )
+            with self.subTest(omitted_dependency=label):
+                incomplete = json.loads(json.dumps(self.spec))
+                incomplete["dependencies"] = [
+                    row for row in required if row != omitted
+                ]
+                self.assertNotIn(omitted, incomplete["dependencies"])
+                with self.assertRaisesRegex(
+                    publisher.PublicationError,
+                    r"lacks an exact required Decision$",
+                ):
+                    publisher._validate_nursery_cue_association_frontier_v1(
+                        self.repo,
+                        incomplete,
+                        {},
+                        self.receipt,
+                        self.command,
+                    )
         broad = json.loads(json.dumps(self.spec))
+        self.assertEqual(broad["dependencies"], required)
         broad["scope"]["write_paths"].append("experiments/lm_core")
         with self.assertRaisesRegex(publisher.PublicationError, "write scope"):
             publisher._validate_nursery_cue_association_frontier_v1(
