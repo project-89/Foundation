@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-27T08:03:51.281984Z",
+  "branch": "codex/governance-append-latency-g3-author-20260827",
+  "commit": "dab5d3668d290a21bb037a4aa167e1f0c4771938",
+  "content_sha256": "826e7b54f1818e18102fc60a22ee73f623e029ff26f070c2d3db7169239ead6e",
+  "id": "20260827T080351Z-LM-CORE-RIG-handoff-826e7b54f181",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run exactly one authorized producer with --allow-new-attempt and stop at Candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260827T080228Z-codex-retention-sensitivity-v12-author-29b20a42",
+    "status": "complete",
+    "summary": "Published G3 test-only WorkSpec c3b194e7062a8adfa5efc4eb6e5a35032fd48ecf672def69f7da11a6a4876670 for deterministic initial repository-bind failure injection.",
+    "validation": [
+      "Registered exactly one G3 WorkSpec; G0-G2 history, frozen production sources, and science remain untouched."
+    ]
+  },
+  "schema_version": 1
+}

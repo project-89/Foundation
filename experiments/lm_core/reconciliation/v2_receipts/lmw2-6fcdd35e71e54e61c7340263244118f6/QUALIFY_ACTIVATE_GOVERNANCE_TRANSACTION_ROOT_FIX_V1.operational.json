@@ -1,0 +1,72 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import subprocess,sys;d='09bce16912c92873de3a0d5e3aa9f4f08cdfe1f6';p='experiments/lm_core/command_center/qualification_transaction.py';raw=subprocess.check_output(['git','show',d+':'+p]);ns={'__name__':'governance_qualification_transaction','__file__':p};exec(compile(raw,p,'exec'),ns);raise SystemExit(ns['main'](sys.argv[1:]))",
+    "--repo-root",
+    ".",
+    "--base",
+    "580ab326dc95073edb3c84781d6f8edf33703a58",
+    "--donor",
+    "09bce16912c92873de3a0d5e3aa9f4f08cdfe1f6",
+    "--path",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "--path",
+    "experiments/lm_core/command_center/research_executor.py",
+    "--path",
+    "experiments/lm_core/tests/test_qualification_transaction.py",
+    "--path",
+    "experiments/lm_core/tests/test_research_executor.py",
+    "--test",
+    "experiments.lm_core.tests.test_qualification_transaction",
+    "--test",
+    "experiments.lm_core.tests.test_research_executor",
+    "--test",
+    "experiments.lm_core.tests.test_work_objects",
+    "--cache-root",
+    "experiments/lm_core/command_center",
+    "--cache-root",
+    "experiments/lm_core/tests"
+  ],
+  "authority_commit": "f9f112a047833175acb5e9114bd352899f33258d",
+  "authority_tree": "5c9ab28329b3bcf9af5754ca726413a615612166",
+  "command_id": "QUALIFY_ACTIVATE_GOVERNANCE_TRANSACTION_ROOT_FIX_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "d89037d29b33b0a5638bdd2967ce00580e5c1f3ccaea4010855d5facd692eaa4",
+    "role": "producer",
+    "session_id": "20260827T060039Z-codex-retention-builder-v1-4-d68a0567"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 643,
+    "sha256": "3aec64eeb4a6aa014bb49b0e1d3c462e33eb003e19c14280151bc9878d5344ca"
+  },
+  "stdout": {
+    "bytes": 719,
+    "sha256": "0c17677978f1463a5728c5e0b76b8733e0379338161bf0536e4e418535c6ef4e"
+  },
+  "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6",
+  "work_spec_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8"
+}

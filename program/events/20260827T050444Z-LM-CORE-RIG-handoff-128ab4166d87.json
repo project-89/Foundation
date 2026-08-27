@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-08-27T05:04:44.464347Z",
+  "branch": "codex/decision-v1-1-publisher-recovery-g0-corrected-20260827",
+  "commit": "59814faad3196195681489e003c423f57376209a",
+  "content_sha256": "128ab4166d87790f4abe08be5b9136a153c1f4c06c76546854017051a09749e2",
+  "id": "20260827T050444Z-LM-CORE-RIG-handoff-128ab4166d87",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Register generation 1 with the exact frozen claim, scope, donor bytes, tests, seals, actor, argv, and prohibitions."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260827T050232Z-fresh-lm-core-evidence-adjudicator-b5451a86",
+    "status": "complete",
+    "summary": "Denied failed generation-0 V1.1 publisher repair and recovery authority; authorized only the bounded generation-1 staged-postimage authentication correction.",
+    "validation": [
+      "FATAL Review 978611fc68816c794c07afd97ba5f2227d0298f26be1f9d5bbe1e4bbd5435a05; no tests, checker, recovery, science, or publication action run during adjudication."
+    ]
+  },
+  "schema_version": 1
+}

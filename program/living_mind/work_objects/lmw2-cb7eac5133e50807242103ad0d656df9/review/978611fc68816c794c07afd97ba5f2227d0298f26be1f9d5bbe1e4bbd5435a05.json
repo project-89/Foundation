@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "COMMITTED_HEAD_POSTIMAGE_STATE_CONFUSION",
+      "description": "Audit whether final line 59 authenticates donor postimages in the state the command created rather than comparing unchanged committed HEAD preimages.",
+      "evidence_sha256": "6aedd2086bbb67a1e6f78a706a1d74b9bd8e7e97e63efb4679c3139da41c3f6e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "DONOR_OR_CANDIDATE_SOURCE_SUBSTITUTION",
+      "description": "Cross-bind both Candidate source paths to the exact donor modes, blobs, sizes, and SHA-256 postimages.",
+      "evidence_sha256": "6aedd2086bbb67a1e6f78a706a1d74b9bd8e7e97e63efb4679c3139da41c3f6e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SUBTEST_PASS_LAUNDERED_AS_COMMAND_PASS",
+      "description": "Preserve publisher 37/37 and V1.1 contract 10 PASS while denying qualification, activation, and authority because the registered command exited 1.",
+      "evidence_sha256": "6aedd2086bbb67a1e6f78a706a1d74b9bd8e7e97e63efb4679c3139da41c3f6e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_STREAM_SUBSTITUTION",
+      "description": "Bind Candidate receipt, immutable receipt record/file, empty stdout, stderr, actor, argv, and Candidate seal.",
+      "evidence_sha256": "6aedd2086bbb67a1e6f78a706a1d74b9bd8e7e97e63efb4679c3139da41c3f6e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECOVERY_AUTHORITY_EXPANSION",
+      "description": "Confine correction to postimage authentication mode while preserving every source, test, seal, actor, argv, entry, timeout, no-retry, and credit boundary.",
+      "evidence_sha256": "6aedd2086bbb67a1e6f78a706a1d74b9bd8e7e97e63efb4679c3139da41c3f6e",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_V1_1_PUBLISHER_REPAIR_RECOVERY_AUTHORITY_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T045541Z-codex-retention-builder-v1-4-11751cb6"
+  },
+  "object_sha256": "978611fc68816c794c07afd97ba5f2227d0298f26be1f9d5bbe1e4bbd5435a05",
+  "object_type": "review",
+  "prepublication_commit": "bc10eff8677bb385a88c61085b58ca8281e571ff",
+  "prepublication_tree": "9303b56e4728ccd54618a52128efacd32db78d8f",
+  "punches": [
+    {
+      "description": "Final command line 59 compares unchanged committed HEAD preimages with donor postimages that the command deliberately restored only into the index and worktree. The assertion deterministically fails after publisher 37/37 and V1.1 contract 10 PASS, so the registered command exits 1 and cannot qualify, activate, or authorize recovery.",
+      "evidence_sha256": "6aedd2086bbb67a1e6f78a706a1d74b9bd8e7e97e63efb4679c3139da41c3f6e",
+      "punch_id": "COMMITTED_HEAD_POSTIMAGE_STATE_CONFUSION",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 6151,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-cb7eac5133e50807242103ad0d656df9/NURSERY_CUE_V1_1_PUBLISHER_REPAIR_RECOVERY_AUTHORITY_FATAL_SOFTWARE_REVIEW_2026-08-27.md",
+    "sha256": "6aedd2086bbb67a1e6f78a706a1d74b9bd8e7e97e63efb4679c3139da41c3f6e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6aedd2086bbb67a1e6f78a706a1d74b9bd8e7e97e63efb4679c3139da41c3f6e",
+    "role": "software_reviewer",
+    "session_id": "20260827T045901Z-fresh-lm-core-software-referee-60d7277b"
+  },
+  "schema_version": 2,
+  "target_sha256": "a5f20fcf329149d00f9e4dcc9953e10d79a10a3220cbfed1f648462d1ba9616c",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-cb7eac5133e50807242103ad0d656df9",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8134414a0c669d6259fb363342c5281706c6e6f1a0752466a2f8d38902c97ef1"
+}

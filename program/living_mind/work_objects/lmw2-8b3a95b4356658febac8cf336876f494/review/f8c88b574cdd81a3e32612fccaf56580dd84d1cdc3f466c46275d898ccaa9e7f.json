@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DONOR_CANDIDATE_OR_PUBLICATION_SUBSTITUTION",
+      "description": "Bind the exact composed donor patch, three donor/Candidate postimages, Candidate sole-parent commit/tree and four-path inventory, and Candidate publication commit.",
+      "evidence_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_TEST_OUTPUT_FABRICATION",
+      "description": "Recompute the sealed operational receipt digest, authenticate stdout/stderr and the focused receipt, and report the captured 16+33=49 top-level tests rather than the stale 45-test label.",
+      "evidence_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OPERATION_CACHE_ESCAPE_OR_CROSS_OPERATION_REUSE",
+      "description": "Audit ContextVar nesting, exact query keys, canonical-record semantic memo keys, defensive copies, worker closure, and outer-operation cache discard.",
+      "evidence_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CAT_FILE_BATCH_IDENTITY_OR_FRAMING_CONFUSION",
+      "description": "Audit control-character rejection, exact object id/type/size framing, missing-object caching, truncation detection, subprocess cleanup, and strict terminal status.",
+      "evidence_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ANCESTRY_GRAPH_OMISSION_OR_DIRECTION_REVERSAL",
+      "description": "Audit all-ref-plus-HEAD parent census, exact ancestor-to-descendant traversal direction, detached HEAD inclusion, and merge-base fallback outside the graph.",
+      "evidence_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MUTABLE_FILESYSTEM_CACHE_OR_SCHEMA_SEMANTIC_WIDENING",
+      "description": "Verify schema and Work-object bytes remain uncached no-follow filesystem reads, mutation census bypasses the Git query cache, schemas are unchanged, and no-replace publication is untouched.",
+      "evidence_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REF_ABA_OR_SYMBOLIC_HEAD_DRIFT",
+      "description": "Attack the claimed complete-ref-stable operation with S-to-T-to-S ref movement between distinct first-seen queries and with same-oid symbolic HEAD retargeting; boundary-only resolved-OID comparison accepts both.",
+      "evidence_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "DEPENDENCY_OR_CREDIT_CEILING_WIDENING",
+      "description": "Bind the exact complete dependency Decision and exclude activation, science, theorem, Nursery, Living Mind, capability, integration, recovery, and publication-fence authority.",
+      "evidence_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T063543Z-codex-retention-builder-v1-4-e9ca5302"
+  },
+  "object_sha256": "f8c88b574cdd81a3e32612fccaf56580dd84d1cdc3f466c46275d898ccaa9e7f",
+  "object_type": "review",
+  "prepublication_commit": "fc941ff943e3c6ded5e474f824d04a56a30e9c77",
+  "prepublication_tree": "370351d98dc4ee46d26d8f57917ac2001a39214d",
+  "punches": [
+    {
+      "description": "Boundary-only ref comparison permits an S-to-T-to-S ABA transition to mix live Git query views without detection, while resolved-commit-only HEAD capture also misses same-oid symbolic HEAD retargeting. This defeats the Candidate's central complete-ref-stable and complete HEAD/ref-drift-fail-closed claim.",
+      "evidence_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+      "punch_id": "REF_SNAPSHOT_ALLOWS_MIXED_VIEW",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 8801,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1_SOFTWARE_REVIEW_FATAL_2026-08-26.md",
+    "sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "0717301f27df9e2870c65b743bed17914cdfecf85c63ac9274607e9fbf2e2dfb",
+    "role": "software_reviewer",
+    "session_id": "20260827T064635Z-fresh-lm-core-software-referee-724aace1"
+  },
+  "schema_version": 2,
+  "target_sha256": "9071d98be352cf9d1625411ece7ddf641c067c7cf1a1933a60af27be1bfb24ea",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "926e432509a313ac4d04e44b68c765d75579d5b8efc3448a07cf8f9793a1e254"
+}

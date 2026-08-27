@@ -3349,7 +3349,11 @@ def _isolated_nursery_cue_association_validator(
                 raise PublicationError(
                     "Cue-association validator dependency identity crossed worktrees"
                 )
-            base_modules: tuple[Any, ...] = ()
+            numpy_modules: tuple[Any, ...] = (
+                validator.model,
+                validator.runner,
+                validator.model.v2,
+            )
             if NURSERY_CUE_ASSOCIATION_BASE_PACKAGE is not None:
                 base_package = NURSERY_CUE_ASSOCIATION_BASE_PACKAGE
                 base_model = sys.modules.get(f"{base_package}.model")
@@ -3365,16 +3369,15 @@ def _isolated_nursery_cue_association_validator(
                     raise PublicationError(
                         "Cue-association successor did not retain its authority-exact base"
                     )
-                base_modules = (base_model, base_runner, base_validator)
+                numpy_modules = (
+                    validator,
+                    *numpy_modules,
+                    base_model,
+                    base_runner,
+                )
             if any(
                 getattr(module, "np", None) is not authenticated_numpy
-                for module in (
-                    validator,
-                    validator.model,
-                    validator.runner,
-                    validator.model.v2,
-                    *base_modules,
-                )
+                for module in numpy_modules
             ):
                 raise PublicationError(
                     "Cue-association validator did not retain authenticated NumPy"

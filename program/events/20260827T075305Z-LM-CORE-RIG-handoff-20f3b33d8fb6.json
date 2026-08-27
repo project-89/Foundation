@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T07:53:05.941265Z",
+  "branch": "codex/review-governance-append-latency-root-fix-v1-g2-fatal-20260827",
+  "commit": "0ea2e806282797cb0ad173755490f048433fa93f",
+  "content_sha256": "20f3b33d8fb65b561f6865b901490c5711ebb9cb55d0f7f946ef54c36edd96e4",
+  "id": "20260827T075305Z-LM-CORE-RIG-handoff-20f3b33d8fb6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Decision referee should consume the FATAL Review and authorize a narrow successor that injects initial bind failure under a truthful discovery claim, or implements a real discovery ceiling."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T074950Z-fresh-lm-core-software-referee-f2930c15",
+    "status": "complete",
+    "summary": "Published the sole generation-2 software Review a95940d4d48d1000818910c30ef137867c8aa06d9f76220e69891daba4e8048a with FATAL verdict. Exact replay failed solely because hostile TemporaryDirectory roots under central .git rediscovered the enclosing Foundation repository; static audit found the sentinel source sound conditional on initial bind failure.",
+    "validation": [
+      "Static Git-object, source, immutable-receipt, and captured-output audit only; no rerun, checker, science, recovery, or main mutation."
+    ]
+  },
+  "schema_version": 1
+}

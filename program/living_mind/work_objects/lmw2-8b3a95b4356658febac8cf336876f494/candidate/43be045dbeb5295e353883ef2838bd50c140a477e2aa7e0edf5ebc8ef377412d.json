@@ -1,0 +1,78 @@
+{
+  "candidate_commit": "a0f244952ccec933bf81ce0ec0f88ec1e046af9d",
+  "candidate_tree": "0b45ded59581cffe9b92ada0c85db00d903c4d74",
+  "changed_paths": [
+    "experiments/lm_core/command_center/work_objects.py",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1.g2.27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc.operational.json",
+    "experiments/lm_core/tests/test_work_objects.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "2c422ae705bda7cd643537844e967a8fd426e198",
+    "candidate_parent_tree": "20f908e28fc0d0f0e124abf636c6077e1664c21b",
+    "is_clean": true,
+    "main_commit": "2c422ae705bda7cd643537844e967a8fd426e198",
+    "main_tree": "20f908e28fc0d0f0e124abf636c6077e1664c21b",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 179029,
+      "change": "modified",
+      "git_blob": "0a78a10202769c132265c754c2037f2eaef5a6d5",
+      "mode": "100644",
+      "path": "experiments/lm_core/command_center/work_objects.py",
+      "sha256": "164885cc37a800f27cd00a9742abec24ebb148a39d09735e1d6120593aef4a7d"
+    },
+    {
+      "bytes": 2241,
+      "change": "added",
+      "git_blob": "2d3763665e264ea22bc152b5287c2bf2e0d6a9a7",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1.g2.27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc.operational.json",
+      "sha256": "0d7ff102e9a60ac556de0fc1abde5744dec61a6aa7995013888f743845d7382b"
+    },
+    {
+      "bytes": 85457,
+      "change": "modified",
+      "git_blob": "bdfff07f3dd16f1aebf2338915b85b4e15ae8068",
+      "mode": "100644",
+      "path": "experiments/lm_core/tests/test_work_objects.py",
+      "sha256": "69adc889c4432eb4db4c183d8c6ac946e19426acbd54ee653abac84046d7d7f4"
+    }
+  ],
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "focused_receipts": [
+    {
+      "argv_sha256": "6b1d0cd007b36fec0971686a585a44cbce5f495c71ceff5014bc001a09e09e47",
+      "command_id": "QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 1,
+      "passed": false,
+      "receipt_bytes": 2241,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1.g2.27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc.operational.json",
+      "receipt_sha256": "0d7ff102e9a60ac556de0fc1abde5744dec61a6aa7995013888f743845d7382b",
+      "stderr_bytes": 3452,
+      "stderr_sha256": "0304205c57d466931c103b720db9788be1e244a485f8e90b3ba29695893b20f6",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "object_sha256": "43be045dbeb5295e353883ef2838bd50c140a477e2aa7e0edf5ebc8ef377412d",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc"
+  ],
+  "prepublication_commit": "a0f244952ccec933bf81ce0ec0f88ec1e046af9d",
+  "prepublication_tree": "0b45ded59581cffe9b92ada0c85db00d903c4d74",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a01f2985f94ab77b216c3fb452dac5dcd22804a1ed968286843dbc809a53229e",
+    "role": "producer",
+    "session_id": "20260827T074315Z-codex-retention-builder-v1-4-21808bf5"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494",
+  "work_spec_generation": 2,
+  "work_spec_sha256": "27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc"
+}

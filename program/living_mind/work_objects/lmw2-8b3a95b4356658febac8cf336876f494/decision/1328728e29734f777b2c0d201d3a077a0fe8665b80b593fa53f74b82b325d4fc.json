@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc",
+    "43be045dbeb5295e353883ef2838bd50c140a477e2aa7e0edf5ebc8ef377412d",
+    "a95940d4d48d1000818910c30ef137867c8aa06d9f76220e69891daba4e8048a"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 3,
+      "predecessor_work_spec_sha256": "27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc",
+      "reason": "repair only P0 FAILED_REPLAY_AND_UNBOUND_DISCOVERY_MISMATCH in the generation-2 test harness: freeze work_objects.py exactly at SHA-256 164885cc37a800f27cd00a9742abec24ebb148a39d09735e1d6120593aef4a7d / blob 0a78a10202769c132265c754c2037f2eaef5a6d5 / 179029 bytes / mode 100644 and foundationctl exactly at SHA-256 19854d5382b27a5a854c3c2d91e8927fc81e60d44a2c99b5b8c77677906760a5 / blob aef95e83423fc4f20c05b5f1d5338bff774ad5c6 / 844872 bytes / mode 100755, allowing a minimal delta only in test_work_objects.py. Deterministically inject failure at the exact initial repository discovery/binding seam, or impose a precise test-local Git discovery ceiling that guarantees no ancestor repository is discovered; merely relocating a temporary root outside the enclosing repository is forbidden. Narrow the claim and hostile-test wording to the true predicate of initial repository discovery/binding failure with root-local .git absent. Preserve absent-to-restored .git and cleanup arms, attempts at query/blob/ancestry/root-bind/nested access, proof of no subprocess/env=None/live fallback, terminal marker and directory-identity rejection, and complete sentinel/worker/cache/descriptor/view/ContextVar cleanup. Preserve the complete generation-2 production sentinel source and generation-1 frozen ref/OID view, exact three-path surface, foundationctl, question, claim ceiling, dependency, read/write scope, scheduling, two-module command, environment binding, generation-bound receipt and no-replace/historical behavior, roles and separations, and every no-science/no-recovery/no-preserved-run prohibition."
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "governance-append-latency-root-fix-v1-exact-source-and-protected-activation",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+        ]
+      },
+      "statement": "Deny the exact generation-2 rung-0 combined exact-byte source-qualification and protected-activation claim. The sole generation-2 software Review is FATAL because the exact command exited 1: hostile test roots below the enclosing Foundation repository allowed upward Git discovery to bind that repository, so the tests never entered the asserted initial-bind-failure sentinel state. Static audit finds the production sentinel sound after actual initial binding failure, but failed captured execution cannot qualify or activate it. Grant no source qualification, protected activation, activation, execution, integration, science or scientific retry, seed/corpus/result or preserved-run access, result publication or recovery, empirical or theorem result, lease, journal, incident, publication-fence mutation, Nursery, Living Mind, architecture, safety, promotion, capability, or other credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "governance-append-latency-g2-corrected-decision-maker",
+    "context_sha256": "dedb2b1b9191d9ab93c5c6851f9546a735a34eb229d6d3225128fde1e5eccd65",
+    "role": "decision_maker",
+    "session_id": "20260827T075525Z-governance-append-latency-g2-corrected-decision-maker-test-harness"
+  },
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T074130Z-codex-retention-sensitivity-v12-author-2a810e90",
+      "20260827T074315Z-codex-retention-builder-v1-4-21808bf5",
+      "20260827T074950Z-fresh-lm-core-software-referee-f2930c15"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494"
+    ]
+  },
+  "object_sha256": "1328728e29734f777b2c0d201d3a077a0fe8665b80b593fa53f74b82b325d4fc",
+  "object_type": "decision",
+  "prepublication_commit": "bb96a4dd5c6b867c67532a8f68523ff13fc7634a",
+  "prepublication_tree": "b099e361ac6447ba95a60876b32d0c324251b69f",
+  "report": {
+    "bytes": 11002,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1_G2_CORRECTED_DECISION_2026-08-27.md",
+    "sha256": "dedb2b1b9191d9ab93c5c6851f9546a735a34eb229d6d3225128fde1e5eccd65"
+  },
+  "review_sha256s": [
+    "a95940d4d48d1000818910c30ef137867c8aa06d9f76220e69891daba4e8048a"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494",
+  "work_spec_generation": 2,
+  "work_spec_sha256": "27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc"
+}

@@ -1,0 +1,89 @@
+{
+  "causal_inputs": [
+    "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8",
+    "4ebad383acc1339b1a9d649a2b6c776118859e03ba439e79744267bdab8c7f5e",
+    "f34a596e2df21520ec6788dcbec5699e713b880494621ebdd5fee5b27344ff2b"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "governance-transaction-root-fix-v1-exact-source-and-protected-activation",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6fcdd35e71e54e61c7340263244118f6",
+          "experiments/lm_core/research_manifests/lmw2-6fcdd35e71e54e61c7340263244118f6.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-1310603ee078569fcb5d02d1f8f7c348"
+        ],
+        "write_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6fcdd35e71e54e61c7340263244118f6",
+          "experiments/lm_core/tests/test_qualification_transaction.py",
+          "experiments/lm_core/tests/test_research_executor.py"
+        ]
+      },
+      "statement": "Grant only credit-false engineering exact-byte source qualification and immediate protected operational activation of the exact four reviewed donor postimages: qualification_transaction.py, research_executor.py, test_qualification_transaction.py, and test_research_executor.py, bound by donor 09bce16912c92873de3a0d5e3aa9f4f08cdfe1f6 and tree 90e7988ce1e85b9dd50d3f13c0b059725234dd6e. This one COMPLETE Decision jointly grants exact-byte qualification and protected activation, so no separate receipt-only or activation-only Work is required or authorized and no activation sequel follows. The focused receipt and governance objects remain evidence rather than activated source. Grant no science or scientific retry, seed or result access or conversion, dynamics, RunReceipt, empirical or theorem result, result publication or recovery, preserved-run access or mutation, lease, journal, incident, publication-fence access or mutation, Nursery, Living Mind, architecture, safety, promotion, or capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "governance-transaction-root-fix-credit-false-decision-maker",
+    "context_sha256": "abcdfb42183d19ce9165cccaaaa7d8458e275f4ebaa940366a2faaf6f17447d8",
+    "role": "decision_maker",
+    "session_id": "20260827T061949Z-governance-transaction-root-fix-credit-false-decision-maker-one-ruling"
+  },
+  "display_id": "GOVERNANCE_TRANSACTION_ROOT_FIX_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T055231Z-codex-retention-sensitivity-v12-author-a25c1d74",
+      "20260827T060039Z-codex-retention-builder-v1-4-d68a0567",
+      "20260827T061138Z-fresh-lm-core-software-referee-f16cf913"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "df88d3b9c1283e603b2cc37533ce5e6553eb361c",
+  "integration_tree": "c33f4a93dfc3eded95378e073bab38531e4d149b",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "experiments/lm_core/research_manifests/lmw2-6fcdd35e71e54e61c7340263244118f6.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-1310603ee078569fcb5d02d1f8f7c348"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "experiments/lm_core/tests/test_qualification_transaction.py",
+      "experiments/lm_core/tests/test_research_executor.py"
+    ]
+  },
+  "object_sha256": "5a71003be695afba95346d9fc0dee5517fcbc706ead64692c39be3d7efa28787",
+  "object_type": "decision",
+  "prepublication_commit": "43056114151806265963a7d8bedd946afaa5e68d",
+  "prepublication_tree": "66c048ef5d1d615b300ea74877beace4da9ae53c",
+  "report": {
+    "bytes": 4612,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6fcdd35e71e54e61c7340263244118f6/GOVERNANCE_TRANSACTION_ROOT_FIX_V1_COMPLETE_DECISION_2026-08-26.md",
+    "sha256": "abcdfb42183d19ce9165cccaaaa7d8458e275f4ebaa940366a2faaf6f17447d8"
+  },
+  "review_sha256s": [
+    "f34a596e2df21520ec6788dcbec5699e713b880494621ebdd5fee5b27344ff2b"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8"
+}

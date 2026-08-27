@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T08:36:37.016288Z",
+  "branch": "codex/review-v1-1-publisher-recovery-reconciliation-g1-pass-20260827",
+  "commit": "01df2f34506d56421d2230a219b87d5737200e04",
+  "content_sha256": "7ec326bc365ac48ef2e7613785c0cd42964aa45321f0f073718a7e51f4c78c65",
+  "id": "20260827T083637Z-LM-CORE-RIG-handoff-7ec326bc365a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Independent Decision maker may consume this PASS for credit-false exact-byte qualification, protected activation, and exactly one later recovery-process entry under the frozen actor, argv, seals, and 900-second ceiling."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T083307Z-fresh-lm-core-software-referee-09cfb6b5",
+    "status": "complete",
+    "summary": "Published the sole generation-1 software Review ea197c78402eb67396151865f43f6e44bd68b15995fecb1f31ed92746d5d02bb with PASS verdict and no punches. The Candidate is receipt-only, exact donor publisher/test bytes were already activated, common-transaction cache census was exactly empty before/after, 47 captured tests passed, every frozen recovery seal matches, and no recovery journal boundary has been entered.",
+    "validation": [
+      "Static Git-object, source, immutable-receipt, filesystem-seal, and captured-output audit only; no rerun, checker, science, recovery, or main mutation."
+    ]
+  },
+  "schema_version": 1
+}

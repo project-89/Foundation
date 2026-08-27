@@ -1,0 +1,123 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "8b3a95b4356658febac8cf336876f494a4d63d01a1c5233264381afda32a7d22",
+    "role": "author",
+    "session_id": "20260827T080228Z-codex-retention-sensitivity-v12-author-29b20a42"
+  },
+  "authorizing_decision_sha256": "1328728e29734f777b2c0d201d3a077a0fe8665b80b593fa53f74b82b325d4fc",
+  "claim_ceiling": [
+    {
+      "claim_id": "governance-append-latency-root-fix-v1-exact-source-and-protected-activation",
+      "max_rung": 0,
+      "statement": "Credit-false engineering source qualification plus protected activation only. Qualify the exact frozen three-path postimage surface from donor 3a2c4195c7e6bd21670dd430b3c7cf36f8e4b226 / tree 1966ec245211f27d6b8dbce3b495054037cc6dce against exact clean base 6277e64bad4950799d21000fdca4862e97e3283e / tree 4c35da3ddfb67e72fca5e76ba0f96f8070fcc410. Generation 3 is a test-harness-only correction for P0 FAILED_REPLAY_AND_UNBOUND_DISCOVERY_MISMATCH: work_objects.py remains byte-exact at SHA-256 164885cc37a800f27cd00a9742abec24ebb148a39d09735e1d6120593aef4a7d / blob 0a78a10202769c132265c754c2037f2eaef5a6d5 / 179029 bytes / mode 100644, and foundationctl remains byte-exact at SHA-256 19854d5382b27a5a854c3c2d91e8927fc81e60d44a2c99b5b8c77677906760a5 / blob aef95e83423fc4f20c05b5f1d5338bff774ad5c6 / 844872 bytes / mode 100755. Only test_work_objects.py changes, to SHA-256 5e5179702c1b288f1e1891203dd100adacf356cfdec3fa574e4cd06e99e2c2db / blob 88b78826922eb3111766036b94e5aee2081f0087 / 86285 bytes / mode 100644. Preserve the complete generation-2 production sentinel and generation-1 immutable-ref-view mechanisms without semantic or byte changes: operation-local query and validation caching, cat-file worker, captured ancestry graph, raw direct-or-symbolic HEAD and complete sorted ref/OID/symbolic-target binding, private immutable Git namespace, environment pinning, S-to-T-to-S ABA resistance, same-OID symbolic and attached-detached rejection, terminal layout/ref drift, and full view/worker/cache cleanup all remain frozen. The unbound sentinel continues to mean the exact predicate that initial repository discovery/binding failed while root-local .git was absent: it holds the no-follow root directory and identity, installs an active terminal ContextVar before yielding, blocks query/blob/ancestry/root-bind/nested access before any subprocess, env=None, or live-Git fallback, rejects marker restoration and directory identity drift, and cleans descriptors, views, workers, caches, and ContextVar on every edge. The corrected hostile harness deterministically injects failure at that exact initial repository-layout discovery seam while asserting root-local .git is absent; it does not depend on temporary-directory placement or ancestor repository discovery. It then restores the hidden committed .git and preserves attempts at query, blob, ancestry, and nested access, proof of zero live subprocess calls, terminal marker rejection, and complete cleanup. Separate clean-exit and hostile-body-failure arms inject the same seam and preserve descriptor/sentinel/cache/ContextVar cleanup proofs. Historical byte-exact validation, inactive filesystem precondition behavior, command identity, object schemas, no-replace publication, and all unaffected semantics remain unchanged. Run only the same two focused unittest modules named by the exact command. The Candidate may change only the exact test postimage, must preserve frozen work_objects.py and foundationctl postimages, and may add only its generation-and-WorkSpec-bound focused operational receipt. One independent SOFTWARE Review and one COMPLETE Decision may jointly grant exact-byte qualification and protected activation of precisely this frozen three-path surface; no activation sequel is authorized. This Work grants no scientific, empirical, theorem, Nursery, Living Mind, architectural, safety, promotion, or capability credit; no authority to run or retry science, access or reinterpret seeds, corpora, results, or preserved runs, publish or recover a result, or touch a lease, publication fence, incident, recovery artifact, or journal."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "governance-append-latency-root-fix-v1",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "5a71003be695afba95346d9fc0dee5517fcbc706ead64692c39be3d7efa28787",
+      "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "work_spec_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8"
+    }
+  ],
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/command_center/qualification_transaction.py",
+        "--repo-root",
+        ".",
+        "--base",
+        "6277e64bad4950799d21000fdca4862e97e3283e",
+        "--donor",
+        "3a2c4195c7e6bd21670dd430b3c7cf36f8e4b226",
+        "--path",
+        "experiments/lm_core/tests/test_work_objects.py",
+        "--test",
+        "experiments.lm_core.tests.test_research_executor",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects",
+        "--cache-root",
+        "experiments/lm_core/command_center",
+        "--cache-root",
+        "experiments/lm_core/tests"
+      ],
+      "command_id": "QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 3,
+  "object_sha256": "c3b194e7062a8adfa5efc4eb6e5a35032fd48ecf672def69f7da11a6a4876670",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc",
+  "prepublication_commit": "6277e64bad4950799d21000fdca4862e97e3283e",
+  "prepublication_tree": "4c35da3ddfb67e72fca5e76ba0f96f8070fcc410",
+  "question": {
+    "protocol_evidence_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1_3_PATHS_2_MODULES",
+    "question_key": "CONTROL:GOVERNANCE:APPEND_LATENCY_ROOT_FIX_V1",
+    "statement": "Can common Work-object validation reuse immutable Git blobs, exact queries, and ancestry within one complete-ref-stable operation while preserving historical, byte-exact, no-replace, and ref-drift-fail-closed guarantees?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494",
+      "experiments/lm_core/research_manifests/lmw2-8b3a95b4356658febac8cf336876f494.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "foundationctl"
+    ]
+  },
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494"
+}

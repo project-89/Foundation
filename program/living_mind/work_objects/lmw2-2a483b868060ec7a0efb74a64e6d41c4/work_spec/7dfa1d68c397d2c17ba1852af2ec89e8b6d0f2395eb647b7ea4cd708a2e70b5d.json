@@ -1,0 +1,138 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "2a483b868060ec7a0efb74a64e6d41c4028bd5edb0d3605654807c2625a8186c",
+    "role": "author",
+    "session_id": "20260827T082129Z-codex-retention-sensitivity-v12-author-f3ab9f22"
+  },
+  "authorizing_decision_sha256": "da487d0e33fe31789db286cbdf9f27ef3f39a57143e6a0e249c7ceed1f1ed61b",
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-cue-v1-1-publisher-recovery-reconciliation-v1",
+      "max_rung": 0,
+      "statement": "Credit-false P0 ENGINEERING reconciliation, protected activation, and exact future one-shot recovery authority only. Generation 1 is the sole cache-provenance correction authorized by corrected Decision da487d0e33fe31789db286cbdf9f27ef3f39a57143e6a0e249c7ceed1f1ed61b. It uses the protected qualification_transaction helper to authenticate the exact two postimages from sole-parent donor 5732282ffee0cb5791f0318bd08da9b3c8aa95e7 / tree c83494a4a69860a28ace17d893bf47596f938ab7 against exact preimage base aeabca5201ee7d52045503e41354d5fc2939bb2e / tree fd5d3b3245b4f7b97398b114373fe75d201c51c7: scientific_result_publisher.py SHA-256 5c8a4411b7bb18572e38bac2bf0192a48a52b65a08b339dc4f46ca73fd3c116d / blob 1f28436290be404829f5860595fe0184307f7f9e / 222496 bytes / mode 100644 and test_scientific_result_publisher.py SHA-256 3f4dde3429c4e69d29b6eb004b2317cb7e2e13cc38414015843fe612b4c56e8a / blob 4466314e0d42d812985d71476165dae96737b117 / 91925 bytes / mode 100644. Exact clean prepublication authority is b30545d598ebb73e307a23c9c30592b453efd989 / tree 15db3f3a316dba006b4af52bd76a49323db68aa3; it already contains both donor postimages, so this producer performs no transplant, restore, staging, source write, publication, recovery, or science. The Candidate must be receipt-only. Replace only G0's terminal absolute-zero Python-cache predicate with the helper's exact pre/post cache census over the same command-center, test, and V1.1 package roots. The census binds relative path, entry kind, mode, byte length, and SHA-256 and rejects every new, removed, changed, retagged, relocated, symlinked, or differently typed cache entry while accepting an unchanged inherited baseline. Run exactly the unchanged 37-test publisher module plus the unchanged 10-test V1.1 source cohort: eight successor-binding tests, one reviewed-completion-route test, and one direct V1.1 publisher-adapter test, for 47 test executions total. Reauthenticate the exact postimages at HEAD, index, and worktree before and after tests, require clean Git state, and emit only the generation-1 and WorkSpec-bound focused operational receipt under command identity QUALIFY_ACTIVATE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_V1_G1. Preserve immutable G0 WorkSpec 24d5002d9c86d17ee40d93a6b8c6e64987de9806908510caef845327e11756d0, receipt-only Candidate b2c7aa740adba0ca0b9a75b02efa6ccb5954972a2cfc75653a3336f180032840, focused receipt 88ccece40333a3853658f1db18d2d36b9e20b3e74e05d18cf0c078ecce0bc923, FATAL SOFTWARE Review b881e85914093a22cd94efb7c7cd03b554a4aa1b8fba05bc11bf96acda76b3b2, and corrected Decision da487d0e33fe31789db286cbdf9f27ef3f39a57143e6a0e249c7ceed1f1ed61b as credit-false correction evidence. Bind as immutable correction evidence the prior Work lmw2-cb7eac5133e50807242103ad0d656df9 G0 FATAL Review 978611fc68816c794c07afd97ba5f2227d0298f26be1f9d5bbe1e4bbd5435a05 and corrected Decision 660d37c4606e12d4acc89cc0ab853634346ace4b061d4eeb128726d4fc2d84bc, plus candidate-less G1 WorkSpec de757cb454f95b12c48557fd3962334cb5c159cf44682fb77ab79ae81f3b73f6 and sole run 20260827T051233Z-0d656df9-qualify-activate-v1-1-pu-35057dae: operational record 437715d14fafa3131c723ebab8391ef03cc31ae5955ceb43b6b71f4fd49a248b, receipt file 97a02c0cd78ac40f468d1d88dba2554cd14f5396e7c5e3e30754f6306ce6196b, state 8e07e9f0cff027712b6b0376f7a5842481d989155503984aeaf82f5725487292, stderr afc112547ba272dc6e699b196babbaf3391d90ec9a825e021efde66fee6227ba, empty stdout e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, authority 0cf422caca032bd801448c3f7b8899b894d1fb20 / d7c7b4b50294aa950470c72c41e16d006e528445, and closed tip d0163d78dd989d183ce5c2d590cfbf95d9910845 / tree 01500f534bbe9b5289e3770a274706d5cc7a53dd. G1 minted no Candidate and changed no source, corpus, lease, publication journal, fence, incident, or recovery state. It is immutable read evidence, never a formal dependency and never retry authority. The same single independent SOFTWARE Review and one COMPLETE Decision for this new Work may both activate the already-present exact two source bytes and grant exactly one later recovery-process entry for preserved scientific Work lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d / WorkSpec f3d9c0f43bec62ddf83207656c680374e92b0a80cf3a8e31fb8062e0f82dea04 / Candidate 045e96410146831534fdb8b16b4bba72b5dc0660b82577525b2d7f4d6ab37e9d / PASS Reviews 70fdf476e7eb1eb91c3eb00d377a832136a442f30df2ed18c22856c3011a74a6, 8def1c89fc1f170a0cfe731b7fa364e9ec240e94168ea988b13cad19fa012925, a070b30eab6288a2c86edf535dd8f420f50601a9b92d87ac9b375af4ce9b4bcc, and run 20260827T042215Z-ca0e7c5d-run-nursery-cue-associat-4b75fad8. Freeze source HEAD/tree 607a8be21a2e7595bc7f3fd80ecbe920ad28e263 / bbc0f31d873cec683678727bef6288959175b0b7; runtime receipt file/record 60ba79ba96c27e5bf632494cfe43740b42af79a23090eccf478f0ff187410a24 / e4bb5fd4abe356916721b54ac37d3a076a64e3e8e91ef68f11b6df28397d46f3; fence file/record 85b0805933e07ec34cb42da78d121565ade48a8844c84bfcf2a7590df3c85357 / 735126f86fd00c17d4bc25601aae1b720847354663406d1456a0b82deab057f7; incident file/record 3689403e2760c9c0515e3f6f0c97949a8bcdbfc5d4177c38209c9167382f180c / 1be77b6b9095cba3888779dd15ca9436d5bf491b21f9f256f5e8d8aa06a36da9; COMPLETE/journal/manifest/result/lease/stdout/stderr d00d1032df0e106133305eb1dd58924d444f0d52f6182fe580c580b5dfe98da1, f887325dc700c00af6102b002064b0552e9c0a588b02a192fc157346aaf89674, 80a5c893dff1653bdd0b59a5b6d6dfec0767eff94e235e2e57386e74a2aa1b9c, 7b71a40e48d3cade0025823f812c36ebe9f73b20f2a8b218dd13d2bbaf53f13d, c402a7faaf2a17dd8395f5ad11026b24d2347abc1ba05ff40edc09bba7d1dfcc, 1388f3be00c488a26b008575700d7adecd9806dfb8134d36e2ed5e2661031c07, e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. At grant time exactly the fence exists and journals 00/10/15/20/30 are absent. Freeze recovery actor codex-nursery-v1-1-recovery-operator and the exact canonical-root authenticated-runtime argv embedded in the WorkSpec, timeout 900 seconds, one process entry consumed when started regardless of exit. No retry, override, publish-result, second recover-result, source-worktree rewrite, seed rerun, corpus replacement, evidence replacement, or claim escalation is authorized. Recovery may only end credit-false at receipt_submitted for independent result Review and terminal Decision. This producer must not read or mutate the preserved corpus, lease, fence, incident, journals, or scientific runtime receipt and must not invoke publication, recovery, or science. Grant no scientific reinterpretation, empirical finding, learned recall, capacity, generic NPD, biology, Nursery, Living Mind, architecture, safety, integration, or capability credit. For avoidance of ambiguity, the exact future recovery argv remains frozen as [\"/private/tmp/foundation-npd-main.Gq79sU/worktree/experiments/lm_core/run_exact_python.sh\",\"-c\",\"import pathlib,sys;root=pathlib.Path('/private/tmp/foundation-npd-main.Gq79sU/worktree').resolve(strict=True);sys.path.insert(0,str(root));from experiments.lm_core.command_center import research_runtime;raise SystemExit(research_runtime.main(['--repo-root',str(root),'recover-result','--work','lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d','--run','20260827T042215Z-ca0e7c5d-run-nursery-cue-associat-4b75fad8','--actor','codex-nursery-v1-1-recovery-operator','--timeout','900','--json']))\"]. "
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-cue-v1-1-publisher-recovery-reconciliation",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "82b24f1539d077d084488bb643ccef11afaa8582d549e9f5b93737866c020015",
+      "work_id": "lmw2-15ae6d674abc4ad4d8d447faeba5e5cb",
+      "work_spec_sha256": "457f57e74bc8ee98f00d8db0a1eec1e98175b5f6f33fd15bfb2e455b4c97323f"
+    }
+  ],
+  "display_id": "NURSERY_CUE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/command_center/qualification_transaction.py",
+        "--repo-root",
+        ".",
+        "--base",
+        "aeabca5201ee7d52045503e41354d5fc2939bb2e",
+        "--donor",
+        "5732282ffee0cb5791f0318bd08da9b3c8aa95e7",
+        "--path",
+        "experiments/lm_core/command_center/scientific_result_publisher.py",
+        "--path",
+        "experiments/lm_core/tests/test_scientific_result_publisher.py",
+        "--test",
+        "experiments.lm_core.tests.test_scientific_result_publisher",
+        "--test",
+        "experiments.lm_core.nursery_cue_association_frontier_v1_1.tests.test_successor_bindings",
+        "--test",
+        "experiments.lm_core.tests.test_research_runtime.ResearchRuntimeTests.test_nursery_cue_v1_1_protocol_has_reviewed_completion_route",
+        "--test",
+        "experiments.lm_core.tests.test_scientific_result_publisher.ScientificResultPublisherTests.test_nursery_cue_v1_1_adapter_is_registered_directly",
+        "--cache-root",
+        "experiments/lm_core/command_center",
+        "--cache-root",
+        "experiments/lm_core/tests",
+        "--cache-root",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_1"
+      ],
+      "command_id": "QUALIFY_ACTIVATE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_V1_G1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 1,
+  "object_sha256": "7dfa1d68c397d2c17ba1852af2ec89e8b6d0f2395eb647b7ea4cd708a2e70b5d",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "24d5002d9c86d17ee40d93a6b8c6e64987de9806908510caef845327e11756d0",
+  "prepublication_commit": "b30545d598ebb73e307a23c9c30592b453efd989",
+  "prepublication_tree": "15db3f3a316dba006b4af52bd76a49323db68aa3",
+  "question": {
+    "protocol_evidence_id": "NURSERY_CUE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_G1_2_POSTIMAGES_47_TESTS",
+    "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:V1_1:PUBLISHER_RECOVERY_RECONCILIATION",
+    "statement": "Can the reusable exact-byte qualification transaction replace G0's absolute-zero cache predicate with an immutable pre/post cache census, preserve the two already-activated publisher postimages and all 47 test executions, and leave the combined one-shot recovery authority otherwise byte-for-byte bounded?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/governed-v1-1.json",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+      "experiments/lm_core/research_manifests/lmw2-2a483b868060ec7a0efb74a64e6d41c4.json",
+      "experiments/lm_core/results/nursery_cue_association_frontier_v1_1/governed-v1-1",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py",
+      "program/living_mind/work_objects/lmw2-15ae6d674abc4ad4d8d447faeba5e5cb",
+      "program/living_mind/work_objects/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+      "program/living_mind/work_objects/lmw2-cb7eac5133e50807242103ad0d656df9"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py"
+    ]
+  },
+  "work_id": "lmw2-2a483b868060ec7a0efb74a64e6d41c4"
+}

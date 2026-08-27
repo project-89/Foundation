@@ -1,0 +1,103 @@
+{
+  "causal_inputs": [
+    "7dfa1d68c397d2c17ba1852af2ec89e8b6d0f2395eb647b7ea4cd708a2e70b5d",
+    "a7fcc651bbceda50e408d35c6778556f0ee57433ed81986b096d0c728c18215a",
+    "ea197c78402eb67396151865f43f6e44bd68b15995fecb1f31ed92746d5d02bb"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-v1-1-publisher-recovery-reconciliation-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/research_runtime.py",
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/governed-v1-1.json",
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+          "experiments/lm_core/research_manifests/lmw2-2a483b868060ec7a0efb74a64e6d41c4.json",
+          "experiments/lm_core/results/nursery_cue_association_frontier_v1_1/governed-v1-1",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/tests/test_scientific_result_publisher.py",
+          "program/living_mind/work_objects/lmw2-15ae6d674abc4ad4d8d447faeba5e5cb",
+          "program/living_mind/work_objects/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+          "program/living_mind/work_objects/lmw2-cb7eac5133e50807242103ad0d656df9"
+        ],
+        "write_paths": [
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+          "experiments/lm_core/tests/test_scientific_result_publisher.py"
+        ]
+      },
+      "statement": "Grant only credit-false P0 engineering exact-byte qualification and protected activation of scientific_result_publisher.py SHA-256 5c8a4411b7bb18572e38bac2bf0192a48a52b65a08b339dc4f46ca73fd3c116d / blob 1f28436290be404829f5860595fe0184307f7f9e / 222496 bytes / mode 100644 and test_scientific_result_publisher.py SHA-256 3f4dde3429c4e69d29b6eb004b2317cb7e2e13cc38414015843fe612b4c56e8a / blob 4466314e0d42d812985d71476165dae96737b117 / 91925 bytes / mode 100644 from donor 5732282ffee0cb5791f0318bd08da9b3c8aa95e7 / tree c83494a4a69860a28ace17d893bf47596f938ab7, plus exactly one later recover-result process entry for preserved scientific Work lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d / WorkSpec f3d9c0f43bec62ddf83207656c680374e92b0a80cf3a8e31fb8062e0f82dea04 / Candidate 045e96410146831534fdb8b16b4bba72b5dc0660b82577525b2d7f4d6ab37e9d / PASS Reviews 70fdf476e7eb1eb91c3eb00d377a832136a442f30df2ed18c22856c3011a74a6, 8def1c89fc1f170a0cfe731b7fa364e9ec240e94168ea988b13cad19fa012925, a070b30eab6288a2c86edf535dd8f420f50601a9b92d87ac9b375af4ce9b4bcc / run 20260827T042215Z-ca0e7c5d-run-nursery-cue-associat-4b75fad8. Freeze source commit/tree 607a8be21a2e7595bc7f3fd80ecbe920ad28e263 / bbc0f31d873cec683678727bef6288959175b0b7; runtime receipt file/record 60ba79ba96c27e5bf632494cfe43740b42af79a23090eccf478f0ff187410a24 / e4bb5fd4abe356916721b54ac37d3a076a64e3e8e91ef68f11b6df28397d46f3; fence file/record 85b0805933e07ec34cb42da78d121565ade48a8844c84bfcf2a7590df3c85357 / 735126f86fd00c17d4bc25601aae1b720847354663406d1456a0b82deab057f7; incident file/record 3689403e2760c9c0515e3f6f0c97949a8bcdbfc5d4177c38209c9167382f180c / 1be77b6b9095cba3888779dd15ca9436d5bf491b21f9f256f5e8d8aa06a36da9; COMPLETE/journal/manifest/result/lease/stdout/stderr d00d1032df0e106133305eb1dd58924d444f0d52f6182fe580c580b5dfe98da1, f887325dc700c00af6102b002064b0552e9c0a588b02a192fc157346aaf89674, 80a5c893dff1653bdd0b59a5b6d6dfec0767eff94e235e2e57386e74a2aa1b9c, 7b71a40e48d3cade0025823f812c36ebe9f73b20f2a8b218dd13d2bbaf53f13d, c402a7faaf2a17dd8395f5ad11026b24d2347abc1ba05ff40edc09bba7d1dfcc, 1388f3be00c488a26b008575700d7adecd9806dfb8134d36e2ed5e2661031c07, e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. The sole actor is codex-nursery-v1-1-recovery-operator. The sole argv is the WorkSpec-frozen canonical-root run_exact_python.sh wrapper at /private/tmp/foundation-npd-main.Gq79sU/worktree, importing that root's research_runtime and invoking recover-result once with the exact Work, run, actor, --timeout 900, and --json. One process entry is consumed when started regardless of exit, including failure before any journal boundary. Inside that sole entry only, the reviewed runtime may select recover_result once and call publish_result(..., recover=True) once; recovery may end only credit-false at receipt_submitted for independent result Review and terminal Decision. Grant no separately invoked publish-result command, recovery now, retry, override, second recovery or process entry, alternate root/actor/Work/run/timeout, activation sequel, source-worktree rewrite, seed or science rerun, corpus/evidence replacement, scientific reinterpretation, empirical finding, learned recall, capacity, generic NPD, biology, Nursery, Living Mind, architecture, safety, integration, promotion, capability, or new credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "publisher-recovery-reconciliation-g1-credit-false-decision-maker",
+    "context_sha256": "5c06cef593fec2ec569773725fc4603bf56454c24afc23009f355981a5179d09",
+    "role": "decision_maker",
+    "session_id": "20260827T083826Z-publisher-recovery-reconciliation-g1-credit-false-decision-maker-one-entry"
+  },
+  "display_id": "NURSERY_CUE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T082129Z-codex-retention-sensitivity-v12-author-f3ab9f22",
+      "20260827T082534Z-codex-retention-builder-v1-4-c5431852",
+      "20260827T083307Z-fresh-lm-core-software-referee-09cfb6b5"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "01df2f34506d56421d2230a219b87d5737200e04",
+  "integration_tree": "1f12a9cfc702e74e4cd0d87b44a79825f4a337a6",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/governed-v1-1.json",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+      "experiments/lm_core/research_manifests/lmw2-2a483b868060ec7a0efb74a64e6d41c4.json",
+      "experiments/lm_core/results/nursery_cue_association_frontier_v1_1/governed-v1-1",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py",
+      "program/living_mind/work_objects/lmw2-15ae6d674abc4ad4d8d447faeba5e5cb",
+      "program/living_mind/work_objects/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+      "program/living_mind/work_objects/lmw2-cb7eac5133e50807242103ad0d656df9"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py"
+    ]
+  },
+  "object_sha256": "515e74d091a1440d889033695772e31c376403630a822495b4535969ed3f6bb6",
+  "object_type": "decision",
+  "prepublication_commit": "03292a05837c723ca3f5150813f9335771ee7527",
+  "prepublication_tree": "8a2c168c11e5af236fd5e02c7f289c4557e6e121",
+  "report": {
+    "bytes": 11306,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4/NURSERY_CUE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_G1_COMPLETE_DECISION_2026-08-27.md",
+    "sha256": "5c06cef593fec2ec569773725fc4603bf56454c24afc23009f355981a5179d09"
+  },
+  "review_sha256s": [
+    "ea197c78402eb67396151865f43f6e44bd68b15995fecb1f31ed92746d5d02bb"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "7dfa1d68c397d2c17ba1852af2ec89e8b6d0f2395eb647b7ea4cd708a2e70b5d"
+}

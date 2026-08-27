@@ -1,0 +1,109 @@
+{
+  "causal_inputs": [
+    "24d5002d9c86d17ee40d93a6b8c6e64987de9806908510caef845327e11756d0",
+    "b2c7aa740adba0ca0b9a75b02efa6ccb5954972a2cfc75653a3336f180032840",
+    "b881e85914093a22cd94efb7c7cd03b554a4aa1b8fba05bc11bf96acda76b3b2"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "24d5002d9c86d17ee40d93a6b8c6e64987de9806908510caef845327e11756d0",
+      "reason": "replace only the terminal absolute cache-absence predicate with an exact pre/post cache census over the same command-center, test, and V1.1 package roots; identify every matching entry before tests by relative path, entry kind, byte length, and SHA-256; admit only inherited entries beneath experiments/lm_core/command_center/__pycache__ whose files are tagged cpython-314, while rejecting entries beneath the test or V1.1 roots, CPython 3.12 entries, other interpreter tags, symlinks, or other cache shapes; after the unchanged 37 publisher tests, 10-test source contract, and final source/Git checks, require the census to be byte-for-byte identical and reject every new, removed, changed, retagged, relocated, or differently typed entry; require a generation-1-suffixed command identity and a new generation-and-WorkSpec-bound focused receipt path while preserving the immutable G0 receipt; preserve unchanged both exact donor source postimages and inventory, all tests and static recovery-wrapper checks, prior G0/G1 repair scars, every preserved-run/source/runtime/fence/incident/corpus/lease/journal/stdout/stderr/Review seal, recovery actor codex-nursery-v1-1-recovery-operator, exact recovery argv, 900-second timeout, one-process-entry consumption regardless of exit, scope, scheduling, roles, separations, environment, wall and custody bounds, claim ceiling, and every denial of producer corpus access, science, seed access, publication, recovery, retry, rerun, override, source rewrite, evidence replacement, or claim escalation; generation 1 alone may repair this cache-provenance predicate and must produce its own WorkSpec, receipt-only Candidate, independent software Review, and terminal Decision"
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-v1-1-publisher-recovery-reconciliation-v1",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/research_runtime.py",
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/governed-v1-1.json",
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+          "experiments/lm_core/research_manifests/lmw2-2a483b868060ec7a0efb74a64e6d41c4.json",
+          "experiments/lm_core/results/nursery_cue_association_frontier_v1_1/governed-v1-1",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/tests/test_scientific_result_publisher.py",
+          "program/living_mind/work_objects/lmw2-15ae6d674abc4ad4d8d447faeba5e5cb",
+          "program/living_mind/work_objects/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+          "program/living_mind/work_objects/lmw2-cb7eac5133e50807242103ad0d656df9"
+        ],
+        "write_paths": [
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+          "experiments/lm_core/tests/test_scientific_result_publisher.py"
+        ]
+      },
+      "statement": "Deny the generation-0 credit-false P0 engineering reconciliation, source-qualification, protected-activation, activation, and exact future one-shot recovery-authority claim in full. The receipt-only Candidate preserves 37 publisher tests and the 10-test V1.1 source contract as passing subordinate evidence, but the registered command exits 1 because its terminal absolute-zero cache predicate rejects inherited CPython 3.14 command-center residue. Grant no source qualification, activation, recovery-process entry or authority, publication, recovery, retry, override, empirical or scientific finding, learned recall, capacity, generic NPD, biology, Nursery, Living Mind, architecture, safety, integration, promotion, or capability credit. Preserve the Candidate, focused receipt, runtime receipt, and FATAL Review only as immutable credit-false correction evidence."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "30a6df26b2e337674c6d878eaf9257815de307130d8b162c90481641f3b994d6",
+    "role": "decision_maker",
+    "session_id": "20260827T064114Z-fresh-lm-core-evidence-adjudicator-df56d7dd"
+  },
+  "display_id": "NURSERY_CUE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_001",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T052438Z-codex-retention-sensitivity-v12-author-3f1f98eb",
+      "20260827T052810Z-codex-retention-builder-v1-4-520abf50",
+      "20260827T053152Z-fresh-lm-core-software-referee-f4aa96a3"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/governed-v1-1.json",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+      "experiments/lm_core/research_manifests/lmw2-2a483b868060ec7a0efb74a64e6d41c4.json",
+      "experiments/lm_core/results/nursery_cue_association_frontier_v1_1/governed-v1-1",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py",
+      "program/living_mind/work_objects/lmw2-15ae6d674abc4ad4d8d447faeba5e5cb",
+      "program/living_mind/work_objects/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+      "program/living_mind/work_objects/lmw2-cb7eac5133e50807242103ad0d656df9"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py"
+    ]
+  },
+  "object_sha256": "da487d0e33fe31789db286cbdf9f27ef3f39a57143e6a0e249c7ceed1f1ed61b",
+  "object_type": "decision",
+  "prepublication_commit": "885787040485a0ba7d3687e3bb9089d01e8b70ee",
+  "prepublication_tree": "7e6b684ddef475a5bb7264111df1153aeef19bea",
+  "report": {
+    "bytes": 6272,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a483b868060ec7a0efb74a64e6d41c4/NURSERY_CUE_V1_1_PUBLISHER_RECOVERY_RECONCILIATION_G0_CORRECTED_DECISION_2026-08-27.md",
+    "sha256": "30a6df26b2e337674c6d878eaf9257815de307130d8b162c90481641f3b994d6"
+  },
+  "review_sha256s": [
+    "b881e85914093a22cd94efb7c7cd03b554a4aa1b8fba05bc11bf96acda76b3b2"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-2a483b868060ec7a0efb74a64e6d41c4",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "24d5002d9c86d17ee40d93a6b8c6e64987de9806908510caef845327e11756d0"
+}

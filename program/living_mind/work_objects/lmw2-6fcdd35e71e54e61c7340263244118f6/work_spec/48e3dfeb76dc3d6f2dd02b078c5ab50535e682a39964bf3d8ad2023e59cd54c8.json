@@ -1,0 +1,132 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "6fcdd35e71e54e61c7340263244118f6ce5c2a9461c3e069e33b91a595257cca",
+    "role": "author",
+    "session_id": "20260827T055231Z-codex-retention-sensitivity-v12-author-a25c1d74"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "governance-transaction-root-fix-v1-exact-source-and-protected-activation",
+      "max_rung": 0,
+      "statement": "Credit-false engineering source qualification plus protected activation only. Qualify exact four-path donor 09bce16912c92873de3a0d5e3aa9f4f08cdfe1f6 / tree 90e7988ce1e85b9dd50d3f13c0b059725234dd6e against base 580ab326dc95073edb3c84781d6f8edf33703a58. The donor fixes three recurring governance defects in common machinery: the executor forces no-bytecode/no-user-site settings at interpreter startup for its own foundationctl subprocesses; focused Candidate receipts are deterministically bound to WorkSpec generation and full digest while retaining O_EXCL no-replace behavior and historical receipt compatibility; and a reusable exact-byte qualification transaction replaces manifest-embedded staging, source-state, cache-census, and focused-test programs. The transaction accepts only a complete base preimage or complete already-activated postimage, rejects mixed state, stages the exact donor inventory when needed, runs named tests under the inherited isolated interpreter, requires exact pre/post Python-cache census equality, and verifies final index/worktree identities and Git scope. Run the three focused modules once for 53 tests. The Candidate may contain only the four donor postimages and its dedicated operational receipt. One COMPLETE Decision may jointly grant exact-byte qualification and protected activation of those four postimages; no later activation-only Work is required. This Work grants no scientific, empirical, theorem, Nursery, Living Mind, architectural, safety, or capability credit and no authority to run or retry science, access seeds or results, publish or recover a result, or touch a preserved run, lease, publication fence, incident, or journal."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "governance-transaction-root-fix-v1",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "306a635fce1447f96bdc1219f9e49baf7e87dcd85dc30740935e2541ab55e990",
+      "work_id": "lmw2-1310603ee078569fcb5d02d1f8f7c348",
+      "work_spec_sha256": "a15094ea11e9a15dd3b60639e163422fb00e8e2c34bdb4524b083f266aa26064"
+    }
+  ],
+  "display_id": "GOVERNANCE_TRANSACTION_ROOT_FIX_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import subprocess,sys;d='09bce16912c92873de3a0d5e3aa9f4f08cdfe1f6';p='experiments/lm_core/command_center/qualification_transaction.py';raw=subprocess.check_output(['git','show',d+':'+p]);ns={'__name__':'governance_qualification_transaction','__file__':p};exec(compile(raw,p,'exec'),ns);raise SystemExit(ns['main'](sys.argv[1:]))",
+        "--repo-root",
+        ".",
+        "--base",
+        "580ab326dc95073edb3c84781d6f8edf33703a58",
+        "--donor",
+        "09bce16912c92873de3a0d5e3aa9f4f08cdfe1f6",
+        "--path",
+        "experiments/lm_core/command_center/qualification_transaction.py",
+        "--path",
+        "experiments/lm_core/command_center/research_executor.py",
+        "--path",
+        "experiments/lm_core/tests/test_qualification_transaction.py",
+        "--path",
+        "experiments/lm_core/tests/test_research_executor.py",
+        "--test",
+        "experiments.lm_core.tests.test_qualification_transaction",
+        "--test",
+        "experiments.lm_core.tests.test_research_executor",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects",
+        "--cache-root",
+        "experiments/lm_core/command_center",
+        "--cache-root",
+        "experiments/lm_core/tests"
+      ],
+      "command_id": "QUALIFY_ACTIVATE_GOVERNANCE_TRANSACTION_ROOT_FIX_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "580ab326dc95073edb3c84781d6f8edf33703a58",
+  "prepublication_tree": "7eda3c5eb84e62145aa17e9da0c80cf22045aba0",
+  "question": {
+    "protocol_evidence_id": "GOVERNANCE_TRANSACTION_ROOT_FIX_V1_4_PATHS_53_TESTS",
+    "question_key": "CONTROL:GOVERNANCE:TRANSACTION_ROOT_FIX_V1",
+    "statement": "Can the common governance path eliminate control-plane bytecode residue, generation receipt collisions, and manifest-embedded qualification programs while preserving exact-byte, no-replace, cache, and Git-custody guarantees?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "experiments/lm_core/research_manifests/lmw2-6fcdd35e71e54e61c7340263244118f6.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-1310603ee078569fcb5d02d1f8f7c348"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "experiments/lm_core/tests/test_qualification_transaction.py",
+      "experiments/lm_core/tests/test_research_executor.py"
+    ]
+  },
+  "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6"
+}

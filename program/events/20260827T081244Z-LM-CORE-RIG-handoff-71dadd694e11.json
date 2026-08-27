@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T08:12:44.980956Z",
+  "branch": "codex/review-governance-append-latency-root-fix-v1-g3-pass-20260827",
+  "commit": "be6e79a06f963778f99cf289e38afac1b72e7fad",
+  "content_sha256": "71dadd694e1131ea5ac60d2280ae9c5a8828771814b2b5bfbfaf7a1932f22b78",
+  "id": "20260827T081244Z-LM-CORE-RIG-handoff-71dadd694e11",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Independent Decision maker may consume this PASS for the WorkSpec-limited rung-0 exact-byte qualification and protected activation only."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T081009Z-fresh-lm-core-software-referee-a9f61163",
+    "status": "complete",
+    "summary": "Published the sole generation-3 software Review eac9f8bf5ba25b9540a4eee4611bae295e440852ae573e1a25c17c6206f3af79 with PASS verdict and no punches. The Candidate is test-only, freezes work_objects.py and foundationctl, deterministically injects initial repository-layout bind failure, preserves prior hostile coverage, proves zero live subprocess fallback and complete sentinel cleanup, and has authenticated captured 16+37 test PASS evidence.",
+    "validation": [
+      "Static Git-object, source, immutable-receipt, and captured-output audit only; no rerun, checker, science, recovery, or main mutation."
+    ]
+  },
+  "schema_version": 1
+}

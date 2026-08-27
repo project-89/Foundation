@@ -1,0 +1,103 @@
+{
+  "causal_inputs": [
+    "8134414a0c669d6259fb363342c5281706c6e6f1a0752466a2f8d38902c97ef1",
+    "978611fc68816c794c07afd97ba5f2227d0298f26be1f9d5bbe1e4bbd5435a05",
+    "a5f20fcf329149d00f9e4dcc9953e10d79a10a3220cbfed1f648462d1ba9616c"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "8134414a0c669d6259fb363342c5281706c6e6f1a0752466a2f8d38902c97ef1",
+      "reason": "replace only the terminal committed-HEAD-versus-postimage assertion/authentication seam with a post-test comparison of the actual staged index and worktree postimages (mode, staged blob, bytes, and SHA-256) against the same donor rows/current exact donor bytes; preserve unchanged the exact two donor postimages and compact inventory, all 37 publisher tests and 10 V1.1 source-contract tests, every preserved-run/runtime/fence/incident/corpus/lease/stdout/stderr/source-HEAD/tree/Review seal, the combined credit-false source-qualification plus protected-activation plus one-shot recovery claim, recovery actor codex-nursery-v1-1-recovery-operator, exact recovery argv and 900-second timeout, exact scope and scheduling, roles and separations, authenticated runtime/environment and wall/custody bounds, and every prohibition on producer corpus access, scientific execution, seed access, publication, recovery, retry, override, evidence replacement, and claim escalation; generation 1 alone may repair this assertion and must produce its own WorkSpec, Candidate, receipt, independent software Review, and terminal Decision"
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-v1-1-publisher-numpy-retention-and-exact-recovery-authority-v1",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/research_runtime.py",
+          "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/governed-v1-1.json",
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-cb7eac5133e50807242103ad0d656df9",
+          "experiments/lm_core/research_manifests/lmw2-cb7eac5133e50807242103ad0d656df9.json",
+          "experiments/lm_core/results/nursery_cue_association_frontier_v1_1/governed-v1-1",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-15ae6d674abc4ad4d8d447faeba5e5cb",
+          "program/living_mind/work_objects/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d"
+        ],
+        "write_paths": [
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-cb7eac5133e50807242103ad0d656df9",
+          "experiments/lm_core/tests/test_scientific_result_publisher.py"
+        ]
+      },
+      "statement": "Deny the generation-0 credit-false P0 engineering source-qualification, protected-activation, activation, and exact future one-shot recovery-authority claim in full. Although the exact two donor postimages were staged and all 37 publisher tests plus the 10-test V1.1 source contract passed, the registered command exited 1 because its terminal assertion compared committed HEAD preimages with the staged donor postimages. Grant no source qualification, activation, recovery-process entry or authority, publication, recovery, retry, override, empirical or scientific finding, learned recall, capacity, generic NPD, biology, Nursery, Living Mind, architecture, safety, integration, promotion, or capability credit. Preserve the failed Candidate and receipt only as credit-false correction evidence."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "191980cd4d82e5594bac64dbc7f10318a23959d7280ef83add018a81d8357fdd",
+    "role": "decision_maker",
+    "session_id": "20260827T050232Z-fresh-lm-core-evidence-adjudicator-b5451a86"
+  },
+  "display_id": "NURSERY_CUE_V1_1_PUBLISHER_REPAIR_RECOVERY_AUTHORITY_001",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260827T044959Z-codex-retention-sensitivity-v12-author-c5a6d38c",
+      "20260827T045541Z-codex-retention-builder-v1-4-11751cb6",
+      "20260827T045901Z-fresh-lm-core-software-referee-60d7277b"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/governed-v1-1.json",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-cb7eac5133e50807242103ad0d656df9",
+      "experiments/lm_core/research_manifests/lmw2-cb7eac5133e50807242103ad0d656df9.json",
+      "experiments/lm_core/results/nursery_cue_association_frontier_v1_1/governed-v1-1",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-15ae6d674abc4ad4d8d447faeba5e5cb",
+      "program/living_mind/work_objects/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-cb7eac5133e50807242103ad0d656df9",
+      "experiments/lm_core/tests/test_scientific_result_publisher.py"
+    ]
+  },
+  "object_sha256": "660d37c4606e12d4acc89cc0ab853634346ace4b061d4eeb128726d4fc2d84bc",
+  "object_type": "decision",
+  "prepublication_commit": "88953454b4fdf10303a0ab6a75d3f7fd67309f37",
+  "prepublication_tree": "c321620ba60fe38ae51be46c9fddd286371cc011",
+  "report": {
+    "bytes": 3457,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-cb7eac5133e50807242103ad0d656df9/NURSERY_CUE_V1_1_PUBLISHER_REPAIR_RECOVERY_AUTHORITY_G0_CORRECTED_DECISION_2026-08-27.md",
+    "sha256": "191980cd4d82e5594bac64dbc7f10318a23959d7280ef83add018a81d8357fdd"
+  },
+  "review_sha256s": [
+    "978611fc68816c794c07afd97ba5f2227d0298f26be1f9d5bbe1e4bbd5435a05"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-cb7eac5133e50807242103ad0d656df9",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8134414a0c669d6259fb363342c5281706c6e6f1a0752466a2f8d38902c97ef1"
+}

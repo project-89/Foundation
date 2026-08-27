@@ -1,0 +1,73 @@
+{
+  "claim": {
+    "claim_id": "governance-append-latency-root-fix-v1-exact-source-and-protected-activation",
+    "max_rung": 0,
+    "statement": "Credit-false engineering source qualification plus protected activation only. Qualify exact three-path donor a4d7d82845d974328e6cb7f694e062edd5030169 / tree 72a676101cee86986e10652f6680e54d9cec8d3c against exact clean base 987350a8171b89664afabf7b3ad97a951230ac5c / tree f3a39bfb00bbb9cffa2aa319cc155b762ea0b58f. The donor preserves the exact stable patch of profiled donor 250ca6314a19449ef1ab07845005321b197e714e while composing it onto the activated governance-transaction root fix. It repairs the common governance validation path by sharing immutable Git-query and semantic-validation results within one complete-ref-stable operation, reading causal blobs through one operation-local git cat-file batch process, and answering repeated ancestry checks from one all-ref-plus-HEAD commit graph. Mutable filesystem reads are never cached; every operation discards its caches; nested callers share only the bounded operation snapshot; complete HEAD/ref drift fails closed; historical byte-exact validation, inactive/non-repository fallback behavior, command identity, object schemas, and no-replace publication semantics remain unchanged. Exact donor postimages are work_objects.py SHA-256 43fc4f2fb7466c9f793111bb36a2989ce16d71776d1a5cbb548e9985ef2b1b0e / blob cc88d1eed4c26011875da9cb3cfef9a403df62a1 / 166982 bytes / mode 100644; test_work_objects.py SHA-256 c34d62329ad3c6ccdf13f60635b80191dc4bd7affcb641f111e537cc6482284d / blob ad8395843ecbf524b6beb630376b5eb3d7fa850a / 73239 bytes / mode 100644; and foundationctl SHA-256 19854d5382b27a5a854c3c2d91e8927fc81e60d44a2c99b5b8c77677906760a5 / blob aef95e83423fc4f20c05b5f1d5338bff774ad5c6 / 844872 bytes / mode 100755. Run only the two focused unittest modules named by the exact command. The Candidate may contain only those three postimages and its generation-and-WorkSpec-bound focused operational receipt. One independent SOFTWARE Review and one COMPLETE Decision may jointly grant exact-byte qualification and protected activation of precisely those postimages; no activation sequel is authorized. This Work grants no scientific, empirical, theorem, Nursery, Living Mind, architectural, safety, promotion, or capability credit; no authority to run or retry science, access or reinterpret seeds, corpora, results, or preserved runs, publish or recover a result, or touch a lease, publication fence, incident, recovery artifact, or journal."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "--repo-root",
+      ".",
+      "--base",
+      "987350a8171b89664afabf7b3ad97a951230ac5c",
+      "--donor",
+      "a4d7d82845d974328e6cb7f694e062edd5030169",
+      "--path",
+      "experiments/lm_core/command_center/work_objects.py",
+      "--path",
+      "experiments/lm_core/tests/test_work_objects.py",
+      "--path",
+      "foundationctl",
+      "--test",
+      "experiments.lm_core.tests.test_research_executor",
+      "--test",
+      "experiments.lm_core.tests.test_work_objects",
+      "--cache-root",
+      "experiments/lm_core/command_center",
+      "--cache-root",
+      "experiments/lm_core/tests"
+    ],
+    "command_id": "QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "5a71003be695afba95346d9fc0dee5517fcbc706ead64692c39be3d7efa28787",
+      "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "work_spec_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8"
+    }
+  ],
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "hypothesis_id": "LMHYP-0035",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1_3_PATHS_2_MODULES",
+  "question": "Can common Work-object validation reuse immutable Git blobs, exact queries, and ancestry within one complete-ref-stable operation while preserving historical, byte-exact, no-replace, and ref-drift-fail-closed guarantees?",
+  "question_key": "CONTROL:GOVERNANCE:APPEND_LATENCY_ROOT_FIX_V1",
+  "read_paths": [
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/hypotheses/LMHYP-0035.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+  ],
+  "scheduling": {
+    "concurrency_group": "governance-append-latency-root-fix-v1",
+    "conflicts_with": [],
+    "priority": "P0",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/command_center/work_objects.py",
+    "experiments/lm_core/tests/test_work_objects.py",
+    "foundationctl"
+  ]
+}
