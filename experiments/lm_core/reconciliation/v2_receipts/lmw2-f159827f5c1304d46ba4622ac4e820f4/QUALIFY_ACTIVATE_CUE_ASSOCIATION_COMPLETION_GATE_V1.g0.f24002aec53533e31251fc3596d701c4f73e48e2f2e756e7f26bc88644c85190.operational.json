@@ -1,0 +1,75 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "--repo-root",
+    ".",
+    "--base",
+    "03073c4c6892cecb90ad721773b7d6b35c4db06d",
+    "--donor",
+    "3b271027b2f246ad7c2dc56a065e4b470687ca3b",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_completion_gate_v1/README.md",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_completion_gate_v1/__init__.py",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_completion_gate_v1/diagnostic_summary.json",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_completion_gate_v1/model.py",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_completion_gate_v1/runner.py",
+    "--path",
+    "experiments/lm_core/nursery_cue_association_completion_gate_v1/source_contract_check.py",
+    "--path",
+    "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_COMPLETION_GATE_V1_DESIGN_2026-08-27.md",
+    "--path",
+    "experiments/lm_core/tests/test_cue_association_completion_gate.py",
+    "--test",
+    "experiments.lm_core.tests.test_cue_association_completion_gate",
+    "--cache-root",
+    "experiments/lm_core/nursery_cue_association_completion_gate_v1",
+    "--cache-root",
+    "experiments/lm_core/tests"
+  ],
+  "authority_commit": "91550137a3183458ed582f8d158a27ed6c541021",
+  "authority_tree": "87f3722ade6deec2dd63e51f4d06e4f65f3f0075",
+  "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_COMPLETION_GATE_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "d455877898219e94377581b86d7d6475e2e4925b2488bb62347462df56e6b64b",
+    "role": "producer",
+    "session_id": "20260827T100140Z-codex-retention-builder-v1-4-fc0e564f"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 105,
+    "sha256": "9a711de0c0ca34728856fcbf974e22f88f9e8d1cc32eef51dee1c66fab3c9d35"
+  },
+  "stdout": {
+    "bytes": 1042,
+    "sha256": "154dcee8db84c3c8bf6df107f34936391b245e5273d596e38678c01fa3b678bc"
+  },
+  "work_id": "lmw2-f159827f5c1304d46ba4622ac4e820f4",
+  "work_spec_sha256": "f24002aec53533e31251fc3596d701c4f73e48e2f2e756e7f26bc88644c85190"
+}
