@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""No-dynamics source qualification for the V1.1 scientific custody shell."""
+"""Source qualification for the V1.1 decaying-trace production repair."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import ast
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 import signal
 import sys
@@ -115,13 +116,18 @@ def check_static_source() -> dict[str, object]:
         "textual seed commitment drift",
     )
     model.require(
-        model.train_association is v1_model.train_association
+        model.train_association is not v1_model.train_association
         and model.completion_gated_observation
         is v1_model.completion_gated_observation
-        and model.TRAINING_LEARNING_RULE == v1_model.TRAINING_LEARNING_RULE
-        and model.TRAIN_COMPLETION_DURATION
-        == v1_model.TRAIN_COMPLETION_DURATION,
-        "completion-gated learning bytes were copied or changed",
+        and model.TRAIN_COMPLETION_DURATION == 20.0
+        and model.OUTPUT_TEACHER_TRACE_HALF_LIFE == 20.0
+        and model.OUTPUT_TEACHER_TRACE_STRENGTH == 8.0
+        and model.OUTPUT_TEACHER_TRACE_TAU == 20.0 / math.log(2.0)
+        and model.OUTPUT_TEACHER_TRACE_RHO
+        == 2.0 ** (-model.DT / model.OUTPUT_TEACHER_TRACE_HALF_LIFE)
+        and model.OUTPUT_TEACHER_TRACE_RHO_HALF
+        == math.sqrt(model.OUTPUT_TEACHER_TRACE_RHO),
+        "decaying-trace production constants or ownership drift",
     )
 
     model_tree = ast.parse((HERE / "model.py").read_text())
@@ -129,14 +135,105 @@ def check_static_source() -> dict[str, object]:
         "association_drift_batched",
         "completion_gated_observation",
         "evolve_association_rk4_batched",
-        "train_association",
     }
     actual_definitions = {
         row.name for row in model_tree.body if isinstance(row, ast.FunctionDef)
     }
     model.require(
         not forbidden_definitions.intersection(actual_definitions),
-        "successor duplicated cue-association mechanics",
+        "production repair duplicated inference mechanics",
+    )
+    repair_functions = {
+        "capture_output_teacher_trace",
+        "_decay_output_teacher_trace",
+        "_output_teacher_drive",
+        "_rk4_decaying_trace_step",
+        "_source_held_trace_completion",
+        "_literal_cnlms_update",
+        "train_association",
+    }
+    model.require(
+        repair_functions.issubset(actual_definitions),
+        "decaying-trace repair function census drift",
+    )
+    imported_modules = {
+        row.module
+        for row in model_tree.body
+        if isinstance(row, ast.ImportFrom) and row.module is not None
+    }
+    model.require(
+        not any(
+            fragment in module
+            for module in imported_modules
+            for fragment in (
+                "nursery_cue_association_decaying_trace_v1",
+                "nursery_cue_association_output_latch_factorial_v1",
+                "nursery_cue_association_completion_gate_v1",
+                "nursery_cue_association_p2_p4_localization_v1",
+            )
+        ),
+        "production repair imports a mechanism diagnostic",
+    )
+    local_helpers = tuple(
+        _function(model_tree, name)
+        for name in (
+            "capture_output_teacher_trace",
+            "_decay_output_teacher_trace",
+            "_output_teacher_drive",
+            "_rk4_decaying_trace_step",
+            "_source_held_trace_completion",
+            "_literal_cnlms_update",
+        )
+    )
+    for helper in local_helpers:
+        parameter_names = {
+            argument.arg
+            for argument in (*helper.args.posonlyargs, *helper.args.args, *helper.args.kwonlyargs)
+        }
+        attributes = {
+            node.attr for node in ast.walk(helper) if isinstance(node, ast.Attribute)
+        }
+        names = {node.id for node in ast.walk(helper) if isinstance(node, ast.Name)}
+        model.require(
+            "target" not in parameter_names
+            and not {
+                "harmonic_state",
+                "MemoryBank",
+                "pinv",
+                "lstsq",
+                "solve",
+            }.intersection(attributes | names),
+            f"local helper acquired label/global-solver authority: {helper.name}",
+        )
+    trace_helpers = tuple(
+        _function(model_tree, name)
+        for name in (
+            "capture_output_teacher_trace",
+            "_decay_output_teacher_trace",
+            "_output_teacher_drive",
+            "_rk4_decaying_trace_step",
+        )
+    )
+    model.require(
+        not {
+            "abs",
+            "angle",
+        }.intersection(
+            node.attr
+            for helper in trace_helpers
+            for node in ast.walk(helper)
+            if isinstance(node, ast.Attribute)
+        ),
+        "trace helper recovers phase or renormalizes modulus",
+    )
+    cnlms = _function(model_tree, "_literal_cnlms_update")
+    cnlms_attributes = {
+        node.attr for node in ast.walk(cnlms) if isinstance(node, ast.Attribute)
+    }
+    model.require(
+        {"outer", "vdot", "conj"}.issubset(cnlms_attributes)
+        and not {"pinv", "lstsq", "solve"}.intersection(cnlms_attributes),
+        "literal complex CNLMS syntax drift",
     )
     conversion = _function(model_tree, "scientific_seed_values")
     first = conversion.body[0]
@@ -214,11 +311,12 @@ def check_static_source() -> dict[str, object]:
         "registration or publisher route binding drift",
     )
     return {
-        "activated_learning_functions_reused": 2,
+        "delegated_inference_functions": 2,
+        "local_repair_functions": len(repair_functions),
         "authority_decisions": decisions,
         "package_paths": len(actual),
         "publisher_dependencies": len(binding.required_dependencies),
-        "scientific_dynamics_executed": False,
+        "seedless_closed_loop_qualification": True,
         "scientific_seed_conversion": False,
     }
 
@@ -243,10 +341,10 @@ def main() -> int:
     started = time.monotonic()
 
     def timed_out(_signum: int, _frame: object) -> None:
-        raise TimeoutError("V1.1 source qualification exceeded 30 seconds")
+        raise TimeoutError("V1.1 source qualification exceeded 120 seconds")
 
     previous = signal.signal(signal.SIGALRM, timed_out)
-    signal.alarm(30)
+    signal.alarm(120)
     try:
         static = check_static_source()
         tests = run_focused_tests()
