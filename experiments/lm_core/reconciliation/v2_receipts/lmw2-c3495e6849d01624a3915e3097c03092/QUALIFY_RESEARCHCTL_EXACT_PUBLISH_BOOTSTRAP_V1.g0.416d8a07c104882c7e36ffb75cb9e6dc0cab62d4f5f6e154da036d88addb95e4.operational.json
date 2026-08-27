@@ -1,0 +1,63 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "--repo-root",
+    ".",
+    "--base",
+    "25e22efb5bbb3eafd9329afef0e1c3d577ef6db6",
+    "--donor",
+    "ffa1077e8c7819dfe5fc89bf2d6c97c9d5d1f2a0",
+    "--path",
+    "experiments/lm_core/tests/test_research_runtime.py",
+    "--path",
+    "researchctl",
+    "--test",
+    "experiments.lm_core.tests.test_research_runtime.ResearchCtlEntrypointTests",
+    "--cache-root",
+    "experiments/lm_core/command_center",
+    "--cache-root",
+    "experiments/lm_core/tests"
+  ],
+  "authority_commit": "b8d46108006f510615c8ccbb414282f9cecea563",
+  "authority_tree": "306f41ded9f99c16e5c9225303848e561410297b",
+  "command_id": "QUALIFY_RESEARCHCTL_EXACT_PUBLISH_BOOTSTRAP_V1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "855696c627553fd67dff40b2cfb38e9c81783a2d49cf709af6f79389bcb5e1af",
+    "role": "producer",
+    "session_id": "20260827T160814Z-codex-retention-builder-v1-4-675a3678"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 1052,
+    "sha256": "0a921e54e196fa6901d143d57b352a8fae167f780c59275035ab6ac369f831c7"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-c3495e6849d01624a3915e3097c03092",
+  "work_spec_sha256": "416d8a07c104882c7e36ffb75cb9e6dc0cab62d4f5f6e154da036d88addb95e4"
+}
