@@ -1,0 +1,140 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "5c60bc398454c1ac2232f33cf57fdb309c99c6ebd3aad9cfe91ccc95e179d93f",
+    "role": "author",
+    "session_id": "20260827T130057Z-codex-retention-sensitivity-v12-author-bbec5037"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-cue-association-decaying-trace-v1-source-qualification-and-protected-activation",
+      "max_rung": 0,
+      "statement": "Credit-false deterministic P2/P4 decaying-output eligibility-trace localization, exact-byte engineering source qualification, and protected activation only. Depend directly on COMPLETE Decision 70d2045c8c71a8cce7ff50f83ec9a558dfc560a77bd5571606b8c75873b67c9b for Work lmw2-aa852af5a2d61f01c431b5c1001d3a4b / WorkSpec b54ba70b0253f542b0e27f34d58faf1e16090835ba1a5f78fb2bcedf9ade435a. From exact clean base 689c45bc76c464301e3f0b3cf6455a20fc24bf1c / tree e0acec4d9a70e650a7ed7d504c6647cdb6942236, transplant exactly eight added postimages from composed donor 519559ab6bc9fc30bb0195df91ca2697949ab6a5 / tree a7a21a6b89b85332acf47d28b1c03f5e2dd46577. Seven postimages are bounded source, design, and focused test: README.md SHA-256 ea81e8c78518c30110bbc7afb4dbfd93b1ac67b967cd9eb5d40d40802e9f075c; __init__.py 1d095fbee9105221053a34305b9a8e96cf41dc3a2239b6abca02abbd26007574; model.py 73dba20efd5c94d5093b36f35d03d4cd842bc81a03ce5e8576de8be3e97e3b0c; runner.py c461ef8d77b957dac50da55424a98884cfbd4bba1693cf9189eb9ff136819b28; source_contract_check.py 5d83d4dce44a47f71c49b99423cbe892976003933f1e8692e2580e76156ff5ff; design 3f3f60d4db38fe7d0b49cec80c585509bd71b66203c761fe3eab1c91ab28c996; focused test 047d0e1688c5479da3ed87ff1a09bbfa71ed969990c46c2514711b2d2f960422. The eighth postimage is immutable evidence-only diagnostic_summary.json SHA-256 7258a1b8acf91b2822bb659783064d2dc68d7329299fcf8b88367bf32fccca63 with first-true terminal DECAYING_OUTPUT_ELIGIBILITY_TRACE_REPAIR_SUPPORTED, status diagnostic_complete, scientific_credit false, 24 frozen teacher endpoints, 72 completion endpoint receipts, 80 carrier-compatible dynamic cells, 160 pulse/release endpoint receipts, 256 compact endpoint receipts total, zero RNG calls, and no scientific seed instantiation. Recognize only this finite deterministic localization: one event-written seven-complex-state output trace has half-life exactly 20 seconds, tau=20/ln(2)=28.85390081777927 seconds, per-step rho=2^(-0.005/20)=0.9998267282181494, normalized integrated exposure 10/ln(2)=14.426950408889635 seconds, no modulus renormalization, and no teacher or trace at recall. Exact frozen teacher, S20 source-held no-trace, and L20 ideal-latch fixtures replay; inherited carrier-compatible h_d and BLS controls pass. At P4, S20 fails while E20 repairs with fidelity lift 1.0 and paired error advantage 0.9999999999999911; E20 passes its own monotone passage-to-command-map-to-dynamic-transport chain and complete P2 nonregression. This nominates only the exact bounded engineered trace mechanism for source integration and later separately governed investigation; it is not evidence of a biological trace. Run only experiments.lm_core.tests.test_cue_association_decaying_trace through the common qualification_transaction. The Candidate may contain only the eight exact postimages and its generated WorkSpec-bound operational receipt. One independent SOFTWARE Review and one COMPLETE Decision may jointly recognize only this deterministic P2/P4 mechanism nomination and grant exact-byte qualification plus protected activation of the seven source/design/test postimages; diagnostic_summary.json and the operational receipt remain evidence-only and carry no source or execution authority. Grant no scientific result or execution, RNG or seed authority, fresh or spent scientific-seed access, P3/P5 or frontier claim, generalized-learning or learned-recall credit, capacity, growth, Nursery, Living Mind or LM, biology, biological memory or plausibility, architecture, safety, recovery, promotion, capability, preregistration, rerun, retry, result or RunReceipt publication, lease, journal, incident, publication-fence mutation, preserved-run or corpus access, reinterpretation, or successor-experiment authority."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-cue-association-decaying-trace-v1",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "70d2045c8c71a8cce7ff50f83ec9a558dfc560a77bd5571606b8c75873b67c9b",
+      "work_id": "lmw2-aa852af5a2d61f01c431b5c1001d3a4b",
+      "work_spec_sha256": "b54ba70b0253f542b0e27f34d58faf1e16090835ba1a5f78fb2bcedf9ade435a"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_DECAYING_TRACE_V1_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/command_center/qualification_transaction.py",
+        "--repo-root",
+        ".",
+        "--base",
+        "689c45bc76c464301e3f0b3cf6455a20fc24bf1c",
+        "--donor",
+        "519559ab6bc9fc30bb0195df91ca2697949ab6a5",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_decaying_trace_v1/README.md",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_decaying_trace_v1/__init__.py",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_decaying_trace_v1/diagnostic_summary.json",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_decaying_trace_v1/model.py",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_decaying_trace_v1/runner.py",
+        "--path",
+        "experiments/lm_core/nursery_cue_association_decaying_trace_v1/source_contract_check.py",
+        "--path",
+        "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_DECAYING_TRACE_V1_DESIGN_2026-08-27.md",
+        "--path",
+        "experiments/lm_core/tests/test_cue_association_decaying_trace.py",
+        "--test",
+        "experiments.lm_core.tests.test_cue_association_decaying_trace",
+        "--cache-root",
+        "experiments/lm_core/nursery_cue_association_decaying_trace_v1",
+        "--cache-root",
+        "experiments/lm_core/tests"
+      ],
+      "command_id": "QUALIFY_ACTIVATE_CUE_ASSOCIATION_DECAYING_TRACE_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "201648f3d3f63fb8ff1155b8310e003f1e454ff8d4bb806756d129cead541c6f",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "689c45bc76c464301e3f0b3cf6455a20fc24bf1c",
+  "prepublication_tree": "e0acec4d9a70e650a7ed7d504c6647cdb6942236",
+  "question": {
+    "protocol_evidence_id": "NURSERY_CUE_ASSOCIATION_DECAYING_TRACE_V1_BOUNDED_DIAGNOSTIC",
+    "question_key": "CONTROL:NURSERY:CUE_ASSOCIATION:DECAYING_OUTPUT_TRACE:V1",
+    "statement": "On the exact frozen P2/P4 teacher endpoints and predecessor controls, can the ideal 20-second seven-cell local output-teacher latch be replaced by one event-written exponential trace with half-life exactly 20 seconds while preserving the candidate's own passage-to-CNLMS-map-to-dynamic-transport chain and leaving no teacher or trace at recall?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5c60bc398454c1ac2232f33cf57fdb30",
+      "experiments/lm_core/research_manifests/lmw2-5c60bc398454c1ac2232f33cf57fdb30.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-aa852af5a2d61f01c431b5c1001d3a4b"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_cue_association_decaying_trace_v1/README.md",
+      "experiments/lm_core/nursery_cue_association_decaying_trace_v1/__init__.py",
+      "experiments/lm_core/nursery_cue_association_decaying_trace_v1/diagnostic_summary.json",
+      "experiments/lm_core/nursery_cue_association_decaying_trace_v1/model.py",
+      "experiments/lm_core/nursery_cue_association_decaying_trace_v1/runner.py",
+      "experiments/lm_core/nursery_cue_association_decaying_trace_v1/source_contract_check.py",
+      "experiments/lm_core/protocols/NURSERY_CUE_ASSOCIATION_DECAYING_TRACE_V1_DESIGN_2026-08-27.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5c60bc398454c1ac2232f33cf57fdb30",
+      "experiments/lm_core/tests/test_cue_association_decaying_trace.py"
+    ]
+  },
+  "work_id": "lmw2-5c60bc398454c1ac2232f33cf57fdb30"
+}
