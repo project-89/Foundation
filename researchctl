@@ -1,9 +1,30 @@
 #!/usr/bin/env python3
 """Thin entry point for the bounded research coordinator and inert intake."""
 
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import subprocess
 import sys
 
+
+REPO_ROOT = Path(__file__).resolve().parent
+if sys.flags.isolated and str(REPO_ROOT) not in sys.path:
+    # ``python -I script`` intentionally omits the script directory.  The exact
+    # research wrapper uses that mode, so bind imports to this checkout before
+    # loading any Foundation package.
+    sys.path.insert(0, str(REPO_ROOT))
+
 from experiments.lm_core.command_center import research_intake, research_runtime
+
+
+EXACT_RUNTIME_COMMANDS = frozenset({"publish-result", "recover-result"})
+EXACT_RUNTIME_WRAPPER = REPO_ROOT / "experiments/lm_core/run_exact_python.sh"
+EXACT_RUNTIME_RELATIVE_PYTHON = Path(
+    "foundation-coordination-v1/research-runtime-v1/toolchains/"
+    "cpython-3.12.11/bin/python3.12"
+)
 
 
 def _primary_command(argv: list[str]) -> tuple[str | None, int | None]:
@@ -22,9 +43,46 @@ def _primary_command(argv: list[str]) -> tuple[str | None, int | None]:
     return None, None
 
 
-def main() -> int:
-    argv = sys.argv[1:]
+def _git_common_dir() -> Path | None:
+    completed = subprocess.run(
+        ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+        cwd=REPO_ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    if completed.returncode != 0 or not completed.stdout.strip():
+        return None
+    common_dir = Path(completed.stdout.strip())
+    if not common_dir.is_absolute():
+        common_dir = REPO_ROOT / common_dir
+    return common_dir.resolve()
+
+
+def _running_under_exact_research_python() -> bool:
+    common_dir = _git_common_dir()
+    if common_dir is None:
+        return False
+    expected = common_dir / EXACT_RUNTIME_RELATIVE_PYTHON
+    try:
+        return Path(sys.executable).resolve(strict=True) == expected.resolve(strict=True)
+    except OSError:
+        return False
+
+
+def _reexec_under_exact_research_python(argv: list[str]) -> None:
+    wrapper = str(EXACT_RUNTIME_WRAPPER)
+    entrypoint = str(REPO_ROOT / "researchctl")
+    os.execv(wrapper, [wrapper, entrypoint, *argv])
+    raise RuntimeError("os.execv unexpectedly returned")
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
     command, index = _primary_command(argv)
+    if command in EXACT_RUNTIME_COMMANDS and not _running_under_exact_research_python():
+        _reexec_under_exact_research_python(argv)
     if command == "intake" and index is not None:
         return research_intake.main([*argv[:index], *argv[index + 1:]])
     return research_runtime.main(argv)

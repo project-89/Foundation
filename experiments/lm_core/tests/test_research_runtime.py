@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.machinery
+import importlib.util
 import json
 import datetime as dt
 from pathlib import Path
 import tempfile
 import subprocess
+import sys
 import unittest
 from unittest import mock
 
@@ -17,6 +20,120 @@ from experiments.lm_core.command_center import research_runtime as runtime
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+def load_researchctl_entrypoint():
+    path = PROJECT_ROOT / "researchctl"
+    loader = importlib.machinery.SourceFileLoader(
+        "foundation_researchctl_entrypoint_test", str(path)
+    )
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    if spec is None:
+        raise AssertionError("could not load researchctl entrypoint")
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+class ResearchCtlEntrypointTests(unittest.TestCase):
+    def test_isolated_python_imports_researchctl_from_its_checkout(self) -> None:
+        completed = subprocess.run(
+            [sys.executable, "-I", "-B", str(PROJECT_ROOT / "researchctl"), "--help"],
+            cwd=PROJECT_ROOT,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("publish-result", completed.stdout)
+
+    def test_publication_commands_reexec_once_with_argv_unchanged(self) -> None:
+        entrypoint = load_researchctl_entrypoint()
+        work_id = "lmw2-" + "9" * 32
+        for command in ("publish-result", "recover-result"):
+            with self.subTest(command=command):
+                argv = [
+                    "--repo-root",
+                    str(PROJECT_ROOT),
+                    command,
+                    "--work",
+                    work_id,
+                    "--run",
+                    "sealed-run-001",
+                    "--actor",
+                    "publisher",
+                    "--timeout",
+                    "73.25",
+                    "--json",
+                ]
+                with (
+                    mock.patch.object(
+                        entrypoint,
+                        "_running_under_exact_research_python",
+                        return_value=False,
+                    ),
+                    mock.patch.object(
+                        entrypoint.os,
+                        "execv",
+                        side_effect=RuntimeError("exec boundary reached"),
+                    ) as execute,
+                    mock.patch.object(entrypoint.research_runtime, "main") as dispatch,
+                    self.assertRaisesRegex(RuntimeError, "exec boundary reached"),
+                ):
+                    entrypoint.main(argv)
+                wrapper = str(entrypoint.EXACT_RUNTIME_WRAPPER)
+                execute.assert_called_once_with(
+                    wrapper,
+                    [wrapper, str(PROJECT_ROOT / "researchctl"), *argv],
+                )
+                dispatch.assert_not_called()
+
+    def test_exact_publication_runtime_does_not_reexec(self) -> None:
+        entrypoint = load_researchctl_entrypoint()
+        argv = [
+            "recover-result",
+            "--work",
+            "lmw2-" + "8" * 32,
+            "--run",
+            "sealed-run-002",
+            "--actor",
+            "publisher",
+            "--timeout",
+            "41",
+        ]
+        with (
+            mock.patch.object(
+                entrypoint,
+                "_running_under_exact_research_python",
+                return_value=True,
+            ),
+            mock.patch.object(entrypoint.os, "execv") as execute,
+            mock.patch.object(
+                entrypoint.research_runtime, "main", return_value=37
+            ) as dispatch,
+        ):
+            self.assertEqual(entrypoint.main(argv), 37)
+        execute.assert_not_called()
+        dispatch.assert_called_once_with(argv)
+
+    def test_ordinary_command_dispatch_is_unchanged(self) -> None:
+        entrypoint = load_researchctl_entrypoint()
+        argv = ["--repo-root", str(PROJECT_ROOT), "status", "--json"]
+        with (
+            mock.patch.object(
+                entrypoint,
+                "_running_under_exact_research_python",
+            ) as exact_runtime,
+            mock.patch.object(entrypoint.os, "execv") as execute,
+            mock.patch.object(
+                entrypoint.research_runtime, "main", return_value=23
+            ) as dispatch,
+        ):
+            self.assertEqual(entrypoint.main(argv), 23)
+        exact_runtime.assert_not_called()
+        execute.assert_not_called()
+        dispatch.assert_called_once_with(argv)
 
 
 class ResearchRuntimeTests(unittest.TestCase):
