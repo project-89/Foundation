@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CORRECTION_EDGE_OR_GENERATION_SUBSTITUTION",
+      "description": "Bind generation-1 predecessor and authorizing corrected Decision, the exact Candidate, clean-main ancestry, publication, two allowed postimages, unchanged foundationctl, and generation-bound receipt.",
+      "evidence_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_OR_51_TEST_OUTPUT_FABRICATION",
+      "description": "Recompute the outer receipt digest and authenticate the focused receipt, stdout/stderr, exact command/environment, and captured 16+35=51 top-level PASS summaries without rerun.",
+      "evidence_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BOUND_VIEW_REF_ABA_MIXING",
+      "description": "Audit two equal complete ref captures, private direct/symbolic ref materialization, frozen query and cat-file environments, and distinct first-seen reads across live S-to-T-to-S ABA under a successfully bound view.",
+      "evidence_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SYMBOLIC_HEAD_OR_ATTACHED_DETACHED_ALIASING",
+      "description": "Audit raw no-follow HEAD capture and terminal comparison against same-OID symbolic retarget and attached-to-detached identity changes.",
+      "evidence_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BOUND_VIEW_WORKER_OR_NAMESPACE_CLEANUP",
+      "description": "Audit worker closure, private-view removal, ContextVar reset, nested-view reuse, terminal persistent-ref rejection, and cleanup on bound-view success and failure.",
+      "evidence_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PERFORMANCE_OR_MUTABLE_FILESYSTEM_SEMANTIC_REGRESSION",
+      "description": "Verify operation-local query, blob, semantic, and ancestry reuse remains; mutable filesystem inventory remains uncached; mutation-census HEAD uses the frozen view; schemas and no-replace publication remain unchanged.",
+      "evidence_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INITIAL_BIND_ABSENT_THEN_RESTORED_GIT_MARKER",
+      "description": "Temporally attack initial view binding by observing .git absent in the non-repository fallback and restoring it during the yielded body; the unset ContextVar then permits live uncached Git with no terminal marker/layout check.",
+      "evidence_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "DEPENDENCY_OR_CREDIT_CEILING_WIDENING",
+      "description": "Bind the exact complete dependency and corrected predecessor chain and exclude activation, science, theorem, Nursery, Living Mind, capability, integration, recovery, and publication-fence authority.",
+      "evidence_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T071704Z-codex-retention-builder-v1-4-6a9ccb92"
+  },
+  "object_sha256": "3c46cbf2adcf3f456d3d7f6f48a6fd0bf2deeada0f430c2235b1b820784bddb3",
+  "object_type": "review",
+  "prepublication_commit": "b6e3c4ec96ca03ad033d75fc2fa8f1c4e9e6eced",
+  "prepublication_tree": "ce50753bfea9b22430fc5e8054b5b6919718cd24",
+  "punches": [
+    {
+      "description": "If .git is absent when initial view binding fails, git_validation_snapshot yields with no active sentinel or terminal absence check. Restoring .git during the body makes all subsequent authority queries live and reopens ABA/mixed-view admission, contradicting the generation-1 fail-closed and no-live-fallback claim.",
+      "evidence_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+      "punch_id": "INITIAL_BIND_FALLBACK_REOPENS_LIVE_GIT",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 9177,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8b3a95b4356658febac8cf336876f494/GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1_G1_SOFTWARE_REVIEW_FATAL_2026-08-27.md",
+    "sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6fad17ed3f0a338ce2115b5b4eeabb1bf9c8ba5671a7973b90b06105a993fdcb",
+    "role": "software_reviewer",
+    "session_id": "20260827T072651Z-fresh-lm-core-software-referee-90ebee8b"
+  },
+  "schema_version": 2,
+  "target_sha256": "a6c0329cbe534e714c0ade7fd25f444ed1ea0b503e319ee77f925abf81885049",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-8b3a95b4356658febac8cf336876f494",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "5babf1ca868099d9283bd417ddd6770c2fa3b7b2ea9d7f422415dd8f7feec617"
+}
