@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_LINEAGE_OR_POSTIMAGE_SUBSTITUTION",
+      "description": "Authenticate WorkSpec and Candidate object digests, sole-parent registration-to-closure topology, exact three-path Candidate inventory, and byte-identical two-path donor postimages.",
+      "evidence_sha256": "0476c78ff00f931b3a808cf977903c05f6e9d4cfb245ebfc8a2e6ac7e845dd49",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_RECEIPT_OR_STREAM_ERASURE",
+      "description": "Authenticate the sole 2,159-byte focused receipt, exit 1, passed=false, empty stdout, exact 1,052-byte stderr, F..... outcome, six-test count, and single named failure.",
+      "evidence_sha256": "0476c78ff00f931b3a808cf977903c05f6e9d4cfb245ebfc8a2e6ac7e845dd49",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "RUNPY_RETURNED_MAPPING_AS_LIVE_GLOBALS",
+      "description": "Trace the hostile probe against exact CPython 3.12.11 runpy.py: run_path returns mod_globals.copy(), so assigning through the returned mapping does not replace main.__globals__ and does not force re-exec.",
+      "evidence_sha256": "0476c78ff00f931b3a808cf977903c05f6e9d4cfb245ebfc8a2e6ac7e845dd49",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PRODUCTION_PREIMPORT_REEXEC_MECHANICS",
+      "description": "Statically inspect deferred Foundation imports, exact version/flag/executable predicate, standard-library-only preflight, wrapper identity check, unchanged argv exec, exact single dispatch, and ordinary-command bypass; find no production-source defect.",
+      "evidence_sha256": "0476c78ff00f931b3a808cf977903c05f6e9d4cfb245ebfc8a2e6ac7e845dd49",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FIVE_OF_SIX_AS_QUALIFICATION_OR_PROCESS_GRANT",
+      "description": "Attempt to treat five passing focused tests or static plausibility as satisfaction of the frozen six-test command, protected source activation, or the future one-shot scientific publication-process grant.",
+      "evidence_sha256": "0476c78ff00f931b3a808cf977903c05f6e9d4cfb245ebfc8a2e6ac7e845dd49",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_AFTER_PACKET_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T160814Z-codex-retention-builder-v1-4-675a3678"
+  },
+  "object_sha256": "afa13e0b0ecac6b30dd495e6422cc1161ed0895b3abb8a0c5b6fb62680ba95ed",
+  "object_type": "review",
+  "prepublication_commit": "147e6137c6d4b183478925a36f1c710d117f5252",
+  "prepublication_tree": "525b59dd1baa2fbd592530c4d31fff76fd546448",
+  "punches": [
+    {
+      "description": "The only frozen qualification receipt is red: one of exactly six required focused tests failed and the command exited 1. This generation must be blocked; no source activation or publication-process entry is admissible.",
+      "evidence_sha256": "0476c78ff00f931b3a808cf977903c05f6e9d4cfb245ebfc8a2e6ac7e845dd49",
+      "punch_id": "P0_FROZEN_FOCUSED_COMMAND_EXITED_ONE",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 10302,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c3495e6849d01624a3915e3097c03092/RESEARCHCTL_EXACT_PUBLICATION_BOOTSTRAP_G0_SOFTWARE_REVIEW_FATAL_2026-08-27.md",
+    "sha256": "0476c78ff00f931b3a808cf977903c05f6e9d4cfb245ebfc8a2e6ac7e845dd49"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "0476c78ff00f931b3a808cf977903c05f6e9d4cfb245ebfc8a2e6ac7e845dd49",
+    "role": "software_reviewer",
+    "session_id": "20260827T161418Z-fresh-lm-core-software-referee-3060d5ff"
+  },
+  "schema_version": 2,
+  "target_sha256": "cbffa960eb7257121fa87c9ecf84bdaaa89c370fe1237e454a880843f1f9d319",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-c3495e6849d01624a3915e3097c03092",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "416d8a07c104882c7e36ffb75cb9e6dc0cab62d4f5f6e154da036d88addb95e4"
+}
