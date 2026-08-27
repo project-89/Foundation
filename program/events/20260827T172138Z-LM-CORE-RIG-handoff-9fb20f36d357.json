@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-27T17:21:38.994806Z",
+  "branch": "codex/researchctl-bootstrap-g2-author-20260827",
+  "commit": "d21ef53d9f563ca0e369cc97bef94607007656ac",
+  "content_sha256": "9fb20f36d3570d749e37d4579e7711e8ec6f5dccd06690a8284941cb4f0e4c1c",
+  "id": "20260827T172138Z-LM-CORE-RIG-handoff-9fb20f36d357",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Run exactly one producer for WorkSpec 70379a3edcc9367b3491fd9d41363c0f1b09bc84a94a1780f5456e1197ff5642 with --allow-new-attempt and --min-free-gb 1; stop at Candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260827T172034Z-codex-retention-sensitivity-v12-author-8205289a",
+    "status": "complete",
+    "summary": "Published exactly one generation-2 WorkSpec 70379a3edcc9367b3491fd9d41363c0f1b09bc84a94a1780f5456e1197ff5642. It binds predecessor 5cbd63ab, authorizer 8d10a65f, exact base 20d7761f, exact-child donor cfbd4f7b, corrected test-only transplant, frozen researchctl pre/post identity, the full V1.2 publication envelope and absence boundary, and all authoring, prelaunch, G0, and G1 scars.",
+    "validation": [
+      "foundationctl lm-work-object-check PASS: 13-object closure, generation 2, registered, next_role producer; common transaction has only the corrected test path and an independent frozen-researchctl check before and after; no source run, Review, Decision, publication, recovery, or science."
+    ]
+  },
+  "schema_version": 1
+}
