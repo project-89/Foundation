@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_OR_DEPENDENCY_SUBSTITUTION",
+      "description": "Bind all 17 activated source postimages and the seven exact COMPLETE dependency tuples.",
+      "evidence_sha256": "c2b8e15b53a6b3516ba93f2b0db0ecb35e05f2d87433e536d91565f5843465a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REPAIRED_CRM_MECHANICS_FORK",
+      "description": "Bind direct V1 completion_gated_observation and train_association function-object reuse through the shared runner.",
+      "evidence_sha256": "c2b8e15b53a6b3516ba93f2b0db0ecb35e05f2d87433e536d91565f5843465a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CUSTODY_BYPASS_OR_EARLY_SEED_CONVERSION",
+      "description": "Bind custody, preregistration and absence guards, exclusive lease, seed conversion, then dynamics ordering.",
+      "evidence_sha256": "c2b8e15b53a6b3516ba93f2b0db0ecb35e05f2d87433e536d91565f5843465a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEASE_OUTPUT_COLLISION_OR_PARTIAL_WRITE",
+      "description": "Bind fresh exact roots, absence checks, O_EXCL closed writes, and observed absent lease/output after refusal.",
+      "evidence_sha256": "c2b8e15b53a6b3516ba93f2b0db0ecb35e05f2d87433e536d91565f5843465a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CROSS_CHECKOUT_PROTOCOL_IDENTITY_CONFUSION",
+      "description": "Bind V1.1 registration, publisher and validator identities, authority bytes, isolated imports, and base modules.",
+      "evidence_sha256": "c2b8e15b53a6b3516ba93f2b0db0ecb35e05f2d87433e536d91565f5843465a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEED_REUSE_RETRY_OR_READINESS_CONSUMPTION",
+      "description": "Bind fresh seed commitments, preflight-before-dispatch, and readiness exclusion from one-shot attempt consumption.",
+      "evidence_sha256": "c2b8e15b53a6b3516ba93f2b0db0ecb35e05f2d87433e536d91565f5843465a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOFTWARE_READINESS_CLAIM_ESCALATION",
+      "description": "Keep the PASS at fail-closed software readiness under the finite simulated rung-0 WorkSpec ceiling.",
+      "evidence_sha256": "c2b8e15b53a6b3516ba93f2b0db0ecb35e05f2d87433e536d91565f5843465a3",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260827T035111Z-codex-retention-builder-v1-4-f51ee54b"
+  },
+  "object_sha256": "a070b30eab6288a2c86edf535dd8f420f50601a9b92d87ac9b375af4ce9b4bcc",
+  "object_type": "review",
+  "prepublication_commit": "87d2ce7ec4dc8cef5f4b497c1c59620c0553107b",
+  "prepublication_tree": "7990300ad2efca2c63be58ea571efe67ba630322",
+  "punches": [],
+  "report": {
+    "bytes": 4969,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SCIENTIFIC_SOFTWARE_REVIEW_2026-08-26.md",
+    "sha256": "c2b8e15b53a6b3516ba93f2b0db0ecb35e05f2d87433e536d91565f5843465a3"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "c2b8e15b53a6b3516ba93f2b0db0ecb35e05f2d87433e536d91565f5843465a3",
+    "role": "software_reviewer",
+    "session_id": "20260827T040455Z-fresh-lm-core-software-referee-8bd5f9ea"
+  },
+  "schema_version": 2,
+  "target_sha256": "045e96410146831534fdb8b16b4bba72b5dc0660b82577525b2d7f4d6ab37e9d",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f3d9c0f43bec62ddf83207656c680374e92b0a80cf3a8e31fb8062e0f82dea04"
+}
