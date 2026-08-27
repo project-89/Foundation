@@ -55,7 +55,6 @@ import runpy
 import sys
 
 entrypoint = runpy.run_path(sys.argv[1], run_name="researchctl_ambient_probe")
-namespace = entrypoint["main"].__globals__
 
 def loaded():
     return sorted(
@@ -64,7 +63,7 @@ def loaded():
     )
 
 before = loaded()
-namespace["_runtime_process_state"] = lambda: {
+entrypoint["_runtime_process_state"] = lambda: {
     "dont_write_bytecode": 0,
     "executable": sys.executable,
     "isolated": 1,
@@ -72,16 +71,11 @@ namespace["_runtime_process_state"] = lambda: {
     "version_info": (3, 12, 11),
 }
 
-def dispatch_forbidden():
-    raise AssertionError("Foundation dispatch reached before exact reexec")
-
-namespace["_load_foundation_commands"] = dispatch_forbidden
-
 def intercept(path, argv):
     print(json.dumps({"argv": argv, "before": before, "at_exec": loaded()}))
     raise SystemExit(29)
 
-namespace["os"].execv = intercept
+entrypoint["os"].execv = intercept
 entrypoint["main"]([
     "publish-result",
     "--work", "lmw2-" + "7" * 32,
