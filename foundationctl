@@ -36,6 +36,11 @@ import time
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable, Mapping
 
+# `foundationctl` is itself part of research custody.  Repository-local imports
+# must be observational: they may not seed ignored __pycache__ state in the
+# canonical checkout or in a disposable execution worktree.
+sys.dont_write_bytecode = True
+
 ROOT = Path(__file__).resolve().parent
 PROGRAM = ROOT / "program"
 CLAIMS_DIR = PROGRAM / "claims"

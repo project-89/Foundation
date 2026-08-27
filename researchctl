@@ -3,6 +3,11 @@
 
 import sys
 
+# Governance entry points run from linked and disposable worktrees.  Never let
+# importing the control plane mutate those worktrees with interpreter caches.
+# This must be set before the first repository-local import below.
+sys.dont_write_bytecode = True
+
 from experiments.lm_core.command_center import research_intake, research_runtime
 
 
