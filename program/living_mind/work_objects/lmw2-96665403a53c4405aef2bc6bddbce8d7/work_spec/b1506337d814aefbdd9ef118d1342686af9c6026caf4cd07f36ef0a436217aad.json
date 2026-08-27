@@ -1,0 +1,126 @@
+{
+  "author": {
+    "actor_id": "codex-governance-head-census-author",
+    "context_sha256": "1b7d1cdeb140197ecd3667ca0b8e91859ca08b3c5deb6598bc1a42e3ecf70e56",
+    "role": "author",
+    "session_id": "20260827T112126Z-codex-governance-head-census-author-96665403"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "governance-head-ancestral-object-census-root-fix-v1-exact-source-and-protected-activation",
+      "max_rung": 0,
+      "statement": "Credit-false engineering source qualification plus protected activation only. Qualify exact two-path donor 9973b17923efd45545aead5a7d285c6a48c80ed5 / tree ec6e9cc45b5f9f2b120999ccea9d7061f7aa550e against base 55b51078acb8d64c79cea026edf4909d1e792b53 / tree 75c89c8270c2971c3e4a56ea1bbf1556d83b33e7. The donor corrects immutable work-object Git history authentication so singleton and batched introduction/deletion/parent censuses are explicitly limited to the Candidate HEAD ancestry. A delete or delete/re-add reachable only from a nonancestor side ref is irrelevant to the immutable object retained on HEAD. Any HEAD-ancestral delete remains terminal and fail-closed, two HEAD-ancestral additions remain invalid, and a sibling introduction merged into HEAD authenticates only at its original sole-parent introduction commit. Preserve stable bytes, no-replace publication, expected-parent/tree binding, exact introduction bytes, HEAD ancestry, frozen Git-view behavior, activation semantics, and every other source behavior. Run only the three focused unittest selectors named by the exact command through the common qualification transaction. The Candidate may contain only work_objects.py SHA-256 21d56e209880ee6aff58bb567c785eab433369b86f388732a14cee79be968d1c and test_work_objects.py SHA-256 459154a4bceb7e876f2478d0c508498ba7e025c04f40ee0c74c5e6f5c66a8cba plus its generated generation-and-WorkSpec-bound operational receipt. One independent SOFTWARE Review and one COMPLETE Decision may jointly grant exact-byte qualification and protected activation of precisely these two postimages; no activation sequel is authorized. This Work grants no scientific, empirical, theorem, Nursery, Living Mind, architecture, safety, promotion, capability, result, or other credit and no authority to run or retry science, access or reinterpret RNG, seeds, corpora, results, or preserved runs, publish or recover a result, or touch a lease, publication fence, incident, recovery artifact, or journal."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "governance-head-ancestral-object-census-root-fix-v1",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "bcb12f6a58064e4defe1d1938eaaa8ffbafbaec2fab9a456a6d0a039e5f306ff",
+      "work_id": "lmw2-8b3a95b4356658febac8cf336876f494",
+      "work_spec_sha256": "c3b194e7062a8adfa5efc4eb6e5a35032fd48ecf672def69f7da11a6a4876670"
+    }
+  ],
+  "display_id": "GOVERNANCE_HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/command_center/qualification_transaction.py",
+        "--repo-root",
+        ".",
+        "--base",
+        "55b51078acb8d64c79cea026edf4909d1e792b53",
+        "--donor",
+        "9973b17923efd45545aead5a7d285c6a48c80ed5",
+        "--path",
+        "experiments/lm_core/command_center/work_objects.py",
+        "--path",
+        "experiments/lm_core/tests/test_work_objects.py",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_head_ancestry_census_ignores_side_scar_but_rejects_lineage_readd",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_merged_sibling_introduction_authenticates_at_original_commit",
+        "--test",
+        "experiments.lm_core.tests.test_work_objects.WorkObjectV2Tests.test_git_validation_snapshot_freezes_aba_ref_queries_and_deduplicates",
+        "--cache-root",
+        "experiments/lm_core/command_center",
+        "--cache-root",
+        "experiments/lm_core/tests"
+      ],
+      "command_id": "QUALIFY_HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "b1506337d814aefbdd9ef118d1342686af9c6026caf4cd07f36ef0a436217aad",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "55b51078acb8d64c79cea026edf4909d1e792b53",
+  "prepublication_tree": "75c89c8270c2971c3e4a56ea1bbf1556d83b33e7",
+  "question": {
+    "protocol_evidence_id": "GOVERNANCE_HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1_2_PATHS_3_TESTS",
+    "question_key": "CONTROL:GOVERNANCE:HEAD_ANCESTRAL_OBJECT_CENSUS_ROOT_FIX_V1",
+    "statement": "Can immutable work-object history validation ignore deletion/re-add scars reachable only from nonancestor refs while remaining fail-closed for every delete or duplicate introduction in Candidate HEAD ancestry?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-96665403a53c4405aef2bc6bddbce8d7",
+      "experiments/lm_core/research_manifests/lmw2-96665403a53c4405aef2bc6bddbce8d7.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-8b3a95b4356658febac8cf336876f494"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/work_objects.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-96665403a53c4405aef2bc6bddbce8d7",
+      "experiments/lm_core/tests/test_work_objects.py"
+    ]
+  },
+  "work_id": "lmw2-96665403a53c4405aef2bc6bddbce8d7"
+}
