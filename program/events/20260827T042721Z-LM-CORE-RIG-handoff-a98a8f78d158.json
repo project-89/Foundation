@@ -1,0 +1,27 @@
+{
+  "actor": "foundation-ci",
+  "at": "2026-08-27T04:27:21.059202Z",
+  "branch": "codex/run-ca0e7c5d-20260827t042215z-4b75fad8",
+  "commit": "aeabca5201ee7d52045503e41354d5fc2939bb2e",
+  "content_sha256": "a98a8f78d158b6b769b570e37b4132dce9246299377beaaaf7e65bbe37fabc73",
+  "id": "20260827T042721Z-LM-CORE-RIG-handoff-a98a8f78d158",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_1/",
+      "?? experiments/lm_core/results/nursery_cue_association_frontier_v1_1/"
+    ],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260827T042218Z-foundation-ci-aa21aabf",
+    "status": "complete",
+    "summary": "researchctl run 20260827T042215Z-ca0e7c5d-run-nursery-cue-associat-4b75fad8: passed",
+    "validation": [
+      "command=RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SCIENTIFIC"
+    ]
+  },
+  "schema_version": 1
+}
