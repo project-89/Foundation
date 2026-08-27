@@ -37,6 +37,9 @@ class ResearchExecutorTests(unittest.TestCase):
         self.fake_ctl.write_text(
             """#!/usr/bin/env python3
 import json, os, pathlib, sys
+if os.environ.get('PYTHONDONTWRITEBYTECODE') != '1' or os.environ.get('PYTHONNOUSERSITE') != '1':
+    print('control-plane Python isolation missing', file=sys.stderr)
+    raise SystemExit(2)
 command = sys.argv[1]
 if command == 'session-start':
     role = sys.argv[sys.argv.index('--role') + 1]
@@ -404,6 +407,17 @@ else:
             self.assertEqual(executor.safe_environment_profile(formal=True), formal)
         self.assertEqual(plain["variables"]["PATH"], executor.BASE_EXECUTION_PATH)
         self.assertEqual(formal["variables"]["PATH"], executor.FORMAL_EXECUTION_PATH)
+
+    def test_control_plane_environment_overrides_hostile_bytecode_settings(self) -> None:
+        with mock.patch.dict(
+            os.environ,
+            {"PYTHONDONTWRITEBYTECODE": "0", "PYTHONNOUSERSITE": "0"},
+        ):
+            environment = executor._control_plane_environment()
+            self.assertEqual(os.environ["PYTHONDONTWRITEBYTECODE"], "0")
+            self.assertEqual(os.environ["PYTHONNOUSERSITE"], "0")
+        self.assertEqual(environment["PYTHONDONTWRITEBYTECODE"], "1")
+        self.assertEqual(environment["PYTHONNOUSERSITE"], "1")
 
     def test_environment_mismatch_is_operational_only(self) -> None:
         spec = self.spec(

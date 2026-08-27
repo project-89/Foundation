@@ -93,9 +93,21 @@ def seal_readonly(path: Path) -> None:
         os.close(parent)
 
 
-def run_command(argv: list[str], cwd: Path, *, check: bool = True) -> subprocess.CompletedProcess[str]:
+def run_command(
+    argv: list[str],
+    cwd: Path,
+    *,
+    check: bool = True,
+    env: dict[str, str] | None = None,
+) -> subprocess.CompletedProcess[str]:
     result = subprocess.run(
-        argv, cwd=cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False
+        argv,
+        cwd=cwd,
+        env=env,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
     )
     if check and result.returncode != 0:
         detail = result.stderr.strip() or result.stdout.strip() or "no output"
@@ -184,8 +196,27 @@ def _foundationctl(worktree: Path) -> Path:
     return Path(override).resolve() if override else worktree / "foundationctl"
 
 
+def _control_plane_environment() -> dict[str, str]:
+    """Make repository-local control-plane imports observational.
+
+    The child experiment already receives the registered safe environment.
+    These variables cover the broker's own ``foundationctl`` subprocesses,
+    which otherwise run before and after the child and can seed ignored Python
+    caches in its disposable worktree.
+    """
+    environment = dict(os.environ)
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    environment["PYTHONNOUSERSITE"] = "1"
+    return environment
+
+
 def foundation(worktree: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    return run_command([str(_foundationctl(worktree)), *args], worktree, check=check)
+    return run_command(
+        [str(_foundationctl(worktree)), *args],
+        worktree,
+        check=check,
+        env=_control_plane_environment(),
+    )
 
 
 def foundation_input(
@@ -198,6 +229,7 @@ def foundation_input(
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
+        env=_control_plane_environment(),
         check=False,
     )
     if check and result.returncode != 0:
