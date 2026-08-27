@@ -29,3 +29,26 @@ custody. This donor performs none of those authority operations.
 
 The exact output corpus is four read-only files under 5 MB. No state,
 trajectory, association array, noise array, or checkpoint is retained.
+
+## Completion-gated running-mean repair donor
+
+The engineering donor based at canonical `76b7a015` changes one wire in the
+activated training path: label timing. The 0.25-second cue/teacher presentation,
+clamp schedule, gains, target order, and single shared running-mean association
+remain unchanged. Plasticity stays closed at the teacher-clamped transient
+endpoint. That endpoint then evolves for the exact existing 20-second
+autonomous withdrawal interval under the shared carrier alone—no cue, teacher,
+or association field. Only the resulting completed state's local correlation
+enters the running mean.
+
+The retained `endpoint_sha256` receipt continues to identify the transient
+teacher endpoint for backward-readable custody; source ordering and hostile
+tests bind the later completion sample used by plasticity. Exact seedless P2
+tests retain the old transient-running-mean path as a control: it fails cue
+entry, while the completion-gated path enters and survives autonomous release
+for both P2 targets.
+
+This is an unactivated engineering repair donor. It does not amend the frozen
+scientific preregistration or authorize governed execution. Its evidence
+ceiling is the exact deterministic P2 zero-start repair only; it makes no P3–P5,
+frontier, generalized-learning, capacity, biological, or Living-Mind claim.

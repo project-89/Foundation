@@ -315,8 +315,7 @@ def _training(training: Any) -> None:
         _hex64(row["association_sha256"], "association")
         model.require(row["carrier_bytes_preserved"] is True, "training mutated carrier")
         model.require(
-            row["learning_rule"]
-            == "online_running_mean(exp(i*(output_phase-source_phase)))",
+            row["learning_rule"] == model.TRAINING_LEARNING_RULE,
             "training learning-rule drift",
         )
         model.require(row["target_clamp_schedule"] == list(model.TRAIN_TARGET_CLAMP_SCHEDULE), "training schedule drift")
