@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "set -eu\nverify_researchctl() {\n    set -- $(git ls-files -s -- researchctl)\n    [ \"$#\" -eq 4 ] && [ \"$1\" = \"100755\" ] && \\\n        [ \"$2\" = \"fe43ee52e2b6ce8e07ca21fc2ff9cc44ed3749d1\" ] && \\\n        [ \"$3\" = \"0\" ] && [ \"$4\" = \"researchctl\" ] && [ -x researchctl ] && \\\n        [ \"$(git hash-object -- researchctl)\" = \"fe43ee52e2b6ce8e07ca21fc2ff9cc44ed3749d1\" ] && \\\n        [ \"$(wc -c < researchctl | awk '{print $1}')\" = \"3761\" ] && \\\n        [ \"$(shasum -a 256 researchctl | awk '{print $1}')\" = \"108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b\" ] || {\n        echo \"researchctl frozen identity mismatch\" >&2\n        return 91\n    }\n}\nverify_researchctl\nset +e\nexperiments/lm_core/run_exact_python.sh experiments/lm_core/command_center/qualification_transaction.py --repo-root . --base 20d7761f775998f98bde3d547a48490fab0a74dd --donor cfbd4f7b5606fc523b820a4899d5d0372f81ebd4 --path experiments/lm_core/tests/test_research_runtime.py --test experiments.lm_core.tests.test_research_runtime.ResearchCtlEntrypointTests --cache-root experiments/lm_core/command_center --cache-root experiments/lm_core/tests\ntransaction_rc=$?\nset -e\nverify_researchctl\nexit \"$transaction_rc\""
+  ],
+  "authority_commit": "39a14f602ea23947e74b670c8ba426b31c2e51ea",
+  "authority_tree": "36f6cee1beaf5745163231dbeda0f3e964eff2f0",
+  "command_id": "QUALIFY_RESEARCHCTL_EXACT_PUBLISH_BOOTSTRAP_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3ecd2f19bd9c83586d1883975387e0881b3fc24457a6c080572cbcaaaeb26ce0",
+    "role": "producer",
+    "session_id": "20260827T172249Z-codex-retention-builder-v1-4-b9355af6"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 104,
+    "sha256": "75c78c8b1d8c1e389132169f717d52c7602cbaee558797180d814829b10786c4"
+  },
+  "stdout": {
+    "bytes": 428,
+    "sha256": "00bad0ac57a2a9df650cbc6a8c13c9e38f4d529c726aff8ae562396068d9406f"
+  },
+  "work_id": "lmw2-c3495e6849d01624a3915e3097c03092",
+  "work_spec_sha256": "70379a3edcc9367b3491fd9d41363c0f1b09bc84a94a1780f5456e1197ff5642"
+}
