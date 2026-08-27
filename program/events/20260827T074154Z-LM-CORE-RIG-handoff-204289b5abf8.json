@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-08-27T07:41:54.372589Z",
+  "branch": "codex/governance-append-latency-g2-author-20260827",
+  "commit": "e11f316f41ebc5dbc2c1db6a70e5c81435cd390c",
+  "content_sha256": "204289b5abf80d4503b15426ec87154a48040c90ef449dc4658bf187bd741cd3",
+  "id": "20260827T074154Z-LM-CORE-RIG-handoff-204289b5abf8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Producer may run the exact G2 command once with --allow-new-attempt and stop at Candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260827T074130Z-codex-retention-sensitivity-v12-author-2a810e90",
+    "status": "complete",
+    "summary": "Published exact Decision-authorized generation-2 governance append-latency WorkSpec 27317e9d5c6e0190ad8f95077557d6b5d2fa062f25b9211192f8005a871e39bc from clean main.",
+    "validation": [
+      "Single G2 WorkSpec introduced; G0/G1 authority history, foundationctl, science, recovery, and preserved runs remain unchanged."
+    ]
+  },
+  "schema_version": 1
+}
