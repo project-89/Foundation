@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CORPUS_OR_RECOVERY_LAUNDERING",
+      "description": "Recovered publication must preserve exact evidence, receipt, manifest, result, terminal, and creditless status rather than manufacture a cleaner history.",
+      "evidence_sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREREG_OR_SEED_DRIFT",
+      "description": "The corpus must retain the frozen preregistration, four seed commitments, P2-P5 frontier, eight arms, gates, aggregation, and terminal precedence.",
+      "evidence_sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POSITIVE_CONTROL_LAUNDERING",
+      "description": "Direct and oracle success must establish carrier addressability without being substituted for learned cue-specific success.",
+      "evidence_sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NO_CUE_CAUSALITY_LAUNDERING",
+      "description": "High P2 learned-arm fidelity must not count as learned recall when the paired no-cue advantage remains below the frozen 0.30 gate.",
+      "evidence_sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FRACTION_ONLY_LAUNDERING",
+      "description": "Nominal P3 target fraction must not conceal output errors far beyond the frozen 0.25 ceiling.",
+      "evidence_sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "WRONG_CUE_AND_FRONTIER_LAUNDERING",
+      "description": "The all-seed P4 wrong-cue failure and true-true-false-true nonmonotone prefix pattern must remain terminally visible.",
+      "evidence_sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POOLING_OR_LATER_PREFIX_RESCUE",
+      "description": "No pooling across targets or seeds, and no P5 recovery, may rescue a failed earlier prefix.",
+      "evidence_sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_INFLATION",
+      "description": "This finite negative Rung-0 assay must grant no learned-memory-write, capacity, NPD, topology, growth, Nursery, Living Mind, architecture, safety, or capability credit.",
+      "evidence_sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "foundation-ci",
+    "target_session_id": "20260827T042218Z-foundation-ci-aa21aabf"
+  },
+  "object_sha256": "e19844bdf54467764607cd8095518c351a55305f1a159d20fc65900157ac52ed",
+  "object_type": "review",
+  "prepublication_commit": "a44b90d13ee6ad22609b5d6931087f23236ab3b7",
+  "prepublication_tree": "c0083d75bdefe1a81379b53b7e5de0c10c130e52",
+  "punches": [],
+  "report": {
+    "bytes": 7184,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_1_RESULT_REVIEW_2026-08-27.md",
+    "sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a"
+  },
+  "review_kind": "result",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "51547806728a20d32e0789f499716f9ddd5b188390abf04610c6b501095fa62a",
+    "role": "result_reviewer",
+    "session_id": "20260827T085133Z-fresh-lm-core-contract-referee-731eed5b"
+  },
+  "schema_version": 2,
+  "target_sha256": "e85f2bb26c95cb5885a9c874c7adfcfb8c67aa482731e1fa82288dd8f25ec579",
+  "target_type": "run_receipt",
+  "verdict": "PASS",
+  "work_id": "lmw2-25c7fcdc46873a4c4d957e14ca0e7c5d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f3d9c0f43bec62ddf83207656c680374e92b0a80cf3a8e31fb8062e0f82dea04"
+}
