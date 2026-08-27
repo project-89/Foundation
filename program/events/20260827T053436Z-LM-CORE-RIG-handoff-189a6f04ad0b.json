@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-08-27T05:34:36.648995Z",
+  "branch": "codex/review-newwork-v11-cache-fatal-20260827",
+  "commit": "2a8ff5d78fcdb3fabaa73de8c13c06c86c97c7df",
+  "content_sha256": "189a6f04ad0b4d54a57fda48009012e2e66940750e8ff65531b31425c0fd7b04",
+  "id": "20260827T053436Z-LM-CORE-RIG-handoff-189a6f04ad0b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260827T053152Z-fresh-lm-core-software-referee-f4aa96a3",
+    "status": "complete",
+    "summary": "Published one terminal FATAL software Review for the receipt-only NEW-WORK reconciliation Candidate; correction confined to exact inherited-cache pre/post census and generation-specific command/receipt identity.",
+    "validation": [
+      "Review=b881e85914093a22cd94efb7c7cd03b554a4aa1b8fba05bc11bf96acda76b3b2",
+      "report=ba88e3598b4f90c58b413a6be05bf9c815e1520876134fbb722613b9be13d333"
+    ]
+  },
+  "schema_version": 1
+}
