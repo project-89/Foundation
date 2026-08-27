@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-27T03:58:48.432023Z",
+  "branch": "codex/review-v11-scientific-readiness-contract-20260827",
+  "commit": "aed1e0fca599a80024c6764f888daa9724264561",
+  "content_sha256": "01a6953265fd25955c36e9f9149cfd5d02a32cf76da057bf818afe4ad1bd98ca",
+  "id": "20260827T035848Z-LM-CORE-RIG-handoff-01a6953265fd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260827T035602Z-fresh-lm-core-contract-referee-8d5d0a57",
+    "status": "complete",
+    "summary": "PASS contract Review published for V1.1 scientific readiness Candidate; static custody only, no scientific execution or credit.",
+    "validation": [
+      "Review 70fdf476e7eb1eb91c3eb00d377a832136a442f30df2ed18c22856c3011a74a6 PASS",
+      "readiness receipt 150c57c6009303cdab5baa7897547cc8c76333544e61c0f4e9c4c18a5ad17bb0 exit2 exact custody refusal; result and lease absent"
+    ]
+  },
+  "schema_version": 1
+}
