@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-08-27T08:05:40.103248Z",
+  "branch": "codex/run-6876f494-20260827t080505z-c7d6561c",
+  "commit": "e9c7833cf3d3b8ea3b7efa2368755f22946d6a58",
+  "content_sha256": "a007dbf6019e63d1aee3db92f94f33d4642ba1350f0a96b6d06b5ea0f31f9568",
+  "id": "20260827T080540Z-LM-CORE-RIG-handoff-a007dbf6019e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260827T080508Z-codex-retention-builder-v1-4-6f10e2f9",
+    "status": "complete",
+    "summary": "researchctl run 20260827T080505Z-6876f494-qualify-activate-governa-c7d6561c: passed",
+    "validation": [
+      "command=QUALIFY_ACTIVATE_GOVERNANCE_APPEND_LATENCY_ROOT_FIX_V1"
+    ]
+  },
+  "schema_version": 1
+}
