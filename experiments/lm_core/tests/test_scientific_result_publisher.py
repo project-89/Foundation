@@ -455,6 +455,68 @@ class ScientificResultPublisherTests(unittest.TestCase):
                 publisher.NURSERY_CUE_ASSOCIATION_V1_1_PROTOCOL_ID + "_SUCCESSOR"
             )
 
+    def test_nursery_cue_v1_2_adapter_is_registered_directly(self) -> None:
+        self.assertIs(
+            publisher._protocol_adapter(
+                publisher.NURSERY_CUE_ASSOCIATION_V1_2_PROTOCOL_ID
+            ),
+            publisher._validate_nursery_cue_association_frontier_v1_2,
+        )
+        binding = publisher.NURSERY_CUE_ASSOCIATION_V1_2_BINDING
+        self.assertEqual(len(binding.required_dependencies), 7)
+        self.assertEqual(
+            binding.required_dependencies[:-1],
+            publisher.NURSERY_CUE_ASSOCIATION_V1_1_REQUIRED_DEPENDENCIES,
+        )
+        self.assertEqual(
+            binding.required_dependencies[-1],
+            publisher.NURSERY_CUE_ASSOCIATION_E20_ACTIVATION_DEPENDENCY,
+        )
+        self.assertEqual(
+            binding.base_package,
+            publisher.NURSERY_CUE_ASSOCIATION_V1_1_PACKAGE,
+        )
+        for relative in (
+            "experiments/lm_core/nursery_cue_association_frontier_v1_2/model.py",
+            "experiments/lm_core/nursery_cue_association_frontier_v1_1/model.py",
+            "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+            "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py",
+        ):
+            self.assertIn(relative, binding.executable_python_paths)
+        authenticated_numpy = publisher._load_authenticated_nursery_multiwell_v2_numpy()
+        with publisher._use_nursery_cue_association_binding(binding):
+            with publisher._isolated_nursery_cue_association_validator(
+                PROJECT_ROOT
+            ) as validator:
+                base_package = publisher.NURSERY_CUE_ASSOCIATION_V1_1_PACKAGE
+                self.assertIs(
+                    validator.model.v1,
+                    sys.modules[f"{base_package}.model"],
+                )
+                self.assertIs(
+                    validator.runner.v1,
+                    sys.modules[f"{base_package}.runner"],
+                )
+                self.assertIs(
+                    validator.v1,
+                    sys.modules[f"{base_package}.validate_results"],
+                )
+                for module in (
+                    validator,
+                    validator.model,
+                    validator.runner,
+                    validator.model.v1,
+                    validator.runner.v1,
+                    validator.model.v2,
+                ):
+                    self.assertIs(module.np, authenticated_numpy)
+        with self.assertRaisesRegex(
+            publisher.PublicationError, "no reviewed result-publisher adapter"
+        ):
+            publisher._protocol_adapter(
+                publisher.NURSERY_CUE_ASSOCIATION_V1_2_PROTOCOL_ID + "_SUCCESSOR"
+            )
+
     def test_nursery_cue_v1_1_retains_only_authenticated_numpy(self) -> None:
         authenticated_numpy = (
             publisher._load_authenticated_nursery_multiwell_v2_numpy()

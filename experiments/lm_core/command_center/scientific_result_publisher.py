@@ -273,6 +273,54 @@ NURSERY_CUE_ASSOCIATION_V1_1_EXECUTABLE_PYTHON_PATHS = (
     "experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py",
     "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py",
 )
+NURSERY_CUE_ASSOCIATION_V1_2_PROTOCOL_ID = (
+    "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_GOVERNED"
+)
+NURSERY_CUE_ASSOCIATION_V1_2_EXPERIMENT_ID = (
+    "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2"
+)
+NURSERY_CUE_ASSOCIATION_V1_2_COMMAND_ID = (
+    "RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_SCIENTIFIC"
+)
+NURSERY_CUE_ASSOCIATION_V1_2_PREREG = (
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/"
+    "scientific_preregistration.json"
+)
+NURSERY_CUE_ASSOCIATION_V1_2_OUTPUT = (
+    "experiments/lm_core/results/nursery_cue_association_frontier_v1_2/"
+    "governed-v1-2"
+)
+NURSERY_CUE_ASSOCIATION_V1_2_CLAIM = (
+    "experiments/lm_core/execution_leases/"
+    "nursery_cue_association_frontier_v1_2/governed-v1-2.json"
+)
+NURSERY_CUE_ASSOCIATION_V1_2_PACKAGE = (
+    "experiments.lm_core.nursery_cue_association_frontier_v1_2"
+)
+NURSERY_CUE_ASSOCIATION_V1_2_RUNNER = (
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/runner.py"
+)
+NURSERY_CUE_ASSOCIATION_V1_2_VALIDATOR = (
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/"
+    "validate_results.py"
+)
+NURSERY_CUE_ASSOCIATION_V1_2_EXECUTABLE_PYTHON_PATHS = (
+    "experiments/lm_core/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/runner.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2/validate_results.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/runner.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1/validate_results.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py",
+)
 NURSERY_CUE_ASSOCIATION_V1_SOURCE_ACTIVATION_DEPENDENCY = {
     "decision_sha256": (
         "5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a"
@@ -307,6 +355,19 @@ NURSERY_CUE_ASSOCIATION_V1_1_REQUIRED_DEPENDENCIES = (
     NURSERY_CUE_ASSOCIATION_V1_SOURCE_ACTIVATION_DEPENDENCY,
     NURSERY_CUE_ASSOCIATION_P2_RULE_DEPENDENCY,
     NURSERY_CUE_ASSOCIATION_CRM_ACTIVATION_DEPENDENCY,
+)
+NURSERY_CUE_ASSOCIATION_E20_ACTIVATION_DEPENDENCY = {
+    "decision_sha256": (
+        "a20ea81d718fdfbe8270fcb013f636a5d70b2c87ff2cbf8efddeb6e14f4e52b5"
+    ),
+    "work_id": "lmw2-5c60bc398454c1ac2232f33cf57fdb30",
+    "work_spec_sha256": (
+        "201648f3d3f63fb8ff1155b8310e003f1e454ff8d4bb806756d129cead541c6f"
+    ),
+}
+NURSERY_CUE_ASSOCIATION_V1_2_REQUIRED_DEPENDENCIES = (
+    *NURSERY_CUE_ASSOCIATION_V1_1_REQUIRED_DEPENDENCIES,
+    NURSERY_CUE_ASSOCIATION_E20_ACTIVATION_DEPENDENCY,
 )
 
 
@@ -370,6 +431,27 @@ NURSERY_CUE_ASSOCIATION_V1_1_BINDING = _CueAssociationPublisherBinding(
     result_schema="nursery-cue-association-frontier-v1-1-result-v1",
     complete_schema="nursery-cue-association-frontier-v1-1-complete-v1",
     required_dependencies=NURSERY_CUE_ASSOCIATION_V1_1_REQUIRED_DEPENDENCIES,
+)
+NURSERY_CUE_ASSOCIATION_V1_2_BINDING = _CueAssociationPublisherBinding(
+    protocol_id=NURSERY_CUE_ASSOCIATION_V1_2_PROTOCOL_ID,
+    experiment_id=NURSERY_CUE_ASSOCIATION_V1_2_EXPERIMENT_ID,
+    command_id=NURSERY_CUE_ASSOCIATION_V1_2_COMMAND_ID,
+    prereg=NURSERY_CUE_ASSOCIATION_V1_2_PREREG,
+    output=NURSERY_CUE_ASSOCIATION_V1_2_OUTPUT,
+    claim=NURSERY_CUE_ASSOCIATION_V1_2_CLAIM,
+    package=NURSERY_CUE_ASSOCIATION_V1_2_PACKAGE,
+    base_package=NURSERY_CUE_ASSOCIATION_V1_1_PACKAGE,
+    runner=NURSERY_CUE_ASSOCIATION_V1_2_RUNNER,
+    validator=NURSERY_CUE_ASSOCIATION_V1_2_VALIDATOR,
+    executable_python_paths=NURSERY_CUE_ASSOCIATION_V1_2_EXECUTABLE_PYTHON_PATHS,
+    claim_id="nursery-cue-association-frontier-v1-2-scientific-execution",
+    prereg_schema=(
+        "nursery-cue-association-frontier-v1-2-scientific-preregistration-v1"
+    ),
+    claim_schema="nursery-cue-association-frontier-v1-2-execution-claim-v1",
+    result_schema="nursery-cue-association-frontier-v1-2-result-v1",
+    complete_schema="nursery-cue-association-frontier-v1-2-complete-v1",
+    required_dependencies=NURSERY_CUE_ASSOCIATION_V1_2_REQUIRED_DEPENDENCIES,
 )
 _NURSERY_CUE_ASSOCIATION_BINDING_LOCK = threading.RLock()
 RECEIPT_ROOT = "experiments/lm_core/reconciliation/v2_receipts"
@@ -3705,11 +3787,29 @@ def _validate_nursery_cue_association_frontier_v1_1(
         )
 
 
+def _validate_nursery_cue_association_frontier_v1_2(
+    worktree: Path,
+    spec: Mapping[str, Any],
+    candidate: Mapping[str, Any],
+    receipt: Mapping[str, Any],
+    command: Mapping[str, Any],
+) -> ProtocolResult:
+    with _use_nursery_cue_association_binding(
+        NURSERY_CUE_ASSOCIATION_V1_2_BINDING
+    ):
+        return _validate_nursery_cue_association_frontier_bound(
+            worktree, spec, candidate, receipt, command
+        )
+
+
 PROTOCOL_ADAPTERS[NURSERY_CUE_ASSOCIATION_PROTOCOL_ID] = (
     _validate_nursery_cue_association_frontier_v1
 )
 PROTOCOL_ADAPTERS[NURSERY_CUE_ASSOCIATION_V1_1_PROTOCOL_ID] = (
     _validate_nursery_cue_association_frontier_v1_1
+)
+PROTOCOL_ADAPTERS[NURSERY_CUE_ASSOCIATION_V1_2_PROTOCOL_ID] = (
+    _validate_nursery_cue_association_frontier_v1_2
 )
 
 
