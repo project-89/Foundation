@@ -325,6 +325,15 @@ def PairwiseScorePerturbation (score foldedScore : candidate → ℝ) (error : �
 def HasPairwiseWinnerMargin (score : candidate → ℝ) (winner : candidate) (error : ℝ) : Prop :=
   0 ≤ error ∧ ∀ j, j ≠ winner → score j + error < score winner
 
+/-- A nonnegative pairwise-error margin in particular certifies the exact strict winner. -/
+theorem hasPairwiseWinnerMargin_strict
+    (score : candidate → ℝ) (winner : candidate) (error : ℝ)
+    (hmargin : HasPairwiseWinnerMargin score winner error) :
+    IsStrictTopOne score winner := by
+  intro j hj
+  have hgap := hmargin.2 j hj
+  linarith [hmargin.1]
+
 /-- A pairwise score-difference error bound `error` preserves a winner whose exact gap is
 strictly greater than `error`. -/
 theorem topOne_stable_of_pairwise_error
@@ -336,6 +345,25 @@ theorem topOne_stable_of_pairwise_error
   have hlower := (abs_le.mp (herror winner j)).1
   have hgap := hmargin.2 j hj
   linarith
+
+/-- Any deterministic top-one selector—hence any finite argmax implementation satisfying the
+repository's `IsTopOne` contract—returns the same candidate before and after a certified
+pairwise perturbation. -/
+theorem topOneSelector_invariant_of_pairwise_error
+    (select : (candidate → ℝ) → candidate)
+    (hselect : ∀ s, IsTopOne s (select s))
+    (score foldedScore : candidate → ℝ) (winner : candidate) (error : ℝ)
+    (hmargin : HasPairwiseWinnerMargin score winner error)
+    (herror : PairwiseScorePerturbation score foldedScore error) :
+    select score = select foldedScore := by
+  have hbase : select score = winner :=
+    strictTopOne_eq_of_topOne score
+      (hasPairwiseWinnerMargin_strict score winner error hmargin) (hselect score)
+  have hfolded : select foldedScore = winner :=
+    strictTopOne_eq_of_topOne foldedScore
+      (topOne_stable_of_pairwise_error score foldedScore winner error hmargin herror)
+      (hselect foldedScore)
+  exact hbase.trans hfolded.symm
 
 /-- A pointwise `error` bound induces a pairwise-difference bound `2 * error`.  This lemma makes
 the factor of two visible instead of burying it in a winner theorem. -/
@@ -424,6 +452,11 @@ def node_boundedTraversal_with_logDepth : NodeMeta :=
 def node_topOne_stable_of_pairwise_error : NodeMeta :=
   { decl := ``topOne_stable_of_pairwise_error, rung := 0, kind := .proven,
     title := "A unique exact winner margin strictly above a supplied pairwise score-difference error preserves the folded top-one winner",
+    paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer H" }
+
+def node_topOneSelector_invariant_of_pairwise_error : NodeMeta :=
+  { decl := ``topOneSelector_invariant_of_pairwise_error, rung := 0, kind := .proven,
+    title := "Every deterministic selector satisfying the repository top-one contract is invariant under an explicit pairwise score-error margin",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer H" }
 
 def node_topOne_stable_of_foldErrorEnvelope : NodeMeta :=
