@@ -17,11 +17,34 @@ open scoped BigOperators
 
 /-! ## H. Honest oscillator/current interpretation -/
 
-/-- A model-specific witness that the frozen four-feature winner represents the
-stated physical path and that its measured Fold-current state dominates native.
-The Foundation does not construct this witness from the four features. -/
-structure PhysicalActionCurrentBridge {candidate : Type*}
-    (physical native : candidate) (pathState nativeState : FoldDepthState) : Prop where
+/-- Explicit representation relation from a selected formal candidate to its
+payload, owner-phase receipt, and measured path state. -/
+structure SelectedPathRepresentation {candidate digest : Type*}
+    (selected : candidate) (payloadDigest : candidate → digest)
+    (phaseReceipt : CandidateOwnerPhaseUnitReceipt candidate)
+    (stateOf : candidate → FoldDepthState)
+    (representedPayload : digest) (representedPhase : ThreeOwnerPhaseUnits)
+    (representedState : FoldDepthState) : Prop where
+  payload_binding : representedPayload = payloadDigest selected
+  phase_binding : representedPhase = phaseReceipt.phaseUnits selected
+  state_binding : representedState = stateOf selected
+
+/-- Honest name for the model-specific assumption: representations for the
+selected physical and native candidates are bound to payload, phase, and state,
+and current dominance is an additional premise rather than a derived feature. -/
+structure AssumedSelectedPathCurrentDominance {candidate digest : Type*}
+    (physical native : candidate) (payloadDigest : candidate → digest)
+    (phaseReceipt : CandidateOwnerPhaseUnitReceipt candidate)
+    (stateOf : candidate → FoldDepthState)
+    (pathState nativeState : FoldDepthState) where
+  physicalPayload : digest
+  nativePayload : digest
+  physicalPhase : ThreeOwnerPhaseUnits
+  nativePhase : ThreeOwnerPhaseUnits
+  physical_representation : SelectedPathRepresentation physical payloadDigest phaseReceipt
+    stateOf physicalPayload physicalPhase pathState
+  native_representation : SelectedPathRepresentation native payloadDigest phaseReceipt
+    stateOf nativePayload nativePhase nativeState
   candidate_is_resolved_path : physical ≠ native
   current_integrity : CurrentIntegrityDominates pathState nativeState
 
@@ -36,17 +59,24 @@ structure ResolvedPhysicalTransportWinner {candidate : Type*}
   owner_resultant_nonweakening : ownerCoherence native ≤ ownerCoherence physical
   directed_current_integrity : CurrentIntegrityDominates pathState nativeState
 
-theorem active_deployment_is_resolved_transport {candidate : Type*}
-    (native physical : candidate) (strength threshold : ℝ)
-    (ownerCoherence : candidate → ℤ)
-    (pathState nativeState : FoldDepthState)
-    (hactive : PhysicalAuthorizerActive native physical strength threshold ownerCoherence)
-    (hbridge : PhysicalActionCurrentBridge physical native pathState nativeState) :
-    ResolvedPhysicalTransportWinner
-      (deployedCandidate native physical strength threshold ownerCoherence)
-      physical native pathState nativeState ownerCoherence := by
-  refine ⟨deployedCandidate_of_active native physical strength threshold ownerCoherence hactive,
-    hactive.1, hactive.2.2, hbridge.current_integrity⟩
+theorem frozenActiveDeployment_is_resolved_transport
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength)
+    (stateOf : candidate → FoldDepthState) (pathState nativeState : FoldDepthState)
+    (hactive : r.active)
+    (hbridge : AssumedSelectedPathCurrentDominance r.selector.physical r.selector.native
+      payloadDigest r.ownerPhaseReceipt stateOf pathState nativeState) :
+    ResolvedPhysicalTransportWinner r.deployed r.selector.physical r.selector.native
+      pathState nativeState r.coherence := by
+  refine ⟨?_, hactive.1, hactive.2.2, hbridge.current_integrity⟩
+  simp [FrozenDeploymentLawReceipt.deployed, hactive]
 
 /-- Conditional transfer from the physical interpretation to actual directed
 residual power.  Both one-sided empirical bridge inequalities remain premises. -/
