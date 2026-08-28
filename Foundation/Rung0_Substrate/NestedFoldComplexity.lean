@@ -474,7 +474,7 @@ def node_topOne_stable_of_foldErrorEnvelope : NodeMeta :=
 
 def node_topOne_stable_of_additive_fold_error : NodeMeta :=
   { decl := ``topOne_stable_of_additive_fold_error, rung := 0, kind := .proven,
-    title := "Nonexpansive multilevel folds admit the core additive error envelope, whose doubled pointwise margin preserves the unique top-one winner",
+    title := "Nonexpansive multilevel folds have the core additive error envelope, whose doubled pointwise margin preserves the unique top-one winner",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer H" }
 
 end Foundation.Rung0
