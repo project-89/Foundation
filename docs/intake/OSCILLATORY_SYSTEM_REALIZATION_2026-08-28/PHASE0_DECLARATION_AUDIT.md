@@ -283,3 +283,78 @@ finite-grid-to-diffusion limit, admit sparse single-site move graphs, identify
 the reverse initial ensemble with a measured final runtime law, derive an
 information-flow fluctuation theorem, or calibrate coherence capital in
 physical units. Those are the remaining teeth of the program.
+
+## 13. Phase-6 sparse local thermalization and reconciled roadmap
+
+`SparseNoisyOscillatorThermodynamics.lean` closes the first realism gap left by
+Phase 5:
+
+- `ReversibleSparseMarkovRates` permits zero transition rates while requiring
+  reciprocal positive support; unsupported edges contribute exactly zero and
+  are never passed to a logarithm;
+- the sparse master equation conserves probability, detailed balance implies
+  stationarity, entropy production is nonnegative, and relative-entropy
+  velocity is exactly minus entropy production;
+- `SingleSiteMove` relates finite phase configurations that differ at exactly
+  one oscillator site, and `unitSingleSiteAttempts` has support exactly on
+  those local moves;
+- destination-Boltzmann bias of the actual restricted `kuramotoEnergy` obeys
+  local detailed balance on every one-site edge, has the exact Gibbs law, and
+  inherits the sparse H theorem;
+- the passive calibrated-capital boundary survives unchanged: unpowered local
+  detailed-balance relaxation cannot produce positive calibrated capital.
+
+This is stronger and more physical than the Phase-5 complete-graph model, but
+it is not yet a diffusion theorem. In particular, no theorem in this phase
+identifies a lattice spacing, a mobility, a reservoir temperature in physical
+units, or a convergence topology.
+
+### Reconciled gap ledger
+
+The original program is now partitioned as follows.
+
+**Closed mathematical layers**
+
+- decoded reciprocal oscillator carriers and exact Kuramoto-gradient dynamics;
+- the directed gradient/current decomposition and its explicit power budget;
+- one constructive finite CLR/task-gradient family and the general named
+  CLR/task bridge;
+- NPD quotient mass/coupling compatibility, approximate-lock error,
+  winner-margin preservation, Fold recovery, and logarithmic live-work bounds;
+- continuous and topology-changing conditional coherence-capital production;
+- finite detailed-balance thermodynamics, Gibbs free-energy minimization,
+  entropy production, the H theorem, and the open-system negentropy ledger;
+- full-support finite noisy Kuramoto detailed balance and pathwise Crooks/IFT;
+- sparse single-site noisy Kuramoto detailed balance, stationarity, entropy
+  production, and the H theorem.
+
+**Explicit conditional bridges**
+
+- byte/runtime snapshots must satisfy the oscillator realization validator;
+- CLR must be identified with the task gradient for the nominated runtime task;
+- NPD/Fold boundaries must supply the certified energy-ordering receipt;
+- coherence capital requires a physical scale/calibration before it can be
+  compared numerically with entropy, work, information, or joules;
+- the frozen physical winner and semantic decoder require a computation
+  receipt; exact Fold recovery requires the retained archive;
+- pathwise reverse experiments require a checked reverse initial ensemble;
+- one joint raw receipt must bind every layer to the same run and state.
+
+**Open mathematical layers, in dependency order**
+
+1. a support-aware discrete-time path/fluctuation theorem for sparse local
+   moves (the continuous-time sparse H theorem is now available);
+2. a family of progressively finer phase grids with explicit local step size,
+   attempt scaling, and generator consistency;
+3. convergence of that family to a torus-valued noisy Kuramoto/Langevin
+   process, including the limiting Fokker--Planck and entropy-dissipation law;
+4. information-flow fluctuation laws for coupled learning/memory subsystems;
+5. physical metrology fixing temperature, mobility, time, energy, and capital
+   scales;
+6. an actual runtime conformance receipt and numerical-integrator refinement;
+7. laws selecting useful topology, attractors, and semantic readout; no current
+   theorem derives particle, atom, cell, organism, species, or mind semantics.
+
+The immediate next theorem should therefore be the sparse path law, followed
+by the grid-generator consistency theorem. The continuum limit must not be
+announced until the grid family, scaling, and convergence mode are explicit.
