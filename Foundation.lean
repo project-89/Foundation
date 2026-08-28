@@ -48,6 +48,7 @@ import Foundation.Rung0_Substrate.FoldRuntimeNPDComposition
 import Foundation.Rung0_Substrate.OscillatorySystemRealization
 import Foundation.Rung0_Substrate.OscillatoryPrimitiveGeneration
 import Foundation.Rung0_Substrate.OscillatoryCoherenceCapitalGrowth
+import Foundation.Rung0_Substrate.OscillatoryStructuralCapitalGrowth
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
 import Foundation.Rung0_Substrate.NonreciprocalFlow

@@ -187,3 +187,33 @@ energy ceiling, sustained strict power slack, or capital production across an
 actual topology-changing NPD/Fold boundary. Those are the next physical and
 multiscale realization obligations; particle-to-mind emergence is not a
 conclusion of this phase.
+
+## 10. Phase-3 topology-changing NPD/Fold capital boundary
+
+Closed conditionally in `OscillatoryStructuralCapitalGrowth.lean`:
+
+- one active NPD quotient is measured using the actual phase and coupling
+  states stored on each side of the hierarchy boundary;
+- an admissible boundary requires post-quotient Kuramoto energy not to exceed
+  pre-quotient energy, with both values below one explicit reserve ceiling;
+- the resulting energy-reserve alignment is nondecreasing, while the NPD
+  hierarchy level advances from `level` to `level + 1`;
+- nonnegative base richness and depth weight derive nondecreasing nested
+  capital;
+- strict energy descent with positive base richness, or a positive structural
+  dividend with positive alignment, derives strict capital growth;
+- the same bound Fold/NPD witness supplies total-mass conservation, the actual
+  quotient-error theorem, and exact selected-archive recovery;
+- a realized whole-system boundary is accepted as a certified step, while a
+  later capital-decreasing proposal restores the complete accepted state.
+
+Hostile controls prove that depth increase alone is insufficient when phase
+alignment collapses, and that `beta = 0` earns no structural dividend. The
+post-quotient energy ordering is therefore a real physical receipt obligation,
+not a disguised capital-growth field.
+
+Still open: deriving that energy receipt from a concrete merge/coarsening
+algorithm; composing many accepted continuous and topology-changing epochs;
+binding such a trace to runtime bytes and numerical error; and identifying
+which physical structures, if any, deserve particle/atom/cell/organ/species or
+mind semantics.
