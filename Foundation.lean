@@ -59,6 +59,7 @@ import Foundation.Rung0_Substrate.SparseOscillatorFluctuationTheorem
 import Foundation.Rung0_Substrate.FinitePhaseGridGeneratorConsistency
 import Foundation.Rung0_Substrate.PeriodicPhaseGridRemainder
 import Foundation.Rung0_Substrate.FinitePeriodicGeneratorConvergence
+import Foundation.Rung0_Substrate.UniformTorusGeneratorConsistency
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
 import Foundation.Rung0_Substrate.NonreciprocalFlow
