@@ -324,6 +324,95 @@ theorem boundedTraversal_with_logDepth (size candidatesScored : ℕ → ℕ)
 
 variable {candidate : Type*}
 
+/-! ### A concrete multilevel directed-quotient score trace -/
+
+/-- One heterogeneous directed quotient error datum.  Its scalar bound is not
+an arbitrary epsilon: it is computed by `directedAggregateErrorBound` from the
+level's masses, directed coupling, endpoint radii, and selected parent fiber. -/
+structure DirectedQuotientErrorDatum where
+  childCount : ℕ
+  parentCount : ℕ
+  parentOf : Fin childCount → Fin parentCount
+  mass : Fin childCount → ℝ
+  coupling : Fin childCount → Fin childCount → ℝ
+  radius : Fin childCount → ℝ
+  cluster : Fin parentCount
+
+/-- The explicit local error contributed by one directed quotient datum. -/
+noncomputable def DirectedQuotientErrorDatum.bound
+    (datum : DirectedQuotientErrorDatum) : ℝ :=
+  directedAggregateErrorBound datum.parentOf datum.mass datum.coupling
+    datum.radius datum.cluster
+
+/-- A finite score trace through `depth` quotient levels.  The transition law
+is pointwise and level-local: the previous score error is amplified by the
+declared Lipschitz constant, then the actual directed quotient datum contributes
+its computed local bound.  `step_bound` is the explicit bridge premise from
+state/field error to application score error; the quotient algebra alone does
+not prove that model-specific score map is Lipschitz.  No final accumulated
+error or winner conclusion is stored as a field. -/
+structure DirectedFoldScoreTrace (candidate : Type*) (depth : ℕ) where
+  exactScore : candidate → ℝ
+  scoreAt : ℕ → candidate → ℝ
+  quotientStep : ℕ → DirectedQuotientErrorDatum
+  lipschitz : ℕ → ℝ
+  initialError : ℝ
+  lipschitz_nonneg : ∀ level < depth, 0 ≤ lipschitz level
+  initial_bound : ∀ c,
+    |scoreAt 0 c - exactScore c| ≤ initialError
+  step_bound : ∀ level < depth, ∀ c,
+    |scoreAt (level + 1) c - exactScore c| ≤
+      lipschitz level * |scoreAt level c - exactScore c| +
+        (quotientStep level).bound
+
+/-- The local-error sequence of a concrete trace, exposing every level's
+`directedAggregateErrorBound`. -/
+noncomputable def DirectedFoldScoreTrace.localError
+    {depth : ℕ} (trace : DirectedFoldScoreTrace candidate depth) (level : ℕ) : ℝ :=
+  (trace.quotientStep level).bound
+
+/-- Induction over the concrete score trace derives the amplified envelope at
+every visited level.  In particular, the final pointwise error is a theorem,
+not a winner-stability premise. -/
+theorem DirectedFoldScoreTrace.pointwise_error_le_envelope
+    {depth : ℕ} (trace : DirectedFoldScoreTrace candidate depth) :
+    ∀ level, level ≤ depth → ∀ c,
+      |trace.scoreAt level c - trace.exactScore c| ≤
+        foldErrorEnvelope trace.lipschitz trace.localError
+          trace.initialError level := by
+  intro level hlevel
+  induction level with
+  | zero =>
+      intro c
+      simpa [foldErrorEnvelope] using trace.initial_bound c
+  | succ level ih =>
+      intro c
+      rw [foldErrorEnvelope]
+      have hlt : level < depth := by omega
+      exact (trace.step_bound level hlt c).trans
+        (add_le_add
+          (mul_le_mul_of_nonneg_left
+            (ih (Nat.le_of_succ_le hlevel) c)
+            (trace.lipschitz_nonneg level hlt))
+          le_rfl)
+
+/-- Winner stability for a concrete multilevel directed Fold trace.  The
+pointwise final error supplied to the repository's `2E` theorem is derived from
+the trace recurrence and its computed quotient bounds. -/
+theorem topOne_stable_of_directedFoldScoreTrace [Fintype candidate]
+    {depth : ℕ} (trace : DirectedFoldScoreTrace candidate depth)
+    (winner : candidate)
+    (hmargin : HasWinnerMargin trace.exactScore winner
+      (foldErrorEnvelope trace.lipschitz trace.localError
+        trace.initialError depth)) :
+    IsStrictTopOne (trace.scoreAt depth) winner := by
+  apply topOne_stable_of_winnerMargin trace.exactScore
+    (trace.scoreAt depth) winner
+    (foldErrorEnvelope trace.lipschitz trace.localError trace.initialError depth)
+    hmargin
+  intro c
+  exact trace.pointwise_error_le_envelope depth le_rfl c
+
 /-- Uniform error on pairwise score differences.  Unlike a pointwise error bound, this error is
 paid once in the winner margin rather than twice. -/
 def PairwiseScorePerturbation (score foldedScore : candidate → ℝ) (error : ℝ) : Prop :=
@@ -476,5 +565,10 @@ def node_topOne_stable_of_additive_fold_error : NodeMeta :=
   { decl := ``topOne_stable_of_additive_fold_error, rung := 0, kind := .proven,
     title := "Nonexpansive multilevel folds have the core additive error envelope, whose doubled pointwise margin preserves the unique top-one winner",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer H" }
+
+def node_topOne_stable_of_directedFoldScoreTrace : NodeMeta :=
+  { decl := ``topOne_stable_of_directedFoldScoreTrace, rung := 0, kind := .proven,
+    title := "A concrete multilevel score trace derives its final pointwise error from per-level directedAggregateErrorBound data and the Lipschitz recurrence, then preserves the strict top-one winner under the repository 2E margin",
+    paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layers E and H" }
 
 end Foundation.Rung0
