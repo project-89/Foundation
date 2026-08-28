@@ -569,3 +569,34 @@ is dense in the continuous torus observables, and is stable under the limiting
 Kuramoto generator. Only after that core theorem can the path-tightness,
 martingale-identification, and uniqueness layers instantiate the weak
 process-limit certificate.
+
+## 21. Phase-14 finite-chain Dynkin closure
+
+`FiniteGridDynkinMartingale.lean` closes the exact finite-state stochastic
+identity needed by a later martingale-problem argument:
+
+- `discreteGenerator` is the normalized sparse kernel generator `P - I`, and
+  `dynkinIncrement_conditionalMean_zero` proves its one-step compensated
+  increment has exact conditional mean zero;
+- `dynkinCompensated_conditionalMean` proves the pathwise identity on every
+  complete prefix, the atoms of the finite coordinate process's natural
+  filtration;
+- `dynkinCompensated_prefixIntegral` multiplies by the exact sparse path
+  probability, giving a division-free conditional-integral theorem that
+  remains valid on impossible prefixes rather than manufacturing `0 / 0`;
+- `dynkinCompensated_expectation_zero` sums those prefix atoms and proves zero
+  expectation at every finite horizon;
+- `uniformized_discreteGenerator_mul_frequency` proves exactly that the
+  discrete generator times the uniformization frequency is the original
+  continuous-time rate generator;
+- the rate-scaled prefix and finite-horizon theorems are instantiated on the
+  actual diffusion-scaled nearest-neighbor cyclic Kuramoto rates at resolution
+  `4 * 2^level`.
+
+This closes the finite-chain Dynkin algebra; it does not yet construct the
+independent Poisson clock or cadlag interpolation of the continuous-time
+chain. It also does not prove tightness, pass the martingale identity through
+weak limits, identify or prove uniqueness of the torus diffusion, or conclude
+process-law convergence. The next honest bridge must construct that
+interpolation and then discharge the compactness, identification, and
+uniqueness obligations in `OscillatorProcessLimit.lean`.
