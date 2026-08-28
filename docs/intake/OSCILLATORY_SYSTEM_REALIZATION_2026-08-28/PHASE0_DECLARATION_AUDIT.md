@@ -538,3 +538,34 @@ torus SDE existence/uniqueness, a martingale-problem convergence theorem,
 Skorokhod path space, or semigroup-generator convergence. These are now named
 construction tasks rather than conclusions hidden behind “generator
 consistency.”
+
+## 20. Phase-13 uniform finite-torus generator consistency
+
+`UniformTorusGeneratorConsistency.lean` closes the first of the four process
+obligations at a quantitative interface:
+
+- `UniformTaylorEnvelope` records global one-coordinate Taylor bounds for the
+  energy and observable over all full configurations;
+- the nonlinear exponential estimates for the thermal diffusion and drift
+  coefficients are derived from those Taylor bounds rather than stored as
+  generator-error conclusions;
+- `multivariateThermalGridGenerator_error_le_uniformMajorant` gives one
+  explicit finite inequality for every configuration;
+- `uniformFiniteGeneratorMajorant_tendsto_zero` makes the majorant vanish, and
+  `eventually_all_configurationGenerator_errors_lt` places the mesh cutoff
+  before the universal configuration quantifier;
+- the dyadic specialization therefore gives one refinement level after which
+  the full generator error is small everywhere on the finite torus;
+- `storedMultivariateGenerator_eq_unwrapped` transports every coordinate of a
+  stored cyclic generator through its explicit integer-winding seam witness;
+- under positive mobility and inverse temperature, every dyadic forward and
+  backward rate is positive while the same uniform error theorem holds.
+
+This is the first genuinely process-relevant generator estimate, but its global
+Taylor envelope remains an input. The next analytic theorem must construct that
+envelope for a finite multivariate trigonometric/Fourier core from explicit
+frequency and coefficient bounds, then prove that the core separates points,
+is dense in the continuous torus observables, and is stable under the limiting
+Kuramoto generator. Only after that core theorem can the path-tightness,
+martingale-identification, and uniqueness layers instantiate the weak
+process-limit certificate.
