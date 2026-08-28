@@ -45,6 +45,23 @@ def nodeCount : FoldArchive NodeId Leaf → ℕ
   | .leaf _ _ => 1
   | .parent _ left right => 1 + left.nodeCount + right.nodeCount
 
+/-- A full binary cold archive has exactly one fewer node than twice its leaf
+count.  The successor form avoids truncated-subtraction bookkeeping. -/
+theorem nodeCount_add_one_eq_two_mul_leaves_length
+    (archive : FoldArchive NodeId Leaf) :
+    archive.nodeCount + 1 = 2 * archive.leaves.length := by
+  induction archive with
+  | leaf id token => rfl
+  | parent id left right ihLeft ihRight =>
+      simp only [nodeCount, leaves, List.length_append]
+      omega
+
+theorem nodeCount_eq_two_mul_leaves_length_sub_one
+    (archive : FoldArchive NodeId Leaf) :
+    archive.nodeCount = 2 * archive.leaves.length - 1 := by
+  have h := nodeCount_add_one_eq_two_mul_leaves_length archive
+  omega
+
 @[simp] theorem leaves_leaf (id : NodeId) (token : Leaf) :
     leaves (.leaf id token) = [token] := rfl
 
@@ -257,26 +274,62 @@ theorem foldFingerprint_conservative_refinement
 
 /-! ## B. Binary-carry frontier -/
 
+/-- One actually stored historical bin.  It contains an archive-backed Fold
+node, not merely an occupied-level bit.  Natural identifiers/references are the
+runtime-neutral storage carrier for this frontier interface. -/
+structure BinaryHistoricalBin (Leaf : Type*) where
+  level : ℕ
+  node : FlatFoldNode ℕ Leaf ℕ
+  capacityClass_exact : node.capacityClass = level
+  leafCapacity_exact : node.coveredLeaves.length = 2 ^ level
+
+def binaryHistoricalMass {Leaf : Type*}
+    (bins : List (BinaryHistoricalBin Leaf)) : ℕ :=
+  (bins.map (fun bin ↦ bin.node.coveredLeaves.length)).sum
+
 /-- A certified binary-counter/LSM frontier after `T` leaves have arrived.
-`occupiedLevels` is a finset, so at most one completed bin occupies a level.
-The recent window remains exact and unfolded. -/
+Historical bins themselves are stored by level; `occupiedLevels` and
+`historicalMass` below are derived projections.  The recent window remains
+exact and unfolded. -/
 structure BinaryFoldFrontier (Leaf : Type*) (T W : ℕ) where
   recent : List Leaf
-  occupiedLevels : Finset ℕ
+  historicalBins : List (BinaryHistoricalBin Leaf)
+  levels_nodup : (historicalBins.map BinaryHistoricalBin.level).Nodup
+  levels_strict : (historicalBins.map BinaryHistoricalBin.level).Pairwise (· < ·)
   recent_bound : recent.length ≤ W
-  occupied_level_bound : ∀ level ∈ occupiedLevels, level ≤ Nat.log 2 T
-  historicalMass : ℕ
-  historicalMass_eq : historicalMass = ∑ level ∈ occupiedLevels, 2 ^ level
-  total_accounting : historicalMass + recent.length = T
+  occupied_level_bound : ∀ bin ∈ historicalBins, bin.level ≤ Nat.log 2 T
+  total_accounting : binaryHistoricalMass historicalBins + recent.length = T
 
 namespace BinaryFoldFrontier
 
 variable {Leaf : Type*} {T W : ℕ}
 
-/-- A finset representation gives the one-bin-per-level invariant exactly. -/
+/-- Occupancy is the finite projection of actually stored bins. -/
+def occupiedLevels (frontier : BinaryFoldFrontier Leaf T W) : Finset ℕ :=
+  frontier.historicalBins.map BinaryHistoricalBin.level |>.toFinset
+
+/-- Historical mass is the exact number of leaves retained in actual bins. -/
+def historicalMass (frontier : BinaryFoldFrontier Leaf T W) : ℕ :=
+  binaryHistoricalMass frontier.historicalBins
+
+/-- The actual stored levels are unique. -/
+theorem historical_bin_levels_nodup (frontier : BinaryFoldFrontier Leaf T W) :
+    (frontier.historicalBins.map BinaryHistoricalBin.level).Nodup :=
+  frontier.levels_nodup
+
+theorem historical_bin_levels_strict (frontier : BinaryFoldFrontier Leaf T W) :
+    (frontier.historicalBins.map BinaryHistoricalBin.level).Pairwise (· < ·) :=
+  frontier.levels_strict
+
+/-- A finset projection gives the one-bin-per-level invariant exactly. -/
 theorem at_most_one_bin_per_level (frontier : BinaryFoldFrontier Leaf T W)
     (level : ℕ) (h₁ h₂ : level ∈ frontier.occupiedLevels) : h₁ = h₂ := by
   exact Subsingleton.elim h₁ h₂
+
+theorem occupiedLevels_card_eq_bin_count (frontier : BinaryFoldFrontier Leaf T W) :
+    frontier.occupiedLevels.card = frontier.historicalBins.length := by
+  simpa [occupiedLevels] using
+    List.toFinset_card_of_nodup frontier.levels_nodup
 
 /-- Explicit finite historical-bin bound. -/
 theorem occupied_bin_count_le (frontier : BinaryFoldFrontier Leaf T W) :
@@ -284,7 +337,9 @@ theorem occupied_bin_count_le (frontier : BinaryFoldFrontier Leaf T W) :
   have hsubset : frontier.occupiedLevels ⊆ Finset.range (Nat.log 2 T + 1) := by
     intro level hlevel
     simp only [Finset.mem_range]
-    exact Nat.lt_succ_of_le (frontier.occupied_level_bound level hlevel)
+    simp only [occupiedLevels, List.mem_toFinset, List.mem_map] at hlevel
+    obtain ⟨bin, hbin, rfl⟩ := hlevel
+    exact Nat.lt_succ_of_le (frontier.occupied_level_bound bin hbin)
   simpa only [Finset.card_range] using Finset.card_le_card hsubset
 
 /-- Explicit finite live-frontier bound: exact recent leaves plus historical bins. -/
@@ -301,81 +356,17 @@ theorem total_archived_and_recent_mass (frontier : BinaryFoldFrontier Leaf T W) 
 
 /-- The sharper finite binary-mass equation exposed by the receipt. -/
 theorem historical_mass_eq_binary_sum (frontier : BinaryFoldFrontier Leaf T W) :
-    frontier.historicalMass = ∑ level ∈ frontier.occupiedLevels, 2 ^ level :=
-  frontier.historicalMass_eq
+    frontier.historicalMass =
+      (frontier.historicalBins.map (fun bin ↦ 2 ^ bin.level)).sum := by
+  unfold historicalMass
+  unfold binaryHistoricalMass
+  induction frontier.historicalBins with
+  | nil => rfl
+  | cons bin bins ih =>
+      simp only [List.map_cons, List.sum_cons]
+      rw [bin.leafCapacity_exact, ih]
 
 end BinaryFoldFrontier
-
-/-- Actual levels whose occupancy differs between two frontiers. -/
-def binaryChangedLevels {Leaf : Type*} {T W : ℕ}
-    (before : BinaryFoldFrontier Leaf T W)
-    (after : BinaryFoldFrontier Leaf (T + 1) W) : Finset ℕ :=
-  (before.occupiedLevels \ after.occupiedLevels) ∪
-    (after.occupiedLevels \ before.occupiedLevels)
-
-/-- A certified insertion/carry transition.  Levels below `lastChanged` were
-occupied, that level was the first empty bin, and the post-frontier is obtained
-by deleting the carried prefix and inserting that bin.  Thus the changed set is
-derived from the two frontiers rather than stored as a free certificate. -/
-structure BinaryCarryTransition (Leaf : Type*) (T W : ℕ)
-    (before : BinaryFoldFrontier Leaf T W)
-    (after : BinaryFoldFrontier Leaf (T + 1) W) where
-  lastChanged : ℕ
-  lower_occupied : ∀ level < lastChanged, level ∈ before.occupiedLevels
-  first_empty : lastChanged ∉ before.occupiedLevels
-  after_levels_eq : after.occupiedLevels =
-    insert lastChanged (before.occupiedLevels \ Finset.range (lastChanged + 1))
-  lastChanged_bound : lastChanged ≤ Nat.log 2 (T + 1)
-
-namespace BinaryCarryTransition
-
-variable {Leaf : Type*} {T W : ℕ}
-  {before : BinaryFoldFrontier Leaf T W}
-  {after : BinaryFoldFrontier Leaf (T + 1) W}
-
-theorem level_zero_changed (step : BinaryCarryTransition Leaf T W before after) :
-    0 ∈ binaryChangedLevels before after := by
-  by_cases hzero : step.lastChanged = 0
-  · have hempty0 : 0 ∉ before.occupiedLevels := by
-      simpa [hzero] using step.first_empty
-    simp [binaryChangedLevels, step.after_levels_eq, hzero, hempty0]
-  · have hlt : 0 < step.lastChanged := Nat.pos_of_ne_zero hzero
-    have hbefore := step.lower_occupied 0 hlt
-    have hne : 0 ≠ step.lastChanged := Nat.ne_of_lt hlt
-    have hnotafter : 0 ∉ after.occupiedLevels := by
-      rw [step.after_levels_eq]
-      simp [hne, Nat.lt_succ_of_lt hlt]
-    exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hbefore, hnotafter⟩)
-
-/-- The occupancy update makes the actual symmetric-difference set exactly the
-contiguous carry chain. -/
-theorem changedLevels_eq_range
-    (step : BinaryCarryTransition Leaf T W before after) :
-    binaryChangedLevels before after = Finset.range (step.lastChanged + 1) := by
-  ext level
-  rw [binaryChangedLevels, step.after_levels_eq]
-  by_cases hlt : level < step.lastChanged
-  · have hbefore := step.lower_occupied level hlt
-    have hne : level ≠ step.lastChanged := Nat.ne_of_lt hlt
-    have hrange : level < step.lastChanged + 1 :=
-      lt_trans hlt (Nat.lt_succ_self step.lastChanged)
-    simp [hbefore, hne, hrange]
-  · by_cases heq : level = step.lastChanged
-    · subst level
-      simp [step.first_empty]
-    · have hklt : step.lastChanged < level :=
-        lt_of_le_of_ne (Nat.le_of_not_gt hlt) (Ne.symm heq)
-      have hnotrange : ¬ level < step.lastChanged + 1 :=
-        Nat.not_lt_of_ge (Nat.succ_le_of_lt hklt)
-      simp [heq, hnotrange]
-
-/-- One insertion touches at most one finite binary carry chain. -/
-theorem changed_level_count_le (step : BinaryCarryTransition Leaf T W before after) :
-    (binaryChangedLevels before after).card ≤ Nat.log 2 (T + 1) + 1 := by
-  rw [changedLevels_eq_range step, Finset.card_range]
-  exact Nat.succ_le_succ step.lastChanged_bound
-
-end BinaryCarryTransition
 
 /-! Repeated carries derive conservation from actual adjacent-bin merges. -/
 
@@ -455,6 +446,226 @@ theorem repeated_carries_preserve_summaryMoment
   | refl => rfl
   | tail _ hstep ih => exact ih.trans (carryStep_summaryMoment_preserved hstep)
 
+/-! ### Actual binary insertion over stored historical nodes -/
+
+def binaryHistoricalNodeForest {Leaf : Type*}
+    (bins : List (BinaryHistoricalBin Leaf)) :
+    List (FlatFoldNode ℕ Leaf ℕ) :=
+  bins.map BinaryHistoricalBin.node
+
+def binaryHistoricalLeaves {Leaf : Type*}
+    (bins : List (BinaryHistoricalBin Leaf)) : List Leaf :=
+  foldForestLeaves (binaryHistoricalNodeForest bins)
+
+def binaryHistoricalNodeMass {Leaf : Type*}
+    (bins : List (BinaryHistoricalBin Leaf)) : ℝ :=
+  foldForestMass (binaryHistoricalNodeForest bins)
+
+def binaryHistoricalSummaryMoment {Leaf : Type*}
+    (bins : List (BinaryHistoricalBin Leaf)) : ℝ :=
+  foldForestSummaryMoment (binaryHistoricalNodeForest bins)
+
+theorem binaryHistoricalMass_eq_leaves_length {Leaf : Type*}
+    (bins : List (BinaryHistoricalBin Leaf)) :
+    binaryHistoricalMass bins = (binaryHistoricalLeaves bins).length := by
+  simp [binaryHistoricalMass, binaryHistoricalLeaves,
+    binaryHistoricalNodeForest, foldForestLeaves, Function.comp_def]
+
+/-- Insert one actual bin into an ordered binary frontier.  Unequal levels stop;
+equal levels must take a genuine `FoldCarryStep`, after which insertion
+continues with the actual merged bin.  There is no constructor from an
+unrelated before-forest to an arbitrary after-forest. -/
+inductive BinaryHistoricalInsert {Leaf : Type*} :
+    BinaryHistoricalBin Leaf → List (BinaryHistoricalBin Leaf) →
+      List (BinaryHistoricalBin Leaf) → ℕ → Prop
+  | placeEmpty (bin : BinaryHistoricalBin Leaf) :
+      BinaryHistoricalInsert bin [] [bin] 0
+  | placeBefore (bin head : BinaryHistoricalBin Leaf)
+      (rest : List (BinaryHistoricalBin Leaf)) (hlt : bin.level < head.level) :
+      BinaryHistoricalInsert bin (head :: rest) (bin :: head :: rest) 0
+  | carryEqual (bin head merged : BinaryHistoricalBin Leaf)
+      (rest out : List (BinaryHistoricalBin Leaf)) (carries : ℕ)
+      (heq : bin.level = head.level)
+      (hmergedLevel : merged.level = bin.level + 1)
+      (hstep : FoldCarryStep
+        (bin.node :: head.node :: binaryHistoricalNodeForest rest)
+        (merged.node :: binaryHistoricalNodeForest rest))
+      (htail : BinaryHistoricalInsert merged rest out carries) :
+      BinaryHistoricalInsert bin (head :: rest) out (carries + 1)
+
+theorem binaryHistoricalInsert_induces_carries {Leaf : Type*}
+    {bin : BinaryHistoricalBin Leaf} {before after : List (BinaryHistoricalBin Leaf)}
+    {carries : ℕ} (h : BinaryHistoricalInsert bin before after carries) :
+    Relation.ReflTransGen FoldCarryStep
+      (bin.node :: binaryHistoricalNodeForest before)
+      (binaryHistoricalNodeForest after) := by
+  induction h with
+  | placeEmpty => exact .refl
+  | placeBefore => exact .refl
+  | carryEqual bin head merged rest out carries heq hlevel hstep htail ih =>
+      exact (Relation.ReflTransGen.single hstep).trans ih
+
+theorem binaryHistoricalInsert_orderedLeaves {Leaf : Type*}
+    {bin : BinaryHistoricalBin Leaf} {before after : List (BinaryHistoricalBin Leaf)}
+    {carries : ℕ} (h : BinaryHistoricalInsert bin before after carries) :
+    binaryHistoricalLeaves after =
+      bin.node.coveredLeaves ++ binaryHistoricalLeaves before := by
+  have hp := repeated_carries_preserve_orderedLeaves
+    (binaryHistoricalInsert_induces_carries h)
+  simpa [binaryHistoricalLeaves, binaryHistoricalNodeForest, foldForestLeaves] using hp.symm
+
+theorem binaryHistoricalInsert_nodeMass {Leaf : Type*}
+    {bin : BinaryHistoricalBin Leaf} {before after : List (BinaryHistoricalBin Leaf)}
+    {carries : ℕ} (h : BinaryHistoricalInsert bin before after carries) :
+    binaryHistoricalNodeMass after =
+      bin.node.mass + binaryHistoricalNodeMass before := by
+  have hp := repeated_carries_preserve_mass
+    (binaryHistoricalInsert_induces_carries h)
+  simpa [binaryHistoricalNodeMass, binaryHistoricalNodeForest, foldForestMass] using hp.symm
+
+theorem binaryHistoricalInsert_summaryMoment {Leaf : Type*}
+    {bin : BinaryHistoricalBin Leaf} {before after : List (BinaryHistoricalBin Leaf)}
+    {carries : ℕ} (h : BinaryHistoricalInsert bin before after carries) :
+    binaryHistoricalSummaryMoment after =
+      bin.node.summaryMoment + binaryHistoricalSummaryMoment before := by
+  have hp := repeated_carries_preserve_summaryMoment
+    (binaryHistoricalInsert_induces_carries h)
+  simpa [binaryHistoricalSummaryMoment, binaryHistoricalNodeForest,
+    foldForestSummaryMoment] using hp.symm
+
+theorem binaryHistoricalInsert_result_level {Leaf : Type*}
+    {bin : BinaryHistoricalBin Leaf} {before after : List (BinaryHistoricalBin Leaf)}
+    {carries : ℕ} (h : BinaryHistoricalInsert bin before after carries) :
+    ∃ result ∈ after, result.level = bin.level + carries := by
+  induction h with
+  | placeEmpty bin => exact ⟨bin, by simp⟩
+  | placeBefore bin head rest hlt => exact ⟨bin, by simp⟩
+  | carryEqual bin head merged rest out carries heq hlevel hstep htail ih =>
+      obtain ⟨result, hresult, hresultLevel⟩ := ih
+      refine ⟨result, hresult, ?_⟩
+      omega
+
+/-- A complete incoming-leaf transition.  Material stays in the exact recent
+window while space remains.  Once the window is full, its oldest leaf becomes
+an actual level-zero archive bin and enters the genuine carry relation. -/
+inductive BinaryFrontierInsertion {Leaf : Type*} {T W : ℕ}
+    (incoming : Leaf) (before : BinaryFoldFrontier Leaf T W)
+    (after : BinaryFoldFrontier Leaf (T + 1) W) : Prop
+  | retainRecent
+      (hspace : before.recent.length < W)
+      (hrecent : after.recent = before.recent ++ [incoming])
+      (hbins : after.historicalBins = before.historicalBins) :
+      BinaryFrontierInsertion incoming before after
+  | expireAndCarry
+      (expired : Leaf) (tail : List Leaf)
+      (expiredBin : BinaryHistoricalBin Leaf) (carries : ℕ)
+      (hfull : before.recent.length = W)
+      (hbeforeRecent : before.recent = expired :: tail)
+      (hafterRecent : after.recent = tail ++ [incoming])
+      (hexpiredLeaves : expiredBin.node.coveredLeaves = [expired])
+      (hexpiredLevel : expiredBin.level = 0)
+      (hcarry : BinaryHistoricalInsert expiredBin before.historicalBins
+        after.historicalBins carries) :
+      BinaryFrontierInsertion incoming before after
+
+theorem frontierInsertion_total_leaf_count {Leaf : Type*} {T W : ℕ}
+    {incoming : Leaf} {before : BinaryFoldFrontier Leaf T W}
+    {after : BinaryFoldFrontier Leaf (T + 1) W}
+    (h : BinaryFrontierInsertion incoming before after) :
+    after.historicalMass + after.recent.length =
+      before.historicalMass + before.recent.length + 1 := by
+  cases h with
+  | retainRecent hspace hrecent hbins =>
+      simp [BinaryFoldFrontier.historicalMass, hrecent, hbins, Nat.add_assoc]
+  | expireAndCarry expired tail expiredBin carries hfull hbefore hafter hexpired hlevel hcarry =>
+      have hleaves := binaryHistoricalInsert_orderedLeaves hcarry
+      have hmassAfter := binaryHistoricalMass_eq_leaves_length after.historicalBins
+      have hmassBefore := binaryHistoricalMass_eq_leaves_length before.historicalBins
+      rw [BinaryFoldFrontier.historicalMass, BinaryFoldFrontier.historicalMass,
+        hmassAfter, hmassBefore, hleaves, hexpired, hbefore, hafter]
+      simp only [List.length_append, List.length_cons, List.length_nil, Nat.zero_add]
+      omega
+
+theorem frontierInsertion_expired_archive_exact {Leaf : Type*} {T W : ℕ}
+    {incoming expired : Leaf} {tail : List Leaf}
+    {before : BinaryFoldFrontier Leaf T W}
+    {after : BinaryFoldFrontier Leaf (T + 1) W}
+    {expiredBin : BinaryHistoricalBin Leaf} {carries : ℕ}
+    (_hbefore : before.recent = expired :: tail)
+    (_hafter : after.recent = tail ++ [incoming])
+    (hexpired : expiredBin.node.coveredLeaves = [expired])
+    (_hlevel : expiredBin.level = 0)
+    (hcarry : BinaryHistoricalInsert expiredBin before.historicalBins
+      after.historicalBins carries) :
+    binaryHistoricalLeaves after.historicalBins =
+      [expired] ++ binaryHistoricalLeaves before.historicalBins := by
+  rw [binaryHistoricalInsert_orderedLeaves hcarry, hexpired]
+
+/-- The actual terminal carried bin lies in the post-frontier.  Its certified
+level gives the finite logarithmic carry bound. -/
+theorem frontierInsertion_carryCount_le_log {Leaf : Type*} {T W : ℕ}
+    {before : BinaryFoldFrontier Leaf T W}
+    {after : BinaryFoldFrontier Leaf (T + 1) W}
+    {expiredBin : BinaryHistoricalBin Leaf} {carries : ℕ}
+    (hlevel : expiredBin.level = 0)
+    (hcarry : BinaryHistoricalInsert expiredBin before.historicalBins
+      after.historicalBins carries) :
+    carries ≤ Nat.log 2 (T + 1) := by
+  obtain ⟨result, hresult, hresultLevel⟩ :=
+    binaryHistoricalInsert_result_level hcarry
+  have hbound := after.occupied_level_bound result hresult
+  omega
+
+theorem frontierInsertion_changedLevelCount_le_log {Leaf : Type*} {T W : ℕ}
+    {before : BinaryFoldFrontier Leaf T W}
+    {after : BinaryFoldFrontier Leaf (T + 1) W}
+    {expiredBin : BinaryHistoricalBin Leaf} {carries : ℕ}
+    (hlevel : expiredBin.level = 0)
+    (hcarry : BinaryHistoricalInsert expiredBin before.historicalBins
+      after.historicalBins carries) :
+    carries + 1 ≤ Nat.log 2 (T + 1) + 1 :=
+  Nat.succ_le_succ (frontierInsertion_carryCount_le_log hlevel hcarry)
+
+/-- Total cold-archive nodes across resident bins.  Bins are separate roots, so
+the list sum counts each stored archive node exactly once. -/
+def binaryHistoricalArchiveNodeCount {Leaf : Type*}
+    (bins : List (BinaryHistoricalBin Leaf)) : ℕ :=
+  (bins.map (fun bin ↦ bin.node.coldArchive.nodeCount)).sum
+
+/-- Exact forest form of the full-binary-tree identity, with one root discount
+per independently stored historical bin. -/
+theorem binaryHistoricalArchiveNodeCount_add_binCount
+    {Leaf : Type*} (bins : List (BinaryHistoricalBin Leaf)) :
+    binaryHistoricalArchiveNodeCount bins + bins.length =
+      2 * binaryHistoricalMass bins := by
+  induction bins with
+  | nil => rfl
+  | cons bin bins ih =>
+      have harchive :=
+        FoldArchive.nodeCount_add_one_eq_two_mul_leaves_length bin.node.coldArchive
+      rw [bin.node.archive_exact] at harchive
+      change bin.node.coldArchive.nodeCount +
+          binaryHistoricalArchiveNodeCount bins + (bins.length + 1) =
+        2 * (bin.node.coveredLeaves.length + binaryHistoricalMass bins)
+      calc
+        bin.node.coldArchive.nodeCount + binaryHistoricalArchiveNodeCount bins +
+              (bins.length + 1) =
+            (bin.node.coldArchive.nodeCount + 1) +
+              (binaryHistoricalArchiveNodeCount bins + bins.length) := by omega
+        _ = 2 * bin.node.coveredLeaves.length +
+              2 * binaryHistoricalMass bins := by rw [harchive, ih]
+        _ = 2 * (bin.node.coveredLeaves.length + binaryHistoricalMass bins) := by omega
+
+/-- Finite archive-node bound for an actual frontier.  This is archive storage,
+not live attention work and not an asymptotic claim. -/
+theorem frontier_archiveNodeCount_le_twice_historicalMass
+    {Leaf : Type*} {T W : ℕ} (frontier : BinaryFoldFrontier Leaf T W) :
+    binaryHistoricalArchiveNodeCount frontier.historicalBins ≤
+      2 * frontier.historicalMass := by
+  have h := binaryHistoricalArchiveNodeCount_add_binCount frontier.historicalBins
+  unfold BinaryFoldFrontier.historicalMass
+  omega
+
 /-! ## C. Exact provenance and unfold -/
 
 namespace FoldArchive
@@ -532,9 +743,9 @@ def AdmissibleRefold (parent left right : FlatFoldNode NodeId Leaf ArchiveRef) :
   parent.summaryMoment = left.summaryMoment + right.summaryMoment ∧
   parent.coldArchive = .parent parent.id left.coldArchive right.coldArchive
 
-/-- Unfold followed by an admissible refold preserves exactly the conservative
-view.  The theorem needs the archive/provenance witness; summary data alone is
-insufficient. -/
+/-- This projection theorem uses only the mass, coverage, and summary clauses
+of admissibility.  Archive/provenance preservation is stated by the stronger
+`unfold_refold_verifiedView` below. -/
 theorem unfold_refold_preserves_conservativeView
     (parent left right : FlatFoldNode NodeId Leaf ArchiveRef)
     (newArchiveRef : ArchiveRef) (h : AdmissibleRefold parent left right) :
@@ -543,14 +754,42 @@ theorem unfold_refold_preserves_conservativeView
   rcases h with ⟨hmass, hleaves, _hchildren, hsummary, _harchive⟩
   ext <;> simp [conservativeView, merge, hmass, hleaves, hsummary]
 
+/-- The refold view whose equality includes the registered children and exact
+cold archive, rather than silently projecting them away. -/
+@[ext] structure VerifiedRefoldView (NodeId Leaf ArchiveRef : Type*) where
+  mass : ℝ
+  orderedLeaves : List Leaf
+  childProvenance : List NodeId
+  summaryMoment : ℝ
+  coldArchive : FoldArchive NodeId Leaf
+
+def verifiedRefoldView (node : FlatFoldNode NodeId Leaf ArchiveRef) :
+    VerifiedRefoldView NodeId Leaf ArchiveRef where
+  mass := node.mass
+  orderedLeaves := node.coveredLeaves
+  childProvenance := node.childProvenance
+  summaryMoment := node.summaryMoment
+  coldArchive := node.coldArchive
+
+/-- Unfold followed by admissible refold preserves conservation, ordered
+coverage, registered child provenance, and the exact archive.  Every clause of
+`AdmissibleRefold` is load-bearing in this conclusion. -/
+theorem unfold_refold_verifiedView
+    (parent left right : FlatFoldNode NodeId Leaf ArchiveRef)
+    (newArchiveRef : ArchiveRef) (h : AdmissibleRefold parent left right) :
+    verifiedRefoldView (merge parent.id newArchiveRef left right) =
+      verifiedRefoldView parent := by
+  rcases h with ⟨hmass, hleaves, hchildren, hsummary, harchive⟩
+  ext <;> simp [verifiedRefoldView, merge, hmass, hleaves, hchildren,
+    hsummary, harchive]
+
 end FlatFoldNode
 
 /-! ## D. Runtime conformance receipts -/
 
 /-- Untrusted runtime data.  Validation below relates every semantic field to a
 formal node.  Merely constructing this record proves nothing. -/
-structure FoldRuntimeReceipt
-    (NodeId Leaf ArchiveRef Candidate PayloadDigest : Type*) where
+structure FoldRuntimeReceipt (NodeId Leaf ArchiveRef : Type*) where
   nodeId : NodeId
   level : ℕ
   capacityClass : ℕ
@@ -559,17 +798,15 @@ structure FoldRuntimeReceipt
   coveredLeaves : List Leaf
   summaryMoment : ℝ
   phaseFingerprint : Option ℂ
-  candidateScores : List (Candidate × ℝ)
-  payloadDigest : PayloadDigest
   archiveRef : ArchiveRef
   archive : FoldArchive NodeId Leaf
 
-/-- The checkable correspondence predicate.  Candidate scores and payload
-digest remain receipt data for later laws; this layer makes no claim about
-their empirical origin. -/
+/-- The checkable storage correspondence predicate.  Candidate scores and
+payload digests are deliberately absent: the selector layer owns and validates
+those fields in its separate physical-selection receipt. -/
 def ValidFoldRuntimeReceipt
-    {NodeId Leaf ArchiveRef Candidate PayloadDigest : Type*}
-    (receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef Candidate PayloadDigest)
+    {NodeId Leaf ArchiveRef : Type*}
+    (receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef)
     (node : FlatFoldNode NodeId Leaf ArchiveRef) : Prop :=
   receipt.nodeId = node.id ∧
   receipt.level = node.level ∧
@@ -583,8 +820,8 @@ def ValidFoldRuntimeReceipt
   receipt.archive = node.coldArchive
 
 theorem validReceipt_mass_positive
-    {NodeId Leaf ArchiveRef Candidate PayloadDigest : Type*}
-    {receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef Candidate PayloadDigest}
+    {NodeId Leaf ArchiveRef : Type*}
+    {receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef}
     {node : FlatFoldNode NodeId Leaf ArchiveRef}
     (h : ValidFoldRuntimeReceipt receipt node) : 0 < receipt.mass := by
   rcases h with ⟨_hid, _hlevel, _hcapacity, hmass, _hchildren,
@@ -593,8 +830,8 @@ theorem validReceipt_mass_positive
   exact node.mass_pos
 
 theorem validReceipt_archive_exact
-    {NodeId Leaf ArchiveRef Candidate PayloadDigest : Type*}
-    {receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef Candidate PayloadDigest}
+    {NodeId Leaf ArchiveRef : Type*}
+    {receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef}
     {node : FlatFoldNode NodeId Leaf ArchiveRef}
     (h : ValidFoldRuntimeReceipt receipt node) :
     receipt.archive.leaves = receipt.coveredLeaves := by
@@ -604,8 +841,8 @@ theorem validReceipt_archive_exact
   exact node.archive_exact
 
 theorem validReceipt_child_provenance_exact
-    {NodeId Leaf ArchiveRef Candidate PayloadDigest : Type*}
-    {receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef Candidate PayloadDigest}
+    {NodeId Leaf ArchiveRef : Type*}
+    {receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef}
     {node : FlatFoldNode NodeId Leaf ArchiveRef}
     (h : ValidFoldRuntimeReceipt receipt node) :
     receipt.archive.children = receipt.childIds := by
@@ -615,8 +852,8 @@ theorem validReceipt_child_provenance_exact
   exact node.provenance_exact
 
 theorem validReceipt_recursive_unfold_exact
-    {NodeId Leaf ArchiveRef Candidate PayloadDigest : Type*}
-    {receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef Candidate PayloadDigest}
+    {NodeId Leaf ArchiveRef : Type*}
+    {receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef}
     {node : FlatFoldNode NodeId Leaf ArchiveRef}
     (h : ValidFoldRuntimeReceipt receipt node) :
     receipt.archive.recursiveUnfold = receipt.coveredLeaves := by
@@ -655,8 +892,8 @@ theorem validFrontierReceipt_inherits_bounds
 
 /-!
 Scientific boundary: these inheritance theorems are conditional.  This module
-does not construct a receipt from Python, validate a payload digest, or assert
-that any current runtime satisfies `ValidFoldRuntimeReceipt` or
+does not construct a receipt from Python or assert that any current runtime
+satisfies `ValidFoldRuntimeReceipt` or
 `ValidFoldFrontierReceipt`.
 -/
 
