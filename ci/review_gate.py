@@ -455,7 +455,10 @@ def resolve_cert_python(repo: Path, explicit: Path | None = None) -> Path:
             env=sanitize_environment(),
         )
         if result.returncode == 0:
-            return candidate.resolve()
+            # Preserve the invoked venv path.  Resolving its ``python`` symlink
+            # to the Cellar/system executable discards ``pyvenv.cfg`` discovery
+            # and silently loses the certified numpy/scipy environment.
+            return Path(os.path.abspath(candidate))
     raise ReviewGateError("no review Python with numpy+scipy is available")
 
 

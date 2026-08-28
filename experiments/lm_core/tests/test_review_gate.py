@@ -150,6 +150,23 @@ class ReviewGateTests(unittest.TestCase):
         self.assertNotIn("FOUNDATION_PYTHON", environment)
         self.assertNotIn("FOUNDATION_TELEMETRY_OUTPUT_DIR", environment)
 
+    def test_cert_python_keeps_the_venv_symlink_as_executed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory)
+            repo = parent / "repo"
+            repo.mkdir()
+            executable = parent / "venv/bin/python"
+            executable.parent.mkdir(parents=True)
+            executable.symlink_to(Path(sys.executable).resolve())
+            with mock.patch.object(
+                GATE, "common_git_dir", return_value=parent / "git-common"
+            ), mock.patch.object(
+                GATE.subprocess, "run", return_value=mock.Mock(returncode=0)
+            ):
+                resolved = GATE.resolve_cert_python(repo, executable)
+            self.assertEqual(resolved, executable.absolute())
+            self.assertNotEqual(resolved, executable.resolve())
+
     def test_candidate_must_be_detached_exact_and_clean(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory) / "repo"
