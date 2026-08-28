@@ -333,10 +333,20 @@ theorem physicalSelectionReceipt_deterministic
     physicalWinner_deterministic action nativeRank payloadDigest hinj
       a.physical_contract b.physical_contract⟩
 
-/-- A checkable mathematical nearest-integer, ties-to-even relation. -/
+/-- Exact nearest-integer rounding with half ties sent to the even integer. -/
+noncomputable def tiesToEvenRound (x : ℝ) : ℤ :=
+  let lower : ℤ := ⌊x⌋
+  if Int.fract x < 1 / 2 then lower
+  else if 1 / 2 < Int.fract x then lower + 1
+  else if Even lower then lower else lower + 1
+
+/-- Checkable graph of `tiesToEvenRound`. -/
 def IsTiesToEvenRounded (x : ℝ) (z : ℤ) : Prop :=
-  (∀ w : ℤ, |x - z| ≤ |x - w|) ∧
-  (|x - z| = 1 / 2 → Even z)
+  z = tiesToEvenRound x
+
+theorem tiesToEvenRounded_deterministic {x : ℝ} {a b : ℤ}
+    (ha : IsTiesToEvenRounded x a) (hb : IsTiesToEvenRounded x b) : a = b := by
+  exact ha.trans hb.symm
 
 /-- Native score receipt: winner units are rounded from the aggregate residual,
 while `ValidNativeRanks` separately consumes the unrounded residual.  IEEE
@@ -361,10 +371,30 @@ structure EmittedPhysicalScoreReceipt {candidate : Type*}
   emitted_rounding : ∀ j,
     IsTiesToEvenRounded ((pico : ℝ) * idealAction j) (emittedUnits j)
 
+/-- Checked emitted unit for the PICO-scaled normalized native margin. -/
+structure EmittedNormalizedMarginReceipt (idealUnits : ℝ) where
+  emittedUnits : ℤ
+  emitted_rounding : IsTiesToEvenRounded idealUnits emittedUnits
+
+theorem emittedNormalizedMarginReceipt_deterministic {idealUnits : ℝ}
+    (a b : EmittedNormalizedMarginReceipt idealUnits) :
+    a.emittedUnits = b.emittedUnits :=
+  tiesToEvenRounded_deterministic a.emitted_rounding b.emitted_rounding
+
 /-- Exact frozen integer scale used by the runtime law. -/
 def foldPico : ℕ := 10 ^ 12
 
 theorem foldPico_eq : foldPico = 1000000000000 := by norm_num [foldPico]
+
+/-- Hostile rounding boundary: the ideal one-third-PICO value is not the
+integer emitted unit, so deployment must consume a rounding receipt. -/
+theorem oneThirdPico_unrounded_ne_emitted :
+    (foldPico : ℝ) / 3 ≠ (333333333333 : ℝ) := by
+  norm_num [foldPico]
+
+theorem tiesToEvenRound_oneThirdPico :
+    tiesToEvenRound ((foldPico : ℝ) / 3) = 333333333333 := by
+  norm_num [tiesToEvenRound, foldPico, Int.fract]
 
 def emittedNativeScore {candidate : Type*} {aggregateResidual : candidate → ℝ}
     (receipt : EmittedNativeScoreReceipt aggregateResidual) (j : candidate) : ℝ :=
@@ -386,6 +416,12 @@ structure FrozenFiniteSelectorReceipt
     (nativeEmission : EmittedNativeScoreReceipt aggregateResidual)
     (physicalEmission : EmittedPhysicalScoreReceipt idealAction) where
   at_least_four : 4 ≤ Fintype.card candidate
+  candidateMeasurements : candidate → ThreeOwnerPhysicalMeasurements
+  featureExtrema : PhysicalFeatureExtrema
+  fullSetExtrema : AreFullSetExtrema
+    (fun j ↦ frozenPhysicalPathFeatures (candidateMeasurements j)) featureExtrema
+  idealAction_binding : idealAction = physicalActionScore
+    (fun j ↦ frozenPhysicalPathFeatures (candidateMeasurements j)) featureExtrema
   native_pico_exact : nativeEmission.pico = foldPico
   physical_pico_exact : physicalEmission.pico = foldPico
   nativeRanks_valid : ValidNativeRanks aggregateResidual payloadDigest nativeRank
@@ -395,6 +431,34 @@ structure FrozenFiniteSelectorReceipt
   native_contract : IsNativeWinner (emittedNativeScore nativeEmission) payloadDigest native
   physical_contract : IsPhysicalWinner (emittedPhysicalAction physicalEmission)
     nativeRank payloadDigest physical
+
+theorem frozenSelector_idealAction_eq_physicalAction
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    (aggregateResidual idealAction : candidate → ℝ)
+    (nativeRank : candidate → ℕ) (payloadDigest : candidate → digest)
+    (nativeEmission : EmittedNativeScoreReceipt aggregateResidual)
+    (physicalEmission : EmittedPhysicalScoreReceipt idealAction)
+    (r : FrozenFiniteSelectorReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission) (j : candidate) :
+    idealAction j = physicalActionScore
+      (fun i ↦ frozenPhysicalPathFeatures (r.candidateMeasurements i))
+      r.featureExtrema j := by
+  exact congrFun r.idealAction_binding j
+
+theorem frozenSelector_idealAction_bounds
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    (aggregateResidual idealAction : candidate → ℝ)
+    (nativeRank : candidate → ℕ) (payloadDigest : candidate → digest)
+    (nativeEmission : EmittedNativeScoreReceipt aggregateResidual)
+    (physicalEmission : EmittedPhysicalScoreReceipt idealAction)
+    (r : FrozenFiniteSelectorReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission) (j : candidate) :
+    0 ≤ idealAction j ∧ idealAction j ≤ 1 := by
+  rw [frozenSelector_idealAction_eq_physicalAction aggregateResidual idealAction nativeRank
+    payloadDigest nativeEmission physicalEmission r j]
+  exact physicalActionScore_bounds _ _ r.fullSetExtrema j
 
 theorem frozenFiniteSelectorReceipt_deterministic
     {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
@@ -561,6 +625,17 @@ def IsSecondTopOne {candidate : Type*} (score : candidate → ℝ)
     (winner second : candidate) : Prop :=
   second ≠ winner ∧ ∀ j, j ≠ winner → score j ≤ score second
 
+/-- Ideal real before the runtime's final ties-to-even integer emission. -/
+noncomputable def idealNormalizedNativeMarginUnits
+    {candidate : Type*} {aggregateResidual : candidate → ℝ}
+    (nativeEmission : EmittedNativeScoreReceipt aggregateResidual)
+    (native nativeSecond : candidate) (nativeFullLo : ℝ) : ℝ :=
+  (foldPico : ℝ) * normalizedNativeMargin
+    (emittedNativeScore nativeEmission native)
+    (emittedNativeScore nativeEmission nativeSecond)
+    nativeFullLo
+    (emittedNativeScore nativeEmission native)
+
 /-- Complete frozen deployment-law receipt.  Its strength, threshold, and
 coherence are derived below from these bound receipts; none is a substitutable
 scalar input. -/
@@ -583,6 +658,8 @@ structure FrozenDeploymentLawReceipt
   nativeFullLo : ℝ
   nativeFullLo_lower : ∀ j, nativeFullLo ≤ emittedNativeScore nativeEmission j
   nativeFullLo_attained : ∃ j, emittedNativeScore nativeEmission j = nativeFullLo
+  nativeMarginEmission : EmittedNormalizedMarginReceipt
+    (idealNormalizedNativeMarginUnits nativeEmission selector.native nativeSecond nativeFullLo)
   thresholdReceipt : Rank25ReferenceReceipt referenceStrength
   ownerPhaseReceipt : CandidateOwnerPhaseUnitReceipt candidate
 
@@ -596,11 +673,45 @@ noncomputable def FrozenDeploymentLawReceipt.nativeNormalizedMargin
     {referenceStrength : Fin 32 → ℝ}
     (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
       nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) : ℝ :=
-  (foldPico : ℝ) * normalizedNativeMargin
-    (emittedNativeScore nativeEmission r.selector.native)
-    (emittedNativeScore nativeEmission r.nativeSecond)
-    r.nativeFullLo
-    (emittedNativeScore nativeEmission r.selector.native)
+  r.nativeMarginEmission.emittedUnits
+
+noncomputable def FrozenDeploymentLawReceipt.idealNativeNormalizedMargin
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) : ℝ :=
+  idealNormalizedNativeMarginUnits nativeEmission r.selector.native r.nativeSecond r.nativeFullLo
+
+theorem frozenDeployment_nativeMargin_is_emitted
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) :
+    r.nativeNormalizedMargin = r.nativeMarginEmission.emittedUnits := rfl
+
+theorem frozenDeployment_nativeMargin_rounding
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) :
+    IsTiesToEvenRounded r.idealNativeNormalizedMargin
+      r.nativeMarginEmission.emittedUnits :=
+  r.nativeMarginEmission.emitted_rounding
 
 def FrozenDeploymentLawReceipt.physicalActionMargin
     {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
