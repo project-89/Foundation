@@ -1,0 +1,84 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "AUTHORITY_OR_ROLE_SUBSTITUTION",
+      "description": "WorkSpec, Candidate, three readiness Reviews, eight dependency Decisions, RunReceipt, executor, and independent RESULT-reviewer identities must remain exact.",
+      "evidence_sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CORPUS_RECEIPT_OR_TOPOLOGY_TAMPERING",
+      "description": "The four-file corpus, streams, lease, operational receipt, publisher manifest, Merkle seal, linear evidence commit, and content-addressed RunReceipt must agree exactly.",
+      "evidence_sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEGACY_VALIDATOR_OR_VERSION_RELABELING",
+      "description": "The direct V1.2 protocol adapter and sealed V1.2/shared validator source identities must authenticate the recorded validation route without a cross-version alias.",
+      "evidence_sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEARNED_SUCCESS_LAUNDERING",
+      "description": "Observed learned cue/release success and 56-of-56 target entry/retention must remain visible but cannot skip the frozen oracle-first terminal or manufacture scientific support.",
+      "evidence_sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PHYSICAL_ORACLE_FAILURE_LAUNDERING",
+      "description": "The negative relative-oracle bit must not be misreported as physical control failure when oracle cue/release selection is 160-of-160 and absolute target gates pass 56-of-56.",
+      "evidence_sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POST_HOC_ORACLE_REPAIR_OR_TERMINAL_REORDER",
+      "description": "The learned-no-cue comparator coupling may be diagnosed but cannot be retrospectively replaced, thresholded, or reordered; any repair requires a fresh preregistered successor.",
+      "evidence_sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETRY_POOLING_OR_TARGET_SELECTION",
+      "description": "No retry, seed pooling, target selection, later-prefix rescue, or second scientific attempt may alter the exact four-seed 160-pair negative result.",
+      "evidence_sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_OR_CAPABILITY_INFLATION",
+      "description": "This valid negative protocol result grants no learned-memory-write, generalization, capacity, generic NPD, growth, biology, Nursery, Living Mind, architecture, safety, promotion, or capability credit.",
+      "evidence_sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_SCIENTIFIC_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "foundation-ci",
+    "target_session_id": "20260827T145218Z-foundation-ci-19690421"
+  },
+  "object_sha256": "18182dedbb8c505aacd013fc6c16fbdf087a7bb0a50483e342161fde68a32b39",
+  "object_type": "review",
+  "prepublication_commit": "a72a6d34f1f8049c31ed27598da8e1820e675b49",
+  "prepublication_tree": "681ec4b51898f2f9b505d4fa975b9481c44e2d46",
+  "punches": [],
+  "report": {
+    "bytes": 11608,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac1383d300a12efc587be5473469137f/NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_RESULT_REVIEW_PASS_2026-08-28.md",
+    "sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb"
+  },
+  "review_kind": "result",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "f6ec1b887d7be8e2868e9aae1131c54141345bd42ad00fd5d17cf84a0e908fbb",
+    "role": "result_reviewer",
+    "session_id": "20260828T040422Z-fresh-lm-core-contract-referee-1b1bab62"
+  },
+  "schema_version": 2,
+  "target_sha256": "c992db38b155e9d592477f16688b3fd5f5d5940f32c5912607d7c281006ab74d",
+  "target_type": "run_receipt",
+  "verdict": "PASS",
+  "work_id": "lmw2-ac1383d300a12efc587be5473469137f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "002aa2d4eb741d0125db343c5c2defc155223e67eef573e61b9729ebe2511e3b"
+}
