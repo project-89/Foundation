@@ -43,8 +43,11 @@ variable {Coordinate : Type*} [Fintype Coordinate] [DecidableEq Coordinate]
 
 The constants multiply the powers of the mesh displayed in the field statements.  Thus the
 factorials from Taylor's theorem may either be absorbed into these constants or retained by a
-concrete Fourier-core constructor.  Crucially, none of the fields assumes a thermal coefficient
-or generator error bound: those nonlinear estimates are proved below. -/
+concrete Fourier-core constructor.  The three centered-difference fields are restricted to
+nonzero mesh: because Lean totalizes division, imposing their quadratic error bounds at zero
+would incorrectly force the represented first and second derivatives to vanish.  Crucially,
+none of the fields assumes a thermal coefficient or generator error bound: those nonlinear
+estimates are proved below. -/
 structure UniformTaylorEnvelope
     (energy : PeriodicCoordinateFunction (Coordinate := Coordinate) 3)
     (observable : PeriodicCoordinateFunction (Coordinate := Coordinate) 4) where
@@ -75,13 +78,13 @@ structure UniformTaylorEnvelope
     |energy (forwardConfiguration configuration mesh i) - 2 * energy configuration +
         energy (backwardConfiguration configuration mesh i)| ≤
       energySymmetricConstant * mesh ^ 2
-  energy_first_difference_bound : ∀ configuration i mesh,
+  energy_first_difference_bound : ∀ configuration i mesh, mesh ≠ 0 →
     firstDifferenceError (coordinateSlice energy configuration i) (configuration i) mesh ≤
       energyFirstErrorConstant * mesh ^ 2
-  observable_first_difference_bound : ∀ configuration i mesh,
+  observable_first_difference_bound : ∀ configuration i mesh, mesh ≠ 0 →
     firstDifferenceError (coordinateSlice observable configuration i) (configuration i) mesh ≤
       observableFirstErrorConstant * mesh ^ 2
-  observable_second_difference_bound : ∀ configuration i mesh,
+  observable_second_difference_bound : ∀ configuration i mesh, mesh ≠ 0 →
     secondDifferenceError (coordinateSlice observable configuration i) (configuration i) mesh ≤
       observableSecondErrorConstant * mesh ^ 2
   energy_derivative_bound : ∀ configuration i,
@@ -348,7 +351,7 @@ theorem driftCoefficientError_le_uniformMajorant
         envelope.energyFirstErrorConstant * mesh ^ 2 := by
     simpa [firstDifferenceError, centralFirstDifference, lift, coordinateSlice,
       forwardIncrement, backwardIncrement, forwardConfiguration, backwardConfiguration] using
-      envelope.energy_first_difference_bound configuration i mesh
+      envelope.energy_first_difference_bound configuration i mesh hmesh
   have hweightForward : thermalWeight beta lift (configuration i) mesh =
       1 + (-(beta / 2) * forwardIncrement) + forwardRemainder := by
     simp [thermalWeight, lift, coordinateSlice, forwardIncrement, forwardConfiguration,
@@ -557,11 +560,11 @@ theorem coordinateGeneratorMajorant_le_uniformLocal
   have hfirst : firstDifferenceError observableLift (configuration i) mesh ≤
       envelope.observableFirstErrorConstant * mesh ^ 2 := by
     simpa [observableLift] using
-      envelope.observable_first_difference_bound configuration i mesh
+      envelope.observable_first_difference_bound configuration i mesh hmesh
   have hsecond : secondDifferenceError observableLift (configuration i) mesh ≤
       envelope.observableSecondErrorConstant * mesh ^ 2 := by
     simpa [observableLift] using
-      envelope.observable_second_difference_bound configuration i mesh
+      envelope.observable_second_difference_bound configuration i mesh hmesh
   have hobservableDerivative : |deriv observableLift (configuration i)| ≤
       envelope.observableDerivativeConstant := by
     simpa [coordinateDerivative, observableLift] using
