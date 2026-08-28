@@ -153,3 +153,37 @@ Still open and not represented as conclusions:
 - semantic transduction and readout correctness;
 - general streaming temporal credit;
 - one joint raw receipt satisfying every layer simultaneously.
+
+## 9. Phase-2 coherence-capital production and hybrid execution
+
+Closed on the implementation branch in
+`OscillatoryCoherenceCapitalGrowth.lean`:
+
+- the phase channel is instantiated explicitly as the energy reserve
+  `ceiling - kuramotoEnergy`; nonnegativity separately requires the energy to
+  remain below the stated ceiling;
+- reciprocal Kuramoto gradient flow gives the exact production identity
+  `C' = richness * ‖kuramotoGrad‖²` at fixed richness;
+- gain-controlled directed flow gives the exact identity
+  `C' = richness * (1/2 * ‖kuramotoGrad‖² - gain * residualPower)`;
+- nonnegative nested-depth richness and a residual-power budget derive
+  nonnegative capital production; positive richness and strict budget slack
+  derive strict production;
+- the converse hostile theorem proves that positive richness plus excess
+  residual power forces negative capital production, so the budget cannot be
+  deleted;
+- `OscillatoryCapitalProductionRealization` binds declared system capital
+  channels to the physical trajectory, and
+  `CapitalProductionDynamics.asCapitalProductionRealization` constructs that
+  bridge from the joined `OscillatoryFullMathematicalRealization` once its
+  remaining dynamics receipt is supplied;
+- lawful flow segments become certified steps, strictly productive segments
+  are accepted, and a capital-decreasing proposal restores the complete
+  pre-step system state exactly.
+
+This closes continuous production and hybrid accept/restore for a
+fixed-structure epoch. It does **not** yet derive a runtime receipt, a universal
+energy ceiling, sustained strict power slack, or capital production across an
+actual topology-changing NPD/Fold boundary. Those are the next physical and
+multiscale realization obligations; particle-to-mind emergence is not a
+conclusion of this phase.
