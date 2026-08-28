@@ -1,0 +1,150 @@
+# Oscillatory System Realization — Phase-0 declaration audit
+
+**Audit base:** `b16d5439a352a96238b7de699a4faef15b86c593`  
+**Base tree:** `00b5292905ee49794254d9b27410ab2a00f7126c`  
+**Implementation branch:** `codex/oscillatory-system-realization-phase1-20260828`  
+**Disposition:** reuse the declarations below; do not create parallel theories.
+
+## 1. Primitive and runtime carrier seam
+
+- `Oscillator`, `Coupling` — the declared primitive carriers.
+- `EngineEnergySnapshot`, `EngineEnergySnapshot.toOscillator`,
+  `EngineEnergySnapshot.toCoupling` — decoded mathematical carrier boundary.
+- `EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad` — exact
+  factor-of-two reciprocal dynamics normalization.
+
+Open boundary: no theorem says current engine bytes decode to an
+`EngineEnergySnapshot`, or that a floating-point integrator tracks its exact
+real-arithmetic field.
+
+## 2. Reciprocal and directed dynamics
+
+- `directNonreciprocalFlow_eq_neg_half_kuramotoGrad_add_antisym` — exact
+  gradient/current split.
+- `directNonreciprocalFlow_no_scalarPotential` — asymmetric directed fields do
+  not generally admit one scalar potential.
+- `nonreciprocalPowerWitness_residualPower` — an exact positive residual-power
+  witness.
+- gain-controlled energy-rate theorems in `NonreciprocalFlow` — conditional
+  current budget; not a universal authorization law.
+
+Open boundary: a concrete runtime must bind its reciprocal energy channel and
+directed overlay separately. Directed current cannot be counted as CLR merely
+because both alter phase trajectories.
+
+## 3. CLR and task learning
+
+- `clrDrift_eq_neg_grad_vonMisesPotential` — CLR descends its own von-Mises
+  potential.
+- `clrPotential_along_drift_hasDerivAt` — exact squared-rate descent along CLR.
+- `gibbsLossGrad_hasDerivAt` and `finiteTempEP` — exact finite-ensemble task
+  gradient / two-phase identity.
+- `centeredFiniteEP_decomposition`, `centeredSettleError_abs_le` — exact finite
+  nudge/settle bookkeeping.
+- `epMeasurementState_safe`, `epUpdateState_trainable_iff` — scheduler contract.
+
+Open boundary: CLR drift is not automatically negative task gradient. The new
+`CLRFiniteTempTaskRealization.clr_is_negative_taskGradient` field is the named
+bridge, and the hostile constant-task example proves it cannot be deleted.
+
+## 4. Computation, winner selection, and hierarchy
+
+- `CandidateDirectedFoldProcess.uniformScorePerturbation` — quotient-derived
+  score error.
+- `topOne_stable_of_candidateDirectedFoldProcess` — exact winner preservation
+  under the accumulated margin.
+- `NPDDirectedGeometricProcess` — populated structural quotient process with
+  mass/coupling compatibility and explicit approximate lock.
+- finite hierarchy contraction, logarithmic depth, and traversal bounds in
+  `NestedFoldComplexity`.
+
+Open boundary: intended-attractor selection and semantic readout are not
+entailed by score stability. A concrete computation receipt must bind the
+runtime score and decoder to these objects.
+
+## 5. Fold memory, recovery, and frozen authorization
+
+- `FoldRuntimeNPDCompositionWitness` — existing load-bearing joint witness.
+- `selectedPath_twoStageRecovery_exact` — recursive NPD route to the deployed
+  flat node and exact retained archive leaves.
+- `physicalWinner_preserved_by_bound_hierarchy` — physical winner survives the
+  bound hierarchy.
+- `authorization_preserved_of_slack` — scalar/coherence authorization stability.
+- `activeWork_le_window_add_branching_mul_log` and
+  `archiveStorage_and_liveWork_separated` — finite live-work/archive separation.
+- `FrozenDeploymentLawReceipt` — frozen path selector, emitted-unit margin,
+  coherence lock, exact native fallback, and budget-one intervention.
+
+Open boundary: no current runtime is asserted to construct the witness. Exact
+archive recovery depends on retained provenance; summaries alone are
+insufficient.
+
+## 6. Physical capital and transactions
+
+- `stateCapital` — concrete `alignment * structuralRichness` constructor.
+- `ProtectedTaskCapitalBridge` — already names the missing task-fit/capital seam.
+- `CertifiedStep`, `HybridStep`, `CertifiedCoherenceEpoch` — legal commit or
+  rollback composition.
+- `TransactionalGrowthOutcome`, `ExactPhysicalRestoreReceipt` — exact physical
+  restore semantics.
+- `PhysicalNurseryGrowthRefinement` — finite conditional transactional trace
+  assembled from existing leaf theorems.
+
+Open boundary: task-score improvement is not physical-capital ascent. Runtime
+acceptance needs the explicit bridge or must roll back exactly.
+
+## 7. No-duplicate decisions
+
+The Phase-1 implementation will not redefine:
+
+- Kuramoto energy/gradient or directed phase flow;
+- CLR, Gibbs means/covariance, or finite-temperature EP;
+- protected innovation or capital legality;
+- NPD quotient/error recurrences or top-one margin theory;
+- Fold frontier, archive, physical candidate law, coherence lock, or Shannon
+  repair accounting;
+- transaction lifecycle or exact restore.
+
+New code owns only:
+
+1. six-layer executable validator composition;
+2. thin realization records that reuse the declarations above;
+3. the explicit CLR/task bridge and its derived local descent theorem;
+4. the formal OSR-C2 primitive-generation target and joint-witness
+   characterization;
+5. hostile controls preventing topology, task gradient, directed-current, and
+   capital assumptions from disappearing.
+
+The resulting full mathematical record additionally requires exact cross-layer
+bindings for:
+
+- the oscillator phase, positive mass, and total directed coupling at the NPD
+  hierarchy base;
+- the core quotient score process and frozen physical winner;
+- the CLR scalar coupling and alignment at one nominated base bond;
+- the capital phase channel at one nominated base state;
+- the capital richness channel at the hierarchy's actual NPD depth.
+
+These equalities are generation obligations, not conclusions. Their presence
+prevents an oscillator core, a Fold memory, and a capital ledger from being
+bundled while describing unrelated states.
+
+## 8. Current OSR-C2 frontier
+
+Closed constructively in Phase 1:
+
+- a nonnegative reciprocal decoded snapshot constructs oscillator/coupling
+  carriers and the exact factor-correct reciprocal Kuramoto vector field.
+- one cross-bound mathematical record now composes reciprocal dynamics,
+  directed-current placement, local CLR/EP task descent, quotient winner
+  stability, exact Fold recovery, logarithmic live work, and capital legality.
+
+Still open and not represented as conclusions:
+
+- byte-level runtime decoding and numerical-flow refinement;
+- emergence/selection of useful graph topology;
+- CLR/task-gradient equality for a concrete learning run;
+- arrival in the intended attractor basin;
+- semantic transduction and readout correctness;
+- general streaming temporal credit;
+- one joint raw receipt satisfying every layer simultaneously.

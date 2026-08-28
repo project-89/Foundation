@@ -45,6 +45,8 @@ import Foundation.Rung0_Substrate.FlatFoldRuntime
 import Foundation.Rung0_Substrate.FrozenPhysicalCandidateLaw
 import Foundation.Rung0_Substrate.CoherenceShannonRepair
 import Foundation.Rung0_Substrate.FoldRuntimeNPDComposition
+import Foundation.Rung0_Substrate.OscillatorySystemRealization
+import Foundation.Rung0_Substrate.OscillatoryPrimitiveGeneration
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
 import Foundation.Rung0_Substrate.NonreciprocalFlow
