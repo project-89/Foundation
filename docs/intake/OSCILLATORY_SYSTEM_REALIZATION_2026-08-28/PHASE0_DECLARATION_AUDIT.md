@@ -677,3 +677,36 @@ its generator image. Ambient uniform density alone does not prove this. After
 that, the still-open process layers are path interpolation/tightness, passage
 of the Dynkin martingale through weak limits, and existence/uniqueness of the
 limiting torus martingale problem.
+
+## 24. Phase-17 actual-generator / Dynkin binding
+
+`DyadicKuramotoGeneratorDynkinBinding.lean` closes the load-bearing identity
+between the two preceding donors:
+
+- the complete support of `CyclicNearestNeighborMove` at every dyadic
+  resolution is proved equivalent to `Fin sites × Bool`; no allowed
+  destination is omitted and no forward/backward coordinate move is counted
+  twice;
+- `realKuramotoEnergy` and `periodicKuramotoEnergy` package the actual
+  Foundation double-sum Kuramoto energy as a coordinate-periodic `C³` real
+  lift, and its value on an embedded cyclic word is exactly
+  `finiteKuramotoEnergy`;
+- general successor and predecessor winding witnesses treat every coordinate,
+  including the `0 = 2*pi` seam, rather than checking only two displayed
+  endpoint examples;
+- the actual sparse `rateGenerator` is proved exactly equal to
+  `multivariateThermalGridGenerator` on every embedded stored configuration;
+  there is no extra attempt-rate factor or hidden clock rescaling;
+- the dyadic configuration-uniform consistency theorem is therefore inherited
+  by the actual sparse-chain rate generator under the explicit
+  `UniformTaylorEnvelope` premise;
+- `dyadicPeriodicGrid_prefixDynkin` writes the exact finite-prefix Dynkin
+  identity using that same multivariate grid generator, with division by the
+  uniformization frequency justified by the existing exact scaling theorem.
+
+This removes an identity gap, not a stochastic-limit gap. The package does not
+construct a Poisson interpolation, tightness, cluster-law martingale passage,
+SDE or martingale-problem existence/uniqueness, weak process convergence, or a
+  graph-norm-stable Fourier core. The finite Fourier Taylor envelope itself is
+  now constructed in Phase 16. The remaining layers are the honest boundary before the
+  oscillator-to-learning-system resting point.

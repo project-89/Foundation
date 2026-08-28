@@ -63,6 +63,7 @@ import Foundation.Rung0_Substrate.UniformTorusGeneratorConsistency
 import Foundation.Rung0_Substrate.FiniteFourierTaylorEnvelope
 import Foundation.Rung0_Substrate.FiniteGridDynkinMartingale
 import Foundation.Rung0_Substrate.TorusHaarGibbsLimit
+import Foundation.Rung0_Substrate.DyadicKuramotoGeneratorDynkinBinding
 import Foundation.Rung0_Substrate.OscillatorProcessLimit
 import Foundation.Rung0_Substrate.ContinuumThermodynamicLimitTransfer
 import Foundation.Rung0_Substrate.Growth
