@@ -1,0 +1,404 @@
+{
+  "$defs": {
+    "actor": {
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{2,63}$",
+      "type": "string"
+    },
+    "auditArray": {
+      "items": {
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "workId": {
+      "pattern": "^lmw3-[0-9a-f]{32}$",
+      "type": "string"
+    }
+  },
+  "$id": "foundation://program/living_mind/governance_v3/work_closure.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attestations": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "$ref": "#/$defs/actor"
+          },
+          "key_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "public_key": {
+            "pattern": "^ssh-ed25519 [A-Za-z0-9+/]+={0,2}$",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "author",
+              "decision_maker",
+              "engineering_reviewer",
+              "prereg_reviewer",
+              "result_reviewer",
+              "software_reviewer"
+            ]
+          },
+          "signature_b64": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "statement_sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "required": [
+          "actor_id",
+          "key_sha256",
+          "public_key",
+          "role",
+          "signature_b64",
+          "statement_sha256"
+        ],
+        "type": "object"
+      },
+      "minItems": 3,
+      "type": "array"
+    },
+    "audit": {
+      "additionalProperties": false,
+      "properties": {
+        "handoffs": {
+          "$ref": "#/$defs/auditArray"
+        },
+        "notes": {
+          "$ref": "#/$defs/auditArray"
+        },
+        "reports": {
+          "$ref": "#/$defs/auditArray"
+        },
+        "sessions": {
+          "$ref": "#/$defs/auditArray"
+        }
+      },
+      "required": [
+        "handoffs",
+        "notes",
+        "reports",
+        "sessions"
+      ],
+      "type": "object"
+    },
+    "closure_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "index": {
+      "additionalProperties": false,
+      "properties": {
+        "generation": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "previous_closure_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signed_core_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "work_id": {
+          "$ref": "#/$defs/workId"
+        }
+      },
+      "required": [
+        "generation",
+        "previous_closure_sha256",
+        "signed_core_sha256",
+        "work_id"
+      ],
+      "type": "object"
+    },
+    "object_type": {
+      "const": "work_closure"
+    },
+    "schema_version": {
+      "const": 3
+    },
+    "signed_core": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "generation": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "issued_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "max_uses": {
+                  "const": 1
+                },
+                "operation": {
+                  "pattern": "^[a-z][a-z0-9._-]{2,63}$",
+                  "type": "string"
+                },
+                "paths": {
+                  "items": {
+                    "$ref": "#/$defs/path"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "state": {
+                  "const": "issued"
+                },
+                "token_id": {
+                  "pattern": "^cap3-[0-9a-f]{32}$",
+                  "type": "string"
+                },
+                "token_sha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "uses": {
+                  "const": 0
+                },
+                "work_id": {
+                  "$ref": "#/$defs/workId"
+                }
+              },
+              "required": [
+                "generation",
+                "issued_at",
+                "max_uses",
+                "operation",
+                "paths",
+                "state",
+                "token_id",
+                "token_sha256",
+                "uses",
+                "work_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generation": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "lane": {
+          "enum": [
+            "engineering",
+            "scientific"
+          ]
+        },
+        "previous_closure_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transaction": {
+          "additionalProperties": false,
+          "properties": {
+            "candidate": {
+              "additionalProperties": false,
+              "properties": {
+                "affected_paths": {
+                  "items": {
+                    "$ref": "#/$defs/path"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "author_actor_id": {
+                  "$ref": "#/$defs/actor"
+                },
+                "evidence": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "bytes": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "label": {
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                        "type": "string"
+                      },
+                      "path": {
+                        "$ref": "#/$defs/path"
+                      },
+                      "sha256": {
+                        "$ref": "#/$defs/sha256"
+                      }
+                    },
+                    "required": [
+                      "bytes",
+                      "label",
+                      "path",
+                      "sha256"
+                    ],
+                    "type": "object"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "summary": {
+                  "maxLength": 8192,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "title": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "affected_paths",
+                "author_actor_id",
+                "evidence",
+                "summary",
+                "title"
+              ],
+              "type": "object"
+            },
+            "decision": {
+              "additionalProperties": false,
+              "properties": {
+                "conclusion": {
+                  "maxLength": 8192,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "credit": {
+                  "enum": [
+                    "denied",
+                    "granted",
+                    "not_applicable"
+                  ]
+                },
+                "decision_maker_actor_id": {
+                  "$ref": "#/$defs/actor"
+                },
+                "outcome": {
+                  "enum": [
+                    "accepted",
+                    "declined"
+                  ]
+                }
+              },
+              "required": [
+                "conclusion",
+                "credit",
+                "decision_maker_actor_id",
+                "outcome"
+              ],
+              "type": "object"
+            },
+            "reviews": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "actor_id": {
+                    "$ref": "#/$defs/actor"
+                  },
+                  "role": {
+                    "enum": [
+                      "engineering_reviewer",
+                      "prereg_reviewer",
+                      "result_reviewer",
+                      "software_reviewer"
+                    ]
+                  },
+                  "verdict": {
+                    "const": "PASS"
+                  }
+                },
+                "required": [
+                  "actor_id",
+                  "role",
+                  "verdict"
+                ],
+                "type": "object"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "candidate",
+            "decision",
+            "reviews"
+          ],
+          "type": "object"
+        },
+        "work_id": {
+          "$ref": "#/$defs/workId"
+        }
+      },
+      "required": [
+        "capability",
+        "generation",
+        "issued_at",
+        "lane",
+        "previous_closure_sha256",
+        "transaction",
+        "work_id"
+      ],
+      "type": "object"
+    },
+    "signed_core_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "attestations",
+    "audit",
+    "closure_sha256",
+    "index",
+    "object_type",
+    "schema_version",
+    "signed_core",
+    "signed_core_sha256"
+  ],
+  "title": "Living Mind governance v3 Work closure",
+  "type": "object"
+}
