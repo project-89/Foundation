@@ -41,6 +41,84 @@ class ProgramValidationTests(unittest.TestCase):
     _living_mind_command_context_cache = None
     _formal_release_binding_cache = {}
 
+    def test_active_review_lease_seals_only_its_private_run_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            common = Path(directory) / "common"
+            control = common / "foundation-review-control-v1"
+            run_root = Path(directory) / "private-review"
+            reviewed = run_root / "positive"
+            unrelated = Path(directory) / "unrelated"
+            control.mkdir(parents=True)
+            reviewed.mkdir(parents=True)
+            unrelated.mkdir()
+            lock_path = control / ".lock"
+            lock_path.touch(mode=0o600)
+            nonce = "a" * 64
+            active_path = control / ".active.json"
+            active_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "diagnostic_only": True,
+                        "review_id": "review-one",
+                        "candidate_commit": "b" * 40,
+                        "run_root": str(run_root),
+                        "controller_pid": 1,
+                        "nonce": nonce,
+                        "acquired_at": "2026-08-28T00:00:00+00:00",
+                    }
+                )
+            )
+            active_path.chmod(0o600)
+            holder = subprocess.Popen(
+                [
+                    sys.executable,
+                    "-c",
+                    (
+                        "import fcntl,sys,time; "
+                        "h=open(sys.argv[1],'r'); "
+                        "fcntl.flock(h.fileno(),fcntl.LOCK_EX); "
+                        "print('ready',flush=True); time.sleep(30)"
+                    ),
+                    str(lock_path),
+                ],
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                start_new_session=True,
+            )
+            try:
+                assert holder.stdout is not None
+                self.assertEqual(holder.stdout.readline().strip(), "ready")
+                with mock.patch.object(
+                    CTL, "git_common_dir", return_value=common
+                ), mock.patch.object(CTL, "ROOT", reviewed), mock.patch.dict(
+                    os.environ, {}, clear=True
+                ):
+                    with self.assertRaisesRegex(CTL.ProgramError, "sealed"):
+                        CTL.enforce_single_use_review_lease()
+                with mock.patch.object(
+                    CTL, "git_common_dir", return_value=common
+                ), mock.patch.object(CTL, "ROOT", reviewed), mock.patch.dict(
+                    os.environ,
+                    {"FOUNDATION_REVIEW_LEASE_NONCE": nonce},
+                    clear=True,
+                ):
+                    CTL.enforce_single_use_review_lease()
+                with mock.patch.object(
+                    CTL, "git_common_dir", return_value=common
+                ), mock.patch.object(CTL, "ROOT", unrelated), mock.patch.dict(
+                    os.environ, {}, clear=True
+                ):
+                    CTL.enforce_single_use_review_lease()
+            finally:
+                holder.terminate()
+                holder.wait(timeout=5)
+                if holder.stdout is not None:
+                    holder.stdout.close()
+                if holder.stderr is not None:
+                    holder.stderr.close()
+
     def test_legacy_render_import_does_not_load_v2_work_objects(self):
         with mock.patch.object(
             importlib,

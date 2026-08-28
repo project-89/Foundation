@@ -93,6 +93,17 @@ run_gate() {
   return 0
 }
 
+# Cheap deterministic failures belong before the compiler and the Git-heavy
+# test corpora.  The single-use review controller repeats these in its detached
+# preflight *before* consuming the review fuse; keeping them first here also
+# protects ordinary developer/CI invocations.
+echo "== Gate -1: cheap program/currentness preflight =="
+run_gate program-strict ./foundationctl check --strict
+run_gate program-views ./foundationctl render --check
+run_gate research-hypotheses ./researchctl hypotheses --check --json
+run_gate research-backlog ./researchctl backlog check --json
+run_gate living-mind-status "$CERT_PYTHON" experiments/lm_core/render_status.py --check
+
 echo "== Gate 0: lake build (the compiler is the source of truth) =="
 run_gate lean-build lake --no-cache build
 
@@ -101,12 +112,7 @@ echo "== Gate 1/2/3: gen_views axiom gate (no undeclared sorry; basis ⊆ allowl
 # EXITS NON-ZERO if any `proven` node has a sorry or an off-allowlist axiom.
 run_gate genviews-axiom lake env lean --run Tools/GenViews.lean
 
-echo "== Gate 3.5: research-program graph + provider coordination CLI =="
-run_gate program-strict ./foundationctl check --strict
-run_gate program-views ./foundationctl render --check
-run_gate research-hypotheses ./researchctl hypotheses --check --json
-run_gate research-backlog ./researchctl backlog check --json
-run_gate living-mind-status "$CERT_PYTHON" experiments/lm_core/render_status.py --check
+echo "== Gate 3.5: Foundation and Living Mind regression corpora =="
 run_gate foundation-tests "$CERT_PYTHON" -m unittest discover -s tests -p 'test_foundationctl*.py'
 run_gate living-mind-tests "$CERT_PYTHON" ci/run_living_mind_unittest.py discover -s experiments/lm_core/tests -p 'test_*.py'
 

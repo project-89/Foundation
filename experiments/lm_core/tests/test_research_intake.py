@@ -27,7 +27,10 @@ class ResearchIntakeTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
-        self.assertEqual(json.loads(completed.stdout)["count"], 52)
+        reported = json.loads(completed.stdout)
+        snapshot = research_intake.snapshot(ROOT)
+        self.assertEqual(reported["count"], snapshot["count"])
+        self.assertEqual(reported["snapshot_sha256"], snapshot["snapshot_sha256"])
 
     def test_minimum_card_needs_no_hypothesis_or_experiment_contract(self) -> None:
         proposal = {
@@ -47,16 +50,19 @@ class ResearchIntakeTests(unittest.TestCase):
 
     def test_unified_snapshot_preserves_all_known_intake_surfaces(self) -> None:
         snapshot = research_intake.snapshot(ROOT)
-        self.assertEqual(snapshot["count"], 52)
+        status_counts = Counter(row["status"] for row in snapshot["proposals"])
+        self.assertEqual(snapshot["count"], len(snapshot["proposals"]))
+        self.assertEqual(sum(status_counts.values()), snapshot["count"])
         self.assertEqual(
-            Counter(row["status"] for row in snapshot["proposals"]),
+            set(status_counts),
             {
-                "adopted_for_scoping": 27,
-                "queued_for_human_scoping": 3,
-                "queued_for_scoping": 11,
-                "staged_for_adoption": 11,
+                "adopted_for_scoping",
+                "queued_for_human_scoping",
+                "queued_for_scoping",
+                "staged_for_adoption",
             },
         )
+        self.assertTrue(all(count > 0 for count in status_counts.values()))
         self.assertFalse(snapshot["action_authorized"])
         self.assertFalse(snapshot["execution_authorized"])
         self.assertFalse(snapshot["credit"])
@@ -83,9 +89,37 @@ class ResearchIntakeTests(unittest.TestCase):
             row for row in snapshot["proposals"]
             if row["authority"] == "unadjudicated_agent_proposal"
         ]
-        self.assertEqual(len(native), 37)
-        self.assertEqual(sum(row["adoption"] is not None for row in native), 27)
-        self.assertEqual(sum(bool(row["legacy_sources"]) for row in native), 34)
+        native_by_id = {row["intake_id"]: row for row in native}
+        backlog_ids = {
+            row["proposal_id"] for row in research_backlog.load_backlog(ROOT)
+        }
+        self.assertEqual(set(native_by_id), backlog_ids)
+
+        adopted_ids: set[str] = set()
+        for root in research_intake.ADOPTED_PROGRAMS:
+            decision = json.loads((ROOT / root / "ADOPTION_DECISION.json").read_text())
+            adopted_ids.update(decision["adopted_proposal_ids"])
+        self.assertEqual(
+            {row["intake_id"] for row in native if row["adoption"] is not None},
+            adopted_ids,
+        )
+
+        legacy_enriched_ids = set(adopted_ids)
+        for legacy in research_intake._proposal_directory(
+            ROOT, research_intake.TRANSFORMER_ROOT
+        ):
+            matches = [
+                row["intake_id"]
+                for row in native
+                if row["title"] == legacy["title"]
+                and row["summary"] == legacy["summary"]
+            ]
+            self.assertEqual(len(matches), 1)
+            legacy_enriched_ids.add(matches[0])
+        self.assertEqual(
+            {row["intake_id"] for row in native if row["legacy_sources"]},
+            legacy_enriched_ids,
+        )
 
     def test_snapshot_matches_machine_schema(self) -> None:
         schema = json.loads(

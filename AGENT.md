@@ -214,6 +214,10 @@ labelled. The label is the honest name for unfinished work — never permission 
 Authoritative sources, in order. **When prose and the compiler disagree, the compiler wins.**
 
 1. Run **`./foundationctl check --strict`**, `status`, and `sessions`; inspect exact `git HEAD`.
+   Final integration review must use the fused detached transaction in
+   [`docs/REVIEW_GATE_PROTOCOL.md`](docs/REVIEW_GATE_PROTOCOL.md). Never rerun
+   `ci/check.sh` by hand until it turns green: one review id and candidate get
+   one expensive certification attempt.
 2. Read **`generated/registry.yaml`**, `generated/program_status.md`, and the assigned packet/claims.
    These are the compiled proof ledger and machine-checked work graph.
 3. For Living Mind work, read **`LIVING_MIND.md`** and follow its authority

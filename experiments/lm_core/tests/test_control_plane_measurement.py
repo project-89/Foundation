@@ -32,9 +32,9 @@ FRAME = re.compile(
 )
 UNITTEST_ELAPSED = re.compile(rb"(?m)^(Ran [0-9]+ tests? in )[0-9.]+s$")
 FULL_GATE_LABELS = [
-    "lean-build", "genviews-axiom", "program-strict", "program-views",
-    "research-hypotheses", "research-backlog",
-    "living-mind-status", "foundation-tests", "living-mind-tests",
+    "program-strict", "program-views", "research-hypotheses",
+    "research-backlog", "living-mind-status", "lean-build",
+    "genviews-axiom", "foundation-tests", "living-mind-tests",
     "n2-regressions", "generated-diff", "cert-r0-value",
     "cert-clr-repulsion", "cert-alpha-readout", "cert-noise-band",
     "cert-bessel-ratios", "cert-lt03-decalibration",
@@ -1726,9 +1726,9 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
     def test_ci_preserves_gate_argv_order_and_generated_diff_failure_path(self) -> None:
         script = (REPO / "ci/check.sh").read_text(encoding="utf-8")
         expected_labels = [
-            "lean-build", "genviews-axiom", "program-strict", "program-views",
-            "research-hypotheses", "research-backlog",
-            "living-mind-status", "foundation-tests", "living-mind-tests",
+            "program-strict", "program-views", "research-hypotheses",
+            "research-backlog", "living-mind-status", "lean-build",
+            "genviews-axiom", "foundation-tests", "living-mind-tests",
             "n2-regressions", "generated-diff", "cert-r0-value",
             "cert-clr-repulsion", "cert-alpha-readout", "cert-noise-band",
             "cert-bessel-ratios", "cert-lt03-decalibration",
@@ -1751,6 +1751,10 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         )
         for command in exact_commands:
             self.assertIn(command, script)
+        self.assertLess(
+            script.index("run_gate program-strict ./foundationctl check --strict"),
+            script.index("run_gate lean-build lake --no-cache build"),
+        )
         self.assertRegex(
             script,
             r"(?s)if run_gate generated-diff git diff --exit-code .*?"

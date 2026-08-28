@@ -20,6 +20,7 @@ import datetime as dt
 import fcntl
 import functools
 import hashlib
+import hmac
 import importlib
 import importlib.util
 import json
@@ -70,6 +71,7 @@ LM_WORK_SLOTS_PATH = (
 LM_WORK_OBJECTS_PATH = (
     ROOT / "experiments" / "lm_core" / "command_center" / "work_objects.py"
 )
+REVIEW_GATE_PATH = ROOT / "ci" / "review_gate.py"
 
 
 def _load_work_slots_module() -> Any:
@@ -9317,6 +9319,60 @@ def cmd_render(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_review_gate_tool(arguments: list[str]) -> int:
+    if not REVIEW_GATE_PATH.is_file() or REVIEW_GATE_PATH.is_symlink():
+        raise ProgramError("single-use review gate controller is unavailable")
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(REVIEW_GATE_PATH),
+            "--repo",
+            str(ROOT),
+            *arguments,
+        ],
+        cwd=ROOT,
+        check=False,
+    )
+    return int(result.returncode)
+
+
+def cmd_review_run(args: argparse.Namespace) -> int:
+    arguments = [
+        "run",
+        "--review-id",
+        args.review_id,
+        "--candidate",
+        args.candidate,
+        "--expected-main",
+        args.expected_main,
+        "--cache-source",
+        str(args.cache_source),
+    ]
+    if args.python is not None:
+        arguments.extend(("--python", str(args.python)))
+    if args.output_root is not None:
+        arguments.extend(("--output-root", str(args.output_root)))
+    if args.keep_worktrees:
+        arguments.append("--keep-worktrees")
+    return run_review_gate_tool(arguments)
+
+
+def cmd_review_cutover(args: argparse.Namespace) -> int:
+    return run_review_gate_tool(
+        [
+            "cutover",
+            "--review-id",
+            args.review_id,
+            "--main-worktree",
+            str(args.main_worktree),
+        ]
+    )
+
+
+def cmd_review_status(args: argparse.Namespace) -> int:
+    return run_review_gate_tool(["status", "--review-id", args.review_id])
+
+
 def coord_home() -> Path:
     override = os.environ.get("FOUNDATION_COORD_HOME")
     if override:
@@ -18051,6 +18107,37 @@ def build_parser() -> argparse.ArgumentParser:
     )
     render.set_defaults(func=cmd_render)
 
+    review_run = sub.add_parser(
+        "review-run",
+        help="run one single-use detached certification for an exact candidate",
+    )
+    review_run.add_argument("--review-id", required=True)
+    review_run.add_argument("--candidate", required=True)
+    review_run.add_argument("--expected-main", required=True)
+    review_run.add_argument("--cache-source", type=Path, required=True)
+    review_run.add_argument("--python", type=Path)
+    review_run.add_argument("--output-root", type=Path)
+    review_run.add_argument(
+        "--keep-worktrees",
+        action="store_true",
+        help="retain disposable review worktrees after a green result",
+    )
+    review_run.set_defaults(func=cmd_review_run)
+
+    review_cutover = sub.add_parser(
+        "review-cutover",
+        help="CAS-fast-forward main using one sealed green review attestation",
+    )
+    review_cutover.add_argument("--review-id", required=True)
+    review_cutover.add_argument("--main-worktree", type=Path, required=True)
+    review_cutover.set_defaults(func=cmd_review_cutover)
+
+    review_status = sub.add_parser(
+        "review-status", help="show the local fuse/attestation/cutover state"
+    )
+    review_status.add_argument("--review-id", required=True)
+    review_status.set_defaults(func=cmd_review_status)
+
     status = sub.add_parser("status", help="show the current program dashboard")
     status.add_argument("--json", action="store_true")
     status.set_defaults(func=cmd_status)
@@ -18537,10 +18624,76 @@ def command_validation_snapshot(args: argparse.Namespace) -> Any:
     return _WORK_OBJECTS_MODULE.git_validation_snapshot(ROOT)
 
 
+def enforce_single_use_review_lease() -> None:
+    """Refuse unsanctioned commands inside a currently certified worktree.
+
+    The authoritative exclusion is the kernel-held lock.  The active JSON only
+    identifies which private detached run root it protects; its nonce grants
+    no authority unless the controller supplied the matching process-local
+    environment binding.
+    """
+    control = git_common_dir() / "foundation-review-control-v1"
+    lock_path = control / ".lock"
+    active_path = control / ".active.json"
+    if not lock_path.exists():
+        return
+    descriptor = os.open(
+        lock_path,
+        os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0),
+    )
+    try:
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            pass
+        else:
+            fcntl.flock(descriptor, fcntl.LOCK_UN)
+            return
+        try:
+            metadata = active_path.lstat()
+            if (
+                not stat.S_ISREG(metadata.st_mode)
+                or active_path.is_symlink()
+                or metadata.st_size > 4096
+                or stat.S_IMODE(metadata.st_mode) != 0o600
+            ):
+                raise ProgramError("active review lease record has unsafe identity")
+            active = json.loads(
+                active_path.read_text(encoding="utf-8"),
+                object_pairs_hook=reject_duplicate_json_keys,
+            )
+        except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+            raise ProgramError("active review lease record is unreadable") from exc
+        if not isinstance(active, dict) or active.get("diagnostic_only") is not True:
+            raise ProgramError("active review lease record is malformed")
+        run_root_text = active.get("run_root")
+        nonce = active.get("nonce")
+        if (
+            not isinstance(run_root_text, str)
+            or not isinstance(nonce, str)
+            or SHA256_RE.fullmatch(nonce) is None
+        ):
+            raise ProgramError("active review lease coordinates are malformed")
+        run_root = Path(run_root_text).resolve()
+        current_root = ROOT.resolve()
+        try:
+            current_root.relative_to(run_root)
+        except ValueError:
+            return
+        supplied = os.environ.get("FOUNDATION_REVIEW_LEASE_NONCE", "")
+        if not hmac.compare_digest(supplied, nonce):
+            raise ProgramError(
+                "worktree is sealed by an active single-use review transaction"
+            )
+    finally:
+        os.close(descriptor)
+
+
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
     try:
+        enforce_single_use_review_lease()
         with command_validation_snapshot(args):
             if (
                 args.command in {"lm-work-register", "lm-work-register-batch"}
