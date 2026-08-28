@@ -454,6 +454,99 @@ theorem declaredCapitalStrictMono
 
 end OscillatoryCapitalProductionRealization
 
+/-! ### Constructor from the joined six-layer realization -/
+
+universe u v
+
+namespace OscillatoryFullMathematicalRealization
+
+variable {thermalState : Type u} [Fintype thermalState] [Nonempty thermalState]
+  {Leaf candidate digest : Type v}
+  [Fintype candidate] [Nonempty candidate] [LinearOrder digest]
+  {T W branching contraction : ℕ}
+  {aggregateResidual idealAction : candidate → ℝ}
+  {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+  {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+  {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+  {referenceStrength : Fin 32 → ℝ}
+  {State Address : Type*}
+
+/-- Dynamics data needed to turn a joined static realization into a capital-production
+realization.  Every remaining empirical/runtime obligation is a visible field. -/
+structure CapitalProductionDynamics
+    (realization : OscillatoryFullMathematicalRealization thermalState
+      Leaf candidate digest T W branching contraction aggregateResidual
+      idealAction nativeRank payloadDigest nativeEmission physicalEmission
+      referenceStrength State Address) where
+  stateTrajectory : ℝ → State
+  phaseTrajectory : ℝ → EuclideanSpace ℝ
+    (Fin (realization.memory.foldNPD.hierarchy.activeSize 0))
+  statePhaseBound : ∀ t,
+    realization.statePhase (stateTrajectory t) = phaseTrajectory t
+  fixedHierarchyDepth : ∀ t,
+    realization.stateDepth (stateTrajectory t) =
+      realization.memory.foldNPD.hierarchy.depth
+  ceiling : ℝ
+  gain : ℝ
+  phaseIntegrity_is_energyReserve : ∀ phase,
+    realization.phaseIntegrity phase =
+      energyReserveAlignment ceiling realization.core.substrate.totalCoupling phase
+  followsFlow : ∀ t, HasDerivAt phaseTrajectory
+    (gainControlledNonreciprocalFlow gain
+      realization.core.substrate.totalCoupling (phaseTrajectory t)) t
+  richnessBaseNonnegative : 0 ≤ realization.richnessBase
+  richnessBetaNonnegative : 0 ≤ realization.richnessBeta
+  energyBelowCeiling : ∀ t,
+    kuramotoEnergy realization.core.substrate.totalCoupling (phaseTrajectory t) ≤ ceiling
+  residualPowerWithinBudget : ∀ t,
+    gain * nonreciprocalResidualPower realization.core.substrate.totalCoupling
+        (phaseTrajectory t) ≤
+      (1 / 2 : ℝ) *
+        ‖kuramotoGrad realization.core.substrate.totalCoupling (phaseTrajectory t)‖ ^ 2
+
+/-- Exact constructor closing the static-realization-to-dynamics seam. -/
+def CapitalProductionDynamics.asCapitalProductionRealization
+    (realization : OscillatoryFullMathematicalRealization thermalState
+      Leaf candidate digest T W branching contraction aggregateResidual
+      idealAction nativeRank payloadDigest nativeEmission physicalEmission
+      referenceStrength State Address)
+    (dynamics : CapitalProductionDynamics realization) :
+    OscillatoryCapitalProductionRealization
+      realization.core.capital.phaseAlignment
+      realization.core.capital.structuralRichness
+      dynamics.ceiling
+      (UniversalCoherence.nestedStructuralRichness realization.richnessBase
+        realization.richnessBeta realization.memory.foldNPD.hierarchy.depth)
+      dynamics.gain realization.core.substrate.totalCoupling where
+  stateTrajectory := dynamics.stateTrajectory
+  phaseTrajectory := dynamics.phaseTrajectory
+  phaseChannelBound t := by
+    rw [realization.capitalAlignment_is_statePhase,
+      dynamics.statePhaseBound, dynamics.phaseIntegrity_is_energyReserve]
+  richnessChannelBound t := by
+    rw [realization.capitalRichness_is_stateDepth, dynamics.fixedHierarchyDepth]
+  oscillatorLaw :=
+    { followsFlow := dynamics.followsFlow
+      richnessNonnegative := UniversalCoherence.nestedStructuralRichness_nonneg
+        dynamics.richnessBaseNonnegative dynamics.richnessBetaNonnegative
+      energyBelowCeiling := dynamics.energyBelowCeiling
+      residualPowerWithinBudget := dynamics.residualPowerWithinBudget }
+
+/-- Capital monotonicity of the joined system, derived after supplying its explicit dynamics
+receipt. -/
+theorem CapitalProductionDynamics.declaredCapitalMonotone
+    (realization : OscillatoryFullMathematicalRealization thermalState
+      Leaf candidate digest T W branching contraction aggregateResidual
+      idealAction nativeRank payloadDigest nativeEmission physicalEmission
+      referenceStrength State Address)
+    (dynamics : CapitalProductionDynamics realization) :
+    Monotone (fun t => CertifiedCoherenceGrowth.stateCapital
+      realization.core.capital.phaseAlignment
+      realization.core.capital.structuralRichness (dynamics.stateTrajectory t)) :=
+  (dynamics.asCapitalProductionRealization realization).declaredCapitalMonotone
+
+end OscillatoryFullMathematicalRealization
+
 /-! ## 4. Accepted increase and exact physical rollback -/
 
 /-- Execute a proposed phase update against the oscillator-derived capital measure. -/
@@ -638,6 +731,13 @@ def node_oscillatorCapital_system_monotone : NodeMeta :=
     rung := 0
     kind := .proven
     title := "SYSTEM CAPITAL ASCENT FROM OSCILLATORS: a channel-binding realization plus the explicit directed residual-power budget derives monotonicity of the system's declared coherence capital"
+    paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
+
+def node_fullRealization_capital_monotone : NodeMeta :=
+  { decl := ``OscillatoryFullMathematicalRealization.CapitalProductionDynamics.declaredCapitalMonotone
+    rung := 0
+    kind := .proven
+    title := "JOINED REALIZATION CAPITAL LAW: an explicit dynamics receipt instantiates the six-layer OscillatoryFullMathematicalRealization as an oscillator capital-production realization and derives monotonic declared capital"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 
 def node_oscillatorCapital_hybrid_restore : NodeMeta :=
