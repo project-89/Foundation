@@ -5,6 +5,7 @@ import hashlib
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -535,10 +536,15 @@ else:
     def test_stop_targets_one_exact_active_process(self) -> None:
         work_id = "lmw2-" + "5" * 32
         run_id = "run-stop-test"
+        sleeper = shutil.which("sleep")
+        if sleeper is None:
+            self.fail("POSIX sleep executable is unavailable")
+        self.assertNotEqual(Path(sleeper).resolve(), Path(sys.executable).resolve())
         process = subprocess.Popen(
-            [sys.executable, "-c", "import time; time.sleep(60)"],
+            [sleeper, "60"],
             start_new_session=True,
         )
+        self.assertEqual(os.getpgid(process.pid), process.pid)
         observed = subprocess.run(
             ["ps", "-p", str(process.pid), "-o", "lstart="],
             text=True, stdout=subprocess.PIPE, check=True,
@@ -556,6 +562,7 @@ else:
             self.coord, work_id, run_id, "operator", "enough sleeping"
         )
         process.wait(timeout=5)
+        self.assertEqual(process.returncode, -signal.SIGTERM)
         self.assertEqual(request["run_id"], run_id)
         self.assertTrue((run_dir / "stop-request.json").is_file())
 
