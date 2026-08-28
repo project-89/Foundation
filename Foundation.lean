@@ -55,6 +55,7 @@ import Foundation.Rung0_Substrate.CoherenceCapitalThermodynamics
 import Foundation.Rung0_Substrate.FiniteNoisyOscillatorThermodynamics
 import Foundation.Rung0_Substrate.FiniteOscillatorFluctuationTheorem
 import Foundation.Rung0_Substrate.SparseNoisyOscillatorThermodynamics
+import Foundation.Rung0_Substrate.SparseOscillatorFluctuationTheorem
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
 import Foundation.Rung0_Substrate.NonreciprocalFlow

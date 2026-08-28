@@ -342,19 +342,37 @@ The original program is now partitioned as follows.
 
 **Open mathematical layers, in dependency order**
 
-1. a support-aware discrete-time path/fluctuation theorem for sparse local
-   moves (the continuous-time sparse H theorem is now available);
-2. a family of progressively finer phase grids with explicit local step size,
+1. a family of progressively finer phase grids with explicit local step size,
    attempt scaling, and generator consistency;
-3. convergence of that family to a torus-valued noisy Kuramoto/Langevin
+2. convergence of that family to a torus-valued noisy Kuramoto/Langevin
    process, including the limiting Fokker--Planck and entropy-dissipation law;
-4. information-flow fluctuation laws for coupled learning/memory subsystems;
-5. physical metrology fixing temperature, mobility, time, energy, and capital
+3. information-flow fluctuation laws for coupled learning/memory subsystems;
+4. physical metrology fixing temperature, mobility, time, energy, and capital
    scales;
-6. an actual runtime conformance receipt and numerical-integrator refinement;
-7. laws selecting useful topology, attractors, and semantic readout; no current
+5. an actual runtime conformance receipt and numerical-integrator refinement;
+6. laws selecting useful topology, attractors, and semantic readout; no current
    theorem derives particle, atom, cell, organism, species, or mind semantics.
 
-The immediate next theorem should therefore be the sparse path law, followed
-by the grid-generator consistency theorem. The continuum limit must not be
-announced until the grid family, scaling, and convergence mode are explicit.
+The immediate next theorem should therefore be the grid-generator consistency
+law. The continuum limit must not be announced until the grid family, scaling,
+and convergence mode are explicit.
+
+## 14. Phase-7 sparse pathwise fluctuation law
+
+`SparseOscillatorFluctuationTheorem.lean` closes the support-aware path gap:
+
+- a sparse uniformization clock produces a nonnegative row-normalized Markov
+  kernel, retains zero transitions, and preserves reciprocal positive support;
+- normalized finite path weights are proved directly, without assuming every
+  path is possible;
+- forward path probability is positive exactly when the reversed backward
+  path probability is positive;
+- path entropy production evaluates a logarithm only on that common positive
+  support; impossible paths have zero probability on both sides;
+- the supported Crooks ratio and the all-path integral fluctuation theorem
+  `sum P_forward(path) * exp(-Sigma(path)) = 1` follow exactly;
+- the theorem is instantiated for uniformized one-site noisy Kuramoto paths.
+
+The reverse initial ensemble remains an explicit input. This phase does not
+identify it with an observed final runtime law, prove nonnegative mean path
+entropy for distributions with zeros, or prove the grid-to-diffusion limit.
