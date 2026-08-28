@@ -41,6 +41,49 @@ class ProgramValidationTests(unittest.TestCase):
     _living_mind_command_context_cache = None
     _formal_release_binding_cache = {}
 
+    def test_review_readiness_and_run_forward_one_exact_packet_binding(self):
+        readiness = SimpleNamespace(
+            packet="TEST-PACKET",
+            candidate="HEAD",
+            expected_main="refs/heads/main",
+            referee_report="docs/referee_transcripts/TEST_PACKET.md",
+            owner_role="author",
+            python=None,
+        )
+        run = SimpleNamespace(
+            **vars(readiness),
+            review_id="test-review",
+            cache_source=Path("/tmp/cache-source"),
+            output_root=None,
+            keep_worktrees=False,
+        )
+        with mock.patch.object(CTL, "run_review_gate_tool", return_value=0) as tool:
+            self.assertEqual(CTL.cmd_review_readiness(readiness), 0)
+            self.assertEqual(
+                tool.call_args.args[0],
+                [
+                    "readiness",
+                    "--packet",
+                    "TEST-PACKET",
+                    "--candidate",
+                    "HEAD",
+                    "--expected-main",
+                    "refs/heads/main",
+                    "--referee-report",
+                    "docs/referee_transcripts/TEST_PACKET.md",
+                    "--owner-role",
+                    "author",
+                ],
+            )
+            self.assertEqual(CTL.cmd_review_run(run), 0)
+            self.assertEqual(tool.call_args.args[0][:13], [
+                "run", "--review-id", "test-review", "--packet", "TEST-PACKET",
+                "--candidate", "HEAD", "--expected-main", "refs/heads/main",
+                "--referee-report", "docs/referee_transcripts/TEST_PACKET.md",
+                "--owner-role", "author",
+            ])
+            self.assertEqual(tool.call_args.args[0][13], "--cache-source")
+
     def test_active_review_lease_seals_only_its_private_run_root(self):
         with tempfile.TemporaryDirectory() as directory:
             common = Path(directory) / "common"

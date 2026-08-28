@@ -17,7 +17,7 @@ import fcntl
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import signal
@@ -34,7 +34,9 @@ SCHEMA_VERSION = 1
 KIND_FUSE = "foundation-review-gate-fuse"
 KIND_ATTESTATION = "foundation-review-gate-attestation"
 KIND_CUTOVER = "foundation-review-gate-cutover"
+KIND_READINESS = "foundation-review-readiness"
 REVIEW_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+PACKET_ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 CONTROL_DIRECTORY = "foundation-review-control-v1"
 SUITES: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -42,8 +44,8 @@ SUITES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("negative", ("bash", "ci/negative_test.sh")),
     ("rung-negative", ("bash", "ci/rung_negative_test.sh")),
 )
-PREFLIGHT_NAMES = (
-    "lean-cache",
+PREFLIGHT_NAMES = ("lean-cache",)
+READINESS_CHECK_NAMES = (
     "program-strict",
     "program-views",
     "formal-map",
@@ -151,7 +153,14 @@ def control_root(repo: Path) -> Path:
     if not root.exists():
         root.mkdir(mode=0o700)
     ensure_private_directory(root)
-    for name in ("fuses-by-review", "fuses-by-candidate", "attestations", "cutovers"):
+    for name in (
+        "readiness",
+        "readiness-runs",
+        "fuses-by-review",
+        "fuses-by-candidate",
+        "attestations",
+        "cutovers",
+    ):
         child = root / name
         if not child.exists():
             child.mkdir(mode=0o700)
@@ -195,6 +204,25 @@ def exclusive_write(path: Path, payload: bytes) -> None:
     finally:
         os.close(descriptor)
     fsync_directory(path.parent)
+
+
+def atomic_replace_write(path: Path, payload: bytes) -> None:
+    """Durably replace one repeatable readiness pointer without following links."""
+    if path.exists() or path.is_symlink():
+        metadata = path.lstat()
+        if (
+            not stat.S_ISREG(metadata.st_mode)
+            or path.is_symlink()
+            or stat.S_IMODE(metadata.st_mode) != 0o600
+        ):
+            raise ReviewGateError(f"readiness pointer has unsafe identity: {path}")
+    pending = path.parent / f".{path.name}.{sha256_bytes(os.urandom(32))}.pending"
+    exclusive_write(pending, payload)
+    try:
+        os.replace(pending, path)
+        fsync_directory(path.parent)
+    finally:
+        pending.unlink(missing_ok=True)
 
 
 def fsync_directory(path: Path) -> None:
@@ -269,6 +297,340 @@ def validate_review_id(review_id: str) -> str:
     return review_id
 
 
+def validate_packet_id(packet_id: str) -> str:
+    if PACKET_ID_RE.fullmatch(packet_id) is None:
+        raise ReviewGateError("packet id does not satisfy the Foundation packet grammar")
+    return packet_id
+
+
+def git_blob(repo: Path, commit: str, path: str) -> bytes | None:
+    result = run_git(repo, "show", f"{commit}:{path}", check=False, text=False)
+    return result.stdout if result.returncode == 0 else None
+
+
+def parse_json_blob(payload: bytes, label: str) -> dict[str, Any]:
+    if len(payload) > 4 * 1024 * 1024:
+        raise ReviewGateError(f"{label} exceeds the readiness JSON size bound")
+    try:
+        value = json.loads(
+            payload.decode("utf-8"), object_pairs_hook=reject_duplicate_json_keys
+        )
+    except (UnicodeError, ValueError) as exc:
+        raise ReviewGateError(f"{label} is not canonical parseable JSON") from exc
+    if not isinstance(value, dict):
+        raise ReviewGateError(f"{label} is not a JSON object")
+    return value
+
+
+def candidate_changed_paths(repo: Path, expected_main: str, candidate: str) -> list[str]:
+    result = run_git(
+        repo,
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        f"{expected_main}..{candidate}",
+        text=False,
+    )
+    paths: list[str] = []
+    for raw in result.stdout.split(b"\0"):
+        if not raw:
+            continue
+        try:
+            path = raw.decode("utf-8")
+        except UnicodeError as exc:
+            raise ReviewGateError("candidate contains a non-UTF-8 path") from exc
+        if (
+            not path
+            or path.startswith("/")
+            or ".." in PurePosixPath(path).parts
+            or any(part in {"", "."} for part in path.split("/"))
+        ):
+            raise ReviewGateError(f"candidate path has an unsafe identity: {path!r}")
+        paths.append(path)
+    return sorted(set(paths))
+
+
+def packet_scope_allows_path(path: str, patterns: Sequence[Any]) -> bool:
+    candidate = PurePosixPath(path)
+    for item in patterns:
+        if not isinstance(item, str) or not item:
+            continue
+        pattern = item.strip().replace("\\", "/").rstrip("/")
+        if pattern == "*":
+            return True
+        if pattern.startswith("/") or ".." in PurePosixPath(pattern).parts:
+            continue
+        if any(character in pattern for character in "?[]*"):
+            if candidate.match(pattern):
+                return True
+        elif path == pattern or path.startswith(pattern + "/"):
+            return True
+    return False
+
+
+def concrete_report_path(value: str) -> str:
+    path = value.strip().replace("\\", "/").rstrip("/")
+    if (
+        not path
+        or path.startswith("/")
+        or ".." in PurePosixPath(path).parts
+        or any(part in {"", "."} for part in path.split("/"))
+        or any(character in path for character in "?[]*")
+        or not path.startswith("docs/referee_transcripts/")
+        or not path.endswith(".md")
+    ):
+        raise ReviewGateError(
+            "referee report must be one concrete Foundation-relative Markdown path "
+            "under docs/referee_transcripts"
+        )
+    return path
+
+
+def readiness_path(root: Path, packet_id: str, candidate: str) -> Path:
+    validate_packet_id(packet_id)
+    if COMMIT_RE.fullmatch(candidate) is None:
+        raise ReviewGateError("readiness candidate identity is malformed")
+    return root / "readiness" / f"{packet_id}.{candidate}.json"
+
+
+def _blocker(code: str, message: str, **details: Any) -> dict[str, Any]:
+    value: dict[str, Any] = {"code": code, "message": message}
+    if details:
+        value["details"] = details
+    return value
+
+
+def immutable_readiness_contract(
+    repo: Path,
+    *,
+    packet_id: str,
+    candidate: str,
+    candidate_tree: str,
+    expected_main: str,
+    referee_report: str,
+    owner_role: str,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Recompute packet/diff readiness using only immutable Git objects."""
+    validate_packet_id(packet_id)
+    report_path = concrete_report_path(referee_report)
+    blockers: list[dict[str, Any]] = []
+    descendant = (
+        run_git(
+            repo,
+            "merge-base",
+            "--is-ancestor",
+            expected_main,
+            candidate,
+            check=False,
+        ).returncode
+        == 0
+    )
+    if not descendant:
+        blockers.append(
+            _blocker(
+                "candidate_not_main_descendant",
+                "candidate must first absorb current main; merge/rebase compatibility belongs to the owner",
+            )
+        )
+    changed_paths = candidate_changed_paths(repo, expected_main, candidate)
+    if not changed_paths:
+        blockers.append(
+            _blocker("empty_candidate", "candidate has no changes relative to expected main")
+        )
+
+    policy_payload = git_blob(repo, candidate, "program/policy.json")
+    packet_payload = git_blob(
+        repo, candidate, f"program/packets/{packet_id}.json"
+    )
+    policy: dict[str, Any] = {}
+    packet: dict[str, Any] = {}
+    if policy_payload is None:
+        blockers.append(_blocker("policy_missing", "candidate has no program/policy.json"))
+    else:
+        try:
+            policy = parse_json_blob(policy_payload, "candidate policy")
+        except ReviewGateError as exc:
+            blockers.append(_blocker("policy_malformed", str(exc)))
+    if packet_payload is None:
+        blockers.append(
+            _blocker("packet_missing", f"candidate has no packet {packet_id}")
+        )
+    else:
+        try:
+            packet = parse_json_blob(packet_payload, f"candidate packet {packet_id}")
+        except ReviewGateError as exc:
+            blockers.append(_blocker("packet_malformed", str(exc)))
+
+    stage = packet.get("stage") if packet else None
+    work_kind = packet.get("work_kind") if packet else None
+    roles = packet.get("roles", {}) if isinstance(packet.get("roles"), dict) else {}
+    scopes = (
+        packet.get("write_scope", [])
+        if isinstance(packet.get("write_scope"), list)
+        else []
+    )
+    owner_actor = roles.get(owner_role) if isinstance(roles.get(owner_role), str) else ""
+    referee_actor = roles.get("referee") if isinstance(roles.get("referee"), str) else ""
+    if packet and packet.get("id") != packet_id:
+        blockers.append(
+            _blocker("packet_identity_mismatch", "packet filename and embedded id differ")
+        )
+    if packet and stage != "proposed":
+        blockers.append(
+            _blocker(
+                "packet_not_proposed",
+                f"packet is {stage!r}; independent design/prereg review requires 'proposed'",
+                actual_stage=stage,
+                required_stage="proposed",
+            )
+        )
+    if packet and not owner_actor:
+        blockers.append(
+            _blocker(
+                "owner_role_unassigned",
+                f"packet has no assigned actor for owner role {owner_role!r}",
+            )
+        )
+    if packet and not referee_actor:
+        blockers.append(
+            _blocker("referee_unassigned", "packet has no independent referee actor")
+        )
+    if owner_actor and referee_actor and owner_actor == referee_actor:
+        blockers.append(
+            _blocker(
+                "referee_not_independent",
+                "bundle owner and referee resolve to the same actor",
+                actor=owner_actor,
+            )
+        )
+    if packet and not packet_scope_allows_path(report_path, scopes):
+        blockers.append(
+            _blocker(
+                "referee_report_out_of_scope",
+                "reserved referee-report path is outside packet write_scope",
+                path=report_path,
+            )
+        )
+    out_of_scope = [
+        path for path in changed_paths if not packet_scope_allows_path(path, scopes)
+    ] if packet else changed_paths
+    if out_of_scope:
+        blockers.append(
+            _blocker(
+                "candidate_paths_out_of_scope",
+                "candidate changes paths not owned by its work packet",
+                paths=out_of_scope,
+            )
+        )
+
+    active_stages = set(policy.get("active_stages", [])) if policy else set()
+    packet_paths_result = run_git(
+        repo,
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "-z",
+        candidate,
+        "--",
+        "program/packets",
+        text=False,
+    )
+    packet_rows: list[dict[str, Any]] = []
+    for raw in packet_paths_result.stdout.split(b"\0"):
+        if not raw or not raw.endswith(b".json"):
+            continue
+        try:
+            path = raw.decode("utf-8")
+        except UnicodeError:
+            blockers.append(_blocker("packet_census_malformed", "packet path is not UTF-8"))
+            continue
+        payload = git_blob(repo, candidate, path)
+        if payload is None:
+            blockers.append(_blocker("packet_census_malformed", f"packet vanished: {path}"))
+            continue
+        try:
+            packet_rows.append(parse_json_blob(payload, path))
+        except ReviewGateError as exc:
+            blockers.append(_blocker("packet_census_malformed", str(exc)))
+    active = [row for row in packet_rows if row.get("stage") in active_stages]
+    prospective_active = list(active)
+    if packet and stage not in active_stages:
+        prospective_active.append({**packet, "stage": "proposed"})
+    limits = policy.get("wip_limits", {}) if isinstance(policy.get("wip_limits"), dict) else {}
+    total_limit = limits.get("active_packets")
+    kind_limits = limits.get("by_work_kind", {}) if isinstance(limits.get("by_work_kind"), dict) else {}
+    prospective_total = len(prospective_active)
+    prospective_kind = sum(row.get("work_kind") == work_kind for row in prospective_active)
+    kind_limit = kind_limits.get(work_kind)
+    if isinstance(total_limit, int) and prospective_total > total_limit:
+        blockers.append(
+            _blocker(
+                "prospective_wip_exceeded",
+                f"proposed packet would make active WIP {prospective_total} > {total_limit}",
+                active=prospective_total,
+                limit=total_limit,
+            )
+        )
+    if isinstance(kind_limit, int) and prospective_kind > kind_limit:
+        blockers.append(
+            _blocker(
+                "prospective_kind_wip_exceeded",
+                f"proposed {work_kind} WIP would be {prospective_kind} > {kind_limit}",
+                work_kind=work_kind,
+                active=prospective_kind,
+                limit=kind_limit,
+            )
+        )
+    packet_index = {
+        row.get("id"): row for row in packet_rows if isinstance(row.get("id"), str)
+    }
+    unmet = []
+    for requirement in packet.get("prerequisites", []) if packet else []:
+        if not isinstance(requirement, dict):
+            continue
+        dependency = requirement.get("packet")
+        actual = packet_index.get(dependency, {}).get("stage")
+        acceptable = requirement.get("acceptable_stages", [])
+        if actual not in acceptable:
+            unmet.append(
+                {"packet": dependency, "actual": actual, "acceptable": acceptable}
+            )
+    if unmet:
+        blockers.append(
+            _blocker(
+                "prerequisites_unsatisfied",
+                "packet prerequisites do not permit proposed review",
+                prerequisites=unmet,
+            )
+        )
+
+    contract = {
+        "candidate": {"commit": candidate, "tree": candidate_tree},
+        "expected_main": expected_main,
+        "fast_forward_descendant": descendant,
+        "packet": {
+            "id": packet_id,
+            "stage": stage,
+            "work_kind": work_kind,
+            "owner_role": owner_role,
+            "owner_actor": owner_actor,
+            "referee_actor": referee_actor,
+            "write_scope_sha256": sha256_bytes(stable_json_bytes(scopes)),
+        },
+        "referee_report_path": report_path,
+        "changed_paths": changed_paths,
+        "changed_paths_sha256": sha256_bytes(stable_json_bytes(changed_paths)),
+        "wip": {
+            "prospective_active_packets": prospective_total,
+            "active_packet_limit": total_limit,
+            "prospective_work_kind_packets": prospective_kind,
+            "work_kind_limit": kind_limit,
+        },
+    }
+    return contract, blockers
+
+
 def fuse_paths(root: Path, review_id: str, candidate: str) -> tuple[Path, Path]:
     return (
         root / "fuses-by-review" / f"{review_id}.json",
@@ -283,6 +645,7 @@ def consume_review_fuse(
     candidate: str,
     candidate_tree: str,
     expected_main: str,
+    readiness: Mapping[str, Any],
     run_root: Path,
 ) -> tuple[dict[str, Any], str]:
     """Atomically consume both the review id and candidate commit.
@@ -318,6 +681,7 @@ def consume_review_fuse(
         "candidate_commit": candidate,
         "candidate_tree": candidate_tree,
         "expected_main": expected_main,
+        "readiness": dict(readiness),
         "run_root": str(run_root),
         "consumed_at": iso_now(),
         "controller_pid": os.getpid(),
@@ -689,6 +1053,11 @@ def preflight_commands(repo: Path, python: Path) -> tuple[tuple[str, tuple[str, 
                 "verify",
             ),
         ),
+    )
+
+
+def readiness_commands(repo: Path, python: Path) -> tuple[tuple[str, tuple[str, ...]], ...]:
+    return (
         ("program-strict", ("./foundationctl", "check", "--strict")),
         ("program-views", ("./foundationctl", "render", "--check")),
         (
@@ -743,6 +1112,313 @@ def run_preflight(
     return rows
 
 
+def _new_readiness_run_root(root: Path, packet_id: str, candidate: str) -> Path:
+    path = Path(
+        tempfile.mkdtemp(
+            prefix=f"{packet_id}.{candidate[:12]}.", dir=root / "readiness-runs"
+        )
+    )
+    os.chmod(path, 0o700)
+    return path
+
+
+def _python_binding(python: Path) -> dict[str, Any]:
+    resolved = python.resolve()
+    if not resolved.is_file():
+        raise ReviewGateError("readiness Python target is absent")
+    result = subprocess.run(
+        [str(python), "-I", "-B", "-c", "import sys; print(sys.version.split()[0])"],
+        capture_output=True,
+        text=True,
+        check=False,
+        env=sanitize_environment(),
+    )
+    if result.returncode != 0 or not result.stdout.strip():
+        raise ReviewGateError("readiness Python identity probe failed")
+    return {
+        "path": str(python),
+        "resolved_path": str(resolved),
+        "resolved_sha256": sha256_file(resolved),
+        "version": result.stdout.strip(),
+    }
+
+
+def run_readiness(args: argparse.Namespace) -> int:
+    repo = args.repo.resolve()
+    if not repo.is_dir() or repo.is_symlink():
+        raise ReviewGateError("readiness repository is not a plain directory")
+    packet_id = validate_packet_id(args.packet)
+    referee_report = concrete_report_path(args.referee_report)
+    candidate = resolve_commit(repo, args.candidate)
+    candidate_tree = resolve_tree(repo, candidate)
+    expected_main = resolve_commit(repo, args.expected_main)
+    root = control_root(repo)
+    with exclusive_control_lock(root):
+        candidate_fuse = root / "fuses-by-candidate" / f"{candidate}.json"
+        consumed = candidate_fuse.exists()
+        if not consumed:
+            for fuse_path in sorted((root / "fuses-by-review").glob("*.json")):
+                fuse = read_json(fuse_path)
+                if fuse.get("candidate_commit") == candidate:
+                    consumed = True
+                    break
+        if consumed:
+            raise ReviewGateError(
+                "readiness is immutable after this candidate's review fuse is consumed"
+            )
+        attempt_root = _new_readiness_run_root(root, packet_id, candidate)
+        identity = repository_identity(repo)
+        contract, blockers = immutable_readiness_contract(
+            repo,
+            packet_id=packet_id,
+            candidate=candidate,
+            candidate_tree=candidate_tree,
+            expected_main=expected_main,
+            referee_report=referee_report,
+            owner_role=args.owner_role,
+        )
+        if git_text(repo, "rev-parse", "refs/heads/main") != expected_main:
+            blockers.append(
+                _blocker("main_moved", "refs/heads/main differs from --expected-main")
+            )
+        if identity.get("head") != candidate or identity.get("tree") != candidate_tree:
+            blockers.append(
+                _blocker(
+                    "candidate_worktree_mismatch",
+                    "readiness must run from the exact candidate commit/tree",
+                )
+            )
+        if identity.get("clean") is not True:
+            blockers.append(
+                _blocker("candidate_worktree_dirty", "candidate worktree is not clean")
+            )
+
+        checks: list[dict[str, Any]] = []
+        runtime: dict[str, Any] | None = None
+        if not blockers:
+            try:
+                python = resolve_cert_python(repo, args.python)
+                runtime = _python_binding(python)
+            except ReviewGateError as exc:
+                blockers.append(_blocker("python_unavailable", str(exc)))
+        if not blockers and runtime is not None:
+            environment = sanitize_environment()
+            commands = readiness_commands(repo, Path(runtime["path"]))
+            for index, (name, argv) in enumerate(commands):
+                print(f"== Bundle-owner readiness: {name} ==", flush=True)
+                row: dict[str, Any] = {
+                    "name": name,
+                    "argv": list(argv),
+                    "invocation": 1,
+                }
+                row.update(
+                    run_streamed(
+                        repo=repo,
+                        argv=argv,
+                        log_path=attempt_root / f"{index:02d}-{name}.log",
+                        environment=environment,
+                        expected_identity=identity,
+                    )
+                )
+                checks.append(row)
+                if row["exit_status"] != 0:
+                    blockers.append(
+                        _blocker(
+                            "readiness_check_failed",
+                            f"readiness check failed: {name}",
+                            check=name,
+                            exit_status=row["exit_status"],
+                            log_sha256=row["log_sha256"],
+                        )
+                    )
+                    for skipped_name, skipped_argv in commands[index + 1 :]:
+                        checks.append(
+                            {
+                                "name": skipped_name,
+                                "argv": list(skipped_argv),
+                                "invocation": 0,
+                                "exit_status": None,
+                                "not_run_after_first_red": True,
+                            }
+                        )
+                    break
+
+        checked_at = iso_now()
+        controller_source = git_blob(repo, candidate, "ci/review_gate.py")
+        if controller_source is None:
+            blockers.append(
+                _blocker("controller_missing", "candidate lacks ci/review_gate.py")
+            )
+            controller_sha256 = None
+        else:
+            controller_sha256 = sha256_bytes(controller_source)
+        status_value = "green" if not blockers else "blocked"
+        pointer = readiness_path(root, packet_id, candidate)
+        record = {
+            "schema_version": SCHEMA_VERSION,
+            "kind": KIND_READINESS,
+            "packet_id": packet_id,
+            "candidate": {"commit": candidate, "tree": candidate_tree},
+            "expected_main": expected_main,
+            "owner_role": args.owner_role,
+            "referee_report_path": referee_report,
+            "controller": {
+                "commit": candidate,
+                "source_path": "ci/review_gate.py",
+                "source_sha256": controller_sha256,
+            },
+            "structural_contract": contract,
+            "worktree_identity": identity,
+            "runtime": runtime,
+            "attempt_root": str(attempt_root),
+            "checks": checks,
+            "blockers": blockers,
+            "checked_at": checked_at,
+            "status": status_value,
+            "review_eligible": status_value == "green",
+        }
+        payload = stable_json_bytes(record)
+        atomic_replace_write(pointer, payload)
+        print(f"readiness_receipt={pointer}")
+        print(payload.decode("utf-8"), end="")
+        return 0 if status_value == "green" else 1
+
+
+def _validate_green_readiness(
+    repo: Path,
+    root: Path,
+    *,
+    packet_id: str,
+    candidate: str,
+    candidate_tree: str,
+    expected_main: str,
+    referee_report: str,
+    owner_role: str,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    path = readiness_path(root, packet_id, candidate)
+    if not path.exists() or path.is_symlink():
+        raise ReviewGateError("exact green review-readiness receipt is absent")
+    record = read_json(path, maximum_bytes=4 * 1024 * 1024)
+    payload = path.read_bytes()
+    if payload != stable_json_bytes(record):
+        raise ReviewGateError("readiness receipt bytes are not exact stable JSON")
+    expected_fields = {
+        "schema_version", "kind", "packet_id", "candidate", "expected_main",
+        "owner_role", "referee_report_path", "controller",
+        "structural_contract", "worktree_identity", "runtime", "attempt_root",
+        "checks", "blockers", "checked_at", "status", "review_eligible",
+    }
+    if (
+        set(record) != expected_fields
+        or record.get("schema_version") != SCHEMA_VERSION
+        or record.get("kind") != KIND_READINESS
+        or record.get("packet_id") != packet_id
+        or record.get("candidate")
+        != {"commit": candidate, "tree": candidate_tree}
+        or record.get("expected_main") != expected_main
+        or record.get("owner_role") != owner_role
+        or record.get("referee_report_path") != referee_report
+        or record.get("status") != "green"
+        or record.get("review_eligible") is not True
+        or record.get("blockers") != []
+    ):
+        raise ReviewGateError("exact green review-readiness receipt is absent")
+    controller = record.get("controller", {})
+    controller_source = git_blob(repo, candidate, "ci/review_gate.py")
+    if (
+        controller_source is None
+        or controller
+        != {
+            "commit": candidate,
+            "source_path": "ci/review_gate.py",
+            "source_sha256": sha256_bytes(controller_source),
+        }
+    ):
+        raise ReviewGateError("readiness controller is not candidate-exact")
+    contract, blockers = immutable_readiness_contract(
+        repo,
+        packet_id=packet_id,
+        candidate=candidate,
+        candidate_tree=candidate_tree,
+        expected_main=expected_main,
+        referee_report=referee_report,
+        owner_role=owner_role,
+    )
+    if blockers or record.get("structural_contract") != contract:
+        raise ReviewGateError("readiness structural contract no longer recomputes green")
+    worktree = record.get("worktree_identity", {})
+    if (
+        not isinstance(worktree, dict)
+        or worktree.get("head") != candidate
+        or worktree.get("tree") != candidate_tree
+        or worktree.get("clean") is not True
+        or worktree.get("status_sha256") != sha256_bytes(b"")
+    ):
+        raise ReviewGateError("readiness was not measured on the exact clean candidate")
+    runtime = record.get("runtime", {})
+    if not isinstance(runtime, dict) or set(runtime) != {
+        "path", "resolved_path", "resolved_sha256", "version"
+    }:
+        raise ReviewGateError("readiness runtime binding is malformed")
+    runtime_path = Path(runtime["path"])
+    if (
+        not runtime_path.is_file()
+        or str(runtime_path.resolve()) != runtime["resolved_path"]
+        or sha256_file(runtime_path.resolve()) != runtime["resolved_sha256"]
+    ):
+        raise ReviewGateError("readiness runtime moved after measurement")
+    expected_commands = readiness_commands(repo, runtime_path)
+    checks = record.get("checks")
+    if (
+        not isinstance(checks, list)
+        or len(checks) != len(expected_commands)
+        or [row.get("name") for row in checks if isinstance(row, dict)]
+        != list(READINESS_CHECK_NAMES)
+    ):
+        raise ReviewGateError("readiness check census is incomplete")
+    attempt_root = Path(record.get("attempt_root", "")).resolve()
+    if not attempt_root.is_dir() or attempt_root.is_symlink():
+        raise ReviewGateError("readiness attempt root is absent or symbolic")
+    try:
+        attempt_root.relative_to((root / "readiness-runs").resolve())
+    except ValueError as exc:
+        raise ReviewGateError("readiness attempt root escapes local custody") from exc
+    for row, (name, argv) in zip(checks, expected_commands, strict=True):
+        if (
+            not isinstance(row, dict)
+            or row.get("name") != name
+            or row.get("argv") != list(argv)
+            or row.get("invocation") != 1
+            or row.get("exit_status") != 0
+            or row.get("repository_before") != worktree
+            or row.get("repository_after") != worktree
+        ):
+            raise ReviewGateError(f"readiness check is not exact/green: {name}")
+        log_path = Path(row.get("log_path", ""))
+        try:
+            log_path.resolve().relative_to(attempt_root)
+        except ValueError as exc:
+            raise ReviewGateError("readiness log escapes its attempt root") from exc
+        if (
+            not log_path.is_file()
+            or log_path.is_symlink()
+            or log_path.stat().st_size != row.get("log_bytes")
+            or sha256_file(log_path) != row.get("log_sha256")
+        ):
+            raise ReviewGateError(f"readiness log changed: {name}")
+    binding = {
+        "packet_id": packet_id,
+        "candidate_commit": candidate,
+        "candidate_tree": candidate_tree,
+        "expected_main": expected_main,
+        "owner_role": owner_role,
+        "referee_report_path": referee_report,
+        "receipt_key": str(path.relative_to(root)),
+        "receipt_sha256": sha256_bytes(payload),
+    }
+    return record, binding
+
+
 def validate_invocation_census(suites: Sequence[Mapping[str, Any]]) -> None:
     expected = [(name, list(argv)) for name, argv in SUITES]
     observed = [
@@ -792,9 +1468,19 @@ def run_review(args: argparse.Namespace) -> int:
         repo, "status", "--porcelain=v1", "-z", "--untracked-files=all", text=False
     ).stdout:
         raise ReviewGateError("review controller worktree must be clean")
-    source_cache = cache_source_path(args.cache_source)
     root = control_root(repo)
     with exclusive_control_lock(root):
+        _readiness_record, readiness_binding = _validate_green_readiness(
+            repo,
+            root,
+            packet_id=args.packet,
+            candidate=candidate,
+            candidate_tree=candidate_tree,
+            expected_main=expected_main,
+            referee_report=concrete_report_path(args.referee_report),
+            owner_role=args.owner_role,
+        )
+        source_cache = cache_source_path(args.cache_source)
         review_path, candidate_path = fuse_paths(root, review_id, candidate)
         if review_path.exists():
             raise ReviewGateError(f"review gate already consumed: {review_id}")
@@ -830,6 +1516,7 @@ def run_review(args: argparse.Namespace) -> int:
             candidate=candidate,
             candidate_tree=candidate_tree,
             expected_main=expected_main,
+            readiness=readiness_binding,
             run_root=run_root,
         )
         started_at = iso_now()
@@ -928,6 +1615,7 @@ def run_review(args: argparse.Namespace) -> int:
             "review_id": review_id,
             "candidate": {"commit": candidate, "tree": candidate_tree},
             "expected_main": expected_main,
+            "readiness": readiness_binding,
             "controller": {
                 "commit": resolve_commit(repo, "HEAD"),
                 "source_path": "ci/review_gate.py",
@@ -968,7 +1656,7 @@ def _validate_green_attestation(
     attestation = read_json(path, maximum_bytes=4 * 1024 * 1024)
     expected_fields = {
         "schema_version", "kind", "review_id", "candidate", "expected_main",
-        "controller", "fuse", "fuse_sha256", "started_at", "finished_at",
+        "readiness", "controller", "fuse", "fuse_sha256", "started_at", "finished_at",
         "run_root", "cache_clone", "preflight", "suites", "outcome",
         "cutover_eligible", "error",
     }
@@ -993,6 +1681,24 @@ def _validate_green_attestation(
         or resolve_tree(repo, commit) != tree
     ):
         raise ReviewGateError("attested candidate identity is invalid")
+    readiness = attestation.get("readiness", {})
+    if not isinstance(readiness, dict):
+        raise ReviewGateError("attested readiness binding is malformed")
+    try:
+        _readiness_record, recomputed_readiness = _validate_green_readiness(
+            repo,
+            root,
+            packet_id=readiness.get("packet_id", ""),
+            candidate=commit,
+            candidate_tree=tree,
+            expected_main=attestation.get("expected_main", ""),
+            referee_report=readiness.get("referee_report_path", ""),
+            owner_role=readiness.get("owner_role", ""),
+        )
+    except (TypeError, ReviewGateError) as exc:
+        raise ReviewGateError("attested readiness receipt is invalid") from exc
+    if readiness != recomputed_readiness:
+        raise ReviewGateError("attested readiness binding differs from its receipt")
     controller = attestation.get("controller", {})
     controller_path = controller.get("source_path")
     controller_source = run_git(
@@ -1047,7 +1753,7 @@ def _validate_green_attestation(
     fuse = attestation.get("fuse", {})
     expected_fuse_fields = {
         "schema_version", "kind", "review_id", "candidate_commit",
-        "candidate_tree", "expected_main", "run_root", "consumed_at",
+        "candidate_tree", "expected_main", "readiness", "run_root", "consumed_at",
         "controller_pid", "suite_policy", "retry_authorized",
     }
     if (
@@ -1058,6 +1764,7 @@ def _validate_green_attestation(
         or fuse.get("candidate_commit") != commit
         or fuse.get("candidate_tree") != tree
         or fuse.get("expected_main") != attestation.get("expected_main")
+        or fuse.get("readiness") != readiness
         or fuse.get("run_root") != attestation.get("run_root")
         or fuse.get("suite_policy")
         != [
@@ -1141,6 +1848,8 @@ def cutover_review(args: argparse.Namespace) -> int:
             "expected_main": expected_main,
             "new_main": candidate,
             "new_tree": candidate_tree,
+            "packet_id": attestation["readiness"]["packet_id"],
+            "readiness_sha256": attestation["readiness"]["receipt_sha256"],
             "cutover_at": iso_now(),
             "suite_invocations": {row["name"]: row["invocation"] for row in attestation["suites"]},
         }
@@ -1168,10 +1877,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="foundation-review-gate")
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     commands = parser.add_subparsers(dest="command", required=True)
+    readiness = commands.add_parser(
+        "readiness", help="measure repeatable bundle-owner review readiness"
+    )
+    readiness.add_argument("--packet", required=True)
+    readiness.add_argument("--candidate", required=True)
+    readiness.add_argument("--expected-main", required=True)
+    readiness.add_argument("--referee-report", required=True)
+    readiness.add_argument("--owner-role", default="author")
+    readiness.add_argument("--python", type=Path)
+    readiness.set_defaults(func=run_readiness)
     run = commands.add_parser("run", help="run one fused detached review transaction")
     run.add_argument("--review-id", required=True)
+    run.add_argument("--packet", required=True)
     run.add_argument("--candidate", required=True)
     run.add_argument("--expected-main", required=True)
+    run.add_argument("--referee-report", required=True)
+    run.add_argument("--owner-role", default="author")
     run.add_argument("--cache-source", type=Path, required=True)
     run.add_argument("--python", type=Path)
     run.add_argument("--output-root", type=Path)

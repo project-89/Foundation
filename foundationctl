@@ -9341,10 +9341,16 @@ def cmd_review_run(args: argparse.Namespace) -> int:
         "run",
         "--review-id",
         args.review_id,
+        "--packet",
+        args.packet,
         "--candidate",
         args.candidate,
         "--expected-main",
         args.expected_main,
+        "--referee-report",
+        args.referee_report,
+        "--owner-role",
+        args.owner_role,
         "--cache-source",
         str(args.cache_source),
     ]
@@ -9354,6 +9360,25 @@ def cmd_review_run(args: argparse.Namespace) -> int:
         arguments.extend(("--output-root", str(args.output_root)))
     if args.keep_worktrees:
         arguments.append("--keep-worktrees")
+    return run_review_gate_tool(arguments)
+
+
+def cmd_review_readiness(args: argparse.Namespace) -> int:
+    arguments = [
+        "readiness",
+        "--packet",
+        args.packet,
+        "--candidate",
+        args.candidate,
+        "--expected-main",
+        args.expected_main,
+        "--referee-report",
+        args.referee_report,
+        "--owner-role",
+        args.owner_role,
+    ]
+    if args.python is not None:
+        arguments.extend(("--python", str(args.python)))
     return run_review_gate_tool(arguments)
 
 
@@ -18107,13 +18132,28 @@ def build_parser() -> argparse.ArgumentParser:
     )
     render.set_defaults(func=cmd_render)
 
+    review_readiness = sub.add_parser(
+        "review-readiness",
+        help="measure repeatable owner-side readiness for an exact packet/candidate",
+    )
+    review_readiness.add_argument("--packet", required=True)
+    review_readiness.add_argument("--candidate", required=True)
+    review_readiness.add_argument("--expected-main", required=True)
+    review_readiness.add_argument("--referee-report", required=True)
+    review_readiness.add_argument("--owner-role", default="author")
+    review_readiness.add_argument("--python", type=Path)
+    review_readiness.set_defaults(func=cmd_review_readiness)
+
     review_run = sub.add_parser(
         "review-run",
         help="run one single-use detached certification for an exact candidate",
     )
     review_run.add_argument("--review-id", required=True)
+    review_run.add_argument("--packet", required=True)
     review_run.add_argument("--candidate", required=True)
     review_run.add_argument("--expected-main", required=True)
+    review_run.add_argument("--referee-report", required=True)
+    review_run.add_argument("--owner-role", default="author")
     review_run.add_argument("--cache-source", type=Path, required=True)
     review_run.add_argument("--python", type=Path)
     review_run.add_argument("--output-root", type=Path)

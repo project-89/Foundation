@@ -1,7 +1,33 @@
 # Single-use review gate
 
 The final integration review is a transaction, not a command to rerun until it
-turns green.
+turns green. Bundle preparation is a separate, repeatable owner responsibility.
+
+## Owner-side readiness
+
+Before requesting an independent review, the bundle owner runs:
+
+```bash
+./foundationctl review-readiness \
+  --packet <work-packet-id> \
+  --candidate HEAD \
+  --expected-main refs/heads/main \
+  --referee-report docs/referee_transcripts/<exact-report-name>.md
+```
+
+This read-only gate may be rerun while the owner repairs the bundle. It requires
+the exact candidate to descend from current `main`, the packet to be `proposed`,
+the owner and referee assignments to be nonempty and independent, prospective
+WIP and prerequisites to fit policy, every changed path and the reserved report
+path to fit packet scope, and the strict/currentness/formal-map/research/status
+checks to pass without repository mutation. It writes a local machine-readable
+receipt with explicit blockers and hashed logs. Any candidate, tree, packet,
+runtime, log, or expected-main drift invalidates the green receipt.
+
+Readiness is not a review verdict and consumes no fuse. It moves compatibility
+work to the actor who can still repair it cheaply. The referee receives one
+exact green bundle rather than discovering packet and integration debt during
+the irreversible review.
 
 ## Contract
 
@@ -13,9 +39,10 @@ tree. It:
 2. creates private detached positive and hostile worktrees;
 3. COW-clones the declared Lean cache, rejects shared inodes, verifies every
    regular file and symlink target, and runs the official offline cache check;
-4. runs cheap strict/currentness, formal-map, research-ledger, status, and intake
-   checks before consuming the review fuse;
-5. atomically consumes both the review id and candidate commit;
+4. requires and authenticates the exact green owner-readiness receipt, then
+   verifies the reviewer-provided Lean cache before consuming the fuse;
+5. atomically consumes the review id and candidate commit while binding the
+   readiness receipt;
 6. invokes `ci/check.sh`, `ci/negative_test.sh`, and
    `ci/rung_negative_test.sh` exactly once each, stopping after the first red;
 7. continuously terminates the positive gate if HEAD, tree, index, or tracked
@@ -39,8 +66,10 @@ From the clean candidate worktree:
 ```bash
 ./foundationctl review-run \
   --review-id <durable-review-id> \
+  --packet <work-packet-id> \
   --candidate HEAD \
   --expected-main refs/heads/main \
+  --referee-report docs/referee_transcripts/<exact-report-name>.md \
   --cache-source <receipt-bearing-worktree-or-.lake>
 ```
 
@@ -67,9 +96,10 @@ before authority moves.
 
 ## Local custody
 
-Fuses, attestations, and cutover receipts live under the shared Git directory at
-`foundation-review-control-v1/`. They are local control records, not scientific
-evidence and not tracked program state. While a review is active, a kernel-held
-exclusive lock and nonce-bound worktree lease reject unrelated `foundationctl`
-commands inside its private run root. Raw filesystem or Git mutation is caught
-by the continuous repository-identity sentinel.
+Readiness receipts/runs, fuses, attestations, and cutover receipts live under the
+shared Git directory at `foundation-review-control-v1/`. They are local control
+records, not scientific evidence and not tracked program state. Readiness uses
+the same exclusive controller lock but no fuse. While a review is active, a
+kernel-held exclusive lock and nonce-bound worktree lease reject unrelated
+`foundationctl` commands inside its private run root. Raw filesystem or Git
+mutation is caught by the continuous repository-identity sentinel.

@@ -54,7 +54,38 @@ def initialized_repo(root: Path) -> tuple[str, str]:
     git(root, "config", "user.email", "review-gate@example.invalid")
     git(root, "config", "user.name", "Review Gate Test")
     (root / "tracked.txt").write_text("base\n", encoding="utf-8")
-    git(root, "add", "tracked.txt")
+    (root / "program/packets").mkdir(parents=True)
+    (root / "program/policy.json").write_text(
+        json.dumps(
+            {
+                "active_stages": ["proposed"],
+                "transitions": {"scout": ["proposed"], "proposed": []},
+                "wip_limits": {
+                    "active_packets": 5,
+                    "by_work_kind": {"formal": 2},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "program/packets/TEST-REVIEW.json").write_text(
+        json.dumps(
+            {
+                "id": "TEST-REVIEW",
+                "stage": "proposed",
+                "work_kind": "formal",
+                "roles": {"author": "owner", "referee": "independent"},
+                "write_scope": [
+                    "candidate.txt",
+                    "ci/review_gate.py",
+                    "docs/referee_transcripts",
+                ],
+                "prerequisites": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    git(root, "add", "tracked.txt", "program")
     git(root, "commit", "-m", "base")
     return git(root, "rev-parse", "HEAD"), git(root, "rev-parse", "HEAD^{tree}")
 
@@ -62,9 +93,123 @@ def initialized_repo(root: Path) -> tuple[str, str]:
 def private_control_root(parent: Path) -> Path:
     root = parent / "control"
     root.mkdir(mode=0o700)
-    for name in ("fuses-by-review", "fuses-by-candidate", "attestations", "cutovers"):
+    for name in (
+        "readiness",
+        "readiness-runs",
+        "fuses-by-review",
+        "fuses-by-candidate",
+        "attestations",
+        "cutovers",
+    ):
         (root / name).mkdir(mode=0o700)
     return root
+
+
+def dummy_readiness(candidate: str, tree: str, expected_main: str) -> dict[str, object]:
+    return {
+        "packet_id": "TEST-REVIEW",
+        "candidate_commit": candidate,
+        "candidate_tree": tree,
+        "expected_main": expected_main,
+        "owner_role": "author",
+        "referee_report_path": "docs/referee_transcripts/TEST_REVIEW.md",
+        "receipt_key": f"readiness/TEST-REVIEW.{candidate}.json",
+        "receipt_sha256": "f" * 64,
+    }
+
+
+def write_green_readiness(
+    repo: Path,
+    root: Path,
+    candidate: str,
+    tree: str,
+    expected_main: str,
+) -> dict[str, object]:
+    report = "docs/referee_transcripts/TEST_REVIEW.md"
+    contract, blockers = GATE.immutable_readiness_contract(
+        repo,
+        packet_id="TEST-REVIEW",
+        candidate=candidate,
+        candidate_tree=tree,
+        expected_main=expected_main,
+        referee_report=report,
+        owner_role="author",
+    )
+    if blockers:
+        raise AssertionError(blockers)
+    attempt = Path(tempfile.mkdtemp(prefix="synthetic.", dir=root / "readiness-runs"))
+    attempt.chmod(0o700)
+    runtime = GATE._python_binding(Path(sys.executable))
+    identity = {
+        "head": candidate,
+        "tree": tree,
+        "detached": False,
+        "status_sha256": GATE.sha256_bytes(b""),
+        "clean": True,
+    }
+    checks = []
+    for index, (name, argv) in enumerate(
+        GATE.readiness_commands(repo, Path(runtime["path"]))
+    ):
+        log = attempt / f"{index:02d}-{name}.log"
+        log.write_bytes(b"green\n")
+        log.chmod(0o600)
+        checks.append(
+            {
+                "name": name,
+                "argv": list(argv),
+                "invocation": 1,
+                "exit_status": 0,
+                "elapsed_seconds": 0.1,
+                "log_path": str(log),
+                "log_bytes": log.stat().st_size,
+                "log_sha256": GATE.sha256_file(log),
+                "repository_before": identity,
+                "repository_after": identity,
+            }
+        )
+    controller = subprocess.run(
+        ["git", "show", f"{candidate}:ci/review_gate.py"],
+        cwd=repo,
+        check=True,
+        stdout=subprocess.PIPE,
+    ).stdout
+    record = {
+        "schema_version": GATE.SCHEMA_VERSION,
+        "kind": GATE.KIND_READINESS,
+        "packet_id": "TEST-REVIEW",
+        "candidate": {"commit": candidate, "tree": tree},
+        "expected_main": expected_main,
+        "owner_role": "author",
+        "referee_report_path": report,
+        "controller": {
+            "commit": candidate,
+            "source_path": "ci/review_gate.py",
+            "source_sha256": GATE.sha256_bytes(controller),
+        },
+        "structural_contract": contract,
+        "worktree_identity": identity,
+        "runtime": runtime,
+        "attempt_root": str(attempt),
+        "checks": checks,
+        "blockers": [],
+        "checked_at": "2026-08-28T00:00:00+00:00",
+        "status": "green",
+        "review_eligible": True,
+    }
+    path = GATE.readiness_path(root, "TEST-REVIEW", candidate)
+    GATE.atomic_replace_write(path, GATE.stable_json_bytes(record))
+    _record, binding = GATE._validate_green_readiness(
+        repo,
+        root,
+        packet_id="TEST-REVIEW",
+        candidate=candidate,
+        candidate_tree=tree,
+        expected_main=expected_main,
+        referee_report=report,
+        owner_role="author",
+    )
+    return binding
 
 
 class ReviewGateTests(unittest.TestCase):
@@ -81,6 +226,7 @@ class ReviewGateTests(unittest.TestCase):
                 candidate=candidate,
                 candidate_tree=tree,
                 expected_main=expected_main,
+                readiness=dummy_readiness(candidate, tree, expected_main),
                 run_root=parent / "run",
             )
             review_path, candidate_path = GATE.fuse_paths(
@@ -97,6 +243,7 @@ class ReviewGateTests(unittest.TestCase):
                     candidate="d" * 40,
                     candidate_tree=tree,
                     expected_main=expected_main,
+                    readiness=dummy_readiness("d" * 40, tree, expected_main),
                     run_root=parent / "other",
                 )
             # Simulate a crash between the authoritative record and its
@@ -109,6 +256,7 @@ class ReviewGateTests(unittest.TestCase):
                     candidate=candidate,
                     candidate_tree=tree,
                     expected_main=expected_main,
+                    readiness=dummy_readiness(candidate, tree, expected_main),
                     run_root=parent / "other",
                 )
 
@@ -243,6 +391,140 @@ class ReviewGateTests(unittest.TestCase):
         with self.assertRaisesRegex(GATE.ReviewGateError, "census differs"):
             GATE.validate_invocation_census(rows[:-1])
 
+    def test_structural_readiness_surfaces_stage_wip_scope_and_role_blockers(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory) / "repo"
+            main, _tree = initialized_repo(repo)
+            git(repo, "switch", "-c", "candidate")
+            packet_path = repo / "program/packets/TEST-REVIEW.json"
+            packet = json.loads(packet_path.read_text(encoding="utf-8"))
+            packet["stage"] = "scout"
+            packet["roles"]["referee"] = packet["roles"]["author"]
+            packet["write_scope"] = ["tracked.txt"]
+            packet_path.write_text(json.dumps(packet), encoding="utf-8")
+            for name in ("ACTIVE-ONE", "ACTIVE-TWO"):
+                active = dict(packet)
+                active.update(
+                    {
+                        "id": name,
+                        "stage": "proposed",
+                        "roles": {"author": name, "referee": f"fresh-{name}"},
+                    }
+                )
+                (repo / f"program/packets/{name}.json").write_text(
+                    json.dumps(active), encoding="utf-8"
+                )
+            (repo / "candidate.txt").write_text("candidate\n", encoding="utf-8")
+            git(repo, "add", "program", "candidate.txt")
+            git(repo, "commit", "-m", "blocked candidate")
+            candidate = git(repo, "rev-parse", "HEAD")
+            tree = git(repo, "rev-parse", "HEAD^{tree}")
+            _contract, blockers = GATE.immutable_readiness_contract(
+                repo,
+                packet_id="TEST-REVIEW",
+                candidate=candidate,
+                candidate_tree=tree,
+                expected_main=main,
+                referee_report="docs/referee_transcripts/TEST_REVIEW.md",
+                owner_role="author",
+            )
+            codes = {row["code"] for row in blockers}
+            self.assertTrue(
+                {
+                    "packet_not_proposed",
+                    "referee_not_independent",
+                    "referee_report_out_of_scope",
+                    "candidate_paths_out_of_scope",
+                    "prospective_kind_wip_exceeded",
+                }
+                <= codes
+            )
+
+    def test_green_readiness_rejects_counterfeit_receipt_and_log(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory)
+            repo = parent / "repo"
+            main, _tree = initialized_repo(repo)
+            git(repo, "switch", "-c", "candidate")
+            (repo / "candidate.txt").write_text("candidate\n", encoding="utf-8")
+            (repo / "ci").mkdir()
+            (repo / "ci/review_gate.py").write_bytes(b"controller\n")
+            git(repo, "add", "candidate.txt", "ci/review_gate.py")
+            git(repo, "commit", "-m", "candidate")
+            candidate = git(repo, "rev-parse", "HEAD")
+            tree = git(repo, "rev-parse", "HEAD^{tree}")
+            root = GATE.control_root(repo)
+            binding = write_green_readiness(repo, root, candidate, tree, main)
+            self.assertEqual(binding["packet_id"], "TEST-REVIEW")
+            receipt_path = root / str(binding["receipt_key"])
+            receipt = GATE.read_json(receipt_path)
+            receipt["review_eligible"] = False
+            GATE.atomic_replace_write(receipt_path, GATE.stable_json_bytes(receipt))
+            with self.assertRaisesRegex(GATE.ReviewGateError, "exact green"):
+                GATE._validate_green_readiness(
+                    repo,
+                    root,
+                    packet_id="TEST-REVIEW",
+                    candidate=candidate,
+                    candidate_tree=tree,
+                    expected_main=main,
+                    referee_report="docs/referee_transcripts/TEST_REVIEW.md",
+                    owner_role="author",
+                )
+            binding = write_green_readiness(repo, root, candidate, tree, main)
+            record = GATE.read_json(root / str(binding["receipt_key"]))
+            Path(record["checks"][0]["log_path"]).write_bytes(b"counterfeit\n")
+            with self.assertRaisesRegex(GATE.ReviewGateError, "readiness log changed"):
+                GATE._validate_green_readiness(
+                    repo,
+                    root,
+                    packet_id="TEST-REVIEW",
+                    candidate=candidate,
+                    candidate_tree=tree,
+                    expected_main=main,
+                    referee_report="docs/referee_transcripts/TEST_REVIEW.md",
+                    owner_role="author",
+                )
+
+    def test_review_refuses_without_green_readiness_before_run_root_or_fuse(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory)
+            repo = parent / "repo"
+            main, _tree = initialized_repo(repo)
+            git(repo, "switch", "-c", "candidate")
+            (repo / "candidate.txt").write_text("candidate\n", encoding="utf-8")
+            git(repo, "add", "candidate.txt")
+            git(repo, "commit", "-m", "candidate")
+            args = argparse.Namespace(
+                repo=repo,
+                review_id="no-readiness",
+                packet="TEST-REVIEW",
+                candidate="HEAD",
+                expected_main=main,
+                referee_report="docs/referee_transcripts/TEST_REVIEW.md",
+                owner_role="author",
+                cache_source=parent,
+                python=None,
+                output_root=None,
+                keep_worktrees=False,
+            )
+            root = GATE.control_root(repo)
+            with mock.patch.object(
+                GATE, "cache_source_path", return_value=parent
+            ), mock.patch.object(
+                GATE,
+                "_validate_green_readiness",
+                side_effect=GATE.ReviewGateError("readiness absent"),
+            ), mock.patch.object(GATE, "_new_run_root") as new_run_root:
+                with self.assertRaisesRegex(GATE.ReviewGateError, "readiness absent"):
+                    GATE.run_review(args)
+            new_run_root.assert_not_called()
+            review_path, candidate_path = GATE.fuse_paths(
+                root, "no-readiness", git(repo, "rev-parse", "HEAD")
+            )
+            self.assertFalse(review_path.exists())
+            self.assertFalse(candidate_path.exists())
+
     def test_green_attestation_can_cut_over_once_under_exact_cas(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             parent = Path(directory)
@@ -261,12 +543,16 @@ class ReviewGateTests(unittest.TestCase):
             root = GATE.control_root(repo)
             run_root = parent / "run"
             run_root.mkdir(mode=0o700)
+            readiness = write_green_readiness(
+                repo, root, candidate, candidate_tree, old
+            )
             fuse, fuse_sha256 = GATE.consume_review_fuse(
                 root,
                 review_id="cutover-once",
                 candidate=candidate,
                 candidate_tree=candidate_tree,
                 expected_main=old,
+                readiness=readiness,
                 run_root=run_root,
             )
             suites = []
@@ -291,6 +577,7 @@ class ReviewGateTests(unittest.TestCase):
                 "review_id": "cutover-once",
                 "candidate": {"commit": candidate, "tree": candidate_tree},
                 "expected_main": old,
+                "readiness": readiness,
                 "controller": {
                     "commit": candidate,
                     "source_path": "ci/review_gate.py",
