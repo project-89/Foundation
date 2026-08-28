@@ -600,3 +600,36 @@ weak limits, identify or prove uniqueness of the torus diffusion, or conclude
 process-law convergence. The next honest bridge must construct that
 interpolation and then discharge the compactness, identification, and
 uniqueness obligations in `OscillatorProcessLimit.lean`.
+
+## 22. Phase-15 Haar and Gibbs equilibrium continuum flank
+
+`TorusHaarGibbsLimit.lean` closes the equilibrium-reference flank of the
+finite-grid continuum bridge:
+
+- the uniform probability law on the `q` equally spaced points of a positive-
+  period additive circle has an explicit Lipschitz Riemann error at most
+  `Lip(f) * T / q` against normalized Haar measure;
+- any positive resolution sequence tending to infinity therefore converges
+  weakly to Haar, and the result is specialized to the actual dyadic phase
+  resolutions;
+- fixed finite products of the dyadic laws converge weakly to product Haar on
+  the phase torus;
+- the product-grid integral is exactly the configuration sum divided by
+  `q^N`; consequently the raw counting partition is exactly `q^N` times the
+  probability-normalized partition, and their logarithms differ by exactly
+  `N * log q`;
+- the normalized partitions converge to the Haar-reference partition;
+- bounded-continuous exponential tilting is proved continuous under weak
+  convergence, yielding weak convergence of the dyadic grid Gibbs laws to the
+  Haar-reference torus Gibbs law;
+- every finite grid law is proved mutually singular with Haar despite that
+  weak convergence, using an explicit atomlessness proof transported through
+  the measurable half-open-interval representation of the additive circle.
+
+The last point is a load-bearing scientific boundary. This phase does **not**
+claim convergence of raw discrete entropy or finite-grid KL divergence against
+Haar: the finite atomic laws and continuous Haar law are mutually singular.
+The `N * log q` term is a counting-cell offset, not permission to identify
+discrete Shannon entropy with differential entropy without a separately stated
+coarse-graining convention. No runtime conformance, path-law convergence, or
+thermodynamic-limit claim is introduced here.
