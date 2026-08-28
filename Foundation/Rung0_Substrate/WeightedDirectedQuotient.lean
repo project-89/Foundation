@@ -116,6 +116,34 @@ theorem clusterPhasor_locked (parentOf : Fin child → Fin parent)
     _ = ((∑ a with parentOf a = i, mass a : ℝ) : ℂ) *
         Complex.exp (Complex.I * phi i) := by push_cast; rfl
 
+/-- Positive masses and a nonempty locked fiber make the resultant norm exactly
+the positive cluster mass.  Hence perfect locking cannot suffer phasor
+cancellation. -/
+theorem norm_clusterPhasor_locked_of_positive
+    (parentOf : Fin child → Fin parent) (mass : Fin child → ℝ)
+    (phi : Fin parent → ℝ) (hmass : ∀ a, 0 < mass a)
+    (hsurj : Function.Surjective parentOf) (i : Fin parent) :
+    ‖clusterPhasor parentOf mass (fun a ↦ phi (parentOf a)) i‖ =
+      clusterMass parentOf mass i := by
+  rw [clusterPhasor_locked, norm_mul, Complex.norm_real,
+    Complex.norm_exp_I_mul_ofReal, mul_one, Real.norm_eq_abs,
+    abs_of_pos (clusterMass_pos parentOf mass hmass hsurj i)]
+
+/-- The locked positive-mass cluster phasor is nonzero.  The phasor itself is
+the public carrier; a global real-valued argument is intentionally not chosen
+because any such choice has a branch cut. -/
+theorem clusterPhasor_locked_ne_zero_of_positive
+    (parentOf : Fin child → Fin parent) (mass : Fin child → ℝ)
+    (phi : Fin parent → ℝ) (hmass : ∀ a, 0 < mass a)
+    (hsurj : Function.Surjective parentOf) (i : Fin parent) :
+    clusterPhasor parentOf mass (fun a ↦ phi (parentOf a)) i ≠ 0 := by
+  intro hzero
+  have hnorm := norm_clusterPhasor_locked_of_positive
+    parentOf mass phi hmass hsurj i
+  rw [hzero, norm_zero] at hnorm
+  have hpos := clusterMass_pos parentOf mass hmass hsurj i
+  linarith
+
 /-- Common phase rotation acts equivariantly on the unnormalized cluster
 phasor.  No discontinuous real-valued argument is chosen. -/
 theorem clusterPhasor_phase_shift (parentOf : Fin child → Fin parent)
