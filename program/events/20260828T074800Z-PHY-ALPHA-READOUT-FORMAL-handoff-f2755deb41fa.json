@@ -1,0 +1,29 @@
+{
+  "actor": "codex-alpha-author",
+  "at": "2026-08-28T07:48:00.771995Z",
+  "branch": "codex/alpha-readout-review-prereq-20260828",
+  "commit": "faf3ef643fa3ad07de4db2c83a419bbc70a4c948",
+  "content_sha256": "f2755deb41fa74df701e802edda5d17534ba3421989ed458d3de627630707e5e",
+  "id": "20260828T074800Z-PHY-ALPHA-READOUT-FORMAL-handoff-f2755deb41fa",
+  "kind": "handoff",
+  "packet": "PHY-ALPHA-READOUT-FORMAL",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "The orchestrator or the integrator of an existing active formal packet must lawfully free one formal WIP slot, or a separately governed policy change must raise the cap; then a fresh alpha author session can perform scout-to-proposed.",
+      "After proposed lands, fresh-alpha-referee may lease docs/referee_transcripts/PHY_ALPHA_READOUT_FORMAL_REFEREE_2026-08-28.md and review the exact descendant candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260828T074516Z-codex-alpha-author-22c79e50",
+    "status": "blocked",
+    "summary": "Committed the sole author-side scope prerequisite at faf3ef643fa3ad07de4db2c83a419bbc70a4c948: one exact referee transcript path. The AlphaReadout Lean blob remains d791cd6483d2b039c6b7f2371feaff49663d6552. The sanctioned scout-to-proposed transition was refused atomically because it would exceed the formal WIP cap (3 > 2). No proof, referee report, verdict, packet transition, science, publication, or integration was written.",
+    "validation": [
+      "./foundationctl check --strict: PASS before and after scope amendment",
+      "git diff --check: PASS",
+      "failed transition left the worktree clean and packet at scout"
+    ]
+  },
+  "schema_version": 1
+}
