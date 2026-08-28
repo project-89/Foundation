@@ -24,6 +24,56 @@ structure PhysicalPathFeatures where
   attentionMassMean : ℝ
   valueFlowNormMean : ℝ
 
+/-- Raw measurements at the exact owner layers `(4, 9, 14)`, before the four
+frozen features are formed. -/
+structure ThreeOwnerPhysicalMeasurements where
+  attentionMassTotalVariation : Fin 3 → ℝ
+  tangentScoreCurvature : ℝ
+  attentionMass : Fin 3 → ℝ
+  valueFlowNorm : Fin 3 → ℝ
+
+/-- The concrete frozen owner-layer labels. -/
+def frozenOwnerLayer : Fin 3 → ℕ := ![4, 9, 14]
+
+@[simp] theorem frozenOwnerLayer_zero : frozenOwnerLayer 0 = 4 := rfl
+@[simp] theorem frozenOwnerLayer_one : frozenOwnerLayer 1 = 9 := rfl
+@[simp] theorem frozenOwnerLayer_two : frozenOwnerLayer 2 = 14 := rfl
+
+/-- Exact feature construction used by the frozen law: weakest-owner TV,
+absolute curvature, and the two three-owner arithmetic means. -/
+noncomputable def frozenPhysicalPathFeatures
+    (m : ThreeOwnerPhysicalMeasurements) : PhysicalPathFeatures where
+  attentionMassTotalVariationMin :=
+    min (m.attentionMassTotalVariation 0)
+      (min (m.attentionMassTotalVariation 1)
+        (m.attentionMassTotalVariation 2))
+  tangentScoreCurvatureAbs := |m.tangentScoreCurvature|
+  attentionMassMean :=
+    (m.attentionMass 0 + m.attentionMass 1 + m.attentionMass 2) / 3
+  valueFlowNormMean :=
+    (m.valueFlowNorm 0 + m.valueFlowNorm 1 + m.valueFlowNorm 2) / 3
+
+theorem frozen_attentionVariationMin_le
+    (m : ThreeOwnerPhysicalMeasurements) (owner : Fin 3) :
+    (frozenPhysicalPathFeatures m).attentionMassTotalVariationMin ≤
+      m.attentionMassTotalVariation owner := by
+  fin_cases owner <;> simp [frozenPhysicalPathFeatures]
+
+theorem frozen_tangentScoreCurvatureAbs_nonneg
+    (m : ThreeOwnerPhysicalMeasurements) :
+    0 ≤ (frozenPhysicalPathFeatures m).tangentScoreCurvatureAbs := by
+  exact abs_nonneg _
+
+@[simp] theorem frozen_attentionMassMean
+    (m : ThreeOwnerPhysicalMeasurements) :
+    (frozenPhysicalPathFeatures m).attentionMassMean =
+      (m.attentionMass 0 + m.attentionMass 1 + m.attentionMass 2) / 3 := rfl
+
+@[simp] theorem frozen_valueFlowNormMean
+    (m : ThreeOwnerPhysicalMeasurements) :
+    (frozenPhysicalPathFeatures m).valueFlowNormMean =
+      (m.valueFlowNorm 0 + m.valueFlowNorm 1 + m.valueFlowNorm 2) / 3 := rfl
+
 /-- Runtime-compatible min/max normalization.  A degenerate range maps every
 value to exactly one half. -/
 noncomputable def minMaxNormalize (lo hi x : ℝ) : ℝ :=
@@ -192,8 +242,8 @@ theorem physicalActionScore_bounds {candidate : Type*}
   unfold physicalActionScore
   constructor <;> linarith
 
-/-- Native selection order: residual first, payload digest only on an exact
-tie.  Digest injectivity is a receipt obligation. -/
+/-- Native selection order: emitted native score units first, payload digest
+only on an exact tie.  Digest injectivity is a receipt obligation. -/
 def IsNativeWinner {candidate digest : Type*} [LinearOrder digest]
     (residual : candidate → ℝ) (payloadDigest : candidate → digest)
     (n : candidate) : Prop :=
@@ -230,6 +280,20 @@ structure PhysicalSelectionReceipt {candidate digest : Type*} [LinearOrder diges
   physical : candidate
   native_contract : IsNativeWinner residual payloadDigest native
   physical_contract : IsPhysicalWinner action nativeRank payloadDigest physical
+
+/-- Full frozen selector boundary.  The candidate type is exactly the eligible
+set, is finite, contains at least the runtime-required four alternatives, and
+binds raw native ranks plus injective payload digests. -/
+structure FinitePhysicalSelectionReceipt
+    (candidate digest : Type*) [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    (nativeScore rawResidual action : candidate → ℝ)
+    (nativeRank : candidate → ℕ)
+    (payloadDigest : candidate → digest)
+    extends PhysicalSelectionReceipt nativeScore action nativeRank payloadDigest where
+  at_least_four : 4 ≤ Fintype.card candidate
+  nativeRanks_valid : ValidNativeRanks rawResidual payloadDigest nativeRank
+  payloadDigest_injective : Function.Injective payloadDigest
 
 theorem nativeWinner_deterministic {candidate digest : Type*} [LinearOrder digest]
     (residual : candidate → ℝ) (payloadDigest : candidate → digest)
@@ -273,10 +337,34 @@ theorem physicalSelectionReceipt_deterministic
     physicalWinner_deterministic action nativeRank payloadDigest hinj
       a.physical_contract b.physical_contract⟩
 
+theorem finitePhysicalSelectionReceipt_deterministic
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    (nativeScore rawResidual action : candidate → ℝ)
+    (nativeRank : candidate → ℕ)
+    (payloadDigest : candidate → digest)
+    (a b : FinitePhysicalSelectionReceipt candidate digest nativeScore
+      rawResidual action nativeRank payloadDigest) :
+    a.native = b.native ∧ a.physical = b.physical :=
+  physicalSelectionReceipt_deterministic nativeScore action nativeRank payloadDigest
+    a.payloadDigest_injective a.toPhysicalSelectionReceipt
+      b.toPhysicalSelectionReceipt
+
 /-- A checkable mathematical nearest-integer, ties-to-even relation. -/
 def IsTiesToEvenRounded (x : ℝ) (z : ℤ) : Prop :=
   (∀ w : ℤ, |x - z| ≤ |x - w|) ∧
   (|x - z| = 1 / 2 → Even z)
+
+/-- Native score receipt: winner units are rounded from the aggregate residual,
+while `ValidNativeRanks` separately consumes the unrounded residual.  IEEE
+binary-float/Python execution remains outside this real-valued relation. -/
+structure EmittedNativeScoreReceipt {candidate : Type*}
+    (aggregateResidual : candidate → ℝ) where
+  pico : ℕ
+  pico_positive : 0 < pico
+  emittedUnits : candidate → ℤ
+  emitted_rounding : ∀ j,
+    IsTiesToEvenRounded ((pico : ℝ) * aggregateResidual j) (emittedUnits j)
 
 /-- The Python runtime emits ties-to-even integer score units after computing
 its floating-point mean.  This receipt binds emitted integers to an ideal-real
@@ -354,6 +442,27 @@ theorem rank25Threshold_rank_property (reference : Fin 32 → ℝ)
     exact receipt.sorted i ⟨24, by omega⟩ hi
   · intro i hi
     exact receipt.sorted ⟨24, by omega⟩ i hi
+
+/-- Any two valid monotone enumerations of the same 32-reference multiset give
+the same rank-25 value.  Thus the receipt witnesses ordering but cannot choose
+an alternative threshold. -/
+theorem rank25Threshold_deterministic (reference : Fin 32 → ℝ)
+    (a b : Rank25ReferenceReceipt reference) :
+    a.threshold = b.threshold := by
+  have ha : (List.ofFn (reference ∘ a.order)).SortedLE := by
+    rw [List.sortedLE_ofFn_iff]
+    exact a.sorted
+  have hb : (List.ofFn (reference ∘ b.order)).SortedLE := by
+    rw [List.sortedLE_ofFn_iff]
+    exact b.sorted
+  have hp : List.Perm (List.ofFn (reference ∘ a.order))
+      (List.ofFn (reference ∘ b.order)) :=
+    (a.order.ofFn_comp_perm reference).trans
+      (b.order.ofFn_comp_perm reference).symm
+  have heq := hp.eq_of_sortedLE ha hb
+  have hfun : (reference ∘ a.order) = (reference ∘ b.order) :=
+    List.ofFn_inj.mp heq
+  exact congrFun hfun ⟨24, by omega⟩
 
 /-! ## G. Exact three-owner coherence lock -/
 
