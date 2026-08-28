@@ -382,15 +382,19 @@ theorem finitePathFluctuationMoments_limit_eq_one
 generator errors vanish and any explicitly convergent finite thermodynamic ledger inherits the
 continuum scalar laws.  This conjunction is not a process-convergence theorem. -/
 theorem dyadicGeneratorConsistency_and_thermodynamicInheritance
-    (mobility beta : ℝ) (hbeta : beta ≠ 0)
+    (sites : ℕ) (mobility beta : ℝ) (K : Fin sites → Fin sites → ℝ)
+    (hmobility : 0 < mobility) (hbeta : 0 < beta)
     (energy : PeriodicSmoothLift 3) (observable : PeriodicSmoothLift 4) (center : ℝ)
-    (ledger : ℕ → FiniteThermodynamicLedger beta)
-    (limits : ThermodynamicScalarLimits atTop beta ledger) :
+    (distribution : ∀ level, StrictProbabilityDistribution
+      (CyclicPhaseConfiguration sites (dyadicResolution level)))
+    (limits : ThermodynamicScalarLimits atTop beta
+      (dyadicSparseKuramotoLedger sites mobility beta K hmobility hbeta distribution)) :
     Tendsto (fun level ↦
       fourErrorTotal mobility beta energy observable center (dyadicPhaseMesh level))
         atTop (𝓝 0) ∧
       ContinuumThermodynamicLaw beta limits.values := by
-  exact ⟨fourErrorTotal_dyadic_tendsto_zero mobility beta hbeta energy observable center,
+  exact ⟨fourErrorTotal_dyadic_tendsto_zero mobility beta (ne_of_gt hbeta)
+      energy observable center,
     limits.continuumLaw⟩
 
 /-! ## Registered proof nodes -/
