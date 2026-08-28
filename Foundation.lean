@@ -60,6 +60,7 @@ import Foundation.Rung0_Substrate.FinitePhaseGridGeneratorConsistency
 import Foundation.Rung0_Substrate.PeriodicPhaseGridRemainder
 import Foundation.Rung0_Substrate.FinitePeriodicGeneratorConvergence
 import Foundation.Rung0_Substrate.OscillatorProcessLimit
+import Foundation.Rung0_Substrate.ContinuumThermodynamicLimitTransfer
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
 import Foundation.Rung0_Substrate.NonreciprocalFlow
