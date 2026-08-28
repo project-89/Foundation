@@ -440,11 +440,12 @@ the finite phase-grid certificate:
   `fourErrorTotal_dyadic_tendsto_zero` specializes it to the actual positive
   dyadic phase meshes.
 
-This closes item 1 of the prior open mathematical ledger. It does **not** yet
-prove convergence of Markov semigroups, path measures, martingale problems, or
-the torus-valued Langevin process. The next theorem layer must lift local
-generator consistency to a stated continuum convergence mode and then recover
-the limiting Fokker--Planck and entropy-dissipation laws.
+This closes the analytic-remainder substep of item 1 in the prior open
+mathematical ledger. It does **not** yet prove convergence of Markov
+semigroups, path measures, martingale problems, or the torus-valued Langevin
+process. The next theorem layer must lift local generator consistency to a
+stated continuum convergence mode and then recover the limiting
+Fokker--Planck and entropy-dissipation laws.
 
 ## 17. Phase-10 finite multivariate generator convergence
 
@@ -477,3 +478,63 @@ set at that configuration. This module does **not** prove uniform convergence
 over the torus, density/core closure in a function-space norm, semigroup
 convergence, martingale-problem well-posedness, path-law convergence, or
 thermodynamic-limit convergence. Those are separate next layers.
+
+## 18. Phase-11 continuum thermodynamic scalar inheritance
+
+`ContinuumThermodynamicLimitTransfer.lean` preserves the finite thermodynamic
+algebra across any limit for which the required scalar convergence receipts
+have actually been proved:
+
+- `ThermodynamicScalarLimits.continuumLaw` transfers the exact finite
+  free-energy/KL identity, nonnegativity of the free-energy gap, KL, and entropy
+  production, the H-theorem identity, stationarity, and zero equilibrium
+  production;
+- the concrete `dyadicSparseKuramotoLedger` is built from the actual sparse
+  cyclic Kuramoto Gibbs system at resolution `4 * 2^level`, rather than from an
+  arbitrary ledger supplied by the caller;
+- sampled detailed balance and exact finite integral-fluctuation moments retain
+  their equalities whenever their scalar observables converge;
+- the terminal conjunction is indexed by the actual dyadic Kuramoto ledgers
+  and the already-proved local analytic remainder limit.
+
+The convergence receipts are load-bearing. In particular, an `N`-oscillator,
+`q`-phase counting partition carries a `q^N` cell factor, raw discrete Shannon
+entropy carries an `N * log q` offset, and an atomic grid law is singular with
+respect to continuous Haar measure. The module therefore transfers a
+free-energy gap and explicitly compatible or renormalized KL observables. It
+does not assert raw partition, raw Shannon, atomic-to-Haar KL, invariant-law,
+path-law, PDE, or uniform-integrability convergence.
+
+## 19. Phase-12 weak process-limit closure interface
+
+`OscillatorProcessLimit.lean` formalizes the exact topological theorem needed
+after generator convergence:
+
+- a sequence of interpolated path laws is eventually confined to one compact
+  family;
+- every cluster law solves one explicitly named limiting problem;
+- that limiting problem has a unique solution law within the compact family;
+- `WeakProcessLimitCertificate.tendsto` then proves convergence of the complete
+  law sequence, not merely of a chosen subsequence;
+- bounded continuous path-functional expectations and every continuous
+  observation law converge as consequences.
+
+No current theorem constructs such a certificate for the oscillator grids.
+Compactness of the finite-dimensional torus controls one-time state location,
+not compactness of path laws. The remaining process construction is therefore
+split into four visible obligations:
+
+1. uniform-in-configuration generator convergence on a separating smooth core;
+2. path-law tightness from a common interpolation and a uniform temporal
+   modulus estimate;
+3. a discrete Dynkin martingale and passage of every cluster law to the torus
+   Kuramoto martingale problem;
+4. existence and uniqueness for that limiting martingale problem.
+
+Mathlib supplies weak probability-measure topology, continuous mapping,
+bounded-continuous expectation convergence, kernels, discrete trajectories,
+and martingales. It does not currently supply Brownian motion, Itô integration,
+torus SDE existence/uniqueness, a martingale-problem convergence theorem,
+Skorokhod path space, or semigroup-generator convergence. These are now named
+construction tasks rather than conclusions hidden behind “generator
+consistency.”
