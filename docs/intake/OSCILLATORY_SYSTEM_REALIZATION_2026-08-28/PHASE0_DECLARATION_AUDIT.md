@@ -135,6 +135,11 @@ Closed constructively in Phase 1:
 
 - a nonnegative reciprocal decoded snapshot constructs oscillator/coupling
   carriers and the exact factor-correct reciprocal Kuramoto vector field.
+- every scalar CLR parameter triple admits an explicit centered two-state
+  finite-temperature task at zero coupling whose EP task gradient is exactly
+  negative CLR drift, hence whose local loss rate along CLR is `-drift²`.
+  This closes existence for that controlled task family, not for an arbitrary
+  external loss or semantic decoder.
 - one cross-bound mathematical record now composes reciprocal dynamics,
   directed-current placement, local CLR/EP task descent, quotient winner
   stability, exact Fold recovery, logarithmic live work, and capital legality.
