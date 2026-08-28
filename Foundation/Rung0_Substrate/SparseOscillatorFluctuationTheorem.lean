@@ -330,9 +330,9 @@ theorem crooks_path_ratio_of_supported {steps : ℕ}
     ((pathProbability_positive_iff_reverse forwardInitial backwardInitial kernel path).mp
       hsupported))
 
+omit [Nonempty State] [DecidableEq State] in
 /-- Support-aware integral fluctuation theorem.  Impossible paths occur in reciprocal pairs and
 carry zero forward weight; no logarithm of zero is evaluated. -/
-omit [Nonempty State] [DecidableEq State] in
 theorem integral_fluctuation_theorem {steps : ℕ}
     (forwardInitial backwardInitial : StrictProbabilityDistribution State)
     (kernel : ReversibleSparseMarkovKernel State) :
