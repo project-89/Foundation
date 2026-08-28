@@ -326,7 +326,10 @@ The original program is now partitioned as follows.
   entropy production, the H theorem, and the open-system negentropy ledger;
 - full-support finite noisy Kuramoto detailed balance and pathwise Crooks/IFT;
 - sparse single-site noisy Kuramoto detailed balance, stationarity, entropy
-  production, and the H theorem.
+  production, and the H theorem;
+- dyadically refined cyclic phase grids, diffusion-scaled thermal edge rates,
+  exact central drift/diffusion generator decomposition, and a quantitative
+  finite-system consistency bound with four explicit analytic remainders.
 
 **Explicit conditional bridges**
 
@@ -342,9 +345,10 @@ The original program is now partitioned as follows.
 
 **Open mathematical layers, in dependency order**
 
-1. a family of progressively finer phase grids with explicit local step size,
-   attempt scaling, and generator consistency;
-2. convergence of that family to a torus-valued noisy Kuramoto/Langevin
+1. prove the four finite-difference and coefficient remainders vanish for a
+   stated class of periodic smooth observables and Kuramoto energies;
+2. convergence of the resulting generators and path laws to a torus-valued
+   noisy Kuramoto/Langevin
    process, including the limiting Fokker--Planck and entropy-dissipation law;
 3. information-flow fluctuation laws for coupled learning/memory subsystems;
 4. physical metrology fixing temperature, mobility, time, energy, and capital
@@ -353,9 +357,9 @@ The original program is now partitioned as follows.
 6. laws selecting useful topology, attractors, and semantic readout; no current
    theorem derives particle, atom, cell, organism, species, or mind semantics.
 
-The immediate next theorem should therefore be the grid-generator consistency
-law. The continuum limit must not be announced until the grid family, scaling,
-and convergence mode are explicit.
+The immediate next theorem should therefore discharge the four analytic
+remainders under explicit periodic smoothness assumptions. The continuum limit
+must not be announced until those bounds and a convergence mode are explicit.
 
 ## 14. Phase-7 sparse pathwise fluctuation law
 
@@ -376,3 +380,35 @@ and convergence mode are explicit.
 The reverse initial ensemble remains an explicit input. This phase does not
 identify it with an observed final runtime law, prove nonnegative mean path
 entropy for distributions with zeros, or prove the grid-to-diffusion limit.
+
+## 15. Phase-8 cyclic phase grids and generator consistency
+
+`FinitePhaseGridGeneratorConsistency.lean` closes the finite algebraic portion
+of the grid-to-diffusion bridge:
+
+- `thermalEdgeRate` fixes the clock to `mu / (beta * h^2)` and uses symmetric
+  half-energy splitting, giving exact local detailed balance on every edge;
+- a symmetric attempt construction identifies those rates exactly with the
+  prior sparse thermodynamic framework on cyclic nearest-neighbor support, so
+  the finite grid inherits the existing Gibbs detailed-balance law rather than
+  living in a parallel theory;
+- dyadic cyclic phase grids begin with four phases and halve their angular mesh
+  exactly at every refinement level;
+- the local jump generator is proved exactly equal to a central second
+  difference times its discrete diffusion coefficient plus a central first
+  difference times its discrete drift coefficient;
+- `LocalGeneratorConsistencyCertificate` exposes four independent bounds:
+  first derivative, second derivative, drift coefficient, and diffusion
+  coefficient;
+- `local_error_bound` and `finiteGridGenerator_error_bound` derive explicit
+  one-coordinate and full finite-system generator error inequalities;
+- the local generator and error theorem are instantiated on the actual
+  restricted Foundation `kuramotoEnergy`, cyclic neighboring configurations,
+  and diffusion-scaled thermal rates.
+
+This does not yet prove a limit. The certificate contains finite inequalities,
+not convergence conclusions. The next analytic layer must derive those four
+bounds from periodic `C^3/C^4` regularity (or a comparably explicit hypothesis),
+show they vanish with the dyadic mesh, and only then construct generator or
+process convergence. Boundary wrapping must use periodicity; an ordinary real
+Taylor theorem cannot silently cross the `0 = 2*pi` seam.
