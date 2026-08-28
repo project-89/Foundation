@@ -321,10 +321,24 @@ theorem historical_bin_levels_strict (frontier : BinaryFoldFrontier Leaf T W) :
     (frontier.historicalBins.map BinaryHistoricalBin.level).Pairwise (· < ·) :=
   frontier.levels_strict
 
-/-- A finset projection gives the one-bin-per-level invariant exactly. -/
+/-- Two stored-bin positions with the same level are the same position.  This
+is the actual one-resident-bin-per-level invariant, not proof irrelevance for
+membership in the finite projection. -/
 theorem at_most_one_bin_per_level (frontier : BinaryFoldFrontier Leaf T W)
-    (level : ℕ) (h₁ h₂ : level ∈ frontier.occupiedLevels) : h₁ = h₂ := by
-  exact Subsingleton.elim h₁ h₂
+    (i j : Fin (frontier.historicalBins.map BinaryHistoricalBin.level).length)
+    (hsame :
+      (frontier.historicalBins.map BinaryHistoricalBin.level).get i =
+        (frontier.historicalBins.map BinaryHistoricalBin.level).get j) :
+    i = j := by
+  apply Fin.ext
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with hij | hji
+  · have hlt :=
+      (List.pairwise_iff_get.mp frontier.levels_strict) i j hij
+    exact (Nat.ne_of_lt hlt) hsame
+  · have hlt :=
+      (List.pairwise_iff_get.mp frontier.levels_strict) j i hji
+    exact (Nat.ne_of_lt hlt) hsame.symm
 
 theorem occupiedLevels_card_eq_bin_count (frontier : BinaryFoldFrontier Leaf T W) :
     frontier.occupiedLevels.card = frontier.historicalBins.length := by
