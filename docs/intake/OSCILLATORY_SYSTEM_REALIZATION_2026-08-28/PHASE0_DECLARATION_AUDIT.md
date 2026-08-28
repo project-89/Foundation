@@ -329,7 +329,9 @@ The original program is now partitioned as follows.
   production, and the H theorem;
 - dyadically refined cyclic phase grids, diffusion-scaled thermal edge rates,
   exact central drift/diffusion generator decomposition, and a quantitative
-  finite-system consistency bound with four explicit analytic remainders.
+  finite-system consistency bound with four explicit analytic remainders;
+- periodic seam-safe `C^3/C^4` Taylor and thermal-coefficient closure proving
+  that all four remainders vanish along the actual dyadic phase meshes.
 
 **Explicit conditional bridges**
 
@@ -345,21 +347,20 @@ The original program is now partitioned as follows.
 
 **Open mathematical layers, in dependency order**
 
-1. prove the four finite-difference and coefficient remainders vanish for a
-   stated class of periodic smooth observables and Kuramoto energies;
-2. convergence of the resulting generators and path laws to a torus-valued
+1. convergence of the resulting generators and path laws to a torus-valued
    noisy Kuramoto/Langevin
    process, including the limiting Fokker--Planck and entropy-dissipation law;
-3. information-flow fluctuation laws for coupled learning/memory subsystems;
-4. physical metrology fixing temperature, mobility, time, energy, and capital
+2. information-flow fluctuation laws for coupled learning/memory subsystems;
+3. physical metrology fixing temperature, mobility, time, energy, and capital
    scales;
-5. an actual runtime conformance receipt and numerical-integrator refinement;
-6. laws selecting useful topology, attractors, and semantic readout; no current
+4. an actual runtime conformance receipt and numerical-integrator refinement;
+5. laws selecting useful topology, attractors, and semantic readout; no current
    theorem derives particle, atom, cell, organism, species, or mind semantics.
 
-The immediate next theorem should therefore discharge the four analytic
-remainders under explicit periodic smoothness assumptions. The continuum limit
-must not be announced until those bounds and a convergence mode are explicit.
+The immediate next theorem should therefore lift the now-proved local
+generator consistency to an explicit continuum convergence mode. The process
+limit must not be announced before the semigroup, martingale-problem, or other
+chosen convergence interface is formalized.
 
 ## 14. Phase-7 sparse pathwise fluctuation law
 
@@ -412,3 +413,35 @@ bounds from periodic `C^3/C^4` regularity (or a comparably explicit hypothesis),
 show they vanish with the dyadic mesh, and only then construct generator or
 process convergence. Boundary wrapping must use periodicity; an ordinary real
 Taylor theorem cannot silently cross the `0 = 2*pi` seam.
+
+## 16. Phase-9 periodic analytic remainder closure
+
+`PeriodicPhaseGridRemainder.lean` closes the four analytic obligations left by
+the finite phase-grid certificate:
+
+- `PeriodicSmoothLift` represents a circle observable by a globally smooth
+  real lift with exact period `2*pi`;
+- `WoundRepresentative` and `PeriodicStencil` separate a stored cyclic phase
+  from its raw Taylor point by an explicit integer winding, and periodicity
+  proves exact equality of their values;
+- the two actual seam crossings are certified in both directions: the forward
+  move from the last bin to zero has winding `-1`, while the backward move from
+  zero to the last bin has winding `+1`;
+- the centered first-difference error is derived from the third-order Taylor
+  remainder and tends to zero for periodic `C^3` lifts;
+- the centered second-difference error is derived from the fourth-order Taylor
+  remainder and tends to zero for periodic `C^4` lifts;
+- differentiability of a periodic `C^3` energy lift, together with the exact
+  exponential thermal rates, proves that the diffusion coefficient tends to
+  `mu / beta` and the drift coefficient tends to `-mu * E'`;
+- `analyticConsistencyCertificate` fills all four prior certificate fields
+  with the derived absolute errors rather than assumed bounds;
+- `fourErrorTotal_tendsto_zero` proves the joint punctured-mesh limit, and
+  `fourErrorTotal_dyadic_tendsto_zero` specializes it to the actual positive
+  dyadic phase meshes.
+
+This closes item 1 of the prior open mathematical ledger. It does **not** yet
+prove convergence of Markov semigroups, path measures, martingale problems, or
+the torus-valued Langevin process. The next theorem layer must lift local
+generator consistency to a stated continuum convergence mode and then recover
+the limiting Fokker--Planck and entropy-dissipation laws.
