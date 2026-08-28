@@ -245,10 +245,41 @@ therefore requires positive supplied resource. At fixed temperature, calibrated
 capital storage is bounded by the actual increase in nonequilibrium Gibbs free
 energy.
 
-The support restriction is explicit: the Markov kernel currently requires
-strictly positive off-diagonal rates. Sparse reversible supports, a concrete
-noisy-Kuramoto generator, local detailed balance against a reservoir, pathwise
-forward/reverse measures, an integral fluctuation theorem, information-flow
+The support restriction is explicit: this first kernel requires strictly
+positive off-diagonal rates. Sparse reversible supports, information-flow
 thermodynamics, and physical calibration of `scale` remain open. No theorem
 claims that model-defined coherence capital is entropy, heat, information, or
 joules without those bridges.
+
+## 12. Phase-5 finite noisy oscillator and pathwise fluctuation law
+
+The finite oscillator-to-reservoir bridge is closed on the child donor in two
+modules:
+
+- `FiniteNoisyOscillatorThermodynamics.lean` restricts the actual certified
+  Kuramoto energy to a finite phase alphabet. A symmetric, full-support attempt
+  clock biased by the destination Boltzmann weight constructs continuous-time
+  jump rates satisfying
+  `log(q_xy / q_yx) = -beta * (E_y - E_x)`. The exact normalized Gibbs
+  distribution satisfies detailed balance, is stationary, has zero equilibrium
+  entropy production, and instantiates the existing strict H-theorem away from
+  balanced edge activities;
+- `FiniteOscillatorFluctuationTheorem.lean` uniformizes those rates with an
+  explicit clock above every escape rate, producing a strictly positive,
+  normalized finite Markov kernel while preserving detailed balance. Finite
+  Markov trajectory probabilities are constructed and proved to sum to one;
+  time reversal then gives the exact Crooks path ratio and integral fluctuation
+  theorem `E_forward[exp(-Sigma)] = 1`, with nonnegative mean path entropy
+  production inherited from finite KL nonnegativity;
+- along every uniformized noisy-Kuramoto path, accumulated medium entropy is
+  exactly `-beta` times the endpoint Kuramoto-energy change;
+- if an infinitesimal coherence-capital production rate is explicitly
+  calibrated below the changing Gibbs negentropy, passive detailed-balance
+  relaxation cannot make that capital rate positive.
+
+This is a genuine finite thermal oscillator law, not a continuum or runtime
+claim. It does not yet construct a torus-valued Langevin diffusion, prove a
+finite-grid-to-diffusion limit, admit sparse single-site move graphs, identify
+the reverse initial ensemble with a measured final runtime law, derive an
+information-flow fluctuation theorem, or calibrate coherence capital in
+physical units. Those are the remaining teeth of the program.
