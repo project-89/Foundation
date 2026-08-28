@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-08-28T04:10:45.764398Z",
+  "branch": "codex/review-nursery-cue-v1-2-result-20260827",
+  "commit": "cb9d813aec3f553ee05bc6d97746950e9165cd7d",
+  "content_sha256": "26f83c76181efdf59b64a6d2d19abae6139235644a7208c2ac5fb84677f9b6b4",
+  "id": "20260828T041045Z-LM-CORE-RIG-handoff-26f83c76181e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6",
+    "next_actions": [
+      "A distinct decision maker may publish the terminal COMPLETE Decision with credit false."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260828T040422Z-fresh-lm-core-contract-referee-1b1bab62",
+    "status": "complete",
+    "summary": "Independent V1.2 RESULT Review PASS: the sealed result is a valid preregistered negative with terminal CUE_ASSOCIATION_ORACLE_NO_ENTRY and credit false; learned target entry and retention succeeded 56/56 and the physical oracle succeeded, while the frozen learned-no-cue relative comparator passed only 2/56, exposing protocol-control coupling without granting scientific support.",
+    "validation": [
+      "Review 18182dedbb8c505aacd013fc6c16fbdf087a7bb0a50483e342161fde68a32b39 published at cb9d813aec3f553ee05bc6d97746950e9165cd7d; closure check PASS at decision_pending with zero blockers. Static audit only: no science, tests, RNG, result publisher, recovery, or canonical-main mutation."
+    ]
+  },
+  "schema_version": 1
+}
