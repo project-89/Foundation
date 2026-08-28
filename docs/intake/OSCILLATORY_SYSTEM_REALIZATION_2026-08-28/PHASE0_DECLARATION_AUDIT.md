@@ -217,3 +217,38 @@ algorithm; composing many accepted continuous and topology-changing epochs;
 binding such a trace to runtime bytes and numerical error; and identifying
 which physical structures, if any, deserve particle/atom/cell/organ/species or
 mind semantics.
+
+## 11. Phase-4 finite stochastic thermodynamics and the negentropy ledger
+
+The first entropy-grade accounting layer is closed on the thermodynamics
+donor in three modules:
+
+- `FiniteMarkovThermodynamics.lean` defines full-support finite probability
+  distributions and jump rates, proves exact master-equation mass
+  conservation, detailed-balance stationarity, nonnegative
+  current-times-log-force entropy production, and the time-dependent finite
+  H-theorem `d D(p_t || equilibrium) / dt = -entropyProduction <= 0`, with
+  equality exactly at balanced edge activities and strict decay otherwise;
+- `FiniteNonequilibriumFreeEnergy.lean` constructs the normalized finite Gibbs
+  equilibrium and proves
+  `F[p] - F[equilibrium] = beta^-1 D(p || equilibrium)`, together with Gibbs
+  free-energy minimality at positive inverse temperature;
+- `CoherenceCapitalThermodynamics.lean` separates scaled capital change,
+  stored negentropy, supplied isothermal work, usable information, and
+  irreversible waste. An explicit capital-to-negentropy calibration plus an
+  open-system resource ledger derives
+  `beta * work + information - scale * DeltaC >= 0`.
+
+The hostile zero-input theorem proves that calibrated coherence capital cannot
+increase in a closed, unpowered step. A strictly positive capital increment
+therefore requires positive supplied resource. At fixed temperature, calibrated
+capital storage is bounded by the actual increase in nonequilibrium Gibbs free
+energy.
+
+The support restriction is explicit: the Markov kernel currently requires
+strictly positive off-diagonal rates. Sparse reversible supports, a concrete
+noisy-Kuramoto generator, local detailed balance against a reservoir, pathwise
+forward/reverse measures, an integral fluctuation theorem, information-flow
+thermodynamics, and physical calibration of `scale` remain open. No theorem
+claims that model-defined coherence capital is entropy, heat, information, or
+joules without those bridges.
