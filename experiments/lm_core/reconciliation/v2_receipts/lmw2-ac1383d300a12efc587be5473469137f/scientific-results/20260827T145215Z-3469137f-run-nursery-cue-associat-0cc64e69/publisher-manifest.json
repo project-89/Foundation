@@ -1,0 +1,355 @@
+{
+  "candidate": {
+    "content_inventory_merkle": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 1,
+      "sha256": "69683eb0d874d49264e03a018278447e823ba6301bdcb8c8c951eb56795c9ecd"
+    },
+    "object_sha256": "c0dbd43da4a93995ac6e8bb256e258952792dd764f0e14a730e0968c90572043"
+  },
+  "command": {
+    "command_id": "RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_SCIENTIFIC",
+    "command_sha256": "35d2293e6d5e1e34b55aa53f618bb3118cb03ec402cfdce5460ee75fc6299b5d",
+    "environment": [
+      {
+        "name": "GIT_CONFIG_NOSYSTEM",
+        "value": "1",
+        "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "name": "GIT_TERMINAL_PROMPT",
+        "value": "0",
+        "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "name": "HOME",
+        "value": "$RUN_HOME",
+        "value_sha256": "fa99356f7960b1c273891fedf8f15d34d0622d5598e6e084b1acacbd120f5c88"
+      },
+      {
+        "name": "LANG",
+        "value": "C",
+        "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+      },
+      {
+        "name": "LC_ALL",
+        "value": "C",
+        "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+      },
+      {
+        "name": "PATH",
+        "value": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "value_sha256": "5d6967fc178746284c521c05e2a909e8a79f20925fb0b18dc67faf8c9de798f7"
+      },
+      {
+        "name": "PYTHONDONTWRITEBYTECODE",
+        "value": "1",
+        "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "name": "PYTHONHASHSEED",
+        "value": "0",
+        "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "name": "TMPDIR",
+        "value": "$RUN_TMP",
+        "value_sha256": "00479eea95ee9f0ad277553304400818ee90ad384460daef2ca0aec3bbaf89f0"
+      },
+      {
+        "name": "TZ",
+        "value": "UTC",
+        "value_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
+      }
+    ],
+    "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+  },
+  "credit": false,
+  "dependencies": [
+    {
+      "decision_sha256": "ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec",
+      "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+      "work_spec_sha256": "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c"
+    },
+    {
+      "decision_sha256": "5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464",
+      "work_id": "lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+      "work_spec_sha256": "4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6"
+    },
+    {
+      "decision_sha256": "5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96",
+      "work_id": "lmw2-563867e5eda4d9649ad7fa6c14de7709",
+      "work_spec_sha256": "6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081"
+    },
+    {
+      "decision_sha256": "a20ea81d718fdfbe8270fcb013f636a5d70b2c87ff2cbf8efddeb6e14f4e52b5",
+      "work_id": "lmw2-5c60bc398454c1ac2232f33cf57fdb30",
+      "work_spec_sha256": "201648f3d3f63fb8ff1155b8310e003f1e454ff8d4bb806756d129cead541c6f"
+    },
+    {
+      "decision_sha256": "33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc",
+      "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+      "work_spec_sha256": "f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24"
+    },
+    {
+      "decision_sha256": "5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a",
+      "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+      "work_spec_sha256": "f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe"
+    },
+    {
+      "decision_sha256": "1da50142d517bf22f4663a09f7885d2b87d77a8127aeb61a5344f092f16485c4",
+      "work_id": "lmw2-dfa073d341ce8a21b8296fd6b404bb64",
+      "work_spec_sha256": "4558ee0eb84721d4a217dcdd93651df789bec8b5e740b794dd05a81ac78e7d1a"
+    },
+    {
+      "decision_sha256": "fd0eea40da935e7ba7d574f9ab0b0ddea518871539194f259372d421ecaa9a9a",
+      "work_id": "lmw2-e22be950df04f46e935daaae495081b6",
+      "work_spec_sha256": "00f00264ba986953ef55a8b9e9c61ddb473c2a1c0795cdcde9599490127e6f8d"
+    }
+  ],
+  "executor": {
+    "actor_id": "foundation-ci",
+    "context_sha256": "125e422291c43eeb5ca48cc83a62e79320e90ed6b820329b86a2fdd917b68250",
+    "execution_id": "20260827T145215Z-3469137f-run-nursery-cue-associat-0cc64e69",
+    "role": "executor",
+    "session_id": "20260827T145218Z-foundation-ci-19690421"
+  },
+  "lease_claim": {
+    "bytes": 575,
+    "path": "experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_2/governed-v1-2.json",
+    "sha256": "1698a9bcdc066dd8a344898fb0f30b80f766d6c029102dc01be944e7a7bae0c2"
+  },
+  "operational_receipt": {
+    "bytes": 4165,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac1383d300a12efc587be5473469137f/scientific-results/20260827T145215Z-3469137f-run-nursery-cue-associat-0cc64e69/operational-receipt.json",
+    "sha256": "525684074087705991303969270be7d340731ed0d84b2325a93821b1b226110f"
+  },
+  "protocol_seals": {
+    "executable_python_authority": {
+      "experiments/lm_core/__init__.py": {
+        "bytes": 71,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/__init__.py",
+        "sha256": "a49d7db2037ef85a9304be338b00d2ea3ea0d6861b461770570ecbcd1fa48a34"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1/__init__.py": {
+        "bytes": 66,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1/__init__.py",
+        "sha256": "7d3d68d1603d5798fc111f589b1f53ace63f36eab93b6aff5e19ec428a848ec0"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1/model.py": {
+        "bytes": 24121,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1/model.py",
+        "sha256": "150a61e0872139eff22892b303e724246b6d7bbfc216844e31e62a4a519a3043"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py": {
+        "bytes": 37825,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py",
+        "sha256": "788d06aa8b0d8e5618f0331355af6e869e2edac8832064308e5bd13babdd51eb"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py": {
+        "bytes": 30833,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1/validate_results.py",
+        "sha256": "5f8d6fda2cc8e4d93e919ee886a2920694099e8d83836ef06d08e675b0a6664a"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1/__init__.py": {
+        "bytes": 69,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1_1/__init__.py",
+        "sha256": "d0c16c6940df7c4f3eb5c5dbe5707946efb9022a34be13fb4d324a545a81dc0b"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1/model.py": {
+        "bytes": 3557,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1_1/model.py",
+        "sha256": "05c95c9456657ac307907b7c9600fb8ea4a7d69c993e6adaf729c031fa2a1d8d"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1/runner.py": {
+        "bytes": 5607,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1_1/runner.py",
+        "sha256": "1e10aa43342ec860b6736e379126acb062c1dd87a4eb2cf72879626e73ba487d"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1/validate_results.py": {
+        "bytes": 1484,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1_1/validate_results.py",
+        "sha256": "7f682a821e8442f0bf794282992fd336867b25d362dfc8dd1a2a7a93801785b6"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/__init__.py": {
+        "bytes": 61,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1_2/__init__.py",
+        "sha256": "4460c5fe018f5243cc4a0d8f8fe264e1618e5f1e02e56bed5c85be758d8547dd"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/model.py": {
+        "bytes": 12292,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1_2/model.py",
+        "sha256": "fd779322fd53fa570f9dafe61fc023c73296665f90f766cbd5236861baaa7dbe"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/runner.py": {
+        "bytes": 5999,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1_2/runner.py",
+        "sha256": "efc00211ee22a12fd2a83af8dbd43ce1c924e8b79824eb7fb92fe4a6c01f6643"
+      },
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2/validate_results.py": {
+        "bytes": 1579,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_cue_association_frontier_v1_2/validate_results.py",
+        "sha256": "b34682cbe581d47e46fffb9b8f3c9000399b023df20a6355164228027d6316c2"
+      },
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py": {
+        "bytes": 68,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_multiwell_append_recall_v2/__init__.py",
+        "sha256": "c79e260fb7720d0cf3c9e1a0a66e0acc9d962c25d18ad1e31737b39c223b17bd"
+      },
+      "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py": {
+        "bytes": 25838,
+        "media_type": "application/octet-stream",
+        "path": "experiments/lm_core/nursery_multiwell_append_recall_v2/model.py",
+        "sha256": "75dd70297899e52e2ea409f4ee193085f7ddd89f4885c3ca6753c3a2a13471c4"
+      }
+    },
+    "execution_stdout": {
+      "bytes": 139,
+      "sha256": "eecb20c02e2fd94fefb8ae7eb5719bd8a81e6cd30c77ba367504749c5672d181"
+    },
+    "preregistration": {
+      "bytes": 11143,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/nursery_cue_association_frontier_v1_2/scientific_preregistration.json",
+      "sha256": "da463421903642e4dcab56caaa4d28553e2dea5ca40c84b38b0a820d8f8b4a52"
+    },
+    "protocol_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_GOVERNED",
+    "publisher_activation_authority": {
+      "decision_sha256": "5ef6a3064b034bd6a81d288eed22221fd6607ba8a754dfe53c99cfa1852edc96",
+      "work_id": "lmw2-563867e5eda4d9649ad7fa6c14de7709",
+      "work_spec_sha256": "6ddc466eb0e24a28df8fdd63adf859044b24d819350d4367b2631272cd776081"
+    },
+    "publisher_source_authority": {
+      "decision_sha256": "33db6f6ae606f7b4d4d04a3c49baaf90fcd93d2845b1b85bbd0f9716c1ebf5bc",
+      "work_id": "lmw2-d9bce706b000f2281ea274239b13cb28",
+      "work_spec_sha256": "f88813df3af7e26f83820b315f935e6dac21ba8481ad46198ed6a6b9e5827b24"
+    },
+    "successor_decision_authorities": {
+      "1da50142d517bf22f4663a09f7885d2b87d77a8127aeb61a5344f092f16485c4": {
+        "decision_sha256": "1da50142d517bf22f4663a09f7885d2b87d77a8127aeb61a5344f092f16485c4",
+        "work_id": "lmw2-dfa073d341ce8a21b8296fd6b404bb64",
+        "work_spec_sha256": "4558ee0eb84721d4a217dcdd93651df789bec8b5e740b794dd05a81ac78e7d1a"
+      },
+      "5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a": {
+        "decision_sha256": "5012743593da55d04d0696c4c116c3d56c09b68378ae17a29886278df749691a",
+        "work_id": "lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+        "work_spec_sha256": "f9723f4634f722e24ccfb2aecf4ed5a69e9cc4f4e55e3781e30fae523d710abe"
+      },
+      "5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464": {
+        "decision_sha256": "5429c923e505bb49d20a08bc2c1a3b4cad94dca49afc99083127d02bbadaa464",
+        "work_id": "lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+        "work_spec_sha256": "4d080fc4b2f01e5ec4d7eb351d18f4275c1d3809955424facb4ab388849670f6"
+      },
+      "a20ea81d718fdfbe8270fcb013f636a5d70b2c87ff2cbf8efddeb6e14f4e52b5": {
+        "decision_sha256": "a20ea81d718fdfbe8270fcb013f636a5d70b2c87ff2cbf8efddeb6e14f4e52b5",
+        "work_id": "lmw2-5c60bc398454c1ac2232f33cf57fdb30",
+        "work_spec_sha256": "201648f3d3f63fb8ff1155b8310e003f1e454ff8d4bb806756d129cead541c6f"
+      }
+    },
+    "v2_result_authority": {
+      "decision_sha256": "ef3c72ff7203bb33c0c1da9445c32099341b7e48995a04d28e54fa63457680ec",
+      "work_id": "lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+      "work_spec_sha256": "6b31892898e002be8820fead64c749355d05de558a280657e69a662a8a52c02c"
+    }
+  },
+  "result": {
+    "completion": {
+      "bytes": 325,
+      "path": "experiments/lm_core/results/nursery_cue_association_frontier_v1_2/governed-v1-2/COMPLETE.json",
+      "sha256": "097c5d22ad79e6c6d1093c45ec0607c9d0eaa841b4f7fa92cf05888fb5ec96c7"
+    },
+    "corpus_bytes": 3951415,
+    "corpus_file_count": 4,
+    "corpus_inventory": [
+      {
+        "bytes": 325,
+        "path": "experiments/lm_core/results/nursery_cue_association_frontier_v1_2/governed-v1-2/COMPLETE.json",
+        "relative_path": "COMPLETE.json",
+        "sha256": "097c5d22ad79e6c6d1093c45ec0607c9d0eaa841b4f7fa92cf05888fb5ec96c7"
+      },
+      {
+        "bytes": 510,
+        "path": "experiments/lm_core/results/nursery_cue_association_frontier_v1_2/governed-v1-2/EXPERIMENT_JOURNAL.md",
+        "relative_path": "EXPERIMENT_JOURNAL.md",
+        "sha256": "2ec849d93720740f6661fa6b396d773ba0d2bc2e89fa7272d600edc17158f035"
+      },
+      {
+        "bytes": 652,
+        "path": "experiments/lm_core/results/nursery_cue_association_frontier_v1_2/governed-v1-2/output-manifest.json",
+        "relative_path": "output-manifest.json",
+        "sha256": "3eac78c673aec2f1e793a28376b00dffd7e6bdfd5fbe8110b5ac31b33ea8053c"
+      },
+      {
+        "bytes": 3949928,
+        "path": "experiments/lm_core/results/nursery_cue_association_frontier_v1_2/governed-v1-2/result.json",
+        "relative_path": "result.json",
+        "sha256": "772bc86d63a098815a9b2a0927d59095332404e97badc8dccd3f5a116ba89241"
+      }
+    ],
+    "corpus_merkle": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 4,
+      "sha256": "817d6c8baa410f071591fad334d35372d6c9052ccf8bfab33d3d6bd543b378f9"
+    },
+    "max_output_bytes": 5000000,
+    "output_directory": "experiments/lm_core/results/nursery_cue_association_frontier_v1_2/governed-v1-2",
+    "primary": {
+      "bytes": 3949928,
+      "path": "experiments/lm_core/results/nursery_cue_association_frontier_v1_2/governed-v1-2/result.json",
+      "sha256": "772bc86d63a098815a9b2a0927d59095332404e97badc8dccd3f5a116ba89241"
+    },
+    "source_manifest": {
+      "bytes": 652,
+      "path": "experiments/lm_core/results/nursery_cue_association_frontier_v1_2/governed-v1-2/output-manifest.json",
+      "sha256": "3eac78c673aec2f1e793a28376b00dffd7e6bdfd5fbe8110b5ac31b33ea8053c"
+    }
+  },
+  "runtime": {
+    "authority_commit": "32b66aa0d22d3db5fad32852ce264369f76724ec",
+    "authority_tree": "f1d1233489a33d5ca909b3efc1fb280f647052fe",
+    "execution_id": "20260827T145215Z-3469137f-run-nursery-cue-associat-0cc64e69",
+    "finished_at": "2026-08-27T14:56:53.167715Z",
+    "resources": {
+      "cpu_seconds": 274.102832,
+      "peak_rss_bytes": 600702976,
+      "wall_seconds": 277.507597
+    },
+    "source_commit": "2c11a6674cf609e132df82511b5ed8536c3d0066",
+    "source_tree": "863a92cdf3ece8c1b8931193e86361743a675e9b",
+    "started_at": "2026-08-27T14:52:15.745311Z"
+  },
+  "schema": "foundation-scientific-result-manifest-v1",
+  "state": "completed_corpus",
+  "streams": {
+    "stderr": {
+      "bytes": 0,
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac1383d300a12efc587be5473469137f/scientific-results/20260827T145215Z-3469137f-run-nursery-cue-associat-0cc64e69/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 139,
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ac1383d300a12efc587be5473469137f/scientific-results/20260827T145215Z-3469137f-run-nursery-cue-associat-0cc64e69/stdout.txt",
+      "sha256": "eecb20c02e2fd94fefb8ae7eb5719bd8a81e6cd30c77ba367504749c5672d181"
+    }
+  },
+  "work": {
+    "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_2_SCIENTIFIC_001",
+    "generation": 0,
+    "work_id": "lmw2-ac1383d300a12efc587be5473469137f",
+    "work_spec_sha256": "002aa2d4eb741d0125db343c5c2defc155223e67eef573e61b9729ebe2511e3b"
+  }
+}
