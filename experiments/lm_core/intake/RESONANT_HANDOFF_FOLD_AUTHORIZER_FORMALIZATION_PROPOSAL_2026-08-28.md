@@ -95,6 +95,26 @@ route, and fallback. Prove internal replay/decision consistency over exact
 integers or rationals. IEEE float parity and Python-runtime conformance remain
 external obligations.
 
+### E. Universal per-outcome dominance ceiling
+
+Formalize the no-free-lunch boundary for a finite next-token distribution. For
+normalized nonnegative distributions `native` and `candidate`, prove that if
+`candidate y >= native y` for every possible realized token `y`, then the two
+distributions are equal pointwise. State the corresponding positive-probability
+log-loss corollary: a distinct candidate distribution cannot have NLL no worse
+than native for every possible realized token.
+
+This theorem should distinguish three targets that are often blurred in prose:
+
+- literal universal per-outcome dominance, which permits no nontrivial change;
+- conditional dominance on a restricted certified outcome set; and
+- distributional or conformal risk control with abstention, which is
+  probabilistic rather than universal.
+
+If a useful nontrivial guarantee is formalized, it must name the extra premise:
+an outcome restriction, a verifier/certificate, an oracle, or a tolerated
+regret/risk budget. Do not turn finite zero-loss observations into that premise.
+
 ## Required hostile attacks
 
 The formal candidate should be rejected if it:
@@ -109,6 +129,8 @@ The formal candidate should be rejected if it:
 - claims transformer/Lohe equivalence, semantic retrieval validity, hardware
   speed, or runtime conformance;
 - converts the post-outcome R36 discovery into confirmatory evidence; or
+- claims nontrivial universal per-outcome log-loss dominance for two distinct
+  normalized distributions; or
 - grants any Living Mind organ, capability, or rung credit.
 
 ## Desired honest ceiling
