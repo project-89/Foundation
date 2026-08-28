@@ -445,3 +445,35 @@ prove convergence of Markov semigroups, path measures, martingale problems, or
 the torus-valued Langevin process. The next theorem layer must lift local
 generator consistency to a stated continuum convergence mode and then recover
 the limiting Fokker--Planck and entropy-dissipation laws.
+
+## 17. Phase-10 finite multivariate generator convergence
+
+`FinitePeriodicGeneratorConvergence.lean` lifts the analytic certificate from
+one phase coordinate to an actual finite-dimensional configuration generator:
+
+- `PeriodicCoordinateFunction` represents a function on full configurations
+  `Coordinate → ℝ`, with exact `2*pi` periodicity and `C^3` or `C^4`
+  regularity on every coordinate slice;
+- `multivariateThermalGridGenerator` updates one coordinate of the complete
+  configuration at a time and sums the resulting diffusion-scaled thermal
+  jump terms;
+- `multivariatePeriodicLangevinGenerator` sums the corresponding first and
+  second partial-coordinate derivative terms;
+- `multivariateThermalGridGenerator_eq_sliceFamily` proves that the genuine
+  multivariate generator is exactly the finite family of periodic real slices;
+- the pre-existing `finiteGridGenerator_error_bound` is instantiated with
+  `analyticConsistencyCertificate` at every coordinate, producing an explicit
+  finite majorant rather than assuming convergence;
+- every majorant summand tends to zero, their finite sum tends to zero, and
+  `multivariateThermalGridGenerator_dyadic_tendsto_at_configuration` proves the
+  complete generator limit along the actual dyadic phase meshes;
+- one punctured neighborhood controls every coordinate error simultaneously
+  at a fixed configuration; stored cyclic representatives remain exactly
+  interchangeable with unwrapped Taylor points through integer winding.
+
+The convergence mode is deliberately precise: it is pointwise at every fixed
+finite-dimensional configuration, and uniform only over the finite coordinate
+set at that configuration. This module does **not** prove uniform convergence
+over the torus, density/core closure in a function-space norm, semigroup
+convergence, martingale-problem well-posedness, path-law convergence, or
+thermodynamic-limit convergence. Those are separate next layers.
