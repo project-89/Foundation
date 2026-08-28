@@ -324,94 +324,218 @@ theorem boundedTraversal_with_logDepth (size candidatesScored : ℕ → ℕ)
 
 variable {candidate : Type*}
 
-/-! ### A concrete multilevel directed-quotient score trace -/
+/-! ### A derived multilevel directed-quotient score process -/
 
-/-- One heterogeneous directed quotient error datum.  Its scalar bound is not
-an arbitrary epsilon: it is computed by `directedAggregateErrorBound` from the
-level's masses, directed coupling, endpoint radii, and selected parent fiber. -/
-structure DirectedQuotientErrorDatum where
-  childCount : ℕ
-  parentCount : ℕ
-  parentOf : Fin childCount → Fin parentCount
-  mass : Fin childCount → ℝ
-  coupling : Fin childCount → Fin childCount → ℝ
-  radius : Fin childCount → ℝ
-  cluster : Fin parentCount
+/-- A real-valued score map with its genuine global Lipschitz witness. -/
+structure RealLipschitzScore where
+  toFun : ℝ → ℝ
+  constant : ℝ
+  constant_nonneg : 0 ≤ constant
+  lipschitz : ∀ x y, |toFun x - toFun y| ≤ constant * |x - y|
 
-/-- The explicit local error contributed by one directed quotient datum. -/
-noncomputable def DirectedQuotientErrorDatum.bound
-    (datum : DirectedQuotientErrorDatum) : ℝ :=
-  directedAggregateErrorBound datum.parentOf datum.mass datum.coupling
-    datum.radius datum.cluster
+/-- Applying a Lipschitz score to a concrete quotient step preserves its
+derived aggregate error, with the score constant visible. -/
+theorem RealLipschitzScore.local_score_error
+    (score : RealLipschitzScore) (step : DirectedAggregateQuotientStep) :
+    |score.toFun step.coarseAggregate - score.toFun step.childAggregate| ≤
+      score.constant * step.localErrorBound := by
+  have haggregate : |step.coarseAggregate - step.childAggregate| ≤
+      step.localErrorBound := by
+    simpa [abs_sub_comm] using step.local_aggregate_error
+  exact (score.lipschitz step.coarseAggregate step.childAggregate).trans
+    (mul_le_mul_of_nonneg_left haggregate score.constant_nonneg)
 
-/-- A finite score trace through `depth` quotient levels.  The transition law
-is pointwise and level-local: the previous score error is amplified by the
-declared Lipschitz constant, then the actual directed quotient datum contributes
-its computed local bound.  `step_bound` is the explicit bridge premise from
-state/field error to application score error; the quotient algebra alone does
-not prove that model-specific score map is Lipschitz.  No final accumulated
-error or winner conclusion is stored as a field. -/
-structure DirectedFoldScoreTrace (candidate : Type*) (depth : ℕ) where
-  exactScore : candidate → ℝ
-  scoreAt : ℕ → candidate → ℝ
-  quotientStep : ℕ → DirectedQuotientErrorDatum
-  lipschitz : ℕ → ℝ
-  initialError : ℝ
-  lipschitz_nonneg : ∀ level < depth, 0 ≤ lipschitz level
-  initial_bound : ∀ c,
-    |scoreAt 0 c - exactScore c| ≤ initialError
-  step_bound : ∀ level < depth, ∀ c,
-    |scoreAt (level + 1) c - exactScore c| ≤
-      lipschitz level * |scoreAt level c - exactScore c| +
-        (quotientStep level).bound
+/-- A scalar observable chain built from populated finite quotient steps.
+`output_matches` and `input_matches` are an explicit supplied compatibility
+boundary making one scalar output the next scalar input; they are not claimed
+to construct the full next mass/coupling/phase state.  That stronger state
+compatibility lives separately in `NPDDirectedGeometricProcess`.  No local
+score-error conclusion is stored. -/
+structure DirectedAggregateFoldChain (depth : ℕ) where
+  step : ℕ → DirectedAggregateQuotientStep
+  score : RealLipschitzScore
+  observable : ℕ → ℝ
+  input_matches : ∀ level < depth,
+    observable level = (step level).childAggregate
+  output_matches : ∀ level < depth,
+    observable (level + 1) = (step level).coarseAggregate
 
-/-- The local-error sequence of a concrete trace, exposing every level's
-`directedAggregateErrorBound`. -/
-noncomputable def DirectedFoldScoreTrace.localError
-    {depth : ℕ} (trace : DirectedFoldScoreTrace candidate depth) (level : ℕ) : ℝ :=
-  (trace.quotientStep level).bound
+/-- Explicit cross-level state compatibility: a produced coarse observable is
+the next populated quotient step's child observable. -/
+theorem DirectedAggregateFoldChain.output_eq_next_input
+    {depth : ℕ} (chain : DirectedAggregateFoldChain depth)
+    (level : ℕ) (hnext : level + 1 < depth) :
+    (chain.step level).coarseAggregate =
+      (chain.step (level + 1)).childAggregate := by
+  rw [← chain.output_matches level (by omega),
+    chain.input_matches (level + 1) hnext]
 
-/-- Induction over the concrete score trace derives the amplified envelope at
-every visited level.  In particular, the final pointwise error is a theorem,
-not a winner-stability premise. -/
-theorem DirectedFoldScoreTrace.pointwise_error_le_envelope
-    {depth : ℕ} (trace : DirectedFoldScoreTrace candidate depth) :
-    ∀ level, level ≤ depth → ∀ c,
-      |trace.scoreAt level c - trace.exactScore c| ≤
-        foldErrorEnvelope trace.lipschitz trace.localError
-          trace.initialError level := by
-  intro level hlevel
-  induction level with
-  | zero =>
-      intro c
-      simpa [foldErrorEnvelope] using trace.initial_bound c
-  | succ level ih =>
-      intro c
-      rw [foldErrorEnvelope]
-      have hlt : level < depth := by omega
-      exact (trace.step_bound level hlt c).trans
-        (add_le_add
-          (mul_le_mul_of_nonneg_left
-            (ih (Nat.le_of_succ_le hlevel) c)
-            (trace.lipschitz_nonneg level hlt))
-          le_rfl)
+/-- Signed score change contributed by one populated quotient step. -/
+noncomputable def DirectedAggregateFoldChain.scoreDelta
+    {depth : ℕ} (chain : DirectedAggregateFoldChain depth) (level : ℕ) : ℝ :=
+  chain.score.toFun (chain.observable (level + 1)) -
+    chain.score.toFun (chain.observable level)
 
-/-- Winner stability for a concrete multilevel directed Fold trace.  The
-pointwise final error supplied to the repository's `2E` theorem is derived from
-the trace recurrence and its computed quotient bounds. -/
-theorem topOne_stable_of_directedFoldScoreTrace [Fintype candidate]
-    {depth : ℕ} (trace : DirectedFoldScoreTrace candidate depth)
-    (winner : candidate)
-    (hmargin : HasWinnerMargin trace.exactScore winner
-      (foldErrorEnvelope trace.lipschitz trace.localError
-        trace.initialError depth)) :
-    IsStrictTopOne (trace.scoreAt depth) winner := by
-  apply topOne_stable_of_winnerMargin trace.exactScore
-    (trace.scoreAt depth) winner
-    (foldErrorEnvelope trace.lipschitz trace.localError trace.initialError depth)
-    hmargin
+/-- The computed score-error allowance at one step. -/
+noncomputable def DirectedAggregateFoldChain.localScoreBound
+    {depth : ℕ} (chain : DirectedAggregateFoldChain depth) (level : ℕ) : ℝ :=
+  chain.score.constant * (chain.step level).localErrorBound
+
+theorem DirectedAggregateFoldChain.localScoreBound_nonneg
+    {depth : ℕ} (chain : DirectedAggregateFoldChain depth) (level : ℕ) :
+    0 ≤ chain.localScoreBound level :=
+  mul_nonneg chain.score.constant_nonneg
+    (chain.step level).localErrorBound_nonneg
+
+/-- Each chain transition is bounded by the actual quotient theorem followed
+by the genuine Lipschitz score bridge. -/
+theorem DirectedAggregateFoldChain.abs_scoreDelta_le
+    {depth : ℕ} (chain : DirectedAggregateFoldChain depth)
+    (level : ℕ) (hlevel : level < depth) :
+    |chain.scoreDelta level| ≤ chain.localScoreBound level := by
+  unfold scoreDelta localScoreBound
+  rw [chain.output_matches level hlevel, chain.input_matches level hlevel]
+  exact chain.score.local_score_error (chain.step level)
+
+/-- Candidate-indexed quotient chains.  Exact and folded scores below are not
+free labels: they are the common Lipschitz score applied to the first and last
+observable of each chain. -/
+structure CandidateDirectedFoldProcess (candidate : Type*) (depth : ℕ) where
+  chain : candidate → DirectedAggregateFoldChain depth
+
+noncomputable def CandidateDirectedFoldProcess.exactScore
+    {depth : ℕ} (process : CandidateDirectedFoldProcess candidate depth)
+    (c : candidate) : ℝ :=
+  (process.chain c).score.toFun ((process.chain c).observable 0)
+
+noncomputable def CandidateDirectedFoldProcess.foldedScore
+    {depth : ℕ} (process : CandidateDirectedFoldProcess candidate depth)
+    (c : candidate) : ℝ :=
+  (process.chain c).score.toFun ((process.chain c).observable depth)
+
+/-- Score after the first `level` populated quotient transitions. -/
+noncomputable def CandidateDirectedFoldProcess.scoreAt
+    {depth : ℕ} (process : CandidateDirectedFoldProcess candidate depth)
+    (level : ℕ) (c : candidate) : ℝ :=
+  process.exactScore c +
+    ∑ l ∈ Finset.range (min level depth), (process.chain c).scoreDelta l
+
+/-- Because one score map is used throughout a chain, the signed local changes
+telescope to the actual score at the selected observable. -/
+theorem CandidateDirectedFoldProcess.scoreAt_eq_observableScore
+    {depth : ℕ} (process : CandidateDirectedFoldProcess candidate depth)
+    (level : ℕ) (c : candidate) :
+    process.scoreAt level c =
+      (process.chain c).score.toFun
+        ((process.chain c).observable (min level depth)) := by
+  unfold scoreAt exactScore DirectedAggregateFoldChain.scoreDelta
+  let f : ℕ → ℝ := fun l ↦
+    (process.chain c).score.toFun ((process.chain c).observable l)
+  have htel := Finset.sum_range_sub f (min level depth)
+  change f 0 + (∑ l ∈ Finset.range (min level depth), (f (l + 1) - f l)) =
+    f (min level depth)
+  rw [htel]
+  ring
+
+theorem CandidateDirectedFoldProcess.scoreAt_depth_eq_foldedScore
+    {depth : ℕ} (process : CandidateDirectedFoldProcess candidate depth) :
+    process.scoreAt depth = process.foldedScore := by
+  funext c
+  rw [process.scoreAt_eq_observableScore depth c]
+  simp [foldedScore]
+
+/-- A uniform local allowance obtained mechanically by summing all candidate
+bounds at a level. -/
+noncomputable def CandidateDirectedFoldProcess.uniformLocalError
+    [Fintype candidate] {depth : ℕ}
+    (process : CandidateDirectedFoldProcess candidate depth) (level : ℕ) : ℝ :=
+  ∑ c, (process.chain c).localScoreBound level
+
+theorem CandidateDirectedFoldProcess.uniformLocalError_nonneg
+    [Fintype candidate] {depth : ℕ}
+    (process : CandidateDirectedFoldProcess candidate depth) (level : ℕ) :
+    0 ≤ process.uniformLocalError level := by
+  classical
+  exact Finset.sum_nonneg fun c _ ↦ (process.chain c).localScoreBound_nonneg level
+
+/-- The actual quotient/Lipschitz theorem yields the one-step score recurrence;
+the recurrence is not a structure field. -/
+theorem CandidateDirectedFoldProcess.scoreAt_step_error
+    [Fintype candidate] {depth : ℕ}
+    (process : CandidateDirectedFoldProcess candidate depth)
+    (level : ℕ) (hlevel : level < depth) (c : candidate) :
+    |process.scoreAt (level + 1) c - process.exactScore c| ≤
+      |process.scoreAt level c - process.exactScore c| +
+        process.uniformLocalError level := by
+  classical
+  have hlocal : |(process.chain c).scoreDelta level| ≤
+      process.uniformLocalError level :=
+    ((process.chain c).abs_scoreDelta_le level hlevel).trans
+      (Finset.single_le_sum
+        (fun d _ ↦ (process.chain d).localScoreBound_nonneg level)
+        (Finset.mem_univ c))
+  have hle : level ≤ depth := Nat.le_of_lt hlevel
+  have hsucc : level + 1 ≤ depth := hlevel
+  simp only [scoreAt, Nat.min_eq_left hle, Nat.min_eq_left hsucc,
+    Finset.sum_range_succ]
+  calc
+    |process.exactScore c +
+          ((∑ l ∈ Finset.range level, (process.chain c).scoreDelta l) +
+            (process.chain c).scoreDelta level) - process.exactScore c| =
+        |(process.exactScore c +
+            ∑ l ∈ Finset.range level, (process.chain c).scoreDelta l -
+            process.exactScore c) + (process.chain c).scoreDelta level| := by
+          (congr 1; ring)
+    _ ≤ |process.exactScore c +
+            ∑ l ∈ Finset.range level, (process.chain c).scoreDelta l -
+            process.exactScore c| +
+          |(process.chain c).scoreDelta level| := abs_add_le _ _
+    _ ≤ |process.exactScore c +
+            ∑ l ∈ Finset.range level, (process.chain c).scoreDelta l -
+            process.exactScore c| + process.uniformLocalError level :=
+      add_le_add (le_refl _) hlocal
+
+/-- The accumulated envelope is derived from the populated step recurrence. -/
+theorem CandidateDirectedFoldProcess.pointwise_error_le_envelope
+    [Fintype candidate] {depth : ℕ}
+    (process : CandidateDirectedFoldProcess candidate depth) (c : candidate) :
+    |process.scoreAt depth c - process.exactScore c| ≤
+      foldErrorEnvelope (fun _ ↦ 1) process.uniformLocalError 0 depth := by
+  apply foldError_le_envelope
+    (fun level ↦ |process.scoreAt level c - process.exactScore c|)
+    (fun _ ↦ 1) process.uniformLocalError 0
+  · intro; positivity
+  · simp [scoreAt]
+  · intro level
+    by_cases hlevel : level < depth
+    · simpa using process.scoreAt_step_error level hlevel c
+    · have hdepth : depth ≤ level := Nat.le_of_not_gt hlevel
+      have hdepth_succ : depth ≤ level + 1 := hdepth.trans (Nat.le_succ level)
+      have hnonneg := process.uniformLocalError_nonneg level
+      simp only [scoreAt, Nat.min_eq_right hdepth,
+        Nat.min_eq_right hdepth_succ, one_mul]
+      exact le_add_of_nonneg_right hnonneg
+
+/-- The final score perturbation consumed by winner stability is a theorem
+derived from the concrete quotient steps and score maps. -/
+theorem CandidateDirectedFoldProcess.uniformScorePerturbation
+    [Fintype candidate] {depth : ℕ}
+    (process : CandidateDirectedFoldProcess candidate depth) :
+    UniformScorePerturbation process.exactScore process.foldedScore
+      (foldErrorEnvelope (fun _ ↦ 1) process.uniformLocalError 0 depth) := by
   intro c
-  exact trace.pointwise_error_le_envelope depth le_rfl c
+  rw [← process.scoreAt_depth_eq_foldedScore]
+  simpa [abs_sub_comm] using process.pointwise_error_le_envelope c
+
+theorem topOne_stable_of_candidateDirectedFoldProcess [Fintype candidate]
+    {depth : ℕ} (process : CandidateDirectedFoldProcess candidate depth)
+    (winner : candidate)
+    (hmargin : HasWinnerMargin process.exactScore winner
+      (foldErrorEnvelope (fun _ ↦ 1) process.uniformLocalError 0 depth)) :
+    IsStrictTopOne process.foldedScore winner :=
+  topOne_stable_of_winnerMargin process.exactScore process.foldedScore
+    winner (foldErrorEnvelope (fun _ ↦ 1) process.uniformLocalError 0 depth)
+    hmargin process.uniformScorePerturbation
 
 /-- Uniform error on pairwise score differences.  Unlike a pointwise error bound, this error is
 paid once in the winner margin rather than twice. -/
@@ -566,9 +690,9 @@ def node_topOne_stable_of_additive_fold_error : NodeMeta :=
     title := "Nonexpansive multilevel folds have the core additive error envelope, whose doubled pointwise margin preserves the unique top-one winner",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer H" }
 
-def node_topOne_stable_of_directedFoldScoreTrace : NodeMeta :=
-  { decl := ``topOne_stable_of_directedFoldScoreTrace, rung := 0, kind := .proven,
-    title := "A concrete multilevel score trace derives its final pointwise error from per-level directedAggregateErrorBound data and the Lipschitz recurrence, then preserves the strict top-one winner under the repository 2E margin",
+def node_topOne_stable_of_candidateDirectedFoldProcess : NodeMeta :=
+  { decl := ``topOne_stable_of_candidateDirectedFoldProcess, rung := 0, kind := .proven,
+    title := "A populated multilevel directed quotient process derives every local score error from the actual aggregate theorem and a Lipschitz score map, accumulates the envelope, and preserves the strict top-one winner",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layers E and H" }
 
 end Foundation.Rung0

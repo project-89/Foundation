@@ -137,6 +137,65 @@ theorem directedAggregateErrorBound_uniform
   refine Finset.sum_congr rfl (fun b _ ↦ ?_)
   ring
 
+/-! ### A concrete finite directed quotient step -/
+
+/-- All data needed for one honest approximate directed quotient.  In
+particular, approximate locking is part of the input while the aggregate error
+inequality is not: that inequality is derived below from the directed field. -/
+structure DirectedAggregateQuotientStep where
+  childCount : ℕ
+  parentCount : ℕ
+  parentOf : Fin childCount → Fin parentCount
+  parent_surjective : Function.Surjective parentOf
+  mass : Fin childCount → ℝ
+  mass_pos : ∀ a, 0 < mass a
+  coupling : Fin childCount → Fin childCount → ℝ
+  childPhase : EuclideanSpace ℝ (Fin childCount)
+  parentPhase : EuclideanSpace ℝ (Fin parentCount)
+  radius : Fin childCount → ℝ
+  radius_nonneg : ∀ a, 0 ≤ radius a
+  approximatelyLocked : ApproximatelyLocked parentOf childPhase parentPhase radius
+  cluster : Fin parentCount
+
+/-- The actual mass-weighted child-field observable at the selected fiber. -/
+noncomputable def DirectedAggregateQuotientStep.childAggregate
+    (step : DirectedAggregateQuotientStep) : ℝ :=
+  massWeightedAggregateComponent step.parentOf step.mass step.coupling
+    step.childPhase step.cluster
+
+/-- The induced normalized parent-field observable at the same fiber. -/
+noncomputable def DirectedAggregateQuotientStep.coarseAggregate
+    (step : DirectedAggregateQuotientStep) : ℝ :=
+  directPhaseComponent
+    (normalizedDirectedCoupling step.parentOf step.mass step.coupling)
+    step.cluster step.parentPhase
+
+/-- The explicit local error expression computed from this step's masses,
+directed rows, locking radii, and selected fiber. -/
+noncomputable def DirectedAggregateQuotientStep.localErrorBound
+    (step : DirectedAggregateQuotientStep) : ℝ :=
+  directedAggregateErrorBound step.parentOf step.mass step.coupling
+    step.radius step.cluster
+
+/-- The local aggregate bound is a theorem about the populated quotient step,
+not a stored transition premise. -/
+theorem DirectedAggregateQuotientStep.local_aggregate_error
+    (step : DirectedAggregateQuotientStep) :
+    |step.childAggregate - step.coarseAggregate| ≤ step.localErrorBound := by
+  exact massWeightedAggregateComponent_approx_locked
+    step.parentOf step.mass step.coupling step.childPhase step.parentPhase
+      step.radius step.approximatelyLocked step.cluster
+
+/-- Nonnegative radii make the explicit local directed bound nonnegative. -/
+theorem DirectedAggregateQuotientStep.localErrorBound_nonneg
+    (step : DirectedAggregateQuotientStep) : 0 ≤ step.localErrorBound := by
+  unfold DirectedAggregateQuotientStep.localErrorBound directedAggregateErrorBound
+  apply mul_nonneg (abs_nonneg _)
+  exact Finset.sum_nonneg fun a _ ↦
+    mul_nonneg (abs_nonneg _) (Finset.sum_nonneg fun b _ ↦
+      mul_nonneg (abs_nonneg _)
+        (add_nonneg (step.radius_nonneg a) (step.radius_nonneg b)))
+
 /-! ### Approximate mass-weighted harmonic observable -/
 
 /-- The unnormalized harmonic phasor moves by at most the weighted sum of
