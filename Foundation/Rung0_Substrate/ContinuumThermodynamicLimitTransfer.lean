@@ -15,6 +15,17 @@ integrability.  Consequently no theorem below asserts a Fokker--Planck equation,
 law, interchange of time derivative and limit, or convergence of Gibbs measures without an
 explicit convergence receipt.
 
+There is also a necessary reference-measure boundary.  On an `N`-oscillator grid with `q` phases,
+the raw counting partition generally carries a `q^N` cell-count factor; a Haar/Riemann limit uses
+the corresponding cell-volume normalization (equivalently `q^{-N}` when Haar probability is the
+chosen convention).  Raw discrete Shannon entropy likewise carries an `N * log q` cell offset.
+Moreover, a finite atomic grid law is singular with respect to continuous Haar measure, so its
+measure-theoretic `KL(grid || Haar)` is infinite.  For this reason the ledger transfers a
+free-energy *gap*, not a raw partition function or raw Shannon entropy, and convergence of its KL
+scalar must be supplied through compatible cell-mass discretizations, a common dominating
+reference, or an explicitly renormalized observable.  Naive atomic-to-Haar KL convergence is not
+one of the premises and cannot be inferred.
+
 The dyadic specialization is concrete: its finite ledgers are built from
 `cyclicGridSparseKuramotoRates` on resolution `4 * 2^level`, so their thermodynamic laws are
 derived from Foundation's sparse finite-state theorems rather than entered as assumptions.
@@ -50,6 +61,13 @@ structure ThermodynamicScalars where
   entropyVelocity : ℝ
   stationarityResidual : ℝ
   equilibriumEntropyProduction : ℝ
+
+/-- A common additive cell counterterm cancels from a free-energy gap.  This is why the gap is the
+stable scalar to transfer even when raw discrete free energies contain a mesh-dependent counting
+offset. -/
+theorem commonFreeEnergyCounterterm_cancels (free equilibrium counterterm : ℝ) :
+    (free + counterterm) - (equilibrium + counterterm) = free - equilibrium := by
+  ring
 
 /-- A finite thermodynamic receipt.  The laws are proof fields here, but the dyadic constructor
 below fills them from the existing finite Gibbs and sparse Markov theorems. -/
@@ -230,9 +248,10 @@ def dyadicSparseKuramotoLedger (sites : ℕ) (mobility beta : ℝ)
   (dyadicSparseKuramotoSnapshot sites level mobility beta K hmobility hbeta
     (distribution level)).ledger hbeta
 
-/-- Continuum inheritance for the actual dyadic sparse Kuramoto ledgers.  The only analytic
-premise not supplied by the finite theory is the explicit convergence receipt for the six scalar
-observables. -/
+/-- Continuum inheritance for the actual dyadic sparse Kuramoto ledgers.  The analytic premise
+not supplied by the finite theory is the explicit convergence receipt for the six scalar
+observables.  In particular, its negentropy receipt must use compatible cell masses/common
+reference densities; it is not the infinite KL of an atomic grid measure against Haar measure. -/
 theorem dyadicSparseKuramoto_continuumLaw
     (sites : ℕ) (mobility beta : ℝ) (K : Fin sites → Fin sites → ℝ)
     (hmobility : 0 < mobility) (hbeta : 0 < beta)
