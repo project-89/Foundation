@@ -561,14 +561,11 @@ obligations at a quantitative interface:
 - under positive mobility and inverse temperature, every dyadic forward and
   backward rate is positive while the same uniform error theorem holds.
 
-This is the first genuinely process-relevant generator estimate, but its global
-Taylor envelope remains an input. The next analytic theorem must construct that
-envelope for a finite multivariate trigonometric/Fourier core from explicit
-frequency and coefficient bounds, then prove that the core separates points,
-is dense in the continuous torus observables, and is stable under the limiting
-Kuramoto generator. Only after that core theorem can the path-tightness,
-martingale-identification, and uniqueness layers instantiate the weak
-process-limit certificate.
+This is the first genuinely process-relevant generator estimate. At this phase
+its global Taylor envelope remained an input; Phase 15 below now constructs it
+for a concrete finite multivariate Fourier class. Generator-core stability,
+path tightness, martingale identification, and uniqueness remain separate
+obligations before the weak process-limit certificate can be instantiated.
 
 ## 21. Phase-14 finite-chain Dynkin closure
 
@@ -600,3 +597,42 @@ weak limits, identify or prove uniqueness of the torus diffusion, or conclude
 process-law convergence. The next honest bridge must construct that
 interpolation and then discharge the compactness, identification, and
 uniqueness obligations in `OscillatorProcessLimit.lean`.
+
+## 22. Phase-15 concrete finite Fourier Taylor envelope
+
+`FiniteFourierTaylorEnvelope.lean` closes the previously abstract Taylor input
+for a genuine finite multivariate trigonometric class:
+
+- `FiniteFourierPolynomial` is a finite sum of phase-shifted cosine atoms with
+  integer multivariate frequencies, hence includes the usual finite real
+  sine/cosine polynomials;
+- every coordinate slice is proved exactly `2*pi`-periodic and smooth to every
+  finite order;
+- `derivativeMoment` is an explicit coefficient/frequency sum, and the exact
+  coordinate iterated-derivative formula is bounded by that moment at every
+  configuration and every point of every coordinate line;
+- global Lagrange remainder bounds derive the one-sided increment, symmetric
+  increment, centered first-difference, and centered second-difference bounds;
+- `finiteFourierUniformTaylorEnvelope` constructs every field of
+  `UniformTaylorEnvelope` from those moments, with no analytic receipt left as
+  an assumption;
+- `finiteFourierGenerator_dyadic_eventually_uniform` therefore puts one dyadic
+  refinement cutoff before the universal configuration quantifier for every
+  finite Fourier energy/observable pair;
+- Mathlib's `UnitAddTorus.mFourier` point-separation and uniform-density
+  theorems are explicitly reused for the ambient AddCircle Fourier spectrum.
+
+The construction exposed and repaired one false zero-mesh interface: because
+Lean totalizes division by zero, a centered difference at mesh zero equals
+zero, so requiring an `O(mesh^2)` derivative error there would force all
+represented derivatives to vanish. The three centered-difference envelope
+fields now correctly require `mesh != 0`; every downstream consumer already
+had and now passes that proof.
+
+The remaining core closure is narrower and explicit: identify the union of the
+real lifted phase-shifted cosine polynomials with a separating core stable in
+the limiting generator's graph norm, approximating both each observable and
+its generator image. Ambient uniform density alone does not prove this. After
+that, the still-open process layers are path interpolation/tightness, passage
+of the Dynkin martingale through weak limits, and existence/uniqueness of the
+limiting torus martingale problem.
