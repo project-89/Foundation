@@ -1,11 +1,11 @@
 /-
-Rung 0 — conditional composition of the archive-backed Fold runtime law with
-the structural NPD quotient hierarchy.
+Rung 0 — load-bearing composition of the archive-backed Fold runtime law,
+the frozen physical authorizer, and the populated structural NPD quotient.
 
-This module does not manufacture a runtime receipt or an NPD process.  It
-states the exact compatibility predicates and then derives mass, provenance,
-winner, authorization, recovery, and finite traversal consequences.  Cold
-archive storage remains separate from live traversal work throughout.
+The central witness in this file binds one actual frontier, one NPD hierarchy,
+one frozen deployment receipt, one quotient-derived score process, one
+registered recursive selector, and the retained archives.  None of these
+bindings asserts that Python has produced such a witness.
 -/
 import Foundation.Rung0_Substrate.FlatFoldRuntime
 import Foundation.Rung0_Substrate.FrozenPhysicalCandidateLaw
@@ -17,11 +17,8 @@ namespace Foundation.Rung0
 
 open scoped BigOperators
 
-/-! ## J. Flat Fold leaves inside one NPD quotient step -/
+/-! ## Archive-backed flat nodes as one quotient carrier -/
 
-/-- An archive-backed family of flat Fold nodes used as the leaves of one
-finite quotient.  `parentOf` is the quotient map; no archive reference is
-discarded by this structure. -/
 structure FlatFoldNPDLeafFamily
     (NodeId Leaf ArchiveRef : Type*) where
   childCount : ℕ
@@ -34,260 +31,478 @@ namespace FlatFoldNPDLeafFamily
 
 variable {NodeId Leaf ArchiveRef : Type*}
 
-/-- The mass presented to the quotient is exactly the positive mass stored in
-each archive-backed Fold node. -/
 def leafMass (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef) :
     Fin family.childCount → ℝ :=
-  fun a ↦ (family.node a).mass
+  fun child ↦ (family.node child).mass
 
 theorem leafMass_pos (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef)
-    (a : Fin family.childCount) : 0 < family.leafMass a :=
-  (family.node a).mass_pos
+    (child : Fin family.childCount) : 0 < family.leafMass child :=
+  (family.node child).mass_pos
 
-/-- Parent mass is the existing NPD cluster-mass pushforward. -/
-noncomputable def parentMass (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef) :
+noncomputable def parentMass
+    (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef) :
     Fin family.parentCount → ℝ :=
   clusterMass family.parentOf family.leafMass
 
-/-- The quotient preserves the total Fold mass exactly. -/
 theorem parentMass_total
     (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef) :
-    (∑ i, family.parentMass i) = ∑ a, (family.node a).mass := by
+    (∑ parent, family.parentMass parent) =
+      ∑ child, (family.node child).mass := by
   simpa [parentMass, leafMass] using
     clusterMass_total family.parentOf family.leafMass
 
-/-- Archive references belonging to one quotient parent.  This is a set of
-retained references, not a reconstructed archive. -/
-def parentArchiveRefs (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef)
-    (i : Fin family.parentCount) : Set ArchiveRef :=
-  {ref | ∃ a, family.parentOf a = i ∧ (family.node a).archiveRef = ref}
-
-theorem child_archiveRef_preserved
+/-- Exact retained child content for one quotient parent.  Pairing the archive
+reference with the archive itself prevents a degenerate reference type from
+erasing provenance. -/
+noncomputable def parentArchiveBundle
     (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef)
-    (a : Fin family.childCount) :
-    (family.node a).archiveRef ∈ family.parentArchiveRefs (family.parentOf a) := by
-  exact ⟨a, rfl, rfl⟩
+    (parent : Fin family.parentCount) :
+    List (ArchiveRef × FoldArchive NodeId Leaf) :=
+  ((Finset.univ.filter (fun child => family.parentOf child = parent)).toList.map
+    (fun child => ((family.node child).archiveRef,
+      (family.node child).coldArchive)))
 
-theorem parentArchiveRefs_exact
+/-- A formal quotient parent stores, rather than retrospectively rediscovers,
+the mass and exact archive bundle of its child fiber. -/
+structure QuotientParent
+    (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef) where
+  index : Fin family.parentCount
+  mass : ℝ
+  archivedChildren : List (ArchiveRef × FoldArchive NodeId Leaf)
+
+noncomputable def coarsenParent
     (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef)
-    (i : Fin family.parentCount) (ref : ArchiveRef) :
-    ref ∈ family.parentArchiveRefs i ↔
-      ∃ a, family.parentOf a = i ∧ (family.node a).archiveRef = ref :=
-  Iff.rfl
+    (parent : Fin family.parentCount) : family.QuotientParent where
+  index := parent
+  mass := family.parentMass parent
+  archivedChildren := family.parentArchiveBundle parent
+
+@[simp] theorem coarsenParent_mass
+    (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef)
+    (parent : Fin family.parentCount) :
+    (family.coarsenParent parent).mass = family.parentMass parent := rfl
+
+theorem mem_coarsenParent_archivedChildren_iff
+    (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef)
+    (parent : Fin family.parentCount)
+    (entry : ArchiveRef × FoldArchive NodeId Leaf) :
+    entry ∈ (family.coarsenParent parent).archivedChildren ↔
+      ∃ child, family.parentOf child = parent ∧
+        entry = ((family.node child).archiveRef,
+          (family.node child).coldArchive) := by
+  simp [coarsenParent, parentArchiveBundle, eq_comm]
+
+theorem child_archive_stored
+    (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef)
+    (child : Fin family.childCount) :
+    ((family.node child).archiveRef, (family.node child).coldArchive) ∈
+      (family.coarsenParent (family.parentOf child)).archivedChildren := by
+  exact (family.mem_coarsenParent_archivedChildren_iff
+    (family.parentOf child) _).2 ⟨child, rfl, rfl⟩
 
 end FlatFoldNPDLeafFamily
 
-/-! ### Compatibility with a populated structural NPD process -/
+/-! ## A genuine recursive NPD index path -/
 
-/-- Definitionally aligned flat leaves at one active NPD cardinality. -/
-structure AlignedFlatFoldNPDStep
-    (NodeId Leaf ArchiveRef : Type*)
-    (process : NPDDirectedGeometricProcess) (l : Fin process.depth) where
-  node : Fin (process.activeSize l.val) → FlatFoldNode NodeId Leaf ArchiveRef
-  mass_exact : ∀ a, (node a).mass = process.mass (process.activeSize l.val) a
+/-- One active component map, with its codomain cast to the next stored active
+cardinality. -/
+def NPDDirectedGeometricProcess.parentIndexAt
+    (process : NPDDirectedGeometricProcess)
+    (level : ℕ) (hlevel : level < process.depth) :
+    Fin (process.activeSize level) → Fin (process.activeSize (level + 1)) :=
+  fun child ↦
+    Fin.cast (process.activeSize_succ level hlevel).symm
+      ((process.geometry.level (process.activeSize level)).parentOf child)
 
-/-- The aligned binding exposes the exact NPD component map as a flat-leaf
-family, so mass and archive-reference theorems share one quotient. -/
-def AlignedFlatFoldNPDStep.toLeafFamily
-    {NodeId Leaf ArchiveRef : Type*}
-    {process : NPDDirectedGeometricProcess} {l : Fin process.depth}
-    (binding : AlignedFlatFoldNPDStep NodeId Leaf ArchiveRef process l) :
-    FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef where
-  childCount := process.activeSize l.val
-  parentCount := process.geometry.componentCount (process.activeSize l.val)
-  parentOf := (process.geometry.level (process.activeSize l.val)).parentOf
+/-- Compose every registered component map from the flat base through a chosen
+level. -/
+def NPDDirectedGeometricProcess.ascendIndex
+    (process : NPDDirectedGeometricProcess) :
+    (level : ℕ) → level ≤ process.depth →
+      Fin (process.activeSize 0) → Fin (process.activeSize level)
+  | 0, _, child => child
+  | level + 1, hdepth, child =>
+      let hlevel : level < process.depth := Nat.lt_of_succ_le hdepth
+      process.parentIndexAt level hlevel
+        (process.ascendIndex level (Nat.le_of_lt hlevel) child)
+
+/-- A registered top-down selector returns a base child whose composed parent
+is exactly the queried top node. -/
+structure NPDRecursiveLeafSelector (process : NPDDirectedGeometricProcess) where
+  selectLeaf : Fin (process.activeSize process.depth) →
+    Fin (process.activeSize 0)
+  reaches_selected_parent : ∀ parent,
+    process.ascendIndex process.depth (Nat.le_refl _)
+      (selectLeaf parent) = parent
+
+/-- The real number of sibling candidates inspected at one selected level:
+the cardinality of the chosen parent's child fiber. -/
+noncomputable def NPDRecursiveLeafSelector.candidatesScoredAt
+    (process : NPDDirectedGeometricProcess)
+    (selector : NPDRecursiveLeafSelector process)
+    (top : Fin (process.activeSize process.depth))
+    (level : ℕ) : ℕ :=
+  if hlevel : level < process.depth then
+    (Finset.univ.filter (fun child : Fin (process.activeSize level) =>
+      process.parentIndexAt level hlevel child =
+        process.ascendIndex (level + 1) hlevel (selector.selectLeaf top))).card
+  else 0
+
+/-! ## One load-bearing composition witness -/
+
+/-- The complete conditional bridge.  Candidate selection, emitted scores,
+NPD quotient errors, recursive retrieval, frontier work, and archives are
+jointly bound here rather than passed as unrelated theorem arguments. -/
+structure FoldRuntimeNPDCompositionWitness
+    (Leaf candidate digest : Type*)
+    [Fintype candidate] [Nonempty candidate] [LinearOrder digest]
+    (T W branching contraction : ℕ)
+    (aggregateResidual idealAction : candidate → ℝ)
+    (nativeRank : candidate → ℕ) (payloadDigest : candidate → digest)
+    (nativeEmission : EmittedNativeScoreReceipt aggregateResidual)
+    (physicalEmission : EmittedPhysicalScoreReceipt idealAction)
+    (referenceStrength : Fin 32 → ℝ) where
+  frontier : BinaryFoldFrontier Leaf T W
+  hierarchy : NPDDirectedGeometricProcess
+  hierarchy_depth_pos : 0 < hierarchy.depth
+  baseNode : Fin (hierarchy.activeSize 0) → FlatFoldNode ℕ Leaf ℕ
+  baseMass_exact : ∀ child,
+    (baseNode child).mass = hierarchy.mass (hierarchy.activeSize 0) child
+  baseNode_window_bound : ∀ child, 0 < (baseNode child).coveredLeaves.length ∧
+    (baseNode child).coveredLeaves.length ≤ W
+  base_covers_frontier :
+    foldForestLeaves (List.ofFn baseNode) =
+      binaryHistoricalLeaves frontier.historicalBins ++ frontier.recent
+  initial_size_exact : hierarchy.activeSize 0 = T ⌈/⌉ W
+  recursiveSelector : NPDRecursiveLeafSelector hierarchy
+  selectedTop : Fin (hierarchy.activeSize hierarchy.depth)
+  candidateLeaf : candidate → Fin (hierarchy.activeSize 0)
+  candidateLeaf_bijective : Function.Bijective candidateLeaf
+  storageReceipt : ∀ _child, FoldRuntimeReceipt ℕ Leaf ℕ
+  storageReceipt_valid : ∀ child,
+    ValidFoldRuntimeReceipt (storageReceipt child) (baseNode child)
+  deployment : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+    nativeRank payloadDigest nativeEmission physicalEmission referenceStrength
+  selected_leaf_exact : recursiveSelector.selectLeaf selectedTop =
+    candidateLeaf deployment.deployed
+  scoreProcess : CandidateDirectedFoldProcess candidate hierarchy.depth
+  exactScore_is_emittedAction :
+    scoreProcess.exactScore = emittedPhysicalAction physicalEmission
+  quotient_steps_are_hierarchy_steps : ∀ c level (hlevel : level < hierarchy.depth),
+    (scoreProcess.chain c).step level = hierarchy.stepAt ⟨level, hlevel⟩
+  contraction_gt_one : 1 < contraction
+  terminal_nonempty : 0 < hierarchy.activeSize hierarchy.depth
+  contracts : GeometricContraction hierarchy.activeSize contraction hierarchy.depth
+  branching_bound : ∀ level < hierarchy.depth,
+    recursiveSelector.candidatesScoredAt hierarchy selectedTop level ≤ branching
+
+namespace FoldRuntimeNPDCompositionWitness
+
+variable {Leaf candidate digest : Type*}
+  [Fintype candidate] [Nonempty candidate] [LinearOrder digest]
+  {T W branching contraction : ℕ}
+  {aggregateResidual idealAction : candidate → ℝ}
+  {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+  {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+  {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+  {referenceStrength : Fin 32 → ℝ}
+
+noncomputable def baseFamily
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    FlatFoldNPDLeafFamily ℕ Leaf ℕ where
+  childCount := w.hierarchy.activeSize 0
+  parentCount :=
+    w.hierarchy.geometry.componentCount (w.hierarchy.activeSize 0)
+  parentOf :=
+    (w.hierarchy.geometry.level (w.hierarchy.activeSize 0)).parentOf
   parent_surjective :=
-    (process.geometry.level (process.activeSize l.val)).parent_surjective
-  node := binding.node
+    (w.hierarchy.geometry.level (w.hierarchy.activeSize 0)).parent_surjective
+  node := w.baseNode
 
-/-- Existing NPD successor compatibility transports exactly the masses of the
-bound flat Fold leaves. -/
-theorem alignedFlatFold_nextMass_eq_clusterMass
-    {NodeId Leaf ArchiveRef : Type*}
-    (process : NPDDirectedGeometricProcess) (l : Fin process.depth)
-    (binding : AlignedFlatFoldNPDStep NodeId Leaf ArchiveRef process l) :
-    process.mass
-        (process.geometry.componentCount (process.activeSize l.val)) =
-      clusterMass
-        (process.geometry.level (process.activeSize l.val)).parentOf
-        (fun a ↦ (binding.node a).mass) := by
-  rw [process.mass_compatible l]
+noncomputable def candidateLeafEquiv
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    candidate ≃ Fin (w.hierarchy.activeSize 0) :=
+  Equiv.ofBijective w.candidateLeaf w.candidateLeaf_bijective
+
+theorem candidate_card_eq_baseSize
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    Fintype.card candidate = w.hierarchy.activeSize 0 := by
+  simpa using Fintype.card_congr w.candidateLeafEquiv
+
+/-- A stored parent at any recursive NPD level retains exact base archive
+content, not only opaque reference values. -/
+structure StoredArchiveParent (NodeId Leaf ArchiveRef : Type*) (count : ℕ) where
+  index : Fin count
+  archivedBaseChildren : List (ArchiveRef × FoldArchive NodeId Leaf)
+
+noncomputable def archiveBundleAt
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength)
+    (level : ℕ) (hlevel : level ≤ w.hierarchy.depth)
+    (parent : Fin (w.hierarchy.activeSize level)) :
+    List (ℕ × FoldArchive ℕ Leaf) :=
+  ((Finset.univ.filter (fun child : Fin (w.hierarchy.activeSize 0) =>
+      w.hierarchy.ascendIndex level hlevel child = parent)).toList.map
+    (fun child => ((w.baseNode child).archiveRef,
+      (w.baseNode child).coldArchive)))
+
+noncomputable def storedParentAt
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength)
+    (level : ℕ) (hlevel : level ≤ w.hierarchy.depth)
+    (parent : Fin (w.hierarchy.activeSize level)) :
+    StoredArchiveParent ℕ Leaf ℕ (w.hierarchy.activeSize level) where
+  index := parent
+  archivedBaseChildren := w.archiveBundleAt level hlevel parent
+
+theorem mem_storedParentAt_iff
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength)
+    (level : ℕ) (hlevel : level ≤ w.hierarchy.depth)
+    (parent : Fin (w.hierarchy.activeSize level))
+    (entry : ℕ × FoldArchive ℕ Leaf) :
+    entry ∈ (w.storedParentAt level hlevel parent).archivedBaseChildren ↔
+      ∃ child, w.hierarchy.ascendIndex level hlevel child = parent ∧
+        entry = ((w.baseNode child).archiveRef,
+          (w.baseNode child).coldArchive) := by
+  simp [storedParentAt, archiveBundleAt, eq_comm]
+
+/-- The first NPD parent really stores every child archive in its exact fiber. -/
+theorem firstParent_stores_child_archive
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength)
+    (child : Fin (w.hierarchy.activeSize 0)) :
+    ((w.baseNode child).archiveRef, (w.baseNode child).coldArchive) ∈
+      (w.baseFamily.coarsenParent
+        ((w.hierarchy.geometry.level (w.hierarchy.activeSize 0)).parentOf child)
+      ).archivedChildren :=
+  w.baseFamily.child_archive_stored child
+
+/-- The mass stored at the first successor state is the mass of the exact
+archive-backed flat family, not an unrelated quotient carrier. -/
+theorem firstSuccessorMass_eq_flatParentMass
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    w.hierarchy.mass
+        (w.hierarchy.geometry.componentCount (w.hierarchy.activeSize 0)) =
+      w.baseFamily.parentMass := by
+  have hmass := w.hierarchy.mass_compatible
+    (⟨0, w.hierarchy_depth_pos⟩ : Fin w.hierarchy.depth)
+  rw [hmass]
   congr 1
-  funext a
-  exact (binding.mass_exact a).symm
+  funext child
+  exact (w.baseMass_exact child).symm
 
-/-- The same compatibility stated through the shared flat-leaf family. -/
-theorem alignedFlatFold_nextMass_eq_parentMass
-    {NodeId Leaf ArchiveRef : Type*}
-    (process : NPDDirectedGeometricProcess) (l : Fin process.depth)
-    (binding : AlignedFlatFoldNPDStep NodeId Leaf ArchiveRef process l) :
-    process.mass
-        (process.geometry.componentCount (process.activeSize l.val)) =
-      binding.toLeafFamily.parentMass := by
-  change process.mass
-      (process.geometry.componentCount (process.activeSize l.val)) =
-    clusterMass
-      (process.geometry.level (process.activeSize l.val)).parentOf
-      (fun a ↦ (binding.node a).mass)
-  exact alignedFlatFold_nextMass_eq_clusterMass process l binding
+/-- Every active NPD mass pushforward preserves total mass. -/
+theorem activeStep_totalMass_preserved
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength)
+    (level : Fin w.hierarchy.depth) :
+    (∑ parent,
+        w.hierarchy.mass
+          (w.hierarchy.geometry.componentCount
+            (w.hierarchy.activeSize level.val)) parent) =
+      ∑ child, w.hierarchy.mass (w.hierarchy.activeSize level.val) child := by
+  rw [w.hierarchy.mass_compatible level]
+  exact clusterMass_total
+    (w.hierarchy.geometry.level
+      (w.hierarchy.activeSize level.val)).parentOf
+    (w.hierarchy.mass (w.hierarchy.activeSize level.val))
 
-/-- Compatible NPD coarsening retains every selected flat node's archive
-reference in the exact parent fiber. -/
-theorem alignedFlatFold_archiveRef_preserved
-    {NodeId Leaf ArchiveRef : Type*}
-    {process : NPDDirectedGeometricProcess} {l : Fin process.depth}
-    (binding : AlignedFlatFoldNPDStep NodeId Leaf ArchiveRef process l)
-    (a : Fin (process.activeSize l.val)) :
-    (binding.node a).archiveRef ∈
-      binding.toLeafFamily.parentArchiveRefs
-        ((process.geometry.level (process.activeSize l.val)).parentOf a) :=
-  binding.toLeafFamily.child_archiveRef_preserved a
+/-- Recursive NPD selection reaches the deployed flat node, after which the
+validated retained archive unfolds to exactly that node's ordered leaves. -/
+theorem selectedPath_twoStageRecovery_exact
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    w.hierarchy.ascendIndex w.hierarchy.depth (Nat.le_refl _)
+        (w.candidateLeaf w.deployment.deployed) = w.selectedTop ∧
+      (w.storageReceipt (w.candidateLeaf w.deployment.deployed)).archive.recursiveUnfold =
+        (w.baseNode (w.candidateLeaf w.deployment.deployed)).coveredLeaves ∧
+      ((w.baseNode (w.candidateLeaf w.deployment.deployed)).archiveRef,
+          (w.baseNode (w.candidateLeaf w.deployment.deployed)).coldArchive) ∈
+        (w.storedParentAt w.hierarchy.depth (Nat.le_refl _) w.selectedTop
+          ).archivedBaseChildren := by
+  have hroute := w.recursiveSelector.reaches_selected_parent w.selectedTop
+  rw [w.selected_leaf_exact] at hroute
+  refine ⟨hroute, ?_, ?_⟩
+  · rw [validReceipt_recursive_unfold_exact
+      (w.storageReceipt_valid (w.candidateLeaf w.deployment.deployed))]
+    exact (w.storageReceipt_valid
+      (w.candidateLeaf w.deployment.deployed)).2.2.2.2.2.1
+  · exact (w.mem_storedParentAt_iff w.hierarchy.depth (Nat.le_refl _)
+      w.selectedTop _).2
+      ⟨w.candidateLeaf w.deployment.deployed, hroute, rfl⟩
 
-/-! ## Winner and second-lock preservation -/
+/-- The frozen physical winner survives the quotient error envelope, and the
+score process's local steps are simultaneously certified as the stored NPD
+hierarchy's real steps. -/
+theorem physicalWinner_preserved_by_bound_hierarchy
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength)
+    (hmargin : HasWinnerMargin (emittedPhysicalAction physicalEmission)
+      w.deployment.selector.physical
+      (foldErrorEnvelope (fun _ ↦ 1) w.scoreProcess.uniformLocalError 0
+        w.hierarchy.depth)) :
+    IsStrictTopOne w.scoreProcess.foldedScore w.deployment.selector.physical ∧
+      ∀ level (hlevel : level < w.hierarchy.depth),
+        (w.scoreProcess.chain w.deployment.selector.physical).step level =
+          w.hierarchy.stepAt ⟨level, hlevel⟩ := by
+  have hmargin' : HasWinnerMargin w.scoreProcess.exactScore
+      w.deployment.selector.physical
+      (foldErrorEnvelope (fun _ ↦ 1) w.scoreProcess.uniformLocalError 0
+        w.hierarchy.depth) := by
+    rw [w.exactScore_is_emittedAction]
+    exact hmargin
+  exact ⟨topOne_stable_of_candidateDirectedFoldProcess w.scoreProcess
+      w.deployment.selector.physical hmargin',
+    fun level hlevel ↦
+      w.quotient_steps_are_hierarchy_steps w.deployment.selector.physical
+        level hlevel⟩
 
-/-- Bounded quotient error plus the existing strict winner margin preserves a
-physical-action winner.  The caller must bind `exactScore` to the frozen
-physical action through its runtime receipt; no parallel margin theory is
-introduced here. -/
-theorem foldNPD_physicalWinner_preserved
-    {candidate : Type*} [Fintype candidate] {depth : ℕ}
-    (process : CandidateDirectedFoldProcess candidate depth)
-    (physical : candidate)
-    (hmargin : HasWinnerMargin process.exactScore physical
-      (foldErrorEnvelope (fun _ ↦ 1) process.uniformLocalError 0 depth)) :
-    IsStrictTopOne process.foldedScore physical :=
-  topOne_stable_of_candidateDirectedFoldProcess process physical hmargin
-
-/-- Threshold and coherence slack preserve the second authorization lock once
-the native and physical identities are fixed. -/
-theorem foldNPD_authorization_preserved_of_slack
-    {candidate : Type*} {native physical : candidate}
-    {strength strength' threshold threshold' : ℝ}
-    {coherence coherence' : candidate → ℝ}
+/-- Explicit slack preserves the scalar and coherence locks derived by the
+same frozen deployment receipt. -/
+theorem authorization_preserved_of_slack
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength)
+    {strength' threshold' : ℝ} {coherence' : candidate → ℝ}
     {strengthError thresholdError coherenceError : ℝ}
-    (hswitch : physical ≠ native)
+    (hswitch : w.deployment.selector.physical ≠ w.deployment.selector.native)
     (hse : 0 ≤ strengthError) (hte : 0 ≤ thresholdError)
     (hce : 0 ≤ coherenceError)
-    (hstrength : threshold + strengthError + thresholdError ≤ strength)
-    (hstrengthErr : |strength' - strength| ≤ strengthError)
-    (hthresholdErr : |threshold' - threshold| ≤ thresholdError)
-    (hcoherence : coherence native + 2 * coherenceError ≤ coherence physical)
-    (hcoherenceErr : ∀ j, |coherence' j - coherence j| ≤ coherenceError) :
-    physical ≠ native ∧ threshold' ≤ strength' ∧
-      coherence' native ≤ coherence' physical :=
-  physicalAuthorizerActive_of_error_slack hswitch hse hte hce hstrength
-    hstrengthErr hthresholdErr hcoherence hcoherenceErr
+    (hstrength : w.deployment.threshold + strengthError + thresholdError ≤
+      w.deployment.strength)
+    (hstrengthErr : |strength' - w.deployment.strength| ≤ strengthError)
+    (hthresholdErr : |threshold' - w.deployment.threshold| ≤ thresholdError)
+    (hcoherence : (w.deployment.coherence w.deployment.selector.native : ℝ) +
+        2 * coherenceError ≤
+      (w.deployment.coherence w.deployment.selector.physical : ℝ))
+    (hcoherenceErr : ∀ j,
+      |coherence' j - (w.deployment.coherence j : ℝ)| ≤ coherenceError) :
+    w.deployment.selector.physical ≠ w.deployment.selector.native ∧
+      threshold' ≤ strength' ∧
+      coherence' w.deployment.selector.native ≤
+        coherence' w.deployment.selector.physical :=
+  scalarAuthorizationLocks_stable_of_error_slack hswitch hse hte hce
+    hstrength hstrengthErr hthresholdErr hcoherence hcoherenceErr
 
-/-! ## Exact two-stage recovery -/
+/-- The selected-path fiber count is the actual candidates-scored function;
+there is no caller-supplied zero-work escape hatch. -/
+noncomputable def candidatesScored
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) : ℕ → ℕ :=
+  w.recursiveSelector.candidatesScoredAt w.hierarchy w.selectedTop
 
-/-- A selected NPD leaf is tied to an untrusted runtime receipt whose validity
-has actually been checked against that archive-backed flat node. -/
-structure FlatFoldNPDRecoveryRoute
-    (NodeId Leaf ArchiveRef Candidate PayloadDigest : Type*)
-    (family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef) where
-  parent : Fin family.parentCount
-  child : Fin family.childCount
-  child_in_parent : family.parentOf child = parent
-  receipt : FoldRuntimeReceipt NodeId Leaf ArchiveRef Candidate PayloadDigest
-  receipt_valid : ValidFoldRuntimeReceipt receipt (family.node child)
+theorem activeWork_le_window_add_branching_mul_depth
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    w.frontier.recent.length +
+        traversalScoreWork w.candidatesScored w.hierarchy.depth ≤
+      W + branching * w.hierarchy.depth := by
+  exact Nat.add_le_add w.frontier.recent_bound
+    (traversalScoreWork_le w.candidatesScored branching w.hierarchy.depth
+      w.branching_bound)
 
-/-- Recursive NPD selection first returns the registered flat node; recursive
-archive unfold then returns exactly its ordered leaves, with the selected
-archive reference still present in the parent reference set. -/
-theorem flatFoldNPD_two_stage_recovery_exact
-    {NodeId Leaf ArchiveRef Candidate PayloadDigest : Type*}
-    {family : FlatFoldNPDLeafFamily NodeId Leaf ArchiveRef}
-    (route : FlatFoldNPDRecoveryRoute NodeId Leaf ArchiveRef Candidate
-      PayloadDigest family) :
-    route.receipt.archive.recursiveUnfold =
-        (family.node route.child).coveredLeaves ∧
-      (family.node route.child).archiveRef ∈
-        family.parentArchiveRefs route.parent := by
-  constructor
-  · rw [validReceipt_recursive_unfold_exact route.receipt_valid]
-    exact route.receipt_valid.2.2.2.2.2.1
-  · rw [← route.child_in_parent]
-    exact family.child_archiveRef_preserved route.child
+theorem depth_le_log_ceilDiv
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    w.hierarchy.depth ≤ Nat.log contraction (T ⌈/⌉ W) := by
+  rw [← w.initial_size_exact]
+  exact contraction_depth_le_log w.hierarchy.activeSize contraction
+    w.hierarchy.depth w.contraction_gt_one w.terminal_nonempty w.contracts
 
-/-! ## Explicit live-work and logarithmic-depth bounds -/
+theorem activeWork_le_window_add_branching_mul_log
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    w.frontier.recent.length +
+        traversalScoreWork w.candidatesScored w.hierarchy.depth ≤
+      W + branching * Nat.log contraction (T ⌈/⌉ W) := by
+  exact w.activeWork_le_window_add_branching_mul_depth.trans
+    (Nat.add_le_add_left (Nat.mul_le_mul_left branching w.depth_le_log_ceilDiv) W)
 
-/-- Exact finite live work: the unfolded recent window plus at most `branching`
-candidate evaluations at each of `depth` quotient levels. -/
-theorem foldNPD_activeWork_le
-    {Leaf : Type*} {T W : ℕ}
-    (frontier : BinaryFoldFrontier Leaf T W)
-    (candidatesScored : ℕ → ℕ) (branching depth : ℕ)
-    (hbounded : ∀ level < depth, candidatesScored level ≤ branching) :
-    frontier.recent.length + traversalScoreWork candidatesScored depth ≤
-      W + branching * depth := by
-  exact Nat.add_le_add frontier.recent_bound
-    (traversalScoreWork_le candidatesScored branching depth hbounded)
+/-- The base flat partition covers the same ordered material as the actual
+frontier and therefore contains exactly `T` leaves. -/
+theorem baseLeafCount_eq_arrivals
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    (foldForestLeaves (List.ofFn w.baseNode)).length = T := by
+  calc
+    (foldForestLeaves (List.ofFn w.baseNode)).length =
+        (binaryHistoricalLeaves w.frontier.historicalBins).length +
+          w.frontier.recent.length := by
+      simpa using congrArg List.length w.base_covers_frontier
+    _ = w.frontier.historicalMass + w.frontier.recent.length := by
+      rw [BinaryFoldFrontier.historicalMass,
+        binaryHistoricalMass_eq_leaves_length]
+    _ = T := w.frontier.total_archived_and_recent_mass
 
-/-- Rounded-up `T/W` written as an explicit finite natural expression.  The
-definition is used only under `0 < W`; no asymptotic claim is hidden here. -/
-def foldInitialQuotientCount (T W : ℕ) : ℕ :=
-  (T + W - 1) / W
+theorem basePartition_window_bound
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    (foldForestLeaves (List.ofFn w.baseNode)).length = T ∧
+      ∀ child, 0 < (w.baseNode child).coveredLeaves.length ∧
+        (w.baseNode child).coveredLeaves.length ≤ W :=
+  ⟨w.baseLeafCount_eq_arrivals, w.baseNode_window_bound⟩
 
-theorem foldInitialQuotientCount_eq_ceilDiv (T W : ℕ) :
-    foldInitialQuotientCount T W = T ⌈/⌉ W := by
-  exact (Nat.ceilDiv_eq_add_pred_div T W).symm
+/-- Actual cold archive nodes are linearly bounded by the exact historical
+leaf count, separately from live attention/traversal work. -/
+theorem archiveNodeCount_le_twice_arrivals
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    binaryHistoricalArchiveNodeCount w.frontier.historicalBins ≤ 2 * T := by
+  have harchive :=
+    frontier_archiveNodeCount_le_twice_historicalMass w.frontier
+  have hmass : w.frontier.historicalMass ≤ T := by
+    have htotal := w.frontier.total_archived_and_recent_mass
+    omega
+  exact harchive.trans (Nat.mul_le_mul_left 2 hmass)
 
-/-- Genuine contraction gives the requested explicit depth inequality in the
-rounded-up initial quotient count. -/
-theorem foldNPD_depth_le_logQuotientCount
-    (size : ℕ → ℕ) (T W contraction depth : ℕ)
-    (_hwindow : 0 < W)
-    (hinitial : size 0 = foldInitialQuotientCount T W)
-    (hcontraction : 1 < contraction)
-    (hterminal : 0 < size depth)
-    (hcontract : GeometricContraction size contraction depth) :
-    depth ≤ Nat.log contraction (foldInitialQuotientCount T W) := by
-  simpa [hinitial] using contraction_depth_le_log size contraction depth
-    hcontraction hterminal hcontract
+/-- The two finite resource statements are returned together but never
+identified: cold archive storage is linear in arrivals, while live work is
+bounded by the recent window plus selected-path traversal. -/
+theorem archiveStorage_and_liveWork_separated
+    (w : FoldRuntimeNPDCompositionWitness Leaf candidate digest T W branching contraction
+      aggregateResidual idealAction nativeRank payloadDigest nativeEmission
+      physicalEmission referenceStrength) :
+    binaryHistoricalArchiveNodeCount w.frontier.historicalBins ≤ 2 * T ∧
+      w.frontier.recent.length +
+          traversalScoreWork w.candidatesScored w.hierarchy.depth ≤
+        W + branching * w.hierarchy.depth :=
+  ⟨w.archiveNodeCount_le_twice_arrivals,
+    w.activeWork_le_window_add_branching_mul_depth⟩
 
-/-- Under a genuine contraction, the same live-work bound is logarithmic in
-the explicitly certified initial quotient count `(T+W-1)/W`. -/
-theorem foldNPD_activeWork_le_logQuotientCount
-    {Leaf : Type*} {T W : ℕ}
-    (frontier : BinaryFoldFrontier Leaf T W)
-    (size candidatesScored : ℕ → ℕ)
-    (contraction branching depth : ℕ)
-    (_hwindow : 0 < W)
-    (hinitial : size 0 = foldInitialQuotientCount T W)
-    (hcontraction : 1 < contraction)
-    (hterminal : 0 < size depth)
-    (hcontract : GeometricContraction size contraction depth)
-    (hbounded : ∀ level < depth, candidatesScored level ≤ branching) :
-    frontier.recent.length + traversalScoreWork candidatesScored depth ≤
-      W + branching * Nat.log contraction (foldInitialQuotientCount T W) := by
-  have hwork := boundedTraversal_with_logDepth size candidatesScored
-    contraction branching depth frontier.recent.length hcontraction hterminal
-    hcontract hbounded
-  rw [hinitial] at hwork
-  exact hwork.trans (Nat.add_le_add_right frontier.recent_bound _)
-
-/-- Archive accounting and live traversal accounting are separate finite
-facts.  The archive/recent mass remains exactly `T`; only live work receives a
-`W + branching * depth` bound. -/
-theorem foldNPD_archive_and_live_work_separated
-    {Leaf : Type*} {T W : ℕ}
-    (frontier : BinaryFoldFrontier Leaf T W)
-    (candidatesScored : ℕ → ℕ) (branching depth : ℕ)
-    (hbounded : ∀ level < depth, candidatesScored level ≤ branching) :
-    frontier.historicalMass + frontier.recent.length = T ∧
-      frontier.recent.length + traversalScoreWork candidatesScored depth ≤
-        W + branching * depth :=
-  ⟨frontier.total_archived_and_recent_mass,
-    foldNPD_activeWork_le frontier candidatesScored branching depth hbounded⟩
+end FoldRuntimeNPDCompositionWitness
 
 /-!
-Scientific boundary.  These theorems do not prove that Python emits a valid
-receipt, that runtime clusters are `CoherentBond` components, that physical
-action is universally semantic, that R35 passes, or that coherence equals
-current, a Fiedler gap, residual power, or Shannon information.  They also do
-not reconstruct archives from summaries, supply generalized vector/Lohe
-dynamics, or assert hardware latency, inference speed, larger-model transfer,
-or billion-token behavior.
+Scientific boundary.  The witness is conditional and is not constructed from
+the Python runtime.  Nothing here proves runtime clustering equals
+`CoherentBond`, the four-feature action is universally semantic, R35 passes,
+coherence equals current/Fiedler/residual/Shannon information, summaries
+reconstruct archives, generalized vector/Lohe dynamics, hardware latency,
+inference speed, arbitrary-text transfer, larger-model transfer, or
+billion-token behavior.  Python floating-point conformance, current/residual
+bridges, and empirical/statistical gates remain separate checked obligations.
 -/
 
 end Foundation.Rung0
