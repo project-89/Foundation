@@ -378,9 +378,11 @@ theorem finitePathFluctuationMoments_limit_eq_one
 
 /-! ## Joining the analytic and thermodynamic receipts -/
 
-/-- The current honest resting point: along the same dyadic refinement index, the four local
-generator errors vanish and any explicitly convergent finite thermodynamic ledger inherits the
-continuum scalar laws.  This conjunction is not a process-convergence theorem. -/
+/-- Along the same dyadic refinement index, the four local generator errors of an explicitly
+supplied periodic scalar lift vanish and the actual sparse-Kuramoto thermodynamic ledgers inherit
+the continuum scalar laws.  The scalar lift is not yet proved to be the multivariate energy of the
+same sparse Kuramoto ledger, so this is an index-sharing conjunction, not a same-system binding or
+a process-convergence theorem. -/
 theorem dyadicGeneratorConsistency_and_thermodynamicInheritance
     (sites : ℕ) (mobility beta : ℝ) (K : Fin sites → Fin sites → ℝ)
     (hmobility : 0 < mobility) (hbeta : 0 < beta)
@@ -403,7 +405,7 @@ def node_continuumThermodynamicScalarInheritance : NodeMeta :=
   { decl := ``ThermodynamicScalarLimits.continuumLaw
     rung := 0
     kind := .proven
-    title := "CONTINUUM THERMODYNAMIC TRANSFER: convergent finite free-energy, KL, production, velocity, and equilibrium residual observables inherit the exact Gibbs and H-theorem laws"
+    title := "CONTINUUM THERMODYNAMIC SCALAR TRANSFER: convergent finite free-energy-gap, named negentropy, production, velocity, and equilibrium-residual scalars inherit the ledger identities and inequalities"
     paper := "Closed-limit transfer from finite stochastic thermodynamics; process and PDE convergence remain explicit premises" }
 
 def node_dyadicSparseKuramotoThermodynamicInheritance : NodeMeta :=
