@@ -24,37 +24,47 @@ structure PhysicalPathFeatures where
   attentionMassMean : ℝ
   valueFlowNormMean : ℝ
 
-/-- Raw measurements at the exact owner layers `(4, 9, 14)`, before the four
-frozen features are formed. -/
+/-- The three owner layers are a closed type, so no fourth or substituted
+layer can inhabit a frozen-law receipt. -/
+inductive FrozenOwnerLayer where
+  | layer4
+  | layer9
+  | layer14
+  deriving DecidableEq, Fintype
+
+def FrozenOwnerLayer.number : FrozenOwnerLayer → ℕ
+  | .layer4 => 4
+  | .layer9 => 9
+  | .layer14 => 14
+
+@[simp] theorem FrozenOwnerLayer.number_layer4 : FrozenOwnerLayer.layer4.number = 4 := rfl
+@[simp] theorem FrozenOwnerLayer.number_layer9 : FrozenOwnerLayer.layer9.number = 9 := rfl
+@[simp] theorem FrozenOwnerLayer.number_layer14 : FrozenOwnerLayer.layer14.number = 14 := rfl
+
+/-- Raw measurements indexed by the exact owner-layer type `(4,9,14)`, before
+the four frozen features are formed.  The layer labels are now load-bearing. -/
 structure ThreeOwnerPhysicalMeasurements where
-  attentionMassTotalVariation : Fin 3 → ℝ
+  attentionMassTotalVariation : FrozenOwnerLayer → ℝ
   tangentScoreCurvature : ℝ
-  attentionMass : Fin 3 → ℝ
-  valueFlowNorm : Fin 3 → ℝ
-
-/-- The concrete frozen owner-layer labels. -/
-def frozenOwnerLayer : Fin 3 → ℕ := ![4, 9, 14]
-
-@[simp] theorem frozenOwnerLayer_zero : frozenOwnerLayer 0 = 4 := rfl
-@[simp] theorem frozenOwnerLayer_one : frozenOwnerLayer 1 = 9 := rfl
-@[simp] theorem frozenOwnerLayer_two : frozenOwnerLayer 2 = 14 := rfl
+  attentionMass : FrozenOwnerLayer → ℝ
+  valueFlowNorm : FrozenOwnerLayer → ℝ
 
 /-- Exact feature construction used by the frozen law: weakest-owner TV,
 absolute curvature, and the two three-owner arithmetic means. -/
 noncomputable def frozenPhysicalPathFeatures
     (m : ThreeOwnerPhysicalMeasurements) : PhysicalPathFeatures where
   attentionMassTotalVariationMin :=
-    min (m.attentionMassTotalVariation 0)
-      (min (m.attentionMassTotalVariation 1)
-        (m.attentionMassTotalVariation 2))
+    min (m.attentionMassTotalVariation .layer4)
+      (min (m.attentionMassTotalVariation .layer9)
+        (m.attentionMassTotalVariation .layer14))
   tangentScoreCurvatureAbs := |m.tangentScoreCurvature|
   attentionMassMean :=
-    (m.attentionMass 0 + m.attentionMass 1 + m.attentionMass 2) / 3
+    (m.attentionMass .layer4 + m.attentionMass .layer9 + m.attentionMass .layer14) / 3
   valueFlowNormMean :=
-    (m.valueFlowNorm 0 + m.valueFlowNorm 1 + m.valueFlowNorm 2) / 3
+    (m.valueFlowNorm .layer4 + m.valueFlowNorm .layer9 + m.valueFlowNorm .layer14) / 3
 
 theorem frozen_attentionVariationMin_le
-    (m : ThreeOwnerPhysicalMeasurements) (owner : Fin 3) :
+    (m : ThreeOwnerPhysicalMeasurements) (owner : FrozenOwnerLayer) :
     (frozenPhysicalPathFeatures m).attentionMassTotalVariationMin ≤
       m.attentionMassTotalVariation owner := by
   fin_cases owner <;> simp [frozenPhysicalPathFeatures]
@@ -67,12 +77,12 @@ theorem frozen_tangentScoreCurvatureAbs_nonneg
 @[simp] theorem frozen_attentionMassMean
     (m : ThreeOwnerPhysicalMeasurements) :
     (frozenPhysicalPathFeatures m).attentionMassMean =
-      (m.attentionMass 0 + m.attentionMass 1 + m.attentionMass 2) / 3 := rfl
+      (m.attentionMass .layer4 + m.attentionMass .layer9 + m.attentionMass .layer14) / 3 := rfl
 
 @[simp] theorem frozen_valueFlowNormMean
     (m : ThreeOwnerPhysicalMeasurements) :
     (frozenPhysicalPathFeatures m).valueFlowNormMean =
-      (m.valueFlowNorm 0 + m.valueFlowNorm 1 + m.valueFlowNorm 2) / 3 := rfl
+      (m.valueFlowNorm .layer4 + m.valueFlowNorm .layer9 + m.valueFlowNorm .layer14) / 3 := rfl
 
 /-- Runtime-compatible min/max normalization.  A degenerate range maps every
 value to exactly one half. -/
@@ -281,20 +291,6 @@ structure PhysicalSelectionReceipt {candidate digest : Type*} [LinearOrder diges
   native_contract : IsNativeWinner residual payloadDigest native
   physical_contract : IsPhysicalWinner action nativeRank payloadDigest physical
 
-/-- Full frozen selector boundary.  The candidate type is exactly the eligible
-set, is finite, contains at least the runtime-required four alternatives, and
-binds raw native ranks plus injective payload digests. -/
-structure FinitePhysicalSelectionReceipt
-    (candidate digest : Type*) [Fintype candidate] [Nonempty candidate]
-    [LinearOrder digest]
-    (nativeScore rawResidual action : candidate → ℝ)
-    (nativeRank : candidate → ℕ)
-    (payloadDigest : candidate → digest)
-    extends PhysicalSelectionReceipt nativeScore action nativeRank payloadDigest where
-  at_least_four : 4 ≤ Fintype.card candidate
-  nativeRanks_valid : ValidNativeRanks rawResidual payloadDigest nativeRank
-  payloadDigest_injective : Function.Injective payloadDigest
-
 theorem nativeWinner_deterministic {candidate digest : Type*} [LinearOrder digest]
     (residual : candidate → ℝ) (payloadDigest : candidate → digest)
     (hinj : Function.Injective payloadDigest) {a b : candidate}
@@ -337,19 +333,6 @@ theorem physicalSelectionReceipt_deterministic
     physicalWinner_deterministic action nativeRank payloadDigest hinj
       a.physical_contract b.physical_contract⟩
 
-theorem finitePhysicalSelectionReceipt_deterministic
-    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
-    [LinearOrder digest]
-    (nativeScore rawResidual action : candidate → ℝ)
-    (nativeRank : candidate → ℕ)
-    (payloadDigest : candidate → digest)
-    (a b : FinitePhysicalSelectionReceipt candidate digest nativeScore
-      rawResidual action nativeRank payloadDigest) :
-    a.native = b.native ∧ a.physical = b.physical :=
-  physicalSelectionReceipt_deterministic nativeScore action nativeRank payloadDigest
-    a.payloadDigest_injective a.toPhysicalSelectionReceipt
-      b.toPhysicalSelectionReceipt
-
 /-- A checkable mathematical nearest-integer, ties-to-even relation. -/
 def IsTiesToEvenRounded (x : ℝ) (z : ℤ) : Prop :=
   (∀ w : ℤ, |x - z| ≤ |x - w|) ∧
@@ -377,6 +360,56 @@ structure EmittedPhysicalScoreReceipt {candidate : Type*}
   emittedUnits : candidate → ℤ
   emitted_rounding : ∀ j,
     IsTiesToEvenRounded ((pico : ℝ) * idealAction j) (emittedUnits j)
+
+/-- Exact frozen integer scale used by the runtime law. -/
+def foldPico : ℕ := 10 ^ 12
+
+theorem foldPico_eq : foldPico = 1000000000000 := by norm_num [foldPico]
+
+def emittedNativeScore {candidate : Type*} {aggregateResidual : candidate → ℝ}
+    (receipt : EmittedNativeScoreReceipt aggregateResidual) (j : candidate) : ℝ :=
+  receipt.emittedUnits j
+
+def emittedPhysicalAction {candidate : Type*} {idealAction : candidate → ℝ}
+    (receipt : EmittedPhysicalScoreReceipt idealAction) (j : candidate) : ℝ :=
+  receipt.emittedUnits j
+
+/-- One combined finite frozen-selector receipt.  Native winner selection uses
+emitted native units, native ranks use the unrounded aggregate residual,
+physical selection uses emitted physical-action units, and both emissions are
+fixed at exactly `10^12`. -/
+structure FrozenFiniteSelectorReceipt
+    (candidate digest : Type*) [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    (aggregateResidual idealAction : candidate → ℝ)
+    (nativeRank : candidate → ℕ) (payloadDigest : candidate → digest)
+    (nativeEmission : EmittedNativeScoreReceipt aggregateResidual)
+    (physicalEmission : EmittedPhysicalScoreReceipt idealAction) where
+  at_least_four : 4 ≤ Fintype.card candidate
+  native_pico_exact : nativeEmission.pico = foldPico
+  physical_pico_exact : physicalEmission.pico = foldPico
+  nativeRanks_valid : ValidNativeRanks aggregateResidual payloadDigest nativeRank
+  payloadDigest_injective : Function.Injective payloadDigest
+  native : candidate
+  physical : candidate
+  native_contract : IsNativeWinner (emittedNativeScore nativeEmission) payloadDigest native
+  physical_contract : IsPhysicalWinner (emittedPhysicalAction physicalEmission)
+    nativeRank payloadDigest physical
+
+theorem frozenFiniteSelectorReceipt_deterministic
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    (aggregateResidual idealAction : candidate → ℝ)
+    (nativeRank : candidate → ℕ) (payloadDigest : candidate → digest)
+    (nativeEmission : EmittedNativeScoreReceipt aggregateResidual)
+    (physicalEmission : EmittedPhysicalScoreReceipt idealAction)
+    (a b : FrozenFiniteSelectorReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission) :
+    a.native = b.native ∧ a.physical = b.physical := by
+  exact ⟨nativeWinner_deterministic (emittedNativeScore nativeEmission) payloadDigest
+      a.payloadDigest_injective a.native_contract b.native_contract,
+    physicalWinner_deterministic (emittedPhysicalAction physicalEmission) nativeRank
+      payloadDigest a.payloadDigest_injective a.physical_contract b.physical_contract⟩
 
 /-- Reuse of the Foundation top-one margin theorem for the physical score.
 Tie-breaking becomes irrelevant once a strict margin is certified. -/
@@ -466,11 +499,15 @@ theorem rank25Threshold_deterministic (reference : Fin 32 → ℝ)
 
 /-! ## G. Exact three-owner coherence lock -/
 
-/-- Integer moving-phase units at exactly the frozen owner layers `(4,9,14)`;
-the indexing type has exactly three inhabitants. -/
+/-- Integer moving-phase units indexed by the load-bearing owner-layer type. -/
 structure ThreeOwnerPhaseUnits where
-  cosineUnits : Fin 3 → ℤ
-  sineUnits : Fin 3 → ℤ
+  cosineUnits : FrozenOwnerLayer → ℤ
+  sineUnits : FrozenOwnerLayer → ℤ
+
+/-- Candidate-indexed receipt binding every cosine/sine unit to one of the
+exact owner layers 4, 9, or 14. -/
+structure CandidateOwnerPhaseUnitReceipt (candidate : Type*) where
+  phaseUnits : candidate → ThreeOwnerPhaseUnits
 
 def coherencePowerUnits (u : ThreeOwnerPhaseUnits) : ℤ :=
   (∑ i, u.cosineUnits i) ^ 2 + (∑ i, u.sineUnits i) ^ 2
@@ -518,44 +555,225 @@ theorem threeOwnerMassWeightedPhasor_cluster_merge
       massWeightedPhasor k (clusterMass parentOf mass) phase :=
   massWeightedPhasor_cluster_merge k parentOf mass phase
 
-/-- Exact frozen activation predicate. -/
-def PhysicalAuthorizerActive {candidate : Type*}
-    (native physical : candidate) (strength threshold : ℝ)
-    (coherence : candidate → ℤ) : Prop :=
-  physical ≠ native ∧ threshold ≤ strength ∧
-    coherence native ≤ coherence physical
+/-- `second` is a top score after excluding `winner`.  Ties need no arbitrary
+identity because the margins consume only the emitted score value. -/
+def IsSecondTopOne {candidate : Type*} (score : candidate → ℝ)
+    (winner second : candidate) : Prop :=
+  second ≠ winner ∧ ∀ j, j ≠ winner → score j ≤ score second
 
-/-- Budget-one deployment with exact native fallback. -/
-noncomputable def deployedCandidate {candidate : Type*}
-    (native physical : candidate) (strength threshold : ℝ)
-    (coherence : candidate → ℤ) : candidate := by
+/-- Complete frozen deployment-law receipt.  Its strength, threshold, and
+coherence are derived below from these bound receipts; none is a substitutable
+scalar input. -/
+structure FrozenDeploymentLawReceipt
+    (candidate digest : Type*) [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    (aggregateResidual idealAction : candidate → ℝ)
+    (nativeRank : candidate → ℕ) (payloadDigest : candidate → digest)
+    (nativeEmission : EmittedNativeScoreReceipt aggregateResidual)
+    (physicalEmission : EmittedPhysicalScoreReceipt idealAction)
+    (referenceStrength : Fin 32 → ℝ) where
+  selector : FrozenFiniteSelectorReceipt candidate digest aggregateResidual idealAction
+    nativeRank payloadDigest nativeEmission physicalEmission
+  nativeSecond : candidate
+  physicalSecond : candidate
+  nativeSecond_contract : IsSecondTopOne (emittedNativeScore nativeEmission)
+    selector.native nativeSecond
+  physicalSecond_contract : IsSecondTopOne (emittedPhysicalAction physicalEmission)
+    selector.physical physicalSecond
+  nativeFullLo : ℝ
+  nativeFullLo_lower : ∀ j, nativeFullLo ≤ emittedNativeScore nativeEmission j
+  nativeFullLo_attained : ∃ j, emittedNativeScore nativeEmission j = nativeFullLo
+  thresholdReceipt : Rank25ReferenceReceipt referenceStrength
+  ownerPhaseReceipt : CandidateOwnerPhaseUnitReceipt candidate
+
+noncomputable def FrozenDeploymentLawReceipt.nativeNormalizedMargin
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) : ℝ :=
+  (foldPico : ℝ) * normalizedNativeMargin
+    (emittedNativeScore nativeEmission r.selector.native)
+    (emittedNativeScore nativeEmission r.nativeSecond)
+    r.nativeFullLo
+    (emittedNativeScore nativeEmission r.selector.native)
+
+def FrozenDeploymentLawReceipt.physicalActionMargin
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) : ℝ :=
+  emittedPhysicalAction physicalEmission r.selector.physical -
+    emittedPhysicalAction physicalEmission r.physicalSecond
+
+noncomputable def FrozenDeploymentLawReceipt.strength
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) : ℝ :=
+  bottleneckStrength r.nativeNormalizedMargin r.physicalActionMargin
+
+def FrozenDeploymentLawReceipt.threshold
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) : ℝ :=
+  r.thresholdReceipt.threshold
+
+def FrozenDeploymentLawReceipt.coherence
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength)
+    (j : candidate) : ℤ :=
+  coherencePowerUnits (r.ownerPhaseReceipt.phaseUnits j)
+
+noncomputable def FrozenDeploymentLawReceipt.active
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) : Prop :=
+  r.selector.physical ≠ r.selector.native ∧
+    r.threshold ≤ r.strength ∧
+    r.coherence r.selector.native ≤ r.coherence r.selector.physical
+
+noncomputable def FrozenDeploymentLawReceipt.deployed
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) : candidate :=
+  by
+    classical
+    exact if r.active then r.selector.physical else r.selector.native
+
+/-- The actual non-native intervention list.  Native fallback is represented by
+the deployed candidate, not miscounted as a physical alternative intervention. -/
+noncomputable def FrozenDeploymentLawReceipt.alternativeInterventions
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) :
+    List candidate :=
+  by
+    classical
+    exact if r.active then [r.selector.physical] else []
+
+theorem frozenDeployment_active_iff
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) :
+    r.active ↔
+      r.selector.physical ≠ r.selector.native ∧
+      r.thresholdReceipt.threshold ≤
+        bottleneckStrength r.nativeNormalizedMargin r.physicalActionMargin ∧
+      coherencePowerUnits (r.ownerPhaseReceipt.phaseUnits r.selector.native) ≤
+        coherencePowerUnits (r.ownerPhaseReceipt.phaseUnits r.selector.physical) := by
+  rfl
+
+theorem frozenDeployment_native_fallback
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength)
+    (h : ¬ r.active) : r.deployed = r.selector.native := by
+  simp [FrozenDeploymentLawReceipt.deployed, h]
+
+theorem alternativeInterventions_length_le_one
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) :
+    r.alternativeInterventions.length ≤ 1 := by
   classical
-  exact if PhysicalAuthorizerActive native physical strength threshold coherence
-    then physical else native
+  by_cases h : r.active <;>
+    simp [FrozenDeploymentLawReceipt.alternativeInterventions, h]
 
-theorem deployedCandidate_of_active {candidate : Type*}
-    (native physical : candidate) (strength threshold : ℝ)
-    (coherence : candidate → ℤ)
-    (h : PhysicalAuthorizerActive native physical strength threshold coherence) :
-    deployedCandidate native physical strength threshold coherence = physical := by
-  simp [deployedCandidate, h]
+theorem alternativeInterventions_length_eq_one_iff
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength) :
+    r.alternativeInterventions.length = 1 ↔ r.active := by
+  classical
+  by_cases h : r.active <;>
+    simp [FrozenDeploymentLawReceipt.alternativeInterventions, h]
 
-theorem deployedCandidate_native_fallback {candidate : Type*}
-    (native physical : candidate) (strength threshold : ℝ)
-    (coherence : candidate → ℤ)
-    (h : ¬ PhysicalAuthorizerActive native physical strength threshold coherence) :
-    deployedCandidate native physical strength threshold coherence = native := by
-  simp [deployedCandidate, h]
-
-theorem deployedCandidate_budget_one {candidate : Type*}
-    (native physical : candidate) (strength threshold : ℝ)
-    (coherence : candidate → ℤ) :
-    ({deployedCandidate native physical strength threshold coherence} : Set candidate).encard = 1 := by
-  simp
+theorem alternativeInterventions_inactive
+    {candidate digest : Type*} [Fintype candidate] [Nonempty candidate]
+    [LinearOrder digest]
+    {aggregateResidual idealAction : candidate → ℝ}
+    {nativeRank : candidate → ℕ} {payloadDigest : candidate → digest}
+    {nativeEmission : EmittedNativeScoreReceipt aggregateResidual}
+    {physicalEmission : EmittedPhysicalScoreReceipt idealAction}
+    {referenceStrength : Fin 32 → ℝ}
+    (r : FrozenDeploymentLawReceipt candidate digest aggregateResidual idealAction
+      nativeRank payloadDigest nativeEmission physicalEmission referenceStrength)
+    (h : ¬ r.active) : r.alternativeInterventions = [] := by
+  simp [FrozenDeploymentLawReceipt.alternativeInterventions, h]
 
 /-- Explicit-slack stability of both scalar locks.  Candidate identity is kept
 separate and is supplied by `physicalWinner_stable_of_pointwise_error`. -/
-theorem physicalAuthorizerActive_of_error_slack {candidate : Type*}
+theorem scalarAuthorizationLocks_stable_of_error_slack {candidate : Type*}
     {native physical : candidate} {strength strength' threshold threshold' : ℝ}
     {coherence coherence' : candidate → ℝ} {marginError thresholdError coherenceError : ℝ}
     (hswitch : physical ≠ native)
@@ -605,7 +823,7 @@ theorem selection_and_authorization_stable {candidate : Type*}
       n nativeError hnmargin hnerror,
     topOneSelector_invariant selectPhysical hPhysicalTop physicalScore physicalScore'
       p physicalError hpmargin hperror, ?_⟩
-  exact physicalAuthorizerActive_of_error_slack hswitch hme hte hce hstrength
+  exact scalarAuthorizationLocks_stable_of_error_slack hswitch hme hte hce hstrength
     hstrengthErr hthresholdErr hcoherence hcoherenceErr
 
 end Foundation.Rung0
