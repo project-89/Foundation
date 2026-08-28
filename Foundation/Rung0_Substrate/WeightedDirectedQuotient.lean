@@ -116,6 +116,23 @@ theorem clusterPhasor_locked (parentOf : Fin child → Fin parent)
     _ = ((∑ a with parentOf a = i, mass a : ℝ) : ℂ) *
         Complex.exp (Complex.I * phi i) := by push_cast; rfl
 
+/-- Common phase rotation acts equivariantly on the unnormalized cluster
+phasor.  No discontinuous real-valued argument is chosen. -/
+theorem clusterPhasor_phase_shift (parentOf : Fin child → Fin parent)
+    (mass phase : Fin child → ℝ) (c : ℝ) (i : Fin parent) :
+    clusterPhasor parentOf mass (fun a ↦ phase a + c) i =
+      clusterPhasor parentOf mass phase i *
+        Complex.exp (Complex.I * c) := by
+  classical
+  unfold clusterPhasor
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl (fun a _ ↦ ?_)
+  simp only
+  rw [show Complex.I * ((phase a + c : ℝ) : ℂ) =
+      Complex.I * (phase a : ℂ) + Complex.I * (c : ℂ) by push_cast; ring,
+    Complex.exp_add]
+  ring
+
 theorem normalizedDirectedCoupling_eq_inv_mul
     (parentOf : Fin child → Fin parent) (mass : Fin child → ℝ)
     (K : Fin child → Fin child → ℝ) (i j : Fin parent) :
@@ -423,6 +440,57 @@ theorem extensiveDirectedCoupling_comp
   rw [extensiveDirectedCoupling_eq_pushforward,
     extensiveDirectedCoupling_eq_pushforward, pushforwardCoupling_comp]
 
+/-- If every intermediate source cluster has nonzero mass, converting the
+first quotient back from normalized coefficients reconstructs its extensive
+flux exactly.  The premise is necessary: signed cancellation can produce a
+zero-mass block with nonzero extensive flux, which inverse-at-zero discards. -/
+theorem extensiveDirectedCoupling_of_normalized
+    (middleOf : Fin middle → Fin parent) (childOf : Fin child → Fin middle)
+    (mass : Fin child → ℝ) (K : Fin child → Fin child → ℝ)
+    (hmiddle : ∀ m, clusterMass childOf mass m ≠ 0) :
+    extensiveDirectedCoupling middleOf (clusterMass childOf mass)
+        (normalizedDirectedCoupling childOf mass K) =
+      pushforwardCoupling middleOf
+        (extensiveDirectedCoupling childOf mass K) := by
+  classical
+  funext i j
+  unfold extensiveDirectedCoupling
+  refine Finset.sum_congr rfl (fun m _ ↦ ?_)
+  refine Finset.sum_congr rfl (fun n _ ↦ ?_)
+  exact clusterMass_mul_normalizedDirectedCoupling
+    childOf mass K m n (hmiddle m)
+
+/-- The effective directed coupling used by the phase field composes through
+two quotient levels when intermediate source masses are nonzero. -/
+theorem normalizedDirectedCoupling_comp
+    (middleOf : Fin middle → Fin parent) (childOf : Fin child → Fin middle)
+    (mass : Fin child → ℝ) (K : Fin child → Fin child → ℝ)
+    (hmiddle : ∀ m, clusterMass childOf mass m ≠ 0) :
+    normalizedDirectedCoupling middleOf (clusterMass childOf mass)
+        (normalizedDirectedCoupling childOf mass K) =
+      normalizedDirectedCoupling (fun a ↦ middleOf (childOf a)) mass K := by
+  funext i j
+  change (clusterMass middleOf (clusterMass childOf mass) i)⁻¹ *
+      extensiveDirectedCoupling middleOf (clusterMass childOf mass)
+        (normalizedDirectedCoupling childOf mass K) i j =
+    (clusterMass (fun a ↦ middleOf (childOf a)) mass i)⁻¹ *
+      extensiveDirectedCoupling (fun a ↦ middleOf (childOf a)) mass K i j
+  rw [clusterMass_comp,
+    extensiveDirectedCoupling_of_normalized middleOf childOf mass K hmiddle,
+    extensiveDirectedCoupling_comp]
+
+/-- Positive child masses and nonempty intermediate fibers discharge the
+nonzero-mass premise of normalized quotient composition. -/
+theorem normalizedDirectedCoupling_comp_of_positive
+    (middleOf : Fin middle → Fin parent) (childOf : Fin child → Fin middle)
+    (mass : Fin child → ℝ) (K : Fin child → Fin child → ℝ)
+    (hmass : ∀ a, 0 < mass a) (hsurj : Function.Surjective childOf) :
+    normalizedDirectedCoupling middleOf (clusterMass childOf mass)
+        (normalizedDirectedCoupling childOf mass K) =
+      normalizedDirectedCoupling (fun a ↦ middleOf (childOf a)) mass K :=
+  normalizedDirectedCoupling_comp middleOf childOf mass K
+    (fun m ↦ ne_of_gt (clusterMass_pos childOf mass hmass hsurj m))
+
 /-- Equal-phase embeddings commute through two hierarchy levels. -/
 theorem lockedEmbedding_comp
     (middleOf : Fin middle → Fin parent) (childOf : Fin child → Fin middle)
@@ -446,6 +514,11 @@ def node_directPhaseComponent_locked_of_lumpable : NodeMeta :=
 def node_pushforwardCoupling_comp : NodeMeta :=
   { decl := ``pushforwardCoupling_comp, rung := 0, kind := .proven,
     title := "Nested finite directed quotients compose exactly: two ordered block-sum pushforwards equal one pushforward by the composed cluster map",
+    paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer D" }
+
+def node_normalizedDirectedCoupling_comp : NodeMeta :=
+  { decl := ``normalizedDirectedCoupling_comp, rung := 0, kind := .proven,
+    title := "Nested mass-normalized directed quotients compose exactly when every intermediate source cluster has nonzero mass; the hypothesis excludes signed zero-mass cancellation that would erase extensive flux",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer D" }
 
 end Foundation.Rung0
