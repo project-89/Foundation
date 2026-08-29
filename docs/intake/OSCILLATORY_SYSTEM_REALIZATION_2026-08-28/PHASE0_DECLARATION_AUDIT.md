@@ -1126,3 +1126,45 @@ that CLR equals the addressed external task, or that the current Python
 runtime realizes the witness. It adds no oscillator-state independent
 increments, stopping-time restart, cadlag realization, quantitative event
 frequency bound, tightness, or process-convergence result.
+
+## 37. Phase-30 timed-law projectivity ingredients
+
+`TimedFiniteWordLawProjectivity.lean` closes the two distributional
+ingredients named as missing in Phase 27, without hiding either behind a
+receipt:
+
+- a finite Markov path of `q` steps maps under chronological prefix truncation
+  to the exact normalized `r`-step path PMF. The proof transports both finite
+  laws through their common infinite Ionescu--Tulcea skeleton and therefore
+  genuinely sums out every suffix;
+- for each fixed survivor-label set, the iid time law assigns exactly the
+  product Bernoulli mass `p^r (1-p)^(q-r)`;
+- the disjoint union over all `choose(q,r)` survivor-label sets gives the
+  actual fixed-count survivor event exactly the binomial mass
+  `choose(q,r) p^r (1-p)^(q-r)`;
+- the one-label masses are the exact interval-length ratios, their survivor
+  and late masses sum to one even at degenerate endpoints, and conditioning a
+  surviving larger-horizon label gives exactly the smaller-horizon uniform
+  law; and
+- the pointwise Poisson/binomial coefficient identity is proved: a Poisson
+  total atom followed by Bernoulli marking equals the product of the survivor
+  and late Poisson atoms. The proof exposes the exponential, power,
+  binomial-coefficient, and factorial cancellation.
+
+The module also proves that any fixed survivor-label set acts on the state
+word only through its cardinality: marginalizing the unused state suffix gives
+the registered shorter Markov word. This remains distinct from clock
+independence; Markov oscillator-state increments are not declared independent.
+
+The final dependent-sum assembly
+
+`map (restrict S) (timedFiniteWordMeasure frequency T initial kernel)
+ = timedFiniteWordMeasure frequency S initial kernel`
+
+is still not claimed. Its remaining proof obligation is to combine the
+per-label restricted-and-re-enumerated time-coordinate pushforward with the
+proved disjoint survivor-set partition, then interchange that finite subset
+sum with the count/path mixture kernel. The scalar binomial/Poisson algebra
+and the complete state-prefix marginal needed by that assembly are now
+theorems. No oscillator-state independent increments, restart, cadlag path,
+tightness, or process-convergence conclusion follows from this slice.
