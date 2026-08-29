@@ -1454,3 +1454,69 @@ kinds of existence cannot borrow one another's conclusions:
 All three records are creditless, execution-inert proposals queued for scoping.
 They prove nothing, authorize no run, and do not change the status of the sealed
 Phase-35 mathematical witness or the predecessor OSR program.
+
+## 44. Phase-37 CLR-derived coupling learning witness
+
+`CLRCouplingFieldDynamics.lean` and
+`ExplicitCLRCouplingLearningWitness.lean` now close the single-step half of
+the Phase-36 headline without filling the old `exactAddressedUpdate` field.
+The state carrier is enlarged honestly by an operator split: one phase edge is
+sampled in an immutable pre-update `Parameters` system, and a slower selected
+CLR Euler write then constructs a new reciprocal coupling field.  The
+post-field is a definition, not a receipt premise; its equality to the
+addressed update is proved afterward on the full coupling vector.
+
+The explicit carrier is the connected reciprocal path
+
+`0 --(2)-- 1 --(1)-- 2 --(1)-- 3`.
+
+The physical edge moves site `1` from quadrature to alignment while the other
+phases remain zero.  In the same pre-update system Lean proves:
+
+- active-bond alignment changes exactly from `c = 0` to `c = 1`;
+- finite Kuramoto energy changes exactly from `-2` to `-8`;
+- the sparse thermal rate is exactly `4 * exp(3) / pi^2`; and
+- the canonical kernel, infinite skeleton cylinder, and independently clocked
+  cylinder all give the edge positive mass.
+
+With `eta = radius = 1`, Euler duration `1/8`, and active coupling `K = 2`,
+the observed CLR law gives
+
+`K+ = 3/2 + R0(2)/8`.
+
+The addressed coupling target is the fixed calibrated rational `7/4`, chosen
+independently of `R0(2)` and of the computed destination.  The reciprocal cue
+reads both directed entries, so its squared norm is `2`, its initial readout
+is `4`, its scalar target is `7/2`, and the learning rate is derived as
+
+`alpha = (4 - R0(2))/4`, with `3/4 < alpha < 1` and
+`2 * alpha < 2`.
+
+Unfolding the CLR definition proves that the complete post-coupling vector is
+exactly the existing addressed delta update.  The addressed error contracts
+strictly, both other reciprocal bonds retain their nonzero readout `2`, and
+the post-update positive-support graph remains exactly the connected four-site
+path.  At the scalar task level, CLR is a strictly positive preconditioner of
+the negative gradient of `(K - 7/4)^2 / 2` at `K = 2`; the local addressed-loss
+derivative and the CLR-potential derivative have the certified negative signs.
+
+The phase leg is load-bearing rather than decorative.  Applying the exact
+same coupling operator at the actual source alignment `c = 0` gives `K+ = 3/2`
+and merely flips the addressed error from `-1/2` to `+1/2`.  Its magnitude is
+unchanged, and it fails the fixed learning-rate update obtained after the
+physical edge.  The observed `c = 1` state contributes the strictly positive
+`R0(2)/8` correction and is exactly what turns the finite step into strict
+contraction.  Separate theorems also exclude a frozen field, applying the
+selected write to a protected bond, and asking one target-blind drift at one
+gain to serve two distinct targets.
+
+This is the requested existence theorem that oscillators can perform one
+addressed coupling update *by the stated CLR law*.  Its exact boundary is also
+now sharper.  Bare CLR remains target-blind; no theorem derives alignment from
+an arbitrary task or nudge.  `Parameters` remains immutable, so the receipt is
+an operator-split one-step construction, not a joint phase/coupling Markov
+process.  There is one selected bond, not two interacting plastic updates.
+Consequently `RSCH-3682144572b6bcbaf7f6` remains queued for multi-transition
+composition/interference, a target-to-alignment law, and topology ablations.
+The even-site family, runtime construction, fail-closed blind-audit checker,
+and filtered process-limit records likewise remain open.

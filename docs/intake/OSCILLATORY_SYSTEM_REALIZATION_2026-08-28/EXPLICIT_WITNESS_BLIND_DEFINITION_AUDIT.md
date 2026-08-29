@@ -112,3 +112,31 @@ Three ablations cut this chain at identifiable joints:
 - freezing the decoder preserves the physical edge and energy descent but destroys represented change and therefore cannot inhabit the realization.
 
 This is a constructive mathematical existence result. It is not a runtime receipt, a universal semantic decoder, an emergence theorem, or evidence that every equilibrium transition learns.
+
+## Phase-37 opaque audit delta: the CLR-derived coupling witness
+
+The new four-site witness was read again with the semantic names hidden.  Its
+field-only dependency graph classifies as follows:
+
+| Opaque object | Role | What the fields justify |
+|---|---|---|
+| A four-by-four symmetric nonnegative matrix, two phase vectors, one selected off-diagonal pair, a rational target, and an Euler duration | primitive mathematical data | Fixes the carrier, observation, selected write, task, and time discretization before the post-field is evaluated. |
+| The same matrix with exactly one reciprocal pair replaced by `K + h * clrDrift eta radius cos(delta-phase) K` | derived quantity | Is the CLR coupling write itself.  No desired destination or addressed-update equality occurs in this definition. |
+| The full matrix vector, reciprocal cue, doubled scalar target, and `(4 - R0(2))/4` gain | derived decoder data | The gain is solved from the already fixed CLR displacement and task error; it is not an independent update premise. |
+| Equality of the derived post-vector with the delta update; strict error contraction; protected readouts; connected post-support; loss-gradient relation | theorem conclusions | Follow by unfolding the selected CLR write, exact finite geometry, and the certified bounds `0 < R0(2) < 1`. |
+| Selection of bond `0--1` for the slow write | selection premise | Chooses where plasticity acts.  Bare CLR and detailed balance do not discover that address. |
+| Rebuilding a second `Parameters` value from the derived field | derived packaging with a scope boundary | Records an operator split.  It is not mutation inside the fixed-coupling phase process and is not a joint adaptive path law. |
+
+The blind pass changed the scientific headline but also narrowed it.  Unlike
+the Phase-35 witness, the addressed equality is no longer supplied beside an
+unrelated zero-drift CLR channel: it is a theorem about the coupling field
+produced by nonzero CLR.  The source-alignment control proves that the physical
+phase edge is necessary for strict finite-step contraction.  However, the
+fixed target remains calibrated primitive task data, and the selected bond is
+still a selection premise.  The theorem therefore establishes one
+target-compatible CLR learning step, not universal supervised learning or
+target-generated plasticity.
+
+This delta is still manually synchronized.  It does not satisfy the
+fail-closed manifest requirement above; the absence of that checker remains a
+live queued hardening item.
