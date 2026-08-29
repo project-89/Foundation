@@ -1079,3 +1079,50 @@ is supplied. It does **not** construct a semantic decoder, establish the
 witness for runtime bytes, prove that every oscillator transition learns,
 identify CLR with an arbitrary external loss, or close OSR-C2's empirical
 existence claim. It also adds no projective path law or process convergence.
+
+## 36. Phase-29 infinite-process learning-event binding
+
+`OscillatorProcessLearningBinding.lean` places the exact source/next edge
+nominated by `OscillatorLearningRealization` inside the already constructed
+`InfiniteClockedMarkovProcess` law. The probability is not assumed in a new
+receipt. It is evaluated from the Ionescu--Tulcea prefix/next-state
+factorization at step zero:
+
+`P(path 0 = source and path 1 = next)`
+
+is exactly
+
+`ENNReal.ofReal (initial.probability source)`
+`* ENNReal.ofReal (kernel.transition source next)`.
+
+Here `initial` is definitionally the actual finite Gibbs equilibrium selected
+by the shared oscillator parameter spine, and `kernel` is definitionally the
+actual canonical uniformization of the same sparse Kuramoto rates. The first
+factor is strictly positive because the Gibbs distribution has full support;
+the second is strictly positive by the realization's positive actual rate and
+the previously proved exact rate-to-kernel bridge. Consequently the nominated
+learning cylinder has strictly positive probability both in the infinite
+state skeleton and in the joint skeleton/independent-holding-time law.
+
+The derived consequence bundle keeps the very same edge attached to:
+
+- exact addressed-delta decoding and strict addressed-error contraction;
+- strict local task-fit improvement and exact preservation of all supplied
+  orthogonal protected readouts;
+- nonnegative coherence capital and capital legality;
+- the actual cyclic nearest-neighbor move and positive reverse rate, kernel,
+  infinite-skeleton, and all-time path support, with reverse learning exclusion
+  under strict energy descent;
+- almost-sure nonexplosion of the joint all-time clocked carrier; and
+- the exact primitive nonnegative coupling, phase, and unit-amplitude
+  oscillator carrier selected by the realization witness.
+
+This is a positive-support theorem, not a typicality theorem. A positive event
+may still be rare. `learningEvent` and the semantic decoder remain supplied
+selection witnesses; the equilibrium law is not filtered into a learning-only
+law. In particular, the module does **not** claim that every physical edge
+learns, that an arbitrary thermal trajectory has monotone coherence capital,
+that CLR equals the addressed external task, or that the current Python
+runtime realizes the witness. It adds no oscillator-state independent
+increments, stopping-time restart, cadlag realization, quantitative event
+frequency bound, tightness, or process-convergence result.
