@@ -562,7 +562,7 @@ obligations at a quantitative interface:
   backward rate is positive while the same uniform error theorem holds.
 
 This is the first genuinely process-relevant generator estimate. At this phase
-its global Taylor envelope remained an input; Phase 15 below now constructs it
+its global Taylor envelope remained an input; Phase 16 below now constructs it
 for a concrete finite multivariate Fourier class. Generator-core stability,
 path tightness, martingale identification, and uniqueness remain separate
 obligations before the weak process-limit certificate can be instantiated.
@@ -617,11 +617,12 @@ finite-grid continuum bridge:
   `N * log q`;
 - the normalized partitions converge to the Haar-reference partition;
 - bounded-continuous exponential tilting is proved continuous under weak
-  convergence, yielding weak convergence of the dyadic grid Gibbs laws to the
-  Haar-reference torus Gibbs law;
-- every finite grid law is proved mutually singular with Haar despite that
-  weak convergence, using an explicit atomlessness proof transported through
-  the measurable half-open-interval representation of the additive circle.
+  convergence, yielding weak convergence of the generic fixed-potential
+  dyadic grid tilts to the corresponding Haar-reference torus Gibbs law;
+- every one-circle finite grid law is proved mutually singular with Haar
+  despite that weak convergence, using an explicit atomlessness proof
+  transported through the measurable half-open-interval representation of the
+  additive circle.
 
 The last point is a load-bearing scientific boundary. This phase does **not**
 claim convergence of raw discrete entropy or finite-grid KL divergence against
@@ -630,6 +631,13 @@ The `N * log q` term is a counting-cell offset, not permission to identify
 discrete Shannon entropy with differential entropy without a separately stated
 coarse-graining convention. No runtime conformance, path-law convergence, or
 thermodynamic-limit claim is introduced here.
+
+This phase does not yet identify the generic tilted grid law with Foundation's
+actual finite sparse-Kuramoto Gibbs equilibrium. That final binding requires a
+continuous torus Kuramoto energy, exact restriction to the finite energy, and
+equality of the pushed-forward discrete Gibbs law with the corresponding
+fixed-potential tilt. Product-grid or tilted-law mutual singularity is likewise
+not claimed by the one-circle theorem above.
 
 ## 23. Phase-16 concrete finite Fourier Taylor envelope
 
