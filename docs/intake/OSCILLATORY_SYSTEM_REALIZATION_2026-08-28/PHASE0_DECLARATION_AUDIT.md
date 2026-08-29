@@ -851,3 +851,104 @@ actual process, prove conditional martingale/bracket estimates at stopping
 times, and supply an Aldous-Ascoli argument (or genuinely stronger moments).
 No path tightness, Brownian/SDE identification, martingale-problem solution, or
 process convergence is inferred here.
+
+## 29. Phase-22 canonical Poisson clock and actual jump geometry
+
+`ClockedOscillatorIncrementBound.lean` and
+`DyadicClockedOscillatorBinding.lean` close the finite-word fluctuation layer:
+
+- the cyclic successor chord is bounded by the phase mesh with an exact winding
+  witness at the `0 = 2*pi` seam;
+- a word with `q` transitions has exactly `q + 1` samples, and its expected sum
+  of squared jumps satisfies the exact finite-step recursion and the bound
+  `q * mesh^2`;
+- the genuine Poisson count law has mean `frequency * duration`, proved from
+  its factorial series rather than assumed as a clock receipt;
+- mixing the finite-word bounds over that law gives
+  `E[sum ||Delta X||^2] <= frequency * duration * mesh^2`;
+- for the actual dyadic sparse-Kuramoto rates, positive-rate destinations are
+  exact cyclic nearest neighbors, and the full configuration phasor jump is at
+  most the dyadic mesh;
+- the canonical clock from Phase 21 discharges diffusion scaling exactly, with
+  `frequency * mesh^2 = (2 * sites + 1) * rateScale`.
+
+This is an expectation over random finite skeletons, not predictable quadratic
+variation of an adapted continuous-time process. It supplies neither event
+times nor stopping-time estimates and does not by itself prove tightness.
+
+## 30. Phase-23 common Poisson-counted finite-word law
+
+`ClockedFiniteWordLaw.lean` turns the preceding weighted sums into one genuine
+probability law on the dependent carrier `Sigma q, FinitePath State q`:
+
+- for every count `q`, the exact sparse path weights normalize to a probability
+  mass function on words with `q` transitions;
+- the joint law first draws the genuine Poisson count and then the Markov word;
+- pushing the joint law through the count coordinate returns exactly the
+  original Poisson law, including the zero-duration branch;
+- every atom has the expected Poisson weight times its exact Markov path
+  weight; and
+- the squared-jump expectation under this probability law is exactly the
+  earlier count-fiber mixture and inherits its clock-scaled bound.
+
+The carrier still has no event times. It is a common law for one finite horizon,
+not a projectively consistent family, infinite trajectory, or Markov process.
+
+## 31. Phase-24 finite-horizon timed-word law
+
+`TimedFiniteWordLaw.lean` adds a genuine finite-horizon time coordinate without
+smuggling in a process theorem:
+
+- conditional on a count-`q` word and positive horizon `T`, it samples `q`
+  auxiliary-labeled independent uniform points in `(0,T]`; for `T = 0` the
+  conditional fiber is totalized by a Dirac mass and the positive-count fibers
+  are null under the Poisson marginal;
+- the labels are exchangeable auxiliary points, **not transition identities**.
+  A time `t` selects the already-chronological skeleton prefix solely by the
+  number of points at or before `t`;
+- forgetting the times returns exactly the common finite-word law, and the
+  count pushforward is exactly the genuine Poisson count law;
+- elapsed count is bounded, monotone, and measurable, and the evaluated state
+  is measurable with exact initial and terminal endpoint laws; and
+- the timed law preserves the distribution of the skeleton squared-jump
+  observable and therefore its existing expectation bound.
+
+These separate finite-horizon laws are not yet proved projectively consistent.
+No independent-increment law, memoryless restart, infinite exponential-wait
+construction, cadlag path measure, filtration, strong Markov theorem,
+stopping-time modulus, tightness, or process convergence is asserted.
+
+## 32. Phase-25 shared oscillator-continuum resting point
+
+`OscillatorContinuumRestingPoint.lean` packages the completed finite-resolution
+spine around one primitive parameter record rather than joining unrelated
+existence statements. From only a positive finite site count, positive
+mobility and inverse temperature, a coupling matrix, and a finite-Fourier
+observable, it definitionally derives one common energy, actual sparse rate
+family, canonical clock, Gibbs initial law, uniformized kernel, phasor
+embedding, word law, and explicit continuum generator image. It then proves:
+
+- configuration-uniform convergence of the actual dyadic sparse generator to
+  that explicit finite-Fourier image;
+- the exact finite-prefix Dynkin identity under the same Gibbs initial law,
+  rates, clock, kernel, and observable;
+- the exact Poisson count marginal and the clock-scaled squared-jump bound;
+- detailed balance for the same actual rates and finite Gibbs law;
+- weak convergence of those one-time finite equilibria to the corresponding
+  Haar-reference torus Gibbs equilibrium;
+- actual statewise phasor bracket and uniform statewise drift bounds; and
+- a separately proved zero-site equilibrium boundary.
+
+`restingPointBundle` derives every conclusion from the primitive record, and a
+concrete one-site zero-coupling witness establishes that the package is
+inhabited. That witness demonstrates formal non-vacuity only; it is not a
+nontrivial dynamical experiment.
+
+This is the last honest finite-resolution resting point before the
+oscillator-to-learning-system chain. The open stochastic bridge is now sharply
+localized: build a cross-horizon-consistent timed/cadlag law (or an infinite
+exponential-wait CTMC), prove initial/evaluation and physical-time Dynkin
+identities, obtain stopping-time tightness, pass the martingale problem to
+cluster laws, and prove uniqueness. One-time Gibbs convergence, skeleton-word
+variation, and deterministic local characteristics must not be relabeled as
+process convergence while those obligations remain open.

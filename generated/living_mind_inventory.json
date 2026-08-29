@@ -12004,14 +12004,14 @@
   },
   "files": [
     {
-      "bytes": 7432,
+      "bytes": 8370,
       "categories": [
         "lean_source"
       ],
-      "git_blob_oid": "13e297587547b71a871df7e95b3cc0724a5752e4",
+      "git_blob_oid": "824ed748899fb45e31760fd190ada225b5b2e072",
       "ledger_record_ids": [],
       "path": "Foundation.lean",
-      "sha256": "ef8539c0131e4a7ffb16bbdbebede3c2446acfe7f3db10086a8955698bb13ce8",
+      "sha256": "1ce74b17c9bf394832bda0e2b840190b13d9f5128f6c10d2cb6d5dfc633c233c",
       "tracked_at_head": true
     },
     {
@@ -12400,6 +12400,28 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 11531,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "2e451e504540fa6e7c9fb9f9acf4e3053fb81b98",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/ClockedFiniteWordLaw.lean",
+      "sha256": "c62de6d74ede2302e6aa2850fee9bd0d8bacda0d0b9e9537b5b02d0ec7ec85c0",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 22168,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "97aae74fcb116344997652c339cbec54eadcd315",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/ClockedOscillatorIncrementBound.lean",
+      "sha256": "2db938a8eb4d06aab748ebcd9446b1240ce9d436266988a13593e7aa278b02eb",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 11325,
       "categories": [
         "lean_source"
@@ -12419,6 +12441,17 @@
       "ledger_record_ids": [],
       "path": "Foundation/Rung0_Substrate/CoherenceShannonRepair.lean",
       "sha256": "37ca623e07211c2b091ac8e2456c414ecc78fc0ea06e3b82cf4de6d26ba01387",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 22626,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "d921d3d4556b603911b3046f8208db3a34b52e92",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/ContinuumThermodynamicLimitTransfer.lean",
+      "sha256": "914abde0aaccd5968a12c445fb2f5a099f7a329ce82589addee3aa2dad356f98",
       "tracked_at_head": true
     },
     {
@@ -12469,6 +12502,39 @@
       ],
       "path": "Foundation/Rung0_Substrate/CycleWinding.lean",
       "sha256": "6395b9e66d82c8feba44eca423a6305d649ad64d022ed1ba5281dfd60186498b",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 10383,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "934b2f12fd9fe52412ca9ee4c48dfe933f0f0899",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/DyadicClockedOscillatorBinding.lean",
+      "sha256": "6a4703101d6ac1e753358173c0a229a1999caf245487acea7e3f41fdbd95b110",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 41404,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "5fddfd76dbc30dc9ef023f5fecba8fd4921bcdad",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/DyadicKuramotoGeneratorDynkinBinding.lean",
+      "sha256": "d34fca7ce98f64f1919db11612025dd530527061c332a8955e6b066e63e5d85c",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 36270,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "2933d993c3fb7123c82a3f3aab7a9f4c0c4cfee9",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/DyadicKuramotoLocalCharacteristics.lean",
+      "sha256": "2471e7d1410206817b5515dfea4197949544f2e3aaed6fd43f1e22109527917f",
       "tracked_at_head": true
     },
     {
@@ -12558,6 +12624,39 @@
       "ledger_record_ids": [],
       "path": "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean",
       "sha256": "69bcba1afab27bd3d9e6d71b5e72b80c0c1805980974d3262fa40be6683945ee",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 33089,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "20b21c09d84dd89a49097f5de224a747ea3b3839",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean",
+      "sha256": "67db7366db7ffb0c8e6b5b2ada70e79a3fa8aa383baf0de330801eecde403c25",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 38983,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "afbdfe06c5a77187f226ed9cd8bc762b1881c75b",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean",
+      "sha256": "68644107477a9f76a595d822816f720e616e0cffd84d7278db2384616d1fc7bb",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 19846,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "069a3a004878b5a7442aeff77bab219a45f6745a",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/FiniteGridDynkinMartingale.lean",
+      "sha256": "73bb02d0a38413f147ae64de1c5e8d138c645255ec2e247e6ff2a0430decfc78",
       "tracked_at_head": true
     },
     {
@@ -13177,6 +13276,39 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 19575,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "cda4daf73ab68911159d9c6b53df4b89c8830648",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/OscillatorContinuumRestingPoint.lean",
+      "sha256": "08d3ca1a0ed064f5779c55ea56b25411b0ecf10a749b4a1b15c23bb86f7d0d4f",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 13473,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "7d214d6d696c916dcb22fbfc97d3b3e44284402f",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/OscillatorPathTightness.lean",
+      "sha256": "d26732af1eac96e7a53c01f4d9c64862fd45b9c0afdfd4b7a5916385f3562bd2",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 5977,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "f52bb6b7b1ad8ab4fd199d26764cf4a59b319564",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/OscillatorProcessLimit.lean",
+      "sha256": "3c4fa5bf36bb03a3b6b4a0cf154077346c57b5c8a56c3fa2773862df1afdddce",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 39093,
       "categories": [
         "lean_source"
@@ -13447,6 +13579,17 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 21389,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "caf087be2d0eda46f8a7e382fa9706fb80526467",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/SparseKuramotoGibbsLimitBinding.lean",
+      "sha256": "643864a78d4b815d32e3643b0c727c912abb1b3e322db22b6b9b9a446afe2216",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 29266,
       "categories": [
         "lean_source"
@@ -13557,6 +13700,17 @@
       "tracked_at_head": true
     },
     {
+      "bytes": 19162,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "a46550f61a0b12664a1bf420fcdfa2d482558714",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/TimedFiniteWordLaw.lean",
+      "sha256": "062fbd9bde4b66db817d89f7670310cadf60d77446cc1aa49f6dd67352eccbd6",
+      "tracked_at_head": true
+    },
+    {
       "bytes": 5208,
       "categories": [
         "lean_source"
@@ -13565,6 +13719,17 @@
       "ledger_record_ids": [],
       "path": "Foundation/Rung0_Substrate/TopOneMarginStability.lean",
       "sha256": "8a48649c8ead056937791ee6db36d321c6126858584ef2cbd88333747c01b728",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 29738,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "bfdeec045be91902e9f1226e404a3dee0ae7ca14",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/TorusHaarGibbsLimit.lean",
+      "sha256": "1014a4500c4da207f4bab5bc70490338f65d80f29b32863e23a6979970a0cb70",
       "tracked_at_head": true
     },
     {
@@ -13587,6 +13752,17 @@
       "ledger_record_ids": [],
       "path": "Foundation/Rung0_Substrate/TransitiveTriadResidualAlgebra.lean",
       "sha256": "e1d9ee7a9636e2fdec215e1a1546b1eaa21bfae63011e961094bdbeccf70b64f",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 46136,
+      "categories": [
+        "lean_source"
+      ],
+      "git_blob_oid": "0da4770a28ed561d8e5f3223e1142d87656c3985",
+      "ledger_record_ids": [],
+      "path": "Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean",
+      "sha256": "5ffe169ffa6c540ee134761cd6cc0d8e473173b5cbbf814eefb1cba50ce9a1d6",
       "tracked_at_head": true
     },
     {
