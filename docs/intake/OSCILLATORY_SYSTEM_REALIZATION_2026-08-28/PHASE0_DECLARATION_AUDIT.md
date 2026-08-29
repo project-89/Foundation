@@ -770,3 +770,36 @@ convergence against Haar, interchange of thermodynamic limits, or any runtime
 conformance claim. The remaining stochastic chain is still the graph-norm
 core, Poisson/cadlag interpolation and tightness, Dynkin passage to cluster
 laws, and well-posedness of the limiting torus martingale problem.
+
+## 27. Phase-20 actual Kuramoto finite-Fourier generator core
+
+`FiniteFourierGeneratorCore.lean` closes the exact algebraic portion of the
+generator-core obligation:
+
+- explicit constructors prove that the real finite multivariate Fourier class
+  is closed under scalar multiplication, addition, product-to-sum
+  multiplication, first and second coordinate derivatives, and finite sums
+  over coordinates;
+- coordinate cosine and sine atoms prove separation of the real periodic lift
+  whenever a coordinate trigonometric pair differs, without falsely claiming
+  to separate representatives differing by an integer `2*pi` winding;
+- `finiteFourierLangevinPolynomial` explicitly represents the complete
+  finite-dimensional overdamped Langevin generator whenever energy and
+  observable are finite Fourier polynomials;
+- `kuramotoEnergyPolynomial` explicitly represents Foundation's actual
+  double-sum `realKuramotoEnergy`, including diagonal and nonsymmetric coupling
+  matrices, and its evaluation is proved pointwise exact;
+- `actualKuramoto_observable_and_generatorImage_in_finiteFourier` therefore
+  proves that both a finite Fourier observable and its image under the exact
+  actual-Kuramoto limiting generator remain in the finite Fourier class;
+- the result composes with the same limiting generator named by the dyadic
+  sparse-chain/Dynkin binding; no parallel or merely analogous generator is
+  introduced.
+
+This is exact generator stability, not graph-norm density. Mathlib's ambient
+AddCircle Fourier span is uniformly dense, but using that fact in a process
+limit still requires a theorem approximating both `f` and `Lf` in the selected
+martingale-problem graph topology. `GraphNormCoreApproximation` records that
+remaining premise explicitly. Poisson/cadlag interpolation, path tightness,
+passage of the Dynkin identity to cluster laws, and well-posedness of the torus
+martingale problem remain open; no process convergence is inferred here.
