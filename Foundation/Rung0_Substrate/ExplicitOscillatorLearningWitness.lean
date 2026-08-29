@@ -9,8 +9,8 @@ phase index `2` to phase index `1`: from antiphase to quadrature.
 
 One and the same edge carries every downstream conclusion:
 
-* it is an actual positive-rate nearest-neighbour edge of the sparse thermal
-  chain;
+* it is an actual nearest-neighbour edge of the sparse thermal chain with
+  exact rate `4 * exp(1) / π²`;
 * its Kuramoto energy falls strictly;
 * its substrate phase index is the represented addressed coordinate;
 * the exact delta rule changes that coordinate from `2` to `1` while a second,
@@ -349,6 +349,32 @@ theorem source_rate_positive :
     0 < (system.rates 0).rate source next :=
   realization.actualRate_positive realization.source_isLearningEvent
 
+/-- The selected physical edge is not merely supported: its exact thermal
+rate is computed from the same unit mobility, unit inverse temperature,
+quarter-turn mesh, and `2 → 0` energy drop used everywhere else below. -/
+theorem source_rate_exact :
+    (system.rates 0).rate source next =
+      4 * Real.exp 1 / Real.pi ^ 2 := by
+  letI : NeZero (dyadicResolution 0) :=
+    ⟨Nat.ne_of_gt (dyadicResolution_positive 0)⟩
+  have hmove : CyclicNearestNeighborMove (dyadicResolution_positive 0) source next := by
+    rw [next_is_backward]
+    exact cyclicBackwardConfiguration_allowed
+      (by norm_num [dyadicResolution] : 2 ≤ dyadicResolution 0) source plasticSite
+  rw [Parameters.rates]
+  rw [cyclicGridSparseKuramotoRate_eq_thermalEdgeRate
+    system.mobility system.beta system.coupling system.mobility_positive
+    system.beta_positive hmove]
+  change thermalEdgeRate 1 1 (cyclicPhaseMesh 4) (system.energy 0) source next = _
+  rw [thermalEdgeRate, source_energy, next_energy]
+  have hmesh : cyclicPhaseMesh 4 = Real.pi / 2 := by
+    unfold cyclicPhaseMesh
+    ring_nf
+  rw [hmesh]
+  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+  field_simp [hpi]
+  ring_nf
+
 theorem source_kernel_positive :
     0 < (system.kernel 0).transition source next :=
   realization.event_kernelTransition_positive realization.source_isLearningEvent
@@ -396,6 +422,8 @@ theorem source_capital_strict :
 /-- The single theorem exposing the complete nontrivial existence result. -/
 structure ExplicitWitnessGuarantees : Prop where
   ratePositive : 0 < (system.rates 0).rate source next
+  rateExact : (system.rates 0).rate source next =
+    4 * Real.exp 1 / Real.pi ^ 2
   kernelPositive : 0 < (system.kernel 0).transition source next
   energyStrict : system.energy 0 next < system.energy 0 source
   exactUpdate : representation next =
@@ -418,6 +446,7 @@ structure ExplicitWitnessGuarantees : Prop where
 
 theorem explicitWitnessGuarantees : ExplicitWitnessGuarantees where
   ratePositive := source_rate_positive
+  rateExact := source_rate_exact
   kernelPositive := source_kernel_positive
   energyStrict := source_to_next_energy_strict
   exactUpdate := source_representation_update
@@ -575,6 +604,7 @@ inductive DefinitionRole where
 their suggestive names, justify the proof diagram. -/
 inductive BlindDefinition where
   | D_001 | D_002 | D_003 | D_004 | D_005 | D_006 | D_007 | D_008
+  | D_009 | D_010 | D_011
   deriving DecidableEq, Repr
 
 /-- Classification performed without semantic names.  The sealed mapping is
@@ -587,19 +617,29 @@ def blindRole : BlindDefinition → DefinitionRole
   | .D_005 => .derivedQuantity
   | .D_006 => .selectionPremise
   | .D_007 => .selectionPremise
-  | .D_008 => .theoremConclusion
+  | .D_008 => .runtimeReceipt
+  | .D_009 => .selectionPremise
+  | .D_010 => .theoremConclusion
+  | .D_011 => .theoremConclusion
 
 theorem blind_audit_keeps_selection_out_of_conclusions :
     blindRole .D_001 = .selectionPremise ∧
       blindRole .D_006 = .selectionPremise ∧
-      blindRole .D_007 = .selectionPremise := by
+      blindRole .D_007 = .selectionPremise ∧
+      blindRole .D_009 = .selectionPremise := by
+  decide
+
+theorem blind_audit_separates_receipts_and_conclusions :
+    blindRole .D_008 = .runtimeReceipt ∧
+      blindRole .D_010 = .theoremConclusion ∧
+      blindRole .D_011 = .theoremConclusion := by
   decide
 
 def node_explicitOscillatorLearningWitness : NodeMeta :=
   { decl := ``explicitWitnessGuarantees
     rung := 0
     kind := .proven
-    title := "EXPLICIT OSCILLATOR LEARNING WITNESS: one two-site dyadic phase edge simultaneously has positive thermal/process support, strict physical energy descent, an exact substrate-derived addressed update, strict error contraction, protected readout invariance, and strict derived coherence-capital growth"
+    title := "EXPLICIT OSCILLATOR LEARNING WITNESS: one two-site dyadic phase edge has exact thermal rate 4*exp(1)/pi^2, positive process support, strict physical energy descent, an exact substrate-derived addressed update, strict error contraction, protected readout invariance, and strict derived coherence-capital growth"
     paper := "Constructive existence plus coupling-zero, reverse-edge, decoder-freeze, invariant-decoder, energy-flat-support, and reciprocal-support orientation controls; trivial CLR channel kept separate" }
 
 def explicitOscillatorLearningWitnessScope : String :=
