@@ -632,12 +632,11 @@ discrete Shannon entropy with differential entropy without a separately stated
 coarse-graining convention. No runtime conformance, path-law convergence, or
 thermodynamic-limit claim is introduced here.
 
-This phase does not yet identify the generic tilted grid law with Foundation's
-actual finite sparse-Kuramoto Gibbs equilibrium. That final binding requires a
-continuous torus Kuramoto energy, exact restriction to the finite energy, and
-equality of the pushed-forward discrete Gibbs law with the corresponding
-fixed-potential tilt. Product-grid or tilted-law mutual singularity is likewise
-not claimed by the one-circle theorem above.
+Phase 18 below now identifies the generic tilted grid law with Foundation's
+actual finite sparse-Kuramoto Gibbs equilibrium by constructing the continuous
+torus energy, proving its exact finite restriction, and identifying the
+pushed-forward equilibrium measure. Product-grid or tilted-law mutual
+singularity is still not inferred from the one-circle theorem above.
 
 ## 23. Phase-16 concrete finite Fourier Taylor envelope
 
@@ -707,9 +706,9 @@ between the two preceding donors:
 This removes an identity gap, not a stochastic-limit gap. The package does not
 construct a Poisson interpolation, tightness, cluster-law martingale passage,
 SDE or martingale-problem existence/uniqueness, weak process convergence, or a
-  graph-norm-stable Fourier core. The finite Fourier Taylor envelope itself is
-  now constructed in Phase 16. The remaining layers are the honest boundary before the
-  oscillator-to-learning-system resting point.
+graph-norm-stable Fourier core. The finite Fourier Taylor envelope itself is
+now constructed in Phase 16. The remaining layers are the honest boundary
+before the oscillator-to-learning-system resting point.
 
 ## 25. Phase-18 common path carrier and tightness seam
 
@@ -734,3 +733,40 @@ temporal-modulus estimate for an explicit clocked interpolation, followed by pas
 of the finite Dynkin identity to cluster laws and well-posedness of the limiting
 martingale problem. No Poisson clock, cadlag law, Brownian motion, SDE, or process
 limit is claimed at this phase.
+
+## 26. Phase-19 actual sparse-Kuramoto Gibbs / Haar binding
+
+`SparseKuramotoGibbsLimitBinding.lean` closes the equilibrium identity left
+open by Phases 15 and 17:
+
+- cosine is descended through the `2*pi` additive-circle quotient, so the
+  intrinsic torus Kuramoto energy is continuous and cannot depend on a
+  half-open representative at the seam;
+- restricting that torus energy to `configurationGridPoint` is exactly
+  `finiteKuramotoEnergy`, reusing the real periodic energy binding from Phase
+  17 rather than introducing a second energy convention;
+- the physical potential is exactly `-beta * E`, matching the existing
+  `gibbsEquilibrium` weight `exp (-beta * E)` with no sign reversal;
+- the raw product-grid partition equals the actual finite Gibbs partition,
+  while the probability-normalized partition is exactly that value divided by
+  `q^N`; the existing `N * log q` cell-count offset is therefore inherited
+  without suppressing a normalization factor;
+- Foundation's strict finite Gibbs distribution is converted canonically to a
+  probability measure, physically embedded, and proved equal as a measure to
+  the product-grid exponential tilt;
+- the finite distributions in that equality are exactly the detailed-balance
+  equilibria nominated by the certified sparse thermal rates for positive
+  mobility and inverse temperature;
+- those actual dyadic rate equilibria therefore converge weakly, after phase
+  embedding, to the Haar-reference torus Gibbs law for the same fixed
+  potential;
+- the zero-site case is proved separately: both spaces are one-point systems,
+  so finite and continuum laws are already equal. Atomic/Haar singularity is
+  not asserted there.
+
+This closes a fixed-finite-site equilibrium bridge. It does not prove process
+convergence, mixing, convergence of raw Shannon entropy, finite-grid KL
+convergence against Haar, interchange of thermodynamic limits, or any runtime
+conformance claim. The remaining stochastic chain is still the graph-norm
+core, Poisson/cadlag interpolation and tightness, Dynkin passage to cluster
+laws, and well-posedness of the limiting torus martingale problem.
