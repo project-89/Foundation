@@ -1197,3 +1197,28 @@ Accordingly this module still does **not** claim the final full
 `map (restrict S) timedLaw(T) = timedLaw(S)` identity. It also does not claim
 independent oscillator-state increments, restart, a cadlag realization,
 tightness, or process convergence.
+
+## 39. Phase-32 full strict-interior timed-law projectivity
+
+`TimedFiniteWordLawFinalProjectivity.lean` closes the outer all-count
+obligation left by Phase 31. It proves that the full timed law is the genuine
+Poisson mixture of its normalized fixed-count timed laws, groups every finite
+survivor-label set by its cardinality, and reindexes a total count together
+with a bounded survivor count as an unconstrained pair of survivor and late
+counts. The previously proved Poisson thinning `tsum` then collapses the late
+count exactly.
+
+The resulting theorem is the genuine strict-interior distributional identity
+
+`map (restrictHorizon S) (timedFiniteWordMeasure frequency T initial kernel)
+ = timedFiniteWordMeasure frequency S initial kernel`
+
+under `0 < frequency`, `0 < S`, and `S < T`. This is no longer a receipt or a
+fixed-count surrogate: it is equality of the separately constructed full
+probability measures on dependent timed words.
+
+The theorem thins only the independent auxiliary Poisson clock labels and
+marginalizes the unused suffix of the Markov skeleton. It does **not** assert
+independent oscillator-state increments. The endpoint seams `S = 0` and
+`S = T`, Markov restart, a cadlag realization, stopping-time results,
+tightness, and process convergence remain separate obligations.
