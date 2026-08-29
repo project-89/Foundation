@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "3682144572b6bcbaf7f6ef16ef1f2cd85e20df2a1c4f1fb258bd050d8169deff",
+  "credit": false,
+  "domain_id": "formal_foundations",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P0",
+  "proposal_id": "RSCH-3682144572b6bcbaf7f6",
+  "risks": [
+    "A decoder, target, or selector chosen after inspecting the destination would make the witness circular.",
+    "A larger star carrying only one selected edge establishes size extension but not multi-transition or nonstar sufficiency.",
+    "A scalar CLR coupling update and a phase-index decoder update are different typed objects; silently identifying them would assume the headline conclusion.",
+    "Multiple updates may interfere or fail to commute; a proof that treats them as independent without a theorem would be decorative scaling.",
+    "Reciprocal support and detailed balance provide both directions and cannot supply the learning orientation."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "dynamical_systems",
+  "submitted_at": "2026-08-29T07:19:19.457971Z",
+  "submitted_by": {
+    "actor": "codex-osr-continuation",
+    "commit": "84d948f3de144b2a7dd726502c065641bc29bb13",
+    "provider": "openai",
+    "tree": "1101b162dcf98bb09840e72f6e3bc4772f5318b0"
+  },
+  "success_criteria": [
+    "Add ablations for zero CLR signal, invariant decoding, energy-flat support, reverse orientation, and deletion of a load-bearing graph edge, and audit all public theorem axioms and bridge premises.",
+    "Construct a nonzero CLR task channel whose computed coupling update proves the exact same represented addressed update used by the learning witness; the equality may not be stored as a realization field or recovered by choosing the target from the destination.",
+    "For each nominated transition, derive positive oscillator-process support, exact or certified energy/rate behavior, strict addressed-error contraction, and preservation of a nonempty protected channel from the same source and destination states.",
+    "Prove a composition theorem when the selected updates commute, or expose and bound the interference term when they do not; one isolated edge is not sufficient.",
+    "Use a fixed decoder, cue, target, learning rate, selector, and connected coupling topology declared before the nominated transitions, with at least two learning transitions or two interacting plastic coordinates."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/CLR.lean",
+    "Foundation/Rung0_Substrate/ExplicitOscillatorLearningWitness.lean",
+    "Foundation/Rung0_Substrate/OscillatorLearningRealizationBridge.lean",
+    "Foundation/Rung0_Substrate/OscillatorProcessLearningBinding.lean",
+    "docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/EXPLICIT_WITNESS_BLIND_DEFINITION_AUDIT.md",
+    "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md"
+  ],
+  "suggested_write_paths": [
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/CLRDerivedOscillatorLearningFamily.lean"
+  ],
+  "summary": "Successor delta to the inert Oscillatory System Realization intake RSCH-5f2932d5c9d0881f12e7, not a replacement for it. Prove a nonzero oscillator-learning family in which the CLR update computed from fixed task data derives the same substrate-represented addressed update, rather than accompanying an independently chosen decoded move. Extend beyond the current two-site, one-edge witness to a connected topology with at least two predeclared learning transitions, and prove exact physical support, protected-readout behavior, contraction, energy/capital accounting, path composition or an explicit interference budget, and load-bearing ablations. This is a formal mechanism target only; it grants no runtime or empirical learning claim.",
+  "title": "CLR-derived addressed updates on a multi-transition oscillator topology",
+  "work_kind": "formal"
+}

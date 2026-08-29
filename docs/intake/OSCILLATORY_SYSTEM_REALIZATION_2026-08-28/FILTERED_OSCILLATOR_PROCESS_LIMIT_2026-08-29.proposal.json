@@ -1,0 +1,37 @@
+{
+  "title": "Filtered oscillator process, conditional Dynkin law, and process-limit closure",
+  "summary": "Formal successor to the finite-shadow and unconditional physical-time Dynkin results integrated after the inert Oscillatory System Realization intake RSCH-5f2932d5c9d0881f12e7. Construct a common measurable cadlag oscillator path law and filtration, prove adapted conditional Dynkin martingales and restart, obtain stopping-time tightness uniformly along the dyadic systems, identify every cluster law with the limiting torus Kuramoto martingale problem, and prove existence and uniqueness before concluding process convergence. One-time Gibbs convergence, raw horizon projectivity, and an expectation-zero compensator are inputs, not substitutes for these obligations.",
+  "domain_id": "formal_foundations",
+  "subdomain_id": "dynamical_systems",
+  "work_kind": "formal",
+  "priority": "P1",
+  "success_criteria": [
+    "Construct a common measurable cadlag or Skorokhod path carrier for the actual clocked oscillator laws, with evaluation maps, natural filtration, adaptation, and exact finite-horizon restrictions.",
+    "Upgrade the one-horizon expectation-zero identity to the conditional Dynkin martingale relative to the filtration and prove deterministic-time restart before any stopping-time or strong-Markov claim.",
+    "Derive uniform stopping-time modulus estimates sufficient for tightness of the dyadic path-law family; deterministic word variation or Poisson count bounds alone are insufficient.",
+    "Pass a generator-stable core of martingale identities to every cluster law and identify those laws with the torus Kuramoto martingale problem.",
+    "Prove existence and uniqueness for the limiting martingale problem and state process convergence only after tightness, identification, and uniqueness are all discharged."
+  ],
+  "risks": [
+    "Unconditional expectation zero does not imply a conditional martingale identity.",
+    "Independent Poisson clock increments do not make oscillator-state increments independent.",
+    "A deterministic finite-word variation bound is not a diffusive path-tightness theorem.",
+    "One-time equilibrium convergence and finite-dimensional marginals do not establish path-law convergence.",
+    "A certificate structure that stores tightness, identification, or uniqueness without constructing it would merely rename the open process bridge."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/InfiniteClockedMarkovProcess.lean",
+    "Foundation/Rung0_Substrate/OrderedArrivalFiniteShadowEquality.lean",
+    "Foundation/Rung0_Substrate/OscillatorPathTightness.lean",
+    "Foundation/Rung0_Substrate/OscillatorProcessLimit.lean",
+    "Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean",
+    "Foundation/Rung0_Substrate/TimedFiniteWordLawFinalProjectivity.lean",
+    "docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/PHASE0_DECLARATION_AUDIT.md"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/FilteredClockedOscillatorProcess.lean",
+    "Foundation/Rung0_Substrate/OscillatorCadlagPathLaw.lean",
+    "Foundation/Rung0_Substrate/OscillatorProcessMartingaleProblem.lean",
+    "Foundation.lean"
+  ]
+}
