@@ -6,6 +6,34 @@ Scope: the oscillator-to-learning seam and the new constructive witness
 
 Method: first inspect the opaque cards below; reveal the name map only after assigning each card a role.
 
+## Audit-integrity incident and required routine gate
+
+The first draft exposed a real synchronization failure that a successful Lean
+build could not detect.  The prose audit already contained cards
+`D_001`--`D_011`, while the Lean inventory stopped at `D_008` and assigned
+`D_008` the wrong role.  The corrected witness now contains the same eleven
+cards and roles as this document, but that correction was manual.  The incident
+is evidence that elaboration count is not an audit of definition meaning: all
+other jobs can remain green while the opaque inventory and reveal map drift.
+
+The blind pass must therefore become a routine, fail-closed gate rather than a
+one-time reading exercise.  Before the next resting-point seal, one
+machine-readable manifest must bind each opaque card to its semantic
+declaration or declarations, role, audited dependency set, and source
+fingerprint.  A checker or generator must then enforce:
+
+- a total bijection between manifest cards, Lean cards, and reveal-map rows;
+- exact role agreement between the manifest, `blindRole`, and this document;
+- no unclassified scientific definition in the declared audit scope;
+- invalidation when an audited declaration or dependency changes without an
+  explicit reclassification; and
+- regenerated or byte-checked Lean and Markdown projections, followed by an
+  independent blind review.
+
+No such manifest or checker is implemented in this phase.  Until it is, the
+tables below are a reviewed semantic audit with a known manual-synchronization
+boundary, not a mechanically fail-closed receipt.
+
 ## Opaque pass
 
 | Code | Field-only description | Role found without names | What it can and cannot justify |
