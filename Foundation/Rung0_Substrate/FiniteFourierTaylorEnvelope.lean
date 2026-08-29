@@ -757,9 +757,10 @@ def node_finiteFourierTaylorEnvelope : NodeMeta :=
 def finiteFourierTaylorEnvelopeScope : String :=
   "finite multivariate real Fourier polynomials; exact integer 2*pi periodicity; explicit derivative moments; global Taylor remainder bounds; constructed UniformTaylorEnvelope; configuration-uniform dyadic generator consistency; Mathlib AddCircle Fourier separation and density reused; no process, semigroup, invariant-measure, or thermodynamic-limit claim"
 
-/-- The next core-closure obligation is stated rather than hidden in the density theorem. -/
+/-- The downstream algebraic closure is now supplied by `FiniteFourierGeneratorCore`; the
+graph-topology approximation step remains separate from ambient Fourier density. -/
 def finiteFourierGeneratorCoreRemainingObligation : String :=
-  "identify the real lifted cosine/phase-shift union with a generator-stable separating core in the martingale-problem graph norm; then prove approximation of both observables and their limiting-generator images before using uniqueness to derive path-law convergence"
+  "FiniteFourierGeneratorCore proves real-lift separation, the explicit Kuramoto-energy representation, and exact generator stability; still prove graph-norm approximation of both observables and their limiting-generator images before using tightness, martingale identification, and uniqueness to derive path-law convergence"
 
 end
 
