@@ -979,3 +979,55 @@ stationarity. No placeholder receipt is introduced. Cross-horizon consistency,
 independent increments, restart, cadlag paths, adapted/predictable
 characteristics, stopping-time control, tightness, martingale-problem passage,
 and process convergence remain the next stochastic bridge.
+
+## 34. Phase-27 exact finite-horizon restriction carrier
+
+`TimedFiniteWordRestriction.lean` and
+`ActualTimedOscillatorRestriction.lean` close the raw-carrier portion of the
+first cross-horizon bridge without turning it into a stochastic-process claim:
+
+- restriction filters auxiliary labels whose times satisfy `t <= S`, then
+  re-enumerates those survivors in increasing original-label order;
+- because the Markov skeleton is already chronological and the labels are not
+  transition identities, restriction truncates the skeleton to the **number**
+  of survivors rather than selecting transitions by label;
+- the dependent restriction map is measurable. Its proof partitions every
+  fixed-count time fiber into finitely many measurable survivor-label regions;
+- survivor count is exactly `elapsedCount`, every retained time is at most the
+  new horizon, and evaluation at every `t <= S` is pointwise unchanged;
+- nested survivor enumeration is proved equal to direct enumeration, so for
+  `S <= T` the exact dependent word identity
+  `restrict S (restrict T timed) = restrict S timed` holds;
+- pushing an arbitrary input measure through those two raw maps consequently
+  equals its direct restriction pushforward; and
+- the same pathwise and arbitrary-measure identities are instantiated on the
+  exact dyadic state carrier selected by
+  `OscillatorContinuumRestingPoint.Parameters`.
+
+A formal two-label hostile example has times `(3/4, 1/4)` at horizon `1/2`.
+Exactly one label has elapsed, but label zero is not a survivor. This refutes
+the tempting `take (elapsedCount ...)` operation on auxiliary labels.
+
+The stronger family identity
+
+`map (restrict S) (timedFiniteWordMeasure frequency T initial kernel)
+ = timedFiniteWordMeasure frequency S initial kernel`
+
+is **not** claimed. Its honest proof needs two substantial distributional
+lemmas not currently packaged by the Foundation/Mathlib API:
+
+1. thinning independent uniform labels under a Poisson count, including the
+   dependent re-enumerated survivor tuple, yields a Poisson count at parameter
+   `frequency * S` with iid uniform labels on `(0,S]`; and
+2. marginalizing a fixed-step Markov word over every suffix yields exactly the
+   prefix path PMF at the survivor count.
+
+At the density level, the missing thinning algebra must expose
+`exp(-lambda*T) * lambda^q / q!` and the binomial survivor-subset sum, rather
+than hide the conclusion in a receipt. Until those lemmas are proved, actual
+cross-horizon law projectivity, oscillator-state independent increments,
+memoryless restart, a cadlag process, adapted Dynkin identities, Aldous
+tightness, and process convergence remain open. In particular, independent
+Poisson **clock** increments would not imply independent oscillator-state
+increments; the latter are generally false for a Markov chain whose future
+state depends on its current state.
