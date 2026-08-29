@@ -909,7 +909,8 @@ smuggling in a process theorem:
 - forgetting the times returns exactly the common finite-word law, and the
   count pushforward is exactly the genuine Poisson count law;
 - elapsed count is bounded, monotone, and measurable, and the evaluated state
-  is measurable with exact initial and terminal endpoint laws; and
+  has exact pointwise initial and terminal endpoint identities on the stated
+  positive-time support; and
 - the timed law preserves the distribution of the skeleton squared-jump
   observable and therefore its existing expectation bound.
 
@@ -952,3 +953,29 @@ identities, obtain stopping-time tightness, pass the martingale problem to
 cluster laws, and prove uniqueness. One-time Gibbs convergence, skeleton-word
 variation, and deterministic local characteristics must not be relabeled as
 process convergence while those obligations remain open.
+
+## 33. Phase-26 actual-system timed binding
+
+`ActualTimedOscillatorBinding.lean` removes the last generic/actual seam at
+this finite-horizon level. For every positive-site resting-point `Parameters`
+system and dyadic level, it definitionally instantiates the timed construction
+with that same system's finite Gibbs initial distribution, actual sparse-rate
+canonical clock, uniformized kernel, and configuration-phasor embedding. It
+proves:
+
+- forgetting all auxiliary time points returns exactly `system.wordPMF`;
+- the count marginal is exactly the genuine Poisson law at
+  `system.clockFrequencyNN` and the chosen horizon;
+- attaching time points leaves the full distribution of the phasor skeleton's
+  squared-jump variation unchanged; and
+- that transported observable retains the already-derived
+  `duration * system.clockConstant` expectation bound.
+
+The deterministic endpoint identities from Phase 24 are not promoted to
+endpoint measure laws here. Doing so still requires law-level transport of the
+positive-time support through the dependent attachment mixture and fixed-step
+initial/terminal evaluation marginals; the terminal statement also uses Gibbs
+stationarity. No placeholder receipt is introduced. Cross-horizon consistency,
+independent increments, restart, cadlag paths, adapted/predictable
+characteristics, stopping-time control, tightness, martingale-problem passage,
+and process convergence remain the next stochastic bridge.
