@@ -1168,3 +1168,32 @@ sum with the count/path mixture kernel. The scalar binomial/Poisson algebra
 and the complete state-prefix marginal needed by that assembly are now
 theorems. No oscillator-state independent increments, restart, cadlag path,
 tightness, or process-convergence conclusion follows from this slice.
+
+## 38. Phase-31 dependent timed-law assembly
+
+`TimedFiniteWordLawFullProjectivity.lean` closes the dependent time-coordinate
+and fixed-count assembly that Phase 30 left open:
+
+- selecting and re-enumerating any registered survivor-label set pushes its
+  restricted iid time law to the exact smaller-horizon iid law, multiplied by
+  the exact survivor/late Bernoulli region mass;
+- actual `restrictHorizon` on one attached word is therefore the finite sum of
+  smaller-horizon attached chronological prefixes over all survivor-label
+  sets, and those regions are proved pairwise disjoint and exhaustive;
+- the horizon-specialized Poisson/binomial atom factorization is transported
+  to `ENNReal`, with all finite-factor side conditions explicit, and summing
+  every late count gives the exact smaller-horizon Poisson atom;
+- attaching times after a fixed label-set prefix map commutes with the proved
+  fixed-step Markov suffix marginal; and
+- consequently, for every fixed original count, pushing the normalized timed
+  Markov-word law through horizon restriction is exactly the finite mixture
+  of normalized smaller-horizon fixed-count laws with the registered
+  survivor-label weights.
+
+The only unclosed equality is now the outer all-count assembly: interchange
+the fixed-count label-set sum with the Poisson count mixture, group subsets by
+cardinality, and reindex `q = r + k` so the proved late-count `tsum` applies.
+Accordingly this module still does **not** claim the final full
+`map (restrict S) timedLaw(T) = timedLaw(S)` identity. It also does not claim
+independent oscillator-state increments, restart, a cadlag realization,
+tightness, or process convergence.
