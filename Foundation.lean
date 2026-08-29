@@ -70,6 +70,7 @@ import Foundation.Rung0_Substrate.OscillatorProcessLimit
 import Foundation.Rung0_Substrate.OscillatorPathTightness
 import Foundation.Rung0_Substrate.DyadicClockedOscillatorBinding
 import Foundation.Rung0_Substrate.ClockedFiniteWordLaw
+import Foundation.Rung0_Substrate.TimedFiniteWordLaw
 import Foundation.Rung0_Substrate.ContinuumThermodynamicLimitTransfer
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
