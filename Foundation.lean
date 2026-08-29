@@ -74,6 +74,7 @@ import Foundation.Rung0_Substrate.DyadicKuramotoLocalCharacteristics
 import Foundation.Rung0_Substrate.TimedFiniteWordLaw
 import Foundation.Rung0_Substrate.OscillatorContinuumRestingPoint
 import Foundation.Rung0_Substrate.ActualTimedOscillatorBinding
+import Foundation.Rung0_Substrate.OscillatorLearningRealizationBridge
 import Foundation.Rung0_Substrate.ContinuumThermodynamicLimitTransfer
 import Foundation.Rung0_Substrate.Growth
 import Foundation.Rung0_Substrate.Cancellation
