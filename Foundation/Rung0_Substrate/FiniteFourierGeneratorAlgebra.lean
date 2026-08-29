@@ -2,19 +2,24 @@ import Foundation.Rung0_Substrate.FiniteFourierTaylorEnvelope
 import Foundation.Rung0_Substrate.DyadicKuramotoGeneratorDynkinBinding
 
 /-!
-# Finite Fourier core closure for the Kuramoto Langevin generator
+# Finite Fourier generator-stable algebra for the Kuramoto operator
 
-This module closes the exact algebraic part of the generator-core obligation left by
+This module closes the exact algebraic-stability part of the later generator-core obligation left by
 `FiniteFourierTaylorEnvelope`.  The real finite multivariate Fourier class is equipped with
 explicit scalar, sum, product, coordinate-derivative, and finite-coordinate-sum constructors.
 Their evaluations are proved exactly.  Consequently, whenever both the energy and observable
-are finite Fourier polynomials, the limiting overdamped Langevin generator is itself represented
-by a finite Fourier polynomial.
+are finite Fourier polynomials, Foundation's totalized algebraic Langevin-operator formula is
+itself represented by a finite Fourier polynomial for every real `beta`.
 
 For the physical Kuramoto energy, which is already a finite trigonometric polynomial but is
 stored in Foundation through its independently certified double-sum definition, we expose the
-remaining bridge as an explicit equality premise.  Under that premise the same closure theorem
-applies to the exact limiting generator appearing in the dyadic sparse-chain/Dynkin binding.
+remaining bridge as an explicit equality premise.  The explicit polynomial discharges that
+premise.  Only under `beta != 0` do we call this formula the analytic limiting generator; under
+`beta > 0` it is additionally composed with the actual positive-rate dyadic sparse chain.
+
+This distinction is load-bearing.  At `beta = 0`, Lean's totalized division makes
+`mobility / beta = 0`, while the drift term in the algebraic formula can remain nonzero; the
+thermal grid rates themselves are zero.  No beta-zero grid-limit statement is made here.
 
 This is algebraic generator stability.  It does not prove graph-norm density, tightness,
 martingale-problem identification, uniqueness, semigroup convergence, or process convergence.
@@ -23,13 +28,15 @@ martingale-problem identification, uniqueness, semigroup convergence, or process
 namespace Foundation.Rung0
 
 open Foundation.Meta
+open Filter
 open scoped BigOperators Topology
 
-namespace FiniteFourierGeneratorCore
+namespace FiniteFourierGeneratorAlgebra
 
 open FinitePhaseGridGeneratorConsistency
 open PeriodicPhaseGridRemainder
 open FinitePeriodicGeneratorConvergence
+open UniformTorusGeneratorConsistency
 open FiniteFourierTaylorEnvelope
 open DyadicKuramotoGeneratorDynkinBinding
 
@@ -332,7 +339,7 @@ theorem finiteFourierClass_separates_trigonometricPairs
   · exact ⟨coordinateSineAtom coordinate, by
       simpa only [coordinateSineAtom_eval] using hsin⟩
 
-/-! ## Exact limiting-generator closure -/
+/-! ## Exact all-real totalized-operator algebra -/
 
 theorem FourierPolynomial.coordinateDerivative_eq
     (polynomial : FourierPolynomial Coordinate ObservableMode) (order : ℕ)
@@ -353,8 +360,9 @@ theorem FourierPolynomial.coordinateSecondDerivative_eq
     FiniteFourierPolynomial.toPeriodicCoordinateFunction, PeriodicSmoothLift.toFun] using
     polynomial.iteratedDeriv_coordinateSlice (n := 2) configuration coordinate
 
-/-- The finite Fourier polynomial representing the complete limiting Langevin generator. -/
-def finiteFourierLangevinPolynomial
+/-- The finite Fourier polynomial representing Foundation's totalized algebraic operator formula.
+At `beta = 0` this name deliberately does not call the formula a grid limit. -/
+def finiteFourierTotalizedOperatorPolynomial
     (mobility beta : ℝ)
     (energy : FourierPolynomial Coordinate EnergyMode)
     (observable : FourierPolynomial Coordinate ObservableMode) :=
@@ -366,17 +374,17 @@ def finiteFourierLangevinPolynomial
         (observable.firstCoordinateDerivative coordinate))
   (diffusion.smul (mobility / beta)).add (drift.smul (-mobility))
 
-theorem finiteFourierLangevinPolynomial_eval
+theorem finiteFourierTotalizedOperatorPolynomial_eval
     (mobility beta : ℝ)
     (energy : FourierPolynomial Coordinate EnergyMode)
     (observable : FourierPolynomial Coordinate ObservableMode)
     (configuration : Coordinate → ℝ) :
-    finiteFourierLangevinPolynomial mobility beta energy observable configuration =
+    finiteFourierTotalizedOperatorPolynomial mobility beta energy observable configuration =
       multivariatePeriodicLangevinGenerator mobility beta
         (energy.toPeriodicCoordinateFunction 3)
         (observable.toPeriodicCoordinateFunction 4) configuration := by
   classical
-  unfold finiteFourierLangevinPolynomial
+  unfold finiteFourierTotalizedOperatorPolynomial
   rw [FourierPolynomial.eval_add, FourierPolynomial.eval_smul,
     FourierPolynomial.eval_smul, FourierPolynomial.eval_coordinateSum,
     FourierPolynomial.eval_coordinateSum]
@@ -390,20 +398,63 @@ theorem finiteFourierLangevinPolynomial_eval
     observable.coordinateSecondDerivative_eq 4]
   ring
 
-/-- Exact algebraic stability: on a finite Fourier energy, the limiting Langevin generator maps
-every finite Fourier observable to another explicitly constructed finite Fourier polynomial. -/
-theorem finiteFourierCore_generator_stable
+/-- Exact all-real algebraic stability of the totalized operator formula. -/
+theorem finiteFourierTotalizedOperator_stable
     (mobility beta : ℝ)
     (energy : FourierPolynomial Coordinate EnergyMode)
     (observable : FourierPolynomial Coordinate ObservableMode)
     (configuration : Coordinate → ℝ) :
-    finiteFourierLangevinPolynomial mobility beta energy observable configuration =
+    finiteFourierTotalizedOperatorPolynomial mobility beta energy observable configuration =
       multivariatePeriodicLangevinGenerator mobility beta
         (energy.toPeriodicCoordinateFunction 3)
         (observable.toPeriodicCoordinateFunction 4) configuration :=
-  finiteFourierLangevinPolynomial_eval mobility beta energy observable configuration
+  finiteFourierTotalizedOperatorPolynomial_eval mobility beta energy observable configuration
 
-/-! ## Binding to the actual Kuramoto generator -/
+/-- At inverse temperature zero, every thermal grid rate and hence the complete finite-grid
+generator is exactly zero.  This is the boundary that prevents the all-real totalized algebraic
+operator from being called the grid limit without the hypothesis `beta != 0`. -/
+theorem multivariateThermalGridGenerator_beta_zero
+    (mobility : ℝ)
+    (energy : PeriodicCoordinateFunction (Coordinate := Coordinate) 3)
+    (observable : PeriodicCoordinateFunction (Coordinate := Coordinate) 4)
+    (configuration : Coordinate → ℝ) (mesh : ℝ) :
+    multivariateThermalGridGenerator mobility 0 energy observable configuration mesh = 0 := by
+  classical
+  unfold multivariateThermalGridGenerator finiteGridJumpGenerator localJumpGenerator
+    multivariateForwardRate multivariateBackwardRate thermalEdgeRate
+  simp
+
+/-- For `beta != 0`, the finite-Fourier image represents the analytic Langevin generator and is
+also the configuration-uniform dyadic limit of the thermal grid generator.  The nonzero
+hypothesis is load-bearing and excludes the zero-rate boundary above. -/
+theorem finiteFourierAnalyticGenerator_stable_and_dyadic_limit
+    (mobility beta : ℝ) (hbeta : beta ≠ 0)
+    (energy : FourierPolynomial Coordinate EnergyMode)
+    (observable : FourierPolynomial Coordinate ObservableMode) :
+    (∀ configuration,
+      finiteFourierTotalizedOperatorPolynomial mobility beta energy observable configuration =
+        multivariatePeriodicLangevinGenerator mobility beta
+          (energy.toPeriodicCoordinateFunction 3)
+          (observable.toPeriodicCoordinateFunction 4) configuration) ∧
+      ∀ epsilon > 0,
+        ∀ᶠ level in atTop, ∀ configuration : Coordinate → ℝ,
+          |multivariateThermalGridGenerator mobility beta
+              (energy.toPeriodicCoordinateFunction 3)
+              (observable.toPeriodicCoordinateFunction 4) configuration
+              (dyadicPhaseMesh level) -
+            finiteFourierTotalizedOperatorPolynomial mobility beta energy observable configuration|
+            < epsilon := by
+  constructor
+  · exact finiteFourierTotalizedOperator_stable mobility beta energy observable
+  · intro epsilon hepsilon
+    have hlimit := finiteFourierGenerator_dyadic_eventually_uniform
+      energy observable mobility beta hbeta hepsilon
+    filter_upwards [hlimit] with level hlevel
+    intro configuration
+    rw [finiteFourierTotalizedOperatorPolynomial_eval]
+    exact hlevel configuration
+
+/-! ## Binding the totalized operator to the actual Kuramoto energy -/
 
 /-- The one remaining representation premise for the independently defined Kuramoto energy.
 It asks only for pointwise equality with a finite Fourier polynomial; no derivative equality is
@@ -473,55 +524,110 @@ theorem representsKuramotoEnergy_toPeriodicCoordinateFunction
 
 /-- Conditional transport from any verified representation of the independently defined
 Kuramoto energy.  The next theorem discharges this premise with an explicit polynomial. -/
-theorem actualKuramotoGenerator_finiteFourier_of_represents
+theorem actualKuramotoTotalizedOperator_finiteFourier_of_represents
     {sites : ℕ} {Mode : Type*} [Fintype Mode]
     (mobility beta : ℝ) (K : Fin sites → Fin sites → ℝ)
     (energy : FourierPolynomial (Fin sites) Mode)
     (represents : RepresentsKuramotoEnergy K energy)
     (observable : FourierPolynomial (Fin sites) ObservableMode)
     (configuration : Fin sites → ℝ) :
-    finiteFourierLangevinPolynomial mobility beta energy observable configuration =
+    finiteFourierTotalizedOperatorPolynomial mobility beta energy observable configuration =
       multivariatePeriodicLangevinGenerator mobility beta (periodicKuramotoEnergy K)
         (observable.toPeriodicCoordinateFunction 4) configuration := by
-  rw [finiteFourierCore_generator_stable,
+  rw [finiteFourierTotalizedOperator_stable,
     representsKuramotoEnergy_toPeriodicCoordinateFunction K energy represents]
 
-/-- Unconditional exact core closure for Foundation's actual finite-dimensional Kuramoto
-Langevin generator. -/
-theorem actualKuramotoGenerator_finiteFourier
+/-- Unconditional exact algebraic representation for Foundation's actual Kuramoto energy.
+At `beta = 0` this remains only a theorem about the totalized operator formula. -/
+theorem actualKuramotoTotalizedOperator_finiteFourier
     {sites : ℕ} (mobility beta : ℝ) (K : Fin sites → Fin sites → ℝ)
     (observable : FourierPolynomial (Fin sites) ObservableMode)
     (configuration : Fin sites → ℝ) :
-    finiteFourierLangevinPolynomial mobility beta (kuramotoEnergyPolynomial K) observable
+    finiteFourierTotalizedOperatorPolynomial mobility beta (kuramotoEnergyPolynomial K) observable
         configuration =
       multivariatePeriodicLangevinGenerator mobility beta (periodicKuramotoEnergy K)
         (observable.toPeriodicCoordinateFunction 4) configuration :=
-  actualKuramotoGenerator_finiteFourier_of_represents mobility beta K
+  actualKuramotoTotalizedOperator_finiteFourier_of_represents mobility beta K
     (kuramotoEnergyPolynomial K) (kuramotoEnergyPolynomial_represents K) observable configuration
 
-/-- Both the observable and its exact actual-Kuramoto generator image are represented inside the
-finite real Fourier class.  This is the algebraic graph-pair theorem; it is not a density theorem
-for the closure of the generator graph. -/
-theorem actualKuramoto_observable_and_generatorImage_in_finiteFourier
+/-- With `beta != 0`, the explicit actual-Kuramoto finite-Fourier image is honestly named the
+analytic generator image.  The equality is paired with the same nonzero-beta grid-limit theorem,
+not extended across the zero-rate boundary. -/
+theorem actualKuramotoAnalyticGenerator_finiteFourier_of_beta_ne_zero
+    {sites : ℕ} (mobility beta : ℝ) (hbeta : beta ≠ 0)
+    (K : Fin sites → Fin sites → ℝ)
+    (observable : FourierPolynomial (Fin sites) ObservableMode) :
+    (∀ configuration,
+      finiteFourierTotalizedOperatorPolynomial mobility beta
+          (kuramotoEnergyPolynomial K) observable configuration =
+        multivariatePeriodicLangevinGenerator mobility beta (periodicKuramotoEnergy K)
+          (observable.toPeriodicCoordinateFunction 4) configuration) ∧
+      ∀ epsilon > 0,
+        ∀ᶠ level in atTop, ∀ configuration : Fin sites → ℝ,
+          |multivariateThermalGridGenerator mobility beta (periodicKuramotoEnergy K)
+              (observable.toPeriodicCoordinateFunction 4) configuration
+              (dyadicPhaseMesh level) -
+            finiteFourierTotalizedOperatorPolynomial mobility beta
+              (kuramotoEnergyPolynomial K) observable configuration| < epsilon := by
+  rw [← representsKuramotoEnergy_toPeriodicCoordinateFunction K
+    (kuramotoEnergyPolynomial K) (kuramotoEnergyPolynomial_represents K)]
+  exact finiteFourierAnalyticGenerator_stable_and_dyadic_limit mobility beta hbeta
+    (kuramotoEnergyPolynomial K) observable
+
+/-- Under the physical positive-rate hypotheses, the *actual* dyadic sparse Kuramoto rate
+generator converges configuration-uniformly to the explicitly represented finite-Fourier image.
+This is the theorem that composes algebraic stability with the existing sparse-chain binding. -/
+theorem actualDyadicSparseKuramotoGenerator_converges_to_finiteFourierImage
+    {sites : ℕ} (mobility beta : ℝ) (K : Fin sites → Fin sites → ℝ)
+    (hmobility : 0 < mobility) (hbeta : 0 < beta)
+    (observable : FourierPolynomial (Fin sites) ObservableMode)
+    {epsilon : ℝ} (hepsilon : 0 < epsilon) :
+    ∀ᶠ level in atTop,
+      ∀ configuration : CyclicPhaseConfiguration sites (dyadicResolution level),
+        |dyadicSparseRateGenerator sites level mobility beta K hmobility hbeta
+              (observable.toPeriodicCoordinateFunction 4) configuration -
+            finiteFourierTotalizedOperatorPolynomial mobility beta
+              (kuramotoEnergyPolynomial K) observable
+              (embedCyclicConfiguration configuration)| < epsilon := by
+  have henergy :
+      (kuramotoEnergyPolynomial K).toPeriodicCoordinateFunction 3 =
+        periodicKuramotoEnergy K :=
+    representsKuramotoEnergy_toPeriodicCoordinateFunction K
+      (kuramotoEnergyPolynomial K) (kuramotoEnergyPolynomial_represents K)
+  have envelope :
+      UniformTaylorEnvelope (periodicKuramotoEnergy K)
+        (observable.toPeriodicCoordinateFunction 4) := by
+    rw [← henergy]
+    exact finiteFourierUniformTaylorEnvelope (kuramotoEnergyPolynomial K) observable
+  have hlimit := dyadicSparseRateGenerator_eventually_uniform_error_lt
+    mobility beta K hmobility hbeta (observable.toPeriodicCoordinateFunction 4)
+      envelope hepsilon
+  filter_upwards [hlimit] with level hlevel
+  intro configuration
+  simpa only [actualKuramotoTotalizedOperator_finiteFourier] using hlevel configuration
+
+/-- Both the observable and its exact totalized-operator image are represented inside the finite
+real Fourier class.  This is algebraic pairing, not graph-density or a beta-zero limit claim. -/
+theorem actualKuramoto_observable_and_totalizedOperatorImage_in_finiteFourier
     {sites : ℕ} (mobility beta : ℝ) (K : Fin sites → Fin sites → ℝ)
     (observable : FourierPolynomial (Fin sites) ObservableMode) :
     (∀ configuration,
         observable configuration =
           observable.toPeriodicCoordinateFunction 4 configuration) ∧
       (∀ configuration,
-        finiteFourierLangevinPolynomial mobility beta (kuramotoEnergyPolynomial K) observable
+        finiteFourierTotalizedOperatorPolynomial mobility beta (kuramotoEnergyPolynomial K) observable
             configuration =
           multivariatePeriodicLangevinGenerator mobility beta (periodicKuramotoEnergy K)
             (observable.toPeriodicCoordinateFunction 4) configuration) := by
   exact ⟨fun _ => rfl,
-    actualKuramotoGenerator_finiteFourier mobility beta K observable⟩
+    actualKuramotoTotalizedOperator_finiteFourier mobility beta K observable⟩
 
 /-! ## The graph-norm premise, kept visible -/
 
 /-- Exact approximation condition still needed to turn algebraic stability plus ambient uniform
 density into a martingale-problem graph core.  It is deliberately a predicate, not a stored
 conclusion. -/
-def GraphNormCoreApproximation
+def GraphNormFourierClassApproximation
     (generator : ((Coordinate → ℝ) → ℝ) → (Coordinate → ℝ) → ℝ)
     (target targetGenerator : (Coordinate → ℝ) → ℝ) : Prop :=
   ∀ epsilon > 0,
@@ -530,21 +636,21 @@ def GraphNormCoreApproximation
       (∀ configuration,
         |generator approximation configuration - targetGenerator configuration| < epsilon)
 
-def node_finiteFourierGeneratorCore : NodeMeta :=
-  { decl := ``actualKuramoto_observable_and_generatorImage_in_finiteFourier
+def node_finiteFourierGeneratorAlgebra : NodeMeta :=
+  { decl := ``actualDyadicSparseKuramotoGenerator_converges_to_finiteFourierImage
     rung := 0
     kind := .proven
-    title := "FINITE FOURIER GENERATOR CORE: the limiting finite-dimensional Langevin generator is exactly closed on finite multivariate real Fourier polynomials"
-    paper := "Explicit derivative, product-to-sum, and coordinate-sum closure; graph-norm density remains separate" }
+    title := "FINITE FOURIER GENERATOR-STABLE ALGEBRA: for beta > 0, the actual dyadic sparse Kuramoto rate generator converges uniformly to an explicitly represented finite-Fourier analytic-generator image"
+    paper := "All-real totalized-operator stability is separated from the nonzero-beta analytic limit and the positive-rate sparse-chain binding; graph-norm density remains separate" }
 
-def finiteFourierGeneratorCoreScope : String :=
-  "exact scalar/add/product/coordinate-derivative/finite-sum Fourier algebra; separation of the real periodic lift by coordinate trigonometric pairs; explicit finite-Fourier representation of realKuramotoEnergy; exact closure of Foundation's actual limiting Kuramoto Langevin generator on finite Fourier observables; no graph-norm density, tightness, martingale identification, uniqueness, semigroup convergence, or process convergence"
+def finiteFourierGeneratorAlgebraScope : String :=
+  "exact scalar/add/product/coordinate-derivative/finite-sum Fourier algebra; separation of the real periodic lift by coordinate trigonometric pairs; explicit finite-Fourier representation of realKuramotoEnergy; all-real exact stability only for Foundation's totalized algebraic operator; analytic dyadic generator limit requires beta != 0; actual sparse positive-rate chain composition requires mobility > 0 and beta > 0; no graph-norm core or density, tightness, martingale identification, uniqueness, semigroup convergence, or process convergence"
 
-def finiteFourierGeneratorCoreRemainingObligation : String :=
+def finiteFourierGeneratorAlgebraRemainingObligation : String :=
   "prove graph-norm approximation of both f and Lf for the selected martingale-problem domain (ambient uniform density plus algebraic stability does not suffice); then add path tightness, martingale identification, and well-posedness before any process convergence theorem"
 
 end
 
-end FiniteFourierGeneratorCore
+end FiniteFourierGeneratorAlgebra
 
 end Foundation.Rung0
