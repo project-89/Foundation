@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 # Explicit Taylor envelopes for finite multivariate Fourier polynomials
 
 `UniformTorusGeneratorConsistency` deliberately left one analytic receipt open: its global
-Taylor envelope had to be constructed for an actual separating core of torus observables.  This
+Taylor envelope had to be constructed for an actual separating class of torus observables.  This
 module closes the constructor part for finite real trigonometric polynomials with integer
 multivariate frequencies.
 
@@ -26,8 +26,8 @@ Taylor remainder estimates then produce all increment and centered-difference fi
 the configuration-uniform dyadic generator limit for any finite Fourier energy/observable pair.
 
 This module does not prove a process limit.  Mathlib's AddCircle Fourier algebra supplies
-point-separation and uniform density, but a later theorem must still prove that the chosen
-martingale-problem generator is stable under the required core approximation topology.
+point-separation and uniform density, but a later theorem must still prove graph-norm
+approximation for the selected martingale-problem domain.
 -/
 
 namespace Foundation.Rung0
@@ -730,7 +730,7 @@ theorem finiteFourierGenerator_dyadic_eventually_uniform
     (finiteFourierUniformTaylorEnvelope energyPolynomial observablePolynomial)
     mobility beta hbeta hepsilon
 
-/-! ## AddCircle Fourier core facts reused from Mathlib -/
+/-! ## AddCircle Fourier algebra facts reused from Mathlib -/
 
 /-- Mathlib's multivariate AddCircle Fourier algebra separates torus points.  Our integer
 frequency vectors are the real `2*pi` lifts of this same monomial spectrum. -/
@@ -739,7 +739,7 @@ theorem addCircleFourierSubalgebra_separatesPoints :
   UnitAddTorus.mFourierSubalgebra_separatesPoints
 
 /-- Mathlib's complex multivariate Fourier span is uniformly dense in continuous torus
-functions.  This closes the ambient Fourier density fact, not generator-core stability for the
+functions.  This closes the ambient Fourier density fact, not graph-norm generator stability for the
 real lifted class. -/
 theorem addCircleFourierSpan_dense :
     (Submodule.span ℂ (Set.range (UnitAddTorus.mFourier (d := Coordinate)))).topologicalClosure =
@@ -751,16 +751,16 @@ def node_finiteFourierTaylorEnvelope : NodeMeta :=
     rung := 0
     kind := .proven
     title := "FINITE FOURIER TAYLOR ENVELOPE: explicit coefficient/frequency moments yield configuration-uniform dyadic generator consistency"
-    paper := "Concrete finite trigonometric core for the seam-safe thermal torus generator" }
+    paper := "Concrete finite trigonometric class for the seam-safe thermal torus generator" }
 
 /-- Exact scope boundary after constructing the concrete Fourier envelope. -/
 def finiteFourierTaylorEnvelopeScope : String :=
   "finite multivariate real Fourier polynomials; exact integer 2*pi periodicity; explicit derivative moments; global Taylor remainder bounds; constructed UniformTaylorEnvelope; configuration-uniform dyadic generator consistency; Mathlib AddCircle Fourier separation and density reused; no process, semigroup, invariant-measure, or thermodynamic-limit claim"
 
-/-- The downstream algebraic closure is now supplied by `FiniteFourierGeneratorCore`; the
+/-- The downstream algebraic closure is now supplied by `FiniteFourierGeneratorAlgebra`; the
 graph-topology approximation step remains separate from ambient Fourier density. -/
-def finiteFourierGeneratorCoreRemainingObligation : String :=
-  "FiniteFourierGeneratorCore proves real-lift separation, the explicit Kuramoto-energy representation, and exact generator stability; still prove graph-norm approximation of both observables and their limiting-generator images before using tightness, martingale identification, and uniqueness to derive path-law convergence"
+def finiteFourierGeneratorAlgebraRemainingObligation : String :=
+  "FiniteFourierGeneratorAlgebra proves real-lift separation and the explicit Kuramoto-energy representation; it proves all-real totalized-operator stability, a beta != 0 analytic grid limit, and a mobility > 0, beta > 0 actual sparse-chain limit; still prove graph-norm approximation of both observables and generator images before using tightness, martingale identification, and uniqueness to derive path-law convergence"
 
 end
 

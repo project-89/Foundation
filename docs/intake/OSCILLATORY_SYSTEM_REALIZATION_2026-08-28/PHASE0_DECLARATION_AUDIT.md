@@ -771,10 +771,10 @@ conformance claim. The remaining stochastic chain is still the graph-norm
 core, Poisson/cadlag interpolation and tightness, Dynkin passage to cluster
 laws, and well-posedness of the limiting torus martingale problem.
 
-## 27. Phase-20 actual Kuramoto finite-Fourier generator core
+## 27. Phase-20 actual Kuramoto finite-Fourier generator-stable algebra
 
-`FiniteFourierGeneratorCore.lean` closes the exact algebraic portion of the
-generator-core obligation:
+`FiniteFourierGeneratorAlgebra.lean` closes the exact algebraic portion of the
+later graph-core obligation without claiming graph-norm density:
 
 - explicit constructors prove that the real finite multivariate Fourier class
   is closed under scalar multiplication, addition, product-to-sum
@@ -783,23 +783,30 @@ generator-core obligation:
 - coordinate cosine and sine atoms prove separation of the real periodic lift
   whenever a coordinate trigonometric pair differs, without falsely claiming
   to separate representatives differing by an integer `2*pi` winding;
-- `finiteFourierLangevinPolynomial` explicitly represents the complete
-  finite-dimensional overdamped Langevin generator whenever energy and
-  observable are finite Fourier polynomials;
+- `finiteFourierTotalizedOperatorPolynomial` explicitly represents Foundation's
+  totalized algebraic Langevin-operator formula whenever energy and observable
+  are finite Fourier polynomials;
 - `kuramotoEnergyPolynomial` explicitly represents Foundation's actual
   double-sum `realKuramotoEnergy`, including diagonal and nonsymmetric coupling
   matrices, and its evaluation is proved pointwise exact;
-- `actualKuramoto_observable_and_generatorImage_in_finiteFourier` therefore
-  proves that both a finite Fourier observable and its image under the exact
-  actual-Kuramoto limiting generator remain in the finite Fourier class;
-- the result composes with the same limiting generator named by the dyadic
-  sparse-chain/Dynkin binding; no parallel or merely analogous generator is
-  introduced.
+- for `beta != 0`,
+  `actualKuramotoAnalyticGenerator_finiteFourier_of_beta_ne_zero` pairs that exact
+  representation with the configuration-uniform analytic grid-generator limit;
+- for `0 < mobility` and `0 < beta`,
+  `actualDyadicSparseKuramotoGenerator_converges_to_finiteFourierImage` directly
+  proves that the actual positive-rate dyadic sparse-chain generator converges
+  uniformly over stored configurations to evaluation of the explicit
+  finite-Fourier image; no parallel generator is introduced;
+- at `beta = 0`, `multivariateThermalGridGenerator_beta_zero` proves that the
+  thermal grid generator is identically zero. Lean's totalized algebraic
+  formula may retain a nonzero drift term there, so no beta-zero grid-limit
+  interpretation is asserted.
 
-This is exact generator stability, not graph-norm density. Mathlib's ambient
+This is an exact generator-stable algebra and a positive-temperature finite-chain
+limit, not a proved graph-norm core. Mathlib's ambient
 AddCircle Fourier span is uniformly dense, but using that fact in a process
 limit still requires a theorem approximating both `f` and `Lf` in the selected
-martingale-problem graph topology. `GraphNormCoreApproximation` records that
+martingale-problem graph topology. `GraphNormFourierClassApproximation` records that
 remaining premise explicitly. Poisson/cadlag interpolation, path tightness,
 passage of the Dynkin identity to cluster laws, and well-posedness of the torus
 martingale problem remain open; no process convergence is inferred here.
