@@ -1031,3 +1031,51 @@ tightness, and process convergence remain open. In particular, independent
 Poisson **clock** increments would not imply independent oscillator-state
 increments; the latter are generally false for a Markov chain whose future
 state depends on its current state.
+
+## 35. Phase-28 oscillator-to-learning realization seam
+
+`OscillatorLearningRealizationBridge.lean` joins the shared actual dyadic
+system to the existing learning and coherence-capital algebra without calling
+an arbitrary thermal move learning. Its central witness must nominate at least
+one concrete source/next transition and prove, for every nominated event:
+
+- positive rate in the exact `system.rates level` used by the continuum
+  resting point;
+- an exact decoder equality to the addressed delta update, with a unit cue,
+  `0 < eta < 2`, and a changed decoded state;
+- exact orthogonality to every protected readout channel; and
+- nonincrease of that same system's finite Kuramoto energy.
+
+It also binds one existing `CLRFiniteTempTaskRealization` to the actual inverse
+temperature, one actual coupling entry, and an actual stored phase pair at the
+nominated source state, and requires nonnegative real couplings for
+the exact coercion back to Foundation's primitive `NNReal` coupling carrier.
+From those bridge facts the module derives rather than stores:
+
+- an actual one-coordinate cyclic oscillator move, positive canonical-kernel
+  probability, and positive reverse thermal rate;
+- nonzero addressed error, strict addressed-error contraction, strict local
+  task-fit increase, and an existing `ProtectedTaskStep` certificate;
+- exact preservation of every nominated orthogonal readout;
+- a nonnegative energy-reserve alignment using the proved uniform ceiling
+  `sum |K_ij|`;
+- nonnegative nested coherence capital and capital legality of every learning
+  event, with strict capital growth under positive base richness and strict
+  energy descent;
+- monotone capital along any trace consisting entirely of nominated learning
+  events, exact acceptance by the legality gate, and complete-state rollback
+  for a capital-decreasing proposal; and
+- the existing shared generator/Gibbs/Dynkin/timed-word bundle plus the bound
+  CLR local task-descent theorem on the same system data.
+
+The reverse-support theorem is a hostile boundary: after strict energy
+descent, the physical reverse transition remains possible under the reversible
+thermal dynamics but cannot also satisfy the energy-nonincreasing learning
+predicate. Learning is therefore an oriented selection law on physical
+possibilities, not detailed balance or equilibrium renamed.
+
+This closes the formal composition seam once an exact representation witness
+is supplied. It does **not** construct a semantic decoder, establish the
+witness for runtime bytes, prove that every oscillator transition learns,
+identify CLR with an arbitrary external loss, or close OSR-C2's empirical
+existence claim. It also adds no projective path law or process convergence.
