@@ -1222,3 +1222,124 @@ marginalizes the unused suffix of the Markov skeleton. It does **not** assert
 independent oscillator-state increments. The endpoint seams `S = 0` and
 `S = T`, Markov restart, a cadlag realization, stopping-time results,
 tightness, and process convergence remain separate obligations.
+
+## 40. Phase-33 exponential-arrival and ordered-shadow closure
+
+`InfiniteClockedFiniteShadow.lean`,
+`OrderedArrivalOrderStatisticsAll.lean`, and
+`OrderedArrivalFiniteShadowEquality.lean` close the distributional seam
+between the all-time exponential-clock construction and the finite timed-word
+law. The proof does not identify the raw iid uniform labels with chronological
+arrivals. Instead it first applies the measurable, tie-stable canonical sort
+from `OrderedArrivalFiniteShadow.lean`.
+
+The load-bearing results are:
+
+- iid exponential waits have an exact Poisson elapsed-count marginal for
+  every nonnegative horizon, derived from a renewal equation rather than a
+  stored Poisson-process receipt;
+- truncating the infinite Ionescu--Tulcea skeleton at that count has exactly
+  the existing normalized finite-word law, including the zero-count fiber;
+- arbitrary atomless iid time tuples split into factorially many permutation
+  chambers with null tie set;
+- after the Poisson/factorial cancellation, sorted iid interval labels and
+  exponential arrival times have the same ordered-simplex density at every
+  count, including the zero-horizon null fibers;
+- the arbitrary-dimensional arrival shear is proved volume preserving and
+  maps the positive-wait simplex to the chronological-time simplex; and
+- reassembling the count/path fibers gives an exact equality of full measures:
+  the ordered finite shadow of the genuine all-time oscillator law is the
+  canonical-time-sorted pushforward of the separately constructed timed-word
+  law.
+
+The equality has exact actual-system specializations and exact count,
+complete-word, and fixed-time `stateAt` pushforwards. Sorting changes only the
+exchangeable auxiliary labels; it never permutes the already chronological
+Markov skeleton. These remain finite-horizon measure identities. They do not
+construct a filtration, prove restart or independent oscillator increments,
+or provide a cadlag/Skorokhod path-space theorem.
+
+## 41. Phase-34 physical-time Dynkin expectation
+
+`PhysicalTimeDynkinLaw.lean` replaces the random-count skeleton compensation
+by the genuine Lebesgue occupation of the rate generator along the timed
+word's `stateAt`. For a word with `q` transitions, the proof evaluates every
+Bernstein basis integral and obtains the exact mean spacing
+`T / (q + 1)` for each of the `q + 1` chronological states. Joint
+measurability, bounded integrability, and Fubini are established before the
+clock and Markov sums are rearranged.
+
+The all-count calculation then uses the exact Poisson size-bias identity and
+the exact one-step Markov-prefix marginal to shift the count once. Absolute
+summability is proved before that shift, and the missing zero-prefix term is
+shown to vanish. Positive-horizon endpoint values are identified almost
+everywhere from the `(0,T]` support of the attached labels; the zero-horizon
+case is pointwise zero and involves no division.
+
+Consequently, for every nonnegative finite horizon,
+
+`E[f(X_T) - f(X_0) - integral_(0,T] Lf(X_t) dt] = 0`.
+
+The canonical specialization uses exactly the shared Parameters-derived
+sparse rates, canonical clock, uniformized kernel, Gibbs initial law, and
+finite-Fourier observable. This is a one-horizon expectation identity. It is
+not yet the conditional martingale identity relative to a filtration, a
+strong-Markov/stopping-time theorem, a cadlag path-space construction, or a
+process-convergence result.
+
+## 42. Phase-35 explicit nontrivial oscillator-learning witness
+
+`ExplicitOscillatorLearningWitness.lean` turns the previously conditional
+learning-realization interface into a concrete existence theorem. The example
+has two oscillators on the level-zero four-phase grid, reciprocal unit
+off-diagonal coupling, source phase indices `(0,2)`, and destination `(0,1)`.
+One and the same backward move of the plastic oscillator carries every
+conclusion:
+
+- its exact sparse thermal rate is `4 * exp(1) / pi^2`, hence its canonical
+  transition and Gibbs-initialized all-time first cylinder have positive mass;
+- its actual finite Kuramoto energy is computed exactly as `2 -> 0`;
+- the representation is the substrate phase index on the plastic coordinate,
+  not a source/destination lookup table;
+- a target fixed in advance at index `1`, unit cue, and learning rate `1`
+  give the exact addressed delta equality and strict error contraction
+  `1 -> 0`;
+- the unchanged reference oscillator supplies a nonempty, nonzero protected
+  readout whose value is exactly `1 -> 1`; and
+- the same strict energy fall, at fixed positive richness, yields strict
+  growth of the already defined energy-derived coherence capital.
+
+The selector is explicitly extra structure: a backward plastic-site move is
+admitted only when it strictly lowers the actual energy. It is not identified
+with the reciprocal thermal support. The module proves the corresponding
+no-free-witness controls:
+
+- an invariant decoder forbids every nominated event that requires represented
+  change;
+- energy-flat positive-rate support forbids strict growth of the
+  energy-derived capital;
+- a neutrally defined bidirectional selector is incompatible with strict
+  energy orientation;
+- reciprocal support and detailed balance therefore cannot choose the
+  learning direction;
+- zero coupling preserves the phase move but removes the strict energy
+  orientation;
+- the physical reverse edge remains supported but is rejected by the
+  selector; and
+- freezing the decoder preserves the physical edge while destroying the
+  required represented change.
+
+The companion `EXPLICIT_WITNESS_BLIND_DEFINITION_AUDIT.md` classifies opaque
+`D_001`--`D_011` cards as primitive data, derived quantities, empirical
+bridges, selection premises, runtime receipts, or theorem conclusions before
+revealing their semantic names. It keeps `learningEvent`, structural depth,
+the CLR bridge, approximate locking, and coherent-bond thresholding from being
+smuggled into conclusions by suggestive vocabulary.
+
+This is a nonvacuous mathematical oscillator-to-addressed-learning existence
+result with discriminating ablations. The CLR channel is deliberately
+zero-drift and separate, so it receives no credit for the nontrivial decoded
+update. No theorem says that arbitrary thermal moves learn, that the selector
+is generated by equilibrium, that the runtime artifacts construct this
+witness, or that coherence capital has been empirically validated as a
+universal physical currency.
