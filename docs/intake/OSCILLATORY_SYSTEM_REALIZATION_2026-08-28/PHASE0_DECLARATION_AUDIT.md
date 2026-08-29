@@ -710,3 +710,27 @@ SDE or martingale-problem existence/uniqueness, weak process convergence, or a
   graph-norm-stable Fourier core. The finite Fourier Taylor envelope itself is
   now constructed in Phase 16. The remaining layers are the honest boundary before the
   oscillator-to-learning-system resting point.
+
+## 25. Phase-18 common path carrier and tightness seam
+
+`OscillatorPathTightness.lean` supplies the first common path-space layer without
+pretending that deterministic interpolation proves stochastic compactness:
+
+- every existing Foundation finite word has a continuous polygonal interpolation
+  written as a finite sum of clipped ramps;
+- the interpolation agrees exactly with the first and terminal samples and has an
+  explicit global modulus bounded by the word's total variation;
+- cyclic oscillator words are embedded through unit complex phasors before chordal
+  interpolation, so the ambient path is continuous across the `0 = 2*pi` seam;
+- `TightIdentifiedUniqueCertificate` asks for tightness of the actual law family,
+  identification of every cluster law, and uniqueness of the limiting problem;
+- Prokhorov compactness constructs the compact carrier, after which the existing
+  weak-process theorem gives convergence of the full law sequence.
+
+The deterministic variation estimate is not a tightness proof for a diffusive
+chain: its total variation can diverge even when stochastic cancellations produce a
+tight family. The next probabilistic obligation is therefore a high-probability
+temporal-modulus estimate for an explicit clocked interpolation, followed by passage
+of the finite Dynkin identity to cluster laws and well-posedness of the limiting
+martingale problem. No Poisson clock, cadlag law, Brownian motion, SDE, or process
+limit is claimed at this phase.
