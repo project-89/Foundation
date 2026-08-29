@@ -810,3 +810,44 @@ martingale-problem graph topology. `GraphNormFourierClassApproximation` records 
 remaining premise explicitly. Poisson/cadlag interpolation, path tightness,
 passage of the Dynkin identity to cluster laws, and well-posedness of the torus
 martingale problem remain open; no process convergence is inferred here.
+
+## 28. Phase-21 dyadic Kuramoto local characteristics
+
+`DyadicKuramotoLocalCharacteristics.lean` closes the uniform clock, bracket,
+and statewise drift obligations left visible by the clocked-word donor:
+
+- `kuramotoCouplingL1` is the entrywise coupling-matrix `L¹` size, and both
+  `realKuramotoEnergy` and every certified finite-grid restriction are proved
+  to have absolute value at most that quantity, without symmetry or
+  zero-diagonal assumptions;
+- every allowed actual sparse thermal edge is bounded by
+  `rateScale / mesh^2`, where
+  `rateScale = (mobility / beta) * exp (beta * couplingL1)`;
+- exact reindexing through `cyclicNeighborEquiv`, rather than a loose
+  destination-cardinality estimate, bounds the outgoing rate by
+  `2 * sites * rateScale / mesh^2`;
+- `canonicalDyadicKuramotoClock` strictly dominates every outgoing rate with
+  frequency `((2 * sites + 1) * rateScale) / mesh^2`, including at zero sites,
+  and its frequency times mesh squared is proved exactly equal to the
+  level-independent numerator;
+- the actual configuration-phasor rate-weighted squared increment is bounded
+  by `2 * sites * rateScale`; the zero-site case is proved separately and
+  contributes exactly no jump;
+- `rateDrift` records the deterministic statewise rate drift. Its real and
+  imaginary phasor coordinates are proved exactly equal to the actual sparse
+  generator applied to the existing cosine and sine Fourier atoms;
+- coefficient-`L¹` bounds on the explicit finite-Fourier generator images,
+  together with configuration-uniform generator convergence and a finite
+  coarse-level sum, prove one uniform statewise phasor-drift bound over every
+  dyadic level and stored configuration.
+
+The last theorem is deliberately called a **statewise rate-drift bound**, not
+a predictable-drift theorem. Foundation still has no infinite clocked process,
+arrival-time construction, adapted filtration, compensator, or stopping-time
+restart law for this chain. The proved second-moment scale is proportional to
+`|t-s|`, which lies on the critical boundary and by itself does not imply
+continuous-path tightness through Kolmogorov. A future donor must construct the
+actual process, prove conditional martingale/bracket estimates at stopping
+times, and supply an Aldous-Ascoli argument (or genuinely stronger moments).
+No path tightness, Brownian/SDE identification, martingale-problem solution, or
+process convergence is inferred here.
