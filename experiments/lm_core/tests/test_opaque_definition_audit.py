@@ -1315,6 +1315,324 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         self.assertNotIn(".rate", desired_path)
         self.assertNotIn("stagedPhysicalRateProduct", desired_path)
 
+    def test_committed_size_parametric_star_chain_roles_do_not_drift(self) -> None:
+        path = (
+            AUDIT.DEFAULT_MANIFEST.parent
+            / "size_parametric_star_chain_clr_opaque_audit.json"
+        )
+        manifest = AUDIT.validate_manifest_shape(AUDIT.read_canonical_json(path))
+        AUDIT.verify_source_bindings(ROOT, manifest)
+        AUDIT.verify_source_declaration_inventory(ROOT, manifest)
+        self.assertEqual(
+            manifest["audit_id"],
+            "OSR-SIZE-PARAMETRIC-STAR-CHAIN-CLR-OPAQUE-AUDIT-V1",
+        )
+        self.assertEqual(
+            set(manifest["load_bearing_source_paths"]),
+            {
+                "Foundation/Rung0_Substrate/Bessel.lean",
+                "Foundation/Rung0_Substrate/CLR.lean",
+                "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+                "Foundation/Rung0_Substrate/DegreeThreeStarChain.lean",
+                "Foundation/Rung0_Substrate/NonorthogonalAddressedLearning.lean",
+                "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+                "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+                "Foundation/Rung0_Substrate/SizeParametricStarChainCLRWitness.lean",
+                "Foundation/Rung0_Substrate/ThreeBondStarCLRCouplingFieldDynamics.lean",
+                "docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/EXPLICIT_WITNESS_BLIND_DEFINITION_AUDIT.md",
+                "docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/PHASE0_DECLARATION_AUDIT.md",
+            },
+        )
+        direct_scientific_definition_owners = {
+            "Foundation/Rung0_Substrate/Bessel.lean",
+            "Foundation/Rung0_Substrate/CLR.lean",
+            "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+            "Foundation/Rung0_Substrate/DegreeThreeStarChain.lean",
+            "Foundation/Rung0_Substrate/NonorthogonalAddressedLearning.lean",
+            "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+            "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+            "Foundation/Rung0_Substrate/SizeParametricStarChainCLRWitness.lean",
+            "Foundation/Rung0_Substrate/ThreeBondStarCLRCouplingFieldDynamics.lean",
+        }
+        self.assertEqual(
+            direct_scientific_definition_owners
+            & set(manifest["load_bearing_source_paths"]),
+            direct_scientific_definition_owners,
+        )
+        self.assertEqual(
+            direct_scientific_definition_owners
+            & {row["path"] for row in manifest["source_bindings"]},
+            direct_scientific_definition_owners,
+        )
+
+        witness = "Foundation.Rung0.SizeParametricStarChainCLRWitness."
+        expected_non_theorem_cards = {
+            "P42_001": (
+                "primitive_data",
+                0,
+                {
+                    witness + "CouplingRepresentation",
+                    witness + "Stage",
+                    witness + "a",
+                    witness + "commonGain",
+                    witness + "instDecidableTaskEven",
+                    witness + "taskEven",
+                },
+            ),
+            "P42_002": (
+                "derived_quantity",
+                1,
+                {
+                    witness + "b",
+                    witness + "cycleRadius",
+                    witness + "d",
+                    witness + "edgeCodeAt",
+                    witness + "edgeField",
+                    witness + "edgeFirst",
+                    witness + "edgeSecond",
+                    witness + "initialCoupling",
+                    witness + "initialEdgeValue",
+                    witness + "maskCue",
+                    witness + "nextTask",
+                    witness + "rho",
+                    witness + "taskAlignmentNat",
+                    witness + "taskBaseNat",
+                    witness + "taskSignNat",
+                },
+            ),
+            "P42_003": (
+                "empirical_bridge",
+                2,
+                {witness + "hotThreshold", witness + "targetReadout"},
+            ),
+            "P42_004": (
+                "prospective_selector",
+                3,
+                {
+                    witness + "instDecidableIsHot",
+                    witness + "isHot",
+                    witness + "maskResidual",
+                    witness + "selectUniqueHot",
+                },
+            ),
+            "P42_005": (
+                "derived_phase_action",
+                3,
+                {witness + "phaseClamp"},
+            ),
+            "P42_006": (
+                "comparison_fixture",
+                3,
+                {
+                    witness + "aggregateScheduledSquaredError",
+                    witness + "connectorLevelAt",
+                    witness + "kappa",
+                    witness + "kappaSquareSum",
+                    witness + "privateLevelAt",
+                    witness + "scheduledEdgeLevel",
+                    witness + "scheduledError",
+                    witness + "scheduledField",
+                    witness + "writeEdgeLevels",
+                },
+            ),
+            "P42_007": (
+                "derived_clr_field",
+                5,
+                {witness + "actualField", witness + "selectedTaskCLREuler"},
+            ),
+            "P42_008": (
+                "derived_quantity",
+                6,
+                {witness + "aggregateActualSquaredError"},
+            ),
+            "P42_009": (
+                "ablation_fixture",
+                6,
+                {
+                    witness + "gatedActuatorUpdate",
+                    witness + "withoutForwardConnectorCLREuler",
+                    witness + "withoutForwardConnectorCue",
+                    witness + "withoutForwardConnectorError",
+                    witness + "withoutForwardConnectorField",
+                    witness + "withoutPrivateSpokeCLREuler",
+                    witness + "withoutPrivateSpokeCue",
+                    witness + "withoutPrivateSpokeError",
+                    witness + "withoutPrivateSpokeField",
+                    witness + "withoutPrivateSpokeFollowupField",
+                },
+            ),
+            "P42_010": (
+                "documentary_metadata",
+                8,
+                {
+                    witness + "node_aggregateActualSquaredError_total_drop",
+                    witness + "sizeParametricStarChainCLRScope",
+                },
+            ),
+        }
+        actual_non_theorem_cards = {
+            card["code"]: (
+                card["role"],
+                card["causal_stage"],
+                {
+                    row["name"]
+                    for row in card["declarations"]
+                    if row["kind"] != "theorem"
+                },
+            )
+            for card in manifest["cards"]
+            if any(row["kind"] != "theorem" for row in card["declarations"])
+        }
+        self.assertEqual(actual_non_theorem_cards, expected_non_theorem_cards)
+        theorem_cards = {
+            (card["code"], card["role"], card["causal_stage"])
+            for card in manifest["cards"]
+            for row in card["declarations"]
+            if row["kind"] == "theorem"
+        }
+        self.assertEqual(theorem_cards, {("P42_011", "theorem_conclusion", 7)})
+        self.assertEqual(
+            sum(
+                row["kind"] == "theorem"
+                for card in manifest["cards"]
+                for row in card["declarations"]
+            ),
+            167,
+        )
+        self.assertEqual(len(manifest["scopes"]), 1)
+        self.assertEqual(len(manifest["scopes"][0]["exemptions"]), 120)
+        for absent_role in ("runtime_receipt", "selection_premise"):
+            self.assertFalse(
+                [
+                    row
+                    for card in manifest["cards"]
+                    if card["role"] == absent_role
+                    for row in card["declarations"]
+                ]
+            )
+
+        rows = {
+            row["name"]: row
+            for card in manifest["cards"]
+            for row in card["declarations"]
+        }
+        root = "Foundation.Rung0."
+        self.assertEqual(
+            set(rows[witness + "actualField"]["required_dependencies"]),
+            {
+                witness + "initialCoupling",
+                witness + "selectUniqueHot",
+                witness + "selectedTaskCLREuler",
+            },
+        )
+        self.assertTrue(
+            {
+                witness + "commonGain",
+                witness + "scheduledField",
+                witness + "withoutForwardConnectorField",
+                witness + "withoutPrivateSpokeField",
+                root + "addressedDeltaUpdate",
+            }.issubset(rows[witness + "actualField"]["forbidden_dependencies"])
+        )
+        self.assertEqual(
+            set(rows[witness + "selectedTaskCLREuler"]["required_dependencies"]),
+            {
+                witness + "phaseClamp",
+                root
+                + "ThreeBondStarCLRCouplingFieldDynamics.selectedThreeBondStarCLREuler",
+            },
+        )
+        self.assertTrue(
+            {
+                witness + "commonGain",
+                witness + "maskResidual",
+                witness + "scheduledField",
+                witness + "selectUniqueHot",
+                witness + "targetReadout",
+                root + "addressedDeltaUpdate",
+            }.issubset(
+                rows[witness + "selectedTaskCLREuler"]["forbidden_dependencies"]
+            )
+        )
+        self.assertEqual(
+            set(rows[witness + "selectUniqueHot"]["required_dependencies"]),
+            {
+                witness + "hotThreshold",
+                witness + "isHot",
+                witness + "maskResidual",
+            },
+        )
+        self.assertEqual(
+            set(
+                rows[witness + "aggregateActualSquaredError_total_drop"][
+                    "required_dependencies"
+                ]
+            ),
+            {
+                witness + "actualField",
+                witness + "aggregateActualSquaredError",
+                witness + "aggregateActualSquaredError_initial",
+                witness + "aggregateActualSquaredError_terminal",
+            },
+        )
+        self.assertEqual(
+            set(
+                rows[witness + "n100_initialCoupling_has_no_inert_site"][
+                    "required_dependencies"
+                ]
+            ),
+            {witness + "initialCoupling_every_site_active"},
+        )
+        self.assertEqual(
+            set(rows[witness + "n100_actual_total_drop"]["required_dependencies"]),
+            {
+                witness + "n100_actual_initial_squared_error",
+                witness + "n100_actual_terminal_squared_error",
+            },
+        )
+        self.assertEqual(
+            set(
+                rows[witness + "withoutForwardConnector_selector_halts"][
+                    "required_dependencies"
+                ]
+            ),
+            {witness + "selectUniqueHot", witness + "withoutForwardConnectorField"},
+        )
+        self.assertEqual(
+            set(
+                rows[witness + "withoutPrivateSpoke_selector_continues"][
+                    "required_dependencies"
+                ]
+            ),
+            {witness + "selectUniqueHot", witness + "withoutPrivateSpokeField"},
+        )
+
+        stages = {
+            row["name"]: card["causal_stage"]
+            for card in manifest["cards"]
+            for row in card["declarations"]
+        }
+        self.assertLess(
+            stages[witness + "targetReadout"], stages[witness + "selectUniqueHot"]
+        )
+        self.assertLess(
+            stages[witness + "hotThreshold"], stages[witness + "selectUniqueHot"]
+        )
+        self.assertLess(
+            stages[witness + "selectUniqueHot"], stages[witness + "actualField"]
+        )
+        self.assertLess(
+            stages[witness + "phaseClamp"], stages[witness + "actualField"]
+        )
+        self.assertLess(
+            stages[witness + "actualField"],
+            stages[witness + "aggregateActualSquaredError"],
+        )
+        self.assertLess(
+            stages[witness + "aggregateActualSquaredError_total_drop"],
+            stages[witness + "node_aggregateActualSquaredError_total_drop"],
+        )
+
     def test_sealed_manifest_without_semantic_report_fails(self) -> None:
         self.manifest_path.write_bytes(AUDIT.canonical_bytes(self.manifest))
         with self.assertRaisesRegex(AUDIT.AuditError, "requires a Lean semantic report"):
