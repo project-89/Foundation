@@ -381,6 +381,49 @@ class RuntimePreparedTransactionTests(unittest.TestCase):
             self.assertNotIn("phase", rejected)
             self.assertNotIn("coupling", rejected)
 
+    def test_tampered_prepared_receipt_rejects_after_recomputed_hash(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            receipt_path = root / "prepared.json"
+            rejection_path = root / "rejected.json"
+            prepared = subprocess.run(
+                self._prepare_command(
+                    TASK_PATH, PRECOMMIT_PATH, receipt_path, rejection_path
+                ),
+                cwd=ROOT,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertEqual(prepared.returncode, 0, prepared.stderr.decode())
+            receipt = json.loads(receipt_path.read_text(encoding="ascii"))
+            receipt["stages"][0]["selection"]["selected_address"] = "right"
+            body = {
+                key: value for key, value in receipt.items() if key != "receipt_sha256"
+            }
+            receipt["receipt_sha256"] = hashlib.sha256(
+                P.canonical_json_bytes(body)
+            ).hexdigest()
+            receipt_path.write_bytes(P.canonical_json_bytes(receipt))
+            verified = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / P.VERIFY_REL),
+                    "--root", str(ROOT),
+                    "--implementation-manifest", str(MANIFEST_PATH),
+                    "--authority", str(AUTHORITY_PATH),
+                    "--task", str(TASK_PATH),
+                    "--precommit", str(PRECOMMIT_PATH),
+                    "--receipt", str(receipt_path),
+                ],
+                cwd=ROOT,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertNotEqual(verified.returncode, 0)
+            self.assertIn(b"independent recomputation", verified.stderr)
+
     def test_fabricated_task_and_matching_local_precommit_cannot_borrow_authority(self) -> None:
         task = fresh_task()
         task["initial_coupling"][2]["value"] = {"d": "2", "n": "3"}
