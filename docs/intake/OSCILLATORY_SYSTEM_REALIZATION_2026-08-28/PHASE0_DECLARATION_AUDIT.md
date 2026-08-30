@@ -1887,3 +1887,110 @@ independent reference-tree predicate had been grouped with observed support.
 Because the dedicated Phase-40 role test is shared custody, Phase 38 and Phase
 39 must re-certify under their ordinary CLI commands before this tranche can
 be reviewed for main.
+
+## 48. Phase-41 stopped joint phase/CLR history lift
+
+`TwoActualJumpAdaptiveProcess.lean` and
+`TargetCausalTwoStepCLRJointProcess.lean` replace the former product of two
+separately frozen continuous-time rates with one finite normalized Markov row
+law.  The carrier keeps the current phase beside a raw `root | one | two`
+event record and recursively decodes the real coupling field by replaying one
+total CLR actuator.  Constructors are deliberately total and carry no
+intrinsic acceptance proof.  Only records produced by the branch-ordered
+`advance` operation acquire the selected, admissible, nonself interpretation.
+
+Every controlled action has a PMF row.  At a preterminal state, the phase row
+is computed from the target-nudged reversible rates at the coupling decoded
+from the pre-history, using the deterministic clock “sum of every escape rate
+plus one.”  The phase outcome is then mapped through `advance`.  A
+uniformization self-loop is discarded before the write gate; an off-policy or
+inadmissible nonself outcome moves phase without consuming history or changing
+the decoded coupling; only a selected and admissible nonself outcome records
+the event and applies CLR.  Every two-record history is an absorbing point
+mass for every action, including malformed raw inhabitants.
+
+The Phase-38 specialization makes the missing orientation explicit.  Its
+policy reads only decoded pre-history, its admissibility predicate demands
+equality with the existing fail-closed target-causal executor, and its total
+actuator is the existing reciprocal CLR Euler write.  The packaged
+`phase38Law` is therefore a selection premise: the thermal phase kernel
+supplies lawful possibilities and probabilities, while the target-specific
+controller decides which nonself event becomes a coupling write.  Detailed
+balance is not being smuggled into the learning orientation.
+
+The desired raw history is proved, rather than defined, to be the two accepted
+advances and to decode exactly to the existing initial, first, and second
+adaptive states.  Its probability is evaluated in a genuine monadic two-step
+PMF.  The exact theorem contains both uniformization denominators, and the
+resulting path mass is strictly positive.  This is not the earlier raw product
+of continuous-time rates.
+
+The controls are part of the same total law.  Forward and reverse off-policy
+phase moves have positive normalized mass but retain the first coupling.  The
+policy-selected reverse move also has positive thermal mass, yet the oriented
+executor rejects it and `advance` leaves it phase-only.  The frozen-write
+ablation rejects every action and destination and preserves root history and
+initial coupling for every outcome.  The self-loop and terminal receipts are
+quantified at the controlled-row level rather than only for the selected
+policy row.
+
+This closes one finite, homogeneous, two-actual-write, stopped process law for
+the Phase-38 task.  It does not assert a reversible adaptive kernel, joint
+detailed balance, a continuous-time adaptive generator, an unbounded or
+all-time changing field, a process limit, the size-parametric topology family,
+arbitrary targets, or runtime construction.  Those ceilings are written into
+both module scope strings and must survive any later audit under opaque names.
+
+### 48.1 Phase-41 fail-closed opaque audit
+
+The canonical schema-v2 manifest
+`target_causal_two_step_clr_joint_process_opaque_audit.json` classifies all 124
+source-authored declarations in the two modules into 16 cards: 39
+non-theorems and 85 theorems.  The generic raw carrier/law schemas are
+primitive interfaces, while endpoint enumeration, history replay, frozen
+phase kernel, rows, path PMF, adaptive embedding, CLR actuator, policy,
+admissibility, desired histories, reverse probes, and frozen control are
+separate cards.  `phase38Law` is the sole `selection_premise`; there are zero
+`runtime_receipt` declarations.  All authored theorems occupy one conclusion
+card, and the scope strings and node metadata remain documentary data.
+
+This tranche forced two audit-tool repairs instead of weakening the science
+census.  The source inventory now tracks nested namespace, section, and mutual
+stacks, so the declarations under `History` cannot be flattened into false
+module-level names.  It also rejects mismatched or unterminated stacks,
+scope-escaped declarations, dotted declaration heads, and unsupported access
+forms.  The Lean probe now recognizes Mathlib's exact `deriving Fintype`
+instance and `proxyType`/`proxyTypeEquiv` compiler products, while still
+requiring every generated declaration to be present by exact name in the
+manifest.  The resulting compiled auxiliary census is 163 declarations: 49
+in the Phase-38 specialization and 114 in the generic module.
+
+The anti-tautology fence fixes the direction of construction.  The physical
+phase kernel must consume the decoded pre-coupling and strict finite-exit
+clock and is forbidden from the post-event executor.  `controlledRow` must be
+the mapped full phase PMF, so off-policy mass cannot be silently dropped.
+`advance` must expose its terminal/self/actual/off-policy/inadmissible branches.
+The prospective policy must consume the decoded pre-history and is barred from
+the destination and executor result.  The admissibility predicate must consume
+the actual CLR outcome and existing lawful executor.  The packaged law must
+consume the explicit policy, guard, actuator, initial coupling, and physical
+rate family.  The desired path must consume the normalized two-step PMF and is
+forbidden from the old staged rate product and `addressedDeltaUpdate`.
+
+The compact guarantee is required to consume normalized-row, actual-advance,
+self-loop, every-action terminal, exact/positive path-mass, positive
+off-policy/reverse, reverse-rejection, phase-only, and universal frozen-control
+theorems.  A dedicated hostile test locks those dependencies, the 124-row
+census, the 85-theorem count, direct-definition owner custody, raw-history
+wording, sole selection premise, and absent runtime receipt.  Existing report
+injection, omitted-declaration, omitted-binding, and caller-supplied-report
+attacks remain fail-closed in the shared test suite.
+
+The direct scientific definition threat model binds the owners of the sparse
+rate and kernel carriers, uniformization clock, coupling field and reciprocal
+CLR actuator, finite phase support, Phase-38 target/controller/executor, and
+both audited modules.  The broader Phase-38 custody set and both audit roadmap
+surfaces are also content-bound.  Because the namespace scanner, Lean probe,
+shared hostile test, and roadmap bindings changed, the Phase-38, Phase-39, and
+Phase-40 manifests must all pass fresh ordinary CLI re-certification before
+the joint-process seal is reviewable.

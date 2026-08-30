@@ -847,6 +847,474 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         self.assertLess(stages[witness + "phaseNudge"], stages[witness + "proposedStep"])
         self.assertLess(stages[witness + "proposedStep"], stages[witness + "lawfulStep"])
 
+    def test_committed_joint_process_roles_and_attack_fences_do_not_drift(self) -> None:
+        path = (
+            AUDIT.DEFAULT_MANIFEST.parent
+            / "target_causal_two_step_clr_joint_process_opaque_audit.json"
+        )
+        manifest = AUDIT.validate_manifest_shape(AUDIT.read_canonical_json(path))
+        AUDIT.verify_source_bindings(ROOT, manifest)
+        AUDIT.verify_source_declaration_inventory(ROOT, manifest)
+        self.assertEqual(
+            manifest["audit_id"],
+            "OSR-TARGET-CAUSAL-TWO-STEP-CLR-JOINT-PROCESS-OPAQUE-AUDIT-V1",
+        )
+        self.assertEqual(
+            [
+                (scope["module"], scope["namespace"])
+                for scope in manifest["scopes"]
+            ],
+            [
+                (
+                    "Foundation.Rung0_Substrate.TargetCausalTwoStepCLRJointProcess",
+                    "Foundation.Rung0.TargetCausalTwoStepCLRJointProcess",
+                ),
+                (
+                    "Foundation.Rung0_Substrate.TwoActualJumpAdaptiveProcess",
+                    "Foundation.Rung0.TwoActualJumpAdaptiveProcess",
+                ),
+            ],
+        )
+        exemptions = {
+            scope["namespace"]: {
+                row["declaration"] for row in scope["exemptions"]
+            }
+            for scope in manifest["scopes"]
+        }
+        self.assertEqual(
+            {namespace: len(names) for namespace, names in exemptions.items()},
+            {
+                "Foundation.Rung0.TargetCausalTwoStepCLRJointProcess": 49,
+                "Foundation.Rung0.TwoActualJumpAdaptiveProcess": 114,
+            },
+        )
+        generic_namespace = "Foundation.Rung0.TwoActualJumpAdaptiveProcess"
+        self.assertLessEqual(
+            {
+                generic_namespace + ".History.proxyType",
+                generic_namespace + ".History.proxyTypeEquiv",
+                generic_namespace + ".JointState.proxyType",
+                generic_namespace + ".JointState.proxyTypeEquiv",
+                generic_namespace + ".instFintypeHistory",
+                generic_namespace + ".instFintypeJointState",
+            },
+            exemptions[generic_namespace],
+        )
+
+        generic = "Foundation.Rung0.TwoActualJumpAdaptiveProcess."
+        joint = "Foundation.Rung0.TargetCausalTwoStepCLRJointProcess."
+        expected_non_theorem_cards = {
+            "P41_001": (
+                "primitive_data",
+                0,
+                {
+                    generic + "History",
+                    generic + "JointState",
+                    generic + "Law",
+                    joint + "AdaptiveJointState",
+                    joint + "JointHistory",
+                },
+            ),
+            "P41_002": (
+                "derived_quantity",
+                1,
+                {
+                    generic + "History.Terminal",
+                    generic + "History.decodeCoupling",
+                    generic + "History.record",
+                    generic + "preCoupling",
+                    joint + "endpointBondFintype",
+                },
+            ),
+            "P41_003": (
+                "derived_quantity",
+                2,
+                {
+                    generic + "finiteExitSumClock",
+                    generic + "kernelRowPMF",
+                    generic + "phaseKernel",
+                    generic + "phaseRow",
+                },
+            ),
+            "P41_004": ("guarded_executor", 3, {generic + "advance"}),
+            "P41_005": (
+                "derived_quantity",
+                4,
+                {
+                    generic + "controlledRow",
+                    generic + "policyRow",
+                    generic + "twoStepPathPMF",
+                },
+            ),
+            "P41_006": ("derived_quantity", 5, {joint + "adaptiveStateAt"}),
+            "P41_007": (
+                "derived_clr_field",
+                6,
+                {joint + "actionOutcome", joint + "actualCLRActuator"},
+            ),
+            "P41_008": (
+                "prospective_selector",
+                7,
+                {joint + "prospectivePolicy"},
+            ),
+            "P41_009": (
+                "guard_predicate",
+                8,
+                {joint + "controlledActionAdmissible"},
+            ),
+            "P41_010": ("selection_premise", 9, {joint + "phase38Law"}),
+            "P41_011": (
+                "comparison_fixture",
+                10,
+                {
+                    joint + "jointFirstState",
+                    joint + "jointInitialState",
+                    joint + "jointSecondState",
+                },
+            ),
+            "P41_012": (
+                "derived_quantity",
+                11,
+                {
+                    joint + "decodeAdaptiveState",
+                    joint + "desiredTwoStepPathPMF",
+                    joint + "firstPhysicalClock",
+                    joint + "initialPhysicalClock",
+                },
+            ),
+            "P41_013": (
+                "comparison_fixture",
+                12,
+                {
+                    joint + "reversePhaseOnlyState",
+                    joint + "reverseProbeState",
+                    joint + "reverseSourceAdaptiveState",
+                },
+            ),
+            "P41_014": ("ablation_fixture", 13, {joint + "frozenJointState"}),
+            "P41_015": (
+                "theorem_conclusion",
+                14,
+                {joint + "TargetCausalTwoStepCLRJointProcessGuarantees"},
+            ),
+            "P41_016": (
+                "documentary_metadata",
+                15,
+                {
+                    generic + "twoActualJumpAdaptiveProcessScope",
+                    joint + "node_targetCausalTwoStepCLRJointProcessGuarantees",
+                    joint + "targetCausalTwoStepCLRJointProcessScope",
+                },
+            ),
+        }
+        actual_non_theorem_cards = {
+            card["code"]: (
+                card["role"],
+                card["causal_stage"],
+                {
+                    row["name"]
+                    for row in card["declarations"]
+                    if row["kind"] != "theorem"
+                },
+            )
+            for card in manifest["cards"]
+        }
+        self.assertEqual(actual_non_theorem_cards, expected_non_theorem_cards)
+        theorem_cards = {
+            (card["code"], card["role"], card["causal_stage"])
+            for card in manifest["cards"]
+            for row in card["declarations"]
+            if row["kind"] == "theorem"
+        }
+        self.assertEqual(theorem_cards, {("P41_015", "theorem_conclusion", 14)})
+        self.assertEqual(
+            sum(
+                row["kind"] == "theorem"
+                for card in manifest["cards"]
+                for row in card["declarations"]
+            ),
+            85,
+        )
+        self.assertFalse(
+            [card for card in manifest["cards"] if card["role"] == "runtime_receipt"]
+        )
+        self.assertEqual(
+            {
+                row["name"]
+                for card in manifest["cards"]
+                if card["role"] == "selection_premise"
+                for row in card["declarations"]
+            },
+            {joint + "phase38Law"},
+        )
+
+        expected_load_bearing_paths = {
+            "Foundation/Rung0_Substrate/Bessel.lean",
+            "Foundation/Rung0_Substrate/CLR.lean",
+            "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+            "Foundation/Rung0_Substrate/DyadicKuramotoGeneratorDynkinBinding.lean",
+            "Foundation/Rung0_Substrate/FiniteNoisyOscillatorThermodynamics.lean",
+            "Foundation/Rung0_Substrate/FiniteNonequilibriumFreeEnergy.lean",
+            "Foundation/Rung0_Substrate/FinitePhaseGridGeneratorConsistency.lean",
+            "Foundation/Rung0_Substrate/Kuramoto.lean",
+            "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+            "Foundation/Rung0_Substrate/OscillatorLearningRealizationBridge.lean",
+            "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+            "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+            "Foundation/Rung0_Substrate/SparseNoisyOscillatorThermodynamics.lean",
+            "Foundation/Rung0_Substrate/SparseOscillatorFluctuationTheorem.lean",
+            "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRJointProcess.lean",
+            "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRPhysics.lean",
+            "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRWitness.lean",
+            "Foundation/Rung0_Substrate/TwoActualJumpAdaptiveProcess.lean",
+            "docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/EXPLICIT_WITNESS_BLIND_DEFINITION_AUDIT.md",
+            "docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/PHASE0_DECLARATION_AUDIT.md",
+        }
+        self.assertEqual(
+            set(manifest["load_bearing_source_paths"]), expected_load_bearing_paths
+        )
+        direct_scientific_definition_owners = {
+            "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+            "Foundation/Rung0_Substrate/FinitePhaseGridGeneratorConsistency.lean",
+            "Foundation/Rung0_Substrate/SparseNoisyOscillatorThermodynamics.lean",
+            "Foundation/Rung0_Substrate/SparseOscillatorFluctuationTheorem.lean",
+            "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRJointProcess.lean",
+            "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRPhysics.lean",
+            "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRWitness.lean",
+            "Foundation/Rung0_Substrate/TwoActualJumpAdaptiveProcess.lean",
+        }
+        self.assertLessEqual(
+            direct_scientific_definition_owners,
+            set(manifest["load_bearing_source_paths"]),
+        )
+        self.assertLessEqual(
+            direct_scientific_definition_owners,
+            {row["path"] for row in manifest["source_bindings"]},
+        )
+
+        rows = {
+            row["name"]: row
+            for card in manifest["cards"]
+            for row in card["declarations"]
+        }
+
+        def assert_fence(
+            name: str,
+            *,
+            required: set[str] | None = None,
+            forbidden: set[str] | None = None,
+        ) -> None:
+            self.assertLessEqual(
+                required or set(), set(rows[name]["required_dependencies"])
+            )
+            self.assertLessEqual(
+                forbidden or set(), set(rows[name]["forbidden_dependencies"])
+            )
+
+        assert_fence(
+            generic + "phaseKernel",
+            required={generic + "finiteExitSumClock", generic + "preCoupling"},
+            forbidden={generic + "advance", joint + "*"},
+        )
+        assert_fence(
+            generic + "controlledRow",
+            required={generic + "advance", generic + "phaseRow"},
+            forbidden={joint + "*"},
+        )
+        assert_fence(
+            generic + "twoStepPathPMF",
+            required={generic + "policyRow"},
+            forbidden={
+                "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.stagedPhysicalRateProduct",
+                joint + "*",
+            },
+        )
+        assert_fence(
+            joint + "prospectivePolicy",
+            required={
+                generic + "History.decodeCoupling",
+                joint + "actualCLRActuator",
+                "Foundation.Rung0.TargetCausalTwoStepCLRWitness.selectBond",
+            },
+            forbidden={
+                joint + "actionOutcome",
+                joint + "controlledActionAdmissible",
+                "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawfulTargetCausalStep",
+                "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetPhaseNudge",
+            },
+        )
+        assert_fence(
+            joint + "controlledActionAdmissible",
+            required={
+                joint + "actionOutcome",
+                joint + "adaptiveStateAt",
+                "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawfulTargetCausalStep",
+            },
+            forbidden={
+                "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.stagedPhysicalRateProduct",
+                "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetNudgedRates",
+            },
+        )
+        assert_fence(
+            joint + "phase38Law",
+            required={
+                generic + "Law",
+                joint + "actualCLRActuator",
+                joint + "controlledActionAdmissible",
+                joint + "prospectivePolicy",
+                "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetNudgedRates",
+            },
+            forbidden={
+                joint + "desiredTwoStepPathPMF",
+                joint + "frozenJointState",
+                joint + "jointFirstState",
+                joint + "jointSecondState",
+                "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.stagedPhysicalRateProduct",
+            },
+        )
+        assert_fence(
+            joint + "desiredTwoStepPathPMF",
+            required={
+                generic + "twoStepPathPMF",
+                joint + "jointInitialState",
+                joint + "phase38Law",
+            },
+            forbidden={
+                "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.stagedPhysicalRateProduct",
+                "Foundation.Rung0.addressedDeltaUpdate",
+            },
+        )
+        assert_fence(
+            joint + "frozenJointState",
+            forbidden={
+                joint + "actualCLRActuator",
+                "Foundation.Rung0.CLRCouplingFieldDynamics.CouplingField",
+            },
+        )
+        assert_fence(
+            joint + "targetCausalTwoStepCLRJointProcessGuarantees",
+            required={
+                generic + "controlledRow_normalized",
+                joint + "desiredTwoStepPathPMF_exact",
+                joint + "desiredTwoStepPathPMF_positive",
+                joint + "first_joint_advance",
+                joint + "forward_offPolicy_mass_positive",
+                joint + "frozen_all_actions_never_admissible",
+                joint + "frozen_every_outcome_preserves_coupling",
+                joint + "frozen_every_outcome_preserves_history",
+                joint + "initial_uniformization_selfLoop_no_write",
+                joint + "jointSecond_absorbing_every_action",
+                joint + "second_joint_advance",
+                joint + "selected_reverse_advance_is_phaseOnly",
+                joint + "selected_reverse_mass_positive",
+                joint + "selected_reverse_not_admissible",
+            },
+            forbidden={
+                "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.stagedPhysicalRateProduct",
+                "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetCausalTwoStepCompositeGuarantees",
+                "Foundation.Rung0.addressedDeltaUpdate",
+            },
+        )
+
+        theorem_names = {
+            row["name"]
+            for card in manifest["cards"]
+            for row in card["declarations"]
+            if row["kind"] == "theorem"
+        }
+        self.assertLessEqual(
+            {
+                generic + "advance_self",
+                generic + "controlledRow_normalized",
+                generic + "controlledRow_terminal",
+                generic + "twoStepPathPMF_apply",
+                joint + "forward_offPolicy_mass_positive",
+                joint + "frozen_every_outcome_preserves_history",
+                joint + "initial_uniformization_selfLoop_no_write",
+                joint + "jointSecond_absorbing_every_action",
+                joint + "reverse_offPolicy_mass_positive",
+                joint + "selected_reverse_advance_is_phaseOnly",
+                joint + "selected_reverse_not_admissible",
+            },
+            theorem_names,
+        )
+        raw_card = next(card for card in manifest["cards"] if card["code"] == "P41_001")
+        self.assertIn("raw", (raw_card["opaque_description"] + raw_card["reveal"]).lower())
+        self.assertIn("not intrinsically accepted", raw_card["reveal"].lower())
+
+    def test_joint_process_source_keeps_prestate_and_total_row_branch_order(self) -> None:
+        generic_source = (
+            ROOT
+            / "Foundation/Rung0_Substrate/TwoActualJumpAdaptiveProcess.lean"
+        ).read_text(encoding="utf-8")
+        joint_source = (
+            ROOT
+            / "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRJointProcess.lean"
+        ).read_text(encoding="utf-8")
+
+        def block(source: str, start: str, end: str) -> str:
+            first = source.index(start)
+            return source[first : source.index(end, first)]
+
+        phase_kernel = block(
+            generic_source,
+            "noncomputable def phaseKernel",
+            "/-- The normalized frozen-pre-field phase row.",
+        )
+        self.assertIn("law.phaseRates (preCoupling law state)", phase_kernel)
+        self.assertIn("finiteExitSumClock rates", phase_kernel)
+        self.assertNotIn("law.actuator", phase_kernel)
+        self.assertNotIn("advance", phase_kernel)
+
+        advance = block(
+            generic_source,
+            "noncomputable def advance",
+            "/-- A normalized row exists for every action and every history.",
+        )
+        terminal = advance.index("if state.history.Terminal")
+        self_loop = advance.index("else if next = state.phase")
+        accepted = advance.index("else if action = law.policy state")
+        record = advance.index("state.history.record")
+        self.assertLess(terminal, self_loop)
+        self.assertLess(self_loop, accepted)
+        self.assertLess(accepted, record)
+
+        controlled = block(
+            generic_source,
+            "noncomputable def controlledRow",
+            "/-- Closing the controlled rows with a separate pre-state policy",
+        )
+        self.assertIn("if state.history.Terminal then PMF.pure state", controlled)
+        self.assertIn("(phaseRow law state).map (advance law action state)", controlled)
+        self.assertNotIn("filter", controlled)
+
+        path_pmf = block(
+            generic_source,
+            "noncomputable def twoStepPathPMF",
+            "@[simp] theorem twoStepPathPMF_apply",
+        )
+        self.assertEqual(path_pmf.count(".bind"), 2)
+        self.assertNotIn(".rate", path_pmf)
+        self.assertNotIn("stagedPhysicalRateProduct", path_pmf)
+
+        policy = block(
+            joint_source,
+            "noncomputable def prospectivePolicy",
+            "/-- Phase 38 as one total controlled law.",
+        )
+        self.assertIn("state.history.decodeCoupling", policy)
+        for destination_name in ("after", "next", "actionOutcome", "lawfulTargetCausalStep"):
+            self.assertNotIn(destination_name, policy)
+
+        desired_path = block(
+            joint_source,
+            "noncomputable def desiredTwoStepPathPMF",
+            "theorem desiredTwoStepPathPMF_exact",
+        )
+        self.assertIn("twoStepPathPMF phase38Law jointInitialState", desired_path)
+        self.assertNotIn(".rate", desired_path)
+        self.assertNotIn("stagedPhysicalRateProduct", desired_path)
+
     def test_sealed_manifest_without_semantic_report_fails(self) -> None:
         self.manifest_path.write_bytes(AUDIT.canonical_bytes(self.manifest))
         with self.assertRaisesRegex(AUDIT.AuditError, "requires a Lean semantic report"):

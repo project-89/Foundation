@@ -402,3 +402,87 @@ The reveal remains one explicit finite point.  It does not supply the generic
 arbitrary-target/common-law theorem, thermodynamic orientation, or a process
 limit.  Those are still live intake records.  The finite chain is evidence for
 an extensible mechanism, not permission to rename the open family as proved.
+
+## Phase-41 opaque audit delta: stopped joint phase/CLR law
+
+The two Phase-41 modules were reread as a field graph before their scientific
+names were credited.  The blind inventory is:
+
+| Opaque card | Field-only description | Classification |
+|---|---|---|
+| P41_001 | A finite raw event-record carrier, a current-phase carrier, a schema containing an initial value, total actuator, rate family, policy, and admissibility relation, plus two Phase-38 type aliases | primitive interface data, not an inhabited process receipt |
+| P41_002 | Terminal test, append operation, recursive actuator replay, decoded pre-field, and exhaustive endpoint enumeration | derived history mechanics |
+| P41_003 | Sum-of-exits-plus-one clock, normalized kernel row, frozen-pre-field kernel, and PMF phase row | derived physical kernel |
+| P41_004 | Terminal-first, self-loop-second, selected/admissible-write-third event lift | guarded executor |
+| P41_005 | Every-action controlled PMF, pre-state policy closure, and monadic two-step PMF | derived normalized process quantities |
+| P41_006--P41_007 | Phase/field embedding, total reciprocal CLR actuator, and actuator outcome | derived adaptive and CLR fields |
+| P41_008 | A policy computed only from recursively decoded pre-history | prospective selector |
+| P41_009 | Equality between the existing lawful executor result and the same actuator outcome | guard predicate |
+| P41_010 | The concrete Phase-38 package selecting one actuator, physical rate family, policy, and guard | explicit selection premise |
+| P41_011--P41_014 | Desired raw history candidates, decoded states and clocks, normalized path object, reverse probes, and frozen root fixture | comparison, derived, and ablation fixtures |
+| P41_015 | All authored branch, normalization, decode, mass, control, and guarantee propositions | theorem conclusions |
+| P41_016 | Scope strings and theorem-node metadata | documentary metadata |
+
+Stripped of names, the central distinction survives.  `History.one` and
+`History.two` are unrestricted constructors.  They do not certify that their
+payloads were selected, admissible, nonself, contiguous, or reachable.  The
+accepted-event meaning comes only from theoremically evaluating `advance` from
+the root.  The three named desired states are therefore comparison fixtures,
+not primitive process observations.
+
+The physical and oriented halves are also visibly separate.  A normalized
+phase row is evaluated at the coupling replayed from the pre-history.  The
+prospective policy cannot inspect the sampled destination.  The selected
+nonself outcome becomes a write only if the independent admissibility relation
+accepts it.  In the Phase-38 inhabitant that relation calls the existing
+target-causal `Option` executor and compares its result with the state produced
+by the same total CLR actuator.  The oriented package is honestly labeled a
+selection premise; the thermal kernel is not credited with choosing the
+learning direction.
+
+The probability headline is no longer a loose product of two rates.  The path
+object is built by two PMF binds over the state-dependent policy rows.  The
+later theorem unfolds it to the product of two normalized masses, each divided
+by the strict clock at its own frozen pre-field, and proves the result positive.
+This makes the first CLR write load-bearing for the second phase law without
+pretending that the joint controlled kernel is reversible.
+
+The hostile controls block the easy relabelings.  Self-loop mass is positive
+but cannot write or consume history.  Terminal absorption is proved for every
+controlled action.  Forward and reverse off-policy moves retain positive
+physical mass and are phase-only.  The selected reverse move is also
+physically positive but rejected by the oriented guard.  A frozen first-write
+counterfactual rejects every action/destination and preserves root history and
+initial coupling for every possible phase outcome.  Thus dropped off-policy
+mass, writable diagonal steps, destination-dependent policy, post-field rate
+evaluation, and policy-only terminal stopping would each break a named theorem
+or dependency fence.
+
+The mechanical manifest covers 124 authored declarations and 163 exact
+compiler auxiliaries across two module-qualified scopes.  Its 16 cards contain
+85 theorems, one explicit selection-premise declaration, and no runtime
+receipt.  The source parser was strengthened to follow nested namespace,
+section, and mutual stacks after it initially flattened the five declarations
+under `History`.  The semantic probe was strengthened narrowly for the exact
+Fintype-derived instance/proxy machinery after it correctly rejected six
+previously unsupported compiler products.  Neither repair exempts anonymous or
+untracked authored declarations; every compiler product remains exact-name
+enumerated and present-checked.
+
+The audit fence requires the frozen-pre-field clock/kernel, full normalized
+controlled row, branch-ordered executor, pre-history-only selector, actuator-
+matched admissibility, explicit packaged law, and bind-built path object.  It
+forbids the old staged raw rate product and `addressedDeltaUpdate` from the path
+definition and compact guarantee.  The guarantee must consume both actual
+advances, exact and positive normalized path mass, the self-loop and
+every-action terminal receipts, positive reverse/off-policy controls, selected
+reverse rejection, and the universal frozen ablation.
+
+This seal is intentionally smaller than the phrase “adaptive learning
+process” can suggest.  It proves one finite homogeneous stopped law with two
+actual writes for the Phase-38 task.  It does not prove joint detailed balance,
+a reversible coupling update, a continuous-time adaptive generator, an
+unbounded/all-time changing field, a process limit, generic size/topology,
+arbitrary tasks, or runtime conformance.  The heap has yielded a living little
+machine, not a crown: every stronger claim remains a separate construction and
+audit obligation.
