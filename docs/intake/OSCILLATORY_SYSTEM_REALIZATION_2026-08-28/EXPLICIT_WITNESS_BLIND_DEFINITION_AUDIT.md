@@ -140,3 +140,99 @@ target-generated plasticity.
 This delta is still manually synchronized.  It does not satisfy the
 fail-closed manifest requirement above; the absence of that checker remains a
 live queued hardening item.
+
+## Phase-38 opaque audit delta: target-causal staged CLR
+
+The two-step candidate was reread after replacing every semantic name by an
+opaque card.  The cards, before reveal, were:
+
+| Card | Field-only description | Classification |
+|---|---|---|
+| TC_001 | A closed two-value token and a two-slot table fixed before any transition | primitive task data |
+| TC_002 | A reciprocal four-by-four path matrix, two endpoint addresses, one nonzero middle connector, and one common source phase word | primitive substrate data |
+| TC_003 | A deterministic table-and-address function that replaces one endpoint phase | prospective phase controller / selection premise |
+| TC_004 | Absolute error of a reciprocal matrix readout against the table value, followed by a deterministic left tie-break | prospective selector |
+| TC_005 | Select TC_004, form TC_003, then replace exactly that reciprocal matrix pair by one Euler step of a target-independent scalar drift | derived phase action and derived CLR field |
+| TC_006 | Return TC_005 only when both anchor invariants and the nearest-neighbour relation hold; otherwise return no state | fail-closed selection gate |
+| TC_007 | Reapply TC_004 and TC_005 to the first accepted field | causally staged derived field |
+| TC_008 | Two reciprocal matrix cues, their full vectorization, and one common scalar gain | derived decoder quantities |
+| TC_009 | Squared mismatch between actual endpoint cosines and TC_001, added with fixed weight to the frozen matrix energy | explicit target-conditioned physical model |
+| TC_010 | Reversible nearest-neighbour rates derived from TC_009 separately at each frozen field | derived stochastic quantities |
+| TC_011 | Exact field/update equalities, contractions, support, rate, topology, and ablation statements | theorem conclusions |
+| TC_012 | A future artifact that constructs TC_001--TC_004 from authenticated runtime inputs | runtime receipt, absent here |
+
+### Reveal and dependency result
+
+| Card | Reveal |
+|---|---|
+| TC_001 | `BinaryTarget`, `TargetTable`, `mixedTarget`, `swappedTarget`, `targetCoupling`, and `targetReadout` |
+| TC_002 | `EndpointBond`, `initialCoupling`, `initialPhase`, and the protected bridge |
+| TC_003 | `targetPhase`, target-derived `targetAlignment`, and `targetPhaseNudge` |
+| TC_004 | `bondCue`, `bondResidual`, and `selectBond` |
+| TC_005 | `proposedTargetCausalStep`, `firstState`, and their exact CLR field theorems |
+| TC_006 | `AnchorsFixed` and `lawfulTargetCausalStep` |
+| TC_007 | `secondState`, the selector-switch theorem, and the second exact CLR field theorem |
+| TC_008 | `leftCue`, `rightCue`, the three representations, and `commonLearningRate` |
+| TC_009 | `phaseMismatchLoss`, `nudgeStrength`, and `targetNudgedEnergy` |
+| TC_010 | `targetNudgedRates` and `stagedPhysicalRateProduct` |
+| TC_011 | `TargetCausalTwoStepGuarantees`, `TargetCausalTwoStepPhysicalGuarantees`, and their composite theorem |
+| TC_012 | no declaration |
+
+The opaque graph changed the implementation in material ways.  An early draft
+used an independent target-alignment lookup, selected on one directed scalar
+entry while learning used a reciprocal readout, and allowed an unsupported
+diagonal phase proposal to write the field.  All three would have compiled.
+They were replaced respectively by alignment derived from the phase code, a
+selector on the actual addressed readout error, and an `Option` executor that
+checks fixed anchors and cyclic support before returning the proposed state.
+The same audit also forced the target-swapped *second* leg to be compared at
+the right bond; comparing only the left coordinate would merely carry the
+first-step difference forward.
+
+After those repairs, the opaque dependency graph supports the narrower causal
+claim.  TC_001 changes TC_003, TC_003 changes the actual cosine consumed by the
+target-blind CLR law, the resulting TC_005 field changes TC_004's next choice,
+and TC_007 is derived from that new field.  Freezing TC_005 leaves the original
+tie, repeats the left clamp, and TC_006 rejects the diagonal proposal.  The
+target-swapped input produces two different accepted phase actions and two
+different field writes under the same graph, radius, gain law, and tie-break.
+
+The physical reread found one further non-obvious boundary.  The first field
+write is necessary for the selector switch, but its changed left-bond energy
+cancels from the selected right-edge energy difference.  It does not change
+that edge's exact rate.  The source now proves this invariance explicitly so
+selection causality cannot be misread as local rate causality.
+
+TC_012 remains absent.  The hard phase controller is exogenous, not a theorem
+of thermal relaxation, and the two frozen rate laws are not one adaptive CTMC.
+Those are genuine queued boundaries, not names waiting to be unfolded.
+
+## Phase-38 mechanical audit seal
+
+The Phase-38 opaque reread is now backed by
+`target_causal_two_step_opaque_audit.json`.  Its 14 cards cover all 232 public,
+source-authored declarations in the two target-causal modules.  The compiled
+probe checks all authored theorem axiom bases and accepts compiler scaffolding
+only through 93 exact, present-checked auxiliary names.  The validator binds
+the audited sources, load-bearing dependency sources, audit implementation,
+tests, axiom allowlist, Lake configuration, and Lean toolchain.  Certification
+is available only through the ordinary command that rebuilds the exact target
+and generates a fresh private semantic report; direct report validation is
+explicitly non-certifying.
+
+The final nameless classification contains no runtime receipt and no free
+selection premise.  The fixed task table and nudge strength are primitive data;
+target-to-coupling, target-to-phase, and target-to-readout maps are empirical
+bridges; Bessel calibration, cue geometry, and target alignment are derived;
+the current-field residual rule is the prospective selector; the target phase
+replacement is the derived action; the two fields are CLR-derived; anchor
+fixity is a guard predicate; and the `Option`-valued lawful step is a guarded
+executor.  The audited causal stages put selection before phase action, phase
+action before CLR, and the guard before acceptance.
+
+This mechanical pass itself caught and corrected an erroneous
+`runtime_receipt` label, an overbroad primitive-data card, and an inverted
+selector/action order.  Those errors would not have falsified a Lean theorem.
+Their detection is evidence that the failure mode remains live and that the
+audit must remain routine.  The seal is scoped to Phase 38; the earlier manual
+`D_001`--`D_011` inventory has not yet been migrated into this manifest.

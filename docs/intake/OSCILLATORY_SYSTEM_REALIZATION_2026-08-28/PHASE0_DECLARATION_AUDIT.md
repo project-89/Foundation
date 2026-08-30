@@ -1520,3 +1520,125 @@ Consequently `RSCH-3682144572b6bcbaf7f6` remains queued for multi-transition
 composition/interference, a target-to-alignment law, and topology ablations.
 The even-site family, runtime construction, fail-closed blind-audit checker,
 and filtered process-limit records likewise remain open.
+
+## 45. Phase-38 target-causal two-step CLR witness
+
+`TargetCausalTwoStepCLRWitness.lean` and
+`TargetCausalTwoStepCLRPhysics.lean` close the next explicit mechanism point.
+This is no longer two independent learning witnesses placed side by side.  One
+fixed binary target table, one represented-readout residual selector, one
+target-independent CLR radius, and one common normalized learning rate are
+declared before either post-field exists.  On the connected reciprocal path
+
+`0 --(2)-- 1 --(1)-- 2 --(2)-- 3`,
+
+the selector initially ties and deterministically chooses the left endpoint
+bond.  The target phase clamp changes its actual cosine alignment, the bare
+target-blind CLR law definitionally constructs the first reciprocal field, and
+Lean then proves that complete field vector equal to the existing addressed
+delta update.  The resulting represented error contraction changes the same
+selector's residual ranking, so it chooses the distinct right endpoint bond.
+A second supported phase clamp and a second definitionally CLR field write
+produce the nested two-address update.  The two fixed-address writes commute
+because their cues are orthogonal; the adaptive selector stages them in one
+specific order and is not claimed to commute.
+
+The causal joints are explicit:
+
+- target alignment is derived from the target phase code rather than stored as
+  a parallel lookup table;
+- the selector measures the same reciprocal represented error used by the
+  addressed update, not an unrelated one-direction scalar residual;
+- the cue norms are exactly `2`, the common rate is `R0(2)/2`, and the actual
+  normalization product is exactly `R0(2)` with `0 < R0(2) < 1`;
+- both scalar coupling losses strictly decrease, and the CLR drift is typed as
+  a positive-preconditioned negative derivative of each fixed target loss;
+- a fail-closed executor checks the fixed-anchor invariant and cyclic
+  nearest-neighbour support before returning either post-state; the two real
+  steps and the target-swapped counterfactual return `some`, while freezing
+  the first field makes the repeated clamp diagonal and returns `none`;
+- the nonzero bridge readout survives both writes and the final positive
+  support is the connected four-site path.  Deleting the bridge removes every
+  support edge across the explicit `{0,1} | {2,3}` cut.  Its certified role is
+  protected memory and connectivity, not generation of either endpoint drift.
+
+The physical companion uses the squared mismatch between the target-derived
+alignment and each actual bond cosine as an explicit loss penalty in the
+frozen-field energy.  The first supported move is evaluated under
+`initialCoupling`; the second is evaluated under the CLR-derived first field.
+Both strictly descend their own target-nudged energy, obey detailed balance,
+and have exact positive sparse thermal rates
+
+`16 * exp(8 - 5*sqrt(2)) / pi^2` and
+`16 * exp(2 - sqrt(2)) / pi^2`.
+
+Their product is only a staged positive-rate receipt.  It is not a probability
+or cylinder of one adaptive phase/coupling CTMC.  A load-bearing honesty theorem
+also shows that the first field write changes the selector but not the numerical
+rate of the selected second edge: the changed left-bond energy contributes the
+same offset at both endpoints of that right-edge move.  The first write is
+causal for address selection, not for that local rate value.  The second move
+is uphill for bare Kuramoto energy and becomes descending only after the target
+penalty; its reverse remains thermally supported, so detailed balance still
+does not choose the learning orientation.
+
+The ablation surface now includes the frozen-first-write selector failure, two
+lawful target-swapped stages with distinct final phase and field, one-alignment
+target blindness, a mismatched CLR radius, bridge deletion, the bare-energy
+second edge, and positive reverse support.  These are theorem-level cuts in the
+construction rather than names attached to a successful after-state.
+
+This explicit point materially advances `RSCH-3682144572b6bcbaf7f6`, but does
+not close the full queued record.  The target-to-phase map is an exogenous hard
+controller accepted on a proved fixed-anchor domain; no relaxation theorem
+derives the clamp from target data, no runtime constructs the table or selector,
+and no joint adaptive Markov process evolves phase and coupling.  There is no
+field-work/common-ceiling capital ledger across the changing coupling fields,
+no size-parametric or non-path topology family, and no theorem for arbitrary
+continuous targets or more than these two orthogonal writes.  Those larger
+formal and runtime obligations remain on the existing P0 intake rather than
+being silently relabelled as consequences of this witness.
+
+### 45.1 Phase-38 fail-closed opaque audit
+
+Phase 38 now has a machine-enforced audit specific to its two new modules.  The
+canonical manifest
+`target_causal_two_step_opaque_audit.json`, the standard-library validator
+`opaque_definition_audit.py`, and `Tools/OpaqueDefinitionAudit.lean` bind 232
+source-authored declarations into 14 semantic cards.  Ninety-three
+compiler-generated declarations are exempt only by exact name and checked
+presence; there is no suffix or wildcard escape.  Nineteen source, tool,
+allowlist, Lake-manifest, and toolchain files are content-bound.  The ordinary seal
+command rebuilds the exact physics target, generates its own semantic report
+in a private temporary directory, verifies that the two local compiled modules
+do not change during the probe, and checks every authored theorem against the
+axiom allowlist.  Caller-supplied reports can be validated for testing but can
+never return a certification result.
+
+The audit result was not null.  It changed both implementation and audit
+language.  Before the seal, the blind pass removed a parallel target-alignment
+lookup, made selection use the same reciprocal represented error as the
+addressed update, rejected unsupported diagonal phase proposals before they
+could write the field, and corrected the target-swapped second-leg comparison.
+It also exposed one private proof helper, which was made public and audited.
+During manifest review it caught three further category errors: the guarded
+executor had been mislabeled as a runtime receipt; derived Bessel calibration,
+cue geometry, and carrier packaging had been grouped with primitive data; and
+the card order placed phase action before the selector that supplies its
+address.  The corrected graph is
+
+`primitive/bridge -> selector -> phase action -> CLR field -> guard -> executor`.
+
+There are zero `runtime_receipt` and zero `selection_premise` declarations in
+this Phase-38 manifest.  `AnchorsFixed` is a guard predicate, and
+`lawfulTargetCausalStep` is a mathematical guarded executor.  The automatically
+discovered hostile test suite checks committed source fingerprints, declaration
+coverage, and the load-bearing role/order assignments on routine CI; the
+fresh-build semantic command is the more expensive seal/review gate.
+
+This does not retroactively machine-certify the older `D_001`--`D_011` manual
+inventory or the whole historical theorem chain.  Migrating those earlier
+cards into the same fail-closed regime remains separate audit hardening.  The
+Phase-38 seal therefore supports exactly the new target-causal modules and
+their content-bound dependencies, not a blanket semantic endorsement of every
+older definition.
