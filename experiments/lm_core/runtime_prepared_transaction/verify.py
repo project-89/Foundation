@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import subprocess
 from dataclasses import dataclass
@@ -378,17 +379,44 @@ def safe_file(root: Path, relative: object, label: str) -> Path:
 
 
 def git_run(root: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
+    environment = {
+        key: value for key, value in os.environ.items() if not key.startswith("GIT_")
+    }
+    environment["GIT_NO_REPLACE_OBJECTS"] = "1"
     try:
         return subprocess.run(
-            ["git", *args], cwd=root, check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE
+            ["git", "--no-replace-objects", *args],
+            cwd=root,
+            check=False,
+            env=environment,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
         )
     except OSError as exc:
         raise VerificationError(f"cannot inspect git custody: {exc}") from exc
 
 
+def git_tree_entry(root: Path, commit: str, path: str) -> bytes | None:
+    result = git_run(root, "ls-tree", "-z", "--full-tree", commit, "--", path)
+    if result.returncode != 0:
+        raise VerificationError(
+            f"cannot inspect committed path {path!r}; incomplete/corrupt history"
+        )
+    rows = [row for row in result.stdout.split(b"\0") if row]
+    if not rows:
+        return None
+    if len(rows) != 1 or b"\t" not in rows[0] or rows[0].split(b"\t", 1)[1] != path.encode():
+        raise VerificationError(f"ambiguous committed path lookup: {path!r}")
+    return rows[0]
+
+
 def git_show(root: Path, commit: str, path: str) -> bytes | None:
+    if git_tree_entry(root, commit, path) is None:
+        return None
     result = git_run(root, "show", f"{commit}:{path}")
-    return result.stdout if result.returncode == 0 else None
+    if result.returncode != 0:
+        raise VerificationError(f"committed path exists but is unreadable: {path!r}")
+    return result.stdout
 
 
 def strict_ancestor(root: Path, older: str, newer: str, label: str) -> None:
@@ -455,6 +483,14 @@ def verify_custody(
     expected_entrypoint: str,
 ) -> Custody:
     root = root.resolve(strict=True)
+    top_level = git_run(root, "rev-parse", "--show-toplevel")
+    if top_level.returncode != 0 or Path(
+        top_level.stdout.decode("utf-8", errors="strict").strip()
+    ).resolve(strict=True) != root:
+        raise VerificationError("custody root is not exact git worktree root")
+    shallow = git_run(root, "rev-parse", "--is-shallow-repository")
+    if shallow.returncode != 0 or shallow.stdout.strip() != b"false":
+        raise VerificationError("custody requires complete non-shallow git history")
     manifest_path = safe_file(root, MANIFEST_REL, "canonical manifest")
     authority_path = safe_file(root, AUTHORITY_REL, "canonical authority")
     if manifest_raw != manifest_path.read_bytes() or authority_raw != authority_path.read_bytes():
@@ -711,44 +747,6 @@ def verify_candidate(
     }
 
 
-def _expected_prepared(candidate: dict[str, Any], custody: Custody) -> dict[str, Any]:
-    if candidate.get("schema_id") != CANDIDATE_SCHEMA or candidate.get("status") != "candidate_unsealed":
-        raise VerificationError("unsealed candidate expected")
-    body = {key: value for key, value in candidate.items() if key != "candidate_sha256"}
-    body["schema_id"] = RECEIPT_SCHEMA
-    body["status"] = "prepared"
-    body["implementation_binding"] = {
-        "authority_sha256": custody.authority_sha256,
-        "implementation_commit": custody.implementation_commit,
-        "manifest_sha256": custody.manifest_sha256,
-        "repository_head": custody.repository_head,
-    }
-    return {**body, "receipt_sha256": hashlib.sha256(stable(body)).hexdigest()}
-
-
-def _verify_prepared_with_custody(
-    task_raw: bytes,
-    precommit_raw: bytes,
-    receipt_raw: bytes,
-    custody: Custody,
-) -> dict[str, Any]:
-    receipt = load(receipt_raw, "receipt")
-    supplied_hash = receipt.get("receipt_sha256")
-    body = {key: value for key, value in receipt.items() if key != "receipt_sha256"}
-    if supplied_hash != hashlib.sha256(stable(body)).hexdigest():
-        raise VerificationError("receipt self-hash mismatch")
-    candidate = reconstruct_candidate(
-        task_raw, precommit_raw, custody.manifest_sha256
-    )
-    if receipt != _expected_prepared(candidate, custody):
-        raise VerificationError("receipt differs from custody-aware independent recomputation")
-    return {
-        "input_sha256": hashlib.sha256(task_raw).hexdigest(),
-        "receipt_sha256": supplied_hash,
-        "status": "recomputed_under_validated_custody",
-    }
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", type=Path, required=True)
@@ -771,12 +769,45 @@ def main(argv: Sequence[str] | None = None) -> int:
             raise VerificationError(
                 "supplied task/precommit differ from immutable authority-bound fixture bytes"
             )
-        result = _verify_prepared_with_custody(
-            task_raw,
-            precommit_raw,
-            args.receipt.read_bytes(),
-            custody,
+        receipt = load(args.receipt.read_bytes(), "receipt")
+        supplied_hash = receipt.get("receipt_sha256")
+        receipt_body = {
+            key: value for key, value in receipt.items() if key != "receipt_sha256"
+        }
+        if supplied_hash != hashlib.sha256(stable(receipt_body)).hexdigest():
+            raise VerificationError("receipt self-hash mismatch")
+        candidate = reconstruct_candidate(
+            task_raw, precommit_raw, custody.manifest_sha256
         )
+        candidate_body = {
+            key: value for key, value in candidate.items() if key != "candidate_sha256"
+        }
+        if candidate.get("candidate_sha256") != hashlib.sha256(
+            stable(candidate_body)
+        ).hexdigest():
+            raise VerificationError("independently reconstructed candidate hash mismatch")
+        expected_body = dict(candidate_body)
+        expected_body["schema_id"] = RECEIPT_SCHEMA
+        expected_body["status"] = "prepared"
+        expected_body["implementation_binding"] = {
+            "authority_sha256": custody.authority_sha256,
+            "implementation_commit": custody.implementation_commit,
+            "manifest_sha256": custody.manifest_sha256,
+            "repository_head": custody.repository_head,
+        }
+        expected = {
+            **expected_body,
+            "receipt_sha256": hashlib.sha256(stable(expected_body)).hexdigest(),
+        }
+        if receipt != expected:
+            raise VerificationError(
+                "receipt differs from custody-aware independent recomputation"
+            )
+        result = {
+            "input_sha256": hashlib.sha256(task_raw).hexdigest(),
+            "receipt_sha256": supplied_hash,
+            "status": "recomputed_under_validated_custody",
+        }
     except (OSError, VerificationError) as exc:
         raise SystemExit(f"NOT VERIFIED: {exc}") from exc
     result["status"] = "verified_prepared_candidate"

@@ -326,6 +326,8 @@ class RuntimePreparedTransactionTests(unittest.TestCase):
         ]
 
     def test_authoritative_clis_are_the_only_promoting_surface(self) -> None:
+        self.assertFalse(hasattr(P, "_promote_candidate"))
+        self.assertFalse(hasattr(V, "_verify_prepared_with_custody"))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             out = root / "prepared.json"
@@ -360,6 +362,24 @@ class RuntimePreparedTransactionTests(unittest.TestCase):
             )
             self.assertEqual(verified.returncode, 0, verified.stderr.decode())
             self.assertEqual(json.loads(verified.stdout)["status"], "verified_prepared_candidate")
+
+    def test_equal_output_paths_replace_stale_success_with_rejection(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            shared = Path(directory) / "shared.json"
+            shared.write_text('{"status":"prepared","stale":true}\n', encoding="ascii")
+            result = subprocess.run(
+                self._prepare_command(TASK_PATH, PRECOMMIT_PATH, shared, shared),
+                cwd=ROOT,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            rejected = json.loads(shared.read_text(encoding="ascii"))
+            self.assertEqual(rejected["status"], "rejected_noncertifying")
+            self.assertNotIn("stale", rejected)
+            self.assertNotIn("phase", rejected)
+            self.assertNotIn("coupling", rejected)
 
     def test_fabricated_task_and_matching_local_precommit_cannot_borrow_authority(self) -> None:
         task = fresh_task()
@@ -447,6 +467,20 @@ class RuntimePreparedTransactionTests(unittest.TestCase):
         self.assertNotEqual(producer.implementation_commit, producer.repository_head)
         for path in P.IMPLEMENTATION_ONLY_PATHS:
             self.assertIsNone(P._git_show(ROOT, producer.precommit_commit, path))
+
+    def test_git_lookup_errors_are_not_treated_as_path_absence(self) -> None:
+        with self.assertRaises(P.PreparedTransactionError):
+            P._git_show(ROOT, "0" * 40, P.PREPARE_REL)
+        with self.assertRaises(V.VerificationError):
+            V.git_show(ROOT, "0" * 40, P.PREPARE_REL)
+
+    def test_ci_checkouts_preserve_runtime_custody_history(self) -> None:
+        for relative in (
+            ".github/workflows/foundation-ci.yml",
+            ".github/workflows/foundation-forensic.yml",
+        ):
+            workflow = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn("fetch-depth: 0", workflow)
 
 
 if __name__ == "__main__":

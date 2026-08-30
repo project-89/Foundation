@@ -96,6 +96,16 @@ recomputes every field transition and trace row, and compares the whole
 receipt.  It never trusts receipt booleans or calls producer code.  Recomputing
 the receipt's self-hash after tampering does not make it valid.
 
+Custody is deliberately local and source-bound.  Both commands require the
+exact repository root, a complete non-shallow history, strict
+precommit-before-implementation-before-authority ancestry, and Git reads with
+replacement objects and ambient `GIT_*` overrides disabled.  A missing path is
+distinguished from an unreadable or corrupt object.  This is not a signed
+external timestamp, transparency-log inclusion, or protection against a
+colluding party that controls the repository, Git executable, interpreter,
+and reviewed authority bytes.  External consumers must pin the reported
+authority hash and repository head in their own trust system.
+
 The producer requires a separate rejection-output path.  Any task, custody,
 guard, or arithmetic failure writes only a `rejected_noncertifying` artifact
 containing byte identities and a reason; it contains no phase or coupling

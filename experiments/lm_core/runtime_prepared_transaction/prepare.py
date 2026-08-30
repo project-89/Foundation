@@ -477,11 +477,16 @@ def _safe_bound_file(root: Path, relative: object, label: str) -> Path:
 
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
+    environment = {
+        key: value for key, value in os.environ.items() if not key.startswith("GIT_")
+    }
+    environment["GIT_NO_REPLACE_OBJECTS"] = "1"
     try:
         return subprocess.run(
-            ["git", *args],
+            ["git", "--no-replace-objects", *args],
             cwd=root,
             check=False,
+            env=environment,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
         )
@@ -489,9 +494,29 @@ def _git(root: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
         raise PreparedTransactionError(f"cannot inspect git custody: {exc}") from exc
 
 
+def _git_tree_entry(root: Path, commit: str, path: str) -> bytes | None:
+    result = _git(root, "ls-tree", "-z", "--full-tree", commit, "--", path)
+    if result.returncode != 0:
+        raise PreparedTransactionError(
+            f"cannot inspect committed path {path!r}; repository history is incomplete or corrupt"
+        )
+    rows = [row for row in result.stdout.split(b"\0") if row]
+    if not rows:
+        return None
+    if len(rows) != 1 or b"\t" not in rows[0] or rows[0].split(b"\t", 1)[1] != path.encode():
+        raise PreparedTransactionError(f"ambiguous committed path lookup for {path!r}")
+    return rows[0]
+
+
 def _git_show(root: Path, commit: str, path: str) -> bytes | None:
+    if _git_tree_entry(root, commit, path) is None:
+        return None
     result = _git(root, "show", f"{commit}:{path}")
-    return result.stdout if result.returncode == 0 else None
+    if result.returncode != 0:
+        raise PreparedTransactionError(
+            f"committed path {path!r} exists but its bytes cannot be read"
+        )
+    return result.stdout
 
 
 def _strict_ancestor(root: Path, older: str, newer: str, label: str) -> None:
@@ -562,6 +587,14 @@ def validate_custody(
     expected_entrypoint: str,
 ) -> Custody:
     root = root.resolve(strict=True)
+    top_level = _git(root, "rev-parse", "--show-toplevel")
+    if top_level.returncode != 0 or Path(
+        top_level.stdout.decode("utf-8", errors="strict").strip()
+    ).resolve(strict=True) != root:
+        raise PreparedTransactionError("custody root is not the exact git worktree root")
+    shallow = _git(root, "rev-parse", "--is-shallow-repository")
+    if shallow.returncode != 0 or shallow.stdout.strip() != b"false":
+        raise PreparedTransactionError("custody requires a complete, non-shallow git history")
     manifest_path = _safe_bound_file(root, MANIFEST_REL, "canonical manifest")
     authority_path = _safe_bound_file(root, AUTHORITY_REL, "canonical authority")
     if manifest_raw != manifest_path.read_bytes():
@@ -844,25 +877,6 @@ def prepare_candidate(
     return {**body, "candidate_sha256": candidate_hash}
 
 
-def _promote_candidate(candidate: dict[str, Any], custody: Custody) -> dict[str, Any]:
-    if candidate.get("schema_id") != CANDIDATE_SCHEMA or candidate.get("status") != "candidate_unsealed":
-        raise PreparedTransactionError("only an unsealed candidate can be promoted")
-    if candidate.get("implementation_binding") != {
-        "claimed_manifest_sha256": custody.manifest_sha256
-    }:
-        raise PreparedTransactionError("candidate manifest claim differs from validated custody")
-    body = {key: value for key, value in candidate.items() if key != "candidate_sha256"}
-    body["schema_id"] = RECEIPT_SCHEMA
-    body["status"] = "prepared"
-    body["implementation_binding"] = {
-        "authority_sha256": custody.authority_sha256,
-        "implementation_commit": custody.implementation_commit,
-        "manifest_sha256": custody.manifest_sha256,
-        "repository_head": custody.repository_head,
-    }
-    return {**body, "receipt_sha256": hashlib.sha256(canonical_json_bytes(body)).hexdigest()}
-
-
 def rejection_receipt(task_raw: bytes, precommit_raw: bytes, reason: str) -> dict[str, Any]:
     """Return a noncertifying failure artifact with no phase or coupling field."""
     body: dict[str, Any] = {
@@ -883,8 +897,6 @@ def _clear_output_pair(root: Path, out: Path, rejection: Path) -> tuple[Path, Pa
     root = root.resolve(strict=True)
     out_resolved = out.resolve(strict=False)
     rejection_resolved = rejection.resolve(strict=False)
-    if out_resolved == rejection_resolved:
-        raise PreparedTransactionError("success and rejection outputs must be distinct")
     protected = {
         (root / path).resolve(strict=False)
         for path in REQUIRED_IMPLEMENTATION_BINDINGS | {MANIFEST_REL, AUTHORITY_REL}
@@ -895,9 +907,19 @@ def _clear_output_pair(root: Path, out: Path, rejection: Path) -> tuple[Path, Pa
             raise PreparedTransactionError(f"{label} output aliases a protected input/source")
         if not path.parent.exists() or not path.parent.is_dir() or path.parent.is_symlink():
             raise PreparedTransactionError(f"{label} output parent must be an existing real directory")
+        if path.is_dir() and not path.is_symlink():
+            raise PreparedTransactionError(f"{label} output is a directory")
+    if out_resolved == rejection_resolved:
+        if out_resolved.exists() or out_resolved.is_symlink():
+            out_resolved.unlink()
+        reason = "success and rejection outputs must be distinct"
+        _atomic_write(
+            out_resolved,
+            canonical_json_bytes(rejection_receipt(b"", b"", reason)),
+        )
+        raise PreparedTransactionError(reason)
+    for path in (out_resolved, rejection_resolved):
         if path.exists() or path.is_symlink():
-            if path.is_dir() and not path.is_symlink():
-                raise PreparedTransactionError(f"{label} output is a directory")
             path.unlink()
     return out_resolved, rejection_resolved
 
@@ -956,7 +978,36 @@ def main(argv: Sequence[str] | None = None) -> int:
             precommit_raw,
             implementation_manifest_sha256=custody.manifest_sha256,
         )
-        receipt = _promote_candidate(candidate, custody)
+        candidate_hash = candidate.get("candidate_sha256")
+        candidate_body = {
+            key: value for key, value in candidate.items() if key != "candidate_sha256"
+        }
+        if candidate_hash != hashlib.sha256(
+            canonical_json_bytes(candidate_body)
+        ).hexdigest():
+            raise PreparedTransactionError("recomputed candidate self-hash mismatch")
+        if (
+            candidate.get("schema_id") != CANDIDATE_SCHEMA
+            or candidate.get("status") != "candidate_unsealed"
+            or candidate.get("implementation_binding")
+            != {"claimed_manifest_sha256": custody.manifest_sha256}
+        ):
+            raise PreparedTransactionError("recomputed candidate is not promotable")
+        receipt_body = dict(candidate_body)
+        receipt_body["schema_id"] = RECEIPT_SCHEMA
+        receipt_body["status"] = "prepared"
+        receipt_body["implementation_binding"] = {
+            "authority_sha256": custody.authority_sha256,
+            "implementation_commit": custody.implementation_commit,
+            "manifest_sha256": custody.manifest_sha256,
+            "repository_head": custody.repository_head,
+        }
+        receipt = {
+            **receipt_body,
+            "receipt_sha256": hashlib.sha256(
+                canonical_json_bytes(receipt_body)
+            ).hexdigest(),
+        }
         _atomic_write(out_path, canonical_json_bytes(receipt))
     except (OSError, PreparedTransactionError) as exc:
         if out_path is not None and (out_path.exists() or out_path.is_symlink()):
