@@ -233,7 +233,7 @@ def hotThreshold : ℝ := 7 * d
 def isHot (field : CouplingField 8) (mask : StarMask) : Prop :=
   hotThreshold < maskResidual field mask
 
-noncomputable instance (field : CouplingField 8) (mask : StarMask) :
+noncomputable instance instDecidableIsHot (field : CouplingField 8) (mask : StarMask) :
     Decidable (isHot field mask) := Classical.propDecidable _
 
 /-- Fail-closed unique-hot selector.  Ties and multiple hot addresses return
