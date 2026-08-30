@@ -229,7 +229,8 @@ def isSupportedDerivedInstanceInfo (env : Environment) (info : ConstantInfo) : B
   let body := info.type.getForallBody
   match body.getAppFn.constName? with
   | some className =>
-      if className != ``DecidableEq && className != ``Repr then
+      if className != ``DecidableEq && className != `Fintype &&
+          className != ``Repr then
         false
       else
         body.getAppArgs.any fun argument =>
@@ -240,6 +241,20 @@ def isSupportedDerivedInstanceInfo (env : Environment) (info : ConstantInfo) : B
               | _ => false
           | none => false
   | none => false
+
+/-- Mathlib's `deriving Fintype` elaborator creates these two declarations as
+side effects of `proxy_equiv%`.  Recognize only the exact documented suffixes
+under an inductive parent; source-authored declarations are excluded by the
+caller and must still appear in the manifest inventory. -/
+def isSupportedFintypeProxyAuxiliary (env : Environment) : Name → Bool
+  | .str parent suffix =>
+      if suffix != "proxyType" && suffix != "proxyTypeEquiv" then
+        false
+      else
+        match env.find? parent with
+        | some (.inductInfo _) => true
+        | _ => false
+  | _ => false
 
 partial def hasSupportedDerivedInstanceAncestor (env : Environment) : Name → Bool
   | .anonymous => false
@@ -274,6 +289,7 @@ def isCompilerGenerated (env : Environment) (name : Name)
       isDerivedDecEqAuxiliary env name ||
       (!sourceAuthored &&
         (isSupportedDerivedInstanceInfo env info ||
+          isSupportedFintypeProxyAuxiliary env name ||
           hasSupportedDerivedInstanceAncestor env name)) then
     return true
   if (← isCtorIdx? name).isSome then

@@ -924,6 +924,7 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         content = (
             b"namespace Foundation.Target\n"
             b"  public def Seed := 1\n"
+            b"  def Seed' := Seed\n"
             b"mutual\n"
             b"  def Even (n : Nat) := n = 0\n"
             b"  def Odd (n : Nat) := n = 1\n"
@@ -942,8 +943,83 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
                 "Foundation.Target.Even": "def",
                 "Foundation.Target.Odd": "def",
                 "Foundation.Target.Seed": "def",
+                "Foundation.Target.Seed'": "def",
             },
         )
+
+    def test_source_inventory_tracks_nested_namespace_section_and_mutual_blocks(self) -> None:
+        content = (
+            b"namespace Foundation.Target\n"
+            b"def Outer := 1\n"
+            b"inductive RawHistory where\n"
+            b"  | root\n"
+            b"  | one (payload : Bool)\n"
+            b"deriving DecidableEq, Fintype\n"
+            b"namespace ManualCarrier\n"
+            b"def proxyType := Nat\n"
+            b"def proxyTypeEquiv := True\n"
+            b"end ManualCarrier\n"
+            b"namespace Nested\n"
+            b"section LocalProofs\n"
+            b"mutual\n"
+            b"def Even (n : Nat) := n = 0\n"
+            b"def Odd (n : Nat) := n = 1\n"
+            b"end\n"
+            b"theorem Deep : Even 0 := rfl\n"
+            b"end LocalProofs\n"
+            b"end Nested\n"
+            b"def Tail := Outer + 1\n"
+            b"end Foundation.Target\n"
+        )
+        (self.root / SOURCE_RELATIVE).write_bytes(content)
+        inventory = AUDIT.source_declaration_inventory(
+            self.root, self.manifest["scopes"][0]
+        )
+        self.assertEqual(
+            inventory,
+            {
+                "Foundation.Target.Nested.Deep": "theorem",
+                "Foundation.Target.Nested.Even": "def",
+                "Foundation.Target.Nested.Odd": "def",
+                "Foundation.Target.ManualCarrier.proxyType": "def",
+                "Foundation.Target.ManualCarrier.proxyTypeEquiv": "def",
+                "Foundation.Target.Outer": "def",
+                "Foundation.Target.RawHistory": "inductive",
+                "Foundation.Target.Tail": "def",
+            },
+        )
+
+    def test_source_inventory_rejects_namespace_stack_and_scope_escape(self) -> None:
+        attacks = {
+            (
+                "namespace Foundation.Target\n"
+                "namespace Nested\n"
+                "def Deep := 1\n"
+                "end Wrong\n"
+                "end Foundation.Target\n"
+            ): "mismatched Lean end label",
+            (
+                "namespace Foundation.Other\n"
+                "def Escaped := 1\n"
+                "end Foundation.Other\n"
+            ): "outside scoped namespace",
+            (
+                "namespace Foundation.Target\n"
+                "def Unclosed := 1\n"
+            ): "unterminated Lean namespace/block stack",
+            (
+                "namespace Foundation.Target\n"
+                "def Nested.Hidden := 1\n"
+                "end Foundation.Target\n"
+            ): "unsupported or anonymous source declaration",
+        }
+        for content, message in attacks.items():
+            with self.subTest(message=message):
+                (self.root / SOURCE_RELATIVE).write_text(content, encoding="utf-8")
+                with self.assertRaisesRegex(AUDIT.AuditError, message):
+                    AUDIT.source_declaration_inventory(
+                        self.root, self.manifest["scopes"][0]
+                    )
 
     def test_source_inventory_rejects_private_local_scoped_axiom_and_example(self) -> None:
         attacks = {

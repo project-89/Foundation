@@ -138,12 +138,26 @@ SOURCE_DECLARATION = re.compile(
     r"(?P<access>(?:(?:public|private|local|scoped)\s+)*)"
     r"(?:(?:noncomputable|unsafe|protected)\s+)*"
     r"(?P<kind>abbrev|class|def|inductive|instance|lemma|opaque|structure|theorem)"
-    r"\s+(?P<name>[A-Za-z_][A-Za-z0-9_']*)\b"
+    r"\s+(?P<name>[A-Za-z_][A-Za-z0-9_']*)(?![A-Za-z0-9_'.])"
 )
 SOURCE_DECLARATION_HEAD = re.compile(
     r"^\s*(?:@\[[^\]\n]*\]\s*)*"
     r"(?:(?:public|private|local|scoped|noncomputable|unsafe|protected)\s+)*"
     r"(?:abbrev|axiom|class|constant|def|example|inductive|instance|lemma|opaque|structure|theorem)\b"
+)
+SOURCE_NAMESPACE = re.compile(
+    r"^\s*namespace\s+"
+    r"(?P<name>[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)\s*$"
+)
+SOURCE_BLOCK = re.compile(
+    r"^\s*(?:(?:public|private|local|scoped|noncomputable|unsafe|protected)\s+)*"
+    r"(?P<kind>section|mutual)"
+    r"(?:\s+(?P<name>[A-Za-z_][A-Za-z0-9_']*))?\s*$"
+)
+SOURCE_END = re.compile(
+    r"^\s*end(?:\s+(?P<name>"
+    r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*"
+    r"))?\s*$"
 )
 
 
@@ -740,7 +754,62 @@ def source_declaration_inventory(
     source = _safe_repository_file(root, relative).read_text(encoding="utf-8")
     stripped = _strip_lean_comments_and_strings(source, relative)
     inventory: dict[str, str] = {}
+    namespace_parts: list[str] = []
+    # (kind, source label, number of namespace segments introduced)
+    blocks: list[tuple[str, str | None, int]] = []
     for line_number, line in enumerate(stripped.splitlines(), start=1):
+        namespace_match = SOURCE_NAMESPACE.match(line)
+        if namespace_match is not None:
+            label = namespace_match.group("name")
+            introduced = label.split(".")
+            namespace_parts.extend(introduced)
+            blocks.append(("namespace", label, len(introduced)))
+            continue
+        if line.lstrip().startswith("namespace"):
+            raise AuditError(
+                f"unsupported Lean namespace command at {relative}:{line_number}"
+            )
+
+        block_match = SOURCE_BLOCK.match(line)
+        if block_match is not None:
+            kind = block_match.group("kind")
+            label = block_match.group("name")
+            if kind == "mutual" and label is not None:
+                raise AuditError(
+                    f"unsupported named mutual block at {relative}:{line_number}"
+                )
+            blocks.append((kind, label, 0))
+            continue
+
+        end_match = SOURCE_END.match(line)
+        if end_match is not None:
+            if not blocks:
+                raise AuditError(
+                    f"unmatched Lean end command at {relative}:{line_number}"
+                )
+            kind, label, introduced = blocks.pop()
+            end_label = end_match.group("name")
+            if end_label is not None:
+                accepted_labels = {label} if label is not None else set()
+                if label is not None:
+                    accepted_labels.add(label.rsplit(".", 1)[-1])
+                if end_label not in accepted_labels:
+                    raise AuditError(
+                        f"mismatched Lean end label {end_label!r} for {kind} "
+                        f"{label!r} at {relative}:{line_number}"
+                    )
+            if kind == "namespace":
+                if introduced <= 0 or introduced > len(namespace_parts):
+                    raise AuditError(
+                        f"invalid namespace stack at {relative}:{line_number}"
+                    )
+                del namespace_parts[-introduced:]
+            continue
+        if line.lstrip().startswith("end"):
+            raise AuditError(
+                f"unsupported Lean end command at {relative}:{line_number}"
+            )
+
         match = SOURCE_DECLARATION.match(line)
         if match is None:
             if SOURCE_DECLARATION_HEAD.match(line):
@@ -756,11 +825,27 @@ def source_declaration_inventory(
                 f"unsupported source declaration access {unsupported_access} at "
                 f"{relative}:{line_number}; audited declarations must be public"
             )
-        name = f"{scope['namespace']}.{match.group('name')}"
+        current_namespace = ".".join(namespace_parts)
+        scope_namespace = scope["namespace"]
+        if not (
+            current_namespace == scope_namespace
+            or current_namespace.startswith(scope_namespace + ".")
+        ):
+            raise AuditError(
+                f"public source declaration lies outside scoped namespace "
+                f"{scope_namespace}: {relative}:{line_number} in "
+                f"{current_namespace or '<root>'}"
+            )
+        name = f"{current_namespace}.{match.group('name')}"
         if name in inventory:
             raise AuditError(f"duplicate public source declaration {name}")
         kind = match.group("kind")
         inventory[name] = "theorem" if kind == "lemma" else kind
+    if blocks:
+        rendered = [f"{kind}:{label or '<anonymous>'}" for kind, label, _ in blocks]
+        raise AuditError(
+            f"unterminated Lean namespace/block stack in {relative}: {rendered}"
+        )
     return inventory
 
 
