@@ -3,8 +3,8 @@ OpaqueDefinitionAudit -- emit the compiled semantic half of the fail-closed
 opaque-definition audit.
 
 This tool does not certify an audit and does not bless a manifest.  It imports
-the target-causal witness, inventories primary declarations from the exact
-modules named by the manifest, computes audited transitive dependencies,
+the exact fresh root named by the manifest and inventories the scoped modules
+reachable from it.  It computes audited transitive dependencies,
 external direct Foundation dependencies, and kernel axiom bases, and writes a
 canonical JSON report.  The stdlib Python validator owns comparison and the
 provisional/sealed state machine.
@@ -15,8 +15,8 @@ Run directly (it is intentionally not a Lake/CI target yet):
     --manifest <manifest.json> --output <semantic-report.json>
 -/
 import Lean
+import Lean.Linter.EnvLinter.Basic
 import Lean.Meta.Constructions.CtorIdx
-import Foundation.Rung0_Substrate.TargetCausalTwoStepCLRPhysics
 
 open Lean Meta
 
@@ -74,8 +74,10 @@ structure Placeholder where
 structure Manifest where
   audit_id : String
   cards : Array AuditCard
+  fresh_build_target : String
   kernel_theorems : Array KernelTheorem
   kind : String
+  load_bearing_source_paths : Array String
   placeholders : Array Placeholder
   role_vocabulary : Array String
   schema_version : Nat
@@ -108,7 +110,9 @@ structure SemanticReport where
   audit_id : String
   cards : Array ReportCard
   declarations : Array ReportDeclaration
+  fresh_build_target : String
   kind : String
+  load_bearing_source_paths : Array String
   schema_version : Nat
   scopes : Array ReportScope
   source_bindings : Array SourceBinding
@@ -221,11 +225,56 @@ structure ScannedDeclaration where
   kind : String
   info : ConstantInfo
 
+def isSupportedDerivedInstanceInfo (env : Environment) (info : ConstantInfo) : Bool :=
+  let body := info.type.getForallBody
+  match body.getAppFn.constName? with
+  | some className =>
+      if className != ``DecidableEq && className != ``Repr then
+        false
+      else
+        body.getAppArgs.any fun argument =>
+          match argument.getAppFn.constName? with
+          | some typeName =>
+              match env.find? typeName with
+              | some (.inductInfo _) => true
+              | _ => false
+          | none => false
+  | none => false
+
+partial def hasSupportedDerivedInstanceAncestor (env : Environment) : Name → Bool
+  | .anonymous => false
+  | .str parent _ =>
+      match env.find? parent with
+      | some info =>
+          isSupportedDerivedInstanceInfo env info ||
+            hasSupportedDerivedInstanceAncestor env parent
+      | none => hasSupportedDerivedInstanceAncestor env parent
+  | .num parent _ =>
+      match env.find? parent with
+      | some info =>
+          isSupportedDerivedInstanceInfo env info ||
+            hasSupportedDerivedInstanceAncestor env parent
+      | none => hasSupportedDerivedInstanceAncestor env parent
+
+def isDerivedDecEqAuxiliary (env : Environment) (name : Name) : Bool :=
+  match name with
+  | .str parent "ofNat_ctorIdx" =>
+      match env.find? parent with
+      | some (.inductInfo _) => true
+      | _ => false
+  | _ => false
+
 def isCompilerGenerated (env : Environment) (name : Name)
-    (info : ConstantInfo) : MetaM Bool := do
-  if name.isInternal || env.isProjectionFn name || Meta.isMatcherCore env name ||
+    (info : ConstantInfo) (sourceAuthored : Bool) : MetaM Bool := do
+  if (← Lean.Linter.EnvLinter.isAutoDecl name) ||
+      name.isInternal || env.isProjectionFn name || Meta.isMatcherCore env name ||
       isAuxRecursor env name || isNoConfusion env name || isSparseCasesOn env name ||
-      Meta.Match.isMatchEqnTheorem env name || (← Meta.isEqnThm name) then
+      Meta.Match.isMatchEqnTheorem env name || (← Meta.isEqnThm name) ||
+      (Meta.declFromEqLikeName env name).isSome ||
+      isDerivedDecEqAuxiliary env name ||
+      (!sourceAuthored &&
+        (isSupportedDerivedInstanceInfo env info ||
+          hasSupportedDerivedInstanceAncestor env name)) then
     return true
   if (← isCtorIdx? name).isSome then
     return true
@@ -244,12 +293,17 @@ def scanScope (env : Environment) (requested : List Name)
   let mut observedRequested : NameSet := {}
   let mut observedExemptions : NameSet := {}
   let mut unrequested : List Name := []
+  let mut unexemptedGenerated : List Name := []
   for (name, info) in env.constants.toList do
     if moduleOf? env name == some moduleName &&
         namespaceName.isPrefixOf name && name != namespaceName then
       if exemptionSet.contains name then
+        if !(← isCompilerGenerated env name info (requestedSet.contains name)) then
+          throwError "explicit exemption {name} is not compiler-generated"
         observedExemptions := observedExemptions.insert name
-      else if !(← isCompilerGenerated env name info) then
+      else if (← isCompilerGenerated env name info (requestedSet.contains name)) then
+        unexemptedGenerated := name :: unexemptedGenerated
+      else
         if requestedSet.contains name then
           if !namespaceName.isPrefixOf name || name == namespaceName then
             throwError "requested declaration {name} lies outside scope {namespaceName}"
@@ -271,6 +325,8 @@ def scanScope (env : Environment) (requested : List Name)
     throwError "explicit compiled exemptions absent from module {moduleName}: {sortedNames missingExemptions}"
   if !unrequested.isEmpty then
     throwError "unclassified primary declarations in compiled module {moduleName}: {sortedNames unrequested}"
+  if !unexemptedGenerated.isEmpty then
+    throwError "unexempted compiler-generated declarations in compiled module {moduleName}: {sortedNames unexemptedGenerated}"
   return rows.toArray.qsort (fun left right => nameLess left.name right.name) |>.toList
 
 def directExternalDependencies (scopedModules auditedNames : NameSet)
@@ -308,12 +364,17 @@ def reportCard (card : AuditCard) : ReportCard := {
   role := card.role
 }
 
-def requestedNamesForScope (manifest : Manifest) (scope : AuditScope) : List Name :=
+def requestedNamesForScope (env : Environment) (manifest : Manifest)
+    (scope : AuditScope) : List Name :=
   let namespaceName := scope.«namespace».toName
+  let moduleName := scope.«module».toName
   let classified := manifest.cards.foldl (init := []) fun names card =>
     card.declarations.foldl (init := names) fun names declaration =>
       let name := declaration.name.toName
-      if namespaceName.isPrefixOf name then name :: names else names
+      if namespaceName.isPrefixOf name && moduleOf? env name == some moduleName then
+        name :: names
+      else
+        names
   classified
 
 def buildReport (manifest : Manifest) : MetaM SemanticReport := do
@@ -324,7 +385,7 @@ def buildReport (manifest : Manifest) : MetaM SemanticReport := do
   let mut reportScopes : Array ReportScope := #[]
   let mut scannedRows : List ScannedDeclaration := []
   for scope in manifest.scopes do
-    let scanned ← scanScope env (requestedNamesForScope manifest scope) scope
+    let scanned ← scanScope env (requestedNamesForScope env manifest scope) scope
     reportScopes := reportScopes.push {
       declarations := scanned.toArray.map fun row => row.name.toString
       «module» := scope.«module»
@@ -341,8 +402,10 @@ def buildReport (manifest : Manifest) : MetaM SemanticReport := do
     audit_id := manifest.audit_id
     cards := manifest.cards.map reportCard
     declarations := sortedDeclarationRows
+    fresh_build_target := manifest.fresh_build_target
     kind := "opaque_definition_audit_semantic_report"
-    schema_version := 1
+    load_bearing_source_paths := manifest.load_bearing_source_paths
+    schema_version := 2
     scopes := reportScopes
     source_bindings := manifest.source_bindings
   }
@@ -373,8 +436,11 @@ def readManifest (path : System.FilePath) : IO Manifest := do
 unsafe def run (config : Config) : IO UInt32 := do
   let manifest ← readManifest config.manifest
   initSearchPath (← findSysroot)
+  -- Import only the exact freshly built root.  Every scoped module must be in
+  -- this root's compiled dependency environment; otherwise `scanScope` fails.
+  -- Importing scopes independently could load an unrelated stale olean.
   let env ← importModules
-    #[{ module := `Foundation.Rung0_Substrate.TargetCausalTwoStepCLRPhysics }]
+    #[{ module := manifest.fresh_build_target.toName }]
     {} (trustLevel := 1024)
   let context : Core.Context := {
     fileName := "<opaque-definition-audit>"

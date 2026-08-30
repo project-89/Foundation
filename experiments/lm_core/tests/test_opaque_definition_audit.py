@@ -83,7 +83,7 @@ def manifest_fixture(bindings: list[dict[str, object]]) -> dict[str, object]:
     step = "Foundation.Target.Step"
     contract = "Foundation.Target.Contract"
     return {
-        "audit_id": "OSR-TARGET-CAUSAL-TEST-V1",
+        "audit_id": "OSR-OPAQUE-AUDIT-TEST-V2",
         "cards": [
             card(
                 "TC_001",
@@ -120,6 +120,7 @@ def manifest_fixture(bindings: list[dict[str, object]]) -> dict[str, object]:
                 ),
             ),
         ],
+        "fresh_build_target": "Foundation.Target",
         "kernel_theorems": [
             {
                 "declaration": contract,
@@ -127,6 +128,7 @@ def manifest_fixture(bindings: list[dict[str, object]]) -> dict[str, object]:
             }
         ],
         "kind": AUDIT.MANIFEST_KIND,
+        "load_bearing_source_paths": [SOURCE_RELATIVE],
         "placeholders": [],
         "role_vocabulary": list(AUDIT.ROLE_VOCABULARY),
         "schema_version": AUDIT.SCHEMA_VERSION,
@@ -182,7 +184,11 @@ def report_fixture(
                 "name": step,
             },
         ],
+        "fresh_build_target": manifest["fresh_build_target"],
         "kind": AUDIT.SEMANTIC_REPORT_KIND,
+        "load_bearing_source_paths": copy.deepcopy(
+            manifest["load_bearing_source_paths"]
+        ),
         "schema_version": AUDIT.SCHEMA_VERSION,
         "scopes": [
             {
@@ -204,7 +210,7 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         source.write_bytes(SOURCE)
         fixture_files = {
             relative: f"bound hostile fixture: {relative}\n".encode("utf-8")
-            for relative in AUDIT.REQUIRED_SEALED_BINDINGS
+            for relative in AUDIT.COMMON_REQUIRED_SEALED_BINDINGS
         }
         fixture_files["AXIOM_ALLOWLIST.txt"] = (
             b"propext\nClassical.choice\nQuot.sound\n"
@@ -261,12 +267,65 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         self.assertIs(result["certified"], False)
         self.assertEqual(result["status"], "provisional_shape_valid")
 
-    def test_committed_load_bearing_roles_do_not_drift(self) -> None:
+    def test_every_committed_opaque_manifest_has_current_bound_source_coverage(self) -> None:
+        manifests = sorted(
+            AUDIT.DEFAULT_MANIFEST.parent.glob("*_opaque_audit.json")
+        )
+        self.assertTrue(manifests)
+        for path in manifests:
+            with self.subTest(manifest=path.name):
+                manifest = AUDIT.validate_manifest_shape(
+                    AUDIT.read_canonical_json(path)
+                )
+                self.assertEqual(manifest["status"], "sealed")
+                AUDIT.verify_source_bindings(ROOT, manifest)
+                AUDIT.verify_source_declaration_inventory(ROOT, manifest)
+
+    def test_committed_target_causal_load_bearing_roles_do_not_drift(self) -> None:
         manifest = AUDIT.validate_manifest_shape(
             AUDIT.read_canonical_json(AUDIT.DEFAULT_MANIFEST)
         )
         AUDIT.verify_source_bindings(ROOT, manifest)
         AUDIT.verify_source_declaration_inventory(ROOT, manifest)
+        self.assertEqual(
+            manifest["audit_id"],
+            "OSR-TARGET-CAUSAL-TWO-STEP-OPAQUE-AUDIT-V2",
+        )
+        self.assertEqual(
+            set(manifest["load_bearing_source_paths"]),
+            {
+                "Foundation/Rung0_Substrate/Bessel.lean",
+                "Foundation/Rung0_Substrate/CLR.lean",
+                "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+                "Foundation/Rung0_Substrate/DyadicKuramotoGeneratorDynkinBinding.lean",
+                "Foundation/Rung0_Substrate/FiniteNoisyOscillatorThermodynamics.lean",
+                "Foundation/Rung0_Substrate/FiniteNonequilibriumFreeEnergy.lean",
+                "Foundation/Rung0_Substrate/FinitePhaseGridGeneratorConsistency.lean",
+                "Foundation/Rung0_Substrate/Kuramoto.lean",
+                "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+                "Foundation/Rung0_Substrate/OscillatorLearningRealizationBridge.lean",
+                "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+                "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+                "Foundation/Rung0_Substrate/SparseNoisyOscillatorThermodynamics.lean",
+                "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRPhysics.lean",
+                "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRWitness.lean",
+            },
+        )
+        direct_scientific_definition_owners = {
+            "Foundation/Rung0_Substrate/CLR.lean",
+            "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+            "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+        }
+        self.assertEqual(
+            direct_scientific_definition_owners
+            & set(manifest["load_bearing_source_paths"]),
+            direct_scientific_definition_owners,
+        )
+        self.assertEqual(
+            direct_scientific_definition_owners
+            & {row["path"] for row in manifest["source_bindings"]},
+            direct_scientific_definition_owners,
+        )
         roles = {
             row["name"].rsplit(".", 1)[-1]: card["role"]
             for card in manifest["cards"]
@@ -303,6 +362,246 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         self.assertLess(stages["selectBond"], stages["targetPhaseNudge"])
         self.assertLess(stages["targetPhaseNudge"], stages["proposedTargetCausalStep"])
 
+    def test_committed_nonorthogonal_interference_roles_do_not_drift(self) -> None:
+        path = (
+            AUDIT.DEFAULT_MANIFEST.parent
+            / "nonorthogonal_clr_interference_opaque_audit.json"
+        )
+        manifest = AUDIT.validate_manifest_shape(AUDIT.read_canonical_json(path))
+        AUDIT.verify_source_bindings(ROOT, manifest)
+        AUDIT.verify_source_declaration_inventory(ROOT, manifest)
+        self.assertEqual(
+            manifest["audit_id"],
+            "OSR-NONORTHOGONAL-CLR-INTERFERENCE-OPAQUE-AUDIT-V1",
+        )
+        self.assertEqual(
+            set(manifest["load_bearing_source_paths"]),
+            {
+                "Foundation/Rung0_Substrate/Bessel.lean",
+                "Foundation/Rung0_Substrate/BesselTuran.lean",
+                "Foundation/Rung0_Substrate/CLR.lean",
+                "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+                "Foundation/Rung0_Substrate/DyadicKuramotoGeneratorDynkinBinding.lean",
+                "Foundation/Rung0_Substrate/FiniteNoisyOscillatorThermodynamics.lean",
+                "Foundation/Rung0_Substrate/FiniteNonequilibriumFreeEnergy.lean",
+                "Foundation/Rung0_Substrate/FinitePhaseGridGeneratorConsistency.lean",
+                "Foundation/Rung0_Substrate/Kuramoto.lean",
+                "Foundation/Rung0_Substrate/MaskedCLRCouplingFieldDynamics.lean",
+                "Foundation/Rung0_Substrate/NonorthogonalAddressedLearning.lean",
+                "Foundation/Rung0_Substrate/NonorthogonalCLRCouplingLearningPhysics.lean",
+                "Foundation/Rung0_Substrate/NonorthogonalCLRCouplingLearningWitness.lean",
+                "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+                "Foundation/Rung0_Substrate/OscillatorLearningRealizationBridge.lean",
+                "Foundation/Rung0_Substrate/OscillatorProcessLearningBinding.lean",
+                "Foundation/Rung0_Substrate/ProjectedAscent.lean",
+                "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+                "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+                "Foundation/Rung0_Substrate/SparseNoisyOscillatorThermodynamics.lean",
+            },
+        )
+        masked = "Foundation.Rung0.MaskedCLRCouplingFieldDynamics."
+        witness = "Foundation.Rung0.NonorthogonalCLRCouplingLearningWitness."
+        physics = "Foundation.Rung0.NonorthogonalCLRCouplingLearningPhysics."
+        root = "Foundation.Rung0."
+        expected_non_theorem_cards = {
+            "P39_001": (
+                "primitive_data",
+                0,
+                {
+                    physics + "nudgeStrength",
+                    witness + "AdaptiveState",
+                    witness + "CouplingRepresentation",
+                    witness + "Phase",
+                    witness + "PhaseState",
+                    witness + "PlasticMask",
+                    witness + "initialCoupling",
+                    witness + "initialPhase",
+                    witness + "leftGain",
+                    witness + "phase0",
+                    witness + "phase1",
+                    witness + "targetReadout",
+                },
+            ),
+            "P39_002": (
+                "derived_quantity",
+                1,
+                {
+                    masked + "adjacentPairCue",
+                    physics + "phaseStateNonempty",
+                    witness + "initialState",
+                    witness + "leftCue",
+                    witness + "maskCue",
+                    witness + "matchedRadius",
+                    witness + "phaseVector",
+                    witness + "protectedCue",
+                    witness + "rho",
+                    witness + "rightCue",
+                    witness + "rightDrop",
+                },
+            ),
+            "P39_003": (
+                "prospective_selector",
+                2,
+                {witness + "maskResidual", witness + "selectMask"},
+            ),
+            "P39_004": (
+                "derived_phase_action",
+                3,
+                {witness + "phaseNudge"},
+            ),
+            "P39_005": (
+                "derived_clr_field",
+                4,
+                {
+                    masked + "selectedAdjacentPairCLREuler",
+                    witness + "firstState",
+                    witness + "proposedStep",
+                    witness + "secondState",
+                },
+            ),
+            "P39_006": (
+                "guarded_executor",
+                5,
+                {witness + "lawfulStep"},
+            ),
+            "P39_007": (
+                "empirical_bridge",
+                6,
+                {witness + "rightGain"},
+            ),
+            "P39_008": (
+                "derived_quantity",
+                7,
+                {
+                    witness + "aggregateTaskLoss",
+                    witness + "firstRepresentation",
+                    witness + "initialRepresentation",
+                    witness + "positiveSupportGraph",
+                    witness + "secondRepresentation",
+                    witness + "sharedCue",
+                },
+            ),
+            "P39_009": (
+                "comparison_fixture",
+                8,
+                {
+                    witness + "firstCoupling",
+                    witness + "orthogonalControlCouplingClosed",
+                    witness + "reverseAddressedRepresentation",
+                    witness + "rightFirstCoupling",
+                    witness + "rightFirstCouplingClosed",
+                    witness + "rightFirstPhase",
+                    witness + "rightThenLeftCoupling",
+                    witness + "rightThenLeftPhase",
+                    witness + "secondCoupling",
+                    witness + "sharedDeletedFirstCouplingClosed",
+                },
+            ),
+            "P39_010": (
+                "ablation_fixture",
+                8,
+                {
+                    witness + "frozenFirstState",
+                    witness + "orthogonalControlCoupling",
+                    witness + "orthogonalControlCue",
+                    witness + "orthogonalControlInitialResidual",
+                    witness + "orthogonalControlInitialSelection",
+                    witness + "orthogonalControlPhase",
+                    witness + "orthogonalControlRepresentation",
+                    witness + "overlapInsensitiveRightCue",
+                    witness + "residualForTargets",
+                    witness + "residualWithLeftCue",
+                    witness + "selectForTargets",
+                    witness + "selectWithLeftCue",
+                    witness + "sharedDeletedFirstCoupling",
+                    witness + "sharedDeletedFirstRepresentation",
+                    witness + "sharedDeletedFirstState",
+                    witness + "swappedTargetReadout",
+                },
+            ),
+            "P39_011": (
+                "derived_quantity",
+                9,
+                {
+                    physics + "alignment01",
+                    physics + "alignment12",
+                    physics + "alignment23",
+                },
+            ),
+            "P39_012": (
+                "empirical_bridge",
+                10,
+                {physics + "nudgedEnergy", physics + "phaseMismatchLoss"},
+            ),
+            "P39_013": (
+                "derived_quantity",
+                11,
+                {physics + "nudgedRates"},
+            ),
+            "P39_014": (
+                "derived_quantity",
+                12,
+                {physics + "stagedPhysicalRateProduct"},
+            ),
+            "P39_015": (
+                "theorem_conclusion",
+                13,
+                {
+                    physics + "NonorthogonalTwoStagePhysicalGuarantees",
+                    physics + "NonorthogonalTwoStepCompositeGuarantees",
+                    witness + "NonorthogonalTwoStepGuarantees",
+                },
+            ),
+            "P39_016": (
+                "documentary_metadata",
+                14,
+                {
+                    physics + "node_nonorthogonalTwoStepCompositeGuarantees",
+                    physics + "nonorthogonalTwoStagePhysicalScope",
+                    witness + "node_nonorthogonalTwoStepGuarantees",
+                    witness + "nonorthogonalTwoStepScope",
+                    root + "node_addressedDeltaUpdate_order_defect",
+                },
+            ),
+        }
+        actual_non_theorem_cards = {
+            card["code"]: (
+                card["role"],
+                card["causal_stage"],
+                {
+                    row["name"]
+                    for row in card["declarations"]
+                    if row["kind"] != "theorem"
+                },
+            )
+            for card in manifest["cards"]
+        }
+        self.assertEqual(actual_non_theorem_cards, expected_non_theorem_cards)
+        theorem_cards = {
+            (card["code"], card["role"], card["causal_stage"])
+            for card in manifest["cards"]
+            for row in card["declarations"]
+            if row["kind"] == "theorem"
+        }
+        self.assertEqual(theorem_cards, {("P39_015", "theorem_conclusion", 13)})
+        self.assertEqual(
+            sum(
+                row["kind"] == "theorem"
+                for card in manifest["cards"]
+                for row in card["declarations"]
+            ),
+            177,
+        )
+        for absent_role in ("runtime_receipt", "selection_premise"):
+            self.assertFalse(
+                [
+                    row
+                    for card in manifest["cards"]
+                    if card["role"] == absent_role
+                    for row in card["declarations"]
+                ]
+            )
+
     def test_sealed_manifest_without_semantic_report_fails(self) -> None:
         self.manifest_path.write_bytes(AUDIT.canonical_bytes(self.manifest))
         with self.assertRaisesRegex(AUDIT.AuditError, "requires a Lean semantic report"):
@@ -328,16 +627,53 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
                 self.root, self.manifest_path, self.report_path
             )
 
+    def test_schema_downgrade_and_module_source_repoint_fail(self) -> None:
+        downgraded = copy.deepcopy(self.manifest)
+        downgraded["schema_version"] = 1
+        with self.assertRaisesRegex(AUDIT.AuditError, "schema_version"):
+            AUDIT.validate_manifest_shape(downgraded)
+
+        repointed = copy.deepcopy(self.manifest)
+        repointed["scopes"][0]["source_path"] = "Foundation/Fake.lean"
+        with self.assertRaisesRegex(AUDIT.AuditError, "canonical source"):
+            AUDIT.validate_manifest_shape(repointed)
+
     def test_sealed_manifest_requires_validator_probe_allowlist_and_build_bindings(self) -> None:
-        for required in sorted(AUDIT.REQUIRED_SEALED_BINDINGS):
+        for required in sorted(AUDIT.COMMON_REQUIRED_SEALED_BINDINGS):
             attacked = copy.deepcopy(self.manifest)
             attacked["source_bindings"] = [
                 row for row in attacked["source_bindings"] if row["path"] != required
             ]
             with self.subTest(required=required), self.assertRaisesRegex(
-                AUDIT.AuditError, "missing required audit/build/source bindings"
+                AUDIT.AuditError, "missing required audit/build custody bindings"
             ):
                 AUDIT.validate_manifest_shape(attacked)
+
+    def test_sealed_manifest_requires_load_bearing_and_scoped_source_bindings(self) -> None:
+        attacked = copy.deepcopy(self.manifest)
+        attacked["load_bearing_source_paths"] = []
+        with self.assertRaisesRegex(AUDIT.AuditError, "load-bearing source paths"):
+            AUDIT.validate_manifest_shape(attacked)
+
+        attacked = copy.deepcopy(self.manifest)
+        attacked["load_bearing_source_paths"] = []
+        attacked["status"] = "provisional"
+        attacked["placeholders"] = [
+            {"id": "P_001", "reason": "Source custody is not sealed."}
+        ]
+        AUDIT.validate_manifest_shape(attacked)
+
+        extra_relative = "Foundation/Unlabeled.lean"
+        attacked = copy.deepcopy(self.manifest)
+        attacked["source_bindings"] = sorted(
+            [
+                *attacked["source_bindings"],
+                source_binding(extra_relative, b"def Unlabeled := 0\n"),
+            ],
+            key=lambda row: row["path"],
+        )
+        with self.assertRaisesRegex(AUDIT.AuditError, "unlabeled"):
+            AUDIT.validate_manifest_shape(attacked)
 
     def test_source_inventory_covers_indent_public_mutual_and_lemma(self) -> None:
         content = (
@@ -412,6 +748,153 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(AUDIT.AuditError, "unclassified.*Smuggled"):
             AUDIT.verify_source_declaration_inventory(self.root, self.manifest)
 
+    def test_source_authored_auto_looking_name_cannot_hide_as_exemption(self) -> None:
+        (self.root / SOURCE_RELATIVE).write_bytes(
+            SOURCE.replace(
+                b"end Foundation.Target\n",
+                b"def proof_payload := 7\nend Foundation.Target\n",
+            )
+        )
+        attacked = copy.deepcopy(self.manifest)
+        attacked["scopes"][0]["exemptions"] = [
+            {
+                "declaration": "Foundation.Target.proof_payload",
+                "reason": "Hostile attempt to disguise an authored definition.",
+            }
+        ]
+        with self.assertRaisesRegex(AUDIT.AuditError, "unclassified.*proof_payload"):
+            AUDIT.verify_source_declaration_inventory(self.root, attacked)
+
+    def test_module_qualified_scopes_allow_nested_namespaces_without_aliasing(self) -> None:
+        nested_relative = "Foundation/Nested.lean"
+        nested_source = (
+            b"namespace Foundation.Target.Nested\n"
+            b"def Deep := 3\n"
+            b"end Foundation.Target.Nested\n"
+        )
+        nested_path = self.root / nested_relative
+        nested_path.write_bytes(nested_source)
+        nested_binding = source_binding(nested_relative, nested_source)
+        self.manifest["source_bindings"] = sorted(
+            [*self.manifest["source_bindings"], nested_binding],
+            key=lambda row: row["path"],
+        )
+        self.manifest["load_bearing_source_paths"] = sorted(
+            [*self.manifest["load_bearing_source_paths"], nested_relative]
+        )
+        self.manifest["scopes"] = sorted(
+            [
+                *self.manifest["scopes"],
+                {
+                    "exemptions": [],
+                    "module": "Foundation.Nested",
+                    "namespace": "Foundation.Target.Nested",
+                    "source_path": nested_relative,
+                },
+            ],
+            key=lambda row: (row["module"], row["namespace"]),
+        )
+        self.manifest["cards"].append(
+            card(
+                "TC_004",
+                "derived_quantity",
+                1,
+                declaration("Foundation.Target.Nested.Deep", "def"),
+            )
+        )
+        AUDIT.validate_manifest_shape(self.manifest)
+        AUDIT.verify_source_declaration_inventory(self.root, self.manifest)
+
+    def test_same_compiled_module_cannot_be_split_into_ambiguous_scopes(self) -> None:
+        attacked = copy.deepcopy(self.manifest)
+        attacked["scopes"].append(
+            {
+                "exemptions": [],
+                "module": "Foundation.Target",
+                "namespace": "Foundation.Target.Nested",
+                "source_path": SOURCE_RELATIVE,
+            }
+        )
+        attacked["scopes"] = sorted(
+            attacked["scopes"], key=lambda row: (row["module"], row["namespace"])
+        )
+        with self.assertRaisesRegex(AUDIT.AuditError, "compiled module only once"):
+            AUDIT.validate_manifest_shape(attacked)
+
+    def test_semantic_report_cannot_move_nested_declaration_to_broad_scope(self) -> None:
+        nested_relative = "Foundation/Nested.lean"
+        nested_source = (
+            b"namespace Foundation.Target.Nested\n"
+            b"def Deep := 3\n"
+            b"end Foundation.Target.Nested\n"
+        )
+        (self.root / nested_relative).write_bytes(nested_source)
+        nested_binding = source_binding(nested_relative, nested_source)
+        self.manifest["source_bindings"] = sorted(
+            [*self.manifest["source_bindings"], nested_binding],
+            key=lambda row: row["path"],
+        )
+        self.manifest["load_bearing_source_paths"] = sorted(
+            [*self.manifest["load_bearing_source_paths"], nested_relative]
+        )
+        self.manifest["scopes"] = sorted(
+            [
+                *self.manifest["scopes"],
+                {
+                    "exemptions": [],
+                    "module": "Foundation.Nested",
+                    "namespace": "Foundation.Target.Nested",
+                    "source_path": nested_relative,
+                },
+            ],
+            key=lambda row: (row["module"], row["namespace"]),
+        )
+        deep = declaration("Foundation.Target.Nested.Deep", "def")
+        self.manifest["cards"].append(
+            card("TC_004", "derived_quantity", 1, deep)
+        )
+        self.report = report_fixture(
+            self.manifest, self.manifest["source_bindings"]
+        )
+        self.report["cards"].append(
+            {
+                "code": "TC_004",
+                "declarations": ["Foundation.Target.Nested.Deep"],
+                "role": "derived_quantity",
+            }
+        )
+        self.report["declarations"].append(
+            {
+                "audited_transitive_dependencies": [],
+                "axioms": [],
+                "external_direct_foundation_dependencies": [],
+                "kind": "def",
+                "name": "Foundation.Target.Nested.Deep",
+            }
+        )
+        self.report["declarations"] = sorted(
+            self.report["declarations"], key=lambda row: row["name"]
+        )
+        self.report["scopes"][0]["declarations"].append(
+            "Foundation.Target.Nested.Deep"
+        )
+        self.report["scopes"][0]["declarations"].sort()
+        self.report["scopes"].append(
+            {
+                "declarations": [],
+                "module": "Foundation.Nested",
+                "namespace": "Foundation.Target.Nested",
+            }
+        )
+        self.report["scopes"] = sorted(
+            self.report["scopes"], key=lambda row: (row["module"], row["namespace"])
+        )
+        self.write_artifacts()
+        with self.assertRaisesRegex(AUDIT.AuditError, "scope/source ownership"):
+            AUDIT.validate_repository(
+                self.root, self.manifest_path, self.report_path
+            )
+
     def test_provisional_status_requires_blockers_and_never_accepts_a_report(self) -> None:
         self.manifest["status"] = "provisional"
         self.manifest["placeholders"] = []
@@ -468,8 +951,14 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
             key=lambda row: row["path"],
         )
         self.manifest["source_bindings"] = linked_bindings
+        self.manifest["load_bearing_source_paths"] = ["Linked/Target.lean"]
+        self.manifest["fresh_build_target"] = "Linked.Target"
+        self.manifest["scopes"][0]["module"] = "Linked.Target"
         self.manifest["scopes"][0]["source_path"] = "Linked/Target.lean"
         self.report["source_bindings"] = copy.deepcopy(linked_bindings)
+        self.report["fresh_build_target"] = "Linked.Target"
+        self.report["load_bearing_source_paths"] = ["Linked/Target.lean"]
+        self.report["scopes"][0]["module"] = "Linked.Target"
         (self.root / "Linked").symlink_to(
             self.root / "Foundation", target_is_directory=True
         )
@@ -512,7 +1001,7 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         )
         self.report = hidden
         self.write_artifacts()
-        with self.assertRaisesRegex(AUDIT.AuditError, "unclassified"):
+        with self.assertRaisesRegex(AUDIT.AuditError, "ownership mismatch"):
             AUDIT.validate_repository(
                 self.root, self.manifest_path, self.report_path
             )
@@ -548,6 +1037,22 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
             AUDIT.validate_repository(
                 self.root, self.manifest_path, self.report_path
             )
+
+    def test_nonkernel_theorem_cannot_leave_theorem_conclusion_role(self) -> None:
+        attacked = copy.deepcopy(self.manifest)
+        attacked["cards"].append(
+            card(
+                "TC_004",
+                "derived_quantity",
+                3,
+                declaration("Foundation.Target.NonKernel", "theorem"),
+            )
+        )
+        with self.assertRaisesRegex(
+            AUDIT.AuditError,
+            "all theorem declarations must live on theorem_conclusion cards",
+        ):
+            AUDIT.validate_manifest_shape(attacked)
 
     def test_dependency_addition_and_removal_fail(self) -> None:
         step = next(
@@ -637,11 +1142,25 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
                 self.root, self.manifest_path, self.report_path
             )
 
+    def test_report_build_target_cannot_be_repointed(self) -> None:
+        self.report["fresh_build_target"] = "Foundation.Other"
+        self.write_artifacts()
+        with self.assertRaisesRegex(AUDIT.AuditError, "fresh_build_target"):
+            AUDIT.validate_repository(
+                self.root, self.manifest_path, self.report_path
+            )
+
     def test_fresh_semantic_report_build_probe_and_olean_identity_are_coupled(self) -> None:
+        self.manifest_path.write_bytes(AUDIT.canonical_bytes(self.manifest))
         report_path = self.root / "fresh-report.json"
+        module_paths = AUDIT.compiled_module_paths(self.manifest)
+        self.assertEqual(
+            module_paths,
+            (Path(".lake/build/lib/lean/Foundation/Target.olean"),),
+        )
         identities = [
             {"bytes": 10, "path": path.as_posix(), "sha256": "1" * 64}
-            for path in AUDIT.COMPILED_MODULE_PATHS
+            for path in module_paths
         ]
         with mock.patch.object(AUDIT, "_run_checked") as run_checked, mock.patch.object(
             AUDIT,
@@ -655,7 +1174,7 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         self.assertEqual(run_checked.call_count, 2)
         self.assertEqual(
             run_checked.call_args_list[0].args[0],
-            ["lake", "build", AUDIT.FRESH_BUILD_TARGET],
+            ["lake", "build", self.manifest["fresh_build_target"]],
         )
         self.assertEqual(
             run_checked.call_args_list[1].args[0][:4],
@@ -663,6 +1182,7 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
         )
 
     def test_fresh_semantic_report_fails_on_build_probe_or_olean_mutation(self) -> None:
+        self.manifest_path.write_bytes(AUDIT.canonical_bytes(self.manifest))
         report_path = self.root / "fresh-report.json"
         for failing_call, label in ((0, "build"), (1, "probe")):
             def checked(*_args: object, _count=[0]) -> None:
@@ -687,7 +1207,7 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
 
         before = [
             {"bytes": 10, "path": path.as_posix(), "sha256": "1" * 64}
-            for path in AUDIT.COMPILED_MODULE_PATHS
+            for path in AUDIT.compiled_module_paths(self.manifest)
         ]
         after = copy.deepcopy(before)
         after[-1]["sha256"] = "2" * 64
@@ -700,16 +1220,81 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
                 self.root, self.manifest_path, report_path
             )
 
+    def test_two_scope_olean_custody_hashes_every_exact_module_before_and_after(self) -> None:
+        nested_relative = "Foundation/Nested.lean"
+        nested_source = (
+            b"namespace Foundation.Target.Nested\n"
+            b"def Deep := 3\n"
+            b"end Foundation.Target.Nested\n"
+        )
+        (self.root / nested_relative).write_bytes(nested_source)
+        nested_binding = source_binding(nested_relative, nested_source)
+        self.manifest["source_bindings"] = sorted(
+            [*self.manifest["source_bindings"], nested_binding],
+            key=lambda row: row["path"],
+        )
+        self.manifest["load_bearing_source_paths"] = sorted(
+            [*self.manifest["load_bearing_source_paths"], nested_relative]
+        )
+        self.manifest["scopes"] = sorted(
+            [
+                *self.manifest["scopes"],
+                {
+                    "exemptions": [],
+                    "module": "Foundation.Nested",
+                    "namespace": "Foundation.Target.Nested",
+                    "source_path": nested_relative,
+                },
+            ],
+            key=lambda row: (row["module"], row["namespace"]),
+        )
+        self.manifest["cards"].append(
+            card(
+                "TC_004",
+                "derived_quantity",
+                1,
+                declaration("Foundation.Target.Nested.Deep", "def"),
+            )
+        )
+        self.manifest_path.write_bytes(AUDIT.canonical_bytes(self.manifest))
+        module_paths = AUDIT.compiled_module_paths(self.manifest)
+        self.assertEqual(
+            module_paths,
+            (
+                Path(".lake/build/lib/lean/Foundation/Nested.olean"),
+                Path(".lake/build/lib/lean/Foundation/Target.olean"),
+            ),
+        )
+        identities = [
+            {"bytes": 10, "path": path.as_posix(), "sha256": "1" * 64}
+            for path in module_paths
+        ]
+        with mock.patch.object(AUDIT, "_run_checked"), mock.patch.object(
+            AUDIT,
+            "_compiled_module_identity",
+            side_effect=identities + copy.deepcopy(identities),
+        ) as identity:
+            AUDIT.generate_fresh_semantic_report(
+                self.root, self.manifest_path, self.root / "fresh-report.json"
+            )
+        self.assertEqual(
+            [call.args[1] for call in identity.call_args_list],
+            [*module_paths, *module_paths],
+        )
+
     def test_only_ordinary_cli_promotes_an_internally_generated_report(self) -> None:
         self.write_artifacts()
         identities = [
             {"bytes": 10, "path": path.as_posix(), "sha256": "1" * 64}
-            for path in AUDIT.COMPILED_MODULE_PATHS
+            for path in AUDIT.compiled_module_paths(self.manifest)
         ]
 
+        generated_from: list[Path] = []
+
         def generate(
-            _root: Path, _manifest_path: Path, output_path: Path
+            _root: Path, snapshot_path: Path, output_path: Path
         ) -> list[dict[str, object]]:
+            generated_from.append(snapshot_path)
             output_path.write_bytes(AUDIT.canonical_bytes(self.report))
             return identities
 
@@ -725,6 +1310,9 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
                 ]
             )
         self.assertEqual(status, 0)
+        self.assertEqual(len(generated_from), 1)
+        self.assertNotEqual(generated_from[0], self.manifest_path)
+        self.assertEqual(generated_from[0].name, "manifest.json")
         self.assertTrue(
             any("opaque-definition audit: PASS:" in str(call) for call in emitted.call_args_list)
         )

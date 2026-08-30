@@ -1,5 +1,5 @@
 {
-  "audit_id": "OSR-TARGET-CAUSAL-TWO-STEP-OPAQUE-AUDIT-V1",
+  "audit_id": "OSR-TARGET-CAUSAL-TWO-STEP-OPAQUE-AUDIT-V2",
   "cards": [
     {
       "causal_stage": 0,
@@ -10305,6 +10305,7 @@
       "role": "documentary_metadata"
     }
   ],
+  "fresh_build_target": "Foundation.Rung0_Substrate.TargetCausalTwoStepCLRPhysics",
   "kernel_theorems": [
     {
       "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetCausalTwoStepCompositeGuarantees",
@@ -10332,6 +10333,23 @@
     }
   ],
   "kind": "opaque_definition_audit_manifest",
+  "load_bearing_source_paths": [
+    "Foundation/Rung0_Substrate/Bessel.lean",
+    "Foundation/Rung0_Substrate/CLR.lean",
+    "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+    "Foundation/Rung0_Substrate/DyadicKuramotoGeneratorDynkinBinding.lean",
+    "Foundation/Rung0_Substrate/FiniteNoisyOscillatorThermodynamics.lean",
+    "Foundation/Rung0_Substrate/FiniteNonequilibriumFreeEnergy.lean",
+    "Foundation/Rung0_Substrate/FinitePhaseGridGeneratorConsistency.lean",
+    "Foundation/Rung0_Substrate/Kuramoto.lean",
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/OscillatorLearningRealizationBridge.lean",
+    "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/SparseNoisyOscillatorThermodynamics.lean",
+    "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRPhysics.lean",
+    "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRWitness.lean"
+  ],
   "placeholders": [],
   "role_vocabulary": [
     "primitive_data",
@@ -10345,10 +10363,11 @@
     "derived_clr_field",
     "guard_predicate",
     "guarded_executor",
+    "comparison_fixture",
     "ablation_fixture",
     "documentary_metadata"
   ],
-  "schema_version": 1,
+  "schema_version": 2,
   "scopes": [
     {
       "exemptions": [
@@ -10357,16 +10376,116 @@
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepCompositeGuarantees.causalCore",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepCompositeGuarantees.mk",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepCompositeGuarantees.mk._flat_ctor",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepCompositeGuarantees.rec",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepCompositeGuarantees.recOn",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepCompositeGuarantees.stagedPhysics",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.casesOn",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.firstDetailedBalance",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.firstNudgedEnergyDescent",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.firstRateExact",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.firstRatePositive",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.firstSupported",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.mk",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.mk._flat_ctor",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.physicalEnergyLawsDistinct",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.preFieldsDistinct",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.rec",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.recOn",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.reverseRatePositive",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.secondBareMoveUphill",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.secondDetailedBalance",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.secondNudgedEnergyDescent",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.secondRateExact",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.secondRatePositive",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.secondSelectedRateInvariant",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.secondSupported",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.TargetCausalTwoStepPhysicalGuarantees.stagedProductPositive",
+          "reason": "Lean structure constructor/projection/recursor; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.nudgeStrength._proof_1",
+          "reason": "Lean compiler-generated proof obligation; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.nudgeStrength.eq_1",
@@ -10383,6 +10502,26 @@
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetNudgedEnergy.eq_1",
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetNudgedRates._proof_1",
+          "reason": "Lean compiler-generated proof obligation; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetNudgedRates._proof_2",
+          "reason": "Lean compiler-generated proof obligation; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetNudgedRates._proof_3",
+          "reason": "Lean compiler-generated proof obligation; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetNudgedRates._proof_4",
+          "reason": "Lean compiler-generated proof obligation; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRPhysics.targetNudgedRates._proof_5",
+          "reason": "Lean compiler-generated proof obligation; exact compiled auxiliary."
         }
       ],
       "module": "Foundation.Rung0_Substrate.TargetCausalTwoStepCLRPhysics",
@@ -10392,12 +10531,32 @@
     {
       "exemptions": [
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState._sizeOf_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState._sizeOf_inst",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState.casesOn",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState.coupling",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState.ctorIdx",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState.mk",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState.mk._flat_ctor",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState.mk.inj",
@@ -10424,12 +10583,28 @@
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState.phase",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState.rec",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AdaptiveState.recOn",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.AnchorsFixed.eq_1",
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget._sizeOf_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget._sizeOf_inst",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget.casesOn",
@@ -10464,8 +10639,16 @@
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget.rec",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget.recOn",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget.strengthen",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget.strengthen.elim",
@@ -10480,12 +10663,24 @@
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget.weaken",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget.weaken.elim",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.BinaryTarget.weaken.sizeOf_spec",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond._sizeOf_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond._sizeOf_inst",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond.casesOn",
@@ -10502,6 +10697,10 @@
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond.ctorIdx",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond.left",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond.left.elim",
@@ -10528,8 +10727,16 @@
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond.rec",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond.recOn",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond.right",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.EndpointBond.right.elim",
@@ -10544,12 +10751,152 @@
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.bridgeDeletionSeparates",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.casesOn",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.firstAlignmentFromTarget",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.firstContracts",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.firstCouplingLossDescends",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.firstDerived",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.firstLawful",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.firstReadoutSurvivesSecond",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.firstSelectsLeft",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.fixedWritesCommute",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.frozenBlocksMove",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.frozenPreventsSwitch",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.frozenRejected",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.leftNormalized",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.mk",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.mk._flat_ctor",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.postSupportConnected",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.protectedBridge",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.rec",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.recOn",
           "reason": "Lean inductive/structure compiler auxiliary; exact compiled declaration."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.rhoRange",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.rightNormalized",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.secondAlignmentFromTarget",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.secondContracts",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.secondCouplingLossDescends",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.secondDerived",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.secondLawful",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.selectorSwitches",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.swappedFirstLawful",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.swappedSecondLawful",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.targetBlindAlignmentFails",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.targetChangesField",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.targetChangesPhase",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.targetChangesSecondField",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.targetChangesSecondPhase",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.typedGradient",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.TargetCausalTwoStepGuarantees.unmatchedRadiusFails",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.bondAnchor.eq_1",
@@ -10604,8 +10951,24 @@
           "reason": "Lean deriving-generated instance implementation; exact compiled auxiliary."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.instDecidableEqBinaryTarget._proof_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.instDecidableEqBinaryTarget._proof_2",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.instDecidableEqEndpointBond",
           "reason": "Lean deriving-generated instance implementation; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.instDecidableEqEndpointBond._proof_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.instDecidableEqEndpointBond._proof_2",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.instReprBinaryTarget",
@@ -10632,8 +10995,64 @@
           "reason": "Lean deriving-generated instance implementation; exact compiled auxiliary."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_first_step._simp_1_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_first_step._simp_1_2",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_first_step._simp_1_3",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_frozen_second_rejected._simp_1_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_second_step._simp_1_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_second_step._simp_1_2",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_second_step._simp_1_3",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_swapped_first_step._simp_1_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_swapped_first_step._simp_1_2",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_swapped_first_step._simp_1_3",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_swapped_second_step._simp_1_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_swapped_second_step._simp_1_2",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.lawful_swapped_second_step._simp_1_3",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.leftCue.eq_1",
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.matchedRadius._proof_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.matchedRadius.eq_1",
@@ -10648,12 +11067,24 @@
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.phase0._proof_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.phase0.eq_1",
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.phase1._proof_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.phase1.eq_1",
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.phase2._proof_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.phase2.eq_1",
@@ -10662,6 +11093,14 @@
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.phaseVector.eq_1",
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.positiveSupportGraph._proof_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.positiveSupportGraph._proof_2",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.positiveSupportGraph.eq_1",
@@ -10684,6 +11123,10 @@
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.selector_switches_right._simp_1_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.swappedFirstState.eq_1",
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
         },
@@ -10700,8 +11143,56 @@
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.swapped_selector_switches_right._simp_1_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetAligned_clrDrift_exact._simp_1_10",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetAligned_clrDrift_exact._simp_1_11",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetAligned_clrDrift_exact._simp_1_12",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetAligned_clrDrift_exact._simp_1_13",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetAligned_clrDrift_exact._simp_1_6",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetAligned_clrDrift_exact._simp_1_7",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetAligned_clrDrift_exact._simp_1_8",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetAligned_clrDrift_exact._simp_1_9",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetAlignment.eq_1",
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetCoupling._proof_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetCoupling._proof_2",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetCoupling._proof_3",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         },
         {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.targetCoupling.eq_1",
@@ -10728,8 +11219,48 @@
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
         },
         {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius._proof_1",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
           "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius.eq_1",
           "reason": "Lean equation-compiler theorem for a classified definition; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius_strengthen_drift_zero._simp_1_6",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius_weaken_drift_exact._simp_1_10",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius_weaken_drift_exact._simp_1_11",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius_weaken_drift_exact._simp_1_12",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius_weaken_drift_exact._simp_1_13",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius_weaken_drift_exact._simp_1_6",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius_weaken_drift_exact._simp_1_7",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius_weaken_drift_exact._simp_1_8",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
+        },
+        {
+          "declaration": "Foundation.Rung0.TargetCausalTwoStepCLRWitness.unmatchedRadius_weaken_drift_exact._simp_1_9",
+          "reason": "Lean compiler-generated declaration; exact compiled auxiliary."
         }
       ],
       "module": "Foundation.Rung0_Substrate.TargetCausalTwoStepCLRWitness",
@@ -10749,6 +11280,12 @@
       "git_blob_oid": "0ef325dc589db47f57f3e722eaa983dbc7804afa",
       "path": "Foundation/Rung0_Substrate/Bessel.lean",
       "sha256": "3e18da4e05a2d073827f7491c918ab542ae2c2fa44f5184a49d71cb3c37b07b9"
+    },
+    {
+      "bytes": 3601,
+      "git_blob_oid": "19c5a89b9095dc73fe13ae0500d23c3302f2194d",
+      "path": "Foundation/Rung0_Substrate/CLR.lean",
+      "sha256": "c1aafbf9cbca8fb9f22de9725e6911de8fbc0209fd16ef3ffed0b64e8ad1a871"
     },
     {
       "bytes": 9547,
@@ -10787,10 +11324,22 @@
       "sha256": "340654723d45d5e5f263cff6a39a4e2e07fb107e12b4c3c0fafd4170757049a1"
     },
     {
+      "bytes": 7534,
+      "git_blob_oid": "5353293d0cfa951951c16e763effafa151e5a977",
+      "path": "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+      "sha256": "3e1ccdfd3dfecc41bc1bc0ce5fd6b4a4bc3f7991571197b63ff4cf80455a1b70"
+    },
+    {
       "bytes": 29594,
       "git_blob_oid": "d30878cef983969cbc1a5baa4bc4aaccdf943fec",
       "path": "Foundation/Rung0_Substrate/OscillatorLearningRealizationBridge.lean",
       "sha256": "14c8c3674390acdb50b4f4eb83449419ea794daf66fc3571f3d052a043b76613"
+    },
+    {
+      "bytes": 20182,
+      "git_blob_oid": "26a3e43997e2f93a9f41f805fe392cc0ecf98130",
+      "path": "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+      "sha256": "312bfd687b4bd806c4b0b819f9576c5d0f75372b6e6ae25796de226d76cb192e"
     },
     {
       "bytes": 13478,
@@ -10817,22 +11366,22 @@
       "sha256": "2eadb0d63292fbe7538b89b88d888cc7a961bf06bd4e4fd6b67d408c4e65b546"
     },
     {
-      "bytes": 14663,
-      "git_blob_oid": "824dbf429e8c183ce608baca14d6b609bac2d3fd",
+      "bytes": 17421,
+      "git_blob_oid": "5f7adfc3a0d8a55b8ccb9ca07909cacd78cf5404",
       "path": "Tools/OpaqueDefinitionAudit.lean",
-      "sha256": "b6b63abd7e9676efafacf08ca73c553bd7aea8364e85023141ad008046e19cbd"
+      "sha256": "ddf394c7638ecc577a08376c566afbaa4a03370fc041de41ebfdd83945f858f3"
     },
     {
-      "bytes": 45653,
-      "git_blob_oid": "db5028bd34a6eb0949f7efde821fa471c70e3189",
+      "bytes": 49644,
+      "git_blob_oid": "dc6d1f62eb38624e950a8a58c0a6e1f600493255",
       "path": "experiments/lm_core/reconciliation/opaque_definition_audit.py",
-      "sha256": "6bca395474e5c61b5542668647699bc72edc74b91690cc932f3acdf4a9388e31"
+      "sha256": "8524da54c7e35695f748ea697405a0f45cb8c60bc5d1902abd96084294a76045"
     },
     {
-      "bytes": 30009,
-      "git_blob_oid": "b8c06afc1a53def6a8bbad729e8502a01bfb8ab4",
+      "bytes": 54703,
+      "git_blob_oid": "211e87ae09864c0482dba03b286e0f7b049170da",
       "path": "experiments/lm_core/tests/test_opaque_definition_audit.py",
-      "sha256": "b99d6a5ba7230a5fd6f81d7ed2e4d178cfc1a8ba7cdfa71d145a427ce654ce1d"
+      "sha256": "3f82fd89e705bfdb10e1c92447d24601463f34101c691b42af01cb512b48ffe0"
     },
     {
       "bytes": 3173,

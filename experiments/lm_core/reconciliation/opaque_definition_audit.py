@@ -30,34 +30,9 @@ ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_MANIFEST = Path(__file__).with_name(
     "target_causal_two_step_opaque_audit.json"
 )
-FRESH_BUILD_TARGET = (
-    "Foundation.Rung0_Substrate.TargetCausalTwoStepCLRPhysics"
-)
 SEMANTIC_PROBE = Path("Tools/OpaqueDefinitionAudit.lean")
-COMPILED_MODULE_PATHS = (
-    Path(
-        ".lake/build/lib/lean/Foundation/Rung0_Substrate/"
-        "TargetCausalTwoStepCLRPhysics.olean"
-    ),
-    Path(
-        ".lake/build/lib/lean/Foundation/Rung0_Substrate/"
-        "TargetCausalTwoStepCLRWitness.olean"
-    ),
-)
-REQUIRED_SEALED_BINDINGS = {
+COMMON_REQUIRED_SEALED_BINDINGS = {
     "AXIOM_ALLOWLIST.txt",
-    "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
-    "Foundation/Rung0_Substrate/DyadicKuramotoGeneratorDynkinBinding.lean",
-    "Foundation/Rung0_Substrate/Bessel.lean",
-    "Foundation/Rung0_Substrate/FiniteNoisyOscillatorThermodynamics.lean",
-    "Foundation/Rung0_Substrate/FiniteNonequilibriumFreeEnergy.lean",
-    "Foundation/Rung0_Substrate/FinitePhaseGridGeneratorConsistency.lean",
-    "Foundation/Rung0_Substrate/Kuramoto.lean",
-    "Foundation/Rung0_Substrate/OscillatorLearningRealizationBridge.lean",
-    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
-    "Foundation/Rung0_Substrate/SparseNoisyOscillatorThermodynamics.lean",
-    "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRPhysics.lean",
-    "Foundation/Rung0_Substrate/TargetCausalTwoStepCLRWitness.lean",
     "Tools/OpaqueDefinitionAudit.lean",
     "experiments/lm_core/reconciliation/opaque_definition_audit.py",
     "experiments/lm_core/tests/test_opaque_definition_audit.py",
@@ -66,7 +41,7 @@ REQUIRED_SEALED_BINDINGS = {
     "lean-toolchain",
 }
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 MANIFEST_KIND = "opaque_definition_audit_manifest"
 SEMANTIC_REPORT_KIND = "opaque_definition_audit_semantic_report"
 ROLE_VOCABULARY = (
@@ -81,6 +56,7 @@ ROLE_VOCABULARY = (
     "derived_clr_field",
     "guard_predicate",
     "guarded_executor",
+    "comparison_fixture",
     "ablation_fixture",
     "documentary_metadata",
 )
@@ -98,8 +74,10 @@ DECLARATION_KINDS = {
 MANIFEST_KEYS = {
     "audit_id",
     "cards",
+    "fresh_build_target",
     "kernel_theorems",
     "kind",
+    "load_bearing_source_paths",
     "placeholders",
     "role_vocabulary",
     "schema_version",
@@ -133,7 +111,9 @@ REPORT_KEYS = {
     "audit_id",
     "cards",
     "declarations",
+    "fresh_build_target",
     "kind",
+    "load_bearing_source_paths",
     "schema_version",
     "scopes",
     "source_bindings",
@@ -282,6 +262,27 @@ def _pattern_list(value: Any, context: str) -> list[str]:
     return patterns
 
 
+def _repository_relative_path(value: Any, context: str) -> str:
+    path = _string(value, context)
+    pure = PurePosixPath(path)
+    if (
+        pure.is_absolute()
+        or path != pure.as_posix()
+        or not pure.parts
+        or any(part in {"", ".", ".."} for part in pure.parts)
+        or "\\" in path
+    ):
+        raise AuditError(f"{context} must be a normalized repository-relative path")
+    return path
+
+
+def _repository_relative_path_list(value: Any, context: str) -> list[str]:
+    paths = _string_list(value, context)
+    for index, path in enumerate(paths):
+        _repository_relative_path(path, f"{context}[{index}]")
+    return paths
+
+
 def _validate_row_sequence(rows: list[dict[str, Any]], key: str, context: str) -> None:
     values = [row[key] for row in rows]
     if values != sorted(set(values)):
@@ -303,16 +304,7 @@ def _validate_row_sequence(rows: list[dict[str, Any]], key: str, context: str) -
 def _validate_source_binding_shape(binding: Any, context: str) -> dict[str, Any]:
     row = _object(binding, context)
     _exact_keys(row, SOURCE_BINDING_KEYS, context)
-    path = _string(row["path"], f"{context}.path")
-    pure = PurePosixPath(path)
-    if (
-        pure.is_absolute()
-        or path != pure.as_posix()
-        or not pure.parts
-        or any(part in {"", ".", ".."} for part in pure.parts)
-        or "\\" in path
-    ):
-        raise AuditError(f"{context}.path must be a normalized repository-relative path")
+    _repository_relative_path(row["path"], f"{context}.path")
     size = _integer(row["bytes"], f"{context}.bytes")
     if size < 0:
         raise AuditError(f"{context}.bytes must be nonnegative")
@@ -348,8 +340,16 @@ def _validate_scope(value: Any, context: str) -> dict[str, Any]:
     row = _object(value, context)
     _exact_keys(row, SCOPE_KEYS, context)
     namespace = _lean_name(row["namespace"], f"{context}.namespace")
-    _lean_name(row["module"], f"{context}.module")
-    _string(row["source_path"], f"{context}.source_path")
+    module = _lean_name(row["module"], f"{context}.module")
+    source_path = _repository_relative_path(
+        row["source_path"], f"{context}.source_path"
+    )
+    expected_source_path = module.replace(".", "/") + ".lean"
+    if source_path != expected_source_path:
+        raise AuditError(
+            f"{context}.source_path must be the canonical source for its module: "
+            f"{expected_source_path}"
+        )
     exemptions = [
         _validate_exemption(item, f"{context}.exemptions[{index}]")
         for index, item in enumerate(_array(row["exemptions"], f"{context}.exemptions"))
@@ -440,6 +440,13 @@ def validate_manifest_shape(value: Any) -> dict[str, Any]:
         raise AuditError("manifest.status must be provisional or sealed")
     if manifest["role_vocabulary"] != list(ROLE_VOCABULARY):
         raise AuditError("manifest.role_vocabulary must equal the fixed role vocabulary")
+    fresh_build_target = _lean_name(
+        manifest["fresh_build_target"], "manifest.fresh_build_target"
+    )
+    load_bearing_source_paths = _repository_relative_path_list(
+        manifest["load_bearing_source_paths"],
+        "manifest.load_bearing_source_paths",
+    )
 
     source_bindings = _validate_source_bindings(
         manifest["source_bindings"], "manifest.source_bindings"
@@ -450,19 +457,23 @@ def validate_manifest_shape(value: Any) -> dict[str, Any]:
         _validate_scope(item, f"manifest.scopes[{index}]")
         for index, item in enumerate(_array(manifest["scopes"], "manifest.scopes"))
     ]
-    namespaces = [row["namespace"] for row in scopes]
-    if namespaces != sorted(set(namespaces)):
-        raise AuditError("manifest.scopes must be sorted by namespace and duplicate-free")
-    for index, namespace in enumerate(namespaces):
-        for other in namespaces[index + 1 :]:
-            if other.startswith(namespace + "."):
-                raise AuditError(
-                    f"manifest scopes overlap: {namespace} contains {other}"
-                )
+    scope_keys = [(row["module"], row["namespace"]) for row in scopes]
+    if scope_keys != sorted(set(scope_keys)):
+        raise AuditError(
+            "manifest.scopes must be sorted by (module, namespace) and duplicate-free"
+        )
+    modules = [row["module"] for row in scopes]
+    if len(modules) != len(set(modules)):
+        raise AuditError("manifest.scopes may name each compiled module only once")
+    if scopes and fresh_build_target not in set(modules):
+        raise AuditError(
+            "manifest.fresh_build_target must name one exact scoped module"
+        )
     for row in scopes:
         if row["source_path"] not in source_paths:
             raise AuditError(
-                f"scope {row['namespace']} names an unbound source {row['source_path']}"
+                f"scope {(row['module'], row['namespace'])} names an unbound source "
+                f"{row['source_path']}"
             )
 
     cards = [
@@ -477,15 +488,23 @@ def validate_manifest_shape(value: Any) -> dict[str, Any]:
             if name in declarations:
                 raise AuditError(f"declaration classified more than once: {name}")
             declarations[name] = (card, declaration)
-            matching_scopes = [
-                scope
-                for scope in scopes
-                if name.startswith(scope["namespace"] + ".")
-            ]
-            if len(matching_scopes) != 1:
+            if not any(
+                name.startswith(scope["namespace"] + ".") for scope in scopes
+            ):
                 raise AuditError(
-                    f"classified declaration {name} must lie in exactly one audit scope"
+                    f"classified declaration {name} lies outside every audit namespace"
                 )
+    wrong_theorem_roles = sorted(
+        name
+        for name, (card, declaration) in declarations.items()
+        if declaration["kind"] == "theorem"
+        and card["role"] != "theorem_conclusion"
+    )
+    if wrong_theorem_roles:
+        raise AuditError(
+            "all theorem declarations must live on theorem_conclusion cards: "
+            f"{wrong_theorem_roles}"
+        )
 
     exemptions = {
         exemption["declaration"]
@@ -570,11 +589,43 @@ def validate_manifest_shape(value: Any) -> dict[str, Any]:
             )
         if not kernel_theorems:
             raise AuditError("a sealed manifest requires at least one kernel theorem")
-        missing_bindings = sorted(REQUIRED_SEALED_BINDINGS - source_paths)
+        if not load_bearing_source_paths:
+            raise AuditError(
+                "a sealed manifest requires explicit load-bearing source paths"
+            )
+        missing_load_bearing_bindings = sorted(
+            set(load_bearing_source_paths) - source_paths
+        )
+        if missing_load_bearing_bindings:
+            raise AuditError(
+                "manifest.load_bearing_source_paths contains unbound paths: "
+                f"{missing_load_bearing_bindings}"
+            )
+        missing_scoped_sources = sorted(
+            {row["source_path"] for row in scopes} - set(load_bearing_source_paths)
+        )
+        if missing_scoped_sources:
+            raise AuditError(
+                "scoped sources must be declared load-bearing: "
+                f"{missing_scoped_sources}"
+            )
+        missing_bindings = sorted(
+            COMMON_REQUIRED_SEALED_BINDINGS - source_paths
+        )
         if missing_bindings:
             raise AuditError(
-                "a sealed manifest is missing required audit/build/source bindings: "
+                "a sealed manifest is missing required audit/build custody bindings: "
                 f"{missing_bindings}"
+            )
+        expected_bound_paths = (
+            COMMON_REQUIRED_SEALED_BINDINGS | set(load_bearing_source_paths)
+        )
+        if source_paths != expected_bound_paths:
+            raise AuditError(
+                "sealed source bindings must equal common custody plus declared "
+                "load-bearing sources; "
+                f"missing={sorted(expected_bound_paths - source_paths)}, "
+                f"unlabeled={sorted(source_paths - expected_bound_paths)}"
             )
     return manifest
 
@@ -715,32 +766,43 @@ def source_declaration_inventory(
 
 def verify_source_declaration_inventory(
     root: Path, manifest: dict[str, Any]
-) -> None:
+) -> dict[tuple[str, str], list[str]]:
     classified: dict[str, dict[str, Any]] = {
         declaration["name"]: declaration
         for card in manifest["cards"]
         for declaration in card["declarations"]
     }
+    observed_all: dict[str, tuple[str, str]] = {}
+    observed_kinds: dict[str, str] = {}
+    observed_by_scope: dict[tuple[str, str], list[str]] = {}
     for scope in manifest["scopes"]:
         observed = source_declaration_inventory(root, scope)
-        expected_names = {
-            name
-            for name in classified
-            if name.startswith(scope["namespace"] + ".")
-        }
-        if set(observed) != expected_names:
-            missing = sorted(expected_names - set(observed))
-            unclassified = sorted(set(observed) - expected_names)
-            raise AuditError(
-                f"source declaration inventory mismatch for {scope['source_path']}; "
-                f"missing={missing}, unclassified={unclassified}"
-            )
-        for name in sorted(set(observed) & set(classified)):
-            if classified[name]["kind"] != observed[name]:
+        scope_key = (scope["module"], scope["namespace"])
+        observed_by_scope[scope_key] = sorted(observed)
+        for name, kind in observed.items():
+            if name in observed_all:
                 raise AuditError(
-                    f"source declaration kind mismatch for {name}: "
-                    f"manifest={classified[name]['kind']}, source={observed[name]}"
+                    f"source declaration {name} appears in both "
+                    f"{observed_all[name]} and "
+                    f"{(scope['module'], scope['source_path'])}"
                 )
+            observed_all[name] = (scope["module"], scope["source_path"])
+            observed_kinds[name] = kind
+
+    missing = sorted(set(classified) - set(observed_all))
+    unclassified = sorted(set(observed_all) - set(classified))
+    if missing or unclassified:
+        raise AuditError(
+            "source declaration inventory mismatch across module-qualified scopes; "
+            f"missing={missing}, unclassified={unclassified}"
+        )
+    for name in sorted(classified):
+        if classified[name]["kind"] != observed_kinds[name]:
+            raise AuditError(
+                f"source declaration kind mismatch for {name}: "
+                f"manifest={classified[name]['kind']}, source={observed_kinds[name]}"
+            )
+    return observed_by_scope
 
 
 def read_axiom_allowlist(path: Path) -> set[str]:
@@ -777,7 +839,10 @@ def _report_card_projection(manifest: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def validate_semantic_report(
-    manifest: dict[str, Any], report_value: Any, allowed_axioms: set[str]
+    manifest: dict[str, Any],
+    report_value: Any,
+    allowed_axioms: set[str],
+    source_scope_inventory: dict[tuple[str, str], list[str]],
 ) -> None:
     report = _object(report_value, "semantic report")
     _exact_keys(report, REPORT_KEYS, "semantic report")
@@ -787,6 +852,18 @@ def validate_semantic_report(
         raise AuditError(f"semantic report kind must be {SEMANTIC_REPORT_KIND!r}")
     if report["audit_id"] != manifest["audit_id"]:
         raise AuditError("semantic report audit_id does not match the manifest")
+    if report["fresh_build_target"] != manifest["fresh_build_target"]:
+        raise AuditError(
+            "semantic report fresh_build_target does not match the manifest"
+        )
+    report_load_bearing = _repository_relative_path_list(
+        report["load_bearing_source_paths"],
+        "semantic report.load_bearing_source_paths",
+    )
+    if report_load_bearing != manifest["load_bearing_source_paths"]:
+        raise AuditError(
+            "semantic report load-bearing source paths do not match the manifest"
+        )
     report_sources = _validate_source_bindings(
         report["source_bindings"], "semantic report.source_bindings"
     )
@@ -804,43 +881,52 @@ def validate_semantic_report(
         _lean_name(row["module"], f"{context}.module")
         _lean_name_list(row["declarations"], f"{context}.declarations")
         report_scopes.append(row)
-    report_namespaces = [row["namespace"] for row in report_scopes]
-    if report_namespaces != sorted(set(report_namespaces)):
-        raise AuditError("semantic report scopes must be sorted and duplicate-free")
-    manifest_namespaces = [row["namespace"] for row in manifest["scopes"]]
-    if report_namespaces != manifest_namespaces:
+    report_scope_keys = [
+        (row["module"], row["namespace"]) for row in report_scopes
+    ]
+    if report_scope_keys != sorted(set(report_scope_keys)):
+        raise AuditError(
+            "semantic report scopes must be sorted by (module, namespace) "
+            "and duplicate-free"
+        )
+    manifest_scope_keys = [
+        (row["module"], row["namespace"]) for row in manifest["scopes"]
+    ]
+    if report_scope_keys != manifest_scope_keys:
         raise AuditError("semantic report scopes do not match the manifest")
-    manifest_modules = {
-        row["namespace"]: row["module"] for row in manifest["scopes"]
-    }
     for row in report_scopes:
-        if row["module"] != manifest_modules[row["namespace"]]:
-            raise AuditError(
-                f"semantic report module mismatch for scope {row['namespace']}"
-            )
-
-    classified_by_scope: dict[str, set[str]] = {
-        namespace: set() for namespace in manifest_namespaces
-    }
-    for card in manifest["cards"]:
-        for declaration in card["declarations"]:
-            name = declaration["name"]
-            namespace = next(
-                namespace
-                for namespace in manifest_namespaces
-                if name.startswith(namespace + ".")
-            )
-            classified_by_scope[namespace].add(name)
-    for row in report_scopes:
-        namespace = row["namespace"]
-        expected = sorted(classified_by_scope[namespace])
+        scope_key = (row["module"], row["namespace"])
+        expected = source_scope_inventory[scope_key]
         if row["declarations"] != expected:
             missing = sorted(set(expected) - set(row["declarations"]))
-            unclassified = sorted(set(row["declarations"]) - set(expected))
+            misplaced = sorted(set(row["declarations"]) - set(expected))
             raise AuditError(
-                f"scope {namespace} coverage mismatch; missing={missing}, "
-                f"unclassified={unclassified}"
+                f"semantic scope/source ownership mismatch for {scope_key}; "
+                f"missing={missing}, misplaced={misplaced}"
             )
+
+    classified_names = {
+        declaration["name"]
+        for card in manifest["cards"]
+        for declaration in card["declarations"]
+    }
+    scoped_owner: dict[str, tuple[str, str]] = {}
+    for row in report_scopes:
+        scope_key = (row["module"], row["namespace"])
+        for name in row["declarations"]:
+            if name in scoped_owner:
+                raise AuditError(
+                    f"semantic declaration {name} appears in scopes "
+                    f"{scoped_owner[name]} and {scope_key}"
+                )
+            scoped_owner[name] = scope_key
+    missing = sorted(classified_names - set(scoped_owner))
+    unclassified = sorted(set(scoped_owner) - classified_names)
+    if missing or unclassified:
+        raise AuditError(
+            "module-qualified semantic scope coverage mismatch; "
+            f"missing={missing}, unclassified={unclassified}"
+        )
 
     report_cards = []
     for index, item in enumerate(_array(report["cards"], "semantic report.cards")):
@@ -998,7 +1084,7 @@ def validate_repository(
 ) -> dict[str, Any]:
     manifest = validate_manifest_shape(read_canonical_json(manifest_path))
     verify_source_bindings(root, manifest)
-    verify_source_declaration_inventory(root, manifest)
+    source_scope_inventory = verify_source_declaration_inventory(root, manifest)
     if manifest["status"] == "provisional":
         if not provisional_shape_only:
             blockers = ", ".join(row["id"] for row in manifest["placeholders"])
@@ -1020,7 +1106,9 @@ def validate_repository(
         raise AuditError("a sealed manifest requires a Lean semantic report")
     report = read_canonical_json(semantic_report_path)
     allowed_axioms = read_axiom_allowlist(root / "AXIOM_ALLOWLIST.txt")
-    validate_semantic_report(manifest, report, allowed_axioms)
+    validate_semantic_report(
+        manifest, report, allowed_axioms, source_scope_inventory
+    )
     return {
         "audit_id": manifest["audit_id"],
         "cards": len(manifest["cards"]),
@@ -1067,6 +1155,15 @@ def _compiled_module_identity(root: Path, relative: Path) -> dict[str, Any]:
     }
 
 
+def compiled_module_paths(manifest: dict[str, Any]) -> tuple[Path, ...]:
+    """Return exact local olean custody paths for every audited module."""
+    return tuple(
+        Path(".lake/build/lib/lean")
+        / Path(*scope["module"].split(".")).with_suffix(".olean")
+        for scope in manifest["scopes"]
+    )
+
+
 def generate_fresh_semantic_report(
     root: Path, manifest_path: Path, output_path: Path
 ) -> list[dict[str, Any]]:
@@ -1076,14 +1173,16 @@ def generate_fresh_semantic_report(
     accepts a report for hostile unit fixtures, but the command-line seal never
     accepts a caller-supplied semantic JSON artifact.
     """
+    manifest = validate_manifest_shape(read_canonical_json(manifest_path))
+    module_paths = compiled_module_paths(manifest)
     _run_checked(
-        ["lake", "build", FRESH_BUILD_TARGET],
+        ["lake", "build", manifest["fresh_build_target"]],
         root,
-        "fresh target-causal Lake build",
+        f"fresh {manifest['audit_id']} Lake build",
     )
     before = [
         _compiled_module_identity(root, relative)
-        for relative in COMPILED_MODULE_PATHS
+        for relative in module_paths
     ]
     _run_checked(
         [
@@ -1103,7 +1202,7 @@ def generate_fresh_semantic_report(
     )
     after = [
         _compiled_module_identity(root, relative)
-        for relative in COMPILED_MODULE_PATHS
+        for relative in module_paths
     ]
     if before != after:
         raise AuditError("compiled module identity changed while the probe was running")
@@ -1141,12 +1240,17 @@ def main(argv: Iterable[str] | None = None) -> int:
                 with tempfile.TemporaryDirectory(
                     prefix="opaque-definition-audit-"
                 ) as temporary:
+                    # One canonical snapshot owns build target, probe input,
+                    # and final validation.  A caller cannot swap manifests
+                    # between those three custody steps.
+                    snapshot_path = Path(temporary) / "manifest.json"
+                    snapshot_path.write_bytes(canonical_bytes(manifest))
                     report_path = Path(temporary) / "semantic-report.json"
                     compiled_modules = generate_fresh_semantic_report(
-                        args.root, args.manifest, report_path
+                        args.root, snapshot_path, report_path
                     )
                     result = validate_repository(
-                        args.root, args.manifest, report_path
+                        args.root, snapshot_path, report_path
                     )
                     if result["status"] != "semantic_report_validated":
                         raise AuditError(

@@ -1605,15 +1605,22 @@ Phase 38 now has a machine-enforced audit specific to its two new modules.  The
 canonical manifest
 `target_causal_two_step_opaque_audit.json`, the standard-library validator
 `opaque_definition_audit.py`, and `Tools/OpaqueDefinitionAudit.lean` bind 232
-source-authored declarations into 14 semantic cards.  Ninety-three
+source-authored declarations into 14 semantic cards.  Two hundred twenty-one
 compiler-generated declarations are exempt only by exact name and checked
-presence; there is no suffix or wildcard escape.  Nineteen source, tool,
-allowlist, Lake-manifest, and toolchain files are content-bound.  The ordinary seal
-command rebuilds the exact physics target, generates its own semantic report
-in a private temporary directory, verifies that the two local compiled modules
-do not change during the probe, and checks every authored theorem against the
-axiom allowlist.  Caller-supplied reports can be validated for testing but can
-never return a certification result.
+presence; there is no suffix or wildcard escape.  Twenty-two source,
+dependency, tool, allowlist, Lake-manifest, and toolchain files are
+content-bound.  The bound dependency owners include `CLR.lean`,
+`OnlineAddressedLearning.lean`, and `RetentionPlasticity.lean`; declarations
+from those files occur directly in the audited external dependency arrays.
+This is direct scientific definition closure, not a claim that every source
+used only inside proof terms is bound; proof-helper-only imports such as
+`EntropySpectrum.lean`, `ProjectedAscent.lean`, and `Meta.lean` remain outside
+the Phase-38 custody threat model.
+The ordinary seal command rebuilds the exact physics target, generates its own
+semantic report in a private temporary directory, verifies that the two local
+compiled modules do not change during the probe, and checks every authored
+theorem against the axiom allowlist.  Caller-supplied reports can be validated
+for testing but can never return a certification result.
 
 The audit result was not null.  It changed both implementation and audit
 language.  Before the seal, the blind pass removed a parallel target-alignment
@@ -1642,3 +1649,117 @@ cards into the same fail-closed regime remains separate audit hardening.  The
 Phase-38 seal therefore supports exactly the new target-causal modules and
 their content-bound dependencies, not a blanket semantic endorsement of every
 older definition.
+
+## 46. Phase-39 nonorthogonal CLR interference witness
+
+`NonorthogonalAddressedLearning.lean`,
+`MaskedCLRCouplingFieldDynamics.lean`,
+`NonorthogonalCLRCouplingLearningWitness.lean`, and
+`NonorthogonalCLRCouplingLearningPhysics.lean` close the nonorthogonal
+composition/interference submilestone of `RSCH-3682144572b6bcbaf7f6`.  The
+carrier is a reciprocal four-site ring with a nonplastic comparison chord.
+Its two plastic masks are the adjacent bond pairs `01+12` and `12+23`: both
+have squared norm `4`, their exact inner product is `2`, and the reciprocal
+`30` bond is a disjoint protected readout.
+
+The same current-field residual selector chooses the left mask first.  Its
+observed phase action feeds an actual composition of two scalar reciprocal CLR
+writes, not a stored post-field or an addressed-update premise.  The write on
+their shared `12` coordinate creates the exact collateral residual that makes
+the same selector choose the right mask next.  A second supported phase action
+and a second actual masked CLR composition then construct the final field.
+Lean proves both full coupling-vector equalities to the corresponding
+addressed updates, strict contraction of each selected error, survival of the
+first task under bounded collateral, strict decrease of aggregate task loss,
+preservation of the `30` readout, and symmetric nonnegative connected final
+support.
+
+The interference is load-bearing in theorem-level controls.  Deleting only
+the shared CLR write still gives a field derived from scalar CLR, but it removes
+the collateral, leaves the selector on the left, and makes the repeated phase
+proposal fail closed.  Replacing the mask by a norm-matched orthogonal
+two-bond CLR control preserves its self-contraction but produces no collateral
+and no address switch.  Further ablations show that swapping the target table
+changes the first address, omitting the shared decoder coordinate hides the
+interference, freezing the first field rejects the second proposal, and the
+zero-error and zero-gain controls do not obtain contraction for free.
+
+The physical companion evaluates the two accepted phase moves under two
+separately frozen reversible laws.  With the fixed engineered mismatch penalty
+of strength `16`, both target-nudged energies strictly descend and the exact
+positive rates are
+
+`4 * exp(12) / pi^2` and `4 * exp(1) / pi^2`.
+
+Under the initial field the same second phase edge instead has rate
+`4 * exp(3/2) / pi^2`, so the first CLR field genuinely changes the second
+local rate.  The second bare Kuramoto move is uphill, both laws satisfy detailed
+balance, and the reverse edge remains supported.  Their positive product is
+only a staged two-law receipt, not a cylinder probability for one adaptive
+phase/coupling process.
+
+One apparent order claim is deliberately split.  The two decoded fixed
+addressed operators have a certified nonzero algebraic order defect.  The
+separately forced reverse *physical CLR* phase schedule nevertheless reaches
+the same final coupling field.  The witness therefore establishes real
+overlap, collateral, selector switching, and two-step task interaction; it does
+not establish noncommuting CLR dynamics.
+
+The remaining boundary is sharp.  `rightGain = 4 * rightDrop / 11` is a
+mask-specific empirical CLR/error calibration, not one common primitive gain.
+The hard phase action and target-conditioned mismatch energy remain exogenous
+bridges.  There is still no joint adaptive CTMC, runtime construction,
+size-parametric or arbitrary-topology family, continuous-target theorem,
+field-work/common-ceiling capital ledger, or process-limit closure.  Thus this
+phase materially advances but does not close `RSCH-3682144572b6bcbaf7f6`; the
+joint process law, larger family, and runtime records remain on the existing
+intake queue.
+
+### 46.1 Phase-39 fail-closed opaque audit
+
+The canonical schema-v2 manifest
+`nonorthogonal_clr_interference_opaque_audit.json` classifies all 256
+source-authored declarations in the four Phase-39 modules into 16 opaque
+cards.  It admits 178 compiler products only through sorted exact-name
+exemptions whose presence and generated status are checked.  Twenty-seven
+source, dependency, audit, test, allowlist, Lake, and toolchain files are
+content-bound.  The ordinary certification builds only the declared fresh
+physics root, inventories its four reachable scoped modules, and binds each
+local compiled object before and after the probe.  The three headline theorem
+axiom sets are exactly `Classical.choice`, `Quot.sound`, and `propext`.
+
+The dependency fence makes the causal reading fail closed.  Primitive task
+data, `targetReadout`, `leftGain`, and `nudgeStrength` are forbidden from
+post-states, CLR outputs, physical outputs, and conclusions.  The prospective
+selector is forbidden from destinations, post-fields, and contraction
+theorems.  `proposedStep`, `firstState`, and `secondState` must depend on the
+actual selected masked CLR path and are forbidden from
+`addressedDeltaUpdate`, comparison fixtures, and `rightGain`.  `lawfulStep`
+must depend on the proposal and cyclic-neighbour support.  `rightGain` may use
+`rightDrop` but is barred from causal fields and physics.  The physical energy,
+rates, and staged product must consume their actual frozen pre-fields and are
+forbidden from conclusion theorems and comparison fixtures.  The exact
+required/forbidden arrays validate with no missing requirement or forbidden
+reachability.
+
+The fresh certification passed with these compiled receipts:
+
+- masked CLR field, 19,384 bytes,
+  `d2bbdea4ff9d5ece561a7a5f2e63f999db2f4638b7fcbfa13a63cd7da011edcd`;
+- nonorthogonal addressed learning, 189,360 bytes,
+  `b7f0f69c907025d36ca4309b0c53f668a9d8835fa18225f62633789352b6fab3`;
+- physical companion, 683,824 bytes,
+  `1eb2584730e9e20b5fdd2e55a885498ad3c3d89969842b95ba63a73c1c47738f`;
+- witness, 3,642,320 bytes,
+  `de50fa6710307abda0a11f1c9516b39bd42bb8f7b1b295f2ae167d097f2cb53b`.
+
+The same schema/tool-v2 machinery re-certified Phase 38 at 14 cards and 232
+source-authored declarations.  Its exact generated exemption census increased
+from 93 to 221 because the environment-wide scanner now sees constructors,
+projections, proof obligations, and simplifier auxiliaries that the earlier
+seal did not name.  Certification failed closed twice during that migration
+and passed only after the 128 newly visible compiler products were enumerated.
+Its final object receipts are 839,568-byte physics
+`be55e93e83a5ebcdc4c797a1ea3ac93f76a5470e2e87a17363389d19321ac5be`
+and 2,319,440-byte witness
+`3b62687e1dd12d34e6a092166f6766023f5604bc9a0478c5fe166bb98d29924b`.

@@ -213,12 +213,18 @@ The Phase-38 opaque reread is now backed by
 `target_causal_two_step_opaque_audit.json`.  Its 14 cards cover all 232 public,
 source-authored declarations in the two target-causal modules.  The compiled
 probe checks all authored theorem axiom bases and accepts compiler scaffolding
-only through 93 exact, present-checked auxiliary names.  The validator binds
+only through 221 exact, present-checked auxiliary names.  The validator binds
 the audited sources, load-bearing dependency sources, audit implementation,
-tests, axiom allowlist, Lake configuration, and Lean toolchain.  Certification
-is available only through the ordinary command that rebuilds the exact target
-and generates a fresh private semantic report; direct report validation is
-explicitly non-certifying.
+tests, axiom allowlist, Lake configuration, and Lean toolchain.
+The direct owners of audited external constants—`CLR.lean`,
+`OnlineAddressedLearning.lean`, and `RetentionPlasticity.lean`—are explicitly
+included in that load-bearing set rather than trusted through an unbound
+import.  The claim is direct scientific definition closure, not closure over
+every proof-helper-only source; `EntropySpectrum.lean`,
+`ProjectedAscent.lean`, and `Meta.lean` remain outside the Phase-38 custody
+threat model.  Certification is available only through the ordinary command
+that rebuilds the exact target and generates a fresh private semantic report;
+direct report validation is explicitly non-certifying.
 
 The final nameless classification contains no runtime receipt and no free
 selection premise.  The fixed task table and nudge strength are primitive data;
@@ -236,3 +242,91 @@ selector/action order.  Those errors would not have falsified a Lean theorem.
 Their detection is evidence that the failure mode remains live and that the
 audit must remain routine.  The seal is scoped to Phase 38; the earlier manual
 `D_001`--`D_011` inventory has not yet been migrated into this manifest.
+
+## Phase-39 opaque audit delta: nonorthogonal CLR interference
+
+The four Phase-39 modules were classified before their semantic names were
+credited.  The field-only graph contains these distinct kinds of object:
+
+| Opaque card | Field-only description | Classification |
+|---|---|---|
+| P39_001--P39_002 | A four-site reciprocal field, two overlapping masks, fixed readout targets, phase carrier, source state, cue geometry, and one Bessel-derived radius | primitive and derived mathematical data |
+| P39_003 | Absolute represented error of each mask at the current field, followed by a fixed tie-break | prospective selector |
+| P39_004 | Replace the phase coordinate indexed by the selected mask | derived phase action with an exogenous control boundary |
+| P39_005 | Apply two reciprocal scalar CLR Euler writes along the selected adjacent pair, then repeat from the resulting field | CLR-derived fields |
+| P39_006 | Return the proposal only when its phase edge has admissible cyclic support | guarded mathematical executor |
+| P39_007 | A positive mask-specific decoder gain containing the fixed post-interference error calibration | empirical CLR/error bridge |
+| P39_008 | Representations, total squared task loss, overlap readout, and support graph computed from the causal fields | derived post-state quantities |
+| P39_009--P39_010 | Closed comparison matrices, forced-order branch, shared-write deletion, norm-matched orthogonal control, target/decoder cuts, and frozen-field controls | comparison and ablation fixtures |
+| P39_011--P39_014 | Phase alignments, an engineered mismatch energy, two frozen reversible rates, and their product | derived physical quantities with an empirical energy bridge |
+| P39_015 | Proposition-valued guarantee carriers | theorem conclusions |
+| P39_016 | Theorem-node records and scope strings | documentary metadata |
+
+The reveal supports one real causal seam.  The first selector chooses the left
+mask; the selected phase action is consumed by the actual CLR operator; that
+operator writes the shared `12` coordinate; the resulting collateral changes
+the same represented residual used by the selector; and the selector then
+chooses the right mask.  Neither post-field is a primitive datum.  The exact
+addressed-update equalities and the error, loss, support, and rate statements
+occur only on theorem-conclusion cards.
+
+The two strongest controls preserve the actuator class.  Shared-write deletion
+is itself assembled from scalar CLR but removes the collateral and the lawful
+second step.  The norm-matched orthogonal control is also an actual two-bond CLR
+write; it contracts its selected task but cannot switch the other residual.
+Thus the ablations cut the shared coordinate rather than merely substituting an
+arbitrary matrix that was chosen to fail.
+
+The nameless pass also prevents four stronger readings.  `rightGain` is an
+empirical decoder calibration and there is no common primitive learning rate.
+The hard phase action is not derived from the numeric readout target.  The
+mismatch energy is a separate engineered target-to-physics bridge.  Finally,
+the product of the two frozen-law rates is not a joint adaptive cylinder.  A
+fifth distinction is algebraic: the decoded fixed addressed operators have a
+nonzero order defect, while the forced reverse physical CLR schedule reaches
+the same final coupling.  Nonorthogonal task interference is proved; physical
+CLR noncommutativity is not.
+
+There are again no runtime-receipt declarations and no free
+selection-premise declarations in the reviewed graph.  Runtime construction,
+a joint adaptive process, and the size-parametric topology family remain
+outside this audit rather than appearing as empty promise cards.
+
+### Phase-39 mechanical seal
+
+`nonorthogonal_clr_interference_opaque_audit.json` is sealed under schema v2.
+Its 16 cards cover all 256 source-authored declarations across the four scoped
+modules, while 178 compiler-generated declarations are admitted only by exact,
+present-checked names.  Twenty-seven source, dependency, checker, test,
+allowlist, Lake, and toolchain files are content-bound.  The fresh-root probe
+also binds all four local compiled objects and the three headline theorem
+axiom sets, each exactly `Classical.choice`, `Quot.sound`, and `propext`.
+
+The anti-tautology fence is part of the seal, not commentary beside it.
+Primitive task data, `targetReadout`, `leftGain`, and `nudgeStrength` may not
+depend on post-states, CLR outputs, or conclusions.  `selectMask` may not see a
+destination, post-field, or contraction theorem.  `proposedStep`,
+`firstState`, and `secondState` must traverse the selected masked CLR path and
+may not use `addressedDeltaUpdate`, comparison fixtures, or `rightGain`.
+`lawfulStep` must depend on the proposal and cyclic-neighbour support.
+`rightGain` may depend on `rightDrop` but is barred from causal fields and the
+physical law.  The energy and rate definitions must consume their actual
+frozen pre-fields and remain independent of theorem conclusions.  Exact
+required and forbidden dependency arrays enforce each of these statements.
+
+The ordinary fresh certification passed with these compiled identities:
+
+- `MaskedCLRCouplingFieldDynamics.olean`: 19,384 bytes,
+  `d2bbdea4ff9d5ece561a7a5f2e63f999db2f4638b7fcbfa13a63cd7da011edcd`;
+- `NonorthogonalAddressedLearning.olean`: 189,360 bytes,
+  `b7f0f69c907025d36ca4309b0c53f668a9d8835fa18225f62633789352b6fab3`;
+- `NonorthogonalCLRCouplingLearningPhysics.olean`: 683,824 bytes,
+  `1eb2584730e9e20b5fdd2e55a885498ad3c3d89969842b95ba63a73c1c47738f`;
+- `NonorthogonalCLRCouplingLearningWitness.olean`: 3,642,320 bytes,
+  `de50fa6710307abda0a11f1c9516b39bd42bb8f7b1b295f2ae167d097f2cb53b`.
+
+The same schema/tool v2 pass re-certified the Phase-38 manifest: 14 cards,
+232 source-authored declarations, and 221 exact generated auxiliaries.  That
+backward pass is important: the stricter environment-wide census exposed 128
+compiler products that the earlier seal had not named, and certification was
+withheld until every one was added explicitly.
