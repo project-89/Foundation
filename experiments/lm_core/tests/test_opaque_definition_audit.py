@@ -602,6 +602,251 @@ class OpaqueDefinitionAuditTests(unittest.TestCase):
                 ]
             )
 
+    def test_committed_eight_site_three_star_roles_do_not_drift(self) -> None:
+        path = (
+            AUDIT.DEFAULT_MANIFEST.parent
+            / "eight_site_three_star_clr_opaque_audit.json"
+        )
+        manifest = AUDIT.validate_manifest_shape(AUDIT.read_canonical_json(path))
+        AUDIT.verify_source_bindings(ROOT, manifest)
+        AUDIT.verify_source_declaration_inventory(ROOT, manifest)
+        self.assertEqual(
+            manifest["audit_id"],
+            "OSR-EIGHT-SITE-THREE-STAR-CLR-OPAQUE-AUDIT-V1",
+        )
+        self.assertEqual(
+            set(manifest["load_bearing_source_paths"]),
+            {
+                "Foundation/Rung0_Substrate/Bessel.lean",
+                "Foundation/Rung0_Substrate/CLR.lean",
+                "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+                "Foundation/Rung0_Substrate/DyadicKuramotoGeneratorDynkinBinding.lean",
+                "Foundation/Rung0_Substrate/EightSiteThreeStarCLRWitness.lean",
+                "Foundation/Rung0_Substrate/FiniteNoisyOscillatorThermodynamics.lean",
+                "Foundation/Rung0_Substrate/FinitePhaseGridGeneratorConsistency.lean",
+                "Foundation/Rung0_Substrate/MaskedCLRCouplingFieldDynamics.lean",
+                "Foundation/Rung0_Substrate/NonorthogonalAddressedLearning.lean",
+                "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+                "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+                "Foundation/Rung0_Substrate/ThreeBondStarCLRCouplingFieldDynamics.lean",
+                "docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/EXPLICIT_WITNESS_BLIND_DEFINITION_AUDIT.md",
+                "docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/PHASE0_DECLARATION_AUDIT.md",
+            },
+        )
+        direct_scientific_definition_owners = {
+            "Foundation/Rung0_Substrate/Bessel.lean",
+            "Foundation/Rung0_Substrate/CLR.lean",
+            "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+            "Foundation/Rung0_Substrate/FiniteNoisyOscillatorThermodynamics.lean",
+            "Foundation/Rung0_Substrate/FinitePhaseGridGeneratorConsistency.lean",
+            "Foundation/Rung0_Substrate/MaskedCLRCouplingFieldDynamics.lean",
+            "Foundation/Rung0_Substrate/NonorthogonalAddressedLearning.lean",
+            "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+            "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+        }
+        self.assertEqual(
+            direct_scientific_definition_owners
+            & set(manifest["load_bearing_source_paths"]),
+            direct_scientific_definition_owners,
+        )
+        self.assertEqual(
+            direct_scientific_definition_owners
+            & {row["path"] for row in manifest["source_bindings"]},
+            direct_scientific_definition_owners,
+        )
+
+        star = "Foundation.Rung0.ThreeBondStarCLRCouplingFieldDynamics."
+        witness = "Foundation.Rung0.EightSiteThreeStarCLRWitness."
+        expected_non_theorem_cards = {
+            "P40_001": (
+                "primitive_data",
+                0,
+                {
+                    witness + "AdaptiveState",
+                    witness + "CouplingRepresentation",
+                    witness + "Phase",
+                    witness + "PhaseState",
+                    witness + "StarMask",
+                    witness + "a",
+                    witness + "commonGain",
+                    witness + "initialPhase",
+                    witness + "phase0",
+                    witness + "phase1",
+                },
+            ),
+            "P40_002": (
+                "derived_quantity",
+                1,
+                {
+                    star + "threeBondStarCue",
+                    witness + "b",
+                    witness + "cycleRadius",
+                    witness + "d",
+                    witness + "firstCue",
+                    witness + "initialCoupling",
+                    witness + "initialState",
+                    witness + "lastCue",
+                    witness + "maskCue",
+                    witness + "middleCue",
+                    witness + "phaseVector",
+                    witness + "protectedCue",
+                    witness + "rho",
+                },
+            ),
+            "P40_003": (
+                "empirical_bridge",
+                2,
+                {witness + "hotThreshold", witness + "targetReadout"},
+            ),
+            "P40_004": (
+                "prospective_selector",
+                3,
+                {
+                    witness + "instDecidableIsHot",
+                    witness + "isHot",
+                    witness + "maskResidual",
+                    witness + "selectHot",
+                },
+            ),
+            "P40_005": (
+                "derived_phase_action",
+                4,
+                {witness + "phaseNudge"},
+            ),
+            "P40_006": (
+                "derived_clr_field",
+                5,
+                {
+                    star + "selectedThreeBondStarCLREuler",
+                    witness + "firstState",
+                    witness + "proposedStep",
+                    witness + "secondState",
+                    witness + "thirdState",
+                    witness + "writeSelected",
+                },
+            ),
+            "P40_007": (
+                "guarded_executor",
+                6,
+                {witness + "lawfulStep"},
+            ),
+            "P40_008": (
+                "derived_quantity",
+                7,
+                {
+                    witness + "aggregateTaskLoss",
+                    witness + "belongsToPlasticMaskUnion",
+                    witness + "firstRepresentation",
+                    witness + "initialRepresentation",
+                    witness + "positiveSupportGraph",
+                    witness + "secondRepresentation",
+                    witness + "stageAfter",
+                    witness + "stageBefore",
+                    witness + "stageDisplacement",
+                    witness + "thirdRepresentation",
+                },
+            ),
+            "P40_009": (
+                "comparison_fixture",
+                8,
+                {
+                    witness + "firstCouplingClosed",
+                    witness + "isSevenEdgeTreeBond",
+                    witness + "secondCouplingClosed",
+                    witness + "thirdCouplingClosed",
+                },
+            ),
+            "P40_010": (
+                "ablation_fixture",
+                9,
+                {
+                    witness + "connectorDeletedFirstCoupling",
+                    witness + "connectorDeletedFirstCouplingClosed",
+                    witness + "connectorDeletedFirstRepresentation",
+                    witness + "connectorDeletedFirstState",
+                    witness + "privateDeletedMiddleCoupling",
+                    witness + "privateDeletedMiddleCouplingClosed",
+                    witness + "privateDeletedMiddleRepresentation",
+                    witness + "privateDeletedMiddleState",
+                    witness + "privateDeletionTerminalCouplingClosed",
+                    witness + "privateDeletionTerminalRepresentation",
+                    witness + "privateDeletionTerminalState",
+                    witness + "secondConnectorDeletedMiddleCoupling",
+                    witness + "secondConnectorDeletedMiddleCouplingClosed",
+                    witness + "secondConnectorDeletedMiddleRepresentation",
+                    witness + "secondConnectorDeletedMiddleState",
+                },
+            ),
+            "P40_011": (
+                "theorem_conclusion",
+                10,
+                {
+                    witness + "EightSiteThreeStarGuarantees",
+                    witness + "sevenEdgeTreeGraph",
+                },
+            ),
+            "P40_012": (
+                "documentary_metadata",
+                11,
+                {
+                    witness + "eightSiteThreeStarScope",
+                    witness + "node_eightSiteThreeStarGuarantees",
+                },
+            ),
+        }
+        actual_non_theorem_cards = {
+            card["code"]: (
+                card["role"],
+                card["causal_stage"],
+                {
+                    row["name"]
+                    for row in card["declarations"]
+                    if row["kind"] != "theorem"
+                },
+            )
+            for card in manifest["cards"]
+        }
+        self.assertEqual(actual_non_theorem_cards, expected_non_theorem_cards)
+        theorem_cards = {
+            (card["code"], card["role"], card["causal_stage"])
+            for card in manifest["cards"]
+            for row in card["declarations"]
+            if row["kind"] == "theorem"
+        }
+        self.assertEqual(theorem_cards, {("P40_011", "theorem_conclusion", 10)})
+        self.assertEqual(
+            sum(
+                row["kind"] == "theorem"
+                for card in manifest["cards"]
+                for row in card["declarations"]
+            ),
+            168,
+        )
+        for absent_role in ("runtime_receipt", "selection_premise"):
+            self.assertFalse(
+                [
+                    row
+                    for card in manifest["cards"]
+                    if card["role"] == absent_role
+                    for row in card["declarations"]
+                ]
+            )
+
+        stages = {
+            row["name"]: card["causal_stage"]
+            for card in manifest["cards"]
+            for row in card["declarations"]
+        }
+        self.assertLess(
+            stages[witness + "targetReadout"], stages[witness + "selectHot"]
+        )
+        self.assertLess(
+            stages[witness + "hotThreshold"], stages[witness + "selectHot"]
+        )
+        self.assertLess(stages[witness + "selectHot"], stages[witness + "phaseNudge"])
+        self.assertLess(stages[witness + "phaseNudge"], stages[witness + "proposedStep"])
+        self.assertLess(stages[witness + "proposedStep"], stages[witness + "lawfulStep"])
+
     def test_sealed_manifest_without_semantic_report_fails(self) -> None:
         self.manifest_path.write_bytes(AUDIT.canonical_bytes(self.manifest))
         with self.assertRaisesRegex(AUDIT.AuditError, "requires a Lean semantic report"):

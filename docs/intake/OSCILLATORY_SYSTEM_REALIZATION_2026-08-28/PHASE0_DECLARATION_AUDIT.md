@@ -1763,3 +1763,127 @@ Its final object receipts are 839,568-byte physics
 `be55e93e83a5ebcdc4c797a1ea3ac93f76a5470e2e87a17363389d19321ac5be`
 and 2,319,440-byte witness
 `3b62687e1dd12d34e6a092166f6766023f5604bc9a0478c5fe166bb98d29924b`.
+
+## 47. Phase-40 eight-site three-star CLR chain
+
+`ThreeBondStarCLRCouplingFieldDynamics.lean` and
+`EightSiteThreeStarCLRWitness.lean` extend the Phase-39 overlap mechanism to
+one non-inert eight-site construction.  The positive support is the connected
+seven-edge tree `01, 12, 13, 34, 35, 56, 57`.  Its three consecutive
+three-bond stars are `01+12+13`, `13+34+35`, and `35+56+57`: each has squared
+norm `6`, adjacent masks overlap by `2`, and the first and last masks are
+orthogonal.  The union of the masks is exactly the support tree, every site is
+incident to a plastic edge, and every support edge undergoes an actual nonzero
+CLR displacement.  This is therefore not a padded embedding of the four-site
+witness.
+
+One prospectively fixed gain `1/8` decodes all three actual fields.  The target
+table and unique-hot threshold `7*d` are declared before the source field,
+selector, phase actions, and post-states, but they are hand co-calibrated to
+the CLR-derived scalars `b` and `d`.  The same current-field represented
+residual selects the chain `first -> middle -> last -> none`.  Each address
+fixes one dyadic phase nudge and then calls a threefold composition of the
+scalar reciprocal CLR Euler operator.  The resulting represented errors are
+
+`d*(8,-6,6) -> d*(2,-8,6) -> d*(4,-2,8) -> d*(4,-4,2)`,
+
+and aggregate squared loss is
+
+`136*d^2 -> 104*d^2 -> 84*d^2 -> 36*d^2`.
+
+All three represented addressed-update equalities, every selected strict
+contraction, all three per-step loss descents, terminal retention of all tasks,
+support equality and connectivity, nonnegativity, and preservation of a
+nonzero active-bond protected readout are theorem conclusions.  The no-skip
+receipt is also explicit: the first write leaves the last residual unchanged,
+while the middle write strictly activates the last address.
+
+The ablations cut actual actuators rather than substituting arbitrary failed
+matrices.  Deleting connector `13` from the first three-bond write keeps the
+same genuine source, observed phase, CLR constants, targets, gain, and
+threshold; it still contracts the selected task, has exactly zero middle-task
+collateral, and halts routing.  Deleting connector `35` from the genuine
+second source similarly has zero last-task collateral and halts the final
+route.  Deleting private bond `34` preserves the route to the last mask and a
+lawful third write but destroys strict retention of the middle task.  The
+connector controls are intentionally not norm-matched, and connector-write
+deletion is not physical deletion of the underlying support bond.  Those
+limits are part of the claim, not hidden in a footnote.
+
+This closes an explicit `n=8` continuation only.  It does not prove the
+size-parametric `n=2m+2` three-star-chain family, sufficiency at arbitrary size,
+arbitrary targets or topology, a target-derived phase relaxation, a joint
+adaptive phase/coupling CTMC, thermodynamic preference for the selected
+orientation, or runtime construction.  The generic family, joint process law,
+and prospective runtime transaction remain distinct open records on the P0
+intake queue.  They must not be inferred from the finite operator-split trace.
+
+### 47.1 Phase-40 fail-closed opaque audit
+
+The canonical schema-v2 manifest
+`eight_site_three_star_clr_opaque_audit.json` classifies all 238
+source-authored declarations in the two Phase-40 modules into 12 opaque cards:
+70 non-theorems and 168 theorems.  The compiled census admits 177 generated
+declarations only by sorted exact name, all in the witness module; the
+three-bond helper has no exemptions.  Twenty-one source files are content
+bound: the seven common checker/probe/test/allowlist/Lake/toolchain custody
+files plus fourteen declared load-bearing science and roadmap files.  Both
+roadmap surfaces are bound, so a later strengthening or weakening of this
+claim invalidates the seal.
+
+The blind classification is intentionally sharper than the source headings.
+`commonGain` and the scalar source level `a` are primitive.  `rho`, `b`, `d`,
+`cycleRadius`, cue geometry, `initialCoupling`, the active protected cue, and
+initial-state packaging are derived; in particular, the initial field cannot
+be called primitive because it embeds `b`.  `targetReadout` and `hotThreshold`
+are empirical calibration bridges, not arbitrary-task or generic-selection
+theorems.  The current-field rule is the prospective selector, `phaseNudge` is
+an exogenous derived action, the three states are CLR-derived fields, and
+`lawfulStep` is a guarded mathematical executor.  Closed main matrices and the
+independent tree predicate are comparison fixtures; actual connector/private
+cuts are ablation fixtures.  There are zero `runtime_receipt` and zero
+`selection_premise` inhabitants.
+
+The dependency fence fixes the causal direction.  Primitive gain, derived
+decrement, targets, and threshold cannot read selectors, phase actions, CLR
+outputs, post-states, closed matrices, controls, addressed updates, or theorem
+conclusions.  `maskResidual` must consume the target table, mask cue,
+`addressedTargetError`, and `couplingVec`.  The selector cannot see phase or
+field destinations.  The phase action must use only the selected mask and
+fixed phase carrier and is forbidden from targets, residuals, and CLR writes.
+`proposedStep` must traverse `selectHot -> phaseNudge -> writeSelected`; the
+three iterates must consume their genuine predecessors and may not use
+`commonGain`, `addressedDeltaUpdate`, comparison matrices, or ablations.
+`lawfulStep` must consume the proposal and cyclic-neighbour predicate but is
+barred from named receipts.  Each actual deletion field must consume the
+scalar adjacent-pair CLR operator, exact genuine source, and observed phase,
+while its closed matrix is reciprocally barred from constructing it.  The
+capstone must depend on the exact main and ablation theorem bundle.
+
+The direct scientific definition custody includes the owners of `R0`,
+`clrDrift`, the coupling carrier and reciprocal actuator, finite phase vector
+and dyadic move relation, adjacent and three-star actuators, represented target
+error and update transport, and coupling/readout maps.  This continues the
+existing direct-definition threat model rather than silently claiming import
+closure.  `EntropySpectrum.lean`, which owns the proof helper `I1_pos`, remains
+outside that model; binding the explicitly imported `BesselTuran.lean` would
+not bind that actual owner and is therefore not used as a decorative receipt.
+
+The all-theorem axiom audit found only `Classical.choice`, `Quot.sound`, and
+`propext`; the headline guarantee uses exactly all three.  The rebuilt local
+objects used for the final seal are:
+
+- `ThreeBondStarCLRCouplingFieldDynamics.olean`: 19,816 bytes,
+  `aa1ce6bf33b6bfb6c8a99c882cafa23fc72302f07f83b572cd560d22fa7acc21`;
+- `EightSiteThreeStarCLRWitness.olean`: 16,056,848 bytes,
+  `4d110b91dfc2e471de2dd68dc6fcb20408bedcf29817fd5df9e36ec60fff1bdd`.
+
+The source census itself caught one anonymous decidability instance.  The
+science was not changed semantically: the instance was given the public name
+`instDecidableIsHot` so that it could be classified and axiom-audited instead
+of weakening the parser.  The role pass then corrected two governance errors:
+the derived-`b` initial field had been grouped with primitives, and the
+independent reference-tree predicate had been grouped with observed support.
+Because the dedicated Phase-40 role test is shared custody, Phase 38 and Phase
+39 must re-certify under their ordinary CLI commands before this tranche can
+be reviewed for main.

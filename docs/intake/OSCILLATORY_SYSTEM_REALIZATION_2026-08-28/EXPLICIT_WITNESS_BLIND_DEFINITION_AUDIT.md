@@ -330,3 +330,75 @@ The same schema/tool v2 pass re-certified the Phase-38 manifest: 14 cards,
 backward pass is important: the stricter environment-wide census exposed 128
 compiler products that the earlier seal had not named, and certification was
 withheld until every one was added explicitly.
+
+## Phase-40 opaque audit delta: eight-site three-star CLR chain
+
+The two Phase-40 modules were reread with their semantic names hidden.  The
+field-only inventory is:
+
+| Opaque card | Field-only description | Classification |
+|---|---|---|
+| P40_001 | An eight-coordinate phase/coupling carrier, three address tags, one fixed scalar source level, one fixed gain, and a fixed phase source | primitive mathematical data |
+| P40_002 | Bessel and CLR calibration, three equal-norm overlapping cues, one active protected cue, a coupling source containing the calibrated scalar, and state packaging | derived quantities |
+| P40_003 | A three-address target table and a `7*d` unique-hot cutoff jointly fitted to the calibrated residual trace | empirical task/selection bridges |
+| P40_004 | Absolute represented error at each current-field mask followed by a fail-closed unique-hot rule | prospective selector |
+| P40_005 | Replace one phase coordinate chosen by the selected address | derived phase action with an exogenous-control boundary |
+| P40_006 | Compose three scalar reciprocal CLR writes and iterate the selector/action/write proposal three times | CLR-derived fields |
+| P40_007 | Return the proposal only when the phase edge has cyclic-neighbour support | guarded mathematical executor |
+| P40_008 | Representations, aggregate loss, mask-union/support predicates, and actual stage displacements | derived post-field quantities |
+| P40_009 | Three closed main matrices and an independent seven-edge reference predicate | comparison fixtures |
+| P40_010 | First-connector, second-connector, and private-write CLR deletion branches with closed proof targets | ablation fixtures |
+| P40_011 | The proof-carrying reference graph plus exact calibration, selector, CLR, decoding, contraction, topology, mediation, ablation, and compact-guarantee propositions | theorem conclusions |
+| P40_012 | The theorem node and explicit one-instance scope boundary | documentary metadata |
+
+The nameless pass rules out the easiest padded reading.  The initial field is
+not primitive—it embeds the Bessel-derived `b`.  The positive-support graph is
+computed from each actual field, while the seven-edge predicate is independent
+comparison data; their theorem-level equality is not definitional.  The mask
+union is computed separately from cue entries.  All seven support edges have a
+proved nonzero CLR displacement, and every site is incident to one of those
+actual changes.  The protected readout is a nonzero combination of active
+bonds, not a dormant chord added to make preservation free.
+
+The causal seam also survives the opaque reread.  A current-field residual
+selects one mask; the selected tag indexes a fixed phase clamp; the observed
+phase and genuine current field feed a threefold scalar CLR composition; only
+then is the resulting coupling vector proved equal to an addressed update.
+The next selection reads that new field.  `commonGain=1/8` is prospective and
+never enters the CLR actuator.  The exact error and loss traces are theorem
+conclusions, not post-state constructors.
+
+The target and cutoff are the chief calibration boundary.  Both are declared
+prospectively, but `targetReadout` is fitted to `b` and `hotThreshold` is fixed
+as `7*d` to isolate the intended unique-hot cascade.  They are therefore
+empirical bridges, not primitive task universals or evidence that bare CLR
+chooses a learning direction.  Likewise, `phaseNudge` is a mask-to-phase
+controller that does not read the numeric target.  There are no runtime
+receipts and no uninstantiated selection-premise cards; the actual selection
+law is visible as data plus a prospective operator.
+
+The ablations locate two different load-bearing mechanisms.  Removing either
+overlap connector from the corresponding actual CLR write preserves the
+selected self-contraction but gives exactly zero downstream collateral and
+halts the route.  Removing the middle star's private edge retains both
+connectors, still selects the last address, and permits the final CLR step, but
+returns the middle task to its initial error magnitude.  Thus overlap carries
+routing and the private write carries retention.  The connector controls are
+not norm-matched, so the claim is exact mediation under a literal actuator cut,
+not an all-controls-equal causal experiment.
+
+The mechanical audit covers 238 authored declarations and 177 exact generated
+auxiliaries across the two module-qualified scopes.  It binds the direct
+scientific definition owners, both roadmap surfaces, checker, Lean probe,
+tests, axiom allowlist, Lake files, and toolchain.  The source parser initially
+refused an anonymous `Decidable (isHot ...)` instance; naming it publicly was
+the only source repair, and the parser was not weakened.  A dedicated routine
+test locks every non-theorem card, the unique theorem card and 168-theorem
+count, the direct-owner custody set, absent runtime/selection-premise roles,
+and the order `target/cutoff -> selector -> phase action -> CLR -> guard`.
+
+The reveal remains one explicit finite point.  It does not supply the generic
+`n=2m+2` construction, a joint adaptive process, a runtime constructor, an
+arbitrary-target/common-law theorem, thermodynamic orientation, or a process
+limit.  Those are still live intake records.  The finite chain is evidence for
+an extensible mechanism, not permission to rename the open family as proved.
