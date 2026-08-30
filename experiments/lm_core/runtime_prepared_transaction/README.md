@@ -17,10 +17,21 @@ timestamp.  Strong chronology would require an independently witnessed
 commitment or transparency service.
 
 The implementation manifest binds the producer, independent verifier, tests,
-this specification, and both input artifacts.  A prepared receipt carries the
-manifest SHA-256 and precommit identity.  The verifier checks the caller's
-manifest identity and reconstructs the entire receipt without importing or
-calling the producer.
+this specification, and both input artifacts.  A later repository authority
+record pins that manifest to one strict descendant implementation commit.  The
+authoritative commands require the task-precommit commit to be a strict
+ancestor of the implementation commit, require the authority to postdate it,
+require every implementation path to have been absent at the task precommit,
+and compare current bytes with both the implementation commit and committed
+HEAD.  A complete git history is therefore required; shallow custody fails
+closed rather than guessing.
+
+The commands also require the supplied task and precommit bytes to equal the
+two authority-bound fixtures exactly.  A freshly hashed post-hoc task cannot
+borrow the canonical manifest's halo.  Prepared receipts carry the manifest,
+authority, implementation-commit, and repository-HEAD identities.  The
+verifier reconstructs the entire receipt without importing or calling the
+producer.
 
 ## Canonical input
 
@@ -73,7 +84,13 @@ to the separately formalized finite-horizon joint adaptive law.
 
 ## Verification
 
-`prepare.py` emits the candidate.  `verify.py` is a separate implementation:
+The raw library routine emits only `candidate_unsealed`; its matching raw
+verification result is `candidate_recomputed_noncertifying`.  Only the
+custody-aware command-line wrapper may promote the canonical fixture to
+`prepared`, and only the custody-aware verifier command may print
+`verified_prepared_candidate`.
+
+`prepare.py` derives the candidate.  `verify.py` is a separate implementation:
 it reparses the raw task and precommit, validates their canonical schemas,
 recomputes every field transition and trace row, and compares the whole
 receipt.  It never trusts receipt booleans or calls producer code.  Recomputing
@@ -83,6 +100,11 @@ The producer requires a separate rejection-output path.  Any task, custody,
 guard, or arithmetic failure writes only a `rejected_noncertifying` artifact
 containing byte identities and a reason; it contains no phase or coupling
 field and can never be fed to the success verifier as a prepared receipt.
+Success and rejection outputs must be distinct from each other and every
+bound input/source.  Both stale outputs are cleared before validation, and the
+chosen result is written atomically, so a failed rerun cannot leave an old
+success artifact wearing fresh clothes.  Executing a copied producer or
+verifier also fails: the running `__file__` must be the manifest-bound source.
 
 Example commands (the tools hash and validate the committed implementation
 manifest themselves):
@@ -91,6 +113,7 @@ manifest themselves):
 python3 experiments/lm_core/runtime_prepared_transaction/prepare.py \
   --root . \
   --implementation-manifest .../implementation_manifest.json \
+  --authority .../authority.json \
   --task .../fixtures/phase39_task_v1.json \
   --precommit .../fixtures/phase39_task_v1.precommit.json \
   --out /tmp/phase39-prepared.json \
@@ -99,6 +122,7 @@ python3 experiments/lm_core/runtime_prepared_transaction/prepare.py \
 python3 experiments/lm_core/runtime_prepared_transaction/verify.py \
   --root . \
   --implementation-manifest .../implementation_manifest.json \
+  --authority .../authority.json \
   --task .../fixtures/phase39_task_v1.json \
   --precommit .../fixtures/phase39_task_v1.precommit.json \
   --receipt /tmp/phase39-prepared.json

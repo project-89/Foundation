@@ -19,8 +19,10 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import subprocess
+import tempfile
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
@@ -30,6 +32,8 @@ from typing import Any, Iterable, Mapping, Sequence
 TASK_SCHEMA = "osr-prepared-clr-task-v1"
 PRECOMMIT_SCHEMA = "osr-prepared-clr-precommit-v1"
 MANIFEST_SCHEMA = "osr-prepared-clr-implementation-manifest-v1"
+CUSTODY_SCHEMA = "osr-prepared-clr-authority-v1"
+CANDIDATE_SCHEMA = "osr-prepared-clr-candidate-v1"
 RECEIPT_SCHEMA = "osr-prepared-clr-receipt-v1"
 REJECTION_SCHEMA = "osr-prepared-clr-rejection-v1"
 ALGORITHM_ID = "phase39-z4-bare-clr-operator-split-v1"
@@ -52,6 +56,17 @@ REQUIRED_IMPLEMENTATION_BINDINGS = {
     "experiments/lm_core/runtime_prepared_transaction/verify.py",
     "experiments/lm_core/tests/test_runtime_prepared_transaction.py",
 }
+TASK_REL = "experiments/lm_core/runtime_prepared_transaction/fixtures/phase39_task_v1.json"
+PRECOMMIT_REL = (
+    "experiments/lm_core/runtime_prepared_transaction/fixtures/phase39_task_v1.precommit.json"
+)
+MANIFEST_REL = "experiments/lm_core/runtime_prepared_transaction/implementation_manifest.json"
+AUTHORITY_REL = "experiments/lm_core/runtime_prepared_transaction/authority.json"
+PREPARE_REL = "experiments/lm_core/runtime_prepared_transaction/prepare.py"
+VERIFY_REL = "experiments/lm_core/runtime_prepared_transaction/verify.py"
+IMPLEMENTATION_ONLY_PATHS = (
+    REQUIRED_IMPLEMENTATION_BINDINGS - {TASK_REL, PRECOMMIT_REL}
+) | {MANIFEST_REL}
 EDGE_RE = re.compile(r"^[0-9]+-[0-9]+$")
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 INT_RE = re.compile(r"^(?:0|-?[1-9][0-9]*)$")
@@ -59,6 +74,17 @@ INT_RE = re.compile(r"^(?:0|-?[1-9][0-9]*)$")
 
 class PreparedTransactionError(ValueError):
     """Fail-closed task, commitment, or arithmetic error."""
+
+
+@dataclass(frozen=True)
+class Custody:
+    manifest_sha256: str
+    authority_sha256: str
+    precommit_commit: str
+    implementation_commit: str
+    repository_head: str
+    task_raw: bytes
+    precommit_raw: bytes
 
 
 def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -450,7 +476,40 @@ def _safe_bound_file(root: Path, relative: object, label: str) -> Path:
     return resolved
 
 
-def validate_implementation_manifest(raw: bytes, root: Path) -> str:
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
+    try:
+        return subprocess.run(
+            ["git", *args],
+            cwd=root,
+            check=False,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+    except OSError as exc:
+        raise PreparedTransactionError(f"cannot inspect git custody: {exc}") from exc
+
+
+def _git_show(root: Path, commit: str, path: str) -> bytes | None:
+    result = _git(root, "show", f"{commit}:{path}")
+    return result.stdout if result.returncode == 0 else None
+
+
+def _strict_ancestor(root: Path, older: str, newer: str, label: str) -> None:
+    if older == newer:
+        raise PreparedTransactionError(f"{label} must be a strict ancestor, not equal")
+    result = _git(root, "merge-base", "--is-ancestor", older, newer)
+    if result.returncode != 0:
+        raise PreparedTransactionError(
+            f"{label} ancestry is unavailable or false; a complete git history is required"
+        )
+
+
+def validate_implementation_manifest(
+    raw: bytes,
+    root: Path,
+    *,
+    expected_entrypoint: str | None = None,
+) -> str:
     value = parse_canonical_json(raw, "implementation manifest")
     _exact_keys(
         value,
@@ -482,32 +541,104 @@ def validate_implementation_manifest(raw: bytes, root: Path) -> str:
             raise PreparedTransactionError(f"implementation binding drift: {path}")
     if observed != sorted(REQUIRED_IMPLEMENTATION_BINDINGS):
         raise PreparedTransactionError("implementation manifest must bind the exact required path set")
-    try:
-        ancestry = subprocess.run(
-            ["git", "merge-base", "--is-ancestor", commit, "HEAD"],
-            cwd=root,
-            check=False,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        )
-    except OSError as exc:
-        raise PreparedTransactionError(f"cannot inspect git precommit ancestry: {exc}") from exc
-    if ancestry.returncode != 0:
-        raise PreparedTransactionError("task precommit commit is not an ancestor of HEAD")
-    for path in (
-        "experiments/lm_core/runtime_prepared_transaction/fixtures/phase39_task_v1.json",
-        "experiments/lm_core/runtime_prepared_transaction/fixtures/phase39_task_v1.precommit.json",
-    ):
-        show = subprocess.run(
-            ["git", "show", f"{commit}:{path}"],
-            cwd=root,
-            check=False,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        )
-        if show.returncode != 0 or show.stdout != (root / path).read_bytes():
-            raise PreparedTransactionError(f"precommit commit does not contain exact current bytes: {path}")
+    if expected_entrypoint is not None:
+        expected = _safe_bound_file(root, expected_entrypoint, "executing entrypoint")
+        if Path(__file__).resolve(strict=True) != expected:
+            raise PreparedTransactionError(
+                "executing producer is not the manifest-bound repository prepare.py"
+            )
     return hashlib.sha256(raw).hexdigest()
+
+
+def validate_custody(
+    manifest_raw: bytes,
+    authority_raw: bytes,
+    root: Path,
+    *,
+    expected_entrypoint: str,
+) -> Custody:
+    root = root.resolve(strict=True)
+    manifest_path = _safe_bound_file(root, MANIFEST_REL, "canonical manifest")
+    authority_path = _safe_bound_file(root, AUTHORITY_REL, "canonical authority")
+    if manifest_raw != manifest_path.read_bytes():
+        raise PreparedTransactionError("caller manifest bytes differ from the canonical repository manifest")
+    if authority_raw != authority_path.read_bytes():
+        raise PreparedTransactionError("caller authority bytes differ from the canonical repository authority")
+    manifest_sha = validate_implementation_manifest(
+        manifest_raw, root, expected_entrypoint=expected_entrypoint
+    )
+    manifest = parse_canonical_json(manifest_raw, "implementation manifest")
+    authority = parse_canonical_json(authority_raw, "authority")
+    _exact_keys(
+        authority,
+        {
+            "algorithm_id", "implementation_commit", "implementation_manifest_bytes",
+            "implementation_manifest_sha256", "precommit_commit", "schema_id",
+        },
+        "authority",
+    )
+    if authority["schema_id"] != CUSTODY_SCHEMA or authority["algorithm_id"] != ALGORITHM_ID:
+        raise PreparedTransactionError("unsupported authority record")
+    precommit_commit = authority["precommit_commit"]
+    implementation_commit = authority["implementation_commit"]
+    if not isinstance(precommit_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", precommit_commit):
+        raise PreparedTransactionError("authority precommit_commit is invalid")
+    if not isinstance(implementation_commit, str) or not re.fullmatch(
+        r"[0-9a-f]{40}", implementation_commit
+    ):
+        raise PreparedTransactionError("authority implementation_commit is invalid")
+    if precommit_commit != manifest["precommit_commit"]:
+        raise PreparedTransactionError("authority/manifest precommit commit mismatch")
+    if authority["implementation_manifest_bytes"] != len(manifest_raw) or authority[
+        "implementation_manifest_sha256"
+    ] != manifest_sha:
+        raise PreparedTransactionError("authority does not externally pin the manifest bytes")
+    head_result = _git(root, "rev-parse", "HEAD")
+    if head_result.returncode != 0:
+        raise PreparedTransactionError("cannot resolve repository HEAD")
+    head = head_result.stdout.decode("ascii").strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", head):
+        raise PreparedTransactionError("repository HEAD is not a full commit id")
+    _strict_ancestor(root, precommit_commit, implementation_commit, "task precommit")
+    _strict_ancestor(root, implementation_commit, head, "implementation authority")
+
+    task_raw = (root / TASK_REL).read_bytes()
+    precommit_raw = (root / PRECOMMIT_REL).read_bytes()
+    if _git_show(root, precommit_commit, TASK_REL) != task_raw:
+        raise PreparedTransactionError("precommit commit does not contain the exact task bytes")
+    if _git_show(root, precommit_commit, PRECOMMIT_REL) != precommit_raw:
+        raise PreparedTransactionError("precommit commit does not contain the exact precommit bytes")
+    for path in sorted(IMPLEMENTATION_ONLY_PATHS):
+        if _git_show(root, precommit_commit, path) is not None:
+            raise PreparedTransactionError(
+                f"implementation path already existed at task precommit: {path}"
+            )
+    if _git_show(root, implementation_commit, AUTHORITY_REL) is not None:
+        raise PreparedTransactionError("authority record must postdate the implementation commit")
+    if _git_show(root, implementation_commit, MANIFEST_REL) != manifest_raw:
+        raise PreparedTransactionError("implementation commit does not contain the pinned manifest")
+    for path in sorted(REQUIRED_IMPLEMENTATION_BINDINGS):
+        current = (root / path).read_bytes()
+        if _git_show(root, implementation_commit, path) != current:
+            raise PreparedTransactionError(
+                f"current source differs from the authority's implementation commit: {path}"
+            )
+        if _git_show(root, head, path) != current:
+            raise PreparedTransactionError(f"current source is not committed at HEAD: {path}")
+    if _git_show(root, head, MANIFEST_REL) != manifest_raw:
+        raise PreparedTransactionError("canonical manifest is not committed at HEAD")
+    if _git_show(root, head, AUTHORITY_REL) != authority_raw:
+        raise PreparedTransactionError("canonical authority is not committed at HEAD")
+    validate_precommit(parse_canonical_json(precommit_raw, "precommit"), task_raw)
+    return Custody(
+        manifest_sha256=manifest_sha,
+        authority_sha256=hashlib.sha256(authority_raw).hexdigest(),
+        precommit_commit=precommit_commit,
+        implementation_commit=implementation_commit,
+        repository_head=head,
+        task_raw=task_raw,
+        precommit_raw=precommit_raw,
+    )
 
 
 def _field_json(field: Mapping[Edge, Poly]) -> list[dict[str, object]]:
@@ -644,7 +775,7 @@ def _apply_mask(
     return result, writes
 
 
-def prepare_receipt(
+def prepare_candidate(
     task_raw: bytes,
     precommit_raw: bytes,
     *,
@@ -688,7 +819,7 @@ def prepare_receipt(
         "claim_scope": CLAIM_SCOPE,
         "final_state": _state_json(phase, field),
         "implementation_binding": {
-            "manifest_sha256": implementation_manifest_sha256,
+            "claimed_manifest_sha256": implementation_manifest_sha256,
         },
         "input_binding": {
             "artifact_id": precommit["artifact_id"],
@@ -696,17 +827,36 @@ def prepare_receipt(
             "precommit_sha256": hashlib.sha256(precommit_raw).hexdigest(),
             "sha256": hashlib.sha256(task_raw).hexdigest(),
         },
-        "schema_id": RECEIPT_SCHEMA,
+        "schema_id": CANDIDATE_SCHEMA,
         "stages": stages,
-        "status": "prepared",
+        "status": "candidate_unsealed",
         "symbolic_basis": {
             "atom": "rho2",
             "interpretation": "Foundation.Rung0.Bessel.R0 2",
             "no_numeric_approximation": True,
         },
     }
-    receipt_hash = hashlib.sha256(canonical_json_bytes(body)).hexdigest()
-    return {**body, "receipt_sha256": receipt_hash}
+    candidate_hash = hashlib.sha256(canonical_json_bytes(body)).hexdigest()
+    return {**body, "candidate_sha256": candidate_hash}
+
+
+def _promote_candidate(candidate: dict[str, Any], custody: Custody) -> dict[str, Any]:
+    if candidate.get("schema_id") != CANDIDATE_SCHEMA or candidate.get("status") != "candidate_unsealed":
+        raise PreparedTransactionError("only an unsealed candidate can be promoted")
+    if candidate.get("implementation_binding") != {
+        "claimed_manifest_sha256": custody.manifest_sha256
+    }:
+        raise PreparedTransactionError("candidate manifest claim differs from validated custody")
+    body = {key: value for key, value in candidate.items() if key != "candidate_sha256"}
+    body["schema_id"] = RECEIPT_SCHEMA
+    body["status"] = "prepared"
+    body["implementation_binding"] = {
+        "authority_sha256": custody.authority_sha256,
+        "implementation_commit": custody.implementation_commit,
+        "manifest_sha256": custody.manifest_sha256,
+        "repository_head": custody.repository_head,
+    }
+    return {**body, "receipt_sha256": hashlib.sha256(canonical_json_bytes(body)).hexdigest()}
 
 
 def rejection_receipt(task_raw: bytes, precommit_raw: bytes, reason: str) -> dict[str, Any]:
@@ -725,12 +875,53 @@ def rejection_receipt(task_raw: bytes, precommit_raw: bytes, reason: str) -> dic
     return {**body, "rejection_sha256": hashlib.sha256(canonical_json_bytes(body)).hexdigest()}
 
 
+def _clear_output_pair(root: Path, out: Path, rejection: Path) -> tuple[Path, Path]:
+    root = root.resolve(strict=True)
+    out_resolved = out.resolve(strict=False)
+    rejection_resolved = rejection.resolve(strict=False)
+    if out_resolved == rejection_resolved:
+        raise PreparedTransactionError("success and rejection outputs must be distinct")
+    protected = {
+        (root / path).resolve(strict=False)
+        for path in REQUIRED_IMPLEMENTATION_BINDINGS | {MANIFEST_REL, AUTHORITY_REL}
+    }
+    protected.add(Path(__file__).resolve(strict=True))
+    for label, path in (("success", out_resolved), ("rejection", rejection_resolved)):
+        if path in protected:
+            raise PreparedTransactionError(f"{label} output aliases a protected input/source")
+        if not path.parent.exists() or not path.parent.is_dir() or path.parent.is_symlink():
+            raise PreparedTransactionError(f"{label} output parent must be an existing real directory")
+        if path.exists() or path.is_symlink():
+            if path.is_dir() and not path.is_symlink():
+                raise PreparedTransactionError(f"{label} output is a directory")
+            path.unlink()
+    return out_resolved, rejection_resolved
+
+
+def _atomic_write(path: Path, data: bytes) -> None:
+    descriptor, temporary = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    temporary_path = Path(temporary)
+    try:
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary_path, path)
+    except BaseException:
+        try:
+            temporary_path.unlink()
+        except FileNotFoundError:
+            pass
+        raise
+
+
 def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", type=Path, required=True)
     parser.add_argument("--precommit", type=Path, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--implementation-manifest", type=Path, required=True)
+    parser.add_argument("--authority", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--rejection-out", type=Path, required=True)
     return parser.parse_args(argv)
@@ -740,23 +931,39 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = _parse_args(argv)
     task_raw = b""
     precommit_raw = b""
+    out_path: Path | None = None
+    rejection_path: Path | None = None
     try:
+        out_path, rejection_path = _clear_output_pair(args.root, args.out, args.rejection_out)
         task_raw = args.task.read_bytes()
         precommit_raw = args.precommit.read_bytes()
-        manifest_sha = validate_implementation_manifest(
-            args.implementation_manifest.read_bytes(), args.root
+        custody = validate_custody(
+            args.implementation_manifest.read_bytes(),
+            args.authority.read_bytes(),
+            args.root,
+            expected_entrypoint=PREPARE_REL,
         )
-        receipt = prepare_receipt(
+        if task_raw != custody.task_raw or precommit_raw != custody.precommit_raw:
+            raise PreparedTransactionError(
+                "supplied task/precommit differ from the immutable authority-bound fixture bytes"
+            )
+        candidate = prepare_candidate(
             task_raw,
             precommit_raw,
-            implementation_manifest_sha256=manifest_sha,
+            implementation_manifest_sha256=custody.manifest_sha256,
         )
-        args.out.write_bytes(canonical_json_bytes(receipt))
+        receipt = _promote_candidate(candidate, custody)
+        _atomic_write(out_path, canonical_json_bytes(receipt))
     except (OSError, PreparedTransactionError) as exc:
+        if out_path is not None and (out_path.exists() or out_path.is_symlink()):
+            if not out_path.is_dir():
+                out_path.unlink()
         try:
-            args.rejection_out.write_bytes(
-                canonical_json_bytes(rejection_receipt(task_raw, precommit_raw, str(exc)))
-            )
+            if rejection_path is not None:
+                _atomic_write(
+                    rejection_path,
+                    canonical_json_bytes(rejection_receipt(task_raw, precommit_raw, str(exc))),
+                )
         except OSError as rejection_exc:
             raise SystemExit(
                 f"NOT PREPARED; REJECTION WRITE FAILED: {exc}; {rejection_exc}"

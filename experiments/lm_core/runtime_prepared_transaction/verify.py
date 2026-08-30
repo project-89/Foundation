@@ -16,6 +16,7 @@ import json
 import math
 import re
 import subprocess
+from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -24,6 +25,8 @@ from typing import Any, Mapping, Sequence
 TASK_SCHEMA = "osr-prepared-clr-task-v1"
 PRECOMMIT_SCHEMA = "osr-prepared-clr-precommit-v1"
 MANIFEST_SCHEMA = "osr-prepared-clr-implementation-manifest-v1"
+CUSTODY_SCHEMA = "osr-prepared-clr-authority-v1"
+CANDIDATE_SCHEMA = "osr-prepared-clr-candidate-v1"
 RECEIPT_SCHEMA = "osr-prepared-clr-receipt-v1"
 ALGORITHM_ID = "phase39-z4-bare-clr-operator-split-v1"
 RADIUS_RULE_ID = "8/(2*R0(2)-1)"
@@ -45,12 +48,32 @@ REQUIRED_BINDINGS = {
     "experiments/lm_core/runtime_prepared_transaction/verify.py",
     "experiments/lm_core/tests/test_runtime_prepared_transaction.py",
 }
+TASK_REL = "experiments/lm_core/runtime_prepared_transaction/fixtures/phase39_task_v1.json"
+PRECOMMIT_REL = (
+    "experiments/lm_core/runtime_prepared_transaction/fixtures/phase39_task_v1.precommit.json"
+)
+MANIFEST_REL = "experiments/lm_core/runtime_prepared_transaction/implementation_manifest.json"
+AUTHORITY_REL = "experiments/lm_core/runtime_prepared_transaction/authority.json"
+PREPARE_REL = "experiments/lm_core/runtime_prepared_transaction/prepare.py"
+VERIFY_REL = "experiments/lm_core/runtime_prepared_transaction/verify.py"
+IMPLEMENTATION_ONLY_PATHS = (REQUIRED_BINDINGS - {TASK_REL, PRECOMMIT_REL}) | {MANIFEST_REL}
 INT_RE = re.compile(r"^(?:0|-?[1-9][0-9]*)$")
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
 class VerificationError(ValueError):
     pass
+
+
+@dataclass(frozen=True)
+class Custody:
+    manifest_sha256: str
+    authority_sha256: str
+    precommit_commit: str
+    implementation_commit: str
+    repository_head: str
+    task_raw: bytes
+    precommit_raw: bytes
 
 
 def _unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -354,7 +377,36 @@ def safe_file(root: Path, relative: object, label: str) -> Path:
     return result
 
 
-def verify_manifest(raw: bytes, root: Path) -> str:
+def git_run(root: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
+    try:
+        return subprocess.run(
+            ["git", *args], cwd=root, check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE
+        )
+    except OSError as exc:
+        raise VerificationError(f"cannot inspect git custody: {exc}") from exc
+
+
+def git_show(root: Path, commit: str, path: str) -> bytes | None:
+    result = git_run(root, "show", f"{commit}:{path}")
+    return result.stdout if result.returncode == 0 else None
+
+
+def strict_ancestor(root: Path, older: str, newer: str, label: str) -> None:
+    if older == newer:
+        raise VerificationError(f"{label}: equality is not strict ancestry")
+    result = git_run(root, "merge-base", "--is-ancestor", older, newer)
+    if result.returncode != 0:
+        raise VerificationError(
+            f"{label}: ancestry unavailable/false; complete git history required"
+        )
+
+
+def verify_manifest(
+    raw: bytes,
+    root: Path,
+    *,
+    expected_entrypoint: str | None = None,
+) -> str:
     value = load(raw, "implementation manifest")
     keys(value, {"algorithm_id", "bindings", "claim_scope", "precommit_commit", "schema_id"}, "implementation manifest")
     if value["schema_id"] != MANIFEST_SCHEMA or value["algorithm_id"] != ALGORITHM_ID:
@@ -382,32 +434,97 @@ def verify_manifest(raw: bytes, root: Path) -> str:
             raise VerificationError(f"manifest source drift: {path}")
     if observed != sorted(REQUIRED_BINDINGS):
         raise VerificationError("manifest does not bind exact required path set")
-    try:
-        ancestry = subprocess.run(
-            ["git", "merge-base", "--is-ancestor", commit, "HEAD"],
-            cwd=root,
-            check=False,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        )
-    except OSError as exc:
-        raise VerificationError(f"cannot inspect git ancestry: {exc}") from exc
-    if ancestry.returncode != 0:
-        raise VerificationError("precommit commit is not an ancestor of HEAD")
-    for path in (
-        "experiments/lm_core/runtime_prepared_transaction/fixtures/phase39_task_v1.json",
-        "experiments/lm_core/runtime_prepared_transaction/fixtures/phase39_task_v1.precommit.json",
-    ):
-        show = subprocess.run(
-            ["git", "show", f"{commit}:{path}"],
-            cwd=root,
-            check=False,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        )
-        if show.returncode != 0 or show.stdout != (root / path).read_bytes():
-            raise VerificationError(f"precommit commit bytes mismatch: {path}")
+    if expected_entrypoint is not None:
+        expected = safe_file(root, expected_entrypoint, "executing entrypoint")
+        if Path(__file__).resolve(strict=True) != expected:
+            raise VerificationError(
+                "executing verifier is not the manifest-bound repository verify.py"
+            )
     return hashlib.sha256(raw).hexdigest()
+
+
+def verify_custody(
+    manifest_raw: bytes,
+    authority_raw: bytes,
+    root: Path,
+    *,
+    expected_entrypoint: str,
+) -> Custody:
+    root = root.resolve(strict=True)
+    manifest_path = safe_file(root, MANIFEST_REL, "canonical manifest")
+    authority_path = safe_file(root, AUTHORITY_REL, "canonical authority")
+    if manifest_raw != manifest_path.read_bytes() or authority_raw != authority_path.read_bytes():
+        raise VerificationError("caller custody bytes differ from canonical repository custody")
+    manifest_sha = verify_manifest(
+        manifest_raw, root, expected_entrypoint=expected_entrypoint
+    )
+    manifest = load(manifest_raw, "implementation manifest")
+    authority = load(authority_raw, "authority")
+    keys(
+        authority,
+        {
+            "algorithm_id", "implementation_commit", "implementation_manifest_bytes",
+            "implementation_manifest_sha256", "precommit_commit", "schema_id",
+        },
+        "authority",
+    )
+    if authority["schema_id"] != CUSTODY_SCHEMA or authority["algorithm_id"] != ALGORITHM_ID:
+        raise VerificationError("unsupported authority")
+    precommit_commit = authority["precommit_commit"]
+    implementation_commit = authority["implementation_commit"]
+    if not isinstance(precommit_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", precommit_commit):
+        raise VerificationError("invalid authority precommit commit")
+    if not isinstance(implementation_commit, str) or not re.fullmatch(
+        r"[0-9a-f]{40}", implementation_commit
+    ):
+        raise VerificationError("invalid authority implementation commit")
+    if precommit_commit != manifest["precommit_commit"]:
+        raise VerificationError("authority/manifest precommit mismatch")
+    if authority["implementation_manifest_bytes"] != len(manifest_raw) or authority[
+        "implementation_manifest_sha256"
+    ] != manifest_sha:
+        raise VerificationError("authority does not pin manifest")
+    head_result = git_run(root, "rev-parse", "HEAD")
+    if head_result.returncode != 0:
+        raise VerificationError("cannot resolve HEAD")
+    head = head_result.stdout.decode("ascii").strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", head):
+        raise VerificationError("invalid full HEAD")
+    strict_ancestor(root, precommit_commit, implementation_commit, "task precommit")
+    strict_ancestor(root, implementation_commit, head, "implementation authority")
+    task_raw = (root / TASK_REL).read_bytes()
+    precommit_raw = (root / PRECOMMIT_REL).read_bytes()
+    if git_show(root, precommit_commit, TASK_REL) != task_raw:
+        raise VerificationError("precommit task bytes mismatch")
+    if git_show(root, precommit_commit, PRECOMMIT_REL) != precommit_raw:
+        raise VerificationError("precommit record bytes mismatch")
+    for path in sorted(IMPLEMENTATION_ONLY_PATHS):
+        if git_show(root, precommit_commit, path) is not None:
+            raise VerificationError(f"implementation path existed at precommit: {path}")
+    if git_show(root, implementation_commit, AUTHORITY_REL) is not None:
+        raise VerificationError("authority must postdate implementation")
+    if git_show(root, implementation_commit, MANIFEST_REL) != manifest_raw:
+        raise VerificationError("implementation commit manifest mismatch")
+    for path in sorted(REQUIRED_BINDINGS):
+        current = (root / path).read_bytes()
+        if git_show(root, implementation_commit, path) != current:
+            raise VerificationError(f"authority implementation source mismatch: {path}")
+        if git_show(root, head, path) != current:
+            raise VerificationError(f"current source uncommitted at HEAD: {path}")
+    if git_show(root, head, MANIFEST_REL) != manifest_raw:
+        raise VerificationError("manifest uncommitted at HEAD")
+    if git_show(root, head, AUTHORITY_REL) != authority_raw:
+        raise VerificationError("authority uncommitted at HEAD")
+    check_precommit(load(precommit_raw, "precommit"), task_raw)
+    return Custody(
+        manifest_sha256=manifest_sha,
+        authority_sha256=hashlib.sha256(authority_raw).hexdigest(),
+        precommit_commit=precommit_commit,
+        implementation_commit=implementation_commit,
+        repository_head=head,
+        task_raw=task_raw,
+        precommit_raw=precommit_raw,
+    )
 
 
 def field_json(field: Mapping[tuple[int, int], tuple[Fraction, ...]]) -> list[dict[str, object]]:
@@ -515,7 +632,7 @@ def write_mask(model: Mapping[str, Any], phase: Sequence[int], field: Mapping[tu
     return out, rows
 
 
-def reconstruct(task_raw: bytes, precommit_raw: bytes, manifest_sha: str) -> dict[str, Any]:
+def reconstruct_candidate(task_raw: bytes, precommit_raw: bytes, manifest_sha: str) -> dict[str, Any]:
     task_value = load(task_raw, "task")
     model = parse_task(task_value)
     precommit = load(precommit_raw, "precommit")
@@ -548,40 +665,83 @@ def reconstruct(task_raw: bytes, precommit_raw: bytes, manifest_sha: str) -> dic
         "algorithm_id": ALGORITHM_ID,
         "claim_scope": CLAIM_SCOPE,
         "final_state": state_json(phase, field),
-        "implementation_binding": {"manifest_sha256": manifest_sha},
+        "implementation_binding": {"claimed_manifest_sha256": manifest_sha},
         "input_binding": {
             "artifact_id": precommit["artifact_id"],
             "bytes": len(task_raw),
             "precommit_sha256": hashlib.sha256(precommit_raw).hexdigest(),
             "sha256": hashlib.sha256(task_raw).hexdigest(),
         },
-        "schema_id": RECEIPT_SCHEMA,
+        "schema_id": CANDIDATE_SCHEMA,
         "stages": stages,
-        "status": "prepared",
+        "status": "candidate_unsealed",
         "symbolic_basis": {
             "atom": "rho2",
             "interpretation": "Foundation.Rung0.Bessel.R0 2",
             "no_numeric_approximation": True,
         },
     }
+    return {**body, "candidate_sha256": hashlib.sha256(stable(body)).hexdigest()}
+
+
+def verify_candidate(
+    task_raw: bytes,
+    precommit_raw: bytes,
+    candidate_raw: bytes,
+    manifest_sha: str,
+) -> dict[str, Any]:
+    candidate = load(candidate_raw, "candidate")
+    if "candidate_sha256" not in candidate:
+        raise VerificationError("candidate_sha256 missing")
+    supplied_hash = candidate["candidate_sha256"]
+    body = {key: value for key, value in candidate.items() if key != "candidate_sha256"}
+    if supplied_hash != hashlib.sha256(stable(body)).hexdigest():
+        raise VerificationError("candidate self-hash mismatch")
+    expected = reconstruct_candidate(task_raw, precommit_raw, manifest_sha)
+    if candidate != expected:
+        raise VerificationError("candidate differs from independent recomputation")
+    return {
+        "input_sha256": hashlib.sha256(task_raw).hexdigest(),
+        "candidate_sha256": supplied_hash,
+        "status": "candidate_recomputed_noncertifying",
+    }
+
+
+def _expected_prepared(candidate: dict[str, Any], custody: Custody) -> dict[str, Any]:
+    if candidate.get("schema_id") != CANDIDATE_SCHEMA or candidate.get("status") != "candidate_unsealed":
+        raise VerificationError("unsealed candidate expected")
+    body = {key: value for key, value in candidate.items() if key != "candidate_sha256"}
+    body["schema_id"] = RECEIPT_SCHEMA
+    body["status"] = "prepared"
+    body["implementation_binding"] = {
+        "authority_sha256": custody.authority_sha256,
+        "implementation_commit": custody.implementation_commit,
+        "manifest_sha256": custody.manifest_sha256,
+        "repository_head": custody.repository_head,
+    }
     return {**body, "receipt_sha256": hashlib.sha256(stable(body)).hexdigest()}
 
 
-def verify(task_raw: bytes, precommit_raw: bytes, receipt_raw: bytes, manifest_sha: str) -> dict[str, Any]:
+def _verify_prepared_with_custody(
+    task_raw: bytes,
+    precommit_raw: bytes,
+    receipt_raw: bytes,
+    custody: Custody,
+) -> dict[str, Any]:
     receipt = load(receipt_raw, "receipt")
-    if "receipt_sha256" not in receipt:
-        raise VerificationError("receipt_sha256 missing")
-    supplied_hash = receipt["receipt_sha256"]
+    supplied_hash = receipt.get("receipt_sha256")
     body = {key: value for key, value in receipt.items() if key != "receipt_sha256"}
     if supplied_hash != hashlib.sha256(stable(body)).hexdigest():
         raise VerificationError("receipt self-hash mismatch")
-    expected = reconstruct(task_raw, precommit_raw, manifest_sha)
-    if receipt != expected:
-        raise VerificationError("receipt differs from independent recomputation")
+    candidate = reconstruct_candidate(
+        task_raw, precommit_raw, custody.manifest_sha256
+    )
+    if receipt != _expected_prepared(candidate, custody):
+        raise VerificationError("receipt differs from custody-aware independent recomputation")
     return {
         "input_sha256": hashlib.sha256(task_raw).hexdigest(),
         "receipt_sha256": supplied_hash,
-        "status": "verified_prepared_candidate",
+        "status": "recomputed_under_validated_custody",
     }
 
 
@@ -592,17 +752,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--implementation-manifest", type=Path, required=True)
+    parser.add_argument("--authority", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
-        manifest_sha = verify_manifest(args.implementation_manifest.read_bytes(), args.root)
-        result = verify(
-            args.task.read_bytes(),
-            args.precommit.read_bytes(),
+        custody = verify_custody(
+            args.implementation_manifest.read_bytes(),
+            args.authority.read_bytes(),
+            args.root,
+            expected_entrypoint=VERIFY_REL,
+        )
+        task_raw = args.task.read_bytes()
+        precommit_raw = args.precommit.read_bytes()
+        if task_raw != custody.task_raw or precommit_raw != custody.precommit_raw:
+            raise VerificationError(
+                "supplied task/precommit differ from immutable authority-bound fixture bytes"
+            )
+        result = _verify_prepared_with_custody(
+            task_raw,
+            precommit_raw,
             args.receipt.read_bytes(),
-            manifest_sha,
+            custody,
         )
     except (OSError, VerificationError) as exc:
         raise SystemExit(f"NOT VERIFIED: {exc}") from exc
+    result["status"] = "verified_prepared_candidate"
     print(json.dumps(result, sort_keys=True))
     return 0
 

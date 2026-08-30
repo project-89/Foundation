@@ -3,6 +3,10 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from fractions import Fraction
 from pathlib import Path
@@ -16,6 +20,7 @@ FIXTURES = ROOT / "experiments/lm_core/runtime_prepared_transaction/fixtures"
 TASK_PATH = FIXTURES / "phase39_task_v1.json"
 PRECOMMIT_PATH = FIXTURES / "phase39_task_v1.precommit.json"
 MANIFEST_PATH = ROOT / "experiments/lm_core/runtime_prepared_transaction/implementation_manifest.json"
+AUTHORITY_PATH = ROOT / "experiments/lm_core/runtime_prepared_transaction/authority.json"
 MANIFEST_SHA = "a" * 64
 
 
@@ -51,16 +56,16 @@ class RuntimePreparedTransactionTests(unittest.TestCase):
         self.task_raw = TASK_PATH.read_bytes()
         self.precommit_raw = PRECOMMIT_PATH.read_bytes()
 
-    def receipt(self) -> dict[str, object]:
-        return P.prepare_receipt(
+    def candidate(self) -> dict[str, object]:
+        return P.prepare_candidate(
             self.task_raw,
             self.precommit_raw,
             implementation_manifest_sha256=MANIFEST_SHA,
         )
 
     def test_committed_candidate_recomputes_exact_two_stage_chain(self) -> None:
-        receipt = self.receipt()
-        self.assertEqual(receipt["status"], "prepared")
+        receipt = self.candidate()
+        self.assertEqual(receipt["status"], "candidate_unsealed")
         self.assertIn("no event occurrence", receipt["claim_scope"])
         self.assertEqual(
             [stage["selection"]["selected_address"] for stage in receipt["stages"]],
@@ -84,25 +89,25 @@ class RuntimePreparedTransactionTests(unittest.TestCase):
         self.assertTrue(all(row["drift"] == half for row in receipt["stages"][0]["writes"]))
         self.assertTrue(all(row["drift"] == minus_drop for row in receipt["stages"][1]["writes"]))
 
-    def test_independent_verifier_accepts_exact_candidate(self) -> None:
-        raw = P.canonical_json_bytes(self.receipt())
-        result = V.verify(self.task_raw, self.precommit_raw, raw, MANIFEST_SHA)
-        self.assertEqual(result["status"], "verified_prepared_candidate")
+    def test_independent_raw_verifier_is_explicitly_noncertifying(self) -> None:
+        raw = P.canonical_json_bytes(self.candidate())
+        result = V.verify_candidate(self.task_raw, self.precommit_raw, raw, MANIFEST_SHA)
+        self.assertEqual(result["status"], "candidate_recomputed_noncertifying")
         self.assertEqual(result["input_sha256"], hashlib.sha256(self.task_raw).hexdigest())
 
     def test_replay_is_byte_deterministic(self) -> None:
-        first = P.canonical_json_bytes(self.receipt())
-        second = P.canonical_json_bytes(self.receipt())
+        first = P.canonical_json_bytes(self.candidate())
+        second = P.canonical_json_bytes(self.candidate())
         self.assertEqual(first, second)
         self.assertNotIn(b"executed", first)
-        self.assertNotIn("runtime_receipt", self.receipt())
+        self.assertNotIn("runtime_receipt", self.candidate())
 
     def test_target_mutation_after_commitment_is_rejected(self) -> None:
         task = fresh_task()
         task["tasks"][0]["desired_readout"] = {"d": "1", "n": "13"}
         mutated = P.canonical_json_bytes(task)
         with self.assertRaisesRegex(P.PreparedTransactionError, "precommit"):
-            P.prepare_receipt(mutated, self.precommit_raw, implementation_manifest_sha256=MANIFEST_SHA)
+            P.prepare_candidate(mutated, self.precommit_raw, implementation_manifest_sha256=MANIFEST_SHA)
 
     def test_target_swap_changes_first_address(self) -> None:
         task = fresh_task()
@@ -208,34 +213,34 @@ class RuntimePreparedTransactionTests(unittest.TestCase):
                     P.validate_task(value)
 
     def test_tampered_trace_rejected_even_with_recomputed_self_hash(self) -> None:
-        receipt = self.receipt()
+        receipt = self.candidate()
         receipt["stages"][0]["selection"]["selected_address"] = "right"
-        body = {key: value for key, value in receipt.items() if key != "receipt_sha256"}
-        receipt["receipt_sha256"] = hashlib.sha256(P.canonical_json_bytes(body)).hexdigest()
+        body = {key: value for key, value in receipt.items() if key != "candidate_sha256"}
+        receipt["candidate_sha256"] = hashlib.sha256(P.canonical_json_bytes(body)).hexdigest()
         with self.assertRaisesRegex(V.VerificationError, "independent recomputation"):
-            V.verify(self.task_raw, self.precommit_raw, P.canonical_json_bytes(receipt), MANIFEST_SHA)
+            V.verify_candidate(self.task_raw, self.precommit_raw, P.canonical_json_bytes(receipt), MANIFEST_SHA)
 
     def test_tampered_postfield_rejected_even_with_recomputed_self_hash(self) -> None:
-        receipt = self.receipt()
+        receipt = self.candidate()
         receipt["stages"][0]["post_state"]["coupling"][0]["value"] = {
             "basis": "rho2",
             "coefficients": [{"d": "1", "n": "99"}],
         }
-        body = {key: value for key, value in receipt.items() if key != "receipt_sha256"}
-        receipt["receipt_sha256"] = hashlib.sha256(P.canonical_json_bytes(body)).hexdigest()
+        body = {key: value for key, value in receipt.items() if key != "candidate_sha256"}
+        receipt["candidate_sha256"] = hashlib.sha256(P.canonical_json_bytes(body)).hexdigest()
         with self.assertRaisesRegex(V.VerificationError, "independent recomputation"):
-            V.verify(self.task_raw, self.precommit_raw, P.canonical_json_bytes(receipt), MANIFEST_SHA)
+            V.verify_candidate(self.task_raw, self.precommit_raw, P.canonical_json_bytes(receipt), MANIFEST_SHA)
 
     def test_manifest_identity_change_rejects(self) -> None:
-        raw = P.canonical_json_bytes(self.receipt())
+        raw = P.canonical_json_bytes(self.candidate())
         with self.assertRaisesRegex(V.VerificationError, "independent recomputation"):
-            V.verify(self.task_raw, self.precommit_raw, raw, "b" * 64)
+            V.verify_candidate(self.task_raw, self.precommit_raw, raw, "b" * 64)
 
     def test_alternate_valid_protected_bond_exercises_generic_code(self) -> None:
         task = fresh_task()
         task["initial_coupling"][2]["value"] = {"d": "2", "n": "3"}
         raw, precommit = committed(task)
-        receipt = P.prepare_receipt(raw, precommit, implementation_manifest_sha256=MANIFEST_SHA)
+        receipt = P.prepare_candidate(raw, precommit, implementation_manifest_sha256=MANIFEST_SHA)
         self.assertEqual(
             [stage["selection"]["selected_address"] for stage in receipt["stages"]],
             ["left", "right"],
@@ -245,14 +250,15 @@ class RuntimePreparedTransactionTests(unittest.TestCase):
             protected["value"],
             {"basis": "rho2", "coefficients": [{"d": "2", "n": "3"}]},
         )
-        V.verify(raw, precommit, P.canonical_json_bytes(receipt), MANIFEST_SHA)
+        result = V.verify_candidate(raw, precommit, P.canonical_json_bytes(receipt), MANIFEST_SHA)
+        self.assertEqual(result["status"], "candidate_recomputed_noncertifying")
 
     def test_non_rho2_bessel_request_fails_closed(self) -> None:
         task = fresh_task()
         task["initial_coupling"][0]["value"] = {"d": "1", "n": "3"}
         raw, precommit = committed(task)
         with self.assertRaisesRegex(P.PreparedTransactionError, r"R0\(K\)"):
-            P.prepare_receipt(raw, precommit, implementation_manifest_sha256=MANIFEST_SHA)
+            P.prepare_candidate(raw, precommit, implementation_manifest_sha256=MANIFEST_SHA)
 
     def test_committed_implementation_manifest_is_independently_validated(self) -> None:
         raw = MANIFEST_PATH.read_bytes()
@@ -296,7 +302,151 @@ class RuntimePreparedTransactionTests(unittest.TestCase):
         self.assertNotIn(b'"phase"', encoded)
         self.assertNotIn(b'"coupling"', encoded)
         with self.assertRaises(V.VerificationError):
-            V.verify(self.task_raw, self.precommit_raw, encoded, MANIFEST_SHA)
+            V.verify_candidate(self.task_raw, self.precommit_raw, encoded, MANIFEST_SHA)
+
+    def _prepare_command(
+        self,
+        task: Path,
+        precommit: Path,
+        out: Path,
+        rejection: Path,
+        *,
+        executable: Path | None = None,
+    ) -> list[str]:
+        return [
+            sys.executable,
+            str(executable or (ROOT / P.PREPARE_REL)),
+            "--root", str(ROOT),
+            "--implementation-manifest", str(MANIFEST_PATH),
+            "--authority", str(AUTHORITY_PATH),
+            "--task", str(task),
+            "--precommit", str(precommit),
+            "--out", str(out),
+            "--rejection-out", str(rejection),
+        ]
+
+    def test_authoritative_clis_are_the_only_promoting_surface(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            out = root / "prepared.json"
+            rejection = root / "rejected.json"
+            prepared = subprocess.run(
+                self._prepare_command(TASK_PATH, PRECOMMIT_PATH, out, rejection),
+                cwd=ROOT,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertEqual(prepared.returncode, 0, prepared.stderr.decode())
+            self.assertTrue(out.is_file())
+            self.assertFalse(rejection.exists())
+            receipt = json.loads(out.read_text(encoding="ascii"))
+            self.assertEqual(receipt["status"], "prepared")
+            verified = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / P.VERIFY_REL),
+                    "--root", str(ROOT),
+                    "--implementation-manifest", str(MANIFEST_PATH),
+                    "--authority", str(AUTHORITY_PATH),
+                    "--task", str(TASK_PATH),
+                    "--precommit", str(PRECOMMIT_PATH),
+                    "--receipt", str(out),
+                ],
+                cwd=ROOT,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertEqual(verified.returncode, 0, verified.stderr.decode())
+            self.assertEqual(json.loads(verified.stdout)["status"], "verified_prepared_candidate")
+
+    def test_fabricated_task_and_matching_local_precommit_cannot_borrow_authority(self) -> None:
+        task = fresh_task()
+        task["initial_coupling"][2]["value"] = {"d": "2", "n": "3"}
+        raw, precommit = committed(task)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            task_path = root / "task.json"
+            precommit_path = root / "precommit.json"
+            task_path.write_bytes(raw)
+            precommit_path.write_bytes(precommit)
+            out, rejection = root / "prepared.json", root / "rejected.json"
+            result = subprocess.run(
+                self._prepare_command(task_path, precommit_path, out, rejection),
+                cwd=ROOT,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(out.exists())
+            self.assertEqual(json.loads(rejection.read_text())["status"], "rejected_noncertifying")
+
+    def test_failed_rerun_removes_stale_success_before_writing_rejection(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bad_task = root / "bad-task.json"
+            bad_task.write_bytes(self.task_raw.replace(b'"n":4', b'"n":4,"n":4', 1))
+            out, rejection = root / "prepared.json", root / "rejected.json"
+            out.write_text("stale-success", encoding="ascii")
+            result = subprocess.run(
+                self._prepare_command(bad_task, PRECOMMIT_PATH, out, rejection),
+                cwd=ROOT,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(out.exists())
+            rejected = json.loads(rejection.read_text(encoding="ascii"))
+            self.assertEqual(rejected["status"], "rejected_noncertifying")
+            self.assertNotIn("phase", rejected)
+            self.assertNotIn("coupling", rejected)
+
+    def test_outputs_cannot_alias_inputs_and_copied_executor_cannot_promote(self) -> None:
+        before = TASK_PATH.read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rejection = root / "rejected.json"
+            alias = subprocess.run(
+                self._prepare_command(TASK_PATH, PRECOMMIT_PATH, TASK_PATH, rejection),
+                cwd=ROOT,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertNotEqual(alias.returncode, 0)
+            self.assertEqual(TASK_PATH.read_bytes(), before)
+            copied = root / "copied-prepare.py"
+            shutil.copyfile(ROOT / P.PREPARE_REL, copied)
+            out = root / "prepared.json"
+            copied_result = subprocess.run(
+                self._prepare_command(
+                    TASK_PATH, PRECOMMIT_PATH, out, rejection, executable=copied
+                ),
+                cwd=ROOT,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertNotEqual(copied_result.returncode, 0)
+            self.assertFalse(out.exists())
+
+    def test_custody_is_strict_and_implementation_was_absent_at_precommit(self) -> None:
+        manifest_raw = MANIFEST_PATH.read_bytes()
+        authority_raw = AUTHORITY_PATH.read_bytes()
+        producer = P.validate_custody(
+            manifest_raw, authority_raw, ROOT, expected_entrypoint=P.PREPARE_REL
+        )
+        verifier = V.verify_custody(
+            manifest_raw, authority_raw, ROOT, expected_entrypoint=V.VERIFY_REL
+        )
+        self.assertEqual(producer, P.Custody(**verifier.__dict__))
+        self.assertNotEqual(producer.precommit_commit, producer.implementation_commit)
+        self.assertNotEqual(producer.implementation_commit, producer.repository_head)
+        for path in P.IMPLEMENTATION_ONLY_PATHS:
+            self.assertIsNone(P._git_show(ROOT, producer.precommit_commit, path))
 
 
 if __name__ == "__main__":
