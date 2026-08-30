@@ -416,6 +416,10 @@ def verify_manifest(
     commit = value["precommit_commit"]
     if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise VerificationError("invalid precommit commit")
+    if git_run(root, "cat-file", "-e", f"{commit}^{{commit}}").returncode != 0:
+        raise VerificationError(
+            "manifest precommit commit unavailable; complete git history required"
+        )
     rows = value["bindings"]
     if not isinstance(rows, list):
         raise VerificationError("manifest bindings must be list")

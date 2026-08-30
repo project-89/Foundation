@@ -523,6 +523,10 @@ def validate_implementation_manifest(
     commit = value["precommit_commit"]
     if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise PreparedTransactionError("implementation manifest precommit_commit is invalid")
+    if _git(root, "cat-file", "-e", f"{commit}^{{commit}}").returncode != 0:
+        raise PreparedTransactionError(
+            "implementation manifest precommit_commit is unavailable; complete git history is required"
+        )
     bindings = value["bindings"]
     if not isinstance(bindings, list):
         raise PreparedTransactionError("implementation manifest bindings must be a list")
