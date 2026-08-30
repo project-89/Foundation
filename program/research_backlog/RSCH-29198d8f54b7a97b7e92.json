@@ -1,0 +1,51 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "29198d8f54b7a97b7e925b5f2727fd89facce37279e69925a8494acdb3562ce0",
+  "credit": false,
+  "domain_id": "formal_foundations",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P0",
+  "proposal_id": "RSCH-29198d8f54b7a97b7e92",
+  "risks": [
+    "A simulated finite runtime is not evidence for analog hardware, scale transfer, or universal semantics.",
+    "A validator that trusts caller-supplied conclusions would turn the runtime receipt into paperwork rather than evidence.",
+    "Numerical agreement without an explicit error budget cannot instantiate exact formal equalities.",
+    "Post-hoc selection of a successful edge, target, or decoder would make same-update identity circular.",
+    "The existing RSCH-5f2932d5c9d0881f12e7 remains the predecessor authority boundary; this successor must not duplicate or silently broaden it."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "dynamical_systems",
+  "submitted_at": "2026-08-29T07:19:19.272358Z",
+  "submitted_by": {
+    "actor": "codex-osr-continuation",
+    "commit": "84d948f3de144b2a7dd726502c065641bc29bb13",
+    "provider": "openai",
+    "tree": "1101b162dcf98bb09840e72f6e3bc4772f5318b0"
+  },
+  "success_criteria": [
+    "Bind the measured nonzero CLR update and represented addressed update to the same runtime state transition and reject receipts whose target, decoder, or selector was chosen after observing the destination.",
+    "Construct the nominated transition and decoded update from raw runtime evidence; no receipt field may merely assert learning, contraction, energy descent, protected preservation, or capital growth.",
+    "Freeze executable identity, toolchain, source, inputs, oscillator/coupling state, decoder, cue, target, learning rate, selector law, tolerances, outputs, and transaction boundary before the candidate run.",
+    "Include hostile fixtures that preserve physical support while breaking decoding, CLR identity, orientation, custody, or protected-readout obligations, plus exact fallback or rollback for every rejection.",
+    "Validate exact carrier correspondence where available and certified numerical refinement bounds elsewhere, without rewriting approximate execution as exact Lean equality."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/ExplicitOscillatorLearningWitness.lean",
+    "Foundation/Rung0_Substrate/OscillatoryRuntimeReceipt.lean",
+    "Foundation/Rung0_Substrate/OscillatorySystemRealization.lean",
+    "docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/EXPLICIT_WITNESS_BLIND_DEFINITION_AUDIT.md",
+    "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md",
+    "program/research_backlog/RSCH-5f2932d5c9d0881f12e7.json"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/OscillatoryRuntimeReceipt.lean",
+    "Foundation/Rung0_Substrate/OscillatorySystemRealization.lean",
+    "experiments/lm_core/osr_runtime_learning_witness/README.md"
+  ],
+  "summary": "Successor delta to the inert Oscillatory System Realization intake RSCH-5f2932d5c9d0881f12e7, which already owns the general receipt, numerical-flow, CLR/task, and custody gaps. Require one prospectively frozen runtime to construct the decoder, fixed task data, selector decision, oscillator transition, and nonzero CLR update from authenticated raw inputs, then validate that they are the same update recognized by the formal witness. The receipt must compute its conclusions, preserve protected channels, bind exact versus approximate numerical claims, and reject post-hoc target or edge selection. A pass would certify only that exact runtime artifact and would not establish universal learning, semantic emergence, or hardware realization.",
+  "title": "Runtime-constructed oscillator learning witness and same-update receipt",
+  "work_kind": "architectural"
+}

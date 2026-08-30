@@ -14,6 +14,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Runtime prospectivity is certified by a strict precommit →
+          # implementation → authority ancestry chain. A shallow checkout
+          # cannot verify that chain and therefore must not be used here.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
