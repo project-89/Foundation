@@ -486,3 +486,67 @@ unbounded/all-time changing field, a process limit, generic size/topology,
 arbitrary tasks, or runtime conformance.  The heap has yielded a living little
 machine, not a crown: every stronger claim remains a separate construction and
 audit obligation.
+## Phase-42 opaque audit delta: size-parametric star-chain CLR
+
+The generic witness was reread without granting its scheduled names causal
+credit.  The field-only graph contains these kinds of object:
+
+| Opaque card | Field-only description | Classification |
+|---|---|---|
+| P42_001 | A parametric reciprocal carrier, one scalar source level, one common represented gain, a parity colouring, and finite stage/address schemas | primitive mathematical data |
+| P42_002 | Bessel/CLR calibration, signed two-colour source levels, exact mask geometry, edge coding, and the positive initial coupling | derived quantities |
+| P42_003 | A two-colour target table and the cutoff `7*d`, both fitted to the calibrated trace | empirical task/selection bridges |
+| P42_004 | Absolute represented current-field error followed by a fail-closed exactly-one-hot rule | prospective selector |
+| P42_005 | A parity-indexed three-arm phase clamp | derived phase action with an exogenous-control boundary |
+| P42_006 | A closed edge schedule, residual coefficient table, and scheduled squared-error ledger | comparison fixtures |
+| P42_007 | The selected three-scalar-CLR composition and its recursive selector-driven field executor | CLR-derived fields |
+| P42_008 | Aggregate error computed from the actual recursive fields | derived post-field quantity |
+| P42_009 | Forward-connector and private-spoke two-bond CLR branches, their residuals, and the routed follow-up field | ablation fixtures |
+| P42_010 | The registered theorem node and exact scope boundary | documentary metadata |
+| P42_011 | Exact calibration, recursion, selector, representation, contraction, retention, ablation, ledger, and scale-specialization propositions | theorem conclusions |
+
+The strongest anti-tautology split is between `actualField` and
+`scheduledField`.  The actual object starts from the edge-coded initial
+coupling, calls `selectUniqueHot` on its current recursive value, and sends the
+returned address into the three-bond scalar CLR composition.  The scheduled
+edge table cannot choose an address or construct an actual successor.  Their
+equality is theorem-level induction.  Likewise, `commonGain=1/8` is absent
+from the CLR executor and appears only in the theorem that decodes the already
+constructed displacement as an addressed update.
+
+The prospective status of the task bridge is narrower than universality.
+`targetReadout` and `hotThreshold` precede the initial field and all selected
+writes, but they contain `b` and `d`; the parity phase clamp is fixed without
+reading the numeric target.  The audit therefore classifies the target and
+cutoff as empirical bridges and the clamp as an exogenous derived action.  It
+does not call any of them primitive arbitrary-task data or a learned runtime
+receipt.
+
+The anti-padding evidence is attached to the actual source coupling.  The
+carrier grows as `2*m+2`, the support tree grows as `2*m+1`, and every physical
+site touches a positive initial coupling.  The literal `n=100` member inherits
+the same definitions and proofs; it is not a second hand-written witness.
+The exact error ledger grows with `m` and the selector traverses every one of
+the `m` addresses before halting.
+
+The ablation reread finds two different damaged circuits.  Removing the
+forward connector keeps the complete residual sensor but removes the actuator
+coordinate that would make the successor hot, and selection halts.  Removing
+the private spoke keeps both propagation connectors, so selection advances,
+but the next full CLR write erases the previous interior task's retained
+improvement.  Both branches are built from scalar CLR on the genuine current
+field and fixed phase clamp.  They are not norm-matched, and no stronger
+all-controls-equal claim is made.
+
+There are no runtime-receipt or selection-premise cards.  A joint adaptive
+phase/coupling process, a runtime constructor, arbitrary topology and targets,
+thermodynamic orientation, and limit closure remain outside this family.
+
+Mechanically, the manifest contains 11 cards and exactly 219 source-authored
+declarations: 52 non-theorems and 167 theorem conclusions.  Its one scoped
+module has 120 exact-name compiler auxiliaries and no wildcard exemption.  The
+18 content bindings include the direct definition owners, both roadmap
+surfaces, independent probe, validator, shared hostile test, axiom allowlist,
+and Lake files.  Any drift in those bytes, source/card inventory, generated
+census, dependency frontier, theorem axiom basis, or role/stage partition
+fails closed.
