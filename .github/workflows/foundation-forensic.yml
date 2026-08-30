@@ -16,6 +16,10 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The prepared-transaction custody gate intentionally fails closed
+          # unless the committed preimplementation history is available.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
