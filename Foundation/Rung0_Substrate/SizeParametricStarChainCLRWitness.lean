@@ -109,7 +109,7 @@ theorem zero_aligned_b_euler_exact : b + clrDrift 1 cycleRadius 0 b = a := by
 
 def taskEven (k : ℕ) : Prop := k % 2 = 0
 
-instance (k : ℕ) : Decidable (taskEven k) := by
+instance instDecidableTaskEven (k : ℕ) : Decidable (taskEven k) := by
   unfold taskEven
   infer_instance
 
@@ -324,7 +324,8 @@ theorem hotThreshold_positive : 0 < hotThreshold := by
 def isHot {m : ℕ} (field : CouplingField (2 * m + 2)) (k : Task m) : Prop :=
   hotThreshold < maskResidual field k
 
-noncomputable instance {m : ℕ} (field : CouplingField (2 * m + 2))
+noncomputable instance instDecidableIsHot {m : ℕ}
+    (field : CouplingField (2 * m + 2))
     (k : Task m) : Decidable (isHot field k) := Classical.propDecidable _
 
 /-- Fail-closed selector fixed before the source field: it returns an address
@@ -2070,6 +2071,14 @@ theorem n100_actual_total_drop :
 
 theorem n100_initialCoupling_has_no_inert_site (x : Site 49) :
     ∃ y, 0 < initialCoupling 49 x y := initialCoupling_every_site_active x
+
+def node_aggregateActualSquaredError_total_drop : NodeMeta :=
+  { decl := ``aggregateActualSquaredError_total_drop, rung := 0, kind := .proven,
+    title := "SIZE-PARAMETRIC STAR-CHAIN CLR ERROR LEDGER: for every positive task count m on the exact 2m+2-site degree-three tree, the fail-closed unique-hot executor recursively applies actual three-bond scalar CLR writes and decreases aggregate represented squared error by exactly (20m+40)d^2",
+    paper := "OSCILLATORY_SYSTEM_REALIZATION Phase 42; generic degree-three star-chain CLR family" }
+
+def sizeParametricStarChainCLRScope : String :=
+  "the family is exact for every positive task count m on the 2m+2-site star-chain carrier and includes literal n=4, n=8, and n=100 regressions; every site of the actual initial coupling touches a positive physical bond, so the scale parameter is not inert padding; targetReadout, hotThreshold=7*d, and the parity-indexed phase clamp are fixed prospectively but co-calibrated to the Bessel-derived scalars b and d, not arbitrary targets or a target-derived relaxation law; selectUniqueHot is a fail-closed current-field represented-residual operator, and actualField recursively consumes its selected address in selectedTaskCLREuler; the closed scheduled field is comparison data whose equality to the actual executor is a theorem conclusion; commonGain=1/8 never drives the CLR actuator and is decoded only after the genuine field write; connector omission halts downstream routing, while private-spoke omission preserves the next route but erases prior strict retention after the follow-up; this is a finite operator-split construction, not a joint adaptive phase/coupling process, thermodynamic orientation theorem, arbitrary-topology theorem, arbitrary-target theorem, process limit, or runtime receipt"
 
 end
 

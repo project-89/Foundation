@@ -1887,3 +1887,98 @@ independent reference-tree predicate had been grouped with observed support.
 Because the dedicated Phase-40 role test is shared custody, Phase 38 and Phase
 39 must re-certify under their ordinary CLI commands before this tranche can
 be reviewed for main.
+
+## 49. Phase-42 size-parametric degree-three star-chain CLR family
+
+`DegreeThreeStarChain.lean` and
+`SizeParametricStarChainCLRWitness.lean` replace the isolated Phase-40 point
+with one exact family.  For every positive task count `m`, the physical carrier
+has `2*m+2` sites, `m+1` spine connectors, `m` private spokes, and `m`
+three-bond masks.  The positive support is a connected tree with exactly
+`2*m+1` edges.  Every task center has degree three, adjacent masks have inner
+product `2`, nonadjacent masks are orthogonal, and each mask has squared norm
+`6`.  This is a growing carrier, not the eight-site matrices embedded beside
+unused coordinates: every site of the actual initial coupling touches a
+strictly positive physical bond.  Literal `n=4`, `n=8`, and `n=100`
+specializations pin the cardinality arithmetic; the `n=100` member has 49
+tasks, 99 support edges, tree support, and no inert initial site.
+
+The target table, threshold `7*d`, parity-indexed phase clamp, and common gain
+`1/8` are fixed before the executor runs.  The first three are honestly
+co-calibrated to the Bessel-derived scalars `b` and `d`; the phase clamp is an
+exogenous controller rather than a target-derived relaxation law.  At each
+step, `selectUniqueHot` reads the absolute addressed error of every mask from
+the current field and returns an address only when exactly one task exceeds
+the threshold.  `actualField` then sends that selected address and the genuine
+current field through `selectedTaskCLREuler`, which is an actual sequential
+composition of three scalar reciprocal CLR writes.  The separately declared
+closed schedule is comparison data.  Equality of the actual recursion and the
+schedule is proved by induction; it is not used as the executor.
+
+The residual profile is exact.  At stage `t`, tasks strictly before the most
+recent one have magnitude `4*d`, the most recently completed task has
+magnitude `2*d`, the current task has magnitude `8*d`, and untouched future
+tasks have magnitude `6*d`.  Consequently the same unique-hot rule selects
+`0,1,...,m-1` and then returns `none`.  Each selected error contracts from
+`8*d` to `2*d`; each write raises the successor from `6*d` to `8*d`; and every
+task remains strictly better at termination than at the initial field.  Only
+after the genuine CLR displacement is constructed does Lean decode it as the
+represented addressed update with the common gain `1/8`.  That gain never
+drives the scalar CLR actuator.
+
+The unnormalised aggregate represented squared-error ledger is
+
+`L(0) = (36*m+28)*d^2`,
+
+`L(t) = (36*m+16-20*t)*d^2` for `0<t<m`, and
+
+`L(m) = (16*m-12)*d^2`.
+
+Thus the exact total decrease is `(20*m+40)*d^2`.  The `n=8` specialization
+recovers the earlier `136 -> 104 -> 84 -> 36` trace, while `n=100` gives
+`1792*d^2 -> 772*d^2`, a drop of `1020*d^2`.
+
+Two literal actuator cuts separate routing from retention.  Omitting the
+selected star's forward connector while retaining the full three-bond readout
+cue leaves no hot task, so the same fail-closed selector halts.  Omitting its
+private spoke retains both propagation connectors and still makes the next
+task uniquely hot; the next genuine full CLR write then restores the previous
+interior task's error magnitude to its initial `6*d`.  These are actual
+two-bond CLR branches fed by the genuine pre-field and phase clamp, not
+arbitrary matrices chosen to fail.  They are literal deletion controls, not
+norm-matched controls.
+
+The boundary remains sharp.  This family proves one path-like degree-three
+topology and one co-calibrated two-colour task table.  It does not prove
+arbitrary topology or targets, derive the phase clamp from relaxation, choose
+the learning direction thermodynamically, construct a joint adaptive CTMC,
+take a process or thermodynamic limit, or furnish a runtime receipt.  Those
+claims remain separate from the finite operator-split family.
+
+### 49.1 Phase-42 fail-closed opaque audit
+
+The canonical schema-v2 manifest
+`size_parametric_star_chain_clr_opaque_audit.json` classifies all 219
+source-authored declarations into 11 cards: 52 non-theorems and 167 theorems.
+The exact compiler-generated auxiliary census contains 120 declarations, and
+18 content bindings cover the audited source, its direct scientific definition
+owners, both roadmap surfaces, the independent Lean probe, the validator, the
+hostile test, the axiom allowlist, and the Lake configuration.
+
+The dependency fence requires `actualField` to consume the prospective
+current-field selector and genuine selected three-bond CLR composition.  It
+forbids the closed schedule, common represented gain, ablation fields, and
+`addressedDeltaUpdate` from that executor.  The scalar CLR composition itself
+must consume the phase clamp and existing three-bond CLR operator and is barred
+from the target, residual, schedule, selector, common gain, and represented
+update formula.  The actual total-drop theorem is required to consume the
+actual recursion and both endpoint ledgers; the `n=100` anti-padding theorem is
+required to consume the generic every-site-active result.
+
+A dedicated hostile role test locks the 11-card partition, the 219-row source
+census, theorem count, direct-definition custody, causal stages, critical
+required/forbidden fences, 120 exact exemptions, and the absence of both
+`selection_premise` and `runtime_receipt`.  Because that test and both shared
+roadmap surfaces are content-bound, every older opaque manifest must be
+rebound and pass its ordinary fresh-build CLI audit under the same final bytes
+before the Phase-42 seal is reviewable.
