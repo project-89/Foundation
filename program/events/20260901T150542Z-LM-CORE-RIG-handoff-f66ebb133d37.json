@@ -1,0 +1,31 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-01T15:05:42.022400Z",
+  "branch": "codex/phase47-finite-marked-censor-v2-software-review-20260901",
+  "commit": "9ff6bf55261f46561a1c24dd34af2935e1468f00",
+  "content_sha256": "f66ebb133d377cdfbee16c9ca734a48d3347b064b7f8380ecc8b1bb9606760bf",
+  "id": "20260901T150542Z-LM-CORE-RIG-handoff-f66ebb133d37",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate Candidate bd3866499dea244c2a060a10f1d9c321113a6bd8e4a60b110b9105cd777688d1 at the frozen creditless claim ceiling."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260901T150455Z-fresh-lm-core-software-referee-cf818b3d",
+    "status": "complete",
+    "summary": "Settlement-only closure for independent software Review 408c4ee51709639ecd149737a0af2a9263db940e8d6af3a335dc297d2618c0b4 PASS: all nine exact hostile attacks resisted, punches []; original report-only session 20260901T144528Z-fresh-lm-core-software-referee-20defef0 failed closed and was expired through the supported clock path, with no Review republish or rewrite.",
+    "validation": [
+      "original_session=20260901T144528Z-fresh-lm-core-software-referee-20defef0 status=expired handoff_event=absent",
+      "settlement_base_commit=9ff6bf55261f46561a1c24dd34af2935e1468f00 no_review_republish_or_rewrite=true",
+      "report_sha256=db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458 bytes=18854",
+      "review_object_sha256=408c4ee51709639ecd149737a0af2a9263db940e8d6af3a335dc297d2618c0b4 verdict=PASS punches=[]",
+      "foundationctl lm-work-object-check PASS after expiry stage=decision_pending next_role=decision_maker blockers=[]",
+      "foundationctl check --strict PASS"
+    ]
+  },
+  "schema_version": 1
+}
