@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-01T14:35:35.337950Z",
+  "branch": "codex/run-227061c3-20260901t143306z-1e17d9ca",
+  "commit": "ba8356607e3ca087608f3ebcfb822e3b91d69b4e",
+  "content_sha256": "6704271a6f5d4d66c6a4ed12b166a1374783c8f0de2c8c1e3cbd64e38e554e25",
+  "id": "20260901T143535Z-LM-CORE-RIG-handoff-6704271a6f5d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260901T143407Z-codex-retention-builder-v1-4-1e451038",
+    "status": "complete",
+    "summary": "researchctl run 20260901T143306Z-227061c3-qualify-phase47-finite-m-1e17d9ca: passed",
+    "validation": [
+      "command=QUALIFY_PHASE47_FINITE_MARKED_JUMP_CENSOR_EXACT_V1"
+    ]
+  },
+  "schema_version": 1
+}
