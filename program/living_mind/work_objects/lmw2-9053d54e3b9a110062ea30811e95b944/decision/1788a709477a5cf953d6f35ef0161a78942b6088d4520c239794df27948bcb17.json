@@ -1,0 +1,89 @@
+{
+  "causal_inputs": [
+    "2fae2369c528377fb84643f95886b3455998c271d96c6d0e93975b322f3086e2",
+    "8ee368ef2822947d08324205d8c579733fe74653e7a4f2d07bf3914a2358917b",
+    "e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "phase47-selected-star-trace-source-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0005.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9053d54e3b9a110062ea30811e95b944",
+          "experiments/lm_core/research_manifests/lmw2-9053d54e3b9a110062ea30811e95b944.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-d28a12a88853f3a40633.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9053d54e3b9a110062ea30811e95b944",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope appends exactly Foundation/Rung0_Substrate/FiniteMarkedJumpCensor.lean, Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace.lean, and Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean, once each and in that order, while preserving all prior entries and every other packet field. This creditless precursor grants only future packet path authority. It does not create, inspect, build, execute, validate, review, qualify, adjudicate, activate, or integrate Lean source and grants no invariant, censor, selected-star, jump-clock, physical-time, asymptotic, theorem, formal, scientific, empirical, Living Mind capability, integration, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "276660c97b9db46c41075b27ffd8ea6aeecd019371b28db151685c229a4d2ef1",
+    "role": "decision_maker",
+    "session_id": "20260901T081229Z-fresh-lm-core-evidence-adjudicator-a943b885"
+  },
+  "display_id": "LMFORMAL_PHASE47_SELECTED_STAR_TRACE_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260901T045932Z-codex-retention-sensitivity-v12-author-151618e2",
+      "20260901T075022Z-codex-retention-builder-v1-4-84bc668c",
+      "20260901T075422Z-fresh-lm-core-software-referee-5ea8b09f"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "e1d12b87fb2cfcffa2d05129935c70c724dd1de9",
+  "integration_tree": "0a3f4e22d57ac34e085f3bf84f2e628284484a3b",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0005.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9053d54e3b9a110062ea30811e95b944",
+      "experiments/lm_core/research_manifests/lmw2-9053d54e3b9a110062ea30811e95b944.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-d28a12a88853f3a40633.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9053d54e3b9a110062ea30811e95b944",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "1788a709477a5cf953d6f35ef0161a78942b6088d4520c239794df27948bcb17",
+  "object_type": "decision",
+  "prepublication_commit": "03c98aa371a8b9a55c4612159459d8f0aa411db6",
+  "prepublication_tree": "3f456308c5d1eedcee5b0725ab8d64df761bcdc8",
+  "report": {
+    "bytes": 3732,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9053d54e3b9a110062ea30811e95b944/PHASE47_SELECTED_STAR_TRACE_PACKET_SCOPE_DECISION_2026-09-01.md",
+    "sha256": "276660c97b9db46c41075b27ffd8ea6aeecd019371b28db151685c229a4d2ef1"
+  },
+  "review_sha256s": [
+    "e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-9053d54e3b9a110062ea30811e95b944",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8ee368ef2822947d08324205d8c579733fe74653e7a4f2d07bf3914a2358917b"
+}
