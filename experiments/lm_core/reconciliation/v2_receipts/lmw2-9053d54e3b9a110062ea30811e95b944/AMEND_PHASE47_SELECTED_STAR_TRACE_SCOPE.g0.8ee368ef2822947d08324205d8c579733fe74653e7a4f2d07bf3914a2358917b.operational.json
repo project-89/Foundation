@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,os,pathlib,subprocess;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert (len(raw),hashlib.sha256(raw).hexdigest(),subprocess.check_output(['git','hash-object',str(p)],text=True).strip())==(9859,'87bab37f85c4424cb843ce94c5c62c001f31d37d846a7f7ccac9d2e96e2e95e7','ec6346d1511e81ab0cf85044b354ad0d594b25df');d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;assert 'role_write_scope' not in d;add=['Foundation/Rung0_Substrate/FiniteMarkedJumpCensor.lean','Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace.lean','Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean'];before=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};assert len(before)==len(set(before))==98 and len(add)==len(set(add))==3 and all(x not in before for x in add);d['write_scope']=before+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (len(out),hashlib.sha256(out).hexdigest(),subprocess.check_output(['git','hash-object','--stdin'],input=out).decode().strip())==(10145,'e16ee666189a89625d730143c3390c4a19127b2cc303ee8caa7213e38e131420','a5ea6c4185568bc84fdf71c1d3f416088e6c7960');t=p.with_name(p.name+'.phase47-selected-star-trace-scope.tmp');assert not t.exists() and not t.is_symlink();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert p.read_bytes()==out and {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+add and len(z['write_scope'])==len(set(z['write_scope']))==101 and all(z['write_scope'].count(x)==1 for x in add) and 'role_write_scope' not in z;print('PHASE47_SELECTED_STAR_TRACE_PACKET_SCOPE_OK: exactly three ordered paths; packet scope only; no source, theorem, formal, scientific, capability, integration, or rung credit; sha256='+hashlib.sha256(out).hexdigest())"
+  ],
+  "authority_commit": "4c793660fdda8ed3fd53d9b4f3ba0798e751991f",
+  "authority_tree": "5273cf635d365743b294a0612392331f9a7b4427",
+  "command_id": "AMEND_PHASE47_SELECTED_STAR_TRACE_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "8d50ed92e5f895537cc55527aa89a3ce3ac80f60c3ffd4c55a6aa1a6db3cae39",
+    "role": "producer",
+    "session_id": "20260901T075022Z-codex-retention-builder-v1-4-84bc668c"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 246,
+    "sha256": "54de34ff755704d1481f0b741fb1d2cacd0d479202176bfd51b492d9c5688cfd"
+  },
+  "work_id": "lmw2-9053d54e3b9a110062ea30811e95b944",
+  "work_spec_sha256": "8ee368ef2822947d08324205d8c579733fe74653e7a4f2d07bf3914a2358917b"
+}
