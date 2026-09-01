@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-01T22:04:21.382602Z",
+  "branch": "codex/phase47-selected-star-ct-registration-v3-20260901",
+  "commit": "e43ff634945dbd2717a8adb935a25bb62a924a8e",
+  "content_sha256": "555ebd0fd4a06f061c898a604187696500955f546382349da7c020afd23ceb6e",
+  "id": "20260901T220421Z-LM-CORE-RIG-handoff-555ebd0fd4a0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct producer may execute the registered engineering-gate WorkSpec; software review remains required before Decision or integration."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260901T215406Z-codex-retention-sensitivity-v12-author-fcebab55",
+    "status": "complete",
+    "summary": "Published and committed the exact audited Phase47 selected-star continuous-time qualification manifest and canonical WorkSpec; no source, receipt, Candidate, Review, Decision, projection, or generated view was produced.",
+    "validation": [
+      "Manifest SHA-256 68583fd78eaf19d6731bd5124420f9942f9a75521afcc4b6057710aba7e0b019; WorkSpec object fba57483a419b1c3841e43162e1a77982cbfbfb47a15d69a856fdd4281382fd8 and stable-file SHA-256 25ff60c90da18fc6424cb171a97140f9925cbde565657b964d9619db6dde4441; registration commit e43ff634945dbd2717a8adb935a25bb62a924a8e is the exact two-file sole-parent child of 03cfc6579f653b066d75e8a7ba9bdfa376a9cee3."
+    ]
+  },
+  "schema_version": 1
+}
