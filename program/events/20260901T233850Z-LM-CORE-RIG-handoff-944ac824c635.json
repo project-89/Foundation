@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-01T23:38:50.121911Z",
+  "branch": "codex/phase47-selected-trace-postdecision-integration-68583",
+  "commit": "f7f05f8e5c9aa4ebbd1b3a4cb67da98e1de3a98b",
+  "content_sha256": "944ac824c63589ce56e2be18a266c04f274457e96f0cf2730ced80141696b19c",
+  "id": "20260901T233850Z-LM-CORE-RIG-handoff-944ac824c635",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Consume this clean COMPLETE Decision lineage through the normal fused review and ff-only cutover; do not bypass review or update main from this handoff."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260901T233838Z-codex-sol-006b6eca",
+    "status": "complete",
+    "summary": "Integrated by ancestry the exact COMPLETE Phase47 local selected-star continuous-time Decision fixed point f7f05f8e5c9aa4ebbd1b3a4cb67da98e1de3a98b / tree 45f6319f9f4decb2228942928577774486f0cf11. Preserved Decision eb5c38ab8e8bddb8de0b03306fcfaa1a210cca3614ba3a42445e5a651d805f02, source blob bfcfe90faa8f682e07eaa19f3dff8a68454e9626 and SHA-256 4a5af2bc663e0d8f8515e3aec514d4b2feca09dd7cf246c96a40c1f1e551ef44. No source, report/object, packet, main, Lean, or Lake mutation occurred. Canonical main remains 1276e89e20b21c4567d0e997e2d56d178745a766 and was not updated.",
+    "validation": [
+      "Pre-handoff lm-work-object-check PASS: complete, blockers []; foundationctl check --strict PASS at 31 claims/20 packets/1752 events/18 organs/535 Lean nodes; formal-map --check CURRENT at 535 declarations; foundationctl render --check CURRENT; exact Decision-tip/prior-integration/main ancestry PASS; source SHA/blob unchanged; no Lean/Lake run."
+    ]
+  },
+  "schema_version": 1
+}
