@@ -1,0 +1,102 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "9053d54e3b9a110062ea30811e95b944b6f03c30fce42c0d8cdcb825289d926e",
+    "role": "author",
+    "session_id": "20260901T045932Z-codex-retention-sensitivity-v12-author-151618e2"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "phase47-selected-star-trace-source-path-scope-only",
+      "max_rung": 0,
+      "statement": "The LM-CORE-RIG packet write scope appends exactly Foundation/Rung0_Substrate/FiniteMarkedJumpCensor.lean, Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace.lean, and Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean, once each and in that order, while preserving all prior entries and every other packet field. This creditless precursor grants only future packet path authority. It does not create, inspect, build, execute, validate, review, qualify, adjudicate, activate, or integrate Lean source and grants no invariant, censor, selected-star, jump-clock, physical-time, asymptotic, theorem, formal, scientific, empirical, Living Mind capability, integration, or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "packet-scope-phase47-selected-star-trace",
+      "conflicts_with": [],
+      "priority": "P0",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_PHASE47_SELECTED_STAR_TRACE_SCOPE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib,json,os,pathlib,subprocess;p=pathlib.Path('program/packets/LM-CORE-RIG.json');raw=p.read_bytes();assert (len(raw),hashlib.sha256(raw).hexdigest(),subprocess.check_output(['git','hash-object',str(p)],text=True).strip())==(9859,'87bab37f85c4424cb843ce94c5c62c001f31d37d846a7f7ccac9d2e96e2e95e7','ec6346d1511e81ab0cf85044b354ad0d594b25df');d=json.loads(raw);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw;assert 'role_write_scope' not in d;add=['Foundation/Rung0_Substrate/FiniteMarkedJumpCensor.lean','Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace.lean','Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean'];before=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};assert len(before)==len(set(before))==98 and len(add)==len(set(add))==3 and all(x not in before for x in add);d['write_scope']=before+add;out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();assert (len(out),hashlib.sha256(out).hexdigest(),subprocess.check_output(['git','hash-object','--stdin'],input=out).decode().strip())==(10145,'e16ee666189a89625d730143c3390c4a19127b2cc303ee8caa7213e38e131420','a5ea6c4185568bc84fdf71c1d3f416088e6c7960');t=p.with_name(p.name+'.phase47-selected-star-trace-scope.tmp');assert not t.exists() and not t.is_symlink();f=os.fdopen(os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb');f.write(out);f.flush();os.fsync(f.fileno());f.close();os.replace(t,p);z=json.loads(p.read_bytes());assert p.read_bytes()==out and {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+add and len(z['write_scope'])==len(set(z['write_scope']))==101 and all(z['write_scope'].count(x)==1 for x in add) and 'role_write_scope' not in z;print('PHASE47_SELECTED_STAR_TRACE_PACKET_SCOPE_OK: exactly three ordered paths; packet scope only; no source, theorem, formal, scientific, capability, integration, or rung credit; sha256='+hashlib.sha256(out).hexdigest())"
+      ],
+      "command_id": "AMEND_PHASE47_SELECTED_STAR_TRACE_SCOPE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "8ee368ef2822947d08324205d8c579733fe74653e7a4f2d07bf3914a2358917b",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "7a20447bb876a1b8146b33281bf3f627ab9922d3",
+  "prepublication_tree": "25cfce4bf21ff08eeaf926e96bc029e826ea996d",
+  "question": {
+    "protocol_evidence_id": "PHASE47_SELECTED_STAR_TRACE_PACKET_SCOPE_V1",
+    "question_key": "CONTROL:LM_CORE_RIG:PHASE47_SELECTED_STAR_TRACE_PACKET_SCOPE:V1",
+    "statement": "Can LM-CORE-RIG append exactly the three planned Phase47 marked-censor and selected-star-trace Lean paths without mutating or inspecting Lean source and without laundering packet permission into formal or scientific credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0005.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9053d54e3b9a110062ea30811e95b944",
+      "experiments/lm_core/research_manifests/lmw2-9053d54e3b9a110062ea30811e95b944.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-d28a12a88853f3a40633.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9053d54e3b9a110062ea30811e95b944",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "work_id": "lmw2-9053d54e3b9a110062ea30811e95b944"
+}
