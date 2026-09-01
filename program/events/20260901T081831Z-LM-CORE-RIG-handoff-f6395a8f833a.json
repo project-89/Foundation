@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-01T08:18:31.452635Z",
+  "branch": "codex/phase47-selected-star-scope-decision-20260901",
+  "commit": "dc77ab3e24f34e2b2c745d7cdf5292cee15cb196",
+  "content_sha256": "f6395a8f833a681818610ff0a00135bdb5e8df77818822187bb1fee76eb9a1d6",
+  "id": "20260901T081831Z-LM-CORE-RIG-handoff-f6395a8f833a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Preserve the terminal creditless Decision and proceed only through a separately registered Phase47 source/theorem WorkSpec."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260901T081822Z-fresh-lm-core-evidence-adjudicator-3a8c1c29",
+    "status": "complete",
+    "summary": "Recovered the deterministic generated projections after the terminal Phase47 packet-scope Decision. This session changed no authority report, Decision, packet, or Lean path.",
+    "validation": [
+      "Decision 1788a709477a5cf953d6f35ef0161a78942b6088d4520c239794df27948bcb17 remains immutable and terminal complete with blockers=[]",
+      "Recovery scope includes all four deterministic generated paths and program/events; no Lean or Lake process was run"
+    ]
+  },
+  "schema_version": 1
+}
