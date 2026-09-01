@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-01T08:18:08.679734Z",
+  "branch": "codex/phase47-selected-star-scope-decision-20260901",
+  "commit": "5243d0a7c694a1add4cdf87edcc7a936b0e23c67",
+  "content_sha256": "3945de58b9eab5ef4e84369268df19ad881c20d4a10045ccea7a776f9824c208",
+  "id": "20260901T081808Z-LM-CORE-RIG-handoff-3945de58b9ea",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Treat lmw2-9053d54e3b9a110062ea30811e95b944 as terminal. Any Phase47 Lean source or theorem work requires a separate registered, executed, reviewed, and adjudicated causal closure."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260901T081229Z-fresh-lm-core-evidence-adjudicator-a943b885",
+    "status": "complete",
+    "summary": "Published the generation-0 complete Decision for the Phase47 selected-star trace LM-CORE-RIG packet-scope precursor. The exact 98-to-101 append is accepted as a rung-0 creditless packet-path authority grant only; no Lean source, theorem, science, capability, integration, or architecture credit was created.",
+    "validation": [
+      "lm-work-object-check PASS: stage=complete, blockers=[], next_role=none, next_action=none, Decision=1788a709477a5cf953d6f35ef0161a78942b6088d4520c239794df27948bcb17",
+      "Frozen integration commit/tree e1d12b87fb2cfcffa2d05129935c70c724dd1de9/0a3f4e22d57ac34e085f3bf84f2e628284484a3b; packet 10145 bytes SHA-256 e16ee666189a89625d730143c3390c4a19127b2cc303ee8caa7213e38e131420; no Lean delta and all three named Lean files absent"
+    ]
+  },
+  "schema_version": 1
+}
