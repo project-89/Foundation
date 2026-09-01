@@ -1,0 +1,90 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "WORK_OBJECT_OR_SUCCESSOR_SUBSTITUTION",
+      "description": "Pin exact Work, WorkSpec, and Candidate; require a fresh clean successor at 9a428ae9, report-only review scope, no source mutation, and no Lean or Lake invocation.",
+      "evidence_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LINEAGE_TOPOLOGY_OR_GIT_STATE_SUBSTITUTION",
+      "description": "Authenticate authority 4211c3fa/b419a918 and the exact sole-parent ad941c23/3d91f916, ba835660/55ff2ae2, and 9a428ae9/7182c5bd three-step anatomy; reject merge, extra path, dirty state, replacement refs, or shallow history.",
+      "evidence_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DONOR_SOURCE_OR_DECLARATION_SUBSTITUTION",
+      "description": "Bind donor 63c65666, parent 58d0e030, tree 724d8345, delta 6309f433, exact source blob/SHA/bytes/lines/mode, three imports, ordered 80 declarations, absent forbidden proof tokens, ten unicode sums, and three literal tsum tokens.",
+      "evidence_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEMANTIC_OR_CLAIM_CEILING_INFLATION",
+      "description": "Attack raw-edge and source-marginal orientation, mark/complement normalization, range-h and zero-based h+1 indexing, conditional rank strictness, anticipativity, prefix-next factorization, infinity-preserving Tonelli, AE-freeze-gated stopped converse, cancellation-free occupation bounds, and every denied claim-ceiling escalation.",
+      "evidence_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ACTOR_OR_ENVIRONMENT_SUBSTITUTION",
+      "description": "Bind exact WorkSpec/compact/external argv and cwd, authority coordinates, matching registered and actual environment, author/producer separation, and producer actor/context/session across Candidate, receipts, session, and handoff.",
+      "evidence_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXECUTION_RECEIPT_OR_STREAM_LAUNDERING",
+      "description": "Authenticate external canonical receipt 1808e279 separately from raw receipt SHA, preserved stdout/stderr bytes and digests, no truncation, PASS/zero exit, inner and wrapper walls, exact stdout evidence, and compact receipt bytes/SHA.",
+      "evidence_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_SCOPE_OR_OBJECT_SUBSTITUTION",
+      "description": "Recompute Candidate canonical digest and verify exact two-path inventory, clean-main seal, prepublication coordinates, sole WorkSpec predecessor, generation zero, engineering gate, and creditless status.",
+      "evidence_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SESSION_HANDOFF_OR_CLOSE_TIP_SUBSTITUTION",
+      "description": "Verify the complete producer WRITE session and exact scope, canonical 6704271a handoff binding publication ba835660 and same actor/session with clean passed summary, plus external close tip 9a428ae9 distinct from Candidate source commit ad941c23.",
+      "evidence_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REVIEW_STAGE_OR_VERDICT_LAUNDERING",
+      "description": "Require initial object-check PASS at candidate_submitted with next software_reviewer, sole missing_review:software blocker, exact Candidate, null Decision, empty immutable RunReceipt list, and punches empty only after every attack and clean-state check passes.",
+      "evidence_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_PHASE47_FINITE_MARKED_JUMP_CENSOR_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260901T143407Z-codex-retention-builder-v1-4-1e451038"
+  },
+  "object_sha256": "408c4ee51709639ecd149737a0af2a9263db940e8d6af3a335dc297d2618c0b4",
+  "object_type": "review",
+  "prepublication_commit": "ec87657165f4fc2f5070b129ff043ac085a6c3f4",
+  "prepublication_tree": "482eed0eea6a3b2b8105d973763b7f119b22d2d0",
+  "punches": [],
+  "report": {
+    "bytes": 18854,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7d8b61526e3808976ada124f227061c3/PHASE47_FINITE_MARKED_JUMP_CENSOR_SOFTWARE_REVIEW_2026-09-01.md",
+    "sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "db03c98984d48417e52a15b473d8a7713a931dc13c55bde4df980eb8bcfa8458",
+    "role": "software_reviewer",
+    "session_id": "20260901T144528Z-fresh-lm-core-software-referee-20defef0"
+  },
+  "schema_version": 2,
+  "target_sha256": "bd3866499dea244c2a060a10f1d9c321113a6bd8e4a60b110b9105cd777688d1",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-7d8b61526e3808976ada124f227061c3",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "58d7284e23dccdf1537f12a6353ace82c44dbc165a0fc22f94ee2d074b0498a6"
+}
