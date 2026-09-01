@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "d28a12a88853f3a40633703248cec4eb0431b6a6c2b92e1a88734928aef3a678",
+  "credit": false,
+  "domain_id": "formal_foundations",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P0",
+  "proposal_id": "RSCH-d28a12a88853f3a40633",
+  "risks": [
+    "A selected-star event embedding must account for skipped global jumps and state-dependent rates exactly; an informal time-change argument can lose the physical law.",
+    "An O bound does not imply a matching Theta statement; lower bounds need a separate invariant and occupation argument.",
+    "If the reachable nonalignment invariant fails, silently strengthening the existing gate would change the Phase46 law; the fallback must be a separately named sibling model.",
+    "LocalActualFieldAdapted alone permits an ambient already-aligned state to write after an outside-star move, so using it as the sharp Good predicate is false.",
+    "LocalWriteAdmissible is phase-local but selectUniqueHot remains a global coupling-field selector; do not call the whole controller spatially local."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "dynamical_systems",
+  "submitted_at": "2026-09-01T02:20:16.288470Z",
+  "submitted_by": {
+    "actor": "codex-physical-learning-frontier",
+    "commit": "a012f3c3b7c16a9621da874c4d1a6a80d72be9a0",
+    "provider": "openai",
+    "tree": "586fc976b7f86c6c64991c26e5dfcd2d59acf93f"
+  },
+  "success_criteria": [
+    "Construct a measurable marked selected-star event trace and exact correspondence with the original direct skeleton and physical arrivals; do not replace the state-dependent holding law by an unconditional exponential mixture.",
+    "Define a strengthened reachable Good predicate containing LocalActualFieldAdapted and active-current-task nonalignment; prove the canonical initial state satisfies it.",
+    "Expose one capstone declaration and hostile audit whose scope says exactly reachable-law sharpness or sibling-gate sharpness, whichever branch the closure theorem supports.",
+    "Prove m-independent two-sided bounds giving E[N_m] = Theta(m(m+1)) and E[T_m] = Theta(m) for m > 0, including the necessary lower bounds rather than relabeling an upper bound as Theta.",
+    "Prove positive-support closure of the strengthened Good predicate for the unchanged Phase46 direct jump row, or produce a kernel-checked reachable counterexample and pivot to a separately named LocalPhaseMove gate.",
+    "Prove the exact m = 0 jump-clock and physical-completion boundary, and preserve terminal-infinite-hold, nonexplosion, no-active-self-padding, collision aggregation, and no-destination-oracle semantics.",
+    "Under the closed invariant, prove every accepted reachable write changes a selected-star coordinate; retain the ambient outside-star counterexample as a hostile regression showing why adaptedness alone is insufficient."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FiniteRankedProgressAbsorption.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocal.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalContinuousTimeCompletion.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalDirectJump.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalDirectJumpAbsorption.lean",
+    "program/research_backlog/RSCH-3682144572b6bcbaf7f6.json",
+    "program/research_backlog/RSCH-b4f32ea619d705bb599c.json"
+  ],
+  "suggested_write_paths": [
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean"
+  ],
+  "summary": "Immediate successor to the Phase46 local polynomial completion. Prove or refute the reachable-state invariant LocalSharpGood := LocalActualFieldAdapted together with active-current-task misalignment. The invariant must hold initially and be closed under every positive direct-jump successor. If it closes, prove that every reachable write changes a coordinate of the selected star, construct the exact marked selected-star event trace and its physical-time change, and establish matching m-independent upper and lower bounds E[N_m] = Theta(m(m+1)) and E[T_m] = Theta(m) for m > 0, with the exact m = 0 boundary. Ambient adaptedness alone is known to be insufficient: for m >= 2 an already-aligned adapted state can write after an outside-star move. If reachable closure fails, stop the unchanged-law theorem and formalize a separately named sibling gate requiring LocalPhaseMove. This proposal grants no theorem, execution, integration, runtime, or device credit.",
+  "title": "Reachable causal locality and selected-star trace for oscillator learning",
+  "work_kind": "formal"
+}
