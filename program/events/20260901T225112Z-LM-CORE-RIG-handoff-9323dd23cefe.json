@@ -1,0 +1,31 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-01T22:51:12.098284Z",
+  "branch": "codex/phase47-selected-trace-ct-software-review-20260901",
+  "commit": "40d1938992f0cf9801b48cf498e53ae4dd772986",
+  "content_sha256": "9323dd23cefe42a7bdbe41d18c2bd76c640573dd403e4505b83a74fdb0ebeec1",
+  "id": "20260901T225112Z-LM-CORE-RIG-handoff-9323dd23cefe",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate Candidate 28efafca3f232dd521bc80912c7b4be513502ab4c2cd24b5f0e916caec542edb at the frozen creditless claim ceiling."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260901T224533Z-fresh-lm-core-software-referee-08df01d5",
+    "status": "complete",
+    "summary": "Independent software Review f9c5a0ffe31e1cae13a0907a5f1037266dec1e6427ac0fd5e0cac6e6ff0edca0 PASS: all ten exact hostile attacks resisted with punches []; source and Candidate untouched, no Lean or Lake invocation.",
+    "validation": [
+      "review_base=99f2f68c2382a396f5b2a8001f83cb689a67d28b report_commit=a03c7600b69a7f6508fab6dc245f56520835d5f8 review_commit=40d1938992f0cf9801b48cf498e53ae4dd772986",
+      "report_sha256=7a5932521b6844dc31a089276bf468c120b392b132017eeb6e8dff642a1cb4b8 bytes=19594",
+      "review_object_sha256=f9c5a0ffe31e1cae13a0907a5f1037266dec1e6427ac0fd5e0cac6e6ff0edca0 verdict=PASS punches=[]",
+      "foundationctl lm-work-object-check PASS stage=decision_pending next_role=decision_maker blockers=[]",
+      "foundationctl check --strict PASS",
+      "no_lean_or_lake_invocation=true source_or_candidate_mutation=false"
+    ]
+  },
+  "schema_version": 1
+}
