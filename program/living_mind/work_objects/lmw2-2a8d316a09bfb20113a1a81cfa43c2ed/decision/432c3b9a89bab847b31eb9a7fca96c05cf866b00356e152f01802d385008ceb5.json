@@ -1,0 +1,103 @@
+{
+  "causal_inputs": [
+    "7bca4808c24096d6e7e5a5c0cb00e0f7fc27284cbfbd742e986da5de0bd0f252",
+    "a6452955919bdca19d7f191e1997bdd72064f2c4526c42dacb3f9cf3c999411f",
+    "b0fbd581af83a72c48a2fd92fa27fe3a2072b2a7d5e15d7888c42045fdc18ef0"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "phase47-local-sharp-good-invariant-source-qualification-only-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0005.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed",
+          "experiments/lm_core/research_manifests/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/candidate/2fae2369c528377fb84643f95886b3455998c271d96c6d0e93975b322f3086e2.json",
+          "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/decision/1788a709477a5cf953d6f35ef0161a78942b6088d4520c239794df27948bcb17.json",
+          "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/review/e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c.json",
+          "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/work_spec/8ee368ef2822947d08324205d8c579733fe74653e7a4f2d07bf3914a2358917b.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-d28a12a88853f3a40633.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed"
+        ]
+      },
+      "statement": "Credit-false Rung-0 formal source qualification only. The exact frozen 38,233-byte Phase47 source elaborates under the pinned Lean toolchain and all 45 public declarations satisfy the registered forbidden-token and allowlisted-axiom audits. It establishes only LocalSharpGood and its canonical initial, finite-step and finite-skeleton reachable closure; source-relative selected-star LocalPhaseMove consequences of accepted sharp-good writes; exact history and source-current star-profile preservation for positive unmarked transitions; and the explicit adapted ambient outside-star accepted-write counterexample, which is neither sharp-good nor selected-star. This grants no marked censor, literal tsum or occupation formula, expectation or asymptotic bound, jump-count or physical-time completion theorem, continuous-time trace, cadlag or strong-Markov theorem, cross-budget projectivity, spatial locality of the global selectUniqueHot controller, infinite-volume result, NodeMeta, umbrella or registry integration, empirical or scientific result, runtime or device capability, Living Mind capability, safety, integration, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "212f4f0a95c83ae32233172e71fcf893efe2934968c5939c2807d65db0aa37f1",
+    "role": "decision_maker",
+    "session_id": "20260901T112404Z-fresh-lm-core-evidence-adjudicator-be3e25ad"
+  },
+  "display_id": "LMFORMAL_PHASE47_LOCAL_SHARP_GOOD_INVARIANT_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260901T105240Z-codex-retention-sensitivity-v12-author-faa6819c",
+      "20260901T105827Z-codex-retention-builder-v1-4-8609e46d",
+      "20260901T110416Z-fresh-lm-core-software-referee-f709518b"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "dc53d915059d541382de6c979d798ce07bbf85f9",
+  "integration_tree": "4c766181a416418fc613b18f85b113b7f2d3a6f6",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0005.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed",
+      "experiments/lm_core/research_manifests/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/candidate/2fae2369c528377fb84643f95886b3455998c271d96c6d0e93975b322f3086e2.json",
+      "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/decision/1788a709477a5cf953d6f35ef0161a78942b6088d4520c239794df27948bcb17.json",
+      "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/review/e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c.json",
+      "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/work_spec/8ee368ef2822947d08324205d8c579733fe74653e7a4f2d07bf3914a2358917b.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-d28a12a88853f3a40633.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed"
+    ]
+  },
+  "object_sha256": "432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5",
+  "object_type": "decision",
+  "prepublication_commit": "f1fcf05b2d7f12b7863357f55761f7933b1ce723",
+  "prepublication_tree": "70685d602b646b21e787f2a9f79568f1f0d1d6b7",
+  "report": {
+    "bytes": 5337,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/PHASE47_LOCAL_SHARP_GOOD_INVARIANT_DECISION_2026-09-01.md",
+    "sha256": "212f4f0a95c83ae32233172e71fcf893efe2934968c5939c2807d65db0aa37f1"
+  },
+  "review_sha256s": [
+    "b0fbd581af83a72c48a2fd92fa27fe3a2072b2a7d5e15d7888c42045fdc18ef0"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-2a8d316a09bfb20113a1a81cfa43c2ed",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a6452955919bdca19d7f191e1997bdd72064f2c4526c42dacb3f9cf3c999411f"
+}
