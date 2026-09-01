@@ -1,0 +1,113 @@
+{
+  "causal_inputs": [
+    "28efafca3f232dd521bc80912c7b4be513502ab4c2cd24b5f0e916caec542edb",
+    "f9c5a0ffe31e1cae13a0907a5f1037266dec1e6427ac0fd5e0cac6e6ff0edca0",
+    "fba57483a419b1c3841e43162e1a77982cbfbfb47a15d69a856fdd4281382fd8"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "phase47-local-selected-star-trace-continuous-time-source-qualification-only-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0005.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-68583fd78eaf19d6731bd5124420f994",
+          "experiments/lm_core/research_manifests/lmw2-68583fd78eaf19d6731bd5124420f994.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/candidate/7bca4808c24096d6e7e5a5c0cb00e0f7fc27284cbfbd742e986da5de0bd0f252.json",
+          "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/decision/432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5.json",
+          "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/review/b0fbd581af83a72c48a2fd92fa27fe3a2072b2a7d5e15d7888c42045fdc18ef0.json",
+          "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/work_spec/a6452955919bdca19d7f191e1997bdd72064f2c4526c42dacb3f9cf3c999411f.json",
+          "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/candidate/bd3866499dea244c2a060a10f1d9c321113a6bd8e4a60b110b9105cd777688d1.json",
+          "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/decision/3fabb9562745d29b574fc449847058e088f3e99b55bb504bfac2ea36d6e87a9f.json",
+          "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/review/408c4ee51709639ecd149737a0af2a9263db940e8d6af3a335dc297d2618c0b4.json",
+          "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/work_spec/58d7284e23dccdf1537f12a6353ace82c44dbc165a0fc22f94ee2d074b0498a6.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-d28a12a88853f3a40633.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-68583fd78eaf19d6731bd5124420f994"
+        ]
+      },
+      "statement": "Credit-false Rung-0 formal source qualification only. Conditional on COMPLETE LocalSharpGood Decision 432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5 and COMPLETE generic marked-censor Decision 3fabb9562745d29b574fc449847058e088f3e99b55bb504bfac2ea36d6e87a9f, exact sole-parent donor 8d4257d90a258f9ce8cd2aeadea9ca53fa8161f5 / tree c65f2a977e38fdeaa2ead2f95dac208ab0dbb1f9 / binary-delta SHA-256 08403ee3f297c198afb65d50da17bd57dcaf96cecaab25dc611e5fbb96536e68, whose parent is clean main milestone 03cfc6579f653b066d75e8a7ba9bdfa376a9cee3 / tree 9926296ab4c503525ccda4a7f9795c9dcbb65e6e, adds exactly SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean blob bfcfe90faa8f682e07eaa19f3dff8a68454e9626 / SHA-256 4a5af2bc663e0d8f8515e3aec514d4b2feca09dd7cf246c96a40c1f1e551ef44 / 68,361 bytes / 1,476 lines. Execution is conditional on a trusted formal runner/toolchain boundary, including its sanitized process environment and Python startup state, with the repository projection sealed by the exact Foundation subtree, five root build-control files, nine detached dependency revisions and config bytes, and sole copy-on-write cache receipt. No Python, Git, Lake, or Lean executable bytes are attested. Cache checking binds only the receipt, artifact count, total size, and Lake-metadata census, not individual .olean bytes. It is not a hermetic fresh-source rebuild or an attestation of arbitrary cache contents. Under that bounded execution closure, one explicit lakefile.toml/reconfigure/rehash/no-cache focused target elaborates within a 300-second internal wall and all 82 public declarations (2 abbrev, 16 def, 64 theorem; one named local instance excluded) pass whole-word forbidden-proof-token and allowlisted-axiom audits. The exact fixed-finite-budget/volume source establishes only the eight full source/destination selected-star edges; active LocalSharpGood selected pushed-rate and full-row marked-mass bounds; a support-aware marked-flow/occupation sandwich against the genuine completion clock; a top-capable anticipative zero-based raw rank; measurable physical arrival; completion-forced finiteness only for the first m ranks; the one-sided uniform finite-m inequalities C_raw*m*(m+1) <= expected genuine raw completion clock and C_phys*m <= expected genuine physical completion time, where C_raw = ofReal(localDirectRateLower/(2*localDirectRateUpper)) and C_phys = ofReal(localDirectRateLower/(8*localDirectRateUpper^2)) are positive and finite; and exact m=0 and m=1 regressions. Literal finite-volume tsum machinery is expressly permitted and audited as exactly one ∑', one whole-word tsum, and one tsum_eq_single; RowUpper is an uncapped comparison constant and need not be a probability. This remains a partial formal instrument for RSCH-d28a12a88853f3a40633 and does not close that intake record's two-sided Theta success criterion. The Candidate may contain only this source blob and its compact operational receipt. This grants no selector locality for global selectUniqueHot, natural-filtration stopping-time theorem, Option-edge trace measurability, hitting statement beyond the first m ranks, projected or censored transition kernel or new homogeneous selected-edge chain, first-mark resolvent, linear marked-count upper bound, matching upper or two-sided Theta result, iid/geometric gap or renewal law, new cadlag or strong-Markov result, cross-budget projectivity, process limit or infinite-volume result, NodeMeta, Foundation.lean umbrella or registry integration, empirical or scientific result, runtime or device capability, Living Mind capability, safety, integration, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "72589834bc9b14d53dbd33e21ad28754507478ed939302199a0bd20febae27ae",
+    "role": "decision_maker",
+    "session_id": "20260901T231903Z-fresh-lm-core-evidence-adjudicator-c2d69c32"
+  },
+  "display_id": "LMFORMAL_PHASE47_LOCAL_SELECTED_STAR_TRACE_CONTINUOUS_TIME_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260901T215406Z-codex-retention-sensitivity-v12-author-fcebab55",
+      "20260901T222249Z-codex-retention-builder-v1-4-49acf575",
+      "20260901T224533Z-fresh-lm-core-software-referee-08df01d5"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "f53e30719c5e61d0a3c8ac7e46c48d1f53711f86",
+  "integration_tree": "0dc406358e4af0087eab9ef60cae39cbe540a511",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0005.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-68583fd78eaf19d6731bd5124420f994",
+      "experiments/lm_core/research_manifests/lmw2-68583fd78eaf19d6731bd5124420f994.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/candidate/7bca4808c24096d6e7e5a5c0cb00e0f7fc27284cbfbd742e986da5de0bd0f252.json",
+      "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/decision/432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5.json",
+      "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/review/b0fbd581af83a72c48a2fd92fa27fe3a2072b2a7d5e15d7888c42045fdc18ef0.json",
+      "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/work_spec/a6452955919bdca19d7f191e1997bdd72064f2c4526c42dacb3f9cf3c999411f.json",
+      "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/candidate/bd3866499dea244c2a060a10f1d9c321113a6bd8e4a60b110b9105cd777688d1.json",
+      "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/decision/3fabb9562745d29b574fc449847058e088f3e99b55bb504bfac2ea36d6e87a9f.json",
+      "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/review/408c4ee51709639ecd149737a0af2a9263db940e8d6af3a335dc297d2618c0b4.json",
+      "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/work_spec/58d7284e23dccdf1537f12a6353ace82c44dbc165a0fc22f94ee2d074b0498a6.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-d28a12a88853f3a40633.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-68583fd78eaf19d6731bd5124420f994"
+    ]
+  },
+  "object_sha256": "eb5c38ab8e8bddb8de0b03306fcfaa1a210cca3614ba3a42445e5a651d805f02",
+  "object_type": "decision",
+  "prepublication_commit": "d8c96eeace33b8557fa1c6a8b3b323e6e79d4449",
+  "prepublication_tree": "e64a6f9929272afe4f6cec07b5b11739580db6eb",
+  "report": {
+    "bytes": 7995,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-68583fd78eaf19d6731bd5124420f994/PHASE47_LOCAL_SELECTED_STAR_TRACE_CONTINUOUS_TIME_DECISION_2026-09-01.md",
+    "sha256": "72589834bc9b14d53dbd33e21ad28754507478ed939302199a0bd20febae27ae"
+  },
+  "review_sha256s": [
+    "f9c5a0ffe31e1cae13a0907a5f1037266dec1e6427ac0fd5e0cac6e6ff0edca0"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-68583fd78eaf19d6731bd5124420f994",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "fba57483a419b1c3841e43162e1a77982cbfbfb47a15d69a856fdd4281382fd8"
+}
