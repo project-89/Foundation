@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-01T08:05:43.037036Z",
+  "branch": "codex/phase47-selected-star-scope-integration-20260901",
+  "commit": "7ff9d8da6e985427ecbd645d3503fe5e4a0e77b3",
+  "content_sha256": "373993733b1a108429d2910706f3ce446cc81fb51b22460891f79a3520b3c893",
+  "id": "20260901T080543Z-LM-CORE-RIG-handoff-373993733b1a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision-maker may publish the Decision for Review e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c; do not begin Lean/source work before reviewed Decision and cutover."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260901T080230Z-codex-sol-40d9c153",
+    "status": "complete",
+    "summary": "Ancestry-fast-forwarded the complete reviewed Phase47 packet-scope lineage from symbolic main 4c793660 through Review closure 505e5557, refreshed and committed the three sanctioned stale projections, and verified the exact Review object at decision_pending with no blockers.",
+    "validation": [
+      "lm-work-object-check Review PASS; foundationctl check --strict PASS; foundationctl render --check PASS; branch clean before handoff"
+    ]
+  },
+  "schema_version": 1
+}
