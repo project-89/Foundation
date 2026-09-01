@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-01T11:10:48.603574Z",
+  "branch": "codex/phase47-invariant-software-review-20260901",
+  "commit": "1a546170992e40bbbf0ca7e08d5018dda77f8b4c",
+  "content_sha256": "8c834a82a8c404b0935bd9408dff6f5dc2232ba182badc3e129d471d8c0c277a",
+  "id": "20260901T111048Z-LM-CORE-RIG-handoff-8c834a82a8c4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate Candidate 7bca4808c24096d6e7e5a5c0cb00e0f7fc27284cbfbd742e986da5de0bd0f252 with Review b0fbd581af83a72c48a2fd92fa27fe3a2072b2a7d5e15d7888c42045fdc18ef0."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260901T110416Z-fresh-lm-core-software-referee-f709518b",
+    "status": "complete",
+    "summary": "Independent software Review PASS for Phase47 local sharp-good invariant Candidate 7bca4808; punches empty; creditless Rung-0 source qualification only.",
+    "validation": [
+      "report_sha256=857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "review_object_sha256=b0fbd581af83a72c48a2fd92fa27fe3a2072b2a7d5e15d7888c42045fdc18ef0",
+      "lm-work-object-check PASS stage=decision_pending blockers=[]",
+      "foundationctl check --strict PASS"
+    ]
+  },
+  "schema_version": 1
+}
