@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-01T11:17:01.624935Z",
+  "branch": "codex/phase47-invariant-integration-20260901",
+  "commit": "15a5edeff61f604afbb2bc07c3330d41abb0638a",
+  "content_sha256": "05d73558fa79bf54607abe56ef7cb5a1b8aaff04abec87828bc3c08b606ccda3",
+  "id": "20260901T111701Z-LM-CORE-RIG-handoff-05d73558fa79",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct fresh-lm-core-evidence-adjudicator may publish the Decision for Review b0fbd581af83a72c48a2fd92fa27fe3a2072b2a7d5e15d7888c42045fdc18ef0; do not mutate source, Candidate, or Review bytes."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260901T111348Z-codex-sol-a2ba61bc",
+    "status": "complete",
+    "summary": "Ancestry-fast-forwarded the complete reviewed Phase47 local sharp-good invariant lineage from clean symbolic main 2c288104 through Review closure 4a261314, preserved the exact source blob 56850c1178fd2cbcb04d762c3dcb1f0cada9b447 and source SHA-256 70f9bc3dedbb333661c1a52e5b65ab542082ec7a19fe59678a04e2f3f656c9ec, refreshed only the three stale sanctioned projections, and verified Review b0fbd581 at decision_pending with no blockers.",
+    "validation": [
+      "lm-work-object-check Review PASS at decision_pending with blockers []; foundationctl check --strict PASS; foundationctl render --check PASS; exact main and reviewed-tip ancestry PASS; source blob/SHA preservation PASS; pre-handoff branch clean"
+    ]
+  },
+  "schema_version": 1
+}
