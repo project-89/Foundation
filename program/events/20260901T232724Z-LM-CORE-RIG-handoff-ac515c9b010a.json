@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-01T23:27:24.460979Z",
+  "branch": "codex/phase47-selected-trace-ct-decision-68583-20260901",
+  "commit": "6405f2d912bc42c685803dcd96127e510fbfa664",
+  "content_sha256": "ac515c9b010a389146ce2a90352c423f9d8a758f7e9088a6927f07e7e39e9c5b",
+  "id": "20260901T232724Z-LM-CORE-RIG-handoff-ac515c9b010a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct integrator may review and advance this exact Decision lineage without widening the claim ceiling or mutating the frozen source."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260901T231903Z-fresh-lm-core-evidence-adjudicator-c2d69c32",
+    "status": "complete",
+    "summary": "Independent Phase47 local selected-star trace and continuous-time Decision ACCEPT/complete: exact WorkSpec, Candidate, sole PASS software Review, two COMPLETE dependencies, frozen integration ancestry, and credit-false Rung-0 claim ceiling validated; canonical Decision eb5c38ab8e8bddb8de0b03306fcfaa1a210cca3614ba3a42445e5a651d805f02.",
+    "validation": [
+      "lm-work-object-check PASS stage=complete blockers=[] next_role=none",
+      "Decision object_sha256=eb5c38ab8e8bddb8de0b03306fcfaa1a210cca3614ba3a42445e5a651d805f02 disposition=complete",
+      "Decision report sha256=72589834bc9b14d53dbd33e21ad28754507478ed939302199a0bd20febae27ae bytes=7995",
+      "Both dependency closures PASS complete blockers=[]; immutable RunReceipt list=[]",
+      "No Lean or Lake command invoked; source manifest Candidate Review receipt and main unchanged"
+    ]
+  },
+  "schema_version": 1
+}

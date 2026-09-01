@@ -8335,6 +8335,11 @@
       "id": "20260901T230732Z-LM-CORE-RIG-handoff-e2b030c1322b",
       "kind": "handoff",
       "path": "program/events/20260901T230732Z-LM-CORE-RIG-handoff-e2b030c1322b.json"
+    },
+    {
+      "id": "20260901T232724Z-LM-CORE-RIG-handoff-ac515c9b010a",
+      "kind": "handoff",
+      "path": "program/events/20260901T232724Z-LM-CORE-RIG-handoff-ac515c9b010a.json"
     }
   ],
   "evidence": {
@@ -23767,6 +23772,17 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-63c149c457d153c43ed9eb16cbe89aaa/INTEGRATE_NURSERY_FRONTIER_UMBRELLA_EXACT.operational.json",
       "sha256": "8d15c8cb919da2aa7d2d147a463fede909dbaf823ae027fe4c20b8dc450437f3",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 7995,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "59445430f7d5aae2acb44e44c3451674024c48cc",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-68583fd78eaf19d6731bd5124420f994/PHASE47_LOCAL_SELECTED_STAR_TRACE_CONTINUOUS_TIME_DECISION_2026-09-01.md",
+      "sha256": "72589834bc9b14d53dbd33e21ad28754507478ed939302199a0bd20febae27ae",
       "tracked_at_head": true
     },
     {
@@ -48002,6 +48018,16 @@
       "event_id": "20260901T230732Z-LM-CORE-RIG-handoff-e2b030c1322b",
       "ledger_record_ids": [],
       "path": "program/events/20260901T230732Z-LM-CORE-RIG-handoff-e2b030c1322b.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "ac515c9b010a389146ce2a90352c423f9d8a758f7e9088a6927f07e7e39e9c5b",
+      "event_id": "20260901T232724Z-LM-CORE-RIG-handoff-ac515c9b010a",
+      "ledger_record_ids": [],
+      "path": "program/events/20260901T232724Z-LM-CORE-RIG-handoff-ac515c9b010a.json"
     },
     {
       "bytes": 1050005,
