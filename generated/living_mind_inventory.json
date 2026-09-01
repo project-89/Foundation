@@ -8305,6 +8305,11 @@
       "id": "20260901T150542Z-LM-CORE-RIG-handoff-f66ebb133d37",
       "kind": "handoff",
       "path": "program/events/20260901T150542Z-LM-CORE-RIG-handoff-f66ebb133d37.json"
+    },
+    {
+      "id": "20260901T151527Z-LM-CORE-RIG-handoff-873039be84e6",
+      "kind": "handoff",
+      "path": "program/events/20260901T151527Z-LM-CORE-RIG-handoff-873039be84e6.json"
     }
   ],
   "evidence": {
@@ -24199,6 +24204,17 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7cb9ea2f2174c5a80dd6f116953dfacd/STAGE_LMFORMAL_0020_SOURCE.operational.json",
       "sha256": "5b34bf272d7c98e144fb517d69614eeba361d27614791689a76a30c653951af3",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 6599,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "7d413747f6e732753ff8752c6b85dffe972fbc37",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7d8b61526e3808976ada124f227061c3/PHASE47_FINITE_MARKED_JUMP_CENSOR_DECISION_2026-09-01.md",
+      "sha256": "b2d170b303d4e16113cffde15b4aca19e841045d16a2f8b398b7d9e95d1f7204",
       "tracked_at_head": true
     },
     {
@@ -47857,6 +47873,16 @@
       "event_id": "20260901T150542Z-LM-CORE-RIG-handoff-f66ebb133d37",
       "ledger_record_ids": [],
       "path": "program/events/20260901T150542Z-LM-CORE-RIG-handoff-f66ebb133d37.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "873039be84e66236af923c709a8ac068d78e3571ba0caec9dd475dc6258d2b8c",
+      "event_id": "20260901T151527Z-LM-CORE-RIG-handoff-873039be84e6",
+      "ledger_record_ids": [],
+      "path": "program/events/20260901T151527Z-LM-CORE-RIG-handoff-873039be84e6.json"
     },
     {
       "bytes": 1050005,

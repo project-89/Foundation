@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-01T15:15:27.327352Z",
+  "branch": "codex/phase47-finite-marked-censor-decision-20260901",
+  "commit": "8758fe75614643dd696fd778611daef521e0131d",
+  "content_sha256": "873039be84e66236af923c709a8ac068d78e3571ba0caec9dd475dc6258d2b8c",
+  "id": "20260901T151527Z-LM-CORE-RIG-handoff-873039be84e6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct integrator may review and fast-forward this exact Decision lineage to main; do not widen the claim ceiling or mutate the frozen source."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260901T150942Z-fresh-lm-core-evidence-adjudicator-19f32f44",
+    "status": "complete",
+    "summary": "Independent Phase47 finite marked jump censor Decision ACCEPT/complete: exact WorkSpec, Candidate, sole PASS software Review, recovery closure, and integration ancestry validated; canonical Decision 3fabb9562745d29b574fc449847058e088f3e99b55bb504bfac2ea36d6e87a9f preserves the creditless Rung-0 claim ceiling.",
+    "validation": [
+      "lm-work-object-check PASS stage=complete blockers=[] next_role=none",
+      "Decision object_sha256=3fabb9562745d29b574fc449847058e088f3e99b55bb504bfac2ea36d6e87a9f disposition=complete",
+      "Decision report sha256=b2d170b303d4e16113cffde15b4aca19e841045d16a2f8b398b7d9e95d1f7204 bytes=6599",
+      "foundationctl check --strict PASS",
+      "No Lean or Lake command invoked; source Candidate and Review unchanged; main unchanged"
+    ]
+  },
+  "schema_version": 1
+}
