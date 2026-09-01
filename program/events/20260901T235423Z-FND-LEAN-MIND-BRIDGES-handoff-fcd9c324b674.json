@@ -1,0 +1,27 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-09-01T23:54:23.033094Z",
+  "branch": "codex/phase47-local-selected-star-ct-scope-20260901",
+  "commit": "a8d82d1f3a67a259efd5c6af61b8cc0cbd4a7701",
+  "content_sha256": "fcd9c324b674ce5a9974d59b483d28d2c19f305433ba590185dd043ce3ef6289",
+  "id": "20260901T235423Z-FND-LEAN-MIND-BRIDGES-handoff-fcd9c324b674",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A separately authorized and audited main cutover may apply this exact two-commit packet-scope lineage; subsequent integration may use only the newly admitted reviewed Phase47 selected-star continuous-time paths and reserved outer report."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260901T235204Z-codex-runtime-author-d53e590b",
+    "status": "complete",
+    "summary": "Committed the exact append-only Phase47 local selected-star trace continuous-time review aperture on an isolated non-main branch rooted at exact main 1276e89e. FND-LEAN-MIND-BRIDGES write_scope grew from 107 to 119 unique entries: Decision report, software Review report, operational receipt, five chronological LM-CORE-RIG handoff events, Candidate, Decision, Review, and the reserved outer rollup report. The 107-entry prefix, every non-write_scope field, and all raw bytes outside the compact literal append are unchanged; both inherited wildcard entries remain and no wildcard was added. No main update, Lean/source, Candidate, manifest, WorkSpec, generated view, projection, render, readiness, review run, or scientific claim was mutated.",
+    "validation": [
+      "exact literal-append validator PASS: 107-entry prefix and raw prefix/suffix preserved; 119/119 unique; 13607 bytes; SHA-256 ee499338c36d9368c04128c71721c81be9e0cf02ced8fe9b8c2676f0cfb777c1; Git blob b69177fc96109d64161d028fca93daf6009151b8; scope SHA-256 5654ab98a1cf92b1b5338e05f7318748f66005f1a325e29af3d505462cbb38bf; 2 existing wildcards and 0 new",
+      "independent hostile precommit audit ACCEPT with no punch; git diff --check PASS; ./foundationctl check --strict PASS (31 claims, 20 packets, 1748 events, 18 organs, 535 Lean nodes); zero pyc before commit"
+    ]
+  },
+  "schema_version": 1
+}
