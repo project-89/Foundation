@@ -1,0 +1,103 @@
+{
+  "causal_inputs": [
+    "408c4ee51709639ecd149737a0af2a9263db940e8d6af3a335dc297d2618c0b4",
+    "58d7284e23dccdf1537f12a6353ace82c44dbc165a0fc22f94ee2d074b0498a6",
+    "bd3866499dea244c2a060a10f1d9c321113a6bd8e4a60b110b9105cd777688d1"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "phase47-finite-marked-jump-censor-source-qualification-only-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0005.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-7d8b61526e3808976ada124f227061c3",
+          "experiments/lm_core/research_manifests/lmw2-7d8b61526e3808976ada124f227061c3.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/candidate/2fae2369c528377fb84643f95886b3455998c271d96c6d0e93975b322f3086e2.json",
+          "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/decision/1788a709477a5cf953d6f35ef0161a78942b6088d4520c239794df27948bcb17.json",
+          "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/review/e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c.json",
+          "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/work_spec/8ee368ef2822947d08324205d8c579733fe74653e7a4f2d07bf3914a2358917b.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-d28a12a88853f3a40633.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/FiniteMarkedJumpCensor.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-7d8b61526e3808976ada124f227061c3"
+        ]
+      },
+      "statement": "Credit-false Rung-0 formal source qualification only. Conditional on COMPLETE packet-scope Decision 1788a709477a5cf953d6f35ef0161a78942b6088d4520c239794df27948bcb17, exact sole-parent donor 63c656663001407f319b1fb1b9195e8a181e76d5 / tree 724d83455ac15a775f96dbb297afa1347b8e7bee / binary-delta SHA-256 6309f43385ce2c1515f0f943ac717be1edaa0d2f29a03760a90e4eeb909d7e73, whose parent is clean authority milestone 58d0e0304832d9b77268f789915555b9987de2b7 / tree b0e7e217951597fd84862b0d31e977438e30c407, adds exactly FiniteMarkedJumpCensor.lean blob 3c967ea7e18b2ca7611f9aa0b3f187cf8e2ec6c7 / SHA-256 3fe58454c589a51247dd938dfa016b5610827495d479f480b1739b6c5a83b8ee / 55,482 bytes / 1,208 lines. Under the pinned Lean toolchain, its one focused target elaborates within a 300-second internal wall and all 80 public declarations pass whole-word forbidden-proof-token and allowlisted-axiom audits. The exact generic full-state source establishes only raw-edge PMF marginals and marked flows; zero-based anticipative marked-rank indices with fail-closed infinity; exact finite and infinite ENNReal occupation/Tonelli identities; almost-sure direct-row support and stopped-state persistence; an exact first-stop active-occupation layer cake; and conditional marked-mass comparisons that may remain infinite. Literal tsum is expressly permitted. The Candidate may contain only this source blob and its compact operational receipt. This grants no projected or censored Markov kernel, new homogeneous marked chain, natural-filtration stopping-time theorem, iid/geometric/renewal gap law, finiteness or positivity of any expectation or comparison constant, strong Markov property, continuous time, asymptotic or Theta bound, selected-star instantiation or controller claim, cross-volume projectivity or infinite-volume result, NodeMeta, Foundation.lean umbrella or registry integration, empirical or scientific result, runtime or device capability, Living Mind capability, safety, integration, or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "b2d170b303d4e16113cffde15b4aca19e841045d16a2f8b398b7d9e95d1f7204",
+    "role": "decision_maker",
+    "session_id": "20260901T150942Z-fresh-lm-core-evidence-adjudicator-19f32f44"
+  },
+  "display_id": "LMFORMAL_PHASE47_FINITE_MARKED_JUMP_CENSOR_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260901T141729Z-codex-retention-sensitivity-v12-author-e027fa28",
+      "20260901T143407Z-codex-retention-builder-v1-4-1e451038",
+      "20260901T144528Z-fresh-lm-core-software-referee-20defef0"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "5d30d87ac3214d267624b4399aef91d5724fdcf1",
+  "integration_tree": "73d257c20c55fee05d3551f9c8eef73169642bfb",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0005.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7d8b61526e3808976ada124f227061c3",
+      "experiments/lm_core/research_manifests/lmw2-7d8b61526e3808976ada124f227061c3.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/candidate/2fae2369c528377fb84643f95886b3455998c271d96c6d0e93975b322f3086e2.json",
+      "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/decision/1788a709477a5cf953d6f35ef0161a78942b6088d4520c239794df27948bcb17.json",
+      "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/review/e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c.json",
+      "program/living_mind/work_objects/lmw2-9053d54e3b9a110062ea30811e95b944/work_spec/8ee368ef2822947d08324205d8c579733fe74653e7a4f2d07bf3914a2358917b.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-d28a12a88853f3a40633.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/FiniteMarkedJumpCensor.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7d8b61526e3808976ada124f227061c3"
+    ]
+  },
+  "object_sha256": "3fabb9562745d29b574fc449847058e088f3e99b55bb504bfac2ea36d6e87a9f",
+  "object_type": "decision",
+  "prepublication_commit": "d45f7a4fd0a5c6f9d7e33c9274d93881d7b070c7",
+  "prepublication_tree": "d316611a1290f848dfeb4c4d3463013a50bb3189",
+  "report": {
+    "bytes": 6599,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7d8b61526e3808976ada124f227061c3/PHASE47_FINITE_MARKED_JUMP_CENSOR_DECISION_2026-09-01.md",
+    "sha256": "b2d170b303d4e16113cffde15b4aca19e841045d16a2f8b398b7d9e95d1f7204"
+  },
+  "review_sha256s": [
+    "408c4ee51709639ecd149737a0af2a9263db940e8d6af3a335dc297d2618c0b4"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-7d8b61526e3808976ada124f227061c3",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "58d7284e23dccdf1537f12a6353ace82c44dbc165a0fc22f94ee2d074b0498a6"
+}
