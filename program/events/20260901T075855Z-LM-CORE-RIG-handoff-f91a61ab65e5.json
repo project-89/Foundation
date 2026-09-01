@@ -1,0 +1,29 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-01T07:58:55.564896Z",
+  "branch": "codex/phase47-selected-star-scope-software-review-20260901",
+  "commit": "8937b0a07854588b97a03d4aa7b219750e63f4e8",
+  "content_sha256": "f91a61ab65e580100a428135a427242184c4d451a362b61711d67dc083b79a96",
+  "id": "20260901T075855Z-LM-CORE-RIG-handoff-f91a61ab65e5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Commission distinct fresh-lm-core-evidence-adjudicator as decision_maker to adjudicate the exact Candidate and Review e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c; do not mutate Candidate, create Lean source, or grant formal/scientific credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260901T075422Z-fresh-lm-core-software-referee-5ea8b09f",
+    "status": "complete",
+    "summary": "Independent FATAL-capable software Review PASS for exact Phase47 selected-star packet-scope Candidate 2fae2369c528377fb84643f95886b3455998c271d96c6d0e93975b322f3086e2. Nine hostile attacks resisted, punches none, and authority remains creditless rung-0 packet path eligibility only.",
+    "validation": [
+      "researchctl review-budget software check: allowed=True, used=1, remaining=1, verdicts=[PASS]",
+      "hostile static audit: exact packet 9859-byte/98-path preimage to 10145-byte/101-path postimage; fourth path, reorder, duplicate, field drift, receipt substitution, Candidate transplant, Lean-source smuggling, and claim laundering resisted",
+      "foundationctl lm-work-object-check for Review e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c: PASS, stage decision_pending, blockers=[], next_role decision_maker, next_action publish_decision",
+      "No Lean or Lake command was invoked; no Candidate, main, Decision, source file, or generated projection was mutated."
+    ]
+  },
+  "schema_version": 1
+}
