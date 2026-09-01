@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-01T11:28:56.216711Z",
+  "branch": "codex/phase47-invariant-decision-20260901",
+  "commit": "8c89ff75ca791e54a7e9fa9ba47a7ba608d144f2",
+  "content_sha256": "0809a4e8201ad518f6727473ff6f29668eb12ef6ac3d9f9c2fe807a2d9ba21a4",
+  "id": "20260901T112856Z-LM-CORE-RIG-handoff-0809a4e8201a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Successor integrator may carry exact Decision 432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5 through the separately authorized reviewed cutover; preserve the claim ceiling and frozen bytes."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260901T112404Z-fresh-lm-core-evidence-adjudicator-be3e25ad",
+    "status": "complete",
+    "summary": "Published COMPLETE credit-false Rung-0 Phase47 local sharp-good invariant Decision 432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5 from exact WorkSpec a6452955, Candidate 7bca4808, sole PASS software Review b0fbd581 with empty punches, and integration dc53d915/tree 4c766181. Grant is limited to frozen source qualification; the cache-only first launch remains non-positive, and no censor, continuous-time, projective, infinite-volume, runtime, device, scientific, integration, safety, or higher-rung credit is granted. No Lean/Lake and no main/source/Candidate/Review mutation.",
+    "validation": [
+      "lm-work-object-check PASS stage complete blockers[] projection c6a37b827768c9a181930b3f0abf11e8101cb1b5f342d53ac63ffd2980cf4c6e; foundationctl check --strict PASS (31 claims, 20 packets, 1739 events, 18 organs, 535 Lean nodes); exact source SHA-256 70f9bc3dedbb333661c1a52e5b65ab542082ec7a19fe59678a04e2f3f656c9ec and blob 56850c1178fd2cbcb04d762c3dcb1f0cada9b447; Candidate ancestry to dc53d915 verified; no Lean/Lake."
+    ]
+  },
+  "schema_version": 1
+}
