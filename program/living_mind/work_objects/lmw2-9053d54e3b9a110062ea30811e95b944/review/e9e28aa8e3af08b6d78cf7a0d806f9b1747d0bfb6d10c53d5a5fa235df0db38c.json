@@ -1,0 +1,90 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_ACTOR_OR_GENERATION_SUBSTITUTION",
+      "description": "Recompute the exact generation-0 WorkSpec and Candidate digests; bind engineering gate, creditless ceiling, exact target custody, and author/producer/reviewer separation.",
+      "evidence_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_FOURTH_PATH_INJECTION",
+      "description": "Authenticate the exact 98-to-101 packet append and reject an in-memory counterfeit with any fourth terminal path.",
+      "evidence_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_REORDER_OR_DUPLICATION",
+      "description": "Bind the three appended paths in their registered order, once each, while preserving all 98 prior unique entries in order.",
+      "evidence_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_OTHER_FIELD_DRIFT",
+      "description": "Compare every non-write_scope field and reject any packet postimage with other-field mutation.",
+      "evidence_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ARGV_ENVIRONMENT_OR_STREAM_SUBSTITUTION",
+      "description": "Bind the sole command argv digest, registered and actual environment, committed receipt bytes, authority coordinates, exit result, and deterministic stdout/stderr identities without rerun.",
+      "evidence_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_SEAL_OR_INVENTORY_TRANSPLANT",
+      "description": "Recompute the Candidate object seal and verify its exact clean-main seal, two-path inventory, Git identities, and WorkSpec predecessor.",
+      "evidence_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOLE_PARENT_LINEAGE_TRANSPLANT",
+      "description": "Verify the linear sole-parent Candidate, Candidate-publication, and producer-handoff chain, with no competing authority object.",
+      "evidence_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAN_SOURCE_SMUGGLING",
+      "description": "Verify that no Candidate changed path is Lean source and that all three newly named Lean files are absent at Candidate parent and Candidate commit.",
+      "evidence_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_OR_CREDIT_LAUNDERING",
+      "description": "Constrain PASS to creditless rung-0 packet path eligibility; no source, theorem, formal, scientific, capability, integration, or architecture-rung grant exists.",
+      "evidence_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_PHASE47_SELECTED_STAR_TRACE_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260901T075022Z-codex-retention-builder-v1-4-84bc668c"
+  },
+  "object_sha256": "e9e28aa8e3af08b6d78cf7a0d806f9b1747d0bfb6d10c53d5a5fa235df0db38c",
+  "object_type": "review",
+  "prepublication_commit": "5ab2f7b3e629e2c45fb85c03d9758c3bcaed5606",
+  "prepublication_tree": "dd92b31d44dd96047ec825af427f67bd04576fc5",
+  "punches": [],
+  "report": {
+    "bytes": 9397,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9053d54e3b9a110062ea30811e95b944/PHASE47_SELECTED_STAR_TRACE_PACKET_SCOPE_SOFTWARE_REVIEW_2026-09-01.md",
+    "sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "9c52e44a14458eea4d078246fc3f7f73a5191f92316250244649119952e52c59",
+    "role": "software_reviewer",
+    "session_id": "20260901T075422Z-fresh-lm-core-software-referee-5ea8b09f"
+  },
+  "schema_version": 2,
+  "target_sha256": "2fae2369c528377fb84643f95886b3455998c271d96c6d0e93975b322f3086e2",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9053d54e3b9a110062ea30811e95b944",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8ee368ef2822947d08324205d8c579733fe74653e7a4f2d07bf3914a2358917b"
+}
