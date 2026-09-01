@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-01T23:07:32.548960Z",
+  "branch": "codex/phase47-selected-trace-integration-68583",
+  "commit": "129a567cd5e98c8a4841763d70d70eb5adea4a1d",
+  "content_sha256": "e2b030c1322bb892ac55a4373996e9cde035b4560d5651af3a30954cba6569de",
+  "id": "20260901T230732Z-LM-CORE-RIG-handoff-e2b030c1322b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct fresh-lm-core-evidence-adjudicator may publish the Decision for Review f9c5a0ffe31e1cae13a0907a5f1037266dec1e6427ac0fd5e0cac6e6ff0edca0; preserve exact source, Candidate, Review, and dependency bindings."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260901T230440Z-codex-sol-32dc0aa6",
+    "status": "complete",
+    "summary": "Integrated the exact reviewed Phase47 local selected-star continuous-time lineage from clean handoff f35fc953f26eb975bfbeb6df944c6105a8aa2c18 without changing source, manifest, WorkSpec, Candidate, Review, report, packet, main, or Lean/Lake state. Refreshed only the sanctioned creditless formal-map custody snapshot and the three stale deterministic program/Living Mind views. Preserved source blob bfcfe90faa8f682e07eaa19f3dff8a68454e9626 and SHA-256 4a5af2bc663e0d8f8515e3aec514d4b2feca09dd7cf246c96a40c1f1e551ef44. Work lmw2-68583fd78eaf19d6731bd5124420f994 remains PASS at decision_pending with blockers []. Canonical main was not updated.",
+    "validation": [
+      "Pre-handoff lm-work-object-check PASS: decision_pending, blockers []; foundationctl check --strict PASS at 31 claims/20 packets/1750 events/18 organs/535 Lean nodes; formal-map --check PASS at 535 declarations; foundationctl render --check PASS; exact reviewed-tip and main ancestry PASS; source hash/blob/bytes/lines unchanged; no Lean/Lake run."
+    ]
+  },
+  "schema_version": 1
+}
