@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-01T10:52:44.783243Z",
+  "branch": "codex/register-fa43c2ed-45e07970",
+  "commit": "e6b0ffe8c6da2d99ce25bf364910ddec5bad82a6",
+  "content_sha256": "68f8416df36a0d633c077a9ad741ae2ff07817da68bcc702442a93cfe06d2784",
+  "id": "20260901T105244Z-LM-CORE-RIG-handoff-68f8416df36a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "researchctl plan --work lmw2-2a8d316a09bfb20113a1a81cfa43c2ed"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260901T105240Z-codex-retention-sensitivity-v12-author-faa6819c",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_PHASE47_LOCAL_SHARP_GOOD_INVARIANT_001 (lmw2-2a8d316a09bfb20113a1a81cfa43c2ed).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
