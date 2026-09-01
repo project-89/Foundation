@@ -1,0 +1,90 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_ACTOR_OR_GENERATION_SUBSTITUTION",
+      "description": "Recompute the generation-zero WorkSpec and Candidate object digests; bind exact target custody plus author/producer/reviewer actor and session separation.",
+      "evidence_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DONOR_OR_SOURCE_TRANSPLANT",
+      "description": "Bind the sole-parent donor, authority parent, donor tree, one-path binary delta, source blob, SHA-256, byte count, line count, imports, and exact Candidate-byte equality.",
+      "evidence_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_SCOPE_SMUGGLING",
+      "description": "Verify the clean-main seal, exact two-path Candidate inventory, and linear Candidate/publication/handoff topology; reject any extra source, umbrella, registry, or receipt path.",
+      "evidence_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_SCAR_LAUNDERING",
+      "description": "Authenticate the failed cache-only custody scar and the distinct explicit copy-on-write retry; reject counting the null-exit, no-stream, Candidate-not-attempted launch as positive evidence.",
+      "evidence_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ARGV_ENVIRONMENT_OR_STREAM_SUBSTITUTION",
+      "description": "Bind exact command argv and environment digests, committed focused receipt, successful runtime receipt, stdout and empty-stderr identities, exit result, and Candidate seal without rerun.",
+      "evidence_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DECLARATION_OR_AXIOM_ALLOWLIST_DRIFT",
+      "description": "Compare the source and command declaration lists at exactly 45 unique names; bind the forbidden-token scan, sorryAx rejection, and exact Classical.choice/Quot.sound/propext allowlist evidence.",
+      "evidence_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LOCALITY_SEMANTIC_INFLATION",
+      "description": "Read the exact source and verify source-relative selected-star phase locality, while rejecting spatial locality of the global selector, marked-censor, continuous-time, projective, or infinite-volume inflation.",
+      "evidence_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REACHABILITY_OR_AMBIENT_CONFUSION",
+      "description": "Audit reachable LocalSharpGood closure separately from the explicit m>=2 adapted ambient outside-star accepted-write counterexample, which is proved not sharp-good and not selected-star.",
+      "evidence_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_OR_CREDIT_LAUNDERING",
+      "description": "Constrain PASS to the exact credit-false Rung-0 source qualification and deny scientific, capability, integration, safety, registry, NodeMeta, asymptotic, physical-time, or higher-rung credit.",
+      "evidence_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_PHASE47_LOCAL_SHARP_GOOD_INVARIANT_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260901T105827Z-codex-retention-builder-v1-4-8609e46d"
+  },
+  "object_sha256": "b0fbd581af83a72c48a2fd92fa27fe3a2072b2a7d5e15d7888c42045fdc18ef0",
+  "object_type": "review",
+  "prepublication_commit": "f0b6e7aa11ea88409b71f336d56b7f8854e293ae",
+  "prepublication_tree": "927ae4e24bd3ae0cf40798787651d3f0815c46c8",
+  "punches": [],
+  "report": {
+    "bytes": 14123,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/PHASE47_LOCAL_SHARP_GOOD_INVARIANT_SOFTWARE_REVIEW_2026-09-01.md",
+    "sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "857b091b19ce2709b9db0cf49d68a20fabfb4ac0ee55133492c3e44da98d4d19",
+    "role": "software_reviewer",
+    "session_id": "20260901T110416Z-fresh-lm-core-software-referee-f709518b"
+  },
+  "schema_version": 2,
+  "target_sha256": "7bca4808c24096d6e7e5a5c0cb00e0f7fc27284cbfbd742e986da5de0bd0f252",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-2a8d316a09bfb20113a1a81cfa43c2ed",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a6452955919bdca19d7f191e1997bdd72064f2c4526c42dacb3f9cf3c999411f"
+}
