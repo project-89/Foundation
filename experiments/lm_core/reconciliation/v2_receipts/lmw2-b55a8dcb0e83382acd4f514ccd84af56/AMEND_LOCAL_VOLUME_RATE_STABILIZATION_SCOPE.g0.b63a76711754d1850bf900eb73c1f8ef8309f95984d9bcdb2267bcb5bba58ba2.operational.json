@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "-c",
+    "import hashlib,json,os,pathlib,stat,subprocess\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()\ndef bad(x):raise ValueError('non-finite JSON '+repr(x))\ndef uniq(rows):\n d={}\n for k,v in rows:\n  if k in d:raise ValueError('duplicate JSON key '+repr(k))\n  d[k]=v\n return d\ndef gitblob(args,stdin=None):return subprocess.check_output(['git','--no-replace-objects','hash-object',*args],input=stdin,text=stdin is None).decode().strip() if stdin is not None else subprocess.check_output(['git','--no-replace-objects','hash-object',*args],text=True).strip()\np=P('program/packets/LM-CORE-RIG.json');st=p.lstat();assert stat.S_ISREG(st.st_mode) and not p.is_symlink();raw=p.read_bytes()\nassert (len(raw),H(raw),gitblob([str(p)]))==(10145,'e16ee666189a89625d730143c3390c4a19127b2cc303ee8caa7213e38e131420','a5ea6c4185568bc84fdf71c1d3f416088e6c7960')\nd=json.loads(raw,object_pairs_hook=uniq,parse_constant=bad);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw and 'role_write_scope' not in d\nbefore=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};last='Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean';add='Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalVolumeRateStabilization.lean'\nassert len(before)==len(set(before))==101 and before[-1]==last and add not in before;d['write_scope']=before+[add];out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();needle=('    \"'+last+'\"\\n  ]\\n}\\n').encode();repl=('    \"'+last+'\",\\n    \"'+add+'\"\\n  ]\\n}\\n').encode()\nassert raw.endswith(needle) and raw.count(needle)==1 and out==raw[:-len(needle)]+repl and (len(out),H(out),gitblob(['--stdin'],out))==(10256,'b172bdbd7a204475d7a237f9b4408b385d8007d68da40a55c8c21e429bcbca16','596bfa529b605237c604de8e486d6207733e33b0')\nt=p.with_name(p.name+'.local-volume-rate-stabilization-scope.tmp');assert not t.exists() and not t.is_symlink();made=False;mode=stat.S_IMODE(st.st_mode)\ntry:\n fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,mode);made=True\n with os.fdopen(fd,'wb') as f:n=f.write(out);assert n==len(out);f.flush();os.fchmod(f.fileno(),mode);os.fsync(f.fileno())\n ts=t.lstat();assert stat.S_ISREG(ts.st_mode) and not t.is_symlink() and ts.st_size==len(out) and stat.S_IMODE(ts.st_mode)==mode\n now=p.lstat();assert stat.S_ISREG(now.st_mode) and not p.is_symlink() and (now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns,stat.S_IMODE(now.st_mode))==(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,mode) and p.read_bytes()==raw\n os.replace(t,p);made=False\nfinally:\n if made and t.exists():t.unlink()\npst=p.lstat();post=p.read_bytes();z=json.loads(post,object_pairs_hook=uniq,parse_constant=bad)\nassert stat.S_ISREG(pst.st_mode) and not p.is_symlink() and stat.S_IMODE(pst.st_mode)==mode and post==out and {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+[add] and len(z['write_scope'])==len(set(z['write_scope']))==102 and z['write_scope'].count(add)==1 and 'role_write_scope' not in z\nprint('LOCAL_VOLUME_RATE_STABILIZATION_PACKET_SCOPE_OK: one path appended as entry 102; packet-only; credit:false; no source/build/theorem/selector/guard-locality/local-rate/volume-uniform-rate/generator/PMF/kernel/cadlag/Feller/tightness/Markov/process/projectivity/convergence/uniform-nonexplosion/infinite-volume-existence/thermodynamic-limit/runtime/NodeMeta/umbrella/scientific/capability/integration/rung credit; sha256='+H(post))"
+  ],
+  "authority_commit": "81a41b0d10563d22414f5f01f79a60392933c41a",
+  "authority_tree": "c538121dd57da4c00f3091fe6f92a4ebcd5991a6",
+  "command_id": "AMEND_LOCAL_VOLUME_RATE_STABILIZATION_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "5b9f5ad889786f04c0fc62629d42e3b6d1dd5db8c4f5c8ebfa22ea46e4ab0341",
+    "role": "producer",
+    "session_id": "20260902T040901Z-codex-retention-builder-v1-4-ba487593"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 484,
+    "sha256": "e8a783d0745534454b708a43547e5163390ecbb96063d3db22c9b9aa0733e81a"
+  },
+  "work_id": "lmw2-b55a8dcb0e83382acd4f514ccd84af56",
+  "work_spec_sha256": "b63a76711754d1850bf900eb73c1f8ef8309f95984d9bcdb2267bcb5bba58ba2"
+}
