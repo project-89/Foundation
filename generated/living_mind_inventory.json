@@ -8370,6 +8370,11 @@
       "id": "20260902T045245Z-LM-CORE-RIG-handoff-29fafa59f120",
       "kind": "handoff",
       "path": "program/events/20260902T045245Z-LM-CORE-RIG-handoff-29fafa59f120.json"
+    },
+    {
+      "id": "20260902T051724Z-LM-CORE-RIG-handoff-29786f2574cb",
+      "kind": "handoff",
+      "path": "program/events/20260902T051724Z-LM-CORE-RIG-handoff-29786f2574cb.json"
     }
   ],
   "evidence": {
@@ -26013,6 +26018,17 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b55a8dcb0e83382acd4f514ccd84af56/AMEND_LOCAL_VOLUME_RATE_STABILIZATION_SCOPE.g0.b63a76711754d1850bf900eb73c1f8ef8309f95984d9bcdb2267bcb5bba58ba2.operational.json",
       "sha256": "f8ab17f684204afb6ff619b5080bac0e6d837a78bff1ff7f96fdb891e96a7c46",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 4935,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "441640eba890cc51b94776118b08da36ec6fd36b",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b55a8dcb0e83382acd4f514ccd84af56/PHASE47_LOCAL_VOLUME_RATE_STABILIZATION_PACKET_SCOPE_DECISION_2026-09-02.md",
+      "sha256": "e845a64625f47f5d0b321a0b35078fdeb4295a6cc014111c626b1e9e7f7d0306",
       "tracked_at_head": true
     },
     {
@@ -48151,6 +48167,16 @@
       "event_id": "20260902T045245Z-LM-CORE-RIG-handoff-29fafa59f120",
       "ledger_record_ids": [],
       "path": "program/events/20260902T045245Z-LM-CORE-RIG-handoff-29fafa59f120.json"
+    },
+    {
+      "categories": [
+        "event"
+      ],
+      "content_identity": "validated_content_addressed_event",
+      "content_sha256": "29786f2574cbcc06082112555f26c5e62ec8f448aa5a76539f4d12c1d8fe2faa",
+      "event_id": "20260902T051724Z-LM-CORE-RIG-handoff-29786f2574cb",
+      "ledger_record_ids": [],
+      "path": "program/events/20260902T051724Z-LM-CORE-RIG-handoff-29786f2574cb.json"
     },
     {
       "bytes": 1050005,

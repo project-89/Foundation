@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-02T05:17:24.253756Z",
+  "branch": "codex/lm-core-work-b55-decision-20260901",
+  "commit": "61c98f852f8a3172b0d32b780cfd665bfa8efdb7",
+  "content_sha256": "29786f2574cbcc06082112555f26c5e62ec8f448aa5a76539f4d12c1d8fe2faa",
+  "id": "20260902T051724Z-LM-CORE-RIG-handoff-29786f2574cb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260902T050308Z-fresh-lm-core-evidence-adjudicator-f104c2a6",
+    "status": "complete",
+    "summary": "Completed independent creditless packet-scope adjudication for local volume rate stabilization; Decision 592d9522 published with no source or theorem claim.",
+    "validation": [
+      "Decision 592d95222b23cc7c5271c55649588e71cd13b762923868704ca5171d0327b5e4; closure PASS complete; report e845a646; no RunReceipt, Lean, or Lake."
+    ]
+  },
+  "schema_version": 1
+}
