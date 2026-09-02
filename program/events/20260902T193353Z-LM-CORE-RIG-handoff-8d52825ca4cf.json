@@ -1,0 +1,28 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-02T19:33:53.486537Z",
+  "branch": "codex/phase49-v2-local-fixed-budget-cylinder-registration-20260902",
+  "commit": "ed0d028b0c29dcb41c173be948df873d7c2ea513",
+  "content_sha256": "8d52825ca4cf407daaaea6b5a20c05ab02676dc0d0795ede70d0996c93edebe9",
+  "id": "20260902T193353Z-LM-CORE-RIG-handoff-8d52825ca4cf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "HOLD exact registration and event-only child for independent hostile audit; do not move main."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T193053Z-codex-retention-sensitivity-v12-author-0331d476",
+    "status": "complete",
+    "summary": "Registered exact hostile-accepted Phase49 V2 local-fixed-budget-cylinder qualification manifest and session-bound WorkSpec from canonical main 42ed59f4; no source, build, render, runtime, projection, or main mutation.",
+    "validation": [
+      "Manifest raw SHA-256 609c8bd5b3a43c02ddb77d80317550f85deea5ab9a7fb56eea3cbc8220bd73af / 87,605 bytes / 114 LF; two independent hostile audits ACCEPT with zero punches.",
+      "WorkSpec logical SHA-256 e96652f9f88c6d8832d2cb14101d60b56975dd2d749726f48f4130f3e7b386ce; canonical raw SHA-256 0a6ab219321b5c39d34e8d44fdc3e5efdd0757865a8c6b1a275b81958138b98f / 89,240 bytes / 162 LF; schema, links, compiler, proposed-object, and publication checks passed.",
+      "Registration commit ed0d028b0c29dcb41c173be948df873d7c2ea513 / tree 5dcdf0c7716c2b108d9d1a5c5d68a433fb732c0c adds exactly the manifest and WorkSpec."
+    ]
+  },
+  "schema_version": 1
+}
