@@ -1,0 +1,29 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-02T16:09:36.411766Z",
+  "branch": "codex/phase49-local-fixed-budget-cylinder-source-20260902",
+  "commit": "1580e1ff18077418e7ee7a5c85fef79f64f78dff",
+  "content_sha256": "f57b05a51fc1c416d9773f05549ea931fb4512ee1b1e4b7700b2625227c1114b",
+  "id": "20260902T160936Z-LM-CORE-RIG-handoff-f57b05a51fc1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate donor commits only after independent lineage and event-only custody audit."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T151027Z-codex-retention-sensitivity-v12-author-ba563fee",
+    "status": "complete",
+    "summary": "Authored and hostile-reviewed the fixed-budget strict-core cylinder compatibility theorem for the terminal-gated raw physical phase generator; source committed alone at 1580e1ff from canonical Phase49 main.",
+    "validation": [
+      "Focused source compile passed without authored warnings.",
+      "Emitting target build passed; replayed warnings were upstream only.",
+      "Compiled-module axiom census checked 128 theorem declarations including generated/private; all bases were subsets of propext, Classical.choice, Quot.sound.",
+      "Hostile exact-byte review accepted source SHA-256 1f1f96e2680c94e79e708e6efd7d06e86976fc7af44ba4268a1d8a7e84364e42 with punches empty."
+    ]
+  },
+  "schema_version": 1
+}
