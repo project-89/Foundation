@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-02T20:25:47.024294Z",
+  "branch": "codex/phase49-v2-fixed-budget-cylinder-software-review-20260902",
+  "commit": "5b59156c7670c15711316e02aafe0f5ec15b0c8d",
+  "content_sha256": "9a0fc370a2a1e0917283f580b3cfe27ae210c1767c34cccc98b4bf60fbfe75a1",
+  "id": "20260902T202547Z-LM-CORE-RIG-handoff-9a0fc370a2a1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "A distinct decision_maker may adjudicate only Candidate 9439253d57ebae8c66995ab85379b11f43ec1846b3718c586dc31450b0488672 at the frozen finite-volume claim ceiling."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260902T201641Z-fresh-lm-core-software-referee-6262e2c3",
+    "status": "complete",
+    "summary": "Independent Phase49 V2 software Review 4c2b1d23da860eab486d64afff78dda04ce09667f180e4e873409d53733432af PASS; five exact hostile attacks resisted with punches empty; receipt-only one-attempt Candidate, seven theorem premises, strict-core halo and terminal gates, V1 blocked scar exclusion, and finite-volume creditless ceiling preserved.",
+    "validation": [
+      "Exact held report hostile ACCEPT: SHA-256 a61cdac1238ceed0adca395a0407fd25987e21b32eeb273b546a9fe4c2e7f7c9; 8157 bytes; 63 LF; no punches.",
+      "Report-only commit 734e1313e8922d0ad010970d91b532af05e08c82; canonical Review-only commit 5b59156c7670c15711316e02aafe0f5ec15b0c8d; proposed-object admissibility passed before publication.",
+      "No Lean, Lake, build, new runtime attempt, source, Candidate, Decision, main, packet, registry, or generated-view mutation; V1 remains blocked and unqualified."
+    ]
+  },
+  "schema_version": 1
+}
