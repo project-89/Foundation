@@ -1,0 +1,89 @@
+{
+  "causal_inputs": [
+    "149983061dacd895eb29321851df10ce1fb55c28a10e22fb1c46a0840a36fa8b",
+    "34ffdb8b0b589e9cf0e3b5e9512c7e315446a213ff32e43511dea7544328f66b",
+    "b63a76711754d1850bf900eb73c1f8ef8309f95984d9bcdb2267bcb5bba58ba2"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "local-volume-rate-stabilization-source-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0005.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b55a8dcb0e83382acd4f514ccd84af56",
+          "experiments/lm_core/research_manifests/lmw2-b55a8dcb0e83382acd4f514ccd84af56.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b55a8dcb0e83382acd4f514ccd84af56",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope appends exactly Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalVolumeRateStabilization.lean as entry 102, once, while preserving its existing 101-entry prefix, file mode, and every other packet field. This creditless engineering precursor grants only future packet-path authority for a separately governed partial instrument. It does not create, read, inspect, write, build, execute, validate, review, qualify, adjudicate, activate, integrate, import, or register Lean source and grants no theorem; selector or selector-existence; guard-locality; local-rate, rate-stabilization, or volume-uniform-rate conclusion; generator; PMF; kernel; cadlag; Feller; tightness; Markov or strong-Markov; process; projectivity; convergence; nonexplosion or uniform-nonexplosion; infinite-volume existence; thermodynamic-limit; runtime; NodeMeta; umbrella; formal; scientific; empirical; capability; integration; or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "e845a64625f47f5d0b321a0b35078fdeb4295a6cc014111c626b1e9e7f7d0306",
+    "role": "decision_maker",
+    "session_id": "20260902T050308Z-fresh-lm-core-evidence-adjudicator-f104c2a6"
+  },
+  "display_id": "LMFORMAL_LOCAL_VOLUME_RATE_STABILIZATION_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260902T034757Z-codex-retention-sensitivity-v12-author-eb05d1df",
+      "20260902T040901Z-codex-retention-builder-v1-4-ba487593",
+      "20260902T042258Z-fresh-lm-core-software-referee-d7fe0917"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "5c9f1554280ef5c273fe8dab8e76d93c8850bca7",
+  "integration_tree": "1ed37b6d9d0b1f90997eb0c4bd46a421fb8df6d7",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0005.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b55a8dcb0e83382acd4f514ccd84af56",
+      "experiments/lm_core/research_manifests/lmw2-b55a8dcb0e83382acd4f514ccd84af56.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b55a8dcb0e83382acd4f514ccd84af56",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "592d95222b23cc7c5271c55649588e71cd13b762923868704ca5171d0327b5e4",
+  "object_type": "decision",
+  "prepublication_commit": "5363078796066c0ec78f716156d9b42cc33fdeb4",
+  "prepublication_tree": "acf2d71a872ed7bd51dc3476615c77e2dc7902f7",
+  "report": {
+    "bytes": 4935,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b55a8dcb0e83382acd4f514ccd84af56/PHASE47_LOCAL_VOLUME_RATE_STABILIZATION_PACKET_SCOPE_DECISION_2026-09-02.md",
+    "sha256": "e845a64625f47f5d0b321a0b35078fdeb4295a6cc014111c626b1e9e7f7d0306"
+  },
+  "review_sha256s": [
+    "34ffdb8b0b589e9cf0e3b5e9512c7e315446a213ff32e43511dea7544328f66b"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-b55a8dcb0e83382acd4f514ccd84af56",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b63a76711754d1850bf900eb73c1f8ef8309f95984d9bcdb2267bcb5bba58ba2"
+}
