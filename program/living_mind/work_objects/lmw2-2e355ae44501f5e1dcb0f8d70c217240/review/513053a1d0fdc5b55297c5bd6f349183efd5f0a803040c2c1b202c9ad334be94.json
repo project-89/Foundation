@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_OR_CUSTODY_SUBSTITUTION",
+      "description": "Recompute WorkSpec and Candidate object digests and bind generation zero, exact producer custody, reviewer authority, and required actor/session separations.",
+      "evidence_sha256": "e8fb4e5b6779132ab1a0cbd59be83806450cd082cc428db7bc43e17c4a2de3e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_APPEND_DRIFT",
+      "description": "Authenticate the exact 102-to-103 ordered append, preserved mode and non-write_scope fields, unique terminal path, and frozen postimage identities.",
+      "evidence_sha256": "e8fb4e5b6779132ab1a0cbd59be83806450cd082cc428db7bc43e17c4a2de3e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_OR_RECEIPT_SUBSTITUTION",
+      "description": "Bind the sole registered argv and environment to the exact focused receipt, authority coordinates, producer, exit result, and independently reconstructed output.",
+      "evidence_sha256": "e8fb4e5b6779132ab1a0cbd59be83806450cd082cc428db7bc43e17c4a2de3e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETRY_OR_INVENTORY_MULTIPLICITY",
+      "description": "Verify one execution, one focused receipt, one Candidate, and an exact two-path Candidate inventory with no competing authority object.",
+      "evidence_sha256": "e8fb4e5b6779132ab1a0cbd59be83806450cd082cc428db7bc43e17c4a2de3e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LINEAGE_TRANSPLANT",
+      "description": "Verify the sole-parent Candidate, Candidate-publication, and producer-handoff chain from the clean sealed authority through the exact producer tip.",
+      "evidence_sha256": "e8fb4e5b6779132ab1a0cbd59be83806450cd082cc428db7bc43e17c4a2de3e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAN_SOURCE_SMUGGLING",
+      "description": "Verify the newly authorized Lean path is absent throughout the candidate lineage and no Candidate delta is Lean source.",
+      "evidence_sha256": "e8fb4e5b6779132ab1a0cbd59be83806450cd082cc428db7bc43e17c4a2de3e9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_OR_CREDIT_LAUNDERING",
+      "description": "Constrain PASS to creditless rung-0 packet-path authority with explicit denial of Phase50, Phase51, theorem, process, convergence, infinity, and integration credit.",
+      "evidence_sha256": "e8fb4e5b6779132ab1a0cbd59be83806450cd082cc428db7bc43e17c4a2de3e9",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_LOCAL_FIXED_BUDGET_CYLINDER_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260902T134414Z-codex-retention-builder-v1-4-e6226097"
+  },
+  "object_sha256": "513053a1d0fdc5b55297c5bd6f349183efd5f0a803040c2c1b202c9ad334be94",
+  "object_type": "review",
+  "prepublication_commit": "de3b1a730b25268de8d1dfb7d4c0df5280161e37",
+  "prepublication_tree": "6f77f0e81e625c84d7ddfa5c5632ef56069dd64f",
+  "punches": [],
+  "report": {
+    "bytes": 7083,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2e355ae44501f5e1dcb0f8d70c217240/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_PACKET_SCOPE_SOFTWARE_REVIEW_2026-09-02.md",
+    "sha256": "e8fb4e5b6779132ab1a0cbd59be83806450cd082cc428db7bc43e17c4a2de3e9"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e8fb4e5b6779132ab1a0cbd59be83806450cd082cc428db7bc43e17c4a2de3e9",
+    "role": "software_reviewer",
+    "session_id": "20260902T135205Z-fresh-lm-core-software-referee-222dfadb"
+  },
+  "schema_version": 2,
+  "target_sha256": "c18925fbd3b16dccc4688f5b2610a875fa9b7310633da4b2da4edad655ee20d9",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-2e355ae44501f5e1dcb0f8d70c217240",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "ecf3a4f2d75dcc3fc4d2fbf5ae6b001f7cda625213d3d0f5bf62ed65b011edd4"
+}
