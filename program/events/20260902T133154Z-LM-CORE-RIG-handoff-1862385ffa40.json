@@ -1,0 +1,30 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-02T13:31:54.578095Z",
+  "branch": "codex/phase49-local-fixed-budget-cylinder-scope-author-v2-20260902",
+  "commit": "4301c45c6db0c1f1fa081c637291a6d7f3d4d46c",
+  "content_sha256": "1862385ffa40efeff29b78d6600ce9df11f6b6818659b74c5723c4b50822f764",
+  "id": "20260902T133154Z-LM-CORE-RIG-handoff-1862385ffa40",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Independent registration audit, then guarded canonical cutover if accepted; only afterward may the registered packet-scope command be run by a separate producer."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T131650Z-codex-retention-sensitivity-v12-author-6b57d25f",
+    "status": "complete",
+    "summary": "Published and committed the exact audited creditless Phase49 local fixed-budget cylinder packet-scope manifest and session-bound WorkSpec. The registration commit is a direct child of canonical base 13997a0c and changes exactly the manifest and WorkSpec; no packet command, Lean source, build, render, generated view, or main mutation occurred.",
+    "validation": [
+      "Manifest SHA-256 2e355ae44501f5e1dcb0f8d70c2172404f56048eb0a48c40e96b080ac2deae3f",
+      "WorkSpec logical SHA-256 ecf3a4f2d75dcc3fc4d2fbf5ae6b001f7cda625213d3d0f5bf62ed65b011edd4",
+      "WorkSpec file SHA-256 2c0ac3f2f1b8a02e978fc94373b7f8aac1ede08cc5d23345772ac7994e0088d7",
+      "Registration commit 4301c45c6db0c1f1fa081c637291a6d7f3d4d46c tree 14c8bc6c3f5f885f2b9b0ee1d1f70aea0e23cf14",
+      "Exact two-path registration delta; non-rendering handoff requested"
+    ]
+  },
+  "schema_version": 1
+}
