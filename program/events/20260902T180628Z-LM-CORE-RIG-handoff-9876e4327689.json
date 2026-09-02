@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-02T18:06:28.924293Z",
+  "branch": "codex/phase49-formal-fatal-software-review-20260902",
+  "commit": "4b07af49721462f2a1bd2ab78057d6e437c7ab93",
+  "content_sha256": "9876e4327689756b534f7ff4ab744bead4d3cb52146a2ac2ab416ad8ec434ea6",
+  "id": "20260902T180628Z-LM-CORE-RIG-handoff-9876e4327689",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "Fresh decision maker preserves failed Candidate and FATAL Review without integration"
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260902T175516Z-fresh-lm-core-software-referee-0604e1df",
+    "status": "complete",
+    "summary": "Phase49 formal qualification software Review FATAL; P0 root-main harness failure; failed Candidate preserved as immutable scar; no retry, build, source, main, Decision, or render mutation.",
+    "validation": [
+      "./foundationctl lm-work-object-check: structural PASS; 23 affected objects; blocker=fatal_review:software; stage=decision_pending",
+      "./foundationctl check --strict: PASS; 31 claims, 20 packets, 1776 events, 18 organs, 535 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
