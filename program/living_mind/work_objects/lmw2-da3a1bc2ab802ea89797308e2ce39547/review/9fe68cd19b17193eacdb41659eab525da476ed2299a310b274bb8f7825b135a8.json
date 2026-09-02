@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_OR_CUSTODY_SUBSTITUTION",
+      "description": "Recompute WorkSpec and Candidate object digests and bind generation zero, exact producer custody, reviewer authority, and required actor/session separations.",
+      "evidence_sha256": "b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_INVENTORY_OR_LINEAGE_TRANSPLANT",
+      "description": "Verify the exact two-path inventory and sole-parent Candidate, Candidate-publication, and failed producer-handoff chain from clean authority.",
+      "evidence_sha256": "b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_RECEIPT_OR_STREAM_SUBSTITUTION",
+      "description": "Bind the sole execution, argv, environment, focused receipt, runtime receipt, exit result, empty stdout, and exact stderr failure identity.",
+      "evidence_sha256": "b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DYNAMIC_META_AUDIT_ROOT_MAIN_MISSING",
+      "description": "The audit declares main inside Phase49DynamicMetaProbe instead of at the root, so lean --run exits one with unknown declaration main before producing its required census.",
+      "evidence_sha256": "b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PARTIAL_BUILD_CREDIT_LAUNDERING",
+      "description": "Preserve the inferred focused-build zero return only as narrow evidence and reject its use as a substitute for the failed dynamic qualification gate.",
+      "evidence_sha256": "b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "QUALIFICATION_OR_AXIOM_RESULT_INVENTION",
+      "description": "Reject qualification, module/theorem census, collectAxioms, forbidden-axiom, axiom-union, science, Phase50, Phase51, and integration credit because no dynamic result exists.",
+      "evidence_sha256": "b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_LOCAL_FIXED_BUDGET_CYLINDER_QUALIFICATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260902T174022Z-codex-retention-builder-v1-4-099e24e2"
+  },
+  "object_sha256": "9fe68cd19b17193eacdb41659eab525da476ed2299a310b274bb8f7825b135a8",
+  "object_type": "review",
+  "prepublication_commit": "ed7f1fff26a30d760d1f2e89927c93669ca894f3",
+  "prepublication_tree": "e6c470cbe752d457ec7c756d6760f9fd9fd1c7c6",
+  "punches": [
+    {
+      "description": "The exact dynamic Lean.Meta audit exposes only Phase49DynamicMetaProbe.main, not root main. Its sealed lean --run invocation therefore exits one with unknown declaration main before any required constant, theorem, or axiom census result is emitted.",
+      "evidence_sha256": "b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9",
+      "punch_id": "DYNAMIC_META_AUDIT_ROOT_MAIN_MISSING",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 6629,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_FORMAL_FATAL_SOFTWARE_REVIEW_2026-09-02.md",
+    "sha256": "b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9",
+    "role": "software_reviewer",
+    "session_id": "20260902T175516Z-fresh-lm-core-software-referee-0604e1df"
+  },
+  "schema_version": 2,
+  "target_sha256": "e5fd9484a9584816cf0adb679fdf784f9770c6064c72defb3c2d9e92cf050ebe",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-da3a1bc2ab802ea89797308e2ce39547",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb"
+}
