@@ -1,0 +1,24 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-02T05:20:09.204527Z",
+  "branch": "codex/lm-core-work-b55-decision-20260901",
+  "commit": "f87cf2aa17ea3508e20b2f9d4ce24051644a70c2",
+  "content_sha256": "1db4718524581e980d4e21a704d17b81abcaa4e82dfd8dd6eeefdb059c45e239",
+  "id": "20260902T052009Z-LM-CORE-RIG-handoff-1db471852458",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260902T051856Z-codex-sol-d0ee5b26",
+    "status": "complete",
+    "summary": "Settled the creditless local-volume rate-stabilization packet-scope Decision into the formal map and program views.",
+    "validation": [
+      "Decision 592d9522 closure complete; formal map and renderer current before handoff; no source, Lean, or Lake."
+    ]
+  },
+  "schema_version": 1
+}
