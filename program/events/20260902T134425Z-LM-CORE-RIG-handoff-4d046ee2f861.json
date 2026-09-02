@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-02T13:44:25.401704Z",
+  "branch": "codex/run-0c217240-20260902t134411z-8281c6d2",
+  "commit": "2cfc4a7e79d754d78f564d16438615927f85eb3c",
+  "content_sha256": "4d046ee2f86146d7fa823ebebce939c387b4952d1b1e22f5e78e8136b54e0a95",
+  "id": "20260902T134425Z-LM-CORE-RIG-handoff-4d046ee2f861",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260902T134414Z-codex-retention-builder-v1-4-e6226097",
+    "status": "complete",
+    "summary": "researchctl run 20260902T134411Z-0c217240-amend-local-fixed-budget-8281c6d2: passed",
+    "validation": [
+      "command=AMEND_LOCAL_FIXED_BUDGET_CYLINDER_SCOPE"
+    ]
+  },
+  "schema_version": 1
+}
