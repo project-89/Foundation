@@ -1,0 +1,30 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-02T18:27:24.247424Z",
+  "branch": "codex/phase49-v1-blocked-decision-20260902",
+  "commit": "6753a4acbaedac4dda4f8d134d32a93958923e3e",
+  "content_sha256": "bcc14816ceaa8dae77efbc4068a82b90a36ce362a662cb629286a844b4dfd763",
+  "id": "20260902T182724Z-LM-CORE-RIG-handoff-bcc14816ceaa",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Preserve the V1 Candidate, failed receipt, FATAL Review, and BLOCKED Decision as an immutable scar.",
+      "Any harness repair or qualification attempt requires separately governed successor authority; external c9fd repair is not V1 evidence."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260902T181224Z-fresh-lm-core-evidence-adjudicator-bf030b8c",
+    "status": "complete",
+    "summary": "Published the exact hostile-audited BLOCKED Decision 5491959a71ee66aecc28740a3e420fc589d7ee31fa429a526e0e04b483d9bcd1 for the failed Phase49 V1 qualification. The immutable successful target-build-return fact is preserved, but the failed dynamic audit grants no retry, qualification, census, axiom, science, Phase50/51, integration, or architecture credit.",
+    "validation": [
+      "Final hostile prepublication audit ACCEPT with punches empty; report SHA-256 19b33ec7c7936e40c24d3160d430ce3fc81c2f4dc724647e68e2a7214e4b8f94.",
+      "Decision logical SHA-256 5491959a71ee66aecc28740a3e420fc589d7ee31fa429a526e0e04b483d9bcd1; canonical raw SHA-256 0997f6b2b4ca01001f7f86215cd82a481294f1137e2d1f767e0554fd069c3127; 3,469 bytes.",
+      "Report-only prepublication commit/tree 487497c63533a242218e98fae1ad7e9deea2769d/91548f4ef7cc98346147bd2ae327c2c2d10058e6 exactly matched the hostile-audited forecast.",
+      "Object check PASS at stage blocked with expected fatal_review:software scar, next none/none, and no RunReceipt; strict program check PASS at 31 claims, 20 packets, 1,777 events, 18 organs, and 535 Lean nodes."
+    ]
+  },
+  "schema_version": 1
+}
