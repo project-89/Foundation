@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-02T03:53:13.334064Z",
+  "branch": "codex/iv-local-volume-rate-scope-author-r3-20260901",
+  "commit": "83a1db000e40c3d73d911b79f386c7024f4c0a47",
+  "content_sha256": "4c453066d1e4944f8ce1aadd1ef539229b963b24797e18d5f7fc6601a8787d1d",
+  "id": "20260902T035313Z-LM-CORE-RIG-handoff-4c453066d1e4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Assign the existing LM-CORE-RIG producer to create the exact packet-only Candidate for lmw2-b55a8dcb0e83382acd4f514ccd84af56."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T034757Z-codex-retention-sensitivity-v12-author-eb05d1df",
+    "status": "complete",
+    "summary": "Published and committed the exact creditless local-volume-rate-stabilization packet-scope manifest and session-bound WorkSpec; no packet command or Lean source was executed or mutated.",
+    "validation": [
+      "Hostile SHA-bound PASS punches empty; actual WorkSpec b63a76711754d1850bf900eb73c1f8ef8309f95984d9bcdb2267bcb5bba58ba2 object-check PASS at registered stage; strict program check PASS."
+    ]
+  },
+  "schema_version": 1
+}
