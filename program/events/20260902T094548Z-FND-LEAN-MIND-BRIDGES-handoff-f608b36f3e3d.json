@@ -1,0 +1,28 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-09-02T09:45:48.748869Z",
+  "branch": "codex/phase48-local-volume-rate-stabilization-scope-20260902",
+  "commit": "fe0bbeab53dc6c8ae55c2b48e5660af36c689c83",
+  "content_sha256": "f608b36f3e3d4ad4b80dc1f8e46f85fd3c3cf55c0fd14876871de0a1ce1590a4",
+  "id": "20260902T094548Z-FND-LEAN-MIND-BRIDGES-handoff-f608b36f3e3d",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Hold this exact two-commit branch for independent final audit and separately authorized compare-and-swap cutover; do not mutate the frozen settled Candidate or reserved report path."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T093036Z-codex-runtime-author-c6ae9e7d",
+    "status": "complete",
+    "summary": "Committed the exact append-only Phase48 local volume-rate stabilization outer review aperture on an isolated non-main branch rooted at exact main 0b1d981d. The FND-LEAN-MIND-BRIDGES write_scope grew from 119 to 131 unique entries by appending exactly the eleven previously uncovered main-to-settled paths in Git-tree order, followed by the reserved outer rollup report. The full 119-entry prefix, every non-write_scope field, raw prefix and suffix bytes, packet mode, and both inherited wildcard entries are unchanged; no wildcard was added. No main update, Candidate merge, Lean/source, Candidate, report, generated view, projection, render, build, readiness, review run, or scientific claim was created or mutated.",
+    "validation": [
+      "hostile precommit audit ACCEPT with no punches; exact main-to-settled delta 16 = 5 previously covered + 11 uncovered; ordered uncovered set matches the first eleven appended paths",
+      "exact packet seal PASS: 131/131 unique; 15071 bytes; SHA-256 ca460652681a2586bb061eb0e4b6064a1e5d730e244086e64628bf4239325fed; Git blob 575045bdad071fc8908e8c47245c19c9131cc31c; scope SHA-256 981f66e17d6269a87332211205055dd19a1171a942e40f5357c42a78c65f565b; exact 119 raw prefix/non-scope/suffix; mode 100644; 2 inherited wildcards and 0 new",
+      "packet commit has sole parent exact main 0b1d981d9dc988d9886f1b58f44a5adb300877a0 and changes only program/packets/FND-LEAN-MIND-BRIDGES.json; git diff --check PASS; postcommit strict replay intentionally suppressed by owner instruction"
+    ]
+  },
+  "schema_version": 1
+}
