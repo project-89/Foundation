@@ -1,0 +1,51 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-P",
+    "-B",
+    "-S",
+    "-c",
+    "import hashlib,json,os,pathlib,stat,subprocess\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()\ndef bad(x):raise ValueError('non-finite JSON '+repr(x))\ndef uniq(rows):\n d={}\n for k,v in rows:\n  if k in d:raise ValueError('duplicate JSON key '+repr(k))\n  d[k]=v\n return d\ndef gitblob(args,stdin=None):return subprocess.check_output(['git','--no-replace-objects','hash-object',*args],input=stdin,text=stdin is None).decode().strip() if stdin is not None else subprocess.check_output(['git','--no-replace-objects','hash-object',*args],text=True).strip()\np=P('program/packets/LM-CORE-RIG.json');st=p.lstat();assert stat.S_ISREG(st.st_mode) and not p.is_symlink();raw=p.read_bytes()\nassert (len(raw),H(raw),gitblob([str(p)]))==(10256,'b172bdbd7a204475d7a237f9b4408b385d8007d68da40a55c8c21e429bcbca16','596bfa529b605237c604de8e486d6207733e33b0')\nd=json.loads(raw,object_pairs_hook=uniq,parse_constant=bad);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw and 'role_write_scope' not in d\nbefore=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};last='Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalVolumeRateStabilization.lean';add='Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean'\nassert len(before)==len(set(before))==102 and before[-1]==last and add not in before;d['write_scope']=before+[add];out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();needle=('    \"'+last+'\"\\n  ]\\n}\\n').encode();repl=('    \"'+last+'\",\\n    \"'+add+'\"\\n  ]\\n}\\n').encode()\nassert raw.endswith(needle) and raw.count(needle)==1 and out==raw[:-len(needle)]+repl and (len(out),H(out),gitblob(['--stdin'],out))==(10376,'378738371a1d767153d703de7114fe6da046bbb710acd82cc8fc4d8b3c240156','6ae3e604b60d25ec66dc3867ad9d2097e75a46e9')\nt=p.with_name(p.name+'.local-fixed-budget-cylinder-compatibility-scope.tmp');assert not t.exists() and not t.is_symlink();made=False;mode=stat.S_IMODE(st.st_mode)\ntry:\n fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,mode);made=True\n with os.fdopen(fd,'wb') as f:n=f.write(out);assert n==len(out);f.flush();os.fchmod(f.fileno(),mode);os.fsync(f.fileno())\n ts=t.lstat();assert stat.S_ISREG(ts.st_mode) and not t.is_symlink() and ts.st_size==len(out) and stat.S_IMODE(ts.st_mode)==mode\n now=p.lstat();assert stat.S_ISREG(now.st_mode) and not p.is_symlink() and (now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns,stat.S_IMODE(now.st_mode))==(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,mode) and p.read_bytes()==raw\n os.replace(t,p);made=False\nfinally:\n if made and t.exists():t.unlink()\npst=p.lstat();post=p.read_bytes();z=json.loads(post,object_pairs_hook=uniq,parse_constant=bad)\nassert stat.S_ISREG(pst.st_mode) and not p.is_symlink() and stat.S_IMODE(pst.st_mode)==mode and post==out and {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+[add] and len(z['write_scope'])==len(set(z['write_scope']))==103 and z['write_scope'].count(add)==1 and 'role_write_scope' not in z\nprint('LOCAL_FIXED_BUDGET_CYLINDER_PACKET_SCOPE_OK: one path appended as entry 103; packet-only; credit:false; no source/build/theorem/fixed-budget-or-cylinder-compatibility/raw-phase-generator-commutation/selector/guard-locality/local-rate/volume-uniform-rate/generator/PMF/normalized-row/kernel/full-joint-or-fixed-budget-projectivity/projective-family/cadlag/Feller/tightness/Markov/process/convergence/uniform-nonexplosion/Harris/Kolmogorov/infinite-volume-existence/thermodynamic-limit/learning-limit/runtime/NodeMeta/umbrella/scientific/capability/integration/rung credit; sha256='+H(post))"
+  ],
+  "authority_commit": "4050eac6f37e7cf17d1e0a51c4dde85e9148593a",
+  "authority_tree": "bc57c01122004110a1de5153f8e8e29e3c686aca",
+  "command_id": "AMEND_LOCAL_FIXED_BUDGET_CYLINDER_SCOPE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "664ba60e82f401a69d34935cc9c2740079b5b98a62f1a82b582ee2de821d055c",
+    "role": "producer",
+    "session_id": "20260902T134414Z-codex-retention-builder-v1-4-e6226097"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 644,
+    "sha256": "633ed6ef6716235542e20fcb71844e37ac521086fbc0ceb5d86c4eebdd291ff5"
+  },
+  "work_id": "lmw2-2e355ae44501f5e1dcb0f8d70c217240",
+  "work_spec_sha256": "ecf3a4f2d75dcc3fc4d2fbf5ae6b001f7cda625213d3d0f5bf62ed65b011edd4"
+}
