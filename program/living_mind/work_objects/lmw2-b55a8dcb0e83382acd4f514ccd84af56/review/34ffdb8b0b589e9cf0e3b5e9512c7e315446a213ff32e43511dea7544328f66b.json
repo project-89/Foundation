@@ -1,0 +1,96 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OBJECT_ACTOR_OR_GENERATION_SUBSTITUTION",
+      "description": "Recompute the generation-0 WorkSpec and Candidate object digests and bind the engineering gate, exact reviewer authority, and author/producer/reviewer separation.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_EXTRA_PATH_INJECTION",
+      "description": "Authenticate the exact 101-to-102 tail append and reject any extra terminal path against the frozen byte, SHA-256, Git-blob, and uniqueness seals.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_REORDER_DUPLICATION_OR_TRUNCATION",
+      "description": "Bind the complete ordered 101-entry prefix and the sole appended literal once, rejecting reorder, duplication, replacement, or truncation.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PACKET_MODE_OR_OTHER_FIELD_DRIFT",
+      "description": "Verify mode 100644 is preserved, every non-write_scope field is equal, and role_write_scope remains absent.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ARGV_ENVIRONMENT_OR_STREAM_SUBSTITUTION",
+      "description": "Bind the sole command argv digest, expected and actual environment, receipt, authority coordinates, exit result, and reconstructed stdout/stderr identities without rerun.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RECEIPT_RETRY_OR_ATTEMPT_MULTIPLICITY",
+      "description": "Verify one registered command, one focused receipt row, one committed operational receipt, and one producer execution/handoff lineage.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_SEAL_OR_INVENTORY_TRANSPLANT",
+      "description": "Recompute the Candidate digest and verify its clean-main seal, exact two-path inventory, Git identities, and sole WorkSpec predecessor.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOLE_PARENT_LINEAGE_TRANSPLANT",
+      "description": "Verify the linear sole-parent Candidate, Candidate-publication, and producer-handoff commits with no competing authority object.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAN_SOURCE_SMUGGLING",
+      "description": "Verify the newly authorized Lean path is absent at every relevant commit and no Candidate delta path is Lean source.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_OR_CREDIT_LAUNDERING",
+      "description": "Constrain PASS to creditless rung-0 packet path eligibility with no source, theorem, rate, process, convergence, formal, scientific, capability, integration, or rung grant.",
+      "evidence_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_LOCAL_VOLUME_RATE_STABILIZATION_SCOPE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260902T040901Z-codex-retention-builder-v1-4-ba487593"
+  },
+  "object_sha256": "34ffdb8b0b589e9cf0e3b5e9512c7e315446a213ff32e43511dea7544328f66b",
+  "object_type": "review",
+  "prepublication_commit": "473904a353bbb0dd0f2cc3a71c20d3b8a02644f0",
+  "prepublication_tree": "1ffe1066cda003d23fb97dbcbd9e2c28ba8528c5",
+  "punches": [],
+  "report": {
+    "bytes": 7731,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b55a8dcb0e83382acd4f514ccd84af56/PHASE47_LOCAL_VOLUME_RATE_STABILIZATION_PACKET_SCOPE_SOFTWARE_REVIEW_2026-09-02.md",
+    "sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "b710ef34cb8a4add6be0b09a100ecdf6932e86a1b54edcb04de61f03f656b8aa",
+    "role": "software_reviewer",
+    "session_id": "20260902T042258Z-fresh-lm-core-software-referee-d7fe0917"
+  },
+  "schema_version": 2,
+  "target_sha256": "149983061dacd895eb29321851df10ce1fb55c28a10e22fb1c46a0840a36fa8b",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-b55a8dcb0e83382acd4f514ccd84af56",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b63a76711754d1850bf900eb73c1f8ef8309f95984d9bcdb2267bcb5bba58ba2"
+}
