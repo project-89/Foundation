@@ -1,0 +1,89 @@
+{
+  "causal_inputs": [
+    "513053a1d0fdc5b55297c5bd6f349183efd5f0a803040c2c1b202c9ad334be94",
+    "c18925fbd3b16dccc4688f5b2610a875fa9b7310633da4b2da4edad655ee20d9",
+    "ecf3a4f2d75dcc3fc4d2fbf5ae6b001f7cda625213d3d0f5bf62ed65b011edd4"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "local-fixed-budget-cylinder-source-path-scope-only",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0005.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2e355ae44501f5e1dcb0f8d70c217240",
+          "experiments/lm_core/research_manifests/lmw2-2e355ae44501f5e1dcb0f8d70c217240.json",
+          "program/living_mind/work_activation.json",
+          "program/living_mind/work_cutover.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2e355ae44501f5e1dcb0f8d70c217240",
+          "program/packets/LM-CORE-RIG.json"
+        ]
+      },
+      "statement": "The LM-CORE-RIG packet write scope appends exactly Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean as entry 103, once, while preserving its existing 102-entry prefix, file mode, and every other packet field. This creditless engineering precursor grants only future packet-path authority for a separately governed partial instrument. It closes neither the RSCH-da622ed4f0e74fd717e3 Phase50 nor Phase51 success criterion. It does not create, read, inspect, write, build, execute, validate, review, qualify, adjudicate, activate, integrate, import, or register Lean source and grants no theorem; fixed-budget compatibility; cylinder compatibility; raw phase-generator commutation; actual-field-adapted paired-state conclusion; spatial-buffer or anchored-interior conclusion; selector or selector-existence; guard-locality; local-rate, rate-stabilization, or volume-uniform-rate conclusion; generator; PMF; normalized row; kernel; full-joint or fixed-budget projectivity; projective family; Feller; tightness; cadlag; Markov or strong-Markov; process; convergence; nonexplosion or uniform-nonexplosion; Harris or Kolmogorov construction; infinite-volume existence; thermodynamic-limit; learning-limit; runtime; NodeMeta; umbrella; formal; scientific; empirical; capability; integration; or architecture-rung credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "8b2e6eef78a2055d73b82365a095179130c11ffe3816b9a315d3d7f81d113530",
+    "role": "decision_maker",
+    "session_id": "20260902T143204Z-fresh-lm-core-evidence-adjudicator-c6e3ab61"
+  },
+  "display_id": "LMFORMAL_LOCAL_FIXED_BUDGET_CYLINDER_SCOPE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260902T131650Z-codex-retention-sensitivity-v12-author-6b57d25f",
+      "20260902T134414Z-codex-retention-builder-v1-4-e6226097",
+      "20260902T135205Z-fresh-lm-core-software-referee-222dfadb"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b6cde808381250155b7f8fbe15f08593ac44a45d",
+  "integration_tree": "013ab243273e0bd3f88b7bba71faf0ce330f3dd5",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0005.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2e355ae44501f5e1dcb0f8d70c217240",
+      "experiments/lm_core/research_manifests/lmw2-2e355ae44501f5e1dcb0f8d70c217240.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2e355ae44501f5e1dcb0f8d70c217240",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "205b9366ad9ffd053e5a6c93e0b3f4124bf3b08f3f82459ddeb638310dbd6667",
+  "object_type": "decision",
+  "prepublication_commit": "941e28e3a6de8d46e0ef525a5f470032a3479f8a",
+  "prepublication_tree": "76b1760295adc6c92cb7b414bd1fcec6f3ad8b89",
+  "report": {
+    "bytes": 8053,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2e355ae44501f5e1dcb0f8d70c217240/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_PACKET_SCOPE_DECISION_2026-09-02.md",
+    "sha256": "8b2e6eef78a2055d73b82365a095179130c11ffe3816b9a315d3d7f81d113530"
+  },
+  "review_sha256s": [
+    "513053a1d0fdc5b55297c5bd6f349183efd5f0a803040c2c1b202c9ad334be94"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-2e355ae44501f5e1dcb0f8d70c217240",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "ecf3a4f2d75dcc3fc4d2fbf5ae6b001f7cda625213d3d0f5bf62ed65b011edd4"
+}
