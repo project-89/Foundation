@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-02T03:54:05.930246Z",
+  "branch": "codex/iv-local-volume-rate-scope-author-r2-20260901",
+  "commit": "047c6f702eca6854268632b38d3d8ea5c8b9922c",
+  "content_sha256": "a4d110c8d1da90e3384b3c4feed48c3ba6ad17f77dd214bc5e279af7259bd53a",
+  "id": "20260902T035405Z-LM-CORE-RIG-handoff-a4d110c8d1da",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "None for this retired draft; use registered work lmw2-b55a8dcb0e83382acd4f514ccd84af56."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T034445Z-codex-retention-sensitivity-v12-author-4af82245",
+    "status": "paused",
+    "summary": "Superseded unpublished e478 packet-scope draft withdrawn after schema-length compaction; its manifest was removed and no WorkSpec, packet command, source, build, packet mutation, commit, or credit was produced.",
+    "validation": [
+      "Worktree clean at exact base 047c6f702eca6854268632b38d3d8ea5c8b9922c; superseded manifest and WorkSpec paths absent."
+    ]
+  },
+  "schema_version": 1
+}
