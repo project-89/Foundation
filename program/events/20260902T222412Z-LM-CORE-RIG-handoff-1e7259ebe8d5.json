@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-02T22:24:12.125481Z",
+  "branch": "codex/phase49-v2-postdecision-settlement-20260902",
+  "commit": "8812ef7d0b1a0bd1eabd4604b5452d71905fdd77",
+  "content_sha256": "1e7259ebe8d5da353b34c64e3810b444310f77c38533f4355ce96771e10fe5fa",
+  "id": "20260902T222412Z-LM-CORE-RIG-handoff-1e7259ebe8d5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Independent hostile audit of final post-handoff settlement before any separately governed FND main-rollup step."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260902T222148Z-codex-sol-ecfe271f",
+    "status": "complete",
+    "summary": "Settled the exact Phase49 V2 complete Decision 935c41d53650cca4cc58d7a140ad290c83a807104d4d73f3c55997943e9eb344 through metadata-only formal-map and generated-view updates. Source, sole-run evidence, Candidate, Review, Decision, reports, manifests, packets, V1 blocked scar, and canonical main remain unchanged. No Lean, Lake, qualification attempt, or scientific credit. Explicit terminal map/view refresh follows this non-rendering handoff.",
+    "validation": [
+      "Formal declaration map CURRENT: 535 declarations, 484 proven and 0 assumed claim-orphaned, 0 inferred rung mappings.",
+      "PROGRAM VIEWS CURRENT.",
+      "PROGRAM CHECK PASS: 31 claims, 20 packets, 1784 events, 18 organs, 535 Lean nodes.",
+      "Pinned Decision Work closure PASS, 24 objects, stage complete, blockers empty, next action and role none; projection b7d26ce2bf88ecf6b340f468313e8ee4f7245e7ae64aae3171e3a048cecb8aa0."
+    ]
+  },
+  "schema_version": 1
+}
