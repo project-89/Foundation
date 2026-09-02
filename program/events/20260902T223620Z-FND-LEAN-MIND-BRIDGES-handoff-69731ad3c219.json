@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-02T22:36:20.876748Z",
+  "branch": "codex/phase49-v2-main-rollup-convergence-20260902",
+  "commit": "36807d3f49ac23c8541c2b0e6cbba11e68d57760",
+  "content_sha256": "69731ad3c21911b4a552a0931d7bc2732a20b6485102faada4d78a854a110466",
+  "id": "20260902T223620Z-FND-LEAN-MIND-BRIDGES-handoff-69731ad3c219",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Start the exact eight-path FND integrator lease from settled36807d3f before the outer merge; retain the single completed Phase49 V2 qualification."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260902T223507Z-codex-sol-03756f0f",
+    "status": "complete",
+    "summary": "Administrative lease preparation only; no merge, projection write, readiness, review, build, or qualification occurred. The five-path changed-byte lease is superseded procedurally by a new eight-path lease covering all deterministic generator output destinations, including byte-identical rewrites. This handoff is archived on its own branch and is not part of the Phase49 V2 attested candidate or main.",
+    "validation": [
+      "HEAD remains the exact settled 36807d3f49ac23c8541c2b0e6cbba11e68d57760 with clean tracked/untracked status before this handoff."
+    ]
+  },
+  "schema_version": 1
+}
