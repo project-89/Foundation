@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-02T04:09:13.528070Z",
+  "branch": "codex/run-cd84af56-20260902t040859z-8ccf8a6f",
+  "commit": "6239a467e33b55a67bdaad68e3744a3121113897",
+  "content_sha256": "b4417c042c15b78ff66051e99bfff4222816a801631984ca7e6c9f720e4fd1d4",
+  "id": "20260902T040913Z-LM-CORE-RIG-handoff-b4417c042c15",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260902T040901Z-codex-retention-builder-v1-4-ba487593",
+    "status": "complete",
+    "summary": "researchctl run 20260902T040859Z-cd84af56-amend-local-volume-rate--8ccf8a6f: passed",
+    "validation": [
+      "command=AMEND_LOCAL_VOLUME_RATE_STABILIZATION_SCOPE"
+    ]
+  },
+  "schema_version": 1
+}
