@@ -1,0 +1,29 @@
+{
+  "actor": "codex-runtime-author",
+  "at": "2026-09-02T22:30:05.389579Z",
+  "branch": "codex/phase49-v2-fnd-main-aperture-20260902",
+  "commit": "02a4d48884540939fb598160d805d0ab5bba0fc4",
+  "content_sha256": "5d12bb78f61354e2bb30f5de89a72839c38a1b5469f2e4db08b74f962a2682f9",
+  "id": "20260902T223005Z-FND-LEAN-MIND-BRIDGES-handoff-5d12bb78f613",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Hold this exact packet-only then handoff-only branch for the coordinator and independent hostile aperture audit; no main cutover or further integration is authorized in this session."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T222800Z-codex-runtime-author-69c0b539",
+    "status": "complete",
+    "summary": "Prepared only the Phase49 V2 FND main-rollup aperture on an isolated codex branch rooted at exact main 78ab350af5e19547a2f0f5c6e90848ee5d9adc5d. Packet-only commit 02a4d48884540939fb598160d805d0ab5bba0fc4 appends exactly the authorized twelve paths to FND-LEAN-MIND-BRIDGES write_scope: the eleven currently uncovered paths in the fifteen-path main-to-completed-record delta, followed by the reserved outer report. All 131 existing entries, their order, raw surrounding bytes, non-scope fields, file mode, and two inherited wildcards are unchanged; final scope has 143 unique entries and no new wildcard. This is permission to integrate existing evidence only, with no fresh qualification or mathematical or scientific promotion. No main move, merge, CAS, readiness, review-run, researchctl, Lean/Lake/build, source, receipt, authority, map, generated view, or reserved report change occurred.",
+    "validation": [
+      "Exact raw append and semantic preservation PASS: packet SHA-256 d64bf277d59b07ec9de032e90bdf65745d8d0b2eaeca5acf4ae4e2dc8b8a1cd5, 16584 bytes, 31 LF, blob 35eb0c6e24b823b7b9b68676b60addf37a80c42f; write_scope JSON SHA-256 b0b0e51df16bdfaa93018d87d1b0ab26454f98d0269170234129d21706c303f3; exact original 131-entry prefix and twelve-entry ordered suffix; 143 unique, two inherited wildcards, zero new.",
+      "Exact completed record 36807d3f49ac23c8541c2b0e6cbba11e68d57760 versus main 78ab350af5e19547a2f0f5c6e90848ee5d9adc5d has fifteen changed paths: four already covered and eleven uncovered in exactly the appended order; the twelfth append reserves the outer report.",
+      "Packet commit 02a4d48884540939fb598160d805d0ab5bba0fc4 has sole parent exact main 78ab350af5e19547a2f0f5c6e90848ee5d9adc5d, tree c5144db6dc4c3dc1f17ca087c38bfe28d80a665e, and changes only program/packets/FND-LEAN-MIND-BRIDGES.json; git diff --check PASS; strict program check PASS: 31 claims, 20 packets, 1780 events, 18 organs, 535 Lean nodes.",
+      "Initial attempt to request an explicit broad program/events lease was rejected before session or packet mutation because it is outside this packet scope. With coordinator confirmation, this session exactly follows Phase48 precedent: packet-only write lease, then normal control-plane-owned non-rendered complete handoff. Scope was not widened to bypass the guard."
+    ]
+  },
+  "schema_version": 1
+}
