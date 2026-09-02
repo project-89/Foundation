@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-02T20:33:47.277846Z",
+  "branch": "codex/phase49-v2-postreview-integration-20260902",
+  "commit": "5816b585d5eb175907d45eb5223c2d9bc7128cc9",
+  "content_sha256": "f474d4298028807ee36e46bf7f39c8bbcedde640f26ca585a4860d23ea835571",
+  "id": "20260902T203347Z-LM-CORE-RIG-handoff-f474d4298028",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Independent hostile audit of exact completed integration snapshot before a fresh narrow V2 Decision."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260902T202840Z-codex-sol-de6b7cef",
+    "status": "complete",
+    "summary": "Phase49 V2 post-Review metadata and projection integration settled; immutable source, sole successful qualification attempt, receipt, Candidate, and software Review preserved. No Lean or Lake execution; no Decision or scientific credit granted. Terminal event/map/view refresh follows this non-rendering handoff.",
+    "validation": [
+      "Formal declaration map CURRENT: 535 declarations; 484 proven and 0 assumed claim-orphaned; 0 inferred rung mappings.",
+      "PROGRAM VIEWS CURRENT.",
+      "PROGRAM CHECK PASS: 31 claims, 20 packets, 1782 events, 18 organs, 535 Lean nodes.",
+      "Work object PASS, object_count 23, decision_pending, blockers empty, clean merge state, next role decision_maker, Review 4c2b1d23da860eab486d64afff78dda04ce09667f180e4e873409d53733432af, projection b7590ade281a47a84d02e750521314999f6d4f9f7484bb8b4d60b4593e1f3724."
+    ]
+  },
+  "schema_version": 1
+}
