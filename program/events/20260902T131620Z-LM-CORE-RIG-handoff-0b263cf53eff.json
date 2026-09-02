@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-02T13:16:20.065042Z",
+  "branch": "codex/phase49-local-fixed-budget-cylinder-scope-author-20260902",
+  "commit": "13997a0cf6c2f2589b96a8e5f4ea8474de209b2f",
+  "content_sha256": "0b263cf53eff1c6b442a65b1140f1459252065f82990d88ef55c409a7c117680",
+  "id": "20260902T131620Z-LM-CORE-RIG-handoff-0b263cf53eff",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Use recomputed content identity in a fresh 13997a0c-rooted author worktree."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T131209Z-codex-retention-sensitivity-v12-author-13a88518",
+    "status": "paused",
+    "summary": "Superseded before publication: claim fence now explicitly states that the packet-only instrument closes neither RSCH-da Phase50 nor Phase51; command startup hardened to python3 -P -B -S. No WorkSpec, packet, source, or build was produced.",
+    "validation": [
+      "Superseded manifest remained unregistered and was removed before handoff."
+    ]
+  },
+  "schema_version": 1
+}
