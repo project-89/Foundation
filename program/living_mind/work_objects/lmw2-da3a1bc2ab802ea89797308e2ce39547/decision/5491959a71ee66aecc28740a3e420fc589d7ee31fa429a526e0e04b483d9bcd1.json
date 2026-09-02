@@ -1,0 +1,73 @@
+{
+  "causal_inputs": [
+    "9fe68cd19b17193eacdb41659eab525da476ed2299a310b274bb8f7825b135a8",
+    "cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb",
+    "e5fd9484a9584816cf0adb679fdf784f9770c6064c72defb3c2d9e92cf050ebe"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "local-fixed-budget-cylinder-compatibility-qualification-only-v1",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547"
+        ]
+      },
+      "statement": "Deny the sole Rung-0 V1 qualification claim. Preserve only the immutable source bytes and the narrow fact that the focused target-build subprocess returned zero before the later failure. The exact dynamic Lean.Meta audit failed before emitting any constant census, theorem census, collectAxioms result, forbidden-axiom result, or axiom-union result. Grant no retry, repair, qualification, dynamic census, axiom conclusion, source activation, scientific, empirical, Phase50, Phase51, integration, capability, safety, Living Mind, or architecture-rung credit. Any external c9fd... harness repair is not evidence for this V1 attempt."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "19b33ec7c7936e40c24d3160d430ce3fc81c2f4dc724647e68e2a7214e4b8f94",
+    "role": "decision_maker",
+    "session_id": "20260902T181224Z-fresh-lm-core-evidence-adjudicator-bf030b8c"
+  },
+  "display_id": "LMFORMAL_LOCAL_FIXED_BUDGET_CYLINDER_QUALIFICATION_001",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260902T172310Z-codex-retention-sensitivity-v12-author-c12abb0c",
+      "20260902T174022Z-codex-retention-builder-v1-4-099e24e2",
+      "20260902T175516Z-fresh-lm-core-software-referee-0604e1df"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547"
+    ]
+  },
+  "object_sha256": "5491959a71ee66aecc28740a3e420fc589d7ee31fa429a526e0e04b483d9bcd1",
+  "object_type": "decision",
+  "prepublication_commit": "487497c63533a242218e98fae1ad7e9deea2769d",
+  "prepublication_tree": "91548f4ef7cc98346147bd2ae327c2c2d10058e6",
+  "report": {
+    "bytes": 4642,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_FORMAL_BLOCKED_DECISION_2026-09-02.md",
+    "sha256": "19b33ec7c7936e40c24d3160d430ce3fc81c2f4dc724647e68e2a7214e4b8f94"
+  },
+  "review_sha256s": [
+    "9fe68cd19b17193eacdb41659eab525da476ed2299a310b274bb8f7825b135a8"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-da3a1bc2ab802ea89797308e2ce39547",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb"
+}
