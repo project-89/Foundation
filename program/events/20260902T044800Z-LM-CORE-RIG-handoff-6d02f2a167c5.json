@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-02T04:48:00.695994Z",
+  "branch": "codex/lm-core-rig-b55-scope-convergence-integration-20260902",
+  "commit": "42583912d55afd07b9dd7ed79c545dfe20e8c84e",
+  "content_sha256": "6d02f2a167c5d37139dfa6e4f0e29dcfb8e30ed1ac0aba0936d5aa60c519e742",
+  "id": "20260902T044800Z-LM-CORE-RIG-handoff-6d02f2a167c5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "A distinct decision-maker may publish the Decision for Review 34ffdb8b0b589e9cf0e3b5e9512c7e315446a213ff32e43511dea7544328f66b; do not begin Lean or source work before reviewed Decision and cutover."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260902T044554Z-codex-sol-74f6fb41",
+    "status": "complete",
+    "summary": "Integrated the exact reviewed local volume rate stabilization packet-scope lineage from clean main 81a41b0d10563d22414f5f01f79a60392933c41a through reviewed tip 2cef269fc489e92b1a055ca904f230fa8a6939a0 without changing Lean source, packet, WorkSpec, Candidate, Review, report, object, or canonical main bytes. Refreshed only the three stale deterministic program and Living Mind views. Work lmw2-b55a8dcb0e83382acd4f514ccd84af56 remains PASS at decision_pending with blockers []. Canonical main was not updated.",
+    "validation": [
+      "Pre-handoff lm-work-object-check PASS at decision_pending with blockers []; foundationctl check --strict PASS at 31 claims, 20 packets, 1757 events, 18 organs, and 535 Lean nodes; foundationctl render --check PASS; exact main, Candidate, reviewed-tip ancestry, and clean-branch checks PASS; no Lean or Lake command run."
+    ]
+  },
+  "schema_version": 1
+}
