@@ -1,0 +1,28 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-02T22:20:28.942558Z",
+  "branch": "codex/phase49-v2-fixed-budget-cylinder-decision-20260902",
+  "commit": "a8d90d8c5a20b91c881837dae442d483af6fb07d",
+  "content_sha256": "ad958c85fb23c0f5aa02e217c15b1f8c630dc7c9e3296a2505c13019de327218",
+  "id": "20260902T222028Z-LM-CORE-RIG-handoff-ad958c85fb23",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Return exact Decision and handoff commits to the coordinator for independent post-Decision settlement; this session authorizes no further run or source edit."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260902T204127Z-fresh-lm-core-evidence-adjudicator-8caf8606",
+    "status": "complete",
+    "summary": "Completed the existing Phase49 V2 qualification-only Decision lane for lmw2-609c8bd5b3a43c02ddb77d80317550f8. Published exact independently accepted Decision 935c41d53650cca4cc58d7a140ad290c83a807104d4d73f3c55997943e9eb344 at Decision-only commit a8d90d8c5a20b91c881837dae442d483af6fb07d after report-only commit 0419fcde20addb76439aaf056ce61158ed689277. Only the seven-premise finite-volume fixed-budget strict-core stopped raw phase-generator cylinder compatibility qualification is complete. The sole existing V2 COMPLETE PASS run and PASS software Review remain unchanged; V1 stays blocked and evidence-only. No new qualification attempt, Lean/Lake/build, source/manifest/registry/map/view/packet/main change, Phase50/51 or infinite-volume claim, or outer FND rollup.",
+    "validation": [
+      "Prospective canonical/schema/causal validation admissible for exact logical935c41d53650cca4cc58d7a140ad290c83a807104d4d73f3c55997943e9eb344 and raw4cd8926a445b7cda2972dc2f35cde635b0941dc6caa6b14f45459c64e2bf48d8; immutable published record byte-identical, 16606 bytes and 143 LF.",
+      "Pinned newDecision affected closure PASS at a8d90d8c5a20b91c881837dae442d483af6fb07d: 24 objects, complete, clean merge state, no blockers, next action and role none, projection b7d26ce2bf88ecf6b340f468313e8ee4f7245e7ae64aae3171e3a048cecb8aa0.",
+      "Strict program check PASS at a8d90d8c5a20b91c881837dae442d483af6fb07d: 31 claims, 20 packets, 1783 events, 18 organs, 535 Lean nodes. Handoff deliberately non-rendered; coordinator owns later settlement."
+    ]
+  },
+  "schema_version": 1
+}
