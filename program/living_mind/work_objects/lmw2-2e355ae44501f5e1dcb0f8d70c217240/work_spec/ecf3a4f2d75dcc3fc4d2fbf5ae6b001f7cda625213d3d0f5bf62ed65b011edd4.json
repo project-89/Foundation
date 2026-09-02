@@ -1,0 +1,105 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "2e355ae44501f5e1dcb0f8d70c2172404f56048eb0a48c40e96b080ac2deae3f",
+    "role": "author",
+    "session_id": "20260902T131650Z-codex-retention-sensitivity-v12-author-6b57d25f"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "local-fixed-budget-cylinder-source-path-scope-only",
+      "max_rung": 0,
+      "statement": "The LM-CORE-RIG packet write scope appends exactly Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean as entry 103, once, while preserving its existing 102-entry prefix, file mode, and every other packet field. This creditless engineering precursor grants only future packet-path authority for a separately governed partial instrument. It closes neither the RSCH-da622ed4f0e74fd717e3 Phase50 nor Phase51 success criterion. It does not create, read, inspect, write, build, execute, validate, review, qualify, adjudicate, activate, integrate, import, or register Lean source and grants no theorem; fixed-budget compatibility; cylinder compatibility; raw phase-generator commutation; actual-field-adapted paired-state conclusion; spatial-buffer or anchored-interior conclusion; selector or selector-existence; guard-locality; local-rate, rate-stabilization, or volume-uniform-rate conclusion; generator; PMF; normalized row; kernel; full-joint or fixed-budget projectivity; projective family; Feller; tightness; cadlag; Markov or strong-Markov; process; convergence; nonexplosion or uniform-nonexplosion; Harris or Kolmogorov construction; infinite-volume existence; thermodynamic-limit; learning-limit; runtime; NodeMeta; umbrella; formal; scientific; empirical; capability; integration; or architecture-rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "packet-scope-local-fixed-budget-cylinder",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_LOCAL_FIXED_BUDGET_CYLINDER_SCOPE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-P",
+        "-B",
+        "-S",
+        "-c",
+        "import hashlib,json,os,pathlib,stat,subprocess\nP=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()\ndef bad(x):raise ValueError('non-finite JSON '+repr(x))\ndef uniq(rows):\n d={}\n for k,v in rows:\n  if k in d:raise ValueError('duplicate JSON key '+repr(k))\n  d[k]=v\n return d\ndef gitblob(args,stdin=None):return subprocess.check_output(['git','--no-replace-objects','hash-object',*args],input=stdin,text=stdin is None).decode().strip() if stdin is not None else subprocess.check_output(['git','--no-replace-objects','hash-object',*args],text=True).strip()\np=P('program/packets/LM-CORE-RIG.json');st=p.lstat();assert stat.S_ISREG(st.st_mode) and not p.is_symlink();raw=p.read_bytes()\nassert (len(raw),H(raw),gitblob([str(p)]))==(10256,'b172bdbd7a204475d7a237f9b4408b385d8007d68da40a55c8c21e429bcbca16','596bfa529b605237c604de8e486d6207733e33b0')\nd=json.loads(raw,object_pairs_hook=uniq,parse_constant=bad);assert (json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()==raw and 'role_write_scope' not in d\nbefore=list(d['write_scope']);other={k:v for k,v in d.items() if k!='write_scope'};last='Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalVolumeRateStabilization.lean';add='Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean'\nassert len(before)==len(set(before))==102 and before[-1]==last and add not in before;d['write_scope']=before+[add];out=(json.dumps(d,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode();needle=('    \"'+last+'\"\\n  ]\\n}\\n').encode();repl=('    \"'+last+'\",\\n    \"'+add+'\"\\n  ]\\n}\\n').encode()\nassert raw.endswith(needle) and raw.count(needle)==1 and out==raw[:-len(needle)]+repl and (len(out),H(out),gitblob(['--stdin'],out))==(10376,'378738371a1d767153d703de7114fe6da046bbb710acd82cc8fc4d8b3c240156','6ae3e604b60d25ec66dc3867ad9d2097e75a46e9')\nt=p.with_name(p.name+'.local-fixed-budget-cylinder-compatibility-scope.tmp');assert not t.exists() and not t.is_symlink();made=False;mode=stat.S_IMODE(st.st_mode)\ntry:\n fd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,mode);made=True\n with os.fdopen(fd,'wb') as f:n=f.write(out);assert n==len(out);f.flush();os.fchmod(f.fileno(),mode);os.fsync(f.fileno())\n ts=t.lstat();assert stat.S_ISREG(ts.st_mode) and not t.is_symlink() and ts.st_size==len(out) and stat.S_IMODE(ts.st_mode)==mode\n now=p.lstat();assert stat.S_ISREG(now.st_mode) and not p.is_symlink() and (now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns,stat.S_IMODE(now.st_mode))==(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,mode) and p.read_bytes()==raw\n os.replace(t,p);made=False\nfinally:\n if made and t.exists():t.unlink()\npst=p.lstat();post=p.read_bytes();z=json.loads(post,object_pairs_hook=uniq,parse_constant=bad)\nassert stat.S_ISREG(pst.st_mode) and not p.is_symlink() and stat.S_IMODE(pst.st_mode)==mode and post==out and {k:v for k,v in z.items() if k!='write_scope'}==other and z['write_scope']==before+[add] and len(z['write_scope'])==len(set(z['write_scope']))==103 and z['write_scope'].count(add)==1 and 'role_write_scope' not in z\nprint('LOCAL_FIXED_BUDGET_CYLINDER_PACKET_SCOPE_OK: one path appended as entry 103; packet-only; credit:false; no source/build/theorem/fixed-budget-or-cylinder-compatibility/raw-phase-generator-commutation/selector/guard-locality/local-rate/volume-uniform-rate/generator/PMF/normalized-row/kernel/full-joint-or-fixed-budget-projectivity/projective-family/cadlag/Feller/tightness/Markov/process/convergence/uniform-nonexplosion/Harris/Kolmogorov/infinite-volume-existence/thermodynamic-limit/learning-limit/runtime/NodeMeta/umbrella/scientific/capability/integration/rung credit; sha256='+H(post))"
+      ],
+      "command_id": "AMEND_LOCAL_FIXED_BUDGET_CYLINDER_SCOPE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "ecf3a4f2d75dcc3fc4d2fbf5ae6b001f7cda625213d3d0f5bf62ed65b011edd4",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "13997a0cf6c2f2589b96a8e5f4ea8474de209b2f",
+  "prepublication_tree": "50228a7bbe5501d05bd60d3c223eb0b8b7c0aac8",
+  "question": {
+    "protocol_evidence_id": "LOCAL_FIXED_BUDGET_CYLINDER_PACKET_SCOPE_V1",
+    "question_key": "CONTROL:LM_CORE_RIG:LOCAL_FIXED_BUDGET_CYLINDER_PACKET_SCOPE:V1",
+    "statement": "Can LM-CORE-RIG append exactly Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean as entry 103 while preserving all prior scope, packet mode, and every other packet field, without touching Lean source or laundering path permission into fixed-budget or cylinder compatibility, raw phase-generator commutation, actual-field-adapted paired-state, spatial-buffer, anchored-interior, selector, locality, projectivity, process, convergence, infinite-volume, thermodynamic-limit, formal, scientific, capability, integration, or rung credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0005.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2e355ae44501f5e1dcb0f8d70c217240",
+      "experiments/lm_core/research_manifests/lmw2-2e355ae44501f5e1dcb0f8d70c217240.json",
+      "program/living_mind/work_activation.json",
+      "program/living_mind/work_cutover.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2e355ae44501f5e1dcb0f8d70c217240",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "work_id": "lmw2-2e355ae44501f5e1dcb0f8d70c217240"
+}
