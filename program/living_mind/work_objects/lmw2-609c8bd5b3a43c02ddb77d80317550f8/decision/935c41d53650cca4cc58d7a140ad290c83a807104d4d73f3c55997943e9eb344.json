@@ -1,0 +1,143 @@
+{
+  "causal_inputs": [
+    "4c2b1d23da860eab486d64afff78dda04ce09667f180e4e873409d53733432af",
+    "9439253d57ebae8c66995ab85379b11f43ec1846b3718c586dc31450b0488672",
+    "e96652f9f88c6d8832d2cb14101d60b56975dd2d749726f48f4130f3e7b386ce"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "local-fixed-budget-cylinder-compatibility-qualification-only-v2",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation",
+          "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0004.json",
+          "experiments/lm_core/hypotheses/LMHYP-0005.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-609c8bd5b3a43c02ddb77d80317550f8",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_FORMAL_BLOCKED_DECISION_2026-09-02.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_FORMAL_FATAL_SOFTWARE_REVIEW_2026-09-02.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547/QUALIFY_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_EXACT_V1.g0.cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb.operational.json",
+          "experiments/lm_core/research_manifests/lmw2-609c8bd5b3a43c02ddb77d80317550f8.json",
+          "experiments/lm_core/research_manifests/lmw2-da3a1bc2ab802ea89797308e2ce39547.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/events/20260902T160936Z-LM-CORE-RIG-handoff-f57b05a51fc1.json",
+          "program/events/20260902T172738Z-LM-CORE-RIG-handoff-1fa8839f5d4b.json",
+          "program/events/20260902T174426Z-LM-CORE-RIG-handoff-d06aa17f2364.json",
+          "program/events/20260902T180628Z-LM-CORE-RIG-handoff-9876e4327689.json",
+          "program/events/20260902T182724Z-LM-CORE-RIG-handoff-bcc14816ceaa.json",
+          "program/events/20260902T183510Z-LM-CORE-RIG-handoff-b3e266f962b8.json",
+          "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/candidate/b28c1ecbe593dfde702505a09cb6fd2401cb4e5dff87b6a22d0d8216013871b1.json",
+          "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/decision/81a0350f382448480b751635f7295cf84c9646b5ee0e62c49f3dff46c717273a.json",
+          "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/review/0d3f9ea33ab9c73d387410da06d4ee505e57eae3d84ddc51bc08fd36e97fa908.json",
+          "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/work_spec/be2d4fddfd4a267a55d3cbcf90688ecb467c2d1ea865f7f1b49f78a9fe6793b3.json",
+          "program/living_mind/work_objects/lmw2-2e355ae44501f5e1dcb0f8d70c217240/candidate/c18925fbd3b16dccc4688f5b2610a875fa9b7310633da4b2da4edad655ee20d9.json",
+          "program/living_mind/work_objects/lmw2-2e355ae44501f5e1dcb0f8d70c217240/decision/205b9366ad9ffd053e5a6c93e0b3f4124bf3b08f3f82459ddeb638310dbd6667.json",
+          "program/living_mind/work_objects/lmw2-2e355ae44501f5e1dcb0f8d70c217240/review/513053a1d0fdc5b55297c5bd6f349183efd5f0a803040c2c1b202c9ad334be94.json",
+          "program/living_mind/work_objects/lmw2-2e355ae44501f5e1dcb0f8d70c217240/work_spec/ecf3a4f2d75dcc3fc4d2fbf5ae6b001f7cda625213d3d0f5bf62ed65b011edd4.json",
+          "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/candidate/e5fd9484a9584816cf0adb679fdf784f9770c6064c72defb3c2d9e92cf050ebe.json",
+          "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/decision/5491959a71ee66aecc28740a3e420fc589d7ee31fa429a526e0e04b483d9bcd1.json",
+          "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/review/9fe68cd19b17193eacdb41659eab525da476ed2299a310b274bb8f7825b135a8.json",
+          "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/work_spec/cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb.json",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-609c8bd5b3a43c02ddb77d80317550f8"
+        ]
+      },
+      "statement": "Credit-false Rung-0 scar-bound successor formal source qualification only. It depends directly and only on COMPLETE Phase48 local-volume-rate-stabilization Decision 81a0350f382448480b751635f7295cf84c9646b5ee0e62c49f3dff46c717273a / WorkSpec be2d4fddfd4a267a55d3cbcf90688ecb467c2d1ea865f7f1b49f78a9fe6793b3 and COMPLETE Phase49 packet-scope Decision 205b9366ad9ffd053e5a6c93e0b3f4124bf3b08f3f82459ddeb638310dbd6667 / WorkSpec ecf3a4f2d75dcc3fc4d2fbf5ae6b001f7cda625213d3d0f5bf62ed65b011edd4; it has no direct older dependency. The predecessor V1 Work lmw2-da3a1bc2ab802ea89797308e2ce39547, manifest da3a1bc2ab802ea89797308e2ce3954715b33698274a98971f7cf3c3df8d8d5b, WorkSpec cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb, Candidate e5fd9484a9584816cf0adb679fdf784f9770c6064c72defb3c2d9e92cf050ebe, failed focused receipt 1a1d6f6dda3f76a722ebd39c005d386c6fdab1e212013d0bde822af3afb3e353, failed runtime receipt 0c6692dc253e1ab8719d5b041221186da20b87a4db016355b630f44bb305665a / raw 8f1f5a2db3c2ccd862fa680548a5333d8f30aee60b9c327cacc2b2679d1fc810, exact 732-byte stderr a7e07750bac03fe6d0b737bd607207053408fee5d8d78a5a3652cad4189da22d, FATAL report b74d849ac3924264303ec82573da79990c0e7aa6a1df61a3000f3b82b57e8fb9, software Review 9fe68cd19b17193eacdb41659eab525da476ed2299a310b274bb8f7825b135a8, BLOCKED report 19b33ec7c7936e40c24d3160d430ce3fc81c2f4dc724647e68e2a7214e4b8f94, and BLOCKED Decision 5491959a71ee66aecc28740a3e420fc589d7ee31fa429a526e0e04b483d9bcd1 are immutable no-credit scars. The command binds their exact files, object postimages, sixteen-commit linear topology, and source-author, registration, failed-builder, FATAL-review, blocked-Decision, and settlement event/session custody through logical events f57b05a51fc1c416d9773f05549ea931fb4512ee1b1e4b7700b2625227c1114b, 1fa8839f5d4bdf5c29413b21e892e6fcc2a621cba2d39c4fcfac7a3cba345ca6, d06aa17f2364195a4915fe78d547d8575b112527cc7350976a233caf55781af3, 9876e4327689756b534f7ff4ab744bead4d3cb52146a2ac2ab416ad8ec434ea6, bcc14816ceaa8dae77efbc4068a82b90a36ce362a662cb629286a844b4dfd763, and b3e266f962b867763bcc5346d6d4e0dd3b7d28fbf213b86413626e776cf1653c. V1 remains unqualified; the repair below is not retroactive V1 evidence. At exact successor anchor 42ed59f40b0392602b0e85fe3c24b4f2acec2b77 / tree b245abef53f9f231b7e04e3e6c87e202e22002ea / Foundation tree 2723713617fad849a3d03da997dd21fe8b8a98a6, source-integration commit 81e85f3a006a0654acbbc8354f7165dce8aa723c / tree 576942c040899852b3e34d9857abefb7e117cb2d has already placed the exact source at Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean, blob 4a25f8912463510f612e400141dfc0b0cb77dd7b, SHA-256 1f1f96e2680c94e79e708e6efd7d06e86976fc7af44ba4268a1d8a7e84364e42, 61,845 bytes / 1,326 lines. Original donor 1580e1ff18077418e7ee7a5c85fef79f64f78dff and its b5d784d0e713a38bb7224a7cdc6e9f377a818509 handoff remain provenance on a non-ancestor branch, not a transplant instruction. This V2 command never cherry-picks, edits, stages, or otherwise writes the source. Its sole manifest write_path is the target only because schema v2 requires one authorized write root; that permission is deliberately unused. The compiler adds the dedicated receipt root, the command requires exact HEAD/index/filesystem source identity plus an empty whole-worktree status before and after execution, and the expected Candidate delta is solely the broker-generated focused operational receipt. The repaired Lean.Meta probe is exact SHA-256 c9fd79c4c2d2778b815bbb94dbabf6f877899ea163fe5e755d92abb0eb73cb7a, 2,645 bytes / 2,629 Unicode characters / 74 lines: its first 2,582 bytes are the V1 d662b600feb762be98360081309b16d962f53557e12d0fd655323d1f10d52819 probe and its only addition is the exact 63-byte root-main wrapper fd35e4207c85ff4ce875e539a02af5b903cfff4368f66d7315ee68052e4d136d. Under a 900-second wall, the focused build and dynamic audit both use explicit lakefile.toml/reconfigure/rehash/no-cache. The audit must return exact 114-byte stdout SHA-256 593f5ee1df9c327cb872561f332cd665bd22b23861c906a832313a5136027507 and empty stderr, after inventorying exactly 153 target-owned constants, classifying exactly 128 theorem constants, applying collectAxioms to every theorem, finding zero forbidden axioms, and obtaining exactly Classical.choice, Quot.sound, and propext. A separate exact source census binds 81 explicit public declarations: 2 abbrev, 19 ordinary def, 2 noncomputable def, and 58 theorem, with no private/local declarations. Execution is conditional on the trusted formal runner/process boundary, sanitized hardened Python -P -B -S startup, exact Foundation/root-build-control projection, nine detached package revisions/config bytes, and the sole copy-on-write cache receipt. Python, Git, Lake, and Lean executable bytes, individual cached .olean bytes, arbitrary cache contents, and a hermetic fresh-source rebuild are not attested. The scientific claim is only pairwise equality of the terminal-gated raw physical PHASE generator on strict-core Fin(2r+1) cylinder observables with a one-site PhaseState r halo for one fixed raw-record budget, under budget <= radius < innerVolume <= outerVolume, equal history counts, LocalVolumeActualFieldAdapted at each volume for that budget, and equal full radius-halo phase restrictions. It grants no selector or guard compatibility; normalized row, PMF, kernel, full-joint generator or restriction compatibility; cross-budget claim; global restriction-compatible family; projective process; Markov or strong Markov property; semigroup; cadlag; Feller; tightness; nonexplosion or uniform nonexplosion; convergence; infinite-volume existence; thermodynamic or learning limit; NodeMeta, Foundation.lean umbrella, or registry integration; empirical result; runtime/device capability; Living Mind capability, safety, integration, or architecture-rung credit. Despite owner RSCH-da622ed4f0e74fd717e3, it closes neither Phase50 nor Phase51."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "978fc920a8f444ce78efca3d0bcc7d5f8b2b4172ffb41d3f3ff92cca6d19e870",
+    "role": "decision_maker",
+    "session_id": "20260902T204127Z-fresh-lm-core-evidence-adjudicator-8caf8606"
+  },
+  "display_id": "LMFORMAL_LOCAL_FIXED_BUDGET_CYLINDER_QUALIFICATION_002",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260902T193053Z-codex-retention-sensitivity-v12-author-0331d476",
+      "20260902T194309Z-codex-retention-builder-v1-4-d1980b87",
+      "20260902T201641Z-fresh-lm-core-software-referee-6262e2c3"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "09b787c8cf7e9e5f060b079cbcd4132fdc990f29",
+  "integration_tree": "24177322f49eafb9aa692163335f50a7edc89402",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0004.json",
+      "experiments/lm_core/hypotheses/LMHYP-0005.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-609c8bd5b3a43c02ddb77d80317550f8",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_FORMAL_BLOCKED_DECISION_2026-09-02.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_FORMAL_FATAL_SOFTWARE_REVIEW_2026-09-02.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547/QUALIFY_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_EXACT_V1.g0.cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb.operational.json",
+      "experiments/lm_core/research_manifests/lmw2-609c8bd5b3a43c02ddb77d80317550f8.json",
+      "experiments/lm_core/research_manifests/lmw2-da3a1bc2ab802ea89797308e2ce39547.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/events/20260902T160936Z-LM-CORE-RIG-handoff-f57b05a51fc1.json",
+      "program/events/20260902T172738Z-LM-CORE-RIG-handoff-1fa8839f5d4b.json",
+      "program/events/20260902T174426Z-LM-CORE-RIG-handoff-d06aa17f2364.json",
+      "program/events/20260902T180628Z-LM-CORE-RIG-handoff-9876e4327689.json",
+      "program/events/20260902T182724Z-LM-CORE-RIG-handoff-bcc14816ceaa.json",
+      "program/events/20260902T183510Z-LM-CORE-RIG-handoff-b3e266f962b8.json",
+      "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/candidate/b28c1ecbe593dfde702505a09cb6fd2401cb4e5dff87b6a22d0d8216013871b1.json",
+      "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/decision/81a0350f382448480b751635f7295cf84c9646b5ee0e62c49f3dff46c717273a.json",
+      "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/review/0d3f9ea33ab9c73d387410da06d4ee505e57eae3d84ddc51bc08fd36e97fa908.json",
+      "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/work_spec/be2d4fddfd4a267a55d3cbcf90688ecb467c2d1ea865f7f1b49f78a9fe6793b3.json",
+      "program/living_mind/work_objects/lmw2-2e355ae44501f5e1dcb0f8d70c217240/candidate/c18925fbd3b16dccc4688f5b2610a875fa9b7310633da4b2da4edad655ee20d9.json",
+      "program/living_mind/work_objects/lmw2-2e355ae44501f5e1dcb0f8d70c217240/decision/205b9366ad9ffd053e5a6c93e0b3f4124bf3b08f3f82459ddeb638310dbd6667.json",
+      "program/living_mind/work_objects/lmw2-2e355ae44501f5e1dcb0f8d70c217240/review/513053a1d0fdc5b55297c5bd6f349183efd5f0a803040c2c1b202c9ad334be94.json",
+      "program/living_mind/work_objects/lmw2-2e355ae44501f5e1dcb0f8d70c217240/work_spec/ecf3a4f2d75dcc3fc4d2fbf5ae6b001f7cda625213d3d0f5bf62ed65b011edd4.json",
+      "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/candidate/e5fd9484a9584816cf0adb679fdf784f9770c6064c72defb3c2d9e92cf050ebe.json",
+      "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/decision/5491959a71ee66aecc28740a3e420fc589d7ee31fa429a526e0e04b483d9bcd1.json",
+      "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/review/9fe68cd19b17193eacdb41659eab525da476ed2299a310b274bb8f7825b135a8.json",
+      "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/work_spec/cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb.json",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-609c8bd5b3a43c02ddb77d80317550f8"
+    ]
+  },
+  "object_sha256": "935c41d53650cca4cc58d7a140ad290c83a807104d4d73f3c55997943e9eb344",
+  "object_type": "decision",
+  "prepublication_commit": "0419fcde20addb76439aaf056ce61158ed689277",
+  "prepublication_tree": "6cf8b43ef7231cf2b88bfbfab208fe031d93a03c",
+  "report": {
+    "bytes": 10789,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-609c8bd5b3a43c02ddb77d80317550f8/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_V2_DECISION_2026-09-02.md",
+    "sha256": "978fc920a8f444ce78efca3d0bcc7d5f8b2b4172ffb41d3f3ff92cca6d19e870"
+  },
+  "review_sha256s": [
+    "4c2b1d23da860eab486d64afff78dda04ce09667f180e4e873409d53733432af"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-609c8bd5b3a43c02ddb77d80317550f8",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e96652f9f88c6d8832d2cb14101d60b56975dd2d749726f48f4130f3e7b386ce"
+}
