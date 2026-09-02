@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-02T07:02:40.139158Z",
+  "branch": "codex/phase48-local-volume-rate-registration-author-v1-20260902",
+  "commit": "3f4a9f98d22007c3e5e318818b96f633e75b98f4",
+  "content_sha256": "d222cd0e31bf59a19b5bd6c3b6ce94c0cbfb3a66dc429a0c9cc09dae02020d7e",
+  "id": "20260902T070240Z-LM-CORE-RIG-handoff-d222cd0e31bf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Independent producer may plan and execute lmw2-12b188dee455cdb25143fcf89accab7a under a fresh producer session; this author performed no Lean, Lake, source, packet, render, or main mutation."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T065633Z-codex-retention-sensitivity-v12-author-584b1041",
+    "status": "complete",
+    "summary": "Registered the bounded credit-false Phase48 local-volume raw-rate stabilization formal source WorkSpec under the exact approved manifest and dependency seals.",
+    "validation": [
+      "Canonical manifest/schema/hypothesis validation PASS; proposed and actual WorkSpec be2d4fddfd4a267a55d3cbcf90688ecb467c2d1ea865f7f1b49f78a9fe6793b3 admissible; hostile exact-byte audit PASS."
+    ]
+  },
+  "schema_version": 1
+}
