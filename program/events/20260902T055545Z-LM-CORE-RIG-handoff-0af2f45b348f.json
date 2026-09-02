@@ -1,0 +1,29 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-02T05:55:45.759919Z",
+  "branch": "codex/phase48-local-volume-rate-stabilization-author-20260902",
+  "commit": "fc6f2249736491d65537761795f6e64ca4ed8c59",
+  "content_sha256": "0af2f45b348f1b224e17a5c8c3d6677b120b8da3dd5b737ad722e024eb9be6b8",
+  "id": "20260902T055545Z-LM-CORE-RIG-handoff-0af2f45b348f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "Use source-only commit fc6f2249736491d65537761795f6e64ca4ed8c59 as the exact donor identity for independent WorkSpec qualification; do not infer NodeMeta, umbrella, generator, process, or infinite-volume credit."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T053331Z-codex-retention-sensitivity-v12-author-43ffb38e",
+    "status": "complete",
+    "summary": "Phase48 local-volume-rate donor completed as the sole source-only child fc6f2249736491d65537761795f6e64ca4ed8c59 of canonical 9cc13220cfbb1b3b56e72a9a82448566cb636677. The exact source separates physical volume from record budget at the carrier/raw-address API, proves the initial left-boundary forward raw rate phaseRatePrefactor*exp(-a) is all-volume stable, and proves adjacent diagonal normalized direct phase-marginal nonprojectivity for every positive smaller volume, with a 1-to-2 regression. Scope fences exclude joint/fixed-budget projectivity, compatible generators, and all infinite-volume/process claims.",
+    "validation": [
+      "Focused command lake build Foundation.Rung0_Substrate.SizeParametricStarChainJointAdaptiveProcessLocalVolumeRateStabilization completed successfully: 8596 jobs, exit 0.",
+      "All 16 public theorem declarations passed #print axioms with bases contained in propext, Classical.choice, Quot.sound; no sorryAx.",
+      "Whole-word sorry/admit/axiom/opaque/unsafe source scan returned no matches; git diff --check passed.",
+      "Frozen source SHA-256 03ce59cdbc6c427a74c818e70d79a9e49e18dc576c70e13a27d80c1407ce907f; Git blob 096432aa80ec280e00171f31030dddf4a076d0e6; 21525 bytes; 495 LF lines; 27 public declarations."
+    ]
+  },
+  "schema_version": 1
+}
