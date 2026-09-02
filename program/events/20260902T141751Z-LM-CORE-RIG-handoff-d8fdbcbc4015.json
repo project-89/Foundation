@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-02T14:17:51.327481Z",
+  "branch": "codex/lm-core-rig-phase49-scope-convergence-integration-20260902",
+  "commit": "e5b3bc9ea799bf30a92fda0675251385c3ee295e",
+  "content_sha256": "d8fdbcbc40158624c42095e1b9cf5e5e473f8bc123c77877f372ed9111e71d3a",
+  "id": "20260902T141751Z-LM-CORE-RIG-handoff-d8fdbcbc4015",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh hostile auditor audits the exact convergence tip before any Decision publication"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260902T141414Z-codex-sol-6c34b3b9",
+    "status": "complete",
+    "summary": "Phase49 packet-scope post-Review convergence settled the formal declaration map and deterministic program views around the exact accepted Review lineage; packet, absent scoped source, WorkSpec, Candidate, Review, receipts, report, Decision state, and main were preserved. No Lean or Lake was run.",
+    "validation": [
+      "formal declaration map --check: PASS; 535 declarations; 484 proven + 0 assumed claim-orphaned; 0 inferred rung mappings",
+      "./foundationctl render --check: PROGRAM VIEWS CURRENT",
+      "./foundationctl check --strict: PASS; 31 claims; 20 packets; 1771 events; 18 organs; 535 Lean nodes",
+      "./foundationctl lm-work-object-check --work lmw2-2e355ae44501f5e1dcb0f8d70c217240: PASS; 3 objects; stage=decision_pending; blockers=[]; next_action=publish_decision; next_role=decision_maker"
+    ]
+  },
+  "schema_version": 1
+}
