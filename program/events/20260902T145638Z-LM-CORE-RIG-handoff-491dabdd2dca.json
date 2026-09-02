@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-02T14:56:38.996657Z",
+  "branch": "codex/lm-core-rig-phase49-postdecision-settlement-20260902",
+  "commit": "92741690635bf4edf29265194877410c8903e8a7",
+  "content_sha256": "491dabdd2dca6516c704f958018ea96e7d3ebb698420351b841404eb8cb33b8d",
+  "id": "20260902T145638Z-LM-CORE-RIG-handoff-491dabdd2dca",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Fresh hostile auditor audits the exact post-Decision settlement tip for CAS; do not mutate main"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260902T145344Z-codex-sol-0731908b",
+    "status": "complete",
+    "summary": "Phase49 packet-scope post-Decision settlement refreshed the formal declaration map and deterministic program views around the exact accepted Decision lineage; packet, absent scoped source, WorkSpec, Candidate, Review, reports, Decision, receipt, and main were preserved. No Lean or Lake was run.",
+    "validation": [
+      "formal declaration map --check: PASS; 535 declarations; 484 proven + 0 assumed claim-orphaned; 0 inferred rung mappings",
+      "./foundationctl render --check: PROGRAM VIEWS CURRENT",
+      "./foundationctl check --strict: PASS; 31 claims; 20 packets; 1773 events; 18 organs; 535 Lean nodes",
+      "./foundationctl lm-work-object-check --work lmw2-2e355ae44501f5e1dcb0f8d70c217240: PASS; 4 objects; stage=complete; blockers=[]; next_action=none; next_role=none"
+    ]
+  },
+  "schema_version": 1
+}
