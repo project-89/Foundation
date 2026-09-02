@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-02T08:27:50.560730Z",
+  "branch": "codex/phase48-local-volume-post-review-convergence-20260902",
+  "commit": "e4ac9c6c3c8e997e719e5967c547dc07057b8737",
+  "content_sha256": "9fb6bba1bbc39cc323fd7ad92fcd7a7a317ad3955deae3d1fd5fb09cf3cc83bb",
+  "id": "20260902T082750Z-LM-CORE-RIG-handoff-9fb6bba1bbc3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "HOLD for an independent hostile audit of the final post-handoff integration commit and tree; only afterward may a distinct decision-maker bind a Decision to Review 0d3f9ea33ab9c73d387410da06d4ee505e57eae3d84ddc51bc08fd36e97fa908. Do not mutate source or publish Decision before that audit."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260902T082454Z-codex-sol-25234b23",
+    "status": "complete",
+    "summary": "Integrated the exact reviewed Phase48 local volume rate stabilization lineage from clean main 0b1d981d9dc988d9886f1b58f44a5adb300877a0 through reviewed tip 29d52dbdf3ddb9c4de895a5dc59bb8644f22434f without changing source, receipt, Candidate, Review, report, packet, WorkSpec, or canonical main bytes. Refreshed only the creditless formal-map authority snapshot and the three stale deterministic program and Living Mind views. Work lmw2-12b188dee455cdb25143fcf89accab7a remains PASS at decision_pending with blockers []. Canonical main was not updated and no Decision was published.",
+    "validation": [
+      "Pre-handoff Review 0d3f9ea33ab9c73d387410da06d4ee505e57eae3d84ddc51bc08fd36e97fa908 PASS with punches []; lm-work-object-check PASS at decision_pending with blockers []; foundationctl check --strict PASS at 31 claims, 20 packets, 1764 events, 18 organs, and 535 Lean nodes; formal declaration map --check PASS at 535 declarations and 484 proven claim-orphaned; foundationctl render --check PASS; source SHA-256 03ce59cdbc6c427a74c818e70d79a9e49e18dc576c70e13a27d80c1407ce907f preserved; exact main and clean-branch checks PASS; no Lean or Lake command run."
+    ]
+  },
+  "schema_version": 1
+}
