@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-02T14:03:49.473418Z",
+  "branch": "codex/phase49-scope-software-review-20260902",
+  "commit": "76b16b8d92328eb5419c5131c757765699787c8a",
+  "content_sha256": "8770d354b293b4ce250b1670c22a52285d693fed92e3d493809fdb352bd752eb",
+  "id": "20260902T140349Z-LM-CORE-RIG-handoff-8770d354b293",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "Fresh decision maker adjudicates exact Candidate and Review"
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260902T135205Z-fresh-lm-core-software-referee-222dfadb",
+    "status": "complete",
+    "summary": "Phase49 packet-scope software Review PASS, punches=[]; exact report and canonical Review published; no packet, source, main, Decision, render, Lean, or Lake mutation.",
+    "validation": [
+      "./foundationctl lm-work-object-check: PASS; 3 objects; blockers=[]; stage=decision_pending",
+      "./foundationctl check --strict: PASS; 31 claims, 20 packets, 1770 events, 18 organs, 535 Lean nodes"
+    ]
+  },
+  "schema_version": 1
+}
