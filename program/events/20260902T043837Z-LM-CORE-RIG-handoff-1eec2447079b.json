@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-02T04:38:37.149543Z",
+  "branch": "codex/phase47-packet-scope-review-b55a-20260902",
+  "commit": "b2f4adcb178bf5fb227d2f8b30e057ecc11f3a53",
+  "content_sha256": "1eec2447079bb3ca9733035188bebbe6a630f302d33f5003050d74dcc9ba66c8",
+  "id": "20260902T043837Z-LM-CORE-RIG-handoff-1eec2447079b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Assign the distinct LM-CORE-RIG adjudicator to decide only the exact creditless packet-scope Candidate and PASS Review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260902T042258Z-fresh-lm-core-software-referee-d7fe0917",
+    "status": "complete",
+    "summary": "Independent PASS software Review published for the exact creditless 101-to-102 LM-CORE-RIG local-volume-rate-stabilization packet-scope Candidate; punches empty; no Lean source, build, render, Decision, integration, or main mutation.",
+    "validation": [
+      "Review 34ffdb8b0b589e9cf0e3b5e9512c7e315446a213ff32e43511dea7544328f66b PASS with punches=[]; object-check PASS at decision_pending with blockers=[]; strict program check PASS."
+    ]
+  },
+  "schema_version": 1
+}
