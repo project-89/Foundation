@@ -1,0 +1,29 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-02T18:35:10.599343Z",
+  "branch": "codex/phase49-v1-blocked-postdecision-settlement-20260902",
+  "commit": "be2e2f51f9b10a682353af5b384d34b453f712d2",
+  "content_sha256": "b3e266f962b867763bcc5346d6d4e0dd3b7d28fbf213b86413626e776cf1653c",
+  "id": "20260902T183510Z-LM-CORE-RIG-handoff-b3e266f962b8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "HOLD this exact blocked-settlement candidate for independent hostile audit; do not move main."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260902T183100Z-codex-sol-5318daa1",
+    "status": "blocked",
+    "summary": "Settled the deterministic formal map and generated projections after blocked Phase49 V1 Decision 5491959a71ee66aecc28740a3e420fc589d7ee31fa429a526e0e04b483d9bcd1; preserved the FATAL software Review and blocked disposition without integration or promotion.",
+    "validation": [
+      "Formal declaration map current: 535 declarations; 484 proven and 0 assumed claim-orphaned.",
+      "Deterministic program views current.",
+      "Strict program check passed: 31 claims, 20 packets, 1778 events, 18 organs, 535 Lean nodes.",
+      "Work lmw2-da3a1bc2ab802ea89797308e2ce39547 remains stage blocked with blocker fatal_review:software, next_role none, and next_action none."
+    ]
+  },
+  "schema_version": 1
+}
