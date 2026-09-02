@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-02T03:53:52.554174Z",
+  "branch": "codex/iv-local-volume-rate-scope-author-20260901",
+  "commit": "047c6f702eca6854268632b38d3d8ea5c8b9922c",
+  "content_sha256": "66e3ccc37eecfe791a7cfe4e3e53ddd266904e2edaec94e7a06a345863e16ead",
+  "id": "20260902T035352Z-LM-CORE-RIG-handoff-66e3ccc37eec",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "None for this retired draft; use registered work lmw2-b55a8dcb0e83382acd4f514ccd84af56."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260902T033856Z-codex-retention-sensitivity-v12-author-409d7e14",
+    "status": "paused",
+    "summary": "Superseded unpublished f66e packet-scope draft withdrawn after hostile hardening; its manifest was removed and no WorkSpec, packet command, source, build, packet mutation, commit, or credit was produced.",
+    "validation": [
+      "Worktree clean at exact base 047c6f702eca6854268632b38d3d8ea5c8b9922c; superseded manifest and WorkSpec paths absent."
+    ]
+  },
+  "schema_version": 1
+}
