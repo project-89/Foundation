@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-03T17:13:16.253450Z",
+  "branch": "codex/register-d9eb4ed1-27b5d1cb",
+  "commit": "24fe6e72b9a2843d5e1065c605c9537dbf432105",
+  "content_sha256": "0696636935792ff827510006576462da2357197265ff4ee6f6a6d36c94ac5461",
+  "id": "20260903T171316Z-LM-CORE-RIG-handoff-069663693579",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-5bb987407b988f10744a4f3fd9eb4ed1"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T171311Z-codex-retention-sensitivity-v12-author-60a68ce9",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_PHASE50_BOUNDED_DEGREE_QUALIFICATION_001 (lmw2-5bb987407b988f10744a4f3fd9eb4ed1).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
