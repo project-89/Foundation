@@ -1,0 +1,30 @@
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:93:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (LocalAligned (localVolumeCurrentTask hbudget state hactive) (indexedCyclicNeighbor ⋯ state.phase index))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:194:2: error: Tactic `apply` failed: could not unify the conclusion of `@Fin.ext`
+  ?a = ?b
+with the goal
+  volume = radius
+
+Note: The full type of `@Fin.ext` is
+  ∀ {n : ℕ} {a b : Fin n}, ↑a = ↑b → a = b
+
+case e_1
+radius volume : ℕ
+h : radius ≤ volume
+task : DegreeThreeStarChain.Task radius
+phase : PhaseState volume
+role : Fin 4
+⊢ volume = radius
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:210:8: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:217:5: warning: Variable name `hinnerAdapted` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:218:5: warning: Variable name `houterAdapted` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

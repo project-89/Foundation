@@ -1,0 +1,43 @@
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:199:10: warning: This simp argument is unused:
+  starProfile
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵t̵a̵r̵P̵r̵o̵f̵i̵l̵e̵,̵ ̵s̵t̵a̵r̵S̵i̵t̵e̵,̵[̲s̲t̲a̲r̲S̲i̲t̲e̲,̲ localVolumeTaskEmbed, localVolumePhaseRestrict, localVolumeSiteEmbed, center,
+  ̲  ̲ ̲ ̲ ̲ ̲leftArm, spoke, rightArm, connectorLeft, connectorRight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:199:55: warning: This simp argument is unused:
+  localVolumePhaseRestrict
+
+Hint: Omit it from the simp argument list.
+  simp [starProfile, starSite, localVolumeTaskEmbed, l̵o̵c̵a̵l̵V̵o̵l̵u̵m̵e̵P̵h̵a̵s̵e̵R̵e̵s̵t̵r̵i̵c̵t̵,̵localVolumeSiteEmbed, center, leftArm, spoke,
+  ̲  ̲ ̲ ̲ ̲ ̲rightArm, connectorLeft, connectorRight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:267:4: error: unsolved goals
+radius innerVolume outerVolume budget : ℕ
+hbudget : budget < radius
+hinner : radius < innerVolume
+houter : innerVolume ≤ outerVolume
+innerState : LocalVolumeBudgetState innerVolume budget
+outerState : LocalVolumeBudgetState outerVolume budget
+hcount : innerState.history.count = outerState.history.count
+hinnerAdapted : LocalVolumeActualFieldAdapted innerVolume budget innerState
+houterAdapted : LocalVolumeActualFieldAdapted outerVolume budget outerState
+_hinnerNonaligned : LocalVolumeActiveNonaligned ⋯ innerState
+_houterNonaligned : LocalVolumeActiveNonaligned ⋯ outerState
+hphase : localVolumePhaseRestrict ⋯ innerState.phase = localVolumePhaseRestrict ⋯ outerState.phase
+index : LocalVolumeCoreSite radius × Bool
+hterminal : innerState.history.Terminal ↔ outerState.history.Terminal
+hcore : localVolumeCorePhaseRestrict hinner innerState.phase = localVolumeCorePhaseRestrict ⋯ outerState.phase
+hi : ¬innerState.history.Terminal
+ho : ¬outerState.history.Terminal
+task : DegreeThreeStarChain.Task radius := ⟨innerState.history.count, ⋯⟩
+hti : localVolumeCurrentTask ⋯ innerState hi = localVolumeTaskEmbed ⋯ task
+hto : localVolumeCurrentTask ⋯ outerState ho = localVolumeTaskEmbed ⋯ task
+haligned :
+  LocalAligned (localVolumeCurrentTask ⋯ innerState hi)
+      (indexedCyclicNeighbor ⋯ innerState.phase (localVolumeCoreAddressEmbed hinner index)) ↔
+    LocalAligned (localVolumeCurrentTask ⋯ outerState ho)
+      (indexedCyclicNeighbor ⋯ outerState.phase (localVolumeCoreAddressEmbed ⋯ index))
+⊢ budget ≤ innerVolume

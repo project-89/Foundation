@@ -1,0 +1,13 @@
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:305:8: error: `Foundation.Rung0.SizeParametricStarChainJointAdaptiveProcess.localVolumeAddressedRawRate_positive` has already been declared
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:319:23: error: unsolved goals
+volume : ℕ
+phase : PhaseState volume
+site : Site volume
+⊢ 2 ≤ ?m.33
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:317:2: error: unsolved goals
+case pos
+volume : ℕ
+phase : PhaseState volume
+site : Site volume
+⊢ cyclicPred ⋯ (cyclicSucc phaseAlphabetGraph._proof_1 (phase site)) = phase site
+Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean:329:35: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`
