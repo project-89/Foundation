@@ -82,10 +82,10 @@ architecture credit. The source bundle remains byte-identical to corrected
 reviewed source `272da4e23b34b782ce5f132a79455563ac55fdbf`.
 `foundationctl check --strict` passes with 1,794 events.
 
-Readiness is not yet green because active Phase50 integrator session
-`20260903T154111Z-codex-sol-1ce5a574` currently owns the generated-view paths.
-It has been notified without interruption. The bridge has not touched those
-views, consumed a review fuse, registered a WorkSpec, or started an execution.
+At the preparation checkpoint, Phase50 integration held the generated-view
+lease, so readiness was not yet green. Its integrator was notified without
+interruption; lease ownership must be rechecked before rendering. The bridge
+has not consumed a review fuse, registered a WorkSpec, or started an execution.
 
 After that qualification and review, a learning trial still needs a validated
 finite stochastic rate/scheduler implementation (or an explicitly different
