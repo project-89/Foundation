@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-03T03:15:07.196330Z",
+  "branch": "codex/iv03-core-update-preparation-20260903",
+  "commit": "45457f1c1ba8105b0ce60b5174a3039966fa4ca3",
+  "content_sha256": "908eb30eb2ad300bed4fb3092272a33d6d0f0dffb01b7042c89a6bef0753c6aa",
+  "id": "20260903T031507Z-LM-CORE-RIG-handoff-908eb30eb2ad",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Settle one FND source-adoption bundle and single-use gate; only after main adoption register and run a distinct exact-source IV-03 formal qualifier once."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260903T025127Z-codex-retention-builder-v1-4-c85ee927",
+    "status": "complete",
+    "summary": "IV-03 developer source authoring complete; source SHA267e71ad366902327e9cde9cd7d2b1e9a4da20efe2d86e7c37a5b8846a51e84b. Six of thirty bounded checks; preserved three failed elaboration diagnostics, final build and whole-module axiom audit passed, independent exact-source developer review passed. Authoring Work operationally withdrawn with event e4cc43a1d75ecd8c4b4eca041ddd7dd9e46f59750a4dc73bd9cf114a9ca8bbb5, no Candidate or Decision. No canonical qualification or Phase49 rerun.",
+    "validation": [
+      "Developer build: 8598 jobs; axiom audit: theorems=44 forbidden=0 required=6; independent exact-source review PASS; strict check PASS31claims20packets1790events18organs535nodes."
+    ]
+  },
+  "schema_version": 1
+}
