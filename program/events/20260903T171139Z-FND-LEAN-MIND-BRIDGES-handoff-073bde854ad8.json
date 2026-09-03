@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-03T17:11:39.589792Z",
+  "branch": "codex/phase50-bounded-degree-topology-20260903",
+  "commit": "42e738493ddb54265106f58afb195eb2c39de8d4",
+  "content_sha256": "073bde854ad8b439ad477494ca5e34a6721bfb1a82d238868334e6d593e19243",
+  "id": "20260903T171139Z-FND-LEAN-MIND-BRIDGES-handoff-073bde854ad8",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fresh FND referee exact-path archival custody; hold archival suffix for the next shared release."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260903T155404Z-codex-sol-b51d3d29",
+    "status": "complete",
+    "summary": "Repaired Phase50 source-adoption gate GREEN; guarded cutover adopted exact candidate 42e738493ddb54265106f58afb195eb2c39de8d4. No post-attestation source changes. Repaired report archive remains a separate post-adoption task.",
+    "validation": [
+      "review-id=phase50-nonstar-source-custody-repair-20260903-v2",
+      "main=f03e55a0035417b8f494d92c26c2c7d5e2372e9b->42e738493ddb54265106f58afb195eb2c39de8d4; tree=0a2d10bccadf84a8497e01720b666ef2546470a1"
+    ]
+  },
+  "schema_version": 1
+}
