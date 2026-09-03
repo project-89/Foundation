@@ -110,3 +110,51 @@ restricted toy question), a numerical-error contract where applicable, and
 separately frozen task inputs, matched controls and stop conditions. This
 instrument does not earn runtimeReceipt, learning, retention, infinite-volume,
 infinite-learning, hardware or architecture credit.
+
+## Single-use source-adoption review refused — 2026-09-03
+
+The final clean candidate was
+`592427e858620dd6edeb03ce5e70f7ec48967b4b`, tree
+`fbb388b70d807ca56ecdd36df884da28a8656531`, against expected main
+`478efcfebb39fc03faae171d8f2c07e5f0e87f9b`.
+All seven owner-readiness checks passed. The exact readiness receipt has
+SHA-256 `e524d55def51e351432d55c51abb9963a07d994b900eeb92d6e6264a943c3659`.
+Independent custody review then passed for entering one certification attempt,
+not for adoption or scientific credit.
+
+Review `nursery-finite-law-bridge-592427e8-20260903-v1` ran once from
+19:49:25 to 20:26:31 UTC and returned **red**, with cutover eligibility false.
+The positive suite was invoked once and exited 1. Both hostile suites have
+invocation count zero and were not entered after the first red suite.
+The Lean build passed (8,705 jobs), and the generated proof audit passed for
+536 nodes with allowed axioms, no sorry, and no cross-rung leaks. The Foundation
+test batch ran 219 tests: 217 succeeded, one failed, and one was skipped.
+Later positive-suite stages were not reached.
+
+The exact blocker is
+`test_adversarial_session_lifecycle_freeze_and_import_guards` at
+`tests/test_foundationctl_integration.py:1337`. Its temporary clone had a
+detached HEAD, but setup called `git branch -M codex/integration-a`, which
+returned 128: `fatal: cannot rename the current branch while not on any`.
+This is a test-fixture branch-setup failure, not a nursery numerical result or
+a Lean theorem failure. No test, controller, source, fuse or gate was changed
+to turn the attempt green.
+
+The immutable attestation is stored under the shared Git directory at
+`foundation-review-control-v1/attestations/nursery-finite-law-bridge-592427e8-20260903-v1.json`,
+SHA-256 `280dc8cad9bafac4a42453031027a68c1796fc740b2b263567c72eb165140139`.
+Its retained positive log has SHA-256
+`79ea1c277e07a491894e2045e6bad63ee050162ded58275cb659a8f62778cee4`.
+The failed private review worktree and evidence remain preserved.
+
+Canonical main was confirmed clean and unchanged at the expected commit after
+the gate exited. No cutover, qualification registration, qualification run,
+learning trial or retry occurred. The main-publication coordination hold has
+been released. This status update is an archival descendant outside the
+frozen, failed candidate; it does not relabel that candidate or its receipt.
+
+The next required work is a separately authorized control-plane test-fixture
+repair that handles both attached and detached clones. Do not repair that
+infrastructure inside this experiment, delete the failed fuse, or rerun the
+same candidate. Any later source-adoption attempt needs a new exact candidate,
+fresh owner readiness, independent review and its own single-use gate.
