@@ -1078,6 +1078,144 @@ theorem measurable_markedPhysicalUpdate (center : ℕ) :
   exact h.comp (measurable_fst.fst.prodMk
     (measurable_fst.snd.prodMk measurable_snd))
 
+theorem mem_finiteMask_iff_role {m : ℕ} (k : Fin m) (edge : Fin (3 * m + 1)) :
+    edge ∈ finiteMask k ↔ ∃ role : Fin 4, edge.val = 3 * k.val + role.val := by
+  rw [finiteMask, Finset.mem_image]
+  constructor
+  · rintro ⟨role, _, rfl⟩
+    exact ⟨role, rfl⟩
+  · rintro ⟨role, hrole⟩
+    exact ⟨role, Finset.mem_univ _, Fin.ext hrole.symm⟩
+
+theorem finiteReady_iff_infiniteReady (m : ℕ) (hm : 0 < m) (k : Fin m) (field : InfiniteField) :
+    (∀ edge ∈ (finiteGeometry m hm).mask k, field edge.val = taskBaseNat k.val) ↔
+      infiniteReady k.val field := by
+  constructor
+  · intro h role
+    exact h (maskEdge k role) (Finset.mem_image.mpr ⟨role, Finset.mem_univ _, rfl⟩)
+  · intro h edge he
+    obtain ⟨role, hrole⟩ := (mem_finiteMask_iff_role k edge).mp he
+    simpa only [hrole] using h role
+
+theorem finiteAligned_iff_infiniteAligned (m : ℕ) (hm : 0 < m) (k : Fin m) (phase : InfinitePhase) :
+    LocalAligned (finiteGeometry m hm) k (fun vertex => phase vertex.val) ↔ infiniteAligned k.val phase := by
+  constructor
+  · intro h role
+    have hh := h (maskEdge k role) (Finset.mem_image.mpr ⟨role, Finset.mem_univ _, rfl⟩)
+    simpa [phaseVector, finitePhaseVector, finiteGeometry, finiteLeft, finiteRight, maskEdge] using hh
+  · intro h edge he
+    obtain ⟨role, hrole⟩ := (mem_finiteMask_iff_role k edge).mp he
+    change Real.cos (cyclicPhaseValue (dyadicResolution 0) (phase (leftNat edge.val)) -
+      cyclicPhaseValue (dyadicResolution 0) (phase (rightNat edge.val))) = _
+    simpa only [hrole] using h role
+
+theorem observedMaskEuler_restrict_displacement (m : ℕ) (hm : 0 < m)
+    (k : Fin m) (phase : InfinitePhase) (field : InfiniteField)
+    (hready : infiniteReady k.val field) (haligned : infiniteAligned k.val phase) :
+    (fun edge : Fin (3 * m + 1) => observedMaskEuler k.val phase field edge.val) =
+      fun edge => field edge.val +
+        if edge ∈ (finiteGeometry m hm).mask k then taskSignNat k.val * d else 0 := by
+  funext edge
+  rw [observedMaskEuler_eq k.val phase field hready haligned]
+  change (if ∃ role : Fin 4, edge.val = 3 * k.val + role.val
+      then taskBaseNat (k.val + 1) else field edge.val) =
+    field edge.val + if edge ∈ finiteMask k then taskSignNat k.val * d else 0
+  by_cases he : edge ∈ finiteMask k
+  · obtain ⟨role, hrole⟩ := (mem_finiteMask_iff_role k edge).mp he
+    have hlevel : field edge.val = taskBaseNat k.val := by simpa only [hrole] using hready role
+    rw [if_pos ⟨role, hrole⟩, if_pos he, hlevel, taskBaseNat_succ]
+  · have hex : ¬ ∃ role : Fin 4, edge.val = 3 * k.val + role.val :=
+      fun h => he ((mem_finiteMask_iff_role k edge).mpr h)
+    rw [if_neg hex, if_neg he, add_zero]
+
+/-- Full finite coupling-matrix transport of the literal observed scalar fold. -/
+theorem maskCLREuler_restrict_observed (m : ℕ) (hm : 0 < m)
+    (k : Fin m) (phase : InfinitePhase) (field : InfiniteField)
+    (hready : infiniteReady k.val field) (haligned : infiniteAligned k.val phase) :
+    maskCLREuler (finiteGeometry m hm) k (fun vertex => phase vertex.val)
+      (edgeField (finiteGeometry m hm) (fun edge => field edge.val)) =
+    edgeField (finiteGeometry m hm) (fun edge => observedMaskEuler k.val phase field edge.val) := by
+  have hr : ∀ edge ∈ (finiteGeometry m hm).mask k,
+      edgeField (finiteGeometry m hm) (fun edge => field edge.val)
+        ((finiteGeometry m hm).left edge) ((finiteGeometry m hm).right edge) = taskBaseNat k.val := by
+    intro edge he
+    rw [edgeField_forward]
+    exact (finiteReady_iff_infiniteReady m hm k field).mpr hready edge he
+  have ha := (finiteAligned_iff_infiniteAligned m hm k phase).mpr haligned
+  apply couplingVec_injective
+  rw [maskCLREuler_selected_displacement (finiteGeometry m hm) k (fun vertex => phase vertex.val)
+    (edgeField (finiteGeometry m hm) (fun edge => field edge.val)) (edgeField_symmetric _ _) hr ha]
+  rw [couplingVec_edgeField, couplingVec_edgeField,
+    observedMaskEuler_restrict_displacement m hm k phase field hready haligned,
+    fieldVector_add, fieldVector_mask]
+
+theorem finiteIncident_image (m : ℕ) (site : Fin (2 * m + 2)) :
+    (Finset.univ.filter (fun edge : Fin (3 * m + 1) =>
+      finiteLeft edge = site ∨ finiteRight edge = site)).image Fin.val =
+      (incidentNat site.val).filter (fun edge => edge < 3 * m + 1) := by
+  ext edge
+  simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and, mem_incidentNat]
+  constructor
+  · rintro ⟨e, he, rfl⟩
+    refine ⟨?_, e.isLt⟩
+    simpa only [finiteLeft, finiteRight, Fin.ext_iff] using he
+  · rintro ⟨he, hlt⟩
+    refine ⟨⟨edge, hlt⟩, ?_, rfl⟩
+    simpa only [finiteLeft, finiteRight, Fin.ext_iff] using he
+
+theorem sum_finiteIncident_reindex (m : ℕ) (site : Fin (2 * m + 2)) (f : ℕ → ℝ) :
+    (∑ edge ∈ Finset.univ.filter (fun edge : Fin (3 * m + 1) =>
+      finiteLeft edge = site ∨ finiteRight edge = site), f edge.val) =
+    ∑ edge ∈ (incidentNat site.val).filter (fun edge => edge < 3 * m + 1), f edge := by
+  rw [← finiteIncident_image m site, Finset.sum_image (fun _ _ _ _ h => Fin.val_injective h)]
+
+theorem incidentNat_edge_lt (m vertex edge : ℕ) (hinterior : vertex / 2 < m)
+    (he : edge ∈ incidentNat vertex) : edge < 3 * m + 1 := by
+  have hh := incident_edge_values edge vertex ((mem_incidentNat edge vertex).mp he)
+  have hmod := Nat.mod_lt vertex (by omega : 0 < 2)
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hh
+  omega
+
+theorem incidentNat_filter_interior (m vertex : ℕ) (hinterior : vertex / 2 < m) :
+    (incidentNat vertex).filter (fun edge => edge < 3 * m + 1) = incidentNat vertex := by
+  apply Finset.filter_eq_self.mpr
+  intro edge he
+  exact incidentNat_edge_lt m vertex edge hinterior he
+
+/-- The finite boundary uses exactly its present edges; no outgoing ghost rails. -/
+def truncatedLocalIncidentIncrement (m vertex : ℕ) (before after : InfinitePhase)
+    (field : InfiniteField) : ℝ :=
+  2 * ∑ edge ∈ (incidentNat vertex).filter (fun edge => edge < 3 * m + 1), field edge *
+    (Real.cos (cyclicPhaseValue (dyadicResolution 0) (before (leftNat edge)) -
+      cyclicPhaseValue (dyadicResolution 0) (before (rightNat edge))) -
+    Real.cos (cyclicPhaseValue (dyadicResolution 0) (after (leftNat edge)) -
+      cyclicPhaseValue (dyadicResolution 0) (after (rightNat edge))))
+
+theorem finiteIncidentIncrement_eq_truncated (m : ℕ) (hm : 0 < m) (site : Fin (2 * m + 2))
+    (before after : InfinitePhase) (field : InfiniteField) :
+    finiteIncidentIncrement (finiteGeometry m hm) (fun edge => field edge.val)
+      (fun vertex => before vertex.val) (fun vertex => after vertex.val) site =
+      truncatedLocalIncidentIncrement m site.val before after field := by
+  unfold finiteIncidentIncrement truncatedLocalIncidentIncrement
+  change 2 * (∑ edge ∈ Finset.univ.filter (fun edge : Fin (3 * m + 1) =>
+      finiteLeft edge = site ∨ finiteRight edge = site), field edge.val *
+      (Real.cos (cyclicPhaseValue (dyadicResolution 0) (before (leftNat edge.val)) -
+        cyclicPhaseValue (dyadicResolution 0) (before (rightNat edge.val))) -
+      Real.cos (cyclicPhaseValue (dyadicResolution 0) (after (leftNat edge.val)) -
+        cyclicPhaseValue (dyadicResolution 0) (after (rightNat edge.val))))) = _
+  congr 1
+  exact sum_finiteIncident_reindex m site (fun edge => field edge *
+    (Real.cos (cyclicPhaseValue (dyadicResolution 0) (before (leftNat edge)) -
+      cyclicPhaseValue (dyadicResolution 0) (before (rightNat edge))) -
+    Real.cos (cyclicPhaseValue (dyadicResolution 0) (after (leftNat edge)) -
+      cyclicPhaseValue (dyadicResolution 0) (after (rightNat edge)))))
+
+theorem truncatedLocalIncidentIncrement_interior (m vertex : ℕ) (hinterior : vertex / 2 < m)
+    (before after : InfinitePhase) (field : InfiniteField) :
+    truncatedLocalIncidentIncrement m vertex before after field = localIncidentIncrement vertex before after field := by
+  unfold truncatedLocalIncidentIncrement localIncidentIncrement
+  rw [incidentNat_filter_interior m vertex hinterior]
+
 end
 end SquareChainLocalLearning
 end Foundation.Rung0

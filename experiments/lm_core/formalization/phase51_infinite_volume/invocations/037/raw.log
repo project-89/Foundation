@@ -1,0 +1,498 @@
+⚠ [8493/8611] Replayed Foundation.Rung0_Substrate.FinitePushedRateJumpProcess
+warning: Foundation/Rung0_Substrate/FinitePushedRateJumpProcess.lean:43:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FinitePushedRateJumpProcess.RateSystem.exitIntensity_nonnegative`:
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FinitePushedRateJumpProcess.lean:48:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FinitePushedRateJumpProcess.RateSystem.exitIntensity_positive`:
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FinitePushedRateJumpProcess.lean:52:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FinitePushedRateJumpProcess.RateSystem.exitIntensity_stopped`:
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8497/8611] Replayed Foundation.Rung0_Substrate.Kuramoto
+warning: Foundation/Rung0_Substrate/Kuramoto.lean:43:10: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+warning: Foundation/Rung0_Substrate/Kuramoto.lean:43:46: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+⚠ [8530/8611] Replayed Foundation.Rung0_Substrate.UniformTorusGeneratorConsistency
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:177:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.thermalWeight_remainder_bound_of_increment`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:258:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:364:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:422:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.uniformDiffusionErrorMajorant_nonnegative`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:440:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.uniformDriftErrorMajorant_nonnegative`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:670:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.eventually_smallThermalMesh`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:766:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.multivariateForwardRate_positive`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:775:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.multivariateBackwardRate_positive`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8536/8611] Replayed Foundation.Rung0_Substrate.FiniteFourierTaylorEnvelope
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:86:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.FiniteFourierPolynomial.modePhase_update`:
+  [Fintype Mode]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:137:48: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:137:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:244:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.FiniteFourierPolynomial.derivativeMoment_nonnegative`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:251:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.FiniteFourierPolynomial.abs_coordinateIteratedDerivative_le`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:335:33: Variable name `hbound_nonnegative` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:511:37: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:511:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:737:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.addCircleFourierSubalgebra_separatesPoints`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:744:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.addCircleFourierSpan_dense`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8537/8611] Replayed Foundation.Rung0_Substrate.FiniteFourierGeneratorAlgebra
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:63:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_smul`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:93:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_add`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:121:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_firstCoordinateDerivative`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:141:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_secondCoordinateDerivative`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:181:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.mul_modePhase`:
+  [DecidableEq Coordinate]
+  [Fintype ObservableMode]
+  [Fintype OtherMode]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] [Fintype ObservableMode] [Fintype OtherMode] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:271:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_coordinateSum`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:320:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:505:8: automatically included section variable(s) unused in theorem `_private.Foundation.Rung0_Substrate.FiniteFourierGeneratorAlgebra.0.Foundation.Rung0.FiniteFourierGeneratorAlgebra.periodicCoordinateFunction_ext`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8549/8611] Replayed Foundation.Rung0_Substrate.MassWeightedModeMap
+warning: Foundation/Rung0_Substrate/MassWeightedModeMap.lean:82:4: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Foundation/Rung0_Substrate/MassWeightedModeMap.lean:107:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [8585/8611] Replayed Foundation.Rung0_Substrate.CLRCouplingFieldDynamics
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:44:19: Variable name `hij` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:50:19: Variable name `hij` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:93:45: Variable name `hij` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:133:31: This simp argument is unused:
+  hother
+
+Hint: Omit it from the simp argument list.
+  simp [setReciprocalBond, h̵o̵t̵h̵e̵r,̵ ̵r̵eciprocalBondCue, hforward, hreverse]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:143:82: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:144:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:153:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:155:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8593/8611] Replayed Foundation.Rung0_Substrate.BoundedDegreeLearningGadgets
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgets.lean:55:17: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  simp [support,̵ ̵e̵q̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgets.lean:92:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8594/8611] Replayed Foundation.Rung0_Substrate.BoundedDegreeLearningGadgetCascade
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean:78:38: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [edgeCue, reciprocalBondCue, P̵i̵L̵p̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵(g.edge_lt edge).ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean:81:38: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [edgeCue, reciprocalBondCue, Pi̵L̵p̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵P̵rod.mk.injEq, heq, hn.1, hn.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean:110:32: This simp argument is unused:
+  Finset.sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [mul_ite, mul_zero,̵ ̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵i̵t̵e̵_̵e̵q̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8595/8611] Replayed Foundation.Rung0_Substrate.BoundedDegreeLearningGadgetProcess
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:48:16: Variable name `g` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8599/8611] Replayed Foundation.Rung0_Substrate.SquareChainLocalLearning
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:270:24: This simp argument is unused:
+  Finset.card_filter_eq_zero_iff
+
+Hint: Omit it from the simp argument list.
+  simp [upperCount,̵ ̵F̵i̵n̵s̵e̵t̵.̵c̵a̵r̵d̵_̵f̵i̵l̵t̵e̵r̵_̵e̵q̵_̵z̵e̵r̵o̵_̵i̵f̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:407:24: This simp argument is unused:
+  Function.update_of_ne he
+
+Hint: Omit it from the simp argument list.
+  simp [ht, he,̵ ̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:425:28: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_cons,̵ ̵L̵i̵s̵t̵.̵m̵e̵m̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:590:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:635:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:687:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:719:40: This simp argument is unused:
+  binaryLevel
+
+Hint: Omit it from the simp argument list.
+  simp [bi̵n̵a̵r̵y̵L̵e̵v̵e̵l̵,̵ ̵b̵_gt_a.ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:746:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:996:51: This simp argument is unused:
+  hprev
+
+Hint: Omit it from the simp argument list.
+  simp [localRepresentative, localCoordinates, hp̵r̵ev̵,̵ ̵h̵e̵q]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8602/8611] Replayed Foundation.Rung0_Substrate.TimedFiniteWordLawFullProjectivity
+warning: Foundation/Rung0_Substrate/TimedFiniteWordLawFullProjectivity.lean:441:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.TimedFiniteWordLawFullProjectivity.attachTimesKernel_map_restrictHorizon_eq_labelSum`:
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8603/8611] Replayed Foundation.Rung0_Substrate.TimedFiniteWordLawFinalProjectivity
+warning: Foundation/Rung0_Substrate/TimedFiniteWordLawFinalProjectivity.lean:126:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.TimedFiniteWordLawFinalProjectivity.labelSum_eq_survivorCountSum`:
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/TimedFiniteWordLawFinalProjectivity.lean:161:13: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  simp only ̵[̵F̵i̵n̵.̵v̵a̵l̵_̵m̵k̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/TimedFiniteWordLawFinalProjectivity.lean:263:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.TimedFiniteWordLawFinalProjectivity.timedFiniteWordMeasure_map_restrictHorizon`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8604/8611] Replayed Foundation.Rung0_Substrate.OrderedArrivalFiniteShadow
+warning: Foundation/Rung0_Substrate/OrderedArrivalFiniteShadow.lean:234:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.OrderedArrivalFiniteShadow.measurable_orderedArrivalShadow`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/OrderedArrivalFiniteShadow.lean:310:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.OrderedArrivalFiniteShadow.sortedTimedFiniteWordMeasure_map_forgetTimes`:
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8605/8611] Replayed Foundation.Rung0_Substrate.OrderedArrivalOrderStatistics
+warning: Foundation/Rung0_Substrate/OrderedArrivalOrderStatistics.lean:47:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: Foundation/Rung0_Substrate/OrderedArrivalOrderStatistics.lean:103:57: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/OrderedArrivalOrderStatistics.lean:150:55: Variable name `htime` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/OrderedArrivalOrderStatistics.lean:282:23: Variable name `hfrequency` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8608/8611] Replayed Foundation.Rung0_Substrate.FinitePushedRateJumpProcessClock
+info: Foundation/Rung0_Substrate/FinitePushedRateJumpProcessClock.lean:523:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Foundation/Rung0_Substrate/FinitePushedRateJumpProcessClock.lean:681:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/FinitePushedRateJumpProcessClock.lean:881:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FinitePushedRateJumpProcessClock.measurableSet_crosses`:
+  [Nonempty State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [8609/8611] Building Foundation.Rung0_Substrate.CountableMarkedLocalClocks (20s)
+trace: .> LEAN_PATH=/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/build/lib/lean /Users/parzival/.elan/toolchains/leanprover--lean4---v4.31.0-rc1/bin/lean /private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean -o /private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/build/lib/lean/Foundation/Rung0_Substrate/CountableMarkedLocalClocks.olean -i /private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/build/lib/lean/Foundation/Rung0_Substrate/CountableMarkedLocalClocks.ilean -c /private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/build/ir/Foundation/Rung0_Substrate/CountableMarkedLocalClocks.c --setup /private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree/.lake/build/ir/Foundation/Rung0_Substrate/CountableMarkedLocalClocks.setup.json --json
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:463:15: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [Set.mem_s̵e̵t̵O̵f̵_̵e̵q̵,̵ ̵S̵e̵t̵.̵m̵e̵m̵_̵iUnion]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:517:13: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  simp only ̵[̵F̵i̵n̵.̵v̵a̵l̵_̵m̵k̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:660:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.mem_wordPattern`:
+  [MeasurableSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:805:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FirstAccepted.searchExists`:
+  [MeasurableSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:811:56: failed to synthesize instance of type class
+  DecidablePred (searchPred accepted sample)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:822:2: failed to synthesize instance of type class
+  (x : Stream M) → DecidablePred (searchPred accepted x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:827:13: failed to synthesize instance of type class
+  DecidablePred (searchPred accepted sample)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:830:6: Type mismatch
+  hj
+has type
+  (sample (Nat.find ⋯)).2 ∈ accepted
+but is expected to have type
+  (sample (index accepted sample)).2 ∈ accepted
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:833:10: failed to synthesize instance of type class
+  DecidablePred (searchPred accepted sample)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:833:54: Application type mismatch: The argument
+  hk
+has type
+  k < index accepted sample
+but is expected to have type
+  k < Nat.find ⋯
+in the application
+  Nat.find_min (searchExists accepted sample) hk
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:826:66: unsolved goals
+case refine_1
+M : Type u_1
+inst✝ : MeasurableSpace M
+accepted : Set M
+sample : Stream M
+hsome : ∃ n, (sample n).2 ∈ accepted
+⊢ DecidablePred (searchPred accepted sample)
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:862:8: failed to synthesize instance of type class
+  (n : ℕ) → DecidablePred fun x => searchPred accepted x n
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:889:23: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.220
+
+Note: Expected a function because this term is being applied to the argument
+  _
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:910:43: failed to synthesize instance of type class
+  DecidablePred (searchPred accepted sample)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:991:27: Invalid field notation: Type of
+  i
+is not known; cannot resolve field `castSucc`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Fin.castSucc`
+  • `Fin2.castSucc`
+error: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1020:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.163 ((fun waits => elapsedCount waits ↑t) ⁻¹' {n})
+in the target expression
+  (waitSequenceMeasure ↑Λ ⋯) {x | elapsedCount x ↑t = n} = Po(Λ * t) {n}
+
+Λ t : ℝ≥0
+hΛ : 0 < Λ
+n : ℕ
+this : IsProbabilityMeasure (expMeasure ↑Λ) := isProbabilityMeasure_expMeasure (NNReal.coe_pos.mpr hΛ)
+hp : Measure.map (iidPrefix (n + 1)) (waitSequenceMeasure ↑Λ ⋯) = Measure.pi fun x => expMeasure ↑Λ
+hc : Measure.map (fun x => elapsedCount x ↑t) (waitSequenceMeasure ↑Λ ⋯) = Po(Λ * t)
+⊢ (waitSequenceMeasure ↑Λ ⋯) {x | elapsedCount x ↑t = n} = Po(Λ * t) {n}
+error: Lean exited with code 1
+Some required targets logged failures:
+- Foundation.Rung0_Substrate.CountableMarkedLocalClocks
+error: build failed

@@ -60,3 +60,17 @@ errors. New front, finite-field bridge, and all-time cadlag source is present
 but has not yet received a complete successful combined check. All numbered
 snapshots and failures through invocation 26 are preserved. No capstone,
 umbrella import, scientific acceptance or full Phase51 completion is claimed.
+
+## Intermediate checkpoint after invocation 40
+
+Status remains incomplete. Invocation 35 checked the complete two-sided marked
+Poisson-word splitting law, including the actual count/reservoir pushforward,
+and the exact finite observed-matrix-Euler/scalar-fold transport and truncated
+incident energy identity. The generic random-prefix fresh-tail law is checked.
+The new intrinsic clock-solution existence/uniqueness and whole-field front
+anchor blocks are present; their combined check is waiting on the current
+first-accepted-block probability elaboration fixes. Invocation 40 failed with
+those exact errors retained. No full finite raw path-law bridge, full interval
+increment theorem, final convergence theorem, positive-control capstone,
+NodeMeta or umbrella import is claimed. All source snapshots and raw failures
+through invocation 40 are preserved under the original unchanged budget.

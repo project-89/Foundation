@@ -854,6 +854,463 @@ theorem graphicalProcess_measurable_cadlag [MeasurableSpace Alphabet] [Topologic
   filter_upwards [goodClocks_ae rate duration hduration] with sample hs
   exact fun initial => graphicalProcess_cadlag rule duration hduration sample hs initial
 
+def ringTime (duration : ℝ≥0) (sample : Sample) (index : EventIndex) : ℝ :=
+  eventTime duration sample index.1 index.2
+
+def RingActive (sample : Sample) (index : EventIndex) : Prop :=
+  index.2 < count sample index.1
+
+def QuietCoordinate (duration : ℝ≥0) (sample : Sample)
+    (coordinate : ℕ) (s t : ℝ) : Prop :=
+  ∀ index, RingActive sample index → InFootprint index.1.1 coordinate →
+    ¬ (s < ringTime duration sample index ∧ ringTime duration sample index ≤ t)
+
+def QuietBeforeFootprint (duration : ℝ≥0) (sample : Sample)
+    (center : ℕ) (s t : ℝ) : Prop :=
+  ∀ coordinate, InFootprint center coordinate →
+    ∀ index, RingActive sample index → InFootprint index.1.1 coordinate →
+      ¬ (s < ringTime duration sample index ∧ ringTime duration sample index < t)
+
+/-- Intrinsic clock equations, including the absence of spontaneous changes.
+No equality with a constructed replay or assumed influence bound is a premise. -/
+structure LocalClockSolution (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (sample : Sample) (initial : Configuration Alphabet)
+    (path : ℝ → Configuration Alphabet) : Prop where
+  initial : path 0 = initial
+  noSpontaneous : ∀ coordinate s t, s ≤ t →
+    QuietCoordinate duration sample coordinate s t → path t coordinate = path s coordinate
+  atRing : ∀ index, RingActive sample index → ∀ s, s < ringTime duration sample index →
+    QuietBeforeFootprint duration sample index.1.1 s (ringTime duration sample index) →
+    ∀ coordinate, InFootprint index.1.1 coordinate →
+      path (ringTime duration sample index) coordinate =
+        rule.update index.1.1 (mark sample index.1 index.2).2 (path s) coordinate
+
+lemma LocalClockSolution.oneRing_prefix
+    {rule : RadiusOneRule Alphabet Payload} {duration : ℝ≥0} {sample : Sample}
+    {initial : Configuration Alphabet} {path : ℝ → Configuration Alphabet}
+    (hsol : LocalClockSolution rule duration sample initial path)
+    (boundary : ℕ) (index : EventIndex) (hactive : RingActive sample index)
+    (hcenter : index.1.1 < boundary) (s : ℝ)
+    (hst : s < ringTime duration sample index)
+    (hisolated : ∀ other, RingActive sample other →
+      (∃ coordinate, coordinate ≤ boundary ∧ InFootprint other.1.1 coordinate) →
+      s < ringTime duration sample other →
+      ringTime duration sample other ≤ ringTime duration sample index → other = index) :
+    PrefixAgree boundary (path (ringTime duration sample index))
+      (rule.update index.1.1 (mark sample index.1 index.2).2 (path s)) := by
+  have hquiet : QuietBeforeFootprint duration sample index.1.1 s
+      (ringTime duration sample index) := by
+    intro coordinate hfoot other ho hother htime
+    have hc : coordinate ≤ boundary := by
+      rcases hfoot with ⟨hc, _⟩
+      omega
+    have heq := hisolated other ho ⟨coordinate, hc, hother⟩ htime.1 htime.2.le
+    subst other
+    exact (lt_irrefl _) htime.2
+  intro coordinate hc
+  by_cases hfoot : InFootprint index.1.1 coordinate
+  · exact hsol.atRing index hactive s hst hquiet coordinate hfoot
+  · rw [rule.unchanged index.1.1 (mark sample index.1 index.2).2 (path s) coordinate hfoot]
+    apply hsol.noSpontaneous coordinate s (ringTime duration sample index) hst.le
+    intro other ho hother htime
+    have heq := hisolated other ho ⟨coordinate, hc, hother⟩ htime.1 htime.2
+    subst other
+    exact hfoot hother
+
+lemma LocalClockSolution.replay_of_complete_word
+    {rule : RadiusOneRule Alphabet Payload} {duration : ℝ≥0} {sample : Sample}
+    {initial : Configuration Alphabet} {path : ℝ → Configuration Alphabet}
+    (hsol : LocalClockSolution rule duration sample initial path)
+    (boundary : ℕ) (events : List EventIndex) (s T : ℝ)
+    (state : Configuration Alphabet) (hst : s ≤ T)
+    (horder : events.Pairwise (fun i j =>
+      ringTime duration sample i < ringTime duration sample j))
+    (hword : ∀ i ∈ events, RingActive sample i ∧ i.1.1 < boundary ∧
+      s < ringTime duration sample i ∧ ringTime duration sample i ≤ T)
+    (hcomplete : ∀ i, RingActive sample i →
+      (∃ q, q ≤ boundary ∧ InFootprint i.1.1 q) →
+      s < ringTime duration sample i → ringTime duration sample i ≤ T → i ∈ events)
+    (hagree : PrefixAgree boundary (path s) state) :
+    PrefixAgree boundary (path T) (indexReplay rule sample state events) := by
+  induction events generalizing s state with
+  | nil =>
+      intro coordinate hc
+      change path T coordinate = state coordinate
+      calc
+        path T coordinate = path s coordinate := by
+          apply hsol.noSpontaneous coordinate s T hst
+          intro index hactive hfoot htime
+          have hmem := hcomplete index hactive ⟨coordinate, hc, hfoot⟩ htime.1 htime.2
+          simpa using hmem
+        _ = state coordinate := hagree coordinate hc
+  | cons head tail ih =>
+      have hh := hword head (by simp)
+      have hstrict (index : EventIndex) (hi : index ∈ tail) :
+          ringTime duration sample head < ringTime duration sample index :=
+        (List.pairwise_cons.mp horder).1 index hi
+      have hisolated : ∀ other, RingActive sample other →
+          (∃ coordinate, coordinate ≤ boundary ∧ InFootprint other.1.1 coordinate) →
+          s < ringTime duration sample other →
+          ringTime duration sample other ≤ ringTime duration sample head → other = head := by
+        intro other ho htouch hsother htother
+        have hi := hcomplete other ho htouch hsother (htother.trans hh.2.2.2)
+        rcases List.mem_cons.mp hi with heq | htail
+        · exact heq
+        · exact False.elim ((not_lt_of_ge htother) (hstrict other htail))
+      have hstep := hsol.oneRing_prefix boundary head hh.1 hh.2.1 s hh.2.2.1 hisolated
+      have hagree' : PrefixAgree boundary (path (ringTime duration sample head))
+          (rule.update head.1.1 (mark sample head.1 head.2).2 state) := by
+        intro coordinate hc
+        exact (hstep coordinate hc).trans
+          (update_prefix_local rule hh.2.1 (mark sample head.1 head.2).2
+            hagree coordinate hc)
+      have htailword : ∀ index ∈ tail, RingActive sample index ∧ index.1.1 < boundary ∧
+          ringTime duration sample head < ringTime duration sample index ∧
+          ringTime duration sample index ≤ T := by
+        intro index hi
+        have hh' := hword index (List.mem_cons_of_mem head hi)
+        exact ⟨hh'.1, hh'.2.1, hstrict index hi, hh'.2.2.2⟩
+      have htailcomplete : ∀ index, RingActive sample index →
+          (∃ q, q ≤ boundary ∧ InFootprint index.1.1 q) →
+          ringTime duration sample head < ringTime duration sample index →
+          ringTime duration sample index ≤ T → index ∈ tail := by
+        intro index hi htouch hafter ht
+        have hw := hcomplete index hi htouch (hh.2.2.1.trans hafter) ht
+        rcases List.mem_cons.mp hw with heq | htail
+        · subst index
+          exact False.elim ((lt_irrefl _) hafter)
+        · exact htail
+      change PrefixAgree boundary (path T)
+        (indexReplay rule sample
+          (rule.update head.1.1 (mark sample head.1 head.2).2 state) tail)
+      exact ih (ringTime duration sample head)
+        (rule.update head.1.1 (mark sample head.1 head.2).2 state)
+        hh.2.2.2 (List.pairwise_cons.mp horder).2 htailword htailcomplete hagree'
+
+lemma filter_ordered_split (τ : EventIndex → ℝ) (s : ℝ)
+    (keep : EventIndex → Prop) (hkeep : ∀ index, τ index ≤ s → keep index)
+    (indices : List EventIndex)
+    (horder : indices.Pairwise (fun i j => τ i ≤ τ j)) :
+    indices.filter (fun i => keep i) =
+      indices.filter (fun i => τ i ≤ s) ++
+        indices.filter (fun i => s < τ i ∧ keep i) := by
+  classical
+  induction indices with
+  | nil => rfl
+  | cons head tail ih =>
+      have ih' := ih (List.pairwise_cons.mp horder).2
+      by_cases hs : τ head ≤ s
+      · have hk := hkeep head hs
+        have hn : ¬ s < τ head := not_lt_of_ge hs
+        simp [List.filter_cons, hs, hk, hn, ih']
+      · have hlt : s < τ head := lt_of_not_ge hs
+        have hnil : tail.filter (fun i => τ i ≤ s) = [] := by
+          apply List.filter_eq_nil_iff.mpr
+          intro index hi
+          have ho := (List.pairwise_cons.mp horder).1 index hi
+          simpa only [decide_eq_true_eq] using (not_le_of_gt (hlt.trans_le ho))
+        by_cases hk : keep head
+        · simp [List.filter_cons, hs, hk, hlt, ih', hnil]
+        · simp [List.filter_cons, hs, hk, hlt, ih']
+
+lemma filter_ordered_at_ring (τ : EventIndex → ℝ) (index : EventIndex)
+    (indices : List EventIndex)
+    (horder : indices.Pairwise (fun i j => τ i < τ j)) (hindex : index ∈ indices) :
+    indices.filter (fun i => τ i ≤ τ index) =
+      indices.filter (fun i => τ i < τ index) ++ [index] := by
+  classical
+  induction indices with
+  | nil => simp at hindex
+  | cons head tail ih =>
+      rcases List.mem_cons.mp hindex with heq | htail
+      · subst index
+        have hle : tail.filter (fun i => τ i ≤ τ head) = [] := by
+          apply List.filter_eq_nil_iff.mpr
+          intro i hi
+          simpa only [decide_eq_true_eq] using
+            (not_le_of_gt ((List.pairwise_cons.mp horder).1 i hi))
+        have hlt : tail.filter (fun i => τ i < τ head) = [] := by
+          apply List.filter_eq_nil_iff.mpr
+          intro i hi
+          simpa only [decide_eq_true_eq] using
+            (not_lt_of_ge ((List.pairwise_cons.mp horder).1 i hi).le)
+        simp [List.filter_cons, hle, hlt]
+      · have hlt := (List.pairwise_cons.mp horder).1 index htail
+        have heq := ih (List.pairwise_cons.mp horder).2 htail
+        simp [List.filter_cons, hlt, hlt.le, heq]
+
+lemma indexReplay_append (rule : RadiusOneRule Alphabet Payload) (sample : Sample)
+    (initial : Configuration Alphabet) (left right : List EventIndex) :
+    indexReplay rule sample initial (left ++ right) =
+      indexReplay rule sample (indexReplay rule sample initial left) right := by
+  simp only [indexReplay, replay, List.map_append, List.foldl_append]
+
+lemma indexReplay_unchanged (rule : RadiusOneRule Alphabet Payload) (sample : Sample)
+    (indices : List EventIndex) (coordinate : ℕ) (state : Configuration Alphabet)
+    (houtside : ∀ index ∈ indices, ¬ InFootprint index.1.1 coordinate) :
+    indexReplay rule sample state indices coordinate = state coordinate := by
+  induction indices generalizing state with
+  | nil => rfl
+  | cons head tail ih =>
+      change indexReplay rule sample
+        (rule.update head.1.1 (mark sample head.1 head.2).2 state) tail coordinate = state coordinate
+      rw [ih _ (fun index hi => houtside index (List.mem_cons_of_mem head hi))]
+      exact rule.unchanged head.1.1 (mark sample head.1 head.2).2 state coordinate
+        (houtside head (by simp))
+
+lemma indexReplay_timeFilter_quiet (rule : RadiusOneRule Alphabet Payload)
+    (sample : Sample) (initial : Configuration Alphabet) (indices : List EventIndex)
+    (τ : EventIndex → ℝ) (horder : indices.Pairwise (fun i j => τ i ≤ τ j))
+    (coordinate : ℕ) (s t : ℝ) (hst : s ≤ t)
+    (hquiet : ∀ index ∈ indices, s < τ index → τ index ≤ t →
+      ¬ InFootprint index.1.1 coordinate) :
+    indexReplay rule sample initial (indices.filter (fun i => τ i ≤ t)) coordinate =
+      indexReplay rule sample initial (indices.filter (fun i => τ i ≤ s)) coordinate := by
+  rw [filter_ordered_split τ s (fun i => τ i ≤ t)
+    (fun _ hi => hi.trans hst) indices horder, indexReplay_append]
+  apply indexReplay_unchanged
+  intro index hi
+  have hm := List.mem_filter.mp hi
+  have ht : s < τ index ∧ τ index ≤ t := by
+    simpa only [decide_eq_true_eq] using hm.2
+  exact hquiet index hm.1 ht.1 ht.2
+
+lemma indexReplay_timeFilter_atRing (rule : RadiusOneRule Alphabet Payload)
+    (sample : Sample) (initial : Configuration Alphabet) (indices : List EventIndex)
+    (τ : EventIndex → ℝ) (horder : indices.Pairwise (fun i j => τ i < τ j))
+    (index : EventIndex) (hindex : index ∈ indices) (s : ℝ) (hst : s < τ index)
+    (hquiet : ∀ coordinate, InFootprint index.1.1 coordinate →
+      ∀ other ∈ indices, s < τ other → τ other < τ index →
+        ¬ InFootprint other.1.1 coordinate)
+    (coordinate : ℕ) (hcoordinate : InFootprint index.1.1 coordinate) :
+    indexReplay rule sample initial (indices.filter (fun i => τ i ≤ τ index)) coordinate =
+      rule.update index.1.1 (mark sample index.1 index.2).2
+        (indexReplay rule sample initial (indices.filter (fun i => τ i ≤ s))) coordinate := by
+  rw [filter_ordered_at_ring τ index indices horder hindex, indexReplay_append]
+  change rule.update index.1.1 (mark sample index.1 index.2).2
+    (indexReplay rule sample initial (indices.filter (fun i => τ i < τ index))) coordinate = _
+  apply rule.reads
+  · intro q hq
+    rw [filter_ordered_split τ s (fun i => τ i < τ index)
+      (fun _ hi => lt_of_le_of_lt hi hst) indices (horder.imp (fun h => h.le)),
+      indexReplay_append]
+    apply indexReplay_unchanged
+    intro other hi
+    have hm := List.mem_filter.mp hi
+    have ht : s < τ other ∧ τ other < τ index := by
+      simpa only [decide_eq_true_eq] using hm.2
+    exact hquiet q hq other hm.1 ht.1 ht.2
+  · exact hcoordinate
+
+lemma ringTime_pos_of_good (duration : ℝ≥0) (sample : Sample)
+    (hgood : GoodClocks duration sample) (index : EventIndex) :
+    0 < ringTime duration sample index := by
+  dsimp only [ringTime, eventTime]
+  exact add_pos_of_nonneg_of_pos
+    (mul_nonneg (Nat.cast_nonneg _) duration.2) (hgood.1 index.1 index.2).1
+
+lemma ringTime_slab_lt (duration : ℝ≥0) (sample : Sample)
+    (hgood : GoodClocks duration sample) (slabs : ℕ) (index : EventIndex)
+    (htime : ringTime duration sample index ≤ (slabs : ℝ) * duration) :
+    index.1.2 < slabs := by
+  by_contra hn
+  have hs : (slabs : ℝ) ≤ index.1.2 := by
+    exact_mod_cast (show slabs ≤ index.1.2 by omega)
+  have hmul := mul_le_mul_of_nonneg_right hs duration.2
+  have hstrict : (slabs : ℝ) * duration < ringTime duration sample index :=
+    lt_of_le_of_lt hmul (lt_add_of_pos_right _ (hgood.1 index.1 index.2).1)
+  exact (not_lt_of_ge htime) hstrict
+
+lemma chronologicalIndices_strict (duration : ℝ≥0) (sample : Sample)
+    (hgood : GoodClocks duration sample) (columns slabs : ℕ) :
+    (chronologicalIndices duration sample columns slabs).Pairwise
+      (fun i j => ringTime duration sample i < ringTime duration sample j) := by
+  have hle : (chronologicalIndices duration sample columns slabs).Pairwise
+      (fun i j => ringTime duration sample i ≤ ringTime duration sample j) := by
+    change List.Pairwise (timeLE duration sample)
+      ((finiteWindowIndices sample columns slabs).toList.insertionSort (timeLE duration sample))
+    exact List.pairwise_insertionSort (timeLE duration sample)
+      (finiteWindowIndices sample columns slabs).toList
+  have hnd : (chronologicalIndices duration sample columns slabs).Nodup :=
+    (List.perm_insertionSort (timeLE duration sample)
+      (finiteWindowIndices sample columns slabs).toList).symm.nodup (Finset.nodup_toList _)
+  exact List.Pairwise.imp₂
+    (fun i j hij hne => lt_of_le_of_ne hij (fun heq => hne (hgood.2.1 heq))) hle hnd
+
+lemma active_mem_chronological_of_touches_prefix
+    (duration : ℝ≥0) (sample : Sample) (hgood : GoodClocks duration sample)
+    (boundary slabs : ℕ) (hbarrier : BarrierUpTo sample slabs boundary)
+    (index : EventIndex) (hactive : RingActive sample index)
+    (htouch : ∃ q, q ≤ boundary ∧ InFootprint index.1.1 q)
+    (htime : ringTime duration sample index ≤ (slabs : ℝ) * duration) :
+    index ∈ chronologicalIndices duration sample boundary slabs := by
+  have hslab := ringTime_slab_lt duration sample hgood slabs index htime
+  have hb := hbarrier index.1.2 hslab
+  have hne : index.1.1 ≠ boundary := by
+    intro heq
+    have hcell : index.1 = (boundary, index.1.2) := Prod.ext heq rfl
+    have hz : count sample index.1 = 0 := by rw [hcell]; exact hb.1
+    change index.2 < count sample index.1 at hactive
+    omega
+  have hne' : index.1.1 ≠ boundary + 1 := by
+    intro heq
+    have hcell : index.1 = (boundary + 1, index.1.2) := Prod.ext heq rfl
+    have hz : count sample index.1 = 0 := by rw [hcell]; exact hb.2
+    change index.2 < count sample index.1 at hactive
+    omega
+  have hcenter : index.1.1 < boundary := by
+    obtain ⟨q, hq, hfoot⟩ := htouch
+    rcases hfoot with ⟨_, hi⟩
+    omega
+  exact (chronologicalIndices_mem duration sample boundary slabs index).mpr
+    ⟨hcenter, hslab, hactive⟩
+
+lemma LocalClockSolution.eq_finiteEvaluation
+    {rule : RadiusOneRule Alphabet Payload} {duration : ℝ≥0} {sample : Sample}
+    {initial : Configuration Alphabet} {path : ℝ → Configuration Alphabet}
+    (hsol : LocalClockSolution rule duration sample initial path)
+    (hgood : GoodClocks duration sample) (boundary slabs : ℕ)
+    (hbarrier : BarrierUpTo sample slabs boundary) (time : ℝ) (hzero : 0 ≤ time)
+    (htime : time ≤ (slabs : ℝ) * duration) :
+    PrefixAgree boundary (path time)
+      (finiteEvaluation rule duration sample initial boundary slabs time) := by
+  let events := (chronologicalIndices duration sample boundary slabs).filter
+    (fun i => ringTime duration sample i ≤ time)
+  change PrefixAgree boundary (path time) (indexReplay rule sample initial events)
+  refine hsol.replay_of_complete_word boundary events 0 time initial hzero ?_ ?_ ?_ ?_
+  · exact (chronologicalIndices_strict duration sample hgood boundary slabs).filter _
+  · intro index hi
+    have hm := List.mem_filter.mp hi
+    have hw := (chronologicalIndices_mem duration sample boundary slabs index).mp hm.1
+    refine ⟨hw.2.2, hw.1, ringTime_pos_of_good duration sample hgood index, ?_⟩
+    simpa only [decide_eq_true_eq] using hm.2
+  · intro index hactive htouch _ hindexTime
+    apply List.mem_filter.mpr
+    refine ⟨active_mem_chronological_of_touches_prefix duration sample hgood
+      boundary slabs hbarrier index hactive htouch (hindexTime.trans htime), ?_⟩
+    simpa only [decide_eq_true_eq] using hindexTime
+  · intro coordinate _
+    exact congrFun hsol.initial coordinate
+
+lemma finiteEvaluation_of_nonpos (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (sample : Sample) (hgood : GoodClocks duration sample)
+    (initial : Configuration Alphabet) (columns slabs : ℕ) (time : ℝ) (htime : time ≤ 0) :
+    finiteEvaluation rule duration sample initial columns slabs time = initial := by
+  have hfilter : (chronologicalIndices duration sample columns slabs).filter
+      (fun index => eventTime duration sample index.1 index.2 ≤ time) = [] := by
+    apply List.filter_eq_nil_iff.mpr
+    intro index _
+    simpa only [decide_eq_true_eq, ringTime] using
+      (not_le_of_gt (lt_of_le_of_lt htime (ringTime_pos_of_good duration sample hgood index)))
+  unfold finiteEvaluation
+  rw [hfilter]
+  rfl
+
+lemma graphicalProcess_of_nonpos (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (sample : Sample) (hgood : GoodClocks duration sample)
+    (initial : Configuration Alphabet) (time : ℝ) (htime : time ≤ 0) :
+    graphicalProcess rule duration sample initial time = initial := by
+  funext coordinate
+  exact congrFun (finiteEvaluation_of_nonpos rule duration sample hgood initial
+    (selectedBoundary sample (horizonSlabs duration time) coordinate)
+    (horizonSlabs duration time) time htime) coordinate
+
+lemma graphicalProcess_isLocalClockSolution (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (hduration : 0 < duration) (sample : Sample)
+    (hgood : GoodClocks duration sample) (initial : Configuration Alphabet) :
+    LocalClockSolution rule duration sample initial
+      (graphicalProcess rule duration sample initial) := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact graphicalProcess_of_nonpos rule duration sample hgood initial 0 le_rfl
+  · intro coordinate s t hst hquiet
+    let slabs := horizonSlabs duration t
+    have ht : t ≤ (slabs : ℝ) * duration :=
+      le_of_lt (horizonSlabs_cover duration hduration t)
+    obtain ⟨boundary, hboundary, hbarrier⟩ := hgood.2.2 slabs coordinate
+    rw [graphicalProcess_eq_finite rule duration hduration sample hgood initial
+      boundary slabs coordinate hboundary hbarrier t ht,
+      graphicalProcess_eq_finite rule duration hduration sample hgood initial
+      boundary slabs coordinate hboundary hbarrier s (hst.trans ht)]
+    refine indexReplay_timeFilter_quiet rule sample initial
+      (chronologicalIndices duration sample boundary slabs) (ringTime duration sample)
+      ((chronologicalIndices_strict duration sample hgood boundary slabs).imp (fun h => h.le))
+      coordinate s t hst ?_
+    intro index hi hs hiTime hfoot
+    have hactive : RingActive sample index :=
+      ((chronologicalIndices_mem duration sample boundary slabs index).mp hi).2.2
+    exact hquiet index hactive hfoot ⟨hs, hiTime⟩
+  · intro index hactive s hst hquiet coordinate hcoordinate
+    let t := ringTime duration sample index
+    let slabs := horizonSlabs duration t
+    have ht : t ≤ (slabs : ℝ) * duration :=
+      le_of_lt (horizonSlabs_cover duration hduration t)
+    obtain ⟨boundary, hboundary, hbarrier⟩ := hgood.2.2 slabs (index.1.1 + 1)
+    have hc : index.1.1 < boundary := by omega
+    have hcoord : coordinate ≤ boundary := by
+      rcases hcoordinate with ⟨hcoord, _⟩
+      omega
+    have hmem : index ∈ chronologicalIndices duration sample boundary slabs :=
+      (chronologicalIndices_mem duration sample boundary slabs index).mpr
+        ⟨hc, ringTime_slab_lt duration sample hgood slabs index ht, hactive⟩
+    rw [graphicalProcess_eq_finite rule duration hduration sample hgood initial
+      boundary slabs coordinate hcoord hbarrier t ht]
+    calc
+      finiteEvaluation rule duration sample initial boundary slabs t coordinate =
+          rule.update index.1.1 (mark sample index.1 index.2).2
+            (finiteEvaluation rule duration sample initial boundary slabs s) coordinate := by
+        refine indexReplay_timeFilter_atRing rule sample initial
+          (chronologicalIndices duration sample boundary slabs) (ringTime duration sample)
+          (chronologicalIndices_strict duration sample hgood boundary slabs)
+          index hmem s hst ?_ coordinate hcoordinate
+        intro q hq other ho hs hoTime hfoot
+        have hoActive : RingActive sample other :=
+          ((chronologicalIndices_mem duration sample boundary slabs other).mp ho).2.2
+        exact hquiet q hq other hoActive hfoot ⟨hs, hoTime⟩
+      _ = rule.update index.1.1 (mark sample index.1 index.2).2
+          (graphicalProcess rule duration sample initial s) coordinate := by
+        apply rule.reads
+        · intro q hq
+          have hqb : q ≤ boundary := by
+            rcases hq with ⟨hqb, _⟩
+            omega
+          exact (graphicalProcess_eq_finite rule duration hduration sample hgood initial
+            boundary slabs q hqb hbarrier s (hst.le.trans ht)).symm
+        · exact hcoordinate
+
+lemma LocalClockSolution.of_nonpos
+    {rule : RadiusOneRule Alphabet Payload} {duration : ℝ≥0} {sample : Sample}
+    {initial : Configuration Alphabet} {path : ℝ → Configuration Alphabet}
+    (hsol : LocalClockSolution rule duration sample initial path)
+    (hgood : GoodClocks duration sample) (time : ℝ) (htime : time ≤ 0) :
+    path time = initial := by
+  funext coordinate
+  have hconst : path 0 coordinate = path time coordinate := by
+    apply hsol.noSpontaneous coordinate time 0 htime
+    intro index _ _ hindexTime
+    exact (not_le_of_gt (ringTime_pos_of_good duration sample hgood index)) hindexTime.2
+  exact hconst.symm.trans (congrFun hsol.initial coordinate)
+
+theorem graphicalProcess_local_unique (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (hduration : 0 < duration) (sample : Sample)
+    (hgood : GoodClocks duration sample) (initial : Configuration Alphabet)
+    (path : ℝ → Configuration Alphabet)
+    (hsol : LocalClockSolution rule duration sample initial path) :
+    path = graphicalProcess rule duration sample initial := by
+  funext time coordinate
+  by_cases hzero : 0 ≤ time
+  · let slabs := horizonSlabs duration time
+    have ht : time ≤ (slabs : ℝ) * duration :=
+      le_of_lt (horizonSlabs_cover duration hduration time)
+    obtain ⟨boundary, hboundary, hbarrier⟩ := hgood.2.2 slabs coordinate
+    exact (hsol.eq_finiteEvaluation hgood boundary slabs hbarrier time hzero ht
+      coordinate hboundary).trans
+      (graphicalProcess_eq_finite rule duration hduration sample hgood initial
+        boundary slabs coordinate hboundary hbarrier time ht).symm
+  · have ht : time ≤ 0 := (lt_of_not_ge hzero).le
+    exact (congrFun (hsol.of_nonpos hgood time ht) coordinate).trans
+      (congrFun (graphicalProcess_of_nonpos rule duration sample hgood initial time ht)
+        coordinate).symm
+
 end
 end FiniteRangeLineGraphicalProcess
 end Foundation.Rung0

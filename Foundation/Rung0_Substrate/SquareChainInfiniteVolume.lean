@@ -18,7 +18,7 @@ open FinitePushedRateJumpProcessClock
 open FinitePhaseGridGeneratorConsistency FiniteNoisyOscillatorThermodynamics
 open DyadicKuramotoGeneratorDynkinBinding
 open SizeParametricStarChainCLRWitness Classical
-open scoped BigOperators ENNReal
+open scoped BigOperators ENNReal NNReal
 
 noncomputable section
 
@@ -268,7 +268,8 @@ theorem localSelected_comparison_some (center front selected : ℕ) (before afte
     have hk := (comparisonField_ready_iff front selected).mp ht.1
     subst selected
     exact ⟨rfl, hi, ht.2⟩
-  · rintro ⟨rfl, hi, ha⟩
+  · rintro ⟨hk, hi, ha⟩
+    subst selected
     rcases hi with h | h
     · subst center
       simp [localSelected, Trigger, comparisonField_ready front, ha]
@@ -278,7 +279,12 @@ theorem localSelected_comparison_some (center front selected : ℕ) (before afte
         omega
       have hp : center - 1 = front := by omega
       have hz : 0 < center := by omega
-      simp [localSelected, hc, hz, hp, Trigger, comparisonField_ready front, ha]
+      unfold localSelected
+      rw [if_neg hc]
+      have hpred : Trigger (center - 1) before after (comparisonField front) := by
+        rw [hp]
+        exact ⟨comparisonField_ready front, ha⟩
+      rw [if_pos ⟨hz, hpred⟩, hp]
 
 theorem infiniteAligned_not_successor (front : ℕ) (phase : InfinitePhase)
     (ha : infiniteAligned front phase) : ¬ infiniteAligned (front + 1) phase := by
@@ -305,12 +311,12 @@ def squareLocalRule : FiniteRangeLineGraphicalProcess.RadiusOneRule ColumnState
   unchanged := markedPhysicalUpdate_outside
   reads := fun center mark state other h coordinate hc => markedPhysicalUpdate_reads center mark h coordinate hc
 
-def columnClockRate : ℝ≥0 := ⟨4 * rateUpper, by positivity⟩
+def columnClockRate : ℝ≥0 := ⟨4 * rateUpper, mul_nonneg (by norm_num) rateUpper_positive.le⟩
 def clockSlabWidth : ℝ≥0 := 1 / (1 + columnClockRate)
 
 theorem columnClockRate_positive : 0 < columnClockRate := by
   change (0 : ℝ) < 4 * rateUpper
-  positivity
+  exact mul_pos (by norm_num) rateUpper_positive
 
 theorem clockSlabWidth_positive : 0 < clockSlabWidth := by
   unfold clockSlabWidth
@@ -480,6 +486,129 @@ theorem finiteAdapted_preCoupling_eq (m : ℕ) (hm : 0 < m) (state : RawState m)
   change preCoupling (gadgetLaw (finiteGeometry m hm)) state = _
   rw [hadapted]
   exact finiteCascadeField_eq m hm state.history.count (ExactHistory.count_le_budget state.history)
+
+open CountableMarkedLocalClocks FiniteRangeLineGraphicalProcess
+
+theorem finiteEvaluation_goodAt (duration : ℝ≥0) (sample : Sample)
+    (initial : PhysicalState) (columns slabs front boundary : ℕ)
+    (hbarrier : BarrierUpTo sample slabs boundary)
+    (hgood : GoodAt front initial) (hbound : front ≤ boundary) (time : ℝ) :
+    ∃ nextFront, GoodAt nextFront
+      (finiteEvaluation squareLocalRule duration sample initial columns slabs time) ∧
+      front ≤ nextFront ∧ nextFront ≤ boundary := by
+  let indices := (chronologicalIndices duration sample columns slabs).filter
+    (fun index => eventTime duration sample index.1 index.2 ≤ time)
+  have hinactive : ∀ event ∈ indices.map
+      (fun index => (index.1.1, (mark sample index.1 index.2).2)),
+      event.1 ≠ boundary ∧ event.1 ≠ boundary + 1 := by
+    intro event he
+    obtain ⟨index, hi, rfl⟩ := List.mem_map.mp he
+    have hmem := (chronologicalIndices_mem duration sample columns slabs index).mp
+      (List.mem_filter.mp hi).1
+    have hb := hbarrier index.1.2 hmem.2.1
+    constructor
+    · intro h
+      have hz : count sample index.1 = 0 := by
+        have he : index.1 = (boundary, index.1.2) := Prod.ext h rfl
+        rw [he]; exact hb.1
+      omega
+    · intro h
+      have hz : count sample index.1 = 0 := by
+        have he : index.1 = (boundary + 1, index.1.2) := Prod.ext h rfl
+        rw [he]; exact hb.2
+      omega
+  exact quiet_word_goodAt
+    (indices.map (fun index => (index.1.1, (mark sample index.1 index.2).2)))
+    initial front boundary hinactive hgood hbound
+
+theorem prefixAgree_physicalField {boundary : ℕ} {state other : PhysicalState}
+    (hagree : PrefixAgree boundary state other) (edge : ℕ)
+    (he : edge / 3 ≤ boundary) :
+    physicalField state edge = physicalField other edge := by
+  simp only [physicalField, physicalBit, hagree _ he]
+
+theorem prefixAgree_physicalPhase {boundary : ℕ} {state other : PhysicalState}
+    (hagree : PrefixAgree boundary state other) (vertex : ℕ)
+    (hv : vertex / 2 ≤ boundary) :
+    physicalPhase state vertex = physicalPhase other vertex := by
+  simp only [physicalPhase, hagree _ hv]
+
+theorem prefixAgree_infiniteAligned {boundary front : ℕ}
+    {state other : PhysicalState} (hagree : PrefixAgree boundary state other)
+    (hf : front + 1 ≤ boundary) :
+    infiniteAligned front (physicalPhase state) ↔ infiniteAligned front (physicalPhase other) := by
+  unfold infiniteAligned
+  apply forall_congr'
+  intro role
+  have he := mask_endpoints_near front front (Or.inl rfl) role
+  rw [prefixAgree_physicalPhase hagree _ (he.1.1.trans hf),
+      prefixAgree_physicalPhase hagree _ (he.2.1.trans hf)]
+
+theorem goodAt_front_eq_of_prefix {boundary n m : ℕ}
+    {state other : PhysicalState} (hs : GoodAt n state) (ht : GoodAt m other)
+    (hn : n ≤ boundary) (hagree : PrefixAgree boundary state other) : n = m := by
+  have he := prefixAgree_physicalField hagree (3 * n) (by simpa using hn)
+  rw [hs.1, ht.1] at he
+  by_contra hnm
+  exact taskBaseNat_ne_succ n (by simpa [comparisonField_rung, hnm] using he)
+
+theorem graphicalProcess_goodAt_anchor
+    (duration : ℝ≥0) (hduration : 0 < duration) (sample : Sample)
+    (hclocks : GoodClocks duration sample) (initial : PhysicalState)
+    (initialFront boundary slabs : ℕ) (hinitial : GoodAt initialFront initial)
+    (hinitbound : initialFront ≤ boundary)
+    (hbarrier : BarrierUpTo sample slabs boundary)
+    (time : ℝ) (htime : time ≤ (slabs : ℝ) * duration)
+    (front : ℕ)
+    (hanchor : GoodAt front
+      (finiteEvaluation squareLocalRule duration sample initial boundary slabs time)) :
+    GoodAt front (graphicalProcess squareLocalRule duration sample initial time) := by
+  have hlarge : ∀ columns, boundary ≤ columns → GoodAt front
+      (finiteEvaluation squareLocalRule duration sample initial columns slabs time) := by
+    intro columns hcolumns
+    obtain ⟨next, hnext, _, hnextbound⟩ := finiteEvaluation_goodAt
+      duration sample initial columns slabs initialFront boundary
+      hbarrier hinitial hinitbound time
+    have hprefix := finiteEvaluation_barrier squareLocalRule duration sample hclocks.2.1
+      initial columns slabs boundary hcolumns hbarrier time
+    have hsame := goodAt_front_eq_of_prefix hnext hanchor hnextbound hprefix
+    simpa only [hsame] using hnext
+  constructor
+  · funext edge
+    obtain ⟨columns, hcolumns, hb⟩ := hclocks.2.2 slabs (max boundary (edge / 3))
+    have he := graphicalProcess_eq_finite squareLocalRule duration hduration sample hclocks
+      initial columns slabs (edge / 3) (by omega) hb time htime
+    calc
+      physicalField (graphicalProcess squareLocalRule duration sample initial time) edge =
+          physicalField (finiteEvaluation squareLocalRule duration sample initial columns slabs time) edge := by
+        simp only [physicalField, physicalBit, he]
+      _ = comparisonField front edge := congrFun (hlarge columns (by omega)).1 edge
+  · obtain ⟨columns, hcolumns, hb⟩ := hclocks.2.2 slabs (max boundary (front + 1))
+    have hprefix : PrefixAgree (front + 1)
+        (graphicalProcess squareLocalRule duration sample initial time)
+        (finiteEvaluation squareLocalRule duration sample initial columns slabs time) := by
+      intro coordinate hcoordinate
+      exact graphicalProcess_eq_finite squareLocalRule duration hduration sample hclocks
+        initial columns slabs coordinate (by omega) hb time htime
+    intro ha
+    exact (hlarge columns (by omega)).2
+      ((prefixAgree_infiniteAligned (front := front) hprefix le_rfl).mp ha)
+
+theorem graphicalProcess_field_eq_anchor
+    (duration : ℝ≥0) (hduration : 0 < duration) (sample : Sample)
+    (hclocks : GoodClocks duration sample) (initial : PhysicalState)
+    (initialFront boundary slabs : ℕ) (hinitial : GoodAt initialFront initial)
+    (hinitbound : initialFront ≤ boundary)
+    (hbarrier : BarrierUpTo sample slabs boundary)
+    (time : ℝ) (htime : time ≤ (slabs : ℝ) * duration) :
+    physicalField (graphicalProcess squareLocalRule duration sample initial time) =
+      physicalField (finiteEvaluation squareLocalRule duration sample initial boundary slabs time) := by
+  obtain ⟨front, hanchor, _, _⟩ := finiteEvaluation_goodAt
+    duration sample initial boundary slabs initialFront boundary
+    hbarrier hinitial hinitbound time
+  have hglobal := graphicalProcess_goodAt_anchor duration hduration sample hclocks
+    initial initialFront boundary slabs hinitial hinitbound hbarrier time htime front hanchor
+  exact hglobal.1.trans hanchor.1.symm
 
 end
 end SquareChainInfiniteVolume
