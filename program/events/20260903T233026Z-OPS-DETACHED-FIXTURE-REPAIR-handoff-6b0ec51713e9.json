@@ -1,0 +1,22 @@
+{
+  "actor": "codex-fixture-builder",
+  "at": "2026-09-03T23:30:26.664466Z",
+  "branch": "codex/detached-fixture-repair-20260903",
+  "commit": "02b13ec76e59defc138997ef04401afb9315175a",
+  "content_sha256": "6b0ec51713e93f5eeda86036bb702402f5dc31f690e4bc5cd61db1b1e8bda4b2",
+  "id": "20260903T233026Z-OPS-DETACHED-FIXTURE-REPAIR-handoff-6b0ec51713e9",
+  "kind": "handoff",
+  "packet": "OPS-DETACHED-FIXTURE-REPAIR",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260903T232647Z-codex-fixture-builder-78b1b227",
+    "status": "complete",
+    "summary": "Implemented fixture-only repair at 02b13ec76e59defc138997ef04401afb9315175a (tree 80b7564eff54c20bff6fb7b6a632d21e685b9432). Both small attached/detached regressions pass and git diff --check passes. The first developer lifecycle attempt correctly refused the precommit dirty overlay; one clean-commit lifecycle verification is in progress. No full CI or new fused review ran. Independent review and final readiness remain required.",
+    "validation": []
+  },
+  "schema_version": 1
+}
