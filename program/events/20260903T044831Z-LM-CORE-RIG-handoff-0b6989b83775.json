@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-03T04:48:31.181489Z",
+  "branch": "codex/run-dc81eff4-20260903t044125z-7227964b",
+  "commit": "91dbd4c5129332ad4dd766c78dff1c51118c2f84",
+  "content_sha256": "0b6989b8377578e4cfde1ec63d373c698996b8a9f37e27f261c26c6d7dff9d40",
+  "id": "20260903T044831Z-LM-CORE-RIG-handoff-0b6989b83775",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260903T044224Z-codex-retention-builder-v1-4-1522e92a",
+    "status": "complete",
+    "summary": "researchctl run 20260903T044125Z-dc81eff4-qualify-iv03-core-update-7227964b: passed",
+    "validation": [
+      "command=QUALIFY_IV03_CORE_UPDATE_EXACT_V1"
+    ]
+  },
+  "schema_version": 1
+}
