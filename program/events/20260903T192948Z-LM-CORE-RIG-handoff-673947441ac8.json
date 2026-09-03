@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-03T19:29:48.498890Z",
+  "branch": "codex/nursery-finite-law-bridge-integration-20260903",
+  "commit": "ff78e8f0791503b7d6c70ac2ea5114dd0b048f26",
+  "content_sha256": "673947441ac82e8e35ec5c1f4d55a17496ee81aa1f45a31a2a79a3bdf0b2fec0",
+  "id": "20260903T192948Z-LM-CORE-RIG-handoff-673947441ac8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this closure archive on the integration preparation branch without moving the frozen review driver. Run readiness only at ff78e8f0 against main 478efcfebb39fc03faae171d8f2c07e5f0e87f9b. Hand a green exact receipt to the independent referee; preserve one-shot gate and guarded cutover rules."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T192850Z-codex-retention-sensitivity-v12-author-701175d8",
+    "status": "complete",
+    "summary": "Canonical post-commit inventory anchors are settled. Freeze candidate ff78e8f0791503b7d6c70ac2ea5114dd0b048f26, tree 3011313d4e8f06ec4a0fd98a4321ac708bc9e817, for a separate clean detached readiness/review driver. This is a post-freeze lease-closure archive; it is not part of that frozen candidate and grants no review or integration credit. Release generated-view ownership before any long certification.",
+    "validation": [
+      "Only canonical generated/living_mind_inventory.json commit anchors changed in ff78e8f0; no bridge, Lean, manifest, claim or packet bytes changed. git diff --check passed. Prior readiness stopped at post-handoff inventory freshness, before any review fuse."
+    ]
+  },
+  "schema_version": 1
+}
