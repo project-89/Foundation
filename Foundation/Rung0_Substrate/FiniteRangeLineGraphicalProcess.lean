@@ -1352,7 +1352,8 @@ lemma cellIndexList_mem (sample : Sample) {N : ℕ} (address : Fin N → Cell) (
     obtain ⟨j,rfl⟩ := List.mem_ofFn.mp hl
     obtain ⟨r,hr⟩ := List.mem_ofFn.mp hi
     refine ⟨j,congrArg Prod.fst hr,?_⟩
-    simpa only [congrArg Prod.snd hr] using r.isLt
+    have hval : r.val=i.2 := congrArg Prod.snd hr
+    exact hval ▸ r.isLt
   · rintro ⟨j,hj,hr⟩
     apply List.mem_flatten.mpr
     refine ⟨_,List.mem_ofFn.mpr ⟨j,rfl⟩,?_⟩
@@ -1401,7 +1402,7 @@ lemma actualCellFamily_merged_list (δ : ℝ≥0) (n : ℕ) (address : Fin (n+1)
   unfold actualCellFamily
   rw [flatten_familyFromTuple]
   simp only [cellIndexList,List.map_flatten,List.map_ofFn,Function.comp_def,mapWord,takeWord,iidPrefix,
-    decorateCellMark,indexedMarkedEvent,eventTime,mark,count]
+    decorateCellMark,indexedMarkedEvent,eventTime,mark,CountableMarkedLocalClocks.count] <;> rfl
 lemma actualCellFamily_chronological_eq (δ : ℝ≥0) (n : ℕ) (address : Fin (n+1) → Cell)
     (hi : Function.Injective address) (C S : ℕ)
     (hcover : ∀ c : Cell,(∃ j,address j=c) ↔ c.1<C ∧ c.2<S) (sample : Sample)
@@ -1443,6 +1444,32 @@ lemma finiteClockMarkedWord_law (κ δ : ℝ≥0) (hκ : 0 < κ) (hδ : 0 < δ)
         (rectangularCellAddress_injective C S _ _) C S (rectangularCellAddress_cover C S _ _) sample
         (fun i j he => by by_contra hij; exact hn i j hij he)
     _ = _ := actualClockWindowWord_law κ δ hκ hδ C S
+
+theorem chronologicalIndices_filter_horizon (duration : ℝ≥0) (hduration : 0<duration) (sample : Sample)
+    (hgood : GoodClocks duration sample) (columns small large : ℕ) (hslabs : small≤large)
+    (time : ℝ) (htime : time≤(small : ℝ)*duration) :
+    (chronologicalIndices duration sample columns large).filter (fun index => eventTime duration sample index.1 index.2≤time)=
+      (chronologicalIndices duration sample columns small).filter (fun index => eventTime duration sample index.1 index.2≤time) := by
+  have hwindow : (finiteWindowIndices sample columns large).filter (fun index => eventTime duration sample index.1 index.2≤time)=
+      (finiteWindowIndices sample columns small).filter (fun index => eventTime duration sample index.1 index.2≤time) := by
+    ext index
+    simp only [Finset.mem_filter,finiteWindowIndices_mem]
+    constructor
+    · rintro ⟨⟨hc,hs,hr⟩,ht⟩
+      refine ⟨⟨hc,?_,hr⟩,ht⟩
+      by_contra h
+      have hn : (small : ℝ) ≤ index.1.2 := by exact_mod_cast (show small ≤ index.1.2 by omega)
+      have hpos := (hgood.1 index.1 index.2).1
+      have hmul := mul_le_mul_of_nonneg_right hn duration.2
+      have hstrict : (small : ℝ)*duration<eventTime duration sample index.1 index.2 :=
+        lt_of_le_of_lt hmul (lt_add_of_pos_right _ hpos)
+      exact (not_lt_of_ge htime) (hstrict.trans_le ht)
+    · rintro ⟨⟨hc,hs,hr⟩,ht⟩
+      exact ⟨⟨hc,lt_of_lt_of_le hs hslabs,hr⟩,ht⟩
+  unfold chronologicalIndices
+  rw [sortIndices_filter duration sample hgood.2.1,sortIndices_filter duration sample hgood.2.1]
+  simpa only [decide_eq_true_eq] using congrArg
+    (fun indices : Finset EventIndex => indices.toList.insertionSort (timeLE duration sample)) hwindow
 
 end
 end FiniteRangeLineGraphicalProcess

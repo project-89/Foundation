@@ -1445,6 +1445,116 @@ theorem localRates_finiteLaw_equiv_and_bounds (m : ℕ) (hm : 0 < m)
     unfold truncatedLocalAddressRate localAddressRate
     rw [truncatedLocalIncidentIncrement_interior m _ (by rwa [address_column])]
 
+def ambientControlGeometry := finiteGeometry 3 (by decide)
+def ambientNearField (edge : ℕ) : ℝ := binaryLevel (decide (edge=6))
+def ambientExtraField (_edge : ℕ) : ℝ := a
+def ambientControlPhase (vertex : ℕ) : SizeParametricStarChainJointAdaptiveProcess.Phase := if vertex=0 then 1 else 0
+def ambientNearCoupling := edgeField ambientControlGeometry (fun edge => ambientNearField edge.val)
+def ambientExtraCoupling := edgeField ambientControlGeometry (fun edge => ambientExtraField edge.val)
+theorem ambientControl_phase_step : changedPhase 0 false false ambientControlPhase=(fun _ => 0) := by
+  funext vertex
+  by_cases hv : vertex=0
+  · subst vertex
+    norm_num [changedPhase,ambientControlPhase,cyclicPred,dyadicResolution]
+  · simp [changedPhase,ambientControlPhase,hv,Function.update_of_ne hv]
+theorem ambientControl_nonaligned : ¬ infiniteAligned 0 ambientControlPhase := by
+  intro h
+  have he := h (0 : Fin 4)
+  norm_num [leftNat,rightNat,ambientControlPhase,taskAlignmentNat,taskEven,cyclicPhaseValue,dyadicResolution] at he
+  rw [show 2*Real.pi/4=Real.pi/2 by ring,Real.cos_pi_div_two] at he
+  norm_num at he
+theorem ambientControl_after_aligned : infiniteAligned 0 (changedPhase 0 false false ambientControlPhase) := by
+  rw [ambientControl_phase_step]
+  intro role
+  simp [cyclicPhaseValue,taskAlignmentNat,taskEven]
+theorem ambientNear_hot_zero : IsHot ambientControlGeometry ambientNearCoupling 0 := by
+  apply (binary_hot_iff_ready ambientControlGeometry (fun edge : Fin 10 => decide (edge.val=6)) 0).mpr
+  intro edge he
+  have hh := (mem_finiteMask (0 : Fin 3) edge).mp he
+  have hne : edge.val≠6 := by omega
+  simp [ambientNearField,binaryLevel,hne,taskBaseNat,taskEven]
+theorem ambientNear_selector : selectUniqueHot ambientControlGeometry ambientNearCoupling=some 0 := by
+  apply selectUniqueHot_eq_some _ _ 0 ambientNear_hot_zero
+  intro k hk
+  fin_cases k
+  · rfl
+  · have h := (binary_hot_iff_ready ambientControlGeometry (fun edge : Fin 10 => decide (edge.val=6)) 1).mp hk
+      (3 : Fin 10) (by decide)
+    simp [binaryLevel,taskBaseNat,taskEven,b_gt_a.ne] at h
+  · have h := (binary_hot_iff_ready ambientControlGeometry (fun edge : Fin 10 => decide (edge.val=6)) 2).mp hk
+      (6 : Fin 10) (by decide)
+    simp [binaryLevel,taskBaseNat,taskEven,b_gt_a.ne'] at h
+theorem ambientExtra_hot (k : Fin 3) (hk : taskEven k.val) : IsHot ambientControlGeometry ambientExtraCoupling k := by
+  apply (binary_hot_iff_ready ambientControlGeometry (fun _ : Fin 10 => false) k).mpr
+  intro edge he
+  simp [binaryLevel,taskBaseNat,hk]
+theorem ambientExtra_selector : selectUniqueHot ambientControlGeometry ambientExtraCoupling=none := by
+  have hn : ¬ ∃! k,IsHot ambientControlGeometry ambientExtraCoupling k := by
+    rintro ⟨k,hk,hu⟩
+    have h0 := hu 0 (ambientExtra_hot 0 (by decide))
+    have h2 := hu 2 (ambientExtra_hot 2 (by decide))
+    exact (by decide : (0 : Fin 3)≠2) (h0.trans h2.symm)
+  simp only [BoundedDegreeLearningGadgets.selectUniqueHot,dif_neg hn]
+theorem ambientControl_localSelected :
+    localSelected 0 ambientControlPhase (changedPhase 0 false false ambientControlPhase) ambientNearField=some 0 ∧
+    localSelected 0 ambientControlPhase (changedPhase 0 false false ambientControlPhase) ambientExtraField=some 0 := by
+  have ha := ambientControl_after_aligned
+  have hr : infiniteReady 0 ambientNearField := by
+    intro role
+    have hne : 3*0+role.val≠6 := by have := role.isLt; omega
+    simp only [Nat.mul_zero,Nat.zero_add] at hne
+    simp [ambientNearField,binaryLevel,hne,taskBaseNat,taskEven]
+  have hr' : infiniteReady 0 ambientExtraField := by intro role; simp [ambientExtraField,taskBaseNat,taskEven]
+  constructor
+  · simp only [localSelected,if_pos (show Trigger 0 ambientControlPhase
+      (changedPhase 0 false false ambientControlPhase) ambientNearField from ⟨hr,ha⟩)]
+  · simp only [localSelected,if_pos (show Trigger 0 ambientControlPhase
+      (changedPhase 0 false false ambientControlPhase) ambientExtraField from ⟨hr',ha⟩)]
+theorem ambientExtra_actual_write : (actualLocalUpdate 0 false false ambientControlPhase ambientExtraField).2 0≠ambientExtraField 0 := by
+  rw [actualLocalUpdate_field,ambientControl_localSelected.2]
+  have he : ∃ role : Fin 4,(0 : ℕ)=3*0+role.val := ⟨0,rfl⟩
+  simp only [if_pos he]
+  simpa [ambientExtraField,taskBaseNat,taskEven] using b_gt_a.ne'
+def AmbientDistantControl : Prop :=
+  BinaryField ambientNearField ∧ BinaryField ambientExtraField ∧
+  (∀ edge,edge<6 → ambientNearField edge=ambientExtraField edge) ∧
+  ambientNearField 6≠ambientExtraField 6 ∧
+  infiniteReady 2 ambientExtraField ∧ ¬ infiniteReady 2 ambientNearField ∧
+  (¬ ∃! k : ℕ,infiniteReady k ambientExtraField) ∧ ¬ infiniteAligned 0 ambientControlPhase ∧
+  localSelected 0 ambientControlPhase (changedPhase 0 false false ambientControlPhase) ambientNearField=some 0 ∧
+  localSelected 0 ambientControlPhase (changedPhase 0 false false ambientControlPhase) ambientExtraField=some 0 ∧
+  selectUniqueHot ambientControlGeometry ambientNearCoupling=some 0 ∧
+  selectUniqueHot ambientControlGeometry ambientExtraCoupling=none ∧
+  (actualLocalUpdate 0 false false ambientControlPhase ambientExtraField).2 0≠ambientExtraField 0
+theorem ambient_distant_hot_control : AmbientDistantControl := by
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,ambientControl_nonaligned,ambientControl_localSelected.1,
+    ambientControl_localSelected.2,ambientNear_selector,ambientExtra_selector,ambientExtra_actual_write⟩
+  · intro edge
+    by_cases he : edge=6 <;> simp [ambientNearField,binaryLevel,he]
+  · intro edge; exact Or.inl rfl
+  · intro edge he
+    have hne : edge≠6 := by omega
+    simp [ambientNearField,ambientExtraField,binaryLevel,hne]
+  · simpa [ambientNearField,ambientExtraField,binaryLevel] using b_gt_a.ne'
+  · intro role; simp [ambientExtraField,taskBaseNat,taskEven]
+  · intro h
+    have he := h (0 : Fin 4)
+    simp [ambientNearField,binaryLevel,taskBaseNat,taskEven,b_gt_a.ne'] at he
+  · rintro ⟨k,hk,hu⟩
+    have h0 : infiniteReady 0 ambientExtraField := by intro role; simp [ambientExtraField,taskBaseNat,taskEven]
+    have h2 : infiniteReady 2 ambientExtraField := by intro role; simp [ambientExtraField,taskBaseNat,taskEven]
+    have hz := hu 0 h0
+    have ht := hu 2 h2
+    omega
+open TwoSquareLocalLearning in
+theorem ambient_locality_controls : AmbientDistantControl ∧
+    (¬ GadgetSharpGood geometry ambientState ∧ (5 : Fin 6) ∉ support geometry 0 ∧
+      CyclicNearestNeighborMove (dyadicResolution_positive 0) ambientState.phase ambientAfter ∧
+      ambientNext.history.count=1 ∧ 0<policyRow law ambientState ambientNext ∧
+      ¬ GadgetMarked geometry ambientState ambientNext ∧
+      gadgetProfile geometry 0 ambientNext.phase=gadgetProfile geometry 0 ambientState.phase) :=
+  ⟨ambient_distant_hot_control,twoSquare_ambient_alignedOutside_control⟩
+
 end
 end SquareChainLocalLearning
 end Foundation.Rung0

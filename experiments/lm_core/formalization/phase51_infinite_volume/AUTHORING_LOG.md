@@ -113,3 +113,18 @@ assembly, arbitrary time-increment ownership, convergence, positive controls,
 the capstone, NodeMeta and umbrella import are not claimed. All 60 numbered
 exact-source snapshots and raw results remain preserved under the original
 unchanged budget; no source edits occurred during invocations 10–60.
++## Intermediate checkpoint after invocation 70
+
+Status remains incomplete pending the frozen combined checker and independent
+exact-source review. The actual count/reservoir clock construction now includes
+full marked rectangular-window superposition, arbitrary strictly ordered time
+partition increments (including spatially shifted column blocks), and the
+complete operational finite-address thinning sequence. The original finite
+raw proposal process retains its terminal stop and is coupled through literal
+finite graphical replay; the boundary proof derives eventual stop avoidance
+and physical-prefix agreement on each bounded window. The final positive
+two-write cylinder and original stopped finite cylinder convergence have been
+assembled. Invocation results, including every failure, are preserved in the
+numbered exact-source snapshots and raw logs. The capstone is being checked;
+no scientific acceptance or full completion is asserted by this checkpoint.
+The original deadline and invocation budget remain unchanged.

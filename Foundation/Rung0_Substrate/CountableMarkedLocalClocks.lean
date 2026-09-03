@@ -2786,10 +2786,12 @@ lemma actualCellFamily_eq_global_split (κ δ : ℝ≥0) (hκ : 0 < κ) (hδ : 0
 
 section MergeWords
 variable {M : Type*} [MeasurableSpace M] [Inhabited M]
+omit [Inhabited M] in
 lemma measurable_wordCount : Measurable (fun w : WordSigma M => w.1) := by
   intro A hA
   apply MeasurableSpace.measurableSet_iInf.mpr
   intro n
+  change MeasurableSet ((fun _ : Fin n → M => n) ⁻¹' A)
   exact measurable_const hA
 def wordGet (k : ℕ) (w : WordSigma M) : M :=
   if h : k < w.1 then w.2 ⟨k,h⟩ else default
@@ -2797,6 +2799,7 @@ lemma measurable_wordGet (k : ℕ) : Measurable (wordGet (M := M) k) := by
   intro A hA
   apply MeasurableSpace.measurableSet_iInf.mpr
   intro n
+  change MeasurableSet ((fun v : Fin n → M => wordGet k ⟨n,v⟩) ⁻¹' A)
   by_cases h : k < n
   · simpa only [wordGet,dif_pos h] using (measurable_pi_apply (⟨k,h⟩ : Fin n)) hA
   · simpa only [wordGet,dif_neg h] using
@@ -2884,14 +2887,15 @@ lemma measurableSet_wordTimeInjective {P : Type*} [MeasurableSpace P] :
     MeasurableSet {w : WordSigma (ℝ × P) | Function.Injective (fun i => (w.2 i).1)} := by
   apply MeasurableSpace.measurableSet_iInf.mpr
   intro n
+  change MeasurableSet {v : Fin n → ℝ × P | Function.Injective (fun i => (v i).1)}
   exact (OrderedArrivalOrderStatistics.measurableSet_injectiveTupleSet n).preimage
-    (measurable_pi_lambda _ fun i => (measurable_pi_apply i).fst)
+    (show Measurable (fun v : Fin n → ℝ × P => fun i => (v i).1) from
+      measurable_pi_lambda _ fun i => (measurable_pi_apply i).fst)
 lemma poissonWord_timeInjective_ae {P : Type*} [MeasurableSpace P]
     (r T : ℝ≥0) (hT : 0 < T) (ν : Measure P) [IsProbabilityMeasure ν] :
     ∀ᵐ w ∂poissonWordLaw r ((intervalTimeLaw T).prod ν),
       Function.Injective (fun i => (w.2 i).1) := by
-  change ∀ᵐ w ∂Measure.sum (fun n => poissonMeasure r {n} • wordLaw ((intervalTimeLaw T).prod ν) n),
-    Function.Injective (fun i => (w.2 i).1)
+  unfold poissonWordLaw
   apply Measure.ae_sum_iff.mpr
   intro n
   apply Measure.ae_smul_measure
@@ -2975,7 +2979,7 @@ lemma measurable_tupleFold (step : S → P → S) (hs : Measurable (Function.unc
         (step z.1 (z.2 0),fun i : Fin n => z.2 i.succ)) :=
       (hs.comp (measurable_fst.prodMk ((measurable_pi_apply 0).comp measurable_snd))).prodMk
         (measurable_pi_lambda _ fun i => (measurable_pi_apply i.succ).comp measurable_snd)
-    simpa only [List.ofFn_succ,List.foldl_cons] using ih.comp h
+    simpa only [List.ofFn_succ,List.foldl_cons,Function.comp_def] using ih.comp h
 def timedWordFold (step : S → P → S) (initial : S) (time : ℝ) (w : WordSigma (ℝ × P)) : S :=
   (List.ofFn w.2).foldl (fun state e => if e.1 ≤ time then step state e.2 else state) initial
 lemma measurable_timedWordFold (step : S → P → S) (hs : Measurable (Function.uncurry step))
@@ -3036,7 +3040,8 @@ lemma timed_renewalFiber_eq_prefixFold {S P : Type*} [MeasurableSpace S] [Measur
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [timed_renewalFiber_succ,ih,arrivalTime_succ_le_iff_lt_elapsedCount hw time n]
+    rw [timed_renewalFiber_succ,ih]
+    simp only [arrivalTime_succ_le_iff_lt_elapsedCount hw time n]
     by_cases hn : n < elapsedCount z.1 time
     · rw [if_pos hn,Nat.min_eq_left hn.le,Nat.min_eq_left (Nat.succ_le_iff.mpr hn)]
       rfl
@@ -3049,8 +3054,10 @@ lemma timed_streamRenewalMarkedWord_eq {S P : Type*} [MeasurableSpace S] [Measur
     timedWordFold step initial time (streamRenewalMarkedWord H sample) =
       prefixFold step initial (fun k => (sample k).2) (elapsedCount (fun k => (sample k).1) time) := by
   unfold streamRenewalMarkedWord renewalMarkedWord
-  rw [timed_renewalFiber_eq_prefixFold step initial time _ hw,
-    Nat.min_eq_right ((elapsedCount_mono_of_nonexplosive hw) ht)]
+  rw [timed_renewalFiber_eq_prefixFold step initial time _ hw]
+  change prefixFold step initial (fun k => (sample k).2)
+    (min (elapsedCount (fun k => (sample k).1) H) (elapsedCount (fun k => (sample k).1) time)) = _
+  rw [Nat.min_eq_right ((elapsedCount_mono_of_nonexplosive hw) ht)]
 
 lemma uniform_product_equiv_law {A B C : Type*}
     [Fintype A] [Fintype B] [Fintype C] [Nonempty A] [Nonempty B] [Nonempty C]
@@ -3116,7 +3123,7 @@ theorem measurePreserving_middleShuffle {A B C D : Type*}
   have h3 := MeasurePreserving.symm
     (MeasurableEquiv.prodAssoc : (A × (B × C)) × D ≃ᵐ A × (B × C) × D)
     (measurePreserving_prodAssoc μA (μB.prod μC) μD)
-  have h4 := (measurePreserving_swap (μ := μA) (ν := μB.prod μC)).prod (MeasurePreserving.id μD)
+  have h4 := (Measure.measurePreserving_swap (μ := μA) (ν := μB.prod μC)).prod (MeasurePreserving.id μD)
   have h5 := measurePreserving_prodAssoc (μB.prod μC) μA μD
   exact h5.comp (h4.comp (h3.comp (h2.comp h1)))
 theorem rectangularMark_law (C S : ℕ) [NeZero C] [NeZero S] (δ : ℝ≥0) (hδ : 0 < δ) :
@@ -3128,7 +3135,9 @@ theorem rectangularMark_law (C S : ℕ) [NeZero C] [NeZero S] (δ : ℝ≥0) (h�
   let μS := (PMF.uniformOfFintype (Fin S)).toMeasure
   let η := labelMeasure.prod (intervalTimeLaw 1)
   have hprod : μC.prod μS = (PMF.uniformOfFintype (Fin C × Fin S)).toMeasure := by
-    simpa only [Equiv.refl_apply,Measure.map_id] using uniform_product_equiv_law (Equiv.refl (Fin C × Fin S))
+    have h := uniform_product_equiv_law (Equiv.refl (Fin C × Fin S))
+    change (μC.prod μS).map id = _ at h
+    rwa [Measure.map_id] at h
   have htime : MeasurePreserving (fun z : Fin S × ℝ => (z.1.val : ℝ)*δ+z.2)
       (μS.prod (intervalTimeLaw δ)) (intervalTimeLaw ((S : ℝ≥0)*δ)) :=
     ⟨by fun_prop,uniformSlab_add_law δ hδ S⟩
@@ -3228,7 +3237,7 @@ lemma rectangular_address_mark_law (C S : ℕ) [NeZero C] [NeZero S] (δ : ℝ�
 lemma actualCellFamily_collated_law (κ δ : ℝ≥0) (hκ : 0 < κ) (hδ : 0 < δ) (n : ℕ)
     (address : Fin (n+1) → Cell) (hi : Function.Injective address)
     (T : ℝ≥0) (hT : 0 < T) (ν : Measure (ℕ × (Label × ℝ))) [IsProbabilityMeasure ν]
-    (hdecor : ((((PMF.uniformOfFintype (Fin (n+1))).toMeasure).prod (markMeasure δ)).map
+    (hdecor : (((PMF.uniformOfFintype (Fin (n+1))).toMeasure).prod (markMeasure δ)).map
       (decorateCellMark δ address) = (intervalTimeLaw T).prod ν) :
     (clockMeasure κ δ).map (fun sample => sortedPairedWord (mapWord (decorateCellMark δ address)
       (mergeWordFamily n (actualCellFamily n address sample)))) =
@@ -3286,8 +3295,396 @@ lemma actualClockWindowWord_law (κ δ : ℝ≥0) (hκ : 0 < κ) (hδ : 0 < δ)
     (rectangularCellAddress C S hC hS) (rectangularCellAddress_injective C S hC hS)
     ((S : ℝ≥0)*δ) (mul_pos (by exact_mod_cast hS) hδ) (columnPayloadLaw C)
     (rectangular_address_mark_law C S δ hδ)
-  rw [rectangular_mean κ δ C S hC hS] at h
+  have hmean : (((C*S-1 : ℕ) : ℝ≥0)+1)*(κ*δ)=((C : ℝ≥0)*κ)*((S : ℝ≥0)*δ) := by
+    simpa only [Nat.cast_add,Nat.cast_one] using rectangular_mean κ δ C S hC hS
+  rw [hmean] at h
   exact h
+
+def spanTimeLaw (a b : ℝ≥0) : Measure ℝ :=
+  (intervalTimeLaw (b-a)).map (fun x : ℝ => x+(a : ℝ))
+instance spanTimeLaw_probability (a b : ℝ≥0) : IsProbabilityMeasure (spanTimeLaw a b) :=
+  Measure.isProbabilityMeasure_map (measurable_id.add_const (a : ℝ)).aemeasurable
+lemma spanTimeLaw_normalized (a b : ℝ≥0) (hab : a<b) :
+    spanTimeLaw a b=((b-a : ℝ≥0) : ℝ≥0∞)⁻¹ • (volume : Measure ℝ).restrict (Set.Ioc (a : ℝ) (b : ℝ)) := by
+  rw [spanTimeLaw,intervalTimeLaw_normalized (b-a) (tsub_pos_iff_lt.mpr hab),
+    Measure.map_smul,volume_restrict_Ioc_add b a hab.le]
+lemma spanTimeLaw_restrict_left (a c b : ℝ≥0) (hac : a<c) (hcb : c<b) :
+    (spanTimeLaw a b).restrict (Set.Ioc (0 : ℝ) (c : ℝ))=
+      (((c-a)/(b-a) : ℝ≥0) : ℝ≥0∞) • spanTimeLaw a c := by
+  have hi : Set.Ioc (0 : ℝ) (c : ℝ) ∩ Set.Ioc (a : ℝ) (b : ℝ)=Set.Ioc (a : ℝ) (c : ℝ) := by
+    ext x
+    simp only [Set.mem_inter_iff,Set.mem_Ioc]
+    constructor
+    · rintro ⟨⟨h0,hxc⟩,hax,hxb⟩
+      exact ⟨hax,hxc⟩
+    · rintro ⟨hax,hxc⟩
+      exact ⟨⟨lt_of_le_of_lt a.2 hax,hxc⟩,hax,(lt_of_le_of_lt hxc (show (c : ℝ)<b from hcb)).le⟩
+  rw [spanTimeLaw_normalized a b (hac.trans hcb),Measure.restrict_smul,
+    Measure.restrict_restrict measurableSet_Ioc,hi,spanTimeLaw_normalized a c hac,smul_smul,
+    ennreal_ratio_inv_cancel (c-a) (b-a) (tsub_pos_iff_lt.mpr hac) (tsub_pos_iff_lt.mpr (hac.trans hcb))]
+lemma spanTimeLaw_restrict_right (a c b : ℝ≥0) (hac : a<c) (hcb : c<b) :
+    (spanTimeLaw a b).restrict (Set.Ioc (0 : ℝ) (c : ℝ))ᶜ=
+      (((b-c)/(b-a) : ℝ≥0) : ℝ≥0∞) • spanTimeLaw c b := by
+  have hi : (Set.Ioc (0 : ℝ) (c : ℝ))ᶜ ∩ Set.Ioc (a : ℝ) (b : ℝ)=Set.Ioc (c : ℝ) (b : ℝ) := by
+    ext x
+    simp only [Set.mem_inter_iff,Set.mem_compl_iff,Set.mem_Ioc]
+    constructor
+    · rintro ⟨hn,hax,hxb⟩
+      exact ⟨lt_of_not_ge (fun hxc => hn ⟨lt_of_le_of_lt a.2 hax,hxc⟩),hxb⟩
+    · rintro ⟨hcx,hxb⟩
+      exact ⟨fun h => (not_lt_of_ge h.2) hcx,lt_trans (show (a : ℝ)<c from hac) hcx,hxb⟩
+  rw [spanTimeLaw_normalized a b (hac.trans hcb),Measure.restrict_smul,
+    Measure.restrict_restrict measurableSet_Ioc.compl,hi,spanTimeLaw_normalized c b hcb,smul_smul,
+    ennreal_ratio_inv_cancel (b-c) (b-a) (tsub_pos_iff_lt.mpr hcb) (tsub_pos_iff_lt.mpr (hac.trans hcb))]
+def spanMarkedLaw {P : Type*} [MeasurableSpace P] (ν : Measure P) (a b : ℝ≥0) : Measure (ℝ × P) :=
+  (spanTimeLaw a b).prod ν
+instance spanMarkedLaw_probability {P : Type*} [MeasurableSpace P] (ν : Measure P) [IsProbabilityMeasure ν]
+    (a b : ℝ≥0) : IsProbabilityMeasure (spanMarkedLaw ν a b) := by unfold spanMarkedLaw; infer_instance
+lemma spanMarkedLaw_left {P : Type*} [MeasurableSpace P] (ν : Measure P) [IsProbabilityMeasure ν]
+    (a c b : ℝ≥0) (hac : a<c) (hcb : c<b) :
+    (spanMarkedLaw ν a b).restrict (Set.Ioc (0 : ℝ) (c : ℝ) ×ˢ (Set.univ : Set P))=
+      (((c-a)/(b-a) : ℝ≥0) : ℝ≥0∞) • spanMarkedLaw ν a c := by
+  rw [spanMarkedLaw,← Measure.restrict_prod_eq_prod_univ,spanTimeLaw_restrict_left a c b hac hcb,Measure.prod_smul_left]
+  rfl
+lemma spanMarkedLaw_right {P : Type*} [MeasurableSpace P] (ν : Measure P) [IsProbabilityMeasure ν]
+    (a c b : ℝ≥0) (hac : a<c) (hcb : c<b) :
+    (spanMarkedLaw ν a b).restrict (Set.Ioc (0 : ℝ) (c : ℝ) ×ˢ (Set.univ : Set P))ᶜ=
+      (((b-c)/(b-a) : ℝ≥0) : ℝ≥0∞) • spanMarkedLaw ν c b := by
+  have hc : (Set.Ioc (0 : ℝ) (c : ℝ) ×ˢ (Set.univ : Set P))ᶜ=
+      (Set.Ioc (0 : ℝ) (c : ℝ))ᶜ ×ˢ (Set.univ : Set P) := by ext z; simp
+  rw [hc,spanMarkedLaw,← Measure.restrict_prod_eq_prod_univ,spanTimeLaw_restrict_right a c b hac hcb,Measure.prod_smul_left]
+  rfl
+lemma spanWordLaw_split {P : Type*} [MeasurableSpace P] (ν : Measure P) [IsProbabilityMeasure ν]
+    (κ a c b : ℝ≥0) (hκ : 0<κ) (hac : a<c) (hcb : c<b) :
+    (poissonWordLaw (κ*(b-a)) (spanMarkedLaw ν a b)).map
+      (splitWord (Set.Ioc (0 : ℝ) (c : ℝ) ×ˢ (Set.univ : Set P)))=
+      (poissonWordLaw (κ*(c-a)) (spanMarkedLaw ν a c)).prod
+        (poissonWordLaw (κ*(b-c)) (spanMarkedLaw ν c b)) := by
+  have hD : 0<b-a := tsub_pos_iff_lt.mpr (hac.trans hcb)
+  have hadd : (c-a)+(b-c)=b-a := by
+    apply NNReal.eq
+    simp only [NNReal.coe_add,NNReal.coe_sub hac.le,NNReal.coe_sub hcb.le,NNReal.coe_sub (hac.trans hcb).le]
+    ring
+  have hw : (c-a)/(b-a)+(b-c)/(b-a)=1 := by rw [← add_div,hadd,div_self hD.ne']
+  have h := poissonWordLaw_split (κ*(b-a)) ((c-a)/(b-a)) ((b-c)/(b-a)) (mul_pos hκ hD) hw
+    (spanMarkedLaw ν a b) (spanMarkedLaw ν a c) (spanMarkedLaw ν c b)
+    (Set.Ioc (0 : ℝ) (c : ℝ) ×ˢ (Set.univ : Set P)) (measurableSet_Ioc.prod MeasurableSet.univ)
+    (spanMarkedLaw_left ν a c b hac hcb) (spanMarkedLaw_right ν a c b hac hcb)
+  simpa only [temporal_split_rate κ (b-a) (c-a) hD,temporal_split_rate κ (b-a) (b-c) hD] using h
+def timeCut {n : ℕ} (cut : Fin (n+2) → ℝ≥0) (i : ℕ) : ℝ≥0 := cut ⟨min i (n+1),by omega⟩
+lemma timeCut_index {n : ℕ} (cut : Fin (n+2) → ℝ≥0) (i : Fin (n+2)) : timeCut cut i.val=cut i := by
+  unfold timeCut
+  congr 1
+  apply Fin.ext
+  exact Nat.min_eq_left (by omega)
+def timePartitionSource {P : Type*} [MeasurableSpace P] (ν : Measure P) (κ : ℝ≥0)
+    {n : ℕ} (cut : Fin (n+2) → ℝ≥0) (i : ℕ) : Measure (WordSigma (ℝ × P)) :=
+  poissonWordLaw (κ*(cut (Fin.last (n+1))-timeCut cut i))
+    (spanMarkedLaw ν (timeCut cut i) (cut (Fin.last (n+1))))
+def timePartitionPiece {P : Type*} [MeasurableSpace P] (ν : Measure P) (κ : ℝ≥0)
+    {n : ℕ} (cut : Fin (n+2) → ℝ≥0) (i : ℕ) : Measure (WordSigma (ℝ × P)) :=
+  poissonWordLaw (κ*(timeCut cut (i+1)-timeCut cut i)) (spanMarkedLaw ν (timeCut cut i) (timeCut cut (i+1)))
+def timePartitionSplit {P : Type*} [MeasurableSpace P] {n : ℕ} (cut : Fin (n+2) → ℝ≥0) (i : ℕ) :
+    WordSigma (ℝ × P) → WordSigma (ℝ × P) × WordSigma (ℝ × P) :=
+  splitWord (Set.Ioc (0 : ℝ) (timeCut cut (i+1) : ℝ) ×ˢ (Set.univ : Set P))
+lemma timePartition_factorization {P : Type*} [MeasurableSpace P] (ν : Measure P) [IsProbabilityMeasure ν]
+    (κ : ℝ≥0) (hκ : 0<κ) (n : ℕ) (cut : Fin (n+2) → ℝ≥0) (hcut : StrictMono cut) :
+    (timePartitionSource ν κ cut 0).map (splitFamilyMap (timePartitionSplit (P := P) cut) n 0)=
+      familyPiLaw n (fun i : Fin (n+1) =>
+        poissonWordLaw (κ*(cut i.succ-cut i.castSucc)) (spanMarkedLaw ν (cut i.castSucc) (cut i.succ))) := by
+  letI (i : ℕ) : IsProbabilityMeasure (timePartitionSource ν κ cut i) := by
+    unfold timePartitionSource; exact poissonWordLaw_probability _ _
+  letI (i : ℕ) : IsProbabilityMeasure (timePartitionPiece ν κ cut i) := by
+    unfold timePartitionPiece; exact poissonWordLaw_probability _ _
+  rw [splitFamily_map_law (timePartitionSource ν κ cut) (timePartitionPiece ν κ cut)
+    (timePartitionSplit (P := P) cut)
+    (fun i => measurable_splitWord _ (measurableSet_Ioc.prod MeasurableSet.univ)) n 0 (by
+      intro i _ hi
+      have hac : timeCut cut i<timeCut cut (i+1) := by
+        apply hcut
+        change min i (n+1) < min (i+1) (n+1)
+        omega
+      have hcb : timeCut cut (i+1)<cut (Fin.last (n+1)) := by
+        apply hcut
+        change min (i+1) (n+1) < n+1
+        omega
+      exact spanWordLaw_split ν κ _ _ _ hκ hac hcb)]
+  apply splitFamilyLaw_eq_familyPiLaw
+  · intro i
+    simp only [Nat.zero_add,timePartitionPiece]
+    rw [show timeCut cut i.val=cut i.castSucc.castSucc from timeCut_index cut i.castSucc.castSucc,
+      show timeCut cut (i.val+1)=cut i.castSucc.succ from timeCut_index cut i.castSucc.succ]
+  · simp only [Nat.zero_add,timePartitionSource]
+    rw [show timeCut cut n=cut (Fin.last n).castSucc from timeCut_index cut (Fin.last n).castSucc]
+    rfl
+lemma splitWord_left_support {M : Type*} [MeasurableSpace M] (R : Set M) (w : WordSigma M)
+    (x : M) (hx : x ∈ List.ofFn (splitWord R w).1.2) : x ∈ R := by
+  classical
+  obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hx
+  change w.2 (leftLabelEnum (Finset.univ.filter (fun j => w.2 j ∈ R)) i).val ∈ R
+  exact (Finset.mem_filter.mp (leftLabelEnum (Finset.univ.filter (fun j => w.2 j ∈ R)) i).property).2
+lemma splitWord_right_support {M : Type*} [MeasurableSpace M] (R : Set M) (w : WordSigma M)
+    (x : M) (hx : x ∈ List.ofFn (splitWord R w).2.2) : x ∉ R := by
+  classical
+  obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hx
+  change w.2 (rightLabelEnum (Finset.univ.filter (fun j => w.2 j ∈ R)) i).val ∉ R
+  intro hx
+  exact (rightLabelEnum (Finset.univ.filter (fun j => w.2 j ∈ R)) i).property (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hx⟩)
+open scoped Classical in
+lemma splitWord_filter_perms {M : Type*} [MeasurableSpace M] (R : Set M) (w : WordSigma M) :
+    (List.ofFn (splitWord R w).1.2).Perm ((List.ofFn w.2).filter (fun x => decide (x ∈ R))) ∧
+    (List.ofFn (splitWord R w).2.2).Perm ((List.ofFn w.2).filter (fun x => decide (x ∉ R))) := by
+  classical
+  have hll : (List.ofFn (splitWord R w).1.2).filter (fun x => decide (x ∈ R))=List.ofFn (splitWord R w).1.2 := by
+    apply List.filter_eq_self.mpr
+    intro x hx
+    simpa only [decide_eq_true_eq] using splitWord_left_support R w x hx
+  have hlr : (List.ofFn (splitWord R w).2.2).filter (fun x => decide (x ∈ R))=[] := by
+    apply List.filter_eq_nil_iff.mpr
+    intro x hx
+    simp [splitWord_right_support R w x hx]
+  have hrl : (List.ofFn (splitWord R w).1.2).filter (fun x => decide (x ∉ R))=[] := by
+    apply List.filter_eq_nil_iff.mpr
+    intro x hx
+    simp [splitWord_left_support R w x hx]
+  have hrr : (List.ofFn (splitWord R w).2.2).filter (fun x => decide (x ∉ R))=List.ofFn (splitWord R w).2.2 := by
+    apply List.filter_eq_self.mpr
+    intro x hx
+    simpa only [decide_eq_true_eq] using splitWord_right_support R w x hx
+  constructor
+  · simpa only [List.filter_append,hll,hlr,List.append_nil] using
+      List.Perm.filter (fun x => decide (x ∈ R)) (splitWord_lists_perm R w)
+  · simpa only [List.filter_append,hrl,hrr,List.nil_append] using
+      List.Perm.filter (fun x => decide (x ∉ R)) (splitWord_lists_perm R w)
+lemma splitWord_perm {M : Type*} [MeasurableSpace M] (R : Set M) (w v : WordSigma M)
+    (hp : (List.ofFn w.2).Perm (List.ofFn v.2)) :
+    (List.ofFn (splitWord R w).1.2).Perm (List.ofFn (splitWord R v).1.2) ∧
+    (List.ofFn (splitWord R w).2.2).Perm (List.ofFn (splitWord R v).2.2) := by
+  classical
+  constructor
+  · exact (splitWord_filter_perms R w).1.trans
+      ((List.Perm.filter (fun x => decide (x ∈ R)) hp).trans (splitWord_filter_perms R v).1.symm)
+  · exact (splitWord_filter_perms R w).2.trans
+      ((List.Perm.filter (fun x => decide (x ∉ R)) hp).trans (splitWord_filter_perms R v).2.symm)
+def familyCounts {M : Type*} : (n : ℕ) → SplitFamily (WordSigma M) n → SplitFamily ℕ n
+  | 0 => fun w => w.1
+  | n+1 => fun w => (w.1.1,familyCounts n w.2)
+lemma measurable_familyCounts {M : Type*} [MeasurableSpace M] (n : ℕ) : Measurable (familyCounts (M := M) n) := by
+  induction n with
+  | zero => exact measurable_wordCount
+  | succ n ih => exact (measurable_wordCount.comp measurable_fst).prodMk (ih.comp measurable_snd)
+lemma familyCounts_split_perm {M : Type*} [MeasurableSpace M] (R : ℕ → Set M)
+    (n k : ℕ) (w v : WordSigma M) (hp : (List.ofFn w.2).Perm (List.ofFn v.2)) :
+    familyCounts n (splitFamilyMap (fun i => splitWord (R i)) n k w)=
+      familyCounts n (splitFamilyMap (fun i => splitWord (R i)) n k v) := by
+  induction n generalizing k w v with
+  | zero =>
+    change w.1=v.1
+    simpa only [List.length_ofFn] using hp.length_eq
+  | succ n ih =>
+    have hs := splitWord_perm (R k) w v hp
+    apply Prod.ext
+    · simpa only [familyCounts,splitFamilyMap,List.length_ofFn] using hs.1.length_eq
+    · exact ih (k+1) (splitWord (R k) w).2 (splitWord (R k) v).2 hs.2
+lemma familyCounts_split_sorted {P : Type*} [MeasurableSpace P] (R : ℕ → Set (ℝ × P))
+    (n k : ℕ) (w : WordSigma (ℝ × P)) :
+    familyCounts n (splitFamilyMap (fun i => splitWord (R i)) n k (sortedPairedWord w))=
+      familyCounts n (splitFamilyMap (fun i => splitWord (R i)) n k w) :=
+  familyCounts_split_perm R n k (sortedPairedWord w) w (sortedPairedWord_list_perm w)
+lemma poissonWordLaw_count {M : Type*} [MeasurableSpace M] (rate : ℝ≥0) (ν : Measure M) [IsProbabilityMeasure ν] :
+    (poissonWordLaw rate ν).map (fun w => w.1)=poissonMeasure rate := by
+  rw [← countReservoir_map_word rate ν,Measure.map_map measurable_wordCount measurable_takeWord]
+  change ((poissonMeasure rate).prod (iidLaw ν)).map Prod.fst=poissonMeasure rate
+  simp only [Measure.map_fst_prod,measure_univ,one_smul]
+lemma familyPiLaw_probability {W : Type*} [MeasurableSpace W] (n : ℕ) (μ : Fin (n+1) → Measure W)
+    [∀ i,IsProbabilityMeasure (μ i)] : IsProbabilityMeasure (familyPiLaw n μ) := by
+  rw [← familyFromTuple_map_pi n μ]
+  exact Measure.isProbabilityMeasure_map (measurable_familyFromTuple n).aemeasurable
+lemma familyCounts_map_familyPiLaw {M : Type*} [MeasurableSpace M] (n : ℕ)
+    (μ : Fin (n+1) → Measure (WordSigma M)) [∀ i,IsProbabilityMeasure (μ i)] :
+    (familyPiLaw n μ).map (familyCounts n)=familyPiLaw n (fun i => (μ i).map (fun w => w.1)) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    letI : IsProbabilityMeasure (familyPiLaw n (fun i => μ i.succ)) := familyPiLaw_probability _ _
+    change ((μ 0).prod (familyPiLaw n (fun i => μ i.succ))).map
+      (Prod.map (fun w => w.1) (familyCounts n))=_
+    rw [← Measure.map_prod_map _ _ measurable_wordCount (measurable_familyCounts n),ih]
+    rfl
+lemma measurable_actualClockWindowWord (δ : ℝ≥0) (C S : ℕ) [NeZero C] [NeZero S] :
+    Measurable (actualClockWindowWord δ C S) := by
+  unfold actualClockWindowWord
+  exact measurable_sortedPairedWord.comp ((measurable_mapWord _ (measurable_decorateCellMark _ _)).comp
+    ((measurable_mergeWordFamily _).comp ((measurable_familyFromTuple _).comp
+      (measurable_pi_lambda _ fun j => (measurable_mapWord (Prod.mk j) measurable_prodMk_left).comp
+        (measurable_takeWord.comp (measurable_pi_apply _))))))
+def actualClockPartitionCounts (δ : ℝ≥0) (C S : ℕ) [NeZero C] [NeZero S]
+    (n : ℕ) (cut : Fin (n+2) → ℝ≥0) (sample : Sample) : SplitFamily ℕ n :=
+  familyCounts n (splitFamilyMap (timePartitionSplit (P := ℕ × (Label × ℝ)) cut) n 0 (actualClockWindowWord δ C S sample))
+theorem markedClock_independentIncrements (κ δ : ℝ≥0) (hκ : 0<κ) (hδ : 0<δ)
+    (C S : ℕ) [NeZero C] [NeZero S] (n : ℕ) (cut : Fin (n+2) → ℝ≥0) (hcut : StrictMono cut)
+    (hzero : cut 0=0) (hlast : cut (Fin.last (n+1))=(S : ℝ≥0)*δ) :
+    (clockMeasure κ δ).map (actualClockPartitionCounts δ C S n cut)=
+      familyPiLaw n (fun i : Fin (n+1) => poissonMeasure ((C : ℝ≥0)*κ*(cut i.succ-cut i.castSucc))) := by
+  let ν := columnPayloadLaw C
+  let Λ : ℝ≥0 := (C : ℝ≥0)*κ
+  have hΛ : 0<Λ := mul_pos (by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne C)) hκ
+  let f : WordSigma (ℝ × (ℕ × (Label × ℝ))) → SplitFamily ℕ n :=
+    fun w => familyCounts n (splitFamilyMap (timePartitionSplit (P := ℕ × (Label × ℝ)) cut) n 0 w)
+  have hs : Measurable (splitFamilyMap (timePartitionSplit (P := ℕ × (Label × ℝ)) cut) n 0) :=
+    measurable_splitFamilyMap _ (fun i => measurable_splitWord _ (measurableSet_Ioc.prod MeasurableSet.univ)) n 0
+  have hf : Measurable f := (measurable_familyCounts n).comp hs
+  have he : f ∘ sortedPairedWord=f := by
+    funext w
+    exact familyCounts_split_sorted
+      (fun i => Set.Ioc (0 : ℝ) (timeCut cut (i+1) : ℝ) ×ˢ (Set.univ : Set (ℕ × (Label × ℝ)))) n 0 w
+  have hsource : timePartitionSource ν Λ cut 0=
+      poissonWordLaw (Λ*((S : ℝ≥0)*δ)) ((intervalTimeLaw ((S : ℝ≥0)*δ)).prod ν) := by
+    have hs0 : timeCut cut 0=0 := (timeCut_index cut (0 : Fin (n+2))).trans hzero
+    unfold timePartitionSource
+    rw [hs0,hlast,tsub_zero]
+    simp only [spanMarkedLaw,spanTimeLaw,tsub_zero,NNReal.coe_zero,add_zero,Measure.map_id]
+    change poissonWordLaw _ (((intervalTimeLaw _).map id).prod ν)=_
+    rw [Measure.map_id]
+  have hcounts : (timePartitionSource ν Λ cut 0).map f=
+      familyPiLaw n (fun i : Fin (n+1) => poissonMeasure (Λ*(cut i.succ-cut i.castSucc))) := by
+    letI (i : Fin (n+1)) : IsProbabilityMeasure
+        (poissonWordLaw (Λ*(cut i.succ-cut i.castSucc)) (spanMarkedLaw ν (cut i.castSucc) (cut i.succ))) :=
+      poissonWordLaw_probability _ _
+    change (timePartitionSource ν Λ cut 0).map
+      ((familyCounts n) ∘ splitFamilyMap (timePartitionSplit (P := ℕ × (Label × ℝ)) cut) n 0)=_
+    rw [← Measure.map_map (measurable_familyCounts n) hs,timePartition_factorization ν Λ hΛ n cut hcut,
+      familyCounts_map_familyPiLaw]
+    congr 1
+    funext i
+    exact poissonWordLaw_count _ _
+  change (clockMeasure κ δ).map (f ∘ actualClockWindowWord δ C S)=_
+  rw [← Measure.map_map hf (measurable_actualClockWindowWord δ C S),actualClockWindowWord_law κ δ hκ hδ C S,
+    Measure.map_map hf measurable_sortedPairedWord,he]
+  change (poissonWordLaw (Λ*((S : ℝ≥0)*δ)) ((intervalTimeLaw ((S : ℝ≥0)*δ)).prod ν)).map f=_
+  rw [← hsource]
+  exact hcounts
+
+def shiftClockSample (offset : ℕ) (sample : Sample) : Sample :=
+  fun cell => sample (offset+cell.1,cell.2)
+lemma measurable_shiftClockSample (offset : ℕ) : Measurable (shiftClockSample offset) :=
+  measurable_pi_lambda _ fun cell => measurable_pi_apply (offset+cell.1,cell.2)
+lemma clockMeasure_shift (κ δ : ℝ≥0) (offset : ℕ) :
+    (clockMeasure κ δ).map (shiftClockSample offset)=clockMeasure κ δ := by
+  have hi : Function.Injective (fun cell : Cell => (offset+cell.1,cell.2)) := by
+    intro a b h
+    apply Prod.ext
+    · have hh := congrArg Prod.fst h
+      dsimp only at hh
+      omega
+    · simpa only using congrArg (fun c : Cell => c.2) h
+  change (Measure.infinitePi (fun _ : Cell => cellMeasure κ δ)).map
+    (fun sample => fun cell : Cell => sample (offset+cell.1,cell.2))=_
+  rw [Measure.map_infinitePi_infinitePi_of_inj (P := fun _ : Cell => cellMeasure κ δ) hi]
+  rfl
+theorem markedClock_shifted_independentIncrements (κ δ : ℝ≥0) (hκ : 0<κ) (hδ : 0<δ)
+    (offset C S : ℕ) [NeZero C] [NeZero S] (n : ℕ) (cut : Fin (n+2) → ℝ≥0)
+    (hcut : StrictMono cut) (hzero : cut 0=0) (hlast : cut (Fin.last (n+1))=(S : ℝ≥0)*δ) :
+    (clockMeasure κ δ).map (actualClockPartitionCounts δ C S n cut ∘ shiftClockSample offset)=
+      familyPiLaw n (fun i : Fin (n+1) => poissonMeasure ((C : ℝ≥0)*κ*(cut i.succ-cut i.castSucc))) := by
+  have hf : Measurable (actualClockPartitionCounts δ C S n cut) :=
+    (measurable_familyCounts n).comp ((measurable_splitFamilyMap _
+      (fun i => measurable_splitWord _ (measurableSet_Ioc.prod MeasurableSet.univ)) n 0).comp
+        (measurable_actualClockWindowWord δ C S))
+  rw [← Measure.map_map hf (measurable_shiftClockSample offset),clockMeasure_shift]
+  exact markedClock_independentIncrements κ δ hκ hδ C S n cut hcut hzero hlast
+
+section FiniteClockThinning
+open FinitePushedRateJumpProcess FinitePushedRateJumpProcessClock Classical
+variable {A State : Type*} [Fintype A] [Nonempty A] [MeasurableSpace A]
+  [MeasurableSingletonClass A] [Fintype State] [Nonempty State] [DecidableEq State]
+  [MeasurableSpace State] [MeasurableSingletonClass State]
+def finiteClockIntensity (A : Type*) [Fintype A] (rPlus : ℝ≥0) : ℝ≥0 := (Fintype.card A : ℝ≥0)*rPlus
+lemma finiteClockIntensity_positive (rPlus : ℝ≥0) (hp : 0<rPlus) : 0<finiteClockIntensity A rPlus := by
+  change (0 : ℝ)<(Fintype.card A : ℝ)*(rPlus : ℝ)
+  exact FiniteAddressThinning.proposalIntensity_positive (A := A) rPlus hp
+def finiteClockProposalLaw (A : Type*) [Fintype A] [Nonempty A] [MeasurableSpace A]
+    [MeasurableSingletonClass A] (rPlus : ℝ≥0) : Measure (ℕ → ℝ × (A × ℝ)) :=
+  iidLaw ((expMeasure (finiteClockIntensity A rPlus : ℝ)).prod (FiniteAddressThinning.law A))
+def finiteClockConsume (system : RateSystem State) (r : State → A → ℝ) (d : State → A → State) (rPlus : ℝ≥0)
+    (z : State × (ℕ → ℝ × (A × ℝ))) : (State × ℝ) × (ℕ → ℝ × (A × ℝ)) :=
+  if system.stopped z.1 then ((z.1,(finiteClockIntensity A rPlus : ℝ)*(z.2 0).1),iidDrop 1 z.2)
+  else (FirstAccepted.normalize (system.exitIntensity z.1)
+    (FirstAccepted.output (FiniteAddressThinning.accepted (r z.1) rPlus)
+      (FiniteAddressThinning.destination (d z.1)) z.2),
+    iidDrop (FirstAccepted.index (FiniteAddressThinning.accepted (r z.1) rPlus) z.2+1) z.2)
+lemma measurable_finiteClockConsume (system : RateSystem State) (r : State → A → ℝ)
+    (d : State → A → State) (rPlus : ℝ≥0) : Measurable (finiteClockConsume system r d rPlus) := by
+  apply measurable_from_prod_countable_right
+  intro state
+  by_cases ht : system.stopped state
+  · simpa only [finiteClockConsume,if_pos ht] using
+      (measurable_const.prodMk (measurable_const.mul (measurable_pi_apply 0).fst)).prodMk
+        (measurable_iidDrop (A := ℝ × (A × ℝ)) 1)
+  · have ha := FiniteAddressThinning.measurable_accepted (r state) (rPlus : ℝ)
+    have hd := FiniteAddressThinning.measurable_destination (d state)
+    have ho := (FirstAccepted.measurable_normalize (system.exitIntensity state)).comp
+      (FirstAccepted.measurable_output _ ha _ hd)
+    have htail := measurable_iidDrop_random (FirstAccepted.measurable_index _ ha)
+    simpa only [finiteClockConsume,if_neg ht,Function.comp_def] using ho.prodMk htail
+lemma finiteClockConsume_preserves (system : RateSystem State) (r : State → A → ℝ)
+    (d : State → A → State) (rPlus : ℝ≥0) (G : State → Prop)
+    (hd : ∀ state,G state → ∀ a,G (d state a)) (state : State)
+    (sample : ℕ → ℝ × (A × ℝ)) (hg : G state) :
+    G (finiteClockConsume system r d rPlus (state,sample)).1.1 := by
+  by_cases ht : system.stopped state
+  · simpa only [finiteClockConsume,if_pos ht] using hg
+  · simp only [finiteClockConsume,if_neg ht,FirstAccepted.normalize,FirstAccepted.output,FiniteAddressThinning.destination]
+    exact hd state hg _
+theorem finiteClock_thinningLaw (system : RateSystem State) (r : State → A → ℝ)
+    (d : State → A → State) (rPlus : ℝ≥0) (hp : 0<rPlus) (G : State → Prop) (initial : State) (hi : G initial)
+    (hd : ∀ state,G state → ∀ a,G (d state a))
+    (hr0 : ∀ state,G state → ¬ system.stopped state → ∀ a,0≤r state a)
+    (hr1 : ∀ state,G state → ¬ system.stopped state → ∀ a,r state a≤rPlus)
+    (hpush : ∀ state,G state → ¬ system.stopped state → ∀ next,
+      FiniteAddressThinning.pushed (r state) (d state) next=system.rate state next) :
+    ((finiteClockProposalLaw A rPlus).map (FiniteConsumption.sequence (finiteClockConsume system r d rPlus) initial)=
+      seededJumpMeasure system initial) ∧
+    (∀ T : ℝ≥0,(finiteClockProposalLaw A rPlus).map (streamRenewalMarkedWord (T : ℝ))=
+      (poissonWordLaw (finiteClockIntensity A rPlus*T)
+        ((intervalTimeLaw T).prod (FiniteAddressThinning.law A))).map sortedPairedWord) := by
+  let Λ := finiteClockIntensity A rPlus
+  have hΛ : 0<Λ := finiteClockIntensity_positive rPlus hp
+  let P := finiteClockProposalLaw A rPlus
+  let consume := finiteClockConsume system r d rPlus
+  letI : IsProbabilityMeasure (expMeasure (Λ : ℝ)) := isProbabilityMeasure_expMeasure hΛ
+  letI : IsProbabilityMeasure P := by
+    change IsProbabilityMeasure (iidLaw ((expMeasure (Λ : ℝ)).prod (FiniteAddressThinning.law A)))
+    infer_instance
+  have hblock : ∀ state,G state → P.map (fun sample => consume (state,sample))=
+      ((system.jumpRow state).toMeasure.prod (expMeasure 1)).prod P := by
+    intro state hg
+    by_cases ht : system.stopped state
+    · rw [system.jumpRow_stopped ht,PMF.toMeasure_pure]
+      simpa only [P,consume,finiteClockProposalLaw,finiteClockConsume,if_pos ht,Λ] using
+        stopped_block_law (Λ : ℝ) hΛ (FiniteAddressThinning.law A) state
+    · obtain ⟨q,hq1,hqmass,hscale,_,hpos⟩ :=
+        FiniteAddressThinning.rateSystem_mark_data system state ht (r state) rPlus hp
+          (hr0 state hg ht) (hr1 state hg ht) (d state) (hpush state hg ht)
+      have hscale' : (Λ : ℝ)*(1-(q : ℝ))=system.exitIntensity state := by
+        simpa only [Λ,finiteClockIntensity,NNReal.coe_mul,NNReal.coe_natCast,
+          FiniteAddressThinning.proposalIntensity] using hscale
+      have hb := FirstAccepted.one_block Λ q hΛ hq1 (system.exitIntensity state)
+        (system.exitIntensity_positive ht) hscale' (FiniteAddressThinning.law A)
+        (FiniteAddressThinning.accepted (r state) rPlus)
+        (FiniteAddressThinning.measurable_accepted (r state) rPlus) hpos hqmass
+        (FiniteAddressThinning.destination (d state)) (FiniteAddressThinning.measurable_destination (d state))
+        (system.jumpRow state).toMeasure
+        (ENNReal.ofReal (system.exitIntensity state/FiniteAddressThinning.proposalIntensity A rPlus))
+        (fun U hU => FiniteAddressThinning.rateSystem_mark_factor system state ht
+          (r state) rPlus hp (hr0 state hg ht) (hr1 state hg ht) (d state) (hpush state hg ht) U hU)
+      simpa only [P,consume,finiteClockProposalLaw,finiteClockConsume,if_neg ht,Λ] using hb
+  constructor
+  · exact FiniteConsumption.sequence_law P system consume (measurable_finiteClockConsume system r d rPlus)
+      G initial hi (fun state sample hg => finiteClockConsume_preserves system r d rPlus G hd state sample hg) hblock
+  · intro T
+    exact streamRenewalMarkedWord_law Λ T hΛ (FiniteAddressThinning.law A)
+end FiniteClockThinning
 
 end
 end CountableMarkedLocalClocks

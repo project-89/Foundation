@@ -1,0 +1,29 @@
+{
+  "invocation_number": 66,
+  "invocation_cost": 1,
+  "argv": [
+    "lake",
+    "-f",
+    "lakefile.toml",
+    "-R",
+    "--rehash",
+    "--no-cache",
+    "build",
+    "Foundation.Rung0_Substrate.SquareChainInfiniteVolume"
+  ],
+  "cwd": "/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree",
+  "start_utc": "2026-09-03T23:36:26.024192+00:00",
+  "authoring_elapsed_at_start_seconds": 11981.020635,
+  "input_head": "0c570ef745ae1832e3249cdfc83cc61d9b1bd841",
+  "source_sha256": {
+    "Foundation/Rung0_Substrate/SquareChainLocalLearning.lean": "982da9ab4428c6ce63c8f3ee86307428294a88dcfff1fc92b176f3b69cf23658",
+    "Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean": "9aa2a2a2674a6c2f3ff8beddab54cbf9e1f8439b81ed28acd3f2196e2e6a0e73",
+    "Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean": "1afd38cf01e55fd7819b40b5956d04d012373b570f230f6527371b130249d745",
+    "Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean": "0595a5bab2e8c8840ecea9de8d99b6dc4cdc9667b643a03ede76be831ba63744",
+    "Foundation.lean": "90be0134dc28d244eafae15b9dfd8d8c450d6f0574abbbdcd3453686098423ff"
+  },
+  "status": "finished",
+  "end_utc": "2026-09-03T23:37:28.826940+00:00",
+  "elapsed_seconds": 62.80568300001323,
+  "exit_code": 1
+}

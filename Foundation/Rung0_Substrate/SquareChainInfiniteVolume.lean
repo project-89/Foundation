@@ -18,7 +18,7 @@ open FinitePushedRateJumpProcessClock
 open FinitePhaseGridGeneratorConsistency FiniteNoisyOscillatorThermodynamics
 open DyadicKuramotoGeneratorDynkinBinding
 open SizeParametricStarChainCLRWitness Classical
-open scoped BigOperators ENNReal NNReal
+open scoped BigOperators ENNReal NNReal Topology
 
 noncomputable section
 
@@ -1835,6 +1835,901 @@ theorem finiteRawClockProcess_eventually_agree (initial : PhysicalState) (hi : G
           (infinitePhysicalProcess sample initial time) := by
   filter_upwards [goodClocks_ae columnClockRate clockSlabWidth clockSlabWidth_positive] with sample hc
   exact finiteRawClockProcess_window_agreement initial hi sample hc observed T
+
+theorem measurable_finiteRawProposalStep (m : ℕ) (hm : 0 < m) :
+    Measurable (fun z : RawState m × (RawAddress m × ℝ) => finiteRawProposalStep m hm z.1 z.2) := by
+  apply measurable_from_prod_countable_right
+  intro raw
+  by_cases ht : raw.history.Terminal
+  · simpa only [finiteRawProposalStep,if_pos ht] using
+      (measurable_const : Measurable (fun _ : RawAddress m × ℝ => raw))
+  · simp only [finiteRawProposalStep,if_neg ht]
+    exact Measurable.ite (FiniteAddressThinning.measurable_accepted (rawAddressRate m hm raw) rateUpper)
+      (FiniteAddressThinning.measurable_destination (rawAddressDestination m hm raw)) measurable_const
+theorem measurable_finiteRawColumnStep (m : ℕ) (hm : 0 < m) (center : ℕ) :
+    Measurable (fun z : RawState m × (Fin 4 × ℝ) => finiteRawColumnStep m hm z.1 (center,z.2)) := by
+  by_cases hc : center ≤ m
+  · let addr : Fin 4 → RawAddress m := fun label => finiteColumnAddress m center hc (labelSide label) (labelForward label)
+    have ha : Measurable addr := measurable_of_countable _
+    have hh := (measurable_finiteRawProposalStep m hm).comp
+      (measurable_fst.prodMk ((ha.comp measurable_snd.fst).prodMk measurable_snd.snd))
+    simpa only [finiteRawColumnStep,dif_pos hc,Function.comp_def,addr] using hh
+  · simpa only [finiteRawColumnStep,dif_neg hc] using
+      (measurable_fst : Measurable (Prod.fst : RawState m × (Fin 4 × ℝ) → RawState m))
+theorem measurable_finiteRawIndexReplay (m : ℕ) (hm : 0 < m) (indices : List EventIndex) :
+    Measurable (fun z : Sample × RawState m => finiteRawColumnReplay m hm z.2
+      (indices.map (fun i => (i.1.1,(mark z.1 i.1 i.2).2)))) := by
+  induction indices with
+  | nil => exact measurable_snd
+  | cons head tail ih =>
+    have hmark : Measurable (fun z : Sample × RawState m => (mark z.1 head.1 head.2).2) :=
+      (measurable_mark head.1 head.2).snd.comp measurable_fst
+    have hstep := (measurable_finiteRawColumnStep m hm head.1.1).comp (measurable_snd.prodMk hmark)
+    exact ih.comp (measurable_fst.prodMk hstep)
+theorem measurable_finiteRawClockEvaluation (m : ℕ) (hm : 0 < m) (δ : ℝ≥0) (slabs : ℕ) (time : ℝ) :
+    Measurable (fun z : Sample × RawState m => finiteRawClockEvaluation m hm δ z.1 z.2 slabs time) := by
+  have hfilter : Measurable (fun pair : Sample × List EventIndex =>
+      pair.2.filter (fun i => eventTime δ pair.1 i.1 i.2 ≤ time)) :=
+    measurable_from_prod_countable_left (fun indices => measurable_timeFilter δ time indices)
+  have hindices := hfilter.comp (measurable_id.prodMk (measurable_chronologicalIndices δ (m+1) slabs))
+  have hreplay : Measurable (fun pair : (Sample × RawState m) × List EventIndex =>
+      finiteRawColumnReplay m hm pair.1.2 (pair.2.map (fun i => (i.1.1,(mark pair.1.1 i.1 i.2).2)))) :=
+    measurable_from_prod_countable_left (fun indices => measurable_finiteRawIndexReplay m hm indices)
+  exact hreplay.comp (measurable_id.prodMk (hindices.comp measurable_fst))
+theorem measurable_finiteRawClockProcess (m : ℕ) (hm : 0 < m) (initial : RawState m) (time : ℝ) :
+    Measurable (fun sample => finiteRawClockProcess m hm sample initial time) :=
+  (measurable_finiteRawClockEvaluation m hm clockSlabWidth (horizonSlabs clockSlabWidth time) time).comp
+    (measurable_id.prodMk measurable_const)
+theorem measurable_finiteRawClockPath (m : ℕ) (hm : 0 < m) (initial : RawState m) :
+    Measurable (fun sample time => finiteRawClockProcess m hm sample initial time) :=
+  measurable_pi_lambda _ (fun time => measurable_finiteRawClockProcess m hm initial time)
+def finiteRawStatePathLaw (m : ℕ) (hm : 0 < m) (initial : RawState m) : Measure (ℝ → RawState m) :=
+  (seededJumpMeasure (squareRateSystem m hm) initial).map
+    (fun sample time => stateAt (squareRateSystem m hm) sample (ENNReal.ofReal time))
+theorem finiteRawProposalProcess_law (m : ℕ) (hm : 0 < m) (initial : RawState m)
+    (hg : GadgetSharpGood (finiteGeometry m hm) initial) :
+    (finiteRawProposalLaw m).map (finiteRawProposalProcess m hm initial) = finiteRawStatePathLaw m hm initial := by
+  let obs := fun path : SeededJumpSample (RawState m) => fun time : ℝ =>
+    stateAt (squareRateSystem m hm) path (ENNReal.ofReal time)
+  have hobs : Measurable obs := measurable_pi_lambda _ fun time =>
+    measurable_stateAt (squareRateSystem m hm) (ENNReal.ofReal time)
+  have he : finiteRawProposalProcess m hm initial =ᵐ[finiteRawProposalLaw m] obs ∘ finiteRawAcceptedSequence m hm initial := by
+    filter_upwards [finiteRawProposalProcess_eq_stateAt_ae m hm initial hg] with sample hs
+    exact funext hs
+  calc
+    _ = (finiteRawProposalLaw m).map (obs ∘ finiteRawAcceptedSequence m hm initial) := Measure.map_congr he
+    _ = ((finiteRawProposalLaw m).map (finiteRawAcceptedSequence m hm initial)).map obs :=
+      (Measure.map_map hobs (FiniteConsumption.measurable_sequence (finiteRawConsume m hm)
+        (measurable_finiteRawConsume m hm) initial)).symm
+    _ = finiteRawStatePathLaw m hm initial := by rw [finiteRawAcceptedSequence_law m hm initial hg]; rfl
+theorem finiteRawLift_physicalProjection_coordinates (m : ℕ) (hm : 0 < m) (raw : RawState m)
+    (hg : GadgetAdapted (finiteGeometry m hm) raw) :
+    (∀ vertex : Fin (2*m+2),physicalPhase (finiteRawLift m raw) vertex.val=(physicalProjection m hm raw).1 vertex) ∧
+    (∀ edge : Fin (3*m+1),physicalField (finiteRawLift m raw) edge.val=
+      (physicalProjection m hm raw).2 (finiteLeft edge) (finiteRight edge)) := by
+  constructor
+  · intro vertex
+    rw [finiteRawLift_phase]
+    exact congrFun (finiteRawPhaseLift_restrict m raw) vertex
+  · intro edge
+    rw [finiteRawLift_field]
+    change comparisonField raw.history.count edge.val=preCoupling (squareLaw m hm) raw (finiteLeft edge) (finiteRight edge)
+    rw [finiteAdapted_preCoupling_eq m hm raw hg]
+    exact (edgeField_forward (finiteGeometry m hm) (fun e => comparisonField raw.history.count e.val) edge).symm
+def finiteClockAddressEquiv (m : ℕ) : (Fin (m+1) × Fin 4) ≃ RawAddress m where
+  toFun z := (⟨2*z.1.val+z.2.val/2,by have := z.1.isLt; have := z.2.isLt; omega⟩,labelForward z.2)
+  invFun z := (⟨z.1.val/2,by have := z.1.isLt; omega⟩,
+    ⟨2*(z.1.val%2)+(if z.2 then 1 else 0),by
+      have := Nat.mod_lt z.1.val (by omega : 0<2); split_ifs <;> omega⟩)
+  left_inv z := by
+    rcases z with ⟨c,l⟩
+    apply Prod.ext
+    · apply Fin.ext
+      have := l.isLt
+      dsimp
+      omega
+    · apply Fin.ext
+      fin_cases l <;> simp [labelForward] <;> omega
+  right_inv z := by
+    rcases z with ⟨v,d⟩
+    apply Prod.ext
+    · apply Fin.ext
+      have := Nat.mod_lt v.val (by omega : 0<2)
+      cases d <;> dsimp <;> omega
+    · cases d <;> simp [labelForward]
+lemma finiteClockAddressEquiv_column (m : ℕ) (c : Fin (m+1)) (l : Fin 4) :
+    finiteClockAddressEquiv m (c,l)=finiteColumnAddress m c.val (Nat.le_of_lt_succ c.isLt) (labelSide l) (labelForward l) := by
+  apply Prod.ext
+  · apply Fin.ext
+    fin_cases l <;> simp [finiteClockAddressEquiv,finiteColumnAddress,labelSide]
+  · rfl
+def finiteRawMarkToColumn (m : ℕ) (z : RawAddress m × ℝ) : ℕ × (Fin 4 × ℝ) :=
+  let p := (finiteClockAddressEquiv m).symm z.1
+  (p.1.val,(p.2,z.2))
+lemma measurable_finiteRawMarkToColumn (m : ℕ) : Measurable (finiteRawMarkToColumn m) :=
+  ((measurable_of_countable (fun a : RawAddress m => ((finiteClockAddressEquiv m).symm a).1.val)).comp measurable_fst).prodMk
+    (((measurable_of_countable (fun a : RawAddress m => ((finiteClockAddressEquiv m).symm a).2)).comp measurable_fst).prodMk measurable_snd)
+lemma finiteRawMarkToColumn_law (m : ℕ) :
+    (finiteProposalMarkLaw m).map (finiteRawMarkToColumn m)=columnPayloadLaw (m+1) := by
+  let e := finiteClockAddressEquiv m
+  let μ := ((PMF.uniformOfFintype (Fin (m+1))).toMeasure).prod
+    (((PMF.uniformOfFintype (Fin 4)).toMeasure).prod (TimedFiniteWordLaw.intervalTimeLaw 1))
+  let f : Fin (m+1) × (Fin 4 × ℝ) → RawAddress m × ℝ := fun z => (e (z.1,z.2.1),z.2.2)
+  have hf : Measurable f := ((measurable_of_countable e).comp
+    (measurable_fst.prodMk measurable_snd.fst)).prodMk measurable_snd.snd
+  have hforward : μ.map f=finiteProposalMarkLaw m := uniform_address_with_thinning e (TimedFiniteWordLaw.intervalTimeLaw 1)
+  rw [← hforward,Measure.map_map (measurable_finiteRawMarkToColumn m) hf]
+  change μ.map (finiteRawMarkToColumn m ∘ f)=μ.map (fun z => (z.1.val,z.2))
+  congr 1
+  funext z
+  simp [finiteRawMarkToColumn,f,e,Function.comp_def]
+lemma finiteRawColumnStep_decode (m : ℕ) (hm : 0 < m) (state : RawState m) (z : RawAddress m × ℝ) :
+    finiteRawColumnStep m hm state (finiteRawMarkToColumn m z)=finiteRawProposalStep m hm state z := by
+  let p := (finiteClockAddressEquiv m).symm z.1
+  have hc : p.1.val ≤ m := Nat.le_of_lt_succ p.1.isLt
+  have ha : finiteColumnAddress m p.1.val hc (labelSide p.2) (labelForward p.2)=z.1 :=
+    (finiteClockAddressEquiv_column m p.1 p.2).symm.trans ((finiteClockAddressEquiv m).apply_symm_apply z.1)
+  change (if hc : p.1.val ≤ m then finiteRawProposalStep m hm state
+    (finiteColumnAddress m p.1.val hc (labelSide p.2) (labelForward p.2),z.2) else state)=_
+  rw [dif_pos hc,ha]
+lemma finiteProposalIntensity_eq_columns (m : ℕ) : finiteProposalIntensity m=(m+1 : ℝ≥0)*columnClockRate := by
+  apply Subtype.ext
+  change (Fintype.card (RawAddress m) : ℝ)*rateUpper=((m+1 : ℝ≥0) : ℝ)*(4*rateUpper)
+  simp only [RawAddress,Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,
+    Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat,NNReal.coe_add,NNReal.coe_one,NNReal.coe_natCast]
+  ring
+lemma finiteRawClockEvaluation_eq_word (m : ℕ) (hm : 0 < m) (δ : ℝ≥0)
+    (sample : Sample) (initial : RawState m) (slabs : ℕ) (time : ℝ) :
+    finiteRawClockEvaluation m hm δ sample initial slabs time=
+      timedWordFold (finiteRawColumnStep m hm) initial time (finiteClockMarkedWord δ sample (m+1) slabs) :=
+  (timedWordFold_indicesMarkedWord (finiteRawColumnStep m hm) initial δ sample
+    (chronologicalIndices δ sample (m+1) slabs) time).symm
+
+def witnessAcceptance : ℝ := rateLower/rateUpper
+theorem witnessAcceptance_bounds : 0<witnessAcceptance ∧ witnessAcceptance ≤ 1 := by
+  refine ⟨div_pos rateLower_positive rateUpper_positive,?_⟩
+  apply (div_le_one rateUpper_positive).2
+  exact (localAddressRate_bounds 0 false false witnessState0).2.1.trans
+    (localAddressRate_bounds 0 false false witnessState0).2.2
+theorem markedPhysicalUpdate_low (center : ℕ) (label : Fin 4) (u : ℝ) (state : PhysicalState)
+    (hu : u ≤ witnessAcceptance) :
+    markedPhysicalUpdate center (label,u) state=actualPhysicalUpdate center (labelSide label) (labelForward label) state := by
+  apply if_pos
+  exact hu.trans (div_le_div_of_nonneg_right
+    (localAddressRate_bounds center (labelSide label) (labelForward label) state).2.1 rateUpper_positive.le)
+theorem witness_marked_write01 (u : ℝ) (hu : u ≤ witnessAcceptance) :
+    markedPhysicalUpdate 0 (0,u) witnessState0=witnessState1 := by
+  rw [markedPhysicalUpdate_low _ _ _ _ hu]
+  exact witness_write01
+theorem witness_marked_write12 (u : ℝ) (hu : u ≤ witnessAcceptance) :
+    markedPhysicalUpdate 1 (1,u) witnessState1=witnessState2 := by
+  rw [markedPhysicalUpdate_low _ _ _ _ hu]
+  exact witness_write12
+def firstMarkCell (timeSet : Set ℝ) (label : Fin 4) (α : ℝ) : Set CellSample :=
+  ({1} : Set ℕ) ×ˢ ((fun reservoir : ℕ → CountableMarkedLocalClocks.Mark => reservoir 0) ⁻¹'
+    (timeSet ×ˢ (({label} : Set (Fin 4)) ×ˢ Set.Iic α)))
+def zeroMarkCell : Set CellSample := ({0} : Set ℕ) ×ˢ Set.univ
+theorem measurableSet_firstMarkCell (timeSet : Set ℝ) (ht : MeasurableSet timeSet) (label : Fin 4) (α : ℝ) :
+    MeasurableSet (firstMarkCell timeSet label α) :=
+  (measurableSet_singleton 1).prod
+    ((ht.prod ((measurableSet_singleton label).prod measurableSet_Iic)).preimage (measurable_pi_apply 0))
+theorem firstMarkCell_mass (κ δ : ℝ≥0) (timeSet : Set ℝ) (ht : MeasurableSet timeSet)
+    (label : Fin 4) (α : ℝ) (hα0 : 0 ≤ α) (hα1 : α ≤ 1) :
+    cellMeasure κ δ (firstMarkCell timeSet label α)=poissonMeasure (κ*δ) {1} *
+      (TimedFiniteWordLaw.intervalTimeLaw δ timeSet*((4 : ℝ≥0∞)⁻¹*ENNReal.ofReal α)) := by
+  rw [firstMarkCell,cellMeasure,Measure.prod_prod]
+  rw [← Measure.map_apply (μ := markSequenceMeasure δ)
+    (f := fun reservoir : ℕ → CountableMarkedLocalClocks.Mark => reservoir 0)
+    (measurable_pi_apply 0) (ht.prod ((measurableSet_singleton label).prod measurableSet_Iic))]
+  rw [markSequenceMeasure,Measure.infinitePi_map_eval,markMeasure,Measure.prod_prod,Measure.prod_prod,
+    FiniteAddressThinning.unit_Iic α hα0 hα1]
+  rw [labelMeasure,PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton label),PMF.uniformOfFintype_apply]
+  simp
+def twoWriteRegions (δ : ℝ≥0) (α : ℝ) (cell : Cell) : Set CellSample :=
+  if cell.1=0 then firstMarkCell (Set.Iic ((δ : ℝ)/2)) 0 α
+  else if cell.1=1 then firstMarkCell (Set.Ioi ((δ : ℝ)/2)) 1 α else zeroMarkCell
+def twoWriteClockEvent (δ : ℝ≥0) (α : ℝ) : Set Sample :=
+  Set.pi ({(0,0),(1,0),(2,0),(3,0)} : Finset Cell) (twoWriteRegions δ α)
+theorem measurableSet_twoWriteClockEvent (δ : ℝ≥0) (α : ℝ) : MeasurableSet (twoWriteClockEvent δ α) := by
+  apply MeasurableSet.pi (Finset.countable_toSet _)
+  intro cell _
+  unfold twoWriteRegions
+  split_ifs
+  · exact measurableSet_firstMarkCell _ measurableSet_Iic _ _
+  · exact measurableSet_firstMarkCell _ measurableSet_Ioi _ _
+  · exact (measurableSet_singleton 0).prod MeasurableSet.univ
+theorem twoWriteClockEvent_mass (κ δ : ℝ≥0) (α : ℝ) (hα0 : 0 ≤ α) (hα1 : α ≤ 1) :
+    clockMeasure κ δ (twoWriteClockEvent δ α)=
+      (poissonMeasure (κ*δ) {1})^2*(poissonMeasure (κ*δ) {0})^2*
+      TimedFiniteWordLaw.intervalTimeLaw δ (Set.Iic ((δ : ℝ)/2))*
+      TimedFiniteWordLaw.intervalTimeLaw δ (Set.Ioi ((δ : ℝ)/2))*
+      ((4 : ℝ≥0∞)⁻¹*ENNReal.ofReal α)^2 := by
+  rw [clockMeasure,twoWriteClockEvent,Measure.infinitePi_pi]
+  · norm_num [Finset.prod_insert,Finset.prod_singleton,twoWriteRegions]
+    rw [firstMarkCell_mass κ δ _ measurableSet_Iic _ _ hα0 hα1,
+      firstMarkCell_mass κ δ _ measurableSet_Ioi _ _ hα0 hα1]
+    simp only [zeroMarkCell,cellMeasure,Measure.prod_prod,measure_univ,mul_one]
+    ring
+  · intro cell _
+    unfold twoWriteRegions
+    split_ifs
+    · exact measurableSet_firstMarkCell _ measurableSet_Iic _ _
+    · exact measurableSet_firstMarkCell _ measurableSet_Ioi _ _
+    · exact (measurableSet_singleton 0).prod MeasurableSet.univ
+def witnessEvent0 : EventIndex := ((0,0),0)
+def witnessEvent1 : EventIndex := ((1,0),0)
+theorem witness_chronological (δ : ℝ≥0) (sample : Sample) (hc : GoodClocks δ sample)
+    (h0 : count sample (0,0)=1) (h1 : count sample (1,0)=1)
+    (ht : eventTime δ sample (0,0) 0 ≤ eventTime δ sample (1,0) 0) :
+    chronologicalIndices δ sample 2 1=[witnessEvent0,witnessEvent1] := by
+  apply List.Perm.eq_of_pairwise (le := timeLE δ sample)
+  · intro i j _ _ hij hji
+    exact hc.2.1 (le_antisymm hij hji)
+  · exact List.pairwise_insertionSort _ _
+  · simpa [witnessEvent0,witnessEvent1,timeLE] using ht
+  · apply (List.perm_ext_iff_of_nodup
+      ((List.perm_insertionSort _ _).symm.nodup (Finset.nodup_toList _))
+      (by decide : ([witnessEvent0,witnessEvent1] : List EventIndex).Nodup)).mpr
+    rintro ⟨⟨column,slab⟩,rank⟩
+    change ((column,slab),rank) ∈ chronologicalIndices δ sample 2 1 ↔
+      ((column,slab),rank) ∈ [witnessEvent0,witnessEvent1]
+    rw [chronologicalIndices_mem]
+    simp only [List.mem_cons,List.not_mem_nil,or_false]
+    constructor
+    · rintro ⟨hcol,hslab,hrank⟩
+      have hs : slab=0 := by omega
+      subst slab
+      have hcol01 : column=0 ∨ column=1 := by omega
+      rcases hcol01 with hz|ho
+      · subst column
+        rw [h0] at hrank
+        have hr : rank=0 := by omega
+        subst rank
+        exact Or.inl rfl
+      · subst column
+        rw [h1] at hrank
+        have hr : rank=0 := by omega
+        subst rank
+        exact Or.inr rfl
+    · rintro (he|he)
+      · cases he; simp [witnessEvent0,h0]
+      · cases he; simp [witnessEvent1,h1]
+theorem witness_replay_halves (δ : ℝ≥0) (sample : Sample) (hc : GoodClocks δ sample)
+    (h0 : count sample (0,0)=1) (h1 : count sample (1,0)=1)
+    (ht0 : (mark sample (0,0) 0).1 ≤ (δ : ℝ)/2) (ht1 : (δ : ℝ)/2<(mark sample (1,0) 0).1)
+    (hl0 : (mark sample (0,0) 0).2.1=0) (hl1 : (mark sample (1,0) 0).2.1=1)
+    (hu0 : (mark sample (0,0) 0).2.2 ≤ witnessAcceptance) (hu1 : (mark sample (1,0) 0).2.2 ≤ witnessAcceptance) :
+    finiteEvaluation squareLocalRule δ sample witnessState0 2 1 ((δ : ℝ)/2)=witnessState1 ∧
+    finiteEvaluation squareLocalRule δ sample witnessState0 2 1 δ=witnessState2 := by
+  have he0 : eventTime δ sample (0,0) 0=(mark sample (0,0) 0).1 := by simp [eventTime]
+  have he1 : eventTime δ sample (1,0) 0=(mark sample (1,0) 0).1 := by simp [eventTime]
+  have hlist := witness_chronological δ sample hc h0 h1 (by rw [he0,he1]; exact ht0.trans ht1.le)
+  have ht0D : eventTime δ sample (0,0) 0 ≤ (δ : ℝ) := by rw [he0]; exact (hc.1 (0,0) 0).2
+  have ht1D : eventTime δ sample (1,0) 0 ≤ (δ : ℝ) := by rw [he1]; exact (hc.1 (1,0) 0).2
+  have hm0 : (mark sample (0,0) 0).2=(0,(mark sample (0,0) 0).2.2) := Prod.ext hl0 rfl
+  have hm1 : (mark sample (1,0) 0).2=(1,(mark sample (1,0) 0).2.2) := Prod.ext hl1 rfl
+  constructor
+  · simp only [finiteEvaluation,hlist,witnessEvent0,witnessEvent1,List.filter_cons,
+      he0,he1,decide_eq_true_eq,ht0,not_le_of_gt ht1,if_true,if_false,List.filter_nil]
+    change markedPhysicalUpdate 0 (mark sample (0,0) 0).2 witnessState0 = witnessState1
+    rw [hm0]
+    exact witness_marked_write01 _ hu0
+  · simp only [finiteEvaluation,hlist,witnessEvent0,witnessEvent1,List.filter_cons,
+      ht0D,ht1D,decide_true,if_true,List.filter_nil]
+    change markedPhysicalUpdate 1 (mark sample (1,0) 0).2
+      (markedPhysicalUpdate 0 (mark sample (0,0) 0).2 witnessState0) = witnessState2
+    rw [hm0,hm1,witness_marked_write01 _ hu0,witness_marked_write12 _ hu1]
+theorem twoWriteClockEvent_data (δ : ℝ≥0) (α : ℝ) (sample : Sample)
+    (hs : sample ∈ twoWriteClockEvent δ α) :
+    (count sample (0,0)=1 ∧ (mark sample (0,0) 0).1 ≤ (δ : ℝ)/2 ∧
+      (mark sample (0,0) 0).2.1=0 ∧ (mark sample (0,0) 0).2.2 ≤ α) ∧
+    (count sample (1,0)=1 ∧ (δ : ℝ)/2<(mark sample (1,0) 0).1 ∧
+      (mark sample (1,0) 0).2.1=1 ∧ (mark sample (1,0) 0).2.2 ≤ α) ∧
+    count sample (2,0)=0 ∧ count sample (3,0)=0 := by
+  refine ⟨?_,?_,?_,?_⟩
+  · simpa [twoWriteRegions,firstMarkCell,count,mark] using hs (0,0) (by simp)
+  · simpa [twoWriteRegions,firstMarkCell,count,mark] using hs (1,0) (by simp)
+  · simpa [twoWriteRegions,zeroMarkCell,count] using hs (2,0) (by simp)
+  · simpa [twoWriteRegions,zeroMarkCell,count] using hs (3,0) (by simp)
+theorem twoWriteClockEvent_positive (κ δ : ℝ≥0) (hκ : 0 < κ) (hδ : 0 < δ)
+    (α : ℝ) (hα0 : 0<α) (hα1 : α ≤ 1) : 0<clockMeasure κ δ (twoWriteClockEvent δ α) := by
+  have hh : (0 : ℝ≥0)<δ/2 := by positivity
+  have hhδ : δ/2<δ := half_lt_self hδ
+  have he : 0<TimedFiniteWordLaw.intervalTimeLaw δ (Set.Iic ((δ : ℝ)/2)) := by
+    change 0<TimedFiniteWordLawProjectivity.survivorMass δ (δ/2)
+    rw [TimedFiniteWordLawProjectivity.survivorMass_eq_ratio δ (δ/2) hh hhδ.le]
+    exact ENNReal.mul_pos_iff.mpr ⟨ENNReal.inv_pos.mpr ENNReal.coe_ne_top,ENNReal.coe_pos.mpr hh⟩
+  have hl : 0<TimedFiniteWordLaw.intervalTimeLaw δ (Set.Ioi ((δ : ℝ)/2)) := by
+    change 0<TimedFiniteWordLawProjectivity.lateMass δ (δ/2)
+    rw [TimedFiniteWordLawProjectivity.lateMass_eq_ratio δ (δ/2) hhδ.le hδ]
+    have hr : (0 : ℝ≥0)<δ-δ/2 := tsub_pos_iff_lt.mpr hhδ
+    exact ENNReal.mul_pos_iff.mpr ⟨ENNReal.inv_pos.mpr ENNReal.coe_ne_top,ENNReal.coe_pos.mpr hr⟩
+  rw [twoWriteClockEvent_mass κ δ α hα0.le hα1]
+  have hp0 : 0<poissonMeasure (κ*δ) {0} := by rw [poissonMeasure_singleton]; positivity
+  have hp1 : 0<poissonMeasure (κ*δ) {1} := by rw [poissonMeasure_singleton]; positivity
+  have hfactor : 0 < (4 : ℝ≥0∞)⁻¹ * ENNReal.ofReal α :=
+    ENNReal.mul_pos_iff.mpr ⟨ENNReal.inv_pos.mpr (by norm_num),ENNReal.ofReal_pos.mpr hα0⟩
+  exact ENNReal.mul_pos_iff.mpr ⟨ENNReal.mul_pos_iff.mpr ⟨ENNReal.mul_pos_iff.mpr
+    ⟨ENNReal.mul_pos_iff.mpr ⟨ENNReal.pow_pos hp1 2,ENNReal.pow_pos hp0 2⟩,he⟩,hl⟩,
+    ENNReal.pow_pos hfactor 2⟩
+theorem witness_infinite_fields (δ : ℝ≥0) (hδ : 0 < δ) (sample : Sample)
+    (hc : GoodClocks δ sample) (hs : sample ∈ twoWriteClockEvent δ witnessAcceptance) :
+    physicalField (graphicalProcess squareLocalRule δ sample witnessState0 ((δ : ℝ)/2))=comparisonField 1 ∧
+    physicalField (graphicalProcess squareLocalRule δ sample witnessState0 δ)=comparisonField 2 := by
+  obtain ⟨h0,h1,h2,h3⟩ := twoWriteClockEvent_data δ witnessAcceptance sample hs
+  have hbar : BarrierUpTo sample 1 2 := by
+    intro slab hslab
+    have hz : slab=0 := by omega
+    subst slab
+    exact ⟨h2,h3⟩
+  have hr := witness_replay_halves δ sample hc h0.1 h1.1 h0.2.1 h1.2.1 h0.2.2.1 h1.2.2.1 h0.2.2.2 h1.2.2.2
+  constructor
+  · rw [graphicalProcess_field_eq_anchor δ hδ sample hc witnessState0 0 2 1 witnessState0_good (by omega) hbar _ (by simp),hr.1]
+    exact physicalField_encode _ _ (comparisonField_binary 1)
+  · rw [graphicalProcess_field_eq_anchor δ hδ sample hc witnessState0 0 2 1 witnessState0_good (by omega) hbar _ (by simp),hr.2]
+    exact physicalField_encode _ _ (comparisonField_binary 2)
+theorem witness_infinite_phases (δ : ℝ≥0) (hδ : 0 < δ) (sample : Sample)
+    (hc : GoodClocks δ sample) (hs : sample ∈ twoWriteClockEvent δ witnessAcceptance) :
+    physicalPhase (graphicalProcess squareLocalRule δ sample witnessState0 ((δ : ℝ)/2)) 0=0 ∧
+    physicalPhase (graphicalProcess squareLocalRule δ sample witnessState0 δ) 2=1 := by
+  obtain ⟨h0,h1,h2,h3⟩ := twoWriteClockEvent_data δ witnessAcceptance sample hs
+  have hbar : BarrierUpTo sample 1 2 := by
+    intro slab hslab
+    have hz : slab=0 := by omega
+    subst slab
+    exact ⟨h2,h3⟩
+  have hr := witness_replay_halves δ sample hc h0.1 h1.1 h0.2.1 h1.2.1
+    h0.2.2.1 h1.2.2.1 h0.2.2.2 h1.2.2.2
+  have hhalf : PrefixAgree 2 (graphicalProcess squareLocalRule δ sample witnessState0 ((δ : ℝ)/2)) witnessState1 := by
+    intro q hq
+    rw [graphicalProcess_eq_finite squareLocalRule δ hδ sample hc witnessState0
+      2 1 q hq hbar _ (by simp),hr.1]
+  have hfull : PrefixAgree 2 (graphicalProcess squareLocalRule δ sample witnessState0 δ) witnessState2 := by
+    intro q hq
+    rw [graphicalProcess_eq_finite squareLocalRule δ hδ sample hc witnessState0 2 1 q hq hbar _ (by simp),hr.2]
+  constructor
+  · calc
+      _ = physicalPhase witnessState1 0 := prefixAgree_physicalPhase hhalf 0 (by decide)
+      _ = 0 := by simp [witnessState1,physicalPhase_encode,witnessPhase1]
+  · calc
+      _ = physicalPhase witnessState2 2 := prefixAgree_physicalPhase hfull 2 (by decide)
+      _ = 1 := by simp [witnessState2,physicalPhase_encode,witnessPhase2]
+theorem witness_initial_phase_values : physicalPhase witnessState0 0=1 ∧ physicalPhase witnessState0 2=0 := by
+  simp [witnessState0,physicalPhase_encode,witnessPhase0]
+theorem measurable_physicalPhase_coordinate (vertex : ℕ) :
+    Measurable (fun state : PhysicalState => physicalPhase state vertex) :=
+  (measurable_of_countable (fun c : ColumnState => c.phase (decide (vertex%2=1)))).comp
+    (measurable_pi_apply (vertex/2))
+
+def twoWriteCylinder : Set (ℝ → PhysicalState) := {path |
+  physicalField (path ((clockSlabWidth : ℝ)/2)) 1=b ∧
+  physicalField (path ((clockSlabWidth : ℝ)/2)) 4=b ∧
+  physicalField (path clockSlabWidth) 4=a ∧
+  physicalPhase (path ((clockSlabWidth : ℝ)/2)) 0=0 ∧
+  physicalPhase (path clockSlabWidth) 2=1}
+theorem measurable_physicalField_coordinate (edge : ℕ) :
+    Measurable (fun state : PhysicalState => physicalField state edge) := by
+  unfold physicalField physicalBit
+  split_ifs
+  · exact (measurable_of_countable (fun c : ColumnState => binaryLevel c.rung)).comp (measurable_pi_apply (edge/3))
+  · exact (measurable_of_countable (fun c : ColumnState =>
+      binaryLevel (c.rail (decide (edge%3=2))))).comp (measurable_pi_apply (edge/3))
+theorem measurableSet_twoWriteCylinder : MeasurableSet twoWriteCylinder := by
+  apply MeasurableSet.inter
+  · exact measurableSet_eq_fun ((measurable_physicalField_coordinate 1).comp (measurable_pi_apply _)) measurable_const
+  · apply MeasurableSet.inter
+    · exact measurableSet_eq_fun ((measurable_physicalField_coordinate 4).comp (measurable_pi_apply _)) measurable_const
+    · apply MeasurableSet.inter
+      · exact measurableSet_eq_fun ((measurable_physicalField_coordinate 4).comp (measurable_pi_apply _)) measurable_const
+      · apply MeasurableSet.inter
+        · exact measurableSet_eq_fun ((measurable_physicalPhase_coordinate 0).comp (measurable_pi_apply _)) measurable_const
+        · exact measurableSet_eq_fun ((measurable_physicalPhase_coordinate 2).comp (measurable_pi_apply _)) measurable_const
+theorem infiniteTwoWriteCylinder_positive : 0 < infinitePhysicalLaw witnessState0 twoWriteCylinder := by
+  let E := twoWriteClockEvent clockSlabWidth witnessAcceptance
+  have hp : 0<clockMeasure columnClockRate clockSlabWidth E :=
+    twoWriteClockEvent_positive _ _ columnClockRate_positive clockSlabWidth_positive _
+      witnessAcceptance_bounds.1 witnessAcceptance_bounds.2
+  have he : clockMeasure columnClockRate clockSlabWidth (E ∩ {sample | GoodClocks clockSlabWidth sample})=
+      clockMeasure columnClockRate clockSlabWidth E := by
+    apply measure_congr
+    filter_upwards [goodClocks_ae columnClockRate clockSlabWidth clockSlabWidth_positive] with sample hc
+    apply propext
+    change (sample ∈ E ∧ GoodClocks clockSlabWidth sample) ↔ sample ∈ E
+    exact and_iff_left hc
+  have hm : Measurable (fun sample => infinitePhysicalProcess sample witnessState0) :=
+    (measurable_graphicalProcess squareLocalRule measurable_markedPhysicalUpdate clockSlabWidth).comp
+      (measurable_id.prodMk measurable_const)
+  rw [infinitePhysicalLaw,Measure.map_apply hm measurableSet_twoWriteCylinder]
+  apply lt_of_lt_of_le (he.symm ▸ hp)
+  apply measure_mono
+  rintro sample ⟨hs,hc⟩
+  obtain ⟨hfirst,hsecond⟩ := witness_infinite_fields _ clockSlabWidth_positive sample hc hs
+  obtain ⟨hphaseFirst,hphaseSecond⟩ := witness_infinite_phases _ clockSlabWidth_positive sample hc hs
+  change physicalField (infinitePhysicalProcess sample witnessState0 ((clockSlabWidth : ℝ)/2)) 1=b ∧
+    physicalField (infinitePhysicalProcess sample witnessState0 ((clockSlabWidth : ℝ)/2)) 4=b ∧
+    physicalField (infinitePhysicalProcess sample witnessState0 clockSlabWidth) 4=a ∧
+    physicalPhase (infinitePhysicalProcess sample witnessState0 ((clockSlabWidth : ℝ)/2)) 0=0 ∧
+    physicalPhase (infinitePhysicalProcess sample witnessState0 clockSlabWidth) 2=1
+  unfold infinitePhysicalProcess
+  rw [hfirst,hsecond,hphaseFirst,hphaseSecond]
+  norm_num [comparisonField,taskBaseNat,taskEven]
+
+def finiteRawColumnStream (m : ℕ) (sample : FiniteRawStream m) : ℕ → ℝ × (ℕ × (Fin 4 × ℝ)) :=
+  fun k => ((sample k).1,finiteRawMarkToColumn m (sample k).2)
+lemma measurable_finiteRawColumnStream (m : ℕ) : Measurable (finiteRawColumnStream m) :=
+  measurable_pi_lambda _ fun k => (measurable_pi_apply k).fst.prodMk
+    ((measurable_finiteRawMarkToColumn m).comp (measurable_pi_apply k).snd)
+lemma finiteRawColumnStream_law (m : ℕ) :
+    (finiteRawProposalLaw m).map (finiteRawColumnStream m)=
+      iidLaw ((expMeasure (finiteProposalIntensity m : ℝ)).prod (columnPayloadLaw (m+1))) := by
+  letI : IsProbabilityMeasure (expMeasure (finiteProposalIntensity m : ℝ)) :=
+    isProbabilityMeasure_expMeasure (finiteProposalIntensity_positive m)
+  have hatom : ((expMeasure (finiteProposalIntensity m : ℝ)).prod (finiteProposalMarkLaw m)).map
+      (Prod.map id (finiteRawMarkToColumn m))=
+      (expMeasure (finiteProposalIntensity m : ℝ)).prod (columnPayloadLaw (m+1)) := by
+    rw [← Measure.map_prod_map _ _ measurable_id (measurable_finiteRawMarkToColumn m),
+      Measure.map_id,finiteRawMarkToColumn_law]
+  unfold finiteRawProposalLaw iidLaw finiteRawColumnStream
+  change (Measure.infinitePi (fun _ : ℕ =>
+    (expMeasure (finiteProposalIntensity m : ℝ)).prod (finiteProposalMarkLaw m))).map
+      (fun sample k => Prod.map id (finiteRawMarkToColumn m) (sample k)) = _
+  rw [Measure.infinitePi_map_pi _ (fun _ => measurable_id.prodMap (measurable_finiteRawMarkToColumn m))]
+  simp_rw [hatom]
+lemma finiteClockMarkedWord_rawRenewal_law (m S : ℕ) [NeZero S] :
+    (clockMeasure columnClockRate clockSlabWidth).map
+      (fun sample => finiteClockMarkedWord clockSlabWidth sample (m+1) S)=
+    (finiteRawProposalLaw m).map
+      (fun sample => streamRenewalMarkedWord ((S : ℝ)*clockSlabWidth) (finiteRawColumnStream m sample)) := by
+  have hr := streamRenewalMarkedWord_law (finiteProposalIntensity m)
+    ((S : ℝ≥0)*clockSlabWidth) (finiteProposalIntensity_positive m) (columnPayloadLaw (m+1))
+  have hm := Measure.map_map
+    (measurable_streamRenewalMarkedWord (((S : ℝ≥0)*clockSlabWidth : ℝ≥0) : ℝ))
+    (measurable_finiteRawColumnStream m) (μ := finiteRawProposalLaw m)
+  rw [finiteRawColumnStream_law] at hm
+  rw [finiteClockMarkedWord_law columnClockRate clockSlabWidth columnClockRate_positive clockSlabWidth_positive (m+1) S]
+  rw [finiteProposalIntensity_eq_columns] at hr hm
+  simpa only [Nat.cast_add,Nat.cast_one,NNReal.coe_mul,NNReal.coe_natCast,
+    NNReal.coe_one,Function.comp_def] using hr.symm.trans hm
+lemma measurable_finiteRawColumnStep_all (m : ℕ) (hm : 0 < m) :
+    Measurable (Function.uncurry (finiteRawColumnStep m hm)) := by
+  have h : Measurable (fun z : (RawState m × (Fin 4 × ℝ)) × ℕ =>
+      finiteRawColumnStep m hm z.1.1 (z.2,z.1.2)) :=
+    measurable_from_prod_countable_left (measurable_finiteRawColumnStep m hm)
+  exact h.comp ((measurable_fst.prodMk measurable_snd.snd).prodMk measurable_snd.fst)
+lemma finiteRawColumn_prefixFold (m : ℕ) (hm : 0 < m) (initial : RawState m) (sample : FiniteRawStream m) (n : ℕ) :
+    prefixFold (finiteRawColumnStep m hm) initial (fun k => (finiteRawColumnStream m sample k).2) n=
+      finiteRawProposalFold m hm initial sample n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change finiteRawColumnStep m hm
+      (prefixFold (finiteRawColumnStep m hm) initial
+        (fun k => (finiteRawColumnStream m sample k).2) n)
+      (finiteRawMarkToColumn m (sample n).2) =
+      finiteRawProposalStep m hm (finiteRawProposalFold m hm initial sample n) (sample n).2
+    rw [ih]
+    exact finiteRawColumnStep_decode m hm _ _
+lemma finiteRawProposalProcess_eq_timedWord (m : ℕ) (hm : 0 < m) (initial : RawState m)
+    (sample : FiniteRawStream m) (hne : InfiniteClockedMarkovProcess.Nonexplosive (fun k => (sample k).1))
+    (time H : ℝ) (ht : time ≤ H) :
+    finiteRawProposalProcess m hm initial sample time=timedWordFold (finiteRawColumnStep m hm) initial time
+      (streamRenewalMarkedWord H (finiteRawColumnStream m sample)) := by
+  have hne' : InfiniteClockedMarkovProcess.Nonexplosive
+      (fun k => (finiteRawColumnStream m sample k).1) := hne
+  rw [timed_streamRenewalMarkedWord_eq (finiteRawColumnStep m hm) initial
+    (finiteRawColumnStream m sample) hne' time H ht,finiteRawColumn_prefixFold]
+  rfl
+lemma measurable_finiteRawProposalFold (m : ℕ) (hm : 0 < m) (initial : RawState m) (n : ℕ) :
+    Measurable (fun sample => finiteRawProposalFold m hm initial sample n) := by
+  induction n with
+  | zero => exact measurable_const
+  | succ n ih => exact (measurable_finiteRawProposalStep m hm).comp (ih.prodMk (measurable_pi_apply n).snd)
+lemma measurable_finiteRawProposalProcess (m : ℕ) (hm : 0 < m) (initial : RawState m) :
+    Measurable (finiteRawProposalProcess m hm initial) := by
+  apply measurable_pi_lambda
+  intro time
+  have hfold : Measurable (fun z : FiniteRawStream m × ℕ => finiteRawProposalFold m hm initial z.1 z.2) :=
+    measurable_from_prod_countable_left (measurable_finiteRawProposalFold m hm initial)
+  exact hfold.comp (measurable_id.prodMk
+    ((InfiniteClockedMarkovProcess.measurable_elapsedCount time).comp FirstAccepted.measurable_waits))
+theorem finiteRawClockEvaluation_horizon (m : ℕ) (hm : 0 < m) (δ : ℝ≥0) (hδ : 0 < δ)
+    (sample : Sample) (hgood : GoodClocks δ sample) (initial : RawState m) (small large : ℕ)
+    (hslabs : small ≤ large) (time : ℝ) (htime : time ≤ (small : ℝ)*δ) :
+    finiteRawClockEvaluation m hm δ sample initial large time=finiteRawClockEvaluation m hm δ sample initial small time :=
+  congrArg (fun indices : List EventIndex => finiteRawColumnReplay m hm initial
+    (indices.map (fun i => (i.1.1,(mark sample i.1 i.2).2))))
+    (chronologicalIndices_filter_horizon δ hδ sample hgood (m+1) small large hslabs time htime)
+lemma finiteRawClockProcess_finiteQuery_law (m : ℕ) (hm : 0 < m) (initial : RawState m) (I : Finset ℝ) :
+    (clockMeasure columnClockRate clockSlabWidth).map
+      (fun sample => fun t : I => finiteRawClockProcess m hm sample initial t.val)=
+    (finiteRawProposalLaw m).map (fun sample => fun t : I => finiteRawProposalProcess m hm initial sample t.val) := by
+  let S : ℕ := I.sup (horizonSlabs clockSlabWidth)+1
+  letI : NeZero S := ⟨by dsimp [S]; omega⟩
+  let H : ℝ := (S : ℝ)*clockSlabWidth
+  let W : Sample → WordSigma (ℝ × (ℕ × (Fin 4 × ℝ))) := fun sample => finiteClockMarkedWord clockSlabWidth sample (m+1) S
+  let R : FiniteRawStream m → WordSigma (ℝ × (ℕ × (Fin 4 × ℝ))) :=
+    fun sample => streamRenewalMarkedWord H (finiteRawColumnStream m sample)
+  let Q : WordSigma (ℝ × (ℕ × (Fin 4 × ℝ))) → (I → RawState m) :=
+    fun w t => timedWordFold (finiteRawColumnStep m hm) initial t.val w
+  have hW : Measurable W := measurable_finiteClockMarkedWord clockSlabWidth (m+1) S
+  have hR : Measurable R := (measurable_streamRenewalMarkedWord H).comp (measurable_finiteRawColumnStream m)
+  have hQ : Measurable Q := measurable_pi_lambda _ fun t =>
+    measurable_timedWordFold _ (measurable_finiteRawColumnStep_all m hm) initial t.val
+  have hsmall (t : I) : horizonSlabs clockSlabWidth t.val ≤ S := (Finset.le_sup t.property).trans (Nat.le_succ _)
+  have htH (t : I) : t.val ≤ H := by
+    have hn : (horizonSlabs clockSlabWidth t.val : ℝ) ≤ (S : ℝ) := by exact_mod_cast hsmall t
+    exact (horizonSlabs_cover clockSlabWidth clockSlabWidth_positive t.val).le.trans
+      (mul_le_mul_of_nonneg_right hn clockSlabWidth.coe_nonneg)
+  have hc : (fun sample => fun t : I => finiteRawClockProcess m hm sample initial t.val)
+      =ᵐ[clockMeasure columnClockRate clockSlabWidth] Q ∘ W := by
+    filter_upwards [goodClocks_ae columnClockRate clockSlabWidth clockSlabWidth_positive] with sample hg
+    funext t
+    change finiteRawClockProcess m hm sample initial t.val=timedWordFold _ initial t.val (W sample)
+    calc
+      _ = finiteRawClockEvaluation m hm clockSlabWidth sample initial S t.val :=
+        (finiteRawClockEvaluation_horizon m hm clockSlabWidth clockSlabWidth_positive sample hg initial
+          (horizonSlabs clockSlabWidth t.val) S (hsmall t) t.val
+          (horizonSlabs_cover clockSlabWidth clockSlabWidth_positive t.val).le).symm
+      _ = _ := finiteRawClockEvaluation_eq_word m hm clockSlabWidth sample initial S t.val
+  have hr : (fun sample => fun t : I => finiteRawProposalProcess m hm initial sample t.val)
+      =ᵐ[finiteRawProposalLaw m] Q ∘ R := by
+    filter_upwards [FirstAccepted.nonexplosive_ae (finiteProposalIntensity m)
+      (finiteProposalIntensity_positive m) (finiteProposalMarkLaw m)] with sample hne
+    funext t
+    exact finiteRawProposalProcess_eq_timedWord m hm initial sample hne t.val H (htH t)
+  have hWR : (clockMeasure columnClockRate clockSlabWidth).map W=(finiteRawProposalLaw m).map R :=
+    finiteClockMarkedWord_rawRenewal_law m S
+  calc
+    _ = (clockMeasure columnClockRate clockSlabWidth).map (Q ∘ W) := Measure.map_congr hc
+    _ = ((clockMeasure columnClockRate clockSlabWidth).map W).map Q := (Measure.map_map hQ hW).symm
+    _ = ((finiteRawProposalLaw m).map R).map Q := by rw [hWR]
+    _ = (finiteRawProposalLaw m).map (Q ∘ R) := Measure.map_map hQ hR
+    _ = _ := (Measure.map_congr hr).symm
+lemma pathLaw_eq_of_finite_queries {Ω Ξ T X : Type*} [MeasurableSpace Ω] [MeasurableSpace Ξ] [MeasurableSpace X]
+    (μ : Measure Ω) (ν : Measure Ξ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (f : Ω → T → X) (g : Ξ → T → X) (hf : Measurable f) (hg : Measurable g)
+    (hfinite : ∀ I : Finset T,μ.map (fun ω => fun i : I => f ω i.val)=ν.map (fun ξ => fun i : I => g ξ i.val)) :
+    μ.map f=ν.map g := by
+  let P : (I : Finset T) → Measure (I → X) := fun I => (ν.map g).map I.restrict
+  letI : IsProbabilityMeasure (ν.map g) := Measure.isProbabilityMeasure_map hg.aemeasurable
+  letI (I : Finset T) : IsProbabilityMeasure (P I) :=
+    Measure.isProbabilityMeasure_map (Finset.measurable_restrict I).aemeasurable
+  have hμ : IsProjectiveLimit (μ.map f) P := by
+    intro I
+    change (μ.map f).map I.restrict=(ν.map g).map I.restrict
+    rw [Measure.map_map (Finset.measurable_restrict I) hf,Measure.map_map (Finset.measurable_restrict I) hg]
+    exact hfinite I
+  exact hμ.unique (fun I => rfl)
+theorem finiteRawClockPath_law (m : ℕ) (hm : 0 < m) (initial : RawState m)
+    (hg : GadgetSharpGood (finiteGeometry m hm) initial) :
+    (clockMeasure columnClockRate clockSlabWidth).map (fun sample => finiteRawClockProcess m hm sample initial)=
+      finiteRawStatePathLaw m hm initial := by
+  calc
+    _ = (finiteRawProposalLaw m).map (finiteRawProposalProcess m hm initial) :=
+      pathLaw_eq_of_finite_queries _ _ _ _ (measurable_finiteRawClockPath m hm initial)
+        (measurable_finiteRawProposalProcess m hm initial) (finiteRawClockProcess_finiteQuery_law m hm initial)
+    _ = _ := finiteRawProposalProcess_law m hm initial hg
+
+theorem finiteStoppedLaw_agreement (m : ℕ) (hm : 0 < m) (initial : RawState m)
+    (hg : GadgetSharpGood (finiteGeometry m hm) initial) :
+    (clockMeasure columnClockRate clockSlabWidth).map
+      (fun sample time => physicalProjection m hm (finiteRawClockProcess m hm sample initial time))=
+      finiteRawPhysicalPathLaw m hm initial := by
+  let obs : (ℝ → RawState m) → (ℝ → GadgetPhase (2*m+2) × CLRCouplingFieldDynamics.CouplingField (2*m+2)) :=
+    fun path time => physicalProjection m hm (path time)
+  have hobs : Measurable obs := measurable_pi_lambda _ fun time =>
+    (measurable_of_countable (physicalProjection m hm)).comp (measurable_pi_apply time)
+  have hraw : Measurable (fun sample time => stateAt (squareRateSystem m hm) sample (ENNReal.ofReal time)) :=
+    measurable_pi_lambda _ fun time => measurable_stateAt (squareRateSystem m hm) (ENNReal.ofReal time)
+  calc
+    _ = ((clockMeasure columnClockRate clockSlabWidth).map
+          (fun sample time => finiteRawClockProcess m hm sample initial time)).map obs :=
+      (Measure.map_map hobs (measurable_finiteRawClockPath m hm initial)).symm
+    _ = (finiteRawStatePathLaw m hm initial).map obs := by rw [finiteRawClockPath_law m hm initial hg]
+    _ = finiteRawPhysicalPathLaw m hm initial := by
+      unfold finiteRawStatePathLaw finiteRawPhysicalPathLaw
+      rw [Measure.map_map hobs hraw]
+      rfl
+section CylinderConvergence
+variable {I : Type*} [Fintype I]
+def queryPhysical (query : I → ℕ × ℝ) (path : ℝ → PhysicalState) : I → ColumnState :=
+  fun i => path (query i).2 (query i).1
+theorem measurable_queryPhysical (query : I → ℕ × ℝ) : Measurable (queryPhysical query) := by
+  apply measurable_pi_lambda
+  intro i
+  exact (measurable_pi_apply (query i).1).comp (measurable_pi_apply (query i).2)
+def finiteRawClockQuery (query : I → ℕ × ℝ) (initial : PhysicalState) (volume : ℕ) (sample : Sample) : I → ColumnState :=
+  fun i => finiteRawLift (volume+1) (finiteRawClockProcess (volume+1) (by omega) sample
+    (finiteRawInitial (volume+1) (by omega) initial) (query i).2) (query i).1
+def finiteStoppedCylinderLaw (query : I → ℕ × ℝ) (initial : PhysicalState) (volume : ℕ) : Measure (I → ColumnState) :=
+  (seededJumpMeasure (squareRateSystem (volume+1) (by omega))
+    (finiteRawInitial (volume+1) (by omega) initial)).map (fun seed i =>
+      finiteRawLift (volume+1) (stateAt (squareRateSystem (volume+1) (by omega)) seed
+        (ENNReal.ofReal (query i).2)) (query i).1)
+theorem measurable_finiteRawClockQuery (query : I → ℕ × ℝ) (initial : PhysicalState) (volume : ℕ) :
+    Measurable (finiteRawClockQuery query initial volume) := by
+  apply measurable_pi_lambda
+  intro i
+  exact (measurable_of_countable (fun raw : RawState (volume+1) => finiteRawLift (volume+1) raw (query i).1)).comp
+    (measurable_finiteRawClockProcess (volume+1) (by omega)
+      (finiteRawInitial (volume+1) (by omega) initial) (query i).2)
+theorem finiteRawClockQuery_law (query : I → ℕ × ℝ) (initial : PhysicalState) (hi : GoodAt 0 initial) (volume : ℕ) :
+    (clockMeasure columnClockRate clockSlabWidth).map (finiteRawClockQuery query initial volume)=
+      finiteStoppedCylinderLaw query initial volume := by
+  let obs : (ℝ → RawState (volume+1)) → I → ColumnState :=
+    fun path i => finiteRawLift (volume+1) (path (query i).2) (query i).1
+  have hobs : Measurable obs := measurable_pi_lambda _ fun i =>
+    (measurable_of_countable (fun raw : RawState (volume+1) => finiteRawLift (volume+1) raw (query i).1)).comp
+      (measurable_pi_apply (query i).2)
+  have hraw : Measurable (fun seed time => stateAt (squareRateSystem (volume+1) (by omega)) seed (ENNReal.ofReal time)) :=
+    measurable_pi_lambda _ fun time => measurable_stateAt _ _
+  change (clockMeasure columnClockRate clockSlabWidth).map
+    (obs ∘ (fun sample => finiteRawClockProcess (volume+1) (by omega) sample (finiteRawInitial (volume+1) (by omega) initial)))=_
+  rw [← Measure.map_map hobs (measurable_finiteRawClockPath _ _ _),
+    finiteRawClockPath_law _ _ _ (finiteRawInitial_good _ _ initial hi),finiteRawStatePathLaw,
+    Measure.map_map hobs hraw]
+  rfl
+theorem finiteStoppedLaw_cylinder_convergence (initial : PhysicalState) (hi : GoodAt 0 initial)
+    (query : I → ℕ × ℝ) (U : Set (I → ColumnState)) (hU : MeasurableSet U) :
+    Filter.Tendsto (fun volume => finiteStoppedCylinderLaw query initial volume U) Filter.atTop
+      (𝓝 (((infinitePhysicalLaw initial).map (queryPhysical query)) U)) := by
+  let μ := clockMeasure columnClockRate clockSlabWidth
+  let R := Finset.univ.sup (fun i => (query i).1)
+  let T : ℝ := ∑ i,max (query i).2 0
+  have hr (i : I) : (query i).1 ≤ R := Finset.le_sup (f := fun i => (query i).1) (Finset.mem_univ i)
+  have ht (i : I) : (query i).2 ≤ T :=
+    (le_max_left _ _).trans (Finset.single_le_sum (fun j _ => le_max_right (query j).2 0) (Finset.mem_univ i))
+  let A := (fun sample => queryPhysical query (infinitePhysicalProcess sample initial)) ⁻¹' U
+  let As := fun volume => finiteRawClockQuery query initial volume ⁻¹' U
+  have hInfinity : Measurable (fun sample => queryPhysical query (infinitePhysicalProcess sample initial)) :=
+    (measurable_queryPhysical query).comp
+      ((measurable_graphicalProcess squareLocalRule measurable_markedPhysicalUpdate clockSlabWidth).comp
+        (measurable_id.prodMk measurable_const))
+  have hfinite (volume : ℕ) : Measurable (finiteRawClockQuery query initial volume) :=
+    measurable_finiteRawClockQuery query initial volume
+  have hlim : ∀ᵐ sample ∂μ,∀ᶠ volume in Filter.atTop,sample ∈ As volume ↔ sample ∈ A := by
+    filter_upwards [finiteRawClockProcess_eventually_agree initial hi R T] with sample hs
+    obtain ⟨boundary,hR,hwindow⟩ := hs
+    apply Filter.eventually_atTop.mpr
+    refine ⟨boundary,?_⟩
+    intro volume hv
+    have he : finiteRawClockQuery query initial volume sample=queryPhysical query (infinitePhysicalProcess sample initial) := by
+      funext i
+      exact (hwindow (volume+1) (by omega) (by omega) (query i).2 (ht i)).2.2 (query i).1 (hr i)
+    change finiteRawClockQuery query initial volume sample ∈ U ↔ queryPhysical query (infinitePhysicalProcess sample initial) ∈ U
+    rw [he]
+  have hmeas := tendsto_measure_of_ae_tendsto_indicator_of_isFiniteMeasure Filter.atTop
+    (μ := μ) (A := A) (As := As) (hU.preimage hInfinity) (fun volume => hU.preimage (hfinite volume)) hlim
+  have hm (volume : ℕ) : μ (As volume)=finiteStoppedCylinderLaw query initial volume U := by
+    rw [← finiteRawClockQuery_law query initial hi volume,Measure.map_apply (hfinite volume) hU]
+  have htarget : μ A=((infinitePhysicalLaw initial).map (queryPhysical query)) U := by
+    have hpath : Measurable (fun sample : Sample => infinitePhysicalProcess sample initial) :=
+      (measurable_graphicalProcess squareLocalRule measurable_markedPhysicalUpdate clockSlabWidth).comp
+        (measurable_id.prodMk measurable_const)
+    rw [infinitePhysicalLaw,Measure.map_map (measurable_queryPhysical query) hpath,
+      Measure.map_apply ((measurable_queryPhysical query).comp hpath) hU]
+    rfl
+  simpa only [hm,htarget] using hmeas
+end CylinderConvergence
+
+def CouplingFrozenAt (initial : PhysicalState) (path : ℝ → PhysicalState) : Prop :=
+  ∀ time,physicalField (path time)=physicalField initial
+theorem witness_initial_field_one : physicalField witnessState0 1=a := by
+  rw [show witnessState0=encodePhysical witnessPhase0 (comparisonField 0) by rfl,
+    physicalField_encode _ _ (comparisonField_binary 0)]
+  norm_num [comparisonField,taskBaseNat,taskEven]
+theorem twoWriteCylinder_not_frozen (path : ℝ → PhysicalState) (hc : path ∈ twoWriteCylinder) :
+    ¬ CouplingFrozenAt witnessState0 path := by
+  intro hf
+  have he : physicalField (path ((clockSlabWidth : ℝ)/2)) 1=b := hc.1
+  rw [hf ((clockSlabWidth : ℝ)/2),witness_initial_field_one] at he
+  exact b_gt_a.ne he
+theorem frozen_actuator_cannot_reproduce_writes : Disjoint twoWriteCylinder {path | CouplingFrozenAt witnessState0 path} := by
+  apply Set.disjoint_left.mpr
+  intro path hc hf
+  exact twoWriteCylinder_not_frozen path hc hf
+theorem barrier_ring_center_excluded (sample : Sample) (slabs boundary : ℕ)
+    (hb : BarrierUpTo sample slabs boundary) (index : EventIndex)
+    (ha : RingActive sample index) (hs : index.1.2<slabs) : index.1.1≠boundary ∧ index.1.1≠boundary+1 := by
+  have h := hb index.1.2 hs
+  constructor
+  · intro he
+    change index.2<count sample (index.1.1,index.1.2) at ha
+    rw [he,h.1] at ha
+    omega
+  · intro he
+    change index.2<count sample (index.1.1,index.1.2) at ha
+    rw [he,h.2] at ha
+    omega
+theorem forced_barrier_connection_violates_footprint (sample : Sample) (slabs boundary n : ℕ)
+    (hb : BarrierUpTo sample slabs boundary) (events : Fin n → EventIndex) (points : Fin (n+1) → ℕ)
+    (ha : ∀ i,RingActive sample (events i)) (hs : ∀ i,(events i).1.2<slabs)
+    (hleft : points 0 ≤ boundary) (hright : boundary<points (Fin.last n)) :
+    ¬ ∀ i : Fin n,InFootprint (events i).1.1 (points i.castSucc) ∧ InFootprint (events i).1.1 (points i.succ) := by
+  intro hfoot
+  have hall : ∀ i : Fin (n+1),points i ≤ boundary := by
+    intro i
+    induction i using Fin.induction with
+    | zero => exact hleft
+    | succ i ih =>
+      by_contra hnot
+      have hx := footprint_crossing_requires_barrier_center boundary (events i).1.1
+        (points i.castSucc) (points i.succ) ih (Nat.lt_of_not_ge hnot) (hfoot i).1 (hfoot i).2
+      have he := barrier_ring_center_excluded sample slabs boundary hb (events i) (ha i) (hs i)
+      exact hx.elim he.1 he.2
+  exact (not_lt_of_ge (hall (Fin.last n))) hright
+theorem finiteRaw_exit_lower (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (hg : GadgetSharpGood (finiteGeometry m hm) state) (ha : ¬ state.history.Terminal) :
+    4*((m : ℝ)+1)*rateLower ≤ (squareRateSystem m hm).exitIntensity state := by
+  have hp : ∀ next,FiniteAddressThinning.pushed (rawAddressRate m hm state) (rawAddressDestination m hm state) next=
+      (squareRateSystem m hm).rate state next := fun next => (rawPushedRate_eq_address_sum m hm state next).symm
+  calc
+    _ = ∑ _address : RawAddress m,rateLower := by
+      simp only [Finset.sum_const,Finset.card_univ,RawAddress,Fintype.card_prod,
+        Fintype.card_fin,Fintype.card_bool,nsmul_eq_mul,Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat]
+      ring
+    _ ≤ ∑ address : RawAddress m,rawAddressRate m hm state address :=
+      Finset.sum_le_sum (fun address _ => (rawAddressRate_bounds m hm state hg ha address).1)
+    _ = _ := FiniteAddressThinning.pushed_total_eq_exit (squareRateSystem m hm) state
+      (rawAddressRate m hm state) (rawAddressDestination m hm state) hp
+def prefixNoiseRate (m : ℕ) (state : PhysicalState) : ℝ :=
+  ∑ column : Fin (m+1),∑ side : Bool,∑ forward : Bool,localAddressRate column.val side forward state
+theorem prefixNoiseRate_lower (m : ℕ) (state : PhysicalState) :
+    4*((m : ℝ)+1)*rateLower ≤ prefixNoiseRate m state := by
+  calc
+    _ = ∑ _column : Fin (m+1),∑ _side : Bool,∑ _forward : Bool,rateLower := by simp; ring
+    _ ≤ _ := by
+      apply Finset.sum_le_sum
+      intro column _
+      apply Finset.sum_le_sum
+      intro side _
+      apply Finset.sum_le_sum
+      intro forward _
+      exact (localAddressRate_bounds column.val side forward state).2.1
+theorem prefixNoiseRate_unbounded (state : PhysicalState) (C : ℝ) : ∃ m : ℕ,C<prefixNoiseRate m state := by
+  have hp : 0<4*rateLower := mul_pos (by norm_num) rateLower_positive
+  obtain ⟨m,hm⟩ := exists_nat_gt (C/(4*rateLower))
+  refine ⟨m,lt_of_lt_of_le ?_ (prefixNoiseRate_lower m state)⟩
+  have hx : C<(m : ℝ)*(4*rateLower) := (div_lt_iff₀ hp).mp hm
+  nlinarith [rateLower_positive]
+theorem no_uniform_total_noise_clock (state : PhysicalState) :
+    ¬ ∃ C : ℝ,∀ m : ℕ,prefixNoiseRate m state ≤ C := by
+  rintro ⟨C,hC⟩
+  obtain ⟨m,hm⟩ := prefixNoiseRate_unbounded state C
+  exact (not_lt_of_ge (hC m)) hm
+
+theorem twoWriteCylinder_phase_motion (path : ℝ → PhysicalState) (hp : path ∈ twoWriteCylinder) :
+    physicalPhase (path ((clockSlabWidth : ℝ)/2)) 0≠physicalPhase witnessState0 0 ∧
+    physicalPhase (path clockSlabWidth) 2≠physicalPhase witnessState0 2 := by
+  constructor
+  · rw [hp.2.2.2.1,witness_initial_phase_values.1]; decide
+  · rw [hp.2.2.2.2,witness_initial_phase_values.2]; decide
+
+def InfiniteVolumeBoundaryControls : Prop :=
+  Disjoint twoWriteCylinder {path | CouplingFrozenAt witnessState0 path} ∧
+  (∀ (m : ℕ) (hm : 0 < m) (state : RawState m),state.history.Terminal →
+    ∀ (sample : FiniteRawStream m) (time : ℝ),finiteRawProposalProcess m hm state sample time=state) ∧
+  (∀ initial : PhysicalState,GoodAt 0 initial → ∀ (observed : ℕ) (T : ℝ),
+    ∀ᵐ sample ∂clockMeasure columnClockRate clockSlabWidth,∃ boundary,observed≤boundary ∧
+      ∀ m (hm : 0 < m),boundary < m → ∀ time,time ≤ T →
+        (finiteRawClockProcess m hm sample (finiteRawInitial m hm initial) time).history.count≤boundary ∧
+        ¬ (finiteRawClockProcess m hm sample (finiteRawInitial m hm initial) time).history.Terminal ∧
+        PrefixAgree observed (finiteRawLift m (finiteRawClockProcess m hm sample (finiteRawInitial m hm initial) time))
+          (infinitePhysicalProcess sample initial time)) ∧
+  (∀ (m : ℕ) (hm : 0 < m) (state : RawState m),GadgetSharpGood (finiteGeometry m hm) state →
+    ¬ state.history.Terminal → 4*((m : ℝ)+1)*rateLower≤(squareRateSystem m hm).exitIntensity state) ∧
+  (∀ state : PhysicalState,¬ ∃ C : ℝ,∀ m : ℕ,prefixNoiseRate m state≤C) ∧
+  (∀ (sample : Sample) (slabs boundary n : ℕ),BarrierUpTo sample slabs boundary →
+    ∀ (events : Fin n → EventIndex) (points : Fin (n+1) → ℕ),
+      (∀ i,RingActive sample (events i)) → (∀ i,(events i).1.2<slabs) →
+      points 0≤boundary → boundary<points (Fin.last n) →
+      ¬ ∀ i : Fin n,InFootprint (events i).1.1 (points i.castSucc) ∧ InFootprint (events i).1.1 (points i.succ)) ∧
+  (∀ (boundary : ℕ) (events : List (ℕ × Payload)),
+    (∀ event ∈ events,event.1≠boundary ∧ event.1≠boundary+1) → ∀ state : PhysicalState,
+      PrefixAgree boundary (replay squareLocalRule state events)
+        (replay squareLocalRule state (events.filter (fun event => event.1<boundary))))
+theorem infiniteVolume_boundary_controls : InfiniteVolumeBoundaryControls := by
+  refine ⟨frozen_actuator_cannot_reproduce_writes,?_,?_,?_,?_,?_,?_⟩
+  · intro m hm state ht sample time
+    unfold finiteRawProposalProcess
+    exact finiteRawProposalFold_stopped m hm state sample ht _
+  · intro initial hi observed T
+    exact finiteRawClockProcess_eventually_agree initial hi observed T
+  · exact finiteRaw_exit_lower
+  · exact no_uniform_total_noise_clock
+  · exact forced_barrier_connection_violates_footprint
+  · intro boundary events hinactive state
+    exact (finiteReplay_barrier_consistent squareLocalRule boundary events hinactive state).1
+
+/-- The full marked finite-window law and arbitrary-time independent increments of the
+literal count/reservoir clocks used by the physical construction. -/
+def Phase51ClockLaws : Prop :=
+  (∀ (C S : ℕ) [NeZero C] [NeZero S],
+    (clockMeasure columnClockRate clockSlabWidth).map (actualClockWindowWord clockSlabWidth C S) =
+      (poissonWordLaw (((C : ℝ≥0)*columnClockRate)*((S : ℝ≥0)*clockSlabWidth))
+        ((TimedFiniteWordLaw.intervalTimeLaw ((S : ℝ≥0)*clockSlabWidth)).prod (columnPayloadLaw C))).map sortedPairedWord) ∧
+  (∀ (offset C S : ℕ) [NeZero C] [NeZero S] (n : ℕ) (cut : Fin (n+2) → ℝ≥0),
+    StrictMono cut → cut 0 = 0 → cut (Fin.last (n+1)) = (S : ℝ≥0)*clockSlabWidth →
+      (clockMeasure columnClockRate clockSlabWidth).map
+        (actualClockPartitionCounts clockSlabWidth C S n cut ∘ shiftClockSample offset) =
+      familyPiLaw n (fun i : Fin (n+1) =>
+        poissonMeasure ((C : ℝ≥0)*columnClockRate*(cut i.succ-cut i.castSucc))))
+
+theorem phase51ClockLaws : Phase51ClockLaws := by
+  constructor
+  · intro C S _ _
+    exact actualClockWindowWord_law columnClockRate clockSlabWidth
+      columnClockRate_positive clockSlabWidth_positive C S
+  · intro offset C S _ _ n cut hcut hzero hlast
+    exact markedClock_shifted_independentIncrements columnClockRate clockSlabWidth
+      columnClockRate_positive clockSlabWidth_positive offset C S n cut hcut hzero hlast
+
+open TwoSquareLocalLearning in
+def AmbientOutsideSupportControl : Prop :=
+  ¬ GadgetSharpGood geometry ambientState ∧
+  (5 : Fin 6) ∉ support geometry 0 ∧
+  CyclicNearestNeighborMove (dyadicResolution_positive 0) ambientState.phase ambientAfter ∧
+  ambientNext.history.count = 1 ∧ 0 < policyRow law ambientState ambientNext ∧
+  ¬ GadgetMarked geometry ambientState ambientNext ∧
+  gadgetProfile geometry 0 ambientNext.phase = gadgetProfile geometry 0 ambientState.phase
+
+/-- One-front, q=4 square-chain graphical construction. This theorem does not claim
+all-state locality, a bounded global noise clock, almost-sure completion, or a
+thermodynamic credit/cost conclusion. Finite raw laws retain their original terminal stop. -/
+theorem squareChain_phase51_capstone (initial : PhysicalState) (hi : GoodAt 0 initial) :
+    Measurable (fun pair : (Sample × PhysicalState) × ℝ =>
+      infinitePhysicalProcess pair.1.1 pair.1.2 pair.2) ∧
+    IsProbabilityMeasure (infinitePhysicalLaw initial) ∧
+    (∀ᵐ sample ∂clockMeasure columnClockRate clockSlabWidth,
+      LocalClockSolution squareLocalRule clockSlabWidth sample initial (infinitePhysicalProcess sample initial) ∧
+      Cadlag (infinitePhysicalProcess sample initial) ∧
+      (∀ path : ℝ → PhysicalState, LocalClockSolution squareLocalRule clockSlabWidth sample initial path →
+        path = infinitePhysicalProcess sample initial) ∧
+      (∀ columns slabs : ℕ, Set.Finite {index : Cell × ℕ |
+        index.1.1 < columns ∧ index.2 < CountableMarkedLocalClocks.count sample index.1 ∧
+        eventTime clockSlabWidth sample index.1 index.2 ≤ (slabs : ℝ)*clockSlabWidth})) ∧
+    (∀ᵐ sample ∂clockMeasure columnClockRate clockSlabWidth,
+      ∀ T : ℝ, ∃ boundary, ∀ time, time ≤ T → ∃ front,
+        0 ≤ front ∧ front ≤ boundary ∧ GoodAt front (infinitePhysicalProcess sample initial time)) ∧
+    (∀ᵐ sample ∂clockMeasure columnClockRate clockSlabWidth,
+      ∀ T : ℝ, ∃ times : Finset ℝ, ∀ s t, s ≤ t → t ≤ T →
+        (∀ u ∈ times, ¬ (s < u ∧ u ≤ t)) →
+        physicalField (infinitePhysicalProcess sample initial s) =
+          physicalField (infinitePhysicalProcess sample initial t)) ∧
+    (∀ (m : ℕ) (hm : 0 < m) (raw : RawState m), GadgetSharpGood (finiteGeometry m hm) raw →
+      (clockMeasure columnClockRate clockSlabWidth).map
+        (fun sample time => physicalProjection m hm (finiteRawClockProcess m hm sample raw time)) =
+        finiteRawPhysicalPathLaw m hm raw) ∧
+    (∀ (q : ℕ) (query : Fin q → ℕ × ℝ) (U : Set (Fin q → ColumnState)), MeasurableSet U →
+      Filter.Tendsto (fun volume => finiteStoppedCylinderLaw query initial volume U) Filter.atTop
+        (𝓝 (((infinitePhysicalLaw initial).map (queryPhysical query)) U))) ∧
+    (GoodAt 0 witnessState0 ∧ 0 < infinitePhysicalLaw witnessState0 twoWriteCylinder) ∧
+    InfiniteVolumeBoundaryControls ∧ AmbientDistantControl ∧ AmbientOutsideSupportControl ∧
+    Phase51ClockLaws ∧
+    (∀ (m : ℕ) (hm : 0 < m) (raw : RawState m), GadgetAdapted (finiteGeometry m hm) raw →
+      (∀ vertex : Fin (2*m+2), physicalPhase (finiteRawLift m raw) vertex.val =
+        (physicalProjection m hm raw).1 vertex) ∧
+      (∀ edge : Fin (3*m+1), physicalField (finiteRawLift m raw) edge.val =
+        (physicalProjection m hm raw).2 (finiteLeft edge) (finiteRight edge))) := by
+  refine ⟨infinitePhysicalProcess_measurable,infinitePhysicalLaw_probability initial,?_,
+    infiniteFront_sharpGood_invariant initial 0 hi,?_,?_,?_,
+    ⟨witnessState0_good,infiniteTwoWriteCylinder_positive⟩,infiniteVolume_boundary_controls,
+    ambient_locality_controls.1,ambient_locality_controls.2,phase51ClockLaws,
+    finiteRawLift_physicalProjection_coordinates⟩
+  · filter_upwards [goodClocks_ae columnClockRate clockSlabWidth clockSlabWidth_positive,
+      markedClock_localFinite columnClockRate clockSlabWidth clockSlabWidth_positive] with sample hc hfinite
+    refine ⟨graphicalProcess_isLocalClockSolution squareLocalRule clockSlabWidth clockSlabWidth_positive sample hc initial,
+      graphicalProcess_cadlag squareLocalRule clockSlabWidth clockSlabWidth_positive sample hc initial,?_,hfinite⟩
+    intro path hsol
+    exact graphicalProcess_local_unique squareLocalRule clockSlabWidth clockSlabWidth_positive sample hc initial path hsol
+  · filter_upwards [infiniteFront_finiteWrites initial 0 hi] with sample hw
+    intro T
+    obtain ⟨boundary,slabs,times,hbar,hanchor,hfront,hquiet⟩ := hw T
+    exact ⟨times,hquiet⟩
+  · intro m hm raw hg
+    exact finiteStoppedLaw_agreement m hm raw hg
+  · intro q query U hU
+    exact finiteStoppedLaw_cylinder_convergence initial hi query U hU
 
 end
 end SquareChainInfiniteVolume
