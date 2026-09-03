@@ -1,0 +1,351 @@
+START 2026-09-03T07:24:57Z
+⚠ [8496/8593] Replayed Foundation.Rung0_Substrate.Kuramoto
+warning: Foundation/Rung0_Substrate/Kuramoto.lean:43:10: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+warning: Foundation/Rung0_Substrate/Kuramoto.lean:43:46: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+⚠ [8535/8593] Replayed Foundation.Rung0_Substrate.MassWeightedModeMap
+warning: Foundation/Rung0_Substrate/MassWeightedModeMap.lean:82:4: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Foundation/Rung0_Substrate/MassWeightedModeMap.lean:107:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [8568/8593] Replayed Foundation.Rung0_Substrate.UniformTorusGeneratorConsistency
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:177:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.thermalWeight_remainder_bound_of_increment`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:258:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:364:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:422:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.uniformDiffusionErrorMajorant_nonnegative`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:440:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.uniformDriftErrorMajorant_nonnegative`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:670:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.eventually_smallThermalMesh`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:766:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.multivariateForwardRate_positive`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:775:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.multivariateBackwardRate_positive`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8573/8593] Replayed Foundation.Rung0_Substrate.FiniteFourierTaylorEnvelope
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:86:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.FiniteFourierPolynomial.modePhase_update`:
+  [Fintype Mode]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:137:48: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:137:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:244:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.FiniteFourierPolynomial.derivativeMoment_nonnegative`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:251:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.FiniteFourierPolynomial.abs_coordinateIteratedDerivative_le`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:335:33: Variable name `hbound_nonnegative` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:511:37: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:511:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:737:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.addCircleFourierSubalgebra_separatesPoints`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:744:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.addCircleFourierSpan_dense`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8574/8593] Replayed Foundation.Rung0_Substrate.FiniteFourierGeneratorAlgebra
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:63:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_smul`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:93:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_add`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:121:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_firstCoordinateDerivative`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:141:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_secondCoordinateDerivative`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:181:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.mul_modePhase`:
+  [DecidableEq Coordinate]
+  [Fintype ObservableMode]
+  [Fintype OtherMode]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] [Fintype ObservableMode] [Fintype OtherMode] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:271:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_coordinateSum`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:320:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:505:8: automatically included section variable(s) unused in theorem `_private.Foundation.Rung0_Substrate.FiniteFourierGeneratorAlgebra.0.Foundation.Rung0.FiniteFourierGeneratorAlgebra.periodicCoordinateFunction_ext`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8583/8593] Replayed Foundation.Rung0_Substrate.CLRCouplingFieldDynamics
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:44:19: Variable name `hij` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:50:19: Variable name `hij` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:93:45: Variable name `hij` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:133:31: This simp argument is unused:
+  hother
+
+Hint: Omit it from the simp argument list.
+  simp [setReciprocalBond, h̵o̵t̵h̵e̵r,̵ ̵r̵eciprocalBondCue, hforward, hreverse]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:143:82: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:144:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:153:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:155:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8591/8593] Replayed Foundation.Rung0_Substrate.BoundedDegreeLearningGadgets
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgets.lean:55:17: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  simp [support,̵ ̵e̵q̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgets.lean:92:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8592/8593] Replayed Foundation.Rung0_Substrate.BoundedDegreeLearningGadgetCascade
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean:78:38: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [edgeCue, reciprocalBondCue, P̵i̵L̵p̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵(g.edge_lt edge).ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean:81:38: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [edgeCue, reciprocalBondCue, Pi̵L̵p̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵P̵rod.mk.injEq, heq, hn.1, hn.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean:110:32: This simp argument is unused:
+  Finset.sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [mul_ite, mul_zero,̵ ̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵i̵t̵e̵_̵e̵q̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [8593/8593] Building Foundation.Rung0_Substrate.BoundedDegreeLearningGadgetProcess (13s)
+trace: .> LEAN_PATH=/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/build/lib/lean /Users/parzival/.elan/toolchains/leanprover--lean4---v4.31.0-rc1/bin/lean /private/tmp/foundation-phase50-topology.43BzAg/worktree/Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean -o /private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/build/lib/lean/Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.olean -i /private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/build/lib/lean/Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.ilean -c /private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/build/ir/Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.c --setup /private/tmp/foundation-phase50-topology.43BzAg/worktree/.lake/build/ir/Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.setup.json --json
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:13:5: unknown namespace `FiniteGibbsScaleConsistentThermalDynamics`
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:28:44: Unknown identifier `ReversibleSparseMarkovRates`
+
+Note: It is not possible to treat `ReversibleSparseMarkovRates` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:38:4: declaration uses `sorry`
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:47:31: Unknown constant `Foundation.Rung0.FiniteRecordBudgetAdaptiveProcess.ExactHistory.empty`
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:49:0: Not a definitional equality: the left-hand side
+  (gadgetRoot g budget phase).history.count
+is not definitionally equal to the right-hand side
+  0
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:50:79: Type mismatch
+  rfl
+has type
+  ?m.16 = ?m.16
+but is expected to have type
+  (gadgetRoot g budget phase).history.count = 0
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:52:0: Not a definitional equality: the left-hand side
+  preCoupling (gadgetLaw g) (gadgetRoot g budget phase)
+is not definitionally equal to the right-hand side
+  initialCoupling g
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:54:27: Type mismatch
+  rfl
+has type
+  ?m.27 = ?m.27
+but is expected to have type
+  preCoupling (gadgetLaw g) (gadgetRoot g budget phase) = initialCoupling g
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:66:0: Not a definitional equality: the left-hand side
+  preCoupling (gadgetLaw g) (gadgetRoot g m phase)
+is not definitionally equal to the right-hand side
+  cascadeField g (gadgetRoot g m phase).history.count
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:67:46: Type mismatch
+  rfl
+has type
+  ?m.12 = ?m.12
+but is expected to have type
+  GadgetAdapted g (gadgetRoot g m phase)
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:73:2: 'change' tactic failed, pattern
+  selectUniqueHot g (preCoupling (gadgetLaw g) state) = ?m.55
+is not definitionally equal to target
+  policyAt (gadgetLaw g) state = some (currentTask state hactive)
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:92:74: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  ha
+has type
+  (gadgetLaw g).5 (preCoupling (gadgetLaw g) state) (some k) state.phase nextPhase
+which does not have the necessary form.
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:96:4: 'change' tactic failed, pattern
+  maskCLREuler g k nextPhase (preCoupling (gadgetLaw g) state) = ?m.253
+is not definitionally equal to target
+  (gadgetLaw g).actuator (preCoupling (gadgetLaw g) state) (some k) state.phase nextPhase =
+    cascadeField g (state.history.count + 1)
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:115:71: invalid occurrence of `·` notation, it must be surrounded by parentheses (e.g. `(· + 1)`)
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:136:72: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  ha
+has type
+  (gadgetLaw g).5 (preCoupling (gadgetLaw g) state) (some k) state.phase nextPhase
+which does not have the necessary form.
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:147:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (advance (gadgetLaw g) (policyAt (gadgetLaw g) state) state nextPhase).history
+in the target expression
+  ↑(currentTask (advance (gadgetLaw g) (policyAt (gadgetLaw g) state) state nextPhase) hnextActive) =
+    state.history.count
+
+n m e q D : ℕ
+g : ChainGeometry n m e q D
+hq : 3 ≤ q
+state : GadgetState n m m
+hgood : GadgetSharpGood g state
+nextPhase : GadgetPhase n
+hmove : CyclicNearestNeighborMove ⋯ state.phase nextPhase
+ht : ¬state.history.Terminal
+k : Fin m := currentTask state ht
+hp : policyAt (gadgetLaw g) state = some k
+hs : nextPhase ≠ state.phase
+hnextActive : ¬(advance (gadgetLaw g) (policyAt (gadgetLaw g) state) state nextPhase).history.Terminal
+ha : ¬(gadgetLaw g).admissible (preCoupling (gadgetLaw g) state) (policyAt (gadgetLaw g) state) state.phase nextPhase
+hh : (advance (gadgetLaw g) (policyAt (gadgetLaw g) state) state nextPhase).history = state.history
+⊢ ↑(currentTask (advance (gadgetLaw g) (policyAt (gadgetLaw g) state) state nextPhase) hnextActive) =
+    state.history.count
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:152:10: Invalid `⟨...⟩` notation: The expected type
+  (gadgetLaw g).5 (preCoupling (gadgetLaw g) state) (some k) state.phase nextPhase
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:158:6: Failed to rewrite using equation theorems for `gadgetRates`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:158:6: declaration uses `sorry`
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:179:12: type expected, got
+  (((gadgetLaw g).phaseRates (preCoupling (gadgetLaw g) state)).rate state.phase phase : ℝ)
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:179:97: unexpected token '='; expected command
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:211:27: Unknown identifier `finitePhaseVector`
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:211:2: Type mismatch: After simplification, term
+  haligned edge he
+ has type
+  Real.cos
+      ((FiniteNoisyOscillatorThermodynamics.finitePhaseVector (cyclicPhaseValue (dyadicResolution 0)) after).ofLp
+          (g.left edge) -
+        (FiniteNoisyOscillatorThermodynamics.finitePhaseVector (cyclicPhaseValue (dyadicResolution 0)) after).ofLp
+          (g.right edge)) =
+    taskAlignmentNat ↑k
+but is expected to have type
+  Real.cos
+      ((FiniteNoisyOscillatorThermodynamics.finitePhaseVector (cyclicPhaseValue (dyadicResolution 0)) before).ofLp
+          (g.left edge) -
+        (FiniteNoisyOscillatorThermodynamics.finitePhaseVector (cyclicPhaseValue (dyadicResolution 0)) before).ofLp
+          (g.right edge)) =
+    taskAlignmentNat ↑k
+error: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:225:66: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  ha
+has type
+  (gadgetLaw g).5 (preCoupling (gadgetLaw g) state) (some k) state.phase phase
+which does not have the necessary form.
+error: Lean exited with code 1
+Some required targets logged failures:
+- Foundation.Rung0_Substrate.BoundedDegreeLearningGadgetProcess
+error: build failed
+END 2026-09-03T07:25:18Z
+INVOCATION=8 EXIT=1

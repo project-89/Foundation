@@ -190,6 +190,7 @@ import Foundation.Rung0_Substrate.FiniteTorusPowerEnvelope
 import Foundation.Rung0_Substrate.SpatialTemporalMemoryBridge
 import Foundation.Rung0_Substrate.LangevinEstimatorRefinement
 import Foundation.Rung0_Substrate.ThermalEpochCapitalLegality
+import Foundation.Rung0_Substrate.TwoSquareLocalLearning
 import Foundation.Rung1_EM_2D.Critical
 import Foundation.Rung2_Matter_3D.Diamond
 import Foundation.Rung2_Matter_3D.Dirac
