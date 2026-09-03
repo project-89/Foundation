@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "bash",
+    "-c",
+    "set -euo pipefail\nverify_phase50_inputs() {\n  test \"$(git rev-parse HEAD:Foundation)\" = 78bc8ae9055d6d28a207b690923a90e110cc9d69\n  shasum -a 256 -c <<'PHASE50_EXPECTED_SHA256'\n98b3a25a10468a1809f5fdd6e7f2cea7cf3793d67cacaf23970775f79953189b  Foundation/Rung0_Substrate/BoundedDegreeLearningGadgets.lean\nde373bbb7b29de84c7e0ac587c2db37e73f7cd6f7fd9bd9d8a49d0ec3d9284f1  Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean\n407565c39aa56684ba77cb94ff527db7a9a0839b5af62a04a96b367dd3c286b5  Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean\nb595553a6cf48dcbe0340fe3c03a9c0e788359818a16b29a63dc0d619bc61223  Foundation/Rung0_Substrate/TwoSquareLocalLearning.lean\n90be0134dc28d244eafae15b9dfd8d8c450d6f0574abbbdcd3453686098423ff  Foundation.lean\nf324c2581bf5b254193b9d39da4ec93b5425771aad57d90ac28d5173b449c708  experiments/lm_core/formalization/phase50_bounded_degree_topology/PREREG.md\n60df6300e2fc4f43f1532ae3256d6bdb02b179f6ef7b36d105c870d8927f68a9  experiments/lm_core/formalization/phase50_bounded_degree_topology/check.sh\n8705e84288026ec414da281b14ea5c15b3d8a85664fbc78d2e2715d595d353d6  experiments/lm_core/formalization/phase50_bounded_degree_topology/axiom_audit.lean\n9d013cf1e2eac5c6c4e5b05a3369fe9d9532088d26c23eb4d9cba0a6f2822d33  experiments/lm_core/formalization/phase50_bounded_degree_topology/authoring_manifest.json\nff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22  lakefile.toml\n3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e  lake-manifest.json\n33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8  lean-toolchain\n40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd  AXIOM_ALLOWLIST.txt\n761176a8eeee756830155f2dcc5bfc6b64dc65bfb462f9771ebc44d793091810  experiments/lm_core/hypotheses/LMHYP-0038.json\nPHASE50_EXPECTED_SHA256\n}\nphase50_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$phase50_git_status\"\nverify_phase50_inputs\nbash experiments/lm_core/formalization/phase50_bounded_degree_topology/check.sh\nverify_phase50_inputs\nphase50_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$phase50_git_status\"\nprintf '%s\\n' 'PHASE50_EXACT_SOURCE_QUALIFICATION_OK modules=4 required=24 credit=false'\n"
+  ],
+  "authority_commit": "478efcfebb39fc03faae171d8f2c07e5f0e87f9b",
+  "authority_tree": "f47493ca5aa3d63a15992a582d025a18ca5c4b76",
+  "command_id": "QUALIFY_PHASE50_BOUNDED_NONSTAR_EXACT_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "4072e7dbc97e25b2b2ed80be55447f91cffb3c9d29c9ae60fde7c74db4ac8d4b",
+    "role": "producer",
+    "session_id": "20260903T171704Z-codex-retention-builder-v1-4-9fe6dd4f"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 19797,
+    "sha256": "5ae12f073d7fd12963c3b4cd31b48f9a99e156e9be8e44ed3ad88f718dabdc19"
+  },
+  "work_id": "lmw2-5bb987407b988f10744a4f3fd9eb4ed1",
+  "work_spec_sha256": "200ad911a7fb63345bc347de60ab7aba63182615c236ace69c2c994a5180f7b3"
+}
