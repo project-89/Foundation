@@ -1,0 +1,125 @@
+{
+ "freeze_version": "freeze_rig v4.1",
+ "experiment": "EXP-LT-218 / KBULK_FSS_A v4.1",
+ "prereg": "PREREG_KBULK_FSS_v4.md (v4.1) + PREREG_KBULK_FSS_v3.md + PREREG_KBULK_FSS_v3_ADDENDUM_A.md",
+ "prereg_v4_first_line": "# PREREG \u2014 K_bulk finite-size scaling, v4.1 (freeze candidate; v4 + the five pre-freeze fixes of PREREG_REFEREE_v4.md, \u00a713)",
+ "label": "KBULK-FSS v4.1 freeze 2026-09-03",
+ "frozen_at": "2026-09-03T22:23:46+00:00",
+ "hostname": "Michaels-MacBook-Pro-8.local",
+ "platform": "macOS-15.6.1-arm64-arm-64bit",
+ "python_version": "3.11.7",
+ "git": {
+  "monorepo_worktree": {
+   "cwd": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss",
+   "head": "89263b8c8d83cf097f1b59e36e46e863d7ac7d0f",
+   "branch": "exp/kbulk-fss-20260903",
+   "dirty": true,
+   "toplevel": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk"
+  },
+  "foundation_worktree": {
+   "cwd": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/foundation-kbulk/docs/intake/KBULK_FSS_2026-09-03",
+   "head": "0b87116529b2d730d2632c9a4bfebc62d49b8924",
+   "branch": "intake/fable-kbulk-fss-20260903",
+   "dirty": true,
+   "toplevel": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/foundation-kbulk"
+  }
+ },
+ "files": {
+  "kbulk_fss.py": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/kbulk_fss.py",
+   "sha256": "b5ed85f59d9630f788e035d5e18d38d2285aca524299f1e404ba80cee0696132",
+   "kind": "rig"
+  },
+  "run_kbulk_fss.py": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/run_kbulk_fss.py",
+   "sha256": "23dd82aceea412675643ddce5ccec0dd5ab44d5ff92b63b5c99d323ab1d12dc4",
+   "kind": "rig"
+  },
+  "analyze_kbulk_fss.py": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/analyze_kbulk_fss.py",
+   "sha256": "a899a048ebe210b693cf63d1c537cb925a7c9df8814854b90d46c0d23948a8ad",
+   "kind": "rig"
+  },
+  "run_arm_b.py": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/run_arm_b.py",
+   "sha256": "ea017489ed490a105b17e2bf4e09a2c7db20c5541307550989e71336a6a11052",
+   "kind": "rig"
+  },
+  "identity_check.py": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/identity_check.py",
+   "sha256": "981a4822cf4adf20b402ef3ec6c01d8c4ee968c9914228d923ed2577245be246",
+   "kind": "rig"
+  },
+  "_run_birth_ref.py": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/_run_birth_ref.py",
+   "sha256": "fc798b77bf069ddb96e38acd15bf43283e24992f50c1ade96b249a94aada23d8",
+   "kind": "rig"
+  },
+  "freeze_rig.py": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/freeze_rig.py",
+   "sha256": "98254c351151aac3905fa0585eb0fc5512e1721c2301e0e05bcc4fe7b0bcc52d",
+   "kind": "rig"
+  },
+  "grid_v4.json": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/grid_v4.json",
+   "sha256": "bafe5954ce81f4fc0305a80d7452f432ef32ac9112060120e1daa0df1fe45b77",
+   "kind": "grid"
+  },
+  "PREREG_KBULK_FSS_v4.md": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/foundation-kbulk/docs/intake/KBULK_FSS_2026-09-03/PREREG_KBULK_FSS_v4.md",
+   "sha256": "c382d66742612e6f9c44781212e3f8da37db7d27967416d329297379341f341a",
+   "kind": "prereg"
+  },
+  "PREREG_KBULK_FSS_v3.md": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/foundation-kbulk/docs/intake/KBULK_FSS_2026-09-03/PREREG_KBULK_FSS_v3.md",
+   "sha256": "d6f26ae88a2061b787ffdf1239099537a42e2ce7247ef0a1b2efd71e13915b09",
+   "kind": "prereg"
+  },
+  "PREREG_KBULK_FSS_v3_ADDENDUM_A.md": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/foundation-kbulk/docs/intake/KBULK_FSS_2026-09-03/PREREG_KBULK_FSS_v3_ADDENDUM_A.md",
+   "sha256": "fb8e310f570e29aea9b0a2c01ebd296ed4f413b7bfe8ccfb79e123b7e43ff94c",
+   "kind": "prereg"
+  },
+  "184b_module": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/lattice_theory/canon/v4_2026-02-14/184b_lt183_vortex_ring_g2_convergence.py",
+   "sha256": "73c63b6ca0b876efb166ab5b3f9dee1507d75f11d114dde8daf1692db543c39a",
+   "kind": "reference"
+  },
+  "kbulk_at_crossing": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/lattice_theory/scripts/kbulk_at_crossing.py",
+   "sha256": "2fee644e64b76b24f14b969c04e613124ff14a3a29b98a336f890a8147671aea",
+   "kind": "reference"
+  }
+ },
+ "outputs": {
+  "selftest_report.json": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/selftest/selftest_report.json",
+   "sha256": "92e876879b4cee008c76de954cd64e3f07b1686acf2495d77f0b1826be23bf8c",
+   "kind": "output",
+   "all_ok": true,
+   "analyzer_sha256": "a899a048ebe210b693cf63d1c537cb925a7c9df8814854b90d46c0d23948a8ad",
+   "n_seeds": 20,
+   "noise_sd": 0.0005,
+   "generated_at": "2026-09-03T22:04:44+00:00"
+  },
+  "power_table.json": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/power_table.json",
+   "sha256": "67536fc5e05a7e937a6973831ca578e333e214a2302075feaccede90fa40333e",
+   "kind": "output",
+   "analyzer_sha256": "a899a048ebe210b693cf63d1c537cb925a7c9df8814854b90d46c0d23948a8ad",
+   "n_seeds": 400,
+   "noise_sd": 0.0055,
+   "generated_at": "2026-09-03T22:04:44+00:00"
+  },
+  "static_baseline.json": {
+   "path": "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/static_baseline.json",
+   "sha256": "ab051f5587efba7b9037bf97b9730eb093856fbf22b1676afe2dd8dfecb33f87",
+   "kind": "output",
+   "static_routine_sha256": "64c349d7f2e8f83041a9c3b8d23debc814eba2fb9d3659b69b7a482116be2187",
+   "n_entries": 12
+  }
+ },
+ "problems": [],
+ "numpy_version": "2.3.4",
+ "scipy_version": "1.16.2"
+}

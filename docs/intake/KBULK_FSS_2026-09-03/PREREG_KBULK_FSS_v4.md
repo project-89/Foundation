@@ -27,7 +27,7 @@ As v3 §1 with these amendments:
 
 - **Q1 (α-chain step).** Statistic: Δ∞ from fitting per-run Δ = Δ_bond + Δ_pop (κ_geom(L) subtracted exactly, so commensurability cancels); κ_dyn,∞ := Δ∞ + 0.9965, with ±0.0012 added in quadrature. PASS/FAIL by the δ = 0.010 equivalence margin with the two-model agreement clause (§7.3). **Q1 is a live equivalence test at this budget.** Registered power (sd 0.0055 per run, 8 runs per cell at L ∈ {6, 8, 10}, 4 at L=12; referee simulation, 300 seeds): under the two-model agreement rule P(PASS | κ_dyn,∞ = 1.000) ≈ 0.2–0.37 and P(FAIL | κ_dyn,∞ = 0.977) ≈ 0.78–0.95, shape-dependent; without the agreement clause P(PASS | 1.000) ≈ 0.60–0.65 but the a/L versus a/L² intercepts differ by 0.005–0.009 (about the L=8 correction itself) and the bootstrap CI does not contain that difference, which is why the clause is required. |κ∞(i) − κ∞(ii)| is reported beside the token as a named systematic. The informative companion quantity is **S = κ_dyn(8; verdict-converged, cold) − κ_dyn(8; `kbulk_at_100k_legacy_return`, cold)**, paired by run, where the second term is the reference's own partial-window return at step 100000 (the anchor's object; the K_arr snapshot is reported alongside); H_pin requires S ≥ +0.015. The exact power table is produced by the frozen analyzer's `--power` mode and shipped with the freeze.
 - **Q2 (arrangement dependence of the graph channel, including its fallback).** For each of Δ_bond, Δ_pop: is Arm A distinguishable from C2′? Because κ_geom and B_geom are identical, any difference is due to the spatial arrangement of the same bond histories, acting through the connectivity-dependent structural term. This is *not* a test of "the vortex constraint" as a mechanism.
-- **Q3 (size stability), reported only.** Over L = 6–12, corr(1/L, L) = −0.98, so "settles" versus "drifts" is not identifiable by a two-parameter fit; Q3 is demoted to a **bounded-variation statement**: the bootstrap 95% CI of Δ(12) − Δ(6) for each of Δ_bond, Δ_pop, with a registered detectability note (a drift of −0.04·L/16 is detected only ~50% of the time). No token.
+- **Q3 (size stability), reported only.** Over L = 6–12, corr(1/L, L) = −0.98, so "settles" versus "drifts" is not identifiable by a two-parameter fit; Q3 is demoted to a **bounded-variation statement**: the bootstrap 95% CI of Δ(12) − Δ(6) for each of Δ_bond, Δ_pop, with the detectability measured by the frozen analyzer's power table (P(CI excludes 0) = 0.13 at zero drift, 0.73 at −0.02·L/16, 0.99 at −0.04·L/16; the v3 referee's ~50% estimate was superseded by the measurement). No token.
 - **Priors.** Program: Q1 PASS, Q2 DISTINCT. Author: Q1 FAIL (P ≈ 0.9 if Δ ≈ −0.02 persists), S ≈ 0; Q2 DISTINCT for Δ_pop, uncertain for Δ_bond; f(12): ≈ 50% that fewer than 4 of the first 4 L=12 seeds converge under the wall cap (which would make Q1 INCONCLUSIVE by construction and trigger S3b); f(8): ≈ 40% on NOCONVERGE-L8 (0/24 at 100k; the eight slow zombies alone explain that and clear by ~150k steps; the unquantified risk is relabeling jumps as ~16 more zombies cross 1e-12 between 70k and 600k).
 
 ## 3. Grid and staging (reduced; conditional cells by flag only)
@@ -36,7 +36,7 @@ As v3 §1 with these amendments:
 |---|---|---|
 | S0 identity | Arm A `--legacy` L=8 seed 42 r=5.893 ×3 (fresh processes); in-process `run_birth` ×3; one warm rerun; planted-convergence pair (tol 5e-2, driver vs reference) | identity, σ_rep, warm−cold, flag-branch equality |
 | S1 anchor | 16 runs sequentially in one process in reference order (seeds 1–8 × r ∈ {5.892, 5.893}); plus 8 cold runs at r=5.893 | anchor gate; CACHE-SENSITIVE flag |
-| S2 gate8 | verdict mode L=8 seeds 1–8 r=5.893, arms A and C2′ (32) — only flags inspected | f_A(8) gate |
+| S2 gate8 | verdict mode L=8 seeds 1–8 r=5.893, arms A and C2′ (16 runs: 8 per arm) — only flags inspected | f_A(8) gate |
 | S3 verdict core | arms A and C2′: L=6 seeds 1–8 (16), L=10 seeds 1–8 (16), L=12 seeds 1–4 (8) | Q1, Q2, Q3 |
 | S3b conditional | L=12 seeds 5–8 both arms **iff** either arm has < 4 verdict-converged among seeds 1–4 (flag-conditional, no value inspection); L=16 seeds 1–4 both arms **iff** f_A(12) ≥ 0.75 **evaluated after any seeds-5–8 fill** and median L=12 wall < 2700 s; the L=16 cell enters a fit iff all 4 runs are verdict-converged | fills cells by registered rule only |
 | S4 secondary | Arm A L=8 seeds 1–4 r=5.905; uniform-random-phase L=8 seeds 1–4 | reported only |
@@ -88,7 +88,7 @@ It can establish: whether the cold, frozen-phase Shannon-CLR K-relaxation at r =
 | 6 | minor | Adopted: three-way split and percentiles; relabeling-jump risk registered (§1, §2). |
 | cheaper version | — | Adopted: S3 core + flag-conditional S3b (§3). |
 
-## 13. v4.1 changes (the five pre-freeze fixes of `PREREG_REFEREE_v4.md`; no other section moved)
+## 13. v4.1 changes (the five pre-freeze fixes of `PREREG_REFEREE_v4.md`, plus two text corrections from the rig referee: gate8 count 16 not 32; Q3 detectability quoted from the measured power table; no other section moved)
 
 | Referee item | Change |
 |---|---|
