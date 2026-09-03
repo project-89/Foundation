@@ -1,0 +1,56 @@
+{
+  "claim": {
+    "claim_id": "phase50-bounded-degree-nonstar-authoring-only",
+    "max_rung": 0,
+    "statement": "Source authoring/developer verification of the frozen original Phase50 finite structural generalization and genuine full-square realization only. Explicit sufficient hypotheses, q>=3, bounded support separate from degree; not all bounded-degree graphs or logically minimal characterization. No sorry/admit/new axioms, unsafe proof escape, old proof edits or new dynamics beyond the frozen actual local gadget law. Axiom basis subset propext/Classical.choice/Quot.sound. Exactly one compiled mathematical capstone NodeMeta permitted, formal registry acceptance separate; no automatic milestone/architecture/rung credit. No new almost-sure completion, uniform time bound, strong Markov, local clocks/Harris, infinite-volume existence/convergence, continuous physical approximation, device/runtime/capability/integration claim. Canonical qualifier only separately after main adoption."
+  },
+  "command": {
+    "argv": [
+      "bash",
+      "experiments/lm_core/formalization/phase50_bounded_degree_topology/check.sh"
+    ],
+    "command_id": "CHECK_PHASE50_BOUNDED_GADGET_AUTHORING",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_PHASE50_BOUNDED_GADGET_AUTHORING_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "1d2beb1304b1a516de1b279ebb1dad398fedbfc931640563eb33b8fa0ec83fae",
+      "hypothesis_id": "LMHYP-0038",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RSCH-da622ed4f0e74fd717e3:ORIGINAL_PHASE50_AUTHORING_V1",
+  "question": "Author and check all exact obligations in experiments/lm_core/formalization/phase50_bounded_degree_topology/PREREG.md and its 24-theorem owner-bound axiom inventory. Original Phase50: derive finite q-edge path-overlap reciprocal gadget geometry/Gram, actual folded scalar-CLR displacement with eta=1, q-dependent represented gain and unique-hot residual cascade, finite-record replay and supported sharp-good/local-ownership invariants without supplied success fields or canonical destination lookup. Instantiate two fully active four-edge squares on six sites and seven physical edges, degree<=3, and prove two actual accepted CLR writes, normalized positive two-step terminal cylinder and all frozen controls. Exactly one formal capstone NodeMeta and its Foundation.lean import are allowed. One authoring session <=180 wall-clock minutes and <=70 focused compiler invocations, all diagnostics preserved, final combined check within budget. This branch-local Work is source authoring, not canonical qualification. Do not restart IV04/IV05 support gate/qualifier, Phase49, IV03, or governance-fixture work.",
+  "question_key": "FORMAL:PHASE50:BOUNDED_DEGREE_NONSTAR:AUTHORING_V1",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation",
+    "Foundation.lean",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "experiments/lm_core/formalization/phase50_bounded_degree_topology",
+    "experiments/lm_core/hypotheses/LMHYP-0038.json",
+    "program/packets/LM-CORE-RIG.json",
+    "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-phase50-bounded-gadget-authoring",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/BoundedDegreeLearningGadgets.lean",
+    "Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean",
+    "Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean",
+    "Foundation/Rung0_Substrate/TwoSquareLocalLearning.lean",
+    "Foundation.lean",
+    "experiments/lm_core/formalization/phase50_bounded_degree_topology"
+  ]
+}

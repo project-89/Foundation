@@ -1,0 +1,110 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "bca1936038961c45f6ae67e4a93f354ebec482b2d1dfa4a96c53c06f5d57ce2f",
+    "role": "author",
+    "session_id": "20260903T065950Z-codex-retention-sensitivity-v12-author-24f39c07"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "phase50-bounded-degree-nonstar-authoring-only",
+      "max_rung": 0,
+      "statement": "Source authoring/developer verification of the frozen original Phase50 finite structural generalization and genuine full-square realization only. Explicit sufficient hypotheses, q>=3, bounded support separate from degree; not all bounded-degree graphs or logically minimal characterization. No sorry/admit/new axioms, unsafe proof escape, old proof edits or new dynamics beyond the frozen actual local gadget law. Axiom basis subset propext/Classical.choice/Quot.sound. Exactly one compiled mathematical capstone NodeMeta permitted, formal registry acceptance separate; no automatic milestone/architecture/rung credit. No new almost-sure completion, uniform time bound, strong Markov, local clocks/Harris, infinite-volume existence/convergence, continuous physical approximation, device/runtime/capability/integration claim. Canonical qualifier only separately after main adoption."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-phase50-bounded-gadget-authoring",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_PHASE50_BOUNDED_GADGET_AUTHORING_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "bash",
+        "experiments/lm_core/formalization/phase50_bounded_degree_topology/check.sh"
+      ],
+      "command_id": "CHECK_PHASE50_BOUNDED_GADGET_AUTHORING",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "cb73d43ac4b555a34787ebb3ac1b6914cc33cc4b1758f1e29638a6ef985a4124",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "0d741ca2f709665309ab50898f5fb6018c566370",
+  "prepublication_tree": "d34d0e0377f0fbbc304a931a3b8351009630a0bb",
+  "question": {
+    "protocol_evidence_id": "RSCH-da622ed4f0e74fd717e3:ORIGINAL_PHASE50_AUTHORING_V1",
+    "question_key": "FORMAL:PHASE50:BOUNDED_DEGREE_NONSTAR:AUTHORING_V1",
+    "statement": "Author and check all exact obligations in experiments/lm_core/formalization/phase50_bounded_degree_topology/PREREG.md and its 24-theorem owner-bound axiom inventory. Original Phase50: derive finite q-edge path-overlap reciprocal gadget geometry/Gram, actual folded scalar-CLR displacement with eta=1, q-dependent represented gain and unique-hot residual cascade, finite-record replay and supported sharp-good/local-ownership invariants without supplied success fields or canonical destination lookup. Instantiate two fully active four-edge squares on six sites and seven physical edges, degree<=3, and prove two actual accepted CLR writes, normalized positive two-step terminal cylinder and all frozen controls. Exactly one formal capstone NodeMeta and its Foundation.lean import are allowed. One authoring session <=180 wall-clock minutes and <=70 focused compiler invocations, all diagnostics preserved, final combined check within budget. This branch-local Work is source authoring, not canonical qualification. Do not restart IV04/IV05 support gate/qualifier, Phase49, IV03, or governance-fixture work."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "Foundation.lean",
+      "experiments/lm_core/formalization/phase50_bounded_degree_topology",
+      "experiments/lm_core/hypotheses/LMHYP-0038.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bca1936038961c45f6ae67e4a93f354e",
+      "experiments/lm_core/research_manifests/lmw2-bca1936038961c45f6ae67e4a93f354e.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean",
+      "Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean",
+      "Foundation/Rung0_Substrate/BoundedDegreeLearningGadgets.lean",
+      "Foundation/Rung0_Substrate/TwoSquareLocalLearning.lean",
+      "experiments/lm_core/formalization/phase50_bounded_degree_topology",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bca1936038961c45f6ae67e4a93f354e"
+    ]
+  },
+  "work_id": "lmw2-bca1936038961c45f6ae67e4a93f354e"
+}
