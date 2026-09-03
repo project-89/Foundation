@@ -158,3 +158,35 @@ repair that handles both attached and detached clones. Do not repair that
 infrastructure inside this experiment, delete the failed fuse, or rerun the
 same candidate. Any later source-adoption attempt needs a new exact candidate,
 fresh owner readiness, independent review and its own single-use gate.
+
+## Separately authorized fixture repair — 2026-09-03
+
+The user authorized the narrow control-plane repair in a fresh operations
+packet, `OPS-DETACHED-FIXTURE-REPAIR`; retired packets were not reopened.
+Repair source `02b13ec76e59defc138997ef04401afb9315175a`, tree
+`80b7564eff54c20bff6fb7b6a632d21e685b9432`, replaces only the lifecycle
+fixture's branch-rename call with creation of a disposable branch at exact HEAD
+and adds attached/detached clone regressions. Every original lifecycle
+assertion remains unchanged; no production controller or gate changed.
+
+Both small Git regressions passed. The first developer lifecycle attempt
+refused an uncommitted dirty overlay; that setup mistake is preserved rather
+than counted as success. The clean committed lifecycle check subsequently
+passed (one test, 179.479 seconds). These are focused developer checks, not
+another full certification invocation.
+
+The independent software review passed after four real-Git adversaries and a
+whole-module AST comparison. Its immutable report is
+`docs/referee_transcripts/DETACHED_FIXTURE_REPAIR_2026-09-03.md`, SHA-256
+`61fa966c4efdb84bfa122ec92300f77e76579f66bce06833aec3f85ccbb37e8c`.
+The repair, its report/receipt ancestry, and the earlier failed nursery review
+are ancestry-merged into a fresh rollup; no prior review record was edited.
+
+All eight nursery bundle files retain identity
+`93266b78d21283c22d6bedd59977cab484b409c393412e90dd0ca9403c656d8c`
+and all ten Lean source pins verify unchanged. No nursery census was rerun,
+and no qualification was registered or executed. The fresh rollup still needs
+exact green readiness and independent final custody before its own single-use
+source-adoption gate. The old review remains red. This preparation grants no
+runtime, learning, retention, infinite-volume, infinite-learning or scientific
+credit and does not itself move main.
