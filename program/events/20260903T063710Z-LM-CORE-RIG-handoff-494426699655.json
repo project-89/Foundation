@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-03T06:37:10.953710Z",
+  "branch": "codex/iv04-iv05-bundle-20260903",
+  "commit": "91d170b196a8c061500ec4e6fbdc174e8e023470",
+  "content_sha256": "49442669965579e220c18a1b278c87488d8a04d2db0d6c5d1b4e118d5849d9f5",
+  "id": "20260903T063710Z-LM-CORE-RIG-handoff-494426699655",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator prepares one union-scope shared source-adoption candidate, converges native views, and runs owner readiness before independent one-use review gate."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260903T060526Z-codex-retention-builder-v1-4-bd924e68",
+    "status": "complete",
+    "summary": "Both IV04 IV05 sources completed in242e53da with7 developer invocations; failed2 and4 retained. Combined build8600 jobs and axiom audits29/0/8 plus19/0/7 PASS; independent exact-source review PASS. No canonical qualification or main adoption; authoring Work operationally withdrawn with portable warning. Prepared one future exact-source qualifier after shared source adoption.",
+    "validation": [
+      "Seven preserved developer invocations; independent static instrument and source reviews; native manifest schema and hypothesis validation; unchanged old source and frozen checker/audit hashes."
+    ]
+  },
+  "schema_version": 1
+}
