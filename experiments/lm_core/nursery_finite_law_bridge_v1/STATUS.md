@@ -4,7 +4,9 @@ Engineering source and developer checks only. No scientific or registered
 qualification run has occurred. Canonical main and the active Lean lane have
 not been modified by this work.
 
-Branch: `codex/nursery-finite-law-bridge-20260903`.
+Source branch: `codex/nursery-finite-law-bridge-20260903`.
+
+Integration branch: `codex/nursery-finite-law-bridge-integration-20260903`.
 
 ## Preserved evidence
 
@@ -86,6 +88,21 @@ At the preparation checkpoint, Phase50 integration held the generated-view
 lease, so readiness was not yet green. Its integrator was notified without
 interruption; lease ownership must be rechecked before rendering. The bridge
 has not consumed a review fuse, registered a WorkSpec, or started an execution.
+
+## Current-main integration checkpoint
+
+The Phase50 lease cleared. Merge
+`3fe0b1123e1239dc3e2666a33a28b2ff63199815` preserves both current main
+`478efcfebb39fc03faae171d8f2c07e5f0e87f9b` and the complete bridge preparation
+history at `0f368760d3bbdf647eadc942ebc4b4ba6237d3ca` as parents. There was no
+squash, rebase, or manual main movement. The sole merge conflict was resolved
+by retaining all six new Lean scope paths and the reserved bridge report path;
+the merged packet contains 111 unique entries and remains `proposed`.
+
+The frozen bridge source and qualification command remain unchanged. Canonical
+program rendering and the repeatable readiness gate must bind the final clean
+integration candidate. Historical blocked receipts above do not describe that
+new candidate; its machine readiness receipt controls review eligibility.
 
 After that qualification and review, a learning trial still needs a validated
 finite stochastic rate/scheduler implementation (or an explicitly different
