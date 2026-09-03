@@ -1,0 +1,97 @@
+{
+  "causal_inputs": [
+    "3278006fa52fa97eafc1b8f47f9cd4c51fd6606483feb597d196f8001346b79a",
+    "6ba8077e8b99855e6e017a6fca5ba84e6104c597a0c0567cda3b8aba50beff51",
+    "bea29f5678e17538416f647cba44726ace70cec828d9c6c228215511c6208f61"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "iv03-count-core-update-pointwise-qualification",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation",
+          "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03",
+          "docs/intake/IV03_EXECUTION_PREPARATION_2026-09-03",
+          "experiments/lm_core/formalization/iv03_core_update",
+          "experiments/lm_core/hypotheses/LMHYP-0036.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-415d8faf8a9972810549c810dc81eff4",
+          "experiments/lm_core/research_manifests/lmw2-415d8faf8a9972810549c810dc81eff4.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/packets/LM-CORE-RIG.json",
+          "program/research_backlog/RSCH-cedfb96f93d96f6f09d6.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-415d8faf8a9972810549c810dc81eff4"
+        ]
+      },
+      "statement": "Credit-false Rung-0 exact-source focused formal qualification only. Source SHA256 267e71ad366902327e9cde9cd7d2b1e9a4da20efe2d86e7c37a5b8846a51e84b and Foundation tree c80ab36e163dd650f25f3ae556fb0736ce526a7b passed the sole registered command: actual exit 0, no signal, 425.7912 seconds within the recorded 900-second bound, matching pre/post input hashes, receipt-only clean-main Candidate, all-owned-constant allowed-transitive-axiom audit and six module-owned theorem obligations, with observed theorems=44 forbidden=0 required=6. Independent software Review 3278006fa52fa97eafc1b8f47f9cd4c51fd6606483feb597d196f8001346b79a is PASS. The two substantive statements are pointwise conditional successor count-plus-strict-core compatibility for a common core site AND direction under B<r<innerVolume<=outerVolume, equal counts/full halo phases, actual-field adaptedness, and explicit active nonalignment; and exact within-volume history/core preservation for outside-core proposals including the halo endpoint under strict budget slack and source nonalignment. Positive active B1/r2/volumes3-4, ambient B=r1/volume2/site3 buffer obstruction, ambient aligned-source B1/r2/volume3/site7 obstruction, and whole-state zero-budget stopping controls are retained. Nonalignment is unused in the matched-core clause but load-bearing outside-core; count is global bookkeeping and raw positivity is not executed terminal intensity. Ordinary Lean/toolchain/compiled-cache trust remains; no hermetic fresh dependency rebuild, executable/olean-byte attestation, or imported outer-review cache-copy attestation. No reachable-invariant closure, full-history/field cross-volume transport, aggregate generator, normalized kernel/PMF/path law, local-clock/Harris construction, nonexplosion, infinite-volume existence/convergence, original Phase50/51 completion, NodeMeta/umbrella/registry, scientific/empirical/runtime/device/capability/integration or architecture-rung credit. This completes only the named qualification check. The exact integration anchor is a closed branch tip, not main adoption of later records; closure remains held for a separately authorized shared release. Withdrawn authoring Work remains stopped; blocked Phase49 V1 is not retrocredited; no Phase49 run or qualifier retry is authorized."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "7bc3f93a63cfe755d8f4424327030f1c152f28b2920e2b737296a7bd929423e4",
+    "role": "decision_maker",
+    "session_id": "20260903T045943Z-fresh-lm-core-evidence-adjudicator-c89fee13"
+  },
+  "display_id": "LMFORMAL_IV03_CORE_UPDATE_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260903T043901Z-codex-retention-sensitivity-v12-author-fd9446db",
+      "20260903T044224Z-codex-retention-builder-v1-4-1522e92a",
+      "20260903T045130Z-fresh-lm-core-software-referee-dba95a08"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "9737c0acca9a65dd78c4ac39396606aa0a98cacc",
+  "integration_tree": "b8c8330d84791d048cb52bbb389d70ee0918c198",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03",
+      "docs/intake/IV03_EXECUTION_PREPARATION_2026-09-03",
+      "experiments/lm_core/formalization/iv03_core_update",
+      "experiments/lm_core/hypotheses/LMHYP-0036.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-415d8faf8a9972810549c810dc81eff4",
+      "experiments/lm_core/research_manifests/lmw2-415d8faf8a9972810549c810dc81eff4.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-cedfb96f93d96f6f09d6.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-415d8faf8a9972810549c810dc81eff4"
+    ]
+  },
+  "object_sha256": "f5a220d6540658afbc40b65880ddaf2dd60fcd054cf9e0d07afa088afe9e109b",
+  "object_type": "decision",
+  "prepublication_commit": "5eb3d21584fe8683e8937278a1be6f89c1f58a69",
+  "prepublication_tree": "2ddb9b1db65aa8e9404f69090761f9d8afe544b5",
+  "report": {
+    "bytes": 16537,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-415d8faf8a9972810549c810dc81eff4/IV03_CORE_UPDATE_QUALIFICATION_DECISION_2026-09-03.md",
+    "sha256": "7bc3f93a63cfe755d8f4424327030f1c152f28b2920e2b737296a7bd929423e4"
+  },
+  "review_sha256s": [
+    "3278006fa52fa97eafc1b8f47f9cd4c51fd6606483feb597d196f8001346b79a"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-415d8faf8a9972810549c810dc81eff4",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "bea29f5678e17538416f647cba44726ace70cec828d9c6c228215511c6208f61"
+}
