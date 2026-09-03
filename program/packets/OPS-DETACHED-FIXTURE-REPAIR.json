@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "id": "OPS-DETACHED-FIXTURE-REPAIR",
+  "title": "Detached-checkout integration fixture repair",
+  "lane": "operations",
+  "claim_ids": [
+    "OPS-CONTROL-INTEGRITY"
+  ],
+  "stage": "proposed",
+  "priority": "P0",
+  "work_kind": "operations",
+  "objective": "Make the existing adversarial lifecycle fixture start at the cloned HEAD in both attached and genuinely detached checkouts without weakening its assertions or changing production control behavior.",
+  "success_criteria": [
+    "Create the test-local branch without changing candidate HEAD/tree or source refs.",
+    "Focused real-Git regressions cover an attached clone and a detached candidate with no named source head pointing to it.",
+    "The original adversarial lifecycle test retains every assertion and passes focused developer verification.",
+    "Independent FATAL-capable review precedes a fresh green readiness receipt and one single-use integration review; preserve the failed nursery review and never move main manually."
+  ],
+  "prerequisites": [],
+  "roles": {
+    "author": "foundation-intake-author",
+    "builder": "codex-fixture-builder",
+    "referee": "fresh-fixture-referee",
+    "built_rig_referee": "fresh-fixture-referee",
+    "integrator": "codex-fixture-integrator",
+    "orchestrator": "michael"
+  },
+  "write_scope": [
+    "tests/test_foundationctl_integration.py",
+    "program/packets/OPS-DETACHED-FIXTURE-REPAIR.json",
+    "program/events",
+    "docs/intake/DETACHED_FIXTURE_REPAIR_2026-09-03.md",
+    "docs/referee_transcripts/DETACHED_FIXTURE_REPAIR_2026-09-03.md",
+    "generated/program_status.md",
+    "generated/program_graph.json",
+    "generated/living_mind_status.md",
+    "generated/living_mind_inventory.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json"
+  ],
+  "artifacts": [],
+  "history": [
+    {
+      "stage": "proposed",
+      "at": "2026-09-03T23:25:44.771359Z",
+      "actor": "foundation-intake-author",
+      "reason": "User-authorized narrow control-plane repair after detached-checkout fixture failure; preserve the failed nursery fuse and all scientific boundaries.",
+      "event_id": "20260903T232544Z-OPS-DETACHED-FIXTURE-REPAIR-decision-6575f247b1f4",
+      "initial": true
+    }
+  ],
+  "next_action": "Implement and independently review the narrow fixture repair, then incorporate its ancestry into the nursery source-adoption candidate with explicit integration scope; no scientific credit or qualification execution is granted here."
+}
