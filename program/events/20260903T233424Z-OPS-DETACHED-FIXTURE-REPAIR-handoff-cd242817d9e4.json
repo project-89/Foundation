@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-fixture-referee",
+  "at": "2026-09-03T23:34:24.711618Z",
+  "branch": "codex/detached-fixture-review-archive-20260903",
+  "commit": "449a722005efbfb3f5a780a07359f2a838c8d2f1",
+  "content_sha256": "cd242817d9e4f1cf1f2dbd6861d45e1ad56856fab86c76f5e332538aa44a9115",
+  "id": "20260903T233424Z-OPS-DETACHED-FIXTURE-REPAIR-handoff-cd242817d9e4",
+  "kind": "handoff",
+  "packet": "OPS-DETACHED-FIXTURE-REPAIR",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Ancestry-merge this report/event/handoff archive into the owner rollup before fresh exact readiness and separately authorized integration custody review; do not retry the old failed candidate."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260903T233250Z-fresh-fixture-referee-8356348f",
+    "status": "complete",
+    "summary": "Archived the existing narrow software PASS for detached fixture repair source 02b13ec76e59defc138997ef04401afb9315175a. Report-only commit 5654513d991c7b24b37f935e7523fef12d4a6e9d preserves four independent Git adversaries, original AST/assertions, initial developer dirty-overlay refusal, and owner-supplied clean lifecycle PASS. Canonical software/PASS event committed; closing the single reserved-report lease. No source, packet, projections, main, existing reports, or failed gate records changed.",
+    "validation": [
+      "No additional tests or review round. Canonical referee recording succeeded against the exact committed report HEAD; archival scope is the reserved report plus canonical events only."
+    ]
+  },
+  "schema_version": 1
+}
