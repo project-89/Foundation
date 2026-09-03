@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "display_id": "LMFORMAL_IV04_IV05_BUNDLE_QUALIFICATION_001",
+  "experiment_type": "formal",
+  "question_key": "FORMAL:IV04_IV05:SUPPORTED_PATH_COUNT_CORE_GENERATOR:EXACT_V1",
+  "question": "Qualify once the already-authored exact IV04 and IV05 sources adopted on clean main: IV04 SHA46b0a0f34d2bf5b548bbdc8d5a1515e557fc7cc28d10bd75b6c4a0ad863f1ec5 and IV05 SHA32d9f0df753068aff8a1e51bf4fbd4f29c03a76eb9b64614daf891dcdd865252; Foundation tree59f44fab57b9eaae6307d9d21ed09be788e61aee. Verify nine source/instrument/prereg/build-control hashes before and after, build both modules sequentially in one command, and audit every owned constant with all eight IV04 and seven IV05 named obligations. IV04 proves unchanged-law adaptedness, sharp goodness of canonical initialPhase roots for B<=volume, genuine-move and finite-addressed-path closure, reachable outside-core history/core preservation, B2/r3/V4-V5 active-intermediate two-step positive control, unsupported zero-rate multi-site counterexample and B0/B1 boundaries. IV05 binds the actual stopped all-destination proposal-pushforward operator to the addressed sum and proves raw count/core generator equality for B<r<innerVolume<=outerVolume with sharp goodness and equal counts/full halos; reachable corollary retains matching premises. Require exact phase-only specialization, strictly positive aggregate count-generator equality B1/r2/V3-V4, ambient buffer/aligned positive-term controls and terminal zero with policy present. No proof search or source edits are authorized; declared source write paths remain unused and pre/post Git status must be clean. One top-level attempt, no retry; coordinator must launch researchctl run with --timeout 900 (900 seconds); the manifest schema does not enforce that wall bound itself. This is distinct from operationally withdrawn branch-authoring Work lmw2-cecaa8af07cf2a6066a2c740b228758f. Do not rerun Phase49 or IV03. Both labeled passes must succeed; no partial bundle PASS.",
+  "protocol_evidence_id": "RSCH-cedfb96f93d96f6f09d6:IV04_IV05_EXACT_V1",
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0037",
+      "hypothesis_definition_sha256": "3b165390b1ecd02640f7070790585170d79023c6453ec28906c3f1d2b605a1ae",
+      "role": "primary",
+      "relation": "formalize"
+    }
+  ],
+  "claim": {
+    "claim_id": "iv04-iv05-supported-path-raw-generator-qualification",
+    "max_rung": 0,
+    "statement": "Exact-source focused formal qualification only of the frozen IV04 finite supported-address-path invariant and IV05 conditional raw count-plus-core generator statements and controls. Ordinary Lean/toolchain/verified compiled-cache trust, not hermetic rebuild or executable/olean-byte attestation. Every owned constant has transitive axioms in propext, Classical.choice, Quot.sound; all15 named obligations are module-owned theorems, with semantic source review separately required. Count is global bookkeeping. Full-halo/equal-count premises remain; the generator is full-state tested on Q observables, not an autonomous Q-only reduced-state Markov generator. No stochastic support/path probabilities, cross-volume matched-state coupling, normalized kernel/PMF/semigroup/path-law consistency, full-history/field transport, local clocks/Harris construction, nonexplosion, infinite-volume existence/convergence, original Phase50/51 completion, NodeMeta/umbrella/registry, scientific/empirical/runtime/device/capability/integration/architecture-rung credit. Ambient controls are not canonical reachable obstructions. A green run is not its own independent software Review or Decision."
+  },
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "experiments/lm_core/formalization/iv04_iv05_bundle",
+    "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03",
+    "experiments/lm_core/formalization/iv03_core_update",
+    "experiments/lm_core/hypotheses/LMHYP-0037.json",
+    "program/packets/LM-CORE-RIG.json",
+    "program/research_backlog/RSCH-cedfb96f93d96f6f09d6.json"
+  ],
+  "write_paths": [
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetSharpGood.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCountCoreGeneratorCompatibility.lean"
+  ],
+  "command": {
+    "argv": [
+      "bash",
+      "-c",
+      "set -euo pipefail\ntest \"$(git rev-parse HEAD:Foundation)\" = 59f44fab57b9eaae6307d9d21ed09be788e61aee\nverify_iv0405_files() {\n  shasum -a 256 -c <<'IV0405_EXPECTED_SHA256'\n46b0a0f34d2bf5b548bbdc8d5a1515e557fc7cc28d10bd75b6c4a0ad863f1ec5  Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetSharpGood.lean\n32d9f0df753068aff8a1e51bf4fbd4f29c03a76eb9b64614daf891dcdd865252  Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCountCoreGeneratorCompatibility.lean\nffcc6427ab51277408ab623dd23f07559d2e904759ee2733cd879f58f802d614  experiments/lm_core/formalization/iv04_iv05_bundle/check.sh\n1770a3b5dea8c9594b145efa6fa852b45c38513bac58311c35b76ab942d83957  experiments/lm_core/formalization/iv04_iv05_bundle/axiom_audit.lean\nff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22  lakefile.toml\n3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e  lake-manifest.json\n33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8  lean-toolchain\n40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd  AXIOM_ALLOWLIST.txt\ncb7da9a8e817720a686d0b4b76cbeea0274ce6cc7cc940034079eaba06992175  experiments/lm_core/formalization/iv04_iv05_bundle/PREREG.md\nIV0405_EXPECTED_SHA256\n}\niv0405_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$iv0405_git_status\"\nverify_iv0405_files\nbash experiments/lm_core/formalization/iv04_iv05_bundle/check.sh\nverify_iv0405_files\niv0405_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$iv0405_git_status\"\nprintf '%s\\n' 'IV04_IV05_EXACT_SOURCE_QUALIFICATION_OK passes=2 credit=false'\n"
+    ],
+    "command_id": "QUALIFY_IV04_IV05_BUNDLE_EXACT_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-415d8faf8a9972810549c810dc81eff4",
+      "work_spec_sha256": "bea29f5678e17538416f647cba44726ace70cec828d9c6c228215511c6208f61",
+      "decision_sha256": "f5a220d6540658afbc40b65880ddaf2dd60fcd054cf9e0d07afa088afe9e109b"
+    }
+  ],
+  "scheduling": {
+    "priority": "P1",
+    "concurrency_group": "formal-iv04-iv05-bundle-qualification",
+    "resource_class": "formalization",
+    "conflicts_with": []
+  }
+}
