@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-03T04:37:51.798397Z",
+  "branch": "codex/iv03-core-update-preparation-20260903",
+  "commit": "7b8912f74a8ff466f2d4879a393c958f3d99c1ea",
+  "content_sha256": "35a94749d9424d77f37227034f3f088ba4da6f8c9fd7c574dda3b1e625ebbc3b",
+  "id": "20260903T043751Z-FND-LEAN-MIND-BRIDGES-handoff-35a94749d942",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Archive the independent source-adoption report, then register and run the separate exact-source formal qualifier once with timeout 900; no Phase49 or authoring Work rerun."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260903T031519Z-codex-sol-ff10864c",
+    "status": "complete",
+    "summary": "IV-03 source-adoption candidate 7b8912f74a8ff466f2d4879a393c958f3d99c1ea passed the single fused three-suite review and native main cutover. This handoff is an archival descendant only; the earlier attestation does not cover this event or future qualification objects.",
+    "validation": [
+      "review iv03-core-update-source-7b8912f7-20260903-v1: three suites exit 0, invocation 1; native cutover PASS"
+    ]
+  },
+  "schema_version": 1
+}
