@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-03T05:13:30.269082Z",
+  "branch": "codex/run-dc81eff4-20260903t044125z-7227964b",
+  "commit": "500376d0c2f80c025725251585eced057bc433e0",
+  "content_sha256": "6cbec1cc714b289e8c43f91418173a10f4499e4cff8cc05629224a1892af8ca7",
+  "id": "20260903T051330Z-LM-CORE-RIG-handoff-6cbec1cc714b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Next shared release may consume pinned settled closure 500376d0, after its own current review. Keep this final session event archival; do not claim the earlier source-adoption gate covers later closure. No new qualifier, authoring, or Phase49 attempt."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260903T051212Z-codex-sol-23211f16",
+    "status": "complete",
+    "summary": "Repaired only IV-03 inventory commit-anchor timing via native render after committed handoff. Projection-current held closure is exactly 500376d0c2f80c025725251585eced057bc433e0/tree c59e83a2733fcca3ddb27824fa00d421d04e894f, pinned by codex/iv03-qualified-closure-20260903. This final event and its commit are archival descendants on the runtime branch, outside that settled candidate; no further render loop. Qualification remains COMPLETE under f5a220d6540658afbc40b65880ddaf2dd60fcd054cf9e0d07afa088afe9e109b, credit false.",
+    "validation": [
+      "PROGRAM CHECK PASS 31 claims 20 packets 1796 events 18 organs 535 Lean nodes; repaired committed snapshot PROGRAM VIEWS CURRENT; source/build-control delta from registration main is empty; focused run and independent review/decision unchanged."
+    ]
+  },
+  "schema_version": 1
+}
