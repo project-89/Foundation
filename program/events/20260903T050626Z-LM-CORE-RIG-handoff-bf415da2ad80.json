@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-03T05:06:26.124363Z",
+  "branch": "codex/run-dc81eff4-20260903t044125z-7227964b",
+  "commit": "922b27c7fbbd8c89fa1def936bf2a173e9dd1f33",
+  "content_sha256": "bf415da2ad800d603cc3189d3e0f64451057a698ec8b6e4f32216b1f9a66afab",
+  "id": "20260903T050626Z-LM-CORE-RIG-handoff-bf415da2ad80",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Coordinator may perform the separately scoped final summary/projection settlement and handoff. Keep qualification closure branch-held for the next shared release; no infinite-volume, Phase50/51, runtime or integration credit, no Phase49 rerun, and no dispatch of withdrawn authoring Work."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260903T045943Z-fresh-lm-core-evidence-adjudicator-c89fee13",
+    "status": "complete",
+    "summary": "Independent IV03 Decision f5a220d6540658afbc40b65880ddaf2dd60fcd054cf9e0d07afa088afe9e109b completes only the exact credit-false pointwise qualification. Report SHA256 7bc3f93a63cfe755d8f4424327030f1c152f28b2920e2b737296a7bd929423e4 at report-only5eb3d21584fe8683e8937278a1be6f89c1f58a69; native Decision-only922b27c7fbbd8c89fa1def936bf2a173e9dd1f33. Independently verified successful sole execution, receipt-only clean-main Candidate, software PASS, actual theorem assumptions and mandatory controls. Branch anchor9737c0acca9a65dd78c4ac39396606aa0a98cacc is not main integration of these later records. No source, generated views, main, Lean or qualification rerun was touched.",
+    "validation": [
+      "Pinned Decision scoped check PASS:28 objects,stage complete,blockers[],next_action none,next_role none,projectionSHA6579189a2b49b704ce6a03ecdf668b2fc5b5906ed9a1ac0c722abbd1e738c242.",
+      "Candidate6ba8077e8b99855e6e017a6fca5ba84e6104c597a0c0567cda3b8aba50beff51; softwareReview3278006fa52fa97eafc1b8f47f9cd4c51fd6606483feb597d196f8001346b79a; actual runtime receiptb51af805995d8039a72912abc8b078a5f0c2550f86d7a53cadec94b04cae807b; single command exit0 within900 seconds; source267e71ad366902327e9cde9cd7d2b1e9a4da20efe2d86e7c37a5b8846a51e84b unchanged."
+    ]
+  },
+  "schema_version": 1
+}
