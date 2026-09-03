@@ -32,12 +32,11 @@ def audit (moduleName : Name) : MetaM Nat := do
     if moduleOf? env name == some moduleName then
       match info with
       | .axiomInfo _ => throwError "New axiom declaration is forbidden: {name}"
-      | .thmInfo _ =>
-          count := count + 1
-          for axiomName in (← collectAxioms name) do
-            unless allowed.contains axiomName do
-              throwError "Forbidden transitive axiom {axiomName} in {name}"
+      | .thmInfo _ => count := count + 1
       | _ => pure ()
+      for axiomName in (← collectAxioms name) do
+        unless allowed.contains axiomName do
+          throwError "Forbidden transitive axiom {axiomName} in {name}"
   unless count ≥ required.length do
     throwError "Incomplete theorem inventory"
   return count
