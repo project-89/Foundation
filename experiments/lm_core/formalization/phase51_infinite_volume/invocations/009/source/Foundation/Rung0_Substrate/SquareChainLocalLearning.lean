@@ -1,0 +1,578 @@
+/-
+Phase51 authoring: exact square prefixes and local physical coordinates.
+The pre-proof contract is immutable; no completed infinite-process claim is
+made by this partial source. Existing Phase50 dynamics are imported unchanged.
+-/
+import Foundation.Rung0_Substrate.TwoSquareLocalLearning
+import Foundation.Rung0_Substrate.SizeParametricStarChainJointAdaptiveProcessLocalDirectJump
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+
+namespace Foundation.Rung0
+namespace SquareChainLocalLearning
+
+open BoundedDegreeLearningGadgets CLRCouplingFieldDynamics
+open SizeParametricStarChainCLRWitness
+open FiniteRecordBudgetAdaptiveProcess FinitePhaseGridGeneratorConsistency
+open FiniteNoisyOscillatorThermodynamics
+open Classical
+
+noncomputable section
+
+def leftNat (edge : ℕ) : ℕ :=
+  2 * (edge / 3) + if edge % 3 = 2 then 1 else 0
+
+def rightNat (edge : ℕ) : ℕ :=
+  if edge % 3 = 0 then 2 * (edge / 3) + 1
+  else 2 * (edge / 3) + 2 + if edge % 3 = 2 then 1 else 0
+
+theorem leftNat_lt_rightNat (edge : ℕ) : leftNat edge < rightNat edge := by
+  unfold leftNat rightNat
+  split_ifs <;> omega
+
+theorem leftNat_lt {m edge : ℕ} (he : edge < 3 * m + 1) :
+    leftNat edge < 2 * m + 2 := by
+  unfold leftNat
+  have := Nat.mod_add_div edge 3
+  have := Nat.mod_lt edge (by omega : 0 < 3)
+  split_ifs <;> omega
+
+theorem rightNat_lt {m edge : ℕ} (he : edge < 3 * m + 1) :
+    rightNat edge < 2 * m + 2 := by
+  unfold rightNat
+  have := Nat.mod_add_div edge 3
+  have := Nat.mod_lt edge (by omega : 0 < 3)
+  split_ifs <;> omega
+
+theorem endpoints_injective : Function.Injective (fun edge => (leftNat edge, rightNat edge)) := by
+  intro e f h
+  have hl := congrArg Prod.fst h
+  have hr := congrArg Prod.snd h
+  have he := Nat.mod_add_div e 3
+  have hf := Nat.mod_add_div f 3
+  have he' := Nat.mod_lt e (by omega : 0 < 3)
+  have hf' := Nat.mod_lt f (by omega : 0 < 3)
+  dsimp [leftNat, rightNat] at hl hr
+  split_ifs at hl hr <;> omega
+
+def finiteLeft {m : ℕ} (edge : Fin (3 * m + 1)) : Fin (2 * m + 2) :=
+  ⟨leftNat edge.val, leftNat_lt edge.isLt⟩
+
+def finiteRight {m : ℕ} (edge : Fin (3 * m + 1)) : Fin (2 * m + 2) :=
+  ⟨rightNat edge.val, rightNat_lt edge.isLt⟩
+
+def maskEdge {m : ℕ} (k : Fin m) (role : Fin 4) : Fin (3 * m + 1) :=
+  ⟨3 * k.val + role.val, by omega⟩
+
+def finiteMask {m : ℕ} (k : Fin m) : Finset (Fin (3 * m + 1)) :=
+  Finset.univ.image (maskEdge k)
+
+theorem maskEdge_injective {m : ℕ} (k : Fin m) : Function.Injective (maskEdge k) := by
+  intro i j h
+  apply Fin.ext
+  have := congrArg Fin.val h
+  dsimp [maskEdge] at this
+  omega
+
+theorem mem_finiteMask {m : ℕ} (k : Fin m) (edge : Fin (3 * m + 1)) :
+    edge ∈ finiteMask k ↔ 3 * k.val ≤ edge.val ∧ edge.val ≤ 3 * k.val + 3 := by
+  constructor
+  · intro h
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp h
+    dsimp [maskEdge]
+    omega
+  · rintro ⟨hl, hr⟩
+    refine Finset.mem_image.mpr ⟨⟨edge.val - 3 * k.val, by omega⟩, Finset.mem_univ _, ?_⟩
+    apply Fin.ext
+    dsimp [maskEdge]
+    omega
+
+theorem finiteMask_card {m : ℕ} (k : Fin m) : (finiteMask k).card = 4 := by
+  rw [finiteMask, Finset.card_image_of_injective _ (maskEdge_injective k)]
+  simp
+
+theorem finiteMask_inter_next {m : ℕ} (i j : Fin m) (h : i.val + 1 = j.val) :
+    finiteMask i ∩ finiteMask j = {maskEdge j 0} := by
+  ext edge
+  simp only [Finset.mem_inter, mem_finiteMask, Finset.mem_singleton, Fin.ext_iff]
+  dsimp [maskEdge]
+  omega
+
+theorem finiteMask_inter_far {m : ℕ} (i j : Fin m) (hne : i ≠ j)
+    (hnext : ¬ (i.val + 1 = j.val ∨ j.val + 1 = i.val)) :
+    finiteMask i ∩ finiteMask j = ∅ := by
+  ext edge
+  have hv : i.val ≠ j.val := fun h => hne (Fin.ext h)
+  simp only [Finset.mem_inter, mem_finiteMask]
+  simp only [Finset.notMem_empty, iff_false]
+  omega
+
+theorem finiteMask_overlap {m : ℕ} (i j : Fin m) (hne : i ≠ j) :
+    (finiteMask i ∩ finiteMask j).card =
+      if i.val + 1 = j.val ∨ j.val + 1 = i.val then 1 else 0 := by
+  by_cases h : i.val + 1 = j.val ∨ j.val + 1 = i.val
+  · rw [if_pos h]
+    rcases h with h | h
+    · rw [finiteMask_inter_next i j h]; simp
+    · rw [Finset.inter_comm, finiteMask_inter_next j i h]; simp
+  · rw [if_neg h, finiteMask_inter_far i j hne h]
+    rfl
+
+theorem finiteMask_covers {m : ℕ} (hm : 0 < m) (edge : Fin (3 * m + 1)) :
+    ∃ k : Fin m, edge ∈ finiteMask k := by
+  by_cases he : edge.val < 3 * m
+  · refine ⟨⟨edge.val / 3, by omega⟩, ?_⟩
+    rw [mem_finiteMask]
+    dsimp
+    have := Nat.mod_add_div edge.val 3
+    have := Nat.mod_lt edge.val (by omega : 0 < 3)
+    omega
+  · refine ⟨⟨m - 1, by omega⟩, ?_⟩
+    rw [mem_finiteMask]
+    dsimp
+    omega
+
+theorem incident_edge_values (edge vertex : ℕ)
+    (h : leftNat edge = vertex ∨ rightNat edge = vertex) :
+    edge ∈ ({3 * (vertex / 2), 3 * (vertex / 2) + vertex % 2 + 1,
+      3 * (vertex / 2 - 1) + vertex % 2 + 1} : Finset ℕ) := by
+  have he := Nat.mod_add_div edge 3
+  have he' := Nat.mod_lt edge (by omega : 0 < 3)
+  have hv := Nat.mod_add_div vertex 2
+  have hv' := Nat.mod_lt vertex (by omega : 0 < 2)
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  rcases h with h | h
+  · dsimp [leftNat] at h
+    split_ifs at h <;> omega
+  · dsimp [rightNat] at h
+    split_ifs at h <;> omega
+
+theorem finite_degree_bound {m : ℕ} (vertex : Fin (2 * m + 2)) :
+    (Finset.univ.filter (fun edge : Fin (3 * m + 1) =>
+      finiteLeft edge = vertex ∨ finiteRight edge = vertex)).card ≤ 3 := by
+  let incident := Finset.univ.filter (fun edge : Fin (3 * m + 1) =>
+    finiteLeft edge = vertex ∨ finiteRight edge = vertex)
+  calc
+    incident.card = (incident.image Fin.val).card :=
+      (Finset.card_image_of_injective _ Fin.val_injective).symm
+    _ ≤ ({3 * (vertex.val / 2), 3 * (vertex.val / 2) + vertex.val % 2 + 1,
+          3 * (vertex.val / 2 - 1) + vertex.val % 2 + 1} : Finset ℕ).card := by
+      apply Finset.card_le_card
+      intro value hvalue
+      obtain ⟨edge, he, rfl⟩ := Finset.mem_image.mp hvalue
+      have hh := (Finset.mem_filter.mp he).2
+      apply incident_edge_values
+      rcases hh with hh | hh
+      · exact Or.inl (congrArg Fin.val hh)
+      · exact Or.inr (congrArg Fin.val hh)
+    _ ≤ 3 := Finset.card_le_three
+
+def columnColor (vertex : ℕ) : Bool :=
+  if vertex % 4 = 0 ∨ vertex % 4 = 3 then false else true
+
+theorem columnColor_proper (edge : ℕ) : columnColor (leftNat edge) ≠ columnColor (rightNat edge) := by
+  have he := Nat.mod_add_div edge 3
+  have he' := Nat.mod_lt edge (by omega : 0 < 3)
+  have hc := Nat.mod_add_div (edge / 3) 2
+  have hc' := Nat.mod_lt (edge / 3) (by omega : 0 < 2)
+  unfold columnColor leftNat rightNat
+  split_ifs <;> simp_all <;> omega
+
+def finiteGeometry (m : ℕ) (hm : 0 < m) : ChainGeometry (2 * m + 2) m (3 * m + 1) 4 3 where
+  left := finiteLeft
+  right := finiteRight
+  edge_lt := fun e => leftNat_lt_rightNat e.val
+  edge_injective := by
+    intro e f h
+    apply Fin.ext
+    apply endpoints_injective
+    exact Prod.ext (congrArg (fun pair => pair.1.val) h) (congrArg (fun pair => pair.2.val) h)
+  mask := finiteMask
+  mask_card := finiteMask_card
+  overlap := finiteMask_overlap
+  covers := finiteMask_covers hm
+  degree_bound := finite_degree_bound
+  color := fun _ vertex => columnColor vertex.val
+  color_proper := fun _ edge _ => columnColor_proper edge.val
+
+def twoSquareEdgeMap : Fin 7 → Fin 7 := ![0, 1, 3, 2, 4, 6, 5]
+
+theorem twoSquareEdgeMap_injective : Function.Injective twoSquareEdgeMap := by decide
+
+theorem twoSquare_endpoints : ∀ edge : Fin 7,
+    finiteLeft (m := 2) edge = TwoSquareLocalLearning.left (twoSquareEdgeMap edge) ∧
+    finiteRight (m := 2) edge = TwoSquareLocalLearning.right (twoSquareEdgeMap edge) := by decide
+
+theorem twoSquare_masks : ∀ k : Fin 2,
+    (finiteMask k).image twoSquareEdgeMap = TwoSquareLocalLearning.masks k := by decide
+
+/-- Positive finite square prefixes and the exact physical Phase50 identification. -/
+theorem finiteSquare_prefix_geometry :
+    (∀ m, 0 < m → Nonempty (ChainGeometry (2 * m + 2) m (3 * m + 1) 4 3)) ∧
+    Function.Injective twoSquareEdgeMap ∧
+    (∀ edge : Fin 7,
+      finiteLeft (m := 2) edge = TwoSquareLocalLearning.left (twoSquareEdgeMap edge) ∧
+      finiteRight (m := 2) edge = TwoSquareLocalLearning.right (twoSquareEdgeMap edge)) ∧
+    (∀ k : Fin 2, (finiteMask k).image twoSquareEdgeMap = TwoSquareLocalLearning.masks k) :=
+  ⟨fun m hm => ⟨finiteGeometry m hm⟩, twoSquareEdgeMap_injective, twoSquare_endpoints, twoSquare_masks⟩
+
+/-! ## Binary physical levels and exact original hotness -/
+
+def binaryLevel (bit : Bool) : ℝ := if bit then b else a
+
+@[simp] theorem binaryLevel_false : binaryLevel false = a := rfl
+@[simp] theorem binaryLevel_true : binaryLevel true = b := rfl
+
+theorem binaryLevel_eq (bit : Bool) : binaryLevel bit = a + if bit then d else 0 := by
+  cases bit <;> simp [binaryLevel, d]
+
+theorem binaryLevel_injective : Function.Injective binaryLevel := by
+  intro bit other h
+  cases bit <;> cases other <;> simp_all [binaryLevel, b_gt_a.ne, b_gt_a.ne']
+
+theorem sum_binaryLevel {ι : Type*} (s : Finset ι) (bits : ι → Bool) :
+    (∑ e ∈ s, binaryLevel (bits e)) =
+      (s.card : ℝ) * a + ((s.filter (fun e => bits e)).card : ℝ) * d := by
+  simp_rw [binaryLevel_eq]
+  rw [Finset.sum_add_distrib]
+  simp only [Finset.sum_const, nsmul_eq_mul]
+  congr 1
+  rw [← Finset.sum_filter]
+  simp
+
+def upperCount {n m e D : ℕ} (g : ChainGeometry n m e 4 D)
+    (bits : Fin e → Bool) (k : Fin m) : ℕ :=
+  ((g.mask k).filter (fun edge => bits edge)).card
+
+theorem upperCount_le {n m e D : ℕ} (g : ChainGeometry n m e 4 D)
+    (bits : Fin e → Bool) (k : Fin m) : upperCount g bits k ≤ 4 := by
+  simpa [upperCount, g.mask_card] using Finset.card_filter_le (g.mask k) (fun edge => bits edge)
+
+theorem binary_residual {n m e D : ℕ} (g : ChainGeometry n m e 4 D)
+    (bits : Fin e → Bool) (k : Fin m) :
+    residual g (edgeField g (fun edge => binaryLevel (bits edge))) k =
+      if taskEven k.val then (10 - 2 * (upperCount g bits k : ℝ)) * d
+      else -(2 * ((upperCount g bits k : ℝ) + 1)) * d := by
+  unfold BoundedDegreeLearningGadgets.residual addressedTargetError
+  rw [readout_edgeField, targetReadout_eq_base, sum_binaryLevel, g.mask_card]
+  by_cases hk : taskEven k.val <;>
+    simp [taskBaseNat, taskSignNat, hk, upperCount, d] <;> ring
+
+/-- The original real residual threshold equals local readiness, on all binary fields. -/
+theorem binary_hot_iff_ready {n m e D : ℕ} (g : ChainGeometry n m e 4 D)
+    (bits : Fin e → Bool) (k : Fin m) :
+    IsHot g (edgeField g (fun edge => binaryLevel (bits edge))) k ↔
+      ∀ edge ∈ g.mask k, binaryLevel (bits edge) = taskBaseNat k.val := by
+  have hd := d_positive
+  have hu : (upperCount g bits k : ℝ) ≤ 4 := by exact_mod_cast upperCount_le g bits k
+  have hu0 : 0 ≤ (upperCount g bits k : ℝ) := by positivity
+  by_cases hk : taskEven k.val
+  · have hz : upperCount g bits k = 0 ↔ ∀ edge ∈ g.mask k, bits edge = false := by
+      simp [upperCount, Finset.card_filter_eq_zero_iff]
+    have hready : (∀ edge ∈ g.mask k, binaryLevel (bits edge) = taskBaseNat k.val) ↔
+        upperCount g bits k = 0 := by
+      rw [hz]
+      apply forall_congr'
+      intro edge
+      apply forall_congr'
+      intro _
+      cases bits edge <;> simp [binaryLevel, taskBaseNat, hk, b_gt_a.ne']
+    rw [hready, IsHot, binary_residual, if_pos hk,
+      abs_of_nonneg (by nlinarith : 0 ≤ (10 - 2 * (upperCount g bits k : ℝ)) * d)]
+    norm_num [BoundedDegreeLearningGadgets.hotThreshold]
+    constructor
+    · intro h
+      by_contra hn
+      have hu1 : 1 ≤ (upperCount g bits k : ℝ) := by
+        exact_mod_cast (show 1 ≤ upperCount g bits k by omega)
+      nlinarith
+    · intro h
+      rw [h]
+      norm_num
+      linarith
+  · have hf : upperCount g bits k = 4 ↔ ∀ edge ∈ g.mask k, bits edge = true := by
+      simpa only [upperCount, g.mask_card] using
+        (Finset.card_filter_eq_iff (s := g.mask k) (p := fun edge => bits edge))
+    have hready : (∀ edge ∈ g.mask k, binaryLevel (bits edge) = taskBaseNat k.val) ↔
+        upperCount g bits k = 4 := by
+      rw [hf]
+      apply forall_congr'
+      intro edge
+      apply forall_congr'
+      intro _
+      cases bits edge <;> simp [binaryLevel, taskBaseNat, hk, b_gt_a.ne]
+    rw [hready, IsHot, binary_residual, if_neg hk,
+      abs_of_nonpos (by nlinarith : -(2 * ((upperCount g bits k : ℝ) + 1)) * d ≤ 0)]
+    norm_num [BoundedDegreeLearningGadgets.hotThreshold]
+    constructor
+    · intro h
+      by_contra hn
+      have hu3 : (upperCount g bits k : ℝ) ≤ 3 := by
+        exact_mod_cast (show upperCount g bits k ≤ 3 by have := upperCount_le g bits k; omega)
+      nlinarith
+    · intro h
+      rw [h]
+      norm_num
+      linarith
+
+/-! ## Infinite column coordinates; the actuator remains the observed scalar fold -/
+
+abbrev InfinitePhase := ℕ → SizeParametricStarChainJointAdaptiveProcess.Phase
+abbrev InfiniteField := ℕ → ℝ
+
+structure ColumnState where
+  phase : Bool → SizeParametricStarChainJointAdaptiveProcess.Phase
+  rung : Bool
+  rail : Bool → Bool
+deriving DecidableEq, Fintype
+
+abbrev PhysicalState := ℕ → ColumnState
+
+def physicalPhase (state : PhysicalState) (vertex : ℕ) :
+    SizeParametricStarChainJointAdaptiveProcess.Phase :=
+  (state (vertex / 2)).phase (decide (vertex % 2 = 1))
+
+def physicalBit (state : PhysicalState) (edge : ℕ) : Bool :=
+  if edge % 3 = 0 then (state (edge / 3)).rung
+  else (state (edge / 3)).rail (decide (edge % 3 = 2))
+
+def physicalField (state : PhysicalState) (edge : ℕ) : ℝ :=
+  binaryLevel (physicalBit state edge)
+
+def infiniteAligned (k : ℕ) (phase : InfinitePhase) : Prop :=
+  ∀ role : Fin 4,
+    Real.cos (cyclicPhaseValue (dyadicResolution 0) (phase (leftNat (3 * k + role.val))) -
+      cyclicPhaseValue (dyadicResolution 0) (phase (rightNat (3 * k + role.val)))) = taskAlignmentNat k
+
+def infiniteReady (k : ℕ) (field : InfiniteField) : Prop :=
+  ∀ role : Fin 4, field (3 * k + role.val) = taskBaseNat k
+
+/-- One literal scalar observed-phase CLR step on the named physical edge. -/
+def observedEdgeEuler (phase : InfinitePhase) (field : InfiniteField) (edge : ℕ) : InfiniteField :=
+  Function.update field edge
+    (field edge + clrDrift 1 cycleRadius
+      (Real.cos (cyclicPhaseValue (dyadicResolution 0) (phase (leftNat edge)) -
+        cyclicPhaseValue (dyadicResolution 0) (phase (rightNat edge)))) (field edge))
+
+def observedMaskEuler (k : ℕ) (phase : InfinitePhase) (field : InfiniteField) : InfiniteField :=
+  ([3 * k, 3 * k + 1, 3 * k + 2, 3 * k + 3] : List ℕ).foldl
+    (observedEdgeEuler phase) field
+
+theorem adjacentReady_impossible (k : ℕ) (field : InfiniteField)
+    (hk : infiniteReady k field) : ¬ infiniteReady (k + 1) field := by
+  intro hj
+  have hleft := hk (3 : Fin 4)
+  have hright := hj (0 : Fin 4)
+  have heq : taskBaseNat k = taskBaseNat (k + 1) := by
+    have he : 3 * k + 3 = 3 * (k + 1) + (0 : Fin 4).val := by simp; omega
+    change field (3 * k + 3) = taskBaseNat k at hleft
+    rw [he] at hleft
+    exact hleft.symm.trans hright
+  rw [taskBaseNat_succ] at heq
+  rcases taskSignNat_eq_one_or_neg_one k with hs | hs <;> rw [hs] at heq <;>
+    nlinarith [d_positive]
+
+/-- A vertex can inspect its two incident squares without a tie-breaker. -/
+theorem incidentHot_unique (field : InfiniteField) (column i j : ℕ)
+    (hi : i = column ∨ i + 1 = column) (hj : j = column ∨ j + 1 = column)
+    (hri : infiniteReady i field) (hrj : infiniteReady j field) : i = j := by
+  by_contra hne
+  have hcases : i + 1 = j ∨ j + 1 = i := by omega
+  rcases hcases with h | h
+  · exact adjacentReady_impossible i field hri (by simpa only [h] using hrj)
+  · exact adjacentReady_impossible j field hrj (by simpa only [h] using hri)
+
+theorem observedFold_eq (k : ℕ) (phase : InfinitePhase) (field : InfiniteField)
+    (edges : List ℕ) (hnodup : edges.Nodup)
+    (hready : ∀ edge ∈ edges, field edge = taskBaseNat k)
+    (haligned : ∀ edge ∈ edges,
+      Real.cos (cyclicPhaseValue (dyadicResolution 0) (phase (leftNat edge)) -
+        cyclicPhaseValue (dyadicResolution 0) (phase (rightNat edge))) = taskAlignmentNat k) :
+    edges.foldl (observedEdgeEuler phase) field =
+      fun edge => if edge ∈ edges then taskBaseNat (k + 1) else field edge := by
+  induction edges generalizing field with
+  | nil => simp
+  | cons edge tail ih =>
+    have hhead : observedEdgeEuler phase field edge =
+        Function.update field edge (taskBaseNat (k + 1)) := by
+      unfold observedEdgeEuler
+      rw [hready edge (by simp), haligned edge (by simp), taskBaseNat_euler_exact]
+    rw [List.foldl_cons, hhead]
+    rw [ih _ (List.nodup_cons.mp hnodup).2]
+    · funext other
+      by_cases ht : other ∈ tail
+      · simp [ht]
+      · by_cases he : other = edge
+        · subst other
+          simp [ht]
+        · simp [ht, he, Function.update_of_ne he]
+    · intro other ho
+      have he : other ≠ edge := by
+        intro h
+        subst other
+        exact (List.nodup_cons.mp hnodup).1 ho
+      rw [Function.update_of_ne he]
+      exact hready other (by simp [ho])
+    · intro other ho
+      exact haligned other (by simp [ho])
+
+theorem maskList_nodup (k : ℕ) :
+    ([3 * k, 3 * k + 1, 3 * k + 2, 3 * k + 3] : List ℕ).Nodup := by
+  simp
+
+theorem maskList_mem (k edge : ℕ) :
+    edge ∈ ([3 * k, 3 * k + 1, 3 * k + 2, 3 * k + 3] : List ℕ) ↔
+      ∃ role : Fin 4, edge = 3 * k + role.val := by
+  simp only [List.mem_cons, List.mem_singleton]
+  constructor
+  · rintro (h | h | h | h)
+    · exact ⟨0, by simpa using h⟩
+    · exact ⟨1, by simpa using h⟩
+    · exact ⟨2, by simpa using h⟩
+    · exact ⟨3, by simpa using h⟩
+  · rintro ⟨role, rfl⟩
+    fin_cases role <;> simp
+
+theorem observedMaskEuler_eq (k : ℕ) (phase : InfinitePhase) (field : InfiniteField)
+    (hready : infiniteReady k field) (haligned : infiniteAligned k phase) :
+    observedMaskEuler k phase field = fun edge =>
+      if ∃ role : Fin 4, edge = 3 * k + role.val then taskBaseNat (k + 1) else field edge := by
+  unfold observedMaskEuler
+  rw [observedFold_eq k phase field _ (maskList_nodup k)]
+  · simp_rw [maskList_mem]
+  · intro edge he
+    obtain ⟨role, rfl⟩ := (maskList_mem k edge).mp he
+    exact hready role
+  · intro edge he
+    obtain ⟨role, rfl⟩ := (maskList_mem k edge).mp he
+    exact haligned role
+
+def BinaryField (field : InfiniteField) : Prop := ∀ edge, field edge = a ∨ field edge = b
+
+theorem physicalField_binary (state : PhysicalState) : BinaryField (physicalField state) := by
+  intro edge
+  unfold physicalField binaryLevel
+  split_ifs <;> simp
+
+theorem observedMaskEuler_binary (k : ℕ) (phase : InfinitePhase) (field : InfiniteField)
+    (hbinary : BinaryField field) (hready : infiniteReady k field)
+    (haligned : infiniteAligned k phase) : BinaryField (observedMaskEuler k phase field) := by
+  rw [observedMaskEuler_eq k phase field hready haligned]
+  intro edge
+  dsimp only
+  split_ifs
+  · unfold taskBaseNat
+    split_ifs <;> simp
+  · exact hbinary edge
+
+def changedPhase (column : ℕ) (side forward : Bool) (phase : InfinitePhase) : InfinitePhase :=
+  let vertex := 2 * column + if side then 1 else 0
+  Function.update phase vertex
+    (if forward then cyclicSucc (dyadicResolution_positive 0) (phase vertex)
+      else cyclicPred (dyadicResolution_positive 0) (phase vertex))
+
+def Trigger (k : ℕ) (before after : InfinitePhase) (field : InfiniteField) : Prop :=
+  infiniteReady k field ∧ ¬ infiniteAligned k before ∧ infiniteAligned k after
+
+/-- Only the two incident squares are inspected; their simultaneous readiness is impossible. -/
+def localSelected (column : ℕ) (before after : InfinitePhase) (field : InfiniteField) : Option ℕ :=
+  if Trigger column before after field then some column
+  else if 0 < column ∧ Trigger (column - 1) before after field then some (column - 1)
+  else none
+
+theorem localSelected_some (column k : ℕ) (before after : InfinitePhase) (field : InfiniteField)
+    (h : localSelected column before after field = some k) :
+    (k = column ∨ k + 1 = column) ∧ Trigger k before after field := by
+  unfold localSelected at h
+  split_ifs at h with hcurrent hprevious
+  · cases h
+    exact ⟨Or.inl rfl, hcurrent⟩
+  · cases h
+    exact ⟨Or.inr (by omega), hprevious.2⟩
+
+/-- The new phase is observed by the literal scalar CLR fold. No scheduled field is consulted. -/
+def actualLocalUpdate (column : ℕ) (side forward : Bool) (phase : InfinitePhase)
+    (field : InfiniteField) : InfinitePhase × InfiniteField :=
+  let after := changedPhase column side forward phase
+  (after, match localSelected column phase after field with
+    | none => field
+    | some k => observedMaskEuler k after field)
+
+theorem actualLocalUpdate_binary (column : ℕ) (side forward : Bool) (phase : InfinitePhase)
+    (field : InfiniteField) (hbinary : BinaryField field) :
+    BinaryField (actualLocalUpdate column side forward phase field).2 := by
+  unfold actualLocalUpdate
+  dsimp only
+  split
+  · exact hbinary
+  · rename_i k
+    have htrigger := (localSelected_some column k _ _ field (by assumption)).2
+    exact observedMaskEuler_binary k _ field hbinary htrigger.1 htrigger.2.2
+
+/-! ## Exact edge energy; the ordered-pair convention contributes a factor two. -/
+
+theorem edgeCue_cosCode {n m e q D : ℕ} (g : ChainGeometry n m e q D)
+    (edge : Fin e) (phase : EuclideanSpace ℝ (Fin n)) :
+    inner ℝ (edgeCue g edge) (cosCode phase) =
+      2 * Real.cos (phase (g.left edge) - phase (g.right edge)) := by
+  unfold edgeCue reciprocalBondCue
+  simp only [inner_add_left, EuclideanSpace.inner_single_left, cosCode_apply,
+    map_one, one_mul]
+  have hcos : Real.cos (phase (g.right edge) - phase (g.left edge)) =
+      Real.cos (phase (g.left edge) - phase (g.right edge)) := by
+    rw [← Real.cos_neg (phase (g.left edge) - phase (g.right edge)), neg_sub]
+  rw [hcos]
+  ring
+
+theorem edgeField_energy {n m e q D : ℕ} (g : ChainGeometry n m e q D)
+    (weights : Fin e → ℝ) (phase : EuclideanSpace ℝ (Fin n)) :
+    kuramotoEnergy (edgeField g weights) phase =
+      -2 * ∑ edge, weights edge * Real.cos (phase (g.left edge) - phase (g.right edge)) := by
+  rw [kuramotoEnergy_eq_neg_inner, couplingVec_edgeField]
+  simp only [fieldVector, sum_inner, real_inner_smul_left, edgeCue_cosCode]
+  simp_rw [show ∀ edge, weights edge * (2 * Real.cos (phase (g.left edge) - phase (g.right edge))) =
+    2 * (weights edge * Real.cos (phase (g.left edge) - phase (g.right edge))) by intro edge; ring]
+  rw [← Finset.mul_sum]
+  ring
+
+theorem abs_edgeField_energy_sub_le {n m e q D : ℕ} (g : ChainGeometry n m e q D)
+    (weights : Fin e → ℝ) (B : ℝ) (hB : 0 ≤ B) (hw : ∀ edge, |weights edge| ≤ B)
+    (before after : EuclideanSpace ℝ (Fin n)) (site : Fin n)
+    (hother : ∀ i, i ≠ site → before i = after i) :
+    |kuramotoEnergy (edgeField g weights) after - kuramotoEnergy (edgeField g weights) before| ≤
+      4 * (D : ℝ) * B := by
+  let S := Finset.univ.filter (fun edge => g.left edge = site ∨ g.right edge = site)
+  let delta := fun edge => weights edge *
+    (Real.cos (after (g.left edge) - after (g.right edge)) -
+      Real.cos (before (g.left edge) - before (g.right edge)))
+  have hsum : (∑ edge, delta edge) = ∑ edge ∈ S, delta edge := by
+    symm
+    apply Finset.sum_subset (Finset.subset_univ _)
+    intro edge _ hnot
+    have hne : g.left edge ≠ site ∧ g.right edge ≠ site := by simpa [S] using hnot
+    simp [delta, hother _ hne.1, hother _ hne.2]
+  have hdifference : kuramotoEnergy (edgeField g weights) after -
+      kuramotoEnergy (edgeField g weights) before = -2 * ∑ edge, delta edge := by
+    rw [edgeField_energy, edgeField_energy]
+    simp only [delta, mul_sub, Finset.sum_sub_distrib]
+  have hterm (edge : Fin e) : |delta edge| ≤ 2 * B := by
+    dsimp [delta]
+    rw [abs_mul]
+    calc
+      _ ≤ B * 2 := mul_le_mul (hw edge)
+        (SizeParametricStarChainJointAdaptiveProcess.abs_cos_sub_cos_le_two _ _)
+        (abs_nonneg _) hB
+      _ = 2 * B := by ring
+  have hcard : (S.card : ℝ) ≤ D := by exact_mod_cast g.degree_bound site
+  rw [hdifference, hsum, abs_mul]
+  norm_num only [abs_neg, abs_two]
+  calc
+    _ ≤ 2 * ∑ edge ∈ S, |delta edge| :=
+      mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) (by norm_num)
+    _ ≤ 2 * ∑ _edge ∈ S, (2 * B) :=
+      mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun edge _ => hterm edge)) (by norm_num)
+    _ = 4 * (S.card : ℝ) * B := by simp; ring
+    _ ≤ 4 * (D : ℝ) * B := by nlinarith
+
+end
+end SquareChainLocalLearning
+end Foundation.Rung0

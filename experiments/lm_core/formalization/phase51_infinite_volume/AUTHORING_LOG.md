@@ -1,0 +1,49 @@
+# Phase51 single integrated authoring attempt
+
+Conservative budget origin: 2026-09-03 20:16:45 UTC (at or before the first
+source-authoring action). The first ledger/runner edit was observed at
+approximately 20:17:06 UTC. Deadline remains 2026-09-04 00:16:45 UTC.
+Compiler/build/audit limit: 140 individual invocations, including the final
+combined checker (two invocations) and umbrella build. The conservative clock
+charges time before this first authoring-ledger edit. No earlier Phase51 source/compiler action
+was taken by the delegated author.
+
+Work: `lmw2-423dcba8503311fa2ef2fc33fa45d604`.
+WorkSpec: `463b3a275789f5d2cf544faa7d53653cb4b851401997b4a001426471aaebce0a`.
+Root builder session: `20260903T201347Z-codex-retention-builder-v1-4-2a713bb7`.
+Start commit: `be42fddf39496ca0c75378c32476d9c4f423f8e7`.
+
+## Independently defined finite comparison law
+
+Phase50 does not already instantiate a physical-clock RateSystem. The intended
+comparison is a new conservative finite RateSystem on the existing raw
+`GadgetState`, obtained by pushing the unchanged `gadgetRates` through the
+unchanged policy-driven `advance`, with the unchanged terminal-budget stop.
+Its independent physical path law is
+`FinitePushedRateJumpProcessClock.seededJumpMeasure squareRateSystem initial`,
+evaluated by `stateAt` and projected timewise to actual phases and coupling.
+The graphical finite-clock construction must be proved to have this law;
+generator equality alone is not the required path-law theorem.
+
+## Custody
+
+All focused invocations are launched through `run_focused.py`. Numbered JSON
+records preserve exact argv, UTC start/end, exit, elapsed duration, input
+source SHA-256 values, a complete source snapshot and raw combined output.
+Compiler errors are retained. This ledger and runner are authoring custody,
+not changes to the frozen protocol/instrument and not scientific acceptance.
+
+The initial status is incomplete. No capstone or formal credit is claimed.
+
+## In-flight edit disclosure
+
+During invocation 9, the author removed an unnecessary before-alignment gate
+from `Trigger` in SquareChainLocalLearning while Lake was still running.
+The exact moment relative to that module's source read was not established;
+invocation 9 failed and is not exact-source certification. Its preserved
+input snapshot contains the earlier gate, and invocation 10 will snapshot and
+check the correction. Earlier authoring also proceeded in modules outside a
+running focused target; no final candidate certification relies on those
+overlapping iterations. From this disclosure onward, all source edits wait
+for the preceding invocation to terminate. No budget reset or discarded
+diagnostic is involved.

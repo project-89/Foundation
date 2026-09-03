@@ -1,0 +1,27 @@
+{
+  "invocation_number": 1,
+  "invocation_cost": 1,
+  "argv": [
+    "lake",
+    "-f",
+    "lakefile.toml",
+    "-R",
+    "--rehash",
+    "--no-cache",
+    "env",
+    "lean",
+    "Foundation/Rung0_Substrate/SquareChainLocalLearning.lean"
+  ],
+  "cwd": "/private/tmp/foundation-phase51-infinite-volume.Hzidf9/worktree",
+  "start_utc": "2026-09-03T20:19:47.477668+00:00",
+  "authoring_elapsed_at_start_seconds": 182.476121,
+  "input_head": "be42fddf39496ca0c75378c32476d9c4f423f8e7",
+  "source_sha256": {
+    "Foundation/Rung0_Substrate/SquareChainLocalLearning.lean": "a9b786f2ce4188bac24bf0c3714d4f620798bd28daf4239990564b2592de58f4",
+    "Foundation.lean": "90be0134dc28d244eafae15b9dfd8d8c450d6f0574abbbdcd3453686098423ff"
+  },
+  "status": "finished",
+  "end_utc": "2026-09-03T20:19:53.210518+00:00",
+  "elapsed_seconds": 5.725454832892865,
+  "exit_code": 1
+}
