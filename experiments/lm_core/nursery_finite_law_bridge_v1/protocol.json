@@ -1,0 +1,36 @@
+{
+  "protocol_id": "NURSERY_FINITE_LAW_BRIDGE_V1",
+  "tier": "engineering",
+  "architecture_assignment": "unassigned",
+  "scientific_credit": false,
+  "event_source": "externally_addressed_not_sampled",
+  "parameter_selection_budget": "none for either implementation or any control",
+  "profile_census": {
+    "volume": 3,
+    "budget": 3,
+    "decoded_stages": [0, 1, 2],
+    "star_phases": [0, 1, 2, 3],
+    "directions": [false, true],
+    "sites": "all 2*volume+2 sites",
+    "expected_cases": 12288
+  },
+  "iv03_positive": {
+    "inner_volume": 3,
+    "outer_volume": 4,
+    "budget": 1,
+    "radius": 2,
+    "core_proposal": {"site": 0, "forward": false},
+    "outside_proposal": {"site": 5, "forward": true}
+  },
+  "ambient_controls": [
+    {"name": "missing_strict_buffer", "volume": 2, "budget": 1, "radius": 1, "site": 3},
+    {"name": "already_aligned_source", "volume": 3, "budget": 1, "radius": 2, "site": 7}
+  ],
+  "three_write_proposals": [
+    {"site": 0, "forward": false},
+    {"site": 3, "forward": true},
+    {"site": 3, "forward": false}
+  ],
+  "stop_rule": "Any source mismatch, unsupported representation, missed negative control or differential mismatch fails the check. No threshold or fixture repair after a governed attempt; preserve failure and version the replacement.",
+  "claim_ceiling": "Source-pinned finite deterministic update-fixture agreement only; no formal Python refinement, sampled path law, stochastic learning, retention performance, infinite-volume or infinite-learning result."
+}
