@@ -1,0 +1,28 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0036",
+  "definition_sha256": "db60fdd6fe5025f09e9baed1eeee53fc4c4e7ec209c25e1ee9a8c9a5a378b799",
+  "domain_id": "formal_foundations",
+  "subdomain_id": "dynamical_systems",
+  "title": "Buffered fixed-budget learning updates respect count-plus-core observations",
+  "statement": "For the unchanged finite star-chain learner with a common record budget B < r < innerVolume <= outerVolume, actual-field-adapted states with equal counts, equal radius-halo phases, and active current-task nonalignment have equal successor record-count/strict-core-phase observations under one shared core site-and-direction proposal. An outside-strict-core addressed proposal preserves exact history and core phase within either volume. Terminal updates are stopped. Explicit positive and ambient counterexample controls distinguish the strict buffer and source-nonalignment premises.",
+  "kind": "formal",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {
+    "max_rung": 0,
+    "statement": "Conditional one-step finite-volume count-plus-core update compatibility and ambient premise controls only. Count is global bookkeeping. No reachable invariant closure, full-history/field restriction, aggregate generator or normalized-kernel compatibility, local-clock construction, nonexplosion, infinite-volume existence/convergence, original roadmap milestone completion, or architecture credit."
+  },
+  "strongest_falsifier": "Kernel rejection of either positive update statement under the frozen B<r, adaptedness, equal-count/halo and active-nonalignment premises, or failure of the mandatory positive/terminal controls or ambient accepted-count-increment witnesses when B=r or source nonalignment is removed. Changing the gate, observation or premises after a failed frozen attempt does not count as support.",
+  "synthesis_note": "New open formal question scoped by IV-03 intake RSCH-cedfb96f93d96f6f09d6 under original roadmap Phase51. All new statements and controls are unproved; registration or a green command does not change this synthesis state. Architecture assignment is explicitly unassigned.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": [],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": [],
+    "evidence": []
+  }
+}
