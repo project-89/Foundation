@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-03T01:44:18.951660Z",
+  "branch": "codex/governance-prepared-fixtures-20260902",
+  "commit": "f5d95c2a1024bce5b14491171298044d969cde90",
+  "content_sha256": "6088a9dbd54b6368f91e4f2eca355dbcd5aed8eaab34edaa6ae38a4e9cf52451",
+  "id": "20260903T014418Z-LM-CORE-RIG-handoff-6088a9dbd54b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "At the next lawfully scoped shared integration boundary, settle formal-map outputs then all four generated views after source/handoff events; capture a passing exact WorkSpec command result; publish this Work's Candidate, independent software Review and creditless Decision before appropriate final integration. Do not bypass packet stage or scope, and do not retry Phase49."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260903T005708Z-codex-sol-e67e6b77",
+    "status": "complete",
+    "summary": "Prepared-fixture test implementation and development evidence handed off at source 2fecb73ff53b440885371b88be0d05b66cb81cf5, documentation f5d95c2a1024bce5b14491171298044d969cde90. Work lmw2-cba35267228df34af2557a304d2f8ec8 remains registered; canonical Candidate, independent software Review, creditless Decision, projection settlement and shared integration remain pending. Source recheck closed two cache-identity findings. No production validator, review policy, main, Phase49 qualification or consumed certification was changed or rerun.",
+    "validation": [
+      "python3 -B -m unittest discover -s tests -p test_foundationctl*.py -v; exact source 2fecb73ff53b440885371b88be0d05b66cb81cf5/tree 40504c2cf712b852907d2fa925da8c81d08099f8; CPython 3.11.7; exit 1; 228 tests in 1561.177 seconds; 226 passed, one existing MCP skip, one A30 stale generated/living_mind_inventory.json failure. Not full-green acceptance or integration certification.",
+      "Development observation: experiments/lm_core/reconciliation/prepared_fixture_optimization/development_validation.json sha256 f787318c2f583ec82a52e48fa17a9890485c8de31542556a38f50fdcdd22a1e6. Complete raw stdout/stderr streams not separately retained; no stream hashes claimed. Existing test IDs, assertions and baseline-construction AST preserved; git diff --check passed."
+    ]
+  },
+  "schema_version": 1
+}
