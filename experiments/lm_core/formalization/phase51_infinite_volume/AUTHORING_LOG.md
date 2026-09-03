@@ -113,7 +113,8 @@ assembly, arbitrary time-increment ownership, convergence, positive controls,
 the capstone, NodeMeta and umbrella import are not claimed. All 60 numbered
 exact-source snapshots and raw results remain preserved under the original
 unchanged budget; no source edits occurred during invocations 10–60.
-+## Intermediate checkpoint after invocation 70
+
+## Intermediate checkpoint after invocation 70
 
 Status remains incomplete pending the frozen combined checker and independent
 exact-source review. The actual count/reservoir clock construction now includes
@@ -128,3 +129,13 @@ assembled. Invocation results, including every failure, are preserved in the
 numbered exact-source snapshots and raw logs. The capstone is being checked;
 no scientific acceptance or full completion is asserted by this checkpoint.
 The original deadline and invocation budget remain unchanged.
+
+## Complete candidate freeze after invocation 71
+
+Invocation 71 completed successfully with all four modules and the complete
+capstone. Only after that successful check were the single capstone NodeMeta,
+explicit scope string, and single umbrella import added. This candidate is now
+frozen for the unchanged combined checker, all-owned-declaration axiom audit,
+umbrella build and independent exact-source review. Passing the focused build
+alone is not reported as final acceptance. All 71 developer invocations and
+their exact-source snapshots remain preserved within the original budget.
