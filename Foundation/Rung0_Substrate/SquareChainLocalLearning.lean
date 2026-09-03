@@ -319,7 +319,7 @@ theorem binary_hot_iff_ready {n m e D : ℕ} (g : ChainGeometry n m e 4 D)
 abbrev InfinitePhase := ℕ → SizeParametricStarChainJointAdaptiveProcess.Phase
 abbrev InfiniteField := ℕ → ℝ
 
-structure ColumnState where
+@[ext] structure ColumnState where
   phase : Bool → SizeParametricStarChainJointAdaptiveProcess.Phase
   rung : Bool
   rail : Bool → Bool
@@ -663,6 +663,420 @@ theorem finiteBinary_rawRate_eq_and_bounds {n m e : ℕ} (g : ChainGeometry n m 
     apply Real.exp_le_exp.mpr
     have hlower := (abs_le.mp hbound).1
     linarith
+
+/-! ## The finite-alphabet physical representation -/
+
+instance : MeasurableSpace ColumnState := ⊤
+instance : MeasurableSingletonClass ColumnState := ⟨fun _ => trivial⟩
+instance : TopologicalSpace ColumnState := ⊥
+instance : DiscreteTopology ColumnState := ⟨rfl⟩
+
+def encodePhysical (phase : InfinitePhase) (field : InfiniteField) : PhysicalState :=
+  fun column =>
+    { phase := fun side => phase (2 * column + if side then 1 else 0)
+      rung := decide (field (3 * column) = b)
+      rail := fun side => decide (field (3 * column + if side then 2 else 1) = b) }
+
+theorem physicalPhase_encode (phase : InfinitePhase) (field : InfiniteField) :
+    physicalPhase (encodePhysical phase field) = phase := by
+  funext vertex
+  dsimp [physicalPhase, encodePhysical]
+  congr 1
+  have hmod := Nat.mod_lt vertex (by omega : 0 < 2)
+  have hdiv := Nat.mod_add_div vertex 2
+  split_ifs <;> simp_all <;> omega
+
+theorem physicalBit_encode (phase : InfinitePhase) (field : InfiniteField) (edge : ℕ) :
+    physicalBit (encodePhysical phase field) edge = decide (field edge = b) := by
+  have hmod := Nat.mod_lt edge (by omega : 0 < 3)
+  have hdiv := Nat.mod_add_div edge 3
+  have hcases : edge % 3 = 0 ∨ edge % 3 = 1 ∨ edge % 3 = 2 := by omega
+  rcases hcases with h | h | h
+  · have he : 3 * (edge / 3) = edge := by omega
+    simp [physicalBit, encodePhysical, h, he]
+  · have he : 3 * (edge / 3) + 1 = edge := by omega
+    simp [physicalBit, encodePhysical, h, he]
+  · have he : 3 * (edge / 3) + 2 = edge := by omega
+    simp [physicalBit, encodePhysical, h, he]
+
+theorem physicalField_encode (phase : InfinitePhase) (field : InfiniteField)
+    (hbinary : BinaryField field) : physicalField (encodePhysical phase field) = field := by
+  funext edge
+  unfold physicalField
+  rw [physicalBit_encode]
+  rcases hbinary edge with h | h <;> simp [h, binaryLevel, b_gt_a.ne]
+
+theorem encodePhysical_projections (state : PhysicalState) :
+    encodePhysical (physicalPhase state) (physicalField state) = state := by
+  funext column
+  have h2 : (2 * column + 1) / 2 = column := by omega
+  have h31 : (3 * column + 1) / 3 = column := by omega
+  have h32 : (3 * column + 2) / 3 = column := by omega
+  apply ColumnState.ext
+  · funext side
+    cases side <;> simp [encodePhysical, physicalPhase, h2]
+  · simp [encodePhysical, physicalField, physicalBit, binaryLevel]
+    cases (state column).rung <;> simp [binaryLevel, b_gt_a.ne]
+  · funext side
+    cases side <;> simp [encodePhysical, physicalField, physicalBit, binaryLevel, h31, h32]
+    all_goals cases (state column).rail _ <;> simp [b_gt_a.ne]
+
+def actualPhysicalUpdate (column : ℕ) (side forward : Bool) (state : PhysicalState) : PhysicalState :=
+  let result := actualLocalUpdate column side forward (physicalPhase state) (physicalField state)
+  encodePhysical result.1 result.2
+
+theorem actualPhysicalUpdate_intertwines (column : ℕ) (side forward : Bool) (state : PhysicalState) :
+    (physicalPhase (actualPhysicalUpdate column side forward state),
+      physicalField (actualPhysicalUpdate column side forward state)) =
+      actualLocalUpdate column side forward (physicalPhase state) (physicalField state) := by
+  unfold actualPhysicalUpdate
+  dsimp only
+  apply Prod.ext
+  · dsimp only
+    rw [physicalPhase_encode]
+  · dsimp only
+    exact physicalField_encode _ _
+      (actualLocalUpdate_binary column side forward _ _ (physicalField_binary state))
+
+/-! ## Explicit radius-one read and write footprints -/
+
+def Near (center coordinate : ℕ) : Prop := coordinate ≤ center + 1 ∧ center ≤ coordinate + 1
+
+theorem address_column (column : ℕ) (side : Bool) :
+    (2 * column + if side then 1 else 0) / 2 = column := by cases side <;> simp <;> omega
+
+theorem mask_edge_near (center k : ℕ) (hincident : k = center ∨ k + 1 = center) (role : Fin 4) :
+    Near center ((3 * k + role.val) / 3) := by
+  have := role.isLt
+  unfold Near
+  omega
+
+theorem mask_endpoints_near (center k : ℕ) (hincident : k = center ∨ k + 1 = center) (role : Fin 4) :
+    Near center (leftNat (3 * k + role.val) / 2) ∧
+      Near center (rightNat (3 * k + role.val) / 2) := by
+  have := role.isLt
+  unfold Near leftNat rightNat
+  split_ifs <;> omega
+
+theorem physicalPhase_congr_near (center : ℕ) {state other : PhysicalState}
+    (hagree : ∀ coordinate, Near center coordinate → state coordinate = other coordinate)
+    (vertex : ℕ) (hv : Near center (vertex / 2)) :
+    physicalPhase state vertex = physicalPhase other vertex := by
+  simp only [physicalPhase, hagree _ hv]
+
+theorem physicalField_congr_near (center : ℕ) {state other : PhysicalState}
+    (hagree : ∀ coordinate, Near center coordinate → state coordinate = other coordinate)
+    (edge : ℕ) (he : Near center (edge / 3)) :
+    physicalField state edge = physicalField other edge := by
+  simp only [physicalField, physicalBit, hagree _ he]
+
+theorem changedPhase_congr_near (center : ℕ) (side forward : Bool) {state other : PhysicalState}
+    (hagree : ∀ coordinate, Near center coordinate → state coordinate = other coordinate)
+    (vertex : ℕ) (hv : Near center (vertex / 2)) :
+    changedPhase center side forward (physicalPhase state) vertex =
+      changedPhase center side forward (physicalPhase other) vertex := by
+  have hsource := physicalPhase_congr_near center hagree vertex hv
+  have haddress := physicalPhase_congr_near center hagree
+    (2 * center + if side then 1 else 0) (by rw [address_column]; exact ⟨by omega, by omega⟩)
+  simp only [changedPhase, haddress, Function.update_apply, hsource]
+
+theorem localSelected_congr_near (center : ℕ) (side forward : Bool) {state other : PhysicalState}
+    (hagree : ∀ coordinate, Near center coordinate → state coordinate = other coordinate) :
+    localSelected center (physicalPhase state) (changedPhase center side forward (physicalPhase state))
+      (physicalField state) =
+    localSelected center (physicalPhase other) (changedPhase center side forward (physicalPhase other))
+      (physicalField other) := by
+  have htrigger (k : ℕ) (hik : k = center ∨ k + 1 = center) :
+      Trigger k (physicalPhase state) (changedPhase center side forward (physicalPhase state))
+        (physicalField state) ↔
+      Trigger k (physicalPhase other) (changedPhase center side forward (physicalPhase other))
+        (physicalField other) := by
+    unfold Trigger infiniteReady infiniteAligned
+    apply and_congr
+    · apply forall_congr'
+      intro role
+      rw [physicalField_congr_near center hagree _ (mask_edge_near center k hik role)]
+    · apply forall_congr'
+      intro role
+      rw [changedPhase_congr_near center side forward hagree _ (mask_endpoints_near center k hik role).1,
+        changedPhase_congr_near center side forward hagree _ (mask_endpoints_near center k hik role).2]
+  unfold localSelected
+  rw [propext (htrigger center (Or.inl rfl)),
+    propext (htrigger (center - 1) (by omega))]
+
+theorem actualLocalUpdate_field (column : ℕ) (side forward : Bool) (phase : InfinitePhase)
+    (field : InfiniteField) (edge : ℕ) :
+    (actualLocalUpdate column side forward phase field).2 edge =
+      match localSelected column phase (changedPhase column side forward phase) field with
+      | none => field edge
+      | some k => if ∃ role : Fin 4, edge = 3 * k + role.val then taskBaseNat (k + 1) else field edge := by
+  unfold actualLocalUpdate
+  dsimp only
+  split
+  · rename_i hk
+    simp only [hk]
+  · rename_i k hk
+    have htr := (localSelected_some column k _ _ field hk).2
+    simp only [hk]
+    rw [observedMaskEuler_eq k _ field htr.1 htr.2]
+
+def incidentNat (vertex : ℕ) : Finset ℕ :=
+  ({3 * (vertex / 2), 3 * (vertex / 2) + vertex % 2 + 1,
+      3 * (vertex / 2 - 1) + vertex % 2 + 1} : Finset ℕ).filter
+    (fun edge => leftNat edge = vertex ∨ rightNat edge = vertex)
+
+theorem mem_incidentNat (edge vertex : ℕ) :
+    edge ∈ incidentNat vertex ↔ leftNat edge = vertex ∨ rightNat edge = vertex := by
+  simp only [incidentNat, Finset.mem_filter]
+  exact ⟨And.right, fun h => ⟨incident_edge_values edge vertex h, h⟩⟩
+
+theorem incidentNat_card_le (vertex : ℕ) : (incidentNat vertex).card ≤ 3 :=
+  (Finset.card_filter_le _ _).trans Finset.card_le_three
+
+def localIncidentIncrement (vertex : ℕ) (before after : InfinitePhase) (field : InfiniteField) : ℝ :=
+  2 * ∑ edge ∈ incidentNat vertex, field edge *
+    (Real.cos (cyclicPhaseValue (dyadicResolution 0) (before (leftNat edge)) -
+      cyclicPhaseValue (dyadicResolution 0) (before (rightNat edge))) -
+    Real.cos (cyclicPhaseValue (dyadicResolution 0) (after (leftNat edge)) -
+      cyclicPhaseValue (dyadicResolution 0) (after (rightNat edge))))
+
+theorem localIncidentIncrement_bound (vertex : ℕ) (before after : InfinitePhase) (state : PhysicalState) :
+    |localIncidentIncrement vertex before after (physicalField state)| ≤ 12 * b := by
+  have ht (edge : ℕ) : |physicalField state edge *
+      (Real.cos (cyclicPhaseValue (dyadicResolution 0) (before (leftNat edge)) -
+        cyclicPhaseValue (dyadicResolution 0) (before (rightNat edge))) -
+      Real.cos (cyclicPhaseValue (dyadicResolution 0) (after (leftNat edge)) -
+        cyclicPhaseValue (dyadicResolution 0) (after (rightNat edge))))| ≤ 2 * b := by
+    rw [abs_mul]
+    calc
+      _ ≤ b * 2 := mul_le_mul (binaryLevel_abs_le (physicalBit state edge))
+        (SizeParametricStarChainJointAdaptiveProcess.abs_cos_sub_cos_le_two _ _)
+        (abs_nonneg _) b_positive.le
+      _ = _ := by ring
+  unfold localIncidentIncrement
+  rw [abs_mul, abs_two]
+  calc
+    _ ≤ 2 * ∑ edge ∈ incidentNat vertex, |physicalField state edge *
+        (Real.cos (cyclicPhaseValue (dyadicResolution 0) (before (leftNat edge)) -
+          cyclicPhaseValue (dyadicResolution 0) (before (rightNat edge))) -
+        Real.cos (cyclicPhaseValue (dyadicResolution 0) (after (leftNat edge)) -
+          cyclicPhaseValue (dyadicResolution 0) (after (rightNat edge))))| :=
+      mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) (by norm_num)
+    _ ≤ 2 * ∑ _edge ∈ incidentNat vertex, (2 * b) :=
+      mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun edge _ => ht edge)) (by norm_num)
+    _ = 4 * ((incidentNat vertex).card : ℝ) * b := by simp; ring
+    _ ≤ 12 * b := by
+      have hc : ((incidentNat vertex).card : ℝ) ≤ 3 := by exact_mod_cast incidentNat_card_le vertex
+      nlinarith [b_positive]
+
+def localAddressRate (center : ℕ) (side forward : Bool) (state : PhysicalState) : ℝ :=
+  ratePrefactor * Real.exp (-localIncidentIncrement (2 * center + if side then 1 else 0)
+    (physicalPhase state) (changedPhase center side forward (physicalPhase state)) (physicalField state) / 2)
+
+theorem localAddressRate_bounds (center : ℕ) (side forward : Bool) (state : PhysicalState) :
+    0 < rateLower ∧ rateLower ≤ localAddressRate center side forward state ∧
+      localAddressRate center side forward state ≤ rateUpper := by
+  have hb := localIncidentIncrement_bound (2 * center + if side then 1 else 0)
+    (physicalPhase state) (changedPhase center side forward (physicalPhase state)) state
+  refine ⟨rateLower_positive, ?_, ?_⟩
+  · unfold localAddressRate rateLower
+    apply mul_le_mul_of_nonneg_left _ ratePrefactor_positive.le
+    apply Real.exp_le_exp.mpr
+    have := (abs_le.mp hb).2
+    linarith
+  · unfold localAddressRate rateUpper
+    apply mul_le_mul_of_nonneg_left _ ratePrefactor_positive.le
+    apply Real.exp_le_exp.mpr
+    have := (abs_le.mp hb).1
+    linarith
+
+theorem actualLocalUpdate_field_outside (center : ℕ) (side forward : Bool) (phase : InfinitePhase)
+    (field : InfiniteField) (edge : ℕ) (hout : ¬ Near center (edge / 3)) :
+    (actualLocalUpdate center side forward phase field).2 edge = field edge := by
+  rw [actualLocalUpdate_field]
+  split
+  · rfl
+  · rename_i k hk
+    have hik := (localSelected_some center k _ _ field hk).1
+    rw [if_neg]
+    rintro ⟨role, rfl⟩
+    exact hout (mask_edge_near center k hik role)
+
+theorem actualLocalUpdate_field_congr_near (center : ℕ) (side forward : Bool) {state other : PhysicalState}
+    (hagree : ∀ coordinate, Near center coordinate → state coordinate = other coordinate)
+    (edge : ℕ) (he : Near center (edge / 3)) :
+    (actualLocalUpdate center side forward (physicalPhase state) (physicalField state)).2 edge =
+      (actualLocalUpdate center side forward (physicalPhase other) (physicalField other)).2 edge := by
+  rw [actualLocalUpdate_field, actualLocalUpdate_field,
+    localSelected_congr_near center side forward hagree,
+    physicalField_congr_near center hagree edge he]
+
+theorem actualPhysicalUpdate_outside (center : ℕ) (side forward : Bool) (state : PhysicalState)
+    (coordinate : ℕ) (hout : ¬ Near center coordinate) :
+    actualPhysicalUpdate center side forward state coordinate = state coordinate := by
+  have hencode := congrFun (encodePhysical_projections state) coordinate
+  apply Eq.trans _ hencode
+  apply ColumnState.ext
+  · funext row
+    change changedPhase center side forward (physicalPhase state)
+      (2 * coordinate + if row then 1 else 0) = physicalPhase state
+      (2 * coordinate + if row then 1 else 0)
+    unfold changedPhase
+    apply Function.update_of_ne
+    have hne : coordinate ≠ center := by intro h; subst coordinate; exact hout ⟨by omega, by omega⟩
+    cases side <;> cases row <;> simp <;> omega
+  · change decide ((actualLocalUpdate center side forward (physicalPhase state) (physicalField state)).2
+      (3 * coordinate) = b) = decide (physicalField state (3 * coordinate) = b)
+    rw [actualLocalUpdate_field_outside center side forward _ _ _ (by simpa using hout)]
+  · funext row
+    change decide ((actualLocalUpdate center side forward (physicalPhase state) (physicalField state)).2
+      (3 * coordinate + if row then 2 else 1) = b) =
+      decide (physicalField state (3 * coordinate + if row then 2 else 1) = b)
+    have hcol : (3 * coordinate + if row then 2 else 1) / 3 = coordinate := by cases row <;> simp <;> omega
+    rw [actualLocalUpdate_field_outside center side forward _ _ _ (by simpa only [hcol] using hout)]
+
+theorem actualPhysicalUpdate_reads (center : ℕ) (side forward : Bool) {state other : PhysicalState}
+    (hagree : ∀ coordinate, Near center coordinate → state coordinate = other coordinate)
+    (coordinate : ℕ) (hc : Near center coordinate) :
+    actualPhysicalUpdate center side forward state coordinate =
+      actualPhysicalUpdate center side forward other coordinate := by
+  apply ColumnState.ext
+  · funext row
+    exact changedPhase_congr_near center side forward hagree _ (by simpa only [address_column] using hc)
+  · change decide ((actualLocalUpdate center side forward (physicalPhase state) (physicalField state)).2
+      (3 * coordinate) = b) = decide ((actualLocalUpdate center side forward (physicalPhase other)
+        (physicalField other)).2 (3 * coordinate) = b)
+    rw [actualLocalUpdate_field_congr_near center side forward hagree _ (by simpa using hc)]
+  · funext row
+    change decide ((actualLocalUpdate center side forward (physicalPhase state) (physicalField state)).2
+      (3 * coordinate + if row then 2 else 1) = b) =
+      decide ((actualLocalUpdate center side forward (physicalPhase other) (physicalField other)).2
+        (3 * coordinate + if row then 2 else 1) = b)
+    have hcol : (3 * coordinate + if row then 2 else 1) / 3 = coordinate := by cases row <;> simp <;> omega
+    rw [actualLocalUpdate_field_congr_near center side forward hagree _ (by simpa only [hcol] using hc)]
+
+theorem incidentNat_footprint (center : ℕ) (side : Bool) (edge : ℕ)
+    (hincident : edge ∈ incidentNat (2 * center + if side then 1 else 0)) :
+    Near center (edge / 3) ∧ Near center (leftNat edge / 2) ∧
+      Near center (rightNat edge / 2) := by
+  rw [mem_incidentNat] at hincident
+  unfold leftNat rightNat at *
+  unfold Near
+  cases side <;> simp only [Bool.false_eq_true, if_false, if_true] at * <;>
+    split_ifs at * <;> omega
+
+theorem localAddressRate_reads (center : ℕ) (side forward : Bool) {state other : PhysicalState}
+    (hagree : ∀ coordinate, Near center coordinate → state coordinate = other coordinate) :
+    localAddressRate center side forward state = localAddressRate center side forward other := by
+  unfold localAddressRate localIncidentIncrement
+  congr 5
+  apply Finset.sum_congr rfl
+  intro edge he
+  have hf := incidentNat_footprint center side edge he
+  rw [physicalField_congr_near center hagree edge hf.1,
+    physicalPhase_congr_near center hagree _ hf.2.1,
+    physicalPhase_congr_near center hagree _ hf.2.2,
+    changedPhase_congr_near center side forward hagree _ hf.2.1,
+    changedPhase_congr_near center side forward hagree _ hf.2.2]
+
+def localCoordinates (center : ℕ) (state : PhysicalState) : Fin 3 → ColumnState :=
+  fun index => if index = 0 then state (center - 1)
+    else if index = 1 then state center else state (center + 1)
+
+def localRepresentative (center : ℕ) (block : Fin 3 → ColumnState) : PhysicalState :=
+  fun coordinate => if coordinate + 1 = center then block 0
+    else if coordinate = center then block 1 else block 2
+
+theorem localRepresentative_agrees (center : ℕ) (state : PhysicalState) (coordinate : ℕ)
+    (hc : Near center coordinate) :
+    localRepresentative center (localCoordinates center state) coordinate = state coordinate := by
+  by_cases hprev : coordinate + 1 = center
+  · simp [localRepresentative, localCoordinates, hprev, show center - 1 = coordinate by omega]
+  · by_cases heq : coordinate = center
+    · simp [localRepresentative, localCoordinates, hprev, heq]
+    · have hnext : center + 1 = coordinate := by rcases hc with ⟨_, _⟩; omega
+      simp [localRepresentative, localCoordinates, hprev, heq, hnext]
+
+theorem measurable_localCoordinates (center : ℕ) :
+    Measurable (localCoordinates center) := by
+  apply measurable_pi_lambda
+  intro index
+  unfold localCoordinates
+  split_ifs <;> exact measurable_pi_apply _
+
+theorem measurable_of_local {Target : Type*} [MeasurableSpace Target]
+    (center : ℕ) (f : PhysicalState → Target)
+    (hf : ∀ state other, (∀ coordinate, Near center coordinate → state coordinate = other coordinate) →
+      f state = f other) : Measurable f := by
+  have h : Measurable (fun block : Fin 3 → ColumnState => f (localRepresentative center block)) :=
+    Measurable.of_discrete
+  convert h.comp (measurable_localCoordinates center) using 1
+  funext state
+  exact (hf _ _ (localRepresentative_agrees center state)).symm
+
+theorem measurable_localAddressRate (center : ℕ) (side forward : Bool) :
+    Measurable (localAddressRate center side forward) :=
+  measurable_of_local center _ (fun _ _ h => localAddressRate_reads center side forward h)
+
+theorem measurable_actualPhysicalUpdate (center : ℕ) (side forward : Bool) :
+    Measurable (actualPhysicalUpdate center side forward) := by
+  apply measurable_pi_lambda
+  intro coordinate
+  by_cases hc : Near center coordinate
+  · exact measurable_of_local center _
+      (fun _ _ h => actualPhysicalUpdate_reads center side forward h coordinate hc)
+  · have heq : (fun state => actualPhysicalUpdate center side forward state coordinate) =
+        (fun state : PhysicalState => state coordinate) := by
+      funext state
+      exact actualPhysicalUpdate_outside center side forward state coordinate hc
+    rw [heq]
+    exact measurable_pi_apply _
+
+/-- Labels 0,1,2,3 are respectively lower-backward, lower-forward,
+upper-backward and upper-forward. -/
+def labelSide (label : Fin 4) : Bool := decide (label.val / 2 = 1)
+def labelForward (label : Fin 4) : Bool := decide (label.val % 2 = 1)
+
+def markedPhysicalUpdate (center : ℕ) (mark : Fin 4 × ℝ) (state : PhysicalState) : PhysicalState :=
+  if mark.2 ≤ localAddressRate center (labelSide mark.1) (labelForward mark.1) state / rateUpper
+  then actualPhysicalUpdate center (labelSide mark.1) (labelForward mark.1) state else state
+
+theorem markedPhysicalUpdate_outside (center : ℕ) (mark : Fin 4 × ℝ) (state : PhysicalState)
+    (coordinate : ℕ) (hc : ¬ Near center coordinate) :
+    markedPhysicalUpdate center mark state coordinate = state coordinate := by
+  unfold markedPhysicalUpdate
+  split_ifs
+  · exact actualPhysicalUpdate_outside center _ _ state coordinate hc
+  · rfl
+
+theorem markedPhysicalUpdate_reads (center : ℕ) (mark : Fin 4 × ℝ) {state other : PhysicalState}
+    (hagree : ∀ coordinate, Near center coordinate → state coordinate = other coordinate)
+    (coordinate : ℕ) (hc : Near center coordinate) :
+    markedPhysicalUpdate center mark state coordinate = markedPhysicalUpdate center mark other coordinate := by
+  unfold markedPhysicalUpdate
+  rw [localAddressRate_reads center _ _ hagree]
+  split_ifs
+  · exact actualPhysicalUpdate_reads center _ _ hagree coordinate hc
+  · exact hagree coordinate hc
+
+theorem measurable_markedPhysicalUpdate (center : ℕ) :
+    Measurable (fun pair : (Fin 4 × ℝ) × PhysicalState =>
+      markedPhysicalUpdate center pair.1 pair.2) := by
+  have hfixed (label : Fin 4) : Measurable
+      (fun pair : ℝ × PhysicalState => markedPhysicalUpdate center (label, pair.1) pair.2) := by
+    have hr : Measurable (fun pair : ℝ × PhysicalState =>
+        localAddressRate center (labelSide label) (labelForward label) pair.2 / rateUpper) :=
+      ((measurable_localAddressRate center (labelSide label) (labelForward label)).comp
+        measurable_snd).div_const rateUpper
+    have ha : Measurable (fun pair : ℝ × PhysicalState =>
+        actualPhysicalUpdate center (labelSide label) (labelForward label) pair.2) :=
+      (measurable_actualPhysicalUpdate center (labelSide label) (labelForward label)).comp measurable_snd
+    exact Measurable.ite (measurableSet_le measurable_fst hr) ha measurable_snd
+  have h : Measurable (fun pair : Fin 4 × (ℝ × PhysicalState) =>
+      markedPhysicalUpdate center (pair.1, pair.2.1) pair.2.2) :=
+    measurable_from_prod_countable_right hfixed
+  exact h.comp (measurable_fst.fst.prodMk
+    (measurable_fst.snd.prodMk measurable_snd))
 
 end
 end SquareChainLocalLearning

@@ -1,0 +1,261 @@
+/-
+Phase51 authoring. The independently specified stopped finite comparison law
+below is built from the unchanged Phase50 raw learner, not from the graphical
+construction whose equality with it remains a separate proof obligation.
+-/
+import Foundation.Rung0_Substrate.SquareChainLocalLearning
+import Foundation.Rung0_Substrate.FiniteRangeLineGraphicalProcess
+import Foundation.Rung0_Substrate.FinitePushedRateJumpProcessClock
+import Mathlib.MeasureTheory.Integral.Indicator
+
+namespace Foundation.Rung0
+namespace SquareChainInfiniteVolume
+
+open MeasureTheory ProbabilityTheory
+open BoundedDegreeLearningGadgets SquareChainLocalLearning
+open FiniteRecordBudgetAdaptiveProcess FinitePushedRateJumpProcess
+open FinitePushedRateJumpProcessClock
+open FinitePhaseGridGeneratorConsistency FiniteNoisyOscillatorThermodynamics
+open DyadicKuramotoGeneratorDynkinBinding
+open SizeParametricStarChainCLRWitness Classical
+open scoped BigOperators ENNReal
+
+noncomputable section
+
+abbrev RawState (m : ℕ) := GadgetState (2 * m + 2) m m
+
+def squareLaw (m : ℕ) (hm : 0 < m) := gadgetLaw (finiteGeometry m hm)
+
+def rawProposalRate (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (nextPhase : GadgetPhase (2 * m + 2)) : ℝ := by
+  classical
+  exact if state.history.Terminal then 0 else
+    (gadgetRates (preCoupling (squareLaw m hm) state)).rate state.phase nextPhase
+
+theorem rawProposalRate_nonnegative (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (nextPhase : GadgetPhase (2 * m + 2)) : 0 ≤ rawProposalRate m hm state nextPhase := by
+  unfold rawProposalRate
+  split_ifs
+  · exact le_rfl
+  · exact (gadgetRates _).nonnegative _ _
+
+theorem rawProposalRate_self (m : ℕ) (hm : 0 < m) (state : RawState m) :
+    rawProposalRate m hm state state.phase = 0 := by
+  unfold rawProposalRate
+  split_ifs
+  · rfl
+  · exact (gadgetRates _).diagonal_zero _
+
+def rawPushedRate (m : ℕ) (hm : 0 < m) (state next : RawState m) : ℝ :=
+  ∑ phase : GadgetPhase (2 * m + 2),
+    if advance (squareLaw m hm) (policyAt (squareLaw m hm) state) state phase = next
+    then rawProposalRate m hm state phase else 0
+
+theorem rawPushedRate_nonnegative (m : ℕ) (hm : 0 < m) (state next : RawState m) :
+    0 ≤ rawPushedRate m hm state next := by
+  apply Finset.sum_nonneg
+  intro phase _
+  split_ifs
+  · exact rawProposalRate_nonnegative _ _ _ _
+  · exact le_rfl
+
+theorem rawPushedRate_stopped (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (hstop : state.history.Terminal) (next : RawState m) : rawPushedRate m hm state next = 0 := by
+  apply Finset.sum_eq_zero
+  intro phase _
+  split_ifs
+  · simp [rawProposalRate, hstop]
+  · rfl
+
+theorem rawPushedRate_self (m : ℕ) (hm : 0 < m) (state : RawState m) :
+    rawPushedRate m hm state state = 0 := by
+  by_cases hstop : state.history.Terminal
+  · exact rawPushedRate_stopped m hm state hstop state
+  apply Finset.sum_eq_zero
+  intro phase _
+  split_ifs with heq
+  · have hphase := congrArg JointState.phase heq
+    rw [advance_phase_of_not_terminal _ _ _ _ hstop] at hphase
+    rw [hphase]
+    exact rawProposalRate_self m hm state
+  · rfl
+
+theorem rawPushedRate_sum (m : ℕ) (hm : 0 < m) (state : RawState m) :
+    (∑ next, rawPushedRate m hm state next) = ∑ phase, rawProposalRate m hm state phase := by
+  unfold rawPushedRate
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro phase _
+  rw [Finset.sum_ite_eq]
+  simp
+
+theorem rawProposal_exit_positive (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (hactive : ¬ state.history.Terminal) : 0 < ∑ phase, rawProposalRate m hm state phase := by
+  let next := indexedCyclicNeighbor (dyadicResolution_positive 0) state.phase
+    (⟨0, by omega⟩, true)
+  have hmove : CyclicNearestNeighborMove (dyadicResolution_positive 0) state.phase next :=
+    indexedCyclicNeighbor_allowed (by norm_num [dyadicResolution]) _ _
+  have hpositive : 0 < rawProposalRate m hm state next := by
+    rw [rawProposalRate, if_neg hactive]
+    exact gadgetRate_positive_of_move _ hmove
+  exact lt_of_lt_of_le hpositive
+    (Finset.single_le_sum (fun phase _ => rawProposalRate_nonnegative m hm state phase)
+      (Finset.mem_univ next))
+
+/-- Independent stopped finite raw-rate system on the existing exact-history carrier. -/
+def squareRateSystem (m : ℕ) (hm : 0 < m) : RateSystem (RawState m) where
+  rate := rawPushedRate m hm
+  stopped := fun state => state.history.Terminal
+  rate_nonnegative := rawPushedRate_nonnegative m hm
+  rate_self := rawPushedRate_self m hm
+  rate_stopped := rawPushedRate_stopped m hm
+  active_exit_positive := by
+    intro state hactive
+    rw [rawPushedRate_sum]
+    exact rawProposal_exit_positive m hm state hactive
+
+def physicalProjection (m : ℕ) (hm : 0 < m) (state : RawState m) :
+    GadgetPhase (2 * m + 2) × CLRCouplingFieldDynamics.CouplingField (2 * m + 2) :=
+  (state.phase, preCoupling (squareLaw m hm) state)
+
+/-- This is the independent law to identify, not a definition by graphical replay. -/
+def finiteRawPhysicalPathLaw (m : ℕ) (hm : 0 < m) (initial : RawState m) :
+    Measure (ℝ → GadgetPhase (2 * m + 2) ×
+      CLRCouplingFieldDynamics.CouplingField (2 * m + 2)) :=
+  (seededJumpMeasure (squareRateSystem m hm) initial).map
+    (fun sample time => physicalProjection m hm
+      (stateAt (squareRateSystem m hm) sample (ENNReal.ofReal time)))
+
+/-! ## First ownership and the independently specified finite-displacement fields -/
+
+def firstOwnerNat (edge : ℕ) : ℕ :=
+  if edge % 3 = 0 then edge / 3 - 1 else edge / 3
+
+def initialInfiniteField (edge : ℕ) : ℝ := taskBaseNat (firstOwnerNat edge)
+
+theorem initialInfiniteField_rung (column : ℕ) :
+    initialInfiniteField (3 * column) = taskBaseNat (column - 1) := by
+  simp [initialInfiniteField, firstOwnerNat]
+
+theorem initialInfiniteField_rail (column : ℕ) (side : Bool) :
+    initialInfiniteField (3 * column + if side then 2 else 1) = taskBaseNat column := by
+  have h1 : (3 * column + 1) / 3 = column := by omega
+  have h2 : (3 * column + 2) / 3 = column := by omega
+  cases side <;> simp [initialInfiniteField, firstOwnerNat, h1, h2]
+
+/-- Closed coordinate expression, proved below equal to initial field plus the
+finite sum of exactly the existing signed mask displacements. It is never an actuator. -/
+def comparisonField (front edge : ℕ) : ℝ :=
+  if edge % 3 = 0 then
+    if edge / 3 = front then taskBaseNat (edge / 3) else taskBaseNat (edge / 3 + 1)
+  else if edge / 3 < front then taskBaseNat (edge / 3 + 1) else taskBaseNat (edge / 3)
+
+theorem comparisonField_rung (front column : ℕ) :
+    comparisonField front (3 * column) =
+      if column = front then taskBaseNat column else taskBaseNat (column + 1) := by
+  simp [comparisonField]
+
+theorem comparisonField_rail (front column : ℕ) (side : Bool) :
+    comparisonField front (3 * column + if side then 2 else 1) =
+      if column < front then taskBaseNat (column + 1) else taskBaseNat column := by
+  have h1 : (3 * column + 1) / 3 = column := by omega
+  have h2 : (3 * column + 2) / 3 = column := by omega
+  cases side <;> simp [comparisonField, h1, h2]
+
+theorem comparisonField_zero : comparisonField 0 = initialInfiniteField := by
+  funext edge
+  unfold comparisonField initialInfiniteField firstOwnerNat
+  by_cases h : edge % 3 = 0
+  · simp only [h, if_true]
+    by_cases hz : edge / 3 = 0
+    · simp [hz]
+    · rw [if_neg hz, taskBaseNat_pred_eq_succ (by omega)]
+  · simp [h]
+
+theorem comparisonField_binary (front : ℕ) : BinaryField (comparisonField front) := by
+  intro edge
+  unfold comparisonField taskBaseNat
+  split_ifs <;> simp
+
+theorem taskBaseNat_ne_succ (k : ℕ) : taskBaseNat k ≠ taskBaseNat (k + 1) := by
+  rw [taskBaseNat_succ]
+  rcases taskSignNat_eq_one_or_neg_one k with h | h <;> rw [h] <;> nlinarith [d_positive]
+
+theorem comparisonField_ready (front : ℕ) : infiniteReady front (comparisonField front) := by
+  intro role
+  fin_cases role
+  · simp [comparisonField_rung]
+  · simpa using comparisonField_rail front front false
+  · simpa using comparisonField_rail front front true
+  · have he : 3 * front + (3 : Fin 4).val = 3 * (front + 1) := by simp; omega
+    change comparisonField front (3 * front + 3) = taskBaseNat front
+    rw [he, comparisonField_rung, if_neg (by omega), taskBaseNat_add_two]
+
+theorem comparisonField_ready_iff (front k : ℕ) :
+    infiniteReady k (comparisonField front) ↔ k = front := by
+  constructor
+  · intro h
+    have hr := h (0 : Fin 4)
+    change comparisonField front (3 * k + 0) = taskBaseNat k at hr
+    simp only [Nat.add_zero, comparisonField_rung] at hr
+    by_contra hne
+    rw [if_neg hne] at hr
+    exact taskBaseNat_ne_succ k hr.symm
+  · rintro rfl
+    exact comparisonField_ready _
+
+theorem comparisonField_succ (front edge : ℕ) :
+    comparisonField (front + 1) edge =
+      if 3 * front ≤ edge ∧ edge ≤ 3 * front + 3 then taskBaseNat (front + 1)
+      else comparisonField front edge := by
+  have hmod := Nat.mod_lt edge (by omega : 0 < 3)
+  have hdiv := Nat.mod_add_div edge 3
+  unfold comparisonField
+  by_cases h : edge % 3 = 0
+  · simp only [h, if_true]
+    by_cases hfront : edge / 3 = front
+    · simp [hfront, show 3 * front ≤ edge ∧ edge ≤ 3 * front + 3 by omega]
+    · by_cases hnext : edge / 3 = front + 1
+      · simp [hnext, hfront, show 3 * front ≤ edge ∧ edge ≤ 3 * front + 3 by omega]
+      · simp [hfront, hnext, show ¬ (3 * front ≤ edge ∧ edge ≤ 3 * front + 3) by omega]
+  · simp only [h, if_false]
+    by_cases hfront : edge / 3 = front
+    · simp [hfront, show 3 * front ≤ edge ∧ edge ≤ 3 * front + 3 by omega]
+    · have hlt : edge / 3 < front + 1 ↔ edge / 3 < front := by omega
+      simp [hlt, show ¬ (3 * front ≤ edge ∧ edge ≤ 3 * front + 3) by omega]
+
+theorem comparisonField_succ_add (front edge : ℕ) :
+    comparisonField (front + 1) edge = comparisonField front edge +
+      if 3 * front ≤ edge ∧ edge ≤ 3 * front + 3 then taskSignNat front * d else 0 := by
+  rw [comparisonField_succ]
+  split_ifs with h
+  · have he : edge = 3 * front + (⟨edge - 3 * front, by omega⟩ : Fin 4).val := by simp; omega
+    have hr := comparisonField_ready front (⟨edge - 3 * front, by omega⟩ : Fin 4)
+    rw [← he] at hr
+    rw [hr, taskBaseNat_succ]
+  · simp
+
+theorem comparisonField_displacement_sum (front edge : ℕ) :
+    comparisonField front edge = initialInfiniteField edge +
+      ∑ k ∈ Finset.range front,
+        if 3 * k ≤ edge ∧ edge ≤ 3 * k + 3 then taskSignNat k * d else 0 := by
+  induction front with
+  | zero => simp [comparisonField_zero]
+  | succ n ih => rw [comparisonField_succ_add, ih, Finset.sum_range_succ]; ring
+
+theorem observedMaskEuler_comparison (front : ℕ) (phase : InfinitePhase)
+    (haligned : infiniteAligned front phase) :
+    observedMaskEuler front phase (comparisonField front) = comparisonField (front + 1) := by
+  rw [observedMaskEuler_eq front phase _ (comparisonField_ready front) haligned]
+  funext edge
+  rw [comparisonField_succ]
+  congr 1
+  apply propext
+  constructor
+  · rintro ⟨role, rfl⟩; omega
+  · intro h
+    exact ⟨⟨edge - 3 * front, by omega⟩, by simp; omega⟩
+
+end
+end SquareChainInfiniteVolume
+end Foundation.Rung0

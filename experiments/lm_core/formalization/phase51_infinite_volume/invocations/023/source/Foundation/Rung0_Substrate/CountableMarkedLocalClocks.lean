@@ -1,0 +1,346 @@
+/-
+Phase51: explicit countable independent count/time/label/thinning coordinates.
+No Poisson-process or graphical-existence property is supplied as a premise.
+-/
+import Foundation.Rung0_Substrate.TimedFiniteWordLawProjectivity
+import Foundation.Rung0_Substrate.OrderedArrivalOrderStatisticsAll
+import Mathlib.Probability.Independence.InfinitePi
+import Mathlib.Probability.BorelCantelli
+import Mathlib.Probability.Distributions.Poisson.Basic
+
+namespace Foundation.Rung0
+namespace CountableMarkedLocalClocks
+
+open MeasureTheory ProbabilityTheory Set Filter
+open scoped BigOperators ENNReal NNReal Topology
+
+noncomputable section
+
+abbrev Cell := ℕ × ℕ
+abbrev Label := Fin 4
+abbrev Mark := ℝ × (Label × ℝ)
+abbrev CellSample := ℕ × (ℕ → Mark)
+abbrev Sample := Cell → CellSample
+
+def labelMeasure : Measure Label := (PMF.uniformOfFintype Label).toMeasure
+
+instance labelMeasure_probability : IsProbabilityMeasure labelMeasure := by
+  unfold labelMeasure
+  infer_instance
+
+def markMeasure (duration : ℝ≥0) : Measure Mark :=
+  (TimedFiniteWordLaw.intervalTimeLaw duration).prod
+    (labelMeasure.prod (TimedFiniteWordLaw.intervalTimeLaw 1))
+
+instance markMeasure_probability (duration : ℝ≥0) : IsProbabilityMeasure (markMeasure duration) := by
+  unfold markMeasure
+  infer_instance
+
+def markSequenceMeasure (duration : ℝ≥0) : Measure (ℕ → Mark) :=
+  Measure.infinitePi (fun _ : ℕ => markMeasure duration)
+
+instance markSequenceMeasure_probability (duration : ℝ≥0) :
+    IsProbabilityMeasure (markSequenceMeasure duration) := by
+  unfold markSequenceMeasure
+  infer_instance
+
+def cellMeasure (rate duration : ℝ≥0) : Measure CellSample :=
+  (poissonMeasure (rate * duration)).prod (markSequenceMeasure duration)
+
+instance cellMeasure_probability (rate duration : ℝ≥0) :
+    IsProbabilityMeasure (cellMeasure rate duration) := by
+  unfold cellMeasure
+  infer_instance
+
+/-- Count, times, four labels and thinning marks are explicit independent products. -/
+def clockMeasure (rate duration : ℝ≥0) : Measure Sample :=
+  Measure.infinitePi (fun _ : Cell => cellMeasure rate duration)
+
+instance clockMeasure_isProbabilityMeasure (rate duration : ℝ≥0) :
+    IsProbabilityMeasure (clockMeasure rate duration) := by
+  unfold clockMeasure
+  infer_instance
+
+theorem clockMeasure_probability (rate duration : ℝ≥0) :
+    IsProbabilityMeasure (clockMeasure rate duration) := inferInstance
+
+def count (sample : Sample) (cell : Cell) : ℕ := (sample cell).1
+
+def mark (sample : Sample) (cell : Cell) (rank : ℕ) : Mark := (sample cell).2 rank
+
+def eventTime (duration : ℝ≥0) (sample : Sample) (cell : Cell) (rank : ℕ) : ℝ :=
+  (cell.2 : ℝ) * duration + (mark sample cell rank).1
+
+def word (sample : Sample) (cell : Cell) : List Mark :=
+  List.ofFn (fun rank : Fin (count sample cell) => mark sample cell rank.val)
+
+theorem word_length (sample : Sample) (cell : Cell) :
+    (word sample cell).length = count sample cell := by simp [word]
+
+theorem measurable_count (cell : Cell) : Measurable (fun sample => count sample cell) := by
+  unfold count
+  fun_prop
+
+@[fun_prop] theorem measurable_mark (cell : Cell) (rank : ℕ) :
+    Measurable (fun sample => mark sample cell rank) := by
+  unfold mark
+  fun_prop
+
+theorem measurable_eventTime (duration : ℝ≥0) (cell : Cell) (rank : ℕ) :
+    Measurable (fun sample => eventTime duration sample cell rank) := by
+  unfold eventTime mark
+  fun_prop
+
+theorem clockMeasure_map_cell (rate duration : ℝ≥0) (cell : Cell) :
+    (clockMeasure rate duration).map (fun sample => sample cell) = cellMeasure rate duration := by
+  exact Measure.infinitePi_map_eval _ _
+
+theorem cellMeasure_map_count (rate duration : ℝ≥0) :
+    (cellMeasure rate duration).map Prod.fst = poissonMeasure (rate * duration) := by
+  simp [cellMeasure]
+
+theorem cellMeasure_map_marks (rate duration : ℝ≥0) :
+    (cellMeasure rate duration).map Prod.snd = markSequenceMeasure duration := by
+  simp [cellMeasure]
+
+theorem clockMeasure_map_count (rate duration : ℝ≥0) (cell : Cell) :
+    (clockMeasure rate duration).map (fun sample => count sample cell) =
+      poissonMeasure (rate * duration) := by
+  rw [show (fun sample => count sample cell) = Prod.fst ∘ (fun sample => sample cell) by rfl,
+    ← Measure.map_map (by fun_prop) (by fun_prop), clockMeasure_map_cell,
+    cellMeasure_map_count]
+
+theorem clockMeasure_map_mark (rate duration : ℝ≥0) (cell : Cell) (rank : ℕ) :
+    (clockMeasure rate duration).map (fun sample => mark sample cell rank) = markMeasure duration := by
+  rw [show (fun sample => mark sample cell rank) =
+      (fun marks : ℕ → Mark => marks rank) ∘ Prod.snd ∘ (fun sample => sample cell) by rfl,
+    ← Measure.map_map (by fun_prop) (by fun_prop),
+    ← Measure.map_map (by fun_prop) (by fun_prop), clockMeasure_map_cell, cellMeasure_map_marks]
+  exact Measure.infinitePi_map_eval _ _
+
+theorem clock_cells_independent (rate duration : ℝ≥0) :
+    iIndepFun (fun cell (sample : Sample) => sample cell) (clockMeasure rate duration) :=
+  iIndepFun_infinitePi (X := fun _ => id) (fun _ => measurable_id)
+
+theorem clock_counts_independent (rate duration : ℝ≥0) :
+    iIndepFun (fun cell (sample : Sample) => count sample cell) (clockMeasure rate duration) :=
+  iIndepFun_infinitePi (X := fun _ => Prod.fst) (fun _ => by fun_prop)
+
+theorem cell_count_marks_independent (rate duration : ℝ≥0) :
+    IndepFun Prod.fst Prod.snd (cellMeasure rate duration) := by
+  exact indepFun_prod measurable_id measurable_id
+
+theorem cell_count_atom (rate duration : ℝ≥0) (cell : Cell) (n : ℕ) :
+    clockMeasure rate duration {sample | count sample cell = n} =
+      ENNReal.ofReal (Real.exp (-(rate * duration : ℝ≥0)) *
+        ((rate * duration : ℝ≥0) : ℝ) ^ n / (n.factorial : ℝ)) := by
+  rw [← poissonMeasure_singleton]
+  rw [← clockMeasure_map_count rate duration cell, Measure.map_apply (measurable_count cell)
+    (measurableSet_singleton n)]
+  rfl
+
+theorem inactive_cell_probability (rate duration : ℝ≥0) (cell : Cell) :
+    clockMeasure rate duration {sample | count sample cell = 0} =
+      ENNReal.ofReal (Real.exp (-(rate * duration : ℝ≥0))) := by
+  rw [cell_count_atom]
+  simp
+
+theorem clockMeasure_map_reservoir (rate duration : ℝ≥0) (cell : Cell) :
+    (clockMeasure rate duration).map (fun sample => (sample cell).2) =
+      markSequenceMeasure duration := by
+  rw [show (fun sample : Sample => (sample cell).2) = Prod.snd ∘ (fun sample => sample cell)
+    by rfl, ← Measure.map_map (by fun_prop) (by fun_prop), clockMeasure_map_cell,
+    cellMeasure_map_marks]
+
+theorem clock_marks_independent (rate duration : ℝ≥0) :
+    iIndepFun (fun index : Cell × ℕ => fun sample => mark sample index.1 index.2)
+      (clockMeasure rate duration) := by
+  apply iIndepFun_uncurry' (fun cell rank => measurable_mark cell rank)
+  · exact iIndepFun_infinitePi (X := fun _ => Prod.snd) (fun _ => by fun_prop)
+  · intro cell
+    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun rank => measurable_mark cell rank)]
+    change (clockMeasure rate duration).map (fun sample => (sample cell).2) = _
+    rw [clockMeasure_map_reservoir]
+    simp_rw [clockMeasure_map_mark]
+    rfl
+
+theorem clockMeasure_map_time (rate duration : ℝ≥0) (cell : Cell) (rank : ℕ) :
+    (clockMeasure rate duration).map (fun sample => (mark sample cell rank).1) =
+      TimedFiniteWordLaw.intervalTimeLaw duration := by
+  rw [show (fun sample => (mark sample cell rank).1) =
+    Prod.fst ∘ (fun sample => mark sample cell rank) by rfl,
+    ← Measure.map_map (by fun_prop) (measurable_mark cell rank), clockMeasure_map_mark]
+  simp [markMeasure]
+
+theorem reservoir_time_support (rate duration : ℝ≥0) (hduration : 0 < duration) :
+    ∀ᵐ sample ∂clockMeasure rate duration, ∀ cell rank,
+      (mark sample cell rank).1 ∈ Ioc (0 : ℝ) duration := by
+  rw [ae_all_iff]
+  intro cell
+  rw [ae_all_iff]
+  intro rank
+  have hs : ∀ᵐ time ∂TimedFiniteWordLaw.intervalTimeLaw duration,
+      time ∈ Ioc (0 : ℝ) duration := by
+    rw [ae_iff]
+    change TimedFiniteWordLaw.intervalTimeLaw duration (Ioc (0 : ℝ) duration)ᶜ = 0
+    rw [measure_compl measurableSet_Ioc (measure_ne_top _ _)]
+    simp [TimedFiniteWordLaw.intervalTimeLaw_apply_Ioc duration hduration]
+  rw [← clockMeasure_map_time rate duration cell rank] at hs
+  exact ae_of_ae_map (by fun_prop) hs
+
+theorem two_shifted_times_ne (rate duration : ℝ≥0) (hduration : 0 < duration)
+    (first second : Cell × ℕ) (hne : first ≠ second) (s t : ℝ) :
+    ∀ᵐ sample ∂clockMeasure rate duration,
+      s + (mark sample first.1 first.2).1 ≠ t + (mark sample second.1 second.2).1 := by
+  let μ := TimedFiniteWordLaw.intervalTimeLaw duration
+  let D : Set (ℝ × ℝ) := {pair | s + pair.1 = t + pair.2}
+  have hD : MeasurableSet D := measurableSet_eq_fun (by fun_prop) (by fun_prop)
+  have hnull : (μ.prod μ) D = 0 := by
+    apply Measure.measure_prod_null_of_ae_null hD
+    filter_upwards [] with x
+    have hset : Prod.mk x ⁻¹' D = {s + x - t} := by
+      ext y
+      simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_singleton_iff, D]
+      constructor <;> intro h <;> linarith
+    rw [hset]
+    exact OrderedArrivalOrderStatistics.intervalTimeLaw_singleton_zero duration hduration _
+  have hind := ((clock_marks_independent rate duration).indepFun hne).comp
+    (show Measurable (Prod.fst : Mark → ℝ) by fun_prop)
+    (show Measurable (Prod.fst : Mark → ℝ) by fun_prop)
+  have hmap := hind.map_prod_eq_prod_map_map
+    (by fun_prop) (by fun_prop)
+  change (clockMeasure rate duration).map
+    (fun sample => ((mark sample first.1 first.2).1, (mark sample second.1 second.2).1)) =
+    ((clockMeasure rate duration).map (fun sample => (mark sample first.1 first.2).1)).prod
+      ((clockMeasure rate duration).map (fun sample => (mark sample second.1 second.2).1)) at hmap
+  rw [clockMeasure_map_time, clockMeasure_map_time] at hmap
+  rw [ae_iff]
+  simp only [not_not]
+  change clockMeasure rate duration
+    ((fun sample => ((mark sample first.1 first.2).1,
+      (mark sample second.1 second.2).1)) ⁻¹' D) = 0
+  rw [← Measure.map_apply (by fun_prop) hD, hmap]
+  exact hnull
+
+/-- All reservoir times are distinct after their slab translations, almost surely. -/
+theorem markedClock_noTies (rate duration : ℝ≥0) (hduration : 0 < duration) :
+    ∀ᵐ sample ∂clockMeasure rate duration, ∀ first second : Cell × ℕ,
+      first ≠ second → eventTime duration sample first.1 first.2 ≠
+        eventTime duration sample second.1 second.2 := by
+  rw [ae_all_iff]
+  intro first
+  rw [ae_all_iff]
+  intro second
+  by_cases h : first = second
+  · exact Filter.Eventually.of_forall (by simp [h])
+  · exact (two_shifted_times_ne rate duration hduration first second h
+      ((first.1.2 : ℝ) * duration) ((second.1.2 : ℝ) * duration)).mono
+      (fun _ hne _ => hne)
+
+def finiteWindowIndices (sample : Sample) (columns slabs : ℕ) : Finset (Cell × ℕ) :=
+  ((Finset.range columns) ×ˢ (Finset.range slabs)).biUnion
+    (fun cell => (Finset.range (count sample cell)).image (fun rank => (cell, rank)))
+
+theorem finiteWindowIndices_mem (sample : Sample) (columns slabs : ℕ) (index : Cell × ℕ) :
+    index ∈ finiteWindowIndices sample columns slabs ↔
+      index.1.1 < columns ∧ index.1.2 < slabs ∧ index.2 < count sample index.1 := by
+  rcases index with ⟨⟨column, slab⟩, rank⟩
+  simp [finiteWindowIndices]
+
+/-- Every bounded region and bounded time window contains finitely many actual proposals. -/
+theorem markedClock_localFinite (rate duration : ℝ≥0) (hduration : 0 < duration) :
+    ∀ᵐ sample ∂clockMeasure rate duration, ∀ columns slabs : ℕ,
+      Set.Finite {index : Cell × ℕ | index.1.1 < columns ∧ index.2 < count sample index.1 ∧
+        eventTime duration sample index.1 index.2 ≤ (slabs : ℝ) * duration} := by
+  filter_upwards [reservoir_time_support rate duration hduration] with sample hs
+  intro columns slabs
+  apply (finiteWindowIndices sample columns slabs).finite_toSet.subset
+  intro index hi
+  rw [Finset.mem_coe, finiteWindowIndices_mem]
+  refine ⟨hi.1, ?_, hi.2.1⟩
+  have ht := (hs index.1 index.2).1
+  have hd : (0 : ℝ) < duration := hduration
+  have he := hi.2.2
+  unfold eventTime at he
+  by_contra hn
+  have hge : (slabs : ℝ) ≤ index.1.2 := by exact_mod_cast (show slabs ≤ index.1.2 by omega)
+  nlinarith
+
+theorem poissonMeasure_pgf (r a : ℝ≥0) (_ha : a ≤ 1) :
+    (∑' n : ℕ, poissonMeasure r {n} * (a : ℝ≥0∞) ^ n) =
+      ENNReal.ofReal (Real.exp (-((r : ℝ) * (1 - (a : ℝ))))) := by
+  let c : ℝ := Real.exp (-((r : ℝ) * (1 - (a : ℝ))))
+  let f : ℕ → ℝ := fun n =>
+    (Real.exp (-(r : ℝ)) * (r : ℝ) ^ n / (n.factorial : ℝ)) * (a : ℝ) ^ n
+  have hexp : c * Real.exp (-((r : ℝ) * (a : ℝ))) = Real.exp (-(r : ℝ)) := by
+    dsimp only [c]
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have hfun : f = fun n : ℕ => c * (Real.exp (-((r * a : ℝ≥0) : ℝ)) *
+      ((r * a : ℝ≥0) : ℝ) ^ n / (n.factorial : ℝ)) := by
+    funext n
+    dsimp only [f]
+    calc
+      _ = (c * Real.exp (-((r : ℝ) * (a : ℝ)))) *
+          ((r : ℝ) ^ n * (a : ℝ) ^ n) / (n.factorial : ℝ) := by rw [hexp]; ring
+      _ = _ := by simp only [NNReal.coe_mul, mul_pow]; ring
+  have hf : HasSum f c := by
+    rw [hfun]
+    simpa only [mul_one] using (ProbabilityTheory.hasSum_one_poissonMeasure (r * a)).mul_left c
+  have hnonneg : ∀ n, 0 ≤ f n := by intro n; dsimp only [f]; positivity
+  have hatom (n : ℕ) : poissonMeasure r {n} * (a : ℝ≥0∞) ^ n = ENNReal.ofReal (f n) := by
+    rw [poissonMeasure_singleton]
+    dsimp only [f]
+    rw [ENNReal.ofReal_mul (by positivity :
+      0 ≤ Real.exp (-(r : ℝ)) * (r : ℝ) ^ n / (n.factorial : ℝ)),
+      ENNReal.ofReal_pow a.2 n, ENNReal.ofReal_coe_nnreal]
+  calc
+    (∑' n : ℕ, poissonMeasure r {n} * (a : ℝ≥0∞) ^ n) =
+        ∑' n : ℕ, ENNReal.ofReal (f n) := tsum_congr hatom
+    _ = ENNReal.ofReal (∑' n : ℕ, f n) :=
+      (ENNReal.ofReal_tsum_of_nonneg hnonneg hf.summable).symm
+    _ = ENNReal.ofReal (Real.exp (-((r : ℝ) * (1 - (a : ℝ))))) := by
+      simpa only [c] using congrArg ENNReal.ofReal hf.tsum_eq
+
+theorem finitePi_smul_const {Index Value : Type*} [Fintype Index] [MeasurableSpace Value]
+    (coefficient : ℝ≥0) (laws : Index → Measure Value) [∀ i, IsFiniteMeasure (laws i)] :
+    Measure.pi (fun i => (coefficient : ℝ≥0∞) • laws i) =
+      (coefficient : ℝ≥0∞) ^ Fintype.card Index • Measure.pi laws := by
+  apply Measure.pi_eq
+  intro sets hsets
+  simp [Measure.smul_apply, smul_eq_mul, Measure.pi_pi, Finset.prod_mul_distrib]
+
+/-- Fixed-pattern splitting retains BOTH full marked arrays. The only
+assumptions are the two one-coordinate restricted measures. -/
+theorem finitePi_split_pattern {Index Value : Type*} [Fintype Index] [MeasurableSpace Value]
+    (law leftLaw rightLaw : Measure Value) [IsProbabilityMeasure law]
+    [IsProbabilityMeasure leftLaw] [IsProbabilityMeasure rightLaw]
+    (selected : Index → Prop) [DecidablePred selected] (region : Set Value)
+    (leftWeight rightWeight : ℝ≥0)
+    (hleft : law.restrict region = (leftWeight : ℝ≥0∞) • leftLaw)
+    (hright : law.restrict regionᶜ = (rightWeight : ℝ≥0∞) • rightLaw) :
+    ((Measure.pi (fun _ : Index => law)).restrict
+      (Set.univ.pi (fun i => if selected i then region else regionᶜ))).map
+        (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : Index => Value) selected) =
+      ((leftWeight : ℝ≥0∞) ^ Fintype.card {i // selected i} *
+        (rightWeight : ℝ≥0∞) ^ Fintype.card {i // ¬ selected i}) •
+      ((Measure.pi (fun _ : {i // selected i} => leftLaw)).prod
+        (Measure.pi (fun _ : {i // ¬ selected i} => rightLaw))) := by
+  rw [Measure.restrict_pi_pi]
+  rw [(measurePreserving_piEquivPiSubtypeProd
+    (fun i : Index => law.restrict (if selected i then region else regionᶜ)) selected).map_eq]
+  have hl : (fun i : {i // selected i} => law.restrict (if selected i.val then region else regionᶜ)) =
+      (fun _ : {i // selected i} => (leftWeight : ℝ≥0∞) • leftLaw) := by
+    funext i
+    simp [i.property, hleft]
+  have hr : (fun i : {i // ¬ selected i} => law.restrict (if selected i.val then region else regionᶜ)) =
+      (fun _ : {i // ¬ selected i} => (rightWeight : ℝ≥0∞) • rightLaw) := by
+    funext i
+    simp [i.property, hright]
+  rw [hl, hr, finitePi_smul_const, finitePi_smul_const,
+    Measure.prod_smul_left, Measure.prod_smul_right, smul_smul]
+
+end
+end CountableMarkedLocalClocks
+end Foundation.Rung0

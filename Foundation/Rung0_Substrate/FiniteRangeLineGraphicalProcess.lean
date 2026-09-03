@@ -3,11 +3,13 @@ Phase51: deterministic finite-range replay infrastructure. Probability-one
 barrier existence and the all-time construction are separate obligations.
 -/
 import Foundation.Rung0_Substrate.CountableMarkedLocalClocks
+import Mathlib.MeasureTheory.Function.Floor
 
 namespace Foundation.Rung0
 namespace FiniteRangeLineGraphicalProcess
 
 open MeasureTheory ProbabilityTheory Filter Set
+open Classical
 open scoped BigOperators ENNReal NNReal Topology
 
 noncomputable section
@@ -204,6 +206,653 @@ theorem barriers_unbounded_ae (rate duration : ℝ≥0) :
       ∃ boundary, bound ≤ boundary ∧ Barrier sample slab boundary := by
   rw [ae_all_iff]
   exact barriers_unbounded_oneSlab_ae rate duration
+
+def BarrierUpTo (sample : Sample) (slabs boundary : ℕ) : Prop :=
+  ∀ slab < slabs, Barrier sample slab boundary
+
+def barrierUpToEvent (slabs pair : ℕ) : Set Sample :=
+  {sample | BarrierUpTo sample slabs (2 * pair)}
+
+theorem measurableSet_barrierUpToEvent (slabs pair : ℕ) :
+    MeasurableSet (barrierUpToEvent slabs pair) := by
+  simpa only [barrierUpToEvent, BarrierUpTo, barrierEvent, Set.setOf_forall] using
+    (MeasurableSet.iInter fun slab => MeasurableSet.iInter fun (_ : slab < slabs) =>
+      measurableSet_barrierEvent slab pair)
+
+theorem barrierUpTo_inter_probability (rate duration : ℝ≥0) (slabs : ℕ)
+    (indices : Finset ℕ) :
+    clockMeasure rate duration (⋂ pair ∈ indices, barrierUpToEvent slabs pair) =
+      ∏ _pair ∈ indices, ENNReal.ofReal (Real.exp (-(rate * duration : ℝ≥0))) ^ (2 * slabs) := by
+  classical
+  let embed : ℕ × (Fin 2 × Fin slabs) → Cell :=
+    fun index => (2 * index.1 + index.2.1.val, index.2.2.val)
+  have hinj : Function.Injective embed := by
+    rintro ⟨i, k, s⟩ ⟨j, l, t⟩ h
+    have he := congrArg Prod.fst h
+    have hs := congrArg Prod.snd h
+    dsimp [embed] at he hs
+    have hk := k.isLt
+    have hl := l.isLt
+    apply Prod.ext
+    · omega
+    · apply Prod.ext
+      · apply Fin.ext
+        change k.val = l.val
+        omega
+      · exact Fin.ext hs
+  have hi := (clock_counts_independent rate duration).precomp hinj
+  have h := hi.measure_inter_preimage_eq_mul (indices ×ˢ Finset.univ)
+    (sets := fun _ => ({0} : Set ℕ)) (fun _ _ => measurableSet_singleton 0)
+  have hset : (⋂ index ∈ indices ×ˢ Finset.univ,
+      (fun sample => count sample (embed index)) ⁻¹' ({0} : Set ℕ)) =
+      ⋂ i ∈ indices, barrierUpToEvent slabs i := by
+    ext sample
+    simp only [Set.mem_iInter, Finset.mem_product, Finset.mem_univ, and_true,
+      Set.mem_preimage, Set.mem_singleton_iff]
+    constructor
+    · intro hall i hi slab hs
+      exact ⟨hall (i, 0, ⟨slab, hs⟩) hi, hall (i, 1, ⟨slab, hs⟩) hi⟩
+    · intro hall index hi
+      rcases index with ⟨i, k, slab⟩
+      fin_cases k
+      · exact (hall i hi slab.val slab.isLt).1
+      · exact (hall i hi slab.val slab.isLt).2
+  rw [hset] at h
+  rw [h, Finset.prod_product]
+  apply Finset.prod_congr rfl
+  intro i _
+  simp only [show ∀ index : Fin 2 × Fin slabs,
+      clockMeasure rate duration ((fun sample => count sample (embed (i, index))) ⁻¹' {0}) =
+        ENNReal.ofReal (Real.exp (-(rate * duration : ℝ≥0))) by
+    intro index; exact inactive_cell_probability rate duration _]
+  simp
+
+theorem barrierUpTo_probability (rate duration : ℝ≥0) (slabs pair : ℕ) :
+    clockMeasure rate duration (barrierUpToEvent slabs pair) =
+      ENNReal.ofReal (Real.exp (-(rate * duration : ℝ≥0))) ^ (2 * slabs) := by
+  simpa using barrierUpTo_inter_probability rate duration slabs {pair}
+
+theorem barrierUpToEvents_independent (rate duration : ℝ≥0) (slabs : ℕ) :
+    iIndepSet (barrierUpToEvent slabs) (clockMeasure rate duration) := by
+  apply (iIndepSet_iff_meas_biInter (measurableSet_barrierUpToEvent slabs)).mpr
+  intro indices
+  simp_rw [barrierUpTo_probability]
+  exact barrierUpTo_inter_probability rate duration slabs indices
+
+theorem commonBarriers_unbounded_ae (rate duration : ℝ≥0) :
+    ∀ᵐ sample ∂clockMeasure rate duration, ∀ slabs bound : ℕ,
+      ∃ boundary, bound ≤ boundary ∧ BarrierUpTo sample slabs boundary := by
+  rw [ae_all_iff]
+  intro slabs
+  have hsum : (∑' pair, clockMeasure rate duration (barrierUpToEvent slabs pair)) = ∞ := by
+    simp_rw [barrierUpTo_probability]
+    exact ENNReal.tsum_const_eq_top_of_ne_zero (by positivity)
+  have hmeasure := measure_limsup_eq_one (measurableSet_barrierUpToEvent slabs)
+    (barrierUpToEvents_independent rate duration slabs) hsum
+  have hae : ∀ᵐ sample ∂clockMeasure rate duration,
+      sample ∈ atTop.limsup (barrierUpToEvent slabs) :=
+    (mem_ae_iff_prob_eq_one (MeasurableSet.measurableSet_limsup
+      (measurableSet_barrierUpToEvent slabs))).mpr hmeasure
+  filter_upwards [hae] with sample hs
+  rw [mem_limsup_iff_frequently_mem, Filter.frequently_atTop] at hs
+  intro bound
+  obtain ⟨pair, hbound, hpair⟩ := hs bound
+  exact ⟨2 * pair, by omega, hpair⟩
+
+/-! ## Measurable chronological index words -/
+
+abbrev EventIndex := Cell × ℕ
+
+instance : MeasurableSpace (Finset EventIndex) := ⊤
+instance : MeasurableSingletonClass (Finset EventIndex) := ⟨fun _ => trivial⟩
+instance : MeasurableSpace (List EventIndex) := ⊤
+instance : MeasurableSingletonClass (List EventIndex) := ⟨fun _ => trivial⟩
+
+theorem measurable_finiteWindowIndices (columns slabs : ℕ) :
+    Measurable (fun sample => finiteWindowIndices sample columns slabs) := by
+  apply measurable_to_countable'
+  intro target
+  have heq : (fun sample => finiteWindowIndices sample columns slabs) ⁻¹' {target} =
+      ⋂ index : EventIndex, {sample |
+        (index.1.1 < columns ∧ index.1.2 < slabs ∧ index.2 < count sample index.1) ↔ index ∈ target} := by
+    ext sample
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iInter, Set.mem_setOf_eq]
+    rw [Finset.ext_iff]
+    simp_rw [finiteWindowIndices_mem]
+  rw [heq]
+  apply MeasurableSet.iInter
+  intro index
+  exact ((MeasurableSet.const _).inter ((MeasurableSet.const _).inter
+    (measurableSet_lt measurable_const (measurable_count index.1)))).iff (MeasurableSet.const _)
+
+def timeLE (duration : ℝ≥0) (sample : Sample) (i j : EventIndex) : Prop :=
+  eventTime duration sample i.1 i.2 ≤ eventTime duration sample j.1 j.2
+
+theorem measurableSet_timeLE (duration : ℝ≥0) (i j : EventIndex) :
+    MeasurableSet {sample | timeLE duration sample i j} :=
+  measurableSet_le (measurable_eventTime duration i.1 i.2) (measurable_eventTime duration j.1 j.2)
+
+theorem measurable_orderedInsert (duration : ℝ≥0) (index : EventIndex) (indices : List EventIndex) :
+    Measurable (fun sample => indices.orderedInsert (timeLE duration sample) index) := by
+  classical
+  induction indices with
+  | nil => exact measurable_const
+  | cons head tail ih =>
+    simp only [List.orderedInsert_cons]
+    exact Measurable.ite (measurableSet_timeLE duration index head) measurable_const
+      ((Measurable.of_discrete : Measurable (fun list : List EventIndex => head :: list)).comp ih)
+
+theorem measurable_insertionSort (duration : ℝ≥0) (indices : List EventIndex) :
+    Measurable (fun sample => indices.insertionSort (timeLE duration sample)) := by
+  classical
+  induction indices with
+  | nil => exact measurable_const
+  | cons head tail ih =>
+    simp only [List.insertionSort_cons]
+    have h : Measurable (fun pair : Sample × List EventIndex =>
+        pair.2.orderedInsert (timeLE duration pair.1) head) :=
+      measurable_from_prod_countable_left (fun list => measurable_orderedInsert duration head list)
+    exact h.comp (measurable_id.prodMk ih)
+
+def chronologicalIndices (duration : ℝ≥0) (sample : Sample) (columns slabs : ℕ) : List EventIndex :=
+  (finiteWindowIndices sample columns slabs).toList.insertionSort (timeLE duration sample)
+
+theorem measurable_chronologicalIndices (duration : ℝ≥0) (columns slabs : ℕ) :
+    Measurable (fun sample => chronologicalIndices duration sample columns slabs) := by
+  have hlist : Measurable (fun sample => (finiteWindowIndices sample columns slabs).toList) :=
+    (Measurable.of_discrete : Measurable (Finset.toList : Finset EventIndex → List EventIndex)).comp
+      (measurable_finiteWindowIndices columns slabs)
+  have hsort : Measurable (fun pair : Sample × List EventIndex =>
+      pair.2.insertionSort (timeLE duration pair.1)) :=
+    measurable_from_prod_countable_left (fun indices => measurable_insertionSort duration indices)
+  exact hsort.comp (measurable_id.prodMk hlist)
+
+theorem chronologicalIndices_mem (duration : ℝ≥0) (sample : Sample) (columns slabs : ℕ)
+    (index : EventIndex) : index ∈ chronologicalIndices duration sample columns slabs ↔
+      index.1.1 < columns ∧ index.1.2 < slabs ∧ index.2 < count sample index.1 := by
+  simp [chronologicalIndices, List.mem_insertionSort, finiteWindowIndices_mem]
+
+instance timeLE_total (duration : ℝ≥0) (sample : Sample) : Std.Total (timeLE duration sample) :=
+  ⟨fun _ _ => le_total _ _⟩
+
+instance timeLE_trans (duration : ℝ≥0) (sample : Sample) : IsTrans EventIndex (timeLE duration sample) :=
+  ⟨fun _ _ _ => le_trans⟩
+
+theorem sortIndices_filter (duration : ℝ≥0) (sample : Sample)
+    (hno : Function.Injective (fun index : EventIndex => eventTime duration sample index.1 index.2))
+    (indices : Finset EventIndex) (keep : EventIndex → Bool) :
+    (indices.toList.insertionSort (timeLE duration sample)).filter keep =
+      (indices.filter (fun index => keep index)).toList.insertionSort (timeLE duration sample) := by
+  apply List.Perm.eq_of_pairwise (le := timeLE duration sample)
+  · intro i j _ _ hij hji
+    exact hno (le_antisymm hij hji)
+  · exact (List.pairwise_insertionSort _ _).filter keep
+  · exact List.pairwise_insertionSort _ _
+  · apply (List.perm_ext_iff_of_nodup
+      (((List.perm_insertionSort _ _).symm.nodup indices.nodup_toList).filter keep)
+      ((List.perm_insertionSort _ _).symm.nodup (Finset.nodup_toList _))).mpr
+    intro index
+    simp
+
+theorem windowIndices_cut (sample : Sample) (columns slabs boundary : ℕ) (hbound : boundary ≤ columns) :
+    (finiteWindowIndices sample columns slabs).filter (fun index => index.1.1 < boundary) =
+      finiteWindowIndices sample boundary slabs := by
+  ext index
+  simp only [Finset.mem_filter, finiteWindowIndices_mem]
+  omega
+
+theorem chronologicalIndices_cut (duration : ℝ≥0) (sample : Sample)
+    (hno : Function.Injective (fun index : EventIndex => eventTime duration sample index.1 index.2))
+    (columns slabs boundary : ℕ) (hbound : boundary ≤ columns) :
+    (chronologicalIndices duration sample columns slabs).filter (fun index => index.1.1 < boundary) =
+      chronologicalIndices duration sample boundary slabs := by
+  unfold chronologicalIndices
+  rw [sortIndices_filter duration sample hno]
+  congr 2
+  simpa using windowIndices_cut sample columns slabs boundary hbound
+
+abbrev Payload := Label × ℝ
+
+def indexReplay (rule : RadiusOneRule Alphabet Payload) (sample : Sample)
+    (initial : Configuration Alphabet) (indices : List EventIndex) : Configuration Alphabet :=
+  replay rule initial (indices.map (fun index => (index.1.1, (mark sample index.1 index.2).2)))
+
+def finiteEvaluation (rule : RadiusOneRule Alphabet Payload) (duration : ℝ≥0) (sample : Sample)
+    (initial : Configuration Alphabet) (columns slabs : ℕ) (time : ℝ) : Configuration Alphabet :=
+  indexReplay rule sample initial ((chronologicalIndices duration sample columns slabs).filter
+    (fun index => eventTime duration sample index.1 index.2 ≤ time))
+
+theorem finiteEvaluation_barrier (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (sample : Sample)
+    (hno : Function.Injective (fun index : EventIndex => eventTime duration sample index.1 index.2))
+    (initial : Configuration Alphabet) (columns slabs boundary : ℕ)
+    (hbound : boundary ≤ columns) (hbarrier : BarrierUpTo sample slabs boundary) (time : ℝ) :
+    PrefixAgree boundary (finiteEvaluation rule duration sample initial columns slabs time)
+      (finiteEvaluation rule duration sample initial boundary slabs time) := by
+  let indices := (chronologicalIndices duration sample columns slabs).filter
+    (fun index => eventTime duration sample index.1 index.2 ≤ time)
+  have hinactive : ∀ event ∈ indices.map
+      (fun index => (index.1.1, (mark sample index.1 index.2).2)),
+      event.1 ≠ boundary ∧ event.1 ≠ boundary + 1 := by
+    intro event he
+    obtain ⟨index, hi, rfl⟩ := List.mem_map.mp he
+    have hmem := (chronologicalIndices_mem duration sample columns slabs index).mp
+      (List.mem_filter.mp hi).1
+    have hb := hbarrier index.1.2 hmem.2.1
+    constructor
+    · intro h
+      have hz : count sample index.1 = 0 := by
+        have he : index.1 = (boundary, index.1.2) := Prod.ext h rfl
+        rw [he]; exact hb.1
+      omega
+    · intro h
+      have hz : count sample index.1 = 0 := by
+        have he : index.1 = (boundary + 1, index.1.2) := Prod.ext h rfl
+        rw [he]; exact hb.2
+      omega
+  have h := replay_prefix_filter rule boundary _ hinactive (state := initial) (other := initial)
+    (fun _ _ => rfl)
+  have hfilter : (indices.map (fun index => (index.1.1, (mark sample index.1 index.2).2))).filter
+      (fun event => event.1 < boundary) =
+      (((chronologicalIndices duration sample boundary slabs).filter
+        (fun index => eventTime duration sample index.1 index.2 ≤ time)).map
+          (fun index => (index.1.1, (mark sample index.1 index.2).2))) := by
+    rw [List.filter_map]
+    congr 1
+    unfold indices
+    rw [List.filter_filter]
+    rw [← chronologicalIndices_cut duration sample hno columns slabs boundary hbound]
+    rw [List.filter_filter]
+    congr 1
+    funext index
+    exact Bool.and_comm _ _
+  rw [hfilter] at h
+  exact h
+
+section Measurability
+
+variable [MeasurableSpace Alphabet]
+
+theorem measurable_indexReplay_fixed (rule : RadiusOneRule Alphabet Payload)
+    (hupdate : ∀ center, Measurable (fun pair : Payload × Configuration Alphabet =>
+      rule.update center pair.1 pair.2)) (indices : List EventIndex) :
+    Measurable (fun pair : Sample × Configuration Alphabet => indexReplay rule pair.1 pair.2 indices) := by
+  induction indices with
+  | nil => exact measurable_snd
+  | cons head tail ih =>
+    have hmark : Measurable (fun pair : Sample × Configuration Alphabet =>
+        (mark pair.1 head.1 head.2).2) := (measurable_mark head.1 head.2).snd.comp measurable_fst
+    have hstep := (hupdate head.1.1).comp (hmark.prodMk measurable_snd)
+    exact ih.comp (measurable_fst.prodMk hstep)
+
+theorem measurable_timeFilter (duration : ℝ≥0) (time : ℝ) (indices : List EventIndex) :
+    Measurable (fun sample => indices.filter
+      (fun index => eventTime duration sample index.1 index.2 ≤ time)) := by
+  induction indices with
+  | nil => exact measurable_const
+  | cons head tail ih =>
+    simp only [List.filter_cons, decide_eq_true_eq]
+    exact Measurable.ite
+      (measurableSet_le (measurable_eventTime duration head.1 head.2) measurable_const)
+      ((Measurable.of_discrete : Measurable (fun list : List EventIndex => head :: list)).comp ih) ih
+
+theorem measurable_finiteEvaluation (rule : RadiusOneRule Alphabet Payload)
+    (hupdate : ∀ center, Measurable (fun pair : Payload × Configuration Alphabet =>
+      rule.update center pair.1 pair.2)) (duration : ℝ≥0) (columns slabs : ℕ) (time : ℝ) :
+    Measurable (fun pair : Sample × Configuration Alphabet =>
+      finiteEvaluation rule duration pair.1 pair.2 columns slabs time) := by
+  have hfilter : Measurable (fun pair : Sample × List EventIndex => pair.2.filter
+      (fun index => eventTime duration pair.1 index.1 index.2 ≤ time)) :=
+    measurable_from_prod_countable_left (fun indices => measurable_timeFilter duration time indices)
+  have hindices := hfilter.comp
+    (measurable_id.prodMk (measurable_chronologicalIndices duration columns slabs))
+  have hreplay : Measurable (fun pair : (Sample × Configuration Alphabet) × List EventIndex =>
+      indexReplay rule pair.1.1 pair.1.2 pair.2) :=
+    measurable_from_prod_countable_left (fun indices => measurable_indexReplay_fixed rule hupdate indices)
+  exact hreplay.comp (measurable_id.prodMk (hindices.comp measurable_fst))
+
+end Measurability
+
+def GoodClocks (duration : ℝ≥0) (sample : Sample) : Prop :=
+  (∀ cell rank, (mark sample cell rank).1 ∈ Ioc (0 : ℝ) duration) ∧
+  Function.Injective (fun index : EventIndex => eventTime duration sample index.1 index.2) ∧
+  ∀ slabs bound : ℕ, ∃ boundary, bound ≤ boundary ∧ BarrierUpTo sample slabs boundary
+
+theorem goodClocks_ae (rate duration : ℝ≥0) (hduration : 0 < duration) :
+    ∀ᵐ sample ∂clockMeasure rate duration, GoodClocks duration sample := by
+  filter_upwards [reservoir_time_support rate duration hduration,
+    markedClock_noTies rate duration hduration, commonBarriers_unbounded_ae rate duration]
+    with sample hs hn hb
+  refine ⟨hs, ?_, hb⟩
+  intro i j heq
+  by_contra hne
+  exact hn i j hne heq
+
+theorem measurableSet_barrierUpTo (slabs boundary : ℕ) :
+    MeasurableSet {sample | BarrierUpTo sample slabs boundary} := by
+  simp only [BarrierUpTo, Barrier, Set.setOf_forall, Set.setOf_and]
+  exact MeasurableSet.iInter fun slab => MeasurableSet.iInter fun _ =>
+    (measurableSet_singleton 0 |>.preimage (measurable_count (boundary, slab))).inter
+      (measurableSet_singleton 0 |>.preimage (measurable_count (boundary + 1, slab)))
+
+/-- Explicit null-bad-sample totalization; on good samples only a real barrier can be selected. -/
+def boundaryPred (sample : Sample) (slabs bound boundary : ℕ) : Prop :=
+  (bound ≤ boundary ∧ BarrierUpTo sample slabs boundary) ∨
+    (boundary = 0 ∧ ¬ ∃ b, bound ≤ b ∧ BarrierUpTo sample slabs b)
+
+theorem boundaryExists (sample : Sample) (slabs bound : ℕ) :
+    ∃ boundary, boundaryPred sample slabs bound boundary := by
+  by_cases h : ∃ b, bound ≤ b ∧ BarrierUpTo sample slabs b
+  · obtain ⟨b, hb⟩ := h
+    exact ⟨b, Or.inl hb⟩
+  · exact ⟨0, Or.inr ⟨rfl, h⟩⟩
+
+def selectedBoundary (sample : Sample) (slabs bound : ℕ) : ℕ :=
+  Nat.find (boundaryExists sample slabs bound)
+
+theorem selectedBoundary_spec {duration : ℝ≥0} {sample : Sample}
+    (hgood : GoodClocks duration sample) (slabs bound : ℕ) :
+    bound ≤ selectedBoundary sample slabs bound ∧
+      BarrierUpTo sample slabs (selectedBoundary sample slabs bound) := by
+  have h := Nat.find_spec (boundaryExists sample slabs bound)
+  rcases h with h | h
+  · exact h
+  · exact False.elim (h.2 (hgood.2.2 slabs bound))
+
+theorem measurableSet_boundaryPred (slabs bound boundary : ℕ) :
+    MeasurableSet {sample | boundaryPred sample slabs bound boundary} := by
+  have hex : MeasurableSet {sample | ∃ b, bound ≤ b ∧ BarrierUpTo sample slabs b} := by
+    simp only [Set.setOf_exists, Set.setOf_and]
+    exact MeasurableSet.iUnion fun b => (MeasurableSet.const _).inter (measurableSet_barrierUpTo slabs b)
+  exact ((MeasurableSet.const _).inter (measurableSet_barrierUpTo slabs boundary)).union
+    ((MeasurableSet.const _).inter hex.compl)
+
+theorem measurable_selectedBoundary (slabs bound : ℕ) :
+    Measurable (fun sample => selectedBoundary sample slabs bound) :=
+  measurable_find (fun sample => boundaryExists sample slabs bound)
+    (fun boundary => measurableSet_boundaryPred slabs bound boundary)
+
+def horizonSlabs (duration : ℝ≥0) (time : ℝ) : ℕ := ⌈max time 0 / duration⌉₊ + 1
+
+/-- Coordinatewise finite chronological replay at a measurable enclosing cut. -/
+def graphicalProcess (rule : RadiusOneRule Alphabet Payload) (duration : ℝ≥0) (sample : Sample)
+    (initial : Configuration Alphabet) (time : ℝ) : Configuration Alphabet :=
+  fun coordinate =>
+    finiteEvaluation rule duration sample initial
+      (selectedBoundary sample (horizonSlabs duration time) coordinate)
+      (horizonSlabs duration time) time coordinate
+
+theorem measurable_graphicalProcess [MeasurableSpace Alphabet] (rule : RadiusOneRule Alphabet Payload)
+    (hupdate : ∀ center, Measurable (fun pair : Payload × Configuration Alphabet =>
+      rule.update center pair.1 pair.2)) (duration : ℝ≥0) :
+    Measurable (fun pair : Sample × Configuration Alphabet =>
+      graphicalProcess rule duration pair.1 pair.2) := by
+  apply measurable_pi_lambda
+  intro time
+  apply measurable_pi_lambda
+  intro coordinate
+  exact Measurable.find
+    (fun boundary => (measurable_pi_apply coordinate).comp
+      (measurable_finiteEvaluation rule hupdate duration boundary (horizonSlabs duration time) time))
+    (fun boundary => (measurableSet_boundaryPred (horizonSlabs duration time) coordinate boundary).preimage
+      measurable_fst)
+    (fun pair => boundaryExists pair.1 (horizonSlabs duration time) coordinate)
+
+theorem finiteEvaluation_horizon (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (hduration : 0 < duration) (sample : Sample)
+    (hgood : GoodClocks duration sample) (initial : Configuration Alphabet)
+    (columns small large : ℕ) (hslabs : small ≤ large) (time : ℝ)
+    (htime : time ≤ (small : ℝ) * duration) :
+    finiteEvaluation rule duration sample initial columns large time =
+      finiteEvaluation rule duration sample initial columns small time := by
+  have hwindow : (finiteWindowIndices sample columns large).filter
+        (fun index => eventTime duration sample index.1 index.2 ≤ time) =
+      (finiteWindowIndices sample columns small).filter
+        (fun index => eventTime duration sample index.1 index.2 ≤ time) := by
+    ext index
+    simp only [Finset.mem_filter, finiteWindowIndices_mem]
+    constructor
+    · rintro ⟨⟨hc, hs, hr⟩, ht⟩
+      refine ⟨⟨hc, ?_, hr⟩, ht⟩
+      by_contra h
+      have hn : (small : ℝ) ≤ index.1.2 := by exact_mod_cast (show small ≤ index.1.2 by omega)
+      have hpos := (hgood.1 index.1 index.2).1
+      have hmul := mul_le_mul_of_nonneg_right hn duration.2
+      have hstrict : (small : ℝ) * duration < eventTime duration sample index.1 index.2 :=
+        lt_of_le_of_lt hmul (lt_add_of_pos_right _ hpos)
+      exact (not_lt_of_ge htime) (hstrict.trans_le ht)
+    · rintro ⟨⟨hc, hs, hr⟩, ht⟩
+      exact ⟨⟨hc, lt_of_lt_of_le hs hslabs, hr⟩, ht⟩
+  unfold finiteEvaluation chronologicalIndices
+  rw [sortIndices_filter duration sample hgood.2.1,
+    sortIndices_filter duration sample hgood.2.1]
+  congr 2
+  simpa only [decide_eq_true_eq] using congrArg Finset.toList hwindow
+
+theorem horizonSlabs_cover (duration : ℝ≥0) (hduration : 0 < duration) (time : ℝ) :
+    time < (horizonSlabs duration time : ℝ) * duration := by
+  have hd : (0 : ℝ) < duration := hduration
+  have hceil := Nat.le_ceil (max time 0 / (duration : ℝ))
+  have hle : max time 0 ≤ (⌈max time 0 / (duration : ℝ)⌉₊ : ℝ) * duration :=
+    (div_le_iff₀ hd).mp hceil
+  dsimp [horizonSlabs]
+  push_cast
+  nlinarith [le_max_left time 0]
+
+theorem finiteEvaluation_two_cuts (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (hduration : 0 < duration) (sample : Sample)
+    (hgood : GoodClocks duration sample) (initial : Configuration Alphabet)
+    (left right leftSlabs rightSlabs : ℕ)
+    (hleft : BarrierUpTo sample leftSlabs left)
+    (hright : BarrierUpTo sample rightSlabs right) (time : ℝ)
+    (htleft : time ≤ (leftSlabs : ℝ) * duration)
+    (htright : time ≤ (rightSlabs : ℝ) * duration) :
+    PrefixAgree (min left right)
+      (finiteEvaluation rule duration sample initial left leftSlabs time)
+      (finiteEvaluation rule duration sample initial right rightSlabs time) := by
+  intro coordinate hcoordinate
+  let reference := finiteEvaluation rule duration sample initial
+    (max left right) (max leftSlabs rightSlabs) time
+  have hl : reference coordinate =
+      finiteEvaluation rule duration sample initial left leftSlabs time coordinate := by
+    dsimp [reference]
+    rw [finiteEvaluation_horizon rule duration hduration sample hgood initial
+      (max left right) leftSlabs (max leftSlabs rightSlabs) (le_max_left _ _) time htleft]
+    exact finiteEvaluation_barrier rule duration sample hgood.2.1 initial
+      (max left right) leftSlabs left (le_max_left _ _) hleft time coordinate (by omega)
+  have hr : reference coordinate =
+      finiteEvaluation rule duration sample initial right rightSlabs time coordinate := by
+    dsimp [reference]
+    rw [finiteEvaluation_horizon rule duration hduration sample hgood initial
+      (max left right) rightSlabs (max leftSlabs rightSlabs) (le_max_right _ _) time htright]
+    exact finiteEvaluation_barrier rule duration sample hgood.2.1 initial
+      (max left right) rightSlabs right (le_max_right _ _) hright time coordinate (by omega)
+  exact hl.symm.trans hr
+
+theorem graphicalProcess_eq_finite (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (hduration : 0 < duration) (sample : Sample)
+    (hgood : GoodClocks duration sample) (initial : Configuration Alphabet)
+    (boundary slabs coordinate : ℕ) (hcoordinate : coordinate ≤ boundary)
+    (hbarrier : BarrierUpTo sample slabs boundary) (time : ℝ)
+    (htime : time ≤ (slabs : ℝ) * duration) :
+    graphicalProcess rule duration sample initial time coordinate =
+      finiteEvaluation rule duration sample initial boundary slabs time coordinate := by
+  have hs := selectedBoundary_spec hgood (horizonSlabs duration time) coordinate
+  exact finiteEvaluation_two_cuts rule duration hduration sample hgood initial
+    (selectedBoundary sample (horizonSlabs duration time) coordinate) boundary
+    (horizonSlabs duration time) slabs hs.2 hbarrier time
+    (le_of_lt (horizonSlabs_cover duration hduration time)) htime coordinate (by omega)
+
+/-- Whole-window agreement on one common clock sample; the cut depends on the
+observed spatial window and time horizon, never on the queried time. -/
+theorem finiteVolume_eventually_agree (rule : RadiusOneRule Alphabet Payload)
+    (duration : ℝ≥0) (hduration : 0 < duration) (sample : Sample)
+    (hgood : GoodClocks duration sample) (initial : Configuration Alphabet)
+    (observed : ℕ) (horizon : ℝ) :
+    ∃ slabs boundary, observed ≤ boundary ∧
+      ∀ columns, boundary ≤ columns → ∀ time, time ≤ horizon →
+        PrefixAgree observed (finiteEvaluation rule duration sample initial columns slabs time)
+          (graphicalProcess rule duration sample initial time) := by
+  let slabs := horizonSlabs duration horizon
+  obtain ⟨boundary, hob, hb⟩ := hgood.2.2 slabs observed
+  refine ⟨slabs, boundary, hob, ?_⟩
+  intro columns hc time ht coordinate hcoord
+  have htime : time ≤ (slabs : ℝ) * duration :=
+    ht.trans (le_of_lt (horizonSlabs_cover duration hduration horizon))
+  exact (finiteEvaluation_barrier rule duration sample hgood.2.1 initial
+    columns slabs boundary hc hb time coordinate (by omega)).trans
+    (graphicalProcess_eq_finite rule duration hduration sample hgood initial
+      boundary slabs coordinate (by omega) hb time htime).symm
+
+theorem measurable_timeFilter_joint (duration : ℝ≥0) (indices : List EventIndex) :
+    Measurable (fun pair : Sample × ℝ => indices.filter
+      (fun index => eventTime duration pair.1 index.1 index.2 ≤ pair.2)) := by
+  induction indices with
+  | nil => exact measurable_const
+  | cons head tail ih =>
+    simp only [List.filter_cons, decide_eq_true_eq]
+    exact Measurable.ite
+      (measurableSet_le ((measurable_eventTime duration head.1 head.2).comp measurable_fst) measurable_snd)
+      ((Measurable.of_discrete : Measurable (fun list : List EventIndex => head :: list)).comp ih) ih
+
+theorem measurable_finiteEvaluation_joint [MeasurableSpace Alphabet]
+    (rule : RadiusOneRule Alphabet Payload)
+    (hupdate : ∀ center, Measurable (fun pair : Payload × Configuration Alphabet =>
+      rule.update center pair.1 pair.2)) (duration : ℝ≥0) (columns slabs : ℕ) :
+    Measurable (fun pair : (Sample × Configuration Alphabet) × ℝ =>
+      finiteEvaluation rule duration pair.1.1 pair.1.2 columns slabs pair.2) := by
+  have hfilter : Measurable (fun pair : (Sample × ℝ) × List EventIndex => pair.2.filter
+      (fun index => eventTime duration pair.1.1 index.1 index.2 ≤ pair.1.2)) :=
+    measurable_from_prod_countable_left (fun indices => measurable_timeFilter_joint duration indices)
+  have hindices : Measurable (fun pair : (Sample × Configuration Alphabet) × ℝ =>
+      (chronologicalIndices duration pair.1.1 columns slabs).filter
+        (fun index => eventTime duration pair.1.1 index.1 index.2 ≤ pair.2)) :=
+    hfilter.comp ((measurable_fst.fst.prodMk measurable_snd).prodMk
+      ((measurable_chronologicalIndices duration columns slabs).comp measurable_fst.fst))
+  have hreplay : Measurable (fun pair : (Sample × Configuration Alphabet) × List EventIndex =>
+      indexReplay rule pair.1.1 pair.1.2 pair.2) :=
+    measurable_from_prod_countable_left (fun indices => measurable_indexReplay_fixed rule hupdate indices)
+  exact hreplay.comp (measurable_fst.prodMk hindices)
+
+theorem measurable_horizonSlabs (duration : ℝ≥0) : Measurable (horizonSlabs duration) := by
+  exact (((measurable_id.max measurable_const).div_const (duration : ℝ)).nat_ceil).add_const 1
+
+theorem measurable_graphicalProcess_joint [MeasurableSpace Alphabet]
+    (rule : RadiusOneRule Alphabet Payload)
+    (hupdate : ∀ center, Measurable (fun pair : Payload × Configuration Alphabet =>
+      rule.update center pair.1 pair.2)) (duration : ℝ≥0) :
+    Measurable (fun pair : (Sample × Configuration Alphabet) × ℝ =>
+      graphicalProcess rule duration pair.1.1 pair.1.2 pair.2) := by
+  apply measurable_pi_lambda
+  intro coordinate
+  have hboundary : Measurable (fun pair : Sample × ℕ => selectedBoundary pair.1 pair.2 coordinate) :=
+    measurable_from_prod_countable_left (fun slabs => measurable_selectedBoundary slabs coordinate)
+  have hslabs : Measurable (fun pair : (Sample × Configuration Alphabet) × ℝ =>
+      horizonSlabs duration pair.2) := (measurable_horizonSlabs duration).comp measurable_snd
+  have hcut := hboundary.comp (measurable_fst.fst.prodMk hslabs)
+  have heval : Measurable (fun pair : ((Sample × Configuration Alphabet) × ℝ) × (ℕ × ℕ) =>
+      finiteEvaluation rule duration pair.1.1.1 pair.1.1.2 pair.2.1 pair.2.2 pair.1.2 coordinate) :=
+    measurable_from_prod_countable_left (fun indices => (measurable_pi_apply coordinate).comp
+      (measurable_finiteEvaluation_joint rule hupdate duration indices.1 indices.2))
+  exact heval.comp (measurable_id.prodMk (hcut.prodMk hslabs))
+
+theorem timeFilter_right (duration : ℝ≥0) (sample : Sample) (indices : List EventIndex) (time : ℝ) :
+    ∀ᶠ other in 𝓝[≥] time, indices.filter
+      (fun index => eventTime duration sample index.1 index.2 ≤ other) =
+        indices.filter (fun index => eventTime duration sample index.1 index.2 ≤ time) := by
+  induction indices with
+  | nil => exact Filter.Eventually.of_forall (fun _ => rfl)
+  | cons head tail ih =>
+    by_cases h : eventTime duration sample head.1 head.2 ≤ time
+    · filter_upwards [ih, self_mem_nhdsWithin] with other ho ht
+      have hother := h.trans ht
+      simp [List.filter_cons, h, hother, ho]
+    · filter_upwards [ih, nhdsWithin_le_nhds (Iio_mem_nhds (lt_of_not_ge h))] with other ho ht
+      have hother : ¬ eventTime duration sample head.1 head.2 ≤ other := not_le_of_gt ht
+      simp [List.filter_cons, h, hother, ho]
+
+theorem timeFilter_left (duration : ℝ≥0) (sample : Sample) (indices : List EventIndex) (time : ℝ) :
+    ∀ᶠ other in 𝓝[<] time, indices.filter
+      (fun index => eventTime duration sample index.1 index.2 ≤ other) =
+        indices.filter (fun index => eventTime duration sample index.1 index.2 < time) := by
+  induction indices with
+  | nil => exact Filter.Eventually.of_forall (fun _ => rfl)
+  | cons head tail ih =>
+    by_cases h : eventTime duration sample head.1 head.2 < time
+    · filter_upwards [ih, nhdsWithin_le_nhds (Ioi_mem_nhds h)] with other ho ht
+      have hother : eventTime duration sample head.1 head.2 ≤ other := le_of_lt ht
+      simp [List.filter_cons, h, hother, ho]
+    · filter_upwards [ih, self_mem_nhdsWithin] with other ho ht
+      have hother : ¬ eventTime duration sample head.1 head.2 ≤ other := by
+        exact not_le_of_gt (lt_of_lt_of_le ht (le_of_not_gt h))
+      simp [List.filter_cons, h, hother, ho]
+
+/-- The product topology is used: every coordinate has right continuity and
+one coherent product-valued left limit, without any global event enumeration. -/
+def Cadlag [TopologicalSpace Alphabet] (path : ℝ → Configuration Alphabet) : Prop :=
+  (∀ time, Tendsto path (𝓝[≥] time) (𝓝 (path time))) ∧
+    ∀ time, ∃ leftState, Tendsto path (𝓝[<] time) (𝓝 leftState)
+
+theorem graphicalProcess_cadlag [TopologicalSpace Alphabet]
+    (rule : RadiusOneRule Alphabet Payload) (duration : ℝ≥0) (hduration : 0 < duration)
+    (sample : Sample) (hgood : GoodClocks duration sample) (initial : Configuration Alphabet) :
+    Cadlag (graphicalProcess rule duration sample initial) := by
+  constructor
+  · intro time
+    apply tendsto_pi_nhds.mpr
+    intro coordinate
+    let slabs := horizonSlabs duration time
+    let boundary := selectedBoundary sample slabs coordinate
+    have hb := selectedBoundary_spec hgood slabs coordinate
+    have hcover := horizonSlabs_cover duration hduration time
+    have heq : ∀ᶠ other in 𝓝[≥] time,
+        graphicalProcess rule duration sample initial other coordinate =
+          graphicalProcess rule duration sample initial time coordinate := by
+      filter_upwards [timeFilter_right duration sample (chronologicalIndices duration sample boundary slabs) time,
+        nhdsWithin_le_nhds (Iio_mem_nhds hcover)] with other hfilter htime
+      rw [graphicalProcess_eq_finite rule duration hduration sample hgood initial boundary slabs coordinate
+        hb.1 hb.2 other (le_of_lt htime),
+        graphicalProcess_eq_finite rule duration hduration sample hgood initial boundary slabs coordinate
+        hb.1 hb.2 time (le_of_lt hcover)]
+      unfold finiteEvaluation
+      rw [hfilter]
+    apply tendsto_const_nhds.congr'
+    filter_upwards [heq] with other h
+    exact h.symm
+  · intro time
+    let slabs := horizonSlabs duration time
+    let leftState : Configuration Alphabet := fun coordinate =>
+      let boundary := selectedBoundary sample slabs coordinate
+      indexReplay rule sample initial ((chronologicalIndices duration sample boundary slabs).filter
+        (fun index => eventTime duration sample index.1 index.2 < time)) coordinate
+    refine ⟨leftState, tendsto_pi_nhds.mpr ?_⟩
+    intro coordinate
+    let boundary := selectedBoundary sample slabs coordinate
+    have hb := selectedBoundary_spec hgood slabs coordinate
+    have hcover := horizonSlabs_cover duration hduration time
+    have heq : ∀ᶠ other in 𝓝[<] time,
+        graphicalProcess rule duration sample initial other coordinate = leftState coordinate := by
+      filter_upwards [timeFilter_left duration sample (chronologicalIndices duration sample boundary slabs) time,
+        nhdsWithin_le_nhds (Iio_mem_nhds hcover)] with other hfilter htime
+      rw [graphicalProcess_eq_finite rule duration hduration sample hgood initial boundary slabs coordinate
+        hb.1 hb.2 other (le_of_lt htime)]
+      unfold finiteEvaluation
+      rw [hfilter]
+    apply tendsto_const_nhds.congr'
+    filter_upwards [heq] with other h
+    exact h.symm
+
+theorem graphicalProcess_measurable_cadlag [MeasurableSpace Alphabet] [TopologicalSpace Alphabet]
+    (rule : RadiusOneRule Alphabet Payload)
+    (hupdate : ∀ center, Measurable (fun pair : Payload × Configuration Alphabet =>
+      rule.update center pair.1 pair.2)) (rate duration : ℝ≥0) (hduration : 0 < duration) :
+    Measurable (fun pair : (Sample × Configuration Alphabet) × ℝ =>
+      graphicalProcess rule duration pair.1.1 pair.1.2 pair.2) ∧
+    ∀ᵐ sample ∂clockMeasure rate duration, ∀ initial,
+      Cadlag (graphicalProcess rule duration sample initial) := by
+  refine ⟨measurable_graphicalProcess_joint rule hupdate duration, ?_⟩
+  filter_upwards [goodClocks_ae rate duration hduration] with sample hs
+  exact fun initial => graphicalProcess_cadlag rule duration hduration sample hs initial
 
 end
 end FiniteRangeLineGraphicalProcess

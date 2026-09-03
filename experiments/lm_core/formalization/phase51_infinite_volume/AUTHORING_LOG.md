@@ -47,3 +47,16 @@ running focused target; no final candidate certification relies on those
 overlapping iterations. From this disclosure onward, all source edits wait
 for the preceding invocation to terminate. No budget reset or discarded
 diagnostic is involved.
+
+## Intermediate checkpoint after invocation 26
+
+Status remains incomplete. Invocation 23 checked the actual marked physical
+update's radius-one read/write locality and measurability, including the local
+energy rate and its uniform positive bounds. Invocation 21 checked generic
+whole-window finite-replay agreement using common barriers. Invocation 26
+checked the Poisson generating-function identity and the two-sided fixed-pattern
+finite product splitting helper; the IID restart block still had elaboration
+errors. New front, finite-field bridge, and all-time cadlag source is present
+but has not yet received a complete successful combined check. All numbered
+snapshots and failures through invocation 26 are preserved. No capstone,
+umbrella import, scientific acceptance or full Phase51 completion is claimed.
