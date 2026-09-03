@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-03T06:05:25.863746Z",
+  "branch": "codex/iv04-iv05-bundle-20260903",
+  "commit": "25cfcce6948fc68e0cf144e629234348e740d3c2",
+  "content_sha256": "74af7e7cca6f5b9119628d5a40caa078775b13623bc018a2f012393b0c7eb51d",
+  "id": "20260903T060525Z-LM-CORE-RIG-handoff-74af7e7cca6f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Bounded builder authors IV04/IV05 within 150 minutes and 50 total Lean invocations, preserving logs; no canonical run before shared source adoption."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T060317Z-codex-retention-sensitivity-v12-author-d306ea0a",
+    "status": "complete",
+    "summary": "Native-compiled branch-local authoring Work lmw2-cecaa8af07cf2a6066a2c740b228758f published before proof search; two-module instrument frozen. This is development authoring authority, not a canonical qualification or Candidate.",
+    "validation": [
+      "Native manifest and WorkSpec schema/dependency/hypothesis validation; git diff --check"
+    ]
+  },
+  "schema_version": 1
+}
