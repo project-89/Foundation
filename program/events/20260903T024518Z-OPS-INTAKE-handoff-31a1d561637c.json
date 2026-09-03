@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-03T02:45:18.793835Z",
+  "branch": "codex/iv03-core-update-preparation-20260903",
+  "commit": "ea67e226f37ea60edc0b85a07499d8a776d2a9e2",
+  "content_sha256": "31a1d561637ca7ce0770e82b3ff299c8d33b2339961895666d6d5f6ee0d670ac",
+  "id": "20260903T024518Z-OPS-INTAKE-handoff-31a1d561637c",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Resolve metadata review, freeze branch-local authoring WorkSpec before proof search, then use a scoped source authoring session. Canonical source qualification remains separate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T024120Z-foundation-intake-author-c25957bd",
+    "status": "complete",
+    "summary": "Branch-local IV-03 preparation: preserve planning ancestry, append exactly one new Lean path as LM-CORE-RIG entry104, and add open formal hypothesis LMHYP-0036. No proof search, Lean source creation, registered run, main update or credit. Independent metadata review is in progress and must be resolved before authoring.",
+    "validation": [
+      "Hypothesis registry validation PASS for LMHYP-0036; definition digest bound; unchanged103-entry scope prefix and all non-scope packet fields checked; strict program PASS; diff whitespace PASS."
+    ]
+  },
+  "schema_version": 1
+}
