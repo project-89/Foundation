@@ -47,19 +47,45 @@ The actual source-adoption readiness preflight at descendant
    `docs/referee_transcripts/NURSERY_FINITE_LAW_BRIDGE_V1_2026-09-03.md`
    is outside that packet's write scope.
 
-Final author closure also cannot refresh the deterministic program views:
-the author lease covers only this experiment directory, and active integrator
-session `20260903T080613Z-codex-sol-23455f01` holds the generated-view paths.
-The rendered handoff was rejected before writing. The author session is to be
+That initial author closure could not refresh the deterministic program views:
+the author lease covered only this experiment directory, and integrator
+session `20260903T080613Z-codex-sol-23455f01` held the generated-view paths.
+The rendered handoff was rejected before writing. The author session was
 closed with the normal non-rendering handoff instead; its durable event's
-projection refresh remains an integrator prerequisite to readiness. This
-branch must not be described as integration-ready.
+projection refresh remained an integrator prerequisite to readiness.
 
 No packet amendment, stage transition, approval field, review fuse, full CI or
 direct main movement was used to evade these blockers. A lawful, narrowly
 scoped source-adoption decision is required before registering and executing
 the exact qualification from main. Do not run the manifest against a main
 snapshot that does not contain its source.
+
+## Authorized source-adoption preparation — 2026-09-03
+
+After explicit user authorization, the narrow preparation was made in two
+separate commits:
+
+1. Scope-only commit `1a94007b7a1b806dbff6982d780dd44ec16bb77f`
+   appended exactly the reserved report path. The packet had 104 unique scope
+   entries at SHA-256
+   `0af9e94e77a3fd082ce4743c86abe629e3579cc824423b756295d14444b39f0a`
+   and has 105 unique entries at scope-only SHA-256
+   `e8372154783acefedf7a3fcb2b82760361ca78f00a8bb043e31160176d7ad258`.
+2. Transition commit `1ca22db8b238ff74ccce865e8c8092d465fbff79`
+   used `foundationctl transition` to move `LM-CORE-RIG` from `scout` to
+   `proposed`, recording durable event
+   `20260903T154354Z-LM-CORE-RIG-transition-2b612b0de89c`.
+
+The transition grants permission for independent design/preregistration
+review only. It grants no scientific, runtime, learning, integration, or
+architecture credit. The source bundle remains byte-identical to corrected
+reviewed source `272da4e23b34b782ce5f132a79455563ac55fdbf`.
+`foundationctl check --strict` passes with 1,794 events.
+
+Readiness is not yet green because active Phase50 integrator session
+`20260903T154111Z-codex-sol-1ce5a574` currently owns the generated-view paths.
+It has been notified without interruption. The bridge has not touched those
+views, consumed a review fuse, registered a WorkSpec, or started an execution.
 
 After that qualification and review, a learning trial still needs a validated
 finite stochastic rate/scheduler implementation (or an explicitly different
