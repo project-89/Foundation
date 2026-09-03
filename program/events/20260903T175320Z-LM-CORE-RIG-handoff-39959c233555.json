@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-03T17:53:20.763395Z",
+  "branch": "codex/run-d9eb4ed1-20260903t171608z-1cb22878",
+  "commit": "89fd77cd2fea088d33f4631c98d7707cb76c74e6",
+  "content_sha256": "39959c233555aa208a87bcd64d0a41943be505cb3b110885a44180d06232c25e",
+  "id": "20260903T175320Z-LM-CORE-RIG-handoff-39959c233555",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct decision_maker may adjudicate only the exact finite credit-false Candidate ceiling. Do not rerun qualification, infer logical minimality, enter Phase51, render integration views, or grant architecture/scientific credit from this Review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260903T174445Z-fresh-lm-core-software-referee-f0c4685b",
+    "status": "complete",
+    "summary": "Independent Phase50 exact-source software Review PASS for Candidate be2b134520d8a4fcbe72866969c104d1de4b9cb3fde4b237730ca8a0789b9677. Nine hostile attacks resisted. The report preserves nonportable coordinator-only lifecycle evidence, non-hermetic toolchain/cache trust, observed-not-equality-frozen theorem counts, and the undischarged logical-minimality roadmap clause; no broader credit.",
+    "validation": [
+      "Report-only commit 125285c9f797af9550054324fcc2a97b5b504c0b; sealed Review 4806e93425d0caa44aa5d36cdae7a060ab741dbbea3bb90d02328720abed896f in object-only commit 89fd77cd2fea088d33f4631c98d7707cb76c74e6. Corrected native object-check PASS: object_count=3, stage=decision_pending, next_role=decision_maker, merge_state=clean, projection_sha256=b688c68b79e023b2b224bc8b6ccff3a56239ae4cad12877af65f41c08828d2fe. Review budget: malformed_records=[], software used=1, verdicts=[PASS], remaining=1."
+    ]
+  },
+  "schema_version": 1
+}
