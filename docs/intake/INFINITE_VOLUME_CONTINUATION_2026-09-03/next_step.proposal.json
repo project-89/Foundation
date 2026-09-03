@@ -1,0 +1,57 @@
+{
+  "title": "IV-03: fixed-budget count-plus-core update compatibility toward infinite volume",
+  "summary": "Continue the explicitly chosen infinite-volume direction under original roadmap RSCH-da622ed4f0e74fd717e3 Phase51. The dated crosswalk at docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03/README.md and crosswalk.json distinguishes original roadmap milestones from the recent Phase48 local-volume-rate and Phase49 V2 fixed-budget-cylinder source qualifications. Scope one next formal step: under budget < radius < innerVolume <= outerVolume, explicit adaptedness, equal history counts and halo phase restrictions, and active current-task nonalignment, determine one-step count-plus-core observation compatibility for corresponding core proposals and exact history/core preservation for outside-core proposals using the unchanged policy, gate and advance. Require concrete positive/terminal controls and ambient counterexamples testing removal of the strict buffer and nonalignment. Optional execution alias Phase50 belongs to the infinite-volume track and does not rename, replace or complete the original topology-generalization Phase50. This is inert intake, not a WorkSpec, proof, result, execution permission, dependency activation or credit.",
+  "domain_id": "formal_foundations",
+  "subdomain_id": "dynamical_systems",
+  "work_kind": "formal",
+  "priority": "P1",
+  "hypothesis_ids": [],
+  "success_criteria": [
+    "Preserve the original roadmap, selected-star and filtered-process intake bytes, all immutable Work objects, and the failed Phase49 V1 scar. Use docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03/crosswalk.json only as a source-bound planning snapshot, not a live status ledger or completion grant.",
+    "Before any proof attempt, register a separate exact WorkSpec and obtain the new Lean path aperture. Bind the Phase49 V2 and Phase47 sharp-good WorkSpec/Decision pairs recorded in the crosswalk; inherited Phase48 remains transitive. Name an appropriate formal hypothesis rather than borrowing an empirical hypothesis to satisfy registration.",
+    "Freeze the observation Q_r(s)=(s.history.count, strict-core phase restriction). Its count is global bookkeeping; do not call it a spatial phase cylinder, a full-history restriction, or a full-joint state projection.",
+    "Freeze budget B < radius r < innerVolume <= outerVolume, equal counts, LocalVolumeActualFieldAdapted at both volumes, equal full radius-halo phases, and explicit active current-task nonalignment. Derive the selector's current-task identity from actual_selection and count bounds; never assume update compatibility as a premise.",
+    "Prove that corresponding core-address nearest-neighbor phase proposals followed by the unchanged policy/gate/advance yield equal successor Q_r observations. Handle terminal states separately and keep record budget independent of physical volume.",
+    "Prove that every addressed proposal outside the strict core, including its halo endpoint, followed by the same update preserves the exact full history and core phase restriction within that volume.",
+    "Establish a non-vacuous positive regression with B=1,r=2,innerVolume=3,outerVolume=4, explicit active adapted nonaligned matched states, a positive-raw-rate core proposal changing the observed phase, and a positive-raw-rate outside-core proposal leaving Q_r unchanged.",
+    "Establish a strict-buffer control at B=r=1,volume=2: test a root uniform-quarter phase perturbed at halo site3 and proposing uniform-quarter phase. Verify source nonalignment, positive raw rate, unchanged core phase, and accepted count increment. The candidate witness remains unproved until the future exact formal run.",
+    "Establish a nonalignment control with B=1<r=2<volume=3: test a root uniform-quarter phase perturbed at far-boundary site7 and proposing uniform-quarter phase. Verify adaptedness, source alignment, positive raw rate, unchanged core phase, and accepted count increment. Do not claim canonical reachability.",
+    "Include budget-zero/terminal regression using the actual stopped advance, preserving the distinction between policy evaluation, budget-free raw rate, and an executed jump.",
+    "Use the existing axiom allowlist and a separately frozen focused build/audit. If a positive clause or required witness fails, retain the failure and stop or explicitly narrow the result; never change the old dynamics, gate, observation, controls or bounds after failure to obtain a pass.",
+    "Any eventual acceptance is limited to these one-step statements and controls. Do not claim reachable invariant closure, full-history/field cross-volume restriction, aggregate generator or normalized-kernel compatibility, path-law construction, Harris/local-clock existence, nonexplosion, infinite-volume existence/convergence, original Phase50/51 completion, NodeMeta, registry, runtime, device, scientific, integration or architecture-rung credit."
+  ],
+  "risks": [
+    "Original roadmap phases and recent execution aliases differ. A completed source qualification does not close the original milestone carrying the same number.",
+    "The strict budget buffer matters: at budget=radius the last active selected star can touch the halo endpoint excluded from the observable core.",
+    "Adaptedness alone permits already-aligned ambient states to accept an outside-core write. Such an ambient obstruction is not evidence of a failure on the canonical reachable law.",
+    "A pointwise invisible phase move may still change record count. A count-plus-core observation is not a spatial phase cylinder, and a per-atom obstruction does not prove aggregate generator inequality.",
+    "The global selector remains global. This step must derive its value only on the explicitly adapted finite states, not assume or announce general spatial controller locality.",
+    "One-step compatibility neither propagates the required state class nor constructs an infinite-volume process. Dyadic resolution limits and spatial infinite-volume limits are distinct.",
+    "Suggested source paths and planned dependencies grant no execution authority. This inert proposal does not activate or retry Phase49 or certify the separate pending governance optimization."
+  ],
+  "suggested_read_paths": [
+    "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03/README.md",
+    "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03/crosswalk.json",
+    "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03/NEXT_STEP.md",
+    "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json",
+    "program/research_backlog/RSCH-d28a12a88853f3a40633.json",
+    "program/research_backlog/RSCH-b4f32ea619d705bb599c.json",
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation/Rung0_Substrate/DegreeThreeStarChain.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainCLRWitness.lean",
+    "Foundation/Rung0_Substrate/FiniteRecordBudgetAdaptiveProcess.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocal.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalVolumeRateStabilization.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean",
+    "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/work_spec/a6452955919bdca19d7f191e1997bdd72064f2c4526c42dacb3f9cf3c999411f.json",
+    "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/decision/432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/PHASE47_LOCAL_SHARP_GOOD_INVARIANT_DECISION_2026-09-01.md",
+    "program/living_mind/work_objects/lmw2-609c8bd5b3a43c02ddb77d80317550f8/work_spec/e96652f9f88c6d8832d2cb14101d60b56975dd2d749726f48f4130f3e7b386ce.json",
+    "program/living_mind/work_objects/lmw2-609c8bd5b3a43c02ddb77d80317550f8/decision/935c41d53650cca4cc58d7a140ad290c83a807104d4d73f3c55997943e9eb344.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-609c8bd5b3a43c02ddb77d80317550f8/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_V2_DECISION_2026-09-02.md"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean"
+  ]
+}

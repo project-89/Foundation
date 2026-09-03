@@ -1,0 +1,205 @@
+{
+  "document_kind": "dated_non_authoritative_roadmap_crosswalk",
+  "schema_version": 1,
+  "action_authorized": false,
+  "execution_authorized": false,
+  "credit": false,
+  "authority_note": "A source-bound planning snapshot, not a new status ledger, WorkSpec, Review, Decision, formal registry entry, or evidence edge. Work IDs and immutable objects govern. IV labels below are descriptive navigation aliases only.",
+  "observation": {
+    "commit": "ec48c72d10f18dbecb9fca5be2e2459087be50e5",
+    "tree": "c8be259d3fc2c1aa51f95973678eef8827a4f537",
+    "date_utc": "2026-09-03"
+  },
+  "original_roadmap": {
+    "path": "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json",
+    "proposal_id": "RSCH-da622ed4f0e74fd717e3",
+    "content_sha256": "da622ed4f0e74fd717e33090849b162ffc4cebec2373c84e3e26b58b7d7817ed",
+    "file_sha256": "bc3acca93090551abc854ce72207794ebb6d4f2aa4f089fe09220dd3deecc9bc",
+    "milestone_policy": "Maintain a theorem-to-intake crosswalk: each completed formal capstone receives exactly one NodeMeta/registry entry, while every unresolved phase remains creditless and execution_authorized=false until separately adjudicated."
+  },
+  "related_intakes": [
+    {
+      "proposal_id": "RSCH-d28a12a88853f3a40633",
+      "path": "program/research_backlog/RSCH-d28a12a88853f3a40633.json",
+      "file_sha256": "bebf84200511a8e9e30b30be5b3e1c295b309452c0da41773c26b40482772b49",
+      "purpose": "Original selected-star sharpness and locality goal; listed source qualifications are partial instruments, not closure."
+    },
+    {
+      "proposal_id": "RSCH-b4f32ea619d705bb599c",
+      "path": "program/research_backlog/RSCH-b4f32ea619d705bb599c.json",
+      "file_sha256": "eb8664b00073445c7a92ec4f963eda32e39973e2ca8fe3ec1203b5a658c850e2",
+      "purpose": "Filtered oscillator process and dyadic path-law limit; do not identify resolution refinement with spatial infinite-volume construction."
+    }
+  ],
+  "original_milestones": [
+    {
+      "roadmap_phase": 48,
+      "original_criterion": "Phase48: construct a common measurable cadlag path carrier, natural filtration, adapted conditional Dynkin martingales, deterministic restart, and strong-Markov theorem for the finite physical learner; reuse rather than duplicate RSCH-b4f32ea619d705bb599c.",
+      "milestone_completion_claimed_by_this_crosswalk": false
+    },
+    {
+      "roadmap_phase": 49,
+      "original_criterion": "Phase49: state perturbation metrics and prove explicit degradation bounds under approximate phase readings, rate errors, selector margins, field errors, and actuator errors, with fail-closed thresholds and preserved terminal semantics.",
+      "milestone_completion_claimed_by_this_crosswalk": false
+    },
+    {
+      "roadmap_phase": 50,
+      "original_criterion": "Phase50: abstract the proof to bounded-degree local learning gadgets, identify the minimal structural hypotheses, and instantiate them on at least one non-star topology without importing a canonical destination oracle.",
+      "milestone_completion_claimed_by_this_crosswalk": false
+    },
+    {
+      "roadmap_phase": 51,
+      "original_criterion": "Phase51: build an infinite-volume process by a local-clock or Harris graphical construction, prove nonexplosion/local well-posedness, and establish finite-volume convergence for cylinder events before any thermodynamic-limit learning claim.",
+      "milestone_completion_claimed_by_this_crosswalk": false
+    },
+    {
+      "roadmap_phase": 52,
+      "original_criterion": "Phase52: derive the discrete jump generator from a continuous oscillator ODE or SDE regime, or prove a quantitative approximation theorem with explicit scale separation, metastability, and finite-horizon error.",
+      "milestone_completion_claimed_by_this_crosswalk": false
+    },
+    {
+      "roadmap_phase": 53,
+      "original_criterion": "Phase53: define measured work, heat, entropy production, and dissipation per accepted update; prove sound upper and lower energetic bounds without identifying correctness, coherence, or information with thermodynamic efficiency.",
+      "milestone_completion_claimed_by_this_crosswalk": false
+    },
+    {
+      "roadmap_phase": 54,
+      "original_criterion": "Phase54: preregister one device protocol with fixed topology, calibration, observation map, uncertainty, controls, and immutable raw-evidence receipt; validate only the exact tested realization and preserve rollback or rejection semantics.",
+      "milestone_completion_claimed_by_this_crosswalk": false
+    }
+  ],
+  "executed_work": [
+    {
+      "execution_label": "Phase47 / marked-censor component",
+      "navigation_alias": "IV-foundation",
+      "work_id": "lmw2-7d8b61526e3808976ada124f227061c3",
+      "display_id": "LMFORMAL_PHASE47_FINITE_MARKED_JUMP_CENSOR_001",
+      "observed_decision_disposition": "complete",
+      "work_spec_sha256": "58d7284e23dccdf1537f12a6353ace82c44dbc165a0fc22f94ee2d074b0498a6",
+      "work_spec_path": "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/work_spec/58d7284e23dccdf1537f12a6353ace82c44dbc165a0fc22f94ee2d074b0498a6.json",
+      "decision_sha256": "3fabb9562745d29b574fc449847058e088f3e99b55bb504bfac2ea36d6e87a9f",
+      "decision_path": "program/living_mind/work_objects/lmw2-7d8b61526e3808976ada124f227061c3/decision/3fabb9562745d29b574fc449847058e088f3e99b55bb504bfac2ea36d6e87a9f.json",
+      "decision_report": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7d8b61526e3808976ada124f227061c3/PHASE47_FINITE_MARKED_JUMP_CENSOR_DECISION_2026-09-01.md",
+      "source_paths": [
+        "Foundation/Rung0_Substrate/FiniteMarkedJumpCensor.lean"
+      ],
+      "bounded_interpretation": "Exact full-state marked-edge and occupation bookkeeping; anticipative indices, not a projected Markov law.",
+      "original_roadmap_milestone_completion": false
+    },
+    {
+      "execution_label": "Phase47 / sharp-good component",
+      "navigation_alias": "IV-foundation",
+      "work_id": "lmw2-2a8d316a09bfb20113a1a81cfa43c2ed",
+      "display_id": "LMFORMAL_PHASE47_LOCAL_SHARP_GOOD_INVARIANT_001",
+      "observed_decision_disposition": "complete",
+      "work_spec_sha256": "a6452955919bdca19d7f191e1997bdd72064f2c4526c42dacb3f9cf3c999411f",
+      "work_spec_path": "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/work_spec/a6452955919bdca19d7f191e1997bdd72064f2c4526c42dacb3f9cf3c999411f.json",
+      "decision_sha256": "432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5",
+      "decision_path": "program/living_mind/work_objects/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/decision/432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5.json",
+      "decision_report": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2a8d316a09bfb20113a1a81cfa43c2ed/PHASE47_LOCAL_SHARP_GOOD_INVARIANT_DECISION_2026-09-01.md",
+      "source_paths": [
+        "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace.lean"
+      ],
+      "bounded_interpretation": "Source-relative phase-edge locality on sharp-good states, with an adapted ambient outside-star-write counterexample; not spatial locality of the global selector.",
+      "original_roadmap_milestone_completion": false
+    },
+    {
+      "execution_label": "Phase47 / continuous-time component",
+      "navigation_alias": "IV-foundation",
+      "work_id": "lmw2-68583fd78eaf19d6731bd5124420f994",
+      "display_id": "LMFORMAL_PHASE47_LOCAL_SELECTED_STAR_TRACE_CONTINUOUS_TIME_001",
+      "observed_decision_disposition": "complete",
+      "work_spec_sha256": "fba57483a419b1c3841e43162e1a77982cbfbfb47a15d69a856fdd4281382fd8",
+      "work_spec_path": "program/living_mind/work_objects/lmw2-68583fd78eaf19d6731bd5124420f994/work_spec/fba57483a419b1c3841e43162e1a77982cbfbfb47a15d69a856fdd4281382fd8.json",
+      "decision_sha256": "eb5c38ab8e8bddb8de0b03306fcfaa1a210cca3614ba3a42445e5a651d805f02",
+      "decision_path": "program/living_mind/work_objects/lmw2-68583fd78eaf19d6731bd5124420f994/decision/eb5c38ab8e8bddb8de0b03306fcfaa1a210cca3614ba3a42445e5a651d805f02.json",
+      "decision_report": "experiments/lm_core/reconciliation/v2_receipts/lmw2-68583fd78eaf19d6731bd5124420f994/PHASE47_LOCAL_SELECTED_STAR_TRACE_CONTINUOUS_TIME_DECISION_2026-09-01.md",
+      "source_paths": [
+        "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime.lean"
+      ],
+      "bounded_interpretation": "One-sided finite-volume raw and physical completion lower bounds plus fenced trace bookkeeping; not the complete Theta or process-limit milestone.",
+      "original_roadmap_milestone_completion": false
+    },
+    {
+      "execution_label": "Phase48 / local-volume rates",
+      "navigation_alias": "IV-01",
+      "work_id": "lmw2-12b188dee455cdb25143fcf89accab7a",
+      "display_id": "LMFORMAL_LOCAL_VOLUME_RATE_STABILIZATION_001",
+      "observed_decision_disposition": "complete",
+      "work_spec_sha256": "be2d4fddfd4a267a55d3cbcf90688ecb467c2d1ea865f7f1b49f78a9fe6793b3",
+      "work_spec_path": "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/work_spec/be2d4fddfd4a267a55d3cbcf90688ecb467c2d1ea865f7f1b49f78a9fe6793b3.json",
+      "decision_sha256": "81a0350f382448480b751635f7295cf84c9646b5ee0e62c49f3dff46c717273a",
+      "decision_path": "program/living_mind/work_objects/lmw2-12b188dee455cdb25143fcf89accab7a/decision/81a0350f382448480b751635f7295cf84c9646b5ee0e62c49f3dff46c717273a.json",
+      "decision_report": "experiments/lm_core/reconciliation/v2_receipts/lmw2-12b188dee455cdb25143fcf89accab7a/PHASE48_LOCAL_VOLUME_RATE_STABILIZATION_DECISION_2026-09-02.md",
+      "source_paths": [
+        "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalVolumeRateStabilization.lean"
+      ],
+      "bounded_interpretation": "Addressed raw-rate formula/positivity, one initial-address all-volume stability witness, and diagonal normalized phase-marginal nonprojectivity.",
+      "original_roadmap_milestone_completion": false
+    },
+    {
+      "execution_label": "Phase49 V1 / failed qualification",
+      "navigation_alias": "retained-failure",
+      "work_id": "lmw2-da3a1bc2ab802ea89797308e2ce39547",
+      "display_id": "LMFORMAL_LOCAL_FIXED_BUDGET_CYLINDER_QUALIFICATION_001",
+      "observed_decision_disposition": "blocked",
+      "work_spec_sha256": "cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb",
+      "work_spec_path": "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/work_spec/cee364b1ef333b4acfb741ee879e8c1ba1f057764cc76d92e698e3cac1ab2dbb.json",
+      "decision_sha256": "5491959a71ee66aecc28740a3e420fc589d7ee31fa429a526e0e04b483d9bcd1",
+      "decision_path": "program/living_mind/work_objects/lmw2-da3a1bc2ab802ea89797308e2ce39547/decision/5491959a71ee66aecc28740a3e420fc589d7ee31fa429a526e0e04b483d9bcd1.json",
+      "decision_report": "experiments/lm_core/reconciliation/v2_receipts/lmw2-da3a1bc2ab802ea89797308e2ce39547/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_FORMAL_BLOCKED_DECISION_2026-09-02.md",
+      "source_paths": [],
+      "bounded_interpretation": "Failed dynamic audit, FATAL Review and BLOCKED Decision; no retrospective qualification or retry.",
+      "original_roadmap_milestone_completion": false
+    },
+    {
+      "execution_label": "Phase49 V2 / fixed-budget cylinders",
+      "navigation_alias": "IV-02",
+      "work_id": "lmw2-609c8bd5b3a43c02ddb77d80317550f8",
+      "display_id": "LMFORMAL_LOCAL_FIXED_BUDGET_CYLINDER_QUALIFICATION_002",
+      "observed_decision_disposition": "complete",
+      "work_spec_sha256": "e96652f9f88c6d8832d2cb14101d60b56975dd2d749726f48f4130f3e7b386ce",
+      "work_spec_path": "program/living_mind/work_objects/lmw2-609c8bd5b3a43c02ddb77d80317550f8/work_spec/e96652f9f88c6d8832d2cb14101d60b56975dd2d749726f48f4130f3e7b386ce.json",
+      "decision_sha256": "935c41d53650cca4cc58d7a140ad290c83a807104d4d73f3c55997943e9eb344",
+      "decision_path": "program/living_mind/work_objects/lmw2-609c8bd5b3a43c02ddb77d80317550f8/decision/935c41d53650cca4cc58d7a140ad290c83a807104d4d73f3c55997943e9eb344.json",
+      "decision_report": "experiments/lm_core/reconciliation/v2_receipts/lmw2-609c8bd5b3a43c02ddb77d80317550f8/PHASE49_LOCAL_FIXED_BUDGET_CYLINDER_COMPATIBILITY_V2_DECISION_2026-09-02.md",
+      "source_paths": [
+        "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean"
+      ],
+      "bounded_interpretation": "Fixed-budget terminal-gated raw PHASE-generator equality on strict-core cylinders, under all seven explicit premises; not full-joint compatibility or a process.",
+      "original_roadmap_milestone_completion": false
+    }
+  ],
+  "next_scoping_alias": {
+    "alias": "IV-03",
+    "optional_execution_label": "Phase50 (infinite-volume track)",
+    "original_roadmap_owner": "RSCH-da622ed4f0e74fd717e3:Phase51",
+    "replaces_original_roadmap_phase50": false,
+    "scope_document": "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03/NEXT_STEP.md",
+    "registration_state": "inert_intake_only_no_executable_WorkSpec",
+    "scope_kind": "one-step fixed-budget count-plus-core restriction compatibility with a strict budget buffer and two ambient obstruction controls"
+  },
+  "remaining_obligations": [
+    {
+      "id": "IV-03",
+      "obligation": "Under budget < radius < innerVolume <= outerVolume, explicit adaptedness, matched halo phases/counts and active current-task nonalignment, compare count-plus-core observations after corresponding core proposals and preserve history/core for outside-core proposals. Establish strict-buffer and nonalignment counterexample controls without claiming reachable-law or aggregate-generator results."
+    },
+    {
+      "id": "IV-later-joint",
+      "obligation": "Establish the needed reachable-state, controller, field, and full-joint local compatibility; a phase-only generator result cannot supply it."
+    },
+    {
+      "id": "IV-later-local-clocks",
+      "obligation": "Construct the actual infinite-volume local-clock law with a justified local state domain, control of influence from far sites, and local well-posedness/nonexplosion."
+    },
+    {
+      "id": "IV-later-limit",
+      "obligation": "Prove the appropriate finite-volume-to-infinite-volume cylinder/path-law convergence and any required uniqueness or identification."
+    },
+    {
+      "id": "other-roadmap",
+      "obligation": "Keep original filtered-process, robustness, non-star topology, oscillator realization, energy accounting, and device milestones distinct; do not close or erase them through execution numbering."
+    }
+  ],
+  "integration_note": "This planning snapshot and the separate governance-fixture optimization do not modify the Phase49 evidence or authorize a new run. No generated projections, Lean source, packet scopes, old intake records or immutable Work objects are changed by this document."
+}
