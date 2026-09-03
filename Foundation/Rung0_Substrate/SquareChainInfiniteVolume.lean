@@ -114,6 +114,58 @@ def squareRateSystem (m : ℕ) (hm : 0 < m) : RateSystem (RawState m) where
     rw [rawPushedRate_sum]
     exact rawProposal_exit_positive m hm state hactive
 
+abbrev RawAddress (m : ℕ) := Fin (2 * m + 2) × Bool
+
+def rawAddressPhase (m : ℕ) (state : RawState m) (address : RawAddress m) :
+    GadgetPhase (2 * m + 2) :=
+  indexedCyclicNeighbor (dyadicResolution_positive 0) state.phase address
+
+def rawAddressRate (m : ℕ) (hm : 0 < m) (state : RawState m) (address : RawAddress m) : ℝ :=
+  rawProposalRate m hm state (rawAddressPhase m state address)
+
+def rawAddressDestination (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (address : RawAddress m) : RawState m :=
+  advance (squareLaw m hm) (policyAt (squareLaw m hm) state) state
+    (rawAddressPhase m state address)
+
+theorem rawProposalRate_of_forbidden (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (phase : GadgetPhase (2 * m + 2))
+    (hforbidden : ¬ CyclicNearestNeighborMove (dyadicResolution_positive 0) state.phase phase) :
+    rawProposalRate m hm state phase = 0 := by
+  unfold rawProposalRate
+  split_ifs
+  · rfl
+  · exact cyclicGridSparseKuramotoRate_eq_zero_of_forbidden 1 1
+      (preCoupling (squareLaw m hm) state) (by norm_num) (by norm_num) hforbidden
+
+/-- Reindex proposals, not destinations: collisions of the raw advance are retained. -/
+theorem rawPushedRate_eq_address_sum (m : ℕ) (hm : 0 < m) (state next : RawState m) :
+    rawPushedRate m hm state next =
+      ∑ address : RawAddress m, if rawAddressDestination m hm state address = next
+        then rawAddressRate m hm state address else 0 := by
+  let allowed := fun phase : GadgetPhase (2 * m + 2) =>
+    CyclicNearestNeighborMove (dyadicResolution_positive 0) state.phase phase
+  let summand := fun phase : GadgetPhase (2 * m + 2) =>
+    if advance (squareLaw m hm) (policyAt (squareLaw m hm) state) state phase = next
+      then rawProposalRate m hm state phase else 0
+  change (∑ phase, summand phase) = _
+  calc
+    _ = ∑ phase ∈ Finset.univ.filter allowed, summand phase := by
+      symm
+      apply Finset.sum_subset (Finset.filter_subset _ _)
+      intro phase _ hnot
+      have hf : ¬ allowed phase := by simpa [allowed] using hnot
+      simp [summand, rawProposalRate_of_forbidden m hm state phase hf]
+    _ = ∑ phase : {phase // allowed phase}, summand phase := by
+      apply Finset.sum_subtype
+      intro phase
+      simp [allowed]
+    _ = ∑ address : RawAddress m,
+        summand ((cyclicNeighborEquiv (by norm_num [dyadicResolution]) state.phase) address) := by
+      exact (Equiv.sum_comp (cyclicNeighborEquiv (by norm_num [dyadicResolution]) state.phase)
+        (fun phase => summand phase)).symm
+    _ = _ := by rfl
+
 def physicalProjection (m : ℕ) (hm : 0 < m) (state : RawState m) :
     GadgetPhase (2 * m + 2) × CLRCouplingFieldDynamics.CouplingField (2 * m + 2) :=
   (state.phase, preCoupling (squareLaw m hm) state)
@@ -609,6 +661,225 @@ theorem graphicalProcess_field_eq_anchor
   have hglobal := graphicalProcess_goodAt_anchor duration hduration sample hclocks
     initial initialFront boundary slabs hinitial hinitbound hbarrier time htime front hanchor
   exact hglobal.1.trans hanchor.1.symm
+
+theorem graphicalProcess_front_bounded
+    (duration : ℝ≥0) (hduration : 0 < duration) (sample : Sample)
+    (hclocks : GoodClocks duration sample) (initial : PhysicalState)
+    (initialFront : ℕ) (hinitial : GoodAt initialFront initial) (T : ℝ) :
+    ∃ boundary slabs : ℕ, initialFront ≤ boundary ∧ T ≤ (slabs : ℝ) * duration ∧
+      BarrierUpTo sample slabs boundary ∧
+      ∀ time, time ≤ T → ∃ front, initialFront ≤ front ∧ front ≤ boundary ∧
+        GoodAt front (graphicalProcess squareLocalRule duration sample initial time) := by
+  let slabs := horizonSlabs duration T
+  have hT : T ≤ (slabs : ℝ) * duration := (horizonSlabs_cover duration hduration T).le
+  obtain ⟨boundary, hb, hbarrier⟩ := hclocks.2.2 slabs initialFront
+  refine ⟨boundary, slabs, hb, hT, hbarrier, ?_⟩
+  intro time ht
+  obtain ⟨front, ha, hlow, hupp⟩ := finiteEvaluation_goodAt duration sample initial
+    boundary slabs initialFront boundary hbarrier hinitial hb time
+  exact ⟨front, hlow, hupp, graphicalProcess_goodAt_anchor duration hduration sample hclocks
+    initial initialFront boundary slabs hinitial hb hbarrier time (ht.trans hT) front ha⟩
+
+/-- All-time one-front sharp-good closure, with an actual finite front bound
+on every bounded window. No terminal task budget is used in this process. -/
+theorem infiniteFront_sharpGood_invariant (initial : PhysicalState) (initialFront : ℕ)
+    (hinitial : GoodAt initialFront initial) :
+    ∀ᵐ sample ∂clockMeasure columnClockRate clockSlabWidth,
+      ∀ T : ℝ, ∃ boundary, ∀ time, time ≤ T → ∃ front,
+        initialFront ≤ front ∧ front ≤ boundary ∧ GoodAt front (infinitePhysicalProcess sample initial time) := by
+  filter_upwards [goodClocks_ae columnClockRate clockSlabWidth clockSlabWidth_positive] with sample hc
+  intro T
+  obtain ⟨boundary, slabs, _, _, _, hg⟩ := graphicalProcess_front_bounded clockSlabWidth
+    clockSlabWidth_positive sample hc initial initialFront hinitial T
+  exact ⟨boundary, hg⟩
+
+/-- A single finite actual ring-time certificate controls the entire coupling
+field throughout each bounded horizon, not merely any one coordinate. -/
+theorem infiniteFront_finiteWrites (initial : PhysicalState) (initialFront : ℕ)
+    (hinitial : GoodAt initialFront initial) :
+    ∀ᵐ sample ∂clockMeasure columnClockRate clockSlabWidth,
+      ∀ T : ℝ, ∃ (boundary slabs : ℕ) (times : Finset ℝ),
+        BarrierUpTo sample slabs boundary ∧
+        (∀ time, time ≤ T → physicalField (infinitePhysicalProcess sample initial time) =
+          physicalField (finiteEvaluation squareLocalRule clockSlabWidth sample initial boundary slabs time)) ∧
+        (∀ time, time ≤ T → ∃ front, front ≤ boundary ∧ GoodAt front (infinitePhysicalProcess sample initial time)) ∧
+        (∀ s t, s ≤ t → t ≤ T → (∀ u ∈ times, ¬ (s < u ∧ u ≤ t)) →
+          physicalField (infinitePhysicalProcess sample initial s) =
+            physicalField (infinitePhysicalProcess sample initial t)) := by
+  filter_upwards [goodClocks_ae columnClockRate clockSlabWidth clockSlabWidth_positive] with sample hc
+  intro T
+  obtain ⟨boundary, slabs, hb, hT, hbarrier, hg⟩ := graphicalProcess_front_bounded clockSlabWidth
+    clockSlabWidth_positive sample hc initial initialFront hinitial T
+  let indices := chronologicalIndices clockSlabWidth sample boundary slabs
+  let times : Finset ℝ := (indices.map (fun i => eventTime clockSlabWidth sample i.1 i.2)).toFinset
+  have hanchor (time : ℝ) (ht : time ≤ T) : physicalField (infinitePhysicalProcess sample initial time) =
+      physicalField (finiteEvaluation squareLocalRule clockSlabWidth sample initial boundary slabs time) :=
+    graphicalProcess_field_eq_anchor clockSlabWidth clockSlabWidth_positive sample hc initial
+      initialFront boundary slabs hinitial hb hbarrier time (ht.trans hT)
+  refine ⟨boundary, slabs, times, hbarrier, hanchor, ?_, ?_⟩
+  · intro time ht
+    obtain ⟨front, _, hfront, hgood⟩ := hg time ht
+    exact ⟨front, hfront, hgood⟩
+  · intro s t hst ht hquiet
+    rw [hanchor s (hst.trans ht), hanchor t ht]
+    have hfilter : indices.filter (fun i => eventTime clockSlabWidth sample i.1 i.2 ≤ s) =
+        indices.filter (fun i => eventTime clockSlabWidth sample i.1 i.2 ≤ t) := by
+      apply List.filter_congr
+      intro i hi
+      have hm : eventTime clockSlabWidth sample i.1 i.2 ∈ times := by
+        simp only [times, List.mem_toFinset, List.mem_map]
+        exact ⟨i, hi, rfl⟩
+      apply decide_eq_decide.mpr
+      constructor
+      · exact fun hs => hs.trans hst
+      · intro hit
+        by_contra his
+        exact hquiet _ hm ⟨lt_of_not_ge his, hit⟩
+    unfold finiteEvaluation
+    rw [hfilter]
+
+theorem rawAddressRate_bounds (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (hgood : GadgetSharpGood (finiteGeometry m hm) state) (hactive : ¬ state.history.Terminal)
+    (address : RawAddress m) : rateLower ≤ rawAddressRate m hm state address ∧
+      rawAddressRate m hm state address ≤ rateUpper := by
+  let bits : Fin (3 * m + 1) → Bool := fun e => decide (comparisonField state.history.count e.val = b)
+  have hbits : (fun e : Fin (3 * m + 1) => binaryLevel (bits e)) =
+      (fun e => comparisonField state.history.count e.val) := by
+    funext e
+    rcases comparisonField_binary state.history.count e.val with h | h <;>
+      simp [bits, h, binaryLevel, b_gt_a.ne, b_gt_a.ne']
+  have hmove : CyclicNearestNeighborMove (dyadicResolution_positive 0) state.phase
+      (rawAddressPhase m state address) := indexedCyclicNeighbor_allowed (by norm_num [dyadicResolution]) _ _
+  obtain ⟨site, _, _, hother⟩ := hmove
+  have hmove' : CyclicNearestNeighborMove (dyadicResolution_positive 0) state.phase
+      (rawAddressPhase m state address) := indexedCyclicNeighbor_allowed (by norm_num [dyadicResolution]) _ _
+  have hb := (finiteBinary_rawRate_eq_and_bounds (finiteGeometry m hm) bits hmove' site hother).2
+  change rateLower ≤ rawProposalRate m hm state (rawAddressPhase m state address) ∧
+    rawProposalRate m hm state (rawAddressPhase m state address) ≤ rateUpper
+  rw [rawProposalRate, if_neg hactive, finiteAdapted_preCoupling_eq m hm state hgood.1, ← hbits]
+  exact hb
+
+def finiteProposalIntensity (m : ℕ) : ℝ≥0 :=
+  ⟨CountableMarkedLocalClocks.FiniteAddressThinning.proposalIntensity (RawAddress m) rateUpper,
+    (CountableMarkedLocalClocks.FiniteAddressThinning.proposalIntensity_positive
+      (A := RawAddress m) rateUpper rateUpper_positive).le⟩
+
+theorem finiteProposalIntensity_positive (m : ℕ) : 0 < finiteProposalIntensity m :=
+  CountableMarkedLocalClocks.FiniteAddressThinning.proposalIntensity_positive
+    (A := RawAddress m) rateUpper rateUpper_positive
+
+def finiteProposalMarkLaw (m : ℕ) : Measure (RawAddress m × ℝ) :=
+  FiniteAddressThinning.law (RawAddress m)
+
+instance finiteProposalMarkLaw_probability (m : ℕ) : IsProbabilityMeasure (finiteProposalMarkLaw m) := by
+  unfold finiteProposalMarkLaw
+  infer_instance
+
+def rawAcceptedMarks (m : ℕ) (hm : 0 < m) (state : RawState m) : Set (RawAddress m × ℝ) :=
+  FiniteAddressThinning.accepted (rawAddressRate m hm state) rateUpper
+
+def rawMarkDestination (m : ℕ) (hm : 0 < m) (state : RawState m) :
+    (RawAddress m × ℝ) → RawState m :=
+  FiniteAddressThinning.destination (rawAddressDestination m hm state)
+
+/-- The operational accepted block has the original raw jump row, an independent
+unit exponential seed, and the entire unused proposal stream as a fresh factor. -/
+theorem finiteRaw_active_block_law (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (hgood : GadgetSharpGood (finiteGeometry m hm) state) (hactive : ¬ state.history.Terminal) :
+    let P := iidLaw ((expMeasure (finiteProposalIntensity m : ℝ)).prod (finiteProposalMarkLaw m))
+    P.map (fun sample =>
+      (FirstAccepted.normalize ((squareRateSystem m hm).exitIntensity state)
+        (FirstAccepted.output (rawAcceptedMarks m hm state) (rawMarkDestination m hm state) sample),
+       iidDrop (FirstAccepted.index (rawAcceptedMarks m hm state) sample + 1) sample)) =
+      (((squareRateSystem m hm).jumpRow state).toMeasure.prod (expMeasure 1)).prod P := by
+  let r := rawAddressRate m hm state
+  let d := rawAddressDestination m hm state
+  have hr0 : ∀ a, 0 ≤ r a := fun a => (rateLower_positive.le.trans
+    (rawAddressRate_bounds m hm state hgood hactive a).1)
+  have hr1 : ∀ a, r a ≤ rateUpper := fun a => (rawAddressRate_bounds m hm state hgood hactive a).2
+  have hpush : ∀ next, FiniteAddressThinning.pushed r d next = (squareRateSystem m hm).rate state next :=
+    fun next => (rawPushedRate_eq_address_sum m hm state next).symm
+  obtain ⟨q, hq1, hqmass, hscale, _, hpos⟩ :=
+    FiniteAddressThinning.rateSystem_mark_data (squareRateSystem m hm) state hactive
+      r rateUpper rateUpper_positive hr0 hr1 d hpush
+  exact FirstAccepted.one_block (finiteProposalIntensity m) q (finiteProposalIntensity_positive m) hq1
+    ((squareRateSystem m hm).exitIntensity state)
+    ((squareRateSystem m hm).exitIntensity_positive hactive) hscale
+    (finiteProposalMarkLaw m) (rawAcceptedMarks m hm state)
+    (FiniteAddressThinning.measurable_accepted r rateUpper) hpos hqmass
+    (rawMarkDestination m hm state) (FiniteAddressThinning.measurable_destination d)
+    ((squareRateSystem m hm).jumpRow state).toMeasure
+    (ENNReal.ofReal ((squareRateSystem m hm).exitIntensity state / finiteProposalIntensity m))
+    (FiniteAddressThinning.rateSystem_mark_factor (squareRateSystem m hm) state hactive
+      r rateUpper rateUpper_positive hr0 hr1 d hpush)
+
+abbrev FiniteRawStream (m : ℕ) := FirstAccepted.Stream (RawAddress m × ℝ)
+
+def finiteRawProposalLaw (m : ℕ) : Measure (FiniteRawStream m) :=
+  iidLaw ((expMeasure (finiteProposalIntensity m : ℝ)).prod (finiteProposalMarkLaw m))
+
+instance finiteRawProposalLaw_probability (m : ℕ) : IsProbabilityMeasure (finiteRawProposalLaw m) := by
+  letI : IsProbabilityMeasure (expMeasure (finiteProposalIntensity m : ℝ)) :=
+    isProbabilityMeasure_expMeasure (finiteProposalIntensity_positive m)
+  unfold finiteRawProposalLaw
+  infer_instance
+
+def finiteRawConsume (m : ℕ) (hm : 0 < m) (z : RawState m × FiniteRawStream m) :
+    (RawState m × ℝ) × FiniteRawStream m :=
+  if z.1.history.Terminal then
+    ((z.1, (finiteProposalIntensity m : ℝ) * (z.2 0).1), iidDrop 1 z.2)
+  else
+    (FirstAccepted.normalize ((squareRateSystem m hm).exitIntensity z.1)
+      (FirstAccepted.output (rawAcceptedMarks m hm z.1) (rawMarkDestination m hm z.1) z.2),
+     iidDrop (FirstAccepted.index (rawAcceptedMarks m hm z.1) z.2 + 1) z.2)
+
+theorem measurable_finiteRawConsume (m : ℕ) (hm : 0 < m) : Measurable (finiteRawConsume m hm) := by
+  apply measurable_from_prod_countable_right
+  intro state
+  by_cases ht : state.history.Terminal
+  · simpa only [finiteRawConsume, if_pos ht] using
+      (measurable_const.prodMk (measurable_const.mul (measurable_pi_apply 0).fst)).prodMk
+        (measurable_iidDrop (A := ℝ × (RawAddress m × ℝ)) 1)
+  · have ha := FiniteAddressThinning.measurable_accepted (rawAddressRate m hm state) rateUpper
+    have hd := FiniteAddressThinning.measurable_destination (rawAddressDestination m hm state)
+    have ho := (FirstAccepted.measurable_normalize ((squareRateSystem m hm).exitIntensity state)).comp
+      (FirstAccepted.measurable_output (rawAcceptedMarks m hm state) ha (rawMarkDestination m hm state) hd)
+    have htail := measurable_iidDrop_random (FirstAccepted.measurable_index (rawAcceptedMarks m hm state) ha)
+    simpa only [finiteRawConsume, if_neg ht] using ho.prodMk htail
+
+theorem finiteRawConsume_good (m : ℕ) (hm : 0 < m) (state : RawState m) (sample : FiniteRawStream m)
+    (hg : GadgetSharpGood (finiteGeometry m hm) state) :
+    GadgetSharpGood (finiteGeometry m hm) (finiteRawConsume m hm (state,sample)).1.1 := by
+  by_cases ht : state.history.Terminal
+  · simpa only [finiteRawConsume, if_pos ht] using hg
+  · simp only [finiteRawConsume, if_neg ht, FirstAccepted.normalize, FirstAccepted.output,
+      rawMarkDestination, FiniteAddressThinning.destination, rawAddressDestination]
+    exact gadgetSharpGood_advance_move (finiteGeometry m hm) (by norm_num) hg
+      (indexedCyclicNeighbor_allowed (by norm_num [dyadicResolution]) _ _)
+
+theorem finiteRawConsume_block_law (m : ℕ) (hm : 0 < m) (state : RawState m)
+    (hg : GadgetSharpGood (finiteGeometry m hm) state) :
+    (finiteRawProposalLaw m).map (fun sample => finiteRawConsume m hm (state,sample)) =
+      (((squareRateSystem m hm).jumpRow state).toMeasure.prod (expMeasure 1)).prod (finiteRawProposalLaw m) := by
+  by_cases ht : state.history.Terminal
+  · have hr := (squareRateSystem m hm).jumpRow_stopped ht
+    rw [hr, PMF.toMeasure_pure]
+    simpa only [finiteRawProposalLaw, finiteRawConsume, if_pos ht] using
+      stopped_block_law (finiteProposalIntensity m : ℝ) (finiteProposalIntensity_positive m)
+        (finiteProposalMarkLaw m) state
+  · simpa only [finiteRawProposalLaw, finiteRawConsume, if_neg ht] using
+      finiteRaw_active_block_law m hm state hg ht
+
+def finiteRawAcceptedSequence (m : ℕ) (hm : 0 < m) (initial : RawState m) :=
+  FiniteConsumption.sequence (finiteRawConsume m hm) initial
+
+theorem finiteRawAcceptedSequence_law (m : ℕ) (hm : 0 < m) (initial : RawState m)
+    (hg : GadgetSharpGood (finiteGeometry m hm) initial) :
+    (finiteRawProposalLaw m).map (finiteRawAcceptedSequence m hm initial) =
+      seededJumpMeasure (squareRateSystem m hm) initial :=
+  FiniteConsumption.sequence_law (finiteRawProposalLaw m) (squareRateSystem m hm)
+    (finiteRawConsume m hm) (measurable_finiteRawConsume m hm)
+    (GadgetSharpGood (finiteGeometry m hm)) initial hg (finiteRawConsume_good m hm) (finiteRawConsume_block_law m hm)
 
 end
 end SquareChainInfiniteVolume

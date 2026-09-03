@@ -1,0 +1,1492 @@
+/-
+Phase51: explicit countable independent count/time/label/thinning coordinates.
+No Poisson-process or graphical-existence property is supplied as a premise.
+-/
+import Foundation.Rung0_Substrate.TimedFiniteWordLawProjectivity
+import Foundation.Rung0_Substrate.TimedFiniteWordLawFinalProjectivity
+import Foundation.Rung0_Substrate.OrderedArrivalOrderStatisticsAll
+import Foundation.Rung0_Substrate.FinitePushedRateJumpProcessClock
+import Mathlib.Probability.Independence.InfinitePi
+import Mathlib.Probability.BorelCantelli
+import Mathlib.Probability.Distributions.Poisson.Basic
+
+namespace Foundation.Rung0
+namespace CountableMarkedLocalClocks
+
+open MeasureTheory ProbabilityTheory Set Filter
+open scoped BigOperators ENNReal NNReal Topology
+
+noncomputable section
+
+abbrev Cell := ℕ × ℕ
+abbrev Label := Fin 4
+abbrev Mark := ℝ × (Label × ℝ)
+abbrev CellSample := ℕ × (ℕ → Mark)
+abbrev Sample := Cell → CellSample
+
+def labelMeasure : Measure Label := (PMF.uniformOfFintype Label).toMeasure
+
+instance labelMeasure_probability : IsProbabilityMeasure labelMeasure := by
+  unfold labelMeasure
+  infer_instance
+
+def markMeasure (duration : ℝ≥0) : Measure Mark :=
+  (TimedFiniteWordLaw.intervalTimeLaw duration).prod
+    (labelMeasure.prod (TimedFiniteWordLaw.intervalTimeLaw 1))
+
+instance markMeasure_probability (duration : ℝ≥0) : IsProbabilityMeasure (markMeasure duration) := by
+  unfold markMeasure
+  infer_instance
+
+def markSequenceMeasure (duration : ℝ≥0) : Measure (ℕ → Mark) :=
+  Measure.infinitePi (fun _ : ℕ => markMeasure duration)
+
+instance markSequenceMeasure_probability (duration : ℝ≥0) :
+    IsProbabilityMeasure (markSequenceMeasure duration) := by
+  unfold markSequenceMeasure
+  infer_instance
+
+def cellMeasure (rate duration : ℝ≥0) : Measure CellSample :=
+  (poissonMeasure (rate * duration)).prod (markSequenceMeasure duration)
+
+instance cellMeasure_probability (rate duration : ℝ≥0) :
+    IsProbabilityMeasure (cellMeasure rate duration) := by
+  unfold cellMeasure
+  infer_instance
+
+/-- Count, times, four labels and thinning marks are explicit independent products. -/
+def clockMeasure (rate duration : ℝ≥0) : Measure Sample :=
+  Measure.infinitePi (fun _ : Cell => cellMeasure rate duration)
+
+instance clockMeasure_isProbabilityMeasure (rate duration : ℝ≥0) :
+    IsProbabilityMeasure (clockMeasure rate duration) := by
+  unfold clockMeasure
+  infer_instance
+
+theorem clockMeasure_probability (rate duration : ℝ≥0) :
+    IsProbabilityMeasure (clockMeasure rate duration) := inferInstance
+
+def count (sample : Sample) (cell : Cell) : ℕ := (sample cell).1
+
+def mark (sample : Sample) (cell : Cell) (rank : ℕ) : Mark := (sample cell).2 rank
+
+def eventTime (duration : ℝ≥0) (sample : Sample) (cell : Cell) (rank : ℕ) : ℝ :=
+  (cell.2 : ℝ) * duration + (mark sample cell rank).1
+
+def word (sample : Sample) (cell : Cell) : List Mark :=
+  List.ofFn (fun rank : Fin (count sample cell) => mark sample cell rank.val)
+
+theorem word_length (sample : Sample) (cell : Cell) :
+    (word sample cell).length = count sample cell := by simp [word]
+
+theorem measurable_count (cell : Cell) : Measurable (fun sample => count sample cell) := by
+  unfold count
+  fun_prop
+
+@[fun_prop] theorem measurable_mark (cell : Cell) (rank : ℕ) :
+    Measurable (fun sample => mark sample cell rank) := by
+  unfold mark
+  fun_prop
+
+theorem measurable_eventTime (duration : ℝ≥0) (cell : Cell) (rank : ℕ) :
+    Measurable (fun sample => eventTime duration sample cell rank) := by
+  unfold eventTime mark
+  fun_prop
+
+theorem clockMeasure_map_cell (rate duration : ℝ≥0) (cell : Cell) :
+    (clockMeasure rate duration).map (fun sample => sample cell) = cellMeasure rate duration := by
+  exact Measure.infinitePi_map_eval _ _
+
+theorem cellMeasure_map_count (rate duration : ℝ≥0) :
+    (cellMeasure rate duration).map Prod.fst = poissonMeasure (rate * duration) := by
+  simp [cellMeasure]
+
+theorem cellMeasure_map_marks (rate duration : ℝ≥0) :
+    (cellMeasure rate duration).map Prod.snd = markSequenceMeasure duration := by
+  simp [cellMeasure]
+
+theorem clockMeasure_map_count (rate duration : ℝ≥0) (cell : Cell) :
+    (clockMeasure rate duration).map (fun sample => count sample cell) =
+      poissonMeasure (rate * duration) := by
+  rw [show (fun sample => count sample cell) = Prod.fst ∘ (fun sample => sample cell) by rfl,
+    ← Measure.map_map (by fun_prop) (by fun_prop), clockMeasure_map_cell,
+    cellMeasure_map_count]
+
+theorem clockMeasure_map_mark (rate duration : ℝ≥0) (cell : Cell) (rank : ℕ) :
+    (clockMeasure rate duration).map (fun sample => mark sample cell rank) = markMeasure duration := by
+  rw [show (fun sample => mark sample cell rank) =
+      (fun marks : ℕ → Mark => marks rank) ∘ Prod.snd ∘ (fun sample => sample cell) by rfl,
+    ← Measure.map_map (by fun_prop) (by fun_prop),
+    ← Measure.map_map (by fun_prop) (by fun_prop), clockMeasure_map_cell, cellMeasure_map_marks]
+  exact Measure.infinitePi_map_eval _ _
+
+theorem clock_cells_independent (rate duration : ℝ≥0) :
+    iIndepFun (fun cell (sample : Sample) => sample cell) (clockMeasure rate duration) :=
+  iIndepFun_infinitePi (X := fun _ => id) (fun _ => measurable_id)
+
+theorem clock_counts_independent (rate duration : ℝ≥0) :
+    iIndepFun (fun cell (sample : Sample) => count sample cell) (clockMeasure rate duration) :=
+  iIndepFun_infinitePi (X := fun _ => Prod.fst) (fun _ => by fun_prop)
+
+theorem cell_count_marks_independent (rate duration : ℝ≥0) :
+    IndepFun Prod.fst Prod.snd (cellMeasure rate duration) := by
+  exact indepFun_prod measurable_id measurable_id
+
+theorem cell_count_atom (rate duration : ℝ≥0) (cell : Cell) (n : ℕ) :
+    clockMeasure rate duration {sample | count sample cell = n} =
+      ENNReal.ofReal (Real.exp (-(rate * duration : ℝ≥0)) *
+        ((rate * duration : ℝ≥0) : ℝ) ^ n / (n.factorial : ℝ)) := by
+  rw [← poissonMeasure_singleton]
+  rw [← clockMeasure_map_count rate duration cell, Measure.map_apply (measurable_count cell)
+    (measurableSet_singleton n)]
+  rfl
+
+theorem inactive_cell_probability (rate duration : ℝ≥0) (cell : Cell) :
+    clockMeasure rate duration {sample | count sample cell = 0} =
+      ENNReal.ofReal (Real.exp (-(rate * duration : ℝ≥0))) := by
+  rw [cell_count_atom]
+  simp
+
+theorem clockMeasure_map_reservoir (rate duration : ℝ≥0) (cell : Cell) :
+    (clockMeasure rate duration).map (fun sample => (sample cell).2) =
+      markSequenceMeasure duration := by
+  rw [show (fun sample : Sample => (sample cell).2) = Prod.snd ∘ (fun sample => sample cell)
+    by rfl, ← Measure.map_map (by fun_prop) (by fun_prop), clockMeasure_map_cell,
+    cellMeasure_map_marks]
+
+theorem clock_marks_independent (rate duration : ℝ≥0) :
+    iIndepFun (fun index : Cell × ℕ => fun sample => mark sample index.1 index.2)
+      (clockMeasure rate duration) := by
+  apply iIndepFun_uncurry' (fun cell rank => measurable_mark cell rank)
+  · exact iIndepFun_infinitePi (X := fun _ => Prod.snd) (fun _ => by fun_prop)
+  · intro cell
+    rw [iIndepFun_iff_map_fun_eq_infinitePi_map (fun rank => measurable_mark cell rank)]
+    change (clockMeasure rate duration).map (fun sample => (sample cell).2) = _
+    rw [clockMeasure_map_reservoir]
+    simp_rw [clockMeasure_map_mark]
+    rfl
+
+theorem clockMeasure_map_time (rate duration : ℝ≥0) (cell : Cell) (rank : ℕ) :
+    (clockMeasure rate duration).map (fun sample => (mark sample cell rank).1) =
+      TimedFiniteWordLaw.intervalTimeLaw duration := by
+  rw [show (fun sample => (mark sample cell rank).1) =
+    Prod.fst ∘ (fun sample => mark sample cell rank) by rfl,
+    ← Measure.map_map (by fun_prop) (measurable_mark cell rank), clockMeasure_map_mark]
+  simp [markMeasure]
+
+theorem reservoir_time_support (rate duration : ℝ≥0) (hduration : 0 < duration) :
+    ∀ᵐ sample ∂clockMeasure rate duration, ∀ cell rank,
+      (mark sample cell rank).1 ∈ Ioc (0 : ℝ) duration := by
+  rw [ae_all_iff]
+  intro cell
+  rw [ae_all_iff]
+  intro rank
+  have hs : ∀ᵐ time ∂TimedFiniteWordLaw.intervalTimeLaw duration,
+      time ∈ Ioc (0 : ℝ) duration := by
+    rw [ae_iff]
+    change TimedFiniteWordLaw.intervalTimeLaw duration (Ioc (0 : ℝ) duration)ᶜ = 0
+    rw [measure_compl measurableSet_Ioc (measure_ne_top _ _)]
+    simp [TimedFiniteWordLaw.intervalTimeLaw_apply_Ioc duration hduration]
+  rw [← clockMeasure_map_time rate duration cell rank] at hs
+  exact ae_of_ae_map (by fun_prop) hs
+
+theorem two_shifted_times_ne (rate duration : ℝ≥0) (hduration : 0 < duration)
+    (first second : Cell × ℕ) (hne : first ≠ second) (s t : ℝ) :
+    ∀ᵐ sample ∂clockMeasure rate duration,
+      s + (mark sample first.1 first.2).1 ≠ t + (mark sample second.1 second.2).1 := by
+  let μ := TimedFiniteWordLaw.intervalTimeLaw duration
+  let D : Set (ℝ × ℝ) := {pair | s + pair.1 = t + pair.2}
+  have hD : MeasurableSet D := measurableSet_eq_fun (by fun_prop) (by fun_prop)
+  have hnull : (μ.prod μ) D = 0 := by
+    apply Measure.measure_prod_null_of_ae_null hD
+    filter_upwards [] with x
+    have hset : Prod.mk x ⁻¹' D = {s + x - t} := by
+      ext y
+      simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_singleton_iff, D]
+      constructor <;> intro h <;> linarith
+    rw [hset]
+    exact OrderedArrivalOrderStatistics.intervalTimeLaw_singleton_zero duration hduration _
+  have hind := ((clock_marks_independent rate duration).indepFun hne).comp
+    (show Measurable (Prod.fst : Mark → ℝ) by fun_prop)
+    (show Measurable (Prod.fst : Mark → ℝ) by fun_prop)
+  have hmap := hind.map_prod_eq_prod_map_map
+    (by fun_prop) (by fun_prop)
+  change (clockMeasure rate duration).map
+    (fun sample => ((mark sample first.1 first.2).1, (mark sample second.1 second.2).1)) =
+    ((clockMeasure rate duration).map (fun sample => (mark sample first.1 first.2).1)).prod
+      ((clockMeasure rate duration).map (fun sample => (mark sample second.1 second.2).1)) at hmap
+  rw [clockMeasure_map_time, clockMeasure_map_time] at hmap
+  rw [ae_iff]
+  simp only [not_not]
+  change clockMeasure rate duration
+    ((fun sample => ((mark sample first.1 first.2).1,
+      (mark sample second.1 second.2).1)) ⁻¹' D) = 0
+  rw [← Measure.map_apply (by fun_prop) hD, hmap]
+  exact hnull
+
+/-- All reservoir times are distinct after their slab translations, almost surely. -/
+theorem markedClock_noTies (rate duration : ℝ≥0) (hduration : 0 < duration) :
+    ∀ᵐ sample ∂clockMeasure rate duration, ∀ first second : Cell × ℕ,
+      first ≠ second → eventTime duration sample first.1 first.2 ≠
+        eventTime duration sample second.1 second.2 := by
+  rw [ae_all_iff]
+  intro first
+  rw [ae_all_iff]
+  intro second
+  by_cases h : first = second
+  · exact Filter.Eventually.of_forall (by simp [h])
+  · exact (two_shifted_times_ne rate duration hduration first second h
+      ((first.1.2 : ℝ) * duration) ((second.1.2 : ℝ) * duration)).mono
+      (fun _ hne _ => hne)
+
+def finiteWindowIndices (sample : Sample) (columns slabs : ℕ) : Finset (Cell × ℕ) :=
+  ((Finset.range columns) ×ˢ (Finset.range slabs)).biUnion
+    (fun cell => (Finset.range (count sample cell)).image (fun rank => (cell, rank)))
+
+theorem finiteWindowIndices_mem (sample : Sample) (columns slabs : ℕ) (index : Cell × ℕ) :
+    index ∈ finiteWindowIndices sample columns slabs ↔
+      index.1.1 < columns ∧ index.1.2 < slabs ∧ index.2 < count sample index.1 := by
+  rcases index with ⟨⟨column, slab⟩, rank⟩
+  simp [finiteWindowIndices]
+
+/-- Every bounded region and bounded time window contains finitely many actual proposals. -/
+theorem markedClock_localFinite (rate duration : ℝ≥0) (hduration : 0 < duration) :
+    ∀ᵐ sample ∂clockMeasure rate duration, ∀ columns slabs : ℕ,
+      Set.Finite {index : Cell × ℕ | index.1.1 < columns ∧ index.2 < count sample index.1 ∧
+        eventTime duration sample index.1 index.2 ≤ (slabs : ℝ) * duration} := by
+  filter_upwards [reservoir_time_support rate duration hduration] with sample hs
+  intro columns slabs
+  apply (finiteWindowIndices sample columns slabs).finite_toSet.subset
+  intro index hi
+  rw [Finset.mem_coe, finiteWindowIndices_mem]
+  refine ⟨hi.1, ?_, hi.2.1⟩
+  have ht := (hs index.1 index.2).1
+  have hd : (0 : ℝ) < duration := hduration
+  have he := hi.2.2
+  unfold eventTime at he
+  by_contra hn
+  have hge : (slabs : ℝ) ≤ index.1.2 := by exact_mod_cast (show slabs ≤ index.1.2 by omega)
+  nlinarith
+
+theorem poissonMeasure_pgf (r a : ℝ≥0) (_ha : a ≤ 1) :
+    (∑' n : ℕ, poissonMeasure r {n} * (a : ℝ≥0∞) ^ n) =
+      ENNReal.ofReal (Real.exp (-((r : ℝ) * (1 - (a : ℝ))))) := by
+  let c : ℝ := Real.exp (-((r : ℝ) * (1 - (a : ℝ))))
+  let f : ℕ → ℝ := fun n =>
+    (Real.exp (-(r : ℝ)) * (r : ℝ) ^ n / (n.factorial : ℝ)) * (a : ℝ) ^ n
+  have hexp : c * Real.exp (-((r : ℝ) * (a : ℝ))) = Real.exp (-(r : ℝ)) := by
+    dsimp only [c]
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have hfun : f = fun n : ℕ => c * (Real.exp (-((r * a : ℝ≥0) : ℝ)) *
+      ((r * a : ℝ≥0) : ℝ) ^ n / (n.factorial : ℝ)) := by
+    funext n
+    dsimp only [f]
+    calc
+      _ = (c * Real.exp (-((r : ℝ) * (a : ℝ)))) *
+          ((r : ℝ) ^ n * (a : ℝ) ^ n) / (n.factorial : ℝ) := by rw [hexp]; ring
+      _ = _ := by simp only [NNReal.coe_mul, mul_pow]; ring
+  have hf : HasSum f c := by
+    rw [hfun]
+    simpa only [mul_one] using (ProbabilityTheory.hasSum_one_poissonMeasure (r * a)).mul_left c
+  have hnonneg : ∀ n, 0 ≤ f n := by intro n; dsimp only [f]; positivity
+  have hatom (n : ℕ) : poissonMeasure r {n} * (a : ℝ≥0∞) ^ n = ENNReal.ofReal (f n) := by
+    rw [poissonMeasure_singleton]
+    dsimp only [f]
+    rw [ENNReal.ofReal_mul (by positivity :
+      0 ≤ Real.exp (-(r : ℝ)) * (r : ℝ) ^ n / (n.factorial : ℝ))]
+    congr 1
+    exact (congrArg (fun value : ℝ≥0∞ => value ^ n) (ENNReal.coe_nnreal_eq a)).trans
+      (ENNReal.ofReal_pow a.2 n).symm
+  calc
+    (∑' n : ℕ, poissonMeasure r {n} * (a : ℝ≥0∞) ^ n) =
+        ∑' n : ℕ, ENNReal.ofReal (f n) := tsum_congr hatom
+    _ = ENNReal.ofReal (∑' n : ℕ, f n) :=
+      (ENNReal.ofReal_tsum_of_nonneg hnonneg hf.summable).symm
+    _ = ENNReal.ofReal (Real.exp (-((r : ℝ) * (1 - (a : ℝ))))) := by
+      simpa only [c] using congrArg ENNReal.ofReal hf.tsum_eq
+
+theorem finitePi_smul_const {Index Value : Type*} [Fintype Index] [MeasurableSpace Value]
+    (coefficient : ℝ≥0) (laws : Index → Measure Value) [∀ i, IsFiniteMeasure (laws i)] :
+    Measure.pi (fun i => (coefficient : ℝ≥0∞) • laws i) =
+      (coefficient : ℝ≥0∞) ^ Fintype.card Index • Measure.pi laws := by
+  letI : ∀ i, IsFiniteMeasure ((coefficient : ℝ≥0∞) • laws i) :=
+    fun i => Measure.smul_finite (laws i) ENNReal.coe_ne_top
+  apply Measure.pi_eq
+  intro sets hsets
+  simp [Measure.smul_apply, smul_eq_mul, Measure.pi_pi, Finset.prod_mul_distrib]
+
+/-- Fixed-pattern splitting retains BOTH full marked arrays. The only
+assumptions are the two one-coordinate restricted measures. -/
+theorem finitePi_split_pattern {Index Value : Type*} [Fintype Index] [MeasurableSpace Value]
+    (law leftLaw rightLaw : Measure Value) [IsProbabilityMeasure law]
+    [IsProbabilityMeasure leftLaw] [IsProbabilityMeasure rightLaw]
+    (selected : Index → Prop) [DecidablePred selected] (region : Set Value)
+    (leftWeight rightWeight : ℝ≥0)
+    (hleft : law.restrict region = (leftWeight : ℝ≥0∞) • leftLaw)
+    (hright : law.restrict regionᶜ = (rightWeight : ℝ≥0∞) • rightLaw) :
+    ((Measure.pi (fun _ : Index => law)).restrict
+      (Set.univ.pi (fun i => if selected i then region else regionᶜ))).map
+        (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : Index => Value) selected) =
+      ((leftWeight : ℝ≥0∞) ^ Fintype.card {i // selected i} *
+        (rightWeight : ℝ≥0∞) ^ Fintype.card {i // ¬ selected i}) •
+      ((Measure.pi (fun _ : {i // selected i} => leftLaw)).prod
+        (Measure.pi (fun _ : {i // ¬ selected i} => rightLaw))) := by
+  rw [Measure.restrict_pi_pi]
+  rw [(measurePreserving_piEquivPiSubtypeProd
+    (fun i : Index => law.restrict (if selected i then region else regionᶜ)) selected).map_eq]
+  have hl : (fun i : {i // selected i} => law.restrict (if selected i.val then region else regionᶜ)) =
+      (fun _ : {i // selected i} => (leftWeight : ℝ≥0∞) • leftLaw) := by
+    funext i
+    simp [i.property, hleft]
+  have hr : (fun i : {i // ¬ selected i} => law.restrict (if selected i.val then region else regionᶜ)) =
+      (fun _ : {i // ¬ selected i} => (rightWeight : ℝ≥0∞) • rightLaw) := by
+    funext i
+    simp [i.property, hright]
+  rw [hl, hr, finitePi_smul_const, finitePi_smul_const,
+    Measure.prod_smul_left, Measure.prod_smul_right, smul_smul]
+
+section IID
+
+variable {A B : Type*} [MeasurableSpace A] [MeasurableSpace B]
+
+abbrev iidLaw (law : Measure A) : Measure (ℕ → A) := Measure.infinitePi (fun _ : ℕ => law)
+def iidPrefix (n : ℕ) (sample : ℕ → A) : Fin n → A := fun i => sample i.val
+def iidDrop (n : ℕ) (sample : ℕ → A) : ℕ → A := fun k => sample (k + n)
+
+theorem measurable_iidPrefix (n : ℕ) : Measurable (iidPrefix (A := A) n) :=
+  measurable_pi_lambda _ fun i => measurable_pi_apply i.val
+
+theorem measurable_iidDrop (n : ℕ) : Measurable (iidDrop (A := A) n) :=
+  measurable_pi_lambda _ fun k => measurable_pi_apply (k + n)
+
+theorem iidPrefix_indep_iidDrop (law : Measure A) [IsProbabilityMeasure law] (n : ℕ) :
+    IndepFun (iidPrefix n) (iidDrop n) (iidLaw law) := by
+  let spaces : ℕ → MeasurableSpace (ℕ → A) :=
+    fun k => (inferInstance : MeasurableSpace A).comap (fun sample => sample k)
+  have hcoordinates : iIndep spaces (iidLaw law) :=
+    (iIndepFun_infinitePi (P := fun _ : ℕ => law)
+      (X := fun _ a => a) (fun _ => measurable_id)).iIndep
+  have hgroup := indep_iSup_of_disjoint
+    (m := spaces) (fun k => (measurable_pi_apply k).comap_le)
+    hcoordinates (S := Set.Iio n) (T := Set.range (fun k : ℕ => k + n)) (by
+      apply Set.disjoint_left.mpr
+      intro k hk hkr
+      obtain ⟨j, rfl⟩ := hkr
+      exact (not_lt_of_ge (Nat.le_add_left n j)) hk)
+  rw [IndepFun_iff_Indep]
+  convert hgroup using 1
+  · rw [MeasurableSpace.comap_process_pi]
+    change (⨆ i : Fin n, spaces i.val) = ⨆ k ∈ Set.Iio n, spaces k
+    apply le_antisymm
+    · refine iSup_le fun i => ?_
+      exact le_iSup_of_le i.val (le_iSup_of_le i.isLt le_rfl)
+    · refine iSup_le fun k => iSup_le fun hk => ?_
+      exact le_iSup (fun i : Fin n => spaces i.val) ⟨k, hk⟩
+  · rw [MeasurableSpace.comap_process_pi]
+    change (⨆ k : ℕ, spaces (k + n)) = ⨆ j ∈ Set.range (fun k : ℕ => k + n), spaces j
+    apply le_antisymm
+    · refine iSup_le fun k => ?_
+      exact le_iSup_of_le (k + n) (le_iSup_of_le ⟨k, rfl⟩ le_rfl)
+    · refine iSup_le fun j => iSup_le fun hj => ?_
+      obtain ⟨k, rfl⟩ := hj
+      exact le_iSup (fun k : ℕ => spaces (k + n)) k
+
+theorem iidLaw_map_prefix (law : Measure A) [IsProbabilityMeasure law] (n : ℕ) :
+    (iidLaw law).map (iidPrefix n) = Measure.pi (fun _ : Fin n => law) := by
+  change (Measure.infinitePi (fun _ : ℕ => law)).map (fun sample (i : Fin n) => sample i.val) = _
+  rw [Measure.map_infinitePi_infinitePi_of_inj
+    (P := fun _ : ℕ => law) (f := fun i : Fin n => i.val) Fin.val_injective]
+  exact Measure.infinitePi_eq_pi _
+
+theorem iidLaw_map_drop (law : Measure A) [IsProbabilityMeasure law] (n : ℕ) :
+    (iidLaw law).map (iidDrop n) = iidLaw law := by
+  change (Measure.infinitePi (fun _ : ℕ => law)).map (fun sample k => sample (k + n)) = _
+  exact Measure.map_infinitePi_infinitePi_of_inj
+    (P := fun _ : ℕ => law) (f := fun k : ℕ => k + n)
+    (fun _ _ h => Nat.add_right_cancel h)
+
+theorem iidLaw_map_prefix_drop (law : Measure A) [IsProbabilityMeasure law] (n : ℕ) :
+    (iidLaw law).map (fun sample => (iidPrefix n sample, iidDrop n sample)) =
+      (Measure.pi (fun _ : Fin n => law)).prod (iidLaw law) := by
+  rw [(iidPrefix_indep_iidDrop law n).map_prod_eq_prod_map_map
+    (measurable_iidPrefix n).aemeasurable (measurable_iidDrop n).aemeasurable,
+    iidLaw_map_prefix, iidLaw_map_drop]
+
+theorem measurable_iidDrop_random {J : (ℕ → A) → ℕ} (hJ : Measurable J) :
+    Measurable (fun sample => iidDrop (J sample + 1) sample) := by
+  apply measurable_pi_lambda
+  intro k
+  have hm : Measurable (fun pair : (ℕ → A) × ℕ => pair.1 (k + (pair.2 + 1))) :=
+    measurable_from_prod_countable_left fun n => measurable_pi_apply (k + (n + 1))
+  exact hm.comp (measurable_id.prodMk hJ)
+
+theorem iid_randomPrefix_freshTail (law : Measure A) [IsProbabilityMeasure law]
+    (E : (n : ℕ) → Set (Fin (n + 1) → A))
+    (G : (n : ℕ) → (Fin (n + 1) → A) → B)
+    (J : (ℕ → A) → ℕ) (F : (ℕ → A) → B)
+    (hE : ∀ n, MeasurableSet (E n)) (hG : ∀ n, Measurable (G n))
+    (hJ : Measurable J) (hF : Measurable F)
+    (hcover : ∀ᵐ sample ∂iidLaw law, ∃ n, iidPrefix (n + 1) sample ∈ E n)
+    (hpiece : ∀ n sample, iidPrefix (n + 1) sample ∈ E n →
+      J sample = n ∧ F sample = G n (iidPrefix (n + 1) sample)) :
+    (iidLaw law).map (fun sample => (F sample, iidDrop (J sample + 1) sample)) =
+      ((iidLaw law).map F).prod (iidLaw law) := by
+  let P : Measure (ℕ → A) := iidLaw law
+  have htail : Measurable (fun sample => iidDrop (J sample + 1) sample) := measurable_iidDrop_random hJ
+  refine (Measure.prod_eq (μ := P.map F) (ν := P)
+    (μν := P.map (fun sample => (F sample, iidDrop (J sample + 1) sample))) ?_).symm
+  intro s t hs ht
+  let D (n : ℕ) : Set (Fin (n + 1) → A) := E n ∩ G n ⁻¹' s
+  let C (u : Set (ℕ → A)) (n : ℕ) : Set (ℕ → A) :=
+    {sample | iidPrefix (n + 1) sample ∈ D n ∧ iidDrop (n + 1) sample ∈ u}
+  have hD (n : ℕ) : MeasurableSet (D n) := (hE n).inter ((hG n) hs)
+  have hC (u : Set (ℕ → A)) (hu : MeasurableSet u) (n : ℕ) : MeasurableSet (C u n) :=
+    ((hD n).preimage (measurable_iidPrefix (n + 1))).inter (hu.preimage (measurable_iidDrop (n + 1)))
+  have hdisj (u : Set (ℕ → A)) : Pairwise (fun n m => Disjoint (C u n) (C u m)) := by
+    intro n m hnm
+    apply Set.disjoint_left.mpr
+    intro sample hn hm
+    exact hnm ((hpiece n sample hn.1.1).1.symm.trans (hpiece m sample hm.1.1).1)
+  have hmass (u : Set (ℕ → A)) (hu : MeasurableSet u) (n : ℕ) :
+      P (C u n) = (Measure.pi (fun _ : Fin (n + 1) => law)) (D n) * P u := by
+    change P ((fun sample => (iidPrefix (n + 1) sample, iidDrop (n + 1) sample)) ⁻¹'
+      (D n ×ˢ u)) = _
+    rw [← Measure.map_apply
+      ((measurable_iidPrefix (n + 1)).prodMk (measurable_iidDrop (n + 1))) ((hD n).prod hu)]
+    change ((iidLaw law).map _ ) (D n ×ˢ u) = _
+    rw [iidLaw_map_prefix_drop, Measure.prod_prod]
+  have hdecomp (u : Set (ℕ → A)) :
+      {sample | F sample ∈ s ∧ iidDrop (J sample + 1) sample ∈ u} =ᵐ[P] ⋃ n, C u n := by
+    rw [Filter.eventuallyEq_set]
+    filter_upwards [hcover] with sample hsample
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    constructor
+    · rintro ⟨hFs, htailu⟩
+      obtain ⟨n, hn⟩ := hsample
+      obtain ⟨hJn, hFn⟩ := hpiece n sample hn
+      refine ⟨n, ⟨hn, ?_⟩, ?_⟩
+      · change G n (iidPrefix (n + 1) sample) ∈ s
+        rw [← hFn]
+        exact hFs
+      · simpa only [hJn] using htailu
+    · rintro ⟨n, hn⟩
+      rcases hn with ⟨⟨hEn, hGs⟩, htailu⟩
+      obtain ⟨hJn, hFn⟩ := hpiece n sample hEn
+      constructor
+      · rw [hFn]
+        exact hGs
+      · simpa only [hJn] using htailu
+  have hsum (u : Set (ℕ → A)) (hu : MeasurableSet u) :
+      P {sample | F sample ∈ s ∧ iidDrop (J sample + 1) sample ∈ u} =
+        (∑' n, (Measure.pi (fun _ : Fin (n + 1) => law)) (D n)) * P u := by
+    rw [measure_congr (hdecomp u), measure_iUnion (hdisj u) (hC u hu)]
+    simp_rw [hmass u hu]
+    exact ENNReal.tsum_mul_right
+  have hFs : P (F ⁻¹' s) = ∑' n, (Measure.pi (fun _ : Fin (n + 1) => law)) (D n) := by
+    change P {sample | F sample ∈ s} = _
+    simpa only [Set.mem_univ, and_true, measure_univ, mul_one] using hsum Set.univ MeasurableSet.univ
+  rw [Measure.map_apply (hF.prodMk htail) (hs.prod ht), Measure.map_apply hF hs]
+  change P {sample | F sample ∈ s ∧ iidDrop (J sample + 1) sample ∈ t} = P (F ⁻¹' s) * P t
+  rw [hsum t ht, hFs]
+
+end IID
+
+theorem labelSum_by_card {X : Type*} [MeasurableSpace X]
+    (n : ℕ) (p q : ℝ≥0∞) (family : ℕ → Measure X) :
+    Measure.sum (fun labels : Finset (Fin n) =>
+      (p ^ labels.card * q ^ (n - labels.card)) • family labels.card) =
+    Measure.sum (fun k : Fin (n + 1) =>
+      ((n.choose k : ℝ≥0∞) * p ^ (k : ℕ) * q ^ (n - (k : ℕ))) • family k) := by
+  classical
+  rw [Measure.sum_fintype, Measure.sum_fintype]
+  have huniv : (Finset.univ : Finset (Finset (Fin n))) = (Finset.univ : Finset (Fin n)).powerset := by
+    ext labels
+    simp
+  rw [huniv]
+  let grouped : ℕ → Measure X := fun k => (p ^ k * q ^ (n - k)) • family k
+  change (∑ labels ∈ (Finset.univ : Finset (Fin n)).powerset, grouped labels.card) = _
+  rw [Finset.sum_powerset_apply_card]
+  dsimp only [grouped]
+  simp only [Finset.card_univ, Fintype.card_fin]
+  rw [Finset.sum_fin_eq_sum_range]
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hlt : k < n + 1 := Finset.mem_range.mp hk
+  rw [dif_pos hlt]
+  simp only [Fin.val_mk]
+  rw [← Nat.cast_smul_eq_nsmul ℝ≥0∞, smul_smul]
+  congr 1
+  ring
+
+theorem poisson_weight_atom (rate p q : ℝ≥0) (hrate : 0 < rate) (hpq : p + q = 1) (k l : ℕ) :
+    poissonMeasure rate {k + l} * ((k + l).choose k : ℝ≥0∞) * (p : ℝ≥0∞) ^ k * (q : ℝ≥0∞) ^ l =
+      poissonMeasure (rate * p) {k} * poissonMeasure (rate * q) {l} := by
+  have hsum : rate * p + rate * q = rate := by rw [← mul_add, hpq, mul_one]
+  have hr : (rate : ℝ) ≠ 0 := by exact_mod_cast hrate.ne'
+  have hleft : poissonMeasure rate {k + l} * ((k + l).choose k : ℝ≥0∞) *
+      (p : ℝ≥0∞) ^ k * (q : ℝ≥0∞) ^ l ≠ ∞ := by finiteness
+  have hright : poissonMeasure (rate * p) {k} * poissonMeasure (rate * q) {l} ≠ ∞ := by finiteness
+  apply (ENNReal.toReal_eq_toReal_iff' hleft hright).mp
+  simp only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_natCast, ENNReal.coe_toReal]
+  have h := TimedFiniteWordLawProjectivity.poisson_binomial_atom_factorization
+    (rate * p) (rate * q) k l (by rw [hsum]; exact hrate)
+  rw [hsum] at h
+  have hsumReal : ((rate * p : ℝ≥0) : ℝ) + ((rate * q : ℝ≥0) : ℝ) = (rate : ℝ) := by
+    exact_mod_cast hsum
+  rw [hsumReal] at h
+  have hratio (x : ℝ≥0) : ((rate * x : ℝ≥0) : ℝ) / (rate : ℝ) = x := by
+    rw [NNReal.coe_mul]
+    field_simp
+  simpa only [Measure.real, hratio] using h
+
+theorem poisson_split_mixture {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (rate p q : ℝ≥0) (hrate : 0 < rate) (hpq : p + q = 1)
+    (leftLaws : ℕ → Measure X) (rightLaws : ℕ → Measure Y) [∀ n, SFinite (rightLaws n)] :
+    Measure.sum (fun n : ℕ => Measure.sum (fun k : Fin (n + 1) =>
+      (poissonMeasure rate {n} * (n.choose k : ℝ≥0∞) * (p : ℝ≥0∞) ^ (k : ℕ) *
+        (q : ℝ≥0∞) ^ (n - (k : ℕ))) • ((leftLaws k).prod (rightLaws (n - (k : ℕ)))))) =
+      (Measure.sum (fun k : ℕ => poissonMeasure (rate * p) {k} • leftLaws k)).prod
+        (Measure.sum (fun l : ℕ => poissonMeasure (rate * q) {l} • rightLaws l)) := by
+  let family : (Σ n : ℕ, Fin (n + 1)) → Measure (X × Y) := fun index =>
+    (poissonMeasure rate {index.1} * (index.1.choose index.2 : ℝ≥0∞) *
+      (p : ℝ≥0∞) ^ (index.2 : ℕ) * (q : ℝ≥0∞) ^ (index.1 - (index.2 : ℕ))) •
+      ((leftLaws index.2).prod (rightLaws (index.1 - (index.2 : ℕ))))
+  change Measure.sum (fun n => Measure.sum (fun k => family ⟨n, k⟩)) = _
+  rw [← TimedFiniteWordLawFinalProjectivity.measure_sum_sigma family]
+  rw [TimedFiniteWordLawFinalProjectivity.measure_sum_equiv
+    TimedFiniteWordLawFinalProjectivity.totalSurvivorEquiv]
+  rw [Measure.prod_sum]
+  congr 1
+  funext counts
+  rcases counts with ⟨k, l⟩
+  change (poissonMeasure rate {k + l} * ((k + l).choose k : ℝ≥0∞) *
+    (p : ℝ≥0∞) ^ k * (q : ℝ≥0∞) ^ (k + l - k)) •
+      ((leftLaws k).prod (rightLaws (k + l - k))) =
+    (poissonMeasure (rate * p) {k} • leftLaws k).prod (poissonMeasure (rate * q) {l} • rightLaws l)
+  rw [Nat.add_sub_cancel_left]
+  rw [Measure.prod_smul_left, Measure.prod_smul_right, smul_smul]
+  congr 1
+  exact poisson_weight_atom rate p q hrate hpq k l
+
+section Words
+
+variable {M : Type*} [MeasurableSpace M]
+open Classical
+
+abbrev WordSigma (M : Type*) := Σ n : ℕ, Fin n → M
+
+theorem measurable_wordMk (k : ℕ) :
+    Measurable (Sigma.mk (β := fun n : ℕ => Fin n → M) k) := by
+  intro s hs
+  exact (MeasurableSpace.measurableSet_iInf.mp hs) k
+
+def wordLaw (law : Measure M) (n : ℕ) : Measure (WordSigma M) :=
+  (Measure.pi (fun _ : Fin n => law)).map (Sigma.mk n)
+
+instance wordLaw_probability (law : Measure M) [IsProbabilityMeasure law] (n : ℕ) :
+    IsProbabilityMeasure (wordLaw law n) := Measure.isProbabilityMeasure_map (measurable_wordMk n).aemeasurable
+
+def wordFromEnum {I : Type*} {k : ℕ} (enumeration : Fin k ≃ I) (values : I → M) : WordSigma M :=
+  ⟨k, fun i => values (enumeration i)⟩
+
+theorem measurable_wordFromEnum {I : Type*} {k : ℕ} (enumeration : Fin k ≃ I) :
+    Measurable (wordFromEnum (M := M) enumeration) :=
+  (measurable_wordMk k).comp (measurable_pi_lambda _ (fun i => measurable_pi_apply (enumeration i)))
+
+theorem pi_map_wordFromEnum {I : Type*} [Fintype I] {k : ℕ}
+    (law : Measure M) [SigmaFinite law] (enumeration : Fin k ≃ I) :
+    (Measure.pi (fun _ : I => law)).map (wordFromEnum enumeration) = wordLaw law k := by
+  have he : (MeasurableEquiv.piCongrLeft (fun _ : Fin k => M) enumeration.symm :
+      (I → M) → (Fin k → M)) = (fun values i => values (enumeration i)) := by
+    funext values i
+    simpa only [Equiv.symm_apply_apply] using
+      (MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin k => M)
+        enumeration.symm values (enumeration i))
+  have hr : (Measure.pi (fun _ : I => law)).map (fun values i => values (enumeration i)) =
+      Measure.pi (fun _ : Fin k => law) := by
+    rw [← he]
+    exact (measurePreserving_piCongrLeft (fun _ : Fin k => law) enumeration.symm).map_eq
+  change (Measure.pi (fun _ : I => law)).map
+      ((Sigma.mk k) ∘ (fun values i => values (enumeration i))) = wordLaw law k
+  rw [← Measure.map_map (measurable_wordMk k)
+    (measurable_pi_lambda _ (fun i => measurable_pi_apply (enumeration i))), hr]
+  rfl
+
+def leftLabelEnum {n : ℕ} (labels : Finset (Fin n)) :
+    Fin labels.card ≃ {i : Fin n // i ∈ labels} := (labels.orderIsoOfFin rfl).toEquiv
+
+def rightLabelEnum {n : ℕ} (labels : Finset (Fin n)) :
+    Fin (n - labels.card) ≃ {i : Fin n // ¬ i ∈ labels} :=
+  ((labelsᶜ).orderIsoOfFin (by simp [Finset.card_compl])).toEquiv.trans
+    (Equiv.subtypeEquivRight (fun i => by simp))
+
+def splitPatternWords {n : ℕ} (labels : Finset (Fin n)) :
+    (Fin n → M) → WordSigma M × WordSigma M :=
+  (Prod.map (wordFromEnum (leftLabelEnum labels)) (wordFromEnum (rightLabelEnum labels))) ∘
+    (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : Fin n => M) (fun i => i ∈ labels))
+
+theorem measurable_splitPatternWords {n : ℕ} (labels : Finset (Fin n)) :
+    Measurable (splitPatternWords (M := M) labels) :=
+  ((measurable_wordFromEnum (leftLabelEnum labels)).prodMap
+    (measurable_wordFromEnum (rightLabelEnum labels))).comp
+      (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : Fin n => M) (fun i => i ∈ labels)).measurable
+
+theorem finitePi_split_pattern_words {n : ℕ} (labels : Finset (Fin n))
+    (law leftLaw rightLaw : Measure M) [IsProbabilityMeasure law]
+    [IsProbabilityMeasure leftLaw] [IsProbabilityMeasure rightLaw]
+    (region : Set M) (p q : ℝ≥0)
+    (hl : law.restrict region = (p : ℝ≥0∞) • leftLaw)
+    (hr : law.restrict regionᶜ = (q : ℝ≥0∞) • rightLaw) :
+    ((Measure.pi (fun _ : Fin n => law)).restrict
+      (Set.univ.pi (fun i => if i ∈ labels then region else regionᶜ))).map (splitPatternWords labels) =
+      ((p : ℝ≥0∞) ^ labels.card * (q : ℝ≥0∞) ^ (n - labels.card)) •
+        ((wordLaw leftLaw labels.card).prod (wordLaw rightLaw (n - labels.card))) := by
+  letI : Fintype {i : Fin n // i ∈ labels} := Subtype.fintype (fun i => i ∈ labels)
+  letI : Fintype {i : Fin n // ¬ i ∈ labels} := Subtype.fintype (fun i => ¬ i ∈ labels)
+  unfold splitPatternWords
+  rw [← Measure.map_map
+    ((measurable_wordFromEnum (leftLabelEnum labels)).prodMap (measurable_wordFromEnum (rightLabelEnum labels)))
+    (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : Fin n => M) (fun i => i ∈ labels)).measurable]
+  rw [finitePi_split_pattern law leftLaw rightLaw (fun i : Fin n => i ∈ labels) region p q hl hr,
+    Measure.map_smul]
+  rw [← Measure.map_prod_map _ _ (measurable_wordFromEnum (leftLabelEnum labels))
+    (measurable_wordFromEnum (rightLabelEnum labels)), pi_map_wordFromEnum, pi_map_wordFromEnum]
+  simp only [Fintype.card_subtype_compl, Fintype.card_coe, Fintype.card_fin]
+
+def wordPattern (region : Set M) {n : ℕ} (labels : Finset (Fin n)) : Set (Fin n → M) :=
+  Set.univ.pi (fun i => if i ∈ labels then region else regionᶜ)
+
+theorem mem_wordPattern (region : Set M) {n : ℕ} (labels : Finset (Fin n)) (values : Fin n → M) :
+    values ∈ wordPattern region labels ↔ Finset.univ.filter (fun i => values i ∈ region) = labels := by
+  unfold wordPattern
+  simp only [Set.mem_univ_pi, Finset.ext_iff, Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · intro h i
+    have hi := h i
+    by_cases hs : i ∈ labels <;> simp_all
+  · intro h i
+    have hi := h i
+    by_cases hs : i ∈ labels <;> simp_all
+
+theorem measurableSet_wordPattern (region : Set M) (hregion : MeasurableSet region)
+    {n : ℕ} (labels : Finset (Fin n)) : MeasurableSet (wordPattern region labels) := by
+  apply MeasurableSet.univ_pi
+  intro i
+  split_ifs <;> first | exact hregion | exact hregion.compl
+
+def splitWord (region : Set M) (word : WordSigma M) : WordSigma M × WordSigma M :=
+  splitPatternWords (Finset.univ.filter (fun i => word.2 i ∈ region)) word.2
+
+theorem splitWord_of_pattern (region : Set M) {n : ℕ} (labels : Finset (Fin n))
+    (values : Fin n → M) (h : values ∈ wordPattern region labels) :
+    splitWord region ⟨n, values⟩ = splitPatternWords labels values := by
+  change splitPatternWords (Finset.univ.filter (fun i => values i ∈ region)) values = _
+  rw [(mem_wordPattern region labels values).mp h]
+
+theorem measurable_splitWord (region : Set M) (hregion : MeasurableSet region) :
+    Measurable (splitWord region) := by
+  intro target htarget
+  apply MeasurableSpace.measurableSet_iInf.mpr
+  intro n
+  change MeasurableSet ((fun values : Fin n → M => splitWord region ⟨n, values⟩) ⁻¹' target)
+  have heq : ((fun values : Fin n → M => splitWord region ⟨n, values⟩) ⁻¹' target) =
+      ⋃ labels : Finset (Fin n), wordPattern region labels ∩ splitPatternWords labels ⁻¹' target := by
+    ext values
+    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff]
+    constructor
+    · intro h
+      let labels := Finset.univ.filter (fun i => values i ∈ region)
+      have hp : values ∈ wordPattern region labels := (mem_wordPattern region labels values).mpr rfl
+      exact ⟨labels, hp, by rw [← splitWord_of_pattern region labels values hp]; exact h⟩
+    · rintro ⟨labels, hp, h⟩
+      rw [splitWord_of_pattern region labels values hp]
+      exact h
+  rw [heq]
+  exact MeasurableSet.iUnion fun labels =>
+    (measurableSet_wordPattern region hregion labels).inter ((measurable_splitPatternWords labels) htarget)
+
+def poissonWordLaw (rate : ℝ≥0) (law : Measure M) : Measure (WordSigma M) :=
+  Measure.sum (fun n : ℕ => poissonMeasure rate {n} • wordLaw law n)
+
+def takeWord (pair : ℕ × (ℕ → M)) : WordSigma M := ⟨pair.1, iidPrefix pair.1 pair.2⟩
+
+theorem measurable_takeWord : Measurable (takeWord (M := M)) :=
+  measurable_from_prod_countable_right (fun n => (measurable_wordMk n).comp (measurable_iidPrefix n))
+
+theorem countReservoir_map_word (rate : ℝ≥0) (law : Measure M) [IsProbabilityMeasure law] :
+    ((poissonMeasure rate).prod (iidLaw law)).map takeWord = poissonWordLaw rate law := by
+  rw [← Measure.sum_smul_dirac (poissonMeasure rate), Measure.prod_sum_left,
+    Measure.map_sum measurable_takeWord.aemeasurable]
+  unfold poissonWordLaw
+  congr 1
+  funext n
+  rw [Measure.prod_smul_left, Measure.map_smul, Measure.dirac_prod,
+    Measure.map_map measurable_takeWord measurable_prodMk_left]
+  change poissonMeasure rate {n} • (iidLaw law).map ((Sigma.mk n) ∘ iidPrefix n) =
+    poissonMeasure rate {n} • wordLaw law n
+  rw [← Measure.map_map (measurable_wordMk n) (measurable_iidPrefix n), iidLaw_map_prefix]
+  rfl
+
+theorem fixedWord_split_law (n : ℕ) (law leftLaw rightLaw : Measure M)
+    [IsProbabilityMeasure law] [IsProbabilityMeasure leftLaw] [IsProbabilityMeasure rightLaw]
+    (region : Set M) (hregion : MeasurableSet region) (p q : ℝ≥0)
+    (hl : law.restrict region = (p : ℝ≥0∞) • leftLaw)
+    (hr : law.restrict regionᶜ = (q : ℝ≥0∞) • rightLaw) :
+    (wordLaw law n).map (splitWord region) =
+      Measure.sum (fun labels : Finset (Fin n) =>
+        ((p : ℝ≥0∞) ^ labels.card * (q : ℝ≥0∞) ^ (n - labels.card)) •
+          ((wordLaw leftLaw labels.card).prod (wordLaw rightLaw (n - labels.card)))) := by
+  have hdisj : Pairwise (fun labels other : Finset (Fin n) =>
+      Disjoint (wordPattern region labels) (wordPattern region other)) := by
+    intro labels other hne
+    apply Set.disjoint_left.mpr
+    intro values hlab hoth
+    exact hne (((mem_wordPattern region labels values).mp hlab).symm.trans
+      ((mem_wordPattern region other values).mp hoth))
+  have hcover : (⋃ labels : Finset (Fin n), wordPattern region labels) = Set.univ := by
+    apply Set.eq_univ_iff_forall.mpr
+    intro values
+    apply Set.mem_iUnion.mpr
+    exact ⟨Finset.univ.filter (fun i => values i ∈ region), (mem_wordPattern _ _ _).mpr rfl⟩
+  have hpartition : Measure.pi (fun _ : Fin n => law) =
+      Measure.sum (fun labels : Finset (Fin n) =>
+        (Measure.pi (fun _ : Fin n => law)).restrict (wordPattern region labels)) := by
+    rw [← Measure.restrict_iUnion hdisj (measurableSet_wordPattern region hregion), hcover,
+      Measure.restrict_univ]
+  unfold wordLaw
+  rw [Measure.map_map (measurable_splitWord region hregion) (measurable_wordMk n)]
+  change (Measure.pi (fun _ : Fin n => law)).map
+    (fun values => splitWord region ⟨n, values⟩) = _
+  have hmeas : Measurable (fun values : Fin n → M => splitWord region ⟨n, values⟩) :=
+    (measurable_splitWord region hregion).comp (measurable_wordMk n)
+  rw [hpartition, Measure.map_sum hmeas.aemeasurable]
+  congr 1
+  funext labels
+  have heq : (fun values : Fin n → M => splitWord region ⟨n, values⟩) =ᵐ[
+      (Measure.pi (fun _ : Fin n => law)).restrict (wordPattern region labels)] splitPatternWords labels := by
+    filter_upwards [ae_restrict_mem (measurableSet_wordPattern region hregion labels)] with values hv
+    exact splitWord_of_pattern region labels values hv
+  rw [Measure.map_congr heq]
+  exact finitePi_split_pattern_words labels law leftLaw rightLaw region p q hl hr
+
+/-- Full binary splitting of Poisson marked words. Both resulting complete
+words are independent, not merely their counts or an unmarked marginal. -/
+theorem poissonWordLaw_split (rate p q : ℝ≥0) (hrate : 0 < rate) (hpq : p + q = 1)
+    (law leftLaw rightLaw : Measure M) [IsProbabilityMeasure law]
+    [IsProbabilityMeasure leftLaw] [IsProbabilityMeasure rightLaw]
+    (region : Set M) (hregion : MeasurableSet region)
+    (hl : law.restrict region = (p : ℝ≥0∞) • leftLaw)
+    (hr : law.restrict regionᶜ = (q : ℝ≥0∞) • rightLaw) :
+    (poissonWordLaw rate law).map (splitWord region) =
+      (poissonWordLaw (rate * p) leftLaw).prod (poissonWordLaw (rate * q) rightLaw) := by
+  unfold poissonWordLaw
+  rw [Measure.map_sum (measurable_splitWord region hregion).aemeasurable]
+  simp_rw [Measure.map_smul, fixedWord_split_law _ law leftLaw rightLaw region hregion p q hl hr]
+  have hlabels (n : ℕ) := labelSum_by_card n (p : ℝ≥0∞) (q : ℝ≥0∞)
+    (fun k => (wordLaw leftLaw k).prod (wordLaw rightLaw (n - k)))
+  simp_rw [hlabels, ← TimedFiniteWordLawFullProjectivity.measure_sum_smul, smul_smul]
+  simpa only [mul_assoc] using poisson_split_mixture rate p q hrate hpq
+    (wordLaw leftLaw) (wordLaw rightLaw)
+
+end Words
+
+namespace FirstAccepted
+
+open InfiniteClockedMarkovProcess InfiniteClockedFiniteShadow
+open Classical
+
+variable {M S : Type*} [MeasurableSpace M] [MeasurableSpace S]
+
+abbrev Stream (M : Type*) := ℕ → ℝ × M
+
+def searchPred (accepted : Set M) (sample : Stream M) (n : ℕ) : Prop :=
+  (sample n).2 ∈ accepted ∨ (n = 0 ∧ ¬ ∃ k, (sample k).2 ∈ accepted)
+
+theorem searchExists (accepted : Set M) (sample : Stream M) : ∃ n, searchPred accepted sample n := by
+  by_cases h : ∃ n, (sample n).2 ∈ accepted
+  · obtain ⟨n, hn⟩ := h
+    exact ⟨n, Or.inl hn⟩
+  · exact ⟨0, Or.inr ⟨rfl, h⟩⟩
+
+def index (accepted : Set M) (sample : Stream M) : ℕ := Nat.find (searchExists accepted sample)
+
+theorem measurable_searchPred (accepted : Set M) (ha : MeasurableSet accepted) (n : ℕ) :
+    MeasurableSet {sample : Stream M | searchPred accepted sample n} := by
+  have hex : MeasurableSet {sample : Stream M | ∃ k, (sample k).2 ∈ accepted} := by
+    simp only [Set.setOf_exists]
+    exact MeasurableSet.iUnion fun k => ha.preimage (measurable_pi_apply k).snd
+  exact (ha.preimage (measurable_pi_apply n).snd).union
+    ((MeasurableSet.const _).inter hex.compl)
+
+theorem measurable_index (accepted : Set M) (ha : MeasurableSet accepted) : Measurable (index accepted) :=
+  measurable_find (searchExists accepted) (measurable_searchPred accepted ha)
+
+theorem index_spec (accepted : Set M) (sample : Stream M) (hsome : ∃ n, (sample n).2 ∈ accepted) :
+    (sample (index accepted sample)).2 ∈ accepted ∧
+      ∀ k, k < index accepted sample → (sample k).2 ∉ accepted := by
+  have hj := Nat.find_spec (searchExists accepted sample)
+  refine ⟨?_, ?_⟩
+  · rcases hj with hj | hj
+    · exact hj
+    · exact False.elim (hj.2 hsome)
+  · intro k hk ha
+    exact Nat.find_min (searchExists accepted sample) hk (Or.inl ha)
+
+def block (accepted : Set M) (n : ℕ) : Set (Fin (n + 1) → ℝ × M) :=
+  {x | (∀ i : Fin n, (x i.castSucc).2 ∉ accepted) ∧ (x (Fin.last n)).2 ∈ accepted}
+
+def output (accepted : Set M) (destination : M → S) (sample : Stream M) : S × ℝ :=
+  (destination (sample (index accepted sample)).2,
+    arrivalTime (fun k => (sample k).1) (index accepted sample + 1))
+
+def blockOutput (destination : M → S) (n : ℕ) (x : Fin (n + 1) → ℝ × M) : S × ℝ :=
+  (destination (x (Fin.last n)).2, ∑ i, max (x i).1 0)
+
+theorem measurable_block (accepted : Set M) (ha : MeasurableSet accepted) (n : ℕ) :
+    MeasurableSet (block accepted n) := by
+  simp only [block, Set.setOf_and, Set.setOf_forall]
+  exact (MeasurableSet.iInter fun i : Fin n =>
+    ha.compl.preimage (measurable_pi_apply i.castSucc).snd).inter
+    (ha.preimage (measurable_pi_apply (Fin.last n)).snd)
+
+theorem measurable_blockOutput (destination : M → S) (hd : Measurable destination) (n : ℕ) :
+    Measurable (blockOutput destination n) := by
+  exact (hd.comp (measurable_pi_apply (Fin.last n)).snd).prodMk
+    (Finset.measurable_fun_sum Finset.univ fun i _ =>
+      (measurable_pi_apply i).fst.max measurable_const)
+
+theorem measurable_output (accepted : Set M) (ha : MeasurableSet accepted)
+    (destination : M → S) (hd : Measurable destination) : Measurable (output accepted destination) := by
+  have hw : Measurable (fun sample : Stream M => fun k => (sample k).1) :=
+    measurable_pi_lambda _ fun k => (measurable_pi_apply k).fst
+  exact Measurable.find
+    (fun n => (hd.comp (measurable_pi_apply n).snd).prodMk
+      ((measurable_arrivalTime (n + 1)).comp hw))
+    (measurable_searchPred accepted ha) (searchExists accepted)
+
+theorem ever_ae (μ : Measure ℝ) (ν : Measure M)
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (accepted : Set M) (ha : MeasurableSet accepted) (hpos : 0 < ν accepted) :
+    ∀ᵐ sample ∂iidLaw (μ.prod ν), ∃ n, (sample n).2 ∈ accepted := by
+  have hq : ν acceptedᶜ < 1 := by
+    simpa using prob_compl_lt_one_sub_of_lt_prob hpos ha
+  have hbound (n : ℕ) :
+      (iidLaw (μ.prod ν)) {sample : Stream M | ¬ ∃ k, (sample k).2 ∈ accepted} ≤
+        (ν acceptedᶜ) ^ n := by
+    let box : Set (Fin n → ℝ × M) := Set.univ.pi (fun _ => Set.univ ×ˢ acceptedᶜ)
+    have hbox : MeasurableSet box :=
+      MeasurableSet.univ_pi fun _ => MeasurableSet.univ.prod ha.compl
+    have hmass : (iidLaw (μ.prod ν)) (iidPrefix n ⁻¹' box) = (ν acceptedᶜ) ^ n := by
+      rw [← Measure.map_apply (measurable_iidPrefix n) hbox, iidLaw_map_prefix]
+      simp [box, Measure.pi_pi, Measure.prod_prod]
+    rw [← hmass]
+    apply measure_mono
+    intro sample hn
+    change ∀ i : Fin n, i ∈ Set.univ → sample i.val ∈ Set.univ ×ˢ acceptedᶜ
+    intro i _
+    exact ⟨Set.mem_univ _, fun hi => hn ⟨i.val, hi⟩⟩
+  rw [ae_iff]
+  apply le_antisymm _ bot_le
+  exact le_of_tendsto_of_tendsto' tendsto_const_nhds
+    (ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one hq) hbound
+
+theorem block_cover (μ : Measure ℝ) (ν : Measure M) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (accepted : Set M) (ha : MeasurableSet accepted) (hpos : 0 < ν accepted) :
+    ∀ᵐ sample ∂iidLaw (μ.prod ν), ∃ n, iidPrefix (n + 1) sample ∈ block accepted n := by
+  filter_upwards [ever_ae μ ν accepted ha hpos] with sample hs
+  refine ⟨index accepted sample, ?_⟩
+  have hj := index_spec accepted sample hs
+  constructor
+  · intro i
+    exact hj.2 i.val i.isLt
+  · exact hj.1
+
+theorem block_piece (accepted : Set M) (destination : M → S)
+    (n : ℕ) (sample : Stream M) (h : iidPrefix (n + 1) sample ∈ block accepted n) :
+    index accepted sample = n ∧
+      output accepted destination sample = blockOutput destination n (iidPrefix (n + 1) sample) := by
+  have hlast : (sample n).2 ∈ accepted := h.2
+  have hbefore : ∀ k, k < n → (sample k).2 ∉ accepted := fun k hk => h.1 ⟨k, hk⟩
+  have hjle : index accepted sample ≤ n := Nat.find_min' (searchExists accepted sample) (Or.inl hlast)
+  have hj := index_spec accepted sample ⟨n, hlast⟩
+  have he : index accepted sample = n := by
+    apply Nat.le_antisymm hjle
+    by_contra hn
+    exact hbefore _ (by omega) hj.1
+  refine ⟨he, ?_⟩
+  apply Prod.ext
+  · simp [output, blockOutput, he, iidPrefix]
+  · change arrivalTime (fun k => (sample k).1) (index accepted sample + 1) =
+      ∑ i : Fin (n + 1), max (sample i.val).1 0
+    rw [he]
+    exact Finset.sum_range (fun k => max (sample k).1 0)
+
+theorem output_freshTail (μ : Measure ℝ) (ν : Measure M)
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (accepted : Set M) (ha : MeasurableSet accepted) (hpos : 0 < ν accepted)
+    (destination : M → S) (hd : Measurable destination) :
+    (iidLaw (μ.prod ν)).map (fun sample =>
+      (output accepted destination sample, iidDrop (index accepted sample + 1) sample)) =
+      ((iidLaw (μ.prod ν)).map (output accepted destination)).prod (iidLaw (μ.prod ν)) :=
+  iid_randomPrefix_freshTail (μ.prod ν) (block accepted) (blockOutput destination)
+    (index accepted) (output accepted destination) (measurable_block accepted ha)
+    (measurable_blockOutput destination hd) (measurable_index accepted ha)
+    (measurable_output accepted ha destination hd) (block_cover μ ν accepted ha hpos)
+    (block_piece accepted destination)
+
+def firstMarkBox (n : ℕ) (reject accept : Set M) : Set (Fin (n + 1) → M) :=
+  Set.univ.pi (fun i => if i.val < n then reject else accept)
+
+theorem firstMarkBox_mass (ν : Measure M) [IsProbabilityMeasure ν]
+    (n : ℕ) (reject accept : Set M) :
+    (Measure.pi (fun _ : Fin (n + 1) => ν)) (firstMarkBox n reject accept) =
+      (ν reject) ^ n * ν accept := by
+  rw [firstMarkBox, Measure.pi_pi, Fin.prod_univ_castSucc]
+  simp
+
+theorem finite_wait_mark_block_mass
+    (μ : Measure ℝ) (ν : Measure M) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (n : ℕ) (Q : Set (Fin (n + 1) → ℝ)) (reject accept : Set M)
+    (hQ : MeasurableSet Q) (hr : MeasurableSet reject) (ha : MeasurableSet accept) :
+    (Measure.pi (fun _ : Fin (n + 1) => μ.prod ν))
+      {x | (fun i => (x i).1) ∈ Q ∧ (fun i => (x i).2) ∈ firstMarkBox n reject accept} =
+      (Measure.pi (fun _ : Fin (n + 1) => μ)) Q * ((ν reject) ^ n * ν accept) := by
+  have hbox : MeasurableSet (firstMarkBox n reject accept) := by
+    apply MeasurableSet.univ_pi
+    intro i
+    split_ifs <;> assumption
+  let e := MeasurableEquiv.arrowProdEquivProdArrow ℝ M (Fin (n + 1))
+  change (Measure.pi (fun _ : Fin (n + 1) => μ.prod ν))
+    (e ⁻¹' (Q ×ˢ firstMarkBox n reject accept)) = _
+  rw [← Measure.map_apply e.measurable (hQ.prod hbox),
+      (measurePreserving_arrowProdEquivProdArrow ℝ M (Fin (n + 1))
+        (fun _ => μ) (fun _ => ν)).map_eq, Measure.prod_prod, firstMarkBox_mass]
+
+def waits (sample : Stream M) : ℕ → ℝ := fun k => (sample k).1
+
+theorem measurable_waits : Measurable (waits (M := M)) :=
+  measurable_pi_lambda _ fun k => (measurable_pi_apply k).fst
+
+theorem waits_law (Λ : ℝ≥0) (hΛ : 0 < Λ) (ν : Measure M) [IsProbabilityMeasure ν] :
+    (iidLaw ((expMeasure (Λ : ℝ)).prod ν)).map waits =
+      waitSequenceMeasure (Λ : ℝ) (NNReal.coe_pos.mpr hΛ) := by
+  letI : IsProbabilityMeasure (expMeasure (Λ : ℝ)) := isProbabilityMeasure_expMeasure (NNReal.coe_pos.mpr hΛ)
+  unfold iidLaw waits
+  rw [Measure.infinitePi_map_pi (fun _ : ℕ => (expMeasure (Λ : ℝ)).prod ν) (fun _ => measurable_fst)]
+  simp only [Measure.map_fst_prod, measure_univ, one_smul]
+  rfl
+
+theorem nonexplosive_ae (Λ : ℝ≥0) (hΛ : 0 < Λ) (ν : Measure M) [IsProbabilityMeasure ν] :
+    ∀ᵐ sample ∂iidLaw ((expMeasure (Λ : ℝ)).prod ν), Nonexplosive (waits sample) := by
+  have h := waitSequence_nonexplosive_ae (Λ : ℝ) (NNReal.coe_pos.mpr hΛ)
+  rw [← waits_law Λ hΛ ν] at h
+  exact ae_of_ae_map measurable_waits.aemeasurable h
+
+def countBox (n : ℕ) (t : ℝ) : Set (Fin (n + 1) → ℝ) :=
+  {x | (∑ i : Fin n, max (x i.castSucc) 0) ≤ t ∧ t < ∑ i, max (x i) 0}
+
+theorem measurable_countBox (n : ℕ) (t : ℝ) : MeasurableSet (countBox n t) := by
+  have hbefore : Measurable (fun x : Fin (n + 1) → ℝ => ∑ i : Fin n, max (x i.castSucc) 0) := by
+    fun_prop
+  have hafter : Measurable (fun x : Fin (n + 1) → ℝ => ∑ i, max (x i) 0) := by fun_prop
+  exact (measurableSet_le hbefore measurable_const).inter (measurableSet_lt measurable_const hafter)
+
+theorem countBox_preimage (n : ℕ) (t : ℝ) :
+    iidPrefix (n + 1) ⁻¹' countBox n t = arrivalIntervalEvent t n := by
+  ext x
+  simp only [Set.mem_preimage, countBox, Set.mem_setOf_eq, iidPrefix, Fin.val_castSucc,
+    arrivalIntervalEvent, arrivalTime, holdingTime, Finset.sum_range]
+
+theorem countBox_mass (Λ t : ℝ≥0) (hΛ : 0 < Λ) (n : ℕ) :
+    (Measure.pi (fun _ : Fin (n + 1) => expMeasure (Λ : ℝ))) (countBox n t) =
+      poissonMeasure (Λ * t) {n} := by
+  letI : IsProbabilityMeasure (expMeasure (Λ : ℝ)) := isProbabilityMeasure_expMeasure (NNReal.coe_pos.mpr hΛ)
+  have hp : (waitSequenceMeasure (Λ : ℝ) (NNReal.coe_pos.mpr hΛ)).map (iidPrefix (n + 1)) =
+      Measure.pi (fun _ : Fin (n + 1) => expMeasure (Λ : ℝ)) := iidLaw_map_prefix (expMeasure (Λ : ℝ)) (n + 1)
+  have hc : (waitSequenceMeasure (Λ : ℝ) (NNReal.coe_pos.mpr hΛ)).map
+      (fun x => elapsedCount x (t : ℝ)) = poissonMeasure (Λ * t) := by
+    simpa only [ClockedOscillatorIncrementBound.poissonClockCountLaw,
+      ClockedOscillatorIncrementBound.poissonClockParameter] using
+      waitSequenceMeasure_map_elapsedCount Λ t hΛ
+  rw [← hp, Measure.map_apply (measurable_iidPrefix (n + 1)) (measurable_countBox n t), countBox_preimage]
+  calc
+    _ = (waitSequenceMeasure (Λ : ℝ) (NNReal.coe_pos.mpr hΛ))
+        {x | elapsedCount x (t : ℝ) = n} := by
+      apply measure_congr
+      exact (waitSequence_nonexplosive_ae (Λ : ℝ) (NNReal.coe_pos.mpr hΛ)).mono
+        fun x hx => propext (elapsedCount_eq_iff_mem_arrivalIntervalEvent hx t.coe_nonneg n).symm
+    _ = poissonMeasure (Λ * t) {n} := by
+      change (waitSequenceMeasure (Λ : ℝ) (NNReal.coe_pos.mpr hΛ))
+        ((fun x => elapsedCount x (t : ℝ)) ⁻¹' {n}) = _
+      rw [← Measure.map_apply (measurable_elapsedCount (t : ℝ)) (measurableSet_singleton n), hc]
+
+theorem firstMarkBox_univ_iff (n : ℕ) (reject : Set M) (x : Fin (n + 1) → M) :
+    x ∈ firstMarkBox n reject Set.univ ↔ ∀ i : Fin n, x i.castSucc ∈ reject := by
+  simp only [firstMarkBox, Set.mem_pi, Set.mem_univ, forall_const]
+  constructor
+  · intro h i
+    simpa using h i.castSucc
+  · intro h i
+    by_cases hi : i.val < n
+    · have he : (⟨i.val, hi⟩ : Fin n).castSucc = i := Fin.ext rfl
+      simpa only [if_pos hi, he] using h ⟨i.val, hi⟩
+    · simp [hi]
+
+def survivalCell (accepted : Set M) (t : ℝ) (n : ℕ) : Set (Stream M) :=
+  {sample | elapsedCount (waits sample) t = n ∧ ∀ i : Fin n, (sample i.val).2 ∉ accepted}
+
+theorem measurable_survivalCell (accepted : Set M) (ha : MeasurableSet accepted) (t : ℝ) (n : ℕ) :
+    MeasurableSet (survivalCell accepted t n) := by
+  simp only [survivalCell, Set.setOf_and, Set.setOf_forall]
+  exact (measurableSet_eq_fun ((measurable_elapsedCount t).comp measurable_waits) measurable_const).inter
+    (MeasurableSet.iInter fun i : Fin n => ha.compl.preimage (measurable_pi_apply i.val).snd)
+
+theorem survivalCell_mass (Λ t : ℝ≥0) (hΛ : 0 < Λ) (ν : Measure M) [IsProbabilityMeasure ν]
+    (accepted : Set M) (ha : MeasurableSet accepted) (n : ℕ) :
+    (iidLaw ((expMeasure (Λ : ℝ)).prod ν)) (survivalCell accepted t n) =
+      poissonMeasure (Λ * t) {n} * (ν acceptedᶜ) ^ n := by
+  letI : IsProbabilityMeasure (expMeasure (Λ : ℝ)) := isProbabilityMeasure_expMeasure (NNReal.coe_pos.mpr hΛ)
+  let D : Set (Fin (n + 1) → ℝ × M) :=
+    {x | (fun i => (x i).1) ∈ countBox n t ∧
+      (fun i => (x i).2) ∈ firstMarkBox n acceptedᶜ Set.univ}
+  have hb : MeasurableSet (firstMarkBox n acceptedᶜ Set.univ) := by
+    apply MeasurableSet.univ_pi
+    intro i
+    split_ifs
+    · exact ha.compl
+    · exact MeasurableSet.univ
+  have hD : MeasurableSet D := by
+    have hfst : Measurable (fun x : Fin (n + 1) → ℝ × M => fun i => (x i).1) := by fun_prop
+    have hsnd : Measurable (fun x : Fin (n + 1) → ℝ × M => fun i => (x i).2) := by fun_prop
+    exact ((measurable_countBox n t).preimage hfst).inter (hb.preimage hsnd)
+  have heq : survivalCell accepted t n =ᵐ[iidLaw ((expMeasure (Λ : ℝ)).prod ν)]
+      iidPrefix (n + 1) ⁻¹' D := by
+    rw [Filter.eventuallyEq_set]
+    filter_upwards [nonexplosive_ae Λ hΛ ν] with sample hs
+    change (elapsedCount (waits sample) (t : ℝ) = n ∧ _) ↔
+      ((fun i : Fin (n + 1) => (sample i.val).1) ∈ countBox n t ∧
+       (fun i : Fin (n + 1) => (sample i.val).2) ∈ firstMarkBox n acceptedᶜ Set.univ)
+    rw [elapsedCount_eq_iff_mem_arrivalIntervalEvent hs t.coe_nonneg n, firstMarkBox_univ_iff]
+    exact and_congr (Set.ext_iff.mp (countBox_preimage n t) (waits sample)).symm Iff.rfl
+  rw [measure_congr heq, ← Measure.map_apply (measurable_iidPrefix (n + 1)) hD, iidLaw_map_prefix]
+  change (Measure.pi (fun _ : Fin (n + 1) => (expMeasure (Λ : ℝ)).prod ν)) D = _
+  dsimp only [D]
+  rw [finite_wait_mark_block_mass (expMeasure (Λ : ℝ)) ν n (countBox n t) acceptedᶜ Set.univ
+    (measurable_countBox n t) ha.compl MeasurableSet.univ,
+    countBox_mass Λ t hΛ n, measure_univ, mul_one]
+
+theorem arrival_after_iff {x : ℕ → ℝ} (hx : Nonexplosive x) {t : ℝ} (ht : 0 ≤ t) (j : ℕ) :
+    t < arrivalTime x (j + 1) ↔ elapsedCount x t ≤ j := by
+  have hb := (elapsedCount_eq_iff_mem_arrivalIntervalEvent hx ht (elapsedCount x t)).mp rfl
+  constructor
+  · intro hj
+    by_contra hn
+    have hm := arrivalTime_mono x (by omega : j + 1 ≤ elapsedCount x t)
+    exact (not_lt_of_ge (hm.trans hb.1)) hj
+  · intro hj
+    exact lt_of_lt_of_le hb.2 (arrivalTime_mono x (Nat.add_le_add_right hj 1))
+
+theorem output_survival (Λ t q : ℝ≥0) (hΛ : 0 < Λ) (hq1 : q ≤ 1)
+    (ν : Measure M) [IsProbabilityMeasure ν] (accepted : Set M)
+    (ha : MeasurableSet accepted) (hpos : 0 < ν accepted) (hq : ν acceptedᶜ = (q : ℝ≥0∞))
+    (destination : M → S) :
+    (iidLaw ((expMeasure (Λ : ℝ)).prod ν)) {sample | (t : ℝ) < (output accepted destination sample).2} =
+      ENNReal.ofReal (Real.exp (-((Λ * t : ℝ≥0) : ℝ) * (1 - (q : ℝ)))) := by
+  letI : IsProbabilityMeasure (expMeasure (Λ : ℝ)) := isProbabilityMeasure_expMeasure (NNReal.coe_pos.mpr hΛ)
+  have hd : Pairwise (fun n m => Disjoint (survivalCell accepted t n) (survivalCell accepted t m)) := by
+    intro n m hnm
+    apply Set.disjoint_left.mpr
+    intro sample hn hm
+    exact hnm (hn.1.symm.trans hm.1)
+  have heq : {sample | (t : ℝ) < (output accepted destination sample).2}
+      =ᵐ[iidLaw ((expMeasure (Λ : ℝ)).prod ν)] ⋃ n, survivalCell accepted t n := by
+    rw [Filter.eventuallyEq_set]
+    filter_upwards [ever_ae (expMeasure (Λ : ℝ)) ν accepted ha hpos, nonexplosive_ae Λ hΛ ν]
+      with sample hs hclock
+    have hj := index_spec accepted sample hs
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    constructor
+    · intro htime
+      have hcount : elapsedCount (waits sample) (t : ℝ) ≤ index accepted sample :=
+        (arrival_after_iff hclock t.coe_nonneg _).mp htime
+      refine ⟨elapsedCount (waits sample) (t : ℝ), rfl, ?_⟩
+      intro i
+      exact hj.2 i.val (lt_of_lt_of_le i.isLt hcount)
+    · rintro ⟨n, hn⟩
+      have hnj : n ≤ index accepted sample := by
+        by_contra h
+        exact hn.2 ⟨index accepted sample, by omega⟩ hj.1
+      exact (arrival_after_iff hclock t.coe_nonneg _).mpr (hn.1.le.trans hnj)
+  rw [measure_congr heq, measure_iUnion hd (measurable_survivalCell accepted ha t)]
+  simp_rw [survivalCell_mass Λ t hΛ ν accepted ha, hq]
+  simpa only [neg_mul] using poissonMeasure_pgf (Λ * t) q hq1
+
+theorem iid_randomPrefix_output_mass
+    {A B : Type*} [MeasurableSpace A] [MeasurableSpace B]
+    (ν : Measure A) [IsProbabilityMeasure ν]
+    (E : (n : ℕ) → Set (Fin (n + 1) → A))
+    (G : (n : ℕ) → (Fin (n + 1) → A) → B)
+    (J : (ℕ → A) → ℕ) (F : (ℕ → A) → B)
+    (hE : ∀ n, MeasurableSet (E n)) (hG : ∀ n, Measurable (G n))
+    (hF : Measurable F)
+    (hcover : ∀ᵐ ω ∂iidLaw ν, ∃ n, iidPrefix (n + 1) ω ∈ E n)
+    (hpiece : ∀ n ω, iidPrefix (n + 1) ω ∈ E n →
+      J ω = n ∧ F ω = G n (iidPrefix (n + 1) ω))
+    (U : Set B) (hU : MeasurableSet U) :
+    ((iidLaw ν).map F) U =
+      ∑' n, (Measure.pi (fun _ : Fin (n + 1) => ν)) (E n ∩ G n ⁻¹' U) := by
+  let D (n : ℕ) := E n ∩ G n ⁻¹' U
+  let C (n : ℕ) := iidPrefix (n + 1) ⁻¹' D n
+  have hD (n : ℕ) : MeasurableSet (D n) := (hE n).inter (hU.preimage (hG n))
+  have hC (n : ℕ) : MeasurableSet (C n) := (hD n).preimage (measurable_iidPrefix (n + 1))
+  have hdisj : Pairwise (fun n m => Disjoint (C n) (C m)) := by
+    intro n m hnm
+    apply Set.disjoint_left.mpr
+    intro ω hn hm
+    exact hnm ((hpiece n ω hn.1).1.symm.trans (hpiece m ω hm.1).1)
+  have hmass (n : ℕ) : (iidLaw ν) (C n) =
+      (Measure.pi (fun _ : Fin (n + 1) => ν)) (D n) := by
+    change (iidLaw ν) (iidPrefix (n + 1) ⁻¹' D n) = _
+    rw [← Measure.map_apply (measurable_iidPrefix (n + 1)) (hD n), iidLaw_map_prefix]
+  have heq : F ⁻¹' U =ᵐ[iidLaw ν] ⋃ n, C n := by
+    rw [Filter.eventuallyEq_set]
+    filter_upwards [hcover] with ω hω
+    constructor
+    · intro hFω
+      obtain ⟨n, hn⟩ := hω
+      apply Set.mem_iUnion.mpr
+      refine ⟨n, hn, ?_⟩
+      change G n (iidPrefix (n + 1) ω) ∈ U
+      change F ω ∈ U at hFω
+      simpa only [(hpiece n ω hn).2] using hFω
+    · intro hω
+      obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hω
+      change F ω ∈ U
+      exact (hpiece n ω hn.1).2.symm ▸ hn.2
+  rw [Measure.map_apply hF hU, measure_congr heq, measure_iUnion hdisj hC]
+  exact tsum_congr hmass
+
+theorem firstMarkBox_iff (n : ℕ) (reject accept : Set M) (x : Fin (n + 1) → M) :
+    x ∈ firstMarkBox n reject accept ↔
+      (∀ i : Fin n, x i.castSucc ∈ reject) ∧ x (Fin.last n) ∈ accept := by
+  simp only [firstMarkBox, Set.mem_pi, Set.mem_univ, forall_const]
+  constructor
+  · intro h
+    exact ⟨fun i => by simpa using h i.castSucc, by simpa using h (Fin.last n)⟩
+  · rintro ⟨hp, hl⟩ i
+    by_cases hi : i.val < n
+    · have he : (⟨i.val, hi⟩ : Fin n).castSucc = i := Fin.ext rfl
+      simpa only [if_pos hi, he] using hp ⟨i.val, hi⟩
+    · have he : i = Fin.last n := Fin.ext (by simp only [Fin.val_last]; have := i.isLt; omega)
+      subst i
+      simpa using hl
+
+def holdingBox (n : ℕ) (T : Set ℝ) : Set (Fin (n + 1) → ℝ) := {x | (∑ i, max (x i) 0) ∈ T}
+
+theorem measurable_holdingBox (n : ℕ) (T : Set ℝ) (hT : MeasurableSet T) :
+    MeasurableSet (holdingBox n T) := hT.preimage (by fun_prop)
+
+theorem block_rectangle_mass (μ : Measure ℝ) (ν : Measure M) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (accepted : Set M) (ha : MeasurableSet accepted) (destination : M → S) (hd : Measurable destination)
+    (n : ℕ) (U : Set S) (T : Set ℝ) (hU : MeasurableSet U) (hT : MeasurableSet T) :
+    (Measure.pi (fun _ : Fin (n + 1) => μ.prod ν))
+      (block accepted n ∩ blockOutput destination n ⁻¹' (U ×ˢ T)) =
+      (Measure.pi (fun _ : Fin (n + 1) => μ)) (holdingBox n T) *
+        ((ν acceptedᶜ) ^ n * ν (accepted ∩ destination ⁻¹' U)) := by
+  have he : block accepted n ∩ blockOutput destination n ⁻¹' (U ×ˢ T) =
+      {x | (fun i => (x i).1) ∈ holdingBox n T ∧
+        (fun i => (x i).2) ∈ firstMarkBox n acceptedᶜ (accepted ∩ destination ⁻¹' U)} := by
+    ext x
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_prod, block, blockOutput, holdingBox,
+      Set.mem_setOf_eq, firstMarkBox_iff, Set.mem_compl_iff]
+    tauto
+  rw [he]
+  exact finite_wait_mark_block_mass μ ν n (holdingBox n T) acceptedᶜ
+    (accepted ∩ destination ⁻¹' U) (measurable_holdingBox n T hT) ha.compl (ha.inter (hU.preimage hd))
+
+theorem output_prod (μ : Measure ℝ) (ν : Measure M) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (accepted : Set M) (ha : MeasurableSet accepted) (hpos : 0 < ν accepted)
+    (destination : M → S) (hd : Measurable destination) (row : Measure S) [IsProbabilityMeasure row] (a : ℝ≥0∞)
+    (hmark : ∀ U, MeasurableSet U → ν (accepted ∩ destination ⁻¹' U) = a * row U) :
+    (iidLaw (μ.prod ν)).map (output accepted destination) =
+      row.prod ((iidLaw (μ.prod ν)).map (fun sample => (output accepted destination sample).2)) := by
+  have hf := measurable_output accepted ha destination hd
+  have hhold : Measurable (fun sample => (output accepted destination sample).2) := measurable_snd.comp hf
+  letI : IsProbabilityMeasure ((iidLaw (μ.prod ν)).map (fun sample => (output accepted destination sample).2)) :=
+    Measure.isProbabilityMeasure_map hhold.aemeasurable
+  have hmass (U : Set S) (T : Set ℝ) (hU : MeasurableSet U) (hT : MeasurableSet T) :=
+    iid_randomPrefix_output_mass (μ.prod ν) (block accepted) (blockOutput destination)
+      (index accepted) (output accepted destination) (measurable_block accepted ha)
+      (measurable_blockOutput destination hd) hf (block_cover μ ν accepted ha hpos)
+      (block_piece accepted destination) (U ×ˢ T) (hU.prod hT)
+  have hfactor (n : ℕ) (U : Set S) (T : Set ℝ) (hU : MeasurableSet U) (hT : MeasurableSet T) :
+      (Measure.pi (fun _ : Fin (n + 1) => μ.prod ν))
+        (block accepted n ∩ blockOutput destination n ⁻¹' (U ×ˢ T)) =
+        row U * (Measure.pi (fun _ : Fin (n + 1) => μ.prod ν))
+          (block accepted n ∩ blockOutput destination n ⁻¹' (Set.univ ×ˢ T)) := by
+    rw [block_rectangle_mass μ ν accepted ha destination hd n U T hU hT,
+      block_rectangle_mass μ ν accepted ha destination hd n Set.univ T MeasurableSet.univ hT,
+      hmark U hU, hmark Set.univ MeasurableSet.univ]
+    simp only [measure_univ, mul_one]
+    ac_rfl
+  refine (Measure.prod_eq (μ := row)
+    (ν := (iidLaw (μ.prod ν)).map (fun sample => (output accepted destination sample).2))
+    (μν := (iidLaw (μ.prod ν)).map (output accepted destination)) ?_).symm
+  intro U T hU hT
+  calc
+    _ = row U * ((iidLaw (μ.prod ν)).map (output accepted destination)) (Set.univ ×ˢ T) := by
+      rw [hmass U T hU hT, hmass Set.univ T MeasurableSet.univ hT]
+      simp_rw [hfactor _ U T hU hT]
+      exact ENNReal.tsum_mul_left
+    _ = row U * ((iidLaw (μ.prod ν)).map (fun sample => (output accepted destination sample).2)) T := by
+      rw [Measure.map_apply hf (MeasurableSet.univ.prod hT), Measure.map_apply hhold hT]
+      have he : output accepted destination ⁻¹' (Set.univ ×ˢ T) =
+          (fun sample => (output accepted destination sample).2) ⁻¹' T := by
+        ext sample
+        simp
+      rw [he]
+
+theorem eq_expMeasure_of_survival (τ : Measure ℝ) [IsProbabilityMeasure τ]
+    (exitRate : ℝ) (hRate : 0 < exitRate)
+    (htail : ∀ t : ℝ≥0, τ (Set.Ioi (t : ℝ)) = ENNReal.ofReal (Real.exp (-(exitRate * (t : ℝ))))) :
+    τ = expMeasure exitRate := by
+  letI : IsProbabilityMeasure (expMeasure exitRate) := isProbabilityMeasure_expMeasure hRate
+  have hic (x : ℝ) : τ (Set.Iic x) = 1 - τ (Set.Ioi x) := by
+    rw [← Set.compl_Ioi, prob_compl_eq_one_sub measurableSet_Ioi]
+  have hzero : τ (Set.Iic 0) = 0 := by
+    have ht0 : τ (Set.Ioi 0) = 1 := by simpa using htail 0
+    rw [hic 0, ht0, tsub_self]
+  apply Measure.ext_of_Iic
+  intro x
+  by_cases hx : 0 ≤ x
+  · have htx : τ (Set.Ioi x) = ENNReal.ofReal (Real.exp (-(exitRate * x))) := htail ⟨x, hx⟩
+    rw [hic x, htx, ← ofReal_cdf, cdf_expMeasure_eq hRate, if_pos hx]
+    rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_sub 1 (Real.exp_pos _).le]
+  · have hxzero : τ (Set.Iic x) = 0 := by
+      apply le_antisymm _ bot_le
+      exact (measure_mono (Set.Iic_subset_Iic.mpr (le_of_not_ge hx))).trans hzero.le
+    rw [hxzero, ← ofReal_cdf, cdf_expMeasure_eq hRate, if_neg hx, ENNReal.ofReal_zero]
+
+theorem output_holding_law (Λ q : ℝ≥0) (hΛ : 0 < Λ) (hq1 : q ≤ 1) (exitRate : ℝ) (hRate : 0 < exitRate)
+    (hscale : (Λ : ℝ) * (1 - (q : ℝ)) = exitRate) (ν : Measure M) [IsProbabilityMeasure ν] (accepted : Set M)
+    (ha : MeasurableSet accepted) (hpos : 0 < ν accepted) (hq : ν acceptedᶜ = (q : ℝ≥0∞))
+    (destination : M → S) (hd : Measurable destination) :
+    (iidLaw ((expMeasure (Λ : ℝ)).prod ν)).map
+      (fun sample => (output accepted destination sample).2) = expMeasure exitRate := by
+  letI : IsProbabilityMeasure (expMeasure (Λ : ℝ)) := isProbabilityMeasure_expMeasure (NNReal.coe_pos.mpr hΛ)
+  have hh : Measurable (fun sample => (output accepted destination sample).2) :=
+    measurable_snd.comp (measurable_output accepted ha destination hd)
+  letI : IsProbabilityMeasure ((iidLaw ((expMeasure (Λ : ℝ)).prod ν)).map
+      (fun sample => (output accepted destination sample).2)) := Measure.isProbabilityMeasure_map hh.aemeasurable
+  apply eq_expMeasure_of_survival _ exitRate hRate
+  intro t
+  rw [Measure.map_apply hh measurableSet_Ioi]
+  change (iidLaw ((expMeasure (Λ : ℝ)).prod ν))
+    {sample | (t : ℝ) < (output accepted destination sample).2} = _
+  rw [output_survival Λ t q hΛ hq1 ν accepted ha hpos hq destination]
+  congr 2
+  rw [← hscale]
+  simp only [NNReal.coe_mul]
+  ring
+
+def normalize (exitRate : ℝ) (z : S × ℝ) : S × ℝ := (z.1, exitRate * z.2)
+
+theorem measurable_normalize (exitRate : ℝ) : Measurable (normalize (S := S) exitRate) :=
+  measurable_fst.prodMk (measurable_const.mul measurable_snd)
+
+theorem expMeasure_mul (exitRate : ℝ) (hRate : 0 < exitRate) :
+    (expMeasure exitRate).map (fun t : ℝ => exitRate * t) = expMeasure 1 := by
+  rw [← FinitePushedRateJumpProcessClock.map_expMeasure_one_div exitRate hRate,
+    Measure.map_map (by fun_prop) (by fun_prop)]
+  have he : (fun t : ℝ => exitRate * (t / exitRate)) = id := by
+    funext t
+    dsimp
+    field_simp [ne_of_gt hRate]
+  change (expMeasure 1).map (fun t : ℝ => exitRate * (t / exitRate)) = expMeasure 1
+  rw [he, Measure.map_id]
+
+/-- Operational first accepted block: successor, normalized physical holding
+time, and the unused proposal stream have the asserted independent joint law. -/
+theorem one_block (Λ q : ℝ≥0) (hΛ : 0 < Λ) (hq1 : q ≤ 1) (exitRate : ℝ) (hRate : 0 < exitRate)
+    (hscale : (Λ : ℝ) * (1 - (q : ℝ)) = exitRate) (ν : Measure M) [IsProbabilityMeasure ν]
+    (accepted : Set M) (ha : MeasurableSet accepted) (hpos : 0 < ν accepted)
+    (hq : ν acceptedᶜ = (q : ℝ≥0∞)) (destination : M → S) (hd : Measurable destination)
+    (row : Measure S) [IsProbabilityMeasure row] (a : ℝ≥0∞)
+    (hmark : ∀ U, MeasurableSet U → ν (accepted ∩ destination ⁻¹' U) = a * row U) :
+    (iidLaw ((expMeasure (Λ : ℝ)).prod ν)).map (fun sample =>
+      (normalize exitRate (output accepted destination sample), iidDrop (index accepted sample + 1) sample)) =
+      (row.prod (expMeasure 1)).prod (iidLaw ((expMeasure (Λ : ℝ)).prod ν)) := by
+  letI : IsProbabilityMeasure (expMeasure (Λ : ℝ)) := isProbabilityMeasure_expMeasure (NNReal.coe_pos.mpr hΛ)
+  letI : IsProbabilityMeasure (expMeasure exitRate) := isProbabilityMeasure_expMeasure hRate
+  have hf := measurable_output accepted ha destination hd
+  have hn := measurable_normalize (S := S) exitRate
+  have hout : (iidLaw ((expMeasure (Λ : ℝ)).prod ν)).map (output accepted destination) =
+      row.prod (expMeasure exitRate) := by
+    rw [output_prod (expMeasure (Λ : ℝ)) ν accepted ha hpos destination hd row a hmark,
+      output_holding_law Λ q hΛ hq1 exitRate hRate hscale ν accepted ha hpos hq destination hd]
+  have hnormalized : (iidLaw ((expMeasure (Λ : ℝ)).prod ν)).map
+      (normalize exitRate ∘ output accepted destination) = row.prod (expMeasure 1) := by
+    rw [← Measure.map_map hn hf, hout]
+    change (row.prod (expMeasure exitRate)).map (Prod.map id (fun t : ℝ => exitRate * t)) = _
+    rw [← Measure.map_prod_map row (expMeasure exitRate) measurable_id (by fun_prop),
+      Measure.map_id, expMeasure_mul exitRate hRate]
+  have hfresh := iid_randomPrefix_freshTail ((expMeasure (Λ : ℝ)).prod ν)
+    (block accepted) (fun n => normalize exitRate ∘ blockOutput destination n)
+    (index accepted) (normalize exitRate ∘ output accepted destination)
+    (measurable_block accepted ha) (fun n => hn.comp (measurable_blockOutput destination hd n))
+    (measurable_index accepted ha) (hn.comp hf) (block_cover (expMeasure (Λ : ℝ)) ν accepted ha hpos)
+    (by
+      intro n sample hs
+      obtain ⟨hj, ho⟩ := block_piece accepted destination n sample hs
+      exact ⟨hj, congrArg (normalize exitRate) ho⟩)
+  simpa only [Function.comp_apply, hnormalized] using hfresh
+
+end FirstAccepted
+
+section TemporalWordSplit
+
+open TimedFiniteWordLaw
+
+lemma intervalTimeLaw_normalized (T : ℝ≥0) (hT : 0 < T) :
+    intervalTimeLaw T = (T : ℝ≥0∞)⁻¹ •
+      (volume : Measure ℝ).restrict (Set.Ioc 0 (T : ℝ)) := by
+  rw [intervalTimeLaw, if_pos hT, ProbabilityTheory.cond]
+  simp only [Real.volume_Ioc, sub_zero, ENNReal.ofReal_coe_nnreal]
+
+lemma ennreal_ratio_inv_cancel (s T : ℝ≥0) (hs : 0 < s) (hT : 0 < T) :
+    ((s / T : ℝ≥0) : ℝ≥0∞) * (s : ℝ≥0∞)⁻¹ = (T : ℝ≥0∞)⁻¹ := by
+  rw [ENNReal.coe_div hT.ne', div_eq_mul_inv,
+    mul_comm (s : ℝ≥0∞) (T : ℝ≥0∞)⁻¹]
+  exact ENNReal.mul_inv_cancel_right (ENNReal.coe_ne_zero.mpr hs.ne') ENNReal.coe_ne_top
+
+lemma volume_restrict_Ioc_add (T s : ℝ≥0) (hsT : s ≤ T) :
+    ((volume : Measure ℝ).restrict (Set.Ioc 0 ((T - s : ℝ≥0) : ℝ))).map
+      (fun x : ℝ => x + (s : ℝ)) =
+      (volume : Measure ℝ).restrict (Set.Ioc (s : ℝ) (T : ℝ)) := by
+  have hpre : (fun x : ℝ => x + (s : ℝ)) ⁻¹' Set.Ioc (s : ℝ) (T : ℝ) =
+      Set.Ioc 0 ((T - s : ℝ≥0) : ℝ) := by
+    ext x
+    simp only [Set.mem_preimage, Set.mem_Ioc, NNReal.coe_sub hsT]
+    constructor <;> rintro ⟨hl, hu⟩ <;> constructor <;> linarith
+  have hmap := ((measurePreserving_add_right (volume : Measure ℝ) (s : ℝ)).restrict_preimage
+    (s := Set.Ioc (s : ℝ) (T : ℝ)) measurableSet_Ioc).map_eq
+  rw [hpre] at hmap
+  exact hmap
+
+lemma intervalTimeLaw_restrict_Ioc_left (T s : ℝ≥0) (hT : 0 < T) (hsT : s ≤ T) :
+    (intervalTimeLaw T).restrict (Set.Ioc 0 (s : ℝ)) =
+      ((s / T : ℝ≥0) : ℝ≥0∞) • intervalTimeLaw s := by
+  by_cases hs : 0 < s
+  · have hsub : Set.Ioc (0 : ℝ) (s : ℝ) ⊆ Set.Ioc 0 (T : ℝ) :=
+      Set.Ioc_subset_Ioc le_rfl (by exact_mod_cast hsT)
+    rw [intervalTimeLaw_normalized T hT, Measure.restrict_smul,
+      Measure.restrict_restrict_of_subset hsub,
+      intervalTimeLaw_normalized s hs, smul_smul, ennreal_ratio_inv_cancel s T hs hT]
+  · have hs0 : s = 0 := le_antisymm (le_of_not_gt hs) bot_le
+    subst s
+    simp
+
+lemma intervalTimeLaw_restrict_Ioc_right (T s : ℝ≥0) (hT : 0 < T) (hsT : s ≤ T) :
+    (intervalTimeLaw T).restrict (Set.Ioc (s : ℝ) (T : ℝ)) =
+      (((T - s) / T : ℝ≥0) : ℝ≥0∞) •
+        (intervalTimeLaw (T - s)).map (fun x : ℝ => x + (s : ℝ)) := by
+  by_cases hs : s < T
+  · have hD : 0 < T - s := tsub_pos_iff_lt.mpr hs
+    have hsub : Set.Ioc (s : ℝ) (T : ℝ) ⊆ Set.Ioc 0 (T : ℝ) :=
+      Set.Ioc_subset_Ioc s.2 le_rfl
+    rw [intervalTimeLaw_normalized T hT, Measure.restrict_smul,
+      Measure.restrict_restrict_of_subset hsub,
+      intervalTimeLaw_normalized (T - s) hD, Measure.map_smul,
+      volume_restrict_Ioc_add T s hsT, smul_smul,
+      ennreal_ratio_inv_cancel (T - s) T hD hT]
+  · have heq : s = T := le_antisymm hsT (le_of_not_gt hs)
+    subst s
+    simp
+
+lemma intervalTimeLaw_restrict_compl_Ioc (T s : ℝ≥0) (hT : 0 < T) (hsT : s ≤ T) :
+    (intervalTimeLaw T).restrict ((Set.Ioc 0 (s : ℝ))ᶜ) =
+      (((T - s) / T : ℝ≥0) : ℝ≥0∞) •
+        (intervalTimeLaw (T - s)).map (fun x : ℝ => x + (s : ℝ)) := by
+  rw [← intervalTimeLaw_restrict_Ioc_right T s hT hsT]
+  have hsub : Set.Ioc (s : ℝ) (T : ℝ) ⊆ Set.Ioc 0 (T : ℝ) :=
+    Set.Ioc_subset_Ioc s.2 le_rfl
+  have hinter : (Set.Ioc (0 : ℝ) (s : ℝ))ᶜ ∩ Set.Ioc 0 (T : ℝ) =
+      Set.Ioc (s : ℝ) (T : ℝ) := by
+    ext x
+    simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_Ioc]
+    constructor
+    · rintro ⟨hn, h0, hxT⟩
+      exact ⟨lt_of_not_ge (fun hxs => hn ⟨h0, hxs⟩), hxT⟩
+    · rintro ⟨hsx, hxT⟩
+      exact ⟨fun h => (not_lt_of_ge h.2) hsx, lt_of_le_of_lt s.2 hsx, hxT⟩
+  simp only [intervalTimeLaw_normalized T hT, Measure.restrict_smul]
+  rw [Measure.restrict_restrict measurableSet_Ioc.compl,
+    Measure.restrict_restrict_of_subset hsub, hinter]
+
+variable {P : Type*} [MeasurableSpace P]
+
+lemma timePayload_restrict_left (μ : Measure P) [IsProbabilityMeasure μ]
+    (T s : ℝ≥0) (hT : 0 < T) (hsT : s ≤ T) :
+    ((intervalTimeLaw T).prod μ).restrict
+      (Set.Ioc (0 : ℝ) (s : ℝ) ×ˢ (Set.univ : Set P)) =
+      ((s / T : ℝ≥0) : ℝ≥0∞) • ((intervalTimeLaw s).prod μ) := by
+  rw [← Measure.restrict_prod_eq_prod_univ,
+    intervalTimeLaw_restrict_Ioc_left T s hT hsT, Measure.prod_smul_left]
+
+lemma timePayload_restrict_right (μ : Measure P) [IsProbabilityMeasure μ]
+    (T s : ℝ≥0) (hT : 0 < T) (hsT : s ≤ T) :
+    ((intervalTimeLaw T).prod μ).restrict
+      ((Set.Ioc (0 : ℝ) (s : ℝ) ×ˢ (Set.univ : Set P))ᶜ) =
+      (((T - s) / T : ℝ≥0) : ℝ≥0∞) •
+        (((intervalTimeLaw (T - s)).map (fun x : ℝ => x + (s : ℝ))).prod μ) := by
+  have hcompl : (Set.Ioc (0 : ℝ) (s : ℝ) ×ˢ (Set.univ : Set P))ᶜ =
+      (Set.Ioc (0 : ℝ) (s : ℝ))ᶜ ×ˢ (Set.univ : Set P) := by
+    ext z
+    simp
+  rw [hcompl, ← Measure.restrict_prod_eq_prod_univ,
+    intervalTimeLaw_restrict_compl_Ioc T s hT hsT, Measure.prod_smul_left]
+
+lemma shiftedTimePayloadLaw (μ : Measure P) [IsProbabilityMeasure μ] (D s : ℝ≥0) :
+    (((intervalTimeLaw D).map (fun x : ℝ => x + (s : ℝ))).prod μ) =
+      ((intervalTimeLaw D).prod μ).map (fun z : ℝ × P => (z.1 + (s : ℝ), z.2)) := by
+  change (((intervalTimeLaw D).map (fun x : ℝ => x + (s : ℝ))).prod μ) =
+    ((intervalTimeLaw D).prod μ).map (Prod.map (fun x : ℝ => x + (s : ℝ)) id)
+  rw [← Measure.map_prod_map (intervalTimeLaw D) μ (by fun_prop) measurable_id, Measure.map_id]
+
+lemma temporal_split_weights (T s : ℝ≥0) (hT : 0 < T) (hsT : s ≤ T) :
+    s / T + (T - s) / T = 1 := by
+  rw [← add_div, add_comm s (T - s), tsub_add_cancel_of_le hsT, div_self hT.ne']
+
+lemma temporal_split_rate (κ T x : ℝ≥0) (hT : 0 < T) :
+    (κ * T) * (x / T) = κ * x := by
+  rw [div_eq_mul_inv]
+  calc
+    κ * T * (x * T⁻¹) = κ * x * (T * T⁻¹) := by ring
+    _ = κ * x := by rw [mul_inv_cancel₀ hT.ne', mul_one]
+
+theorem poissonWordLaw_temporal_split (μ : Measure P) [IsProbabilityMeasure μ]
+    (κ T s : ℝ≥0) (hκ : 0 < κ) (hT : 0 < T) (hsT : s ≤ T) :
+    (poissonWordLaw (κ * T) ((intervalTimeLaw T).prod μ)).map
+      (splitWord (Set.Ioc (0 : ℝ) (s : ℝ) ×ˢ (Set.univ : Set P))) =
+      (poissonWordLaw (κ * s) ((intervalTimeLaw s).prod μ)).prod
+        (poissonWordLaw (κ * (T - s))
+          (((intervalTimeLaw (T - s)).map (fun x : ℝ => x + (s : ℝ))).prod μ)) := by
+  letI : IsProbabilityMeasure
+      ((intervalTimeLaw (T - s)).map (fun x : ℝ => x + (s : ℝ))) :=
+    Measure.isProbabilityMeasure_map (measurable_id.add_const (s : ℝ)).aemeasurable
+  have h := poissonWordLaw_split (κ * T) (s / T) ((T - s) / T)
+    (mul_pos hκ hT) (temporal_split_weights T s hT hsT)
+    ((intervalTimeLaw T).prod μ) ((intervalTimeLaw s).prod μ)
+    (((intervalTimeLaw (T - s)).map (fun x : ℝ => x + (s : ℝ))).prod μ)
+    (Set.Ioc (0 : ℝ) (s : ℝ) ×ˢ (Set.univ : Set P))
+    (measurableSet_Ioc.prod MeasurableSet.univ)
+    (timePayload_restrict_left μ T s hT hsT) (timePayload_restrict_right μ T s hT hsT)
+  simpa only [temporal_split_rate κ T s hT,
+    temporal_split_rate κ T (T - s) hT] using h
+
+end TemporalWordSplit
+end
+end CountableMarkedLocalClocks
+end Foundation.Rung0

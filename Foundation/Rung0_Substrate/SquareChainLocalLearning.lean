@@ -1216,6 +1216,190 @@ theorem truncatedLocalIncidentIncrement_interior (m vertex : ℕ) (hinterior : v
   unfold truncatedLocalIncidentIncrement localIncidentIncrement
   rw [incidentNat_filter_interior m vertex hinterior]
 
+open DyadicKuramotoGeneratorDynkinBinding
+
+theorem infiniteAligned_changedPhase_nonincident_local (center front : ℕ) (side forward : Bool)
+    (phase : InfinitePhase) (hc : center ≠ front) (hc1 : center ≠ front + 1) :
+    infiniteAligned front (changedPhase center side forward phase) ↔ infiniteAligned front phase := by
+  have hend (role : Fin 4) :
+      leftNat (3 * front + role.val) ≠ (2 * center + if side then 1 else 0) ∧
+      rightNat (3 * front + role.val) ≠ (2 * center + if side then 1 else 0) := by
+    have hr := role.isLt
+    unfold leftNat rightNat
+    split_ifs <;> omega
+  unfold infiniteAligned
+  apply forall_congr'
+  intro role
+  simp only [changedPhase, Function.update_of_ne (hend role).1, Function.update_of_ne (hend role).2]
+
+/-- Actual finite boundary: candidates outside the prefix are absent. -/
+def truncatedSelected (m center : ℕ) (before after : InfinitePhase) (field : InfiniteField) : Option ℕ :=
+  if center < m ∧ Trigger center before after field then some center
+  else if 0 < center ∧ center - 1 < m ∧ Trigger (center - 1) before after field then some (center - 1)
+  else none
+
+theorem truncatedSelected_of_uniqueReady (m center front : ℕ) (hn : front < m)
+    (side forward : Bool) (phase : InfinitePhase) (field : InfiniteField)
+    (hready : ∀ k, k < m → (infiniteReady k field ↔ k = front))
+    (hnot : ¬ infiniteAligned front phase) :
+    truncatedSelected m center phase (changedPhase center side forward phase) field =
+      if infiniteAligned front (changedPhase center side forward phase) then some front else none := by
+  let after := changedPhase center side forward phase
+  have hcurrent : (center < m ∧ Trigger center phase after field) ↔
+      center = front ∧ infiniteAligned front after := by
+    constructor
+    · rintro ⟨hc, hr, ha⟩
+      have he := (hready center hc).mp hr
+      exact ⟨he, he ▸ ha⟩
+    · rintro ⟨he, ha⟩
+      subst center
+      exact ⟨hn, (hready front hn).mpr rfl, ha⟩
+  have hprevious : (0 < center ∧ center - 1 < m ∧ Trigger (center - 1) phase after field) ↔
+      front + 1 = center ∧ infiniteAligned front after := by
+    constructor
+    · rintro ⟨hc, hk, hr, ha⟩
+      have he := (hready (center - 1) hk).mp hr
+      exact ⟨by omega, he ▸ ha⟩
+    · rintro ⟨hc, ha⟩
+      have hp : center - 1 = front := by omega
+      refine ⟨by omega, by omega, ?_⟩
+      rw [hp]
+      exact ⟨(hready front hn).mpr rfl, ha⟩
+  change (if center < m ∧ Trigger center phase after field then some center
+    else if 0 < center ∧ center - 1 < m ∧ Trigger (center - 1) phase after field then some (center - 1)
+    else none) = (if infiniteAligned front after then some front else none)
+  simp only [hcurrent, hprevious]
+  by_cases ha : infiniteAligned front after
+  · have hi : center = front ∨ front + 1 = center := by
+      by_contra h
+      push_neg at h
+      exact hnot ((infiniteAligned_changedPhase_nonincident_local center front side forward phase
+        h.1 (Ne.symm h.2)).mp ha)
+    rcases hi with hc | hc
+    · simp [hc, ha]
+    · have hp : center - 1 = front := by omega
+      simp [hc, ha, hp]
+  · simp [ha]
+
+def truncatedLocalUpdate (m center : ℕ) (side forward : Bool) (phase : InfinitePhase) (field : InfiniteField) :
+    InfinitePhase × InfiniteField :=
+  let after := changedPhase center side forward phase
+  (after, match truncatedSelected m center phase after field with
+    | none => field
+    | some k => observedMaskEuler k after field)
+
+theorem finite_changedPhase_eq_indexed (m center : ℕ) (hc : center ≤ m) (side forward : Bool) (phase : InfinitePhase) :
+    (fun v : Fin (2 * m + 2) => changedPhase center side forward phase v.val) =
+      indexedCyclicNeighbor (dyadicResolution_positive 0) (fun v : Fin (2 * m + 2) => phase v.val)
+        (⟨2 * center + (if side then 1 else 0), by split_ifs <;> omega⟩, forward) := by
+  funext v
+  cases forward <;>
+    simp [changedPhase, indexedCyclicNeighbor, cyclicForwardConfiguration,
+      cyclicBackwardConfiguration, Function.update_apply, Fin.ext_iff]
+
+theorem finiteSharpGood_ready_iff (m : ℕ) (hm : 0 < m)
+    (state : GadgetState (2 * m + 2) m m) (hadapted : GadgetAdapted (finiteGeometry m hm) state)
+    (field : InfiniteField) (hbinary : BinaryField field)
+    (hfield : preCoupling (gadgetLaw (finiteGeometry m hm)) state =
+      edgeField (finiteGeometry m hm) (fun e => field e.val))
+    (k : ℕ) (hk : k < m) : infiniteReady k field ↔ k = state.history.count := by
+  let j : Fin m := ⟨k, hk⟩
+  let bits : Fin (3 * m + 1) → Bool := fun e => decide (field e.val = b)
+  have hbits : (fun e : Fin (3 * m + 1) => binaryLevel (bits e)) = (fun e => field e.val) := by
+    funext e
+    rcases hbinary e.val with h | h <;> simp [bits, h, binaryLevel, b_gt_a.ne, b_gt_a.ne']
+  have hfieldbits : preCoupling (gadgetLaw (finiteGeometry m hm)) state =
+      edgeField (finiteGeometry m hm) (fun e => binaryLevel (bits e)) :=
+    hfield.trans (congrArg (edgeField (finiteGeometry m hm)) hbits.symm)
+  have hhot : IsHot (finiteGeometry m hm) (preCoupling (gadgetLaw (finiteGeometry m hm)) state) j ↔
+      j.val = state.history.count := by
+    rw [hadapted, cascadeField_eq_scheduledField (finiteGeometry m hm) (by norm_num)
+      state.history.count (ExactHistory.count_le_budget state.history)]
+    exact scheduled_hot_iff (finiteGeometry m hm) (by norm_num) state.history.count
+      (ExactHistory.count_le_budget state.history) j
+  calc
+    infiniteReady k field ↔ (∀ e ∈ (finiteGeometry m hm).mask j, field e.val = taskBaseNat j.val) :=
+      (finiteReady_iff_infiniteReady m hm j field).symm
+    _ ↔ IsHot (finiteGeometry m hm) (preCoupling (gadgetLaw (finiteGeometry m hm)) state) j := by
+      rw [hfieldbits, binary_hot_iff_ready]
+      apply forall_congr'
+      intro e
+      apply forall_congr'
+      intro _
+      rw [congrFun hbits e]
+    _ ↔ k = state.history.count := hhot
+
+/-- Exact original finite raw learner, including its genuine right boundary.
+The unique-ready fact is derived from sharp-goodness, not supplied separately. -/
+theorem localUpdate_finiteLaw_equiv (m : ℕ) (hm : 0 < m) (center : ℕ) (hc : center ≤ m)
+    (side forward : Bool) (state : GadgetState (2 * m + 2) m m)
+    (hgood : GadgetSharpGood (finiteGeometry m hm) state) (hactive : ¬ state.history.Terminal)
+    (phase : InfinitePhase) (field : InfiniteField) (hbinary : BinaryField field)
+    (hphase : state.phase = fun v => phase v.val)
+    (hfield : preCoupling (gadgetLaw (finiteGeometry m hm)) state =
+      edgeField (finiteGeometry m hm) (fun e => field e.val)) :
+    let law := gadgetLaw (finiteGeometry m hm)
+    let next : GadgetPhase (2 * m + 2) := fun v => changedPhase center side forward phase v.val
+    let advanced := advance law (policyAt law state) state next
+    (advanced.phase, preCoupling law advanced) =
+      ((fun v : Fin (2 * m + 2) => (truncatedLocalUpdate m center side forward phase field).1 v.val),
+       edgeField (finiteGeometry m hm) (fun e => (truncatedLocalUpdate m center side forward phase field).2 e.val)) := by
+  let g := finiteGeometry m hm
+  let law := gadgetLaw g
+  let after := changedPhase center side forward phase
+  let next : GadgetPhase (2 * m + 2) := fun v => after v.val
+  let k := currentTask state hactive
+  change ((advance law (policyAt law state) state next).phase,
+    preCoupling law (advance law (policyAt law state) state next)) = _
+  have hn : state.history.count < m := ExactHistory.count_lt_budget_of_not_terminal state.history hactive
+  have hp : policyAt law state = some k := gadgetPolicy_current g (by norm_num) hgood.1 hactive
+  have hready : ∀ j, j < m → (infiniteReady j field ↔ j = state.history.count) :=
+    fun j hj => finiteSharpGood_ready_iff m hm state hgood.1 field hbinary hfield j hj
+  have hnot : ¬ infiniteAligned state.history.count phase := by
+    intro ha
+    apply hgood.2 hactive
+    rw [hphase]
+    exact (finiteAligned_iff_infiniteAligned m hm k phase).mpr ha
+  have hmove : CyclicNearestNeighborMove (dyadicResolution_positive 0) state.phase next := by
+    rw [hphase]
+    change CyclicNearestNeighborMove (dyadicResolution_positive 0) (fun v : Fin (2 * m + 2) => phase v.val)
+      (fun v => changedPhase center side forward phase v.val)
+    rw [finite_changedPhase_eq_indexed m center hc side forward phase]
+    exact indexedCyclicNeighbor_allowed (by norm_num [dyadicResolution]) _ _
+  have hself : next ≠ state.phase := (Classical.choose_spec hmove).1.symm
+  have haiff : law.admissible (preCoupling law state) (policyAt law state) state.phase next ↔
+      infiniteAligned state.history.count after := by
+    rw [hp]
+    constructor
+    · intro ha
+      exact (finiteAligned_iff_infiniteAligned m hm k after).mp ha.2.1
+    · intro ha
+      exact ⟨hp, (finiteAligned_iff_infiniteAligned m hm k after).mpr ha, hmove⟩
+  have hresult : truncatedLocalUpdate m center side forward phase field =
+      (after, if infiniteAligned state.history.count after then
+        observedMaskEuler state.history.count after field else field) := by
+    dsimp only [truncatedLocalUpdate]
+    rw [truncatedSelected_of_uniqueReady m center state.history.count hn side forward phase field hready hnot]
+    split_ifs <;> rfl
+  rw [hresult]
+  apply Prod.ext
+  · exact advance_phase_of_not_terminal law (policyAt law state) state next hactive
+  · change preCoupling law (advance law (policyAt law state) state next) =
+      edgeField g (fun e => (if infiniteAligned state.history.count after
+        then observedMaskEuler state.history.count after field else field) e.val)
+    by_cases ha : infiniteAligned state.history.count after
+    · rw [if_pos ha, preCoupling_advance_of_actual law (policyAt law state) state next
+        hactive hself rfl (haiff.mpr ha)]
+      change gadgetActuator g (preCoupling law state) (policyAt law state) state.phase next = _
+      rw [hp]
+      change maskCLREuler g k next (preCoupling law state) = _
+      rw [hfield]
+      exact maskCLREuler_restrict_observed m hm k after field
+        ((hready state.history.count hn).mpr rfl) ha
+    · rw [if_neg ha, preCoupling_advance_of_inadmissible law (policyAt law state) state next
+        hactive hself (fun h => ha (haiff.mp h))]
+      exact hfield
+
 end
 end SquareChainLocalLearning
 end Foundation.Rung0

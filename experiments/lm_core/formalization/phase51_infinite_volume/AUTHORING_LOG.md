@@ -74,3 +74,23 @@ those exact errors retained. No full finite raw path-law bridge, full interval
 increment theorem, final convergence theorem, positive-control capstone,
 NodeMeta or umbrella import is claimed. All source snapshots and raw failures
 through invocation 40 are preserved under the original unchanged budget.
+
+## Intermediate checkpoint after invocation 50
+
+Status remains incomplete. Invocation 44 checked the actual original finite
+raw-update/observed-fold correspondence, including the truncated boundary,
+and intrinsic local-clock existence and uniqueness. The operational active
+first-accepted block law is checked, including finite termination, independent
+successor and exponential holding time, normalized seed, and complete fresh
+tail. Invocation 46 checked its specialization to the actual collision-summed
+finite raw rates. Invocation 50 checked the generic finite consumed-history
+induction and all-time seeded-sequence law; its new stopped-block helper had
+two elaboration errors, subsequently edited but not yet checked at this
+checkpoint. The actual raw consume wrapper is present but awaits that check.
+Whole-field front anchors are checked; the finite-write wrapper's final filter
+congruence correction awaits the combined check. Full marked spatial/time
+superposition, actual physical-time replay compression, original stopped
+finite-volume convergence, positive controls and the capstone remain open.
+All 50 numbered snapshots and failures are retained. No source was edited
+while invocations 10 through 50 were running; the same original deadline and
+budget apply. No NodeMeta, umbrella import or full completion is claimed.
