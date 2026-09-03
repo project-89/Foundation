@@ -56,6 +56,19 @@ referee archive separately remains on
 `122a74d53f583e4833934f05dede5f1daf786d1c`.
 No second full gate was launched just for these later records.
 
+The first post-handoff check passed strict structure validation (31 claims,
+20 packets, 1,796 events, 18 organs, 535 registered Lean nodes) but found the
+inventory stale. A read-only comparison isolated 1,376 source-authority anchor
+differences: the rendered handoff used snapshot `08f8958a`, while committing
+its event advanced the required snapshot to `7c38fa56`. No proof or Work
+object changed. The repair is native rendering after that event commit,
+followed by a generated-only commit, not a control-plane code change.
+
+The projection-settled result is pinned at branch
+`codex/iv03-qualified-closure-20260903`. The runtime branch may additionally
+contain the final ordinary session-close event as an archival descendant;
+that later event is not part of the projection-current held candidate.
+
 ## Boundaries and next work
 
 The toolchain and verified compiled cache remain trusted; this is not a
@@ -79,4 +92,3 @@ Phase49 V1 remains blocked, Phase49 V2 remains accepted, and neither was rerun.
 
 The separate governance-fixture optimization branch and the user's original
 worktree/untracked files were left untouched.
-
