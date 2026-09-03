@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 DIRECTORY = Path(__file__).resolve().parent
 ROOT = DIRECTORY.parents[2]
@@ -81,6 +82,64 @@ def check_prospectivity() -> None:
            "implementation already existed at fixture freeze")
 
 
+def safe_output_path(requested: Path, repo: Path, directory: Path) -> Path:
+    """Check lexical ownership first; never let a symlink redefine the scope."""
+    allowed = directory / "results"
+    output = requested if requested.is_absolute() else repo / requested
+    demand(".." not in output.parts, "output contains parent traversal")
+    demand(allowed.is_relative_to(repo) and allowed != repo, "results root outside repository")
+    demand(output.is_relative_to(allowed) and output != allowed, "output outside reserved results")
+    component = repo
+    for name in output.relative_to(repo).parts:
+        component = component / name
+        demand(not component.is_symlink(), "symlinked output-path component")
+    demand(allowed.resolve().is_relative_to(repo.resolve()), "resolved results root escaped repository")
+    demand(output.resolve().is_relative_to(allowed.resolve()), "resolved output escaped results")
+    demand(not output.exists(), "output already exists; do not overwrite or retry")
+    return output
+
+
+def output_boundary_controls() -> list[str]:
+    """Confined temporary path fixtures; never write a check result through them."""
+    passed = []
+    with tempfile.TemporaryDirectory(prefix="nursery-bridge-output-check-") as temporary:
+        test_root = Path(temporary).resolve()
+        repo, external = test_root / "repo", test_root / "outside"
+        directory = repo / "instrument"
+        directory.mkdir(parents=True)
+        external.mkdir()
+        relative = Path("instrument/results/result.json")
+        expected = directory / "results/result.json"
+        demand(safe_output_path(relative, repo, directory) == expected, "valid relative output refused")
+        demand(safe_output_path(expected, repo, directory) == expected, "valid absolute output refused")
+        passed.extend(["valid_relative_path", "valid_absolute_path"])
+
+        def rejects(name: str, path: Path) -> None:
+            try:
+                safe_output_path(path, repo, directory)
+            except RuntimeError:
+                passed.append(name)
+            else:
+                raise RuntimeError(f"output boundary accepted {name}")
+
+        rejects("external_absolute_path", external / "result.json")
+        rejects("parent_traversal", Path("instrument/results/../../result.json"))
+        rejects("sibling_prefix", Path("instrument/results-other/result.json"))
+        results = directory / "results"
+        results.symlink_to(external, target_is_directory=True)
+        rejects("symlinked_results_root", relative)
+        results.unlink()  # Only the test-created symlink, never its target.
+        results.mkdir()
+        (results / "nested").symlink_to(external, target_is_directory=True)
+        rejects("symlinked_parent", Path("instrument/results/nested/result.json"))
+        (results / "dangling.json").symlink_to(external / "missing.json")
+        rejects("dangling_output_symlink", Path("instrument/results/dangling.json"))
+        (results / "existing.json").touch()
+        rejects("existing_output", Path("instrument/results/existing.json"))
+        demand(not (external / "result.json").exists(), "boundary test wrote outside its fixture")
+    return passed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
@@ -91,10 +150,7 @@ def main() -> int:
         demand(not git("status", "--porcelain=v1", "--untracked-files=all").strip(),
                "check requires a clean committed source tree")
         if args.output is not None:
-            output = (ROOT / args.output).resolve()
-            allowed = (DIRECTORY / "results").resolve()
-            demand(output.is_relative_to(allowed) and output != allowed, "output outside reserved results")
-            demand(not output.exists(), "output already exists; do not overwrite or retry")
+            output = safe_output_path(args.output, ROOT, DIRECTORY)
         source_map = json.loads((DIRECTORY / "source_map.json").read_text())
         protocol = json.loads((DIRECTORY / "protocol.json").read_text())
         head = git("rev-parse", "HEAD").decode().strip()
@@ -112,6 +168,7 @@ def main() -> int:
             pass
         else:
             raise RuntimeError("source-identity hostile was accepted")
+        output_controls = output_boundary_controls()
         result = run_checks(protocol)
         demand(check_sources(source_map) == sources and implementation_hashes() == implementation,
                "source changed during check")
@@ -131,6 +188,7 @@ def main() -> int:
             "python_version": sys.version,
             "python_executable_sha256": sha256(Path(sys.executable).read_bytes()).hexdigest(),
             "source_identity_negative": "rejected",
+            "output_boundary_controls": output_controls,
             "checks": result,
             "remaining_trial_gates": [
                 "Independent exact-source software review and lawful source adoption/qualification",
@@ -140,6 +198,7 @@ def main() -> int:
         }
         encoded = canonical(report)
         if args.output is not None:
+            output = safe_output_path(args.output, ROOT, DIRECTORY)
             output.parent.mkdir(parents=True, exist_ok=True)
             with output.open("xb") as stream:
                 stream.write(encoded)
