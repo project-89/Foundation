@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-03T20:29:13.321319Z",
+  "branch": "codex/nursery-finite-law-bridge-integration-20260903",
+  "commit": "fbf932e515e86bd89c6792504281571141be4bf4",
+  "content_sha256": "8f78698bdc7154226ba4423ad28bf2f652cf38fdbed85042c582941fbd45e9f4",
+  "id": "20260903T202913Z-LM-CORE-RIG-handoff-8f78698bdc71",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Obtain authorization for a separate bounded control-plane test-fixture repair; preserve the failed fuse and do not retry the same candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T193813Z-codex-retention-sensitivity-v12-author-39a43eb6",
+    "status": "blocked",
+    "summary": "Nursery source-adoption readiness was green and independent custody review permitted one attempt. The exact single-use gate on 592427e858620dd6edeb03ce5e70f7ec48967b4b ended red: temporary detached clone cannot satisfy git branch -M at tests/test_foundationctl_integration.py:1337. Positive invocation 1, both hostile invocations 0; no cutover, qualification, retry or source/controller fix. Failure preserved in immutable attestation and archival STATUS commit fbf932e5. Main-publication hold released to both coordinating actors. This handoff is outside the frozen failed candidate and closes the STATUS-only author lease.",
+    "validation": [
+      "Readiness all seven checks green; independent custody PASS for gate entry only; Lean build and 536-node axiom audit PASS; one single-use positive suite RED at detached-clone setup; main unchanged and clean after exit."
+    ]
+  },
+  "schema_version": 1
+}
