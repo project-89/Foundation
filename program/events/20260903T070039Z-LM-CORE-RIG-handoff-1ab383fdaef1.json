@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-03T07:00:39.899690Z",
+  "branch": "codex/phase50-bounded-degree-topology-20260903",
+  "commit": "8ef95523987251bd41e9a6a073d9de2259e3052f",
+  "content_sha256": "1ab383fdaef13b8e780094994092833108157710748c7de0e068254bb661c12b",
+  "id": "20260903T070039Z-LM-CORE-RIG-handoff-1ab383fdaef1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Builder source work after independent exact prereg/instrument acceptance; preserve all diagnostics and 180min/70-invocation limit."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T065950Z-codex-retention-sensitivity-v12-author-24f39c07",
+    "status": "complete",
+    "summary": "Native Phase50 source-authoring WorkSpec cb73d43ac4b555a34787ebb3ac1b6914cc33cc4b1758f1e29638a6ef985a4124 published as Work lmw2-bca1936038961c45f6ae67e4a93f354e before any proof authoring or compiler invocation; hypothesis LMHYP0038 and 24-name four-module audit frozen. Branch-local source authoring only; no canonical Candidate or qualification.",
+    "validation": [
+      "Native WorkSpec compiler and publisher accepted exact record; committed8ef95523987251bd41e9a6a073d9de2259e3052f."
+    ]
+  },
+  "schema_version": 1
+}
