@@ -1,0 +1,62 @@
+{
+  "causal_inputs": [
+    "200ad911a7fb63345bc347de60ab7aba63182615c236ace69c2c994a5180f7b3",
+    "4806e93425d0caa44aa5d36cdae7a060ab741dbbea3bb90d02328720abed896f",
+    "be2b134520d8a4fcbe72866969c104d1de4b9cb3fde4b237730ca8a0789b9677"
+  ],
+  "correction_edges": [],
+  "credit_effects": [],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "d17bad7f019167b65b7b2cd9738f8236cc36a9341e4a58b787048b3cfb6fe17c",
+    "role": "decision_maker",
+    "session_id": "20260903T180229Z-fresh-lm-core-evidence-adjudicator-2e5d58a6"
+  },
+  "display_id": "LMFORMAL_PHASE50_BOUNDED_DEGREE_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260903T171311Z-codex-retention-sensitivity-v12-author-60a68ce9",
+      "20260903T171704Z-codex-retention-builder-v1-4-9fe6dd4f",
+      "20260903T174445Z-fresh-lm-core-software-referee-f0c4685b"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b0cd96fe9d4db6a097878d3a16d932fe88217917",
+  "integration_tree": "2f7d6d3e41a9a97e29adec93ef72bde17ddbfb76",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5bb987407b988f10744a4f3fd9eb4ed1",
+      "experiments/lm_core/research_manifests/lmw2-5bb987407b988f10744a4f3fd9eb4ed1.json",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5bb987407b988f10744a4f3fd9eb4ed1"
+    ]
+  },
+  "object_sha256": "69f917f7f41de48118c0b51c99d1ab0a161247a5f5d164b51cb40c62f6ad823c",
+  "object_type": "decision",
+  "prepublication_commit": "96f7e3554968dd34fd50cb116e611426b364bc3d",
+  "prepublication_tree": "e399a3557a736d8c4b79333bdd9c70e8a233f54a",
+  "report": {
+    "bytes": 10553,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5bb987407b988f10744a4f3fd9eb4ed1/PHASE50_BOUNDED_DEGREE_NONSTAR_QUALIFICATION_DECISION_2026-09-03.md",
+    "sha256": "d17bad7f019167b65b7b2cd9738f8236cc36a9341e4a58b787048b3cfb6fe17c"
+  },
+  "review_sha256s": [
+    "4806e93425d0caa44aa5d36cdae7a060ab741dbbea3bb90d02328720abed896f"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-5bb987407b988f10744a4f3fd9eb4ed1",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "200ad911a7fb63345bc347de60ab7aba63182615c236ace69c2c994a5180f7b3"
+}
