@@ -1,0 +1,28 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-03T09:06:51.228442Z",
+  "branch": "codex/phase50-bounded-degree-topology-20260903",
+  "commit": "c3c99da410fc5de8e9dc05be9418bb4d789835fe",
+  "content_sha256": "ae58f08b10d573ec13fa7cfa637d380abc2e3c7b859f12eb9b17fddd15d416d4",
+  "id": "20260903T090651Z-FND-LEAN-MIND-BRIDGES-handoff-ae58f08b10d5",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Archive the failed adoption review under a fresh exact-path referee lease. Preserve consumed fuses, attestation, logs and failed candidate. Obtain direction for narrowly scoped audit-binding repair and a new source-adoption review; do not rerun this review, change proofs or silently expand the frozen one-gate plan.",
+      "Only after actual clean-main source adoption may a separately registered exact-source qualifier run once with fresh Review and distinct Decision. Phase51 infinite volume stays open; IV04/IV05 support-only gate and qualifier remain stopped; Phase49V2 and IV03 are not rerun."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260903T080613Z-codex-sol-23455f01",
+    "status": "failed",
+    "summary": "Original Phase50 source authoring and independent exact-source review passed, but the one fused source-adoption gate phase50-nonstar-source-c3c99da4-20260903-v1 ended RED at 2026-09-03T09:03:45.874802+00:00. Candidate c3c99da410fc5de8e9dc05be9418bb4d789835fe tree96d4e9fb855259b2c2277900c8e7df19e784e6f5 preserved. Positive suite invocation1 exit1: living-mind tests715/errors10/failures0 report stale Foundation.lean opaque audit binding expected11787 actual11844. Negative and rung-negative invocations0, no cutover, no retry, no qualifier registration. Main remains clean f03e55a0035417b8f494d92c26c2c7d5e2372e9b. Source proofs/instruments unchanged and withdrawn authoringWork remains stopped. Releasing integration lease; this event is a post-failure archival child, not part of the reviewed candidate.",
+    "validation": [
+      "Native attestation outcome red and cutover_eligible false; attestation SHA256 ab2a7fff53aebf5e1247f59b1b122084a6670ee383017e59c3b910a706fa9a39; suite-positive.log SHA256 edbfb475528d8a6215c2ad38a70f458015d4efab03fbb509183e985b3c17e01e bytes101143 independently matched; no cutover receipt exists.",
+      "Foundation regression tests218 success1 optional MCP broker skip; mathematical all-owned audit237 theorems24 required forbidden0 and source exact review PASS remain separate evidence, not successful overall adoption."
+    ]
+  },
+  "schema_version": 1
+}
