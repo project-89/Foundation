@@ -1,0 +1,22 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-03T23:25:25.790296Z",
+  "branch": "codex/detached-fixture-repair-20260903",
+  "commit": "478efcfebb39fc03faae171d8f2c07e5f0e87f9b",
+  "content_sha256": "dab21bf8339a45ff17280e909863c0437df2c9602fedaac6d120ecd72f6abea7",
+  "id": "20260903T232525Z-OPS-INTAKE-handoff-dab21bf8339a",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T232453Z-foundation-intake-author-c14d9321",
+    "status": "complete",
+    "summary": "Preparation-only lease closed before edits; child packet creation also needs an explicit immutable event-path lease.",
+    "validation": []
+  },
+  "schema_version": 1
+}
