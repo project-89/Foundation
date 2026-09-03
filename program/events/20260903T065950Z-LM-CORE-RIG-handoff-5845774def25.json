@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-03T06:59:50.006429Z",
+  "branch": "codex/phase50-bounded-degree-topology-20260903",
+  "commit": "144c617a91791f8f532545336d9f79e4ad4029e6",
+  "content_sha256": "5845774def25ec26a4476116d9689418e2ff2d86a09a62fb3cb0dd526fc53498",
+  "id": "20260903T065950Z-LM-CORE-RIG-handoff-5845774def25",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Independent exact prereg/instrument check; native branch-local authoring WorkSpec; one source author and one Lake user."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260903T065433Z-codex-sol-22de603f",
+    "status": "complete",
+    "summary": "Original Phase50 scoped and preregistered before proof search: generic bounded-support path-overlap CLR gadgets plus fully active two-square instance, 24 required theorems and load-bearing controls, 180-minute/70-invocation authoring ceiling, one capstone NodeMeta. No proof or qualification yet; IV support-only gate remains interrupted unconsumed and must not restart.",
+    "validation": [
+      "Native hypothesis check valid38; manifest schema and identity valid; git diff check pass; preproof commit144c617a91791f8f532545336d9f79e4ad4029e6."
+    ]
+  },
+  "schema_version": 1
+}
