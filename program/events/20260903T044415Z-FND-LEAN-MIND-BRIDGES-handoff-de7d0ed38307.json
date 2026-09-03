@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-09-03T04:44:15.112191Z",
+  "branch": "codex/iv03-core-update-preparation-20260903",
+  "commit": "5446271c4eab08d743987a7d0f76ca93fd00149f",
+  "content_sha256": "de7d0ed38307f5f564c3800722ae17117c1b49ecafea2eebe5bc1ef4342ff2ab",
+  "id": "20260903T044415Z-FND-LEAN-MIND-BRIDGES-handoff-de7d0ed38307",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Keep archival descendants separate from attested main; qualify exact source under a distinct canonical formal Work and independent Review and Decision. Do not dispatch the operationally withdrawn authoring Work."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260903T043845Z-fresh-runtime-referee-ba193a35",
+    "status": "complete",
+    "summary": "Archived independent IV-03 source-adoption referee report only at 5446271c4eab08d743987a7d0f76ca93fd00149f. Exact report SHA256 7d48e672608fbd78ec03ab28702a660f289feb0cde4287d038e5ee1c95026b8c. The sole review iv03-core-update-source-7b8912f7-20260903-v1 passed all three single-invocation suites and was cut over natively by the coordinator to candidate 7b8912f74a8ff466f2d4879a393c958f3d99c1ea. This report and handoff are archival descendants, not the attested candidate or later focused qualification; no generated views, main merge, source edits, or additional certification occurred in this report session.",
+    "validation": [
+      "Readiness fbe624e650fd4ffba7afdd7e6e21b8674c1c5b833855421dcf9d79a8a6f71a6d, fuse a3a5a12ee5fd519a68620b5b356781b81d8592b53e3efe08a13a9937f5829678, attestation c5bcbd7d1c1f3cae23b96580e3a3754253379f23fad86069836085529aba1309 and production cutover ff0a867782201419b6f3b720631d17f06135fccaf4c5fe24ac636c780a9017ae independently matched.",
+      "Three closed suite log hashes matched; each exit 0 invocation 1; source/checker/audit unchanged; report-only staged delta and whitespace checks passed. Foundation 219-test output explicitly retains one skip; nested output is not separate certification."
+    ]
+  },
+  "schema_version": 1
+}
