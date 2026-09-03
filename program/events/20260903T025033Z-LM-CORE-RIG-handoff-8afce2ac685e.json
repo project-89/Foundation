@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-03T02:50:33.134620Z",
+  "branch": "codex/iv03-core-update-preparation-20260903",
+  "commit": "456a327fa1d928e63d239dc6617b8e68d1e3fc87",
+  "content_sha256": "8afce2ac685e1f99c8ad8f685edeedcc7a5c2543a414db164acd0c8fe666f408",
+  "id": "20260903T025033Z-LM-CORE-RIG-handoff-8afce2ac685e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Open one scoped source authoring session and implement IV-03. Preserve all compiler diagnostics. Later canonical exact-source qualification is a distinct WorkSpec/run; no Phase49 retry."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T024848Z-codex-retention-sensitivity-v12-author-be99d7ec",
+    "status": "complete",
+    "summary": "Published branch-local IV-03 authoring WorkSpec lmw2-1244cc85ea34f80e3080ed1f8af8d641/5e40b4824b9b48a1847af11eeedda55256b168a5dae0b7c3a50abeca9425b97d before source creation/proof search. Formal hypothesis and exact checker/axiom audit are frozen. One90-minute authoring session, at most30 focused Lean invocations. No canonical execution, proof result, source qualification, main update or credit.",
+    "validation": [
+      "Proposed WorkSpec publication and affected-work check PASS; required new-source path authorized on branch; metadata review finding closed; manifest hash and diff whitespace checked."
+    ]
+  },
+  "schema_version": 1
+}
