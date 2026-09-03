@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "bash",
+    "-c",
+    "set -euo pipefail\ntest \"$(git rev-parse HEAD:Foundation)\" = c80ab36e163dd650f25f3ae556fb0736ce526a7b\nverify_iv03_files() {\n  shasum -a 256 -c <<'IV03_EXPECTED_SHA256'\n267e71ad366902327e9cde9cd7d2b1e9a4da20efe2d86e7c37a5b8846a51e84b  Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean\n01ef40ee9c2ee1eac94d649bef3f3853cc920cf991e60ebccf018eb06423fb5d  experiments/lm_core/formalization/iv03_core_update/check.sh\nd3124397f5aa661d742f366cea1e76eb82c2a5b2d9af46e9ed15162b30db13fe  experiments/lm_core/formalization/iv03_core_update/axiom_audit.lean\nff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22  lakefile.toml\n3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e  lake-manifest.json\n33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8  lean-toolchain\n40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd  AXIOM_ALLOWLIST.txt\nIV03_EXPECTED_SHA256\n}\niv03_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$iv03_git_status\"\nverify_iv03_files\nbash experiments/lm_core/formalization/iv03_core_update/check.sh\nverify_iv03_files\niv03_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$iv03_git_status\"\nprintf '%s\\n' 'IV03_EXACT_SOURCE_QUALIFICATION_OK credit=false'\n"
+  ],
+  "authority_commit": "f03e55a0035417b8f494d92c26c2c7d5e2372e9b",
+  "authority_tree": "56311496038d697b5b358886b30e690edf5a24a3",
+  "command_id": "QUALIFY_IV03_CORE_UPDATE_EXACT_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "d21352c11368a760fc63250cff5a37f4e641801beb9801fc0acae564ef626ab4",
+    "role": "producer",
+    "session_id": "20260903T044224Z-codex-retention-builder-v1-4-1522e92a"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 20844,
+    "sha256": "16f5f275e1839c636b9ee81b73cbd9aa05e156c9eca5fc4ca8f8115a68574005"
+  },
+  "work_id": "lmw2-415d8faf8a9972810549c810dc81eff4",
+  "work_spec_sha256": "bea29f5678e17538416f647cba44726ace70cec828d9c6c228215511c6208f61"
+}
