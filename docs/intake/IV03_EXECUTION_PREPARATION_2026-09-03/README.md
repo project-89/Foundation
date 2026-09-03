@@ -44,3 +44,13 @@ The two mandatory hostile controls remain the planned reverse proposals from
 forward-perturbed uniform-quarter roots: `B=r=1`, volume `2`, site `3`; and
 `B=1<r=2`, volume `3`, site `7`, respectively. Retain terminal/budget-zero
 controls and all exclusions of the original IV-03 plan.
+
+## Prerequisite review
+
+An independent read-only metadata review checked the preserved scope prefix,
+all other packet fields, the new hypothesis identity, and the concrete proposal
+directions. It found one wording defect: rejection of a submitted Lean proof
+does not refute the underlying mathematical statement. The corrected hypothesis
+distinguishes a genuine premise-satisfying counterexample or proved negation
+from an unsuccessful authoring/qualification attempt. No mathematical premise,
+control, dynamics or claim ceiling changed in that correction.
