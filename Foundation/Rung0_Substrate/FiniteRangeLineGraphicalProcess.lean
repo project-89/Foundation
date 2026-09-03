@@ -1311,6 +1311,139 @@ theorem graphicalProcess_local_unique (rule : RadiusOneRule Alphabet Payload)
       (congrFun (graphicalProcess_of_nonpos rule duration sample hgood initial time ht)
         coordinate).symm
 
+open TimedFiniteWordLaw
+def indexedMarkedEvent (δ : ℝ≥0) (sample : Sample) (i : EventIndex) : ℝ × (ℕ × Payload) :=
+  (eventTime δ sample i.1 i.2,(i.1.1,(mark sample i.1 i.2).2))
+lemma measurable_indexedMarkedEvent (δ : ℝ≥0) (i : EventIndex) :
+    Measurable (fun sample => indexedMarkedEvent δ sample i) :=
+  (measurable_eventTime δ i.1 i.2).prodMk (measurable_const.prodMk (measurable_mark i.1 i.2).snd)
+def indicesMarkedWord (δ : ℝ≥0) (sample : Sample) (indices : List EventIndex) : WordSigma (ℝ × (ℕ × Payload)) :=
+  ⟨indices.length,fun i => indexedMarkedEvent δ sample (indices.get i)⟩
+lemma measurable_indicesMarkedWord (δ : ℝ≥0) (indices : List EventIndex) :
+    Measurable (fun sample => indicesMarkedWord δ sample indices) :=
+  (measurable_wordMk indices.length).comp (measurable_pi_lambda _ fun i =>
+    measurable_indexedMarkedEvent δ (indices.get i))
+lemma indicesMarkedWord_list (δ : ℝ≥0) (sample : Sample) (indices : List EventIndex) :
+    List.ofFn (indicesMarkedWord δ sample indices).2 = indices.map (indexedMarkedEvent δ sample) := by
+  change List.ofFn ((indexedMarkedEvent δ sample) ∘ indices.get) = _
+  rw [← List.map_ofFn,List.ofFn_get]
+def finiteClockMarkedWord (δ : ℝ≥0) (sample : Sample) (columns slabs : ℕ) : WordSigma (ℝ × (ℕ × Payload)) :=
+  indicesMarkedWord δ sample (chronologicalIndices δ sample columns slabs)
+lemma measurable_finiteClockMarkedWord (δ : ℝ≥0) (columns slabs : ℕ) :
+    Measurable (fun sample => finiteClockMarkedWord δ sample columns slabs) := by
+  have h : Measurable (fun z : Sample × List EventIndex => indicesMarkedWord δ z.1 z.2) :=
+    measurable_from_prod_countable_left (measurable_indicesMarkedWord δ)
+  exact h.comp (measurable_id.prodMk (measurable_chronologicalIndices δ columns slabs))
+lemma timedWordFold_indicesMarkedWord {S : Type*} [MeasurableSpace S]
+    (step : S → (ℕ × Payload) → S) (initial : S) (δ : ℝ≥0)
+    (sample : Sample) (indices : List EventIndex) (time : ℝ) :
+    timedWordFold step initial time (indicesMarkedWord δ sample indices) =
+      ((indices.filter (fun i => eventTime δ sample i.1 i.2 ≤ time)).map
+        (fun i => (i.1.1,(mark sample i.1 i.2).2))).foldl step initial := by
+  rw [timedWordFold_eq_filter,indicesMarkedWord_list,List.filter_map,List.map_map]
+  rfl
+def cellIndexList (sample : Sample) {N : ℕ} (address : Fin N → Cell) : List (Cell × ℕ) :=
+  (List.ofFn (fun j => List.ofFn (fun r : Fin (count sample (address j)) => (address j,r.val)))).flatten
+lemma cellIndexList_mem (sample : Sample) {N : ℕ} (address : Fin N → Cell) (i : Cell × ℕ) :
+    i ∈ cellIndexList sample address ↔ ∃ j,address j=i.1 ∧ i.2<count sample (address j) := by
+  constructor
+  · intro hi
+    obtain ⟨l,hl,hi⟩ := List.mem_flatten.mp hi
+    obtain ⟨j,rfl⟩ := List.mem_ofFn.mp hl
+    obtain ⟨r,hr⟩ := List.mem_ofFn.mp hi
+    refine ⟨j,congrArg Prod.fst hr,?_⟩
+    simpa only [congrArg Prod.snd hr] using r.isLt
+  · rintro ⟨j,hj,hr⟩
+    apply List.mem_flatten.mpr
+    refine ⟨_,List.mem_ofFn.mpr ⟨j,rfl⟩,?_⟩
+    exact List.mem_ofFn.mpr ⟨⟨i.2,hr⟩,Prod.ext hj rfl⟩
+lemma cellIndexList_nodup (sample : Sample) {N : ℕ} (address : Fin N → Cell)
+    (hi : Function.Injective address) : (cellIndexList sample address).Nodup := by
+  apply List.nodup_flatten.mpr
+  constructor
+  · intro l hl
+    obtain ⟨j,rfl⟩ := List.mem_ofFn.mp hl
+    apply List.nodup_ofFn.mpr
+    intro r s hrs
+    exact Fin.ext (congrArg Prod.snd hrs)
+  · apply List.pairwise_ofFn.mpr
+    intro j k hjk
+    apply List.disjoint_left.mpr
+    intro i hij hik
+    obtain ⟨r,hr⟩ := List.mem_ofFn.mp hij
+    obtain ⟨s,hs⟩ := List.mem_ofFn.mp hik
+    exact (ne_of_lt hjk) (hi (congrArg Prod.fst (hr.trans hs.symm)))
+lemma cellIndexList_perm_window (sample : Sample) {N : ℕ} (address : Fin N → Cell)
+    (hi : Function.Injective address) (C S : ℕ)
+    (hcover : ∀ c : Cell,(∃ j,address j=c) ↔ c.1<C ∧ c.2<S) :
+    (cellIndexList sample address).Perm (finiteWindowIndices sample C S).toList := by
+  apply (List.perm_ext_iff_of_nodup (cellIndexList_nodup sample address hi) (Finset.nodup_toList _)).mpr
+  intro i
+  rw [cellIndexList_mem]
+  simp only [Finset.mem_toList,finiteWindowIndices_mem]
+  constructor
+  · rintro ⟨j,hj,hr⟩
+    have hc := (hcover i.1).mp ⟨j,hj⟩
+    exact ⟨hc.1,hc.2,hj ▸ hr⟩
+  · rintro ⟨hc,hs,hr⟩
+    obtain ⟨j,hj⟩ := (hcover i.1).mpr ⟨hc,hs⟩
+    exact ⟨j,hj,hj.symm ▸ hr⟩
+lemma flatten_familyFromTuple {M : Type*} (n : ℕ) (v : Fin (n+1) → WordSigma M) :
+    flattenWordFamily n (familyFromTuple n v) = (List.ofFn (fun j => List.ofFn (v j).2)).flatten := by
+  induction n with
+  | zero => simp [flattenWordFamily,familyFromTuple,List.ofFn_succ]
+  | succ n ih => simp only [flattenWordFamily,familyFromTuple,List.ofFn_succ,List.flatten_cons,ih]
+lemma actualCellFamily_merged_list (δ : ℝ≥0) (n : ℕ) (address : Fin (n+1) → Cell) (sample : Sample) :
+    List.ofFn (mapWord (decorateCellMark δ address) (mergeWordFamily n (actualCellFamily n address sample))).2 =
+      (cellIndexList sample address).map (indexedMarkedEvent δ sample) := by
+  change List.ofFn ((decorateCellMark δ address) ∘ (mergeWordFamily n (actualCellFamily n address sample)).2) = _
+  rw [← List.map_ofFn,mergeWordFamily_list]
+  unfold actualCellFamily
+  rw [flatten_familyFromTuple]
+  simp only [cellIndexList,List.map_flatten,List.map_ofFn,Function.comp_def,mapWord,takeWord,iidPrefix,
+    decorateCellMark,indexedMarkedEvent,eventTime,mark,count]
+lemma actualCellFamily_chronological_eq (δ : ℝ≥0) (n : ℕ) (address : Fin (n+1) → Cell)
+    (hi : Function.Injective address) (C S : ℕ)
+    (hcover : ∀ c : Cell,(∃ j,address j=c) ↔ c.1<C ∧ c.2<S) (sample : Sample)
+    (hno : Function.Injective (fun i : EventIndex => eventTime δ sample i.1 i.2)) :
+    finiteClockMarkedWord δ sample C S =
+      sortedPairedWord (mapWord (decorateCellMark δ address) (mergeWordFamily n (actualCellFamily n address sample))) := by
+  let indices := (finiteWindowIndices sample C S).toList
+  let encode := indexedMarkedEvent δ sample
+  let u := mapWord (decorateCellMark δ address) (mergeWordFamily n (actualCellFamily n address sample))
+  have hup : (List.ofFn u.2).Perm (indices.map encode) := by
+    rw [show List.ofFn u.2=(cellIndexList sample address).map encode from actualCellFamily_merged_list δ n address sample]
+    exact (cellIndexList_perm_window sample address hi C S hcover).map encode
+  have hkey : Set.InjOn Prod.fst {x | x ∈ indices.map encode} := by
+    intro a ha b hb he
+    obtain ⟨i,_,rfl⟩ := List.mem_map.mp ha
+    obtain ⟨j,_,rfl⟩ := List.mem_map.mp hb
+    exact congrArg encode (hno he)
+  apply (List.equivSigmaTuple (α := ℝ × (ℕ × Payload))).symm.injective
+  change List.ofFn (indicesMarkedWord δ sample (chronologicalIndices δ sample C S)).2 =
+    List.ofFn (sortedPairedWord u).2
+  rw [indicesMarkedWord_list]
+  change (indices.insertionSort (timeLE δ sample)).map encode = List.ofFn (sortedPairedWord u).2
+  exact chronologicalLists_eq Prod.fst (indices.map encode) _ _ hkey
+    ((List.perm_insertionSort (timeLE δ sample) indices).map encode)
+    ((sortedPairedWord_list_perm u).trans hup)
+    ((List.pairwise_insertionSort (timeLE δ sample) indices).map encode (fun _ _ h => h))
+    (sortedPairedWord_list_pairwise u)
+lemma finiteClockMarkedWord_law (κ δ : ℝ≥0) (hκ : 0 < κ) (hδ : 0 < δ)
+    (C S : ℕ) [NeZero C] [NeZero S] :
+    (clockMeasure κ δ).map (fun sample => finiteClockMarkedWord δ sample C S) =
+      (poissonWordLaw (((C : ℝ≥0)*κ)*((S : ℝ≥0)*δ))
+        ((intervalTimeLaw ((S : ℝ≥0)*δ)).prod (columnPayloadLaw C))).map sortedPairedWord := by
+  calc
+    _ = (clockMeasure κ δ).map (actualClockWindowWord δ C S) := by
+      apply Measure.map_congr
+      filter_upwards [markedClock_noTies κ δ hδ] with sample hn
+      exact actualCellFamily_chronological_eq δ (C*S-1)
+        (rectangularCellAddress C S (Nat.pos_of_ne_zero (NeZero.ne C)) (Nat.pos_of_ne_zero (NeZero.ne S)))
+        (rectangularCellAddress_injective C S _ _) C S (rectangularCellAddress_cover C S _ _) sample
+        (fun i j he => by by_contra hij; exact hn i j hij he)
+    _ = _ := actualClockWindowWord_law κ δ hκ hδ C S
+
 end
 end FiniteRangeLineGraphicalProcess
 end Foundation.Rung0

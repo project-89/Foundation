@@ -1400,6 +1400,51 @@ theorem localUpdate_finiteLaw_equiv (m : ℕ) (hm : 0 < m) (center : ℕ) (hc : 
         hactive hself (fun h => ha (haiff.mp h))]
       exact hfield
 
+def truncatedLocalAddressRate (m center : ℕ) (side forward : Bool) (state : PhysicalState) : ℝ :=
+  ratePrefactor * Real.exp (-truncatedLocalIncidentIncrement m
+    (2 * center + if side then 1 else 0) (physicalPhase state)
+    (changedPhase center side forward (physicalPhase state)) (physicalField state) / 2)
+
+/-- The original finite rate, including its genuine right boundary; interior rates
+agree with the infinite local rate. The ordered-pair factor two is retained. -/
+theorem localRates_finiteLaw_equiv_and_bounds (m : ℕ) (hm : 0 < m)
+    (center : ℕ) (hc : center ≤ m) (side forward : Bool) (state : PhysicalState) :
+    (gadgetRates (edgeField (finiteGeometry m hm) (fun e => physicalField state e.val))).rate
+      (fun v => physicalPhase state v.val)
+      (fun v => changedPhase center side forward (physicalPhase state) v.val) =
+      truncatedLocalAddressRate m center side forward state ∧
+    rateLower ≤ truncatedLocalAddressRate m center side forward state ∧
+    truncatedLocalAddressRate m center side forward state ≤ rateUpper ∧
+    (center < m → truncatedLocalAddressRate m center side forward state =
+      localAddressRate center side forward state) := by
+  let site : Fin (2 * m + 2) := ⟨2 * center + if side then 1 else 0, by
+    cases side <;> simp <;> omega⟩
+  have hmove : CyclicNearestNeighborMove (dyadicResolution_positive 0)
+      (fun v : Fin (2*m+2) => physicalPhase state v.val)
+      (fun v => changedPhase center side forward (physicalPhase state) v.val) := by
+    rw [finite_changedPhase_eq_indexed m center hc side forward]
+    exact indexedCyclicNeighbor_allowed (by norm_num [dyadicResolution]) _ _
+  have hother : ∀ i : Fin (2*m+2), i ≠ site → physicalPhase state i.val =
+      changedPhase center side forward (physicalPhase state) i.val := by
+    intro i hi
+    have hv : i.val ≠ 2 * center + if side then 1 else 0 := by
+      intro h
+      exact hi (Fin.ext h)
+    simp only [changedPhase, Function.update_of_ne hv]
+  have h := finiteBinary_rawRate_eq_and_bounds (finiteGeometry m hm)
+    (fun e => physicalBit state e.val) hmove site hother
+  change _ = ratePrefactor * Real.exp (-finiteIncidentIncrement (finiteGeometry m hm)
+    (fun e => physicalField state e.val) (fun v => physicalPhase state v.val)
+    (fun v => changedPhase center side forward (physicalPhase state) v.val) site / 2) ∧ _ at h
+  rw [finiteIncidentIncrement_eq_truncated] at h
+  change _ = truncatedLocalAddressRate m center side forward state ∧ _ at h
+  refine ⟨h.1, ?_, ?_, ?_⟩
+  · exact h.1 ▸ h.2.1
+  · exact h.1 ▸ h.2.2
+  · intro hinterior
+    unfold truncatedLocalAddressRate localAddressRate
+    rw [truncatedLocalIncidentIncrement_interior m _ (by rwa [address_column])]
+
 end
 end SquareChainLocalLearning
 end Foundation.Rung0

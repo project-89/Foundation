@@ -94,3 +94,22 @@ finite-volume convergence, positive controls and the capstone remain open.
 All 50 numbered snapshots and failures are retained. No source was edited
 while invocations 10 through 50 were running; the same original deadline and
 budget apply. No NodeMeta, umbrella import or full completion is claimed.
+
+## Intermediate checkpoint after invocation 60
+
+Status remains incomplete. Invocation 55 checked the actual finite raw iid
+proposal process against the original stopped seeded jump process, at every
+physical time almost surely, including the frozen terminal state and infinite
+physical holding. Invocation 57 checked the full paired-mark sorted renewal
+word law from the existing all-count order-statistics identity. Invocation 59
+checked literal finite-cell Poisson-word factorization and its direct map from
+the actual count/reservoir clock measure. Boundary coupling and eventual
+agreement are present; invocation 59 found four expression-matching errors,
+now edited but not yet rechecked. Invocation 60 checked much of the final
+merge/timed-word infrastructure and retained its remaining elaboration errors.
+The subsequent concrete rectangular decoration and chronological collation
+batch is uncompiled at this checkpoint. Full original finite-clock path-law
+assembly, arbitrary time-increment ownership, convergence, positive controls,
+the capstone, NodeMeta and umbrella import are not claimed. All 60 numbered
+exact-source snapshots and raw results remain preserved under the original
+unchanged budget; no source edits occurred during invocations 10–60.
