@@ -139,3 +139,8 @@ frozen for the unchanged combined checker, all-owned-declaration axiom audit,
 umbrella build and independent exact-source review. Passing the focused build
 alone is not reported as final acceptance. All 71 developer invocations and
 their exact-source snapshots remain preserved within the original budget.
+
+The first combined attempt, invocation 72 (cost 2), stopped before the axiom
+audit because the newly added NodeMeta type name needed its existing namespace
+qualification. The only proof-source correction is `Foundation.Meta.NodeMeta`;
+no theorem statement or proof changed. The failed attempt remains preserved.

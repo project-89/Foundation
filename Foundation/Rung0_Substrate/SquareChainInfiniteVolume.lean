@@ -2731,7 +2731,7 @@ theorem squareChain_phase51_capstone (initial : PhysicalState) (hi : GoodAt 0 in
   · intro q query U hU
     exact finiteStoppedLaw_cylinder_convergence initial hi query U hU
 
-def node_squareChain_phase51_capstone : NodeMeta :=
+def node_squareChain_phase51_capstone : Foundation.Meta.NodeMeta :=
   { decl := ``squareChain_phase51_capstone, rung := 0, kind := .proven,
     title := "COUNTABLE SQUARE-CHAIN LOCAL LEARNING: actual marked clocks, unique local physical paths and original stopped finite-law cylinder limit",
     paper := "RSCH-da622ed4f0e74fd717e3 original Phase51; one-front q=4 finite-energy square-chain infinite-volume capstone" }
