@@ -1,0 +1,43 @@
+{
+ "schema_version": 2,
+ "display_id": "KBULK_FSS_A_VERDICT_001",
+ "experiment_type": "scientific",
+ "question_key": "kbulk-fss-a-v1",
+ "question": "Under the frozen-phase 191-birth Shannon-CLR protocol with the final-stage budget lifted to 6e5 steps, does the tier-1 converged dimensionless bulk coupling kappa(L) = K_bulk(L)/(16/pi^2) extrapolate to 1 across held-out L = 10, 12, 16?",
+ "protocol_evidence_id": null,
+ "read_paths": [
+  "docs/intake/KBULK_FSS_2026-09-03",
+  "docs/EXP_KBULK_FSS_SPEC.md"
+ ],
+ "write_paths": [
+  "docs/intake/KBULK_FSS_2026-09-03"
+ ],
+ "command": {
+  "command_id": "RUN_KBULK_FSS_A_VERDICT",
+  "argv": [
+   "bash",
+   "run_verdict.sh"
+  ],
+  "cwd": "docs/intake/KBULK_FSS_2026-09-03"
+ },
+ "claim": {
+  "claim_id": "PHY-ALPHA-CHAIN",
+  "statement": "DEVELOPMENT-tier empirical cert for the K_bulk -> 16/pi^2 ledger node only; grants no rung, claim, or packet credit; PASS, FAIL, and INCONCLUSIVE are all reportable.",
+  "max_rung": 0
+ },
+ "scheduling": {
+  "priority": "P1",
+  "concurrency_group": "empirical-kbulk",
+  "resource_class": "cpu-parallel",
+  "conflicts_with": []
+ },
+ "dependencies": [],
+ "hypothesis_links": [
+  {
+   "hypothesis_id": "LMHYP-DRAFT-KBULK-FSS-A",
+   "hypothesis_definition_sha256": "692d7e529c8f8ca94eb5cd39cf4a107c125ed81546d8c7b3ac7c6ff5f15eac80",
+   "relation": "test",
+   "role": "primary"
+  }
+ ]
+}

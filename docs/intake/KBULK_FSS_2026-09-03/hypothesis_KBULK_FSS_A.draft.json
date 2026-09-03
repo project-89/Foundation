@@ -1,0 +1,33 @@
+{
+ "$schema": "../../../experiments/lm_core/hypothesis.schema.json",
+ "schema_version": 1,
+ "hypothesis_id": "LMHYP-DRAFT-KBULK-FSS-A",
+ "definition_sha256": "692d7e529c8f8ca94eb5cd39cf4a107c125ed81546d8c7b3ac7c6ff5f15eac80",
+ "domain_id": "formal_foundations",
+ "subdomain_id": "dynamical_systems",
+ "title": "Vortex-constrained Shannon-CLR fixed point pins the dimensionless bulk coupling at kappa = K_bulk/(z K_BKT^2) = 1 independent of lattice size",
+ "statement": "Under the frozen-phase 191-birth Shannon-CLR protocol on the diamond-cubic lattice with a persistent chiral vortex ring, the tier-1 converged bulk coupling K_bulk(L) (mean of the window-averaged K over bonds with K > 0.1) extrapolates with 1/L^2 corrections to z K_BKT^2 = 16/pi^2 within 2 percent across held-out L = 10, 12, 16, with z = 4 selected and K_BKT = 2/pi imported and no fitted parameter.",
+ "kind": "empirical",
+ "claim_ceiling": {
+  "max_rung": 0,
+  "statement": "DEVELOPMENT-tier empirical cert for the K_bulk -> 16/pi^2 ledger node under one named protocol; no claim about the co-evolving protocol, no alpha-chain credit, no rung or packet credit."
+ },
+ "strongest_falsifier": "Tier-1 converged kappa(L) at the held-out sizes moves away from 1 with a common sign and the bootstrap 95 percent CI of kappa_infinity excludes 1 (KBULK-FSS-A-FAIL), or the anchor cell fails to reproduce 1.597 +/- 0.020 (KBULK-FSS-ANCHOR-MISMATCH).",
+ "state": "open",
+ "state_authority": "reviewed_synthesis_only",
+ "synthesis_note": "DRAFT prepared under OPS-INTAKE scout lease 20260903T200611Z (docs/intake only; experiments/lm_core/hypotheses is outside the lease). ID to be assigned from the live spine at registration; digest recipe sha256(canonical-json of {domain_id,subdomain_id,title,statement,kind,claim_ceiling,strongest_falsifier}, sort_keys, compact). No physics domain exists in hypothesis_domains.json; formal_foundations/dynamical_systems is the nearest declared domain. Prereg: docs/intake/KBULK_FSS_2026-09-03/PREREG_KBULK_FSS_v1.md. Monorepo experiment id EXP-LT-218.",
+ "parent_hypothesis_ids": [],
+ "competing_hypothesis_ids": [],
+ "links": {
+  "work_ids": [],
+  "claim_ids": [
+   "PHY-ALPHA-CHAIN"
+  ],
+  "lean_declarations": [
+   "Foundation.Bessel.inv_R0_pow4_skeleton",
+   "Foundation.Rung1.K_BKT"
+  ],
+  "architecture_ids": [],
+  "evidence": []
+ }
+}

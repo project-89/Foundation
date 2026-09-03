@@ -1,0 +1,31 @@
+{
+ "title": "K_bulk finite-size scaling under the frozen-phase Shannon-CLR fixed point: per-bond shift versus population selection, with a matched shuffled-cos null (prereg v4.1, four FATAL-capable referee rounds)",
+ "summary": "Preregistered DEVELOPMENT-tier empirical test (EXP-LT-218) of the alpha-chain step K_bulk -> 16/pi^2 under the exact 191-birth frozen-phase Shannon-CLR protocol that produced the 1.597 +/- 0.009 L=8 anchor, with the final-stage budget lifted from 1e5 to 6e5 steps under a guarded convergence flag, sizes L = 6, 8, 10, 12 (16 conditional), a matched shuffled-cosine null, and the deviation from the static per-bond fixed point decomposed into a per-bond shift and a population-selection term. Findings established BEFORE any verdict-scale run and reported regardless of outcome: (1) r was selected by the target on both documented routes (paper.tex:777-789); (2) the static per-bond fixed point on the frozen chiral profile already gives kappa = K_bulk/(16/pi^2) = 0.9965 +/- 0.0012 for L = 16..64 with no dynamics, and uniform random phases give the same band; (3) the dynamic anchor and the static baseline average over different bond sets (374 vs 554 at L=8); (4) the reference's K_bulk depends on process history through a module-global Fiedler warm-start cache (1.5847 cold vs 1.5987 warm); (5) the Fiedler channel in stage 0c is the disconnected-graph fallback (lambda_2 = 0, component labels) for most of the run. Q1 (kappa_dyn,inf within 1% of 1, two-model agreement rule, registered PASS power ~0.2-0.37) is a live equivalence test; Q2 tests arrangement dependence of the graph channel against the matched null; Q3 is reported only. Prereg v4.1 passed a fourth fresh referee with pre-freeze text fixes applied and diff-checked; referee reports v1-v4 ship with the intake. Grants no rung, claim, or packet credit; custody PHY-ALPHA-CHAIN / PHY-KBULK-ALGEBRA. No physics hypothesis domain exists in hypothesis_domains.json; formal_foundations/dynamical_systems is used as the nearest declared domain.",
+ "domain_id": "formal_foundations",
+ "subdomain_id": "dynamical_systems",
+ "work_kind": "empirical",
+ "priority": "P1",
+ "success_criteria": [
+  "Identity gate: driver --legacy reproduces kbulk_at_crossing.run_birth first-in-process to |dK_bulk| <= max(2e-3, 3 sigma_rep) (measured 0.0), and the planted-convergence pair agrees on K_eq at the first flag to 1e-9; else KBULK-FSS-IDENTITY-FAIL.",
+  "Anchor gate: 16 runs sequential in one process in reference order land within 1.597 +/- 0.009; 8 cold runs reported with the warm-cold difference and a CACHE-SENSITIVE flag if > 0.009; else KBULK-FSS-ANCHOR-MISMATCH.",
+  "Frozen analyzer passes its logic self-test (8 planted cases, 100% of 20 noise seeds) and ships a power table before gate8 K values are inspected; FREEZE.json hashes rig, prereg v4.1, Addendum A, self-test and power outputs.",
+  "gate8: f_A(8) >= 0.75 verdict-converged under the guarded flag, else KBULK-FSS-A-NOCONVERGE-L8 and the verdict stage does not run; all runs reported, none re-rolled.",
+  "Exactly one Q1 token (PASS/FAIL/INCONCLUSIVE, two-model agreement) and one Q2 token per component (DISTINCT/INDISTINCT/INCONCLUSIVE) issued by the frozen rule; S, the three-way population split, the graph-channel state table, the r=5.905 and uniform-random cells, and Arm B are reported alongside."
+ ],
+ "risks": [
+  "The vortex-ring radius scales with L (R_ring = nn L/4), so the constrained bulk region grows with L; a trend in kappa(L) may be geometric rather than a statement about the fixed point. The prereg records this and the held-out-only fit as the robustness check.",
+  "Larger L may never reach tier-1 convergence inside 6e5 steps or 5400 s; that outcome is reported as INCONCLUSIVE / does-not-converge-at-this-budget, which is itself the finding the base spec asked for, and is not repaired by lowering the bar.",
+  "Adaptive dt shrinking toward dt_min can make per-window changes small without physical convergence; the trajectory log and kbulk_at_100k vs final comparison are recorded so a referee can detect a drift masked as convergence.",
+  "Only the frozen-phase protocol (Arm A) is under test; the co-evolving protocol gives a different K_bulk (1.268 at L=8). Any claim about K_bulk must name its protocol."
+ ],
+ "suggested_read_paths": [
+  "docs/EXP_KBULK_FSS_SPEC.md",
+  "docs/COHERENCE_FIRST_FOUNDATION.md",
+  "docs/intake/KBULK_FSS_2026-09-03/PREREG_KBULK_FSS_v1.md",
+  "program/claims/PHY-ALPHA-CHAIN.json"
+ ],
+ "suggested_write_paths": [
+  "docs/intake/KBULK_FSS_2026-09-03"
+ ],
+ "hypothesis_ids": []
+}
