@@ -1,0 +1,338 @@
+{
+ "analyzer_sha256": "a899a048ebe210b693cf63d1c537cb925a7c9df8814854b90d46c0d23948a8ad",
+ "analyzer_version": "analyze_kbulk_fss v4.1 (PREREG_KBULK_FSS_v4.1 section 7)",
+ "n_seeds": 400,
+ "noise_sd": 0.0055,
+ "cells": {
+  "6": 8,
+  "8": 8,
+  "10": 8,
+  "12": 4
+ },
+ "rule": "v4.1 section 7: delta fit on both fixed-p models, misfit clause, h = sqrt(h_boot^2 + U_GEOM^2), kappa = D_inf + 0.9965, two-model agreement; Q2 DISTINCT-before-INDISTINCT; drift = bounded-variation CI",
+ "Q1": {
+  "flat": {
+   "0.975": {
+    "kappa_inf": 0.975,
+    "delta_inf": -0.021500000000000075,
+    "counts": {
+     "FAIL": 361,
+     "INCONCLUSIVE": 39
+    },
+    "P": {
+     "PASS": 0.0,
+     "FAIL": 0.9025,
+     "INCONCLUSIVE": 0.0975
+    }
+   },
+   "0.977": {
+    "kappa_inf": 0.977,
+    "delta_inf": -0.019500000000000073,
+    "counts": {
+     "FAIL": 331,
+     "INCONCLUSIVE": 69
+    },
+    "P": {
+     "PASS": 0.0,
+     "FAIL": 0.8275,
+     "INCONCLUSIVE": 0.1725
+    }
+   },
+   "0.985": {
+    "kappa_inf": 0.985,
+    "delta_inf": -0.011500000000000066,
+    "counts": {
+     "FAIL": 106,
+     "INCONCLUSIVE": 294
+    },
+    "P": {
+     "PASS": 0.0,
+     "FAIL": 0.265,
+     "INCONCLUSIVE": 0.735
+    }
+   },
+   "0.995": {
+    "kappa_inf": 0.995,
+    "delta_inf": -0.0015000000000000568,
+    "counts": {
+     "INCONCLUSIVE": 316,
+     "PASS": 84
+    },
+    "P": {
+     "PASS": 0.21,
+     "FAIL": 0.0,
+     "INCONCLUSIVE": 0.79
+    }
+   },
+   "1.000": {
+    "kappa_inf": 1.0,
+    "delta_inf": 0.0034999999999999476,
+    "counts": {
+     "INCONCLUSIVE": 262,
+     "PASS": 138
+    },
+    "P": {
+     "PASS": 0.345,
+     "FAIL": 0.0,
+     "INCONCLUSIVE": 0.655
+    }
+   },
+   "1.005": {
+    "kappa_inf": 1.005,
+    "delta_inf": 0.008499999999999841,
+    "counts": {
+     "INCONCLUSIVE": 322,
+     "PASS": 78
+    },
+    "P": {
+     "PASS": 0.195,
+     "FAIL": 0.0,
+     "INCONCLUSIVE": 0.805
+    }
+   }
+  },
+  "+0.3/L^2": {
+   "0.975": {
+    "kappa_inf": 0.975,
+    "delta_inf": -0.021500000000000075,
+    "counts": {
+     "FAIL": 390,
+     "INCONCLUSIVE": 10
+    },
+    "P": {
+     "PASS": 0.0,
+     "FAIL": 0.975,
+     "INCONCLUSIVE": 0.025
+    }
+   },
+   "0.977": {
+    "kappa_inf": 0.977,
+    "delta_inf": -0.019500000000000073,
+    "counts": {
+     "FAIL": 377,
+     "INCONCLUSIVE": 23
+    },
+    "P": {
+     "PASS": 0.0,
+     "FAIL": 0.9425,
+     "INCONCLUSIVE": 0.0575
+    }
+   },
+   "0.985": {
+    "kappa_inf": 0.985,
+    "delta_inf": -0.011500000000000066,
+    "counts": {
+     "FAIL": 218,
+     "INCONCLUSIVE": 182
+    },
+    "P": {
+     "PASS": 0.0,
+     "FAIL": 0.545,
+     "INCONCLUSIVE": 0.455
+    }
+   },
+   "0.995": {
+    "kappa_inf": 0.995,
+    "delta_inf": -0.0015000000000000568,
+    "counts": {
+     "INCONCLUSIVE": 377,
+     "PASS": 23
+    },
+    "P": {
+     "PASS": 0.0575,
+     "FAIL": 0.0,
+     "INCONCLUSIVE": 0.9425
+    }
+   },
+   "1.000": {
+    "kappa_inf": 1.0,
+    "delta_inf": 0.0034999999999999476,
+    "counts": {
+     "INCONCLUSIVE": 302,
+     "PASS": 98
+    },
+    "P": {
+     "PASS": 0.245,
+     "FAIL": 0.0,
+     "INCONCLUSIVE": 0.755
+    }
+   },
+   "1.005": {
+    "kappa_inf": 1.005,
+    "delta_inf": 0.008499999999999841,
+    "counts": {
+     "INCONCLUSIVE": 288,
+     "PASS": 112
+    },
+    "P": {
+     "PASS": 0.28,
+     "FAIL": 0.0,
+     "INCONCLUSIVE": 0.72
+    }
+   }
+  },
+  "+0.08/L": {
+   "0.975": {
+    "kappa_inf": 0.975,
+    "delta_inf": -0.021500000000000075,
+    "counts": {
+     "FAIL": 355,
+     "INCONCLUSIVE": 45
+    },
+    "P": {
+     "PASS": 0.0,
+     "FAIL": 0.8875,
+     "INCONCLUSIVE": 0.1125
+    }
+   },
+   "0.977": {
+    "kappa_inf": 0.977,
+    "delta_inf": -0.019500000000000073,
+    "counts": {
+     "FAIL": 316,
+     "INCONCLUSIVE": 84
+    },
+    "P": {
+     "PASS": 0.0,
+     "FAIL": 0.79,
+     "INCONCLUSIVE": 0.21
+    }
+   },
+   "0.985": {
+    "kappa_inf": 0.985,
+    "delta_inf": -0.011500000000000066,
+    "counts": {
+     "FAIL": 29,
+     "INCONCLUSIVE": 369,
+     "PASS": 2
+    },
+    "P": {
+     "PASS": 0.005,
+     "FAIL": 0.0725,
+     "INCONCLUSIVE": 0.9225
+    }
+   },
+   "0.995": {
+    "kappa_inf": 0.995,
+    "delta_inf": -0.0015000000000000568,
+    "counts": {
+     "INCONCLUSIVE": 317,
+     "PASS": 83
+    },
+    "P": {
+     "PASS": 0.2075,
+     "FAIL": 0.0,
+     "INCONCLUSIVE": 0.7925
+    }
+   },
+   "1.000": {
+    "kappa_inf": 1.0,
+    "delta_inf": 0.0034999999999999476,
+    "counts": {
+     "INCONCLUSIVE": 286,
+     "PASS": 114
+    },
+    "P": {
+     "PASS": 0.285,
+     "FAIL": 0.0,
+     "INCONCLUSIVE": 0.715
+    }
+   },
+   "1.005": {
+    "kappa_inf": 1.005,
+    "delta_inf": 0.008499999999999841,
+    "counts": {
+     "FAIL": 3,
+     "INCONCLUSIVE": 385,
+     "PASS": 12
+    },
+    "P": {
+     "PASS": 0.03,
+     "FAIL": 0.0075,
+     "INCONCLUSIVE": 0.9625
+    }
+   }
+  }
+ },
+ "Q2": {
+  "0.000": {
+   "offset": 0.0,
+   "counts": {
+    "INCONCLUSIVE": 39,
+    "INDISTINCT": 361
+   },
+   "P": {
+    "DISTINCT": 0.0,
+    "INDISTINCT": 0.9025,
+    "INCONCLUSIVE": 0.0975
+   }
+  },
+  "0.005": {
+   "offset": 0.005,
+   "counts": {
+    "DISTINCT": 115,
+    "INCONCLUSIVE": 195,
+    "INDISTINCT": 90
+   },
+   "P": {
+    "DISTINCT": 0.2875,
+    "INDISTINCT": 0.225,
+    "INCONCLUSIVE": 0.4875
+   }
+  },
+  "0.010": {
+   "offset": 0.01,
+   "counts": {
+    "DISTINCT": 389,
+    "INCONCLUSIVE": 11
+   },
+   "P": {
+    "DISTINCT": 0.9725,
+    "INDISTINCT": 0.0,
+    "INCONCLUSIVE": 0.0275
+   }
+  },
+  "0.015": {
+   "offset": 0.015,
+   "counts": {
+    "DISTINCT": 400
+   },
+   "P": {
+    "DISTINCT": 1.0,
+    "INDISTINCT": 0.0,
+    "INCONCLUSIVE": 0.0
+   }
+  }
+ },
+ "drift": {
+  "0.000": {
+   "drift_per_L16": 0.0,
+   "D12_minus_D6_true": 0.0,
+   "counts": {
+    "EXCL": 52,
+    "INCL": 348
+   },
+   "P_excludes_0": 0.13
+  },
+  "-0.020": {
+   "drift_per_L16": -0.02,
+   "D12_minus_D6_true": -0.0075,
+   "counts": {
+    "EXCL": 291,
+    "INCL": 109
+   },
+   "P_excludes_0": 0.7275
+  },
+  "-0.040": {
+   "drift_per_L16": -0.04,
+   "D12_minus_D6_true": -0.015,
+   "counts": {
+    "EXCL": 396,
+    "INCL": 4
+   },
+   "P_excludes_0": 0.99
+  }
+ },
+ "elapsed_s": 7.234634,
+ "generated_at": "2026-09-03T22:04:44+00:00"
+}

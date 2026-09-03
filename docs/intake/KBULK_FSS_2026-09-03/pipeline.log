@@ -1,0 +1,135 @@
+== 2026-09-03T22:25:59Z STAGE freeze-check
+[freeze] /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/FREEZE.json: frozen 2026-09-03T22:23:46+00:00 (freeze_rig v4.1); 16 entries checked; 0 differences
+== 2026-09-03T22:25:59Z STAGE anchor
+[orch] stage=anchor runs=9 already_complete=0 workers=9 blas_threads=1
+[orch] launch anchor_sequential_L8 (attempt 1, pid 85775)
+[orch] launch anchor_cold_L8_r5.893_s1_vortex (attempt 1, pid 85776)
+[orch] launch anchor_cold_L8_r5.893_s2_vortex (attempt 1, pid 85777)
+[orch] launch anchor_cold_L8_r5.893_s3_vortex (attempt 1, pid 85778)
+[orch] launch anchor_cold_L8_r5.893_s4_vortex (attempt 1, pid 85779)
+[orch] launch anchor_cold_L8_r5.893_s5_vortex (attempt 1, pid 85780)
+[orch] launch anchor_cold_L8_r5.893_s6_vortex (attempt 1, pid 85781)
+[orch] launch anchor_cold_L8_r5.893_s7_vortex (attempt 1, pid 85782)
+[orch] launch anchor_cold_L8_r5.893_s8_vortex (attempt 1, pid 85783)
+[orch] done   anchor_cold_L8_r5.893_s4_vortex rc=0 180s K_bulk=1.59464 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=0
+[orch] done   anchor_cold_L8_r5.893_s1_vortex rc=0 185s K_bulk=1.58962 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=0
+[orch] done   anchor_cold_L8_r5.893_s2_vortex rc=0 185s K_bulk=1.59930 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=0
+[orch] done   anchor_cold_L8_r5.893_s7_vortex rc=0 190s K_bulk=1.60721 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=0
+[orch] done   anchor_cold_L8_r5.893_s6_vortex rc=0 195s K_bulk=1.58999 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=0
+[orch] done   anchor_cold_L8_r5.893_s3_vortex rc=0 200s K_bulk=1.60985 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=0
+[orch] done   anchor_cold_L8_r5.893_s5_vortex rc=0 200s K_bulk=1.60390 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=0
+[orch] done   anchor_cold_L8_r5.893_s8_vortex rc=0 200s K_bulk=1.57609 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=0
+[orch] done   anchor_sequential_L8 rc=0 2063s 16 runs: K_bulk=1.60973 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=0; K_bulk=1.60872 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=1; K_bulk=1.58212 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=2; K_bulk=1.60179 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=3; K_bulk=1.59749 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=4; K_bulk=1.61843 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=5; K_bulk=1.60398 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=6; K_bulk=1.60422 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=7; K_bulk=1.58339 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=8; K_bulk=1.59864 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=9; K_bulk=1.60814 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=10; K_bulk=1.60251 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=11; K_bulk=1.60879 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=12; K_bulk=1.59932 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=13; K_bulk=1.59424 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=14; K_bulk=1.59917 tier1=False verdict_conv=None steps=100000 wall_cap=False pos=15
+[orch] stage=anchor finished: ok=9 failed=0 complete=9/9 in 2063s; manifest /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/manifest_anchor.json
+== 2026-09-03T23:00:22Z STAGE analyze-after-anchor
+[analyze] static plateau midrange 0.99641 vs registered 0.9965 (diff -0.00009, tol 0.002) -> OK
+[analyze] runs=33 armA=0 C2p=0 gates: identity=pass anchor=pass gate8=missing; flags=[]
+[analyze] terminal: KBULK-FSS-A-v4 | Q1-INCONCLUSIVE | Q2bond-INCONCLUSIVE | Q2pop-INCONCLUSIVE | flags none
+[analyze] Q1: insufficient verdict-converged Arm A runs: L=6: n_conv=0<4; L=8: n_conv=0<4; L=10: n_conv=0<4; L=12: n_conv=0<4; delta fit not fittable: fewer than 2 cells with >= 4 verdict-converged runs
+[analyze] wrote /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/summary_after_anchor.json and /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/REPORT.md
+== 2026-09-03T23:00:23Z STAGE gate8
+[orch] freeze verified: FREEZE.json (frozen 2026-09-03T22:23:46+00:00) matches the rig files
+[orch] stage=gate8 runs=16 already_complete=0 workers=9 blas_threads=1
+[orch] analyzer sha256 at launch: a899a048ebe210b693cf63d1c537cb925a7c9df8814854b90d46c0d23948a8ad
+[orch] launch gate8_L8_r5.893_s1_shuffled-cos (attempt 1, pid 92224)
+[orch] launch gate8_L8_r5.893_s1_vortex (attempt 1, pid 92225)
+[orch] launch gate8_L8_r5.893_s2_shuffled-cos (attempt 1, pid 92226)
+[orch] launch gate8_L8_r5.893_s2_vortex (attempt 1, pid 92227)
+[orch] launch gate8_L8_r5.893_s3_shuffled-cos (attempt 1, pid 92228)
+[orch] launch gate8_L8_r5.893_s3_vortex (attempt 1, pid 92229)
+[orch] launch gate8_L8_r5.893_s4_shuffled-cos (attempt 1, pid 92230)
+[orch] launch gate8_L8_r5.893_s4_vortex (attempt 1, pid 92231)
+[orch] launch gate8_L8_r5.893_s5_shuffled-cos (attempt 1, pid 92232)
+[orch] done   gate8_L8_r5.893_s4_vortex rc=0 235s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=234.296
+[orch] launch gate8_L8_r5.893_s5_vortex (attempt 1, pid 92803)
+[orch] done   gate8_L8_r5.893_s1_vortex rc=0 240s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=239.827
+[orch] done   gate8_L8_r5.893_s2_vortex rc=0 240s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=238.547
+[orch] launch gate8_L8_r5.893_s6_shuffled-cos (attempt 1, pid 92811)
+[orch] launch gate8_L8_r5.893_s6_vortex (attempt 1, pid 92812)
+[orch] done   gate8_L8_r5.893_s3_vortex rc=0 261s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=258.041
+[orch] launch gate8_L8_r5.893_s7_shuffled-cos (attempt 1, pid 92859)
+[orch] done   gate8_L8_r5.893_s5_shuffled-cos rc=0 301s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=299.35
+[orch] launch gate8_L8_r5.893_s7_vortex (attempt 1, pid 93980)
+[orch] done   gate8_L8_r5.893_s1_shuffled-cos rc=0 311s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=305.848
+[orch] done   gate8_L8_r5.893_s3_shuffled-cos rc=0 311s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=308.498
+[orch] done   gate8_L8_r5.893_s4_shuffled-cos rc=0 311s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=306.53
+[orch] launch gate8_L8_r5.893_s8_shuffled-cos (attempt 1, pid 94003)
+[orch] launch gate8_L8_r5.893_s8_vortex (attempt 1, pid 94004)
+[orch] done   gate8_L8_r5.893_s2_shuffled-cos rc=0 331s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=328.867
+[orch] done   gate8_L8_r5.893_s6_vortex rc=0 210s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=207.734
+[orch] done   gate8_L8_r5.893_s5_vortex rc=0 220s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=215.932
+[orch] done   gate8_L8_r5.893_s6_shuffled-cos rc=0 251s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=245.377
+[orch] done   gate8_L8_r5.893_s7_vortex rc=0 195s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=190.22
+[orch] done   gate8_L8_r5.893_s8_vortex rc=0 195s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=194.076
+[orch] done   gate8_L8_r5.893_s7_shuffled-cos rc=0 261s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=255.564
+[orch] done   gate8_L8_r5.893_s8_shuffled-cos rc=0 235s verdict_converged=False tier1=False steps=600000 wall_cap=False elapsed=230.065
+[orch] stage=gate8 finished: ok=16 failed=0 complete=16/16 in 551s; manifest /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/manifest_gate8.json
+[orch] gate8 result (flags only): 0/8 Arm A runs verdict-converged, f_A(8) = 0.0; missing 0; gate FAIL (KBULK-FSS-A-NOCONVERGE-L8 if complete)
+== 2026-09-03T23:09:34Z STAGE verdict
+[orch] freeze verified: FREEZE.json (frozen 2026-09-03T22:23:46+00:00) matches the rig files
+[orch] stage=verdict runs=40 already_complete=0 workers=9 blas_threads=1
+[orch] analyzer sha256 at launch: a899a048ebe210b693cf63d1c537cb925a7c9df8814854b90d46c0d23948a8ad
+[orch] anchor cell: 16/16 runs, mean K_bulk = 1.6013 -> in window
+[orch] gate8: 8/8 Arm A runs complete, 0 verdict-converged, f_A(8) = 0.000 (need >= 0.75)
+[orch] REFUSED: verdict stage requires all gate8 Arm A runs and f_A(8) >= 0.75 (missing: []). Token KBULK-FSS-A-NOCONVERGE-L8 applies if all runs exist.
+== 2026-09-03T23:09:34Z STAGE note: verdict refused or rc!=0
+== 2026-09-03T23:09:34Z STAGE verdict_cond
+[orch] freeze verified: FREEZE.json (frozen 2026-09-03T22:23:46+00:00) matches the rig files
+[orch] stage=verdict_cond: S3 core L=12 cells 0/8 complete
+[orch] REFUSED: verdict_cond requires the S3 core L=12 cells (missing: ['verdict_L12_r5.893_s1_shuffled-cos', 'verdict_L12_r5.893_s1_vortex', 'verdict_L12_r5.893_s2_shuffled-cos', 'verdict_L12_r5.893_s2_vortex', 'verdict_L12_r5.893_s3_shuffled-cos', 'verdict_L12_r5.893_s3_vortex', 'verdict_L12_r5.893_s4_shuffled-cos', 'verdict_L12_r5.893_s4_vortex'])
+== 2026-09-03T23:09:34Z STAGE note: verdict_cond rc!=0
+== 2026-09-03T23:09:34Z STAGE secondary
+[orch] freeze verified: FREEZE.json (frozen 2026-09-03T22:23:46+00:00) matches the rig files
+[orch] stage=secondary runs=8 already_complete=0 workers=9 blas_threads=1
+[orch] launch secondary_L8_r5.893_s1_random-phase (attempt 1, pid 95406)
+[orch] launch secondary_L8_r5.893_s2_random-phase (attempt 1, pid 95407)
+[orch] launch secondary_L8_r5.893_s3_random-phase (attempt 1, pid 95408)
+[orch] launch secondary_L8_r5.893_s4_random-phase (attempt 1, pid 95409)
+[orch] launch secondary_L8_r5.905_s1_vortex (attempt 1, pid 95410)
+[orch] launch secondary_L8_r5.905_s2_vortex (attempt 1, pid 95411)
+[orch] launch secondary_L8_r5.905_s3_vortex (attempt 1, pid 95412)
+[orch] launch secondary_L8_r5.905_s4_vortex (attempt 1, pid 95413)
+[orch] done   secondary_L8_r5.893_s2_random-phase rc=0 135s K_bulk=1.56448 tier1=False verdict_conv=False steps=600000 wall_cap=False pos=0
+[orch] done   secondary_L8_r5.893_s1_random-phase rc=0 140s K_bulk=1.60523 tier1=False verdict_conv=False steps=600000 wall_cap=False pos=0
+[orch] done   secondary_L8_r5.893_s3_random-phase rc=0 140s K_bulk=1.51386 tier1=False verdict_conv=False steps=600000 wall_cap=False pos=0
+[orch] done   secondary_L8_r5.893_s4_random-phase rc=0 145s K_bulk=1.53690 tier1=False verdict_conv=False steps=600000 wall_cap=False pos=0
+[orch] done   secondary_L8_r5.905_s4_vortex rc=0 190s K_bulk=1.59750 tier1=False verdict_conv=False steps=600000 wall_cap=False pos=0
+[orch] done   secondary_L8_r5.905_s2_vortex rc=0 200s K_bulk=1.60716 tier1=False verdict_conv=False steps=600000 wall_cap=False pos=0
+[orch] done   secondary_L8_r5.905_s1_vortex rc=0 205s K_bulk=1.61102 tier1=False verdict_conv=False steps=600000 wall_cap=False pos=0
+[orch] done   secondary_L8_r5.905_s3_vortex rc=0 210s K_bulk=1.60338 tier1=False verdict_conv=False steps=600000 wall_cap=False pos=0
+[orch] stage=secondary finished: ok=8 failed=0 complete=8/8 in 210s; manifest /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/manifest_secondary.json
+== 2026-09-03T23:13:05Z STAGE armb
+[orch] freeze verified: FREEZE.json (frozen 2026-09-03T22:23:46+00:00) matches the rig files
+[orch] stage=armb runs=12 already_complete=0 workers=9 blas_threads=1
+[orch] launch armb_L10_r5.893_s1_coevolve (attempt 1, pid 96190)
+[orch] launch armb_L10_r5.893_s2_coevolve (attempt 1, pid 96191)
+[orch] launch armb_L10_r5.893_s3_coevolve (attempt 1, pid 96192)
+[orch] launch armb_L10_r5.893_s4_coevolve (attempt 1, pid 96193)
+[orch] launch armb_L8_r5.893_s1_coevolve (attempt 1, pid 96194)
+[orch] launch armb_L8_r5.893_s2_coevolve (attempt 1, pid 96195)
+[orch] launch armb_L8_r5.893_s3_coevolve (attempt 1, pid 96196)
+[orch] launch armb_L8_r5.893_s4_coevolve (attempt 1, pid 96198)
+[orch] launch armb_L6_r5.893_s1_coevolve (attempt 1, pid 96199)
+[orch] done   armb_L6_r5.893_s1_coevolve rc=0 10s K_bulk=2.07535 tier1=True verdict_conv=None steps=8001 wall_cap=False pos=None
+[orch] launch armb_L6_r5.893_s2_coevolve (attempt 1, pid 96255)
+[orch] done   armb_L8_r5.893_s1_coevolve rc=0 20s K_bulk=1.26839 tier1=True verdict_conv=None steps=16001 wall_cap=False pos=None
+[orch] done   armb_L8_r5.893_s2_coevolve rc=0 20s K_bulk=1.26839 tier1=True verdict_conv=None steps=16001 wall_cap=False pos=None
+[orch] done   armb_L8_r5.893_s3_coevolve rc=0 20s K_bulk=1.26839 tier1=True verdict_conv=None steps=16001 wall_cap=False pos=None
+[orch] done   armb_L8_r5.893_s4_coevolve rc=0 20s K_bulk=1.26839 tier1=True verdict_conv=None steps=16001 wall_cap=False pos=None
+[orch] launch armb_L6_r5.893_s3_coevolve (attempt 1, pid 96290)
+[orch] launch armb_L6_r5.893_s4_coevolve (attempt 1, pid 96291)
+[orch] done   armb_L10_r5.893_s1_coevolve rc=0 25s K_bulk=1.94317 tier1=True verdict_conv=None steps=26001 wall_cap=False pos=None
+[orch] done   armb_L10_r5.893_s2_coevolve rc=0 25s K_bulk=1.94317 tier1=True verdict_conv=None steps=26001 wall_cap=False pos=None
+[orch] done   armb_L10_r5.893_s3_coevolve rc=0 25s K_bulk=1.94317 tier1=True verdict_conv=None steps=26001 wall_cap=False pos=None
+[orch] done   armb_L10_r5.893_s4_coevolve rc=0 25s K_bulk=1.94317 tier1=True verdict_conv=None steps=26001 wall_cap=False pos=None
+[orch] done   armb_L6_r5.893_s2_coevolve rc=0 10s K_bulk=2.07535 tier1=True verdict_conv=None steps=8001 wall_cap=False pos=None
+[orch] done   armb_L6_r5.893_s3_coevolve rc=0 5s K_bulk=2.07535 tier1=True verdict_conv=None steps=8001 wall_cap=False pos=None
+[orch] done   armb_L6_r5.893_s4_coevolve rc=0 5s K_bulk=2.07535 tier1=True verdict_conv=None steps=8001 wall_cap=False pos=None
+[orch] stage=armb finished: ok=12 failed=0 complete=12/12 in 30s; manifest /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/manifest_armb.json
+== 2026-09-03T23:13:35Z STAGE analyze-final
+[analyze] static plateau midrange 0.99641 vs registered 0.9965 (diff -0.00009, tol 0.002) -> OK
+[analyze] runs=69 armA=8 C2p=8 gates: identity=pass anchor=pass gate8=fail; flags=[]
+[analyze] terminal: KBULK-FSS-A-NOCONVERGE-L8
+[analyze] Q1: insufficient verdict-converged Arm A runs: L=6: n_conv=0<4; L=8: n_conv=0<4; L=10: n_conv=0<4; L=12: n_conv=0<4; delta fit not fittable: fewer than 2 cells with >= 4 verdict-converged runs
+[analyze] wrote /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/summary.json and /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/13191e92-6712-4f33-ae50-f25d78a73ec8/scratchpad/wayfaring-kbulk/06_intelligence/coherence_lattice/experiments/fss/out/REPORT.md
+== 2026-09-03T23:13:35Z STAGE PIPELINE DONE
