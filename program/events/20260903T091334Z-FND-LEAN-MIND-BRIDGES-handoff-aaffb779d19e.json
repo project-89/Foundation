@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-09-03T09:13:34.715170Z",
+  "branch": "codex/phase50-bounded-degree-topology-20260903",
+  "commit": "b6d46e5f1733870e1523bba7df3077013de2c1b7",
+  "content_sha256": "aaffb779d19e277d9b739b4b0c5285224a23edf3a6bfc549e4640a95be456172",
+  "id": "20260903T091334Z-FND-LEAN-MIND-BRIDGES-handoff-aaffb779d19e",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Await user direction. No retry, source or instrument repair, cutover, or qualification is authorized by this archival handoff."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260903T090754Z-fresh-runtime-referee-0817072e",
+    "status": "failed",
+    "summary": "Archived the single-use Phase50 source-adoption RED verdict; source PASS remains bounded, fuses and failure evidence preserved, and main unchanged.",
+    "validation": [
+      "Read-only verification of exact readiness, attestation, fuses, log hashes, three-suite census, candidate custody and actual main; no rerun or repair."
+    ]
+  },
+  "schema_version": 1
+}
