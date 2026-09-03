@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-03T06:03:03.784017Z",
+  "branch": "codex/iv04-iv05-bundle-20260903",
+  "commit": "b9e92672569a13a00b30dd0b8ab9c6764a2aa071",
+  "content_sha256": "879d8102b816b4010b39e0e5e39cb72b77870ba8376f6326daebd0c646c05aca",
+  "id": "20260903T060303Z-LM-CORE-RIG-handoff-879d8102b816",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Publish branch-local native-compiled authoring WorkSpec under designated LM-CORE author before proof search."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260903T060054Z-codex-sol-50161890",
+    "status": "complete",
+    "summary": "Added exact IV04/IV05 source apertures and new LMHYP-0037; froze two-pass proof statements and controls before authoring. No Lean or canonical attempt. Existing packet scope prefix and non-scope fields preserved.",
+    "validation": [
+      "git diff --check; read-only source and compiler-contract inspection"
+    ]
+  },
+  "schema_version": 1
+}
