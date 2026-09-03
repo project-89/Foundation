@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-03T20:13:30.172753Z",
+  "branch": "codex/phase51-infinite-volume-20260903",
+  "commit": "96beab10f0c72d135d8db47728a5df61c40d9aa7",
+  "content_sha256": "73062afa217fcbdc7634ad04f2182b1fd805545226d4d780bd4713ee92c545ca",
+  "id": "20260903T201330Z-LM-CORE-RIG-handoff-73062afa217f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Open exact builder source lease, prepare verified cache, then delegate sole integrated source author and Lake user."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T201226Z-codex-retention-sensitivity-v12-author-982eee0f",
+    "status": "complete",
+    "summary": "Published native branch-local Phase51 authoring Work lmw2-423dcba8503311fa2ef2fc33fa45d604, WorkSpec 463b3a275789f5d2cf544faa7d53653cb4b851401997b4a001426471aaebce0a, after independent contract PASS. Canonical stable manifest digest matches work identity. Source commit 96beab10; no source authoring, compiler, canonical qualification or main movement. One future 240-minute/140-invocation attempt under unchanged contract; authoring Work to be operationally retired before any adoption or qualifier dispatch.",
+    "validation": [
+      "Native load_manifest, compile_work_spec and lm-work-object-publish passed; canonical manifest SHA256 identity; git diff --check passed."
+    ]
+  },
+  "schema_version": 1
+}
