@@ -4,6 +4,8 @@ Engineering source and developer checks only. No scientific or registered
 qualification run has occurred. Canonical main and the active Lean lane have
 not been modified by this work.
 
+Branch: `codex/nursery-finite-law-bridge-20260903`.
+
 ## Preserved evidence
 
 - Fixture/source-map freeze: `afecf7574a9fd3d37bb1d9d6a383162e9c5fcaff`.
@@ -25,12 +27,17 @@ not been modified by this work.
   fixed transition corpus were unchanged. The full census was not repeated;
   the original whole-check receipt must not be relabeled as covering the
   corrected whole harness.
+- Independent corrected software review: [review_corrected.md](review_corrected.md),
+  PASS after 16 focused read-only checks. No full census repeat, integration
+  approval, or FoundationDecision occurred.
 
 ## Launch boundary
 
 `experiment.json` is a draft bounded engineering qualification manifest, not
 an executed WorkSpec. Registration dry-run was admissible; this does not place
 the new source on main or make it executable there.
+The corrected draft's dry-run work ID was
+`lmw2-418dbf4a622dd1eca7b07e44ea847d77`; it was not registered.
 
 The actual source-adoption readiness preflight at descendant
 `7c6a3181dd123f9bb5eef34825a42c461e768dbe` returned two structural blockers:
