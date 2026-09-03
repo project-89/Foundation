@@ -2,6 +2,7 @@ import json
 import hashlib
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -33,7 +34,88 @@ def run(cwd: Path, *args: str, expect: int | None = None) -> subprocess.Complete
 
 
 class ControlPlaneIntegrationTests(unittest.TestCase):
+    # Only fixture construction is shared. Scenario working files, indexes,
+    # refs, coordination buses, and every mutation-time CLI remain independent.
+    @classmethod
+    def setUpClass(cls):
+        cls._fixture_directory = tempfile.TemporaryDirectory(prefix="foundation-fixture-")
+        cls.addClassCleanup(cls._fixture_directory.cleanup)
+        cls._fixture_source = cls.fixture_source_identity()
+        cls._prepared_fixture = cls.build_fixture(
+            Path(cls._fixture_directory.name), "prepared-baseline"
+        )
+        if cls.fixture_source_identity() != cls._fixture_source:
+            raise AssertionError("fixture source changed during baseline preparation")
+        cls._prepared_commit = run(
+            cls._prepared_fixture, "git", "rev-parse", "HEAD", expect=0
+        ).stdout.strip()
+        cls._prepared_tree = run(
+            cls._prepared_fixture, "git", "rev-parse", "HEAD^{tree}", expect=0
+        ).stdout.strip()
+
+    @staticmethod
+    def fixture_source_identity():
+        # Bind exact overlay membership, bytes and modes, not mtimes or HEAD
+        # alone. The historical ledger remains pinned separately below.
+        paths = [
+            "foundationctl", "program/policy.json", "program/repositories.json",
+            "program/schema", "program/living_mind/formal_candidates.json",
+            "program/living_mind/formal_candidates.schema.json",
+            "program/living_mind/work_registry.schema.json",
+            "program/living_mind/intake.schema.json",
+            "experiments/lm_core/command_center/work_slots.py",
+            "experiments/lm_core/mechanisms.json",
+            "experiments/lm_core/formalization/formal_candidate_checker.py",
+            "experiments/lm_core/reconciliation/formal_map/formal_frontier_status.py",
+            "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.json",
+            "experiments/lm_core/reconciliation/formal_map/formal_submission_cutover.schema.json",
+            "tests/test_foundationctl_integration.py",
+        ]
+        inventory = []
+        for relative in paths:
+            path = ROOT / relative
+            members = [path, *sorted(path.rglob("*"))] if path.is_dir() else [path]
+            for member in members:
+                mode = member.lstat().st_mode
+                if stat.S_ISDIR(mode):
+                    digest = None
+                elif stat.S_ISREG(mode):
+                    digest = sha256_file(member)
+                else:
+                    raise AssertionError(f"unsafe fixture overlay: {member}")
+                inventory.append((str(member.relative_to(ROOT)), mode, digest))
+        return (
+            str(ROOT.resolve()), CONTROL_PLANE_FIXTURE_BASE,
+            run(ROOT, "git", "rev-parse", "HEAD", "HEAD^{tree}", expect=0).stdout,
+            run(ROOT, "git", "for-each-ref", "--format=%(refname) %(objectname)", expect=0).stdout,
+            tuple(inventory),
+        )
+
     def clone_fixture(self, parent: Path, name: str) -> Path:
+        if self.fixture_source_identity() != self._fixture_source:
+            raise AssertionError("fixture source changed; start a fresh test job")
+        baseline = self._prepared_fixture
+        self.assertEqual(run(baseline, "git", "rev-parse", "HEAD", expect=0).stdout.strip(), self._prepared_commit)
+        self.assertEqual(run(baseline, "git", "status", "--porcelain", expect=0).stdout, "")
+        repo = parent / name
+        # clone(ROOT), not clone(baseline): the latter drops ROOT's refs that
+        # historical introduction checks inspect with git log --all.
+        run(parent, "git", "clone", "--shared", "--no-checkout", str(ROOT), str(repo), expect=0)
+        run(repo, "git", "fetch", "--no-tags", str(baseline), self._prepared_commit, expect=0)
+        run(repo, "git", "checkout", "-B", f"codex/{name}", self._prepared_commit, expect=0)
+        run(repo, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
+        run(repo, "git", "config", "user.name", "Foundation Test", expect=0)
+        self.assertEqual(run(repo, "git", "rev-parse", "HEAD^{tree}", expect=0).stdout.strip(), self._prepared_tree)
+        self.assertEqual(run(repo, "git", "status", "--porcelain", expect=0).stdout, "")
+        if self.fixture_source_identity() != self._fixture_source:
+            raise AssertionError("fixture source changed during scenario cloning")
+        # Keep the real per-repository strict boundary. This slice only removes
+        # repeated overlay/binding/render work, not scenario authority checks.
+        run(repo, "./foundationctl", "check", "--strict", expect=0)
+        return repo
+
+    @staticmethod
+    def build_fixture(parent: Path, name: str) -> Path:
         repo = parent / name
         run(parent, "git", "clone", "--shared", str(ROOT), str(repo), expect=0)
         run(
@@ -273,6 +355,34 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
         run(repo, "git", "commit", "-m", "fixture: render current views", expect=0)
         run(repo, "./foundationctl", "check", "--strict", expect=0)
         return repo
+
+    def test_prepared_fixture_preserves_history_views_and_scenario_isolation(self):
+        with tempfile.TemporaryDirectory() as tmp_text:
+            first = self.clone_fixture(Path(tmp_text), "isolation-first")
+            second = self.clone_fixture(Path(tmp_text), "isolation-second")
+            for repo in (first, second):
+                self.assertEqual(
+                    run(repo, "git", "rev-parse", "HEAD", expect=0).stdout.strip(),
+                    self._prepared_commit,
+                )
+                self.assertEqual(
+                    run(repo, "git", "for-each-ref", "--format=%(refname) %(objectname)", "refs/remotes/origin", expect=0).stdout,
+                    run(self._prepared_fixture, "git", "for-each-ref", "--format=%(refname) %(objectname)", "refs/remotes/origin", expect=0).stdout,
+                )
+                run(repo, "./foundationctl", "render", "--check", expect=0)
+            files = [repo / "foundationctl" for repo in (first, second, self._prepared_fixture)]
+            self.assertEqual(len({(path.stat().st_dev, path.stat().st_ino) for path in files}), 3)
+            original = files[1].read_bytes()
+            files[0].write_bytes(original + b"\n# isolated scenario mutation\n")
+            self.assertEqual(files[1].read_bytes(), original)
+            self.assertEqual(files[2].read_bytes(), original)
+            marker = first / ".git/foundation-coordination-v1/isolation-marker"
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text("first scenario only\n", encoding="utf-8")
+            self.assertFalse((second / ".git/foundation-coordination-v1/isolation-marker").exists())
+            self.assertFalse((self._prepared_fixture / ".git/foundation-coordination-v1/isolation-marker").exists())
+            self.assertEqual(run(second, "git", "status", "--porcelain", expect=0).stdout, "")
+            self.assertEqual(run(self._prepared_fixture, "git", "status", "--porcelain", expect=0).stdout, "")
 
     def start_control_plane_referee(self, repo: Path, report: str) -> str:
         start = run(

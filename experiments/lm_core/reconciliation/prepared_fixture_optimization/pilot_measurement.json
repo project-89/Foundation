@@ -1,0 +1,31 @@
+{
+  "authority": "development_diagnostic_only_not_acceptance",
+  "baseline_source": "ec48c72d10f18dbecb9fca5be2e2459087be50e5",
+  "tested_head": "9d8c822f0e4766eb25b7cd1edd278304685398b0",
+  "working_tree_changes": "uncommitted initial test optimization; not a sealed Candidate",
+  "source_sha256": {
+    "tests/test_foundationctl.py": "4f53a357ef6432368a3337514f45c5a6db8bb11e80dc71b51042f8bb8fdc2eeb",
+    "tests/test_foundationctl_integration.py": "53ae12e2f69e8880443744852ccc6ed62c41e40086aabf4492ff369566bf4aa3"
+  },
+  "repetitions": 3,
+  "method": "Alternate original ec48 fixture methods and prepared methods against the same working-tree control code; hold both Git author/committer dates at tested HEAD date so fixture trees are directly comparable. Keep real per-clone strict checks. Compare complete unit fixture values and integration HEAD trees for equality.",
+  "integration": {
+    "prepared_setup_seconds": 8.145055584143847,
+    "original_scenario_seconds": [7.720292124897242, 7.900880875065923, 8.15645824978128],
+    "prepared_scenario_seconds": [3.1932052499614656, 3.2095064157620072, 3.0999072496779263],
+    "identical_trees": true
+  },
+  "unit": {
+    "original_fixture_seconds": [18.735355916433036, 15.981565792113543, 16.81554854195565],
+    "prepared_fixture_seconds": [23.399179917294532, 1.0285117500461638, 1.0520772919990122],
+    "identical_values": true
+  },
+  "development_review": {
+    "disposition": "blocked_pending_repair",
+    "findings": [
+      "Unit identity used render scope, omitting live report/artifact bytes outside it.",
+      "Unit patched-reader guard omitted functools.lru_cache wrappers."
+    ],
+    "meaning": "Pilot timing is preserved but does not establish acceptance or the corrected implementation performance. No production controller, invariant, receipt or fuse changed."
+  }
+}

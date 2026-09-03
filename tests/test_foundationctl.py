@@ -3,6 +3,7 @@ import fcntl
 import hashlib
 import importlib.machinery
 import importlib.util
+import inspect
 import json
 import os
 import subprocess
@@ -36,9 +37,233 @@ def load_fresh_foundationctl(name):
     return module
 
 
+class PreparedValue:
+    """Job-local immutable input reuse, never a production validation cache."""
+
+    def __init__(self):
+        self._key = None
+        self._value = None
+
+    def get(self, identity, build):
+        key = identity()
+        if key != self._key:
+            # A failed/drifting construction must never leave a reusable value.
+            self._key = self._value = None
+            value = build()
+            if identity() != key:
+                raise AssertionError("prepared fixture inputs changed while building")
+            self._value = copy.deepcopy(value)
+            self._key = key
+        return copy.deepcopy(self._value)
+
+
+_PROGRAM_FIXTURE = PreparedValue()
+_PROGRAM_FIXTURE_FUNCTIONS = {
+    name: value for name, value in vars(CTL).items()
+    if inspect.isfunction(inspect.unwrap(value))
+}
+_PROGRAM_FIXTURE_PATHS = {
+    name: value for name, value in vars(CTL).items() if isinstance(value, Path)
+}
+_PROGRAM_FIXTURE_CONSTANTS = {
+    name: copy.deepcopy(value) for name, value in vars(CTL).items()
+    if name.isupper() and not name.startswith("_")
+    and isinstance(value, (str, int, float, bool, tuple, list, dict, set, frozenset))
+}
+
+
+def program_fixture_identity(ctl):
+    # Render scope is insufficient: strict validation also checks live reports,
+    # arbitrary artifact paths and parent evidence availability. Bind all source
+    # bytes (without .lake/.venv caches), plus those explicit live dependencies.
+    inventory = subprocess.run(
+        [ctl.git_executable(), "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", "."],
+        cwd=ctl.ROOT, text=True, capture_output=True, check=True,
+    ).stdout
+    entries = set(inventory.split("\0")) - {""}
+    entries.update(str(path.relative_to(ctl.ROOT)) for path in (ctl.ROOT / "program").rglob("*"))
+    # The source inventory binds symlink text, not referent bytes. Refuse
+    # aliases (including directory aliases) rather than under-keying a reader.
+    checked = set()
+    for relative in entries:
+        path = ctl.ROOT / relative
+        while path != ctl.ROOT and path not in checked:
+            if path.is_symlink():
+                raise AssertionError(f"unsupported symlink in prepared fixture: {path}")
+            checked.add(path)
+            path = path.parent
+    paths = set()
+    for directory, field in ((ctl.CLAIMS_DIR, "evidence"), (ctl.PACKETS_DIR, "artifacts")):
+        records, errors = ctl.load_records(directory)
+        if errors:
+            raise AssertionError(errors)
+        for record in records.values():
+            for value in record.get(field, []):
+                if isinstance(value, dict) and isinstance(value.get("path"), str):
+                    paths.add((value.get("repo", "foundation"), value["path"]))
+            formal = record.get("formalization", {})
+            for kind in ("certs", "instrument_regressions"):
+                paths.update(("foundation", path) for path in formal.get(kind, []))
+    events, errors = ctl.load_records(ctl.EVENTS_DIR)
+    if errors:
+        raise AssertionError(errors)
+    for event in events.values():
+        payload = event.get("payload", {})
+        for value in (payload.get("report"), payload.get("source", {}).get("snapshot_path")):
+            if isinstance(value, str) and value:
+                paths.add(("foundation", value))
+    live = []
+    for repo, relative in sorted(paths):
+        present, resolved = ctl.repo_path_status(relative, repo)
+        metadata = None
+        if present and repo == "foundation":
+            path = Path(resolved)
+            metadata = (path.stat().st_mode, ctl.sha256_file(path) if path.is_file() else None)
+        live.append((repo, relative, present, resolved, metadata))
+    return (
+        str(ctl.ROOT.resolve()), id(ctl),
+        ctl.run_git("rev-parse", "HEAD", "HEAD^{tree}", cwd=ctl.ROOT, check=True),
+        ctl.render_git_state_sha256(),
+        ctl.render_source_inventory_sha256((".",)),
+        hashlib.sha256(ctl.run_git("for-each-ref", "--format=%(refname) %(objectname)", cwd=ctl.ROOT, check=True).encode()).hexdigest(),
+        tuple(live),
+    )
+
+
+def prepared_program_context():
+    def identity():
+        # Fixture acquisition must happen before a test patches the validator.
+        # The observing telemetry wrapper preserves __wrapped__; call it when
+        # constructing so the real strict entry still appears in measurements.
+        for name, original in _PROGRAM_FIXTURE_FUNCTIONS.items():
+            current = getattr(CTL, name)
+            if name == "validate_program" and getattr(current, "_foundation_telemetry_hook", False) is True:
+                current = inspect.unwrap(current)
+            if current is not original:
+                raise AssertionError(f"prepared fixture requested under patched CTL.{name}")
+        for name, original in _PROGRAM_FIXTURE_PATHS.items():
+            if getattr(CTL, name) != original:
+                raise AssertionError(f"prepared fixture requested under patched CTL.{name}")
+        for name, original in _PROGRAM_FIXTURE_CONSTANTS.items():
+            if getattr(CTL, name) != original:
+                raise AssertionError(f"prepared fixture requested under patched CTL.{name}")
+        return program_fixture_identity(CTL)
+
+    def build():
+        errors, warnings, context = CTL.validate_program(strict=True)
+        if errors or warnings:
+            raise AssertionError(f"prepared program is not strictly valid: {(errors, warnings)}")
+        return context
+
+    return _PROGRAM_FIXTURE.get(identity, build)
+
+
+class PreparedFixtureTests(unittest.TestCase):
+    def test_prepared_value_builds_once_and_returns_independent_copies(self):
+        fixture = PreparedValue()
+        original = {"events": [{"value": 1}]}
+        build = mock.Mock(return_value=original)
+        first = fixture.get(lambda: "exact-inputs", build)
+        first["events"][0]["value"] = 2
+        original["events"][0]["value"] = 3
+        self.assertEqual(fixture.get(lambda: "exact-inputs", build), {"events": [{"value": 1}]})
+        build.assert_called_once_with()
+
+    def test_prepared_value_changed_identity_rebuilds(self):
+        fixture = PreparedValue()
+        build = mock.Mock(side_effect=({"version": 1}, {"version": 2}))
+        self.assertEqual(fixture.get(lambda: "first", build), {"version": 1})
+        self.assertEqual(fixture.get(lambda: "second", build), {"version": 2})
+        self.assertEqual(build.call_count, 2)
+
+    def test_prepared_value_failed_or_drifting_build_is_not_cached(self):
+        fixture = PreparedValue()
+        with self.assertRaisesRegex(RuntimeError, "failed"):
+            fixture.get(lambda: "first", mock.Mock(side_effect=RuntimeError("failed")))
+        with self.assertRaisesRegex(AssertionError, "inputs changed"):
+            fixture.get(mock.Mock(side_effect=("first", "second")), lambda: {"bad": True})
+        self.assertEqual(fixture.get(lambda: "second", lambda: {"good": True}), {"good": True})
+
+    def test_prepared_program_rejects_patched_readers_before_reuse(self):
+        with mock.patch.object(CTL, "read_json") as reader:
+            with self.assertRaisesRegex(AssertionError, "patched CTL.read_json"):
+                prepared_program_context()
+        reader.assert_not_called()
+
+    def test_prepared_program_rejects_patched_root_before_reuse(self):
+        with mock.patch.object(CTL, "ROOT", Path("/nonexistent/fixture-root")):
+            with self.assertRaisesRegex(AssertionError, "patched CTL.ROOT"):
+                prepared_program_context()
+
+    def test_prepared_program_rejects_patched_cached_readers(self):
+        with mock.patch.object(CTL, "event_intro_index_at") as reader:
+            with self.assertRaisesRegex(AssertionError, "patched CTL.event_intro_index_at"):
+                prepared_program_context()
+        reader.assert_not_called()
+
+    def test_prepared_program_rejects_patched_policy_constants(self):
+        with mock.patch.object(CTL, "REFEREE_REPORT_BLOB_ENFORCEMENT_CUTOVER", "2099-01-01T00:00:00Z"):
+            with self.assertRaisesRegex(AssertionError, "patched CTL.REFEREE_REPORT_BLOB_ENFORCEMENT_CUTOVER"):
+                prepared_program_context()
+
+    def test_program_fixture_identity_binds_live_report_and_ignored_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=root, text=True, capture_output=True, check=True).stdout.strip()
+            git("init", "-q")
+            git("config", "user.email", "fixture@example.invalid")
+            git("config", "user.name", "Fixture Test")
+            for name in ("claims", "packets", "events"):
+                (root / "program" / name).mkdir(parents=True)
+            report = root / "docs/referee_transcripts/report.md"
+            report.parent.mkdir(parents=True)
+            report.write_text("original report\n", encoding="utf-8")
+            evidence = root / "ignored-evidence.txt"
+            evidence.write_text("original evidence\n", encoding="utf-8")
+            (root / ".gitignore").write_text("ignored-evidence.txt\n", encoding="utf-8")
+            (root / "program/events/report.json").write_text(json.dumps({"id": "report", "payload": {"report": "docs/referee_transcripts/report.md"}}), encoding="utf-8")
+            (root / "program/packets/evidence.json").write_text(json.dumps({"id": "evidence", "artifacts": [{"path": "ignored-evidence.txt"}]}), encoding="utf-8")
+            empty = root / "empty-evidence"
+            empty.mkdir()
+            (root / "program/claims/directory.json").write_text(json.dumps({"id": "directory", "evidence": [{"path": "empty-evidence"}]}), encoding="utf-8")
+            git("add", ".")
+            git("commit", "-qm", "fixture input identity")
+            module = load_fresh_foundationctl("fixture_identity_test")
+            module.ROOT = root
+            module.CLAIMS_DIR = root / "program/claims"
+            module.PACKETS_DIR = root / "program/packets"
+            module.EVENTS_DIR = root / "program/events"
+            first = program_fixture_identity(module)
+            report.write_text("corrupted report\n", encoding="utf-8")
+            second = program_fixture_identity(module)
+            self.assertNotEqual(first, second)
+            # HEAD/tree/index/refs are unchanged; the live-byte key must move.
+            self.assertEqual(first[2:4], second[2:4])
+            self.assertEqual(first[5], second[5])
+            evidence.write_text("corrupted ignored evidence\n", encoding="utf-8")
+            third = program_fixture_identity(module)
+            self.assertNotEqual(second, third)
+            self.assertEqual(second[4], third[4])
+            empty.rmdir()
+            fourth = program_fixture_identity(module)
+            self.assertNotEqual(third, fourth)
+            self.assertEqual(third[4], fourth[4])
+            git("branch", "new-history-ref")
+            fifth = program_fixture_identity(module)
+            self.assertNotEqual(fourth[5], fifth[5])
+            self.assertEqual(fourth[2:5], fifth[2:5])
+            report.unlink()
+            report.symlink_to(evidence)
+            with self.assertRaisesRegex(AssertionError, "unsupported symlink"):
+                program_fixture_identity(module)
+            evidence.write_text("changed referent\n", encoding="utf-8")
+            with self.assertRaisesRegex(AssertionError, "unsupported symlink"):
+                program_fixture_identity(module)
+
+
 class ProgramValidationTests(unittest.TestCase):
     _living_mind_import_cache = None
-    _living_mind_command_context_cache = None
     _formal_release_binding_cache = {}
 
     def test_review_readiness_and_run_forward_one_exact_packet_binding(self):
@@ -2224,13 +2449,7 @@ class ProgramValidationTests(unittest.TestCase):
         )
 
     def _living_mind_command_context_fixture(self):
-        context = type(self)._living_mind_command_context_cache
-        if context is None:
-            errors, warnings, context = CTL.validate_program(strict=True)
-            self.assertEqual(errors, [])
-            self.assertEqual(warnings, [])
-            type(self)._living_mind_command_context_cache = context
-        return copy.deepcopy(context)
+        return prepared_program_context()
 
     def _submitted_living_mind_work_context_fixture(self):
         """Build the historical submitted-state fixture these lifecycle tests need.
@@ -9523,8 +9742,7 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
         self.assertEqual(before, after)
 
     def durable_submission_fixture(self):
-        errors, warnings, context = CTL.validate_program(strict=True)
-        self.assertEqual((errors, warnings), ([], []))
+        context = prepared_program_context()
         registration = context["events"][
             "20260812T093158Z-LM-CORE-RIG-decision-03a6afba9ccf"
         ]
