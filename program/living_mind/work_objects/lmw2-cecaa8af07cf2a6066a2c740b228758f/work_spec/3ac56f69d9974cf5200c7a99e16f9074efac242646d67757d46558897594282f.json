@@ -1,0 +1,114 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "cecaa8af07cf2a6066a2c740b228758fb634a9da70a5fed31fb0a4e0ec9f53ac",
+    "role": "author",
+    "session_id": "20260903T060317Z-codex-retention-sensitivity-v12-author-d306ea0a"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "iv04-iv05-supported-path-generator-authoring-only",
+      "max_rung": 0,
+      "statement": "Branch-local source authoring and developer verification only for the frozen IV04 supported finite addressed-path invariant and IV05 conditional raw count/core generator statements and controls. Both labeled passes must succeed. No sorry/admit/new axioms or changes to old law/field/gate/policy/clock. Transitive theorem basis subset of propext, Classical.choice, Quot.sound. No canonical qualification until separately registered after main adoption. Count is global bookkeeping; cross-volume equal-count/full-halo premises remain explicit. No stochastic path probability/support theorem, matched-state coupling, normalized kernels, full-history/field transport, semigroup/path law, local clocks/Harris, nonexplosion, infinite-volume existence/convergence, original Phase50/51 closure, NodeMeta/registry, empirical/runtime/device/capability/integration/rung credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-iv04-iv05-bundle-authoring",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "f5a220d6540658afbc40b65880ddaf2dd60fcd054cf9e0d07afa088afe9e109b",
+      "work_id": "lmw2-415d8faf8a9972810549c810dc81eff4",
+      "work_spec_sha256": "bea29f5678e17538416f647cba44726ace70cec828d9c6c228215511c6208f61"
+    }
+  ],
+  "display_id": "LMFORMAL_IV04_IV05_BUNDLE_AUTHORING_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "bash",
+        "experiments/lm_core/formalization/iv04_iv05_bundle/check.sh"
+      ],
+      "command_id": "CHECK_IV04_IV05_BUNDLE_AUTHORING",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "3ac56f69d9974cf5200c7a99e16f9074efac242646d67757d46558897594282f",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "8b78224f5fbdb33eb0fbbbbe09d012a96d416506",
+  "prepublication_tree": "a916c1ef1ab0e5a51cbea8cf77d6fcf8692ecc78",
+  "question": {
+    "protocol_evidence_id": "RSCH-cedfb96f93d96f6f09d6:IV04_IV05_AUTHORING_V1",
+    "question_key": "FORMAL:IV04_IV05:SUPPORTED_PATH_COUNT_CORE_GENERATOR:AUTHORING_V1",
+    "statement": "Author the two exact Lean passes and mandatory controls frozen in experiments/lm_core/formalization/iv04_iv05_bundle/PREREG.md before proof search. IV04: unchanged-law separated-budget sharp-good invariant for canonical initial roots and genuine nearest-neighbor advances, finite addressed-path closure, reachable outside-core preservation, B2/r3/V4-V5 two-step positive controls, B0/B1 boundaries, zero-rate unsupported uniformQuarterPhase counterexample. IV05: stopped all-destination phase-proposal pushforward bound to the addressed sum, count/core raw-generator equality for B<r<innerVolume<=outerVolume with sharp goodness and matched counts/full halos, reachable corollary retaining matching premises, phase-only specialization, strictly positive B1/r2/V3-V4 count-generator equality, ambient aligned/buffer positive terms and terminal zero. One source session at most 150 wall-clock minutes and 50 total focused Lean invocations across both passes; preserve every diagnostic and stop at either limit without weakening goals. This branch-local authoring WorkSpec is not canonical qualification. One later exact-source canonical Work with one combined checker and independent review follows one shared source-adoption gate; never rerun Phase49 or IV03."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03",
+      "experiments/lm_core/formalization/iv03_core_update",
+      "experiments/lm_core/formalization/iv04_iv05_bundle",
+      "experiments/lm_core/hypotheses/LMHYP-0037.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-cecaa8af07cf2a6066a2c740b228758f",
+      "experiments/lm_core/research_manifests/lmw2-cecaa8af07cf2a6066a2c740b228758f.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-cedfb96f93d96f6f09d6.json"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCountCoreGeneratorCompatibility.lean",
+      "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetSharpGood.lean",
+      "experiments/lm_core/formalization/iv04_iv05_bundle",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-cecaa8af07cf2a6066a2c740b228758f"
+    ]
+  },
+  "work_id": "lmw2-cecaa8af07cf2a6066a2c740b228758f"
+}
