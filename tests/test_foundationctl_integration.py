@@ -32,6 +32,70 @@ def run(cwd: Path, *args: str, expect: int | None = None) -> subprocess.Complete
     return proc
 
 
+def checkout_fixture_branch(repo: Path, branch: str) -> None:
+    # A review clone may have a detached HEAD with no named branch to rename.
+    # Start the disposable fixture branch at that exact commit in either case.
+    run(repo, "git", "checkout", "-B", branch, "HEAD", expect=0)
+
+
+class FixtureBranchTests(unittest.TestCase):
+    def assert_clone_branch_setup(self, *, detached: bool) -> None:
+        with tempfile.TemporaryDirectory() as tmp_text:
+            tmp = Path(tmp_text)
+            source = tmp / "source"
+            run(tmp, "git", "init", "-b", "source", str(source), expect=0)
+            run(source, "git", "config", "user.email", "foundation-test@example.invalid", expect=0)
+            run(source, "git", "config", "user.name", "Foundation Test", expect=0)
+            (source / "fixture.txt").write_text("seed\n", encoding="utf-8")
+            run(source, "git", "add", "fixture.txt", expect=0)
+            run(source, "git", "commit", "-m", "seed", expect=0)
+            if detached:
+                run(source, "git", "checkout", "--detach", expect=0)
+                (source / "fixture.txt").write_text("detached candidate\n", encoding="utf-8")
+                run(source, "git", "commit", "-am", "unreferenced candidate", expect=0)
+                self.assertEqual(
+                    run(source, "git", "for-each-ref", "--points-at=HEAD", "refs/heads", expect=0).stdout,
+                    "",
+                )
+            source_head = run(source, "git", "rev-parse", "HEAD", expect=0).stdout
+            source_tree = run(source, "git", "rev-parse", "HEAD^{tree}", expect=0).stdout
+            source_refs = run(source, "git", "show-ref", expect=0).stdout
+            source_branch = run(source, "git", "symbolic-ref", "-q", "HEAD")
+            repo = tmp / "clone"
+            run(tmp, "git", "clone", "--shared", str(source), str(repo), expect=0)
+            if detached:
+                self.assertEqual(run(repo, "git", "symbolic-ref", "-q", "HEAD").returncode, 1)
+                self.assertEqual(
+                    run(repo, "git", "for-each-ref", "--points-at=HEAD", "refs/heads", expect=0).stdout,
+                    "",
+                )
+                # Exercise the old failure, not merely a detached checkout at a
+                # named tip that clone can silently reattach.
+                self.assertEqual(run(repo, "git", "branch", "-M", "codex/integration-a").returncode, 128)
+            else:
+                self.assertEqual(run(repo, "git", "symbolic-ref", "--short", "HEAD", expect=0).stdout.strip(), "source")
+            # The lifecycle fixture overlays files before creating its branch.
+            (repo / "fixture.txt").write_text("local overlay\n", encoding="utf-8")
+            (repo / "untracked.txt").write_text("keep me\n", encoding="utf-8")
+            checkout_fixture_branch(repo, "codex/integration-a")
+            self.assertEqual(run(repo, "git", "symbolic-ref", "--short", "HEAD", expect=0).stdout.strip(), "codex/integration-a")
+            self.assertEqual(run(repo, "git", "rev-parse", "HEAD", expect=0).stdout, source_head)
+            self.assertEqual(run(repo, "git", "rev-parse", "HEAD^{tree}", expect=0).stdout, source_tree)
+            self.assertEqual((repo / "fixture.txt").read_text(encoding="utf-8"), "local overlay\n")
+            self.assertEqual((repo / "untracked.txt").read_text(encoding="utf-8"), "keep me\n")
+            self.assertEqual(run(source, "git", "rev-parse", "HEAD", expect=0).stdout, source_head)
+            self.assertEqual(run(source, "git", "show-ref", expect=0).stdout, source_refs)
+            after_branch = run(source, "git", "symbolic-ref", "-q", "HEAD")
+            self.assertEqual((after_branch.returncode, after_branch.stdout), (source_branch.returncode, source_branch.stdout))
+            self.assertEqual(run(source, "git", "status", "--porcelain", expect=0).stdout, "")
+
+    def test_attached_clone_preserves_candidate_and_source(self):
+        self.assert_clone_branch_setup(detached=False)
+
+    def test_detached_unreferenced_clone_preserves_candidate_and_source(self):
+        self.assert_clone_branch_setup(detached=True)
+
+
 class ControlPlaneIntegrationTests(unittest.TestCase):
     def clone_fixture(self, parent: Path, name: str) -> Path:
         repo = parent / name
@@ -1334,7 +1398,7 @@ class ControlPlaneIntegrationTests(unittest.TestCase):
             author_actor = packet["roles"]["author"]
             builder_actor = packet["roles"]["builder"]
             referee_actor = packet["roles"]["referee"]
-            run(repo, "git", "branch", "-M", "codex/integration-a", expect=0)
+            checkout_fixture_branch(repo, "codex/integration-a")
             run(repo, "./foundationctl", "check", "--strict", expect=0)
 
             worktree_b = tmp / "worktree-b"
