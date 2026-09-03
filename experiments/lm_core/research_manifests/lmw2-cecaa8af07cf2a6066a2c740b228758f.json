@@ -1,0 +1,60 @@
+{
+  "claim": {
+    "claim_id": "iv04-iv05-supported-path-generator-authoring-only",
+    "max_rung": 0,
+    "statement": "Branch-local source authoring and developer verification only for the frozen IV04 supported finite addressed-path invariant and IV05 conditional raw count/core generator statements and controls. Both labeled passes must succeed. No sorry/admit/new axioms or changes to old law/field/gate/policy/clock. Transitive theorem basis subset of propext, Classical.choice, Quot.sound. No canonical qualification until separately registered after main adoption. Count is global bookkeeping; cross-volume equal-count/full-halo premises remain explicit. No stochastic path probability/support theorem, matched-state coupling, normalized kernels, full-history/field transport, semigroup/path law, local clocks/Harris, nonexplosion, infinite-volume existence/convergence, original Phase50/51 closure, NodeMeta/registry, empirical/runtime/device/capability/integration/rung credit."
+  },
+  "command": {
+    "argv": [
+      "bash",
+      "experiments/lm_core/formalization/iv04_iv05_bundle/check.sh"
+    ],
+    "command_id": "CHECK_IV04_IV05_BUNDLE_AUTHORING",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "f5a220d6540658afbc40b65880ddaf2dd60fcd054cf9e0d07afa088afe9e109b",
+      "work_id": "lmw2-415d8faf8a9972810549c810dc81eff4",
+      "work_spec_sha256": "bea29f5678e17538416f647cba44726ace70cec828d9c6c228215511c6208f61"
+    }
+  ],
+  "display_id": "LMFORMAL_IV04_IV05_BUNDLE_AUTHORING_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "3b165390b1ecd02640f7070790585170d79023c6453ec28906c3f1d2b605a1ae",
+      "hypothesis_id": "LMHYP-0037",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RSCH-cedfb96f93d96f6f09d6:IV04_IV05_AUTHORING_V1",
+  "question": "Author the two exact Lean passes and mandatory controls frozen in experiments/lm_core/formalization/iv04_iv05_bundle/PREREG.md before proof search. IV04: unchanged-law separated-budget sharp-good invariant for canonical initial roots and genuine nearest-neighbor advances, finite addressed-path closure, reachable outside-core preservation, B2/r3/V4-V5 two-step positive controls, B0/B1 boundaries, zero-rate unsupported uniformQuarterPhase counterexample. IV05: stopped all-destination phase-proposal pushforward bound to the addressed sum, count/core raw-generator equality for B<r<innerVolume<=outerVolume with sharp goodness and matched counts/full halos, reachable corollary retaining matching premises, phase-only specialization, strictly positive B1/r2/V3-V4 count-generator equality, ambient aligned/buffer positive terms and terminal zero. One source session at most 150 wall-clock minutes and 50 total focused Lean invocations across both passes; preserve every diagnostic and stop at either limit without weakening goals. This branch-local authoring WorkSpec is not canonical qualification. One later exact-source canonical Work with one combined checker and independent review follows one shared source-adoption gate; never rerun Phase49 or IV03.",
+  "question_key": "FORMAL:IV04_IV05:SUPPORTED_PATH_COUNT_CORE_GENERATOR:AUTHORING_V1",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "experiments/lm_core/formalization/iv04_iv05_bundle",
+    "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03",
+    "experiments/lm_core/formalization/iv03_core_update",
+    "experiments/lm_core/hypotheses/LMHYP-0037.json",
+    "program/packets/LM-CORE-RIG.json",
+    "program/research_backlog/RSCH-cedfb96f93d96f6f09d6.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-iv04-iv05-bundle-authoring",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetSharpGood.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCountCoreGeneratorCompatibility.lean",
+    "experiments/lm_core/formalization/iv04_iv05_bundle"
+  ]
+}
