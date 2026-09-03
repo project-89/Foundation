@@ -8,6 +8,38 @@ This slice changes test setup, not production validators or review policy.
 It implements the prepared-fixture successor from
 `../CONTROL_PLANE_INVARIANT_COST_AUDIT_2026-08-13.md`.
 
+## Handoff status
+
+Implementation and independent source recheck are finished. The Work remains
+registered: no canonical Candidate, Review or Decision has been published, and
+no integration certification has been started. Main and Phase49 V2 are unchanged.
+
+The exact-source developer corpus at `2fecb73ff53b440885371b88be0d05b66cb81cf5`
+ran 228 tests in 1561.177 seconds: 226 passed, one skipped, one failed. The only
+failure was `test_A30_generated_surfaces_are_byte_current`, reporting stale
+`generated/living_mind_inventory.json` after the new files were committed. The
+MCP broker skip requires `FOUNDATION_MCP_PYTHON`, as in the historical run.
+All 214 unit and 14 integration test cases were discovered; all other original
+and added cases passed or retained that existing skip. This is **not a green
+full-corpus result**. See `development_validation.json` for exact identities,
+outcome, capture limitations and review findings.
+
+Projection settlement is intentionally deferred until the next shared
+integration boundary. Finish source and handoff events first, then regenerate
+the formal map and all four views under suitable leases. A normal handoff
+advances the formal-frontier source snapshot; rendering before every handoff
+would therefore create another stale projection. The current source session
+does not lease generated files. No currentness assertion was removed, weakened
+or marked skipped to hide the failure.
+
+The next integrator must settle the final candidate, obtain a properly captured
+passing result for the WorkSpec's exact command, publish this Work's own
+Candidate, independent software Review and creditless Decision, and include the
+change in a lawfully scoped shared integration certification. A source review
+or a shared gate does not replace those typed objects. Do not use this branch
+as an already-certified main candidate, and do not rerun the consumed Phase49
+qualification or outer-review attempt.
+
 ## Retained boundaries
 
 - The committed-program strict-validity test and all mutation validators remain
@@ -45,6 +77,24 @@ smoke comparison.
 
 Rollback is removal of these test-only changes. Keep measurements and any failed
 checks; do not modify prior Work objects, Phase49 receipts, or consumed fuses.
+
+Observed full-run wall time was about 26.0 minutes, compared with the historical
+29.2 minutes. This is diagnostic only: source/ref state, machine load, Python
+instrumentation and test count are not controlled between those runs, and the
+new run failed currentness. It does not establish an accepted whole-suite
+speedup. The repaired context's separate smoke measured a 23.320-second cold
+construction and 1.349-second warm acquisition with equal, independently copied
+values. The integration pilot's unchanged implementation measured roughly
+8 seconds per original setup versus 3.2 seconds per prepared scenario, plus an
+8.1-second once-per-job preparation. The initial unit pilot remains explicitly
+non-acceptance evidence because it predates the two review repairs.
+
+The conservative unit identity also adds work to previously deep-copy-only
+cache hits: it inventories source, reparses live references and checks
+functions, policy, index and refs. Only two fixture entrypoints were changed;
+the expensive mutation and historical-authority checks remain live. A source
+audit found no systematic forced-rebuild bug, but cache-hit counts were not
+captured in the final developer run.
 
 The initial development review found two unit-cache key gaps: out-of-render-scope
 report/artifact bytes, and patched `lru_cache` readers. The initial paired

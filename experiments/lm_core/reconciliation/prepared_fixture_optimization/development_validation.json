@@ -1,0 +1,88 @@
+{
+  "authority": "development_observation_only_not_candidate_review_decision_or_certification",
+  "recorded_at": "2026-09-03T01:41:49Z",
+  "work_id": "lmw2-cba35267228df34af2557a304d2f8ec8",
+  "work_spec_sha256": "a19783eb0e9ed6d02aea474df7b50281b3110b33587afc613af13161d9d876fe",
+  "baseline_commit": "ec48c72d10f18dbecb9fca5be2e2459087be50e5",
+  "source": {
+    "commit": "2fecb73ff53b440885371b88be0d05b66cb81cf5",
+    "tree": "40504c2cf712b852907d2fa925da8c81d08099f8",
+    "clean_before_and_after_run": true,
+    "file_sha256": {
+      "tests/test_foundationctl.py": "cea5eb562ef13f7b29047530bac562fc618394847db59e618f51daf95ef710a2",
+      "tests/test_foundationctl_integration.py": "53ae12e2f69e8880443744852ccc6ed62c41e40086aabf4492ff369566bf4aa3"
+    }
+  },
+  "developer_corpus": {
+    "argv": ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_foundationctl*.py", "-v"],
+    "cwd": "/private/tmp/foundation-governance-fixtures.EqSoOt/worktree",
+    "launcher": "/usr/bin/time -p env; remove PYTHONPATH and PYTHONOPTIMIZE; prepend the certification venv bin directory to inherited PATH",
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "python": {
+      "version": "3.11.7",
+      "executable": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+      "sha256": "6999015a1fc8a43b8fe5381135cd1b49b0349a77b9717fae9f92d58fd662a8ab"
+    },
+    "exit_code": 1,
+    "tests": 228,
+    "passed": 226,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 1,
+    "unittest_elapsed_seconds": 1561.177,
+    "time_real_seconds": 1561.47,
+    "time_user_seconds": 602.41,
+    "time_sys_seconds": 941.72,
+    "failed_test": "test_foundationctl.FormalFrontierStatusV2Tests.test_A30_generated_surfaces_are_byte_current",
+    "failure": "AssertionError: 1 != 0 : FAIL: generated program views are stale: generated/living_mind_inventory.json",
+    "skipped_test": "test_foundationctl_integration.ControlPlaneIntegrationTests.test_living_mind_mcp_binds_execution_and_submits_journaled_queue_update",
+    "skip_reason": "FOUNDATION_MCP_PYTHON is required for the MCP broker integration",
+    "capture": "Observed through tool-captured merged output. Original complete stdout/stderr streams were not separately retained. No stream hashes are claimed; this record cannot substitute for a canonical focused-command receipt.",
+    "disposition": "FAILED_CURRENTNESS_NOT_ACCEPTANCE; preserve outcome and settle projections at the shared integration boundary"
+  },
+  "static_preservation": {
+    "original_unit_test_count": 206,
+    "current_unit_test_count": 214,
+    "original_integration_test_count": 13,
+    "current_integration_test_count": 14,
+    "removed_original_test_ids": [],
+    "changed_original_test_method_bodies": [],
+    "comparison": "AST equality of existing test methods and of the original integration clone_fixture construction body against the extracted build_fixture body; original source ec48c72d10f18dbecb9fca5be2e2459087be50e5",
+    "git_diff_check": "PASS"
+  },
+  "independent_source_recheck": {
+    "reviewer": "/root/phase49_v2_software_review",
+    "source_commit": "2fecb73ff53b440885371b88be0d05b66cb81cf5",
+    "source_tree": "40504c2cf712b852907d2fa925da8c81d08099f8",
+    "closed_findings": [
+      "Render-only identity omitted live report/artifact bytes; repaired with broad source inventory and explicit live dependency bindings plus regressions.",
+      "Function guard missed functools.lru_cache wrappers; repaired by discovering unwrapped functions while retaining outer wrapper identity, plus regression."
+    ],
+    "result": "Both original findings closed; no new concrete blocker in scoped source recheck. Source review only, not canonical software Review or corpus certification."
+  },
+  "corrected_context_smoke": {
+    "authority": "development_diagnostic_only",
+    "source_binding": "After broad identity and reader repairs, before the final policy-constant/raw-inventory refinements; not the exact sealed source of the full corpus",
+    "cold_seconds": 23.320079666096717,
+    "warm_seconds": 1.3490259163081646,
+    "equal_values": true,
+    "distinct_copies": true,
+    "runtime": "Homebrew python3, not the certification venv used for the full developer corpus"
+  },
+  "retained_development_failures": [
+    "The initial pilot had two review blockers, preserved in pilot_measurement.json; both were repaired before the exact-source developer corpus.",
+    "An intermediate regression test failed because its temporary macOS root was not canonicalized and a Git helper used a definition-time cwd. The test now resolves the root and passes cwd explicitly; the final eight focused cache tests passed in 0.611 seconds.",
+    "Two measurement-wrapper preflights rejected heartbeat 45 and then the non-frozen -B/-v root argv. Neither launched a test child or consumed an integration fuse. The subsequent plain developer corpus is recorded above."
+  ],
+  "remaining": [
+    "Keep this Work registered; no canonical Candidate, Review or Decision has been published.",
+    "Finish source and ordinary handoff events, then regenerate the formal map and all four views once under appropriate leases at the shared integration boundary.",
+    "Obtain a captured passing result for the exact WorkSpec command, then publish this Work's own Candidate, independent software Review and creditless Decision.",
+    "Perform the lawfully scoped shared integration certification before main cutover. LM-CORE-RIG is not currently a proposed final-review packet; do not bypass packet stage or scope checks.",
+    "Preserve all historical Phase49 V2 objects and its consumed successful qualification/certification. No Phase49 attempt was launched by this optimization work."
+  ]
+}
