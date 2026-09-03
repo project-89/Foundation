@@ -1,0 +1,60 @@
+{
+  "claim": {
+    "claim_id": "phase51-infinite-square-chain-authoring-only",
+    "max_rung": 0,
+    "statement": "Branch-local source authoring and developer verification of the complete frozen Phase51 infinite square-chain construction and finite-volume cylinder convergence under the explicit single-front sharp-good sufficient domain. No assumed process existence, clock identity, finite influence, finite-law agreement or convergence; no sorry/admit/new axioms/unsafe proof escape. Allowed transitive basis propext/Classical.choice/Quot.sound. Exactly one capstone NodeMeta and umbrella import allowed only after proof; formal-registry acceptance separate. No all-graph/all-ambient locality, logically minimal Phase50 characterization, globally finite noise count, normalized-row projectivity, infinite-task learning quality, thermodynamic/energetic/continuous-oscillator/device/runtime/capability/architecture/integration/rung credit. Canonical qualification only separately after main source adoption."
+  },
+  "command": {
+    "argv": [
+      "bash",
+      "experiments/lm_core/formalization/phase51_infinite_volume/check.sh"
+    ],
+    "command_id": "CHECK_PHASE51_INFINITE_SQUARE_CHAIN_AUTHORING",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_PHASE51_INFINITE_SQUARE_CHAIN_AUTHORING_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "e3b80d59e5270c23a4d0d37330e442058bb390b58fa62f295c49762eeb00482f",
+      "hypothesis_id": "LMHYP-0039",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RSCH-da622ed4f0e74fd717e3:ORIGINAL_PHASE51_AUTHORING_V1",
+  "question": "Author and verify the whole original Phase51 contract in experiments/lm_core/formalization/phase51_infinite_volume/PREREG.md and its 24 required owner-bound theorem declarations: exact finite square-prefix and binary local-law equivalence to Phase50, volume-independent per-address rates, a genuine countable marked Poisson clock law, measurable finite-influence all-time graphical construction, local cadlag/nonexplosive uniqueness, one-front invariant with finitely many writes, exact original finite stopped raw-process law agreement, finite-volume cylinder convergence, positive two-write probability and hostile controls. Existence, Poisson laws, finite influence, finite-law identification and convergence must be derived, not supplied as success assumptions. One source-authoring attempt at most 240 wall-clock minutes and 140 compiler invocations; all diagnostics retained. No altered old learner, globally normalized infinite noise clock, resumption of Phase49/IV03/IV04/IV05, governance detour, silent weakening or retry. This branch-local authoring Work is not canonical qualification.",
+  "question_key": "FORMAL:PHASE51:INFINITE_SQUARE_CHAIN:AUTHORING_V1",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation",
+    "Foundation.lean",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "experiments/lm_core/formalization/phase50_bounded_degree_topology",
+    "experiments/lm_core/formalization/phase51_infinite_volume",
+    "experiments/lm_core/hypotheses/LMHYP-0038.json",
+    "experiments/lm_core/hypotheses/LMHYP-0039.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-5bb987407b988f10744a4f3fd9eb4ed1",
+    "program/living_mind/work_objects/lmw2-5bb987407b988f10744a4f3fd9eb4ed1",
+    "program/packets/LM-CORE-RIG.json",
+    "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-phase51-infinite-square-chain-authoring",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/SquareChainLocalLearning.lean",
+    "Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean",
+    "Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean",
+    "Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean",
+    "Foundation.lean",
+    "experiments/lm_core/formalization/phase51_infinite_volume"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "423dcba8503311fa2ef2fc33fa45d604c3bb280990a15cea6e953fc1a2310d9c",
+    "role": "author",
+    "session_id": "20260903T201226Z-codex-retention-sensitivity-v12-author-982eee0f"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "phase51-infinite-square-chain-authoring-only",
+      "max_rung": 0,
+      "statement": "Branch-local source authoring and developer verification of the complete frozen Phase51 infinite square-chain construction and finite-volume cylinder convergence under the explicit single-front sharp-good sufficient domain. No assumed process existence, clock identity, finite influence, finite-law agreement or convergence; no sorry/admit/new axioms/unsafe proof escape. Allowed transitive basis propext/Classical.choice/Quot.sound. Exactly one capstone NodeMeta and umbrella import allowed only after proof; formal-registry acceptance separate. No all-graph/all-ambient locality, logically minimal Phase50 characterization, globally finite noise count, normalized-row projectivity, infinite-task learning quality, thermodynamic/energetic/continuous-oscillator/device/runtime/capability/architecture/integration/rung credit. Canonical qualification only separately after main source adoption."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-phase51-infinite-square-chain-authoring",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_PHASE51_INFINITE_SQUARE_CHAIN_AUTHORING_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "bash",
+        "experiments/lm_core/formalization/phase51_infinite_volume/check.sh"
+      ],
+      "command_id": "CHECK_PHASE51_INFINITE_SQUARE_CHAIN_AUTHORING",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "463b3a275789f5d2cf544faa7d53653cb4b851401997b4a001426471aaebce0a",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "0e0400713b61c165b68ec4b9dd6d9e48d677e517",
+  "prepublication_tree": "8ae17f795ece04b995060775780314d3f501a8ee",
+  "question": {
+    "protocol_evidence_id": "RSCH-da622ed4f0e74fd717e3:ORIGINAL_PHASE51_AUTHORING_V1",
+    "question_key": "FORMAL:PHASE51:INFINITE_SQUARE_CHAIN:AUTHORING_V1",
+    "statement": "Author and verify the whole original Phase51 contract in experiments/lm_core/formalization/phase51_infinite_volume/PREREG.md and its 24 required owner-bound theorem declarations: exact finite square-prefix and binary local-law equivalence to Phase50, volume-independent per-address rates, a genuine countable marked Poisson clock law, measurable finite-influence all-time graphical construction, local cadlag/nonexplosive uniqueness, one-front invariant with finitely many writes, exact original finite stopped raw-process law agreement, finite-volume cylinder convergence, positive two-write probability and hostile controls. Existence, Poisson laws, finite influence, finite-law identification and convergence must be derived, not supplied as success assumptions. One source-authoring attempt at most 240 wall-clock minutes and 140 compiler invocations; all diagnostics retained. No altered old learner, globally normalized infinite noise clock, resumption of Phase49/IV03/IV04/IV05, governance detour, silent weakening or retry. This branch-local authoring Work is not canonical qualification."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "Foundation.lean",
+      "experiments/lm_core/formalization/phase50_bounded_degree_topology",
+      "experiments/lm_core/formalization/phase51_infinite_volume",
+      "experiments/lm_core/hypotheses/LMHYP-0038.json",
+      "experiments/lm_core/hypotheses/LMHYP-0039.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-423dcba8503311fa2ef2fc33fa45d604",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5bb987407b988f10744a4f3fd9eb4ed1",
+      "experiments/lm_core/research_manifests/lmw2-423dcba8503311fa2ef2fc33fa45d604.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-5bb987407b988f10744a4f3fd9eb4ed1",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean",
+      "Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean",
+      "Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean",
+      "Foundation/Rung0_Substrate/SquareChainLocalLearning.lean",
+      "experiments/lm_core/formalization/phase51_infinite_volume",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-423dcba8503311fa2ef2fc33fa45d604"
+    ]
+  },
+  "work_id": "lmw2-423dcba8503311fa2ef2fc33fa45d604"
+}
