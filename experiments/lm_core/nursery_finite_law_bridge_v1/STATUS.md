@@ -47,6 +47,14 @@ The actual source-adoption readiness preflight at descendant
    `docs/referee_transcripts/NURSERY_FINITE_LAW_BRIDGE_V1_2026-09-03.md`
    is outside that packet's write scope.
 
+Final author closure also cannot refresh the deterministic program views:
+the author lease covers only this experiment directory, and active integrator
+session `20260903T080613Z-codex-sol-23455f01` holds the generated-view paths.
+The rendered handoff was rejected before writing. The author session is to be
+closed with the normal non-rendering handoff instead; its durable event's
+projection refresh remains an integrator prerequisite to readiness. This
+branch must not be described as integration-ready.
+
 No packet amendment, stage transition, approval field, review fuse, full CI or
 direct main movement was used to evade these blockers. A lawful, narrowly
 scoped source-adoption decision is required before registering and executing
