@@ -1,0 +1,27 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-03T04:56:59.975646Z",
+  "branch": "codex/run-dc81eff4-20260903t044125z-7227964b",
+  "commit": "620e8694c9f9239e7b6e1b78c61b5352b28d9c9e",
+  "content_sha256": "d1292ca566dab7e9ee16a573b5cae0acfe2e4fc714af0aa7a45abb17bddd9889",
+  "id": "20260903T045659Z-LM-CORE-RIG-handoff-d1292ca566da",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5",
+    "next_actions": [
+      "Distinct decision maker may consume this exact Review and Candidate; do not rerun the sole qualification or infer infinite-volume or integration credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260903T045130Z-fresh-lm-core-software-referee-dba95a08",
+    "status": "complete",
+    "summary": "Independent canonical software Review PASS 3278006fa52fa97eafc1b8f47f9cd4c51fd6606483feb597d196f8001346b79a for IV03 Candidate6ba8077e: exact receipt-only ancestry, sole qualification, unchanged source/checker, substantive controls, and zero-credit ceiling verified; no corrective punches, no rerun or Lean invocation. Report precedes Review in separate commits; Decision and integration remain pending distinct authority.",
+    "validation": [
+      "Native Review publication and focused affected-closure validation passed; seven exact input hashes and sealed stdout/stderr verified.",
+      "No source/checker/generated/main mutation; existing isolated Lean cache retained untouched."
+    ]
+  },
+  "schema_version": 1
+}
