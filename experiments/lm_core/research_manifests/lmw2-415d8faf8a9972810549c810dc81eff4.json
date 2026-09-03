@@ -1,0 +1,64 @@
+{
+  "claim": {
+    "claim_id": "iv03-count-core-update-pointwise-qualification",
+    "max_rung": 0,
+    "statement": "Exact-source focused formal qualification only of the two IV-03 pointwise conditional update statements and mandatory controls. The ordinary Lean toolchain and verified compiled cache remain trusted; this is not a hermetic fresh dependency rebuild or executable/olean byte attestation. All owned constants have transitive axioms in {propext, Classical.choice, Quot.sound}; six required declarations must be theorems. Exact source semantics were independently reviewed; theorem names alone do not establish propositions. Count is global bookkeeping. No reachable-invariant closure, full-history/field cross-volume transport, aggregate generator, normalized kernel/PMF/path law, local-clock/Harris construction, nonexplosion, infinite-volume existence/convergence, original Phase50/51 completion, NodeMeta/umbrella/registry, empirical/runtime/device/capability/integration/rung credit. The two obstruction controls are ambient and not claimed canonically reachable. A green run is not its own independent Review or Decision."
+  },
+  "command": {
+    "argv": [
+      "bash",
+      "-c",
+      "set -euo pipefail\ntest \"$(git rev-parse HEAD:Foundation)\" = c80ab36e163dd650f25f3ae556fb0736ce526a7b\nverify_iv03_files() {\n  shasum -a 256 -c <<'IV03_EXPECTED_SHA256'\n267e71ad366902327e9cde9cd7d2b1e9a4da20efe2d86e7c37a5b8846a51e84b  Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean\n01ef40ee9c2ee1eac94d649bef3f3853cc920cf991e60ebccf018eb06423fb5d  experiments/lm_core/formalization/iv03_core_update/check.sh\nd3124397f5aa661d742f366cea1e76eb82c2a5b2d9af46e9ed15162b30db13fe  experiments/lm_core/formalization/iv03_core_update/axiom_audit.lean\nff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22  lakefile.toml\n3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e  lake-manifest.json\n33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8  lean-toolchain\n40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd  AXIOM_ALLOWLIST.txt\nIV03_EXPECTED_SHA256\n}\niv03_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$iv03_git_status\"\nverify_iv03_files\nbash experiments/lm_core/formalization/iv03_core_update/check.sh\nverify_iv03_files\niv03_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$iv03_git_status\"\nprintf '%s\\n' 'IV03_EXACT_SOURCE_QUALIFICATION_OK credit=false'\n"
+    ],
+    "command_id": "QUALIFY_IV03_CORE_UPDATE_EXACT_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "935c41d53650cca4cc58d7a140ad290c83a807104d4d73f3c55997943e9eb344",
+      "work_id": "lmw2-609c8bd5b3a43c02ddb77d80317550f8",
+      "work_spec_sha256": "e96652f9f88c6d8832d2cb14101d60b56975dd2d749726f48f4130f3e7b386ce"
+    },
+    {
+      "decision_sha256": "432c3b9a89bab847b31eb9a7fca96c05cf866b00356e152f01802d385008ceb5",
+      "work_id": "lmw2-2a8d316a09bfb20113a1a81cfa43c2ed",
+      "work_spec_sha256": "a6452955919bdca19d7f191e1997bdd72064f2c4526c42dacb3f9cf3c999411f"
+    }
+  ],
+  "display_id": "LMFORMAL_IV03_CORE_UPDATE_QUALIFICATION_001",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "3e3968cbedba2561249b5f1bc257414fa98a6154dd89dafacc017d69309f6180",
+      "hypothesis_id": "LMHYP-0036",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RSCH-cedfb96f93d96f6f09d6:IV03_EXACT_V1",
+  "question": "Qualify once the already-authored IV-03 source SHA267e71ad366902327e9cde9cd7d2b1e9a4da20efe2d86e7c37a5b8846a51e84b on clean main. Verify the fixed Foundation source tree and source/checker/audit/build-control hashes, build the one target module, and audit every owned constant plus all six named theorem obligations. B<r<innerVolume<=outerVolume; equal counts and halo phases, actual-field adaptedness, explicit active nonalignment, and one common core site AND direction give matching count/core successors under unchanged advance. Outside-core proposals including the halo endpoint preserve exact within-volume history and core. Preserve positive B1/r2/v3-v4, B=r1/v2/site3 buffer obstruction, B1/r2/v3/site7 aligned-source obstruction and budget-zero stopped-update controls. No proof search or source edit is authorized by this qualification; the declared source write permission is unused by the command and clean pre/post checks must pass. One top-level attempt, no retry. The coordinator must launch researchctl run with --timeout 900; this manifest schema does not itself enforce that 900-second wall bound. This is distinct from operationally withdrawn authoring Work lmw2-1244cc85ea34f80e3080ed1f8af8d641 and never reruns Phase49.",
+  "question_key": "FORMAL:IV03:COUNT_CORE_UPDATE:EXACT_V1",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "docs/intake/INFINITE_VOLUME_CONTINUATION_2026-09-03",
+    "docs/intake/IV03_EXECUTION_PREPARATION_2026-09-03",
+    "experiments/lm_core/hypotheses/LMHYP-0036.json",
+    "program/packets/LM-CORE-RIG.json",
+    "program/research_backlog/RSCH-cedfb96f93d96f6f09d6.json",
+    "experiments/lm_core/formalization/iv03_core_update"
+  ],
+  "scheduling": {
+    "concurrency_group": "formal-iv03-core-update-qualification",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean"
+  ]
+}
