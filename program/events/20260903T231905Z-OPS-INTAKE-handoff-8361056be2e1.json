@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-scout",
+  "at": "2026-09-03T23:19:05.184405Z",
+  "branch": "intake/fable-kbulk-fss-20260903",
+  "commit": "99ea1166f1a8499cfc38d8d5ca7b139c3b268f83",
+  "content_sha256": "8361056be2e14cbfbc90ee91ac83a9b7e4d3e06fba4d7578150cb8d46eb0aaca",
+  "id": "20260903T231905Z-OPS-INTAKE-handoff-8361056be2e1",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-fable-5-1",
+    "next_actions": [
+      "Lead: adjudicate the intake (READOUT.md); decide whether to scope a v5 prereg with a bulk-mean stationarity criterion (fresh referee required); optionally schedule the transformer-Lohe intervention prereg; merge or discard the two branches."
+    ],
+    "provider": "anthropic",
+    "role": "scout",
+    "session": "20260903T200611Z-foundation-intake-scout-72a9460a",
+    "status": "complete",
+    "summary": "KBULK_FSS_2026-09-03 intake complete. Reviewer-run preregistered experiment EXP-LT-218 (K_bulk finite-size scaling under the frozen-phase 191-birth Shannon-CLR protocol) through the OPS-INTAKE front door: prereg v1 -> v4.1 with four FATAL-capable referee rounds, rig referee with one repair loop, FREEZE.json, staged runs. Terminal token KBULK-FSS-A-NOCONVERGE-L8: the reference convergence flag fired in 0/16 L=8 runs at a six-fold budget for a structural reason (~100 alive unprunable bonds flicker across the 1e-12 threshold every window), not a compute reason; the bulk mean is stationary from ~13k steps (K_bulk(600k) = 1.599 +/- 0.004 cold, kappa 0.986; S = +0.0002 +/- 0.0015). Established before any dynamics: r selected by the target on both documented routes; static geometry alone gives kappa_geom = 0.9965 +/- 0.0012 (L=16..64); random phases give the same band; K_BKT enters nowhere; the stage-0c Fiedler channel is the disconnected-graph fallback for 1249/1250 calls; the -1.9% dynamical gap is a -19% per-bond shift nearly cancelled by a +17% population-selection term; the matched shuffled-cos null lands 5.3% lower. Backlog proposal RSCH-510c232f0c2e5b004137 queued_for_scoping. Transformer-Lohe intervention prereg written, NOT RUN. DEVELOPMENT tier; no rung, claim, or packet credit. Branch intake/fable-kbulk-fss-20260903 (Foundation) and exp/kbulk-fss-20260903 (monorepo); merge is the lead's.",
+    "validation": [
+      "foundationctl check --strict PASS; FREEZE.json verified at every frozen stage; identity bit-exact; anchor gate PASS"
+    ]
+  },
+  "schema_version": 1
+}
