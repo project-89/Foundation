@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "display_id": "NURSERY_FINITE_UPDATE_BRIDGE_QUALIFICATION_V1",
+  "experiment_type": "engineering",
+  "question_key": "NURSERY:FINITE_UPDATE_BRIDGE:QUALIFICATION:V1",
+  "question": "After lawful source adoption, qualify once the finite Z4 two-level deterministic jump-lift instrument against a separately implemented directed symbolic matrix reference. Check all 12288 fixed ambient local profiles, real raw-history replay, field-derived selection, IV-03 positive and premise-breaking fixtures, terminal/action behavior, invalid input and receipt mutations. This is not a sampled bath, scheduler, learning performance run or kernel-checked Python refinement. Use one top-level attempt with --timeout 900 and preserve failures. No source or gate editing in this qualification; no automatic retry.",
+  "protocol_evidence_id": "NURSERY_FINITE_LAW_BRIDGE_V1",
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0036",
+      "hypothesis_definition_sha256": "3e3968cbedba2561249b5f1bc257414fa98a6154dd89dafacc017d69309f6180",
+      "role": "primary",
+      "relation": "instrument"
+    }
+  ],
+  "read_paths": [
+    "Foundation/Rung0_Substrate/DegreeThreeStarChain.lean",
+    "Foundation/Rung0_Substrate/CLR.lean",
+    "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainCLRWitness.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcess.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocal.lean",
+    "Foundation/Rung0_Substrate/FiniteRecordBudgetAdaptiveProcess.lean",
+    "Foundation/Rung0_Substrate/DyadicKuramotoGeneratorDynkinBinding.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean",
+    "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean",
+    "experiments/lm_core/nursery_finite_law_bridge_v1",
+    "experiments/lm_core/run_exact_python.sh"
+  ],
+  "write_paths": ["experiments/lm_core/nursery_finite_law_bridge_v1/results"],
+  "command": {
+    "command_id": "QUALIFY_NURSERY_FINITE_UPDATE_BRIDGE_V1",
+    "argv": [
+      "bash", "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_finite_law_bridge_v1/run_check.py",
+      "--expected-bundle", "93266b78d21283c22d6bedd59977cab484b409c393412e90dd0ca9403c656d8c",
+      "--output", "experiments/lm_core/nursery_finite_law_bridge_v1/results/conformance.json"
+    ],
+    "cwd": "."
+  },
+  "claim": {
+    "claim_id": "nursery-finite-update-fixture-conformance",
+    "max_rung": 0,
+    "statement": "Engineering-only agreement of two source-pinned implementations on the fixed finite deterministic update fixtures and exact two-level symbolic slice. This does not mechanically prove Python-to-Lean refinement, implement a sampled path or physical clock, inhabit runtimeReceipt, or grant scientific, learning, retention, infinite-volume, infinite-learning, device, integration or architecture credit. Global selection and exogenous targets/proposals remain explicit. Qualification does not open the learning-trial gate."
+  },
+  "scheduling": {
+    "priority": "P1",
+    "concurrency_group": "nursery-finite-law-bridge",
+    "resource_class": "experiment",
+    "conflicts_with": []
+  },
+  "dependencies": []
+}
