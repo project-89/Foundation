@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-04T16:05:33.141606Z",
+  "branch": "codex/phase51-publisher-fixture-repair-20260904",
+  "commit": "37de27ae787bf5329caaea415096af9b8632448c",
+  "content_sha256": "ff9423bc37d50882105b9bf8babde41c9c3ba988e71447af49dc3924e1c618a1",
+  "id": "20260904T160533Z-OPS-INTAKE-handoff-ff9423bc37d5",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Owner repairs only exact injected-crash and evidence-commit/journal/clean-tree preconditions, verifies the focused authenticated publisher suite, and obtains a fresh exact-candidate review before any new fused gate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260904T160509Z-foundation-intake-author-1bdf9b61",
+    "status": "complete",
+    "summary": "Narrowly extended Phase51 integration scope for the publisher tamper-recovery test and a new independent report. Preserved both sealed red runs and unchanged production guard. User approved clearing the exact inactive Jest cache; it is removed and regenerable, with no Foundation evidence/cache/worktree removal. Prior fix-and-merge authorization covers the bounded test precondition repair; no new fused gate or proof attempt launched.",
+    "validation": [
+      "Clean6449a223 baseline; native strict check passed; no active sessions before intake; packet adds exactly test/report paths and updates only next_action."
+    ]
+  },
+  "schema_version": 1
+}
