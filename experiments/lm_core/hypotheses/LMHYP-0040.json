@@ -1,0 +1,30 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0040",
+  "definition_sha256": "151df97ad683d771f9f4279c9ea3c5a5f2651b436950693a58deb47aaf5282e2",
+  "domain_id": "formal_foundations",
+  "subdomain_id": "dynamical_systems",
+  "title": "The unchanged square-chain learner almost surely reaches every finite prescribed prefix",
+  "statement": "For every deterministic s0 : SquareChainInfiniteVolume.PhysicalState satisfying GoodAt 0 s0, under the actual clockMeasure columnClockRate clockSlabWidth of the unchanged Phase51 q=4 half-line square-chain law, almost surely every n : Nat has a natural slab endpoint k*clockSlabWidth at which Reached n holds. Define Reached 0 s as True and Reached (n+1) s by physicalField s (3*n+1) = taskBaseNat (n+1); prove its equivalence on GoodAt m s to n <= m and to the completed-prefix rail readout. Derive measurable observations, genuine accepted-write progress and monotonicity, a finite state-uniform lawful forcing mechanism, positive-mass events and recurrence from the actual independent product-clock coordinates. Recurrence, inevitable alignment, successful words and eventual progress are obligations, not hypotheses. Combine arrival with inherited finite-horizon nonexplosion. The constants, thermal rates, observed-mask CLR actuator, clock law and sharp-good initial domain stay exactly those defined in Phase51.",
+  "kind": "formal",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {
+    "max_rung": 0,
+    "statement": "IL-01 qualitative liveness for an externally prescribed square-chain curriculum only. One almost-sure event covers all finite prefixes for each fixed admissible deterministic initial state; no common event for every initial state is asserted. No deterministic deadline, finite expected completion time, uniform speed, arbitrary acquisition or retained competence, new graph/initial-state domain, energy/resource advantage, continuous-oscillator or device realization, architecture integration or rung credit. No executable WorkSpec or proof attempt is created by this hypothesis."
+  },
+  "strongest_falsifier": "An admissible deterministic initial state and finite prescribed prefix with strictly positive probability of permanent nonarrival under the unchanged Phase51 clock law refutes the headline. A single measure-zero path does not. Failure of the proposed 84-move forcing route, an unproved temporal/mark independence bridge, compiler failure, or exhausted attempt budget is incomplete authoring or route failure, not a mathematical refutation. Frozen couplings, finite terminal-budget learners and positive-probability finite-deadline nonarrival are mandatory scope controls; do not replace the actual learner/law or weaken the headline after failure.",
+  "synthesis_note": "Open, unproved preparation authorized after final Phase51 closure integration. The source-grounded IL-01 preparation document records outstanding execution prerequisites and exact type/elaboration uncertainty. No Lean source, checker execution, executable registration, hypothesis support, or capability credit is supplied. Original roadmap Phases52-54 and existing Phase51 hypothesis remain unchanged; architecture assignment is explicitly unassigned.",
+  "parent_hypothesis_ids": [
+    "LMHYP-0039"
+  ],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": [],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": [],
+    "evidence": []
+  }
+}

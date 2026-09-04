@@ -1928,7 +1928,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 1820,
+  "event_count": 1828,
   "living_mind_intake_record_count": 3,
   "packets": [
     {
@@ -2211,6 +2211,17 @@
       "prerequisites": [],
       "priority": "P0",
       "stage": "scout",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-PHASE51-FINAL-INTEGRATION",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P1",
+      "stage": "proposed",
       "work_kind": "operations"
     },
     {
