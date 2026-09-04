@@ -190,3 +190,51 @@ exact green readiness and independent final custody before its own single-use
 source-adoption gate. The old review remains red. This preparation grants no
 runtime, learning, retention, infinite-volume, infinite-learning or scientific
 credit and does not itself move main.
+
+## V2 source-adoption attempt refused — 2026-09-04 UTC
+
+Fresh candidate `9cdc3e689ca4db564977983345015433fd361bb3`, tree
+`2f86fe79236bdc6f1c9a17b4bedbce2e773c6753`, passed all seven readiness
+checks once. Its receipt SHA-256 is
+`dd6dd348d75ca65bbc82f29a68f49f569d522c43ac3024268e9ce35ddb7141e6`.
+Independent final custody passed for entry to one gate only.
+
+Review `nursery-finite-law-bridge-9cdc3e68-20260903-v2` consumed its fuse
+once at 2026-09-03 23:46:54 UTC and ended red at 2026-09-04 00:01:18 UTC.
+The compiler passed 8,705 jobs and the 536-node axiom audit passed in
+344.2107108752243 seconds. The positive suite was invoked once; both hostile
+suites were never entered. No cutover was eligible or attempted.
+
+The measured root's live test records contained 61 completed tests: 60 success
+and one error at
+`test_foundationctl.FormalFrontierStatusV2Tests.test_formal_projection_is_identical_across_pinned_generated_only_descendants`.
+The owner then deliberately sent targeted SIGTERM to the owned measurement
+wrapper to avoid spending the rest of the long batch on an already non-green
+attempt. The wrapper records one SIGTERM forward and signal 15; the controller
+recorded positive exit 143 and an immutable red attestation. This was a partial,
+interrupted batch, not a naturally completed test-suite result. The final error
+traceback was not emitted, and the repaired lifecycle fixture was not reached
+in this full attempt; its separate clean focused PASS remains the evidence.
+
+Static inspection, not a repeated test, shows the failing test combines a
+current validated context with historical heads
+`2acbfb6ed14948de9670cae06eb9696210062ed1` and
+`4448ea2a6e243a6a20df29faeb1475b03301a8eb`.
+The current context includes `OPS-DETACHED-FIXTURE-REPAIR`, absent from both
+historical snapshots. `living_mind_formal_frontier` indexes historical packet
+blobs using those current packet paths. This predicts a missing-key error;
+it is a static diagnosis, not captured exception text. No source, test, packet,
+or gate was changed after this failure, and no test or gate was rerun.
+
+The V2 attestation lives under the shared Git directory at
+`foundation-review-control-v1/attestations/nursery-finite-law-bridge-9cdc3e68-20260903-v2.json`,
+SHA-256 `d7223d3acd6880c9d217253370a6dec7523d6260a3c36a72357cb4cfa88ae9ad`.
+The positive log SHA-256 is
+`3395c67122c763448024a8fa36017fdc4977e9a2cd7f80f550aa5a8b2422d931`.
+The private run, telemetry, both failed fuses, and all earlier reports remain
+preserved. Canonical main remains clean at
+`478efcfebb39fc03faae171d8f2c07e5f0e87f9b`.
+The Lake/main-publication coordination hold was released; the separate Phase51
+lease was not modified. No qualification was registered or run. A repair to the
+historical-projection fixture requires separately scoped direction; never
+delete either failed fuse or retry either consumed candidate.
