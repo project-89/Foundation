@@ -38,7 +38,7 @@ MARKER = b"IL01_RUNNER_FAKE_TESTS_OK tests=26"
 # Root-qualified contract/namespace enforcement and post-spawn I/O cleanup are
 # corrected, but independent corrected recheck must precede deliberate freeze.
 # Runtime discovery must never replace this closed table.
-INVENTORY_FROZEN = False
+INVENTORY_FROZEN = True
 INSTRUMENT_SHA256 = {
     "PREREG.md": "c8585cb580bbefd7a050dffd7dd0129880f05e5e0df1c790120795f8262d3e31",
     "authoring_manifest.json": "eeeb47a944d263f29106deee21901ae743f8ec1b7fd09fbda600875d6e43514a",
