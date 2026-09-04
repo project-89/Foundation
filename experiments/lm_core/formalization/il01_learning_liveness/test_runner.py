@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stdlib fake-process tests only. Never invoke Lean/Lake or begin a real attempt."""
 import contextlib
+import errno
 import importlib.util
 import io
 import json
@@ -215,6 +216,79 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(self.records()[0]["status"], "timed_out")
         time.sleep(0.8)
         self.assertFalse(sentinel.exists(), "deadline must kill descendants, not just the parent")
+
+    def io_failure_has_no_orphan(self, kind):
+        self.start()
+        sentinel = self.root / "io-error-grandchild-survived"
+        grandchild = f"import time,pathlib; time.sleep(0.6); pathlib.Path({str(sentinel)!r}).write_text('bad')"
+        code = f"import subprocess,sys,time; subprocess.Popen([sys.executable,'-B','-S','-c',{grandchild!r}]); print('IOFAIL_READY',flush=True); time.sleep(10)"
+        self.runner.command.side_effect = lambda *_: [sys.executable, "-B", "-S", "-c", code]
+        original_open, original_popen = Path.open, subprocess.Popen
+        original_stdout = sys.stdout
+        started = []
+
+        class FailingBuffer:
+            def write(self, _):
+                raise BrokenPipeError(errno.EPIPE, "fake forwarded stdout closed")
+
+            def flush(self):
+                pass
+
+        class ForwardedStdout:
+            buffer = FailingBuffer()
+
+            def write(self, value):
+                return original_stdout.write(value)
+
+            def flush(self):
+                original_stdout.flush()
+
+        class FailingRawLog:
+            def __init__(self, stream):
+                self.stream = stream
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                self.stream.close()
+
+            def write(self, _):
+                raise OSError(errno.ENOSPC, "fake raw-log disk full")
+
+            def flush(self):
+                self.stream.flush()
+
+        def open_file(path, mode="r", *args, **kwargs):
+            stream = original_open(path, mode, *args, **kwargs)
+            if kind == "raw" and path.name == "raw.log" and mode == "xb":
+                return FailingRawLog(stream)
+            return stream
+
+        def spawn(argv, *args, **kwargs):
+            process = original_popen(argv, *args, **kwargs)
+            if argv[0] == sys.executable:
+                started.append(process)
+            return process
+
+        with mock.patch.object(Path, "open", open_file), mock.patch.object(R.subprocess, "Popen", spawn):
+            with mock.patch.object(R.sys, "stdout", ForwardedStdout() if kind == "stdout" else original_stdout):
+                self.assertEqual(self.runner.run("build"), 126)
+        self.assertEqual(len(started), 1)
+        self.assertIsNotNone(started[0].returncode, "started parent must be reaped")
+        record = self.records()[0]
+        self.assertEqual((record["status"], record["invocation_cost"]), ("io_failed", 1))
+        self.assertIn("io_error", record)
+        self.assertNotIn("spawn_error", record)
+        self.assertEqual(self.runner.used(self.runner.load_begin()[1]), 1)
+        time.sleep(0.7)
+        self.assertFalse(sentinel.exists(), "I/O failure must kill delayed descendants")
+
+    def test_raw_log_enospc_kills_and_reaps_group(self):
+        self.io_failure_has_no_orphan("raw")
+
+    def test_forwarded_stdout_broken_pipe_kills_and_reaps_group(self):
+        self.io_failure_has_no_orphan("stdout")
 
     def test_concurrent_runner_rejected(self):
         self.start()

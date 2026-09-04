@@ -32,21 +32,21 @@ PRE_SHA = "cf0a0f12c8d34ff493b536136d2d7130a8854d98bd84033a21f8169037b0400e"
 POST_SHA = "4784bcd3ec025c075a70978f40945ede2c5d29221b30aced53237c8bcd0e9c8b"
 PRE_BYTES, POST_BYTES, MODE = 11280, 11347, 0o644
 TEST_TIMEOUT, OUTPUT_LIMIT = 60, 65536
-MARKER = b"IL01_RUNNER_FAKE_TESTS_OK tests=24"
+MARKER = b"IL01_RUNNER_FAKE_TESTS_OK tests=26"
 
-# PROVISIONAL: these are the seven current hashes at f293603291056ab6c08da8547de1dfeaacb3c4de.
-# Static review requires contract/audit correction before registration or execution.
-# The author must deliberately refresh the affected pins and freeze this inventory
-# after that correction; runtime discovery must never replace this closed table.
+# PROVISIONAL: corrected seven-file inventory after the FATAL fa910595 review.
+# Root-qualified contract/namespace enforcement and post-spawn I/O cleanup are
+# corrected, but independent corrected recheck must precede deliberate freeze.
+# Runtime discovery must never replace this closed table.
 INVENTORY_FROZEN = False
 INSTRUMENT_SHA256 = {
-    "PREREG.md": "c23c3a696f5fa7351cf5295c699186e8bd941935f9f34ecbfbab76908e4eb5eb",
+    "PREREG.md": "c8585cb580bbefd7a050dffd7dd0129880f05e5e0df1c790120795f8262d3e31",
     "authoring_manifest.json": "eeeb47a944d263f29106deee21901ae743f8ec1b7fd09fbda600875d6e43514a",
-    "expected_contract.lean": "d3c64e16b51bc4caa6364c87117d841951d1c622fffd1b16e042a228564cf88c",
-    "run_focused.py": "d983623600924638a6f051faeba353168ecbaaf896db42a3ae11745dc2545be2",
+    "expected_contract.lean": "4ff94a76acf905aeddca5d5d4beefd10e031468506a30931510556ccd292553e",
+    "run_focused.py": "d64507834ec0689cc1cb4ed2cfac4ec2f98acae7d4636760ea5975f3209aca20",
     "check.sh": "2df0e653a5914c152a5ffaa64c7dab8fb96fcd85bb902791ed60c8b9379bcb6c",
-    "axiom_audit.lean": "9d1395c06f6fb1b1e4420364dd780e1f070d995a6a87782485199393efa10057",
-    "test_runner.py": "926c15e2f4a5eafcb8a4667ee5df00a2f84483ca6d540863a281d54c1fb8e032",
+    "axiom_audit.lean": "0ba7445dbae40c3b5320f8f47717f4fe7404e67f7db18722cfd9eaee152b7b70",
+    "test_runner.py": "3608328ecefaf6cd79a58912774ed29a1907d888c1f43ab63f2d2426ea8cb9e6",
 }
 CONTROL_SHA256 = {
     "Foundation.lean": "a4b0b1c7724ff8b061313d71d1af63bb5c618e4bd690ed49ce4cb3ee9be0cf1f",
@@ -203,7 +203,7 @@ def fake_tests(root, receipt):
         require(record["exit_code"] == 0, "fake qualification failed")
         lines = bytes(buffers["stdout"]).splitlines()
         require(lines and lines[-1] == MARKER and lines.count(MARKER) == 1,
-                "missing or duplicate exact 24-test success marker")
+                "missing or duplicate exact 26-test success marker")
     except BaseException:
         if process is not None:
             try:

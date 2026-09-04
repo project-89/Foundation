@@ -1,164 +1,163 @@
 /- Prospective IL-01 instrument snippet, not a proof attempt.
    Import-free: the frozen runner appends these literal checks to axiom_audit.lean.
+   Every named identity is root-qualified; no author namespace/open can capture it.
    The owner module must already have been built. No success premise is imported. -/
-namespace IL01ExpectedContract
+namespace _root_.IL01ExpectedContract
 
-open Foundation.Rung0
-open SquareChainLocalLearning SquareChainInfiniteVolume
-open CountableMarkedLocalClocks FiniteRangeLineGraphicalProcess
-open SquareChainLearningLiveness MeasureTheory ProbabilityTheory
-open scoped ENNReal NNReal BigOperators
 noncomputable section
 
 -- Pin the physical process, law, readout and complete finite event definitions.
-example : μ = clockMeasure columnClockRate clockSlabWidth := rfl
-example : Δ = (clockSlabWidth : ℝ) := rfl
-example : P = infinitePhysicalProcess := rfl
-example (n : ℕ) (state : PhysicalState) :
-    Reached n state = (match n with
-      | 0 => True
-      | k+1 => physicalField state (3*k+1) = taskBaseNat (k+1)) := rfl
-example (k r : ℕ) :
-    forcingAddress k r =
-      (if r % 21 = 20 then (k+1, (1 : Fin 4))
-       else if (r % 21) % 5 = 4 then (k, (3 : Fin 4))
-       else (k, (1 : Fin 4))) := rfl
-example (k : ℕ) :
-    forcingWord k = List.ofFn (fun r : Fin 84 => forcingAddress k r.val) := rfl
-example (k steps : ℕ) (state : PhysicalState) :
-    wordState k steps state =
-      ((forcingWord k).take steps).foldl
-        (fun s address => actualPhysicalUpdate address.1
-          (labelSide address.2) (labelForward address.2) s) state := rfl
-example (j : ℕ) : trialStart j = ((84*j : ℕ) : ℝ)*Δ := rfl
-example (j : ℕ) : trialEnd j = ((84*(j+1) : ℕ) : ℝ)*Δ := rfl
-example (k j : ℕ) :
-    trialCells k j = Finset.range (k+4) ×ˢ Finset.Ico (84*j) (84*(j+1)) := rfl
-example (k j : ℕ) (cell : Cell) :
-    trialRegion k j cell =
-      (let address := forcingAddress k (cell.2 - 84*j)
-       if cell.1 = address.1 then
-         firstMarkCell (Set.Ioc (0 : ℝ) Δ) address.2 witnessAcceptance
-       else zeroMarkCell) := rfl
-example (k j : ℕ) :
-    forcingEvent k j =
-      Set.pi (trialCells k j : Set Cell) (trialRegion k j) := rfl
-example (k j : ℕ) :
-    trialEvents k j = List.ofFn (fun r : Fin 84 =>
-      (((forcingAddress k r.val).1, 84*j+r.val), 0)) := rfl
-example (K : ℕ) :
-    quietEvent K = Set.pi
-      ((Finset.range 4 ×ˢ Finset.range K : Finset Cell) : Set Cell)
-      (fun _ => zeroMarkCell) := rfl
+example : _root_.Foundation.Rung0.SquareChainLearningLiveness.μ = _root_.Foundation.Rung0.CountableMarkedLocalClocks.clockMeasure _root_.Foundation.Rung0.SquareChainInfiniteVolume.columnClockRate _root_.Foundation.Rung0.SquareChainInfiniteVolume.clockSlabWidth := _root_.Eq.refl _
+example : _root_.Foundation.Rung0.SquareChainLearningLiveness.Δ = (_root_.Foundation.Rung0.SquareChainInfiniteVolume.clockSlabWidth : _root_.Real) := _root_.Eq.refl _
+example : _root_.Foundation.Rung0.SquareChainLearningLiveness.P = _root_.Foundation.Rung0.SquareChainInfiniteVolume.infinitePhysicalProcess := _root_.Eq.refl _
+example (n : _root_.Nat) (state : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState) :
+    _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n state = (match n with
+      | 0 => _root_.True
+      | k+1 => _root_.Foundation.Rung0.SquareChainLocalLearning.physicalField state (3*k+1) = _root_.Foundation.Rung0.SizeParametricStarChainCLRWitness.taskBaseNat (k+1)) := _root_.Eq.refl _
+example (k r : _root_.Nat) :
+    _root_.Foundation.Rung0.SquareChainLearningLiveness.forcingAddress k r =
+      (if r % 21 = 20 then (k+1, (1 : _root_.Fin 4))
+       else if (r % 21) % 5 = 4 then (k, (3 : _root_.Fin 4))
+       else (k, (1 : _root_.Fin 4))) := _root_.Eq.refl _
+example (k : _root_.Nat) :
+    _root_.Foundation.Rung0.SquareChainLearningLiveness.forcingWord k = _root_.List.ofFn (fun r : _root_.Fin 84 => _root_.Foundation.Rung0.SquareChainLearningLiveness.forcingAddress k (_root_.Fin.val r)) := _root_.Eq.refl _
+example (k steps : _root_.Nat) (state : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState) :
+    _root_.Foundation.Rung0.SquareChainLearningLiveness.wordState k steps state =
+      _root_.List.foldl
+        (fun s address => _root_.Foundation.Rung0.SquareChainLocalLearning.actualPhysicalUpdate (_root_.Prod.fst address)
+          (_root_.Foundation.Rung0.SquareChainLocalLearning.labelSide (_root_.Prod.snd address)) (_root_.Foundation.Rung0.SquareChainLocalLearning.labelForward (_root_.Prod.snd address)) s) state
+        (_root_.List.take steps (_root_.Foundation.Rung0.SquareChainLearningLiveness.forcingWord k)) := _root_.Eq.refl _
+example (j : _root_.Nat) : _root_.Foundation.Rung0.SquareChainLearningLiveness.trialStart j = ((84*j : _root_.Nat) : _root_.Real)*_root_.Foundation.Rung0.SquareChainLearningLiveness.Δ := _root_.Eq.refl _
+example (j : _root_.Nat) : _root_.Foundation.Rung0.SquareChainLearningLiveness.trialEnd j = ((84*(j+1) : _root_.Nat) : _root_.Real)*_root_.Foundation.Rung0.SquareChainLearningLiveness.Δ := _root_.Eq.refl _
+example (k j : _root_.Nat) :
+    _root_.Foundation.Rung0.SquareChainLearningLiveness.trialCells k j = _root_.Finset.product (_root_.Finset.range (k+4)) (_root_.Finset.Ico (84*j) (84*(j+1))) := _root_.Eq.refl _
+example (k j : _root_.Nat) (cell : _root_.Foundation.Rung0.CountableMarkedLocalClocks.Cell) :
+    _root_.Foundation.Rung0.SquareChainLearningLiveness.trialRegion k j cell =
+      (let address := _root_.Foundation.Rung0.SquareChainLearningLiveness.forcingAddress k ((_root_.Prod.snd cell) - 84*j)
+       if (_root_.Prod.fst cell) = (_root_.Prod.fst address) then
+         _root_.Foundation.Rung0.SquareChainInfiniteVolume.firstMarkCell (_root_.Set.Ioc (0 : _root_.Real) _root_.Foundation.Rung0.SquareChainLearningLiveness.Δ) (_root_.Prod.snd address) _root_.Foundation.Rung0.SquareChainInfiniteVolume.witnessAcceptance
+       else _root_.Foundation.Rung0.SquareChainInfiniteVolume.zeroMarkCell) := _root_.Eq.refl _
+example (k j : _root_.Nat) :
+    _root_.Foundation.Rung0.SquareChainLearningLiveness.forcingEvent k j =
+      _root_.Set.pi (_root_.Foundation.Rung0.SquareChainLearningLiveness.trialCells k j : _root_.Set _root_.Foundation.Rung0.CountableMarkedLocalClocks.Cell) (_root_.Foundation.Rung0.SquareChainLearningLiveness.trialRegion k j) := _root_.Eq.refl _
+example (k j : _root_.Nat) :
+    _root_.Foundation.Rung0.SquareChainLearningLiveness.trialEvents k j = _root_.List.ofFn (fun r : _root_.Fin 84 =>
+      ((_root_.Prod.fst (_root_.Foundation.Rung0.SquareChainLearningLiveness.forcingAddress k (_root_.Fin.val r)), 84*j+(_root_.Fin.val r)), 0)) := _root_.Eq.refl _
+example (K : _root_.Nat) :
+    _root_.Foundation.Rung0.SquareChainLearningLiveness.quietEvent K = _root_.Set.pi
+      ((_root_.Finset.product (_root_.Finset.range 4) (_root_.Finset.range K) : _root_.Finset _root_.Foundation.Rung0.CountableMarkedLocalClocks.Cell) : _root_.Set _root_.Foundation.Rung0.CountableMarkedLocalClocks.Cell)
+      (fun _ => _root_.Foundation.Rung0.SquareChainInfiniteVolume.zeroMarkCell) := _root_.Eq.refl _
 
 -- Group 1: physical front, whole-prefix readout, and measurable arrival events.
 example :
-    (∀ (m n : ℕ) (s : PhysicalState), GoodAt m s →
-      (Reached n s ↔ n ≤ m)) ∧
-    (∀ (m n : ℕ) (s : PhysicalState),
-      GoodAt m s → GoodAt n s → m = n) ∧
-    (∀ (m n : ℕ) (s : PhysicalState), GoodAt m s →
-      (Reached n s ↔
-        ∀ i < n, physicalField s (3*i+1) = taskBaseNat (i+1))) ∧
-    (∀ n : ℕ, MeasurableSet {s : PhysicalState | Reached n s}) ∧
-    (∀ (s0 : PhysicalState) (n k : ℕ),
-      MeasurableSet {ω : Sample | Reached n (P ω s0 ((k : ℝ)*Δ))}) ∧
-    (∀ (s0 : PhysicalState) (n : ℕ),
-      MeasurableSet {ω : Sample | ∃ k : ℕ,
-        Reached n (P ω s0 ((k : ℝ)*Δ))}) ∧
-    (∀ s0 : PhysicalState,
-      MeasurableSet {ω : Sample | ∀ n : ℕ, ∃ k : ℕ,
-        Reached n (P ω s0 ((k : ℝ)*Δ))}) :=
-  SquareChainLearningLiveness.reached_iff_front
+    (∀ (m n : _root_.Nat) (s : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState), _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt m s →
+      (_root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n s ↔ n ≤ m)) ∧
+    (∀ (m n : _root_.Nat) (s : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState),
+      _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt m s → _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt n s → m = n) ∧
+    (∀ (m n : _root_.Nat) (s : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState), _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt m s →
+      (_root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n s ↔
+        ∀ i < n, _root_.Foundation.Rung0.SquareChainLocalLearning.physicalField s (3*i+1) = _root_.Foundation.Rung0.SizeParametricStarChainCLRWitness.taskBaseNat (i+1))) ∧
+    (∀ n : _root_.Nat, _root_.MeasurableSet {s : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState | _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n s}) ∧
+    (∀ (s0 : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState) (n k : _root_.Nat),
+      _root_.MeasurableSet {ω : _root_.Foundation.Rung0.CountableMarkedLocalClocks.Sample | _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 ((k : _root_.Real)*_root_.Foundation.Rung0.SquareChainLearningLiveness.Δ))}) ∧
+    (∀ (s0 : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState) (n : _root_.Nat),
+      _root_.MeasurableSet {ω : _root_.Foundation.Rung0.CountableMarkedLocalClocks.Sample | ∃ k : _root_.Nat,
+        _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 ((k : _root_.Real)*_root_.Foundation.Rung0.SquareChainLearningLiveness.Δ))}) ∧
+    (∀ s0 : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState,
+      _root_.MeasurableSet {ω : _root_.Foundation.Rung0.CountableMarkedLocalClocks.Sample | ∀ n : _root_.Nat, ∃ k : _root_.Nat,
+        _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 ((k : _root_.Real)*_root_.Foundation.Rung0.SquareChainLearningLiveness.Δ))}) :=
+  _root_.Foundation.Rung0.SquareChainLearningLiveness.reached_iff_front
 
 -- Group 2: arbitrary-time same-path monotonicity plus the actual local write.
 example :
-    (∀ (s0 : PhysicalState), GoodAt 0 s0 →
-      ∀ᵐ ω ∂μ, ∀ (s t : ℝ), 0 ≤ s → s ≤ t →
-        ∀ n : ℕ, Reached n (P ω s0 s) → Reached n (P ω s0 t)) ∧
-    (∀ (m center : ℕ) (z : Fin 4 × ℝ) (state : PhysicalState),
-      GoodAt m state →
-      let after := changedPhase center
-        (labelSide z.1) (labelForward z.1) (physicalPhase state)
-      (Reached (m+1) (markedPhysicalUpdate center z state) ↔
-        z.2 ≤ localAddressRate center
-          (labelSide z.1) (labelForward z.1) state / rateUpper ∧
-        localSelected center (physicalPhase state) after
-          (physicalField state) = some m) ∧
-      (Reached (m+1) (markedPhysicalUpdate center z state) →
-        physicalField (markedPhysicalUpdate center z state) =
-          observedMaskEuler m after (physicalField state))) :=
-  SquareChainLearningLiveness.actual_progress_monotone
+    (∀ (s0 : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState), _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt 0 s0 →
+      ∀ᵐ ω ∂_root_.Foundation.Rung0.SquareChainLearningLiveness.μ, ∀ (s t : _root_.Real), 0 ≤ s → s ≤ t →
+        ∀ n : _root_.Nat, _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 s) → _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 t)) ∧
+    (∀ (m center : _root_.Nat) (z : _root_.Fin 4 × _root_.Real) (state : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState),
+      _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt m state →
+      let after := _root_.Foundation.Rung0.SquareChainLocalLearning.changedPhase center
+        (_root_.Foundation.Rung0.SquareChainLocalLearning.labelSide (_root_.Prod.fst z)) (_root_.Foundation.Rung0.SquareChainLocalLearning.labelForward (_root_.Prod.fst z)) (_root_.Foundation.Rung0.SquareChainLocalLearning.physicalPhase state)
+      (_root_.Foundation.Rung0.SquareChainLearningLiveness.Reached (m+1) (_root_.Foundation.Rung0.SquareChainLocalLearning.markedPhysicalUpdate center z state) ↔
+        (_root_.Prod.snd z) ≤ _root_.Foundation.Rung0.SquareChainLocalLearning.localAddressRate center
+          (_root_.Foundation.Rung0.SquareChainLocalLearning.labelSide (_root_.Prod.fst z)) (_root_.Foundation.Rung0.SquareChainLocalLearning.labelForward (_root_.Prod.fst z)) state / _root_.Foundation.Rung0.SquareChainLocalLearning.rateUpper ∧
+        _root_.Foundation.Rung0.SquareChainLocalLearning.localSelected center (_root_.Foundation.Rung0.SquareChainLocalLearning.physicalPhase state) after
+          (_root_.Foundation.Rung0.SquareChainLocalLearning.physicalField state) = _root_.Option.some m) ∧
+      (_root_.Foundation.Rung0.SquareChainLearningLiveness.Reached (m+1) (_root_.Foundation.Rung0.SquareChainLocalLearning.markedPhysicalUpdate center z state) →
+        _root_.Foundation.Rung0.SquareChainLocalLearning.physicalField (_root_.Foundation.Rung0.SquareChainLocalLearning.markedPhysicalUpdate center z state) =
+          _root_.Foundation.Rung0.SquareChainLocalLearning.observedMaskEuler m after (_root_.Foundation.Rung0.SquareChainLocalLearning.physicalField state))) :=
+  _root_.Foundation.Rung0.SquareChainLearningLiveness.actual_progress_monotone
 
 -- Group 3: coverage by actual updates, accepted progress, and complete replay.
 example :
-    (∀ k : ℕ, (forcingWord k).length = 84) ∧
-    (∀ (k : ℕ) (state : PhysicalState)
-        (target : Fin 3 → SizeParametricStarChainJointAdaptiveProcess.Phase),
-      ∃ r : ℕ, r ≤ 84 ∧
-        (∀ i : Fin 3,
-          physicalPhase (wordState k r state) (2*k+i.val) = target i) ∧
-        physicalPhase (wordState k r state) (2*k+3) =
-          physicalPhase state (2*k+3)) ∧
-    (∀ (k : ℕ) (state : PhysicalState),
-      GoodAt k state → Reached (k+1) (wordState k 84 state)) ∧
-    (∀ (s0 : PhysicalState) (ω : Sample) (k j : ℕ),
-      GoodClocks clockSlabWidth ω →
-      GoodAt k (P ω s0 (trialStart j)) →
-      ω ∈ forcingEvent k j →
-      PrefixAgree (k+2)
-        (P ω s0 (trialEnd j))
-        (wordState k 84 (P ω s0 (trialStart j))) ∧
-      Reached (k+1) (P ω s0 (trialEnd j))) :=
-  SquareChainLearningLiveness.local_forcing_word_progress
+    (∀ k : _root_.Nat, _root_.List.length (_root_.Foundation.Rung0.SquareChainLearningLiveness.forcingWord k) = 84) ∧
+    (∀ (k : _root_.Nat) (state : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState)
+        (target : _root_.Fin 3 → _root_.Foundation.Rung0.SizeParametricStarChainJointAdaptiveProcess.Phase),
+      ∃ r : _root_.Nat, r ≤ 84 ∧
+        (∀ i : _root_.Fin 3,
+          _root_.Foundation.Rung0.SquareChainLocalLearning.physicalPhase (_root_.Foundation.Rung0.SquareChainLearningLiveness.wordState k r state) (2*k+(_root_.Fin.val i)) = target i) ∧
+        _root_.Foundation.Rung0.SquareChainLocalLearning.physicalPhase (_root_.Foundation.Rung0.SquareChainLearningLiveness.wordState k r state) (2*k+3) =
+          _root_.Foundation.Rung0.SquareChainLocalLearning.physicalPhase state (2*k+3)) ∧
+    (∀ (k : _root_.Nat) (state : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState),
+      _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt k state → _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached (k+1) (_root_.Foundation.Rung0.SquareChainLearningLiveness.wordState k 84 state)) ∧
+    (∀ (s0 : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState) (ω : _root_.Foundation.Rung0.CountableMarkedLocalClocks.Sample) (k j : _root_.Nat),
+      _root_.Foundation.Rung0.FiniteRangeLineGraphicalProcess.GoodClocks _root_.Foundation.Rung0.SquareChainInfiniteVolume.clockSlabWidth ω →
+      _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt k (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 (_root_.Foundation.Rung0.SquareChainLearningLiveness.trialStart j)) →
+      ω ∈ _root_.Foundation.Rung0.SquareChainLearningLiveness.forcingEvent k j →
+      _root_.Foundation.Rung0.FiniteRangeLineGraphicalProcess.PrefixAgree (k+2)
+        (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 (_root_.Foundation.Rung0.SquareChainLearningLiveness.trialEnd j))
+        (_root_.Foundation.Rung0.SquareChainLearningLiveness.wordState k 84 (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 (_root_.Foundation.Rung0.SquareChainLearningLiveness.trialStart j))) ∧
+      _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached (k+1) (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 (_root_.Foundation.Rung0.SquareChainLearningLiveness.trialEnd j))) :=
+  _root_.Foundation.Rung0.SquareChainLearningLiveness.local_forcing_word_progress
 
 -- Group 4: complete marked-cell independence, positive mass and recurrence.
 example :
-    (∀ k j : ℕ, MeasurableSet (forcingEvent k j)) ∧
-    (∀ k j : ℕ, 0 < μ (forcingEvent k j)) ∧
-    (∀ k j : ℕ, μ (forcingEvent k j) = μ (forcingEvent k 0)) ∧
-    (∀ (k i j : ℕ), i ≠ j →
-      Disjoint (trialCells k i) (trialCells k j)) ∧
-    (∀ k : ℕ, iIndepSet (forcingEvent k) μ) ∧
-    (∀ᵐ ω ∂μ, ∀ k J : ℕ,
-      ∃ j : ℕ, J ≤ j ∧ ω ∈ forcingEvent k j) :=
-  SquareChainLearningLiveness.forcing_events_recur_ae
+    (∀ k j : _root_.Nat, _root_.MeasurableSet (_root_.Foundation.Rung0.SquareChainLearningLiveness.forcingEvent k j)) ∧
+    (∀ k j : _root_.Nat, 0 < _root_.Foundation.Rung0.SquareChainLearningLiveness.μ (_root_.Foundation.Rung0.SquareChainLearningLiveness.forcingEvent k j)) ∧
+    (∀ k j : _root_.Nat, _root_.Foundation.Rung0.SquareChainLearningLiveness.μ (_root_.Foundation.Rung0.SquareChainLearningLiveness.forcingEvent k j) = _root_.Foundation.Rung0.SquareChainLearningLiveness.μ (_root_.Foundation.Rung0.SquareChainLearningLiveness.forcingEvent k 0)) ∧
+    (∀ (k i j : _root_.Nat), i ≠ j →
+      _root_.Disjoint (_root_.Foundation.Rung0.SquareChainLearningLiveness.trialCells k i) (_root_.Foundation.Rung0.SquareChainLearningLiveness.trialCells k j)) ∧
+    (∀ k : _root_.Nat, _root_.ProbabilityTheory.iIndepSet (_root_.Foundation.Rung0.SquareChainLearningLiveness.forcingEvent k) _root_.Foundation.Rung0.SquareChainLearningLiveness.μ) ∧
+    (∀ᵐ ω ∂_root_.Foundation.Rung0.SquareChainLearningLiveness.μ, ∀ k J : _root_.Nat,
+      ∃ j : _root_.Nat, J ≤ j ∧ ω ∈ _root_.Foundation.Rung0.SquareChainLearningLiveness.forcingEvent k j) :=
+  _root_.Foundation.Rung0.SquareChainLearningLiveness.forcing_events_recur_ae
 
 -- Group 5: one probability-one event for all prefixes, for each fixed s0.
-example (s0 : PhysicalState) (hs0 : GoodAt 0 s0) :
-    ∀ᵐ ω ∂μ,
-      (∀ n : ℕ, ∃ k : ℕ,
-        Reached n (P ω s0 ((k : ℝ)*Δ))) ∧
-      (∀ n : ℕ, ∃ k : ℕ,
+example (s0 : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState) (hs0 : _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt 0 s0) :
+    ∀ᵐ ω ∂_root_.Foundation.Rung0.SquareChainLearningLiveness.μ,
+      (∀ n : _root_.Nat, ∃ k : _root_.Nat,
+        _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached n (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 ((k : _root_.Real)*_root_.Foundation.Rung0.SquareChainLearningLiveness.Δ))) ∧
+      (∀ n : _root_.Nat, ∃ k : _root_.Nat,
         ∀ i < n,
-          physicalField (P ω s0 ((k : ℝ)*Δ)) (3*i+1) =
-            taskBaseNat (i+1)) ∧
-      (∀ T : ℝ, ∃ boundary : ℕ,
-        ∀ t : ℝ, 0 ≤ t → t ≤ T →
-          ∃ m : ℕ, m ≤ boundary ∧ GoodAt m (P ω s0 t)) ∧
-      (∀ T : ℝ, ∃ times : Finset ℝ,
-        ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ T →
+          _root_.Foundation.Rung0.SquareChainLocalLearning.physicalField (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 ((k : _root_.Real)*_root_.Foundation.Rung0.SquareChainLearningLiveness.Δ)) (3*i+1) =
+            _root_.Foundation.Rung0.SizeParametricStarChainCLRWitness.taskBaseNat (i+1)) ∧
+      (∀ T : _root_.Real, ∃ boundary : _root_.Nat,
+        ∀ t : _root_.Real, 0 ≤ t → t ≤ T →
+          ∃ m : _root_.Nat, m ≤ boundary ∧ _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt m (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 t)) ∧
+      (∀ T : _root_.Real, ∃ times : _root_.Finset _root_.Real,
+        ∀ s t : _root_.Real, 0 ≤ s → s ≤ t → t ≤ T →
           (∀ u ∈ times, ¬ (s < u ∧ u ≤ t)) →
-          physicalField (P ω s0 s) = physicalField (P ω s0 t)) :=
-  SquareChainLearningLiveness.every_finite_prefix_reached_ae s0 hs0
+          _root_.Foundation.Rung0.SquareChainLocalLearning.physicalField (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 s) = _root_.Foundation.Rung0.SquareChainLocalLearning.physicalField (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 t)) :=
+  _root_.Foundation.Rung0.SquareChainLearningLiveness.every_finite_prefix_reached_ae s0 hs0
 
 -- Group 6: frozen coupling, native finite budget, no deadline, domain limits.
 example :
-    (∀ (s0 : PhysicalState) (path : ℝ → PhysicalState),
-      GoodAt 0 s0 → CouplingFrozenAt s0 path →
-      ∀ t : ℝ, ¬ Reached 1 (path t)) ∧
-    (∀ (m : ℕ) (hm : 0 < m) (raw : RawState m)
-        (ω : Sample) (t : ℝ),
-      (finiteRawClockProcess m hm ω raw t).history.count ≤ m) ∧
-    (∀ K : ℕ,
-      MeasurableSet (quietEvent K) ∧ 0 < μ (quietEvent K)) ∧
-    (∀ (s0 : PhysicalState) (ω : Sample) (K : ℕ),
-      GoodAt 0 s0 → GoodClocks clockSlabWidth ω →
-      ω ∈ quietEvent K →
-      ∀ t : ℝ, 0 ≤ t → t ≤ (K : ℝ)*Δ →
-        ¬ Reached 1 (P ω s0 t)) ∧
-    AmbientDistantControl ∧ AmbientOutsideSupportControl :=
-  SquareChainLearningLiveness.liveness_boundary_controls
+    (∀ (s0 : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState) (path : _root_.Real → _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState),
+      _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt 0 s0 → _root_.Foundation.Rung0.SquareChainInfiniteVolume.CouplingFrozenAt s0 path →
+      ∀ t : _root_.Real, ¬ _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached 1 (path t)) ∧
+    (∀ (m : _root_.Nat) (hm : 0 < m) (raw : _root_.Foundation.Rung0.SquareChainInfiniteVolume.RawState m)
+        (ω : _root_.Foundation.Rung0.CountableMarkedLocalClocks.Sample) (t : _root_.Real),
+      _root_.Foundation.Rung0.FiniteRecordBudgetAdaptiveProcess.ExactHistory.count
+        (_root_.Foundation.Rung0.FiniteRecordBudgetAdaptiveProcess.JointState.history
+          (_root_.Foundation.Rung0.SquareChainInfiniteVolume.finiteRawClockProcess m hm ω raw t)) ≤ m) ∧
+    (∀ K : _root_.Nat,
+      _root_.MeasurableSet (_root_.Foundation.Rung0.SquareChainLearningLiveness.quietEvent K) ∧ 0 < _root_.Foundation.Rung0.SquareChainLearningLiveness.μ (_root_.Foundation.Rung0.SquareChainLearningLiveness.quietEvent K)) ∧
+    (∀ (s0 : _root_.Foundation.Rung0.SquareChainLocalLearning.PhysicalState) (ω : _root_.Foundation.Rung0.CountableMarkedLocalClocks.Sample) (K : _root_.Nat),
+      _root_.Foundation.Rung0.SquareChainInfiniteVolume.GoodAt 0 s0 → _root_.Foundation.Rung0.FiniteRangeLineGraphicalProcess.GoodClocks _root_.Foundation.Rung0.SquareChainInfiniteVolume.clockSlabWidth ω →
+      ω ∈ _root_.Foundation.Rung0.SquareChainLearningLiveness.quietEvent K →
+      ∀ t : _root_.Real, 0 ≤ t → t ≤ (K : _root_.Real)*_root_.Foundation.Rung0.SquareChainLearningLiveness.Δ →
+        ¬ _root_.Foundation.Rung0.SquareChainLearningLiveness.Reached 1 (_root_.Foundation.Rung0.SquareChainLearningLiveness.P ω s0 t)) ∧
+    _root_.Foundation.Rung0.SquareChainLocalLearning.AmbientDistantControl ∧ _root_.Foundation.Rung0.SquareChainInfiniteVolume.AmbientOutsideSupportControl :=
+  _root_.Foundation.Rung0.SquareChainLearningLiveness.liveness_boundary_controls
 
 end
 end IL01ExpectedContract

@@ -225,7 +225,7 @@ class Runner:
             if (record["invocation_number"] != number or record["invocation_cost"] != 1
                     or record["begin_sha256"] != begin_digest
                     or record["mode"] not in ("build", "audit")
-                    or record["status"] not in ("finished", "timed_out", "input_drift", "spawn_failed")):
+                    or record["status"] not in ("finished", "timed_out", "input_drift", "spawn_failed", "io_failed")):
                 raise Rejected("Rewritten or unfinished invocation record")
             if (sha256(regular_bytes(folder / "raw.log")) != record["raw_output_sha256"]
                     or sha256(regular_bytes(folder / "source" / OWNER)) != record["input_sha256"][OWNER]):
@@ -314,6 +314,7 @@ class Runner:
         stop = threading.Event()
         started = time.monotonic()
         process = None
+        watcher = None
         child_code = None
 
         def kill(reason):
@@ -338,60 +339,93 @@ class Runner:
                     kill("input_drift")
                     return
 
-        with (folder / "raw.log").open("xb") as output:
-            try:
+        try:
+            with (folder / "raw.log").open("xb") as output:
                 if self.remaining(begin) <= 0:
                     state["reason"] = "timed_out"
                 elif self.stamps(hashes, watched_artifacts) != baseline_stamps:
                     state["reason"] = "input_drift"
                 else:
                     print(f"IL01_INVOCATION {used + 1} cost=1 mode={mode} argv={argv}", flush=True)
-                    process = subprocess.Popen(argv, cwd=self.root, stdout=subprocess.PIPE,
-                                               stderr=subprocess.STDOUT, start_new_session=True)
-                    watcher = threading.Thread(target=watch, daemon=True)
-                    watcher.start()
-                    assert process.stdout is not None
                     try:
+                        process = subprocess.Popen(argv, cwd=self.root, stdout=subprocess.PIPE,
+                                                   stderr=subprocess.STDOUT, start_new_session=True)
+                    except OSError as exc:
+                        state["reason"] = "spawn_failed"
+                        record["spawn_error"] = repr(exc)
+                    if process is not None:
+                        watcher = threading.Thread(target=watch, daemon=True)
+                        watcher.start()
+                        assert process.stdout is not None
                         for chunk in iter(lambda: process.stdout.read1(65536), b""):
                             output.write(chunk)
                             output.flush()
                             sys.stdout.buffer.write(chunk)
                             sys.stdout.buffer.flush()
                         child_code = process.wait()
-                    finally:
-                        process.stdout.close()
-                        stop.set()
-                        watcher.join()
-            except OSError as exc:
-                state["reason"] = "spawn_failed"
-                output.write((str(exc) + "\n").encode())
-            except BaseException:
-                kill("input_drift")
-                if process is not None:
-                    process.wait()
-                raise
+        except OSError as exc:
+            # A failed raw-log write/flush/close or forwarded stdout is NOT a
+            # spawn failure. Kill the entire started group even if its parent
+            # has already exited; descendants must not survive lost custody.
+            state["reason"] = "io_failed"
+            record["io_error"] = repr(exc)
+            kill("io_failed")
+        except BaseException:
+            kill("io_failed")
+            raise
+        finally:
+            # Reap before disabling the watchdog. Any exception before a normal
+            # wait remains an unfinished charged call if receipt storage fails.
+            if process is not None:
+                if child_code is None:
+                    kill("io_failed")
+                child_code = process.wait()
+                try:
+                    process.stdout.close()
+                except OSError as exc:
+                    state["reason"] = "io_failed"
+                    record["io_error"] = repr(exc)
+                    kill("io_failed")
+            stop.set()
+            if watcher is not None:
+                watcher.join()
         try:
-            if self.remaining(begin) <= 0:
+            if self.remaining(begin) <= 0 and state["reason"] != "io_failed":
                 state["reason"] = "timed_out"
             if (self.inputs(begin)[0] != hashes or self.head() != head
                     or self.load_begin() != (begin, digest)
                     or self.stamps(hashes, watched_artifacts) != baseline_stamps):
-                state["reason"] = "input_drift"
+                if state["reason"] != "io_failed":
+                    state["reason"] = "input_drift"
         except (OSError, ValueError, Rejected, subprocess.CalledProcessError):
-            state["reason"] = "input_drift"
+            if state["reason"] != "io_failed":
+                state["reason"] = "input_drift"
         # Post-call validation itself is inside the same original deadline.
-        if self.remaining(begin) <= 0 and state["reason"] != "input_drift":
+        if self.remaining(begin) <= 0 and state["reason"] not in ("input_drift", "io_failed"):
             state["reason"] = "timed_out"
         status = state["reason"] or "finished"
-        code = {"timed_out": 124, "input_drift": 125, "spawn_failed": 127}.get(status, child_code)
+        code = {"timed_out": 124, "input_drift": 125, "io_failed": 126, "spawn_failed": 127}.get(status, child_code)
         if code is None:
             code = 125
-        record.update(status=status, end_utc=utc(), elapsed_seconds=time.monotonic() - started,
-                      child_exit_code=child_code, exit_code=code,
-                      raw_output_sha256=sha256(regular_bytes(folder / "raw.log")))
-        os.chmod(folder / "raw.log", 0o444)
-        seal(folder / "record.json", record)
-        print(f"IL01_INVOCATION_END {used + 1} status={status} exit={code} used={used + 1}", flush=True)
+        try:
+            try:
+                print(f"IL01_INVOCATION_END {used + 1} status={status} exit={code} used={used + 1}", flush=True)
+            except OSError as exc:
+                status, code = "io_failed", 126
+                record["io_error"] = repr(exc)
+                kill("io_failed")
+            record.update(status=status, end_utc=utc(), elapsed_seconds=time.monotonic() - started,
+                          child_exit_code=child_code, exit_code=code,
+                          raw_output_sha256=sha256(regular_bytes(folder / "raw.log")))
+            os.chmod(folder / "raw.log", 0o444)
+            seal(folder / "record.json", record)
+        except BaseException:
+            # Best effort only: an ENOSPC receipt failure leaves running.json
+            # without a sealed final record, which used() refuses to reuse.
+            kill("io_failed")
+            if process is not None:
+                process.wait()
+            raise
         return code
 
     def run(self, mode):

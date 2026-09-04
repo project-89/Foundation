@@ -49,6 +49,19 @@ typed `example` applications demand the complete expected statement of each
 owned theorem. An author-controlled `Obligations` alias alone cannot satisfy
 the instrument.
 
+Every named identity in that snippet is rooted with `_root_`, including the
+standard types, inherited physical definitions and six owned theorem names;
+there are no namespace opens or local aliases for an author to capture. The
+all-owned audit additionally requires every declaration from the new module
+to be a strict descendant of `Foundation.Rung0.SquareChainLearningLiveness`.
+It removes macro scopes and Lean's generated private-name wrapper with
+`Lean.privateToUserName name.eraseMacroScopes` before that namespace check,
+then audits the original declaration name. Thus private/generated helpers are
+permitted only when their normalized user name stays inside the same owner;
+root-level declarations, checker-namespace captures and inherited-namespace
+additions are forbidden. This is a verifier namespace restriction, not a new
+mathematical premise or a weakening of any literal obligation.
+
 The six required names under
 `Foundation.Rung0.SquareChainLearningLiveness` are:
 
@@ -154,6 +167,14 @@ over-budget work. It kills the process group at the original deadline and
 fails source/instrument mutation during a call. No arbitrary argv or caller
 invocation-cost override is part of the production interface. This is a
 local guardrail, not an adversarial host-level attestation.
+
+After any post-spawn output I/O failure, including a full raw-log disk or
+broken forwarded stdout, the runner kills the entire started process group
+and reaps its parent before disabling its watchdog. Such a call is charged
+once and classified `io_failed`, never `spawn_failed`. A failed receipt is
+retained when storage permits; otherwise its already-created unfinished call
+cannot be reused or silently retried. Raw-log ENOSPC and forwarded-stdout
+BrokenPipe fake tests each include a delayed descendant-sentinel check.
 
 `check.sh` invokes the same fixed combined mode. Build only the sole owner;
 then concatenate the frozen audit and import-free expected-contract snippet
