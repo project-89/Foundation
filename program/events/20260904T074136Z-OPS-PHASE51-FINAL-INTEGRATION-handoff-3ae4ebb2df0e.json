@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-phase51-final-integration-referee",
+  "at": "2026-09-04T07:41:36.382623Z",
+  "branch": "codex/phase51-final-candidate-20260904",
+  "commit": "e2517399bf598abb70387f62c0fec69c90dad5dd",
+  "content_sha256": "3ae4ebb2df0ecd12ebabe32d24c74303563d22478d91bf7b2052d3a0ea75c566",
+  "id": "20260904T074136Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-3ae4ebb2df0e",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Use the final clean report-bearing descendant for exact owner readiness, then one fused review-run and guarded cutover if actually green; wait for the unrelated Lake user before launch."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260904T073926Z-fresh-phase51-final-integration-referee-d92ab78e",
+    "status": "complete",
+    "summary": "Independent static PASS for owner candidate 1d7efe361fef7bdea78e83015a64507208cafa24: ancestry and immutable archive bytes preserved, Foundation unchanged, IL01 remains unproved and non-executing. Report committed before the fused gate; inherited trust, recovery-forensics and launch limits retained. No gate PASS or main movement claimed.",
+    "validation": [
+      "Read-only Git ancestry and path/blob comparisons; canonical hypothesis and qualification object digests recomputed; source-bound scope inspection; no compiler, proof checker, test corpus, qualifier, readiness or fused gate invoked."
+    ]
+  },
+  "schema_version": 1
+}
