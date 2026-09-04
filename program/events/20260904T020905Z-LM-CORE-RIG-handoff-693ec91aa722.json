@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-04T02:09:05.434540Z",
+  "branch": "codex/register-38bef25f-6a4c30f5",
+  "commit": "2c85d8906f1cff3965b242e509c39be4b3cbf52b",
+  "content_sha256": "693ec91aa72240cfd2b778199af9661831136ec05b3e548f38333f3493b8731b",
+  "id": "20260904T020905Z-LM-CORE-RIG-handoff-693ec91aa722",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-431985795c7723aee9bfcd5638bef25f"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260904T020859Z-codex-retention-sensitivity-v12-author-90d44a9f",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_PHASE51_INFINITE_VOLUME_QUALIFICATION_001 (lmw2-431985795c7723aee9bfcd5638bef25f).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
