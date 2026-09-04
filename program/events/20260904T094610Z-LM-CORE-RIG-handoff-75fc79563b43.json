@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-04T09:46:10.905617Z",
+  "branch": "codex/il01-learning-liveness-preparation-20260904",
+  "commit": "b84d9e25b57dfd49f7c66cf9ffc7a8695c8c4784",
+  "content_sha256": "75fc79563b43220692525d0118dac4cdbcbfa543bcb9758773e7bc98d1d5146e",
+  "id": "20260904T094610Z-LM-CORE-RIG-handoff-75fc79563b43",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Parent prepares the combined engineering aperture Work files and independent review; source grant, acceptance, and formal authoring Work remain prerequisites to any actual attempt."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260904T093708Z-codex-retention-builder-v1-4-56078079",
+    "status": "complete",
+    "summary": "Prepared only the four leased IL01 instrument files: fixed begin/build/audit/check runner, two-Lake shell check, all-owned six-theorem audit with appended literal contract, and fake-process tests. No actual owner source, IL01 attempt begin, Lean/Lake invocation, Work registration, packet or main edits.",
+    "validation": [
+      "24 stdlib fake-process tests passed in 6.842s; bash -n check.sh and git diff --cached --check passed; read-only inherited hash verification matched 239 files/controls. Literal Lean audit remains uncompiled."
+    ]
+  },
+  "schema_version": 1
+}
