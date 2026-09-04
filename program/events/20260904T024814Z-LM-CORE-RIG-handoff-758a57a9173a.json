@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-04T02:48:14.671522Z",
+  "branch": "codex/run-38bef25f-20260904t021451z-d3fcaea0",
+  "commit": "bb316ec85bd7b470bedb47fb0e8749fb0e46f767",
+  "content_sha256": "758a57a9173a834ad01a007181fff6ec821da9da39e87f5d755d493924ca6826",
+  "id": "20260904T024814Z-LM-CORE-RIG-handoff-758a57a9173a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-5.6-sol",
+    "next_actions": [
+      "Distinct adjudicator reviews this exact branch-held Candidate and software Review, then publishes the terminal Decision; do not rerun qualification or release gate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260904T024308Z-fresh-lm-core-software-referee-27a8d203",
+    "status": "complete",
+    "summary": "PASS: one Phase51 exact-source qualification software Review c258f709f51a9b3e02ff2f896e2aab3282dce79cd5e4f76075e8534b51e3f6ea accepted for Candidate b5adb984ce07b52f538424567d04e475a1546506a03d68f65b89b383803fefda. Report-only and object-only commits complete; native closure decision_pending, no blockers. Nonportable runtime custody and ordinary compiled-toolchain/endpoint-observation limits retained. No science rerun, source change, main movement, Decision or credit promotion.",
+    "validation": [
+      "Native object-check PASS: 3 objects, merge_state clean, decision_pending, next_role decision_maker; software budget exactly one PASS, malformed_records empty."
+    ]
+  },
+  "schema_version": 1
+}
