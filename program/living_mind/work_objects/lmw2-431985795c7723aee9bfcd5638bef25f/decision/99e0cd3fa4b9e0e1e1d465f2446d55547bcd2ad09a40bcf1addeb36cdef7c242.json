@@ -1,0 +1,64 @@
+{
+  "causal_inputs": [
+    "b5adb984ce07b52f538424567d04e475a1546506a03d68f65b89b383803fefda",
+    "c258f709f51a9b3e02ff2f896e2aab3282dce79cd5e4f76075e8534b51e3f6ea",
+    "dac90bf1b2e0861fc9e0b51923ef4768988961b3d5acdd24a78c1e27134e96cc"
+  ],
+  "correction_edges": [],
+  "credit_effects": [],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "c14a69baf7a322a68b25749e85ea47ab488af912714473ac8bddce61ec87c7b8",
+    "role": "decision_maker",
+    "session_id": "20260904T025049Z-fresh-lm-core-evidence-adjudicator-b34288a2"
+  },
+  "display_id": "LMFORMAL_PHASE51_INFINITE_VOLUME_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260904T020859Z-codex-retention-sensitivity-v12-author-90d44a9f",
+      "20260904T021555Z-codex-retention-builder-v1-4-42c204ae",
+      "20260904T024308Z-fresh-lm-core-software-referee-27a8d203"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "5fb24f0029c6aa7ddac77bc84e6ef88364760646",
+  "integration_tree": "7a308a24e7ca02a650acf9a9b3e270b8d91ba0e1",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation",
+      "experiments/lm_core/formalization/phase51_infinite_volume",
+      "experiments/lm_core/hypotheses/LMHYP-0039.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f",
+      "experiments/lm_core/research_manifests/lmw2-431985795c7723aee9bfcd5638bef25f.json",
+      "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f"
+    ]
+  },
+  "object_sha256": "99e0cd3fa4b9e0e1e1d465f2446d55547bcd2ad09a40bcf1addeb36cdef7c242",
+  "object_type": "decision",
+  "prepublication_commit": "38b2b015da59447660c35946254ea148e1715bcd",
+  "prepublication_tree": "209a2f862b5ec6bd0ee5139c779778da8fdb6015",
+  "report": {
+    "bytes": 15604,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f/PHASE51_INFINITE_SQUARE_CHAIN_QUALIFICATION_DECISION_2026-09-04.md",
+    "sha256": "c14a69baf7a322a68b25749e85ea47ab488af912714473ac8bddce61ec87c7b8"
+  },
+  "review_sha256s": [
+    "c258f709f51a9b3e02ff2f896e2aab3282dce79cd5e4f76075e8534b51e3f6ea"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-431985795c7723aee9bfcd5638bef25f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "dac90bf1b2e0861fc9e0b51923ef4768988961b3d5acdd24a78c1e27134e96cc"
+}
