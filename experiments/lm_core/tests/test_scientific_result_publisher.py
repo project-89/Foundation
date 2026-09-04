@@ -1825,9 +1825,16 @@ class ScientificResultPublisherTests(unittest.TestCase):
                 "_commit_run_receipt",
                 side_effect=publisher.PublicationError("injected crash before receipt"),
             ),
-            self.assertRaises(publisher.PublicationError),
+            self.assertRaisesRegex(
+                publisher.PublicationError, "^injected crash before receipt$"
+            ),
         ):
             self.publish()
+        self.assertEqual(self.git("rev-list", "--count", f"{self.source_commit}..HEAD"), "1")
+        publication_dir = self.run_dir / "scientific-result-publication-v1"
+        self.assertTrue((publication_dir / "10-evidence-committed.json").is_file())
+        self.assertFalse((publication_dir / "20-receipt-committed.json").exists())
+        self.assertEqual(self.git("status", "--porcelain"), "")
         manifest = next(
             self.repo.glob(
                 f"{publisher.RECEIPT_ROOT}/{self.work_id}/scientific-results/"
