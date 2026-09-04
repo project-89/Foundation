@@ -144,3 +144,42 @@ The first combined attempt, invocation 72 (cost 2), stopped before the axiom
 audit because the newly added NodeMeta type name needed its existing namespace
 qualification. The only proof-source correction is `Foundation.Meta.NodeMeta`;
 no theorem statement or proof changed. The failed attempt remains preserved.
+
+## Final frozen verification and authoring closure
+
+The unchanged combined checker passed on source freeze
+`ab7f243c09bbbe74cb338ecebf64e51ac8e02827`. Invocation 74 (cost 2) ended at
+2026-09-04 00:13:52.100095 UTC, 237m07.100095s after the original start, within
+the fixed 240-minute budget. Its final marker was
+`PHASE51_INFINITE_VOLUME_AUTHORING_CHECK_OK modules=4 required=24`.
+The all-owned-declaration transitive axiom audit reported: module 1,
+281 theorems / 7 required; module 2, 458 / 5; module 3, 164 / 5; module 4,
+407 / 7. All four reported forbidden=0. The audit scans all owned declarations,
+not only the 1,310 counted theorems or the 24 required owners.
+
+The supplementary whole-umbrella build, invocation 76, started at
+00:14:02.671537 UTC and was killed by the unchanged runner at the original
+deadline, ending 00:16:45.039547 UTC with status timed_out / exit -9 after
+162.361 seconds. Its output reached 8707/8709 targets. This is not a successful
+whole-umbrella certificate. The mandatory combined check's earlier PASS is
+reported separately and remains its actual result. There was no deadline
+extension, restart, concurrent Lake user, source edit during either run, or
+compiler attempt after invocation 76. Final charged budget: 76 / 140.
+All five source hashes remain those of the ab7f243c freeze. Reports and evidence
+bookkeeping after the deadline do not add source-authoring or verification work.
+
+Independent reviewing agent `phase51_contract_review`, in the
+fresh-lm-core-contract-referee role, reported final exact-source PASS after
+reading invocation 74; no semantic correction or corrected recheck was required.
+Coordinator-owned attributed native report preservation is pending. The proposed
+EXACT_SOURCE_REVIEW.md is not yet an existing evidence artifact and is not cited
+as one by this author closure.
+
+Verification used the ordinary local toolchain and dependency/build cache, not
+a hermetic clean room. The unchanged audit imports compiled modules at
+trustLevel 1024 and permits only propext, Classical.choice, and Quot.sound.
+No scientific qualification, main adoption, architecture/integration credit,
+rung advancement, GenViews run, or custody-fingerprint repair is asserted.
+The coordinator retains the builder lease and owns its operational handoff and
+closure. RESULT.md preserves the exact source identity, claim ceiling, passing
+mandatory check, supplementary timeout, and remaining whole-umbrella boundary.
