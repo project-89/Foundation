@@ -1,0 +1,31 @@
+K_BKT=0.636620 R0(K_BKT)=0.303202  16/pi^2=1.621139
+candidate r values and their stated origin:
+    1.528  r_c saddle-node (LT-60)
+    2.000  r=2 tricritical (LT-60)
+    4.199  mean-field fixed point at K_BKT, c=1: r=2K/R0 (LT-75 r_BKT)
+    4.184  LT-106 r_match (K_match=0.6115)
+    5.380  paramagnetic-window r* (registry 2175)
+    5.893  da1=0 crossing L=8 (alpha paper)
+    5.905  thermodynamic 16/pi^2 bisection (paper.tex:786)
+    6.000  LT-183 vortex-ring runs
+    6.925  "emergent" r*=K_BKT/R0^2 (Bipartite CLR)
+
+static kappa_geom = K*_bulk(K>0.1)/(16/pi^2) on the chiral-ring profile, and the implied 1/alpha_skeleton = R0(K_bulk)^-4:
+      r | L=8: kappa  1/R0^4 | L=12: kappa  1/R0^4 | L=16: kappa  1/R0^4
+  1.528 |    nan      nan |    nan      nan |    nan      nan
+  2.000 |    nan      nan |    nan      nan |    nan      nan
+  4.184 |  0.315    266.8 |  0.305    301.1 |  0.303    309.1
+  4.199 |  0.330    224.2 |  0.316    265.2 |  0.312    275.7
+  4.500 |  0.492     53.5 |  0.498     51.1 |  0.500     50.3
+  5.000 |  0.721     15.6 |  0.708     16.5 |  0.709     16.4
+  5.380 |  0.836     10.3 |  0.837     10.2 |  0.842     10.1
+  5.500 |  0.868      9.3 |  0.878      9.0 |  0.881      9.0
+  5.893 |  1.005      6.5 |  0.994      6.7 |  0.997      6.6
+  5.905 |  1.010      6.4 |  0.999      6.6 |  1.000      6.6
+  6.000 |  1.034      6.1 |  1.030      6.1 |  1.029      6.1
+  6.500 |  1.155      4.8 |  1.171      4.7 |  1.167      4.7
+  6.925 |  1.272      4.0 |  1.273      4.0 |  1.269      4.0
+  7.000 |  1.285      3.9 |  1.294      3.9 |  1.292      3.9
+
+(1/alpha skeleton uses the alpha paper's own R0(K_bulk)^-4 with K_bulk from the static profile; 137.04 needs kappa ~ 1)
+NOTE: kappa_geom = K*_bulk/(z K_BKT^2) is the consistency condition K_bulk = z K_BKT^2; the alpha skeleton itself uses R0(K_BKT)^-4 = 118.3 directly, so the 1/R0^4 column is illustrative only.

@@ -1,0 +1,40 @@
+## Scope and method
+
+Read-only audit of how the CLR ratio r = eta/lambda entered the fine-structure chain in the pre-protocol alpha work. Files read: paper.tex (full r-related sections), ALPHA_RIGOR_INVESTIGATION_HANDOFF.md, HANDOFF.md, the four named scripts, the Feb-23/Mar-01/Mar-08/Mar-13 journals, plus the upstream provenance they cite (LT-186/LT-191 docs, 184b canon script, kbulk/cos_eff sweep scripts). Numeric checks were run in scratch (r_audit/r_eval.py, r_eval2.py, NOTES.md). No repo files were modified.
+
+## (1) Where r enters, and with what value
+
+The chronology of r values is a stack of re-definitions, not a refinement of one quantity:
+
+- **LT-106 (2026-02-23), r_match = 4.184.** alpha was first identified as R0(K)^4; solving R0(K)^4 = 1/137 gave K_match = 0.6115 = 0.96 K_BKT, translated to r = 2K/R0(K) = 4.184, 'within 0.1% of r_BKT = 4.18' (journal lt106:28-30). This is explicit back-solving against 137 (110_effective_coupling_constant_verification.py:49, 350, 603-615). The addendum then corrected r_BKT to 4.1993 (lt106:62) and closed the residual 16% gap with a screening coefficient A = 8.860 ~ pi^2-1 fitted to 1/137 (lt106:77-79; 110c:223-226). None of this survives into paper.tex, which uses r_BKT ~ 4.18 only for the survival-threshold narrative (paper.tex:206) and the Sec.4-1 BKT-window table (paper.tex:477-490).
+- **LT-183/LT-186 (late Feb), r_cross ~ 5.82.** A sweep r in {5.5, 5.7, 5.8, 5.9, 6.0} at L=8 recorded K_eq and the da1 sign; the sign flips between 5.8 and 5.9, interpolated to K_cross = 0.806 and then identified with 8/pi^2 (alpha_137_derivation_master.md:61-80, 356-370). This sweep is the origin of base = K_BKT/K_cross = pi/4 (journal 2026-03-01:46-62). r = 6.0 was the LT-183 default ('Zero free parameters beyond r_clr=6.0', 184b:20, 1958).
+- **LT-191 dense branch map, r*_da1 = 5.8927 +/- 0.0001** (paper.tex:655): a Delta-Omega zero-crossing over 136 files / 1157 branch-pure points (lt191_branch_aware_softmode_reduction.md:187-195; COHERENCE_FIRST_FOUNDATION.md:397-403). This is the only target-free determination; it becomes the code default r_clr = 5.893 (da1_spontaneous_vortex.py:355; diamond_clr_convergence.py:158).
+- **Paper r* = 5.905** (paper.tex:778-788): the chiral-profile per-bond fixed point, with r bisected until <K>_bulk = 16/pi^2. Input 16/pi^2, output r*.
+- **'r_derived' = 5.885** (alpha_137_verification.py:66; da1_kbulk_bkt_theorem.md:99-103): r = 3K_bulk/R0(2K_bulk) with cos_eff = 2/3.
+
+So the answer to 'which value is used at each stage' is: the alpha formula uses none of them; the simulations use 5.893 (alpha-era) or 6.0 (g-2 era); the paper's self-consistency remark reports 5.905.
+
+## (2) Dependency map: which stages need r
+
+**r-independent (uses only K_BKT = 2/pi and z = 4):** alpha_bare = R0(2/pi)^4 (paper.tex:865; alpha_137_verification.py:55; living_vs_static_alpha.py:58); base = pi/z with 'K cancels exactly' (paper.tex:712-724); sigma^2 = 1/(pi K_BKT) = 1/2 (paper.tex:1314-1325); n = e^{-sigma^2} (paper.tex:869-871); Schwinger alpha/2pi; the LCE c = 2.9858 and VP integral ('All quantities are determined by (z=4, K_BKT=2/pi)', paper.tex:1033). living_vs_static_alpha.py contains no r symbol at all; alpha_137_verification.py computes alpha at lines 59-63 and only afterwards derives r at line 66 as a check. The 2026-03-08 and all eleven 2026-03-13 journals contain no r; the Mar-13 chain states 'Only inputs: pi, e, Bessel functions, z=4' (double-plaquette:112; two-vertex-lce:14,99). The rigor handoff's T1 skeleton is built from {R0, K_BKT, sigma^2, z} and its falsification gate explicitly rejects 'tuning (r = eta/lambda ...)' (ALPHA_RIGOR_INVESTIGATION_HANDOFF.md:15, 23, 43).
+
+**r-dependent:** (a) the co-evolution runs that produce the binary K-field and spontaneous vortex (paper.tex:614; da1_spontaneous_vortex.py:355); (b) the empirical K_bulk -> 16/pi^2 tables (paper.tex:691-708, 1459-1492, all at r = 5.891-5.895); (c) the Fiedler dual-attractor table (paper.tex:820-833); (d) the PLM eigenvalue lambda ~ -0.14 eta 'at r = r*' (paper.tex:737); (e) Theorem vortex-marginality part (i), K_eq(r*=5.905) = 2.112 (paper.tex:748) -- which scratch confirms, and which holds for any r > 2K_bulk/R0(K_bulk) = 5.19, so the overshoot argument is r-insensitive.
+
+Crucially, the paper does not obtain 16/pi^2 from these runs: it derives K_bulk = 2z K_BKT/pi = z K_BKT^2 from K_eff = K_BKT via base = pi/z and bipartite halving (paper.tex:712-716, 766-770). The r-dependent runs are corroboration, not input. One caveat: the 2026-03-06 reconciliation shows that K_cross = 8/pi^2 was k_eq_mean (K > 0.001) and K_bulk = 16/pi^2 was k_bulk_mean (K > 0.1) from the same r ~ 5.89 runs, ratio 2.12 (2026-03-06:15-37). The 'bipartite halving' factor 2 (paper.tex:837-841) is therefore empirically a ratio of two threshold-dependent means.
+
+## (3) Does the paper claim r is derived?
+
+Not in that word. It says: Step 12 'CLR fixed point on vortex profile -> r* = 5.905 [CLR self-consistency]' (paper.tex:597); 'Remove the three CLR steps and the derivation collapses: ... and r* is a free parameter' (paper.tex:604); 'determines r* = 5.905 ... Without the CLR, there is no equation to solve and r* is an unexplained free parameter' (paper.tex:618); 'The CLR parameter r* is not independent---it is determined by K_bulk = 16/pi^2 through the CLR equilibrium on the chiral vortex phase profile' (paper.tex:778); 'determined self-consistently from the constraint <K>_bulk = 16/pi^2 ... (r* = 5.905, within 0.2% of the dynamical crossing)' (paper.tex:1120). The word 'derived' for r appears in companion docs: 'confirms r is derived, not free' (da1_kbulk_bkt_theorem.md:103) and 'ZERO free parameters -- not even r' (journal 2026-03-07:118). The proof-status table (paper.tex:1090-1114) has no row for r*, and the honest-caveat statements list only K_BKT and z as structural inputs (paper.tex:49, 604, 1033), consistent with r being an output.
+
+## (4) What the sweeps optimized for
+
+- LT-186 r_clr sweep: the da1 sign change (target-free), output later matched to 8/pi^2 and used to select n = 1/sqrt(e) by scanning exponents against 1/137 (alpha_137_derivation_master.md:86-106).
+- LT-191 branch map: Delta-Omega/h-hat zero crossing (target-free; COHERENCE_FIRST_FOUNDATION.md:400).
+- kbulk_vs_r_wide.py: r in [5.0, 7.0], 'At what r does K_bulk = 16/pi^2?', TARGET = 16/pi^2 (lines 6-9, 129-134). kbulk_at_crossing.py / 2026-03-06: r in [5.891, 5.894] vs 16/pi^2. cos_eff_vs_L.py: r fixed 5.893, tests cos_eff -> 2/3 using R0(2K) (lines 3-4, 23-24, 101).
+- The four named scripts: alpha_137_verification.py has no r sweep (a d = 2..5 loop only); clr_bkt_convergence.py fixes r = 6.0 and sweeps K_init toward K_BKT (its 2D result was 2.17, 'Trivial', paper.tex:825); diamond_clr_convergence.py fixes r = 5.893, sweeps L and K_init toward 16/pi^2 (lines 133-158); living_vs_static_alpha.py sweeps exponent forms against CODATA (lines 48, 172-174), no r.
+- The 'fine r_clr sweep to map essential singularity (PID 55452)' (journal 2026-03-01:131) has no recorded result in the audited files.
+
+## Two r-related errata
+
+1. paper.tex:186 asserts R0(K)/K has 'a unique interior maximum ~0.339 at K ~ 0.97', giving r_min ~ 5.90. Numerically R0(K)/K is monotone decreasing (max 1/2 at K -> 0, so r_min = 4, matching the paper's own cos > 4/r threshold at line 203), and 0.339 = 2/5.905 (paper.tex:748). The bound is circular on r*.
+2. The simulation code computes R0 = I1(K)/I0(K) (184b:263-268, used by shannon_clr_Kdot via R0_vec), so at (K_bulk, r = 5.893) cos_eff = 0.881 -- matching the paper's remark table 0.886-0.894 (paper.tex:781-785). The 'cos_eff = 2/3 PROVEN' step (paper.tex:590, 1094) and r_derived = 5.885 use I1(2K)/I0(2K), under which cos_eff = 0.666. Same observable, two conventions, both in the paper; in the sim convention with cos_eff = 2/3, r would be 7.79, not 5.89.
