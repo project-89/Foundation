@@ -1,0 +1,18 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-04T07:33:46.541371Z",
+  "branch": "codex/phase51-final-candidate-20260904",
+  "commit": "12548631868946006267cf80f4605cb5f1dc00e8",
+  "content_sha256": "a059ea3417dbdc51b323f49ee0916160eab5a9bd819e211b691981350c91a8a7",
+  "id": "20260904T073346Z-OPS-PHASE51-FINAL-INTEGRATION-decision-a059ea3417db",
+  "kind": "decision",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "action": "packet-created",
+    "parent_packet": "OPS-INTAKE",
+    "reason": "User-authorized one Phase51 closure integration and non-executing IL-01 preparation. This fresh canonical event replaces no committed event; the malformed unpublished preparation lineage is preserved separately at ee25f721. No fused gate or new scientific/proof attempt has run.",
+    "session": "20260904T073257Z-foundation-intake-author-cea99e36",
+    "stage": "proposed"
+  },
+  "schema_version": 1
+}
