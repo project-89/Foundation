@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-09-04T00:06:08.434789Z",
+  "branch": "codex/nursery-finite-law-bridge-review-v2-archive-20260904",
+  "commit": "9339f6265fca2cb2f1190fd995ef461148be43dc",
+  "content_sha256": "520d4115a3fd46e2f4e538a242bbc3577071918bfdf4f9236a444f5b08bbdf0b",
+  "id": "20260904T000608Z-LM-CORE-RIG-referee-520d4115a3fd",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 7794,
+    "independence": "Separate reviewer context from author; independently authenticated existing attestation, positive log, readiness/fuse copies and auxiliary telemetry byte hashes/counts, confirmed ended controller/wrapper, and inspected the named test and lookup code statically. No new source review, tests, generators, census, Lean, CI, readiness or fused gate was run by this reviewer during the archive.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/NURSERY_FINITE_LAW_BRIDGE_V2_2026-09-03.md",
+    "review_kind": "design",
+    "reviewed_commit": "9339f6265fca2cb2f1190fd995ef461148be43dc",
+    "role": "referee",
+    "session": "20260904T000354Z-fresh-lm-core-contract-referee-74a73080",
+    "sha256": "04be42c2c0a46d5190d5961a003bd2e39701522aab4058a39f1b9748c2e2c298",
+    "summary": "V2 source adoption refused for attempted candidate 9cdc3e689ca4db564977983345015433fd361bb3/tree 2f86fe79236bdc6f1c9a17b4bedbce2e773c6753. Positive invoked once, exited143 after owner-targeted SIGTERM following an observed formal-projection test error; telemetry records61 finished,60success,1error and incomplete accounting. Both hostile suites unrun; immutable RED, no cutover or retry. This was an interrupted partial batch, not natural full-batch failure; missing-key diagnosis is static inference without captured traceback. Prior software/fixture PASS and both custody entry-only PASS boundaries remain intact. reviewed_commit is report-only archival HEAD9339f6265fca2cb2f1190fd995ef461148be43dc, not attempted C. No adoption, qualification, scientific credit, or Foundation Decision.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}
