@@ -9495,7 +9495,6 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
                 )
 
     def test_formal_projection_is_identical_across_pinned_generated_only_descendants(self):
-        _errors, _warnings, context = CTL.validate_program(strict=True)
         parent = "2acbfb6ed14948de9670cae06eb9696210062ed1"
         head = "4448ea2a6e243a6a20df29faeb1475b03301a8eb"
         changed_paths = set(
@@ -9516,6 +9515,67 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             CTL.formal_frontier_source_snapshot_commit(head),
             CTL.formal_frontier_source_snapshot_commit(parent),
         )
+        # Bind every context input to the pinned authority, not today's checkout.
+        # Later packet additions must not be looked up in this historical tree.
+        source_commit = CTL.formal_frontier_source_snapshot_commit(parent)
+        record_roots = {
+            "program/claims": "claims",
+            "program/packets": "packets",
+            "program/events": "events",
+        }
+        record_paths = [
+            path
+            for path in CTL.run_git(
+                "ls-tree", "-r", "--name-only", source_commit,
+                "--", *record_roots,
+            ).splitlines()
+            if path.endswith(".json")
+            and Path(path).parent.as_posix() in record_roots
+        ]
+        registry_path = str(CTL.PROOF_REGISTRY.relative_to(ROOT))
+        work_path = str(CTL.LM_WORK_REGISTRY_PATH.relative_to(ROOT))
+        cutover_paths = [CTL.LM_FORMAL_CUTOVER_PATH, CTL.LM_FORMAL_CUTOVER_SCHEMA_PATH]
+        source_paths = sorted({
+            *record_paths, registry_path, work_path,
+            *(str(path.relative_to(ROOT)) for path in cutover_paths),
+        })
+        self.assertEqual(
+            CTL.preload_committed_object_pairs(
+                [(source_commit, path) for path in source_paths],
+                label="pinned formal projection fixture",
+            ),
+            [],
+        )
+
+        def source_bytes(path):
+            raw = CTL.committed_file_bytes(source_commit, path)
+            self.assertIsNotNone(raw, f"{source_commit}:{path}")
+            return raw
+
+        def source_json(path):
+            return json.loads(
+                source_bytes(path), object_pairs_hook=CTL.reject_duplicate_json_keys
+            )
+
+        context = {key: {} for key in record_roots.values()}
+        for path in record_paths:
+            record = source_json(path)
+            self.assertIsInstance(record, dict)
+            record_id = record.get("id")
+            self.assertIsInstance(record_id, str)
+            self.assertEqual(Path(path).stem, record_id)
+            group = context[record_roots[Path(path).parent.as_posix()]]
+            self.assertNotIn(record_id, group)
+            record["_path"] = path
+            group[record_id] = record
+        context["proof_decls"] = CTL.parse_proof_registry_bytes(
+            source_bytes(registry_path), f"{source_commit}:{registry_path}"
+        )
+        context["living_mind_work_registry"] = source_json(work_path)
+        # These are the only live inputs read directly by the projector, and
+        # their authority is immutable; fail if either differs from the fixture.
+        for path in cutover_paths:
+            self.assertEqual(path.read_bytes(), source_bytes(str(path.relative_to(ROOT))))
         with mock.patch.object(CTL, "validation_head", return_value=parent):
             before = CTL.stable_json(CTL.living_mind_formal_frontier(context))
         with mock.patch.object(CTL, "validation_head", return_value=head):

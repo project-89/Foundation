@@ -62,3 +62,28 @@ review and one fused `review-run` transaction. Owner-side readiness may be
 repaired before the fuse. No full-gate attempt may be rerun until green.
 Cutover is permitted only by the matching sealed green attestation through
 `review-cutover`; this document is not a substitute for that record.
+
+## Sealed v1 failure and authorized fixture repair
+
+At 2026-09-04T09:03:50Z, review
+`phase51-final-closure-il01-preparation-20260904-v1` sealed **red** against
+candidate `89e65c8ec86aecbe812737792ba3f10a228b01ad`. The positive suite ran
+once and stopped at its control-plane tests: 219 tests, one error, one skip.
+The Lean build and GenViews axiom audit passed; later positive stages and both
+hostile suites were not run. No cutover occurred.
+
+The exact error was a KeyError for
+`program/packets/OPS-PHASE51-FINAL-INTEGRATION.json` in the pinned generated-only
+projection regression. It loaded today's validation context, then projected it
+against historical Git snapshots whose authority predates this packet. The
+repair loads all five context inputs from the common historical source snapshot,
+retains the exact changed-path and projection-equality assertions, and verifies
+the directly read immutable cutover files match that snapshot. Production
+validation, Lean sources, gates and scientific claims are unchanged.
+
+The user explicitly authorized fixing and merging on 2026-09-04. The original
+candidate branch, report, fuse, attestation and logs remain intact. The failed
+positive log SHA-256 is
+`112a27e56e2977d4d623a9c7c35ca3c46315e748b6a470db2f555dd46439fde9`.
+A new commit and fresh single-use review are required; this repair is not an
+override or retry of the old fuse, and is not a scientific proof attempt.
