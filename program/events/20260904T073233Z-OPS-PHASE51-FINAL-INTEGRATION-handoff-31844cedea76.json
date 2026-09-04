@@ -1,0 +1,26 @@
+{
+  "actor": "phase51-final-integration-owner",
+  "at": "2026-09-04T07:32:33.352610Z",
+  "branch": "codex/phase51-final-integration-20260904",
+  "commit": "aa19f5a6e04ebf52eaa39efff6237156558039b4",
+  "content_sha256": "31844cedea76c422ae4c07b49036c90424a5e76af70d1887fc4d1c85233fa269",
+  "id": "20260904T073233Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-31844cedea76",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Create a fresh owner-preparation lineage from unchanged main with a new canonically serialized creation event; preserve this failed lineage as evidence."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260904T072742Z-phase51-final-integration-owner-2bf0ecae",
+    "status": "blocked",
+    "summary": "Owner preflight rejected the newly created packet event because its introduction JSON was not in canonical stable_json formatting. Preserve this unmerged branch and all bytes; no review fuse or full gate was consumed. Phase51 input branches and main are unchanged.",
+    "validation": [
+      "foundationctl check --strict failed only event_introduction_integrity_errors for new event30f8035005b9; Git diff confirmed no later event mutation."
+    ]
+  },
+  "schema_version": 1
+}
