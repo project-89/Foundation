@@ -1,0 +1,110 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "431985795c7723aee9bfcd5638bef25f028f986b1347d98e0d1941a7e0cce9c5",
+    "role": "author",
+    "session_id": "20260904T020859Z-codex-retention-sensitivity-v12-author-90d44a9f"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "phase51-infinite-square-chain-exact-qualification",
+      "max_rung": 0,
+      "statement": "Credit-false Rung0 exact-source focused formal qualification of original Phase51 on the explicit q=4 half-line square-chain, binary-coupling, single-front sharp-good domain. Derived intrinsic local well-posedness and nonexplosion under the constructed marked clock law, literal original stopped finite learner physical path-law equality and finite-volume cylinder convergence, with a positive two-write and phase-motion witness and frozen controls. Ordinary Lean/toolchain/verified compiled-cache trust; no hermetic rebuild or executable/olean-byte attestation. Exactly one previously source-adopted capstone remains the formal-registry carrier; this Work adds no nodes and does not auto-promote hypothesis or architecture state. No all-state/all-topology locality, normalized-row projectivity, bounded global noise count, almost-sure completion of infinitely many tasks, infinite-task learning quality, general strong Markov/stochastic-flow or Skorokhod tightness theorem, thermodynamic/export/efficiency, continuous oscillator approximation, device/runtime/capability/integration or architecture-rung credit. An execution PASS is not its own independent Review or Decision."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-phase51-infinite-square-chain-qualification",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_PHASE51_INFINITE_VOLUME_QUALIFICATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail\nverify_phase51_inputs() {\n  test \"$(git rev-parse HEAD:Foundation)\" = 960c426324c2e8c8c9bcbf074d962ac88ef1a4f6\n  shasum -a 256 -c <<'PHASE51_EXPECTED_SHA256'\neffc55a10b66f0dc52d7ceb96b0f5cfccaccd479ff3f85a5f3e808ca12dc36b9  Foundation/Rung0_Substrate/SquareChainLocalLearning.lean\n40e2b2279395ad4b52c953bb3dad98fecb04667d5f17a6b9619c0fb40d64efc4  Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean\n1afd38cf01e55fd7819b40b5956d04d012373b570f230f6527371b130249d745  Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean\n6afffbf90f80e32a2e4460cd284a5a263621c3c81e1c54d40856c4ae5639c1a5  Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean\na4b0b1c7724ff8b061313d71d1af63bb5c618e4bd690ed49ce4cb3ee9be0cf1f  Foundation.lean\n2b5df06e903ec04497c18532c8c153ce057b7b876b3d5b28f700851b5b2618b2  experiments/lm_core/formalization/phase51_infinite_volume/PREREG.md\n5fb00c29b20d13c827c47be34d888f672efdbd3002692ef3da7a11082cd4d614  experiments/lm_core/formalization/phase51_infinite_volume/check.sh\n49cabfc6dc1b6a193fdaf8285fd38e872d756eb2992ab3859e3b69af561dcff9  experiments/lm_core/formalization/phase51_infinite_volume/axiom_audit.lean\nf90d070722cdfb80169f4152a0aeed0aa65ef480aab84460afe6ba0b583a6df5  experiments/lm_core/formalization/phase51_infinite_volume/authoring_manifest.json\nff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22  lakefile.toml\n3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e  lake-manifest.json\n33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8  lean-toolchain\n40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd  AXIOM_ALLOWLIST.txt\n52703821f8b3b32ef95490f430caebad43d17e19f095512a970ce95676ae51e5  experiments/lm_core/hypotheses/LMHYP-0039.json\nPHASE51_EXPECTED_SHA256\n}\nphase51_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$phase51_git_status\"\nverify_phase51_inputs\nbash experiments/lm_core/formalization/phase51_infinite_volume/check.sh\nverify_phase51_inputs\nphase51_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$phase51_git_status\"\nprintf '%s\\n' 'PHASE51_EXACT_SOURCE_QUALIFICATION_OK modules=4 required=24 credit=false'\n"
+      ],
+      "command_id": "QUALIFY_PHASE51_INFINITE_SQUARE_CHAIN_EXACT_V1",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "dac90bf1b2e0861fc9e0b51923ef4768988961b3d5acdd24a78c1e27134e96cc",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "ecf39c6bafe20f0bf3271ccc09f35cb8a0cdd9f8",
+  "prepublication_tree": "0dbc1b75776f2644a0de1f5462a5c271b0875f12",
+  "question": {
+    "protocol_evidence_id": "RSCH-da622ed4f0e74fd717e3:ORIGINAL_PHASE51_EXACT_V1",
+    "question_key": "FORMAL:ORIGINAL_PHASE51:INFINITE_SQUARE_CHAIN:EXACT_V1",
+    "statement": "Qualify once, only after clean-main adoption, the unchanged original Phase51 infinite square-chain source accepted at ecf39c6bafe20f0bf3271ccc09f35cb8a0cdd9f8, Foundation subtree 960c426324c2e8c8c9bcbf074d962ac88ef1a4f6, proof-source freeze ab7f243c09bbbe74cb338ecebf64e51ac8e02827. Verify fourteen source/umbrella/prereg/instrument/hypothesis/build-control hashes before and after the frozen combined four-module build and all-owned axiom audit. All 24 required declarations must be owned theorems, and every owned declaration must have transitive axioms only propext/Classical.choice/Quot.sound. Bind the literal observed-mask CLR update and unchanged original finite raw rates on the specified q=4 half-line square-chain single-front sharp-good domain to an actual countable marked Poisson construction, intrinsic measurable unique cadlag local-clock process, derived barriers and nonexplosion, bounded front and finite whole-field writes on every bounded horizon, exact unchanged original stopped finite physical path-law equality, finite-volume cylinder convergence, and a same-law positive two-write cylinder with genuine phase motion. Actual marked finite-window laws, arbitrary ordered interval increments, original finite physical-coordinate projection and hostile ambient-selector/frozen-actuator/total-noise/forced-footprint/terminal-boundary controls must remain load bearing, not assumed success predicates or generator-only replacement. The accepted source contains exactly one capstone NodeMeta and one umbrella import; source-adoption registry acceptance is separate from this Work. No proof search, source edits, instrument change, parameter tuning, retry or new authoring attempt. Declared source write paths remain unused and pre/post Git status must be clean. Coordinator must use researchctl run --timeout 2400 (2400 seconds), chosen prospectively from the measured 1142.035-second unchanged developer combined check plus isolated rebuild/environment margin; this is the child-process timeout after worktree/cache/session preparation, not a bound on the whole coordinator lifecycle, and the manifest schema itself does not enforce it. One top-level qualification command, one receipt and Candidate, then independent software Review and distinct Decision. Preserve the source-authoring supplementary umbrella invocation076 timeout and invocation072 failure; do not treat the separate release build as an authoring extension. Do not dispatch withdrawn authoring Work lmw2-423dcba8503311fa2ef2fc33fa45d604 or rerun Phase50, Phase49V2, IV03, or IV04/IV05."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "Foundation.lean",
+      "experiments/lm_core/formalization/phase51_infinite_volume",
+      "experiments/lm_core/hypotheses/LMHYP-0039.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f",
+      "experiments/lm_core/research_manifests/lmw2-431985795c7723aee9bfcd5638bef25f.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-da622ed4f0e74fd717e3.json"
+    ],
+    "write_paths": [
+      "Foundation.lean",
+      "Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean",
+      "Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean",
+      "Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean",
+      "Foundation/Rung0_Substrate/SquareChainLocalLearning.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f"
+    ]
+  },
+  "work_id": "lmw2-431985795c7723aee9bfcd5638bef25f"
+}
