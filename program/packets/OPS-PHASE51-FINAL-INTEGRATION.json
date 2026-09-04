@@ -16,7 +16,7 @@
   ],
   "id": "OPS-PHASE51-FINAL-INTEGRATION",
   "lane": "operations",
-  "next_action": "Prepare one exact ancestry-preserving closure bundle and non-executing IL-01 contract, then one fresh integration review and fused review-run/cutover. No proof attempt or new capability credit.",
+  "next_action": "Preserve the sealed red v1 integration review, repair the mixed-era historical projection test fixture on a new commit, then obtain one fresh exact-candidate review and fused review-run/cutover. No production weakening, proof attempt or new capability credit.",
   "objective": "Preserve both completed Phase51 custody lineages in one ancestry-integrated main candidate, retain the infinite-learning roadmap and prepare the IL-01 contract without proof execution or scientific promotion.",
   "prerequisites": [],
   "priority": "P1",
@@ -44,6 +44,7 @@
     "docs/intake/PHASE51_FINAL_INTEGRATION_2026-09-04",
     "docs/referee_transcripts/PHASE51_INFINITE_SQUARE_CHAIN_SOURCE_ADOPTION_2026-09-04.md",
     "docs/referee_transcripts/PHASE51_FINAL_INTEGRATION_2026-09-04.md",
+    "docs/referee_transcripts/PHASE51_FINAL_FIXTURE_REPAIR_2026-09-04.md",
     "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f",
     "experiments/lm_core/hypotheses/LMHYP-0040.json",
     "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
@@ -56,6 +57,7 @@
     "generated/program_graph.json",
     "generated/program_status.md",
     "generated/living_mind_status.md",
-    "generated/living_mind_inventory.json"
+    "generated/living_mind_inventory.json",
+    "tests/test_foundationctl.py"
   ]
 }
