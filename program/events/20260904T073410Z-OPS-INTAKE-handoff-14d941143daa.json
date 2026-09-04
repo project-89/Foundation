@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-04T07:34:10.544272Z",
+  "branch": "codex/phase51-final-candidate-20260904",
+  "commit": "db3be9bef9f6a942d38b24cf4ced935dba4718bc",
+  "content_sha256": "14d941143daafaf80a81b393ce0faff4fcc5e09f261477bc0c25fb40f9d7f572",
+  "id": "20260904T073410Z-OPS-INTAKE-handoff-14d941143daa",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate both held Phase51 branches and prepare one reviewed non-executing IL01 candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260904T073257Z-foundation-intake-author-cea99e36",
+    "status": "complete",
+    "summary": "Created the scoped integration packet with canonical event introduction bytes verified before commit; retained failed owner-preparation branch separately without rewriting any event.",
+    "validation": [
+      "Canonical stable_json bytes matched file bytes before introduction; the integration owner will run one exact readiness transaction."
+    ]
+  },
+  "schema_version": 1
+}
