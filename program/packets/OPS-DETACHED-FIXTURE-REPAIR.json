@@ -9,12 +9,13 @@
   "stage": "proposed",
   "priority": "P0",
   "work_kind": "operations",
-  "objective": "Make the existing adversarial lifecycle fixture start at the cloned HEAD in both attached and genuinely detached checkouts without weakening its assertions or changing production control behavior.",
+  "objective": "Make the existing adversarial lifecycle fixture start at the cloned HEAD in both attached and genuinely detached checkouts, and bind the historical formal-projection fixture context to its pinned Git snapshot, without weakening assertions or changing production control behavior.",
   "success_criteria": [
     "Create the test-local branch without changing candidate HEAD/tree or source refs.",
     "Focused real-Git regressions cover an attached clone and a detached candidate with no named source head pointing to it.",
     "The original adversarial lifecycle test retains every assertion and passes focused developer verification.",
-    "Independent FATAL-capable review precedes a fresh green readiness receipt and one single-use integration review; preserve the failed nursery review and never move main manually."
+    "Independent FATAL-capable review precedes a fresh green readiness receipt and one single-use integration review; preserve both failed nursery reviews and never move main manually.",
+    "Historical formal-projection inputs come from the same pinned commit as their Git authority; later packet additions cannot contaminate the fixture, and generated-only invariance assertions remain intact."
   ],
   "prerequisites": [],
   "roles": {
@@ -35,7 +36,10 @@
     "generated/program_graph.json",
     "generated/living_mind_status.md",
     "generated/living_mind_inventory.json",
-    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json"
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+    "tests/test_foundationctl.py",
+    "docs/intake/HISTORICAL_FORMAL_FIXTURE_REPAIR_2026-09-04.md",
+    "docs/referee_transcripts/HISTORICAL_FORMAL_FIXTURE_REPAIR_2026-09-04.md"
   ],
   "artifacts": [],
   "history": [
