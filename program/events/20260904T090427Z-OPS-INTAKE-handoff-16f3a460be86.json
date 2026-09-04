@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-04T09:04:27.412118Z",
+  "branch": "codex/phase51-final-fixture-repair-20260904",
+  "commit": "3ae523f6c6ab8ec2ec6ae00c8e915b6cb834dd6b",
+  "content_sha256": "16f3a460be8650363d38ac005c35796be21b4b57d74303ce6dc8687d0540ea5d",
+  "id": "20260904T090427Z-OPS-INTAKE-handoff-16f3a460be86",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator repairs the coherent historical fixture and requests one fresh exact-candidate review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260904T090403Z-foundation-intake-author-f3d0d77c",
+    "status": "complete",
+    "summary": "User authorized repair and new verification after sealed red review phase51-final-closure-il01-preparation-20260904-v1. Extended only the integration packet with the historical fixture and new immutable repair report; retained the original failure, report and candidate. No production or scientific source authority added.",
+    "validation": [
+      "Original gate finished219 tests with one historical packet KeyError; Lean build and axiom audit passed; red attestation preserved."
+    ]
+  },
+  "schema_version": 1
+}
