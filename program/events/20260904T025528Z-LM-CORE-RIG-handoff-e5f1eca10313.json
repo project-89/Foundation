@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-04T02:55:28.174932Z",
+  "branch": "codex/run-38bef25f-20260904t021451z-d3fcaea0",
+  "commit": "e296ba11089ca5c1db2eecd5a668c55471d5d553",
+  "content_sha256": "e5f1eca10313cc7cf4706e0d2de8383b0b104c3db236b969443f4cbc00b3c01a",
+  "id": "20260904T025528Z-LM-CORE-RIG-handoff-e5f1eca10313",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Hold this closed qualification branch for the next shared release. Do not rerun qualification or create an archive-only release gate; no additional scientific work or credit promotion is authorized by this closure."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260904T025049Z-fresh-lm-core-evidence-adjudicator-b34288a2",
+    "status": "complete",
+    "summary": "COMPLETE: Phase51 exact-source qualification Decision 99e0cd3fa4b9e0e1e1d465f2446d55547bcd2ad09a40bcf1addeb36cdef7c242 accepts the exact receipt-only Candidate and sole independent software PASS at closed reviewer anchor 5fb24f0029c6aa7ddac77bc84e6ef88364760646. Credit effects are empty; L1/L2 host-local output and ordinary compiler/cache/endpoint limits, source failures and timeout history remain explicit. Report-only and native object-only commits are complete. No source, hypothesis, status, intake, main or credit change and no science/gate rerun.",
+    "validation": [
+      "Supported native object-check PASS: object_count 4, stage complete, merge_state clean, blockers empty, next action and role none; projection 34b68c334fba79d9b57ed538536e7c5bb188f4d5f19933ef6c185cf917a4b394. Fresh unfiltered review budget was malformed_records empty, software used 1 verdict PASS; exact causal actors/sessions and Foundation subtree verified."
+    ]
+  },
+  "schema_version": 1
+}
