@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "bash",
+    "-c",
+    "set -euo pipefail\nverify_phase51_inputs() {\n  test \"$(git rev-parse HEAD:Foundation)\" = 960c426324c2e8c8c9bcbf074d962ac88ef1a4f6\n  shasum -a 256 -c <<'PHASE51_EXPECTED_SHA256'\neffc55a10b66f0dc52d7ceb96b0f5cfccaccd479ff3f85a5f3e808ca12dc36b9  Foundation/Rung0_Substrate/SquareChainLocalLearning.lean\n40e2b2279395ad4b52c953bb3dad98fecb04667d5f17a6b9619c0fb40d64efc4  Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean\n1afd38cf01e55fd7819b40b5956d04d012373b570f230f6527371b130249d745  Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean\n6afffbf90f80e32a2e4460cd284a5a263621c3c81e1c54d40856c4ae5639c1a5  Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean\na4b0b1c7724ff8b061313d71d1af63bb5c618e4bd690ed49ce4cb3ee9be0cf1f  Foundation.lean\n2b5df06e903ec04497c18532c8c153ce057b7b876b3d5b28f700851b5b2618b2  experiments/lm_core/formalization/phase51_infinite_volume/PREREG.md\n5fb00c29b20d13c827c47be34d888f672efdbd3002692ef3da7a11082cd4d614  experiments/lm_core/formalization/phase51_infinite_volume/check.sh\n49cabfc6dc1b6a193fdaf8285fd38e872d756eb2992ab3859e3b69af561dcff9  experiments/lm_core/formalization/phase51_infinite_volume/axiom_audit.lean\nf90d070722cdfb80169f4152a0aeed0aa65ef480aab84460afe6ba0b583a6df5  experiments/lm_core/formalization/phase51_infinite_volume/authoring_manifest.json\nff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22  lakefile.toml\n3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e  lake-manifest.json\n33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8  lean-toolchain\n40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd  AXIOM_ALLOWLIST.txt\n52703821f8b3b32ef95490f430caebad43d17e19f095512a970ce95676ae51e5  experiments/lm_core/hypotheses/LMHYP-0039.json\nPHASE51_EXPECTED_SHA256\n}\nphase51_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$phase51_git_status\"\nverify_phase51_inputs\nbash experiments/lm_core/formalization/phase51_infinite_volume/check.sh\nverify_phase51_inputs\nphase51_git_status=$(git status --porcelain=v1 --untracked-files=all)\ntest -z \"$phase51_git_status\"\nprintf '%s\\n' 'PHASE51_EXACT_SOURCE_QUALIFICATION_OK modules=4 required=24 credit=false'\n"
+  ],
+  "authority_commit": "12548631868946006267cf80f4605cb5f1dc00e8",
+  "authority_tree": "e68aa6b8c0f947a23e262b28d5613314119db1a7",
+  "command_id": "QUALIFY_PHASE51_INFINITE_SQUARE_CHAIN_EXACT_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "6c28624bcf3b35ff65771f807f1ed15ef7fa1dda8b7918dd3f868faba3e10c0d",
+    "role": "producer",
+    "session_id": "20260904T021555Z-codex-retention-builder-v1-4-42c204ae"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 60791,
+    "sha256": "2b95e10ae6b68ed182670a14466d173a34a97f1c1a1cb81e56811e0707cee91e"
+  },
+  "work_id": "lmw2-431985795c7723aee9bfcd5638bef25f",
+  "work_spec_sha256": "dac90bf1b2e0861fc9e0b51923ef4768988961b3d5acdd24a78c1e27134e96cc"
+}
