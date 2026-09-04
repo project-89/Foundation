@@ -16,7 +16,7 @@
   ],
   "id": "OPS-PHASE51-FINAL-INTEGRATION",
   "lane": "operations",
-  "next_action": "Preserve the sealed red v1 integration review, repair the mixed-era historical projection test fixture on a new commit, then obtain one fresh exact-candidate review and fused review-run/cutover. No production weakening, proof attempt or new capability credit.",
+  "next_action": "Preserve the sealed red v1 and v2 integration reviews. Retain the verified historical-projection fixture repair, restore user-authorized disk headroom, and make the publisher tamper-recovery fixture require its exact injected crash and committed-evidence preconditions. Then obtain fresh exact-candidate review/readiness before any new fused review-run/cutover. Keep the production storage guard and final tamper rejection unchanged; no proof attempt or capability credit.",
   "objective": "Preserve both completed Phase51 custody lineages in one ancestry-integrated main candidate, retain the infinite-learning roadmap and prepare the IL-01 contract without proof execution or scientific promotion.",
   "prerequisites": [],
   "priority": "P1",
@@ -45,6 +45,7 @@
     "docs/referee_transcripts/PHASE51_INFINITE_SQUARE_CHAIN_SOURCE_ADOPTION_2026-09-04.md",
     "docs/referee_transcripts/PHASE51_FINAL_INTEGRATION_2026-09-04.md",
     "docs/referee_transcripts/PHASE51_FINAL_FIXTURE_REPAIR_2026-09-04.md",
+    "docs/referee_transcripts/PHASE51_PUBLISHER_FIXTURE_REPAIR_2026-09-04.md",
     "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f",
     "experiments/lm_core/hypotheses/LMHYP-0040.json",
     "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
@@ -58,6 +59,7 @@
     "generated/program_status.md",
     "generated/living_mind_status.md",
     "generated/living_mind_inventory.json",
-    "tests/test_foundationctl.py"
+    "tests/test_foundationctl.py",
+    "experiments/lm_core/tests/test_scientific_result_publisher.py"
   ]
 }
