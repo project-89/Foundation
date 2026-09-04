@@ -1,0 +1,24 @@
+{
+  "actor": "codex-fixture-builder",
+  "at": "2026-09-04T04:47:51.431884Z",
+  "branch": "codex/historical-formal-fixture-repair-20260904",
+  "commit": "e8ae9f65f567f2e21b45a416fb51774ffe338792",
+  "content_sha256": "3c10261c6599eafd070d8e350b61b25275722d51f69f123ba57751584cc639cf",
+  "id": "20260904T044751Z-OPS-DETACHED-FIXTURE-REPAIR-handoff-3c10261c6599",
+  "kind": "handoff",
+  "packet": "OPS-DETACHED-FIXTURE-REPAIR",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [
+      "Independent fixture review, then current-main rollup, deterministic generation, green readiness and one new fused review."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260904T044516Z-codex-fixture-builder-f30c45ea",
+    "status": "complete",
+    "summary": "Historical fixture source e8ae9f65f567f2e21b45a416fb51774ffe338792 tree b7c7a7d78470cb44592a923248f219897cd6fd5f. Four focused developer tests passed in 2.341s, after one original defect reproduction failed with the exact missing-packet KeyError in 21.118s. No full CI, old fuse retry, production edits, or scientific run.",
+    "validation": []
+  },
+  "schema_version": 1
+}
