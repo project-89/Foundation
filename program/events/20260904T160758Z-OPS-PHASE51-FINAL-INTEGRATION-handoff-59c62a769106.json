@@ -1,0 +1,26 @@
+{
+  "actor": "phase51-final-integration-owner",
+  "at": "2026-09-04T16:07:58.495279Z",
+  "branch": "codex/phase51-publisher-fixture-repair-20260904",
+  "commit": "c70a11ee3536bd1cf2e193f6299e8e561c1a6086",
+  "content_sha256": "59c62a769106997a35f6e5c732db4ec69c191af3411daa7fe85a4ed9ebb6e3dc",
+  "id": "20260904T160758Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-59c62a769106",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit terminal owner handoff, regenerate deterministic views once, then obtain exact green owner readiness and fresh independent review. Recheck disk headroom before any new single-use full gate; retain separate frozen, unexecuted IL01 preparation."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260904T160553Z-phase51-final-integration-owner-f64e17ff",
+    "status": "complete",
+    "summary": "Repaired only publisher tamper-test preconditions: exact injected crash, one evidence commit, expected journal stage, and clean tree before tampering. Preserved final tamper regex, production storage guard, source Foundation tree and both sealed red release records. Removed only user-approved inactive Jest cache. All38 authenticated publisher tests pass; no new fused review or main movement.",
+    "validation": [
+      "Authenticated CPython3.12.11 focused publisher suite38/38 passed20.143s; diff-check passed; production publisher and Foundation subtree byte-identical; cache absent and available disk2.8GiB after cleanup."
+    ]
+  },
+  "schema_version": 1
+}
