@@ -25,6 +25,14 @@ def pair(value):
     return [value.numerator, value.denominator]
 
 
+def elapsed_pair(value):
+    # Exact sums of bounded rationals can have very large coprime components.
+    # Encode those components in hexadecimal without disabling Python's
+    # process-wide decimal conversion guard. Small outputs stay JSON integers.
+    return [x if x.bit_length() <= 1024 else "hex:" + format(x, "x")
+            for x in pair(value)]
+
+
 def rates_from_data(data):
     if type(data) is not list or not 1 <= len(data) <= 32:
         raise ProbeError("requires 1..32 channels")
@@ -102,8 +110,10 @@ def replay(tape, checkpoint=None, *, stop_after=None):
         # Elapsed sums may exceed input rational size limits: compare canonical
         # exact output rather than using the bounded input parser.
         supplied = checkpoint["elapsed"]
+        expected = elapsed_pair(elapsed)
         if (type(supplied) is not list or len(supplied) != 2
-                or any(type(x) is not int for x in supplied) or supplied != pair(elapsed)):
+                or any(type(x) is not type(y) for x, y in zip(supplied, expected))
+                or supplied != expected):
             raise ProbeError("checkpoint elapsed time mismatch")
     if stop_after is None:
         stop_after = len(tape)
@@ -116,10 +126,10 @@ def replay(tape, checkpoint=None, *, stop_after=None):
             absorbed = True
             break
         elapsed += Fraction(*item["delay"])
-        events.append({**item, "offset": offset, "elapsed": pair(elapsed)})
+        events.append({**item, "offset": offset, "elapsed": elapsed_pair(elapsed)})
         offset += 1
     return {"checkpoint": {"schema": 1, "tape_sha256": identity,
-                           "offset": offset, "elapsed": pair(elapsed)},
+                           "offset": offset, "elapsed": elapsed_pair(elapsed)},
             "events": events, "absorbed": absorbed}
 
 
