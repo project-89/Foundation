@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-04T10:06:34.555624Z",
+  "branch": "codex/il01-learning-liveness-preparation-20260904",
+  "commit": "317dc7195ce6415458d4e8135438c4df2027ab3b",
+  "content_sha256": "846c96ea89d8035fcb6c7c9f845b41cc562d831e77092af034f9e4731fe9d94d",
+  "id": "20260904T100634Z-LM-CORE-RIG-handoff-846c96ea89d8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Root and independent reviewer consume this corrected revision for the one corrected recheck; no launch or freeze before acceptance."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260904T095639Z-codex-retention-builder-v1-4-ead2525a",
+    "status": "complete",
+    "summary": "One bounded correction of the two independent FATAL findings: all literal contract identities root-qualified, strict all-owned namespace audit with Lean private/generated name normalization, and post-spawn output I/O failure kills/reaps started process groups. Original 24 fake tests retained plus two delayed-grandchild I/O regressions. Seven helper pins and marker refreshed; INVENTORY_FROZEN remains false. Original fa910595 FATAL lineage preserved. No owner source, actual begin, Lean/Lake, --apply, registration, packet or main mutation.",
+    "validation": [
+      "26 isolated fake-process tests passed in 8.142s; root-qualified identifier/delimiter census passed with 20 literal examples; in-memory Python syntax, seven exact helper hashes, frozen=false, 239 inherited read-only hashes, bash syntax, and diff checks passed. Lean contract/audit remain uncompiled."
+    ]
+  },
+  "schema_version": 1
+}

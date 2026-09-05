@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-04T09:55:26.979134Z",
+  "branch": "codex/il01-learning-liveness-preparation-20260904",
+  "commit": "88e9ceb51e93521b981cba8ca068828cfe58534d",
+  "content_sha256": "d01e7f37ab69eb45248fd93945675813fd855c20d08a2717a034058e1afead18",
+  "id": "20260904T095526Z-LM-CORE-RIG-handoff-d01e7f37ab69",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Root author corrects reviewed contract/audit under a fresh exact lease, refreshes affected seven hashes and explicitly freezes inventory only after independent corrected review; no execution is authorized by this handoff."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260904T095138Z-codex-retention-builder-v1-4-7059ffd1",
+    "status": "complete",
+    "summary": "Added only IL01 prepare_source_aperture.py at 88e9ceb5 with provisional seven-instrument hashes and INVENTORY_FROZEN=False. Helper SHA256 8a4a36818599d9e029aaf318155a14f0d6a2bd7e90485044d055d6d268321f3c. No helper execution, fake-suite repeat, aperture mutation, Work registration, source owner, actual attempt, or Lean invocation occurred.",
+    "validation": [
+      "Python -P -B -S compile of helper bytes in memory succeeded without module execution or pycache; git diff --cached --check passed; packet SHA256 remained cf0a0f12c8d34ff493b536136d2d7130a8854d98bd84033a21f8169037b0400e; helper mode0644 nlink1."
+    ]
+  },
+  "schema_version": 1
+}
