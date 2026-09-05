@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-phase51-final-integration-referee",
+  "at": "2026-09-05T05:19:47.000204Z",
+  "branch": "codex/il01-heartbeat-fixture-repair-20260905",
+  "commit": "bf0fc851142332238a0e5ed99acbe7b0d599e668",
+  "content_sha256": "c06aa9475ed819fdea086eda016d072626483195427da4fa3904dbfd7b856509",
+  "id": "20260905T051947Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-c06aa9475ed8",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this native handoff event, run only existing formal-map builder and program renderer, inspect and commit generated-only seal without another handoff. Integrator authenticates exact final descendant and obtains fresh readiness plus one new fused release before guarded cutover. Preserve failed v1 release and all prior reports. No engineering aperture or IL01 proof execution is authorized by this report."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260905T051546Z-fresh-phase51-final-integration-referee-e017abe5",
+    "status": "complete",
+    "summary": "Scoped PASS for exact candidate 91b515a4eb78eb530f0ac321ab4174510fbe5127 tree 8e4f7fe043a6258696d99f0e974a736a3c820b73. Finalized report committed at bf0fc851142332238a0e5ed99acbe7b0d599e668, report SHA-256 f7d0352f885b031eca1338cc0a045f9cb2be448fb817ba43f20edc327c8fd426. Independent test-only repair and inert-placement review; no frozen IL01 contract re-review, native engineering Review/Decision, proof work, scientific execution or credit. Original assertions and protected source/history preserved. Missing-heartbeat control reached bounded timeout and reaped wrapper; immediate survivor scan failed on transient group member, subsequent scans confirmed group absence; no rerun. Corrupted stdout remained detectable.",
+    "validation": [
+      "Focused measurement module once: 37 tests in 37.910s, OK. Missing-heartbeat control once: expected timeout and wrapper reaping passed, immediate no-survivor harness assertion failed; later read-only group/PID probes confirmed absence. Corrupted stdout control once: 1.6401905s, 2 frames, exact 265-versus-264 byte mismatch rejected, wrapper reaped/group absent. Exact readiness logs, hashes and protected deltas authenticated; no full gate or readiness rerun."
+    ]
+  },
+  "schema_version": 1
+}
