@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-09-05T18:25:31.073762Z",
+  "branch": "codex/il01-corrected-source-review-20260905",
+  "commit": "27de4ba31ea052dc56a218e365f9ea60bb77df79",
+  "content_sha256": "704f6ef8cf96276deda1855d7dc289f50fa8c39bfd74d1be7f778ca32aa1591a",
+  "id": "20260905T182531Z-LM-CORE-RIG-handoff-704f6ef8cf96",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve FATAL corrected review and blocked producer. Do not accept or move owner to main. Any proof-script or verifier-policy repair and further review needs separate explicit authority and prospective scope; no automatic review-budget renewal."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260905T181803Z-fresh-lm-core-contract-referee-f56bbc09",
+    "status": "complete",
+    "summary": "Completed the sole corrected branch-local IL01 source attack with FATAL acceptance verdict: exact owner built, actual combined audit rejected generated RingActive.eq_1 outside the frozen namespace. Preserved source, both raw calls, failed all-owned census and historical failures. No compiler, test, cache operation, retry, source change, native Candidate adjudication or credit.",
+    "validation": [
+      "Read the complete owner, literal contract, raw logs, failure and source/receipt seals; independently matched all eight retained product hashes; inspected pinned Lean lazy-equation and frontend implementation; git diff --check passed for the report."
+    ]
+  },
+  "schema_version": 1
+}
