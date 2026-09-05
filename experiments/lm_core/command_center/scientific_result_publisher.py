@@ -202,6 +202,7 @@ NURSERY_CUE_ASSOCIATION_PACKAGE = (
     "experiments.lm_core.nursery_cue_association_frontier_v1"
 )
 NURSERY_CUE_ASSOCIATION_BASE_PACKAGE: str | None = None
+NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE = "v1"
 NURSERY_CUE_ASSOCIATION_RUNNER = (
     "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py"
 )
@@ -390,6 +391,7 @@ class _CueAssociationPublisherBinding:
     result_schema: str
     complete_schema: str
     required_dependencies: tuple[Mapping[str, str], ...]
+    base_model_attribute: str = "v1"
 
 
 NURSERY_CUE_ASSOCIATION_V1_BINDING = _CueAssociationPublisherBinding(
@@ -454,6 +456,36 @@ NURSERY_CUE_ASSOCIATION_V1_2_BINDING = _CueAssociationPublisherBinding(
     required_dependencies=NURSERY_CUE_ASSOCIATION_V1_2_REQUIRED_DEPENDENCIES,
 )
 _NURSERY_CUE_ASSOCIATION_BINDING_LOCK = threading.RLock()
+NURSERY_CUE_ASSOCIATION_V1_4_PROTOCOL_ID = "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_4_GOVERNED"
+NURSERY_CUE_ASSOCIATION_V1_4_BINDING = _CueAssociationPublisherBinding(
+    protocol_id=NURSERY_CUE_ASSOCIATION_V1_4_PROTOCOL_ID,
+    experiment_id="NURSERY_CUE_ASSOCIATION_FRONTIER_V1_4",
+    command_id="RUN_NURSERY_CUE_ASSOCIATION_FRONTIER_V1_4_SCIENTIFIC",
+    prereg="experiments/lm_core/nursery_cue_association_frontier_v1_4/scientific_preregistration.json",
+    output="experiments/lm_core/results/nursery_cue_association_frontier_v1_4/governed-v1-4",
+    claim="experiments/lm_core/execution_leases/nursery_cue_association_frontier_v1_4/governed-v1-4.json",
+    package="experiments.lm_core.nursery_cue_association_frontier_v1_4",
+    base_package=NURSERY_CUE_ASSOCIATION_V1_2_PACKAGE,
+    base_model_attribute="v1_2",
+    runner="experiments/lm_core/nursery_cue_association_frontier_v1_4/runner.py",
+    validator="experiments/lm_core/nursery_cue_association_frontier_v1_4/validate_results.py",
+    executable_python_paths=(
+        *NURSERY_CUE_ASSOCIATION_V1_2_EXECUTABLE_PYTHON_PATHS,
+        "experiments/lm_core/nursery_cue_association_frontier_v1_3/__init__.py",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_3/model.py",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_3/runner.py",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_4/__init__.py",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_4/model.py",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_4/runner.py",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_4/validate_results.py",
+    ),
+    claim_id="nursery-cue-association-frontier-v1-4-scientific-execution",
+    prereg_schema="nursery-cue-association-frontier-v1-4-scientific-preregistration-v1",
+    claim_schema="nursery-cue-association-frontier-v1-4-execution-claim-v1",
+    result_schema="nursery-cue-association-frontier-v1-4-result-v1",
+    complete_schema="nursery-cue-association-frontier-v1-4-complete-v1",
+    required_dependencies=NURSERY_CUE_ASSOCIATION_V1_2_REQUIRED_DEPENDENCIES,
+)
 RECEIPT_ROOT = "experiments/lm_core/reconciliation/v2_receipts"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -3202,6 +3234,7 @@ def _use_nursery_cue_association_binding(
         "NURSERY_CUE_ASSOCIATION_CLAIM": binding.claim,
         "NURSERY_CUE_ASSOCIATION_PACKAGE": binding.package,
         "NURSERY_CUE_ASSOCIATION_BASE_PACKAGE": binding.base_package,
+        "NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE": binding.base_model_attribute,
         "NURSERY_CUE_ASSOCIATION_RUNNER": binding.runner,
         "NURSERY_CUE_ASSOCIATION_VALIDATOR": binding.validator,
         "NURSERY_CUE_ASSOCIATION_EXECUTABLE_PYTHON_PATHS": (
@@ -3446,7 +3479,7 @@ def _isolated_nursery_cue_association_validator(
                 if (
                     getattr(validator, "v1", None) is not base_validator
                     or getattr(validator.runner, "v1", None) is not base_runner
-                    or getattr(validator.model, "v1", None) is not base_model
+                    or getattr(validator.model, NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE, None) is not base_model
                 ):
                     raise PublicationError(
                         "Cue-association successor did not retain its authority-exact base"
@@ -3810,6 +3843,24 @@ PROTOCOL_ADAPTERS[NURSERY_CUE_ASSOCIATION_V1_1_PROTOCOL_ID] = (
 )
 PROTOCOL_ADAPTERS[NURSERY_CUE_ASSOCIATION_V1_2_PROTOCOL_ID] = (
     _validate_nursery_cue_association_frontier_v1_2
+)
+
+
+def _validate_nursery_cue_association_frontier_v1_4(
+    worktree: Path,
+    spec: Mapping[str, Any],
+    candidate: Mapping[str, Any],
+    receipt: Mapping[str, Any],
+    command: Mapping[str, Any],
+) -> ProtocolResult:
+    with _use_nursery_cue_association_binding(NURSERY_CUE_ASSOCIATION_V1_4_BINDING):
+        return _validate_nursery_cue_association_frontier_bound(
+            worktree, spec, candidate, receipt, command
+        )
+
+
+PROTOCOL_ADAPTERS[NURSERY_CUE_ASSOCIATION_V1_4_PROTOCOL_ID] = (
+    _validate_nursery_cue_association_frontier_v1_4
 )
 
 
