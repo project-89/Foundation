@@ -1,0 +1,38 @@
+{
+  "budget_seconds": 1200,
+  "cache_preparation_result_sha256": "3f4be376a5f6847f84ad51dabab92ecc15cc6d252b05a1b6b097b2768ed634dd",
+  "combined_sha256": "8f6942146ed8ffa9b187f8307ab9883821a2f549ff70bc5248c35c1671491ab3",
+  "credit": false,
+  "environment_overrides": {
+    "ELAN_HOME": "/Users/parzival/.elan",
+    "FOUNDATION_OFFLINE": "1",
+    "PATH": "/Users/parzival/.elan/bin:/opt/homebrew/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "input_sha256": {
+    "AXIOM_ALLOWLIST.txt": "40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd",
+    "Foundation.lean": "a4b0b1c7724ff8b061313d71d1af63bb5c618e4bd690ed49ce4cb3ee9be0cf1f",
+    "Foundation/Rung0_Substrate/SquareChainLearningLiveness.lean": "251e5199bf947c43a736c4479ba35fc89832bd9d3c8c0357a1f153854b64428e",
+    "experiments/lm_core/formalization/il01_frozen_source_validation_v2/axiom_audit.lean": "594ddf568780a319c88bca03a1411616cd76be8864fa4851abe6a2d881c0d06c",
+    "experiments/lm_core/formalization/il01_learning_liveness/axiom_audit.lean": "0ba7445dbae40c3b5320f8f47717f4fe7404e67f7db18722cfd9eaee152b7b70",
+    "experiments/lm_core/formalization/il01_learning_liveness/expected_contract.lean": "4ff94a76acf905aeddca5d5d4beefd10e031468506a30931510556ccd292553e",
+    "lake-manifest.json": "3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e",
+    "lakefile.toml": "ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22",
+    "lean-toolchain": "33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8"
+  },
+  "kind": "local_owner_validation_not_canonical_execution",
+  "maximum_lake_calls": 2,
+  "preexisting_owner_products": [],
+  "removed_environment_keys": [
+    "LEAN_PATH",
+    "LEAN_SRC_PATH",
+    "LEAN_SYSROOT",
+    "LAKE_HOME"
+  ],
+  "repair_authority_head": "db833767962b4d8e2a940f144110ab479db5ff54",
+  "repair_decision_sha256": "da8001ec8c63fcfdabe53202131d8ff0906a4db912ac398ddd39ab5794a9cb7f",
+  "source_head": "7cebd086ba67b5a568d08912bf6d04185a025f36",
+  "source_tree": "e5096d4d27b33f31c85c73314ad33877b8d784b1",
+  "started_at": "2026-09-05T18:06:00.934804+00:00"
+}

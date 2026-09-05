@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-05T18:16:48.750184Z",
+  "branch": "codex/il01-full-verification-20260905",
+  "commit": "167f9addf315340bdb52b04da93b6175c45b3dfb",
+  "content_sha256": "1be0fc3716b77fb57868e0168f4f16769f2b9b700851c5be741c9007a29dffa1",
+  "id": "20260905T181648Z-LM-CORE-RIG-handoff-1be0fc3716b7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Sole corrected independent source review of this failed exact result. Preserve failure and stop source adoption; any generated-helper repair needs separately scoped reviewed authority."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260905T175239Z-codex-retention-builder-v1-4-3ae41a57",
+    "status": "blocked",
+    "summary": "Restored and officially verified isolated/canonical caches. Fresh frozen IL01 build passed; exact combined audit failed on inherited RingActive.eq_1 outside the sole namespace. Both calls, raw logs, failure, source and product hashes preserved; no retry, source change, acceptance, main move or credit.",
+    "validation": [
+      "Two official offline cache verifications and exact COW byte/inode checks passed. One fresh owner build exit0; one combined literal/all-owned audit exit1. Post-failure frozen source and eight product hashes unchanged; git diff --check passed."
+    ]
+  },
+  "schema_version": 1
+}
