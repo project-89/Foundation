@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-05T22:21:28.363891Z",
+  "branch": "codex/run-e7af7dde-20260905t220555z-e4a53d38",
+  "commit": "be1b24ccc1bdb10b4073978f2234fa7b8576c043",
+  "content_sha256": "8cd6c63af92abf14ec5b003d2e5e714d5ea52085f0b72918dbb9231475198fc5",
+  "id": "20260905T222128Z-LM-CORE-RIG-handoff-8cd6c63af92a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct decision maker accepts or narrows exact Candidate and Review with zero scientific/capability credit; coordinator preserves settled main ancestry and IL01 integration window."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260905T221404Z-fresh-lm-core-software-referee-783fc287",
+    "status": "complete",
+    "summary": "Native software Review86f364f6f61efb4a434197a890bcd024e9bdd367b758613dddc2ce6e74e36c12 PASS at toy tier. Single independent recomputation verifies1920rows/3840endpoints/40updates; exact WITHOUT_RELEASE_RETENTION token retained. All320learnedlabels persist but28/40geometric releasegroups fail, also underoracle. Noassay/sourcechange/credit.",
+    "validation": [
+      "One read-only recompute_persisted_results.py invocation exit0, noexperimentimports/RNG/training/dynamics. Authenticated13Candidate artifacts and75source hashes. Native Review publication succeeded; git diff --check passed."
+    ]
+  },
+  "schema_version": 1
+}
