@@ -1,0 +1,100 @@
+{
+  "schema": "nursery-arbitrary-association-development-v1",
+  "tier": "toy-development-only",
+  "architecture_assignment": "unassigned",
+  "prefix": 5,
+  "histories": {
+    "H1": [
+      3,
+      5,
+      2,
+      1,
+      4
+    ],
+    "H2": [
+      4,
+      3,
+      5,
+      2,
+      1
+    ]
+  },
+  "seed_text": [
+    "2026090521",
+    "2026090522",
+    "2026090523",
+    "2026090524"
+  ],
+  "initial_states_per_seed": 8,
+  "initial_distribution": "32 independent uniform[-pi,pi) 14-phase starts; same banks byte-identical across cues, histories and arms; no filtering. Two deterministic trained matrices, not 320 independent replications.",
+  "initial_rng_namespace": "arbitrary-association-v1/initial/",
+  "random_map_rng_namespace": "arbitrary-association-v1/random-map/",
+  "rng": "PCG64 seeded by first 8 big-endian bytes of SHA256(namespace + seed_text)",
+  "arms": [
+    "learned_correct",
+    "learned_no_cue",
+    "untrained_correct",
+    "fixed_copy",
+    "random_phase",
+    "teacher_oracle"
+  ],
+  "null_arms": [
+    "learned_no_cue",
+    "untrained_correct",
+    "fixed_copy",
+    "random_phase"
+  ],
+  "training": {
+    "initial": "zero 14-phase state for every presentation; A separately zero-initialized for each history",
+    "cue_order": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "clamp_schedule": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "transient_duration": 0.25,
+    "source_cue_strength": 8,
+    "association_strength": 8,
+    "completion_duration": 20,
+    "teacher_trace_half_life": 20,
+    "teacher_trace_strength": 8,
+    "update": "Inherited V1.2 source-held decaying-output-teacher-trace completion then literal complex NLMS mu=1 from actual completed phases",
+    "presentations_per_history": 20,
+    "selection_budget": 0
+  },
+  "pulse_duration": 20,
+  "release_duration": 20,
+  "dt": 0.005,
+  "cue_strength": 8,
+  "association_strength": 8,
+  "oracle_output_clamp_strength": 8,
+  "null_scaling": "Fixed identity and independent unit-entry random-phase matrix each rescaled to learned A Frobenius norm per history. One random base per bank reused across histories/cues/starts; full matrices retained. No spectral-gain equivalence claimed.",
+  "inference_boundary": "Separate recall module imports inherited mechanics, not protocol/maps; receives states, source-only cues, matrices and physical parameters only. No output teacher or requested label. Oracle is a separate target-informed route. Scoring occurs after inference. Data-flow inspection, not host confinement.",
+  "accuracy_min": 0.75,
+  "median_error_max": 0.25,
+  "accuracy_drop_max": 0.05,
+  "accuracy_advantage_min": 0.3,
+  "paired_history_accuracy_min": 0.75,
+  "gates": "Oracle entry and learned entry each require all bank/history/cue groups accuracy>=.75 and median error<=.25. Learned cue balanced accuracy must beat each four specified nulls by >=.30 per bank/history. Paired experience dependence requires both histories correct for different taught targets on >=.75 of identical start/cue pairs per bank/cue. Retention additionally requires learned release absolute gates, cue-minus-release accuracy<=.05 per group, release advantage>=.30 vs each null per bank/history and release paired-history dependence. Oracle release diagnostic only.",
+  "retention_quantization": "8 starts implies .125 accuracy quantum; .05 allows no net loss but does not exclude turnover. Report same-trial retained/lost/gained counts separately without new threshold.",
+  "selection_budget_all_arms": 0,
+  "internal_timeout_seconds": 1140,
+  "registered_timeout_seconds": 1200,
+  "terminal_priority": [
+    "VEHICLE_ORACLE_ENTRY_FAILED",
+    "NO_LEARNED_ASSOCIATION_ENTRY",
+    "NO_ACCURACY_ADVANTAGE",
+    "NO_EXPERIENCE_DEPENDENCE",
+    "LEARNED_ARBITRARY_ASSOCIATION_WITHOUT_RELEASE_RETENTION",
+    "LEARNED_ARBITRARY_ASSOCIATION_AND_RETENTION_SUPPORTED_DEVELOPMENT"
+  ],
+  "failure_custody": "Create artifact directory exclusively before any training/RNG; retain training after each history and each completed evaluation bank exclusively; failures propagate without rerun or overwriting. Incomplete current history/bank may be lost on timeout. Final result duplicates complete units for review.",
+  "claim_ceiling": "Finite supervised learning of two specified nonidentity harmonic remappings on a supplied P5 carrier and these fixed nulls only. Teacher remains present during training completion. No unseen-map/compositional generalization, oscillator-vs-linear-readout advantage, learning-rule necessity, new carrier memories, EP, restart, continual learning, physical implementation, scientific credit or capability/rung closure."
+}
