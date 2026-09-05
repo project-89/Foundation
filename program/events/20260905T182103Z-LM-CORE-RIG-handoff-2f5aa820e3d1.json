@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T18:21:03.595819Z",
+  "branch": "codex/run-710f35d0-20260905t181213z-2644a65b",
+  "commit": "96b9d9efe7e707be0e5120a3c062f685ebcc8935",
+  "content_sha256": "2f5aa820e3d1fce2ab085fed866f237e75850797d3e9eea1c2e29e4a6a347228",
+  "id": "20260905T182103Z-LM-CORE-RIG-handoff-2f5aa820e3d1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Guarded main FF to96b9d9ef, then one separate executor run via researchctl --no-seal-candidate --timeout600."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T182003Z-codex-sol-2e53d0e8",
+    "status": "complete",
+    "summary": "Frozen execution-ready V1.4 target96b9d9efe7e707be0e5120a3c062f685ebcc8935 treea73778f0dec05dbe05ca5caf5e2caf978f23c848 contains all three native pre-execution PASS Reviews and exact corrected source. This closing custody record stays off-main; do not merge it into the frozen target.",
+    "validation": [
+      "Source and command unchanged; canonical generation validates program; contract/prereg/software native PASS, scientific one-shot unspent."
+    ]
+  },
+  "schema_version": 1
+}
