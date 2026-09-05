@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "case": "exited_success",
+      "cleanup": {
+        "group_quiescent": true,
+        "leader_exit_code": 0
+      },
+      "leader_before": 0,
+      "raw_bytes": 37,
+      "raw_sha256": "c6152f683aa01638307908038b9287fe02977a1b2f21aa574f8c2796d16bbd60"
+    },
+    {
+      "case": "exited_failure",
+      "cleanup": {
+        "group_quiescent": true,
+        "leader_exit_code": 7
+      },
+      "leader_before": 7,
+      "raw_bytes": 32,
+      "raw_sha256": "cd9c9f2b60eaa93f2fe9248c28337cbd9477e55585a5cacd11690006d9ee6b30"
+    },
+    {
+      "case": "live_leader",
+      "cleanup": {
+        "group_quiescent": true,
+        "leader_exit_code": -9
+      },
+      "leader_before": null,
+      "raw_bytes": 17,
+      "raw_sha256": "8d897253ecee046d9ea0a202dd8ee612dc1357e531ac4ee26aae59f3f87e04f0"
+    }
+  ],
+  "credit": false,
+  "finished_at": "2026-09-05T20:11:44.574318+00:00",
+  "kind": "fake_process_cleanup_only",
+  "lake_calls": 0,
+  "qualification_body_calls": 0,
+  "status": "PASS"
+}

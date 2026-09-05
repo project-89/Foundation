@@ -42,3 +42,24 @@ has exactly two Lake calls,1100-second internal/1200-second runtime bounds,
 fourteen input hashes, unchanged exact144theorem markers and a single attempt.
 The same independent integration reviewer will inspect the corrected final
 candidate before any full release fuse or registration. No budget expands.
+
+## Completed fake-only check and corrected freeze
+
+The prospective helper/note/test freeze is a6b8b362. Exactly one invocation
+completed at20:11:44.574318 UTC with all three cases PASS, zero Lake calls and
+zero qualification-body calls. Parent observations were0,7,None; cleanup
+confirmed every group absent and returned leader codes0,7,-9 respectively.
+All three raw logs stayed byte-identical after cleanup. Result SHA-256:
+7fa07cd98e0e51819f5cc6889cb37b7c11a026a23ae3cda3851f35486d1056b9.
+
+Corrected driver SHA-256:
+dda38c68c6e812138fd4ed66f4754f881f6f8edffe3e28ea24301d30c6c5ac8c.
+Corrected fourteen-input seal SHA-256:
+866eb289635789321e3f4ca925fb2c9cce884145aa23927d5b9705e8b559935f.
+The manifest binds that new seal explicitly. Its prior predicted Work ID was
+never registered; only the final corrected manifest may be registered once.
+
+Precision: the16MiB merged-log limit is a polled failure threshold, not a hard
+disk-allocation cap. Fast output can overshoot before detection, but cannot
+pass the post-exit size assertion. This nonblocking limit is explicit in the
+corrected manifest; no adversarial quota or unbounded-output guarantee is made.
