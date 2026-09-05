@@ -1,0 +1,44 @@
+# Canonical driver cleanup correction before registration
+
+2026-09-05 UTC. Independent integration preparation review identified an
+ordinary custody gap in the new, never-executed canonical driver frozen at
+8c1b3ac60b225728dacd106a4d724eb71a36e095 and closed at
+1deecbf4079d70286de606583a43c7bb76f97e67: conditional cleanup skipped an
+already-exited Lake leader's group, whose descendant might still hold the
+raw log descriptor. Detached groups also fall outside the runtime driver's
+group. This is not excused by the cooperative-host limitation.
+
+Preserve those preparatory commits. No registration, canonical attempt,
+readiness receipt or release fuse existed when the defect was found. This is
+an owner-side pre-release correction of the new driver, not a rerun/patch of
+an old proof check and not a reset of any source-review or execution budget.
+The repaired owner, actual contract, strict auditor, successful local corpus
+and source PASS remain byte-identical. No control-plane implementation changes.
+
+The correction always kills the exact group started for a Lake call, even if
+its leader has exited; reaps the leader; then checks that the group no longer
+exists before hashing or sealing raw output. Failure to establish quiescence
+raises an error instead of sealing that raw log as immutable. SIGTERM/SIGINT
+already propagate through this finally cleanup. Normal success and failure
+both traverse it. This is bounded local process-group custody, not protection
+against a hostile descendant deliberately creating another session.
+
+Before freezing updated driver/input/command hashes, run exactly one fake-only
+cleanup_regression.py invocation. It must not call main(), Lean, Lake, cache
+helpers, the runtime or any old script. It imports only the new helper and
+exercises exactly three fresh synthetic process groups: exited-success leader
+with a live writer, exited-failure leader with a live writer, and live leader
+with a live writer (the timeout/interruption cleanup path). Each group gets
+at most ten seconds to reach its expected state; cleanup has two five-second
+bounds. Total check envelope90seconds, stdout small, fresh exclusive evidence
+directory, no retry. Require the original parent-state distinction, confirmed
+group disappearance and unchanged raw bytes after cleanup. Cleanup exceptions
+preserve the failed test and prevent qualification preparation acceptance.
+
+Commit this note, new helper and regression script before that one fake-only
+invocation. Record its honest outcome, then freeze the corrected driver SHA
+in inputs.json and its new input-seal SHA in manifest.json. Qualification still
+has exactly two Lake calls,1100-second internal/1200-second runtime bounds,
+fourteen input hashes, unchanged exact144theorem markers and a single attempt.
+The same independent integration reviewer will inspect the corrected final
+candidate before any full release fuse or registration. No budget expands.

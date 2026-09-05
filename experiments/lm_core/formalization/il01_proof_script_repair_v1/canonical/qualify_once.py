@@ -39,6 +39,25 @@ def products():
             rows.append({"path": str(path.relative_to(ROOT)), "bytes": len(raw), "sha256": H(raw)})
     return rows
 
+def stop_started_group(proc):
+    """Reap the leader and confirm its entire started group is gone before sealing."""
+    # The leader may already have exited while a child retains a writable log FD.
+    # Always address the started group, never predicate cleanup on poll() alone.
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    proc.wait(timeout=5)
+    limit = time.monotonic() + 5
+    while True:
+        try:
+            os.killpg(proc.pid, 0)
+        except ProcessLookupError:
+            return {"leader_exit_code": proc.returncode, "group_quiescent": True}
+        if time.monotonic() >= limit:
+            raise RuntimeError("Started group not quiescent; raw log must not be sealed")
+        time.sleep(0.01)
+
 def main():
     def interrupted(signum, _frame):
         raise RuntimeError("Qualification interrupted by signal " + str(signum))
@@ -91,16 +110,12 @@ def main():
             assert time.monotonic() < deadline
             assert log.stat().st_size <= 16 * 1024**2
             assert code == 0, (label, code)
-        except BaseException:
-            if proc is not None and proc.poll() is None:
-                os.killpg(proc.pid, signal.SIGKILL)
-                proc.wait()
-            raise
         finally:
+            cleanup = stop_started_group(proc) if proc is not None else {"spawned": False}
             log.chmod(0o444)
             row = {"label": label, "argv": argv, "cwd": str(ROOT), "started_at": began,
                 "finished_at": utc(), "exit_code": code, "raw_bytes": log.stat().st_size,
-                "raw_sha256": H(log.read_bytes())}
+                "raw_sha256": H(log.read_bytes()), "cleanup": cleanup}
             steps.append(row)
             sealed(label + ".json", row)
             print(json.dumps(row, sort_keys=True), flush=True)
