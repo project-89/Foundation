@@ -1,0 +1,60 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "READINESS_NOT_SCIENTIFIC_RESULT",
+      "description": "Verified exact builder-custody refusal, empty stdout, absent claim/corpus and native candidate_readiness mode; preserved failed command fields.",
+      "evidence_sha256": "e44655e9c6237c955d92230d8b0da20a64a1db93a505605ff975a268ac4d1d71",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FROZEN_SOURCE_AND_COMMAND_IDENTITY",
+      "description": "Verified unchanged corrected source and transitive packages plus exact registered argv and environment.",
+      "evidence_sha256": "e44655e9c6237c955d92230d8b0da20a64a1db93a505605ff975a268ac4d1d71",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MISSING_REPAIR_DECISION",
+      "description": "Verified ten dependencies including actual prereg-status repair COMPLETE and inherited corrected qualification without rerun.",
+      "evidence_sha256": "e44655e9c6237c955d92230d8b0da20a64a1db93a505605ff975a268ac4d1d71",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCORING_AND_CLAIM_INFLATION",
+      "description": "Frozen comparator/oracle/raw-error semantics and finite incremental cue-benefit NLMS ceiling retained; no scientific result inferred.",
+      "evidence_sha256": "e44655e9c6237c955d92230d8b0da20a64a1db93a505605ff975a268ac4d1d71",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_4_SCIENTIFIC_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260905T181216Z-codex-retention-builder-v1-4-53617f48"
+  },
+  "object_sha256": "9e97d0b987e52671b2f151fbb2fa7d1678af3962bdd592d99d2e0bf8f0d0263e",
+  "object_type": "review",
+  "prepublication_commit": "3f79821a0ff8546633979872790c6d38932fcaa9",
+  "prepublication_tree": "4116aadc64925918298ec3848900e528835b56d4",
+  "punches": [],
+  "report": {
+    "bytes": 4855,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-05130357ef59be7e98e7bb07710f35d0/NURSERY_CUE_V1_4_SCIENTIFIC_SOFTWARE_REVIEW_2026-09-05.md",
+    "sha256": "e44655e9c6237c955d92230d8b0da20a64a1db93a505605ff975a268ac4d1d71"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e44655e9c6237c955d92230d8b0da20a64a1db93a505605ff975a268ac4d1d71",
+    "role": "software_reviewer",
+    "session_id": "20260905T181744Z-fresh-lm-core-software-referee-ab9cf8ef"
+  },
+  "schema_version": 2,
+  "target_sha256": "a49511507d69e027b5188e078419913cb99d38543ad105b33d2fa12b32e4478f",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-05130357ef59be7e98e7bb07710f35d0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4ab28b821e625205353967eb4e982fa9a75e9eab12df7e5b2c52c16530fc9484"
+}
