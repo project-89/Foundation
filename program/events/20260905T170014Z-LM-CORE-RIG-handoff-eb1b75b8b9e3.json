@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-05T17:00:14.385259Z",
+  "branch": "codex/nursery-cue-v13-launch-prep-20260904",
+  "commit": "c837a84a48d8f29db6443716db0f499be8c2b168",
+  "content_sha256": "eb1b75b8b9e3a2a02b77b80290063af63a15ddeb9eff21bbda6bd64f2ed1bce0",
+  "id": "20260905T170014Z-LM-CORE-RIG-handoff-eb1b75b8b9e3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register exact engineering manifest, one governed qualification, independent software Review and separate COMPLETE Decision for activation, then scientific registration and one run."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260905T165345Z-codex-retention-builder-v1-4-de4ca71f",
+    "status": "complete",
+    "summary": "Prepared exact15-path V1.4 publisher/source donor bb191a51349682717ca7f5ccb24906523b0983ae; five focused adapter tests PASS, scientific sources unchanged. Engineering manifest dry-run admissible lmw2-4c187f2d9423e87061f591d9a460604b. No science or main movement by donor work.",
+    "validation": [
+      "5 publisher tests PASS; registration dry-run admissible; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
