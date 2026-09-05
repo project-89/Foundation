@@ -1,0 +1,26 @@
+{
+  "actor": "phase51-final-integration-owner",
+  "at": "2026-09-05T22:35:33.890198Z",
+  "branch": "codex/il01-corrected-release-assembly-20260905",
+  "commit": "d615991f9a43feec4862c263452f25fdf5df22a4",
+  "content_sha256": "cc52725face0646cb460e469fc880daa0951a1bc4e4b8a0711d39534bc40d12a",
+  "id": "20260905T223533Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-cc52725face0",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Official map/program settlement then exact readiness and independent corrected integration review; new single-use full gate only after green readiness; canonical qualification remains downstream."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T223434Z-phase51-final-integration-owner-41d14312",
+    "status": "complete",
+    "summary": "Ancestry-only corrected IL01 source release assembly d615991f from final lawful main e67bc5b2, preserving closed latest-main aperture c8b4e769, prior main aperture cecef4b6 and closed dispatch review 29763c4d. Read-only preflight established only three generated overlaps; merge preferred existing main conflict hunks only there. All non-generated content from both lineages is blob-identical, all incoming paths fit packet50, Foundation tree17a4 unchanged, poisoned ancestry excluded. Original a966 fused gate remains RED. No tests/compiler/cache/main writes or canonical qualification.",
+    "validation": [
+      "Exact non-generated blob, scope, ancestry, Foundation and clean-tree assertions PASS; strict program check PASS"
+    ]
+  },
+  "schema_version": 1
+}
