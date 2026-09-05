@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-03T19:25:31.879471Z",
+  "branch": "codex/nursery-finite-law-bridge-integration-20260903",
+  "commit": "88ff0409bad1f0fd88c008c607f9bb3860f3e9b4",
+  "content_sha256": "b051def849ae06c5b829c3074ea2748b99b1d237e2f47187abf50eaea3852ad6",
+  "id": "20260903T192531Z-LM-CORE-RIG-handoff-b051def849ae",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit the generated views and handoff event; verify expected main 478efcfebb39fc03faae171d8f2c07e5f0e87f9b remains clean and unchanged; run non-fusing review-readiness for the exact clean candidate; only then independent integration review and one single-use review/cutover transaction."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T192425Z-codex-retention-sensitivity-v12-author-3380c95a",
+    "status": "complete",
+    "summary": "Prepared current-main nursery bridge integration via non-fast-forward merge 3fe0b112, preserving main 478efcfe and bridge preparation 0f368760. Sole scope conflict resolved as union; packet remains proposed with 111 unique paths. Frozen bridge implementation and manifest bytes remain identical to corrected software-reviewed source 272da4e2. Closing the short shared-view writer before readiness and independent integration review.",
+    "validation": [
+      "git diff --check passed; exact reviewed implementation path diff is empty; current-main and complete preparation histories are parents. Canonical deterministic program views rendered atomically with this handoff. No census, scientific execution, or fused review has been run by this integration preparation."
+    ]
+  },
+  "schema_version": 1
+}

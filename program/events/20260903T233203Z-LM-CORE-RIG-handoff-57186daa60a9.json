@@ -1,0 +1,22 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-03T23:32:03.194588Z",
+  "branch": "codex/nursery-finite-law-bridge-repaired-20260903",
+  "commit": "aed69e6cb66d47ac4aabd453c74d5b35abacdb40",
+  "content_sha256": "57186daa60a932f52e29348fdf869741373c3d8c5ee0c2433285aea5e3b257bf",
+  "id": "20260903T233203Z-LM-CORE-RIG-handoff-57186daa60a9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "codex",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260903T233027Z-codex-sol-e7fd42a8",
+    "status": "complete",
+    "summary": "Ancestry-merged the immutable V1 failed referee archive and separately scoped fixture repair into a fresh nursery rollup. Nursery bundle, all Lean sources and old V1 report remain byte-identical. Independent narrow source review passed 02b13ec7; release integration scopes now so the referee can commit its own repair report and receipt before final projections/readiness. No new fuse consumed.",
+    "validation": []
+  },
+  "schema_version": 1
+}

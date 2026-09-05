@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-09-03T20:35:52.198267Z",
+  "branch": "codex/nursery-finite-law-bridge-review-archive-20260903",
+  "commit": "fe244d93cfd03d2b0bc455b27787b567515e2d14",
+  "content_sha256": "ac7215c344b54642f90844b029d33bc6a486f119db14bbc91d856ba911efb476",
+  "id": "20260903T203552Z-LM-CORE-RIG-referee-ac7215c344b5",
+  "kind": "referee",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 9675,
+    "independence": "Separate reviewer agent context from the author; independently performed the earlier bounded software and custody reviews and authenticated existing attestation, log, readiness, fuse, and controller hashes after the gate ended. No source edits, tests, census, builds, readiness checks, gate invocations, or main changes during this evidence-only archive.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/NURSERY_FINITE_LAW_BRIDGE_V1_2026-09-03.md",
+    "review_kind": "design",
+    "reviewed_commit": "fe244d93cfd03d2b0bc455b27787b567515e2d14",
+    "role": "referee",
+    "session": "20260903T203316Z-fresh-lm-core-contract-referee-9a7609f5",
+    "sha256": "3745e5441f5b8a89b21a1682e2f1a43114ac43c42984660d8143de2098c29c8a",
+    "summary": "Source adoption refused: the one fused gate for candidate 592427e858620dd6edeb03ce5e70f7ec48967b4b finished RED because the positive integration-test fixture attempted git branch -M while detached; exit 1, hostile suites not run, no retry or cutover. This exact report-only HEAD fe244d93cfd03d2b0bc455b27787b567515e2d14 archives prior software FATAL/corrected PASS and custody entry-only PASS; it is not the certified-attempt candidate or a qualified harness. No adoption, no scientific credit, no empirical refutation, and no Foundation Decision.",
+    "verdict": "FATAL"
+  },
+  "schema_version": 1
+}

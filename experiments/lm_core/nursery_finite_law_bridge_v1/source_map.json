@@ -1,0 +1,16 @@
+{
+  "source_commit": "f03e55a0035417b8f494d92c26c2c7d5e2372e9b",
+  "bindings": [
+    {"path": "Foundation/Rung0_Substrate/DegreeThreeStarChain.lean", "sha256": "d218096a3c31c7a9b42e1019ae82006a7812f070e755cf913c90fa08725c7729", "declarations": ["Site", "center", "leftArm", "spoke", "rightArm", "connectorLeft", "connectorRight"]},
+    {"path": "Foundation/Rung0_Substrate/CLR.lean", "sha256": "c1aafbf9cbca8fb9f22de9725e6911de8fbc0209fd16ef3ffed0b64e8ad1a871", "declarations": ["clrDrift"]},
+    {"path": "Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean", "sha256": "07c629b9cc725ec84e6d4ffbaeb2ced0763f9b19d47d00a7c18685d7903d3551", "declarations": ["selectedReciprocalCLREuler", "setReciprocalBond"]},
+    {"path": "Foundation/Rung0_Substrate/SizeParametricStarChainCLRWitness.lean", "sha256": "b79173e0bcd185bbe04b5ae2df7d3a568aa1880ddabb187e2ea0458166dc6e93", "declarations": ["a", "b", "d", "cycleRadius", "taskBaseNat_euler_exact", "targetReadout", "maskResidual", "selectUniqueHot", "initialEdgeValue", "scheduledEdgeLevel"]},
+    {"path": "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcess.lean", "sha256": "ab74c59084c6fcf734d08dc6ddfff6561c18ae869e2acdb224698dc5b8aeadf4", "declarations": ["actualActuator", "prospectivePolicy", "initialPhase"]},
+    {"path": "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocal.lean", "sha256": "19f0c31d915b4b03d23b53c2e1cea3e5debe0f66dfc0cc358a2c050504422a2b", "declarations": ["LocalAligned", "localWriteAdmissible", "localJointLaw", "actualActuator_localAligned_exact"]},
+    {"path": "Foundation/Rung0_Substrate/FiniteRecordBudgetAdaptiveProcess.lean", "sha256": "286124f49d14429b1d37fb8cb1f9a4f7f470136baf794166e1851f1050294a0d", "declarations": ["RawRecord", "ExactHistory", "preCoupling", "policyAt", "advance"]},
+    {"path": "Foundation/Rung0_Substrate/DyadicKuramotoGeneratorDynkinBinding.lean", "sha256": "d34fca7ce98f64f1919db11612025dd530527061c332a8955e6b066e63e5d85c", "declarations": ["indexedCyclicNeighbor"]},
+    {"path": "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility.lean", "sha256": "1f1f96e2680c94e79e708e6efd7d06e86976fc7af44ba4268a1d8a7e84364e42", "declarations": ["LocalVolumeCoreSite", "localVolumeCorePhaseRestrict", "LocalVolumeActualFieldAdapted"]},
+    {"path": "Foundation/Rung0_Substrate/SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility.lean", "sha256": "267e71ad366902327e9cde9cd7d2b1e9a4da20efe2d86e7c37a5b8846a51e84b", "declarations": ["localVolumeAddressedUpdate", "localVolumeCoreAddressedUpdate_countCore_compatible", "localVolumeAddressedUpdate_outsideCore", "localVolumeBudgetOneRadiusTwo_three_four_update_regression", "localVolumeBudgetRadiusOne_halo_countIncrement", "localVolumeBudgetOneRadiusTwo_alignedOutside_countIncrement", "localVolumeBudgetZero_update_stopped_policy_present"]}
+  ],
+  "trust_boundary": "Names and file hashes identify reviewed mathematical sources; they do not mechanically prove that this Python translation refines them. No compiled-cache, transitive-source-closure or runtimeReceipt claim."
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-03T19:34:32.733677Z",
+  "branch": "codex/nursery-finite-law-bridge-integration-20260903",
+  "commit": "592427e858620dd6edeb03ce5e70f7ec48967b4b",
+  "content_sha256": "69896852554a3ad7682d8841f00d857c354acc5fd66e9489d9a6e9d7f00df3fd",
+  "id": "20260903T193432Z-LM-CORE-RIG-handoff-69896852554a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this post-freeze closure archive on the preparation branch. Follow the separate driver at 592427e8: green exact readiness, independent adoption review, then one single-use gate and guarded cutover only if green. No long shared writer lease is required."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T193221Z-codex-retention-sensitivity-v12-author-d5f27411",
+    "status": "complete",
+    "summary": "Canonical formal-map and program-view custody are settled at frozen candidate 592427e858620dd6edeb03ce5e70f7ec48967b4b, tree fbb388b70d807ca56ecdd36df884da28a8656531. Refresh changes only generated anchors and bindings to the already authorized packet bytes; no bridge, Lean, claim, controller or execution code changed. This post-freeze closure is archival only and is not part of the frozen candidate. Release the shared writer while the detached owner-readiness check runs.",
+    "validation": [
+      "Canonical build_formal_declaration_map.py --write and foundationctl render completed; git diff --check passed. Research hypotheses (38), backlog (44), and rig-local status checks passed. The formal-map delta consists of commit anchors and current LM-CORE-RIG packet byte/blob/hash bindings; prior red readiness receipts remain preserved. No review fuse or experiment attempt consumed."
+    ]
+  },
+  "schema_version": 1
+}

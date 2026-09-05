@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-fixture-referee",
+  "at": "2026-09-03T23:34:10.381570Z",
+  "branch": "codex/detached-fixture-review-archive-20260903",
+  "commit": "5654513d991c7b24b37f935e7523fef12d4a6e9d",
+  "content_sha256": "566793a34c386373ee2b27886e91fd68484faef06fa355e71c201ebbab1db8af",
+  "id": "20260903T233410Z-OPS-DETACHED-FIXTURE-REPAIR-referee-566793a34c38",
+  "kind": "referee",
+  "packet": "OPS-DETACHED-FIXTURE-REPAIR",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 4848,
+    "independence": "Separate reviewer agent context from author/builder. Independently executed four bounded Git counterchecks and static AST comparison against pinned source. No expensive lifecycle test, CI, Lean, nursery census, readiness, or fused gate was run by the reviewer. This record archives the completed review without a new review round.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/DETACHED_FIXTURE_REPAIR_2026-09-03.md",
+    "review_kind": "software",
+    "reviewed_commit": "5654513d991c7b24b37f935e7523fef12d4a6e9d",
+    "role": "referee",
+    "session": "20260903T233250Z-fresh-fixture-referee-8356348f",
+    "sha256": "61fa966c4efdb84bfa122ec92300f77e76579f66bce06833aec3f85ccbb37e8c",
+    "summary": "Narrow fixture-source PASS at 02b13ec76e59defc138997ef04401afb9315175a, tree 80b7564eff54c20bff6fb7b6a632d21e685b9432, test blob ebe8ca080b574d9448b4570c1374d61bd8d36ae1. Four independent real-Git adversaries preserved exact HEAD/tree, overlays, and source refs; both genuinely detached cases reproduced the old exit128. Whole-module AST comparison confirms original assertions unchanged. Owner initial dirty-overlay refusal is preserved; later clean lifecycle PASS is explicitly owner-supplied. reviewed_commit binds the later report-only archive, not a certified final candidate. No integration approval, old-gate retry, adoption, or credit.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

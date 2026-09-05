@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-03T23:26:33.158932Z",
+  "branch": "codex/detached-fixture-repair-20260903",
+  "commit": "15a37c6a3a1371d1a0160e554fff4de95426f5b5",
+  "content_sha256": "82c2454bbe0831e8143e2d0d375eb547730d90ac5772fd014f4ab35a8ec7b78b",
+  "id": "20260903T232633Z-OPS-INTAKE-handoff-82c2454bbe08",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "?? docs/intake/DETACHED_FIXTURE_REPAIR_2026-09-03.md",
+      "?? program/events/20260903T232544Z-OPS-DETACHED-FIXTURE-REPAIR-decision-6575f247b1f4.json",
+      "?? program/packets/OPS-DETACHED-FIXTURE-REPAIR.json"
+    ],
+    "model": "codex",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260903T232532Z-foundation-intake-author-73baab46",
+    "status": "complete",
+    "summary": "Created the fresh proposed OPS-DETACHED-FIXTURE-REPAIR packet through standing intake authority; exact test, contract, report and projection scopes only; retired packets and failed nursery review preserved.",
+    "validation": []
+  },
+  "schema_version": 1
+}
