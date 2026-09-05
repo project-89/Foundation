@@ -1,0 +1,109 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_SUBSTITUTION",
+      "description": "Independently bind RunReceipt self-hash, 84 inputs, seven outputs, four-file corpus Merkle, source bytes, argv/environment and Git ancestry.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENDPOINT_ERROR_LAUNDERING",
+      "description": "Recompute ranks and exact requested output error equality for all 2296 retained endpoint vectors.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ASYMMETRIC_FLOOR_OR_MISSING_COMPARATOR",
+      "description": "Recompute literal symmetric-floor paired medians with both mandatory comparison arms; no at-floor paired ties manufactured support.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POOLING_OR_PREFIX_RESCUE",
+      "description": "Recompute all 56 target and four-seed conjunctions and frozen 11-token priority; P1 excluded from frontier.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ORACLE_DIAGNOSTIC_VETO_SMUGGLING",
+      "description": "Preserve frozen absolute oracle gates despite negative relative diagnostics; no retired comparator veto added.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACCURACY_OR_PHYSICAL_PRECISION_INFLATION",
+      "description": "Explicitly reject accuracy gain over no-cue: both are 160/160 correct. Residual benefit is numerical convergence, not certified physical resolution.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RELEASE_OR_REPLICATION_INFLATION",
+      "description": "Bind source release path and finite persisted endpoints without claiming full-state reconstruction, new dynamics execution or independent replication.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEGRADED_CUE_CHERRY_PICKING",
+      "description": "Report dropout 6/56 retained target gates alongside half-strength 56/56; both remain diagnostic.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_4_SCIENTIFIC_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "foundation-ci",
+    "target_session_id": "20260905T182156Z-foundation-ci-84e201b0"
+  },
+  "object_sha256": "87db437c75f40c733b8379b46eae909d264d654bcb5e34e5c046b41bbb8cec9a",
+  "object_type": "review",
+  "prepublication_commit": "d89efec4890da2461a7f62d1d5af01763e4d111d",
+  "prepublication_tree": "1c6554110724a0f08c7e801a8998b616ba5993be",
+  "punches": [
+    {
+      "description": "Mandatory interpretation limit, not an assay defect: learned and learned-no-cue both achieve 160/160 target correctness at cue and release. Positive scope is paired numerical residual benefit under already target-bearing initialization.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "punch_id": "NO_ACCURACY_ADVANTAGE",
+      "severity": "P2"
+    },
+    {
+      "description": "The 1e-15 floor is an inherited numerical scoring convention. Near-floating-point residuals do not certify physical accuracy or integration error; no metric change or retry requested.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "punch_id": "NUMERICAL_NOT_PHYSICAL_PRECISION",
+      "severity": "P2"
+    },
+    {
+      "description": "Full states, trajectories and association arrays were not retained by the frozen design. Recompute endpoint-vector arithmetic and bind source custody, without claiming independent state-to-distance or dynamics replication.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "punch_id": "ENDPOINT_REVIEW_NOT_DYNAMICS_REPLICATION",
+      "severity": "P3"
+    },
+    {
+      "description": "Source dropout retains only 6/56 target gates despite half-strength retaining 56/56; degraded diagnostics cannot rescue or veto the primary token.",
+      "evidence_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+      "punch_id": "DROPOUT_FRAGILITY",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 11572,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-05130357ef59be7e98e7bb07710f35d0/NURSERY_CUE_V1_4_SCIENTIFIC_RESULT_REVIEW_2026-09-05.md",
+    "sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea"
+  },
+  "review_kind": "result",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "11e60ebe7d03e29039380f374ccc618507b51a4055e8211f59543e271e6224ea",
+    "role": "result_reviewer",
+    "session_id": "20260905T183308Z-fresh-lm-core-contract-referee-fac06b0f"
+  },
+  "schema_version": 2,
+  "target_sha256": "b099c8348125c31de6bee09f1f62d9830dfbb834a13536131e8ea05b5091f4e3",
+  "target_type": "run_receipt",
+  "verdict": "PASS",
+  "work_id": "lmw2-05130357ef59be7e98e7bb07710f35d0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4ab28b821e625205353967eb4e982fa9a75e9eab12df7e5b2c52c16530fc9484"
+}
