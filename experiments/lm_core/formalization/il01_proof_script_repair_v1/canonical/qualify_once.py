@@ -119,6 +119,9 @@ def main():
             steps.append(row)
             sealed(label + ".json", row)
             print(json.dumps(row, sort_keys=True), flush=True)
+        # Cleanup may have stopped a late writer after the pre-cleanup size check.
+        # Preserve that complete row/log, then reject oversize before another call.
+        assert steps[-1]["raw_bytes"] <= 16 * 1024**2, "Final sealed log exceeds16MiB"
     try:
         invoke("01_fresh_owner_build", ["lake", "--rehash", "--no-cache", "build", MODULE])
         built = products()

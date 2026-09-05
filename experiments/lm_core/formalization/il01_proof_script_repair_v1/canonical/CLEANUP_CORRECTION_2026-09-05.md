@@ -63,3 +63,23 @@ Precision: the16MiB merged-log limit is a polled failure threshold, not a hard
 disk-allocation cap. Fast output can overshoot before detection, but cannot
 pass the post-exit size assertion. This nonblocking limit is explicit in the
 corrected manifest; no adversarial quota or unbounded-output guarantee is made.
+
+## Final-size acceptance-order correction
+
+The same independent preparatory review found that the size assertion still
+preceded group cleanup, so a late descendant could append between that stat
+and termination. Add a normal-return assertion against the sealed step's
+post-quiescence raw_bytes, after preserving its log/row and before the next
+call. Error paths already fail. The existing three-case helper itself is
+unchanged and its closed fake-only test is not rerun; this note does not
+claim the complete qualification body was tested by those helper cases.
+
+Final driver SHA-256:
+de51dda5c4d99498bf3d2de69e5616b5ba5e61157b05d214ee80c85d1be162fd.
+Final fourteen-input seal SHA-256:
+229267bdde3819a0ce731553620688c8a26ce5f51438f82ae02213b8e45bbcd3.
+The earlier8c1b/f8e539b3/df727527 preparation remains in ancestry, and none
+of its predicted identities was registered or executed. No release fuse,
+canonical attempt or mathematical repair budget has been consumed by this
+pre-release acceptance-order correction. Source234537ab, accepted auditor,
+literal contract, all local receipts and independent source PASS stay exact.
