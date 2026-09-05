@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CORPUS_OR_SOURCE_SUBSTITUTION",
+      "description": "Check exact Candidate, source Git blobs, 74 source hashes, corpus size/hash, frozen source diff and focused receipt.",
+      "evidence_sha256": "3c74f185a2b471164eaa622fd83b5ce003db46b9d758d55f24f72e170f68bb09",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_TARGET_OR_TEACHER",
+      "description": "Attack initial-bank conditioning, no-cue target-vector leakage, output-teacher injection and release association contamination.",
+      "evidence_sha256": "3c74f185a2b471164eaa622fd83b5ce003db46b9d758d55f24f72e170f68bb09",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCORER_OR_GATE_COUNTERFEIT",
+      "description": "Independently recompute all 3200 endpoint distance/ranking receipts and every seed/target gate without model imports or dynamics.",
+      "evidence_sha256": "3c74f185a2b471164eaa622fd83b5ce003db46b9d758d55f24f72e170f68bb09",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POOLED_OR_TURNOVER_RETENTION",
+      "description": "Recompute seed-level comparisons and paired same-trial retention; expose 11 lost plus 11 newly correct no-cue trials despite equal aggregate accuracy.",
+      "evidence_sha256": "3c74f185a2b471164eaa622fd83b5ce003db46b9d758d55f24f72e170f68bb09",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COPY_OR_REPLICATION_OVERCLAIM",
+      "description": "Expose identical source/output harmonic templates, absent fixed-copy or equal-norm alternative map, 64 independent starts and one trained A.",
+      "evidence_sha256": "3c74f185a2b471164eaa622fd83b5ce003db46b9d758d55f24f72e170f68bb09",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REDUNDANT_SPECIFICITY_CONTROL",
+      "description": "Verify cyclic wrong-cue trajectories duplicate correct-cue trajectories and no-cue requested-label endpoints are identical; narrow their evidential independence.",
+      "evidence_sha256": "3c74f185a2b471164eaa622fd83b5ce003db46b9d758d55f24f72e170f68bb09",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CREDIT_OR_SCOPE_EXPANSION",
+      "description": "Constrain positive result to one toy finite pattern completion/cue-transfer probe, excluding scientific/capability credit, arbitrary mapping, oscillator necessity and whole-mind claims.",
+      "evidence_sha256": "3c74f185a2b471164eaa622fd83b5ce003db46b9d758d55f24f72e170f68bb09",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_TARGET_NEUTRAL_CUE_DEVELOPMENT_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260905T191042Z-codex-retention-builder-v1-4-20b933cc"
+  },
+  "object_sha256": "878978c9d1c8993cca16ccd81492778b149d31ef62f1b6157935b493506b712f",
+  "object_type": "review",
+  "prepublication_commit": "67c3bd398baee1bf6462187a545bf71b8723a9bb",
+  "prepublication_tree": "6cbc1231659af3ac8a435efe1a67869bdf0922ce",
+  "punches": [],
+  "report": {
+    "bytes": 7541,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9caa181b97d22e2c0f7f33107d031dad/SOFTWARE_RESULTS_REVIEW.md",
+    "sha256": "3c74f185a2b471164eaa622fd83b5ce003db46b9d758d55f24f72e170f68bb09"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "3c74f185a2b471164eaa622fd83b5ce003db46b9d758d55f24f72e170f68bb09",
+    "role": "software_reviewer",
+    "session_id": "20260905T191816Z-fresh-lm-core-software-referee-63e14f11"
+  },
+  "schema_version": 2,
+  "target_sha256": "c62760ef5563babe2269f564af8b555d08db5fe3e26ec2e7418f1e19270fd511",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9caa181b97d22e2c0f7f33107d031dad",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "ad8020cb8d3ed797e06ee8b3162ee784bf2ef21c35c7fc2fc7edc918cc487e85"
+}
