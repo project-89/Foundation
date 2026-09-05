@@ -1,5 +1,8 @@
 """Bounded V1.4 publisher activation checks; no science or result publication."""
 from dataclasses import replace
+from contextlib import ExitStack
+import hashlib
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -21,17 +24,65 @@ class CueV14PublisherTests(unittest.TestCase):
         self.assertIs(publisher._protocol_adapter(publisher.NURSERY_CUE_ASSOCIATION_V1_2_PROTOCOL_ID), publisher._validate_nursery_cue_association_frontier_v1_2)
 
     def test_binding_routes_and_restores_on_failure(self):
-        before = (publisher.NURSERY_CUE_ASSOCIATION_PROTOCOL_ID, publisher.NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE)
+        before = (publisher.NURSERY_CUE_ASSOCIATION_PROTOCOL_ID, publisher.NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE, publisher.NURSERY_CUE_ASSOCIATION_PREREG_STATUS)
         b = publisher.NURSERY_CUE_ASSOCIATION_V1_4_BINDING
         def inspect(*args):
             self.assertEqual(publisher.NURSERY_CUE_ASSOCIATION_PROTOCOL_ID, b.protocol_id)
             self.assertEqual(publisher.NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE, "v1_2")
+            self.assertEqual(publisher.NURSERY_CUE_ASSOCIATION_PREREG_STATUS, "source-only-unregistered")
             self.assertEqual(publisher.NURSERY_CUE_ASSOCIATION_OUTPUT, b.output)
             raise publisher.PublicationError("injected")
         with patch.object(publisher, "_validate_nursery_cue_association_frontier_bound", side_effect=inspect):
             with self.assertRaisesRegex(publisher.PublicationError, "injected"):
                 publisher._protocol_adapter(b.protocol_id)(ROOT, {}, {}, {}, {})
-        self.assertEqual(before, (publisher.NURSERY_CUE_ASSOCIATION_PROTOCOL_ID, publisher.NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE))
+        self.assertEqual(before, (publisher.NURSERY_CUE_ASSOCIATION_PROTOCOL_ID, publisher.NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE, publisher.NURSERY_CUE_ASSOCIATION_PREREG_STATUS))
+
+    def test_frozen_prereg_status_through_real_publisher_predicate(self):
+        # Exercise the real prereg predicate without a lease, corpus or assay.
+        # Earlier custody checks are isolated here; reaching the claim boundary
+        # proves this exact frozen prereg passed, not that a result is accepted.
+        class PreregAccepted(Exception): pass
+        bindings = (
+            publisher.NURSERY_CUE_ASSOCIATION_V1_BINDING,
+            publisher.NURSERY_CUE_ASSOCIATION_V1_1_BINDING,
+            publisher.NURSERY_CUE_ASSOCIATION_V1_2_BINDING,
+            publisher.NURSERY_CUE_ASSOCIATION_V1_4_BINDING,
+        )
+        before = publisher.NURSERY_CUE_ASSOCIATION_PREREG_STATUS
+        for b in bindings:
+            raw = (ROOT / b.prereg).read_bytes()
+            frozen = json.loads(raw)
+            expected = "source-only-unregistered" if b is bindings[-1] else "source-donor-frozen"
+            self.assertEqual(b.prereg_status, expected)
+            self.assertEqual(frozen["status"], expected)
+            spec = {
+                "dependencies": list(b.required_dependencies),
+                "question": {"protocol_evidence_id": b.protocol_id},
+                "claim_ceiling": [{"claim_id": b.claim_id, "max_rung": 0}],
+            }
+            command = {"command_id": b.command_id, "cwd": ".", "argv": [
+                "experiments/lm_core/run_exact_python.sh", b.runner, "--mode", "governed",
+                "--out-dir", b.output, "--lease-claim", b.claim,
+            ]}
+            receipt = {"command_id": b.command_id, "authority_commit": "0" * 40}
+            for status in (expected, "unexpected", None,
+                           "source-donor-frozen" if expected != "source-donor-frozen" else "source-only-unregistered"):
+                with self.subTest(protocol=b.protocol_id, status=status), ExitStack() as stack:
+                    stack.enter_context(publisher._use_nursery_cue_association_binding(b))
+                    stack.enter_context(patch.object(publisher, "_validate_nursery_cue_association_write_scope"))
+                    stack.enter_context(patch.object(publisher, "_authenticate_nursery_cue_association_executable_python", return_value={}))
+                    stack.enter_context(patch.object(publisher, "_git_blob_artifact", return_value={"sha256": hashlib.sha256(raw).hexdigest()}))
+                    stack.enter_context(patch.object(publisher, "_strict_json_file", return_value={**frozen, "status": status}))
+                    boundary = stack.enter_context(patch.object(publisher, "_artifact", side_effect=PreregAccepted))
+                    if status == expected:
+                        with self.assertRaises(PreregAccepted):
+                            publisher._validate_nursery_cue_association_frontier_bound(ROOT, spec, {}, receipt, command)
+                        boundary.assert_called_once_with(ROOT, b.claim)
+                    else:
+                        with self.assertRaisesRegex(publisher.PublicationError, "preregistration bindings drifted"):
+                            publisher._validate_nursery_cue_association_frontier_bound(ROOT, spec, {}, receipt, command)
+                        boundary.assert_not_called()
+                self.assertEqual(publisher.NURSERY_CUE_ASSOCIATION_PREREG_STATUS, before)
 
     def test_isolated_validator_authenticates_actual_module_graph(self):
         b = publisher.NURSERY_CUE_ASSOCIATION_V1_4_BINDING
