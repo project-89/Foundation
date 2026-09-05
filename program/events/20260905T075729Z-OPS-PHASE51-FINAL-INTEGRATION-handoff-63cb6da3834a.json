@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-phase51-final-integration-referee",
+  "at": "2026-09-05T07:57:29.978263Z",
+  "branch": "codex/il01-accepted-aperture-integration-20260905",
+  "commit": "765e551bfcb4d6321b31d55794d4c0f1cf69b23a",
+  "content_sha256": "63cb6da3834af64e01f5de6abc66412404877fe0c744e4b3e4cd576ea44164c1",
+  "id": "20260905T075729Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-63cb6da3834a",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit only this native referee handoff; use the explicitly permitted deterministic formal-map/program generators for a generated-only seal. Integrator must authenticate that final descendant, obtain fresh owner readiness, and use one new fused green release plus guarded cutover. No main movement or formal authoring is authorized by this static PASS."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260905T074804Z-fresh-phase51-final-integration-referee-fed66607",
+    "status": "complete",
+    "summary": "Independent static integration PASS for exact owner candidate a28554b91e1db6ef08f11877aae91dd2d6bfdace, tree 6c1709275062384fcaa7b274f44ac3f4a0a1a3de. Final report committed at 765e551bfcb4d6321b31d55794d4c0f1cf69b23a, SHA-256 dfb47e43ad2ae769c2a3e8b4cd65dcf5b67ee2578ca2dbb6e83c6f85c8d88f26. Accepted engineering closure, exact ordered 114-to-115 aperture, prior failures and zero-credit ceiling preserved; no proof authoring or test/gate rerun.",
+    "validation": [
+      "Read-only Git ancestry/path-mode-blob, object/report/receipt/readiness/log/runtime/controller hashes, generated structural deltas, distinct native roles and symlink-aware absence checks passed. Report-only git diff --check passed. No helper, fake suite, Lean, proof runner, readiness or release gate invoked."
+    ]
+  },
+  "schema_version": 1
+}
