@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-09-05T18:39:47.623452Z",
+  "branch": "codex/run-710f35d0-20260905t182154z-ebcd4821",
+  "commit": "841f041ec45ff35a5cc0c569562187967760469d",
+  "content_sha256": "47f5af2a8bd5a723a9a3281665464b6dbc0e93db9ca750d061e6acbe855e8638",
+  "id": "20260905T183947Z-LM-CORE-RIG-handoff-47f5af2a8bd5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct terminal adjudicator reviews exact sealed result and native Review, preserving all interpretation limits. No render or main movement by referee."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260905T183308Z-fresh-lm-core-contract-referee-fac06b0f",
+    "status": "complete",
+    "summary": "Independent result Review PASS 87db437c75f40c733b8379b46eae909d264d654bcb5e34e5c046b41bbb8cec9a binds RunReceipt b099c8348125c31de6bee09f1f62d9830dfbb834a13536131e8ea05b5091f4e3 and recomputed THROUGH_P5. No accuracy gain over target-bearing no-cue; numerical residual benefit only. No scientific rerun, RNG or qualification.",
+    "validation": [
+      "Independent stdlib-only endpoint and corpus recomputation exited zero; all 2296 endpoints and 56 target gates verified."
+    ]
+  },
+  "schema_version": 1
+}
