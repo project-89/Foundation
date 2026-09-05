@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_TWO_PATH_SOURCE",
+      "description": "Verified exact two donor hashes, scoped Candidate receipt and unchanged scientific package.",
+      "evidence_sha256": "454f48bb4e65b18eb5216e792279065e77b4d351ac84a52ff06eca1c2ef55cfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERSION_STATUS_CROSS_CONTAMINATION",
+      "description": "Exact per-version statuses preserve old defaults; no global multi-status allowance or prereg rewrite.",
+      "evidence_sha256": "454f48bb4e65b18eb5216e792279065e77b4d351ac84a52ff06eca1c2ef55cfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REAL_PREREG_PREDICATE",
+      "description": "Native regression exercises four real frozen preregs and rejects twelve wrong, missing or cross-version statuses before claim boundary.",
+      "evidence_sha256": "454f48bb4e65b18eb5216e792279065e77b4d351ac84a52ff06eca1c2ef55cfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BINDING_LEAKAGE",
+      "description": "Lock and finally restoration cover new status; injected failure and versioned cases check restoration.",
+      "evidence_sha256": "454f48bb4e65b18eb5216e792279065e77b4d351ac84a52ff06eca1c2ef55cfb",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NATIVE_RECEIPT_SUBSTITUTION",
+      "description": "Verified native six-test receipt and raw stream hashes without rerunning tests.",
+      "evidence_sha256": "454f48bb4e65b18eb5216e792279065e77b4d351ac84a52ff06eca1c2ef55cfb",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_V1_4_PREREG_STATUS_REPAIR_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260905T180038Z-codex-retention-builder-v1-4-a576f600"
+  },
+  "object_sha256": "b462e837ace33293b2d71dbd96f2d46c6590be8e36c941b06bffe5a4a5f3d175",
+  "object_type": "review",
+  "prepublication_commit": "5febcca7ee2b68d4cdfefc01345fd042d19988b6",
+  "prepublication_tree": "0359bcb2f31606c74b06d61e3f4941afd2a6254f",
+  "punches": [],
+  "report": {
+    "bytes": 5177,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ded77c11a4362f569078aec7b9acb334/NURSERY_CUE_V1_4_PREREG_STATUS_CORRECTED_SOFTWARE_REVIEW_2026-09-05.md",
+    "sha256": "454f48bb4e65b18eb5216e792279065e77b4d351ac84a52ff06eca1c2ef55cfb"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "454f48bb4e65b18eb5216e792279065e77b4d351ac84a52ff06eca1c2ef55cfb",
+    "role": "software_reviewer",
+    "session_id": "20260905T180210Z-fresh-lm-core-software-referee-99a598f2"
+  },
+  "schema_version": 2,
+  "target_sha256": "b25ddcbe9d8757edeaeebedb3ddf88e535f5806b65c5aaa80c102770ac37bf61",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-ded77c11a4362f569078aec7b9acb334",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "266493afc96ab0efe1b42648f39bbe835a86a3af810b22bed9444439ae0687c9"
+}
