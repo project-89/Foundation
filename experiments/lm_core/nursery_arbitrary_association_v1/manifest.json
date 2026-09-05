@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "display_id": "NURSERY_ARBITRARY_ASSOCIATION_DEVELOPMENT_V1",
+  "experiment_type": "toy",
+  "question_key": "nursery-arbitrary-association-development-v1",
+  "question": "Can identical source cues select different supplied P5 output patterns according to two fixed supervised teaching histories, beat no-cue, disabled-learning and specified norm-matched copy/random nulls, and retain the recalled output during finite carrier-only release?",
+  "protocol_evidence_id": null,
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0035",
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "role": "primary",
+      "relation": "discriminate"
+    }
+  ],
+  "read_paths": [
+    "experiments/lm_core/nursery_arbitrary_association_v1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2",
+    "experiments/lm_core/run_exact_python.sh"
+  ],
+  "write_paths": [
+    "experiments/lm_core/nursery_arbitrary_association_v1/artifacts"
+  ],
+  "command": {
+    "command_id": "RUN_ARBITRARY_ASSOCIATION_DEVELOPMENT_V1",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_arbitrary_association_v1/run.py",
+      "--run",
+      "--output",
+      "experiments/lm_core/nursery_arbitrary_association_v1/artifacts/result.json"
+    ],
+    "cwd": "."
+  },
+  "claim": {
+    "claim_id": "arbitrary-association-development-v1",
+    "max_rung": 0,
+    "statement": "Development evidence only for two specified supervised nonidentity remappings on the supplied P5 carrier, 32 independent starts crossed into 320 trials per arm, and the fixed comparison maps. Report entry separately from retention and preserve either outcome. No unseen-rule generalization, oscillator-vs-linear-readout superiority, learning-rule necessity, new carrier memory, EP, restart, continual learning, physical or scientific validation, architecture or capability credit."
+  },
+  "scheduling": {
+    "priority": "P1",
+    "concurrency_group": "nursery-arbitrary-association-development-v1",
+    "resource_class": "experiment_light",
+    "conflicts_with": []
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-9caa181b97d22e2c0f7f33107d031dad",
+      "work_spec_sha256": "ad8020cb8d3ed797e06ee8b3162ee784bf2ef21c35c7fc2fc7edc918cc487e85",
+      "decision_sha256": "39a0fb56c6bf625afc0587998dcfa601a6d0d9867741faca67d428df338fe079"
+    }
+  ]
+}
