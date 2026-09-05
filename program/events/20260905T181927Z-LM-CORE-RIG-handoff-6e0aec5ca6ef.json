@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-05T18:19:27.637029Z",
+  "branch": "codex/run-710f35d0-20260905t181213z-2644a65b",
+  "commit": "48bfac4a28cf736eb4315105daa083e45417aee1",
+  "content_sha256": "6e0aec5ca6eff15bd221658751fd2ec8a0c622927437f312a72bbee601ee25ed",
+  "id": "20260905T181927Z-LM-CORE-RIG-handoff-6e0aec5ca6ef",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Coordinator settles pre-execution review lineage; distinct executor performs one frozen scientific run only after gate admission, followed by independent result review and distinct Decision."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260905T181744Z-fresh-lm-core-software-referee-ab9cf8ef",
+    "status": "complete",
+    "summary": "Published independent scientific software readiness PASS for exact repair-bound V1.4 Candidate. Verified custody-only exit2 before seed conversion, immutable corrected source, exact argv and ten dependencies. No scientific result claimed and no test qualification repeated.",
+    "validation": [
+      "Read exact source/custody bindings and raw readiness receipt; verified hashes, source identity, absent claim/corpus; native software Review published."
+    ]
+  },
+  "schema_version": 1
+}
