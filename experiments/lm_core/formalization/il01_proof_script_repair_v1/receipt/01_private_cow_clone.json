@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "import json,sys; from pathlib import Path; from ci.review_gate import cache_source_path,clone_cache; print(json.dumps(clone_cache(cache_source_path(Path(sys.argv[1])),Path(sys.argv[2])),sort_keys=True))",
+    "/Users/parzival/workspace/foundation-main",
+    "/private/tmp/foundation-il01-proof-script-repair.59kASS/worktree"
+  ],
+  "cwd": "/private/tmp/foundation-il01-proof-script-repair.59kASS/worktree",
+  "exit_code": 0,
+  "finished_at": "2026-09-05T19:51:01.588148+00:00",
+  "label": "01_private_cow_clone",
+  "raw_bytes": 241,
+  "raw_sha256": "979eb71b47fdef46704ee1ab5a7d8f2669619484eb2d3909bce35be69645ff61",
+  "started_at": "2026-09-05T19:48:53.733764+00:00"
+}

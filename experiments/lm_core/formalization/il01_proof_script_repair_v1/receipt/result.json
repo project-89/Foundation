@@ -1,0 +1,121 @@
+{
+  "audited_owned_theorems": 144,
+  "combined_sha256": "8f6942146ed8ffa9b187f8307ab9883821a2f549ff70bc5248c35c1671491ab3",
+  "credit": false,
+  "finished_at": "2026-09-05T19:56:43.103368+00:00",
+  "fresh_owner_products": [
+    {
+      "bytes": 39487,
+      "path": ".lake/build/ir/Foundation/Rung0_Substrate/SquareChainLearningLiveness.c",
+      "sha256": "675f2ab3a5fe2c0b1b24b025c85a4750dc3c8d67bc77006dff9e6c78201084e8"
+    },
+    {
+      "bytes": 16,
+      "path": ".lake/build/ir/Foundation/Rung0_Substrate/SquareChainLearningLiveness.c.hash",
+      "sha256": "bc86b384e82636760cb6f1dfa46b9cd7f26f11ba0c4688ced43cea30389d89f6"
+    },
+    {
+      "bytes": 5967637,
+      "path": ".lake/build/ir/Foundation/Rung0_Substrate/SquareChainLearningLiveness.setup.json",
+      "sha256": "86ced8745778093e8ad7a2d3a7d399e91bebda81df24bb42c77d2d0e4e766e47"
+    },
+    {
+      "bytes": 216208,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.ilean",
+      "sha256": "f2743057a551e39bdc45799ff8f84a0c08069518e7f39c4f4a31ecff6c20318f"
+    },
+    {
+      "bytes": 16,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.ilean.hash",
+      "sha256": "b7b4b5b104c45d06c3ef27ddd96527bc8730c0845e404533bed81e0f1af6d0b4"
+    },
+    {
+      "bytes": 3854168,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.olean",
+      "sha256": "739f60a5d726b1fbb5b0532b4c53137b715d00d454c5d232280ec7534ee2f0d7"
+    },
+    {
+      "bytes": 16,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.olean.hash",
+      "sha256": "852e4e51f4d42f5e44f3427488424f3ba09f3ea5e67058931d99b23b255b3baf"
+    },
+    {
+      "bytes": 5498,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.trace",
+      "sha256": "98fdb7e7fce03d162a2eee228f28054ddb56f0429a95dea1c52d922b0da8b945"
+    }
+  ],
+  "kind": "local_proof_repair_verification_not_canonical_execution",
+  "owner_sha256": "234537ab6687debca07fb0ea5c9af95b92b4857742d9f338615ee1dd454830d4",
+  "source_head": "bf1a25e09636db16e642d0b4168fd41053327e3b",
+  "status": "PASS",
+  "steps": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-c",
+        "import json,sys; from pathlib import Path; from ci.review_gate import cache_source_path,clone_cache; print(json.dumps(clone_cache(cache_source_path(Path(sys.argv[1])),Path(sys.argv[2])),sort_keys=True))",
+        "/Users/parzival/workspace/foundation-main",
+        "/private/tmp/foundation-il01-proof-script-repair.59kASS/worktree"
+      ],
+      "cwd": "/private/tmp/foundation-il01-proof-script-repair.59kASS/worktree",
+      "exit_code": 0,
+      "finished_at": "2026-09-05T19:51:01.588148+00:00",
+      "label": "01_private_cow_clone",
+      "raw_bytes": 241,
+      "raw_sha256": "979eb71b47fdef46704ee1ab5a7d8f2669619484eb2d3909bce35be69645ff61",
+      "started_at": "2026-09-05T19:48:53.733764+00:00"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-I",
+        "-S",
+        "ci/lean_cache.py",
+        "--repo",
+        "/private/tmp/foundation-il01-proof-script-repair.59kASS/worktree",
+        "verify"
+      ],
+      "cwd": "/private/tmp/foundation-il01-proof-script-repair.59kASS/worktree",
+      "exit_code": 0,
+      "finished_at": "2026-09-05T19:51:17.807428+00:00",
+      "label": "02_private_offline_verify",
+      "raw_bytes": 161,
+      "raw_sha256": "0a9d220e22d72809063b58447e81edf2450d99de50626f4ad71991524c6ce2da",
+      "started_at": "2026-09-05T19:51:01.597384+00:00"
+    },
+    {
+      "argv": [
+        "/Users/parzival/.elan/bin/lake",
+        "--rehash",
+        "--no-cache",
+        "build",
+        "Foundation.Rung0_Substrate.SquareChainLearningLiveness"
+      ],
+      "cwd": "/private/tmp/foundation-il01-proof-script-repair.59kASS/worktree",
+      "exit_code": 0,
+      "finished_at": "2026-09-05T19:52:10.483507+00:00",
+      "label": "03_repaired_owner_build",
+      "raw_bytes": 59209,
+      "raw_sha256": "53b096b390e6806d5e4adf03441eba0927e962c546f3057b5a66a39db71eab79",
+      "started_at": "2026-09-05T19:51:17.839941+00:00"
+    },
+    {
+      "argv": [
+        "/Users/parzival/.elan/bin/lake",
+        "env",
+        "lean",
+        "--run",
+        "/private/tmp/foundation-il01-proof-script-repair.59kASS/worktree/experiments/lm_core/formalization/il01_proof_script_repair_v1/receipt/combined_audit.lean"
+      ],
+      "cwd": "/private/tmp/foundation-il01-proof-script-repair.59kASS/worktree",
+      "exit_code": 0,
+      "finished_at": "2026-09-05T19:56:42.889442+00:00",
+      "label": "04_literal_and_all_owned_audit",
+      "raw_bytes": 132,
+      "raw_sha256": "cc1fb44c33e74588474ed8d55bb99b1672bb26142f883a84ff3781cba86afb44",
+      "started_at": "2026-09-05T19:52:10.496948+00:00"
+    }
+  ]
+}
