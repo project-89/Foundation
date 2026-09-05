@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-05T17:27:07.949550Z",
+  "branch": "codex/nursery-cue-v13-launch-prep-20260904",
+  "commit": "2b37bf597ddf0251cce7a8cbb935a4955d59303e",
+  "content_sha256": "52ec193c2f023784343734a1bda726a77251a42fba074f6743694597d8cf86fc",
+  "id": "20260905T172707Z-LM-CORE-RIG-handoff-52ec193c2f02",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register bounded engineering correction and run six-test qualification once."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T172446Z-codex-retention-sensitivity-v12-author-aafb78db",
+    "status": "complete",
+    "summary": "Prepared two-path V1.4 publisher status correction and focused real prereg predicate regression; science and immutable prereg unchanged. No tests rerun outside registered qualification.",
+    "validation": [
+      "git diff --check PASS; exact donor3af0b45b frozen."
+    ]
+  },
+  "schema_version": 1
+}
