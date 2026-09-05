@@ -18,6 +18,14 @@ normalized probabilities as raw rates fails that distinction.
 - Initial source tree: `c975558464effcc7136d0871a00ebbb9cc2563dc`.
 - One initial developer suite: 10 tests PASS, 0.056 seconds, exact repository
   research Python 3.12.11. No scientific RNG or cohort was used.
+- [Initial independent review](review_initial.md): FATAL. Valid rational
+  inputs produced elapsed-time integers too large for decimal JSON conversion.
+- Corrected implementation: `fb5fb48eeddf12ccc527ddb082eb91c8d84d2dde`, tree
+  `42cd1a79cbb586458bf7929858b9e4d9a13df8f8`. Three focused correction checks
+  passed once in 0.088 seconds: the original 16-row counterexample through two
+  fresh interpreters, encoding boundaries, and tampered large checkpoints.
+  The original ten-test suite was not repeated or relabelled as a run at the
+  corrected commit.
 - Independent review is a separate report; it does not convert this into a
   registered qualification or an accepted scientific result.
 
@@ -39,6 +47,13 @@ exact tape digest. A fresh interpreter can resume at the same event boundary;
 the loader recomputes the prefix and rejects inconsistent checkpoints. The
 tape is bounded to 64 rows and each row to 32 channels. The checkpoint hash is
 a consistency binding, not an authentication or hostile-worker boundary.
+
+Elapsed time is a reduced rational pair. A component with at most 1024 bits
+is a JSON integer; a larger component is the exact string `hex:` followed by
+its lowercase hexadecimal digits. The checkpoint loader recomputes the prefix
+and requires the exact canonical types/encoding. This keeps the full accepted
+tape domain without weakening Python's global decimal conversion guard.
+The public input rates, marks and hazards remain bounded integer pairs.
 
 This is **not** the Nursery Growth Gate's ungraceful process kill, complete
 organism checkpoint, OS isolation, atomic/fsynced persistence, semantic RNG,
