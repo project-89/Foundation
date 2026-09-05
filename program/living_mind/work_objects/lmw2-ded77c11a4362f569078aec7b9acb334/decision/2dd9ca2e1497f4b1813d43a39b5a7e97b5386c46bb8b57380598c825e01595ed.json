@@ -1,0 +1,101 @@
+{
+  "causal_inputs": [
+    "266493afc96ab0efe1b42648f39bbe835a86a3af810b22bed9444439ae0687c9",
+    "b25ddcbe9d8757edeaeebedb3ddf88e535f5806b65c5aaa80c102770ac37bf61",
+    "b462e837ace33293b2d71dbd96f2d46c6590be8e36c941b06bffe5a4a5f3d175"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-v1-4-prereg-status-repair",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/command_center/research_registration.py",
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+          "experiments/lm_core/nursery_multiwell_append_recall_v2",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-ded77c11a4362f569078aec7b9acb334",
+          "experiments/lm_core/research_manifests/lmw2-ded77c11a4362f569078aec7b9acb334.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-4c187f2d9423e87061f591d9a460604b"
+        ],
+        "write_paths": [
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-ded77c11a4362f569078aec7b9acb334",
+          "experiments/lm_core/tests/test_cue_v14_publisher_binding.py"
+        ]
+      },
+      "statement": "Grant only credit-false exact-byte engineering qualification and protected activation of two mode-100644 donor postimages from 3af0b45b791275e98fc3acf49fa0e5f0cc34bac3: experiments/lm_core/command_center/scientific_result_publisher.py SHA256 e2f10c49eb440a175ae8e33e9b3e585a22f72193db5525b4b884a7e48de3458a blob d747c51dae768a90aac4eae019f3e61650fbf301; experiments/lm_core/tests/test_cue_v14_publisher_binding.py SHA256 c8b43482b772f24d44fdc876deea9422c4e72f811188e5698f2327a73d352508 blob db1f63bd7680ce5c09e0a609b88a8130d959d9c1. Operational receipt c3a02be421550071284bddda700f3970eb0163dcdded34c7fd762205c57be681 remains evidence only. Bind V1.4 exact frozen source-only-unregistered prereg status and preserve older exact defaults, lock/finally restoration and historical missed-defect scar. No scientific source/prereg/comparator/oracle/dynamics/result changes. No scientific or capability credit, scientific execution, seed/RNG/training/assay/result publication, recovery, retry, fence or authority-kernel change granted. No activation sequel. Future scientific successor must directly depend on this actual COMPLETE Decision and its actual prerequisites and receive its own required reviews."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "75bd54103b12551821b3a8be625a34d7d0c718b8f13e37cceb8147454ddd525c",
+    "role": "decision_maker",
+    "session_id": "20260905T180448Z-fresh-lm-core-evidence-adjudicator-e37d3153"
+  },
+  "display_id": "NURSERY_CUE_V1_4_PREREG_STATUS_REPAIR_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260905T175811Z-codex-retention-sensitivity-v12-author-4639e318",
+      "20260905T180038Z-codex-retention-builder-v1-4-a576f600",
+      "20260905T180210Z-fresh-lm-core-software-referee-99a598f2"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "e85570622adaba239022a1daa50f11bd5f9885d8",
+  "integration_tree": "927545ecc932ceefb3d41adf7ffe6e46012cab42",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ded77c11a4362f569078aec7b9acb334",
+      "experiments/lm_core/research_manifests/lmw2-ded77c11a4362f569078aec7b9acb334.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-4c187f2d9423e87061f591d9a460604b"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ded77c11a4362f569078aec7b9acb334",
+      "experiments/lm_core/tests/test_cue_v14_publisher_binding.py"
+    ]
+  },
+  "object_sha256": "2dd9ca2e1497f4b1813d43a39b5a7e97b5386c46bb8b57380598c825e01595ed",
+  "object_type": "decision",
+  "prepublication_commit": "a9a8d6eac900b3f4285a0297cc6c1e91f210953e",
+  "prepublication_tree": "c88ec169f547cfeb4538bb0934417437488dca8d",
+  "report": {
+    "bytes": 5045,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ded77c11a4362f569078aec7b9acb334/NURSERY_CUE_V1_4_PREREG_STATUS_REPAIR_COMPLETE_DECISION_2026-09-05.md",
+    "sha256": "75bd54103b12551821b3a8be625a34d7d0c718b8f13e37cceb8147454ddd525c"
+  },
+  "review_sha256s": [
+    "b462e837ace33293b2d71dbd96f2d46c6590be8e36c941b06bffe5a4a5f3d175"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-ded77c11a4362f569078aec7b9acb334",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "266493afc96ab0efe1b42648f39bbe835a86a3af810b22bed9444439ae0687c9"
+}
