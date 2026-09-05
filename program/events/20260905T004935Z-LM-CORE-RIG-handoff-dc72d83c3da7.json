@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T00:49:35.500767Z",
+  "branch": "codex/nursery-finite-law-bridge-v3-20260904",
+  "commit": "1c9a5c924a007ba2f7f7f7d7afebb3eeff272175",
+  "content_sha256": "dc72d83c3da72dea0a42d9ae4404ceb5f9a2254617fee4621259955f1252b701",
+  "id": "20260905T004935Z-LM-CORE-RIG-handoff-dc72d83c3da7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-6-astra",
+    "next_actions": [
+      "Wait for Phase51 V3 terminal state, inherit any new main via non-fast-forward merge, refresh deterministic projections, require clean green readiness, then independent V3 custody review and one fused gate/cutover. Register finite engineering qualification only after adoption."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T004510Z-codex-sol-a368a693",
+    "status": "paused",
+    "summary": "Prepared V3 nursery ancestry rollup on main 12548631, retained both reviewed fixture repairs and sealed V1/V2 custody, verified all ten Lean pins and unchanged implementation, regenerated canonical projections. Readiness at c12b0faf/tree ef465d5a refused exit86 because Phase51 V3 review transaction is active; no nursery fuse or experiment run. Owner notified; release lease rather than impede the active cutover.",
+    "validation": [
+      "Ten Lean source SHA-256 pins matched; reviewed implementation unchanged; git diff --check passed; canonical main clean and unchanged."
+    ]
+  },
+  "schema_version": 1
+}
