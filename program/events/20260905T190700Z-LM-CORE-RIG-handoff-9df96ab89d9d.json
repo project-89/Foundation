@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-09-05T19:07:00.971141Z",
+  "branch": "codex/nursery-target-neutral-cue-v1-20260905",
+  "commit": "22d1b53058893b31ac94d3ab09ad7f356c3b05d8",
+  "content_sha256": "9df96ab89d9d0c89be27e68315014b64bfa15e3a4c5388460a711368e7acbac4",
+  "id": "20260905T190700Z-LM-CORE-RIG-handoff-9df96ab89d9d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Coordinator may register frozen toy command; native independent software/results Review and separate zero-credit Decision remain after one-shot execution."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260905T190549Z-fresh-lm-core-contract-referee-3e9a60f2",
+    "status": "complete",
+    "summary": "Independent exact-source review PASS at TOY scope for a79c2d2f9ee5388f61c2a1344311325d086229b2; preserved dependent-control, independent-start/training, missing-map-null, aggregate-retention and aborted-raw-custody limits. No RNG, tests, training, assay or implementation changes.",
+    "validation": [
+      "Read-only six-file and inherited mechanics review; git diff --check; author qualification inherited, not rerun."
+    ]
+  },
+  "schema_version": 1
+}
