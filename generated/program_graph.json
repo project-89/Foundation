@@ -1928,7 +1928,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 1820,
+  "event_count": 1845,
   "living_mind_intake_record_count": 3,
   "packets": [
     {
@@ -2021,7 +2021,7 @@
       "lane": "living_mind",
       "prerequisites": [],
       "priority": "P0",
-      "stage": "scout",
+      "stage": "proposed",
       "work_kind": "empirical"
     },
     {
@@ -2189,6 +2189,17 @@
       "prerequisites": [],
       "priority": "P0",
       "stage": "retired",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-DETACHED-FIXTURE-REPAIR",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
       "work_kind": "operations"
     },
     {
