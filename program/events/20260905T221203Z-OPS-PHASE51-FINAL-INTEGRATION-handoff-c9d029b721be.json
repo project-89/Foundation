@@ -1,0 +1,26 @@
+{
+  "actor": "phase51-final-integration-owner",
+  "at": "2026-09-05T22:12:03.149988Z",
+  "branch": "codex/il01-cue-test-dispatch-main-aperture-20260905",
+  "commit": "e180af45bc5d19c56905ab1a01876da6ce56ba11",
+  "content_sha256": "c9d029b721be26debf049fc281ba2b7bf71a765f210993561239fc8bf822c006",
+  "id": "20260905T221203Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-c9d029b721be",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-6-astra",
+    "next_actions": [
+      "Use this closed lawful-main-descendant proposal as the base for a later explicit incoming-IL01 integration lease; ancestry-merge closed producer and reviewer tips, preserve both plans/events, then settle official views and obtain fresh full review before guarded cutover."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T221015Z-phase51-final-integration-owner-68cef2fa",
+    "status": "complete",
+    "summary": "Prepared a packet-only proposal from lawful main 0d8099f4. Reproduced exact closed 58e268e0 packet bytes: original 33 main scope entries preserved, 13 already authorized IL01 appends restored, and four bounded CI-dispatch appends; only objective/next_action/success_criteria/write_scope differ. New distinct main-aperture plan preserves both lineages and all old ceilings. No source, routing code, test, generated, cache, main or donor-lineage mutation. Later scoped ancestry assembly and fresh full release remain pending.",
+    "validation": [
+      "git diff --check PASS; exact donor packet byte equality and original-main field/scope preservation PASS; packet SHA256 ebc8c6e27efb345d40947942efaea1d91785c9e78718d270d2a75197a6c6c1ad"
+    ]
+  },
+  "schema_version": 1
+}
