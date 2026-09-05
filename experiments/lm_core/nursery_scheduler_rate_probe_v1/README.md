@@ -28,6 +28,10 @@ normalized probabilities as raw rates fails that distinction.
   corrected commit.
 - Independent review is a separate report; it does not convert this into a
   registered qualification or an accepted scientific result.
+- [Corrected independent review](review_corrected.md): PASS on `fb5fb48e`,
+  including a different 64-row, 16-channel tape, fresh-process split/restart,
+  exact rational references, and malformed large-checkpoint attacks. The
+  initial FATAL remains unchanged. No third review round was opened.
 
 The developer check command is:
 
