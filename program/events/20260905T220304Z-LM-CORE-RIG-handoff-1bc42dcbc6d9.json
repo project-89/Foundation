@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T22:03:04.319210Z",
+  "branch": "codex/nursery-arbitrary-association-v1-20260905",
+  "commit": "4abc09e30839148996cdb84b79ee0b95f61dcc90",
+  "content_sha256": "1bc42dcbc6d90ad5152709efd86ae06f052599159fa29bfd1ed760f76ba2c534",
+  "id": "20260905T220304Z-LM-CORE-RIG-handoff-1bc42dcbc6d9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Guarded clean-main source placement then ordinary toy registration and one run"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T220103Z-codex-sol-a3189ea0",
+    "status": "complete",
+    "summary": "Generated-only source settlement frozen4abc09e30839148996cdb84b79ee0b95f61dcc90 treeb87dd5c0ba9f99356de31ed8999bc395e3887a8a over independently reviewed arbitrary association source. render --check PASS. Expected main46447fa1652ab858c4e3909da86feb7f9717fab3 explicitly released by IL01 owner. This closing event remains off-main child; guarded fast-forward only frozen parent. No RNG, training, runtime, Lean/cache or scientific credit.",
+    "validation": [
+      "Source review PASS; seven prior pure tests reused; diff check PASS; exact generated views CURRENT"
+    ]
+  },
+  "schema_version": 1
+}
