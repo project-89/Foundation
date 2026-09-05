@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-05T17:30:14.248337Z",
+  "branch": "codex/nursery-cue-v13-launch-prep-20260904",
+  "commit": "16a55b6b149b94a2fb1e603091fd7dc579effa4f",
+  "content_sha256": "e954b590300569659c1b439e1bc330e003c3da7ce99528b9da6141fac6887f5c",
+  "id": "20260905T173014Z-LM-CORE-RIG-handoff-e954b5903005",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Obtain approval for guarded non-fast-forward main recovery with permanent incident preservation."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T172917Z-codex-retention-sensitivity-v12-author-aebedc53",
+    "status": "blocked",
+    "summary": "Science unrun. Coordinator introduced immutable WorkSpec deletion/re-add ancestry on main while recovering narrow merge lease. Exact incident and independent recovery recommendation preserved; awaiting explicit main-history replacement authorization.",
+    "validation": [
+      "Current object bytes intact; no forward-only repair of full-history deletion predicate. Two-file publisher repair remains unqualified donor."
+    ]
+  },
+  "schema_version": 1
+}
