@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-05T17:08:55.888630Z",
+  "branch": "codex/register-f3571856-cf72595d",
+  "commit": "86d4b160b6066636b18b206c7a08208f0dd38fa8",
+  "content_sha256": "382ea8415947e4a7a58090a2eca2c0a4c62d0f1d8ef0c4b02c31d7faed082e4a",
+  "id": "20260905T170855Z-LM-CORE-RIG-handoff-382ea8415947",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-99d1dba21765cd00090f223cf3571856"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T170850Z-codex-retention-sensitivity-v12-author-d7a1d1ae",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMENG_IL01_VERIFIER_REPAIR_SYNTHETIC_V1 (lmw2-99d1dba21765cd00090f223cf3571856).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,137 @@
+{
+  "causal_inputs": [
+    "862fae15ed1bb0accbee1a2cbdc64f69d4fa687fe14036c48bc60fe0b1dac731",
+    "e5da479130b4c08769c2d3052a6c66df2a50653cee2aa08276fe072d111d1343",
+    "ea31469cb5f4d28a5f22fcd9f7909eed855aaa7142d613d3c22e1eb99106035b"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-cue-association-frontier-v1-4-source-qualification-and-protected-activation",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/hypotheses/LMHYP-0035.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+          "experiments/lm_core/nursery_multiwell_append_recall_v2",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4c187f2d9423e87061f591d9a460604b",
+          "experiments/lm_core/research_manifests/lmw2-4c187f2d9423e87061f591d9a460604b.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+          "program/living_mind/work_objects/lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+          "program/living_mind/work_objects/lmw2-563867e5eda4d9649ad7fa6c14de7709",
+          "program/living_mind/work_objects/lmw2-5c60bc398454c1ac2232f33cf57fdb30",
+          "program/living_mind/work_objects/lmw2-d9bce706b000f2281ea274239b13cb28",
+          "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+          "program/living_mind/work_objects/lmw2-dfa073d341ce8a21b8296fd6b404bb64",
+          "program/living_mind/work_objects/lmw2-e22be950df04f46e935daaae495081b6"
+        ],
+        "write_paths": [
+          "experiments/lm_core/command_center/research_registration.py",
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/AMENDMENT.md",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/README.md",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/__init__.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/model.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/oracle_control.schema.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/requirements-science.lock",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/runner.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/scientific_preregistration.json",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/source_contract_check.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/tests/__init__.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/tests/test_comparator_successor.py",
+          "experiments/lm_core/nursery_cue_association_frontier_v1_4/validate_results.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4c187f2d9423e87061f591d9a460604b",
+          "experiments/lm_core/tests/test_cue_v14_publisher_binding.py"
+        ]
+      },
+      "statement": "Grant only credit-false exact-byte engineering source qualification and protected activation of these fifteen mode-100644 postimages from donor bb191a51349682717ca7f5ccb24906523b0983ae, as bound by Candidate ea31469cb5f4d28a5f22fcd9f7909eed855aaa7142d613d3c22e1eb99106035b: experiments/lm_core/command_center/research_registration.py SHA256 1ac9a9d31817b4d6f16b160e1d13ac2457d56586c92ddf17b79339a906bcdba3; experiments/lm_core/command_center/scientific_result_publisher.py SHA256 32039340d11a941dcdd4f482f02efb8ad651349376c68d70da04ce50830df7ec; experiments/lm_core/nursery_cue_association_frontier_v1_4/AMENDMENT.md SHA256 e0cca7c12426fc808f5c1c341955ed7d4a3a18f148d1f645ab6458505df69182; experiments/lm_core/nursery_cue_association_frontier_v1_4/README.md SHA256 fb98ef11d3a06c38adff0b6510ebb69f9d037cdb6f59ccbb79007d146fe32b89; experiments/lm_core/nursery_cue_association_frontier_v1_4/__init__.py SHA256 2d232bc1758f3c98d475d2382a8536a246688bab0886622835361705371d3934; experiments/lm_core/nursery_cue_association_frontier_v1_4/model.py SHA256 22dd701799d63749f1e1fcbb97c65288c96d905fb387bcee865af70f27f900a4; experiments/lm_core/nursery_cue_association_frontier_v1_4/oracle_control.schema.json SHA256 589547e455c03c971b5a2f115c14e07c7c5844e5da0698077f66495a4aafb0ae; experiments/lm_core/nursery_cue_association_frontier_v1_4/requirements-science.lock SHA256 6a4b3330e38c4c4b1fdd66630a4a2e0eca3008bf7f36f9543d42a6e689ad44fb; experiments/lm_core/nursery_cue_association_frontier_v1_4/runner.py SHA256 46fee217daed7b4ccfb197b8da544a5a0edb431885f5de480b9c33b98ec1a5ce; experiments/lm_core/nursery_cue_association_frontier_v1_4/scientific_preregistration.json SHA256 78a1220679af65ef03af6289df40130373f0d0dadd01aab96c36083759731390; experiments/lm_core/nursery_cue_association_frontier_v1_4/source_contract_check.py SHA256 7b50bad1de39cac7287319771098519cd599e1dc33ed9942d0651df27635edbc; experiments/lm_core/nursery_cue_association_frontier_v1_4/tests/__init__.py SHA256 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b; experiments/lm_core/nursery_cue_association_frontier_v1_4/tests/test_comparator_successor.py SHA256 a28b390a02d1af42b9787406377cf6c660280d47bef4f336b027aad25ebc3318; experiments/lm_core/nursery_cue_association_frontier_v1_4/validate_results.py SHA256 2a7a07e75d31461f4e3b08141b9e90533c64a00457d9989c7af0073279defda7; experiments/lm_core/tests/test_cue_v14_publisher_binding.py SHA256 393cbd4334f9b9e62526982b87b20f773cc7ce3f62b58c16654ab44518040eb0. Operational receipt remains evidence only. Joint qualification/activation requires no sequel. Preserve comparator and exact raw-error binding, unchanged oscillator dynamics, immutable V1.3 history and prior accepted results. Grant no scientific execution, seeds/RNG/training/assay/result, scientific or capability credit, result publication, publication-fence mutation, recovery, retry, or authority-kernel redesign. Future separately authorized scientific Work must directly depend on this COMPLETE Decision and actual prerequisite Decisions and receive its own required reviews."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "2694918a094a9c60286757f3acce62ed06d9c96688ccbeb27b3f812522296740",
+    "role": "decision_maker",
+    "session_id": "20260905T170847Z-fresh-lm-core-evidence-adjudicator-71f25231"
+  },
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_4_SOURCE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260905T170024Z-codex-retention-sensitivity-v12-author-4da4559e",
+      "20260905T170318Z-codex-retention-builder-v1-4-59310ec4",
+      "20260905T170429Z-fresh-lm-core-software-referee-d6be967f"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "faefe8e3dcda0e098681cd81a318c8a103ec73b3",
+  "integration_tree": "c206fa04bee8a52124d240d70543c6c0594eb7f5",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4c187f2d9423e87061f591d9a460604b",
+      "experiments/lm_core/research_manifests/lmw2-4c187f2d9423e87061f591d9a460604b.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-0f845171e9ed11b4153ac7a9d373ae79",
+      "program/living_mind/work_objects/lmw2-3d02b7649019dfd1213d951c8cdad5c0",
+      "program/living_mind/work_objects/lmw2-563867e5eda4d9649ad7fa6c14de7709",
+      "program/living_mind/work_objects/lmw2-5c60bc398454c1ac2232f33cf57fdb30",
+      "program/living_mind/work_objects/lmw2-d9bce706b000f2281ea274239b13cb28",
+      "program/living_mind/work_objects/lmw2-de56eb0b2fbddc3ed7306de60422f8aa",
+      "program/living_mind/work_objects/lmw2-dfa073d341ce8a21b8296fd6b404bb64",
+      "program/living_mind/work_objects/lmw2-e22be950df04f46e935daaae495081b6"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/AMENDMENT.md",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/README.md",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/__init__.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/model.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/oracle_control.schema.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/requirements-science.lock",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/runner.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/scientific_preregistration.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/source_contract_check.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/tests/__init__.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/tests/test_comparator_successor.py",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4/validate_results.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4c187f2d9423e87061f591d9a460604b",
+      "experiments/lm_core/tests/test_cue_v14_publisher_binding.py"
+    ]
+  },
+  "object_sha256": "c462c79e81b482564e54fc42888d66f6c4612f4989b27ad2855cac62c4703e74",
+  "object_type": "decision",
+  "prepublication_commit": "900661cc345b094ff4530fc504f5caa369ba5342",
+  "prepublication_tree": "733aac7459230ef5a890d119147e9d7cb24d19ee",
+  "report": {
+    "bytes": 6857,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4c187f2d9423e87061f591d9a460604b/NURSERY_CUE_V1_4_SOURCE_COMPLETE_DECISION_2026-09-05.md",
+    "sha256": "2694918a094a9c60286757f3acce62ed06d9c96688ccbeb27b3f812522296740"
+  },
+  "review_sha256s": [
+    "862fae15ed1bb0accbee1a2cbdc64f69d4fa687fe14036c48bc60fe0b1dac731"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-4c187f2d9423e87061f591d9a460604b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e5da479130b4c08769c2d3052a6c66df2a50653cee2aa08276fe072d111d1343"
+}

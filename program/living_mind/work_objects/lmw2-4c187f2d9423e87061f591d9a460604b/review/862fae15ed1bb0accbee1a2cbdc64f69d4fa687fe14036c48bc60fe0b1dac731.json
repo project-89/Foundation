@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_DONOR_AND_RECEIPT",
+      "description": "Verified 15 donor postimages against Candidate and raw native stream hashes; did not rerun suite.",
+      "evidence_sha256": "5e2709aacdff6121268afc9c3305fb681570cb38903509d443c770bfa5e4d525",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TRANSITIVE_SOURCE_SUBSTITUTION",
+      "description": "All 22 per-module forged authority hashes rejected before validator execution; source graph and native closure result reviewed.",
+      "evidence_sha256": "5e2709aacdff6121268afc9c3305fb681570cb38903509d443c770bfa5e4d525",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREDECESSOR_IDENTITY_AND_BINDING_RESTORE",
+      "description": "Explicit v1_2 identity is required for new binding; old bindings and exception restoration retained.",
+      "evidence_sha256": "5e2709aacdff6121268afc9c3305fb681570cb38903509d443c770bfa5e4d525",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEPENDENCY_AND_COMMAND_DRIFT",
+      "description": "Seven independently omitted dependencies and three mutated command identities rejected.",
+      "evidence_sha256": "5e2709aacdff6121268afc9c3305fb681570cb38903509d443c770bfa5e4d525",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC_SCORING_AND_CREDIT_BOUNDARY",
+      "description": "Prior corrected source remains exact; comparator and raw endpoint binding retained; no scientific grant or main movement.",
+      "evidence_sha256": "5e2709aacdff6121268afc9c3305fb681570cb38903509d443c770bfa5e4d525",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_4_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260905T170318Z-codex-retention-builder-v1-4-59310ec4"
+  },
+  "object_sha256": "862fae15ed1bb0accbee1a2cbdc64f69d4fa687fe14036c48bc60fe0b1dac731",
+  "object_type": "review",
+  "prepublication_commit": "18f054bc43117c765a20feae6dd67d2b4e319bff",
+  "prepublication_tree": "01f45b1e72ee97bb53267a943c9f31f7193a9a35",
+  "punches": [],
+  "report": {
+    "bytes": 6002,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4c187f2d9423e87061f591d9a460604b/NURSERY_CUE_V1_4_ACTIVATION_SOFTWARE_REVIEW_2026-09-05.md",
+    "sha256": "5e2709aacdff6121268afc9c3305fb681570cb38903509d443c770bfa5e4d525"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "5e2709aacdff6121268afc9c3305fb681570cb38903509d443c770bfa5e4d525",
+    "role": "software_reviewer",
+    "session_id": "20260905T170429Z-fresh-lm-core-software-referee-d6be967f"
+  },
+  "schema_version": 2,
+  "target_sha256": "ea31469cb5f4d28a5f22fcd9f7909eed855aaa7142d613d3c22e1eb99106035b",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-4c187f2d9423e87061f591d9a460604b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e5da479130b4c08769c2d3052a6c66df2a50653cee2aa08276fe072d111d1343"
+}

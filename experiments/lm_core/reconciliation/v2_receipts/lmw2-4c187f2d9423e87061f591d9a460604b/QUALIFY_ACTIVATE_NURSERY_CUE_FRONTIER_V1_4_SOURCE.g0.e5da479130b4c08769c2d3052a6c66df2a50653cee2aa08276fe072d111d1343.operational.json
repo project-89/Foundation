@@ -1,0 +1,73 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.'),base=sys.argv[1],donor=sys.argv[2],paths=sys.argv[3:18],tests=['experiments.lm_core.tests.test_cue_v14_publisher_binding'],cache_roots=sys.argv[18:])\nsys.stdout.buffer.write(q.stable_json(result))",
+    "9454a17ad376eec26dae21ff1379053660d7a4e5",
+    "bb191a51349682717ca7f5ccb24906523b0983ae",
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/AMENDMENT.md",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/README.md",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/model.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/oracle_control.schema.json",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/requirements-science.lock",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/runner.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/scientific_preregistration.json",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/source_contract_check.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/tests/__init__.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/tests/test_comparator_successor.py",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4/validate_results.py",
+    "experiments/lm_core/tests/test_cue_v14_publisher_binding.py",
+    "experiments/lm_core/command_center",
+    "experiments/lm_core/nursery_cue_association_frontier_v1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2",
+    "experiments/lm_core/tests"
+  ],
+  "authority_commit": "abcd96e6afbdf1a9cb79cb3b8bba056fcd31c1c7",
+  "authority_tree": "3ec00ef298b47f963f0fec7d9ca289549d4e7abd",
+  "command_id": "QUALIFY_ACTIVATE_NURSERY_CUE_FRONTIER_V1_4_SOURCE",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "cff7d07e7fdce9ccff08e944161632248093641f74872d8271c49566267fd712",
+    "role": "producer",
+    "session_id": "20260905T170318Z-codex-retention-builder-v1-4-59310ec4"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 103,
+    "sha256": "6a6361e56795e1dbbe5a111155820d93cbe7e737ce000372110b46291001c484"
+  },
+  "stdout": {
+    "bytes": 1576,
+    "sha256": "3c9bb77c889a99b58152da12d3ffd27d4920076ab2c68657db0362cd92f9679d"
+  },
+  "work_id": "lmw2-4c187f2d9423e87061f591d9a460604b",
+  "work_spec_sha256": "e5da479130b4c08769c2d3052a6c66df2a50653cee2aa08276fe072d111d1343"
+}
