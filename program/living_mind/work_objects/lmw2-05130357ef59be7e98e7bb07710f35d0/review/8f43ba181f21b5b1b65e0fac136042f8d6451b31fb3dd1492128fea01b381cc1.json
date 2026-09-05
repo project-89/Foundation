@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SOURCE_APPROVAL_SUBSTITUTION",
+      "description": "Exact WorkSpec, ten COMPLETE Decision identities and corrected-byte authority; source package unchanged.",
+      "evidence_sha256": "7e14bf793aec1528418f5a394ff9dc93c8e8c096e0cb46777efc68b2f454e2a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OLD_PASS_HIDES_PUBLISHER_FAILURE",
+      "description": "Known prereg-status mismatch preserved and corrected by exact version binding under actual repair Decision.",
+      "evidence_sha256": "7e14bf793aec1528418f5a394ff9dc93c8e8c096e0cb46777efc68b2f454e2a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_LAUNDERING",
+      "description": "Expected receipt-only producer refusal, no scientific lease/output, raw streams authenticated.",
+      "evidence_sha256": "7e14bf793aec1528418f5a394ff9dc93c8e8c096e0cb46777efc68b2f454e2a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EARLY_SEED_OR_SELF_EXECUTION",
+      "description": "Custody precedes seed conversion/RNG; actual one-shot separate execution remains required.",
+      "evidence_sha256": "7e14bf793aec1528418f5a394ff9dc93c8e8c096e0cb46777efc68b2f454e2a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMMAND_ENVELOPE_DRIFT",
+      "description": "Exact command, environment, scientific timeout/corpus limits and all remaining prereg bindings.",
+      "evidence_sha256": "7e14bf793aec1528418f5a394ff9dc93c8e8c096e0cb46777efc68b2f454e2a3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CREDIT_ESCALATION",
+      "description": "Readiness does not grant a result or capability; independent result review and Decision remain required.",
+      "evidence_sha256": "7e14bf793aec1528418f5a394ff9dc93c8e8c096e0cb46777efc68b2f454e2a3",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_CUE_ASSOCIATION_FRONTIER_V1_4_SCIENTIFIC_002",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260905T181216Z-codex-retention-builder-v1-4-53617f48"
+  },
+  "object_sha256": "8f43ba181f21b5b1b65e0fac136042f8d6451b31fb3dd1492128fea01b381cc1",
+  "object_type": "review",
+  "prepublication_commit": "8474e84a5a0f40a035c509fa302b40e3005524ae",
+  "prepublication_tree": "aaafcb2808c9fcc937ed1f1c62ee1edc54626dd2",
+  "punches": [],
+  "report": {
+    "bytes": 4910,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-05130357ef59be7e98e7bb07710f35d0/NURSERY_CUE_V1_4_SCIENTIFIC_CONTRACT_REVIEW_2026-09-05.md",
+    "sha256": "7e14bf793aec1528418f5a394ff9dc93c8e8c096e0cb46777efc68b2f454e2a3"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "7e14bf793aec1528418f5a394ff9dc93c8e8c096e0cb46777efc68b2f454e2a3",
+    "role": "contract_reviewer",
+    "session_id": "20260905T181329Z-fresh-lm-core-contract-referee-e9d39523"
+  },
+  "schema_version": 2,
+  "target_sha256": "a49511507d69e027b5188e078419913cb99d38543ad105b33d2fa12b32e4478f",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-05130357ef59be7e98e7bb07710f35d0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4ab28b821e625205353967eb4e982fa9a75e9eab12df7e5b2c52c16530fc9484"
+}
