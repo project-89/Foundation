@@ -46,8 +46,12 @@ so its balanced five-target correctness is at most 1/5 by construction. That is
 the information-removal control, not a claim that random initialization is
 outside all attraction basins. Untrained with correct cue is the strongest
 competing account that the carrier/cue alone, without the learned path, suffices.
-Wrong cue tests whether changing requested source information changes selection;
-one cyclic map is not exhaustive arbitrary cue permutation robustness.
+The cyclic wrong-cue trajectory duplicates another correct-cue trajectory with a
+different requested label. Its gate is confusion-matrix consistency, not extra
+independent evidence or exhaustive arbitrary cue permutation robustness.
+There are 64 independently generated initial states, not 320 independent draws.
+A norm-matched alternative association is not tested: training-rule superiority
+over other equally strong maps is outside this probe's claim.
 
 ## Custody and verification
 
