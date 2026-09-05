@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T18:09:08.439477Z",
+  "branch": "codex/run-b9acb334-20260905t180035z-6daeabcf",
+  "commit": "9486e31701a765799544ddb543e7145db1d461f2",
+  "content_sha256": "648f4b72a3c4f7fdabf9fec817bfdaac7fd403ac0fa3ad2ae4b8dd3e247d3367",
+  "id": "20260905T180908Z-LM-CORE-RIG-handoff-648f4b72a3c4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Guarded clean-main FF to9486e317, then register repair-bound scientific successor."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T180748Z-codex-sol-7a904b97",
+    "status": "complete",
+    "summary": "Exact adjudicated V1.4 status-repair activation target9486e31701a765799544ddb543e7145db1d461f2 tree70cf24a0a801faa7ab8f078ebcf31c5920544c5a frozen after canonical generation. This closing handoff is retained off-main to avoid changing the tested projection source boundary.",
+    "validation": [
+      "Six-test nativePASS independently reviewed; COMPLETE2dd9ca2e grants exact two unchanged donorpostimages; native generator validates program."
+    ]
+  },
+  "schema_version": 1
+}
