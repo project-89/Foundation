@@ -1,0 +1,69 @@
+{
+  "kind": "ordinary_test_tool_capture",
+  "credit": false,
+  "implementation_commit": "4a0cc17faf64e9391a15ecf1f562ff672c34d339",
+  "implementation_tree": "b6d998a0a8e1e22a76a5ed55d09604112f35f46e",
+  "note": "Complete merged text returned by the execution tool, not an independent raw-byte process attestation. Tool polling durations are not command runtimes. No retries.",
+  "first": {
+    "argv": [
+      "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "experiments.lm_core.tests.test_publisher_test_dispatch"
+    ],
+    "started_observed": {
+      "current_time": "2026-09-05 22:13:52 UTC"
+    },
+    "tool_result": {
+      "chunk_id": "124244",
+      "wall_time_seconds": 0.000005125,
+      "exit_code": 0,
+      "original_token_count": 29,
+      "output": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.005s\n\nOK\n"
+    }
+  },
+  "second": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "ci/run_exact_publisher_unittest.py"
+    ],
+    "started_observed": {
+      "current_time": "2026-09-05 22:14:00 UTC"
+    },
+    "tool_chunks": [
+      {
+        "chunk_id": "eb0c04",
+        "wall_time_seconds": 1.002820584,
+        "session_id": 92803,
+        "original_token_count": 1,
+        "output": "."
+      },
+      {
+        "chunk_id": "40b67b",
+        "wall_time_seconds": 5.00386075,
+        "session_id": 92803,
+        "original_token_count": 8,
+        "output": "................................"
+      },
+      {
+        "chunk_id": "9ad45f",
+        "wall_time_seconds": 0.00000275,
+        "exit_code": 0,
+        "original_token_count": 28,
+        "output": "...........\n----------------------------------------------------------------------\nRan 44 tests in 21.201s\n\nOK\n"
+      }
+    ]
+  },
+  "finished_observed": {
+    "current_time": "2026-09-05 22:14:47 UTC"
+  },
+  "structural_tests": 14,
+  "exact_publisher_tests": 44,
+  "exit_statuses": [
+    0,
+    0
+  ],
+  "compiler_calls": 0,
+  "canonical_qualification_calls": 0
+}
