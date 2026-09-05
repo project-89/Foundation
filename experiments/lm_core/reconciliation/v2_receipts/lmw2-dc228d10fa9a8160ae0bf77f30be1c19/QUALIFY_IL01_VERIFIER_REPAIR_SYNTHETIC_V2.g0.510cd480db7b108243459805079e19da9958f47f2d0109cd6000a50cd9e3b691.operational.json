@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-P",
+    "-B",
+    "-S",
+    "-c",
+    "import hashlib,subprocess,sys; c=sys.argv[1]; p='experiments/lm_core/formalization/il01_verifier_repair_v2/test_verifier.py'; b=subprocess.check_output(['git','show',c+':'+p]); assert hashlib.sha256(b).hexdigest()=='823577c089e0cd109e405fca4447c69debf07def12bad7b706716ae5b251c2fe'; sys.argv=[p,c]; exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})\nfrom pathlib import Path\nq=Path('experiments/lm_core/formalization/il01_verifier_repair_v2/artifacts/verifier_source'); q.mkdir(parents=True,exist_ok=False)\nfor n in ('PREREG.md','axiom_audit.lean','test_verifier.py'):\n raw=subprocess.check_output(['git','show',c+':experiments/lm_core/formalization/il01_verifier_repair_v2/'+n])\n with (q/n).open('xb') as f: f.write(raw)\nprint('IL01_V2_VERIFIER_SOURCE_SNAPSHOT_CARRIED credit=false')",
+    "e2813d43832f50b5a071d18efce70c5991d38681"
+  ],
+  "authority_commit": "40693dbb467a610ba0115af0cfc0839eff39f438",
+  "authority_tree": "d43ae5ccc55dd921f17d124152a8cc35908b03c8",
+  "command_id": "QUALIFY_IL01_VERIFIER_REPAIR_SYNTHETIC_V2",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "9eb285169fa270d328e86c3fd426a17b3e2d53a39b68caf38e3d58651394cc91",
+    "role": "producer",
+    "session_id": "20260905T172122Z-codex-retention-builder-v1-4-fed863d1"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 6089,
+    "sha256": "c45b9aacb2d26d90b371cda75e4719d4ac2f1c982d4d3c584c3a689b45ad6b51"
+  },
+  "work_id": "lmw2-dc228d10fa9a8160ae0bf77f30be1c19",
+  "work_spec_sha256": "510cd480db7b108243459805079e19da9958f47f2d0109cd6000a50cd9e3b691"
+}

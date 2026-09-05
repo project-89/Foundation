@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-05T17:29:52.328743Z",
+  "branch": "codex/il01-verifier-decisions-20260905",
+  "commit": "ea2e2c88ab114bd1478544ab46c90301dbd187bb",
+  "content_sha256": "cb9d9de078e08522831dbe59ef84f2d215bde72d2d4f1359b68e39b8fa2ef2ce",
+  "id": "20260905T172952Z-LM-CORE-RIG-handoff-cb9d9de078e0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve this complete ancestry; independently adjudicate separately registered V2 only after its exact corrected software Review is available."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260905T172633Z-fresh-lm-core-evidence-adjudicator-aaf2bf53",
+    "status": "complete",
+    "summary": "Published independent BLOCKED Decision 8791e6c99379a959b868ddec5fb34d87011fda191c474c167cbed6081b62129d for IL01 verifier V1 Work lmw2-99d1dba21765cd00090f223cf3571856, binding exact FATAL Review 7e373c4468852c6eb667f6557ff3c039a9f17bc162f5d05465ae708c6a73962d. Empty credit effects and null integration. Sustained missing-global-main and source-cohort findings; preserved failed streams and old withdrawn nine-call attempt. No source change, compiler, test, CI, retry, main merge or real IL01 qualification.",
+    "validation": [
+      "./foundationctl lm-work-object-check --work lmw2-99d1dba21765cd00090f223cf3571856 --object-sha 8791e6c99379a959b868ddec5fb34d87011fda191c474c167cbed6081b62129d: PASS; stage blocked; fatal_review:software retained"
+    ]
+  },
+  "schema_version": 1
+}
