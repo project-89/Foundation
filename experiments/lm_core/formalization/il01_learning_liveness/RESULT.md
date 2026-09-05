@@ -66,3 +66,10 @@ Any verifier repair and later qualification must be separate authorized work
 against this frozen source, retaining the failed audit evidence. The static
 `getEnv` alias follow-on risk is recorded in `AUTHORING_LOG.md`; it was not an
 additional compiler-observed error and did not reopen the sealed review.
+
+Native builder closeout is also pending: root imported the referee report and
+its event before closing the narrower builder lease, so the native handoff
+refused those out-of-lease paths. No builder handoff event was created. The
+Work remains withdrawn and activity stopped, while the builder session is
+still open pending authorized recovery or its existing expiry. The full
+closeout-order error is preserved in `AUTHORING_LOG.md`; no guard was bypassed.

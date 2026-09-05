@@ -126,3 +126,24 @@ Review and the final native builder handoff are administrative closeout;
 they do not restart proof work. A correction to
 the frozen verifier requires separately authorized prospective work and exact-
 source qualification. It cannot retroactively turn either failed audit green.
+
+## Native builder handoff refusal
+
+After the source and authoring documents were committed, root attempted the
+native builder handoff with status `blocked`. It was rejected before creating
+an event or closing the session: root had fast-forwarded the independently
+authored report and referee handoff into the builder checkout before closing
+the original narrow builder lease. Those two paths are outside that lease
+when compared with its registration-tip base. The rejected paths were:
+
+- `experiments/lm_core/formalization/il01_learning_liveness/reviews/EXACT_SOURCE_REVIEW_2026-09-05.md`
+- `program/events/20260905T100000Z-LM-CORE-RIG-handoff-b6e97e45b3a0.json`
+
+This is a coordinator closeout-order error, not another proof or verifier
+failure. The report and native referee event remain committed and unchanged;
+no history was reset, event removed, session JSON rewritten, lease broadened,
+or permission guard bypassed. The authoring Work is operationally withdrawn
+and its activity is stopped, but the builder session remains active pending
+authorized custody recovery or its existing expiry at 17:22:35 UTC. There is
+no successful builder handoff event. This outstanding custody condition must
+not be described as completed closeout.
