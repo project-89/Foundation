@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-05T19:24:18.929084Z",
+  "branch": "codex/run-7d031dad-20260905t191040z-8a55fe7a",
+  "commit": "132d5989331c6de7e4783c11efaa1be0891161ed",
+  "content_sha256": "c0a1514a6ef4d8b853edf4b0f2b45d3df13c016c0378f8ec1d20960f69a1b3ed",
+  "id": "20260905T192418Z-LM-CORE-RIG-handoff-c0a1514a6ef4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct decision_maker may publish exact zero-credit Decision; coordinator retains main placement responsibility. No render, main movement or new assay by reviewer."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260905T191816Z-fresh-lm-core-software-referee-63e14f11",
+    "status": "complete",
+    "summary": "Native software/results PASS 878978c9d1c8993cca16ccd81492778b149d31ef62f1b6157935b493506b712f for Candidate c62760ef5563babe2269f564af8b555d08db5fe3e26ec2e7418f1e19270fd511. Independently recomputed 3200 persisted endpoints: learned 320/320 cue and same-trial release; all frozen gates pass. Explicit copy-compatible harmonic task and no arbitrary-map, learning-rule-superiority or scientific/capability credit. Independent carrier digest also matched 6454c81c8fcf4b93c2ef3ee0ec3d7f6f5e6e92b05d63f0df148f18c0702432a8. No RNG, training, dynamics or qualification rerun.",
+    "validation": [
+      "Persisted-array independent arithmetic exit 0; exact source and corpus hashes; lm-work-object-check Review PASS, blockers empty, decision_pending."
+    ]
+  },
+  "schema_version": 1
+}
