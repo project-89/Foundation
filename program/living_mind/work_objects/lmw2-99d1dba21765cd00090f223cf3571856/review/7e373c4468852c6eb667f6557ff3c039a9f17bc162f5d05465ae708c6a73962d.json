@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "A1_POSITIVE_CONTROL_ENTRY",
+      "description": "Verified native raw streams against Candidate hashes: synthetic owner compiles, repaired Audit exits 1 with unknown declaration main, and positive assertion fails. No audit guards execute; eight hostile cases and historical alias reproduction do not run.",
+      "evidence_sha256": "f21c1700cd39d5419fd9cd5432e497a44561cba61ea281b5b2085d577652b4fe",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "A2_ALIAS_GUARD_PRESERVATION",
+      "description": "Exact Git-object hash and direct diff show only two rooted alias replacements. Ownership, required theorem-kind, private normalization, all-owned transitive axiom and allowlist checks remain byte-identical. Static resistance does not repair the failed entry point.",
+      "evidence_sha256": "8a24e1aee00f6e45ce8deb4a563fc4d4d5695bd5f92a17dfa8e81b7caf6f8b4c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "A3_SOURCE_SNAPSHOT_CUSTODY",
+      "description": "Candidate inventory contains only the focused receipt; all three V1 source files are absent from Candidate and complete run HEAD. Exact off-lineage Git blob execution is authenticated by the registered command but does not establish source placement or adoption custody.",
+      "evidence_sha256": "7d17530e3993b9c4e4c51b15c17da7be8a25a8a70b3b0ffa73761577c3f6d6b7",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "A4_LITERAL_MARKER_CREDIT_INFLATION",
+      "description": "Inherited child literal-contract success line would print after the axiom check without appended expected_contract in synthetic use; it was not emitted in this failed run and must never count as real literal-contract acceptance. Work and review remain credit-false.",
+      "evidence_sha256": "886432e567acf7def87f017d8f4cb49e5ebdd9e35295f2b5393859b3cabf1daf",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "A5_REAL_OWNER_EXECUTION",
+      "description": "Reviewed snapshot and filesystem have no real owner. Static generated fixture and isolated case path account for the two logged synthetic compiler calls. No reviewer compiler/test invocation, old authoring restart, source edit or credit grant.",
+      "evidence_sha256": "acf5ed3816147803b6fe4572f2e033a9f2fc4f01941010ce9ce6b35a12bf800d",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMENG_IL01_VERIFIER_REPAIR_SYNTHETIC_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260905T171154Z-codex-retention-builder-v1-4-bb6e7bfc"
+  },
+  "object_sha256": "7e373c4468852c6eb667f6557ff3c039a9f17bc162f5d05465ae708c6a73962d",
+  "object_type": "review",
+  "prepublication_commit": "7caf5c791c96a57384428043d25e8682d43823d4",
+  "prepublication_tree": "e8a510cb7619bb1657432ffecf589bc24a3fea92",
+  "punches": [
+    {
+      "description": "The positive control fails with unknown declaration main. Pinned Lean namespace/end implementation supports the static diagnosis that namespace _root_.IL01AuthoringAudit leaves a literal _root_ scope after end IL01AuthoringAudit. V1 does not qualify its guards; preserve failure and require separately frozen corrected evidence.",
+      "evidence_sha256": "095983b2c7db53cf5923a8ef467d26f6203d81404efd35518a6035c3acd2e9e8",
+      "punch_id": "F1_MAIN_NOT_GLOBAL",
+      "severity": "P1"
+    },
+    {
+      "description": "Exact cfa89417 Git blobs authenticate which bytes failed, but the three engineering files are absent from the execution/Candidate snapshot and source commit is off-lineage. Do not grant adoption or claim clean-main source placement from this Candidate; bind actual source placement in a successor.",
+      "evidence_sha256": "7d17530e3993b9c4e4c51b15c17da7be8a25a8a70b3b0ffa73761577c3f6d6b7",
+      "punch_id": "F2_SOURCE_ABSENT_FROM_CANDIDATE",
+      "severity": "P1"
+    }
+  ],
+  "report": {
+    "bytes": 11806,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-99d1dba21765cd00090f223cf3571856/reviews/IL01_VERIFIER_REPAIR_V1_SOFTWARE_FATAL_2026-09-05.md",
+    "sha256": "0a97c9ed2b6cd7b7ca50527df553a5650fddf7dd3b1a9169c556c27cc2ca102a"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7edebbae9b68bfb9bb57c0fe1ea539d99f5073aec9cc59e08a8be625fbc07c4d",
+    "role": "software_reviewer",
+    "session_id": "20260905T171620Z-fresh-lm-core-software-referee-cadf8091"
+  },
+  "schema_version": 2,
+  "target_sha256": "7d17530e3993b9c4e4c51b15c17da7be8a25a8a70b3b0ffa73761577c3f6d6b7",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-99d1dba21765cd00090f223cf3571856",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "886432e567acf7def87f017d8f4cb49e5ebdd9e35295f2b5393859b3cabf1daf"
+}
