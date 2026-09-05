@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-05T17:17:33.240325Z",
+  "branch": "codex/il01-verifier-repair-20260905",
+  "commit": "e2813d43832f50b5a071d18efce70c5991d38681",
+  "content_sha256": "15de47bac6e05e1bb27f8a35046c3812d0124437acbacdaee000ea8ad833f4a4",
+  "id": "20260905T171733Z-LM-CORE-RIG-handoff-15de47bac6e0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register and run exactly one V2 synthetic correction, then independent corrected review"
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260905T171543Z-codex-retention-builder-v1-4-edcb75c6",
+    "status": "complete",
+    "summary": "Froze e2813d43 corrected verifier and unchanged synthetic guard predicates; V1 failure preserved, no corrected run or real-owner invocation yet.",
+    "validation": [
+      "git diff --check; three-substitution identity statically frozen"
+    ]
+  },
+  "schema_version": 1
+}
