@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "display_id": "NURSERY_CUE_V1_4_PREREG_STATUS_REPAIR_001",
+  "experiment_type": "engineering",
+  "question": "Does the exact two-path correction bind V1.4 frozen preregistration status while preserving older publisher routes and rejecting all other statuses?",
+  "question_key": "ENGINEERING:NURSERY:CUE_V1_4:PREREG_STATUS_REPAIR",
+  "protocol_evidence_id": "NURSERY_CUE_V1_4_PREREG_STATUS_REPAIR",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "hypothesis_id": "LMHYP-0035",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "claim": {
+    "claim_id": "nursery-cue-v1-4-prereg-status-repair",
+    "max_rung": 0,
+    "statement": "Credit-false exact-byte engineering qualification and protected activation of only two donor postimages. Correct the publisher defect discovered before science: bind the exact frozen V1.4 prereg status without rewriting preregistration or accepting multiple statuses globally. Preserve the original activation and its missed-defect scar. Execute six focused publisher tests once; no scientific seeds, RNG, training, trajectory or assay. Independent corrected software Review and distinct COMPLETE Decision may qualify and activate exact donor bytes; no receipt-only activation sequel. No scientific, capability, publication, recovery, retry, fence or authority-kernel change credit. Successor scientific Work must depend on the actual repair COMPLETE Decision."
+  },
+  "command": {
+    "command_id": "QUALIFY_ACTIVATE_CUE_V1_4_PREREG_STATUS_REPAIR",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.'),base=sys.argv[1],donor=sys.argv[2],paths=sys.argv[3:5],tests=['experiments.lm_core.tests.test_cue_v14_publisher_binding'],cache_roots=sys.argv[5:])\nsys.stdout.buffer.write(q.stable_json(result))",
+      "5e17c94c3a974a446382e24e74811e04f3ace006",
+      "3af0b45b791275e98fc3acf49fa0e5f0cc34bac3",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/tests/test_cue_v14_publisher_binding.py",
+      "experiments/lm_core/command_center",
+      "experiments/lm_core/nursery_cue_association_frontier_v1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2",
+      "experiments/lm_core/tests"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-4c187f2d9423e87061f591d9a460604b",
+      "work_spec_sha256": "e5da479130b4c08769c2d3052a6c66df2a50653cee2aa08276fe072d111d1343",
+      "decision_sha256": "c462c79e81b482564e54fc42888d66f6c4612f4989b27ad2855cac62c4703e74"
+    }
+  ],
+  "read_paths": [
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/hypotheses/LMHYP-0035.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-4c187f2d9423e87061f591d9a460604b",
+    "experiments/lm_core/nursery_cue_association_frontier_v1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2"
+  ],
+  "write_paths": [
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/tests/test_cue_v14_publisher_binding.py"
+  ],
+  "scheduling": {
+    "priority": "P1",
+    "concurrency_group": "nursery-cue-v1-4-prereg-status-repair",
+    "resource_class": "experiment_light",
+    "conflicts_with": []
+  }
+}
