@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T22:27:04.539891Z",
+  "branch": "codex/run-e7af7dde-20260905t220555z-e4a53d38",
+  "commit": "e67bc5b2dfcef143a8286c2ddb5eb870f0701727",
+  "content_sha256": "d2a9b19c22fc0f1382e6b1857d233911f283175bd7c8fe6a6302271eff8122b0",
+  "id": "20260905T222704Z-LM-CORE-RIG-handoff-d2a9b19c22fc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Guarded frozen-leaf main placement and one native Work check; notify IL01 finalmain release"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T222510Z-codex-sol-bcc402f6",
+    "status": "complete",
+    "summary": "Final ordinary toy settlement frozene67bc5b2dfcef143a8286c2ddb5eb870f0701727 tree0eda1427a427c4e6bb871fb1211df81562113557. Independent Review86f364f6 and zero-credit COMPLETEe9fa4a43 closed; exactviewsCURRENT. Expected cleanmain0d8099f4 explicitly released by IL01 owner. GuardedFF frozen parent only; this closingevent stays off-main child. One407.46s run; no rerun/Lean/cache. Learned320of320cue/releaselabels,28of40releasegeometricgroupsfail; preservepartialtoken and all ancestry.",
+    "validation": [
+      "Independent full retained-data recomputation PASS; distinct COMPLETE emptycredit; git diff --check PASS; render --check CURRENT"
+    ]
+  },
+  "schema_version": 1
+}
