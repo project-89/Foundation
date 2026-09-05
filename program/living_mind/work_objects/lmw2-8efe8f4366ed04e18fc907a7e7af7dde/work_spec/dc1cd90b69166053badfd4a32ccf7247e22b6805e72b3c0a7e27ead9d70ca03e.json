@@ -1,0 +1,112 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "8efe8f4366ed04e18fc907a7e7af7dded340e09379526a1cee0b6a477ef4e8c6",
+    "role": "author",
+    "session_id": "20260905T220325Z-codex-retention-sensitivity-v12-author-80310247"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "arbitrary-association-development-v1",
+      "max_rung": 0,
+      "statement": "Development evidence only for two specified supervised nonidentity remappings on the supplied P5 carrier, 32 independent starts crossed into 320 trials per arm, and the fixed comparison maps. Report entry separately from retention and preserve either outcome. No unseen-rule generalization, oscillator-vs-linear-readout superiority, learning-rule necessity, new carrier memory, EP, restart, continual learning, physical or scientific validation, architecture or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-arbitrary-association-development-v1",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "39a0fb56c6bf625afc0587998dcfa601a6d0d9867741faca67d428df338fe079",
+      "work_id": "lmw2-9caa181b97d22e2c0f7f33107d031dad",
+      "work_spec_sha256": "ad8020cb8d3ed797e06ee8b3162ee784bf2ef21c35c7fc2fc7edc918cc487e85"
+    }
+  ],
+  "display_id": "NURSERY_ARBITRARY_ASSOCIATION_DEVELOPMENT_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_arbitrary_association_v1/run.py",
+        "--run",
+        "--output",
+        "experiments/lm_core/nursery_arbitrary_association_v1/artifacts/result.json"
+      ],
+      "command_id": "RUN_ARBITRARY_ASSOCIATION_DEVELOPMENT_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "dc1cd90b69166053badfd4a32ccf7247e22b6805e72b3c0a7e27ead9d70ca03e",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "4abc09e30839148996cdb84b79ee0b95f61dcc90",
+  "prepublication_tree": "b87dd5c0ba9f99356de31ed8999bc395e3887a8a",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-arbitrary-association-development-v1",
+    "statement": "Can identical source cues select different supplied P5 output patterns according to two fixed supervised teaching histories, beat no-cue, disabled-learning and specified norm-matched copy/random nulls, and retain the recalled output during finite carrier-only release?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_arbitrary_association_v1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8efe8f4366ed04e18fc907a7e7af7dde",
+      "experiments/lm_core/research_manifests/lmw2-8efe8f4366ed04e18fc907a7e7af7dde.json",
+      "experiments/lm_core/run_exact_python.sh"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_arbitrary_association_v1/artifacts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8efe8f4366ed04e18fc907a7e7af7dde"
+    ]
+  },
+  "work_id": "lmw2-8efe8f4366ed04e18fc907a7e7af7dde"
+}
