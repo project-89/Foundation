@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "import json,sys; from pathlib import Path; from ci.review_gate import cache_source_path,clone_cache; print(json.dumps(clone_cache(cache_source_path(Path(sys.argv[1])),Path(sys.argv[2])),sort_keys=True))",
+    "/private/tmp/foundation-il01-full-verification.Vk6zcB/worktree",
+    "/Users/parzival/workspace/foundation-main"
+  ],
+  "cwd": "/private/tmp/foundation-il01-full-verification.Vk6zcB/worktree",
+  "exit_code": 0,
+  "finished_at": "2026-09-05T18:01:04.076610+00:00",
+  "label": "03_canonical_cow_restore",
+  "raw_bytes": 241,
+  "raw_sha256": "abc31975dfeae099395dea5ec69c2481f9acc8f6f6f2eb188d7195870add648e",
+  "started_at": "2026-09-05T17:59:00.022971+00:00"
+}
