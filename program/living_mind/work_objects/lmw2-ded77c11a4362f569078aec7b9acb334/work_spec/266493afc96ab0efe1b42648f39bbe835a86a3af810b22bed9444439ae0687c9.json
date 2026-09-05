@@ -1,0 +1,126 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "ded77c11a4362f569078aec7b9acb334c05bd48f86e6d52561407ccddcbc5c00",
+    "role": "author",
+    "session_id": "20260905T175811Z-codex-retention-sensitivity-v12-author-4639e318"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-cue-v1-4-prereg-status-repair",
+      "max_rung": 0,
+      "statement": "Credit-false exact-byte engineering qualification and protected activation of only two donor postimages. Correct the publisher defect discovered before science: bind the exact frozen V1.4 prereg status without rewriting preregistration or accepting multiple statuses globally. Preserve the original activation and its missed-defect scar. Execute six focused publisher tests once; no scientific seeds, RNG, training, trajectory or assay. Independent corrected software Review and distinct COMPLETE Decision may qualify and activate exact donor bytes; no receipt-only activation sequel. No scientific, capability, publication, recovery, retry, fence or authority-kernel change credit. Successor scientific Work must depend on the actual repair COMPLETE Decision."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-cue-v1-4-prereg-status-repair",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "c462c79e81b482564e54fc42888d66f6c4612f4989b27ad2855cac62c4703e74",
+      "work_id": "lmw2-4c187f2d9423e87061f591d9a460604b",
+      "work_spec_sha256": "e5da479130b4c08769c2d3052a6c66df2a50653cee2aa08276fe072d111d1343"
+    }
+  ],
+  "display_id": "NURSERY_CUE_V1_4_PREREG_STATUS_REPAIR_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.'),base=sys.argv[1],donor=sys.argv[2],paths=sys.argv[3:5],tests=['experiments.lm_core.tests.test_cue_v14_publisher_binding'],cache_roots=sys.argv[5:])\nsys.stdout.buffer.write(q.stable_json(result))",
+        "5e17c94c3a974a446382e24e74811e04f3ace006",
+        "3af0b45b791275e98fc3acf49fa0e5f0cc34bac3",
+        "experiments/lm_core/command_center/scientific_result_publisher.py",
+        "experiments/lm_core/tests/test_cue_v14_publisher_binding.py",
+        "experiments/lm_core/command_center",
+        "experiments/lm_core/nursery_cue_association_frontier_v1",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+        "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+        "experiments/lm_core/nursery_multiwell_append_recall_v2",
+        "experiments/lm_core/tests"
+      ],
+      "command_id": "QUALIFY_ACTIVATE_CUE_V1_4_PREREG_STATUS_REPAIR",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "266493afc96ab0efe1b42648f39bbe835a86a3af810b22bed9444439ae0687c9",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "fef2c6b6f0d88df9e71a2627def2ae68a22874fa",
+  "prepublication_tree": "68f25cebf5e55a005454948baa26c32719dd5d18",
+  "question": {
+    "protocol_evidence_id": "NURSERY_CUE_V1_4_PREREG_STATUS_REPAIR",
+    "question_key": "ENGINEERING:NURSERY:CUE_V1_4:PREREG_STATUS_REPAIR",
+    "statement": "Does the exact two-path correction bind V1.4 frozen preregistration status while preserving older publisher routes and rejecting all other statuses?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/hypotheses/LMHYP-0035.json",
+      "experiments/lm_core/nursery_cue_association_frontier_v1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ded77c11a4362f569078aec7b9acb334",
+      "experiments/lm_core/research_manifests/lmw2-ded77c11a4362f569078aec7b9acb334.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-4c187f2d9423e87061f591d9a460604b"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-ded77c11a4362f569078aec7b9acb334",
+      "experiments/lm_core/tests/test_cue_v14_publisher_binding.py"
+    ]
+  },
+  "work_id": "lmw2-ded77c11a4362f569078aec7b9acb334"
+}
