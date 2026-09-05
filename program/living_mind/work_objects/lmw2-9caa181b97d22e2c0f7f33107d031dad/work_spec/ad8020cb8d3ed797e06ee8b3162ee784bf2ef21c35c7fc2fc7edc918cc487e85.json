@@ -1,0 +1,112 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "9caa181b97d22e2c0f7f33107d031dadeb0da497be372a0ed2cd5e65365af912",
+    "role": "author",
+    "session_id": "20260905T190826Z-codex-retention-sensitivity-v12-author-4b831b1e"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "target-neutral-cue-development-v1",
+      "max_rung": 0,
+      "statement": "Development evidence only for the exact frozen P5 target-independent initialization cue-dependence probe; four seed banks with 64 independent starts and 320 paired requested-target trials per arm, supplied harmonic patterns and literal complex NLMS. Report the frozen outcome either way. No scientific validation, arbitrary mapping, learning-rule superiority, EP, carrier memory write, restart, continual learning, physical precision, architecture or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-target-neutral-cue-development-v1",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "372c692a52f743fdfbd91472a1ab05c589407b9e8f5ca1a861639e20f9c03cfe",
+      "work_id": "lmw2-05130357ef59be7e98e7bb07710f35d0",
+      "work_spec_sha256": "4ab28b821e625205353967eb4e982fa9a75e9eab12df7e5b2c52c16530fc9484"
+    }
+  ],
+  "display_id": "NURSERY_TARGET_NEUTRAL_CUE_DEVELOPMENT_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_target_neutral_cue_v1/run.py",
+        "--run",
+        "--output",
+        "experiments/lm_core/nursery_target_neutral_cue_v1/artifacts/result.json"
+      ],
+      "command_id": "RUN_TARGET_NEUTRAL_CUE_DEVELOPMENT_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "ad8020cb8d3ed797e06ee8b3162ee784bf2ef21c35c7fc2fc7edc918cc487e85",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "bed21c508cd2ab17adb3b5e9084481d3375ee922",
+  "prepublication_tree": "53995184eb7c6049746a871b313bc7b4b49724f6",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-target-neutral-cue-development-v1",
+    "statement": "On the frozen P5 fourteen-node carrier and complex NLMS association, does a correct source cue improve requested-target accuracy and finite carrier-only release retention from a target-independent initial-state bank over byte-paired learned-no-cue and untrained-correct-cue controls?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_cue_association_frontier_v1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+      "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+      "experiments/lm_core/nursery_multiwell_append_recall_v2",
+      "experiments/lm_core/nursery_target_neutral_cue_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9caa181b97d22e2c0f7f33107d031dad",
+      "experiments/lm_core/research_manifests/lmw2-9caa181b97d22e2c0f7f33107d031dad.json",
+      "experiments/lm_core/run_exact_python.sh"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_target_neutral_cue_v1/artifacts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9caa181b97d22e2c0f7f33107d031dad"
+    ]
+  },
+  "work_id": "lmw2-9caa181b97d22e2c0f7f33107d031dad"
+}

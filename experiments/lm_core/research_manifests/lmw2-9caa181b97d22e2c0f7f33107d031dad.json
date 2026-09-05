@@ -1,0 +1,58 @@
+{
+  "claim": {
+    "claim_id": "target-neutral-cue-development-v1",
+    "max_rung": 0,
+    "statement": "Development evidence only for the exact frozen P5 target-independent initialization cue-dependence probe; four seed banks with 64 independent starts and 320 paired requested-target trials per arm, supplied harmonic patterns and literal complex NLMS. Report the frozen outcome either way. No scientific validation, arbitrary mapping, learning-rule superiority, EP, carrier memory write, restart, continual learning, physical precision, architecture or capability credit."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_target_neutral_cue_v1/run.py",
+      "--run",
+      "--output",
+      "experiments/lm_core/nursery_target_neutral_cue_v1/artifacts/result.json"
+    ],
+    "command_id": "RUN_TARGET_NEUTRAL_CUE_DEVELOPMENT_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "372c692a52f743fdfbd91472a1ab05c589407b9e8f5ca1a861639e20f9c03cfe",
+      "work_id": "lmw2-05130357ef59be7e98e7bb07710f35d0",
+      "work_spec_sha256": "4ab28b821e625205353967eb4e982fa9a75e9eab12df7e5b2c52c16530fc9484"
+    }
+  ],
+  "display_id": "NURSERY_TARGET_NEUTRAL_CUE_DEVELOPMENT_V1",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cda21674dea107abe61cc2c4cc2704ef484e493aa004b1165b3653bee1691073",
+      "hypothesis_id": "LMHYP-0035",
+      "relation": "discriminate",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": null,
+  "question": "On the frozen P5 fourteen-node carrier and complex NLMS association, does a correct source cue improve requested-target accuracy and finite carrier-only release retention from a target-independent initial-state bank over byte-paired learned-no-cue and untrained-correct-cue controls?",
+  "question_key": "nursery-target-neutral-cue-development-v1",
+  "read_paths": [
+    "experiments/lm_core/nursery_target_neutral_cue_v1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_1",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_2",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_3",
+    "experiments/lm_core/nursery_cue_association_frontier_v1_4",
+    "experiments/lm_core/nursery_multiwell_append_recall_v2",
+    "experiments/lm_core/run_exact_python.sh"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-target-neutral-cue-development-v1",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/nursery_target_neutral_cue_v1/artifacts"
+  ]
+}
