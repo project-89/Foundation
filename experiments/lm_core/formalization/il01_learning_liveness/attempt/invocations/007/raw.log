@@ -1,0 +1,14 @@
+experiments/lm_core/formalization/il01_learning_liveness/attempt/invocations/007/combined_audit.lean:27:91: error(lean.unknownIdentifier): Unknown identifier `_root_.Lean.MetaM`
+experiments/lm_core/formalization/il01_learning_liveness/attempt/invocations/007/combined_audit.lean:66:2: error: Invalid match expression: The type of pattern variable 'count' contains metavariables:
+  ?m.77 __do_lift✝ x✝ env
+experiments/lm_core/formalization/il01_learning_liveness/attempt/invocations/007/combined_audit.lean:90:174: error: Type mismatch
+  Eq.refl ?m.44
+has type
+  ?m.44 = ?m.44
+but is expected to have type
+  Foundation.Rung0.SquareChainLearningLiveness.Reached n state =
+    match n with
+    | 0 => True
+    | k.succ =>
+      Foundation.Rung0.SquareChainLocalLearning.physicalField state (3 * k + 1) =
+        Foundation.Rung0.SizeParametricStarChainCLRWitness.taskBaseNat (k + 1)

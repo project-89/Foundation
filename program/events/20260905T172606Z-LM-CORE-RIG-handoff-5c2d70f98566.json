@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T17:26:06.223759Z",
+  "branch": "codex/il01-custody-recovery-20260905",
+  "commit": "71abf07b8023ded68c32d03593d045b0495b2738",
+  "content_sha256": "5c2d70f98566a39431b171ff117290115f8793740c2dd4e73cb7a935172699e3",
+  "id": "20260905T172606Z-LM-CORE-RIG-handoff-5c2d70f98566",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve original authoring worktree; use separate verifier and source qualification authority"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T172141Z-codex-sol-1d442782",
+    "status": "complete",
+    "summary": "Append-only recovery records natural builder expiry and preserves refused handoff, withdrawn Work, frozen source, nine calls and FATAL review. Complete means bookkeeping only; no proof acceptance.",
+    "validation": [
+      "Native sessions recorded actual expiry; session/source/review hashes authenticated; git diff --check"
+    ]
+  },
+  "schema_version": 1
+}

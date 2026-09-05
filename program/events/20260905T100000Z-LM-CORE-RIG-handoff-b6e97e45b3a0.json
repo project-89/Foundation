@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-09-05T10:00:00.587842Z",
+  "branch": "codex/il01-source-review-20260905",
+  "commit": "51028a4627a1247cefe4b6d8b787ab8d99bda107",
+  "content_sha256": "b6e97e45b3a0a0555c59083fcf1d1cec38989d9eb7bad8cc485801cab9f2ad8c",
+  "id": "20260905T100000Z-LM-CORE-RIG-handoff-b6e97e45b3a0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve the FATAL source review and immutable failed authoring evidence by ancestry. No corrected recheck or verifier repair in this attempt; any later instrument repair or exact-source qualification requires separate authority."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260905T095557Z-fresh-lm-core-contract-referee-0b30c0bb",
+    "status": "complete",
+    "summary": "Completed the one independent IL01 exact-source attack of candidate 734b77b9eb8ba08db0d82a61b5c091ebb75d628a. Verdict FATAL: frozen audit uses unresolved root-qualified Lean.MetaM; final owner build passes but combined verification and all-owned transitive axiom audit remain incomplete. Report committed at 51028a46; no proof/source/instrument mutation, compiler invocation, corrected recheck, Candidate, canonical run or credit. Complete describes the review task only, not authoring acceptance.",
+    "validation": [
+      "Read-only full six-group source and inherited physical-write/replay/marked-independence/finite-write crosswalk inspection; final source snapshots and evidence SHA-256 comparison; retained call 008 build exit 0 and call 009 audit exit 1; zero reviewer compiler calls."
+    ]
+  },
+  "schema_version": 1
+}
