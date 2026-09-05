@@ -17,6 +17,26 @@ def rows(errors, correct=True):
 
 
 class ComparatorTests(unittest.TestCase):
+    def test_raw_endpoint_scalar_cannot_forge_floor_advantage(self):
+        raw = {
+            "addresses": [1, 2], "requested": 1,
+            "full_distance_by_address": [1e-13, 1.],
+            "output_distance_by_address": [1e-13, 1.],
+            "full_closest_address": 1, "full_requested_rank": 1,
+            "full_unique": True, "full_margin_to_second": 1. - 1e-13,
+            "output_closest_address": 1, "output_requested_rank": 1,
+            "output_unique": True, "output_margin_to_second": 1. - 1e-13,
+            "output_requested_error": 1e-13,
+            "requested_output_correct": True, "state_sha256": "a" * 64,
+        }
+        self.assertEqual(validator._endpoint(raw, prefix=2, requested=1), raw)
+        for value in (0., -1e-16, 2e-13, math.nextafter(1e-13, 0.)):
+            corrupt = dict(raw, output_requested_error=value)
+            with validator.bound_validator():
+                with self.assertRaises(model.AssociationError):
+                    validator._validator._endpoint(corrupt, prefix=2, requested=1)
+        self.assertFalse(model.transport_summary([raw], [raw], [raw], [raw])["entry_passed"])
+
     def test_exact_rational_reference_and_monotonicity(self):
         values = [0., 1e-17, 1e-16, 7e-16, 1e-15, math.nextafter(1e-15, math.inf), 2e-15, 1e-10, .1, .2, .7, 1.]
         floor = Fraction.from_float(1e-15)

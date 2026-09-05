@@ -24,6 +24,21 @@ from experiments.lm_core.nursery_cue_association_frontier_v1_4 import model, run
 
 _validator = v1._validator
 _BASE_TRANSPORT = _validator._transport
+_BASE_ENDPOINT = _validator._endpoint
+
+
+def _endpoint(row: Any, *, prefix: int, requested: int) -> dict[str, Any]:
+    endpoint = _BASE_ENDPOINT(row, prefix=prefix, requested=requested)
+    error = _validator._scalar(
+        endpoint["output_requested_error"], "requested output error", nonnegative=True
+    )
+    # Production copies this exact vector element, without a new computation.
+    # A tolerance larger than the scoring floor could fabricate specificity.
+    model.require(
+        error == endpoint["output_distance_by_address"][requested - 1],
+        "requested output error must exactly equal raw distance-vector element",
+    )
+    return endpoint
 
 
 def _median(rows: Sequence[dict[str, Any]]) -> float:
@@ -163,15 +178,18 @@ def bound_validator() -> Iterator[None]:
     previous_model = _validator.model
     previous_runner = _validator.runner
     previous_transport = _validator._transport
+    previous_endpoint = _validator._endpoint
     _validator.model = model
     _validator.runner = runner
     _validator._transport = _transport
+    _validator._endpoint = _endpoint
     try:
         yield
     finally:
         _validator.model = previous_model
         _validator.runner = previous_runner
         _validator._transport = previous_transport
+        _validator._endpoint = previous_endpoint
 
 
 def validate_result(result: Any, *, governed: bool) -> dict[str, Any]:
