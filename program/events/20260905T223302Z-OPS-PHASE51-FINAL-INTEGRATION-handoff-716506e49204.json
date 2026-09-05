@@ -1,0 +1,26 @@
+{
+  "actor": "phase51-final-integration-owner",
+  "at": "2026-09-05T22:33:02.652025Z",
+  "branch": "codex/il01-cue-test-dispatch-final-main-aperture-20260905",
+  "commit": "1dbaeb35f1d454902abdf76937ed80477ed37398",
+  "content_sha256": "716506e49204aa9fc0c9d2a7236c9c38a09f3ffa75b39c7187aac16a3c806722",
+  "id": "20260905T223302Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-716506e49204",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-6-astra",
+    "next_actions": [
+      "Root may use this closed latest-main aperture for a fresh explicit incoming-IL01 lease, ancestry-merge cecef4b6 and closed repaired reviewer 29763c4d, preserve all lineages and exclude off-main Nursery closures; no cutover before a fresh green full release."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T223148Z-phase51-final-integration-owner-6c14c672",
+    "status": "complete",
+    "summary": "Prepared only the exact approved 50-scope OPS packet and a new final-main aperture plan from verified clean e67bc5b2 tree0eda1427. Packet SHA256 ebc8c6e27efb345d40947942efaea1d91785c9e78718d270d2a75197a6c6c1ad matches closed cecef4b6 bytes. Preserved original 33 main scopes, all other packet fields and unrelated Nursery content. No donor merge, immutable-event transplant, code/test/compiler/cache/generated/main write. Later closed ancestry assembly, independent review and fresh full release remain required.",
+    "validation": [
+      "git diff --check PASS; exact approved packet bytes and original-main preservation PASS; only packet and new final-main plan changed before handoff"
+    ]
+  },
+  "schema_version": 1
+}
