@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T19:08:22.840162Z",
+  "branch": "codex/nursery-target-neutral-cue-v1-20260905",
+  "commit": "bed21c508cd2ab17adb3b5e9084481d3375ee922",
+  "content_sha256": "348dbdf466395386ed5a6a851bf91297c806094a345f2e221e474422cd1beab1",
+  "id": "20260905T190822Z-LM-CORE-RIG-handoff-348dbdf46639",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Guarded FF expected main815bc9ad tobed21c50; register frozen toy manifest and run once. Do not merge closing custody child."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T190722Z-codex-sol-ed34eeae",
+    "status": "complete",
+    "summary": "Creditless target-neutral cue source preparation reviewed and generated at frozen bed21c508cd2ab17adb3b5e9084481d3375ee922. Only new experiment folder, source-review and handoffs plus deterministic views. No assay yet. Close this integration custody in off-main child; source parent is intended clean-main registration base.",
+    "validation": [
+      "Independent source PASS at22d1b530, six pure qualification fixtures inherited; canonical render and git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
