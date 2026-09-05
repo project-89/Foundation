@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-05T07:15:44.414838Z",
+  "branch": "codex/il01-accepted-aperture-integration-20260905",
+  "commit": "651dbcd6b6ca7d33275854f68779c1a9ee4736e0",
+  "content_sha256": "7a089fa08f1a34f122e5fa141f9a8e98fce890bc7cbee97bb7c5a68af8e118ec",
+  "id": "20260905T071544Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-7a089fa08f1a",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator settles deterministic generated outputs and ownership, then owner readiness and independent exact-candidate integration review before one new fused adoption release."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T071107Z-foundation-intake-author-801af501",
+    "status": "complete",
+    "summary": "Scoped the accepted IL01 engineering closure6260dd82 for ancestry-preserving aperture adoption in651dbcd6. Only next_action, two preparation-specific success criteria, eight exact closure/report paths and the owner adoption record changed. Native software PASS2f46ced3 and distinct empty-credit COMPLETE1b38052b remain immutable; no proof attempt or helper rerun.",
+    "validation": [
+      "Stable JSON and exact three-field/eight-path packet delta check PASS; git diff --check PASS; accepted closure and report/object hashes authenticated."
+    ]
+  },
+  "schema_version": 1
+}
