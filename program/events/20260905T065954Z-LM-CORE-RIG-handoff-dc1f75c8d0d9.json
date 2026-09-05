@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-05T06:59:54.418065Z",
+  "branch": "codex/run-1cf9366f-20260905t065005z-5ed5ccee",
+  "commit": "629880363242ee45d9fc08035035bc17d686106c",
+  "content_sha256": "dc1f75c8d0d9cec34dd0c82e5adac33b1adaf08876b2c9cac01c85e66b4120ea",
+  "id": "20260905T065954Z-LM-CORE-RIG-handoff-dc1f75c8d0d9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator reviews exact engineering Candidate and software Review, then may publish a credit-false COMPLETE Decision covering only unchanged instrument qualification and the single future owner aperture. Canonical adoption and separate formal authoring custody remain required; no proof launch or credit is granted by this Review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260905T065230Z-fresh-lm-core-software-referee-f87bfb76",
+    "status": "complete",
+    "summary": "Independent IL01 preparation software PASS published as Review 2f46ced3540ad63a3728154454823337ca0f7825558d66508f8733c303264f3f at 629880363242ee45d9fc08035035bc17d686106c, binding Candidate ec0f3f3b03e4694cb1039a337aca9eda6c5b7bf9e7d7cafa43ac4df121c4cd49 and finalized report d4e3cae76d54f00c19c5583146f747f8c80c6c78f628433f54d27d399256c7db. Actual retained execution authenticated; one fake suite passed all 26 cases, frozen inputs unchanged, exact ordered packet append, owner and real attempt artifacts absent, zero real compiler calls and no scientific credit. No reruns or source edits.",
+    "validation": [
+      "./foundationctl lm-work-object-check --work lmw2-b5434b9e336132f9e5fb923e1cf9366f --object-sha 2f46ced3540ad63a3728154454823337ca0f7825558d66508f8733c303264f3f: PASS; projection decision_pending, no blockers"
+    ]
+  },
+  "schema_version": 1
+}
