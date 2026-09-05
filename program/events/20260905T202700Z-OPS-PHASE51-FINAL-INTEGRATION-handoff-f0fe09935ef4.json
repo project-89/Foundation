@@ -1,0 +1,26 @@
+{
+  "actor": "phase51-final-integration-owner",
+  "at": "2026-09-05T20:27:00.570196Z",
+  "branch": "codex/il01-proof-repair-adoption-preparation-20260905",
+  "commit": "a861bce46cd86720a68689a3bc53befe1f09abcb",
+  "content_sha256": "f0fe09935ef480376251d1ef41e66468b8afc4a67a3c9fd9018d8a58d2c13964",
+  "id": "20260905T202700Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-f0fe09935ef4",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this off-candidate closing event and preserve the branch. Run read-only readiness from a separate clean worktree at exact a861bce46cd86720a68689a3bc53befe1f09abcb, without importing this final generated-writer handoff into that leaf. Obtain independent exact integration review before any fused release. No gate is bypassed and no main ref has moved."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T202537Z-phase51-final-integration-owner-d1653801",
+    "status": "complete",
+    "summary": "Generated-only settlement is committed at a861bce46cd86720a68689a3bc53befe1f09abcb and preserved by branch codex/il01-settled-readiness-20260905. Its formal authority snapshot binds the final required event commit 9bba4b59. The generator changed only 1380 authority/snapshot identity fields and 10 expected canonical file identity fields, plus program event views. This closing handoff is intentionally preserved in an off-candidate child on the working branch: importing it into the exact leaf would advance program/events again and invalidate the generated snapshot. All mathematical, source-review, failed-history and canonical-preparation closures already precede the leaf. This is custody closure, not release or qualification acceptance.",
+    "validation": [
+      "Official render completed; semantic generated diff matches only expected historical bindings and four canonical file identities. Exact leaf saved before this closing event. No Lean, cache, qualification or full gate invocation."
+    ]
+  },
+  "schema_version": 1
+}
