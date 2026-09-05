@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-05T20:22:36.524403Z",
+  "branch": "codex/nursery-arbitrary-association-v1-20260905",
+  "commit": "011f6d8d5f62a4c57a61ac463736dcc1f5a98fac",
+  "content_sha256": "bb0bab3046bcbfa6f29b9b7bf22a70367586362e5e0f78957709c084684a7f05",
+  "id": "20260905T202236Z-LM-CORE-RIG-handoff-bb0bab3046bc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Coordinator preserves settled main ancestry and places reviewed source, registers one toy attempt, then returns exact retained Candidate for native independent software/results Review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260905T201953Z-fresh-lm-core-software-referee-a617b3c8",
+    "status": "complete",
+    "summary": "Independent source review PASS at frozen toy scope; no implementation changes, no tests or assay run. Preserved sample-unit, no-cue ceiling, supervised trace, output-local quantized retention, partial qualification coverage and partial-bank custody limits in SOURCE_REVIEW.md.",
+    "validation": [
+      "Read-only exact source and inherited mechanics inspection; git diff --check; protocol-before-implementation ancestry checked. No qualification rerun, RNG, training or dynamics."
+    ]
+  },
+  "schema_version": 1
+}
