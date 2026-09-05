@@ -1,0 +1,104 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "99d1dba21765cd00090f223cf3571856e8a985fbbe74d8bf96384ccb78036229",
+    "role": "author",
+    "session_id": "20260905T170850Z-codex-retention-sensitivity-v12-author-d7a1d1ae"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "il01-verifier-two-name-synthetic-repair-only",
+      "max_rung": 0,
+      "statement": "Engineering-only qualification of an exactly two-name repair and preserved audit guards. No real IL01 owner execution, proof acceptance, authoring restart, historical receipt replacement, hypothesis support, scientific result, NodeMeta, umbrella, architecture, runtime, integration or rung credit. Exact source adoption requires independent software Review and distinct credit-false Decision."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "engineering-il01-verifier-repair",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMENG_IL01_VERIFIER_REPAIR_SYNTHETIC_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-P",
+        "-B",
+        "-S",
+        "-c",
+        "import hashlib,subprocess,sys; c=sys.argv[1]; p='experiments/lm_core/formalization/il01_verifier_repair_v1/test_verifier.py'; b=subprocess.check_output(['git','show',c+':'+p]); assert hashlib.sha256(b).hexdigest()=='48f6330d41cf1d77f50e85d1e6c793bcb7d4521fe8c64dc83caf864b4c6d1516'; sys.argv=[p,c]; exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})",
+        "cfa89417787df44a98a499437aa332514aba7e30"
+      ],
+      "command_id": "QUALIFY_IL01_VERIFIER_REPAIR_SYNTHETIC_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "886432e567acf7def87f017d8f4cb49e5ebdd9e35295f2b5393859b3cabf1daf",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "abcd96e6afbdf1a9cb79cb3b8bba056fcd31c1c7",
+  "prepublication_tree": "3ec00ef298b47f963f0fec7d9ca289549d4e7abd",
+  "question": {
+    "protocol_evidence_id": "RSCH-cde8c2cc8c0a75add921:IL01_VERIFIER_REPAIR_V1",
+    "question_key": "ENGINEERING:IL01:VERIFIER_ROOTED_ALIAS_REPAIR_V1",
+    "statement": "Qualify prospective repair source cfa89417787df44a98a499437aa332514aba7e30 in one 300-second synthetic-only invocation. Exactly two exported-alias references change in a new auditor copy. Require one valid owner to pass, eight hostile owners to be rejected by their exact guard, and the historical alias failure to reproduce. The real frozen IL01 owner remains absent and is never compiled; no Lake or cache cloning. Preserve the withdrawn authoring Work and all nine calls. Request adoption only of this exact instrument after independent software Review and distinct empty-credit Decision. No retry."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/formalization/il01_learning_liveness",
+      "experiments/lm_core/formalization/il01_verifier_repair_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-99d1dba21765cd00090f223cf3571856",
+      "experiments/lm_core/research_manifests/lmw2-99d1dba21765cd00090f223cf3571856.json",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/il01_verifier_repair_v1/artifacts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-99d1dba21765cd00090f223cf3571856"
+    ]
+  },
+  "work_id": "lmw2-99d1dba21765cd00090f223cf3571856"
+}
