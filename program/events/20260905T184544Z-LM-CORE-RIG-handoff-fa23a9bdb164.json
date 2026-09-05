@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T18:45:44.289318Z",
+  "branch": "codex/run-710f35d0-20260905t182154z-ebcd4821",
+  "commit": "815bc9ad390197794951c09bb66a471e271c5bb6",
+  "content_sha256": "fa23a9bdb164a92763286c43422b48ef221e69014b1e7d296b0660a86684e973",
+  "id": "20260905T184544Z-LM-CORE-RIG-handoff-fa23a9bdb164",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Guarded clean-main fast-forward from expected 96b9d9ef to frozen 815bc9ad only; validate native Work COMPLETE. Do not merge this closing custody child into main."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T184410Z-codex-sol-c0f81a20",
+    "status": "complete",
+    "summary": "Accepted Nursery cue V1.4 scientific closure settled at frozen commit 815bc9ad390197794951c09bb66a471e271c5bb6 tree 3a3214da21ae3558ef964ff13838f61f6212ca70, expected main 96b9d9efe7e707be0e5120a3c062f685ebcc8935. Independent result PASS 87db437c75f40c733b8379b46eae909d264d654bcb5e34e5c046b41bbb8cec9a and distinct COMPLETE 372c692a52f743fdfbd91472a1ab05c589407b9e8f5ca1a861639e20f9c03cfe bind the one sealed run. Through P5 is finite numerical evidence, no no-cue accuracy advantage or capability credit. This closing custody event is retained only in an off-main child so the frozen parent preserves current generated projections. No experiment or qualification rerun, source mutation, or remote push.",
+    "validation": [
+      "./foundationctl render --check: PROGRAM VIEWS CURRENT on frozen 815bc9ad; git diff --check PASS; root read both complete independent reports and raw result aggregates"
+    ]
+  },
+  "schema_version": 1
+}
