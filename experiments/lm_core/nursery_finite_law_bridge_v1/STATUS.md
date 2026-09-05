@@ -259,3 +259,21 @@ report is `docs/referee_transcripts/NURSERY_FINITE_LAW_BRIDGE_V3_2026-09-04.md`.
 Until cutover succeeds, this remains an unadopted engineering candidate.
 Registered finite qualification and any later scientific learning experiment
 remain separate obligations.
+
+V3 source preparation reached clean candidate
+`c12b0faf61597898b98c40a0e61c38b852496781`, tree
+`ef465d5a4adfa90fb57bda5c05c1c715aa90e64c`. Canonical formal-map and program
+generators completed. No Lean sources, root imports, compiled registry,
+controller, or research runtime differ from main. The repeatable readiness
+invocation then refused with exit 86:
+`REVIEW GATE ERROR: another Foundation review transaction is active`.
+No nursery readiness receipt or V3 fuse was created by that refusal.
+
+The live transaction was
+`phase51-final-closure-il01-preparation-20260904-v3`, candidate
+`a9be0b619ee46ae2572164fbdc09bfc6dee1f81a`, against the same expected main.
+The integration owner was notified through the coordination bus. This source
+branch must first inherit any resulting main cutover, resolve only its own
+integration differences, regenerate projections, and obtain fresh readiness.
+Do not interrupt the other review, reuse its verdict, or bypass its lock.
+This status/handoff continuation is not itself a readiness-certified candidate.
