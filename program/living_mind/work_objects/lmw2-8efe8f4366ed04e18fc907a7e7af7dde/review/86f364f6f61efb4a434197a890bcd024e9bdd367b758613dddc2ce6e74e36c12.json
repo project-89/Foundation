@@ -1,0 +1,78 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CANDIDATE_OR_SOURCE_SUBSTITUTION",
+      "description": "Authenticate WorkSpec/Candidate digests, 13 inventory files, 75 source hashes, progressive copies and focused receipt.",
+      "evidence_sha256": "610e6f325d23487b7a2fbae53a28bec4a2e76563140af3c09d8ab78cbda5b50f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HIDDEN_TEACHER_OR_UNPAIRED_INPUT",
+      "description": "Inspect target-blind recall and verify every paired start, cue-invariant no-cue rows and cross-history identical untrained rows.",
+      "evidence_sha256": "610e6f325d23487b7a2fbae53a28bec4a2e76563140af3c09d8ab78cbda5b50f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEARNING_UPDATE_COUNTERFEIT",
+      "description": "Reconstruct all 40 CNLMS updates from retained prior matrices/completed phases; all differences are zero.",
+      "evidence_sha256": "610e6f325d23487b7a2fbae53a28bec4a2e76563140af3c09d8ab78cbda5b50f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCORER_OR_GATE_COUNTERFEIT",
+      "description": "Independently recompute 1920 records, 3840 full/output receipts, all group summaries and seven frozen gates without experiment imports or dynamics.",
+      "evidence_sha256": "610e6f325d23487b7a2fbae53a28bec4a2e76563140af3c09d8ab78cbda5b50f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RETENTION_BY_LABEL_SUBSTITUTION",
+      "description": "Expose 28/40 failed learned geometric retention groups despite all 320 labels retained; same group failures occur under oracle release.",
+      "evidence_sha256": "610e6f325d23487b7a2fbae53a28bec4a2e76563140af3c09d8ab78cbda5b50f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COPY_OR_GENERALIZATION_OVERCLAIM",
+      "description": "Verify learned confusion tables follow two taught derangements while fixed identity copies; restrict result to those supplied supervised remappings.",
+      "evidence_sha256": "610e6f325d23487b7a2fbae53a28bec4a2e76563140af3c09d8ab78cbda5b50f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TURNOVER_OR_REPLICATION_INFLATION",
+      "description": "Verify same-trial turnover and preserve 32 independent starts/two deterministic learners rather than 320 independent replications.",
+      "evidence_sha256": "610e6f325d23487b7a2fbae53a28bec4a2e76563140af3c09d8ab78cbda5b50f",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_ARBITRARY_ASSOCIATION_DEVELOPMENT_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260905T220559Z-codex-retention-builder-v1-4-4fe32480"
+  },
+  "object_sha256": "86f364f6f61efb4a434197a890bcd024e9bdd367b758613dddc2ce6e74e36c12",
+  "object_type": "review",
+  "prepublication_commit": "b4010453ea0f7446145d3fbe52dd957f228f2a61",
+  "prepublication_tree": "b6eda665dae37a0667045b4973590d3984c172e2",
+  "punches": [],
+  "report": {
+    "bytes": 10321,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8efe8f4366ed04e18fc907a7e7af7dde/SOFTWARE_RESULTS_REVIEW.md",
+    "sha256": "610e6f325d23487b7a2fbae53a28bec4a2e76563140af3c09d8ab78cbda5b50f"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "610e6f325d23487b7a2fbae53a28bec4a2e76563140af3c09d8ab78cbda5b50f",
+    "role": "software_reviewer",
+    "session_id": "20260905T221404Z-fresh-lm-core-software-referee-783fc287"
+  },
+  "schema_version": 2,
+  "target_sha256": "f44a71daa60d6da6e44266d8b81d423ce0a281ec87c469687882b77e47529fd2",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-8efe8f4366ed04e18fc907a7e7af7dde",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "dc1cd90b69166053badfd4a32ccf7247e22b6805e72b3c0a7e27ead9d70ca03e"
+}
