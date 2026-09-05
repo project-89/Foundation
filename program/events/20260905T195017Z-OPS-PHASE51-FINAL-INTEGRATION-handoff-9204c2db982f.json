@@ -1,0 +1,26 @@
+{
+  "actor": "phase51-final-integration-owner",
+  "at": "2026-09-05T19:50:17.473326Z",
+  "branch": "codex/il01-proof-repair-adoption-preparation-20260905",
+  "commit": "121028689f69caad4de59f77a26652e88bda47ea",
+  "content_sha256": "9204c2db982f0acc96d36b7826b35d4a96577f6b71bbf85f988ed4c7ad4f2684",
+  "id": "20260905T195017Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-9204c2db982f",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Await exact repaired source verification and independent source review with CLOSED producing custody. Then use a fresh narrow integration lease, preserve safe historical lineages and updated source target, prepare readiness, independent fused review/cutover and separately registered canonical qualification. No adoption before actual strict PASS."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T194532Z-phase51-final-integration-owner-0992da23",
+    "status": "complete",
+    "summary": "Prepared fresh-main IL01 proof-repair adoption intent at 12102868. Changed only packet current-intent fields/scope and one new dated plan; retained roles, proposed stage, history, old plans and evidence. Restored twelve lawful prospective appends and added only il01_proof_script_repair_v1. Bound frozen manifest 750080e6/33b742d8 and exact single-substitution owner SHA 234537ab, conditional on actual strict PASS and independent review. One explicit additional repair/source-review pass, no automatic budget reset. No source/evidence import, tests/gates, compiler/cache, generated edits or main movement.",
+    "validation": [
+      "Mechanical JSON/diff census: four fields only; original 33 ordered scope entries plus 12 restored plus 1 new, 46 unique; unchanged LM-CORE-RIG hash; frozen repair-manifest hash and exact substitution resulting owner hash matched; git diff --check"
+    ]
+  },
+  "schema_version": 1
+}

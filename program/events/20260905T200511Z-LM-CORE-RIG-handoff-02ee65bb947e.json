@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-05T20:05:11.611016Z",
+  "branch": "codex/il01-canonical-qualification-preparation-20260905",
+  "commit": "8c1b3ac60b225728dacd106a4d724eb71a36e095",
+  "content_sha256": "02ee65bb947e11198a4948431cb1987b7d47817aee49d1786c998b913acc820a",
+  "id": "20260905T200511Z-LM-CORE-RIG-handoff-02ee65bb947e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Merge this CLOSED preparation plus CLOSED source-review bb55c41d only under fresh integrator custody; exact candidate independent integration review/readiness/fused release before guarded main adoption. Then dry-run/register the unchanged manifest, one canonical qualification, independent software Review and distinct empty-credit Decision."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260905T200006Z-codex-retention-builder-v1-4-30e94bf0",
+    "status": "complete",
+    "summary": "Prepared only four new canonical qualification files at8c1b3ac60b225728dacd106a4d724eb71a36e095. No compiler/cache/driver-body/registration/run invoked. Exact14inputseal daf4b91589e8bb3223dbcd39d62704ce28edba0f200bbacd0206bdd8073a8a60 binds owner234537ab, Foundation17a4ecd8, strict actual instruments, new driver4653be85 and protocol. Native manifest/schema/hypothesis check and Python AST pass; all14hashes pass strict shasum. Initial optional jsonschema import unavailable, so used existing native load_manifest; no dependency installed. Predicted manifest identity lmw2-a35aafedb15230b25ab28643f152513e is not registration. Two Lake calls/1100internal/1200runtime; exclusive output, exact144theorem markers, no retry or credit.",
+    "validation": [
+      "Native load_manifest and hypothesis links PASS; AST parse PASS; strict fourteen-input SHA check PASS; git diff --check PASS; zero Lean/Lake/cache/test-suite calls."
+    ]
+  },
+  "schema_version": 1
+}

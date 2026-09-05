@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-05T17:08:10.739667Z",
+  "branch": "codex/il01-verifier-repair-20260905",
+  "commit": "cfa89417787df44a98a499437aa332514aba7e30",
+  "content_sha256": "7417913d13ad6b1cb4a97b5ca49c56f79c52e6b55e6abdda814d9347e86382c2",
+  "id": "20260905T170810Z-LM-CORE-RIG-handoff-7417913d13ad",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register exact synthetic engineering qualification with one command and no retry"
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260905T170506Z-codex-retention-builder-v1-4-704704a5",
+    "status": "complete",
+    "summary": "Authored prospective two-name IL01 verifier repair and ten synthetic hostile outcomes at cfa89417; no test executed, no real owner touched, no acceptance.",
+    "validation": [
+      "git diff --check; exact two-replacement audit identity checked statically"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "actor": "phase51-final-integration-owner",
+  "at": "2026-09-05T22:08:48.858969Z",
+  "branch": "codex/il01-cue-test-dispatch-scope-20260905",
+  "commit": "59baa30544d84ddca298c323bb450355c4fb25f3",
+  "content_sha256": "5f7c4c1d20d2b5e1b1bfaf689ca49219a818db2094f0103a8dd22cf71f89144d",
+  "id": "20260905T220848Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-5f7c4c1d20d2",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gpt-6-astra",
+    "next_actions": [
+      "Separate owner implements only the bounded dispatcher repair, records the two frozen focused invocations, then closes for fresh independent review and a new full single-use release candidate; no old fuse reuse."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T220528Z-phase51-final-integration-owner-7a8f4c1e",
+    "status": "complete",
+    "summary": "Prepared only the prospective IL01 Cue publisher test-dispatch aperture and dated plan. Preserved all 46 prior scope entries and every other packet field; appended exactly the two dispatchers, new structural regression module, and reserved independent report. No routing code, test body, production guard, source, auditor, canonical driver, generated view, cache or main change. Failed release fuse and raw-log identity remain preserved. Separate implementation and two frozen focused invocations remain pending.",
+    "validation": [
+      "git diff --check PASS; read-only structural comparison PASS: original 46 scope entries plus exactly four appends, all other packet fields identical"
+    ]
+  },
+  "schema_version": 1
+}

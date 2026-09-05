@@ -1,0 +1,8 @@
+{
+  "baseline_commit": "f17c1c3152cf2b623cb882e7ad5a6618b25dd16a",
+  "baseline_sha256": "251e5199bf947c43a736c4479ba35fc89832bd9d3c8c0357a1f153854b64428e",
+  "owner": "Foundation/Rung0_Substrate/SquareChainLearningLiveness.lean",
+  "old": "  exact ⟨by simpa [RingActive, hd.1], by dsimp; omega,\n",
+  "replacement": "  exact ⟨by\n    change 0 < count ω ((forcingAddress k r.val).1,84*j+r.val)\n    rw [hd.1]\n    decide, by dsimp; omega,\n",
+  "required_occurrences": 1
+}

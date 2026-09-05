@@ -18,8 +18,9 @@ EXACT_RUNTIME_RELATIVE_PYTHON = Path(
 EXACT_RUNTIME_SHA256 = (
     "7b83f8c544f5b359b881296bb1d91fc82a739cfa0376fac055d343bbdf438bd2"
 )
-PUBLISHER_TEST_MODULE = (
-    "experiments.lm_core.tests.test_scientific_result_publisher"
+PUBLISHER_TEST_MODULES = (
+    "experiments.lm_core.tests.test_scientific_result_publisher",
+    "experiments.lm_core.tests.test_cue_v14_publisher_binding",
 )
 
 
@@ -67,6 +68,36 @@ def _authenticated_runtime() -> bool:
         return False
 
 
+def _iter_tests(suite: unittest.TestSuite):
+    for value in suite:
+        if isinstance(value, unittest.TestSuite):
+            yield from _iter_tests(value)
+        else:
+            yield value
+
+
+def _publisher_suite() -> unittest.TestSuite:
+    if not PUBLISHER_TEST_MODULES or len(set(PUBLISHER_TEST_MODULES)) != len(PUBLISHER_TEST_MODULES):
+        raise RuntimeError("exact publisher module configuration is empty or duplicated")
+    suite = unittest.TestSuite()
+    seen_ids: set[str] = set()
+    for module in PUBLISHER_TEST_MODULES:
+        loaded = unittest.defaultTestLoader.loadTestsFromName(module)
+        cases = list(_iter_tests(loaded))
+        if not cases:
+            raise RuntimeError(f"no publisher tests discovered for {module}")
+        for case in cases:
+            test_id = case.id()
+            # A loader _FailedTest is not coverage of the requested module.
+            if case.__class__.__module__ != module or not test_id.startswith(module + "."):
+                raise RuntimeError(f"unexpected or failed-loader publisher test: {test_id}")
+            if test_id in seen_ids:
+                raise RuntimeError(f"duplicate publisher test id: {test_id}")
+            seen_ids.add(test_id)
+        suite.addTests(cases)
+    return suite
+
+
 def main(argv: list[str]) -> int:
     if argv:
         raise SystemExit("run_exact_publisher_unittest.py takes no arguments")
@@ -78,9 +109,10 @@ def main(argv: list[str]) -> int:
         )
         return 42
     sys.path.insert(0, str(REPO_ROOT))
-    suite = unittest.defaultTestLoader.loadTestsFromName(PUBLISHER_TEST_MODULE)
-    if suite.countTestCases() == 0:
-        print("FAIL: no result-publisher tests discovered", file=sys.stderr)
+    try:
+        suite = _publisher_suite()
+    except RuntimeError as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
         return 42
     result = unittest.TextTestRunner(verbosity=1).run(suite)
     return 0 if result.wasSuccessful() else 1

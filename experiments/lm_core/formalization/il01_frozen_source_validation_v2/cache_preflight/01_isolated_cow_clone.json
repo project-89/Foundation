@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-c",
+    "import json,sys; from pathlib import Path; from ci.review_gate import cache_source_path,clone_cache; print(json.dumps(clone_cache(cache_source_path(Path(sys.argv[1])),Path(sys.argv[2])),sort_keys=True))",
+    "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260904T021451Z-38bef25f-qualify-phase51-infinite-d3fcaea0/worktree",
+    "/private/tmp/foundation-il01-full-verification.Vk6zcB/worktree"
+  ],
+  "cwd": "/private/tmp/foundation-il01-full-verification.Vk6zcB/worktree",
+  "exit_code": 0,
+  "finished_at": "2026-09-05T17:58:42.720171+00:00",
+  "label": "01_isolated_cow_clone",
+  "raw_bytes": 241,
+  "raw_sha256": "6e87997ce90e4d66b7592a2d0c72dc39e5fe1dfdd52db92db98a213d4c452545",
+  "started_at": "2026-09-05T17:56:41.774157+00:00"
+}

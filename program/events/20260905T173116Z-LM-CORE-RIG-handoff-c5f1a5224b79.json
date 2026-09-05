@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-05T17:31:16.287218Z",
+  "branch": "codex/il01-verifier-v2-corrected-review",
+  "commit": "b7294ac78b6b262a786b97859f26c555d88ae24b",
+  "content_sha256": "c5f1a5224b79ba3595b7d5cb0b974820201ee13657e7fddcc80fc08859591d7d",
+  "id": "20260905T173116Z-LM-CORE-RIG-handoff-c5f1a5224b79",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct credit-false Decision must consume exact V2 Candidate/Review and preserve V1 failure lineage before any scoped instrument adoption; real-owner qualification remains separate."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260905T172514Z-fresh-lm-core-software-referee-0e4a0439",
+    "status": "complete",
+    "summary": "Published sole corrected V2 software PASS for exact archived synthetic instrument only; 10 outcomes and 21 child-output hashes authenticated. V1 FATAL, off-lineage origin, literal-contract marker non-evidence and real-owner prohibition remain explicit. No rerun or source edit.",
+    "validation": [
+      "Exact archived-source byte comparisons; complete raw streams and 21 child hash/10 result bindings; static three-substitution diff; native Review publication and affected-closure check PASS with decision_pending and no blockers."
+    ]
+  },
+  "schema_version": 1
+}
