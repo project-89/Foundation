@@ -119,7 +119,10 @@ theorem trial_events_active (k j : ℕ) (ω : Sample)
   obtain ⟨r, rfl⟩ := List.mem_ofFn.mp hi
   have hd := trial_designated_data k j r.val r.isLt ω hω
   have hb := trial_address_bound k r.val
-  exact ⟨by simpa [RingActive, hd.1], by dsimp; omega,
+  exact ⟨by
+    change 0 < count ω ((forcingAddress k r.val).1,84*j+r.val)
+    rw [hd.1]
+    decide, by dsimp; omega,
     trial_time_bounds j r.val r.isLt _ ω hc⟩
 
 lemma measurableSet_zeroMarkCell : MeasurableSet zeroMarkCell :=
