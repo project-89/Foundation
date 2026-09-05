@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T17:56:56.919654Z",
+  "branch": "codex/cue-v14-main-history-recovery-20260905",
+  "commit": "fef2c6b6f0d88df9e71a2627def2ae68a22874fa",
+  "content_sha256": "4b1c8cbe098031ad70ca61c4c97eb1be2364a4c47d41a95d91410c6b41374d83",
+  "id": "20260905T175656Z-LM-CORE-RIG-handoff-4b1c8cbe0980",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "After independent final assessment, replace exactold6ca08cb2 using guarded user-approved non-FF update; archive incident retained."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T175354Z-codex-sol-4d4bbac2",
+    "status": "complete",
+    "summary": "Frozen user-authorized main recovery target fef2c6b6f0d88df9e71a2627def2ae68a22874fa tree68f25cebf5e55a005454948baa26c32719dd5d18. This final custody handoff is an off-main descendant only and must not be merged into recovered main; target is its exact tested parent.",
+    "validation": [
+      "Whole-store793records206works introduction/causality/dependency/projectionPASS; strictPASS; hypotheses40valid; backlog45valid; exact final PROGRAM VIEWS CURRENT."
+    ]
+  },
+  "schema_version": 1
+}
