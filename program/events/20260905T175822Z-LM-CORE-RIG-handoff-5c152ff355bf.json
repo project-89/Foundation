@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-05T17:58:22.407693Z",
+  "branch": "codex/register-b9acb334-719f2ced",
+  "commit": "a5aad854da4430a3a8df386e7afd353d1117f27a",
+  "content_sha256": "5c152ff355bfe8c1efd63dac285bc59916f15dae992d70f21e55aa966e83e0c8",
+  "id": "20260905T175822Z-LM-CORE-RIG-handoff-5c152ff355bf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-ded77c11a4362f569078aec7b9acb334"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T175811Z-codex-retention-sensitivity-v12-author-4639e318",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_CUE_V1_4_PREREG_STATUS_REPAIR_001 (lmw2-ded77c11a4362f569078aec7b9acb334).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
