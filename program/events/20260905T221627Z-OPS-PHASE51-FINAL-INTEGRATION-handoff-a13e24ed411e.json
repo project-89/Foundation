@@ -1,0 +1,26 @@
+{
+  "actor": "phase51-final-integration-owner",
+  "at": "2026-09-05T22:16:27.067169Z",
+  "branch": "codex/il01-cue-test-dispatch-repair-20260905",
+  "commit": "0559ee9ed3155c445de9982c4dd29948a1aae569",
+  "content_sha256": "a13e24ed411e16d737345305d2429ee7eda435778b458fa3e45adc5be1d402ca",
+  "id": "20260905T221627Z-OPS-PHASE51-FINAL-INTEGRATION-handoff-a13e24ed411e",
+  "kind": "handoff",
+  "packet": "OPS-PHASE51-FINAL-INTEGRATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Independent exact repair review, then lawful closed ancestry integration preserving current Nursery main, fresh readiness and one new fullfuse."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T221036Z-phase51-final-integration-owner-835b1a41",
+    "status": "complete",
+    "summary": "Bounded test-dispatch repair frozen at4a0cc17faf64e9391a15ecf1f562ff672c34d339; focused result0559ee9e records exactly one structural invocation14PASS and one authenticated publisher invocation44PASS, no skips or retries. Only two CI dispatchers and new structural tests changed; protected tests, publisher guard, IL01 source/instrument/canonical inputs unchanged. Prior consumed release remains RED. No main movement or new fullgate invocation.",
+    "validation": [
+      "AST parse and git diff whitespace clean; structural unittest14/14 exit0; exact wrapper publisher44/44 exit0; full captured tool output hashes committed; source stable after tests."
+    ]
+  },
+  "schema_version": 1
+}
